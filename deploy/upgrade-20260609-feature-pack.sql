@@ -6,6 +6,9 @@ ALTER TABLE user_question_state
   ADD COLUMN IF NOT EXISTS review_level INT NOT NULL DEFAULT 0 AFTER mastery,
   ADD COLUMN IF NOT EXISTS next_review_at DATETIME NULL AFTER review_level;
 
+ALTER TABLE question_images
+  ADD COLUMN IF NOT EXISTS local_path TEXT NULL AFTER relative_path;
+
 CREATE TABLE IF NOT EXISTS study_plans (
   user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
   exam_date DATE NOT NULL,

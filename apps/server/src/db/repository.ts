@@ -1,4 +1,4 @@
-import type { JudgementResult, Question, QuestionClassification } from '../core/types.js';
+import type { JudgementResult, Question, QuestionClassification, QuestionImage } from '../core/types.js';
 
 export type PracticeMode =
   | 'sequential'
@@ -140,6 +140,7 @@ export interface UpdateQuestionInput {
     html?: string;
     isReference?: boolean;
   }>;
+  images?: Array<Pick<QuestionImage, 'field' | 'url' | 'relativePath'> & Partial<Pick<QuestionImage, 'publicPath'>>>;
   referenceAnswer?: string;
   answerText?: string;
   answerHtml?: string;

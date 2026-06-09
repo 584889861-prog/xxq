@@ -8,6 +8,19 @@ export interface QuestionOption {
   text: string;
   html: string;
   isReference: boolean;
+  /**
+   * 选项专属图片列表,由后端保证正确填充
+   * 不应依赖前端 fallback 逻辑
+   */
+  images: QuestionImage[];
+}
+
+export interface QuestionImage {
+  field: string;
+  url: string;
+  relativePath: string;
+  localPath: string;
+  publicPath: string;
 }
 
 export interface QuestionState {
@@ -31,6 +44,7 @@ export interface StudyQuestion {
   questionHtml: string;
   options: QuestionOption[];
   answerConstraint: string | null;
+  images: QuestionImage[];
   chapter: string;
   knowledgePoint: string;
   difficulty: string;
@@ -124,8 +138,8 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
-      ...(init.headers ?? {})
-    }
+      ...(init.headers ?? {}),
+    },
   });
 
   if (!response.ok) {

@@ -1,3 +1,13 @@
+/**
+ * 题库导入脚本
+ * 
+ * 安全注意事项:
+ * - 此脚本使用 multipleStatements: true 以支持批量执行SQL语句(DDL/DML)
+ * - 该配置会增加SQL注入风险,仅用于受信任的本地数据导入场景
+ * - 生产环境数据库连接必须显式设置 multipleStatements: false
+ * - 参见: apps/server/src/db/mysql-repository.ts (生产环境已禁用)
+ */
+
 import bcrypt from 'bcryptjs';
 import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import { buildHeuristicClassification, validateClassificationCoverage } from '../core/classification.js';
@@ -5,6 +15,7 @@ import { projectFileExists, readProjectTextFile, writeProjectTextFile } from '..
 import { loadQuestionBankFromFile } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
 import { loadConfig } from '../config.js';
+import { safeJsonParse } from '../utils/security-utils.js';
 import { CLASSIFICATION_FILE, RAW_BANK_FILE, SCHEMA_FILE } from './paths.js';
 
 const config = loadConfig();
@@ -12,13 +23,18 @@ const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
 const classification = loadOrGenerateClassification();
 validateClassificationCoverage(questionBank.questions, classification);
 
+// ⚠️  警告: 此配置仅用于数据导入脚本
+// multipleStatements: true 会增加SQL注入风险,切勿在生产环境复用
+// 导入脚本需要此配置以批量执行DDL语句(CREATE TABLE)和DML语句(TRUNCATE/INSERT)
 const pool = mysql.createPool({
   ...config.database,
   charset: 'utf8mb4',
   waitForConnections: true,
-  connectionLimit: 5,
-  multipleStatements: true
+  connectionLimit: 5, // 导入脚本使用较小连接数
+  multipleStatements: true, // 仅导入脚本需要,用于批量执行DDL/DML
 });
+
+console.warn('⚠️  导入脚本使用 multipleStatements=true,请勿在生产环境复用此配置');
 
 try {
   await applySchema(pool);
@@ -34,7 +50,7 @@ try {
 
 function loadOrGenerateClassification(): QuestionClassification[] {
   if (projectFileExists(CLASSIFICATION_FILE)) {
-    return JSON.parse(readProjectTextFile(CLASSIFICATION_FILE)) as QuestionClassification[];
+    return safeJsonParse(readProjectTextFile(CLASSIFICATION_FILE)) as QuestionClassification[];
   }
 
   const generatedClassification = buildHeuristicClassification(questionBank.questions);
@@ -172,9 +188,9 @@ async function insertQuestionOptions(pool: Pool, questionId: number, question: Q
 async function insertQuestionImages(pool: Pool, questionId: number, question: Question): Promise<void> {
   for (const image of question.images) {
     await pool.execute(
-      `INSERT INTO question_images (question_id, field_name, url, relative_path, public_path)
-       VALUES (?, ?, ?, ?, ?)`,
-      [questionId, image.field, image.url, image.relativePath, image.publicPath]
+      `INSERT INTO question_images (question_id, field_name, url, relative_path, local_path, public_path)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [questionId, image.field, image.url, image.relativePath, image.localPath, image.publicPath]
     );
   }
 }
@@ -199,5 +215,12 @@ async function verifyImport(pool: Pool, userId: number): Promise<void> {
   const userCount = Number((userRows as Array<{ count_value: number }>)[0]?.count_value);
   if (userCount !== 1) {
     throw new Error('Admin user import verification failed');
+  }
+
+  const expectedImageCount = questionBank.questions.reduce((totalCount, question) => totalCount + question.images.length, 0);
+  const [imageRows] = await pool.query('SELECT COUNT(*) AS count_value FROM question_images');
+  const imageCount = Number((imageRows as Array<{ count_value: number }>)[0]?.count_value);
+  if (imageCount !== expectedImageCount) {
+    throw new Error(`Question image import count mismatch: expected ${expectedImageCount}, received ${imageCount}`);
   }
 }

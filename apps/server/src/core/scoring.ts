@@ -22,7 +22,7 @@ export function judgeAnswer(
   return {
     isCorrect,
     submittedValues,
-    referenceValues
+    referenceValues,
   };
 }
 

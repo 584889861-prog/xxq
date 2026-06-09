@@ -1,7 +1,9 @@
 import bcrypt from 'bcryptjs';
 import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
+import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
+import { safeJsonParse } from '../utils/security-utils.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -45,7 +47,8 @@ export function createMySqlRepository(config: MySqlRepositoryConfig): StudyRepos
     charset: 'utf8mb4',
     waitForConnections: true,
     connectionLimit: 10,
-    namedPlaceholders: false
+    namedPlaceholders: false,
+    multipleStatements: false // 显式禁用,防止SQL注入风险
   });
 
   return new MySqlRepository(pool);
@@ -151,7 +154,7 @@ class MySqlRepository implements StudyRepository {
     const updateFields: string[] = [];
     const updateValues: unknown[] = [];
     addUpdateField(updateFields, updateValues, 'question_text', input.question);
-    addUpdateField(updateFields, updateValues, 'question_html', input.questionHtml ?? input.question);
+    addUpdateField(updateFields, updateValues, 'question_html', input.questionHtml);
     addUpdateField(updateFields, updateValues, 'reference_answer', input.referenceAnswer);
     addUpdateField(updateFields, updateValues, 'answer_text', input.answerText);
     addUpdateField(updateFields, updateValues, 'answer_html', input.answerHtml);
@@ -177,6 +180,18 @@ class MySqlRepository implements StudyRepository {
           `INSERT INTO question_options (question_id, option_key, option_text, option_html, is_reference, sort_order)
            VALUES (?, ?, ?, ?, ?, ?)`,
           [input.questionId, option.key.trim().toUpperCase(), option.text.trim(), option.html ?? option.text, option.isReference ? 1 : 0, optionIndex]
+        );
+      }
+    }
+
+    if (input.images) {
+      const normalizedImages = normalizeQuestionImagesForStorage(input.images);
+      await this.pool.execute('DELETE FROM question_images WHERE question_id = ?', [input.questionId]);
+      for (const image of normalizedImages) {
+        await this.pool.execute(
+          `INSERT INTO question_images (question_id, field_name, url, relative_path, local_path, public_path)
+           VALUES (?, ?, ?, ?, ?, ?)`,
+          [input.questionId, image.field, image.url, image.relativePath, image.localPath, image.publicPath]
         );
       }
     }
@@ -325,11 +340,14 @@ class MySqlRepository implements StudyRepository {
     }
     if (input.mastery !== undefined) {
       const currentState = await this.getQuestionState(input.userId, input.questionId);
-      const reviewLevel = input.mastery === '掌握'
-        ? Math.max(currentState.reviewLevel, 2)
-        : input.mastery === '模糊'
-          ? Math.max(currentState.reviewLevel, 1)
-          : 0;
+      let reviewLevel: number;
+      if (input.mastery === '掌握') {
+        reviewLevel = Math.max(currentState.reviewLevel, 2);
+      } else if (input.mastery === '模糊') {
+        reviewLevel = Math.max(currentState.reviewLevel, 1);
+      } else {
+        reviewLevel = 0;
+      }
       const nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, reviewLevel) : currentState.nextReviewAt;
       await this.pool.execute(
         'UPDATE user_question_state SET mastery = ?, review_level = ?, next_review_at = ? WHERE user_id = ? AND question_id = ?',
@@ -437,7 +455,7 @@ class MySqlRepository implements StudyRepository {
       correctCount,
       score: toRate(correctCount, questionIds.length),
       elapsedSeconds,
-      wrongQuestionIds
+      wrongQuestionIds,
     };
 
     await this.pool.execute(
@@ -597,13 +615,13 @@ class MySqlRepository implements StudyRepository {
     const state = await this.getQuestionState(input.userId, input.questionId);
     const updatedQuestion = {
       ...question,
-      state
+      state,
     };
 
     return {
       result,
       question: updatedQuestion,
-      state
+      state,
     };
   }
 
@@ -639,8 +657,8 @@ class MySqlRepository implements StudyRepository {
 
   private async hydrateQuestions(userId: number, questionRows: DbRow[]): Promise<StudyQuestion[]> {
     const questionIds = questionRows.map((row) => Number(row.id));
-    const optionsByQuestion = await this.loadOptions(questionIds);
     const imagesByQuestion = await this.loadImages(questionIds);
+    const optionsByQuestion = await this.loadOptions(questionIds, imagesByQuestion);
     const tagsByQuestion = await this.loadTags(questionIds);
     const statesByQuestion = await this.loadStates(userId, questionIds);
 
@@ -670,7 +688,7 @@ class MySqlRepository implements StudyRepository {
     });
   }
 
-  private async loadOptions(questionIds: number[]): Promise<Map<number, QuestionOption[]>> {
+  private async loadOptions(questionIds: number[], imagesByQuestion: Map<number, QuestionImage[]>): Promise<Map<number, QuestionOption[]>> {
     const optionsByQuestion = new Map<number, QuestionOption[]>();
     if (questionIds.length === 0) {
       return optionsByQuestion;
@@ -690,7 +708,8 @@ class MySqlRepository implements StudyRepository {
         key: String(row.option_key),
         text: String(row.option_text),
         html: String(row.option_html),
-        isReference: Boolean(row.is_reference)
+        isReference: Boolean(row.is_reference),
+        images: getOptionImages(imagesByQuestion.get(questionId) ?? [], String(row.option_key))
       });
       optionsByQuestion.set(questionId, options);
     }
@@ -704,7 +723,7 @@ class MySqlRepository implements StudyRepository {
     }
     const rows = await queryRows(
       this.pool,
-      `SELECT question_id, field_name, url, relative_path, public_path
+      `SELECT question_id, field_name, url, relative_path, local_path, public_path
        FROM question_images
        WHERE question_id IN (${questionIds.map(() => '?').join(',')})
        ORDER BY id ASC`,
@@ -717,6 +736,7 @@ class MySqlRepository implements StudyRepository {
         field: String(row.field_name),
         url: String(row.url),
         relativePath: String(row.relative_path),
+        localPath: String(row.local_path ?? ''),
         publicPath: String(row.public_path)
       });
       imagesByQuestion.set(questionId, images);
@@ -987,7 +1007,7 @@ function parseJsonNumberArray(value: unknown): number[] {
   if (typeof value !== 'string') {
     return [];
   }
-  const parsedValue = JSON.parse(value) as unknown;
+  const parsedValue = safeJsonParse(value) as unknown;
   if (!Array.isArray(parsedValue)) {
     return [];
   }
@@ -1037,6 +1057,10 @@ function addUpdateField(fields: string[], values: unknown[], fieldName: string, 
   }
   fields.push(`${fieldName} = ?`);
   values.push(value);
+}
+
+function getOptionImages(images: QuestionImage[], optionKey: string): QuestionImage[] {
+  return images.filter((image) => image.field === `option:${optionKey.trim().toUpperCase()}`);
 }
 
 function mapInteraction(row: DbRow): QuestionInteraction {

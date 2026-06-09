@@ -2,11 +2,17 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: #f4f6f8;
   color: #17212b;
   font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 button,
@@ -14,6 +20,7 @@ input,
 textarea,
 select {
   font: inherit;
+  max-width: 100%;
 }
 
 button {
@@ -75,6 +82,7 @@ button {
 .editorPanel input,
 .editorPanel textarea,
 .planEditor input,
+.aiPlanForm input,
 .interactionEditor textarea {
   min-height: 42px;
   border: 1px solid #cfd8df;
@@ -174,11 +182,13 @@ button {
 .main {
   padding: 28px;
   overflow: auto;
+  min-width: 0;
 }
 
 section {
   max-width: 1180px;
   margin: 0 auto;
+  min-width: 0;
 }
 
 .pageHeader {
@@ -239,6 +249,51 @@ section {
   padding: 0 16px;
 }
 
+.studyModeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.studyModePanel {
+  min-width: 0;
+  min-height: 104px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.studyModePanel div {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.studyModePanel strong,
+.studyModePanel span {
+  overflow-wrap: anywhere;
+}
+
+.studyModePanel span {
+  color: #617083;
+  line-height: 1.5;
+}
+
+.studyModePanel button {
+  min-height: 38px;
+  border-radius: 6px;
+  padding: 0 16px;
+  color: #ffffff;
+  background: #16736f;
+  font-weight: 700;
+}
+
 .sectionSplit {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
@@ -284,10 +339,19 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
+}
+
+.chapterRow span,
+.weakItem span,
+.barRow span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .questionPanel {
   padding: 22px;
+  min-width: 0;
 }
 
 .questionMeta,
@@ -318,13 +382,28 @@ section {
   font-size: 20px;
   line-height: 1.65;
   margin-bottom: 18px;
+  overflow-wrap: anywhere;
 }
 
 .questionText img,
-.answerBox img {
+.answerBox img,
+.imageGallery img {
   max-width: 100%;
   border: 1px solid #dce4ea;
   border-radius: 6px;
+}
+
+.imageGallery {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.imageGallery img {
+  width: auto;
+  max-height: 420px;
+  background: #ffffff;
+  object-fit: contain;
 }
 
 .optionList {
@@ -341,6 +420,12 @@ section {
   border-radius: 6px;
   background: #fbfcfd;
   padding: 10px 12px;
+  min-width: 0;
+}
+
+.optionList label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .optionList label.selected {
@@ -370,6 +455,7 @@ section {
   padding: 14px;
   border-radius: 6px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .questionActions,
@@ -405,6 +491,13 @@ section {
 .pager button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.headerActions,
+.revealActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .segmented {
@@ -456,10 +549,71 @@ section {
   margin-bottom: 14px;
 }
 
+.revealActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.shortcutHint {
+  color: #617083;
+  line-height: 1.5;
+}
+
+.memoryStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.memoryStrip span {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #e8eff4;
+  color: #365068;
+  font-size: 13px;
+}
+
+.maskedBlock {
+  min-height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 12px;
+  background: #f6faf9;
+  color: #365068;
+  font-weight: 700;
+}
+
+.reversePrompt {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 18px;
+  background: #f6faf9;
+  color: #365068;
+}
+
+.reversePrompt span {
+  color: #617083;
+}
+
+.reversePrompt strong {
+  font-size: 24px;
+}
+
 .assistPanel,
 .filterPanel,
 .editorPanel,
-.planEditor {
+.planEditor,
+.aiPlanPanel {
   background: #ffffff;
   border: 1px solid #dce4ea;
   border-radius: 8px;
@@ -476,14 +630,35 @@ section {
   margin-top: 0;
 }
 
-.assistPanel pre {
+.assistQuickGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.assistQuickGrid button {
+  min-height: 36px;
+  border: 1px solid #cfd8df;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #17212b;
+  padding: 0 10px;
+}
+
+.assistPanel pre,
+.aiResult {
   margin: 0;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   line-height: 1.65;
   background: #f6faf9;
   border: 1px solid #dce4ea;
   border-radius: 6px;
   padding: 12px;
+}
+
+.aiResult {
+  margin-bottom: 16px;
 }
 
 .interactionEditor {
@@ -561,14 +736,16 @@ section {
 }
 
 .editorPanel,
-.planEditor {
+.planEditor,
+.aiPlanPanel {
   display: grid;
   gap: 12px;
   padding: 16px;
 }
 
 .editorPanel label,
-.planEditor label {
+.planEditor label,
+.aiPlanForm label {
   display: grid;
   gap: 7px;
   color: #45596d;
@@ -580,16 +757,88 @@ section {
   resize: vertical;
 }
 
+.editorPanel input,
+.editorPanel textarea,
+.filterPanel input,
+.filterPanel select,
+.planEditor input,
+.aiPlanForm input,
+.interactionEditor textarea,
+.imageEditRow input,
+.imageEditRow select {
+  width: 100%;
+  min-width: 0;
+}
+
 .editorRow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
+.imageEditor {
+  display: grid;
+  gap: 10px;
+}
+
+.editorSectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #45596d;
+  font-weight: 800;
+}
+
+.editorSectionTitle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.editorSectionTitle button,
+.imageEditRow button {
+  min-height: 36px;
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+}
+
+.imageEditRow {
+  display: grid;
+  grid-template-columns: 140px minmax(180px, 1fr) minmax(160px, 0.8fr) minmax(180px, 1fr) 72px 44px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  background: #fbfcfd;
+}
+
+.imageEditRow img {
+  max-width: 72px;
+  max-height: 52px;
+  object-fit: contain;
+  border: 1px solid #dce4ea;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
 .planEditor {
   grid-template-columns: repeat(3, minmax(160px, 1fr)) auto;
   align-items: end;
   margin-bottom: 16px;
+}
+
+.aiPlanPanel {
+  margin-bottom: 16px;
+}
+
+.aiPlanForm {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
 }
 
 .emptyPanel {
@@ -615,10 +864,12 @@ section {
 .dark .chapterRow,
 .dark .weakItem,
 .dark .barRow,
+.dark .studyModePanel,
 .dark .assistPanel,
 .dark .filterPanel,
 .dark .editorPanel,
 .dark .planEditor,
+.dark .aiPlanPanel,
 .dark .questionListItem {
   background: #17212b;
   border-color: #2d3b48;
@@ -629,10 +880,13 @@ section {
 .dark .emptyText,
 .dark .metric span,
 .dark .pageHeader span,
+.dark .studyModePanel span,
+.dark .shortcutHint,
 .dark .tagLine > span,
 .dark .questionListItem span,
 .dark .editorPanel label,
-.dark .planEditor label {
+.dark .planEditor label,
+.dark .aiPlanForm label {
   color: #9fb1c3;
 }
 
@@ -641,12 +895,15 @@ section {
 .dark .filterPanel input,
 .dark .filterPanel select,
 .dark .editorPanel input,
+.dark .editorPanel select,
 .dark .editorPanel textarea,
 .dark .planEditor input,
+.dark .aiPlanForm input,
 .dark .interactionEditor textarea,
 .dark .pager button,
 .dark .iconButton,
-.dark .segmented button {
+.dark .segmented button,
+.dark .assistQuickGrid button {
   background: #111820;
   border-color: #2d3b48;
   color: #e6edf3;
@@ -656,7 +913,11 @@ section {
 .dark .tagLine em,
 .dark .progressPill,
 .dark .timer,
+.dark .memoryStrip span,
+.dark .maskedBlock,
+.dark .reversePrompt,
 .dark .assistPanel pre,
+.dark .aiResult,
 .dark .interactionList div,
 .dark .barRow div {
   background: #22303d;
@@ -665,6 +926,11 @@ section {
 }
 
 .dark .optionList label {
+  background: #111820;
+  border-color: #2d3b48;
+}
+
+.dark .imageEditRow {
   background: #111820;
   border-color: #2d3b48;
 }
@@ -694,10 +960,12 @@ section {
   }
 
   .metricGrid,
+  .studyModeGrid,
   .sectionSplit,
   .managerGrid,
   .filterPanel,
-  .planEditor {
+  .planEditor,
+  .aiPlanForm {
     grid-template-columns: 1fr;
   }
 
@@ -708,43 +976,134 @@ section {
   .interactionEditor {
     grid-template-columns: 1fr;
   }
+
+  .imageEditRow {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {
+  .loginPanel {
+    padding: 22px;
+  }
+
+  .loginPanel h1 {
+    font-size: 23px;
+  }
+
+  .sidebar {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .brand {
+    min-height: 44px;
+  }
+
+  .brand strong {
+    font-size: 15px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .sidebar nav button {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+
+  .modeSwitch,
+  .logout {
+    min-height: 38px;
+  }
+
+  .logout {
+    margin-top: 0;
+  }
+
   .main {
-    padding: 16px;
+    padding: 14px;
   }
 
   .pageHeader {
     align-items: flex-start;
     flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
   }
 
-  .sidebar nav {
+  .pageHeader h1 {
+    font-size: 24px;
+  }
+
+  .metric {
+    min-height: 82px;
+    padding: 14px;
+  }
+
+  .metric strong {
+    font-size: 26px;
+  }
+
+  .studyModePanel {
     grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .studyModePanel button {
+    width: 100%;
   }
 
   .barRow {
     grid-template-columns: 1fr;
   }
 
+  .chapterRow,
+  .weakItem {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .questionPanel {
+    padding: 16px;
+  }
+
+  .questionText {
+    font-size: 18px;
+  }
+
+  .optionList label {
+    align-items: flex-start;
+  }
+
   .toolbarLine,
   .questionActions,
   .pager,
-  .assistActions {
+  .assistActions,
+  .revealActions {
     align-items: stretch;
     flex-direction: column;
   }
 
   .segmented {
     width: 100%;
-    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: 1fr;
   }
 
   .iconButton,
   .pager button,
   .questionActions button,
-  .actionBand button {
+  .actionBand button,
+  .assistActions button,
+  .revealActions button,
+  .interactionEditor button {
     width: 100%;
   }
 

@@ -11,8 +11,8 @@ const TEST_QUESTIONS: Question[] = [
     question: '以下关于 IPSec 的描述，正确的是哪项?',
     questionHtml: '以下关于 IPSec 的描述，正确的是哪项?',
     options: [
-      { key: 'A', text: '错误选项', html: '错误选项', isReference: false },
-      { key: 'B', text: '正确选项', html: '正确选项', isReference: true }
+      { key: 'A', text: '错误选项', html: '错误选项', isReference: false, images: [] },
+      { key: 'B', text: '正确选项', html: '正确选项', isReference: true, images: [] }
     ],
     referenceAnswer: 'B',
     answerText: '参考答案：B',
@@ -28,9 +28,9 @@ const TEST_QUESTIONS: Question[] = [
     question: '以下哪些属于认证协议?',
     questionHtml: '以下哪些属于认证协议?',
     options: [
-      { key: 'A', text: 'RADIUS', html: 'RADIUS', isReference: true },
-      { key: 'B', text: 'LDAP', html: 'LDAP', isReference: true },
-      { key: 'C', text: 'HTTP Flood', html: 'HTTP Flood', isReference: false }
+      { key: 'A', text: 'RADIUS', html: 'RADIUS', isReference: true, images: [] },
+      { key: 'B', text: 'LDAP', html: 'LDAP', isReference: true, images: [] },
+      { key: 'C', text: 'HTTP Flood', html: 'HTTP Flood', isReference: false, images: [] }
     ],
     referenceAnswer: 'A，B',
     answerText: '参考答案：A，B',
@@ -182,14 +182,12 @@ describe('api', () => {
           {
             field: 'questionHtml',
             url: 'https://img.xiaoqiqiao.com/tiku/1337/test-question.png',
-            relativePath: 'images/test-question.png',
-            localPath: 'D:\\IDEA\\xqq\\images\\test-question.png'
+            relativePath: 'images/test-question.png'
           },
           {
             field: 'answerHtml',
             url: 'https://img.xiaoqiqiao.com/tiku/1337/test-answer.png',
-            relativePath: 'images/test-answer.png',
-            localPath: 'D:\\IDEA\\xqq\\images\\test-answer.png'
+            relativePath: 'images/test-answer.png'
           }
         ]
       })
@@ -199,16 +197,36 @@ describe('api', () => {
       expect.objectContaining({
         field: 'questionHtml',
         relativePath: 'images/test-question.png',
-        localPath: 'D:\\IDEA\\xqq\\images\\test-question.png',
+        localPath: '',
         publicPath: '/question-images/test-question.png'
       }),
       expect.objectContaining({
         field: 'answerHtml',
         relativePath: 'images/test-answer.png',
-        localPath: 'D:\\IDEA\\xqq\\images\\test-answer.png',
+        localPath: '',
         publicPath: '/question-images/test-answer.png'
       })
     ]);
+  });
+
+  it('rejects client-supplied local image paths', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent
+      .patch('/api/questions/1')
+      .send({
+        images: [
+          {
+            field: 'questionHtml',
+            url: 'https://img.xiaoqiqiao.com/tiku/1337/test-question.png',
+            relativePath: 'images/test-question.png',
+            localPath: 'D:\\IDEA\\xqq\\images\\test-question.png'
+          }
+        ]
+      })
+      .expect(400);
   });
 
   it('creates filtered practice sessions for knowledge point, unattempted, high frequency, and due review', async () => {
@@ -269,12 +287,71 @@ describe('api', () => {
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
 
-    const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
+    const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1, prompt: '为什么选 B？' }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
     const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+    const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
+    const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
+    const planResponse = await agent
+      .post('/api/ai/study-plan')
+      .send({ remainingDays: 20, dailyHours: 2, totalQuestions: 900, targetScore: 85 })
+      .expect(200);
 
     expect(explainResponse.body.content).toContain('本题考点');
     expect(similarResponse.body.question.question).toContain('类似题');
     expect(summaryResponse.body.content).toContain('知识点');
+    expect(memoryResponse.body.content).toContain('口诀');
+    expect(mistakesResponse.body.content).toContain('错题样本');
+    expect(planResponse.body.content).toContain('每日任务');
+  });
+
+  it('uses configured AI assistant for study assistance', async () => {
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        async explainQuestion() {
+          return '模型讲题结果';
+        },
+        async createSimilarQuestion() {
+          return {
+            question: '模型生成类似题',
+            referenceAnswer: 'A',
+            explanation: '模型类似题解析',
+          };
+        },
+        async summarizeChapter() {
+          return '模型章节总结';
+        },
+        async createMemoryAid() {
+          return '模型记忆口诀';
+        },
+        async analyzeMistakes() {
+          return '模型错因分析';
+        },
+        async generateStudyPlan() {
+          return '模型复习计划';
+        },
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
+    const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+    const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
+    const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
+    const planResponse = await agent
+      .post('/api/ai/study-plan')
+      .send({ remainingDays: 20, dailyHours: 2, totalQuestions: 900, targetScore: 85 })
+      .expect(200);
+
+    expect(explainResponse.body.content).toBe('模型讲题结果');
+    expect(similarResponse.body.question.question).toBe('模型生成类似题');
+    expect(summaryResponse.body.content).toBe('模型章节总结');
+    expect(memoryResponse.body.content).toBe('模型记忆口诀');
+    expect(mistakesResponse.body.content).toBe('模型错因分析');
+    expect(planResponse.body.content).toBe('模型复习计划');
   });
 });

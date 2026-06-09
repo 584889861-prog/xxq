@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { buildHeuristicClassification } from '../core/classification.js';
+import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
 import type {
@@ -91,7 +92,7 @@ class MemoryRepository implements StudyRepository {
         difficulty: seedQuestion.classification.difficulty,
         source: '章节题',
         tags: seedQuestion.classification.tags,
-        state: this.getOrCreateState(DEFAULT_USER_ID, seedQuestion.question.questionNumber)
+        state: this.getOrCreateState(DEFAULT_USER_ID, seedQuestion.question.questionNumber),
       });
     }
   }
@@ -155,13 +156,14 @@ class MemoryRepository implements StudyRepository {
     const updatedQuestion: StudyQuestion = {
       ...existingQuestion,
       question: input.question ?? existingQuestion.question,
-      questionHtml: input.questionHtml ?? input.question ?? existingQuestion.questionHtml,
+      questionHtml: input.questionHtml ?? existingQuestion.questionHtml,
       options: input.options
         ? input.options.map((option) => ({
             key: option.key.trim().toUpperCase(),
             text: option.text.trim(),
             html: option.html ?? option.text,
-            isReference: option.isReference === true
+            isReference: option.isReference === true,
+            images: [],
           }))
         : existingQuestion.options,
       referenceAnswer: input.referenceAnswer ?? existingQuestion.referenceAnswer,
@@ -170,6 +172,7 @@ class MemoryRepository implements StudyRepository {
       explanation: input.explanation ?? existingQuestion.explanation,
       explanationHtml: input.explanationHtml ?? existingQuestion.explanationHtml,
       answerConstraint: input.answerConstraint !== undefined ? input.answerConstraint : existingQuestion.answerConstraint,
+      images: input.images ? normalizeQuestionImagesForStorage(input.images) : existingQuestion.images,
       chapter: input.chapter ?? existingQuestion.chapter,
       knowledgePoint: input.knowledgePoint ?? existingQuestion.knowledgePoint,
       difficulty: input.difficulty ?? existingQuestion.difficulty,
@@ -282,7 +285,13 @@ class MemoryRepository implements StudyRepository {
     }
     if (input.mastery !== undefined) {
       state.mastery = input.mastery;
-      state.reviewLevel = input.mastery === '掌握' ? Math.max(state.reviewLevel, 2) : input.mastery === '模糊' ? Math.max(state.reviewLevel, 1) : 0;
+      if (input.mastery === '掌握') {
+        state.reviewLevel = Math.max(state.reviewLevel, 2);
+      } else if (input.mastery === '模糊') {
+        state.reviewLevel = Math.max(state.reviewLevel, 1);
+      } else {
+        state.reviewLevel = 0;
+      }
       state.nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, state.reviewLevel) : state.nextReviewAt;
     }
     if (input.reviewLevel !== undefined) {
@@ -641,7 +650,7 @@ class MemoryRepository implements StudyRepository {
       questionId: input.questionId,
       userId: input.userId,
       content: input.content,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     };
     this.nextInteractionId += 1;
     bucket.unshift(interaction);
