@@ -46,7 +46,7 @@ import {
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from './constants';
 
 type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
-type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'reviewDue' | 'repeat';
+type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack' | 'repeat';
 type PracticeRunMode = 'normal' | 'memorize' | 'speed';
 type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMasked' | 'answerMasked' | 'explanationMasked';
 type AiMemoryKind = 'mnemonic' | 'analogy' | 'speed' | 'knowledgeSummary' | 'cheatSheet';
@@ -331,6 +331,7 @@ function Dashboard({
         <Metric label="累计答题" value={stats?.totalAnswered ?? 0} />
         <Metric label="正确率" value={`${stats?.correctRate ?? 0}%`} />
         <Metric label="错题数" value={stats?.wrongCount ?? 0} />
+        <Metric label="高频错题" value={stats?.highFrequencyWrongCount ?? 0} />
         <Metric label="今日完成" value={stats?.todayAnswered ?? 0} />
         <Metric label="连续学习" value={`${stats?.streakDays ?? 0}天`} />
         <Metric label="学习进度" value={`${stats?.progressPercent ?? 0}%`} />
@@ -351,6 +352,9 @@ function Dashboard({
         <button onClick={() => onStartPractice('highFrequency', '高频题练习')}>
           <Flag size={18} /> 高频题
         </button>
+        <button onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
+          <XCircle size={18} /> 高频错题
+        </button>
         <button onClick={() => onStartPractice('reviewDue', '今日待复习')}>
           <CalendarDays size={18} /> 待复习
         </button>
@@ -362,6 +366,9 @@ function Dashboard({
         </button>
         <button onClick={onStartExam}>
           <Timer size={18} /> 模拟考试
+        </button>
+        <button onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
+          <Bookmark size={18} /> 必背题包
         </button>
       </div>
       <div className="studyModeGrid">
@@ -1300,6 +1307,7 @@ function StudyPlanPanel({
   const [task, setTask] = useState<TodayStudyTask | null>(null);
   const [examDate, setExamDate] = useState('2026-07-09');
   const [dailyGoal, setDailyGoal] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL);
+  const [targetScore, setTargetScore] = useState<number>(85);
   const [reminderTime, setReminderTime] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
   const [aiRemainingDays, setAiRemainingDays] = useState(20);
   const [aiDailyHours, setAiDailyHours] = useState(2);
@@ -1320,6 +1328,8 @@ function StudyPlanPanel({
     if (planResponse.plan) {
       setExamDate(planResponse.plan.examDate);
       setDailyGoal(planResponse.plan.dailyGoal);
+      setTargetScore(planResponse.plan.targetScore);
+      setAiTargetScore(planResponse.plan.targetScore);
       setReminderTime(planResponse.plan.reminderTime ?? '20:30');
     }
   }
@@ -1328,7 +1338,7 @@ function StudyPlanPanel({
     try {
       const response = await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
         method: 'PUT',
-        body: JSON.stringify({ examDate, dailyGoal, reminderTime }),
+        body: JSON.stringify({ examDate, dailyGoal, targetScore, reminderTime }),
       });
       setPlan(response.plan);
       await loadPlan();
@@ -1376,6 +1386,7 @@ function StudyPlanPanel({
       <div className="planEditor">
         <label>考试日期<input type="date" value={examDate} onChange={(event) => setExamDate(event.target.value)} /></label>
         <label>每日刷题目标<input type="number" value={dailyGoal} onChange={(event) => setDailyGoal(Number(event.target.value))} /></label>
+        <label>目标分<input type="number" value={targetScore} onChange={(event) => setTargetScore(Number(event.target.value))} /></label>
         <label>提醒时间<input value={reminderTime} onChange={(event) => setReminderTime(event.target.value)} /></label>
         <button className="primary" onClick={savePlan}><CalendarDays size={18} /> 保存计划</button>
       </div>
@@ -1397,7 +1408,9 @@ function StudyPlanPanel({
         <button onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}><Target size={18} /> 今日任务</button>
         <button onClick={() => onStartPractice('reviewDue', '今日待复习')}><CalendarDays size={18} /> 待复习题</button>
         <button onClick={() => onStartPractice('repeat', '反复练习')}><RefreshCcw size={18} /> 反复练习</button>
+        <button onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}><XCircle size={18} /> 高频错题</button>
         <button onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}><Flag size={18} /> 冲刺计划</button>
+        <button onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}><Bookmark size={18} /> 必背题包</button>
       </div>
       <div className="weakList">
         {(task?.phases ?? []).map((phase) => <div key={phase} className="weakItem"><span>{phase}</span></div>)}

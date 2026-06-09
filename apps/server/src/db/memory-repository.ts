@@ -3,6 +3,7 @@ import { buildHeuristicClassification } from '../core/classification.js';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
+import { PRACTICE_LIMITS, REVIEW_SCHEDULE_DAYS, STUDY_PLAN_CONSTANTS } from '../constants.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -46,6 +47,8 @@ interface InternalExamSession extends ExamSession {
 
 const DEFAULT_USER_ID = 1;
 const DEFAULT_LIMIT = 20;
+const MASTERED_CORRECT_STREAK = 3;
+const IMPORTANT_WRONG_THRESHOLD = 2;
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
@@ -206,8 +209,16 @@ class MemoryRepository implements StudyRepository {
     if (input.mode === 'highFrequency') {
       selectedQuestions = selectedQuestions.filter((question) => question.tags.includes('高频'));
     }
+    if (input.mode === 'highFrequencyWrong') {
+      selectedQuestions = selectedQuestions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
+    }
     if (input.mode === 'reviewDue') {
       selectedQuestions = selectedQuestions.filter((question) => isReviewDue(question.state));
+    }
+    if (input.mode === 'cramPack') {
+      selectedQuestions = selectedQuestions
+        .filter(isCramPackQuestion)
+        .sort(compareCramPackPriority);
     }
     if (input.mode === 'repeat') {
       selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
@@ -221,11 +232,12 @@ class MemoryRepository implements StudyRepository {
     if (input.skipMastered) {
       selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
     }
-    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'reviewDue') {
+    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue') {
       selectedQuestions = shuffleQuestions(selectedQuestions);
     }
 
-    const limit = input.limit ?? (input.mode === 'sequential' ? DEFAULT_LIMIT : selectedQuestions.length);
+    const defaultLimit = input.mode === 'cramPack' ? PRACTICE_LIMITS.CRAM_PACK_MAX : selectedQuestions.length;
+    const limit = input.limit ?? (input.mode === 'sequential' ? DEFAULT_LIMIT : defaultLimit);
     const questionIds = selectedQuestions.slice(0, limit).map((question) => question.id);
     const session: PracticeSession = {
       id: this.nextPracticeSessionId,
@@ -395,15 +407,17 @@ class MemoryRepository implements StudyRepository {
           score: examSession.reports?.score ?? 0,
           submittedAt: examSession.submittedAt ?? ''
         })),
+      highFrequencyWrongCount: questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0).length,
       streakDays: calculateStreakDays(userAnswerRecords.map((record) => record.answeredAt)),
       progressPercent: toRate(questions.filter((question) => question.state.answeredCount > 0).length, questions.length)
     };
   }
 
-  async upsertStudyPlan(_userId: number, input: { examDate: string; dailyGoal: number; reminderTime?: string | null }): Promise<StudyPlan> {
+  async upsertStudyPlan(_userId: number, input: { examDate: string; dailyGoal: number; targetScore?: number; reminderTime?: string | null }): Promise<StudyPlan> {
     this.studyPlan = {
       examDate: input.examDate,
       dailyGoal: input.dailyGoal,
+      targetScore: input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
       reminderTime: input.reminderTime ?? null,
       updatedAt: new Date().toISOString()
     };
@@ -419,12 +433,14 @@ class MemoryRepository implements StudyRepository {
     const plan = this.studyPlan ?? {
       examDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
       dailyGoal: 60,
+      targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
       reminderTime: null,
       updatedAt: new Date().toISOString()
     };
     const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
     const todayDueCount = questions.filter((question) => isReviewDue(question.state)).length;
     const unattemptedCount = questions.filter((question) => question.state.answeredCount === 0).length;
+    const cramPackCount = questions.filter(isCramPackQuestion).length;
 
     return {
       dailyQuestionGoal: plan.dailyGoal,
@@ -432,7 +448,7 @@ class MemoryRepository implements StudyRepository {
       todayDueCount,
       unattemptedCount,
       phases: ['第一轮完成未做题', '第二轮复刷错题和模糊题', '最后阶段模拟考试和高频题'],
-      summary: `距离考试 ${remainingDays} 天，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题。`
+      summary: `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。`
     };
   }
 
@@ -479,14 +495,19 @@ class MemoryRepository implements StudyRepository {
       state.wrongCount += 1;
     }
 
-    this.answerRecords.push({
+    const answerRecord: InternalAnswerRecord = {
       userId,
       questionId,
       isCorrect: result.isCorrect,
       elapsedSeconds,
       answeredAt: new Date(),
       source
-    });
+    };
+    this.answerRecords.push(answerRecord);
+    updateLearningState(
+      state,
+      this.answerRecords.filter((record) => record.userId === userId && record.questionId === questionId)
+    );
 
     return {
       result,
@@ -634,8 +655,14 @@ class MemoryRepository implements StudyRepository {
       if (input.scope === 'highFrequency') {
         filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频'));
       }
+      if (input.scope === 'highFrequencyWrong') {
+        filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
+      }
       if (input.scope === 'reviewDue') {
         filteredQuestions = filteredQuestions.filter((question) => isReviewDue(question.state));
+      }
+      if (input.scope === 'cramPack') {
+        filteredQuestions = filteredQuestions.filter(isCramPackQuestion).sort(compareCramPackPriority);
       }
     }
     return filteredQuestions;
@@ -673,14 +700,83 @@ function isReviewDue(state: QuestionState): boolean {
   return Boolean(state.nextReviewAt && Date.parse(state.nextReviewAt) <= Date.now());
 }
 
+function isCramPackQuestion(question: StudyQuestion): boolean {
+  return question.state.isImportant
+    || question.state.wrongCount > 0
+    || question.state.mastery === '不会'
+    || question.state.mastery === '模糊'
+    || question.tags.includes('高频')
+    || isReviewDue(question.state);
+}
+
+function compareCramPackPriority(leftQuestion: StudyQuestion, rightQuestion: StudyQuestion): number {
+  return cramPackPriority(rightQuestion) - cramPackPriority(leftQuestion);
+}
+
+function cramPackPriority(question: StudyQuestion): number {
+  let priority = 0;
+  if (isReviewDue(question.state)) {
+    priority += 100;
+  }
+  if (question.state.isImportant) {
+    priority += 80;
+  }
+  priority += question.state.wrongCount * 12;
+  if (question.tags.includes('高频')) {
+    priority += 30;
+  }
+  if (question.state.mastery === '不会') {
+    priority += 25;
+  }
+  if (question.state.mastery === '模糊') {
+    priority += 15;
+  }
+  return priority;
+}
+
+function updateLearningState(state: QuestionState, questionAnswerRecords: InternalAnswerRecord[]) {
+  const recentAnswerRecords = questionAnswerRecords.slice(-MASTERED_CORRECT_STREAK);
+  const correctStreak = recentAnswerRecords.length === MASTERED_CORRECT_STREAK
+    && recentAnswerRecords.every((record) => record.isCorrect);
+
+  if (correctStreak) {
+    state.mastery = '掌握';
+    state.reviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, Math.max(state.reviewLevel + 1, 3));
+    state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
+    return;
+  }
+
+  const latestAnswerRecord = questionAnswerRecords.at(-1);
+  if (!latestAnswerRecord) {
+    return;
+  }
+
+  if (!latestAnswerRecord.isCorrect) {
+    state.mastery = state.wrongCount >= IMPORTANT_WRONG_THRESHOLD ? '不会' : '模糊';
+    state.isImportant = state.isImportant || state.wrongCount >= IMPORTANT_WRONG_THRESHOLD;
+    state.reviewLevel = 0;
+    state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
+    return;
+  }
+
+  if (!state.mastery) {
+    state.mastery = '模糊';
+  }
+  state.reviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, state.reviewLevel + 1);
+  state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
+}
+
 function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number): string {
-  const dayIntervals: Record<MasteryState, number[]> = {
-    掌握: [7, 14, 21],
-    模糊: [1, 3, 7],
-    不会: [0, 1, 2]
+  const minimumReviewLevelByMastery: Record<MasteryState, number> = {
+    掌握: 3,
+    模糊: 1,
+    不会: 0
   };
-  const intervals = dayIntervals[mastery];
-  const intervalDays = intervals[Math.min(reviewLevel, intervals.length - 1)] ?? 1;
+  return nextReviewDateForLevel(Math.max(reviewLevel, minimumReviewLevelByMastery[mastery]));
+}
+
+function nextReviewDateForLevel(reviewLevel: number): string {
+  const intervalDays = REVIEW_SCHEDULE_DAYS[Math.min(reviewLevel, REVIEW_SCHEDULE_DAYS.length - 1)] ?? 1;
   return new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000).toISOString();
 }
 

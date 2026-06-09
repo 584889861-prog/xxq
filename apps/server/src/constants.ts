@@ -26,6 +26,7 @@ export const QUESTION_TYPE_COUNTS = {
 export const PRACTICE_LIMITS = {
   DEFAULT_BATCH_SIZE: 20,
   WRONG_FAVORITE_MAX: 200,
+  CRAM_PACK_MAX: 100,
   MAX_ALLOWED: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
 } as const;
 
@@ -45,5 +46,12 @@ export const EXAM_CONSTANTS = {
  */
 export const STUDY_PLAN_CONSTANTS = {
   MAX_DAILY_GOAL: 500,
+  DEFAULT_TARGET_SCORE: 85,
+  MAX_TARGET_SCORE: 100,
   DEFAULT_REMINDER_TIME: '20:30',
 } as const;
+
+/**
+ * 艾宾浩斯复习间隔,单位为天
+ */
+export const REVIEW_SCHEDULE_DAYS = [0, 1, 3, 7, 15, 30] as const;

@@ -24,7 +24,7 @@ const LOGIN_SCHEMA = z.object({
 });
 
 const CREATE_PRACTICE_SCHEMA = z.object({
-  mode: z.enum(['sequential', 'random', 'chapter', 'knowledge', 'wrong', 'favorite', 'unattempted', 'highFrequency', 'reviewDue', 'repeat']),
+  mode: z.enum(['sequential', 'random', 'chapter', 'knowledge', 'wrong', 'favorite', 'unattempted', 'highFrequency', 'highFrequencyWrong', 'reviewDue', 'cramPack', 'repeat']),
   limit: z.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
   chapter: z.string().optional(),
   knowledgePoint: z.string().optional(),
@@ -57,7 +57,7 @@ const SEARCH_QUESTIONS_SCHEMA = z.object({
   difficulty: z.string().optional(),
   source: z.string().optional(),
   tag: z.string().optional(),
-  scope: z.enum(['wrong', 'favorite', 'unattempted', 'highFrequency', 'reviewDue']).optional(),
+  scope: z.enum(['wrong', 'favorite', 'unattempted', 'highFrequency', 'highFrequencyWrong', 'reviewDue', 'cramPack']).optional(),
   limit: z.coerce.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
 });
 
@@ -94,6 +94,7 @@ const UPDATE_QUESTION_SCHEMA = z.object({
 const STUDY_PLAN_SCHEMA = z.object({
   examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
   dailyGoal: z.number().int().positive().max(STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL),
+  targetScore: z.number().int().positive().max(STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE).default(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE),
   reminderTime: z.string().regex(/^\d{2}:\d{2}$/u).nullable().optional(),
 });
 
