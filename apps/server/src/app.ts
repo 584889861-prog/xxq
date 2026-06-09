@@ -112,6 +112,7 @@ const AI_PLAN_LIMITS = {
 
 const AI_QUESTION_SCHEMA = z.object({
   questionId: z.number().int().positive(),
+  variantSeed: z.string().min(1).max(80).optional(),
 });
 
 const AI_EXPLAIN_SCHEMA = AI_QUESTION_SCHEMA.extend({
@@ -476,8 +477,8 @@ export function createApp(input: CreateAppInput): express.Express {
         return;
       }
       const similarQuestion = await runAiAssistant(
-        () => input.aiAssistant?.createSimilarQuestion(question),
-        () => buildSimilarQuestion(question),
+        () => input.aiAssistant?.createSimilarQuestion(question, body.variantSeed),
+        () => buildSimilarQuestion(question, body.variantSeed),
         'create similar question'
       );
       response.json({ question: similarQuestion });
@@ -638,16 +639,72 @@ function buildLocalExplanation(question: StudyQuestion, prompt?: string): string
   ].join('\n');
 }
 
-function buildSimilarQuestion(question: StudyQuestion) {
+function buildSimilarQuestion(question: StudyQuestion, variantSeed = '') {
+  const similarQuestionVariants = [
+    {
+      scene: '实际部署前检查配置边界',
+      ask: '哪项说法最符合该知识点的正确处理方式',
+      right: '先确认适用场景，再匹配策略或协议行为',
+      wrongOptions: ['只看设备型号即可判断', '忽略已有会话或路由状态', '把相邻模块的默认行为直接套用'],
+      explanation: '这类题通常考适用场景和边界条件，先定位对象，再排除偷换场景的选项。',
+    },
+    {
+      scene: '故障排查时定位业务不通原因',
+      ask: '优先排查哪一类因素最合理',
+      right: '检查流量是否命中对应策略、路由或隧道条件',
+      wrongOptions: ['直接认定是物理链路故障', '先删除全部安全策略', '默认所有高频题答案都相同'],
+      explanation: '排障题要按流量路径思考，关注命中条件、转发路径和安全处理动作。',
+    },
+    {
+      scene: '考前复盘易混概念',
+      ask: '下面哪项最不容易和其他概念混淆',
+      right: '把对象、动作、前提条件三者同时核对',
+      wrongOptions: ['只背关键词不看题干限定', '把判断题结论直接迁移到单选题', '忽略题目中的例外条件'],
+      explanation: '复盘题重点是防止关键词误导，要把对象、动作和条件一起看。',
+    },
+    {
+      scene: '管理员调整安全策略后验证结果',
+      ask: '哪项验证方法更符合规范',
+      right: '结合策略命中、日志记录和业务流量结果一起验证',
+      wrongOptions: ['只看界面是否保存成功', '只验证一条无关流量', '关闭日志以避免干扰判断'],
+      explanation: '配置类题不能只看是否保存，要结合命中、日志和实际业务结果综合判断。',
+    },
+  ] as const;
+  const seedSource = `${question.id}:${question.questionNumber}:${variantSeed}:${Date.now()}`;
+  const variantIndex = Math.abs(hashText(seedSource)) % similarQuestionVariants.length;
+  const variant = similarQuestionVariants[variantIndex] ?? similarQuestionVariants[0];
+
+  if (question.type === '判断') {
+    const shouldUsePositiveAnswer = variantIndex % 2 === 0;
+    return {
+      question: `类似题（变体${variantIndex + 1}）：在${variant.scene}时，关于${question.knowledgePoint}，${shouldUsePositiveAnswer ? variant.right : variant.wrongOptions[0]}。判断对错。`,
+      type: '判断',
+      options: ['对', '错'],
+      referenceAnswer: shouldUsePositiveAnswer ? '对' : '错',
+      explanation: `${variant.explanation} 本题围绕 ${question.knowledgePoint}，重点检查是否准确识别原题同类边界。`,
+    };
+  }
+
+  const options = [variant.right, ...variant.wrongOptions];
+  const answerIndex = variantIndex % options.length;
+  const rotatedOptions = [...options.slice(answerIndex), ...options.slice(0, answerIndex)];
+  const referenceAnswer = String.fromCharCode('A'.charCodeAt(0) + rotatedOptions.indexOf(variant.right));
+
   return {
-    question: `类似题：以下关于 ${question.knowledgePoint} 的描述，正确的是哪项？`,
-    type: question.type === '判断' ? '判断' : '单选',
-    options: question.type === '判断'
-      ? ['对', '错']
-      : ['概念边界描述正确', '忽略部署前提', '混淆相近协议', '把默认行为说反'],
-    referenceAnswer: question.type === '判断' ? '对' : 'A',
-    explanation: `围绕 ${question.knowledgePoint} 复习定义、适用场景、默认行为和易混边界。`
+    question: `类似题（变体${variantIndex + 1}）：${variant.scene}时，围绕 ${question.knowledgePoint}，${variant.ask}？`,
+    type: '单选',
+    options: rotatedOptions,
+    referenceAnswer,
+    explanation: `${variant.explanation} 正确选项需要同时符合 ${question.knowledgePoint} 的场景、对象和处理动作。`,
   };
+}
+
+function hashText(value: string): number {
+  let hashValue = 0;
+  for (const character of value) {
+    hashValue = ((hashValue << 5) - hashValue + character.charCodeAt(0)) | 0;
+  }
+  return hashValue;
 }
 
 function buildChapterSummary(chapter: string, questions: StudyQuestion[]): string {
