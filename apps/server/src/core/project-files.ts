@@ -16,14 +16,14 @@ const TEXT_FILE_ENCODING = 'utf8';
 export function projectFileExists(fileUrlOrPath: URL | string): boolean {
   const projectFilePath = resolveProjectFilePath(fileUrlOrPath);
 
-  // nosemgrep: security/detect-non-literal-fs-filename
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- resolved path is constrained to PROJECT_ROOT.
   return unsafeExistsSync(projectFilePath);
 }
 
 export function readProjectTextFile(fileUrlOrPath: URL | string): string {
   const projectFilePath = resolveProjectFilePath(fileUrlOrPath);
 
-  // nosemgrep: security/detect-non-literal-fs-filename
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- resolved path is constrained to PROJECT_ROOT.
   return unsafeReadFileSync(projectFilePath, TEXT_FILE_ENCODING);
 }
 
@@ -31,9 +31,9 @@ export function writeProjectTextFile(fileUrlOrPath: URL | string, content: strin
   const projectFilePath = resolveProjectFilePath(fileUrlOrPath);
   const parentDirectoryPath = path.dirname(projectFilePath);
 
-  // nosemgrep: security/detect-non-literal-fs-filename
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- resolved path is constrained to PROJECT_ROOT.
   unsafeMkdirSync(parentDirectoryPath, { recursive: true });
-  // nosemgrep: security/detect-non-literal-fs-filename
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- resolved path is constrained to PROJECT_ROOT.
   unsafeWriteFileSync(projectFilePath, content, TEXT_FILE_ENCODING);
 }
 
@@ -58,7 +58,7 @@ function toFilePath(fileUrlOrPath: URL | string): string {
 
 function assertExistingBoundaryWithinProjectRoot(projectFilePath: string): void {
   const existingBoundaryPath = findClosestExistingPath(projectFilePath);
-  // nosemgrep: security/detect-non-literal-fs-filename
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- existing path is checked again after realpath resolution.
   const realBoundaryPath = unsafeRealpathSync(existingBoundaryPath);
 
   assertWithinProjectRoot(realBoundaryPath);
@@ -67,7 +67,7 @@ function assertExistingBoundaryWithinProjectRoot(projectFilePath: string): void 
 function findClosestExistingPath(projectFilePath: string): string {
   let candidatePath = projectFilePath;
 
-  // nosemgrep: security/detect-non-literal-fs-filename
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- candidate path is constrained before traversal begins.
   while (!unsafeExistsSync(candidatePath)) {
     const parentPath = path.dirname(candidatePath);
 

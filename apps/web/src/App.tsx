@@ -12,9 +12,11 @@ import {
   Edit3,
   Filter,
   Flag,
+  ImageIcon,
   LogOut,
   Moon,
   NotebookPen,
+  Plus,
   MessageSquare,
   Play,
   RefreshCcw,
@@ -24,6 +26,7 @@ import {
   Sun,
   Target,
   Timer,
+  Trash2,
   XCircle
 } from 'lucide-react';
 import {
@@ -31,6 +34,7 @@ import {
   CategoryResponse,
   ExamReport,
   ExamSession,
+  QuestionImage,
   QuestionInteractions,
   PracticeSession,
   StatsOverview,
@@ -57,6 +61,8 @@ interface ExamState {
 
 const DEFAULT_EXAM_QUESTION_COUNT = 60;
 const DEFAULT_EXAM_DURATION_MINUTES = 90;
+const QUESTION_IMAGE_FIELDS = ['questionHtml', 'answerHtml', 'explanationHtml'] as const;
+const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
 
 export function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -660,6 +666,9 @@ function QuestionViewer({
   answered: boolean;
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
+  const answerImages = question.images.filter((image) => image.field === 'answerHtml' || image.field === 'explanationHtml');
+  const answerDetailHtml = question.explanationHtml || (!question.explanation ? question.answerHtml ?? '' : '');
+
   return (
     <article className="questionPanel">
       <div className="questionMeta">
@@ -668,7 +677,11 @@ function QuestionViewer({
         <span>{question.chapter}</span>
         <span>{question.difficulty}</span>
       </div>
-      <div className="questionText" dangerouslySetInnerHTML={{ __html: question.questionHtml || question.question }} />
+      <HtmlContentWithImages
+        className="questionText"
+        html={question.questionHtml || question.question}
+        images={question.images.filter((image) => image.field === 'questionHtml')}
+      />
       <AnswerControl question={question} selectedAnswers={selectedAnswers} disabled={answered} onChange={onSelectedAnswersChange} />
       <div className="tagLine">
         <span>{question.knowledgePoint}</span>
@@ -678,12 +691,40 @@ function QuestionViewer({
         <div className="answerBox">
           <strong>参考答案：{question.referenceAnswer}</strong>
           {question.explanation && <p>{question.explanation}</p>}
-          {question.explanationHtml && <div dangerouslySetInnerHTML={{ __html: question.explanationHtml }} />}
-          {!question.explanation && question.answerHtml && <div dangerouslySetInnerHTML={{ __html: question.answerHtml }} />}
+          <HtmlContentWithImages html={answerDetailHtml} images={answerImages} />
         </div>
       )}
     </article>
   );
+}
+
+function HtmlContentWithImages({ className, html, images }: { className?: string; html: string; images: QuestionImage[] }) {
+  const missingImages = images.filter((image) => !htmlContainsImage(html, image));
+
+  return (
+    <div className={className}>
+      {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
+      <ImageGallery images={missingImages} />
+    </div>
+  );
+}
+
+function ImageGallery({ images }: { images: QuestionImage[] }) {
+  if (images.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="imageGallery">
+      {images.map((image) => (
+        <img key={`${image.field}:${image.relativePath}`} src={image.publicPath} alt="" />
+      ))}
+    </div>
+  );
+}
+
+function htmlContainsImage(html: string, image: QuestionImage): boolean {
+  return html.includes(image.publicPath) || html.includes(image.url) || html.includes(image.relativePath);
 }
 
 function AnswerControl({
@@ -740,6 +781,7 @@ function AnswerControl({
               }}
             />
             <span>{option.key && question.type !== '判断' ? `${option.key}. ` : ''}{option.text}</span>
+            <ImageGallery images={option.images ?? question.images.filter((image) => image.field === `option:${option.key}`)} />
           </label>
         );
       })}
@@ -784,8 +826,13 @@ function QuestionBankPanel({
     setSelectedQuestion(question);
     setEditDraft({
       question: question.question,
+      questionHtml: question.questionHtml,
       referenceAnswer: question.referenceAnswer,
+      answerText: question.answerText,
+      answerHtml: question.answerHtml,
       explanation: question.explanation,
+      explanationHtml: question.explanationHtml,
+      images: question.images.map((image) => ({ ...image })),
       chapter: question.chapter,
       knowledgePoint: question.knowledgePoint,
       difficulty: question.difficulty,
@@ -803,8 +850,13 @@ function QuestionBankPanel({
         method: 'PATCH',
         body: JSON.stringify({
           question: editDraft.question,
+          questionHtml: editDraft.questionHtml,
           referenceAnswer: editDraft.referenceAnswer,
+          answerText: editDraft.answerText,
+          answerHtml: editDraft.answerHtml,
           explanation: editDraft.explanation,
+          explanationHtml: editDraft.explanationHtml,
+          images: (editDraft.images ?? []).filter((image) => image.url && IMAGE_RELATIVE_PATH_PATTERN.test(image.relativePath)),
           chapter: editDraft.chapter,
           knowledgePoint: editDraft.knowledgePoint,
           difficulty: editDraft.difficulty,
@@ -862,8 +914,15 @@ function QuestionBankPanel({
           {selectedQuestion && (
             <>
               <label>题干<textarea value={editDraft.question ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, question: event.target.value }))} /></label>
+              <label>题干 HTML<textarea value={editDraft.questionHtml ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, questionHtml: event.target.value }))} /></label>
               <label>正确答案<input value={editDraft.referenceAnswer ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, referenceAnswer: event.target.value }))} /></label>
+              <label>答案 HTML<textarea value={editDraft.answerHtml ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, answerHtml: event.target.value }))} /></label>
               <label>答案解析<textarea value={editDraft.explanation ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, explanation: event.target.value }))} /></label>
+              <label>解析 HTML<textarea value={editDraft.explanationHtml ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, explanationHtml: event.target.value }))} /></label>
+              <QuestionImageEditor
+                images={editDraft.images ?? []}
+                onChange={(images) => setEditDraft((current) => ({ ...current, images }))}
+              />
               <div className="editorRow">
                 <label>章节<input value={editDraft.chapter ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, chapter: event.target.value }))} /></label>
                 <label>知识点<input value={editDraft.knowledgePoint ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, knowledgePoint: event.target.value }))} /></label>
@@ -885,6 +944,67 @@ function QuestionBankPanel({
       </div>
     </section>
   );
+}
+
+function QuestionImageEditor({ images, onChange }: { images: QuestionImage[]; onChange: (images: QuestionImage[]) => void }) {
+  function updateImage(imageIndex: number, patch: Partial<QuestionImage>) {
+    onChange(images.map((image, currentIndex) => {
+      if (currentIndex !== imageIndex) {
+        return image;
+      }
+
+      const relativePath = patch.relativePath ?? image.relativePath;
+      return {
+        ...image,
+        ...patch,
+        relativePath,
+        publicPath: patch.publicPath ?? publicPathForRelativePath(relativePath)
+      };
+    }));
+  }
+
+  function addImage() {
+    onChange([
+      ...images,
+      {
+        field: 'questionHtml',
+        url: '',
+        relativePath: 'images/',
+        localPath: '',
+        publicPath: '/question-images/'
+      }
+    ]);
+  }
+
+  function removeImage(imageIndex: number) {
+    onChange(images.filter((_, currentIndex) => currentIndex !== imageIndex));
+  }
+
+  return (
+    <div className="imageEditor">
+      <div className="editorSectionTitle">
+        <span><ImageIcon size={17} /> 图片</span>
+        <button type="button" onClick={addImage} title="添加图片"><Plus size={17} /></button>
+      </div>
+      {images.map((image, imageIndex) => (
+        <div className="imageEditRow" key={`${image.field}:${image.relativePath}:${imageIndex}`}>
+          <select value={image.field} onChange={(event) => updateImage(imageIndex, { field: event.target.value })}>
+            {QUESTION_IMAGE_FIELDS.map((field) => <option key={field} value={field}>{field}</option>)}
+          </select>
+          <input value={image.url} placeholder="url" onChange={(event) => updateImage(imageIndex, { url: event.target.value })} />
+          <input value={image.relativePath} placeholder="relativePath" onChange={(event) => updateImage(imageIndex, { relativePath: event.target.value })} />
+          <input value={image.localPath} placeholder="localPath" onChange={(event) => updateImage(imageIndex, { localPath: event.target.value })} />
+          {IMAGE_RELATIVE_PATH_PATTERN.test(image.relativePath) && <img src={publicPathForRelativePath(image.relativePath)} alt="" />}
+          <button type="button" onClick={() => removeImage(imageIndex)} title="删除图片"><Trash2 size={17} /></button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function publicPathForRelativePath(relativePath: string): string {
+  const imageFileName = relativePath.split(/[\\/]/u).pop() ?? '';
+  return `/question-images/${imageFileName}`;
 }
 
 function StudyPlanPanel({

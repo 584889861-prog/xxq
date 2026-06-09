@@ -8,6 +8,15 @@ export interface QuestionOption {
   text: string;
   html: string;
   isReference: boolean;
+  images: QuestionImage[];
+}
+
+export interface QuestionImage {
+  field: string;
+  url: string;
+  relativePath: string;
+  localPath: string;
+  publicPath: string;
 }
 
 export interface QuestionState {
@@ -31,6 +40,7 @@ export interface StudyQuestion {
   questionHtml: string;
   options: QuestionOption[];
   answerConstraint: string | null;
+  images: QuestionImage[];
   chapter: string;
   knowledgePoint: string;
   difficulty: string;

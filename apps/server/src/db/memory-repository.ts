@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { buildHeuristicClassification } from '../core/classification.js';
+import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
 import type {
@@ -155,13 +156,14 @@ class MemoryRepository implements StudyRepository {
     const updatedQuestion: StudyQuestion = {
       ...existingQuestion,
       question: input.question ?? existingQuestion.question,
-      questionHtml: input.questionHtml ?? input.question ?? existingQuestion.questionHtml,
+      questionHtml: input.questionHtml ?? existingQuestion.questionHtml,
       options: input.options
         ? input.options.map((option) => ({
             key: option.key.trim().toUpperCase(),
             text: option.text.trim(),
             html: option.html ?? option.text,
-            isReference: option.isReference === true
+            isReference: option.isReference === true,
+            images: []
           }))
         : existingQuestion.options,
       referenceAnswer: input.referenceAnswer ?? existingQuestion.referenceAnswer,
@@ -170,6 +172,7 @@ class MemoryRepository implements StudyRepository {
       explanation: input.explanation ?? existingQuestion.explanation,
       explanationHtml: input.explanationHtml ?? existingQuestion.explanationHtml,
       answerConstraint: input.answerConstraint !== undefined ? input.answerConstraint : existingQuestion.answerConstraint,
+      images: input.images ? normalizeQuestionImagesForStorage(input.images) : existingQuestion.images,
       chapter: input.chapter ?? existingQuestion.chapter,
       knowledgePoint: input.knowledgePoint ?? existingQuestion.knowledgePoint,
       difficulty: input.difficulty ?? existingQuestion.difficulty,

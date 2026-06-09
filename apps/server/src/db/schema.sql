@@ -72,10 +72,14 @@ CREATE TABLE IF NOT EXISTS question_images (
   field_name VARCHAR(80) NOT NULL,
   url TEXT NOT NULL,
   relative_path VARCHAR(255) NOT NULL,
+  local_path TEXT NULL,
   public_path VARCHAR(255) NOT NULL,
   KEY idx_question_images_question (question_id),
   CONSTRAINT fk_question_images_question FOREIGN KEY (question_id) REFERENCES questions (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE question_images
+  ADD COLUMN IF NOT EXISTS local_path TEXT NULL AFTER relative_path;
 
 CREATE TABLE IF NOT EXISTS question_tags (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,

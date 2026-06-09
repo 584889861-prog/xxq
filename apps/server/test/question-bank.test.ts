@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { loadQuestionBankFromFile, QUESTION_TYPE_COUNTS } from '../src/core/question-bank.js';
+import { countQuestionTypes, loadQuestionBankFromFile, QUESTION_TYPE_COUNTS } from '../src/core/question-bank.js';
 
 const RAW_BANK_FILE = new URL('../../../data/raw/xiaoqiqiao_1337_questions_with_images.json', import.meta.url);
 const LATEST_BANK_FILE = new URL('../../../xiaoqiqiao_1337_questions_with_images.json', import.meta.url);
@@ -19,6 +19,10 @@ describe('question bank parser', () => {
     const outsideProjectBankFile = pathToFileURL(outsideProjectBankPath);
 
     expect(() => loadQuestionBankFromFile(outsideProjectBankFile)).toThrow(/outside project root/i);
+  });
+
+  it('rejects unsupported runtime question types before counting them', () => {
+    expect(() => countQuestionTypes([{ type: '__proto__' as never }])).toThrow(/unsupported question type/i);
   });
 
   it('rewrites image references to deployable local public paths', () => {

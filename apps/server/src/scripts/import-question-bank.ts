@@ -172,9 +172,9 @@ async function insertQuestionOptions(pool: Pool, questionId: number, question: Q
 async function insertQuestionImages(pool: Pool, questionId: number, question: Question): Promise<void> {
   for (const image of question.images) {
     await pool.execute(
-      `INSERT INTO question_images (question_id, field_name, url, relative_path, public_path)
-       VALUES (?, ?, ?, ?, ?)`,
-      [questionId, image.field, image.url, image.relativePath, image.publicPath]
+      `INSERT INTO question_images (question_id, field_name, url, relative_path, local_path, public_path)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [questionId, image.field, image.url, image.relativePath, image.localPath, image.publicPath]
     );
   }
 }
@@ -199,5 +199,12 @@ async function verifyImport(pool: Pool, userId: number): Promise<void> {
   const userCount = Number((userRows as Array<{ count_value: number }>)[0]?.count_value);
   if (userCount !== 1) {
     throw new Error('Admin user import verification failed');
+  }
+
+  const expectedImageCount = questionBank.questions.reduce((totalCount, question) => totalCount + question.images.length, 0);
+  const [imageRows] = await pool.query('SELECT COUNT(*) AS count_value FROM question_images');
+  const imageCount = Number((imageRows as Array<{ count_value: number }>)[0]?.count_value);
+  if (imageCount !== expectedImageCount) {
+    throw new Error(`Question image import count mismatch: expected ${expectedImageCount}, received ${imageCount}`);
   }
 }

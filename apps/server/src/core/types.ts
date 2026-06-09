@@ -8,13 +8,15 @@ export interface RawQuestionOption {
   key: string;
   text: string;
   html?: string;
+  images?: RawQuestionImage[];
+  optionImages?: RawQuestionImage[];
   className?: string;
   isReference?: boolean;
   isUserSelectedWrong?: boolean;
 }
 
 export interface RawQuestionImage {
-  field: string;
+  field?: string;
   url: string;
   localPath?: string;
   relativePath: string;
@@ -25,12 +27,15 @@ export interface RawQuestion {
   type: QuestionType;
   question: string;
   questionHtml?: string;
+  questionImages?: RawQuestionImage[];
   options: RawQuestionOption[];
-  referenceAnswer: string;
+  referenceAnswer?: string;
   answerText?: string;
   answerHtml?: string;
+  answerImages?: RawQuestionImage[];
   explanation?: string;
   explanationHtml?: string;
+  explanationImages?: RawQuestionImage[];
   pageHref?: string;
   images?: RawQuestionImage[];
 }
@@ -51,12 +56,14 @@ export interface QuestionOption {
   text: string;
   html: string;
   isReference: boolean;
+  images: QuestionImage[];
 }
 
 export interface QuestionImage {
   field: string;
   url: string;
   relativePath: string;
+  localPath: string;
   publicPath: string;
 }
 

@@ -58,6 +58,14 @@ const SEARCH_QUESTIONS_SCHEMA = z.object({
   limit: z.coerce.number().int().positive().max(910).optional()
 });
 
+const QUESTION_IMAGE_SCHEMA = z.object({
+  field: z.string().regex(/^(questionHtml|answerHtml|explanationHtml|option:[A-Z0-9_-]+)$/u),
+  url: z.string().url(),
+  relativePath: z.string().regex(/^images\/[^/\\]+$/u),
+  localPath: z.string().max(1000).optional(),
+  publicPath: z.string().regex(/^\/question-images\/[^/\\]+$/u).optional()
+});
+
 const UPDATE_QUESTION_SCHEMA = z.object({
   question: z.string().min(1).optional(),
   questionHtml: z.string().optional(),
@@ -67,6 +75,7 @@ const UPDATE_QUESTION_SCHEMA = z.object({
     html: z.string().optional(),
     isReference: z.boolean().optional()
   })).optional(),
+  images: z.array(QUESTION_IMAGE_SCHEMA).optional(),
   referenceAnswer: z.string().min(1).optional(),
   answerText: z.string().optional(),
   answerHtml: z.string().optional(),

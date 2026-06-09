@@ -11,8 +11,8 @@ const TEST_QUESTIONS: Question[] = [
     question: '以下关于 IPSec 的描述，正确的是哪项?',
     questionHtml: '以下关于 IPSec 的描述，正确的是哪项?',
     options: [
-      { key: 'A', text: '错误选项', html: '错误选项', isReference: false },
-      { key: 'B', text: '正确选项', html: '正确选项', isReference: true }
+      { key: 'A', text: '错误选项', html: '错误选项', isReference: false, images: [] },
+      { key: 'B', text: '正确选项', html: '正确选项', isReference: true, images: [] }
     ],
     referenceAnswer: 'B',
     answerText: '参考答案：B',
@@ -28,9 +28,9 @@ const TEST_QUESTIONS: Question[] = [
     question: '以下哪些属于认证协议?',
     questionHtml: '以下哪些属于认证协议?',
     options: [
-      { key: 'A', text: 'RADIUS', html: 'RADIUS', isReference: true },
-      { key: 'B', text: 'LDAP', html: 'LDAP', isReference: true },
-      { key: 'C', text: 'HTTP Flood', html: 'HTTP Flood', isReference: false }
+      { key: 'A', text: 'RADIUS', html: 'RADIUS', isReference: true, images: [] },
+      { key: 'B', text: 'LDAP', html: 'LDAP', isReference: true, images: [] },
+      { key: 'C', text: 'HTTP Flood', html: 'HTTP Flood', isReference: false, images: [] }
     ],
     referenceAnswer: 'A，B',
     answerText: '参考答案：A，B',

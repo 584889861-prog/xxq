@@ -12,6 +12,9 @@ import type {
   RawQuestionImage
 } from './types.js';
 
+type RawQuestionBankPayload = RawQuestionBankFile | RawQuestion[];
+type RawQuestionImageWithField = RawQuestionImage & { field: string; publicPath?: string };
+
 export const QUESTION_TYPE_COUNTS: Record<QuestionType, number> = {
   判断: 271,
   单选: 271,
@@ -21,18 +24,41 @@ export const QUESTION_TYPE_COUNTS: Record<QuestionType, number> = {
   连线: 14
 };
 
+const QUESTION_TYPE_COUNT_ENTRIES = [
+  ['判断', QUESTION_TYPE_COUNTS.判断],
+  ['单选', QUESTION_TYPE_COUNTS.单选],
+  ['多选', QUESTION_TYPE_COUNTS.多选],
+  ['填空', QUESTION_TYPE_COUNTS.填空],
+  ['拖拽', QUESTION_TYPE_COUNTS.拖拽],
+  ['连线', QUESTION_TYPE_COUNTS.连线]
+] as const satisfies readonly (readonly [QuestionType, number])[];
+
+const DEFAULT_BANK_META = {
+  sourceUrl: 'https://www.xiaoqiqiao.com/new_yun/#/examPage?type=practice&exam_id=1337',
+  examId: 1337,
+  title: '安全HCIP_V4.0（H12-725）练习题（2025）',
+  total: 910,
+  typeCounts: QUESTION_TYPE_COUNTS
+};
+const EXPECTED_QUESTION_COUNT = 910;
+const QUESTION_IMAGE_FIELD = 'questionHtml';
+const ANSWER_IMAGE_FIELD = 'answerHtml';
+const EXPLANATION_IMAGE_FIELD = 'explanationHtml';
+const OPTION_IMAGE_FIELD_PREFIX = 'option:';
+const QUESTION_IMAGE_PUBLIC_PATH_PREFIX = '/question-images/';
 const ANSWER_CONSTRAINT_PATTERN = /[（(]([^（）()]*?(中文|英文|大小写|缩写|标准术语|全大写|全小写)[^（）()]*)[）)]/u;
+const REFERENCE_ANSWER_PATTERN = /参考答案[：:]\s*([^<\r\n]+)/u;
 
 export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionBank {
   const rawContent = readProjectTextFile(fileUrlOrPath);
-  const rawQuestionBank = JSON.parse(rawContent) as RawQuestionBankFile;
+  const rawQuestionBank = normalizeRawQuestionBankPayload(JSON.parse(rawContent) as RawQuestionBankPayload);
   const questions = rawQuestionBank.questions.map((rawQuestion) => normalizeQuestion(rawQuestion));
   const typeCounts = countQuestionTypes(questions);
 
   validateTypeCounts(typeCounts);
 
-  if (questions.length !== rawQuestionBank.meta.total || questions.length !== 910) {
-    throw new Error(`Question bank total mismatch: expected 910, received ${questions.length}`);
+  if (questions.length !== rawQuestionBank.meta.total || questions.length !== EXPECTED_QUESTION_COUNT) {
+    throw new Error(`Question bank total mismatch: expected ${EXPECTED_QUESTION_COUNT}, received ${questions.length}`);
   }
 
   return {
@@ -44,36 +70,59 @@ export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionB
   };
 }
 
-export function countQuestionTypes(questions: Pick<Question, 'type'>[]): Record<QuestionType, number> {
-  const typeCounts: Record<QuestionType, number> = {
-    判断: 0,
-    单选: 0,
-    多选: 0,
-    填空: 0,
-    拖拽: 0,
-    连线: 0
-  };
+export function normalizeQuestionImagesForStorage(rawImages: RawQuestionImageWithField[]): QuestionImage[] {
+  const imageMap = new Map<string, QuestionImage>();
 
-  for (const question of questions) {
-    typeCounts[question.type] += 1;
+  for (const rawImage of rawImages) {
+    const imageKeySource = rawImage.relativePath || rawImage.url;
+    const imageKey = `${rawImage.field}:${imageKeySource}`;
+    if (imageMap.has(imageKey)) {
+      continue;
+    }
+
+    imageMap.set(imageKey, {
+      field: rawImage.field,
+      url: rawImage.url,
+      relativePath: rawImage.relativePath,
+      localPath: rawImage.localPath ?? '',
+      publicPath: rawImage.publicPath ?? `${QUESTION_IMAGE_PUBLIC_PATH_PREFIX}${path.basename(rawImage.relativePath)}`
+    });
   }
 
-  return typeCounts;
+  return [...imageMap.values()];
+}
+
+export function countQuestionTypes(questions: Pick<Question, 'type'>[]): Record<QuestionType, number> {
+  const typeCountMap = createEmptyQuestionTypeCountMap();
+
+  for (const question of questions) {
+    const currentCount = typeCountMap.get(question.type);
+    if (currentCount === undefined) {
+      throw new Error(`Unsupported question type: ${String(question.type)}`);
+    }
+
+    typeCountMap.set(question.type, currentCount + 1);
+  }
+
+  return questionTypeCountMapToRecord(typeCountMap);
 }
 
 function normalizeQuestion(rawQuestion: RawQuestion): Question {
-  const images = normalizeImages(rawQuestion.images ?? []);
-  const questionHtml = sanitizeQuestionHtml(rewriteImageReferences(rawQuestion.questionHtml ?? rawQuestion.question, images));
-  const answerHtml = sanitizeQuestionHtml(rewriteImageReferences(rawQuestion.answerHtml ?? '', images));
-  const explanationHtml = sanitizeQuestionHtml(rewriteImageReferences(rawQuestion.explanationHtml ?? '', images));
+  const images = normalizeQuestionImagesForStorage(collectRawQuestionImages(rawQuestion));
+  const questionImages = images.filter((image) => image.field === QUESTION_IMAGE_FIELD);
+  const answerImages = images.filter((image) => image.field === ANSWER_IMAGE_FIELD);
+  const explanationImages = images.filter((image) => image.field === EXPLANATION_IMAGE_FIELD);
+  const questionHtml = normalizeHtmlWithImages(rawQuestion.questionHtml ?? rawQuestion.question, images, questionImages);
+  const answerHtml = normalizeHtmlWithImages(rawQuestion.answerHtml ?? '', images, answerImages);
+  const explanationHtml = normalizeHtmlWithImages(rawQuestion.explanationHtml ?? '', images, explanationImages);
 
   return {
     questionNumber: rawQuestion.questionNumber,
     type: rawQuestion.type,
     question: rawQuestion.question.trim(),
     questionHtml,
-    options: rawQuestion.options.map(normalizeOption),
-    referenceAnswer: rawQuestion.referenceAnswer.trim(),
+    options: rawQuestion.options.map((rawOption) => normalizeOption(rawOption, images)),
+    referenceAnswer: normalizeReferenceAnswer(rawQuestion),
     answerText: rawQuestion.answerText?.trim() ?? '',
     answerHtml,
     explanation: rawQuestion.explanation?.trim() ?? '',
@@ -83,33 +132,61 @@ function normalizeQuestion(rawQuestion: RawQuestion): Question {
   };
 }
 
-function normalizeOption(rawOption: RawQuestion['options'][number]): QuestionOption {
+function normalizeOption(rawOption: RawQuestion['options'][number], images: QuestionImage[]): QuestionOption {
+  const optionKey = rawOption.key.trim().toUpperCase();
+  const optionImages = images.filter((image) => image.field === optionImageField(optionKey));
+
   return {
-    key: rawOption.key.trim().toUpperCase(),
+    key: optionKey,
     text: rawOption.text.trim(),
-    html: sanitizeQuestionHtml(rawOption.html ?? rawOption.text),
-    isReference: rawOption.isReference === true
+    html: normalizeHtmlWithImages(rawOption.html ?? rawOption.text, images, optionImages),
+    isReference: rawOption.isReference === true,
+    images: optionImages
   };
 }
 
-function normalizeImages(rawImages: RawQuestionImage[]): QuestionImage[] {
-  const imageMap = new Map<string, QuestionImage>();
-
-  for (const rawImage of rawImages) {
-    const imageKey = rawImage.relativePath || rawImage.url;
-    if (imageMap.has(imageKey)) {
-      continue;
-    }
-
-    imageMap.set(imageKey, {
-      field: rawImage.field,
-      url: rawImage.url,
-      relativePath: rawImage.relativePath,
-      publicPath: `/question-images/${path.basename(rawImage.relativePath)}`
-    });
+function normalizeRawQuestionBankPayload(rawQuestionBankPayload: RawQuestionBankPayload): RawQuestionBankFile {
+  if (!Array.isArray(rawQuestionBankPayload)) {
+    return rawQuestionBankPayload;
   }
 
-  return [...imageMap.values()];
+  return {
+    meta: DEFAULT_BANK_META,
+    questions: rawQuestionBankPayload
+  };
+}
+
+function collectRawQuestionImages(rawQuestion: RawQuestion): RawQuestionImageWithField[] {
+  const images: RawQuestionImageWithField[] = [];
+  appendImages(images, rawQuestion.images ?? [], QUESTION_IMAGE_FIELD);
+  appendImages(images, rawQuestion.questionImages ?? [], QUESTION_IMAGE_FIELD);
+  appendImages(images, rawQuestion.answerImages ?? [], ANSWER_IMAGE_FIELD);
+  appendImages(images, rawQuestion.explanationImages ?? [], EXPLANATION_IMAGE_FIELD);
+
+  for (const rawOption of rawQuestion.options) {
+    const optionImages = rawOption.images ?? rawOption.optionImages ?? [];
+    appendImages(images, optionImages, optionImageField(rawOption.key.trim().toUpperCase()));
+  }
+
+  return images;
+}
+
+function appendImages(targetImages: RawQuestionImageWithField[], rawImages: RawQuestionImage[], fallbackField: string): void {
+  for (const rawImage of rawImages) {
+    targetImages.push({
+      ...rawImage,
+      field: rawImage.field ?? fallbackField
+    });
+  }
+}
+
+function optionImageField(optionKey: string): string {
+  return `${OPTION_IMAGE_FIELD_PREFIX}${optionKey}`;
+}
+
+function normalizeHtmlWithImages(html: string, allImages: QuestionImage[], fieldImages: QuestionImage[]): string {
+  const rewrittenHtml = rewriteImageReferences(html, allImages);
+  return sanitizeQuestionHtml(appendMissingImageTags(rewrittenHtml, fieldImages));
 }
 
 function rewriteImageReferences(html: string, images: QuestionImage[]): string {
@@ -123,7 +200,25 @@ function rewriteImageReferences(html: string, images: QuestionImage[]): string {
   return rewrittenHtml;
 }
 
-function sanitizeQuestionHtml(html: string): string {
+function appendMissingImageTags(html: string, images: QuestionImage[]): string {
+  let htmlWithImages = html;
+
+  for (const image of images) {
+    if (htmlContainsImage(htmlWithImages, image)) {
+      continue;
+    }
+
+    htmlWithImages += `<p><img src="${image.publicPath}" alt=""></p>`;
+  }
+
+  return htmlWithImages;
+}
+
+function htmlContainsImage(html: string, image: QuestionImage): boolean {
+  return html.includes(image.publicPath) || html.includes(image.url) || html.includes(image.relativePath);
+}
+
+export function sanitizeQuestionHtml(html: string): string {
   return sanitizeHtml(html, {
     allowedTags: [
       'p',
@@ -168,15 +263,70 @@ function sanitizeQuestionHtml(html: string): string {
   });
 }
 
+function normalizeReferenceAnswer(rawQuestion: RawQuestion): string {
+  const referenceAnswer = rawQuestion.referenceAnswer?.trim();
+  if (referenceAnswer) {
+    return referenceAnswer;
+  }
+
+  const answerMatch = (rawQuestion.answerHtml ?? rawQuestion.answerText ?? '').match(REFERENCE_ANSWER_PATTERN);
+  const extractedReferenceAnswer = answerMatch?.[1]?.trim();
+  if (!extractedReferenceAnswer) {
+    throw new Error(`Missing reference answer for question ${rawQuestion.questionNumber}`);
+  }
+
+  return extractedReferenceAnswer;
+}
+
 function extractAnswerConstraint(questionText: string): string | null {
   const match = questionText.match(ANSWER_CONSTRAINT_PATTERN);
   return match?.[1]?.trim() ?? null;
 }
 
 function validateTypeCounts(typeCounts: Record<QuestionType, number>): void {
-  for (const [questionType, expectedCount] of Object.entries(QUESTION_TYPE_COUNTS) as [QuestionType, number][]) {
-    if (typeCounts[questionType] !== expectedCount) {
-      throw new Error(`Question type count mismatch for ${questionType}: expected ${expectedCount}, received ${typeCounts[questionType]}`);
+  for (const [questionType, expectedCount] of QUESTION_TYPE_COUNT_ENTRIES) {
+    const actualCount = getQuestionTypeCount(typeCounts, questionType);
+    if (actualCount !== expectedCount) {
+      throw new Error(`Question type count mismatch for ${questionType}: expected ${expectedCount}, received ${actualCount}`);
     }
+  }
+}
+
+function createEmptyQuestionTypeCountMap(): Map<QuestionType, number> {
+  return new Map<QuestionType, number>([
+    ['判断', 0],
+    ['单选', 0],
+    ['多选', 0],
+    ['填空', 0],
+    ['拖拽', 0],
+    ['连线', 0]
+  ]);
+}
+
+function questionTypeCountMapToRecord(typeCountMap: Map<QuestionType, number>): Record<QuestionType, number> {
+  return {
+    判断: typeCountMap.get('判断') ?? 0,
+    单选: typeCountMap.get('单选') ?? 0,
+    多选: typeCountMap.get('多选') ?? 0,
+    填空: typeCountMap.get('填空') ?? 0,
+    拖拽: typeCountMap.get('拖拽') ?? 0,
+    连线: typeCountMap.get('连线') ?? 0
+  };
+}
+
+function getQuestionTypeCount(typeCounts: Record<QuestionType, number>, questionType: QuestionType): number {
+  switch (questionType) {
+    case '判断':
+      return typeCounts.判断;
+    case '单选':
+      return typeCounts.单选;
+    case '多选':
+      return typeCounts.多选;
+    case '填空':
+      return typeCounts.填空;
+    case '拖拽':
+      return typeCounts.拖拽;
+    case '连线':
+      return typeCounts.连线;
   }
 }

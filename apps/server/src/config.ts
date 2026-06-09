@@ -36,7 +36,7 @@ export function loadConfig(): AppConfig {
       username: process.env.ADMIN_USERNAME ?? 'admin',
       password: requiredEnv('ADMIN_PASSWORD')
     },
-    questionImagesDir: process.env.QUESTION_IMAGES_DIR ?? 'data/raw/images'
+    questionImagesDir: process.env.QUESTION_IMAGES_DIR ?? 'images'
   };
 }
 

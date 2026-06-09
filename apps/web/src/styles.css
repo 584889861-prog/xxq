@@ -321,10 +321,23 @@ section {
 }
 
 .questionText img,
-.answerBox img {
+.answerBox img,
+.imageGallery img {
   max-width: 100%;
   border: 1px solid #dce4ea;
   border-radius: 6px;
+}
+
+.imageGallery {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.imageGallery img {
+  width: fit-content;
+  max-height: 420px;
+  background: #ffffff;
 }
 
 .optionList {
@@ -586,6 +599,54 @@ section {
   gap: 12px;
 }
 
+.imageEditor {
+  display: grid;
+  gap: 10px;
+}
+
+.editorSectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #45596d;
+  font-weight: 800;
+}
+
+.editorSectionTitle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.editorSectionTitle button,
+.imageEditRow button {
+  min-height: 36px;
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+}
+
+.imageEditRow {
+  display: grid;
+  grid-template-columns: 140px minmax(180px, 1fr) minmax(160px, 0.8fr) minmax(180px, 1fr) 72px 44px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  background: #fbfcfd;
+}
+
+.imageEditRow img {
+  max-width: 72px;
+  max-height: 52px;
+  object-fit: contain;
+  border: 1px solid #dce4ea;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
 .planEditor {
   grid-template-columns: repeat(3, minmax(160px, 1fr)) auto;
   align-items: end;
@@ -641,6 +702,7 @@ section {
 .dark .filterPanel input,
 .dark .filterPanel select,
 .dark .editorPanel input,
+.dark .editorPanel select,
 .dark .editorPanel textarea,
 .dark .planEditor input,
 .dark .interactionEditor textarea,
@@ -665,6 +727,11 @@ section {
 }
 
 .dark .optionList label {
+  background: #111820;
+  border-color: #2d3b48;
+}
+
+.dark .imageEditRow {
   background: #111820;
   border-color: #2d3b48;
 }
@@ -706,6 +773,10 @@ section {
   }
 
   .interactionEditor {
+    grid-template-columns: 1fr;
+  }
+
+  .imageEditRow {
     grid-template-columns: 1fr;
   }
 }
