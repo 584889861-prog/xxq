@@ -1,0 +1,16 @@
+[Unit]
+Description=XQQ Study Web API
+After=network.target mariadb.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/xqq-study
+EnvironmentFile=/opt/xqq-study/.env
+ExecStart=/usr/bin/node /opt/xqq-study/apps/server/dist/index.js
+Restart=always
+RestartSec=5
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target
