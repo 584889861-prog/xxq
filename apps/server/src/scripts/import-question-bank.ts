@@ -136,8 +136,8 @@ async function insertQuestion(
   const [result] = await pool.execute<ResultSetHeader>(
     `INSERT INTO questions
      (bank_id, question_number, type, question_text, question_html, reference_answer, answer_text,
-      answer_html, explanation, explanation_html, answer_constraint, chapter_id, knowledge_point_id, difficulty)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      answer_html, explanation, explanation_html, answer_constraint, chapter_id, knowledge_point_id, difficulty, source_type)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       bankId,
       question.questionNumber,
@@ -152,7 +152,8 @@ async function insertQuestion(
       question.answerConstraint,
       chapterId,
       knowledgePointId,
-      classification.difficulty
+      classification.difficulty,
+      '章节题'
     ]
   );
   return Number(result.insertId);

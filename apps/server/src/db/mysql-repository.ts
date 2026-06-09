@@ -11,10 +11,16 @@ import type {
   ExamSession,
   MasteryState,
   PracticeSession,
+  QuestionInteraction,
+  QuestionInteractions,
   QuestionState,
+  SearchQuestionsInput,
   StudyQuestion,
+  StudyPlan,
   StudyRepository,
-  StudyStats
+  StudyStats,
+  TodayStudyTask,
+  UpdateQuestionInput
 } from './repository.js';
 
 interface MySqlRepositoryConfig {
@@ -107,17 +113,113 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
+  async searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]> {
+    const questions = await this.getAllQuestionsForUser(input.userId);
+    return this.applyQuestionFilters(questions, input).slice(0, input.limit ?? 100);
+  }
+
+  async getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null> {
+    const questionMap = await this.getQuestionsByIdsForUser(userId, [questionId]);
+    return questionMap.get(questionId) ?? null;
+  }
+
+  async updateQuestion(input: UpdateQuestionInput): Promise<StudyQuestion> {
+    const existingQuestionRows = await queryRows(this.pool, 'SELECT id FROM questions WHERE id = ? LIMIT 1', [input.questionId]);
+    if (!existingQuestionRows[0]) {
+      throw new Error(`Question ${input.questionId} not found`);
+    }
+
+    let chapterId: number | null = null;
+    let knowledgePointId: number | null = null;
+    if (input.chapter || input.knowledgePoint) {
+      const currentRows = await queryRows(
+        this.pool,
+        `SELECT q.chapter_id, q.knowledge_point_id, c.name AS chapter_name, kp.name AS knowledge_point_name
+         FROM questions q
+         JOIN chapters c ON c.id = q.chapter_id
+         JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+         WHERE q.id = ? LIMIT 1`,
+        [input.questionId]
+      );
+      const currentRow = currentRows[0];
+      const chapterName = input.chapter ?? String(currentRow?.chapter_name ?? '未分类');
+      const knowledgePointName = input.knowledgePoint ?? String(currentRow?.knowledge_point_name ?? '未分类知识点');
+      chapterId = await this.ensureChapter(chapterName);
+      knowledgePointId = await this.ensureKnowledgePoint(chapterId, knowledgePointName);
+    }
+
+    const updateFields: string[] = [];
+    const updateValues: unknown[] = [];
+    addUpdateField(updateFields, updateValues, 'question_text', input.question);
+    addUpdateField(updateFields, updateValues, 'question_html', input.questionHtml ?? input.question);
+    addUpdateField(updateFields, updateValues, 'reference_answer', input.referenceAnswer);
+    addUpdateField(updateFields, updateValues, 'answer_text', input.answerText);
+    addUpdateField(updateFields, updateValues, 'answer_html', input.answerHtml);
+    addUpdateField(updateFields, updateValues, 'explanation', input.explanation);
+    addUpdateField(updateFields, updateValues, 'explanation_html', input.explanationHtml);
+    addUpdateField(updateFields, updateValues, 'answer_constraint', input.answerConstraint);
+    addUpdateField(updateFields, updateValues, 'difficulty', input.difficulty);
+    addUpdateField(updateFields, updateValues, 'source_type', input.source);
+    addUpdateField(updateFields, updateValues, 'chapter_id', chapterId ?? undefined);
+    addUpdateField(updateFields, updateValues, 'knowledge_point_id', knowledgePointId ?? undefined);
+
+    if (updateFields.length > 0) {
+      await this.pool.query(
+        `UPDATE questions SET ${updateFields.join(', ')} WHERE id = ?`,
+        [...updateValues, input.questionId]
+      );
+    }
+
+    if (input.options) {
+      await this.pool.execute('DELETE FROM question_options WHERE question_id = ?', [input.questionId]);
+      for (const [optionIndex, option] of input.options.entries()) {
+        await this.pool.execute(
+          `INSERT INTO question_options (question_id, option_key, option_text, option_html, is_reference, sort_order)
+           VALUES (?, ?, ?, ?, ?, ?)`,
+          [input.questionId, option.key.trim().toUpperCase(), option.text.trim(), option.html ?? option.text, option.isReference ? 1 : 0, optionIndex]
+        );
+      }
+    }
+
+    if (input.tags) {
+      await this.pool.execute('DELETE FROM question_tag_map WHERE question_id = ?', [input.questionId]);
+      await this.replaceQuestionTags(input.questionId, input.tags);
+    }
+
+    const updatedQuestion = await this.getQuestion(1, input.questionId);
+    if (!updatedQuestion) {
+      throw new Error(`Question ${input.questionId} not found after update`);
+    }
+    return updatedQuestion;
+  }
+
   async createPracticeSession(input: CreatePracticeInput): Promise<PracticeSession> {
     let questions = await this.getAllQuestionsForUser(input.userId);
 
     if (input.mode === 'chapter' && input.chapter) {
       questions = questions.filter((question) => question.chapter === input.chapter);
     }
+    questions = this.applyQuestionFilters(questions, input);
     if (input.mode === 'wrong') {
       questions = questions.filter((question) => question.state.wrongCount > 0);
     }
     if (input.mode === 'favorite') {
       questions = questions.filter((question) => question.state.isFavorite);
+    }
+    if (input.mode === 'knowledge' && input.knowledgePoint) {
+      questions = questions.filter((question) => question.knowledgePoint === input.knowledgePoint);
+    }
+    if (input.mode === 'unattempted') {
+      questions = questions.filter((question) => question.state.answeredCount === 0);
+    }
+    if (input.mode === 'highFrequency') {
+      questions = questions.filter((question) => question.tags.includes('高频'));
+    }
+    if (input.mode === 'reviewDue') {
+      questions = questions.filter((question) => isReviewDue(question.state));
+    }
+    if (input.mode === 'repeat') {
+      questions = questions.filter((question) => question.state.mastery !== '掌握');
     }
     if (input.type) {
       questions = questions.filter((question) => question.type === input.type);
@@ -125,7 +227,10 @@ class MySqlRepository implements StudyRepository {
     if (input.difficulty) {
       questions = questions.filter((question) => question.difficulty === input.difficulty);
     }
-    if (input.mode === 'random') {
+    if (input.skipMastered) {
+      questions = questions.filter((question) => question.state.mastery !== '掌握');
+    }
+    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'reviewDue') {
       questions = shuffleItems(questions);
     }
 
@@ -199,7 +304,10 @@ class MySqlRepository implements StudyRepository {
     userId: number;
     questionId: number;
     isFavorite?: boolean;
+    isImportant?: boolean;
     mastery?: MasteryState | null;
+    reviewLevel?: number;
+    nextReviewAt?: string | null;
   }): Promise<QuestionState> {
     await this.ensureQuestionState(input.userId, input.questionId);
 
@@ -209,10 +317,35 @@ class MySqlRepository implements StudyRepository {
         [input.isFavorite ? 1 : 0, input.userId, input.questionId]
       );
     }
-    if (input.mastery !== undefined) {
+    if (typeof input.isImportant === 'boolean') {
       await this.pool.execute(
-        'UPDATE user_question_state SET mastery = ? WHERE user_id = ? AND question_id = ?',
-        [input.mastery, input.userId, input.questionId]
+        'UPDATE user_question_state SET is_important = ? WHERE user_id = ? AND question_id = ?',
+        [input.isImportant ? 1 : 0, input.userId, input.questionId]
+      );
+    }
+    if (input.mastery !== undefined) {
+      const currentState = await this.getQuestionState(input.userId, input.questionId);
+      const reviewLevel = input.mastery === '掌握'
+        ? Math.max(currentState.reviewLevel, 2)
+        : input.mastery === '模糊'
+          ? Math.max(currentState.reviewLevel, 1)
+          : 0;
+      const nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, reviewLevel) : currentState.nextReviewAt;
+      await this.pool.execute(
+        'UPDATE user_question_state SET mastery = ?, review_level = ?, next_review_at = ? WHERE user_id = ? AND question_id = ?',
+        [input.mastery, reviewLevel, nextReviewAt ? new Date(nextReviewAt) : null, input.userId, input.questionId]
+      );
+    }
+    if (input.reviewLevel !== undefined) {
+      await this.pool.execute(
+        'UPDATE user_question_state SET review_level = ? WHERE user_id = ? AND question_id = ?',
+        [input.reviewLevel, input.userId, input.questionId]
+      );
+    }
+    if (input.nextReviewAt !== undefined) {
+      await this.pool.execute(
+        'UPDATE user_question_state SET next_review_at = ? WHERE user_id = ? AND question_id = ?',
+        [input.nextReviewAt ? new Date(input.nextReviewAt) : null, input.userId, input.questionId]
       );
     }
 
@@ -329,6 +462,9 @@ class MySqlRepository implements StudyRepository {
     const stateRows = await queryRows(this.pool, 'SELECT is_favorite, wrong_count, correct_count FROM user_question_state WHERE user_id = ?', [userId]);
     const wrongCount = stateRows.filter((row) => Number(row.wrong_count) > 0 && Number(row.correct_count) === 0).length;
     const favoriteCount = stateRows.filter((row) => Boolean(row.is_favorite)).length;
+    const questionCountRows = await queryRows(this.pool, 'SELECT COUNT(*) AS count_value FROM questions');
+    const questionCount = Number(questionCountRows[0]?.count_value ?? 0);
+    const answeredQuestionCount = new Set(answerRows.map((row) => Number(row.question_id))).size;
 
     return {
       totalAnswered,
@@ -339,8 +475,92 @@ class MySqlRepository implements StudyRepository {
       averageElapsedSeconds: totalAnswered === 0 ? 0 : Math.round(elapsedTotal / totalAnswered),
       chapterAccuracy: await this.buildChapterAccuracy(userId),
       weakKnowledgePoints: await this.buildWeakKnowledgePoints(userId),
-      examTrend: await this.buildExamTrend(userId)
+      examTrend: await this.buildExamTrend(userId),
+      streakDays: calculateStreakDays(answerRows.map((row) => new Date(dateToIso(row.answered_at)))),
+      progressPercent: toRate(answeredQuestionCount, questionCount)
     };
+  }
+
+  async upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; reminderTime?: string | null }): Promise<StudyPlan> {
+    await this.pool.execute(
+      `INSERT INTO study_plans (user_id, exam_date, daily_goal, reminder_time)
+       VALUES (?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE exam_date = VALUES(exam_date), daily_goal = VALUES(daily_goal), reminder_time = VALUES(reminder_time)`,
+      [userId, input.examDate, input.dailyGoal, input.reminderTime ?? null]
+    );
+    const plan = await this.getStudyPlan(userId);
+    if (!plan) {
+      throw new Error('Study plan was not saved');
+    }
+    return plan;
+  }
+
+  async getStudyPlan(userId: number): Promise<StudyPlan | null> {
+    const rows = await queryRows(
+      this.pool,
+      'SELECT exam_date, daily_goal, reminder_time, updated_at FROM study_plans WHERE user_id = ? LIMIT 1',
+      [userId]
+    );
+    const row = rows[0];
+    if (!row) {
+      return null;
+    }
+    return {
+      examDate: dateToIso(row.exam_date).slice(0, 10),
+      dailyGoal: Number(row.daily_goal),
+      reminderTime: row.reminder_time ? String(row.reminder_time) : null,
+      updatedAt: dateToIso(row.updated_at)
+    };
+  }
+
+  async getTodayStudyTask(userId: number): Promise<TodayStudyTask> {
+    const plan = await this.getStudyPlan(userId) ?? {
+      examDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+      dailyGoal: 60,
+      reminderTime: null,
+      updatedAt: new Date().toISOString()
+    };
+    const rows = await queryRows(
+      this.pool,
+      `SELECT
+         SUM(CASE WHEN uqs.answered_count IS NULL OR uqs.answered_count = 0 THEN 1 ELSE 0 END) AS unattempted_count,
+         SUM(CASE WHEN uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW() THEN 1 ELSE 0 END) AS due_count
+       FROM questions q
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?`,
+      [userId]
+    );
+    const row = rows[0] ?? {};
+    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    const todayDueCount = Number(row.due_count ?? 0);
+    return {
+      dailyQuestionGoal: plan.dailyGoal,
+      remainingDays,
+      todayDueCount,
+      unattemptedCount: Number(row.unattempted_count ?? 0),
+      phases: ['第一轮完成未做题', '第二轮复刷错题和模糊题', '最后阶段模拟考试和高频题'],
+      summary: `距离考试 ${remainingDays} 天，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题。`
+    };
+  }
+
+  async addQuestionNote(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
+    return this.addInteraction('question_notes', input);
+  }
+
+  async addQuestionFeedback(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
+    return this.addInteraction('question_feedback', input);
+  }
+
+  async addQuestionComment(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
+    return this.addInteraction('question_comments', input);
+  }
+
+  async getQuestionInteractions(userId: number, questionId: number): Promise<QuestionInteractions> {
+    const [notes, feedback, comments] = await Promise.all([
+      this.getInteractions('question_notes', userId, questionId),
+      this.getInteractions('question_feedback', userId, questionId),
+      this.getInteractions('question_comments', userId, questionId)
+    ]);
+    return { notes, feedback, comments };
   }
 
   private async recordAnswer(input: {
@@ -443,6 +663,7 @@ class MySqlRepository implements StudyRepository {
         chapter: String(row.chapter_name),
         knowledgePoint: String(row.knowledge_point_name),
         difficulty: String(row.difficulty),
+        source: String(row.source_type ?? '章节题'),
         tags: tagsByQuestion.get(questionId) ?? [],
         state: statesByQuestion.get(questionId) ?? createDefaultState(questionId)
       };
@@ -533,7 +754,7 @@ class MySqlRepository implements StudyRepository {
     }
     const rows = await queryRows(
       this.pool,
-      `SELECT question_id, is_favorite, mastery, wrong_count, correct_count, answered_count, last_answered_at
+      `SELECT question_id, is_favorite, is_important, mastery, review_level, next_review_at, wrong_count, correct_count, answered_count, last_answered_at
        FROM user_question_state
        WHERE user_id = ? AND question_id IN (${questionIds.map(() => '?').join(',')})`,
       [userId, ...questionIds]
@@ -543,7 +764,10 @@ class MySqlRepository implements StudyRepository {
       statesByQuestion.set(questionId, {
         questionId,
         isFavorite: Boolean(row.is_favorite),
+        isImportant: Boolean(row.is_important),
         mastery: row.mastery ? String(row.mastery) as MasteryState : null,
+        reviewLevel: Number(row.review_level ?? 0),
+        nextReviewAt: row.next_review_at ? dateToIso(row.next_review_at) : null,
         wrongCount: Number(row.wrong_count),
         correctCount: Number(row.correct_count),
         answeredCount: Number(row.answered_count),
@@ -556,8 +780,8 @@ class MySqlRepository implements StudyRepository {
   private async ensureQuestionState(userId: number, questionId: number): Promise<void> {
     await this.pool.execute(
       `INSERT IGNORE INTO user_question_state
-       (user_id, question_id, is_favorite, mastery, wrong_count, correct_count, answered_count)
-       VALUES (?, ?, 0, NULL, 0, 0, 0)`,
+       (user_id, question_id, is_favorite, is_important, mastery, review_level, next_review_at, wrong_count, correct_count, answered_count)
+       VALUES (?, ?, 0, 0, NULL, 0, NULL, 0, 0, 0)`,
       [userId, questionId]
     );
   }
@@ -566,7 +790,7 @@ class MySqlRepository implements StudyRepository {
     await this.ensureQuestionState(userId, questionId);
     const rows = await queryRows(
       this.pool,
-      `SELECT question_id, is_favorite, mastery, wrong_count, correct_count, answered_count, last_answered_at
+      `SELECT question_id, is_favorite, is_important, mastery, review_level, next_review_at, wrong_count, correct_count, answered_count, last_answered_at
        FROM user_question_state
        WHERE user_id = ? AND question_id = ?`,
       [userId, questionId]
@@ -579,7 +803,10 @@ class MySqlRepository implements StudyRepository {
     return {
       questionId,
       isFavorite: Boolean(row.is_favorite),
+      isImportant: Boolean(row.is_important),
       mastery: row.mastery ? String(row.mastery) as MasteryState : null,
+      reviewLevel: Number(row.review_level ?? 0),
+      nextReviewAt: row.next_review_at ? dateToIso(row.next_review_at) : null,
       wrongCount: Number(row.wrong_count),
       correctCount: Number(row.correct_count),
       answeredCount: Number(row.answered_count),
@@ -645,6 +872,110 @@ class MySqlRepository implements StudyRepository {
       submittedAt: dateToIso(row.submitted_at)
     }));
   }
+
+  private async ensureChapter(chapterName: string): Promise<number> {
+    await this.pool.execute('INSERT IGNORE INTO chapters (name) VALUES (?)', [chapterName]);
+    const rows = await queryRows(this.pool, 'SELECT id FROM chapters WHERE name = ? LIMIT 1', [chapterName]);
+    return Number(rows[0]?.id);
+  }
+
+  private async ensureKnowledgePoint(chapterId: number, knowledgePointName: string): Promise<number> {
+    await this.pool.execute('INSERT IGNORE INTO knowledge_points (chapter_id, name) VALUES (?, ?)', [chapterId, knowledgePointName]);
+    const rows = await queryRows(
+      this.pool,
+      'SELECT id FROM knowledge_points WHERE chapter_id = ? AND name = ? LIMIT 1',
+      [chapterId, knowledgePointName]
+    );
+    return Number(rows[0]?.id);
+  }
+
+  private async replaceQuestionTags(questionId: number, tags: string[]): Promise<void> {
+    for (const tag of tags) {
+      await this.pool.execute('INSERT IGNORE INTO question_tags (name) VALUES (?)', [tag]);
+      const rows = await queryRows(this.pool, 'SELECT id FROM question_tags WHERE name = ? LIMIT 1', [tag]);
+      const tagId = Number(rows[0]?.id);
+      await this.pool.execute('INSERT IGNORE INTO question_tag_map (question_id, tag_id) VALUES (?, ?)', [questionId, tagId]);
+    }
+  }
+
+  private applyQuestionFilters<T extends StudyQuestion>(questions: T[], input: SearchQuestionsInput | CreatePracticeInput): T[] {
+    let filteredQuestions = questions;
+    if (input.chapter) {
+      filteredQuestions = filteredQuestions.filter((question) => question.chapter === input.chapter);
+    }
+    if (input.knowledgePoint) {
+      filteredQuestions = filteredQuestions.filter((question) => question.knowledgePoint === input.knowledgePoint);
+    }
+    if (input.type) {
+      filteredQuestions = filteredQuestions.filter((question) => question.type === input.type);
+    }
+    if (input.difficulty) {
+      filteredQuestions = filteredQuestions.filter((question) => question.difficulty === input.difficulty);
+    }
+    if ('source' in input && input.source) {
+      filteredQuestions = filteredQuestions.filter((question) => question.source === input.source);
+    }
+    if (input.tag) {
+      filteredQuestions = filteredQuestions.filter((question) => question.tags.includes(input.tag!));
+    }
+    if (input.keyword) {
+      const keyword = input.keyword.toLocaleLowerCase();
+      filteredQuestions = filteredQuestions.filter((question) => [
+        question.question,
+        question.explanation,
+        question.referenceAnswer,
+        question.chapter,
+        question.knowledgePoint,
+        question.source,
+        ...question.tags
+      ].join(' ').toLocaleLowerCase().includes(keyword));
+    }
+    if ('scope' in input && input.scope) {
+      if (input.scope === 'wrong') {
+        filteredQuestions = filteredQuestions.filter((question) => question.state.wrongCount > 0);
+      }
+      if (input.scope === 'favorite') {
+        filteredQuestions = filteredQuestions.filter((question) => question.state.isFavorite);
+      }
+      if (input.scope === 'unattempted') {
+        filteredQuestions = filteredQuestions.filter((question) => question.state.answeredCount === 0);
+      }
+      if (input.scope === 'highFrequency') {
+        filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频'));
+      }
+      if (input.scope === 'reviewDue') {
+        filteredQuestions = filteredQuestions.filter((question) => isReviewDue(question.state));
+      }
+    }
+    return filteredQuestions;
+  }
+
+  private async addInteraction(
+    tableName: 'question_notes' | 'question_feedback' | 'question_comments',
+    input: { userId: number; questionId: number; content: string }
+  ): Promise<QuestionInteraction> {
+    const [result] = await this.pool.execute<ResultSetHeader>(
+      `INSERT INTO ${tableName} (user_id, question_id, content) VALUES (?, ?, ?)`,
+      [input.userId, input.questionId, input.content]
+    );
+    const rows = await queryRows(this.pool, `SELECT id, user_id, question_id, content, created_at FROM ${tableName} WHERE id = ?`, [result.insertId]);
+    return mapInteraction(rows[0]!);
+  }
+
+  private async getInteractions(
+    tableName: 'question_notes' | 'question_feedback' | 'question_comments',
+    userId: number,
+    questionId: number
+  ): Promise<QuestionInteraction[]> {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT id, user_id, question_id, content, created_at FROM ${tableName}
+       WHERE user_id = ? AND question_id = ?
+       ORDER BY created_at DESC, id DESC`,
+      [userId, questionId]
+    );
+    return rows.map(mapInteraction);
+  }
 }
 
 async function queryRows(pool: Pool, sql: string, params: unknown[] = []): Promise<DbRow[]> {
@@ -667,7 +998,10 @@ function createDefaultState(questionId: number): QuestionState {
   return {
     questionId,
     isFavorite: false,
+    isImportant: false,
     mastery: null,
+    reviewLevel: 0,
+    nextReviewAt: null,
     wrongCount: 0,
     correctCount: 0,
     answeredCount: 0,
@@ -695,4 +1029,48 @@ function dateToIso(value: unknown): string {
 
 function isStudyQuestion(question: StudyQuestion | undefined): question is StudyQuestion {
   return question !== undefined;
+}
+
+function addUpdateField(fields: string[], values: unknown[], fieldName: string, value: unknown): void {
+  if (value === undefined) {
+    return;
+  }
+  fields.push(`${fieldName} = ?`);
+  values.push(value);
+}
+
+function mapInteraction(row: DbRow): QuestionInteraction {
+  return {
+    id: Number(row.id),
+    userId: Number(row.user_id),
+    questionId: Number(row.question_id),
+    content: String(row.content),
+    createdAt: dateToIso(row.created_at)
+  };
+}
+
+function isReviewDue(state: QuestionState): boolean {
+  return Boolean(state.nextReviewAt && Date.parse(state.nextReviewAt) <= Date.now());
+}
+
+function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number): string {
+  const dayIntervals: Record<MasteryState, number[]> = {
+    掌握: [7, 14, 21],
+    模糊: [1, 3, 7],
+    不会: [0, 1, 2]
+  };
+  const intervals = dayIntervals[mastery];
+  const intervalDays = intervals[Math.min(reviewLevel, intervals.length - 1)] ?? 1;
+  return new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000).toISOString();
+}
+
+function calculateStreakDays(answeredDates: Date[]): number {
+  const answeredDaySet = new Set(answeredDates.map((date) => date.toISOString().slice(0, 10)));
+  let streakDays = 0;
+  const cursor = new Date();
+  while (answeredDaySet.has(cursor.toISOString().slice(0, 10))) {
+    streakDays += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streakDays;
 }

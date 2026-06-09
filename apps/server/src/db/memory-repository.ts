@@ -11,11 +11,17 @@ import type {
   ExamSession,
   MasteryState,
   PracticeSession,
+  QuestionInteraction,
+  QuestionInteractions,
   QuestionState,
   RepositorySeedQuestion,
+  SearchQuestionsInput,
   StudyQuestion,
+  StudyPlan,
   StudyRepository,
-  StudyStats
+  StudyStats,
+  TodayStudyTask,
+  UpdateQuestionInput
 } from './repository.js';
 
 interface CreateMemoryRepositoryInput {
@@ -60,9 +66,14 @@ class MemoryRepository implements StudyRepository {
   private readonly questionStates = new Map<string, QuestionState>();
   private readonly practiceSessions = new Map<number, PracticeSession>();
   private readonly examSessions = new Map<number, InternalExamSession>();
+  private readonly notes: QuestionInteraction[] = [];
+  private readonly feedback: QuestionInteraction[] = [];
+  private readonly comments: QuestionInteraction[] = [];
   private readonly answerRecords: InternalAnswerRecord[] = [];
+  private studyPlan: StudyPlan | null = null;
   private nextPracticeSessionId = 1;
   private nextExamSessionId = 1;
+  private nextInteractionId = 1;
 
   constructor(
     username: string,
@@ -78,6 +89,7 @@ class MemoryRepository implements StudyRepository {
         chapter: seedQuestion.classification.chapter,
         knowledgePoint: seedQuestion.classification.knowledgePoint,
         difficulty: seedQuestion.classification.difficulty,
+        source: '章节题',
         tags: seedQuestion.classification.tags,
         state: this.getOrCreateState(DEFAULT_USER_ID, seedQuestion.question.questionNumber)
       });
@@ -125,17 +137,77 @@ class MemoryRepository implements StudyRepository {
     };
   }
 
+  async searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]> {
+    return this.applyQuestionFilters(this.getAllQuestionsForUser(input.userId), input)
+      .slice(0, input.limit ?? 100);
+  }
+
+  async getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null> {
+    return this.getQuestionForUser(userId, questionId);
+  }
+
+  async updateQuestion(input: UpdateQuestionInput): Promise<StudyQuestion> {
+    const existingQuestion = this.questions.get(input.questionId);
+    if (!existingQuestion) {
+      throw new Error(`Question ${input.questionId} not found`);
+    }
+
+    const updatedQuestion: StudyQuestion = {
+      ...existingQuestion,
+      question: input.question ?? existingQuestion.question,
+      questionHtml: input.questionHtml ?? input.question ?? existingQuestion.questionHtml,
+      options: input.options
+        ? input.options.map((option) => ({
+            key: option.key.trim().toUpperCase(),
+            text: option.text.trim(),
+            html: option.html ?? option.text,
+            isReference: option.isReference === true
+          }))
+        : existingQuestion.options,
+      referenceAnswer: input.referenceAnswer ?? existingQuestion.referenceAnswer,
+      answerText: input.answerText ?? existingQuestion.answerText,
+      answerHtml: input.answerHtml ?? existingQuestion.answerHtml,
+      explanation: input.explanation ?? existingQuestion.explanation,
+      explanationHtml: input.explanationHtml ?? existingQuestion.explanationHtml,
+      answerConstraint: input.answerConstraint !== undefined ? input.answerConstraint : existingQuestion.answerConstraint,
+      chapter: input.chapter ?? existingQuestion.chapter,
+      knowledgePoint: input.knowledgePoint ?? existingQuestion.knowledgePoint,
+      difficulty: input.difficulty ?? existingQuestion.difficulty,
+      source: input.source ?? existingQuestion.source,
+      tags: input.tags ?? existingQuestion.tags
+    };
+
+    this.questions.set(input.questionId, updatedQuestion);
+    return updatedQuestion;
+  }
+
   async createPracticeSession(input: CreatePracticeInput): Promise<PracticeSession> {
     let selectedQuestions = this.getAllQuestionsForUser(input.userId);
 
     if (input.mode === 'chapter' && input.chapter) {
       selectedQuestions = selectedQuestions.filter((question) => question.chapter === input.chapter);
     }
+    selectedQuestions = this.applyQuestionFilters(selectedQuestions, input);
     if (input.mode === 'wrong') {
       selectedQuestions = selectedQuestions.filter((question) => question.state.wrongCount > 0);
     }
     if (input.mode === 'favorite') {
       selectedQuestions = selectedQuestions.filter((question) => question.state.isFavorite);
+    }
+    if (input.mode === 'knowledge' && input.knowledgePoint) {
+      selectedQuestions = selectedQuestions.filter((question) => question.knowledgePoint === input.knowledgePoint);
+    }
+    if (input.mode === 'unattempted') {
+      selectedQuestions = selectedQuestions.filter((question) => question.state.answeredCount === 0);
+    }
+    if (input.mode === 'highFrequency') {
+      selectedQuestions = selectedQuestions.filter((question) => question.tags.includes('高频'));
+    }
+    if (input.mode === 'reviewDue') {
+      selectedQuestions = selectedQuestions.filter((question) => isReviewDue(question.state));
+    }
+    if (input.mode === 'repeat') {
+      selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
     }
     if (input.type) {
       selectedQuestions = selectedQuestions.filter((question) => question.type === input.type);
@@ -143,7 +215,10 @@ class MemoryRepository implements StudyRepository {
     if (input.difficulty) {
       selectedQuestions = selectedQuestions.filter((question) => question.difficulty === input.difficulty);
     }
-    if (input.mode === 'random') {
+    if (input.skipMastered) {
+      selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
+    }
+    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'reviewDue') {
       selectedQuestions = shuffleQuestions(selectedQuestions);
     }
 
@@ -193,14 +268,28 @@ class MemoryRepository implements StudyRepository {
     userId: number;
     questionId: number;
     isFavorite?: boolean;
+    isImportant?: boolean;
     mastery?: MasteryState | null;
+    reviewLevel?: number;
+    nextReviewAt?: string | null;
   }): Promise<QuestionState> {
     const state = this.getOrCreateState(input.userId, input.questionId);
     if (typeof input.isFavorite === 'boolean') {
       state.isFavorite = input.isFavorite;
     }
+    if (typeof input.isImportant === 'boolean') {
+      state.isImportant = input.isImportant;
+    }
     if (input.mastery !== undefined) {
       state.mastery = input.mastery;
+      state.reviewLevel = input.mastery === '掌握' ? Math.max(state.reviewLevel, 2) : input.mastery === '模糊' ? Math.max(state.reviewLevel, 1) : 0;
+      state.nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, state.reviewLevel) : state.nextReviewAt;
+    }
+    if (input.reviewLevel !== undefined) {
+      state.reviewLevel = input.reviewLevel;
+    }
+    if (input.nextReviewAt !== undefined) {
+      state.nextReviewAt = input.nextReviewAt;
     }
     return state;
   }
@@ -296,7 +385,65 @@ class MemoryRepository implements StudyRepository {
           examId: examSession.id,
           score: examSession.reports?.score ?? 0,
           submittedAt: examSession.submittedAt ?? ''
-        }))
+        })),
+      streakDays: calculateStreakDays(userAnswerRecords.map((record) => record.answeredAt)),
+      progressPercent: toRate(questions.filter((question) => question.state.answeredCount > 0).length, questions.length)
+    };
+  }
+
+  async upsertStudyPlan(_userId: number, input: { examDate: string; dailyGoal: number; reminderTime?: string | null }): Promise<StudyPlan> {
+    this.studyPlan = {
+      examDate: input.examDate,
+      dailyGoal: input.dailyGoal,
+      reminderTime: input.reminderTime ?? null,
+      updatedAt: new Date().toISOString()
+    };
+    return this.studyPlan;
+  }
+
+  async getStudyPlan(_userId: number): Promise<StudyPlan | null> {
+    return this.studyPlan;
+  }
+
+  async getTodayStudyTask(userId: number): Promise<TodayStudyTask> {
+    const questions = this.getAllQuestionsForUser(userId);
+    const plan = this.studyPlan ?? {
+      examDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+      dailyGoal: 60,
+      reminderTime: null,
+      updatedAt: new Date().toISOString()
+    };
+    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    const todayDueCount = questions.filter((question) => isReviewDue(question.state)).length;
+    const unattemptedCount = questions.filter((question) => question.state.answeredCount === 0).length;
+
+    return {
+      dailyQuestionGoal: plan.dailyGoal,
+      remainingDays,
+      todayDueCount,
+      unattemptedCount,
+      phases: ['第一轮完成未做题', '第二轮复刷错题和模糊题', '最后阶段模拟考试和高频题'],
+      summary: `距离考试 ${remainingDays} 天，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题。`
+    };
+  }
+
+  async addQuestionNote(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
+    return this.addInteraction(this.notes, input);
+  }
+
+  async addQuestionFeedback(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
+    return this.addInteraction(this.feedback, input);
+  }
+
+  async addQuestionComment(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
+    return this.addInteraction(this.comments, input);
+  }
+
+  async getQuestionInteractions(userId: number, questionId: number): Promise<QuestionInteractions> {
+    return {
+      notes: this.notes.filter((item) => item.userId === userId && item.questionId === questionId),
+      feedback: this.feedback.filter((item) => item.userId === userId && item.questionId === questionId),
+      comments: this.comments.filter((item) => item.userId === userId && item.questionId === questionId)
     };
   }
 
@@ -370,7 +517,10 @@ class MemoryRepository implements StudyRepository {
     const state: QuestionState = {
       questionId,
       isFavorite: false,
+      isImportant: false,
       mastery: null,
+      reviewLevel: 0,
+      nextReviewAt: null,
       wrongCount: 0,
       correctCount: 0,
       answeredCount: 0,
@@ -429,6 +579,74 @@ class MemoryRepository implements StudyRepository {
         answered: stats.answered
       }));
   }
+
+  private applyQuestionFilters<T extends StudyQuestion>(questions: T[], input: SearchQuestionsInput | CreatePracticeInput): T[] {
+    let filteredQuestions = questions;
+    if (input.chapter) {
+      filteredQuestions = filteredQuestions.filter((question) => question.chapter === input.chapter);
+    }
+    if (input.knowledgePoint) {
+      filteredQuestions = filteredQuestions.filter((question) => question.knowledgePoint === input.knowledgePoint);
+    }
+    if (input.type) {
+      filteredQuestions = filteredQuestions.filter((question) => question.type === input.type);
+    }
+    if (input.difficulty) {
+      filteredQuestions = filteredQuestions.filter((question) => question.difficulty === input.difficulty);
+    }
+    if ('source' in input && input.source) {
+      filteredQuestions = filteredQuestions.filter((question) => question.source === input.source);
+    }
+    if (input.tag) {
+      filteredQuestions = filteredQuestions.filter((question) => question.tags.includes(input.tag!));
+    }
+    if (input.keyword) {
+      const keyword = input.keyword.toLocaleLowerCase();
+      filteredQuestions = filteredQuestions.filter((question) => [
+        question.question,
+        question.explanation,
+        question.referenceAnswer,
+        question.chapter,
+        question.knowledgePoint,
+        question.source,
+        ...question.tags
+      ].join(' ').toLocaleLowerCase().includes(keyword));
+    }
+    if ('scope' in input && input.scope) {
+      if (input.scope === 'wrong') {
+        filteredQuestions = filteredQuestions.filter((question) => question.state.wrongCount > 0);
+      }
+      if (input.scope === 'favorite') {
+        filteredQuestions = filteredQuestions.filter((question) => question.state.isFavorite);
+      }
+      if (input.scope === 'unattempted') {
+        filteredQuestions = filteredQuestions.filter((question) => question.state.answeredCount === 0);
+      }
+      if (input.scope === 'highFrequency') {
+        filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频'));
+      }
+      if (input.scope === 'reviewDue') {
+        filteredQuestions = filteredQuestions.filter((question) => isReviewDue(question.state));
+      }
+    }
+    return filteredQuestions;
+  }
+
+  private addInteraction(
+    bucket: QuestionInteraction[],
+    input: { userId: number; questionId: number; content: string }
+  ): QuestionInteraction {
+    const interaction = {
+      id: this.nextInteractionId,
+      questionId: input.questionId,
+      userId: input.userId,
+      content: input.content,
+      createdAt: new Date().toISOString()
+    };
+    this.nextInteractionId += 1;
+    bucket.unshift(interaction);
+    return interaction;
+  }
 }
 
 function shuffleQuestions<T>(questions: T[]): T[] {
@@ -440,6 +658,32 @@ function toRate(correctCount: number, totalCount: number): number {
     return 0;
   }
   return Math.round((correctCount / totalCount) * 100);
+}
+
+function isReviewDue(state: QuestionState): boolean {
+  return Boolean(state.nextReviewAt && Date.parse(state.nextReviewAt) <= Date.now());
+}
+
+function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number): string {
+  const dayIntervals: Record<MasteryState, number[]> = {
+    掌握: [7, 14, 21],
+    模糊: [1, 3, 7],
+    不会: [0, 1, 2]
+  };
+  const intervals = dayIntervals[mastery];
+  const intervalDays = intervals[Math.min(reviewLevel, intervals.length - 1)] ?? 1;
+  return new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000).toISOString();
+}
+
+function calculateStreakDays(answeredDates: Date[]): number {
+  const answeredDaySet = new Set(answeredDates.map((date) => date.toISOString().slice(0, 10)));
+  let streakDays = 0;
+  const cursor = new Date();
+  while (answeredDaySet.has(cursor.toISOString().slice(0, 10))) {
+    streakDays += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streakDays;
 }
 
 function isStudyQuestion(question: StudyQuestion | null): question is StudyQuestion {

@@ -1,23 +1,93 @@
 reviews:
-  # files that ignore to review, glob pattern
+  # 使用 glob 规则忽略生成物、依赖目录和题库数据，避免评审被非源码文件稀释。
   ignores:
-    - myfile.txt
-    - myfolder/
-    - "*.log"
-    - "**/logs"
-    - /debug.log
-  # basic config
+    - ".idea/"
+    - ".deploy/"
+    - "node_modules/"
+    - "**/node_modules/**"
+    - "**/dist/**"
+    - "**/coverage/**"
+    - "**/logs/**"
+    - "**/*.log"
+    - "**/*.tsbuildinfo"
+    - "**/*.tar.gz"
+    - "package-lock.json"
+    - "data/raw/**"
+    - "data/classified/**/*.json"
+    - "images/**"
+    - "xiaoqiqiao_1337_*"
+
+  # 基础配置
   language: "zh-CN" # 可选值 [zh-CN|en-US]
-  problem_level: "CRITICAL" # 可选值 [BLOCKER|CRITICAL|MAJOR|MINOR] 
+  problem_level: "CRITICAL" # 可选值 [BLOCKER|CRITICAL|MAJOR|MINOR]
   review_mode: "DEFAULT" # 可选值 [DEFAULT|BY_COMMIT]
   enable_review_commit_message: true # 仅当 review_mode 为 BY_COMMIT 时生效，可选值 [true|false]
-  # instructions match specify file path
+
+  # 沙箱配置
+  sandbox:
+    enable: true
+    enable_crossfile_analyze: true
+
+  # 针对指定路径的自定义评审规则
   path_instructions:
-    - path: "**/*.js"
-      instructions: 'Review the JavaScript code against the Alibaba JavaScript style
-      guide and point out any mismatches'
-    - path: "tests/**.*"
+    - path: "apps/server/src/db/**"
       instructions: |-
-        Review the following unit test code written using the Mocha test library. Ensure that:
-        - The code adheres to best practices associated with Mocha.
-        - Descriptive test names are used to clearly convey the intent of each test.
+        评审数据库访问和结构时，请重点检查：
+        - SQL 是否使用参数化查询，避免 SQL 注入、越权访问、数据不一致和连接池资源泄漏。
+        - 主键、唯一约束、外键、级联删除和索引是否与业务查询、用户隔离和数据生命周期一致。
+        - 字段类型、长度、字符集和默认值是否能覆盖题库文本、HTML、答案记录和统计数据的边界情况。
+        - 变更是否考虑兼容已有数据、迁移顺序和回滚风险。
+
+    - path: "apps/server/src/scripts/**"
+      instructions: |-
+        评审导入和生成脚本时，请重点检查：
+        - 文件路径、外部数据和图片处理是否有明确校验，避免路径穿越、重复导入和脏数据污染。
+        - 大文件处理是否采用可控内存占用的方式，并对失败、重试和部分完成状态给出清晰日志。
+
+    - path: "apps/server/src/**"
+      instructions: |-
+        评审 TypeScript 服务端代码时，请重点检查：
+        - Express 中间件、路由鉴权、会话 Cookie、CORS 和静态资源暴露是否存在安全风险。
+        - 所有外部输入是否通过 zod 或等价方式校验，并正确处理边界值、空值和类型转换。
+        - 异步错误是否传递到统一错误处理，错误信息是否避免泄露敏感数据。
+        - 业务逻辑是否保持仓储接口边界清晰，避免重复查询、全量加载或不必要的同步阻塞影响性能。
+
+    - path: "apps/server/test/**"
+      instructions: |-
+        评审 Vitest 和 Supertest 测试时，请重点检查：
+        - 是否覆盖认证失败、权限隔离、输入校验失败、重复提交、空结果和边界数量等关键场景。
+        - 测试数据是否确定且相互隔离，避免依赖执行顺序、真实时间或共享可变状态。
+        - 断言是否验证业务结果和副作用，而不是只验证 HTTP 状态码。
+
+    - path: "apps/web/src/**"
+      instructions: |-
+        评审 React 前端代码时，请重点检查：
+        - API 调用、错误展示、加载态和登录态变更是否能正确处理失败、超时和空数据。
+        - 用户输入、题目 HTML、解析 HTML 和图片路径是否避免 XSS、未授权访问和不可信内容直出。
+        - 组件状态更新是否避免竞态、重复请求、过期响应覆盖和不必要重渲染。
+        - UI 变更是否保持移动端和桌面端可用，避免文本溢出、控件重叠和关键操作不可达。
+
+    - path: "deploy/**"
+      instructions: |-
+        评审部署配置和 SQL 升级脚本时，请重点检查：
+        - Nginx、systemd、数据库初始化和升级脚本是否避免暴露敏感路径、凭据或不必要端口。
+        - 服务启动、重启、日志、权限、超时和反向代理配置是否可靠且可观测。
+        - SQL 变更是否具备幂等性，避免破坏已有数据或导致线上停机时间过长。
+
+    - path: "package.json"
+      instructions: |-
+        评审根工作区依赖和脚本时，请重点检查：
+        - Node.js 版本、workspace 脚本和依赖声明是否与各子项目兼容。
+        - 新增依赖是否必要、维护活跃，并避免引入已知安全风险或重复功能。
+
+    - path: "apps/**/package.json"
+      instructions: |-
+        评审子项目依赖和脚本时，请重点检查：
+        - 运行时依赖和开发依赖是否分类正确，版本范围是否与 TypeScript、Vite、React、Express 和 Vitest 版本兼容。
+        - 构建、测试、启动脚本是否可在工作区环境中稳定执行。
+
+    - path: ".aliyun/**"
+      instructions: |-
+        评审云效配置时，请重点检查：
+        - YAML 层级、字段名、布尔值和 glob 路径是否符合云效 AI 代码评审文档。
+        - 忽略规则是否只排除生成物、依赖、大体积数据和缓存文件，避免跳过需要安全或质量评审的源码与配置。

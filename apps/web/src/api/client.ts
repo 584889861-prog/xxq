@@ -13,7 +13,10 @@ export interface QuestionOption {
 export interface QuestionState {
   questionId: number;
   isFavorite: boolean;
+  isImportant: boolean;
   mastery: '掌握' | '模糊' | '不会' | null;
+  reviewLevel: number;
+  nextReviewAt: string | null;
   wrongCount: number;
   correctCount: number;
   answeredCount: number;
@@ -31,6 +34,7 @@ export interface StudyQuestion {
   chapter: string;
   knowledgePoint: string;
   difficulty: string;
+  source: string;
   tags: string[];
   state: QuestionState;
   referenceAnswer?: string;
@@ -80,6 +84,38 @@ export interface StatsOverview {
   chapterAccuracy: Array<{ chapter: string; answered: number; correctRate: number }>;
   weakKnowledgePoints: Array<{ knowledgePoint: string; wrongCount: number; answered: number }>;
   examTrend: Array<{ examId: number; score: number; submittedAt: string }>;
+  streakDays: number;
+  progressPercent: number;
+}
+
+export interface StudyPlan {
+  examDate: string;
+  dailyGoal: number;
+  reminderTime: string | null;
+  updatedAt: string;
+}
+
+export interface TodayStudyTask {
+  dailyQuestionGoal: number;
+  remainingDays: number;
+  todayDueCount: number;
+  unattemptedCount: number;
+  phases: string[];
+  summary: string;
+}
+
+export interface QuestionInteraction {
+  id: number;
+  questionId: number;
+  userId: number;
+  content: string;
+  createdAt: string;
+}
+
+export interface QuestionInteractions {
+  notes: QuestionInteraction[];
+  feedback: QuestionInteraction[];
+  comments: QuestionInteraction[];
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
