@@ -287,13 +287,22 @@ describe('api', () => {
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
 
-    const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
+    const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1, prompt: '为什么选 B？' }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
     const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+    const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
+    const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
+    const planResponse = await agent
+      .post('/api/ai/study-plan')
+      .send({ remainingDays: 20, dailyHours: 2, totalQuestions: 900, targetScore: 85 })
+      .expect(200);
 
     expect(explainResponse.body.content).toContain('本题考点');
     expect(similarResponse.body.question.question).toContain('类似题');
     expect(summaryResponse.body.content).toContain('知识点');
+    expect(memoryResponse.body.content).toContain('口诀');
+    expect(mistakesResponse.body.content).toContain('错题样本');
+    expect(planResponse.body.content).toContain('每日任务');
   });
 
   it('uses configured AI assistant for study assistance', async () => {
@@ -314,6 +323,15 @@ describe('api', () => {
         async summarizeChapter() {
           return '模型章节总结';
         },
+        async createMemoryAid() {
+          return '模型记忆口诀';
+        },
+        async analyzeMistakes() {
+          return '模型错因分析';
+        },
+        async generateStudyPlan() {
+          return '模型复习计划';
+        },
       },
     });
     const agent = request.agent(app);
@@ -322,9 +340,18 @@ describe('api', () => {
     const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
     const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+    const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
+    const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
+    const planResponse = await agent
+      .post('/api/ai/study-plan')
+      .send({ remainingDays: 20, dailyHours: 2, totalQuestions: 900, targetScore: 85 })
+      .expect(200);
 
     expect(explainResponse.body.content).toBe('模型讲题结果');
     expect(similarResponse.body.question.question).toBe('模型生成类似题');
     expect(summaryResponse.body.content).toBe('模型章节总结');
+    expect(memoryResponse.body.content).toBe('模型记忆口诀');
+    expect(mistakesResponse.body.content).toBe('模型错因分析');
+    expect(planResponse.body.content).toBe('模型复习计划');
   });
 });

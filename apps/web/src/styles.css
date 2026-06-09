@@ -82,6 +82,7 @@ button {
 .editorPanel input,
 .editorPanel textarea,
 .planEditor input,
+.aiPlanForm input,
 .interactionEditor textarea {
   min-height: 42px;
   border: 1px solid #cfd8df;
@@ -492,6 +493,13 @@ section {
   cursor: not-allowed;
 }
 
+.headerActions,
+.revealActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .segmented {
   display: inline-grid;
   grid-auto-flow: column;
@@ -570,10 +578,42 @@ section {
   font-size: 13px;
 }
 
+.maskedBlock {
+  min-height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 12px;
+  background: #f6faf9;
+  color: #365068;
+  font-weight: 700;
+}
+
+.reversePrompt {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 18px;
+  background: #f6faf9;
+  color: #365068;
+}
+
+.reversePrompt span {
+  color: #617083;
+}
+
+.reversePrompt strong {
+  font-size: 24px;
+}
+
 .assistPanel,
 .filterPanel,
 .editorPanel,
-.planEditor {
+.planEditor,
+.aiPlanPanel {
   background: #ffffff;
   border: 1px solid #dce4ea;
   border-radius: 8px;
@@ -590,7 +630,23 @@ section {
   margin-top: 0;
 }
 
-.assistPanel pre {
+.assistQuickGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.assistQuickGrid button {
+  min-height: 36px;
+  border: 1px solid #cfd8df;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #17212b;
+  padding: 0 10px;
+}
+
+.assistPanel pre,
+.aiResult {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -599,6 +655,10 @@ section {
   border: 1px solid #dce4ea;
   border-radius: 6px;
   padding: 12px;
+}
+
+.aiResult {
+  margin-bottom: 16px;
 }
 
 .interactionEditor {
@@ -676,14 +736,16 @@ section {
 }
 
 .editorPanel,
-.planEditor {
+.planEditor,
+.aiPlanPanel {
   display: grid;
   gap: 12px;
   padding: 16px;
 }
 
 .editorPanel label,
-.planEditor label {
+.planEditor label,
+.aiPlanForm label {
   display: grid;
   gap: 7px;
   color: #45596d;
@@ -700,6 +762,7 @@ section {
 .filterPanel input,
 .filterPanel select,
 .planEditor input,
+.aiPlanForm input,
 .interactionEditor textarea,
 .imageEditRow input,
 .imageEditRow select {
@@ -767,6 +830,17 @@ section {
   margin-bottom: 16px;
 }
 
+.aiPlanPanel {
+  margin-bottom: 16px;
+}
+
+.aiPlanForm {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr)) auto;
+  align-items: end;
+  gap: 10px;
+}
+
 .emptyPanel {
   min-height: 160px;
   display: grid;
@@ -795,6 +869,7 @@ section {
 .dark .filterPanel,
 .dark .editorPanel,
 .dark .planEditor,
+.dark .aiPlanPanel,
 .dark .questionListItem {
   background: #17212b;
   border-color: #2d3b48;
@@ -810,7 +885,8 @@ section {
 .dark .tagLine > span,
 .dark .questionListItem span,
 .dark .editorPanel label,
-.dark .planEditor label {
+.dark .planEditor label,
+.dark .aiPlanForm label {
   color: #9fb1c3;
 }
 
@@ -822,10 +898,12 @@ section {
 .dark .editorPanel select,
 .dark .editorPanel textarea,
 .dark .planEditor input,
+.dark .aiPlanForm input,
 .dark .interactionEditor textarea,
 .dark .pager button,
 .dark .iconButton,
-.dark .segmented button {
+.dark .segmented button,
+.dark .assistQuickGrid button {
   background: #111820;
   border-color: #2d3b48;
   color: #e6edf3;
@@ -836,7 +914,10 @@ section {
 .dark .progressPill,
 .dark .timer,
 .dark .memoryStrip span,
+.dark .maskedBlock,
+.dark .reversePrompt,
 .dark .assistPanel pre,
+.dark .aiResult,
 .dark .interactionList div,
 .dark .barRow div {
   background: #22303d;
@@ -883,7 +964,8 @@ section {
   .sectionSplit,
   .managerGrid,
   .filterPanel,
-  .planEditor {
+  .planEditor,
+  .aiPlanForm {
     grid-template-columns: 1fr;
   }
 

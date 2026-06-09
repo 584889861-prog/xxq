@@ -49,6 +49,7 @@ type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stat
 type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'reviewDue' | 'repeat';
 type PracticeRunMode = 'normal' | 'memorize' | 'speed';
 type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMasked' | 'answerMasked' | 'explanationMasked';
+type AiMemoryKind = 'mnemonic' | 'analogy' | 'speed' | 'knowledgeSummary' | 'cheatSheet';
 
 interface PracticeState {
   session: PracticeSession;
@@ -68,6 +69,19 @@ const QUESTION_IMAGE_FIELDS = ['questionHtml', 'answerHtml', 'explanationHtml'] 
 const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
 const SPEED_ANSWER_KEYS = ['A', 'B', 'C', 'D'] as const;
 const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
+const AI_EXPLAIN_QUICK_PROMPTS = [
+  { label: '考什么', prompt: '这题考什么？请指出核心考点和常见陷阱。' },
+  { label: '怎么记', prompt: '这题怎么记住？请给记忆方法。' },
+  { label: '口诀', prompt: '有没有口诀？请给一个适合考前背诵的口诀。' },
+  { label: '做法', prompt: '这类题怎么做？请给解题步骤。' },
+] as const;
+const AI_MEMORY_ACTIONS: Array<{ label: string; kind: AiMemoryKind }> = [
+  { label: '生成口诀', kind: 'mnemonic' },
+  { label: '生成类比', kind: 'analogy' },
+  { label: '速记法', kind: 'speed' },
+  { label: '知识点总结', kind: 'knowledgeSummary' },
+  { label: '考前小抄', kind: 'cheatSheet' },
+];
 const MASTERY_LEVELS = [
   { score: 0, label: '未做' },
   { score: 1, label: '完全不会' },
@@ -429,10 +443,13 @@ function PracticePanel({
   const [interactionType, setInteractionType] = useState<'notes' | 'feedback' | 'comments'>('notes');
   const [interactions, setInteractions] = useState<QuestionInteractions | null>(null);
   const [aiContent, setAiContent] = useState('');
+  const [isAiLoading, setIsAiLoading] = useState(false);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
   const isMemorizeMode = practiceState.runMode === 'memorize';
   const isSpeedMode = practiceState.runMode === 'speed';
+  const isFetchedMemorizeDetail = isMemorizeMode && Boolean(answeredQuestion);
+  const hasSubmittedAnswer = Boolean(answeredQuestion) && !isFetchedMemorizeDetail;
 
   useEffect(() => {
     setCurrentIndex(0);
@@ -452,6 +469,11 @@ function PracticePanel({
     apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`)
       .then(setInteractions)
       .catch(() => setInteractions(null));
+    if (isMemorizeMode) {
+      apiRequest<{ question: StudyQuestion }>(`/api/questions/${currentQuestion.id}`)
+        .then((response) => setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question })))
+        .catch(() => undefined);
+    }
   }, [currentQuestion?.id]);
 
   useEffect(() => {
@@ -477,7 +499,7 @@ function PracticePanel({
         goToQuestion(currentIndex - 1);
         return;
       }
-      if (normalizedKey === 'ENTER' && isSpeedMode && selectedAnswers.length > 0 && !answeredQuestion) {
+      if (normalizedKey === 'ENTER' && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
         event.preventDefault();
         void submitAnswer();
         return;
@@ -505,7 +527,7 @@ function PracticePanel({
 
     window.addEventListener('keydown', handleKeyboardShortcut);
     return () => window.removeEventListener('keydown', handleKeyboardShortcut);
-  }, [answeredQuestion, currentIndex, currentQuestion, isMemorizeMode, isSpeedMode, selectedAnswers]);
+  }, [currentIndex, currentQuestion, hasSubmittedAnswer, isMemorizeMode, isSpeedMode, selectedAnswers]);
 
   function resetStudyModeRevealState() {
     setIsAnswerRevealed(false);
@@ -592,31 +614,50 @@ function PracticePanel({
     setInteractions(await apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`));
   }
 
-  async function runAiTool(tool: 'explain' | 'similar' | 'summary') {
+  async function runAiTool(tool: 'explain' | 'similar' | 'summary' | 'memory', options: { prompt?: string; kind?: AiMemoryKind } = {}) {
     if (!currentQuestion) {
       return;
     }
-    if (tool === 'summary') {
-      const response = await apiRequest<{ content: string }>('/api/ai/summary', {
-        method: 'POST',
-        body: JSON.stringify({ chapter: currentQuestion.chapter }),
-      });
-      setAiContent(response.content);
-      return;
-    }
-
-    const response = await apiRequest<{ content?: string; question?: { question: string; referenceAnswer: string; explanation: string } }>(`/api/ai/${tool}`, {
+    setIsAiLoading(true);
+    setAiContent('生成中...');
+    try {
+      if (tool === 'summary') {
+        const response = await apiRequest<{ content: string }>('/api/ai/summary', {
           method: 'POST',
-          body: JSON.stringify({ questionId: currentQuestion.id }),
-    });
-    setAiContent(response.content ?? `${response.question?.question}\n参考答案：${response.question?.referenceAnswer}\n${response.question?.explanation}`);
+          body: JSON.stringify({ chapter: currentQuestion.chapter }),
+        });
+        setAiContent(response.content);
+        return;
+      }
+
+      if (tool === 'memory') {
+        const response = await apiRequest<{ content: string }>('/api/ai/memory', {
+          method: 'POST',
+          body: JSON.stringify({ questionId: currentQuestion.id, kind: options.kind ?? 'mnemonic' }),
+        });
+        setAiContent(response.content);
+        return;
+      }
+
+      const response = await apiRequest<{ content?: string; question?: { question: string; referenceAnswer: string; explanation: string } }>(`/api/ai/${tool}`, {
+            method: 'POST',
+            body: JSON.stringify({ questionId: currentQuestion.id, prompt: options.prompt }),
+      });
+      setAiContent(response.content ?? `${response.question?.question}\n参考答案：${response.question?.referenceAnswer}\n${response.question?.explanation}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'AI 生成失败';
+      setAiContent(message);
+      onError(message);
+    } finally {
+      setIsAiLoading(false);
+    }
   }
 
   if (!currentQuestion) {
     return <EmptyPanel title={practiceState.title} text="暂无题目" />;
   }
 
-  const shouldShowAnswer = Boolean(answeredQuestion) && (answerMode === 'immediate' || showBatchAnswers);
+  const shouldShowAnswer = hasSubmittedAnswer && (answerMode === 'immediate' || showBatchAnswers);
   const displayQuestion = answeredQuestion ?? {
     ...currentQuestion,
     state: questionStateOverrides[currentQuestion.id] ?? currentQuestion.state,
@@ -709,7 +750,7 @@ function PracticePanel({
             <button onClick={() => markMastery('不会')}>不会</button>
           </>
         )}
-        {!answeredQuestion && (
+        {!hasSubmittedAnswer && !isMemorizeMode && (
           <button className="primary" onClick={submitAnswer}>
             <CheckCircle2 size={18} /> 提交答案
           </button>
@@ -722,7 +763,20 @@ function PracticePanel({
           <IconButton label="总结章节" icon={<NotebookPen size={17} />} onClick={() => runAiTool('summary')} />
           <IconButton label="语音读题" icon={<MessageSquare size={17} />} onClick={() => speakText(displayQuestion.question)} />
         </div>
-        {aiContent && <pre>{aiContent}</pre>}
+        <div className="assistQuickGrid">
+          {displayQuestion.options.map((option) => (
+            <button key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
+              {option.key} 对错
+            </button>
+          ))}
+          {AI_EXPLAIN_QUICK_PROMPTS.map((item) => (
+            <button key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</button>
+          ))}
+          {AI_MEMORY_ACTIONS.map((item) => (
+            <button key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</button>
+          ))}
+        </div>
+        {aiContent && <pre aria-busy={isAiLoading}>{aiContent}</pre>}
         <div className="interactionEditor">
           <Segmented value={interactionType} options={['notes', 'feedback', 'comments']} labels={{ notes: '笔记', feedback: '纠错', comments: '评论' }} onChange={(value) => setInteractionType(value as 'notes' | 'feedback' | 'comments')} />
           <textarea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
@@ -1247,6 +1301,12 @@ function StudyPlanPanel({
   const [examDate, setExamDate] = useState('2026-07-09');
   const [dailyGoal, setDailyGoal] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL);
   const [reminderTime, setReminderTime] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
+  const [aiRemainingDays, setAiRemainingDays] = useState(20);
+  const [aiDailyHours, setAiDailyHours] = useState(2);
+  const [aiTotalQuestions, setAiTotalQuestions] = useState(900);
+  const [aiTargetScore, setAiTargetScore] = useState(85);
+  const [aiPlanContent, setAiPlanContent] = useState('');
+  const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
 
   async function loadPlan() {
     const [planResponse, taskResponse] = await Promise.all([
@@ -1255,6 +1315,8 @@ function StudyPlanPanel({
     ]);
     setPlan(planResponse.plan);
     setTask(taskResponse.task);
+    setAiRemainingDays(taskResponse.task.remainingDays || 20);
+    setAiTotalQuestions(taskResponse.task.unattemptedCount || 900);
     if (planResponse.plan) {
       setExamDate(planResponse.plan.examDate);
       setDailyGoal(planResponse.plan.dailyGoal);
@@ -1272,6 +1334,29 @@ function StudyPlanPanel({
       await loadPlan();
     } catch (error) {
       onError(error instanceof Error ? error.message : '保存计划失败');
+    }
+  }
+
+  async function generateAiStudyPlan() {
+    setIsAiPlanLoading(true);
+    setAiPlanContent('生成中...');
+    try {
+      const response = await apiRequest<{ content: string }>('/api/ai/study-plan', {
+        method: 'POST',
+        body: JSON.stringify({
+          remainingDays: aiRemainingDays,
+          dailyHours: aiDailyHours,
+          totalQuestions: aiTotalQuestions,
+          targetScore: aiTargetScore,
+        }),
+      });
+      setAiPlanContent(response.content);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '生成计划失败';
+      setAiPlanContent(message);
+      onError(message);
+    } finally {
+      setIsAiPlanLoading(false);
     }
   }
 
@@ -1294,6 +1379,20 @@ function StudyPlanPanel({
         <label>提醒时间<input value={reminderTime} onChange={(event) => setReminderTime(event.target.value)} /></label>
         <button className="primary" onClick={savePlan}><CalendarDays size={18} /> 保存计划</button>
       </div>
+      <div className="aiPlanPanel">
+        <div className="editorSectionTitle">
+          <span><Bot size={17} /> AI 复习计划</span>
+          <button type="button" onClick={generateAiStudyPlan} disabled={isAiPlanLoading} title="生成复习计划"><Bot size={17} /></button>
+        </div>
+        <div className="aiPlanForm">
+          <label>剩余天数<input type="number" value={aiRemainingDays} onChange={(event) => setAiRemainingDays(Number(event.target.value))} /></label>
+          <label>每天小时<input type="number" value={aiDailyHours} step="0.5" onChange={(event) => setAiDailyHours(Number(event.target.value))} /></label>
+          <label>题库题数<input type="number" value={aiTotalQuestions} onChange={(event) => setAiTotalQuestions(Number(event.target.value))} /></label>
+          <label>目标分<input type="number" value={aiTargetScore} onChange={(event) => setAiTargetScore(Number(event.target.value))} /></label>
+          <button className="primary" onClick={generateAiStudyPlan} disabled={isAiPlanLoading}><Bot size={18} /> 生成计划</button>
+        </div>
+        {aiPlanContent && <pre className="aiResult" aria-busy={isAiPlanLoading}>{aiPlanContent}</pre>}
+      </div>
       <div className="actionBand">
         <button onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}><Target size={18} /> 今日任务</button>
         <button onClick={() => onStartPractice('reviewDue', '今日待复习')}><CalendarDays size={18} /> 待复习题</button>
@@ -1308,15 +1407,40 @@ function StudyPlanPanel({
 }
 
 function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | null; categories: CategoryResponse | null; onRefresh: () => Promise<void> }) {
+  const [aiMistakeContent, setAiMistakeContent] = useState('');
+  const [isAiMistakeLoading, setIsAiMistakeLoading] = useState(false);
+
+  async function analyzeMistakes() {
+    setIsAiMistakeLoading(true);
+    setAiMistakeContent('生成中...');
+    try {
+      const response = await apiRequest<{ content: string }>('/api/ai/mistakes', { method: 'POST' });
+      setAiMistakeContent(response.content);
+    } catch (error) {
+      setAiMistakeContent(error instanceof Error ? error.message : '错因分析失败');
+    } finally {
+      setIsAiMistakeLoading(false);
+    }
+  }
+
   return (
     <section>
-      <PageHeader title="数据统计" action={<IconButton label="刷新" icon={<RefreshCcw size={17} />} onClick={onRefresh} />} />
+      <PageHeader
+        title="数据统计"
+        action={(
+          <div className="headerActions">
+            <IconButton label="AI 总结错因" icon={<Bot size={17} />} onClick={analyzeMistakes} />
+            <IconButton label="刷新" icon={<RefreshCcw size={17} />} onClick={onRefresh} />
+          </div>
+        )}
+      />
       <div className="metricGrid">
         <Metric label="累计答题" value={stats?.totalAnswered ?? 0} />
         <Metric label="正确率" value={`${stats?.correctRate ?? 0}%`} />
         <Metric label="平均用时" value={`${stats?.averageElapsedSeconds ?? 0}s`} />
         <Metric label="收藏题" value={stats?.favoriteCount ?? 0} />
       </div>
+      {aiMistakeContent && <pre className="aiResult" aria-busy={isAiMistakeLoading}>{aiMistakeContent}</pre>}
       <div className="sectionSplit">
         <div>
           <h2>章节正确率</h2>
