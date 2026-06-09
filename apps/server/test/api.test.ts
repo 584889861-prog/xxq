@@ -251,6 +251,56 @@ describe('api', () => {
     expect(reviewSession.body.session.questionIds).toEqual(expect.arrayContaining([1, 2]));
   });
 
+  it('updates mastery, review schedule, high-frequency wrong stats, and cram pack automatically', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.patch('/api/questions/1').send({ tags: ['高频'] }).expect(200);
+    const sessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 1 }).expect(200);
+    const sessionId = sessionResponse.body.session.id;
+
+    const firstWrongResponse = await agent
+      .post(`/api/practice/sessions/${sessionId}/answers`)
+      .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
+      .expect(200);
+
+    expect(firstWrongResponse.body.state.mastery).toBe('模糊');
+    expect(firstWrongResponse.body.state.nextReviewAt).toBeTruthy();
+
+    const secondWrongResponse = await agent
+      .post(`/api/practice/sessions/${sessionId}/answers`)
+      .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
+      .expect(200);
+
+    expect(secondWrongResponse.body.state.mastery).toBe('不会');
+    expect(secondWrongResponse.body.state.isImportant).toBe(true);
+
+    const highFrequencyWrongSession = await agent.post('/api/practice/sessions').send({ mode: 'highFrequencyWrong' }).expect(200);
+    const cramPackSession = await agent.post('/api/practice/sessions').send({ mode: 'cramPack' }).expect(200);
+    const statsResponse = await agent.get('/api/stats/overview').expect(200);
+
+    expect(highFrequencyWrongSession.body.session.questionIds).toContain(1);
+    expect(cramPackSession.body.session.questionIds).toContain(1);
+    expect(statsResponse.body.highFrequencyWrongCount).toBe(1);
+
+    await agent
+      .post(`/api/practice/sessions/${sessionId}/answers`)
+      .send({ questionId: 1, answers: ['B'], elapsedSeconds: 8 })
+      .expect(200);
+    await agent
+      .post(`/api/practice/sessions/${sessionId}/answers`)
+      .send({ questionId: 1, answers: ['B'], elapsedSeconds: 8 })
+      .expect(200);
+    const masteredResponse = await agent
+      .post(`/api/practice/sessions/${sessionId}/answers`)
+      .send({ questionId: 1, answers: ['B'], elapsedSeconds: 8 })
+      .expect(200);
+
+    expect(masteredResponse.body.state.mastery).toBe('掌握');
+    expect(masteredResponse.body.state.reviewLevel).toBeGreaterThanOrEqual(3);
+  });
+
   it('upserts study plans and returns daily task recommendations', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
@@ -258,12 +308,14 @@ describe('api', () => {
 
     const planResponse = await agent
       .put('/api/study-plan')
-      .send({ examDate: '2026-07-09', dailyGoal: 60, reminderTime: '20:30' })
+      .send({ examDate: '2026-07-09', dailyGoal: 60, targetScore: 88, reminderTime: '20:30' })
       .expect(200);
     const todayResponse = await agent.get('/api/study-plan/today').expect(200);
 
     expect(planResponse.body.plan.dailyGoal).toBe(60);
+    expect(planResponse.body.plan.targetScore).toBe(88);
     expect(todayResponse.body.task.dailyQuestionGoal).toBe(60);
+    expect(todayResponse.body.task.summary).toContain('目标 88 分');
     expect(todayResponse.body.task.phases.length).toBeGreaterThan(0);
   });
 

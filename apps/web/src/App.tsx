@@ -143,9 +143,14 @@ export function App() {
 
   async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
     setErrorMessage('');
+    const defaultPracticeLimit = mode === 'wrong' || mode === 'favorite'
+      ? PRACTICE_LIMITS.WRONG_FAVORITE_MAX
+      : mode === 'cramPack'
+        ? PRACTICE_LIMITS.CRAM_PACK_MAX
+        : PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
     const response = await apiRequest<{ session: PracticeSession }>('/api/practice/sessions', {
       method: 'POST',
-      body: JSON.stringify({ mode, limit: mode === 'wrong' || mode === 'favorite' ? PRACTICE_LIMITS.WRONG_FAVORITE_MAX : PRACTICE_LIMITS.DEFAULT_BATCH_SIZE, ...extra }),
+      body: JSON.stringify({ mode, limit: defaultPracticeLimit, ...extra }),
     });
     const questionsResponse = await apiRequest<{ questions: StudyQuestion[] }>(`/api/practice/sessions/${response.session.id}/questions`);
     setPracticeState({ session: response.session, questions: questionsResponse.questions, title, runMode });
@@ -1307,7 +1312,7 @@ function StudyPlanPanel({
   const [task, setTask] = useState<TodayStudyTask | null>(null);
   const [examDate, setExamDate] = useState('2026-07-09');
   const [dailyGoal, setDailyGoal] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL);
-  const [targetScore, setTargetScore] = useState<number>(85);
+  const [targetScore, setTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [reminderTime, setReminderTime] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
   const [aiRemainingDays, setAiRemainingDays] = useState(20);
   const [aiDailyHours, setAiDailyHours] = useState(2);
@@ -1452,6 +1457,7 @@ function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | n
         <Metric label="正确率" value={`${stats?.correctRate ?? 0}%`} />
         <Metric label="平均用时" value={`${stats?.averageElapsedSeconds ?? 0}s`} />
         <Metric label="收藏题" value={stats?.favoriteCount ?? 0} />
+        <Metric label="高频错题" value={stats?.highFrequencyWrongCount ?? 0} />
       </div>
       {aiMistakeContent && <pre className="aiResult" aria-busy={isAiMistakeLoading}>{aiMistakeContent}</pre>}
       <div className="sectionSplit">
