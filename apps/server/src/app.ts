@@ -17,7 +17,7 @@ interface AuthenticatedRequest extends Request {
 
 const LOGIN_SCHEMA = z.object({
   username: z.string().min(1).max(80),
-  password: z.string().min(1).max(200)
+  password: z.string().min(1).max(200),
 });
 
 const CREATE_PRACTICE_SCHEMA = z.object({
@@ -29,13 +29,13 @@ const CREATE_PRACTICE_SCHEMA = z.object({
   difficulty: z.string().optional(),
   tag: z.string().optional(),
   keyword: z.string().optional(),
-  skipMastered: z.boolean().optional()
+  skipMastered: z.boolean().optional(),
 });
 
 const SUBMIT_ANSWER_SCHEMA = z.object({
   questionId: z.number().int().positive(),
   answers: z.array(z.string()).default([]),
-  elapsedSeconds: z.number().int().min(0).max(24 * 60 * 60).default(0)
+  elapsedSeconds: z.number().int().min(0).max(24 * 60 * 60).default(0),
 });
 
 const UPDATE_STATE_SCHEMA = z.object({
@@ -43,7 +43,7 @@ const UPDATE_STATE_SCHEMA = z.object({
   isImportant: z.boolean().optional(),
   mastery: z.enum(['掌握', '模糊', '不会']).nullable().optional(),
   reviewLevel: z.number().int().min(0).max(10).optional(),
-  nextReviewAt: z.string().nullable().optional()
+  nextReviewAt: z.string().nullable().optional(),
 });
 
 const SEARCH_QUESTIONS_SCHEMA = z.object({
@@ -55,14 +55,14 @@ const SEARCH_QUESTIONS_SCHEMA = z.object({
   source: z.string().optional(),
   tag: z.string().optional(),
   scope: z.enum(['wrong', 'favorite', 'unattempted', 'highFrequency', 'reviewDue']).optional(),
-  limit: z.coerce.number().int().positive().max(910).optional()
+  limit: z.coerce.number().int().positive().max(910).optional(),
 });
 
 const QUESTION_IMAGE_SCHEMA = z.object({
   field: z.string().regex(/^(questionHtml|answerHtml|explanationHtml|option:[A-Z0-9_-]+)$/u),
   url: z.string().url(),
   relativePath: z.string().regex(/^images\/[^/\\]+$/u),
-  publicPath: z.string().regex(/^\/question-images\/[^/\\]+$/u).optional()
+  publicPath: z.string().regex(/^\/question-images\/[^/\\]+$/u).optional(),
 }).strict();
 
 const UPDATE_QUESTION_SCHEMA = z.object({
@@ -72,7 +72,7 @@ const UPDATE_QUESTION_SCHEMA = z.object({
     key: z.string().min(1).max(20),
     text: z.string().min(1),
     html: z.string().optional(),
-    isReference: z.boolean().optional()
+    isReference: z.boolean().optional(),
   })).optional(),
   images: z.array(QUESTION_IMAGE_SCHEMA).optional(),
   referenceAnswer: z.string().min(1).optional(),
@@ -85,38 +85,38 @@ const UPDATE_QUESTION_SCHEMA = z.object({
   knowledgePoint: z.string().min(1).optional(),
   difficulty: z.string().min(1).optional(),
   source: z.string().min(1).optional(),
-  tags: z.array(z.string().min(1)).optional()
+  tags: z.array(z.string().min(1)).optional(),
 });
 
 const STUDY_PLAN_SCHEMA = z.object({
   examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
   dailyGoal: z.number().int().positive().max(500),
-  reminderTime: z.string().regex(/^\d{2}:\d{2}$/u).nullable().optional()
+  reminderTime: z.string().regex(/^\d{2}:\d{2}$/u).nullable().optional(),
 });
 
 const CONTENT_SCHEMA = z.object({
-  content: z.string().min(1).max(2000)
+  content: z.string().min(1).max(2000),
 });
 
 const AI_QUESTION_SCHEMA = z.object({
-  questionId: z.number().int().positive()
+  questionId: z.number().int().positive(),
 });
 
 const AI_SUMMARY_SCHEMA = z.object({
-  chapter: z.string().min(1)
+  chapter: z.string().min(1),
 });
 
 const CREATE_EXAM_SCHEMA = z.object({
   questionCount: z.number().int().positive().max(910).default(60),
-  durationMinutes: z.number().int().positive().max(600).default(90)
+  durationMinutes: z.number().int().positive().max(600).default(90),
 });
 
 const SUBMIT_EXAM_SCHEMA = z.object({
   answers: z.array(z.object({
     questionId: z.number().int().positive(),
     answers: z.array(z.string()).default([]),
-    elapsedSeconds: z.number().int().min(0).max(24 * 60 * 60).default(0)
-  }))
+    elapsedSeconds: z.number().int().min(0).max(24 * 60 * 60).default(0),
+  })),
 });
 
 export function createApp(input: CreateAppInput): express.Express {

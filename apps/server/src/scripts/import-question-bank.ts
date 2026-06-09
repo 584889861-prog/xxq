@@ -5,6 +5,7 @@ import { projectFileExists, readProjectTextFile, writeProjectTextFile } from '..
 import { loadQuestionBankFromFile } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
 import { loadConfig } from '../config.js';
+import { safeJsonParse } from '../utils/security-utils.js';
 import { CLASSIFICATION_FILE, RAW_BANK_FILE, SCHEMA_FILE } from './paths.js';
 
 const config = loadConfig();
@@ -17,7 +18,7 @@ const pool = mysql.createPool({
   charset: 'utf8mb4',
   waitForConnections: true,
   connectionLimit: 5,
-  multipleStatements: true
+  multipleStatements: true,
 });
 
 try {
@@ -34,7 +35,7 @@ try {
 
 function loadOrGenerateClassification(): QuestionClassification[] {
   if (projectFileExists(CLASSIFICATION_FILE)) {
-    return JSON.parse(readProjectTextFile(CLASSIFICATION_FILE)) as QuestionClassification[];
+    return safeJsonParse(readProjectTextFile(CLASSIFICATION_FILE)) as QuestionClassification[];
   }
 
   const generatedClassification = buildHeuristicClassification(questionBank.questions);

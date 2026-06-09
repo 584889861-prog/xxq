@@ -28,7 +28,7 @@ import type {
 interface CreateMemoryRepositoryInput {
   username: string;
   password: string;
-  questions: Question[];
+  questions: Question[],
 }
 
 interface InternalAnswerRecord {
@@ -37,11 +37,11 @@ interface InternalAnswerRecord {
   isCorrect: boolean;
   elapsedSeconds: number;
   answeredAt: Date;
-  source: 'practice' | 'exam';
+  source: 'practice' | 'exam',
 }
 
 interface InternalExamSession extends ExamSession {
-  reports: ExamReport | null;
+  reports: ExamReport | null,
 }
 
 const DEFAULT_USER_ID = 1;
@@ -92,7 +92,7 @@ class MemoryRepository implements StudyRepository {
         difficulty: seedQuestion.classification.difficulty,
         source: '章节题',
         tags: seedQuestion.classification.tags,
-        state: this.getOrCreateState(DEFAULT_USER_ID, seedQuestion.question.questionNumber)
+        state: this.getOrCreateState(DEFAULT_USER_ID, seedQuestion.question.questionNumber),
       });
     }
   }
@@ -163,8 +163,8 @@ class MemoryRepository implements StudyRepository {
             text: option.text.trim(),
             html: option.html ?? option.text,
             isReference: option.isReference === true,
-            images: []
-          }))
+          images: [],
+        }))
         : existingQuestion.options,
       referenceAnswer: input.referenceAnswer ?? existingQuestion.referenceAnswer,
       answerText: input.answerText ?? existingQuestion.answerText,

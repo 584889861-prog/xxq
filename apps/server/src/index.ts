@@ -7,7 +7,7 @@ const repository = createMySqlRepository(config.database);
 const app = createApp({
   repository,
   sessionSecret: config.sessionSecret,
-  questionImagesDir: config.questionImagesDir
+  questionImagesDir: config.questionImagesDir,
 });
 
 app.listen(config.port, config.host, () => {

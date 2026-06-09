@@ -1,6 +1,7 @@
 import path from 'node:path';
 import sanitizeHtml from 'sanitize-html';
 import { readProjectTextFile } from './project-files.js';
+import { safeJsonParse } from '../utils/security-utils.js';
 import type {
   Question,
   QuestionBank,
@@ -21,7 +22,7 @@ export const QUESTION_TYPE_COUNTS: Record<QuestionType, number> = {
   多选: 273,
   填空: 50,
   拖拽: 31,
-  连线: 14
+  连线: 14,
 };
 
 const QUESTION_TYPE_COUNT_ENTRIES = [
@@ -30,7 +31,7 @@ const QUESTION_TYPE_COUNT_ENTRIES = [
   ['多选', QUESTION_TYPE_COUNTS.多选],
   ['填空', QUESTION_TYPE_COUNTS.填空],
   ['拖拽', QUESTION_TYPE_COUNTS.拖拽],
-  ['连线', QUESTION_TYPE_COUNTS.连线]
+  ['连线', QUESTION_TYPE_COUNTS.连线],
 ] as const satisfies readonly (readonly [QuestionType, number])[];
 
 const DEFAULT_BANK_META = {
@@ -38,7 +39,7 @@ const DEFAULT_BANK_META = {
   examId: 1337,
   title: '安全HCIP_V4.0（H12-725）练习题（2025）',
   total: 910,
-  typeCounts: QUESTION_TYPE_COUNTS
+  typeCounts: QUESTION_TYPE_COUNTS,
 };
 const EXPECTED_QUESTION_COUNT = 910;
 const QUESTION_IMAGE_FIELD = 'questionHtml';
@@ -51,7 +52,7 @@ const REFERENCE_ANSWER_PATTERN = /参考答案[：:]\s*([^<\r\n]+)/u;
 
 export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionBank {
   const rawContent = readProjectTextFile(fileUrlOrPath);
-  const rawQuestionBank = normalizeRawQuestionBankPayload(JSON.parse(rawContent) as RawQuestionBankPayload);
+  const rawQuestionBank = normalizeRawQuestionBankPayload(safeJsonParse(rawContent) as RawQuestionBankPayload);
   const questions = rawQuestionBank.questions.map((rawQuestion) => normalizeQuestion(rawQuestion));
   const typeCounts = countQuestionTypes(questions);
 
@@ -66,7 +67,7 @@ export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionB
     examId: rawQuestionBank.meta.examId,
     title: rawQuestionBank.meta.title,
     questions,
-    typeCounts
+    typeCounts,
   };
 }
 
@@ -85,7 +86,7 @@ export function normalizeQuestionImagesForStorage(rawImages: RawQuestionImageWit
       url: rawImage.url,
       relativePath: rawImage.relativePath,
       localPath: rawImage.localPath ?? '',
-      publicPath: rawImage.publicPath ?? `${QUESTION_IMAGE_PUBLIC_PATH_PREFIX}${path.basename(rawImage.relativePath)}`
+      publicPath: rawImage.publicPath ?? `${QUESTION_IMAGE_PUBLIC_PATH_PREFIX}${path.basename(rawImage.relativePath)}`,
     });
   }
 
@@ -128,7 +129,7 @@ function normalizeQuestion(rawQuestion: RawQuestion): Question {
     explanation: rawQuestion.explanation?.trim() ?? '',
     explanationHtml,
     answerConstraint: extractAnswerConstraint(rawQuestion.question),
-    images
+    images,
   };
 }
 
@@ -141,7 +142,7 @@ function normalizeOption(rawOption: RawQuestion['options'][number], images: Ques
     text: rawOption.text.trim(),
     html: normalizeHtmlWithImages(rawOption.html ?? rawOption.text, images, optionImages),
     isReference: rawOption.isReference === true,
-    images: optionImages
+    images: optionImages,
   };
 }
 
@@ -152,7 +153,7 @@ function normalizeRawQuestionBankPayload(rawQuestionBankPayload: RawQuestionBank
 
   return {
     meta: DEFAULT_BANK_META,
-    questions: rawQuestionBankPayload
+    questions: rawQuestionBankPayload,
   };
 }
 

@@ -27,7 +27,7 @@ import {
   Target,
   Timer,
   Trash2,
-  XCircle
+  XCircle,
 } from 'lucide-react';
 import {
   apiRequest,
@@ -41,7 +41,7 @@ import {
   StudyPlan,
   StudyQuestion,
   TodayStudyTask,
-  User
+  User,
 } from './api/client';
 
 type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
@@ -88,7 +88,7 @@ export function App() {
   async function refreshDashboard() {
     const [statsResponse, categoryResponse] = await Promise.all([
       apiRequest<StatsOverview>('/api/stats/overview'),
-      apiRequest<CategoryResponse>('/api/banks/1/categories')
+      apiRequest<CategoryResponse>('/api/banks/1/categories'),
     ]);
     setStats(statsResponse);
     setCategories(categoryResponse);
@@ -98,7 +98,7 @@ export function App() {
     setErrorMessage('');
     const response = await apiRequest<{ user: User }>('/api/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ username, password })
+      body: JSON.stringify({ username, password }),
     });
     setUser(response.user);
     await refreshDashboard();
@@ -118,7 +118,7 @@ export function App() {
     setErrorMessage('');
     const response = await apiRequest<{ session: PracticeSession }>('/api/practice/sessions', {
       method: 'POST',
-      body: JSON.stringify({ mode, limit: mode === 'wrong' || mode === 'favorite' ? 200 : 20, ...extra })
+      body: JSON.stringify({ mode, limit: mode === 'wrong' || mode === 'favorite' ? 200 : 20, ...extra }),
     });
     const questionsResponse = await apiRequest<{ questions: StudyQuestion[] }>(`/api/practice/sessions/${response.session.id}/questions`);
     setPracticeState({ session: response.session, questions: questionsResponse.questions, title });
@@ -131,8 +131,8 @@ export function App() {
       method: 'POST',
       body: JSON.stringify({
         questionCount: DEFAULT_EXAM_QUESTION_COUNT,
-        durationMinutes: DEFAULT_EXAM_DURATION_MINUTES
-      })
+        durationMinutes: DEFAULT_EXAM_DURATION_MINUTES,
+      }),
     });
     setExamState({ exam: response.exam, questions: response.questions, report: null });
     setActiveView('exam');
@@ -403,9 +403,9 @@ function PracticePanel({
           body: JSON.stringify({
             questionId: currentQuestion.id,
             answers: selectedAnswers,
-            elapsedSeconds: 0
-          })
-        }
+            elapsedSeconds: 0,
+          }),
+        },
       );
       setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question }));
       await onRefresh();
@@ -417,7 +417,7 @@ function PracticePanel({
   async function updateState(questionId: number, patch: Record<string, unknown>) {
     const response = await apiRequest<{ state: StudyQuestion['state'] }>(`/api/questions/${questionId}/state`, {
       method: 'PATCH',
-      body: JSON.stringify(patch)
+      body: JSON.stringify(patch),
     });
     setAnsweredQuestions((current) => {
       const existingQuestion = current[questionId];
@@ -437,7 +437,7 @@ function PracticePanel({
         : 'comments';
     await apiRequest(`/api/questions/${currentQuestion.id}/${endpoint}`, {
       method: 'POST',
-      body: JSON.stringify({ content: interactionText.trim() })
+      body: JSON.stringify({ content: interactionText.trim() }),
     });
     setInteractionText('');
     setInteractions(await apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`));
@@ -450,7 +450,7 @@ function PracticePanel({
     if (tool === 'summary') {
       const response = await apiRequest<{ content: string }>('/api/ai/summary', {
         method: 'POST',
-        body: JSON.stringify({ chapter: currentQuestion.chapter })
+        body: JSON.stringify({ chapter: currentQuestion.chapter }),
       });
       setAiContent(response.content);
       return;
@@ -458,7 +458,7 @@ function PracticePanel({
 
     const response = await apiRequest<{ content?: string; question?: { question: string; referenceAnswer: string; explanation: string } }>(`/api/ai/${tool}`, {
           method: 'POST',
-          body: JSON.stringify({ questionId: currentQuestion.id })
+          body: JSON.stringify({ questionId: currentQuestion.id }),
     });
     setAiContent(response.content ?? `${response.question?.question}\n参考答案：${response.question?.referenceAnswer}\n${response.question?.explanation}`);
   }
@@ -598,9 +598,9 @@ function ExamPanel({
           answers: examState.questions.map((question) => ({
             questionId: question.id,
             answers: answerMap[question.id] ?? [],
-            elapsedSeconds: 0
-          }))
-        })
+            elapsedSeconds: 0,
+          })),
+        }),
       });
       onExamChange({ ...examState, report: response.report });
       await onRefresh();
@@ -862,14 +862,14 @@ function QuestionBankPanel({
               field: image.field,
               url: image.url,
               relativePath: image.relativePath,
-              publicPath: image.publicPath
+              publicPath: image.publicPath,
             })),
           chapter: editDraft.chapter,
           knowledgePoint: editDraft.knowledgePoint,
           difficulty: editDraft.difficulty,
           source: editDraft.source,
-          tags: String(editDraft.tagsText ?? '').split(/[，,、\s]+/u).filter(Boolean)
-        })
+          tags: String(editDraft.tagsText ?? '').split(/[，,、\s]+/u).filter(Boolean),
+        }),
       });
       setSelectedQuestion(response.question);
       setQuestions((current) => current.map((question) => question.id === response.question.id ? response.question : question));
@@ -1030,7 +1030,7 @@ function StudyPlanPanel({
   async function loadPlan() {
     const [planResponse, taskResponse] = await Promise.all([
       apiRequest<{ plan: StudyPlan | null }>('/api/study-plan'),
-      apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today')
+      apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today'),
     ]);
     setPlan(planResponse.plan);
     setTask(taskResponse.task);
@@ -1045,7 +1045,7 @@ function StudyPlanPanel({
     try {
       const response = await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
         method: 'PUT',
-        body: JSON.stringify({ examDate, dailyGoal, reminderTime })
+        body: JSON.stringify({ examDate, dailyGoal, reminderTime }),
       });
       setPlan(response.plan);
       await loadPlan();

@@ -14,7 +14,7 @@ export const CHAPTERS = [
   'DDoS 与流量清洗',
   'WAF、云安全与安全产品场景',
   '威胁检测、沙箱与安全联动',
-  '日志审计、主机运维与诊断'
+  '日志审计、主机运维与诊断',
 ] as const;
 
 type ChapterName = (typeof CHAPTERS)[number];
@@ -91,7 +91,7 @@ const HIGH_FREQUENCY_CHAPTERS = new Set<ChapterName>([
   'DDoS 与流量清洗',
   '入侵防御、漏洞与攻击基础',
   '内容安全与上网行为管控',
-  '安全策略与访问控制'
+  '安全策略与访问控制',
 ]);
 
 export function buildHeuristicClassification(questions: Question[]): QuestionClassification[] {

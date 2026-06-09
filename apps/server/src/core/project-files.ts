@@ -3,7 +3,7 @@ import {
   mkdirSync as unsafeMkdirSync,
   readFileSync as unsafeReadFileSync,
   realpathSync as unsafeRealpathSync,
-  writeFileSync as unsafeWriteFileSync
+  writeFileSync as unsafeWriteFileSync,
 } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

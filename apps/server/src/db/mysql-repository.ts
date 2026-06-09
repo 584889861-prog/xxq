@@ -3,6 +3,7 @@ import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
+import { safeJsonParse } from '../utils/security-utils.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -450,7 +451,7 @@ class MySqlRepository implements StudyRepository {
       correctCount,
       score: toRate(correctCount, questionIds.length),
       elapsedSeconds,
-      wrongQuestionIds
+      wrongQuestionIds,
     };
 
     await this.pool.execute(
@@ -610,13 +611,13 @@ class MySqlRepository implements StudyRepository {
     const state = await this.getQuestionState(input.userId, input.questionId);
     const updatedQuestion = {
       ...question,
-      state
+      state,
     };
 
     return {
       result,
       question: updatedQuestion,
-      state
+      state,
     };
   }
 
@@ -1002,7 +1003,7 @@ function parseJsonNumberArray(value: unknown): number[] {
   if (typeof value !== 'string') {
     return [];
   }
-  const parsedValue = JSON.parse(value) as unknown;
+  const parsedValue = safeJsonParse(value) as unknown;
   if (!Array.isArray(parsedValue)) {
     return [];
   }

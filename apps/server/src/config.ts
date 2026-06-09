@@ -30,13 +30,13 @@ export function loadConfig(): AppConfig {
       port: numberFromEnv('DB_PORT', 3306),
       user: requiredEnv('DB_USER'),
       password: requiredEnv('DB_PASSWORD'),
-      database: requiredEnv('DB_NAME')
+      database: requiredEnv('DB_NAME'),
     },
     admin: {
       username: process.env.ADMIN_USERNAME ?? 'admin',
-      password: requiredEnv('ADMIN_PASSWORD')
+      password: requiredEnv('ADMIN_PASSWORD'),
     },
-    questionImagesDir: process.env.QUESTION_IMAGES_DIR ?? 'images'
+    questionImagesDir: process.env.QUESTION_IMAGES_DIR ?? 'images',
   };
 }
 
