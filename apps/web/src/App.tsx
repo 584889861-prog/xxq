@@ -856,7 +856,14 @@ function QuestionBankPanel({
           answerHtml: editDraft.answerHtml,
           explanation: editDraft.explanation,
           explanationHtml: editDraft.explanationHtml,
-          images: (editDraft.images ?? []).filter((image) => image.url && IMAGE_RELATIVE_PATH_PATTERN.test(image.relativePath)),
+          images: (editDraft.images ?? [])
+            .filter((image) => image.url && IMAGE_RELATIVE_PATH_PATTERN.test(image.relativePath))
+            .map((image) => ({
+              field: image.field,
+              url: image.url,
+              relativePath: image.relativePath,
+              publicPath: image.publicPath
+            })),
           chapter: editDraft.chapter,
           knowledgePoint: editDraft.knowledgePoint,
           difficulty: editDraft.difficulty,
@@ -993,7 +1000,6 @@ function QuestionImageEditor({ images, onChange }: { images: QuestionImage[]; on
           </select>
           <input value={image.url} placeholder="url" onChange={(event) => updateImage(imageIndex, { url: event.target.value })} />
           <input value={image.relativePath} placeholder="relativePath" onChange={(event) => updateImage(imageIndex, { relativePath: event.target.value })} />
-          <input value={image.localPath} placeholder="localPath" onChange={(event) => updateImage(imageIndex, { localPath: event.target.value })} />
           {IMAGE_RELATIVE_PATH_PATTERN.test(image.relativePath) && <img src={publicPathForRelativePath(image.relativePath)} alt="" />}
           <button type="button" onClick={() => removeImage(imageIndex)} title="删除图片"><Trash2 size={17} /></button>
         </div>

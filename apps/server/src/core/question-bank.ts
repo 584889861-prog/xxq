@@ -191,10 +191,17 @@ function normalizeHtmlWithImages(html: string, allImages: QuestionImage[], field
 
 function rewriteImageReferences(html: string, images: QuestionImage[]): string {
   let rewrittenHtml = html;
+  const processedReferences = new Set<string>();
 
   for (const image of images) {
-    rewrittenHtml = rewrittenHtml.split(image.url).join(image.publicPath);
-    rewrittenHtml = rewrittenHtml.split(image.relativePath).join(image.publicPath);
+    if (!processedReferences.has(image.relativePath)) {
+      rewrittenHtml = rewrittenHtml.split(image.relativePath).join(image.publicPath);
+      processedReferences.add(image.relativePath);
+    }
+    if (!processedReferences.has(image.url)) {
+      rewrittenHtml = rewrittenHtml.split(image.url).join(image.publicPath);
+      processedReferences.add(image.url);
+    }
   }
 
   return rewrittenHtml;

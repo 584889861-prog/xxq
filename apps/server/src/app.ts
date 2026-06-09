@@ -62,9 +62,8 @@ const QUESTION_IMAGE_SCHEMA = z.object({
   field: z.string().regex(/^(questionHtml|answerHtml|explanationHtml|option:[A-Z0-9_-]+)$/u),
   url: z.string().url(),
   relativePath: z.string().regex(/^images\/[^/\\]+$/u),
-  localPath: z.string().max(1000).optional(),
   publicPath: z.string().regex(/^\/question-images\/[^/\\]+$/u).optional()
-});
+}).strict();
 
 const UPDATE_QUESTION_SCHEMA = z.object({
   question: z.string().min(1).optional(),

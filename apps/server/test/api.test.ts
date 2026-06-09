@@ -182,14 +182,12 @@ describe('api', () => {
           {
             field: 'questionHtml',
             url: 'https://img.xiaoqiqiao.com/tiku/1337/test-question.png',
-            relativePath: 'images/test-question.png',
-            localPath: 'D:\\IDEA\\xqq\\images\\test-question.png'
+            relativePath: 'images/test-question.png'
           },
           {
             field: 'answerHtml',
             url: 'https://img.xiaoqiqiao.com/tiku/1337/test-answer.png',
-            relativePath: 'images/test-answer.png',
-            localPath: 'D:\\IDEA\\xqq\\images\\test-answer.png'
+            relativePath: 'images/test-answer.png'
           }
         ]
       })
@@ -199,16 +197,36 @@ describe('api', () => {
       expect.objectContaining({
         field: 'questionHtml',
         relativePath: 'images/test-question.png',
-        localPath: 'D:\\IDEA\\xqq\\images\\test-question.png',
+        localPath: '',
         publicPath: '/question-images/test-question.png'
       }),
       expect.objectContaining({
         field: 'answerHtml',
         relativePath: 'images/test-answer.png',
-        localPath: 'D:\\IDEA\\xqq\\images\\test-answer.png',
+        localPath: '',
         publicPath: '/question-images/test-answer.png'
       })
     ]);
+  });
+
+  it('rejects client-supplied local image paths', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent
+      .patch('/api/questions/1')
+      .send({
+        images: [
+          {
+            field: 'questionHtml',
+            url: 'https://img.xiaoqiqiao.com/tiku/1337/test-question.png',
+            relativePath: 'images/test-question.png',
+            localPath: 'D:\\IDEA\\xqq\\images\\test-question.png'
+          }
+        ]
+      })
+      .expect(400);
   });
 
   it('creates filtered practice sessions for knowledge point, unattempted, high frequency, and due review', async () => {

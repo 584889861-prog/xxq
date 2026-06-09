@@ -51,8 +51,10 @@ describe('question bank parser', () => {
         publicPath: '/question-images/1677464907-bc7a6703d03c.png'
       })
     ]));
-    expect(questionWithAnswerImage?.answerHtml).toContain('/question-images/1678076384-b2541d891289.png');
+    expect(questionWithAnswerImage?.answerHtml).toContain('src="/question-images/1678076384-b2541d891289.png"');
     expect(questionWithAnswerImage?.explanationHtml).toContain('/question-images/1678076384-b2541d891289.png');
+    expect(questionWithAnswerImage?.answerHtml).not.toContain('/question-/');
+    expect(questionWithAnswerImage?.explanationHtml).not.toContain('/question-/');
     expect(questionWithAnswerImage?.images).toEqual(expect.arrayContaining([
       expect.objectContaining({ field: 'answerHtml', localPath: expect.stringContaining('1678076384-b2541d891289.png') }),
       expect.objectContaining({ field: 'explanationHtml', localPath: expect.stringContaining('1678076384-b2541d891289.png') })

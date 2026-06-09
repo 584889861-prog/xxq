@@ -140,7 +140,7 @@ export interface UpdateQuestionInput {
     html?: string;
     isReference?: boolean;
   }>;
-  images?: Array<Pick<QuestionImage, 'field' | 'url' | 'relativePath'> & Partial<Pick<QuestionImage, 'localPath' | 'publicPath'>>>;
+  images?: Array<Pick<QuestionImage, 'field' | 'url' | 'relativePath'> & Partial<Pick<QuestionImage, 'publicPath'>>>;
   referenceAnswer?: string;
   answerText?: string;
   answerHtml?: string;
