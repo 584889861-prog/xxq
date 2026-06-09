@@ -43,6 +43,7 @@ import {
   TodayStudyTask,
   User,
 } from './api/client';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from './constants';
 
 type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
 type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'reviewDue' | 'repeat';
@@ -59,8 +60,7 @@ interface ExamState {
   report: ExamReport | null;
 }
 
-const DEFAULT_EXAM_QUESTION_COUNT = 60;
-const DEFAULT_EXAM_DURATION_MINUTES = 90;
+
 const QUESTION_IMAGE_FIELDS = ['questionHtml', 'answerHtml', 'explanationHtml'] as const;
 const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
 
@@ -118,11 +118,17 @@ export function App() {
     setErrorMessage('');
     const response = await apiRequest<{ session: PracticeSession }>('/api/practice/sessions', {
       method: 'POST',
-      body: JSON.stringify({ mode, limit: mode === 'wrong' || mode === 'favorite' ? 200 : 20, ...extra }),
+      body: JSON.stringify({ mode, limit: mode === 'wrong' || mode === 'favorite' ? PRACTICE_LIMITS.WRONG_FAVORITE_MAX : PRACTICE_LIMITS.DEFAULT_BATCH_SIZE, ...extra }),
     });
     const questionsResponse = await apiRequest<{ questions: StudyQuestion[] }>(`/api/practice/sessions/${response.session.id}/questions`);
     setPracticeState({ session: response.session, questions: questionsResponse.questions, title });
-    setActiveView(mode === 'wrong' ? 'wrong' : mode === 'favorite' ? 'favorite' : 'practice');
+    let viewName: ViewName = 'practice';
+    if (mode === 'wrong') {
+      viewName = 'wrong';
+    } else if (mode === 'favorite') {
+      viewName = 'favorite';
+    }
+    setActiveView(viewName);
   }
 
   async function startExam() {
@@ -130,8 +136,8 @@ export function App() {
     const response = await apiRequest<{ exam: ExamSession; questions: StudyQuestion[] }>('/api/exams', {
       method: 'POST',
       body: JSON.stringify({
-        questionCount: DEFAULT_EXAM_QUESTION_COUNT,
-        durationMinutes: DEFAULT_EXAM_DURATION_MINUTES,
+        questionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+        durationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
       }),
     });
     setExamState({ exam: response.exam, questions: response.questions, report: null });
@@ -781,7 +787,7 @@ function AnswerControl({
               }}
             />
             <span>{option.key && question.type !== '判断' ? `${option.key}. ` : ''}{option.text}</span>
-            <ImageGallery images={option.images ?? question.images.filter((image) => image.field === `option:${option.key}`)} />
+            <ImageGallery images={option.images} />
           </label>
         );
       })}
@@ -1024,8 +1030,8 @@ function StudyPlanPanel({
   const [plan, setPlan] = useState<StudyPlan | null>(null);
   const [task, setTask] = useState<TodayStudyTask | null>(null);
   const [examDate, setExamDate] = useState('2026-07-09');
-  const [dailyGoal, setDailyGoal] = useState(60);
-  const [reminderTime, setReminderTime] = useState('20:30');
+  const [dailyGoal, setDailyGoal] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL);
+  const [reminderTime, setReminderTime] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
 
   async function loadPlan() {
     const [planResponse, taskResponse] = await Promise.all([

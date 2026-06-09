@@ -47,7 +47,8 @@ export function createMySqlRepository(config: MySqlRepositoryConfig): StudyRepos
     charset: 'utf8mb4',
     waitForConnections: true,
     connectionLimit: 10,
-    namedPlaceholders: false
+    namedPlaceholders: false,
+    multipleStatements: false // 显式禁用,防止SQL注入风险
   });
 
   return new MySqlRepository(pool);
@@ -339,11 +340,14 @@ class MySqlRepository implements StudyRepository {
     }
     if (input.mastery !== undefined) {
       const currentState = await this.getQuestionState(input.userId, input.questionId);
-      const reviewLevel = input.mastery === '掌握'
-        ? Math.max(currentState.reviewLevel, 2)
-        : input.mastery === '模糊'
-          ? Math.max(currentState.reviewLevel, 1)
-          : 0;
+      let reviewLevel: number;
+      if (input.mastery === '掌握') {
+        reviewLevel = Math.max(currentState.reviewLevel, 2);
+      } else if (input.mastery === '模糊') {
+        reviewLevel = Math.max(currentState.reviewLevel, 1);
+      } else {
+        reviewLevel = 0;
+      }
       const nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, reviewLevel) : currentState.nextReviewAt;
       await this.pool.execute(
         'UPDATE user_question_state SET mastery = ?, review_level = ?, next_review_at = ? WHERE user_id = ? AND question_id = ?',

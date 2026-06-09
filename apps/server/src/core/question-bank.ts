@@ -2,6 +2,7 @@ import path from 'node:path';
 import sanitizeHtml from 'sanitize-html';
 import { readProjectTextFile } from './project-files.js';
 import { safeJsonParse } from '../utils/security-utils.js';
+import { QUESTION_BANK_CONSTANTS, QUESTION_TYPE_COUNTS } from '../constants.js';
 import type {
   Question,
   QuestionBank,
@@ -16,14 +17,7 @@ import type {
 type RawQuestionBankPayload = RawQuestionBankFile | RawQuestion[];
 type RawQuestionImageWithField = RawQuestionImage & { field: string; publicPath?: string };
 
-export const QUESTION_TYPE_COUNTS: Record<QuestionType, number> = {
-  判断: 271,
-  单选: 271,
-  多选: 273,
-  填空: 50,
-  拖拽: 31,
-  连线: 14,
-};
+
 
 const QUESTION_TYPE_COUNT_ENTRIES = [
   ['判断', QUESTION_TYPE_COUNTS.判断],
@@ -35,13 +29,13 @@ const QUESTION_TYPE_COUNT_ENTRIES = [
 ] as const satisfies readonly (readonly [QuestionType, number])[];
 
 const DEFAULT_BANK_META = {
-  sourceUrl: 'https://www.xiaoqiqiao.com/new_yun/#/examPage?type=practice&exam_id=1337',
-  examId: 1337,
-  title: '安全HCIP_V4.0（H12-725）练习题（2025）',
-  total: 910,
+  sourceUrl: QUESTION_BANK_CONSTANTS.SOURCE_URL,
+  examId: QUESTION_BANK_CONSTANTS.EXAM_ID,
+  title: QUESTION_BANK_CONSTANTS.BANK_TITLE,
+  total: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
   typeCounts: QUESTION_TYPE_COUNTS,
 };
-const EXPECTED_QUESTION_COUNT = 910;
+const EXPECTED_QUESTION_COUNT = QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
 const QUESTION_IMAGE_FIELD = 'questionHtml';
 const ANSWER_IMAGE_FIELD = 'answerHtml';
 const EXPLANATION_IMAGE_FIELD = 'explanationHtml';

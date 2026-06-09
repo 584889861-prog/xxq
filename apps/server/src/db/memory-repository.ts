@@ -285,7 +285,13 @@ class MemoryRepository implements StudyRepository {
     }
     if (input.mastery !== undefined) {
       state.mastery = input.mastery;
-      state.reviewLevel = input.mastery === '掌握' ? Math.max(state.reviewLevel, 2) : input.mastery === '模糊' ? Math.max(state.reviewLevel, 1) : 0;
+      if (input.mastery === '掌握') {
+        state.reviewLevel = Math.max(state.reviewLevel, 2);
+      } else if (input.mastery === '模糊') {
+        state.reviewLevel = Math.max(state.reviewLevel, 1);
+      } else {
+        state.reviewLevel = 0;
+      }
       state.nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, state.reviewLevel) : state.nextReviewAt;
     }
     if (input.reviewLevel !== undefined) {
@@ -644,7 +650,7 @@ class MemoryRepository implements StudyRepository {
       questionId: input.questionId,
       userId: input.userId,
       content: input.content,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
     };
     this.nextInteractionId += 1;
     bucket.unshift(interaction);

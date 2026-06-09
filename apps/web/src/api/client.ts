@@ -8,6 +8,10 @@ export interface QuestionOption {
   text: string;
   html: string;
   isReference: boolean;
+  /**
+   * 选项专属图片列表,由后端保证正确填充
+   * 不应依赖前端 fallback 逻辑
+   */
   images: QuestionImage[];
 }
 

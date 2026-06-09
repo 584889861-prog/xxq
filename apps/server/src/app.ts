@@ -3,6 +3,7 @@ import session from 'express-session';
 import cors from 'cors';
 import path from 'node:path';
 import { z } from 'zod';
+import { PRACTICE_LIMITS, EXAM_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
 import type { AppUser, MasteryState, PracticeMode, StudyQuestion, StudyRepository } from './db/repository.js';
 
 interface CreateAppInput {
@@ -22,7 +23,7 @@ const LOGIN_SCHEMA = z.object({
 
 const CREATE_PRACTICE_SCHEMA = z.object({
   mode: z.enum(['sequential', 'random', 'chapter', 'knowledge', 'wrong', 'favorite', 'unattempted', 'highFrequency', 'reviewDue', 'repeat']),
-  limit: z.number().int().positive().max(910).optional(),
+  limit: z.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
   chapter: z.string().optional(),
   knowledgePoint: z.string().optional(),
   type: z.string().optional(),
@@ -55,7 +56,7 @@ const SEARCH_QUESTIONS_SCHEMA = z.object({
   source: z.string().optional(),
   tag: z.string().optional(),
   scope: z.enum(['wrong', 'favorite', 'unattempted', 'highFrequency', 'reviewDue']).optional(),
-  limit: z.coerce.number().int().positive().max(910).optional(),
+  limit: z.coerce.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
 });
 
 const QUESTION_IMAGE_SCHEMA = z.object({
@@ -90,7 +91,7 @@ const UPDATE_QUESTION_SCHEMA = z.object({
 
 const STUDY_PLAN_SCHEMA = z.object({
   examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
-  dailyGoal: z.number().int().positive().max(500),
+  dailyGoal: z.number().int().positive().max(STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL),
   reminderTime: z.string().regex(/^\d{2}:\d{2}$/u).nullable().optional(),
 });
 
@@ -107,8 +108,8 @@ const AI_SUMMARY_SCHEMA = z.object({
 });
 
 const CREATE_EXAM_SCHEMA = z.object({
-  questionCount: z.number().int().positive().max(910).default(60),
-  durationMinutes: z.number().int().positive().max(600).default(90),
+  questionCount: z.number().int().positive().max(EXAM_CONSTANTS.MAX_QUESTION_COUNT).default(EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT),
+  durationMinutes: z.number().int().positive().max(EXAM_CONSTANTS.MAX_DURATION_MINUTES).default(EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES),
 });
 
 const SUBMIT_EXAM_SCHEMA = z.object({
@@ -134,7 +135,7 @@ export function createApp(input: CreateAppInput): express.Express {
       httpOnly: true,
       sameSite: 'lax',
       secure: false,
-      maxAge: 1000 * 60 * 60 * 24 * 30
+      maxAge: 1000 * 60 * 60 * 24 * 30,
     }
   }));
 
@@ -142,7 +143,7 @@ export function createApp(input: CreateAppInput): express.Express {
     app.use('/question-images', express.static(path.resolve(input.questionImagesDir), {
       index: false,
       immutable: true,
-      maxAge: '30d'
+      maxAge: '30d',
     }));
   }
 
@@ -506,7 +507,7 @@ function serializeQuestion(question: StudyQuestion, includeAnswer: boolean) {
     difficulty: question.difficulty,
     tags: question.tags,
     source: question.source,
-    state: question.state
+    state: question.state,
   };
 
   if (!includeAnswer) {
@@ -519,7 +520,7 @@ function serializeQuestion(question: StudyQuestion, includeAnswer: boolean) {
     answerText: question.answerText,
     answerHtml: question.answerHtml,
     explanation: question.explanation,
-    explanationHtml: question.explanationHtml
+    explanationHtml: question.explanationHtml,
   };
 }
 
@@ -545,6 +546,7 @@ function buildChapterSummary(chapter: string, questions: StudyQuestion[]): strin
   return `${chapter} 知识点总结：重点关注 ${knowledgePoints.join('、') || '当前章节核心概念'}。建议先刷未做题，再复刷错题和高频题，最后用模拟考试检验掌握情况。`;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- Express error handler signature requires 4 parameters
 function handleError(error: unknown, _request: Request, response: Response, _next: NextFunction): void {
   if (error instanceof z.ZodError) {
     response.status(400).json({ message: '请求参数不合法', issues: error.issues });
