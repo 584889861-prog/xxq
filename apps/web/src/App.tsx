@@ -1000,6 +1000,7 @@ function QuestionImageEditor({ images, onChange }: { images: QuestionImage[]; on
           </select>
           <input value={image.url} placeholder="url" onChange={(event) => updateImage(imageIndex, { url: event.target.value })} />
           <input value={image.relativePath} placeholder="relativePath" onChange={(event) => updateImage(imageIndex, { relativePath: event.target.value })} />
+          <input value={image.localPath} placeholder="localPath" onChange={(event) => updateImage(imageIndex, { localPath: event.target.value })} />
           {IMAGE_RELATIVE_PATH_PATTERN.test(image.relativePath) && <img src={publicPathForRelativePath(image.relativePath)} alt="" />}
           <button type="button" onClick={() => removeImage(imageIndex)} title="删除图片"><Trash2 size={17} /></button>
         </div>
