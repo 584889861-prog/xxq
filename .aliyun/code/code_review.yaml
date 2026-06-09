@@ -1,0 +1,23 @@
+reviews:
+  # files that ignore to review, glob pattern
+  ignores:
+    - myfile.txt
+    - myfolder/
+    - "*.log"
+    - "**/logs"
+    - /debug.log
+  # basic config
+  language: "zh-CN" # 可选值 [zh-CN|en-US]
+  problem_level: "CRITICAL" # 可选值 [BLOCKER|CRITICAL|MAJOR|MINOR] 
+  review_mode: "DEFAULT" # 可选值 [DEFAULT|BY_COMMIT]
+  enable_review_commit_message: true # 仅当 review_mode 为 BY_COMMIT 时生效，可选值 [true|false]
+  # instructions match specify file path
+  path_instructions:
+    - path: "**/*.js"
+      instructions: 'Review the JavaScript code against the Alibaba JavaScript style
+      guide and point out any mismatches'
+    - path: "tests/**.*"
+      instructions: |-
+        Review the following unit test code written using the Mocha test library. Ensure that:
+        - The code adheres to best practices associated with Mocha.
+        - Descriptive test names are used to clearly convey the intent of each test.
