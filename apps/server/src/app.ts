@@ -3,6 +3,7 @@ import session from 'express-session';
 import cors from 'cors';
 import path from 'node:path';
 import { z } from 'zod';
+import type { StudyAiAssistant } from './ai/openai-compatible-client.js';
 import { PRACTICE_LIMITS, EXAM_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
 import type { AppUser, MasteryState, PracticeMode, StudyQuestion, StudyRepository } from './db/repository.js';
 
@@ -10,6 +11,7 @@ interface CreateAppInput {
   repository: StudyRepository;
   sessionSecret: string;
   questionImagesDir?: string;
+  aiAssistant?: StudyAiAssistant;
 }
 
 interface AuthenticatedRequest extends Request {
@@ -430,7 +432,12 @@ export function createApp(input: CreateAppInput): express.Express {
         response.status(404).json({ message: '题目不存在' });
         return;
       }
-      response.json({ content: buildLocalExplanation(question) });
+      const content = await runAiAssistant(
+        () => input.aiAssistant?.explainQuestion(question),
+        () => buildLocalExplanation(question),
+        'explain question'
+      );
+      response.json({ content });
     } catch (error) {
       next(error);
     }
@@ -444,7 +451,12 @@ export function createApp(input: CreateAppInput): express.Express {
         response.status(404).json({ message: '题目不存在' });
         return;
       }
-      response.json({ question: buildSimilarQuestion(question) });
+      const similarQuestion = await runAiAssistant(
+        () => input.aiAssistant?.createSimilarQuestion(question),
+        () => buildSimilarQuestion(question),
+        'create similar question'
+      );
+      response.json({ question: similarQuestion });
     } catch (error) {
       next(error);
     }
@@ -458,7 +470,12 @@ export function createApp(input: CreateAppInput): express.Express {
         chapter: body.chapter,
         limit: 20
       });
-      response.json({ content: buildChapterSummary(body.chapter, questions) });
+      const content = await runAiAssistant(
+        () => input.aiAssistant?.summarizeChapter(body.chapter, questions),
+        () => buildChapterSummary(body.chapter, questions),
+        'summarize chapter'
+      );
+      response.json({ content });
     } catch (error) {
       next(error);
     }
@@ -544,6 +561,20 @@ function buildSimilarQuestion(question: StudyQuestion) {
 function buildChapterSummary(chapter: string, questions: StudyQuestion[]): string {
   const knowledgePoints = [...new Set(questions.map((question) => question.knowledgePoint))].slice(0, 8);
   return `${chapter} 知识点总结：重点关注 ${knowledgePoints.join('、') || '当前章节核心概念'}。建议先刷未做题，再复刷错题和高频题，最后用模拟考试检验掌握情况。`;
+}
+
+async function runAiAssistant<T>(assistantCall: () => Promise<T> | undefined, fallback: () => T, taskName: string): Promise<T> {
+  try {
+    const assistantResult = assistantCall();
+    if (!assistantResult) {
+      return fallback();
+    }
+
+    return await assistantResult;
+  } catch (error) {
+    console.error(`AI assistant failed to ${taskName}:`, error instanceof Error ? error.message : error);
+    return fallback();
+  }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Express error handler signature requires 4 parameters

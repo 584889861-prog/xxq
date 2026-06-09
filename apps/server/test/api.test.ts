@@ -295,4 +295,36 @@ describe('api', () => {
     expect(similarResponse.body.question.question).toContain('类似题');
     expect(summaryResponse.body.content).toContain('知识点');
   });
+
+  it('uses configured AI assistant for study assistance', async () => {
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        async explainQuestion() {
+          return '模型讲题结果';
+        },
+        async createSimilarQuestion() {
+          return {
+            question: '模型生成类似题',
+            referenceAnswer: 'A',
+            explanation: '模型类似题解析',
+          };
+        },
+        async summarizeChapter() {
+          return '模型章节总结';
+        },
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
+    const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+
+    expect(explainResponse.body.content).toBe('模型讲题结果');
+    expect(similarResponse.body.question.question).toBe('模型生成类似题');
+    expect(summaryResponse.body.content).toBe('模型章节总结');
+  });
 });

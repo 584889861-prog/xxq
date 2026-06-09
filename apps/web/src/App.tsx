@@ -47,11 +47,14 @@ import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from './constan
 
 type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
 type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'reviewDue' | 'repeat';
+type PracticeRunMode = 'normal' | 'memorize' | 'speed';
+type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMasked' | 'answerMasked' | 'explanationMasked';
 
 interface PracticeState {
   session: PracticeSession;
   questions: StudyQuestion[];
   title: string;
+  runMode: PracticeRunMode;
 }
 
 interface ExamState {
@@ -63,6 +66,16 @@ interface ExamState {
 
 const QUESTION_IMAGE_FIELDS = ['questionHtml', 'answerHtml', 'explanationHtml'] as const;
 const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
+const SPEED_ANSWER_KEYS = ['A', 'B', 'C', 'D'] as const;
+const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
+const MASTERY_LEVELS = [
+  { score: 0, label: '未做' },
+  { score: 1, label: '完全不会' },
+  { score: 2, label: '有印象' },
+  { score: 3, label: '模糊' },
+  { score: 4, label: '基本会' },
+  { score: 5, label: '已掌握' },
+] as const;
 
 export function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -114,14 +127,14 @@ export function App() {
     setActiveView('dashboard');
   }
 
-  async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}) {
+  async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
     setErrorMessage('');
     const response = await apiRequest<{ session: PracticeSession }>('/api/practice/sessions', {
       method: 'POST',
       body: JSON.stringify({ mode, limit: mode === 'wrong' || mode === 'favorite' ? PRACTICE_LIMITS.WRONG_FAVORITE_MAX : PRACTICE_LIMITS.DEFAULT_BATCH_SIZE, ...extra }),
     });
     const questionsResponse = await apiRequest<{ questions: StudyQuestion[] }>(`/api/practice/sessions/${response.session.id}/questions`);
-    setPracticeState({ session: response.session, questions: questionsResponse.questions, title });
+    setPracticeState({ session: response.session, questions: questionsResponse.questions, title, runMode });
     let viewName: ViewName = 'practice';
     if (mode === 'wrong') {
       viewName = 'wrong';
@@ -168,6 +181,12 @@ export function App() {
           </button>
           <button className={activeView === 'practice' ? 'active' : ''} onClick={() => startPractice('sequential', '顺序刷题')}>
             <Play size={18} /> 顺序刷题
+          </button>
+          <button onClick={() => startPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
+            <BookOpen size={18} /> 背题模式
+          </button>
+          <button onClick={() => startPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
+            <Target size={18} /> 秒刷模式
           </button>
           <button onClick={() => startPractice('random', '随机刷题')}>
             <RefreshCcw size={18} /> 随机刷题
@@ -287,7 +306,7 @@ function Dashboard({
 }: {
   stats: StatsOverview | null;
   categories: CategoryResponse | null;
-  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onStartExam: () => Promise<void>;
   onRefresh: () => Promise<void>;
 }) {
@@ -321,9 +340,38 @@ function Dashboard({
         <button onClick={() => onStartPractice('reviewDue', '今日待复习')}>
           <CalendarDays size={18} /> 待复习
         </button>
+        <button onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
+          <BookOpen size={18} /> 背题模式
+        </button>
+        <button onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
+          <Target size={18} /> 秒刷模式
+        </button>
         <button onClick={onStartExam}>
           <Timer size={18} /> 模拟考试
         </button>
+      </div>
+      <div className="studyModeGrid">
+        <div className="studyModePanel">
+          <div>
+            <strong>今日复习中心</strong>
+            <span>错题 {stats?.wrongCount ?? 0} 道，今日已刷 {stats?.todayAnswered ?? 0} 道</span>
+          </div>
+          <button onClick={() => onStartPractice('reviewDue', '今日待复习', { skipMastered: true })}>开始</button>
+        </div>
+        <div className="studyModePanel">
+          <div>
+            <strong>智能组题</strong>
+            <span>未掌握、反复错题、高频题优先，自动跳过已掌握题</span>
+          </div>
+          <button onClick={() => onStartPractice('repeat', '智能强化组题', { skipMastered: true })}>组题</button>
+        </div>
+        <div className="studyModePanel">
+          <div>
+            <strong>艾宾浩斯复习</strong>
+            <span>{REVIEW_INTERVAL_TEXT}</span>
+          </div>
+          <button onClick={() => onStartPractice('reviewDue', '艾宾浩斯复习')}>复习</button>
+        </div>
       </div>
       <div className="sectionSplit">
         <div>
@@ -370,20 +418,29 @@ function PracticePanel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<number, StudyQuestion>>({});
+  const [questionStateOverrides, setQuestionStateOverrides] = useState<Record<number, StudyQuestion['state']>>({});
   const [answerMode, setAnswerMode] = useState<'immediate' | 'batch'>('immediate');
   const [showBatchAnswers, setShowBatchAnswers] = useState(false);
+  const [memorizeDisplayMode, setMemorizeDisplayMode] = useState<MemorizeDisplayMode>('questionFirst');
+  const [isAnswerRevealed, setIsAnswerRevealed] = useState(false);
+  const [isExplanationRevealed, setIsExplanationRevealed] = useState(false);
+  const [areOptionsRevealed, setAreOptionsRevealed] = useState(false);
   const [interactionText, setInteractionText] = useState('');
   const [interactionType, setInteractionType] = useState<'notes' | 'feedback' | 'comments'>('notes');
   const [interactions, setInteractions] = useState<QuestionInteractions | null>(null);
   const [aiContent, setAiContent] = useState('');
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
+  const isMemorizeMode = practiceState.runMode === 'memorize';
+  const isSpeedMode = practiceState.runMode === 'speed';
 
   useEffect(() => {
     setCurrentIndex(0);
     setSelectedAnswers([]);
     setAnsweredQuestions({});
+    setQuestionStateOverrides({});
     setShowBatchAnswers(false);
+    resetStudyModeRevealState();
   }, [practiceState.session.id]);
 
   useEffect(() => {
@@ -396,6 +453,72 @@ function PracticePanel({
       .then(setInteractions)
       .catch(() => setInteractions(null));
   }, [currentQuestion?.id]);
+
+  useEffect(() => {
+    if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
+      return;
+    }
+    const activeQuestion = currentQuestion;
+
+    function handleKeyboardShortcut(event: KeyboardEvent) {
+      const eventTarget = event.target as HTMLElement | null;
+      if (eventTarget?.closest('input, textarea, select')) {
+        return;
+      }
+
+      const normalizedKey = event.key.toUpperCase();
+      if (normalizedKey === 'ARROWRIGHT') {
+        event.preventDefault();
+        goToQuestion(currentIndex + 1);
+        return;
+      }
+      if (normalizedKey === 'ARROWLEFT') {
+        event.preventDefault();
+        goToQuestion(currentIndex - 1);
+        return;
+      }
+      if (normalizedKey === 'ENTER' && isSpeedMode && selectedAnswers.length > 0 && !answeredQuestion) {
+        event.preventDefault();
+        void submitAnswer();
+        return;
+      }
+      if (!SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number])) {
+        return;
+      }
+
+      const targetOption = activeQuestion.options.find((option) => option.key.toUpperCase() === normalizedKey);
+      if (!targetOption) {
+        return;
+      }
+
+      event.preventDefault();
+      if (activeQuestion.type === '多选') {
+        setSelectedAnswers((currentAnswers) => (
+          currentAnswers.includes(targetOption.key)
+            ? currentAnswers.filter((answer) => answer !== targetOption.key)
+            : [...currentAnswers, targetOption.key]
+        ));
+      } else {
+        setSelectedAnswers(activeQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyboardShortcut);
+    return () => window.removeEventListener('keydown', handleKeyboardShortcut);
+  }, [answeredQuestion, currentIndex, currentQuestion, isMemorizeMode, isSpeedMode, selectedAnswers]);
+
+  function resetStudyModeRevealState() {
+    setIsAnswerRevealed(false);
+    setIsExplanationRevealed(false);
+    setAreOptionsRevealed(false);
+  }
+
+  function goToQuestion(targetIndex: number) {
+    const safeTargetIndex = Math.min(Math.max(targetIndex, 0), practiceState.questions.length - 1);
+    setCurrentIndex(safeTargetIndex);
+    setSelectedAnswers([]);
+    resetStudyModeRevealState();
+  }
 
   async function submitAnswer() {
     if (!currentQuestion) {
@@ -415,21 +538,41 @@ function PracticePanel({
       );
       setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question }));
       await onRefresh();
+      if (isSpeedMode) {
+        window.setTimeout(() => goToQuestion(currentIndex + 1), 180);
+      }
     } catch (error) {
       onError(error instanceof Error ? error.message : '提交失败');
     }
   }
 
-  async function updateState(questionId: number, patch: Record<string, unknown>) {
-    const response = await apiRequest<{ state: StudyQuestion['state'] }>(`/api/questions/${questionId}/state`, {
-      method: 'PATCH',
-      body: JSON.stringify(patch),
-    });
-    setAnsweredQuestions((current) => {
-      const existingQuestion = current[questionId];
-      return existingQuestion ? { ...current, [questionId]: { ...existingQuestion, state: response.state } } : current;
-    });
-    await onRefresh();
+  async function updateState(questionId: number, patch: Record<string, unknown>): Promise<StudyQuestion['state'] | null> {
+    try {
+      const response = await apiRequest<{ state: StudyQuestion['state'] }>(`/api/questions/${questionId}/state`, {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      });
+      setQuestionStateOverrides((current) => ({ ...current, [questionId]: response.state }));
+      setAnsweredQuestions((current) => {
+        const existingQuestion = current[questionId];
+        return existingQuestion ? { ...current, [questionId]: { ...existingQuestion, state: response.state } } : current;
+      });
+      await onRefresh();
+      return response.state;
+    } catch (error) {
+      onError(error instanceof Error ? error.message : '更新状态失败');
+      return null;
+    }
+  }
+
+  async function markMastery(mastery: '掌握' | '模糊' | '不会') {
+    if (!currentQuestion) {
+      return;
+    }
+    const updatedState = await updateState(currentQuestion.id, { mastery });
+    if (updatedState && (isMemorizeMode || isSpeedMode)) {
+      goToQuestion(currentIndex + 1);
+    }
   }
 
   async function addInteraction() {
@@ -474,7 +617,15 @@ function PracticePanel({
   }
 
   const shouldShowAnswer = Boolean(answeredQuestion) && (answerMode === 'immediate' || showBatchAnswers);
-  const displayQuestion = answeredQuestion ?? currentQuestion;
+  const displayQuestion = answeredQuestion ?? {
+    ...currentQuestion,
+    state: questionStateOverrides[currentQuestion.id] ?? currentQuestion.state,
+  };
+  const masteryLevel = getMasteryLevel(displayQuestion);
+  const shouldShowViewerAnswer = shouldShowAnswer || isMemorizeMode;
+  const shouldRevealAnswer = shouldShowAnswer || isAnswerRevealed || memorizeDisplayMode === 'answerFirst';
+  const shouldRevealExplanation = shouldShowAnswer || isExplanationRevealed;
+  const shouldRevealOptions = !isMemorizeMode || memorizeDisplayMode !== 'optionsMasked' || areOptionsRevealed;
 
   return (
     <section>
@@ -484,33 +635,80 @@ function PracticePanel({
         action={<ProgressPill value={practiceState.questions.length === 0 ? 0 : Math.round(((currentIndex + 1) / practiceState.questions.length) * 100)} />}
       />
       <div className="toolbarLine">
-        <Segmented value={answerMode} options={['immediate', 'batch']} labels={{ immediate: '立即看答案', batch: '整组看答案' }} onChange={(value) => setAnswerMode(value as 'immediate' | 'batch')} />
-        {answerMode === 'batch' && (
+        {isMemorizeMode ? (
+          <Segmented
+            value={memorizeDisplayMode}
+            options={['questionFirst', 'answerFirst', 'optionsMasked', 'answerMasked', 'explanationMasked']}
+            labels={{
+              questionFirst: '题干',
+              answerFirst: '答案反推',
+              optionsMasked: '遮选项',
+              answerMasked: '遮答案',
+              explanationMasked: '遮解析'
+            }}
+            onChange={(value) => {
+              setMemorizeDisplayMode(value as MemorizeDisplayMode);
+              resetStudyModeRevealState();
+            }}
+          />
+        ) : (
+          <Segmented value={answerMode} options={['immediate', 'batch']} labels={{ immediate: '立即看答案', batch: '整组看答案' }} onChange={(value) => setAnswerMode(value as 'immediate' | 'batch')} />
+        )}
+        {isMemorizeMode && (
+          <div className="revealActions">
+            <IconButton label="显示答案" icon={<CheckCircle2 size={17} />} onClick={() => setIsAnswerRevealed(true)} />
+            <IconButton label="显示解析" icon={<BookOpen size={17} />} onClick={() => setIsExplanationRevealed(true)} />
+            {memorizeDisplayMode === 'optionsMasked' && <IconButton label="显示选项" icon={<ClipboardList size={17} />} onClick={() => setAreOptionsRevealed(true)} />}
+          </div>
+        )}
+        {isSpeedMode && <span className="shortcutHint">A/B/C/D 选项 · Enter 提交 · 方向键切题</span>}
+        {!isMemorizeMode && answerMode === 'batch' && (
           <IconButton label="显示整组答案" icon={<BookOpen size={17} />} onClick={() => setShowBatchAnswers(true)} />
         )}
+      </div>
+      <div className="memoryStrip">
+        <span>熟练度 {masteryLevel.score}：{masteryLevel.label}</span>
+        <span>答对 {displayQuestion.state.correctCount} 次</span>
+        <span>答错 {displayQuestion.state.wrongCount} 次</span>
+        <span>下次复习 {displayQuestion.state.nextReviewAt ? displayQuestion.state.nextReviewAt.slice(0, 10) : '待安排'}</span>
       </div>
       <QuestionViewer
         question={displayQuestion}
         selectedAnswers={selectedAnswers}
-        answered={shouldShowAnswer}
+        answered={shouldShowViewerAnswer}
+        displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
+        revealAnswer={shouldRevealAnswer}
+        revealExplanation={shouldRevealExplanation}
+        revealOptions={shouldRevealOptions}
         onSelectedAnswersChange={setSelectedAnswers}
       />
       <div className="questionActions">
         <IconButton
           label={displayQuestion.state.isFavorite ? '取消收藏' : '收藏'}
           icon={<Star size={17} />}
-          onClick={() => updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite })}
+          onClick={() => {
+            void updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite });
+          }}
         />
         <IconButton
           label={displayQuestion.state.isImportant ? '取消重点' : '重点题'}
           icon={<Flag size={17} />}
-          onClick={() => updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant })}
+          onClick={() => {
+            void updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant });
+          }}
         />
         <Segmented
           value={displayQuestion.state.mastery ?? ''}
           options={['掌握', '模糊', '不会']}
           onChange={(value) => updateState(displayQuestion.id, { mastery: value })}
         />
+        {(isMemorizeMode || isSpeedMode) && (
+          <>
+            <button onClick={() => markMastery('掌握')}>会了</button>
+            <button onClick={() => markMastery('模糊')}>模糊</button>
+            <button onClick={() => markMastery('不会')}>不会</button>
+          </>
+        )}
         {!answeredQuestion && (
           <button className="primary" onClick={submitAnswer}>
             <CheckCircle2 size={18} /> 提交答案
@@ -543,19 +741,13 @@ function PracticePanel({
       <div className="pager">
         <button
           disabled={currentIndex === 0}
-          onClick={() => {
-            setCurrentIndex((value) => Math.max(0, value - 1));
-            setSelectedAnswers([]);
-          }}
+          onClick={() => goToQuestion(currentIndex - 1)}
         >
           <ChevronLeft size={18} /> 上一题
         </button>
         <button
           disabled={currentIndex >= practiceState.questions.length - 1}
-          onClick={() => {
-            setCurrentIndex((value) => Math.min(practiceState.questions.length - 1, value + 1));
-            setSelectedAnswers([]);
-          }}
+          onClick={() => goToQuestion(currentIndex + 1)}
         >
           下一题 <ChevronRight size={18} />
         </button>
@@ -665,15 +857,27 @@ function QuestionViewer({
   question,
   selectedAnswers,
   answered,
+  displayMode = 'questionFirst',
+  revealAnswer,
+  revealExplanation,
+  revealOptions = true,
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
   selectedAnswers: string[];
   answered: boolean;
+  displayMode?: MemorizeDisplayMode;
+  revealAnswer?: boolean;
+  revealExplanation?: boolean;
+  revealOptions?: boolean;
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const answerImages = question.images.filter((image) => image.field === 'answerHtml' || image.field === 'explanationHtml');
   const answerDetailHtml = question.explanationHtml || (!question.explanation ? question.answerHtml ?? '' : '');
+  const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
+  const shouldShowAnswerContent = revealAnswer ?? answered;
+  const shouldShowExplanationContent = revealExplanation ?? answered;
+  const shouldShowAnswerBox = answered && (shouldShowAnswerContent || shouldShowExplanationContent || displayMode === 'answerMasked' || displayMode === 'explanationMasked');
 
   return (
     <article className="questionPanel">
@@ -683,21 +887,32 @@ function QuestionViewer({
         <span>{question.chapter}</span>
         <span>{question.difficulty}</span>
       </div>
-      <HtmlContentWithImages
-        className="questionText"
-        html={question.questionHtml || question.question}
-        images={question.images.filter((image) => image.field === 'questionHtml')}
-      />
-      <AnswerControl question={question} selectedAnswers={selectedAnswers} disabled={answered} onChange={onSelectedAnswersChange} />
+      {shouldShowQuestionContent ? (
+        <HtmlContentWithImages
+          className="questionText"
+          html={question.questionHtml || question.question}
+          images={question.images.filter((image) => image.field === 'questionHtml')}
+        />
+      ) : (
+        <div className="reversePrompt">
+          <span>参考答案</span>
+          <strong>{question.referenceAnswer}</strong>
+        </div>
+      )}
+      {revealOptions ? (
+        <AnswerControl question={question} selectedAnswers={selectedAnswers} disabled={answered} onChange={onSelectedAnswersChange} />
+      ) : (
+        <div className="maskedBlock">选项已遮挡</div>
+      )}
       <div className="tagLine">
         <span>{question.knowledgePoint}</span>
         {question.tags.map((tag) => <em key={tag}>{tag}</em>)}
       </div>
-      {answered && (
+      {shouldShowAnswerBox && (
         <div className="answerBox">
-          <strong>参考答案：{question.referenceAnswer}</strong>
-          {question.explanation && <p>{question.explanation}</p>}
-          <HtmlContentWithImages html={answerDetailHtml} images={answerImages} />
+          {shouldShowAnswerContent ? <strong>参考答案：{question.referenceAnswer}</strong> : <div className="maskedBlock">答案已遮挡</div>}
+          {shouldShowExplanationContent && question.explanation && <p>{question.explanation}</p>}
+          {shouldShowExplanationContent ? <HtmlContentWithImages html={answerDetailHtml} images={answerImages} /> : <div className="maskedBlock">解析已遮挡</div>}
         </div>
       )}
     </article>
@@ -801,7 +1016,7 @@ function QuestionBankPanel({
   onError
 }: {
   categories: CategoryResponse | null;
-  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onError: (message: string) => void;
 }) {
   const [keyword, setKeyword] = useState('');
@@ -1024,7 +1239,7 @@ function StudyPlanPanel({
   onStartPractice,
   onError
 }: {
-  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onError: (message: string) => void;
 }) {
   const [plan, setPlan] = useState<StudyPlan | null>(null);
@@ -1164,6 +1379,19 @@ function IconButton({ label, icon, onClick }: { label: string; icon: ReactNode; 
 
 function ProgressPill({ value }: { value: number }) {
   return <span className="progressPill"><Target size={17} /> {value}%</span>;
+}
+
+function getMasteryLevel(question: StudyQuestion) {
+  if (question.state.mastery === '掌握') {
+    return MASTERY_LEVELS[5];
+  }
+  if (question.state.mastery === '模糊') {
+    return question.state.correctCount > question.state.wrongCount ? MASTERY_LEVELS[4] : MASTERY_LEVELS[3];
+  }
+  if (question.state.mastery === '不会') {
+    return question.state.answeredCount > 0 ? MASTERY_LEVELS[1] : MASTERY_LEVELS[2];
+  }
+  return MASTERY_LEVELS[0];
 }
 
 function Segmented({

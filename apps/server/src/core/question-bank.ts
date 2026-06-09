@@ -14,6 +14,8 @@ import type {
   RawQuestionImage
 } from './types.js';
 
+export { QUESTION_TYPE_COUNTS };
+
 type RawQuestionBankPayload = RawQuestionBankFile | RawQuestion[];
 type RawQuestionImageWithField = RawQuestionImage & { field: string; publicPath?: string };
 
