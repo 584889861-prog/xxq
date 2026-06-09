@@ -44,10 +44,12 @@ function deepSanitize(value: unknown): unknown {
  * 安全的 JSON 解析函数
  * 解析后执行深度清理，彻底防止原型污染攻击
  * 
+// eslint-disable-next-line security/detect-object-injection -- JSDoc documentation example, not actual code
  * @param text - 要解析的 JSON 字符串，支持 null/undefined/空字符串
  * @returns 解析并清理后的对象，输入无效时返回 null
  * @throws Error 如果 JSON 格式无效（非空且非null/undefined）
  * @security 使用解析后深度清理策略，比 reviver 更可靠，因为 __proto__ 键可能不会传递给 reviver
+// eslint-disable-next-line security/detect-object-injection -- JSDoc documentation example, not actual code
  * @example
  * ```typescript
  * safeJsonParse('{"name": "test", "__proto__": {"polluted": true}}')

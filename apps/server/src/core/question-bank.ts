@@ -312,7 +312,7 @@ function questionTypeCountMapToRecord(typeCountMap: Map<QuestionType, number>): 
     多选: typeCountMap.get('多选') ?? 0,
     填空: typeCountMap.get('填空') ?? 0,
     拖拽: typeCountMap.get('拖拽') ?? 0,
-    连线: typeCountMap.get('连线') ?? 0
+    连线: typeCountMap.get('连线') ?? 0,
   };
 }
 
