@@ -21,11 +21,15 @@ const LOGIN_SCHEMA = z.object({
 });
 
 const CREATE_PRACTICE_SCHEMA = z.object({
-  mode: z.enum(['sequential', 'random', 'chapter', 'wrong', 'favorite']),
+  mode: z.enum(['sequential', 'random', 'chapter', 'knowledge', 'wrong', 'favorite', 'unattempted', 'highFrequency', 'reviewDue', 'repeat']),
   limit: z.number().int().positive().max(910).optional(),
   chapter: z.string().optional(),
+  knowledgePoint: z.string().optional(),
   type: z.string().optional(),
-  difficulty: z.string().optional()
+  difficulty: z.string().optional(),
+  tag: z.string().optional(),
+  keyword: z.string().optional(),
+  skipMastered: z.boolean().optional()
 });
 
 const SUBMIT_ANSWER_SCHEMA = z.object({
@@ -36,7 +40,62 @@ const SUBMIT_ANSWER_SCHEMA = z.object({
 
 const UPDATE_STATE_SCHEMA = z.object({
   isFavorite: z.boolean().optional(),
-  mastery: z.enum(['掌握', '模糊', '不会']).nullable().optional()
+  isImportant: z.boolean().optional(),
+  mastery: z.enum(['掌握', '模糊', '不会']).nullable().optional(),
+  reviewLevel: z.number().int().min(0).max(10).optional(),
+  nextReviewAt: z.string().nullable().optional()
+});
+
+const SEARCH_QUESTIONS_SCHEMA = z.object({
+  keyword: z.string().optional(),
+  chapter: z.string().optional(),
+  knowledgePoint: z.string().optional(),
+  type: z.string().optional(),
+  difficulty: z.string().optional(),
+  source: z.string().optional(),
+  tag: z.string().optional(),
+  scope: z.enum(['wrong', 'favorite', 'unattempted', 'highFrequency', 'reviewDue']).optional(),
+  limit: z.coerce.number().int().positive().max(910).optional()
+});
+
+const UPDATE_QUESTION_SCHEMA = z.object({
+  question: z.string().min(1).optional(),
+  questionHtml: z.string().optional(),
+  options: z.array(z.object({
+    key: z.string().min(1).max(20),
+    text: z.string().min(1),
+    html: z.string().optional(),
+    isReference: z.boolean().optional()
+  })).optional(),
+  referenceAnswer: z.string().min(1).optional(),
+  answerText: z.string().optional(),
+  answerHtml: z.string().optional(),
+  explanation: z.string().optional(),
+  explanationHtml: z.string().optional(),
+  answerConstraint: z.string().nullable().optional(),
+  chapter: z.string().min(1).optional(),
+  knowledgePoint: z.string().min(1).optional(),
+  difficulty: z.string().min(1).optional(),
+  source: z.string().min(1).optional(),
+  tags: z.array(z.string().min(1)).optional()
+});
+
+const STUDY_PLAN_SCHEMA = z.object({
+  examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+  dailyGoal: z.number().int().positive().max(500),
+  reminderTime: z.string().regex(/^\d{2}:\d{2}$/u).nullable().optional()
+});
+
+const CONTENT_SCHEMA = z.object({
+  content: z.string().min(1).max(2000)
+});
+
+const AI_QUESTION_SCHEMA = z.object({
+  questionId: z.number().int().positive()
+});
+
+const AI_SUMMARY_SCHEMA = z.object({
+  chapter: z.string().min(1)
 });
 
 const CREATE_EXAM_SCHEMA = z.object({
@@ -114,6 +173,45 @@ export function createApp(input: CreateAppInput): express.Express {
     }
   });
 
+  app.get('/api/questions', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const query = SEARCH_QUESTIONS_SCHEMA.parse(request.query);
+      const questions = await input.repository.searchQuestions({
+        userId: (request as AuthenticatedRequest).user.id,
+        ...query
+      });
+      response.json({ questions: questions.map((question) => serializeQuestion(question, false)) });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get('/api/questions/:id', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const question = await input.repository.getQuestion((request as AuthenticatedRequest).user.id, Number(request.params.id));
+      if (!question) {
+        response.status(404).json({ message: '题目不存在' });
+        return;
+      }
+      response.json({ question: serializeQuestion(question, true) });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.patch('/api/questions/:id', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = UPDATE_QUESTION_SCHEMA.parse(request.body);
+      const question = await input.repository.updateQuestion({
+        questionId: Number(request.params.id),
+        ...body
+      });
+      response.json({ question: serializeQuestion(question, true) });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   app.post('/api/practice/sessions', requireAuth(input.repository), async (request, response, next) => {
     try {
       const body = CREATE_PRACTICE_SCHEMA.parse(request.body);
@@ -122,8 +220,12 @@ export function createApp(input: CreateAppInput): express.Express {
         mode: body.mode as PracticeMode,
         limit: body.limit,
         chapter: body.chapter,
+        knowledgePoint: body.knowledgePoint,
         type: body.type,
-        difficulty: body.difficulty
+        difficulty: body.difficulty,
+        tag: body.tag,
+        keyword: body.keyword,
+        skipMastered: body.skipMastered
       });
       response.json({ session: sessionResult });
     } catch (error) {
@@ -170,7 +272,10 @@ export function createApp(input: CreateAppInput): express.Express {
         userId: (request as AuthenticatedRequest).user.id,
         questionId: Number(request.params.id),
         isFavorite: body.isFavorite,
-        mastery: body.mastery as MasteryState | null | undefined
+        isImportant: body.isImportant,
+        mastery: body.mastery as MasteryState | null | undefined,
+        reviewLevel: body.reviewLevel,
+        nextReviewAt: body.nextReviewAt
       });
       response.json({ state });
     } catch (error) {
@@ -227,6 +332,129 @@ export function createApp(input: CreateAppInput): express.Express {
     }
   });
 
+  app.put('/api/study-plan', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = STUDY_PLAN_SCHEMA.parse(request.body);
+      const plan = await input.repository.upsertStudyPlan((request as AuthenticatedRequest).user.id, body);
+      response.json({ plan });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get('/api/study-plan', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const plan = await input.repository.getStudyPlan((request as AuthenticatedRequest).user.id);
+      response.json({ plan });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get('/api/study-plan/today', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const task = await input.repository.getTodayStudyTask((request as AuthenticatedRequest).user.id);
+      response.json({ task });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post('/api/questions/:id/notes', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = CONTENT_SCHEMA.parse(request.body);
+      const note = await input.repository.addQuestionNote({
+        userId: (request as AuthenticatedRequest).user.id,
+        questionId: Number(request.params.id),
+        content: body.content
+      });
+      response.json({ note });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post('/api/questions/:id/feedback', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = CONTENT_SCHEMA.parse(request.body);
+      const feedback = await input.repository.addQuestionFeedback({
+        userId: (request as AuthenticatedRequest).user.id,
+        questionId: Number(request.params.id),
+        content: body.content
+      });
+      response.json({ feedback });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post('/api/questions/:id/comments', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = CONTENT_SCHEMA.parse(request.body);
+      const comment = await input.repository.addQuestionComment({
+        userId: (request as AuthenticatedRequest).user.id,
+        questionId: Number(request.params.id),
+        content: body.content
+      });
+      response.json({ comment });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get('/api/questions/:id/interactions', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      response.json(await input.repository.getQuestionInteractions(
+        (request as AuthenticatedRequest).user.id,
+        Number(request.params.id)
+      ));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post('/api/ai/explain', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = AI_QUESTION_SCHEMA.parse(request.body);
+      const question = await input.repository.getQuestion((request as AuthenticatedRequest).user.id, body.questionId);
+      if (!question) {
+        response.status(404).json({ message: '题目不存在' });
+        return;
+      }
+      response.json({ content: buildLocalExplanation(question) });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post('/api/ai/similar', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = AI_QUESTION_SCHEMA.parse(request.body);
+      const question = await input.repository.getQuestion((request as AuthenticatedRequest).user.id, body.questionId);
+      if (!question) {
+        response.status(404).json({ message: '题目不存在' });
+        return;
+      }
+      response.json({ question: buildSimilarQuestion(question) });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.post('/api/ai/summary', requireAuth(input.repository), async (request, response, next) => {
+    try {
+      const body = AI_SUMMARY_SCHEMA.parse(request.body);
+      const questions = await input.repository.searchQuestions({
+        userId: (request as AuthenticatedRequest).user.id,
+        chapter: body.chapter,
+        limit: 20
+      });
+      response.json({ content: buildChapterSummary(body.chapter, questions) });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   app.use(handleError);
 
   return app;
@@ -269,6 +497,7 @@ function serializeQuestion(question: StudyQuestion, includeAnswer: boolean) {
     knowledgePoint: question.knowledgePoint,
     difficulty: question.difficulty,
     tags: question.tags,
+    source: question.source,
     state: question.state
   };
 
@@ -284,6 +513,28 @@ function serializeQuestion(question: StudyQuestion, includeAnswer: boolean) {
     explanation: question.explanation,
     explanationHtml: question.explanationHtml
   };
+}
+
+function buildLocalExplanation(question: StudyQuestion): string {
+  const explanation = question.explanation || question.answerText || '当前题目没有文本解析，可先结合参考答案和题干关键词记忆。';
+  return `本题考点：${question.knowledgePoint}。章节：${question.chapter}。参考答案：${question.referenceAnswer}。讲解：${explanation}`;
+}
+
+function buildSimilarQuestion(question: StudyQuestion) {
+  return {
+    question: `类似题：以下关于 ${question.knowledgePoint} 的描述，正确的是哪项？`,
+    type: question.type === '判断' ? '判断' : '单选',
+    options: question.type === '判断'
+      ? ['对', '错']
+      : ['概念边界描述正确', '忽略部署前提', '混淆相近协议', '把默认行为说反'],
+    referenceAnswer: question.type === '判断' ? '对' : 'A',
+    explanation: `围绕 ${question.knowledgePoint} 复习定义、适用场景、默认行为和易混边界。`
+  };
+}
+
+function buildChapterSummary(chapter: string, questions: StudyQuestion[]): string {
+  const knowledgePoints = [...new Set(questions.map((question) => question.knowledgePoint))].slice(0, 8);
+  return `${chapter} 知识点总结：重点关注 ${knowledgePoints.join('、') || '当前章节核心概念'}。建议先刷未做题，再复刷错题和高频题，最后用模拟考试检验掌握情况。`;
 }
 
 function handleError(error: unknown, _request: Request, response: Response, _next: NextFunction): void {

@@ -1,6 +1,16 @@
 import type { JudgementResult, Question, QuestionClassification } from '../core/types.js';
 
-export type PracticeMode = 'sequential' | 'random' | 'chapter' | 'wrong' | 'favorite';
+export type PracticeMode =
+  | 'sequential'
+  | 'random'
+  | 'chapter'
+  | 'knowledge'
+  | 'wrong'
+  | 'favorite'
+  | 'unattempted'
+  | 'highFrequency'
+  | 'reviewDue'
+  | 'repeat';
 
 export type MasteryState = '掌握' | '模糊' | '不会';
 
@@ -12,7 +22,10 @@ export interface AppUser {
 export interface QuestionState {
   questionId: number;
   isFavorite: boolean;
+  isImportant: boolean;
   mastery: MasteryState | null;
+  reviewLevel: number;
+  nextReviewAt: string | null;
   wrongCount: number;
   correctCount: number;
   answeredCount: number;
@@ -24,6 +37,7 @@ export interface StudyQuestion extends Question {
   chapter: string;
   knowledgePoint: string;
   difficulty: string;
+  source: string;
   tags: string[];
   state: QuestionState;
 }
@@ -86,6 +100,8 @@ export interface StudyStats {
     score: number;
     submittedAt: string;
   }>;
+  streakDays: number;
+  progressPercent: number;
 }
 
 export interface CreatePracticeInput {
@@ -93,8 +109,78 @@ export interface CreatePracticeInput {
   mode: PracticeMode;
   limit?: number;
   chapter?: string;
+  knowledgePoint?: string;
   type?: string;
   difficulty?: string;
+  tag?: string;
+  keyword?: string;
+  skipMastered?: boolean;
+}
+
+export interface SearchQuestionsInput {
+  userId: number;
+  keyword?: string;
+  chapter?: string;
+  knowledgePoint?: string;
+  type?: string;
+  difficulty?: string;
+  source?: string;
+  tag?: string;
+  scope?: 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'reviewDue';
+  limit?: number;
+}
+
+export interface UpdateQuestionInput {
+  questionId: number;
+  question?: string;
+  questionHtml?: string;
+  options?: Array<{
+    key: string;
+    text: string;
+    html?: string;
+    isReference?: boolean;
+  }>;
+  referenceAnswer?: string;
+  answerText?: string;
+  answerHtml?: string;
+  explanation?: string;
+  explanationHtml?: string;
+  answerConstraint?: string | null;
+  chapter?: string;
+  knowledgePoint?: string;
+  difficulty?: string;
+  source?: string;
+  tags?: string[];
+}
+
+export interface StudyPlan {
+  examDate: string;
+  dailyGoal: number;
+  reminderTime: string | null;
+  updatedAt: string;
+}
+
+export interface TodayStudyTask {
+  dailyQuestionGoal: number;
+  remainingDays: number;
+  todayDueCount: number;
+  unattemptedCount: number;
+  phases: string[];
+  summary: string;
+}
+
+export interface QuestionInteraction {
+  id: number;
+  questionId: number;
+  userId: number;
+  content: string;
+  createdAt: string;
+}
+
+export interface QuestionInteractions {
+  notes: QuestionInteraction[];
+  feedback: QuestionInteraction[];
+  comments: QuestionInteraction[];
 }
 
 export interface StudyRepository {
@@ -105,6 +191,9 @@ export interface StudyRepository {
     questionTypes: Array<{ type: string; questionCount: number }>;
     difficulties: Array<{ difficulty: string; questionCount: number }>;
   }>;
+  searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]>;
+  getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null>;
+  updateQuestion(input: UpdateQuestionInput): Promise<StudyQuestion>;
   createPracticeSession(input: CreatePracticeInput): Promise<PracticeSession>;
   getPracticeSession(userId: number, sessionId: number): Promise<PracticeSession | null>;
   getPracticeQuestions(userId: number, sessionId: number): Promise<StudyQuestion[]>;
@@ -119,7 +208,10 @@ export interface StudyRepository {
     userId: number;
     questionId: number;
     isFavorite?: boolean;
+    isImportant?: boolean;
     mastery?: MasteryState | null;
+    reviewLevel?: number;
+    nextReviewAt?: string | null;
   }): Promise<QuestionState>;
   createExam(input: {
     userId: number;
@@ -133,6 +225,13 @@ export interface StudyRepository {
     answers: ExamAnswerInput[];
   }): Promise<ExamReport>;
   getStats(userId: number): Promise<StudyStats>;
+  upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; reminderTime?: string | null }): Promise<StudyPlan>;
+  getStudyPlan(userId: number): Promise<StudyPlan | null>;
+  getTodayStudyTask(userId: number): Promise<TodayStudyTask>;
+  addQuestionNote(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction>;
+  addQuestionFeedback(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction>;
+  addQuestionComment(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction>;
+  getQuestionInteractions(userId: number, questionId: number): Promise<QuestionInteractions>;
 }
 
 export interface RepositorySeedQuestion {

@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS questions (
   chapter_id BIGINT UNSIGNED NOT NULL,
   knowledge_point_id BIGINT UNSIGNED NOT NULL,
   difficulty VARCHAR(20) NOT NULL,
+  source_type VARCHAR(40) NOT NULL DEFAULT '章节题',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_questions_bank_number (bank_id, question_number),
   KEY idx_questions_type (type),
@@ -93,7 +94,10 @@ CREATE TABLE IF NOT EXISTS user_question_state (
   user_id BIGINT UNSIGNED NOT NULL,
   question_id BIGINT UNSIGNED NOT NULL,
   is_favorite TINYINT(1) NOT NULL DEFAULT 0,
+  is_important TINYINT(1) NOT NULL DEFAULT 0,
   mastery VARCHAR(20) NULL,
+  review_level INT NOT NULL DEFAULT 0,
+  next_review_at DATETIME NULL,
   wrong_count INT NOT NULL DEFAULT 0,
   correct_count INT NOT NULL DEFAULT 0,
   answered_count INT NOT NULL DEFAULT 0,
@@ -145,6 +149,48 @@ CREATE TABLE IF NOT EXISTS exam_sessions (
   wrong_question_ids LONGTEXT NULL,
   KEY idx_exam_sessions_user_time (user_id, started_at),
   CONSTRAINT fk_exam_sessions_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS study_plans (
+  user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  exam_date DATE NOT NULL,
+  daily_goal INT NOT NULL,
+  reminder_time VARCHAR(10) NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_study_plans_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS question_notes (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  question_id BIGINT UNSIGNED NOT NULL,
+  content TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_question_notes_user_question (user_id, question_id),
+  CONSTRAINT fk_question_notes_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_question_notes_question FOREIGN KEY (question_id) REFERENCES questions (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS question_feedback (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  question_id BIGINT UNSIGNED NOT NULL,
+  content TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_question_feedback_user_question (user_id, question_id),
+  CONSTRAINT fk_question_feedback_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_question_feedback_question FOREIGN KEY (question_id) REFERENCES questions (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS question_comments (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  question_id BIGINT UNSIGNED NOT NULL,
+  content TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_question_comments_user_question (user_id, question_id),
+  CONSTRAINT fk_question_comments_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_question_comments_question FOREIGN KEY (question_id) REFERENCES questions (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS exam_answers (

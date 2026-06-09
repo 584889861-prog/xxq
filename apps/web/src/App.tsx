@@ -1,18 +1,27 @@
-import { FormEvent, ReactNode, useEffect, useMemo, useState } from 'react';
+import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import {
   BarChart3,
   Bookmark,
   BookOpen,
+  Bot,
+  CalendarDays,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  Edit3,
+  Filter,
+  Flag,
   LogOut,
+  Moon,
+  NotebookPen,
+  MessageSquare,
   Play,
   RefreshCcw,
   Search,
   ShieldCheck,
   Star,
+  Sun,
   Target,
   Timer,
   XCircle
@@ -22,14 +31,17 @@ import {
   CategoryResponse,
   ExamReport,
   ExamSession,
+  QuestionInteractions,
   PracticeSession,
   StatsOverview,
+  StudyPlan,
   StudyQuestion,
+  TodayStudyTask,
   User
 } from './api/client';
 
-type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats';
-type PracticeMode = 'sequential' | 'random' | 'chapter' | 'wrong' | 'favorite';
+type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
+type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'reviewDue' | 'repeat';
 
 interface PracticeState {
   session: PracticeSession;
@@ -53,6 +65,7 @@ export function App() {
   const [activeView, setActiveView] = useState<ViewName>('dashboard');
   const [practiceState, setPracticeState] = useState<PracticeState | null>(null);
   const [examState, setExamState] = useState<ExamState | null>(null);
+  const [darkMode, setDarkMode] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -128,7 +141,7 @@ export function App() {
   }
 
   return (
-    <div className="shell">
+    <div className={darkMode ? 'shell dark' : 'shell'}>
       <aside className="sidebar">
         <div className="brand">
           <ShieldCheck size={26} />
@@ -159,7 +172,16 @@ export function App() {
           <button className={activeView === 'stats' ? 'active' : ''} onClick={() => setActiveView('stats')}>
             <BarChart3 size={18} /> 数据统计
           </button>
+          <button className={activeView === 'bank' ? 'active' : ''} onClick={() => setActiveView('bank')}>
+            <Edit3 size={18} /> 题库管理
+          </button>
+          <button className={activeView === 'plan' ? 'active' : ''} onClick={() => setActiveView('plan')}>
+            <CalendarDays size={18} /> 学习计划
+          </button>
         </nav>
+        <button className="modeSwitch" onClick={() => setDarkMode((value) => !value)}>
+          {darkMode ? <Sun size={18} /> : <Moon size={18} />} {darkMode ? '日间模式' : '夜间模式'}
+        </button>
         <button className="logout" onClick={handleLogout}>
           <LogOut size={18} /> 退出
         </button>
@@ -183,6 +205,8 @@ export function App() {
           <ExamPanel examState={examState} onExamChange={setExamState} onRefresh={refreshDashboard} onError={setErrorMessage} />
         )}
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} />}
+        {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
+        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onError={setErrorMessage} />}
       </main>
     </div>
   );
@@ -263,6 +287,8 @@ function Dashboard({
         <Metric label="正确率" value={`${stats?.correctRate ?? 0}%`} />
         <Metric label="错题数" value={stats?.wrongCount ?? 0} />
         <Metric label="今日完成" value={stats?.todayAnswered ?? 0} />
+        <Metric label="连续学习" value={`${stats?.streakDays ?? 0}天`} />
+        <Metric label="学习进度" value={`${stats?.progressPercent ?? 0}%`} />
       </div>
       <div className="actionBand">
         <button onClick={() => onStartPractice('sequential', '顺序刷题')}>
@@ -273,6 +299,15 @@ function Dashboard({
         </button>
         <button onClick={() => onStartPractice('wrong', '错题本')}>
           <XCircle size={18} /> 错题本
+        </button>
+        <button onClick={() => onStartPractice('unattempted', '只刷未做题')}>
+          <Target size={18} /> 未做题
+        </button>
+        <button onClick={() => onStartPractice('highFrequency', '高频题练习')}>
+          <Flag size={18} /> 高频题
+        </button>
+        <button onClick={() => onStartPractice('reviewDue', '今日待复习')}>
+          <CalendarDays size={18} /> 待复习
         </button>
         <button onClick={onStartExam}>
           <Timer size={18} /> 模拟考试
@@ -323,6 +358,12 @@ function PracticePanel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<number, StudyQuestion>>({});
+  const [answerMode, setAnswerMode] = useState<'immediate' | 'batch'>('immediate');
+  const [showBatchAnswers, setShowBatchAnswers] = useState(false);
+  const [interactionText, setInteractionText] = useState('');
+  const [interactionType, setInteractionType] = useState<'notes' | 'feedback' | 'comments'>('notes');
+  const [interactions, setInteractions] = useState<QuestionInteractions | null>(null);
+  const [aiContent, setAiContent] = useState('');
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
 
@@ -330,7 +371,19 @@ function PracticePanel({
     setCurrentIndex(0);
     setSelectedAnswers([]);
     setAnsweredQuestions({});
+    setShowBatchAnswers(false);
   }, [practiceState.session.id]);
+
+  useEffect(() => {
+    setInteractions(null);
+    setAiContent('');
+    if (!currentQuestion) {
+      return;
+    }
+    apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`)
+      .then(setInteractions)
+      .catch(() => setInteractions(null));
+  }, [currentQuestion?.id]);
 
   async function submitAnswer() {
     if (!currentQuestion) {
@@ -367,10 +420,48 @@ function PracticePanel({
     await onRefresh();
   }
 
+  async function addInteraction() {
+    if (!currentQuestion || interactionText.trim().length === 0) {
+      return;
+    }
+    const endpoint = interactionType === 'notes'
+      ? 'notes'
+      : interactionType === 'feedback'
+        ? 'feedback'
+        : 'comments';
+    await apiRequest(`/api/questions/${currentQuestion.id}/${endpoint}`, {
+      method: 'POST',
+      body: JSON.stringify({ content: interactionText.trim() })
+    });
+    setInteractionText('');
+    setInteractions(await apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`));
+  }
+
+  async function runAiTool(tool: 'explain' | 'similar' | 'summary') {
+    if (!currentQuestion) {
+      return;
+    }
+    if (tool === 'summary') {
+      const response = await apiRequest<{ content: string }>('/api/ai/summary', {
+        method: 'POST',
+        body: JSON.stringify({ chapter: currentQuestion.chapter })
+      });
+      setAiContent(response.content);
+      return;
+    }
+
+    const response = await apiRequest<{ content?: string; question?: { question: string; referenceAnswer: string; explanation: string } }>(`/api/ai/${tool}`, {
+          method: 'POST',
+          body: JSON.stringify({ questionId: currentQuestion.id })
+    });
+    setAiContent(response.content ?? `${response.question?.question}\n参考答案：${response.question?.referenceAnswer}\n${response.question?.explanation}`);
+  }
+
   if (!currentQuestion) {
     return <EmptyPanel title={practiceState.title} text="暂无题目" />;
   }
 
+  const shouldShowAnswer = Boolean(answeredQuestion) && (answerMode === 'immediate' || showBatchAnswers);
   const displayQuestion = answeredQuestion ?? currentQuestion;
 
   return (
@@ -380,10 +471,16 @@ function PracticePanel({
         subtitle={`${currentIndex + 1}/${practiceState.questions.length}`}
         action={<ProgressPill value={practiceState.questions.length === 0 ? 0 : Math.round(((currentIndex + 1) / practiceState.questions.length) * 100)} />}
       />
+      <div className="toolbarLine">
+        <Segmented value={answerMode} options={['immediate', 'batch']} labels={{ immediate: '立即看答案', batch: '整组看答案' }} onChange={(value) => setAnswerMode(value as 'immediate' | 'batch')} />
+        {answerMode === 'batch' && (
+          <IconButton label="显示整组答案" icon={<BookOpen size={17} />} onClick={() => setShowBatchAnswers(true)} />
+        )}
+      </div>
       <QuestionViewer
         question={displayQuestion}
         selectedAnswers={selectedAnswers}
-        answered={Boolean(answeredQuestion)}
+        answered={shouldShowAnswer}
         onSelectedAnswersChange={setSelectedAnswers}
       />
       <div className="questionActions">
@@ -391,6 +488,11 @@ function PracticePanel({
           label={displayQuestion.state.isFavorite ? '取消收藏' : '收藏'}
           icon={<Star size={17} />}
           onClick={() => updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite })}
+        />
+        <IconButton
+          label={displayQuestion.state.isImportant ? '取消重点' : '重点题'}
+          icon={<Flag size={17} />}
+          onClick={() => updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant })}
         />
         <Segmented
           value={displayQuestion.state.mastery ?? ''}
@@ -401,6 +503,29 @@ function PracticePanel({
           <button className="primary" onClick={submitAnswer}>
             <CheckCircle2 size={18} /> 提交答案
           </button>
+        )}
+      </div>
+      <div className="assistPanel">
+        <div className="assistActions">
+          <IconButton label="AI 讲题" icon={<Bot size={17} />} onClick={() => runAiTool('explain')} />
+          <IconButton label="生成类似题" icon={<RefreshCcw size={17} />} onClick={() => runAiTool('similar')} />
+          <IconButton label="总结章节" icon={<NotebookPen size={17} />} onClick={() => runAiTool('summary')} />
+          <IconButton label="语音读题" icon={<MessageSquare size={17} />} onClick={() => speakText(displayQuestion.question)} />
+        </div>
+        {aiContent && <pre>{aiContent}</pre>}
+        <div className="interactionEditor">
+          <Segmented value={interactionType} options={['notes', 'feedback', 'comments']} labels={{ notes: '笔记', feedback: '纠错', comments: '评论' }} onChange={(value) => setInteractionType(value as 'notes' | 'feedback' | 'comments')} />
+          <textarea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
+          <button className="primary" onClick={addInteraction}>
+            <NotebookPen size={18} /> 保存
+          </button>
+        </div>
+        {interactions && (
+          <div className="interactionList">
+            {[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, 5).map((item) => (
+              <div key={`${item.id}-${item.createdAt}`}>{item.content}</div>
+            ))}
+          </div>
         )}
       </div>
       <div className="pager">
@@ -440,8 +565,24 @@ function ExamPanel({
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerMap, setAnswerMap] = useState<Record<number, string[]>>({});
+  const [remainingSeconds, setRemainingSeconds] = useState(examState.exam.durationMinutes * 60);
   const currentQuestion = examState.questions[currentIndex];
-  const remainingMinutes = Math.max(0, examState.exam.durationMinutes);
+
+  useEffect(() => {
+    if (examState.report) {
+      return;
+    }
+    const timerId = window.setInterval(() => {
+      setRemainingSeconds((current) => Math.max(0, current - 1));
+    }, 1000);
+    return () => window.clearInterval(timerId);
+  }, [examState.report]);
+
+  useEffect(() => {
+    if (remainingSeconds === 0 && !examState.report) {
+      void submitExam();
+    }
+  }, [remainingSeconds, examState.report]);
 
   async function submitExam() {
     try {
@@ -485,7 +626,7 @@ function ExamPanel({
       <PageHeader
         title="模拟考试"
         subtitle={`${currentIndex + 1}/${examState.questions.length}`}
-        action={<span className="timer"><Timer size={17} /> {remainingMinutes} 分钟</span>}
+        action={<span className="timer"><Timer size={17} /> {formatDuration(remainingSeconds)}</span>}
       />
       <QuestionViewer
         question={currentQuestion}
@@ -606,6 +747,218 @@ function AnswerControl({
   );
 }
 
+function QuestionBankPanel({
+  categories,
+  onStartPractice,
+  onError
+}: {
+  categories: CategoryResponse | null;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
+  onError: (message: string) => void;
+}) {
+  const [keyword, setKeyword] = useState('');
+  const [chapter, setChapter] = useState('');
+  const [type, setType] = useState('');
+  const [difficulty, setDifficulty] = useState('');
+  const [tag, setTag] = useState('');
+  const [questions, setQuestions] = useState<StudyQuestion[]>([]);
+  const [selectedQuestion, setSelectedQuestion] = useState<StudyQuestion | null>(null);
+  const [editDraft, setEditDraft] = useState<Partial<StudyQuestion & { tagsText: string }>>({});
+
+  async function searchQuestions() {
+    const query = new URLSearchParams();
+    if (keyword) query.set('keyword', keyword);
+    if (chapter) query.set('chapter', chapter);
+    if (type) query.set('type', type);
+    if (difficulty) query.set('difficulty', difficulty);
+    if (tag) query.set('tag', tag);
+    query.set('limit', '80');
+    const response = await apiRequest<{ questions: StudyQuestion[] }>(`/api/questions?${query.toString()}`);
+    setQuestions(response.questions);
+    if (response.questions[0]) {
+      selectQuestion(response.questions[0]);
+    }
+  }
+
+  function selectQuestion(question: StudyQuestion) {
+    setSelectedQuestion(question);
+    setEditDraft({
+      question: question.question,
+      referenceAnswer: question.referenceAnswer,
+      explanation: question.explanation,
+      chapter: question.chapter,
+      knowledgePoint: question.knowledgePoint,
+      difficulty: question.difficulty,
+      source: question.source,
+      tagsText: question.tags.join('，')
+    });
+  }
+
+  async function saveQuestion() {
+    if (!selectedQuestion) {
+      return;
+    }
+    try {
+      const response = await apiRequest<{ question: StudyQuestion }>(`/api/questions/${selectedQuestion.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          question: editDraft.question,
+          referenceAnswer: editDraft.referenceAnswer,
+          explanation: editDraft.explanation,
+          chapter: editDraft.chapter,
+          knowledgePoint: editDraft.knowledgePoint,
+          difficulty: editDraft.difficulty,
+          source: editDraft.source,
+          tags: String(editDraft.tagsText ?? '').split(/[，,、\s]+/u).filter(Boolean)
+        })
+      });
+      setSelectedQuestion(response.question);
+      setQuestions((current) => current.map((question) => question.id === response.question.id ? response.question : question));
+    } catch (error) {
+      onError(error instanceof Error ? error.message : '保存题目失败');
+    }
+  }
+
+  useEffect(() => {
+    void searchQuestions();
+  }, []);
+
+  return (
+    <section>
+      <PageHeader title="题库管理" subtitle="编辑题干、答案、解析、分类、难度、来源和标签" />
+      <div className="filterPanel">
+        <input placeholder="搜索题干、解析、知识点" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+        <select value={chapter} onChange={(event) => setChapter(event.target.value)}>
+          <option value="">全部章节</option>
+          {(categories?.chapters ?? []).map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
+        </select>
+        <select value={type} onChange={(event) => setType(event.target.value)}>
+          <option value="">全部题型</option>
+          {(categories?.questionTypes ?? []).map((item) => <option key={item.type} value={item.type}>{item.type}</option>)}
+        </select>
+        <select value={difficulty} onChange={(event) => setDifficulty(event.target.value)}>
+          <option value="">全部难度</option>
+          {(categories?.difficulties ?? []).map((item) => <option key={item.difficulty} value={item.difficulty}>{item.difficulty}</option>)}
+        </select>
+        <select value={tag} onChange={(event) => setTag(event.target.value)}>
+          <option value="">全部标签</option>
+          <option value="高频">高频</option>
+          <option value="重点">重点</option>
+          <option value="易错">易错</option>
+        </select>
+        <button className="primary" onClick={searchQuestions}><Search size={18} /> 搜索</button>
+      </div>
+      <div className="managerGrid">
+        <div className="questionList">
+          {questions.map((question) => (
+            <button key={question.id} className={selectedQuestion?.id === question.id ? 'questionListItem active' : 'questionListItem'} onClick={() => selectQuestion(question)}>
+              <strong>#{question.questionNumber} {question.type}</strong>
+              <span>{question.question}</span>
+            </button>
+          ))}
+        </div>
+        <div className="editorPanel">
+          {!selectedQuestion && <EmptyPanel title="题目编辑" text="请选择题目" />}
+          {selectedQuestion && (
+            <>
+              <label>题干<textarea value={editDraft.question ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, question: event.target.value }))} /></label>
+              <label>正确答案<input value={editDraft.referenceAnswer ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, referenceAnswer: event.target.value }))} /></label>
+              <label>答案解析<textarea value={editDraft.explanation ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, explanation: event.target.value }))} /></label>
+              <div className="editorRow">
+                <label>章节<input value={editDraft.chapter ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, chapter: event.target.value }))} /></label>
+                <label>知识点<input value={editDraft.knowledgePoint ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, knowledgePoint: event.target.value }))} /></label>
+              </div>
+              <div className="editorRow">
+                <label>难度<input value={editDraft.difficulty ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, difficulty: event.target.value }))} /></label>
+                <label>来源<input value={editDraft.source ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, source: event.target.value }))} /></label>
+              </div>
+              <label>标签<input value={editDraft.tagsText ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, tagsText: event.target.value }))} /></label>
+              <div className="questionActions">
+                <button className="primary" onClick={saveQuestion}><CheckCircle2 size={18} /> 保存题目</button>
+                <button onClick={() => onStartPractice('knowledge', selectedQuestion.knowledgePoint, { knowledgePoint: selectedQuestion.knowledgePoint })}>
+                  <Filter size={18} /> 练这个知识点
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StudyPlanPanel({
+  onStartPractice,
+  onError
+}: {
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
+  onError: (message: string) => void;
+}) {
+  const [plan, setPlan] = useState<StudyPlan | null>(null);
+  const [task, setTask] = useState<TodayStudyTask | null>(null);
+  const [examDate, setExamDate] = useState('2026-07-09');
+  const [dailyGoal, setDailyGoal] = useState(60);
+  const [reminderTime, setReminderTime] = useState('20:30');
+
+  async function loadPlan() {
+    const [planResponse, taskResponse] = await Promise.all([
+      apiRequest<{ plan: StudyPlan | null }>('/api/study-plan'),
+      apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today')
+    ]);
+    setPlan(planResponse.plan);
+    setTask(taskResponse.task);
+    if (planResponse.plan) {
+      setExamDate(planResponse.plan.examDate);
+      setDailyGoal(planResponse.plan.dailyGoal);
+      setReminderTime(planResponse.plan.reminderTime ?? '20:30');
+    }
+  }
+
+  async function savePlan() {
+    try {
+      const response = await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
+        method: 'PUT',
+        body: JSON.stringify({ examDate, dailyGoal, reminderTime })
+      });
+      setPlan(response.plan);
+      await loadPlan();
+    } catch (error) {
+      onError(error instanceof Error ? error.message : '保存计划失败');
+    }
+  }
+
+  useEffect(() => {
+    void loadPlan();
+  }, []);
+
+  return (
+    <section>
+      <PageHeader title="学习计划" subtitle={task?.summary} />
+      <div className="metricGrid">
+        <Metric label="每日目标" value={task?.dailyQuestionGoal ?? dailyGoal} />
+        <Metric label="距离考试" value={`${task?.remainingDays ?? 0}天`} />
+        <Metric label="今日待复习" value={task?.todayDueCount ?? 0} />
+        <Metric label="未做题" value={task?.unattemptedCount ?? 0} />
+      </div>
+      <div className="planEditor">
+        <label>考试日期<input type="date" value={examDate} onChange={(event) => setExamDate(event.target.value)} /></label>
+        <label>每日刷题目标<input type="number" value={dailyGoal} onChange={(event) => setDailyGoal(Number(event.target.value))} /></label>
+        <label>提醒时间<input value={reminderTime} onChange={(event) => setReminderTime(event.target.value)} /></label>
+        <button className="primary" onClick={savePlan}><CalendarDays size={18} /> 保存计划</button>
+      </div>
+      <div className="actionBand">
+        <button onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}><Target size={18} /> 今日任务</button>
+        <button onClick={() => onStartPractice('reviewDue', '今日待复习')}><CalendarDays size={18} /> 待复习题</button>
+        <button onClick={() => onStartPractice('repeat', '反复练习')}><RefreshCcw size={18} /> 反复练习</button>
+        <button onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}><Flag size={18} /> 冲刺计划</button>
+      </div>
+      <div className="weakList">
+        {(task?.phases ?? []).map((phase) => <div key={phase} className="weakItem"><span>{phase}</span></div>)}
+      </div>
+    </section>
+  );
+}
+
 function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | null; categories: CategoryResponse | null; onRefresh: () => Promise<void> }) {
   return (
     <section>
@@ -680,12 +1033,22 @@ function ProgressPill({ value }: { value: number }) {
   return <span className="progressPill"><Target size={17} /> {value}%</span>;
 }
 
-function Segmented({ value, options, onChange }: { value: string; options: string[]; onChange: (value: string) => void }) {
+function Segmented({
+  value,
+  options,
+  labels,
+  onChange
+}: {
+  value: string;
+  options: string[];
+  labels?: Record<string, string>;
+  onChange: (value: string) => void;
+}) {
   return (
     <div className="segmented">
       {options.map((option) => (
         <button key={option} className={value === option ? 'active' : ''} onClick={() => onChange(option)}>
-          {option}
+          {labels?.[option] ?? option}
         </button>
       ))}
     </div>
@@ -702,4 +1065,20 @@ function EmptyPanel({ title, text }: { title: string; text: string }) {
       </div>
     </section>
   );
+}
+
+function speakText(text: string) {
+  if (!('speechSynthesis' in window)) {
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'zh-CN';
+  window.speechSynthesis.speak(utterance);
+}
+
+function formatDuration(totalSeconds: number): string {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
 }

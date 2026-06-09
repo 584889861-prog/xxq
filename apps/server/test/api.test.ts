@@ -140,4 +140,100 @@ describe('api', () => {
     expect(statsResponse.body.correctRate).toBe(100);
     expect(statsResponse.body.wrongCount).toBe(0);
   });
+
+  it('edits question metadata and searches by keyword, tag, source, and knowledge point', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent
+      .patch('/api/questions/1')
+      .send({
+        question: '更新后的 IPSec 真题题干',
+        referenceAnswer: 'B',
+        explanation: '更新后的解析',
+        chapter: 'VPN 与密码学隧道',
+        knowledgePoint: 'IPSec 真题编辑知识点',
+        difficulty: '困难',
+        source: '真题',
+        tags: ['高频', '重点']
+      })
+      .expect(200);
+
+    const searchResponse = await agent
+      .get('/api/questions')
+      .query({ keyword: '真题', tag: '高频', source: '真题', knowledgePoint: 'IPSec 真题编辑知识点' })
+      .expect(200);
+
+    expect(searchResponse.body.questions).toHaveLength(1);
+    expect(searchResponse.body.questions[0].difficulty).toBe('困难');
+    expect(searchResponse.body.questions[0].source).toBe('真题');
+  });
+
+  it('creates filtered practice sessions for knowledge point, unattempted, high frequency, and due review', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.patch('/api/questions/1/state').send({ mastery: '掌握', nextReviewAt: new Date(Date.now() - 60_000).toISOString() }).expect(200);
+    await agent.patch('/api/questions/2/state').send({ isFavorite: true, mastery: '不会' }).expect(200);
+
+    const knowledgeSession = await agent
+      .post('/api/practice/sessions')
+      .send({ mode: 'knowledge', knowledgePoint: 'RADIUS核心概念' })
+      .expect(200);
+    const unattemptedSession = await agent.post('/api/practice/sessions').send({ mode: 'unattempted' }).expect(200);
+    const highFrequencySession = await agent.post('/api/practice/sessions').send({ mode: 'highFrequency' }).expect(200);
+    const reviewSession = await agent.post('/api/practice/sessions').send({ mode: 'reviewDue' }).expect(200);
+
+    expect(knowledgeSession.body.session.questionIds).toContain(2);
+    expect(unattemptedSession.body.session.questionIds).toContain(2);
+    expect(highFrequencySession.body.session.questionIds.length).toBeGreaterThan(0);
+    expect(reviewSession.body.session.questionIds).toEqual(expect.arrayContaining([1, 2]));
+  });
+
+  it('upserts study plans and returns daily task recommendations', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const planResponse = await agent
+      .put('/api/study-plan')
+      .send({ examDate: '2026-07-09', dailyGoal: 60, reminderTime: '20:30' })
+      .expect(200);
+    const todayResponse = await agent.get('/api/study-plan/today').expect(200);
+
+    expect(planResponse.body.plan.dailyGoal).toBe(60);
+    expect(todayResponse.body.task.dailyQuestionGoal).toBe(60);
+    expect(todayResponse.body.task.phases.length).toBeGreaterThan(0);
+  });
+
+  it('stores notes, feedback, and comments for questions', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.post('/api/questions/1/notes').send({ content: '这里需要复习 IKE 阶段' }).expect(200);
+    await agent.post('/api/questions/1/feedback').send({ content: '解析图片不够清晰' }).expect(200);
+    await agent.post('/api/questions/1/comments').send({ content: '这题和 VRRP 容易混' }).expect(200);
+    const interactionResponse = await agent.get('/api/questions/1/interactions').expect(200);
+
+    expect(interactionResponse.body.notes[0].content).toContain('IKE');
+    expect(interactionResponse.body.feedback[0].content).toContain('清晰');
+    expect(interactionResponse.body.comments[0].content).toContain('VRRP');
+  });
+
+  it('returns local AI study assistance without external credentials', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
+    const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+
+    expect(explainResponse.body.content).toContain('本题考点');
+    expect(similarResponse.body.question.question).toContain('类似题');
+    expect(summaryResponse.body.content).toContain('知识点');
+  });
 });

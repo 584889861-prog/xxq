@@ -11,7 +11,8 @@ body {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
@@ -68,12 +69,19 @@ button {
 }
 
 .loginPanel input,
-.answerInput {
+.answerInput,
+.filterPanel input,
+.filterPanel select,
+.editorPanel input,
+.editorPanel textarea,
+.planEditor input,
+.interactionEditor textarea {
   min-height: 42px;
   border: 1px solid #cfd8df;
   border-radius: 6px;
   padding: 10px 12px;
   background: #ffffff;
+  color: #17212b;
 }
 
 .loginPanel button,
@@ -138,6 +146,7 @@ button {
 }
 
 .sidebar button,
+.modeSwitch,
 .logout {
   min-height: 42px;
   display: flex;
@@ -152,6 +161,7 @@ button {
 
 .sidebar button.active,
 .sidebar button:hover,
+.modeSwitch:hover,
 .logout:hover {
   background: #314252;
   color: #ffffff;
@@ -363,7 +373,9 @@ section {
 }
 
 .questionActions,
-.pager {
+.pager,
+.toolbarLine,
+.assistActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -397,7 +409,8 @@ section {
 
 .segmented {
   display: inline-grid;
-  grid-template-columns: repeat(3, 64px);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(86px, max-content);
   border: 1px solid #cfd8df;
   border-radius: 6px;
   overflow: hidden;
@@ -438,12 +451,231 @@ section {
   background: #16736f;
 }
 
+.toolbarLine {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.assistPanel,
+.filterPanel,
+.editorPanel,
+.planEditor {
+  background: #ffffff;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+}
+
+.assistPanel {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.assistActions {
+  margin-top: 0;
+}
+
+.assistPanel pre {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  background: #f6faf9;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.interactionEditor {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.interactionEditor textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.interactionList {
+  display: grid;
+  gap: 8px;
+}
+
+.interactionList div {
+  background: #f6faf9;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+
+.filterPanel {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(120px, 1fr)) auto;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 14px;
+}
+
+.managerGrid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.questionList {
+  max-height: calc(100vh - 210px);
+  display: grid;
+  gap: 8px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.questionListItem {
+  display: grid;
+  gap: 6px;
+  min-height: 74px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #17212b;
+}
+
+.questionListItem.active {
+  border-color: #16736f;
+  box-shadow: inset 3px 0 0 #16736f;
+}
+
+.questionListItem span {
+  color: #617083;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.45;
+}
+
+.editorPanel,
+.planEditor {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.editorPanel label,
+.planEditor label {
+  display: grid;
+  gap: 7px;
+  color: #45596d;
+  font-weight: 700;
+}
+
+.editorPanel textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.editorRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.planEditor {
+  grid-template-columns: repeat(3, minmax(160px, 1fr)) auto;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
 .emptyPanel {
   min-height: 160px;
   display: grid;
   place-items: center;
   gap: 10px;
   color: #617083;
+}
+
+.dark {
+  background: #111820;
+  color: #e6edf3;
+}
+
+.dark .main {
+  background: #111820;
+}
+
+.dark .metric,
+.dark .questionPanel,
+.dark .emptyPanel,
+.dark .chapterRow,
+.dark .weakItem,
+.dark .barRow,
+.dark .assistPanel,
+.dark .filterPanel,
+.dark .editorPanel,
+.dark .planEditor,
+.dark .questionListItem {
+  background: #17212b;
+  border-color: #2d3b48;
+  color: #e6edf3;
+}
+
+.dark .chapterRow small,
+.dark .emptyText,
+.dark .metric span,
+.dark .pageHeader span,
+.dark .tagLine > span,
+.dark .questionListItem span,
+.dark .editorPanel label,
+.dark .planEditor label {
+  color: #9fb1c3;
+}
+
+.dark .loginPanel input,
+.dark .answerInput,
+.dark .filterPanel input,
+.dark .filterPanel select,
+.dark .editorPanel input,
+.dark .editorPanel textarea,
+.dark .planEditor input,
+.dark .interactionEditor textarea,
+.dark .pager button,
+.dark .iconButton,
+.dark .segmented button {
+  background: #111820;
+  border-color: #2d3b48;
+  color: #e6edf3;
+}
+
+.dark .questionMeta span,
+.dark .tagLine em,
+.dark .progressPill,
+.dark .timer,
+.dark .assistPanel pre,
+.dark .interactionList div,
+.dark .barRow div {
+  background: #22303d;
+  border-color: #2d3b48;
+  color: #d8e3ec;
+}
+
+.dark .optionList label {
+  background: #111820;
+  border-color: #2d3b48;
+}
+
+.dark .optionList label.selected {
+  background: #153c39;
+  border-color: #2aa198;
+}
+
+.dark .answerBox {
+  background: #153c39;
 }
 
 @media (max-width: 900px) {
@@ -462,7 +694,18 @@ section {
   }
 
   .metricGrid,
-  .sectionSplit {
+  .sectionSplit,
+  .managerGrid,
+  .filterPanel,
+  .planEditor {
+    grid-template-columns: 1fr;
+  }
+
+  .questionList {
+    max-height: 360px;
+  }
+
+  .interactionEditor {
     grid-template-columns: 1fr;
   }
 }
@@ -482,6 +725,30 @@ section {
   }
 
   .barRow {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbarLine,
+  .questionActions,
+  .pager,
+  .assistActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .segmented {
+    width: 100%;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .iconButton,
+  .pager button,
+  .questionActions button,
+  .actionBand button {
+    width: 100%;
+  }
+
+  .editorRow {
     grid-template-columns: 1fr;
   }
 }
