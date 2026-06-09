@@ -1,7 +1,7 @@
-import fs from 'node:fs';
 import bcrypt from 'bcryptjs';
 import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import { buildHeuristicClassification, validateClassificationCoverage } from '../core/classification.js';
+import { projectFileExists, readProjectTextFile, writeProjectTextFile } from '../core/project-files.js';
 import { loadQuestionBankFromFile } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
 import { loadConfig } from '../config.js';
@@ -33,18 +33,17 @@ try {
 }
 
 function loadOrGenerateClassification(): QuestionClassification[] {
-  if (fs.existsSync(CLASSIFICATION_FILE)) {
-    return JSON.parse(fs.readFileSync(CLASSIFICATION_FILE, 'utf8')) as QuestionClassification[];
+  if (projectFileExists(CLASSIFICATION_FILE)) {
+    return JSON.parse(readProjectTextFile(CLASSIFICATION_FILE)) as QuestionClassification[];
   }
 
   const generatedClassification = buildHeuristicClassification(questionBank.questions);
-  fs.mkdirSync(new URL('.', CLASSIFICATION_FILE), { recursive: true });
-  fs.writeFileSync(CLASSIFICATION_FILE, `${JSON.stringify(generatedClassification, null, 2)}\n`, 'utf8');
+  writeProjectTextFile(CLASSIFICATION_FILE, `${JSON.stringify(generatedClassification, null, 2)}\n`);
   return generatedClassification;
 }
 
 async function applySchema(pool: Pool): Promise<void> {
-  const schemaSql = fs.readFileSync(SCHEMA_FILE, 'utf8');
+  const schemaSql = readProjectTextFile(SCHEMA_FILE);
   await pool.query(schemaSql);
 }
 

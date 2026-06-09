@@ -1,6 +1,6 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import sanitizeHtml from 'sanitize-html';
+import { readProjectTextFile } from './project-files.js';
 import type {
   Question,
   QuestionBank,
@@ -24,8 +24,7 @@ export const QUESTION_TYPE_COUNTS: Record<QuestionType, number> = {
 const ANSWER_CONSTRAINT_PATTERN = /[（(]([^（）()]*?(中文|英文|大小写|缩写|标准术语|全大写|全小写)[^（）()]*)[）)]/u;
 
 export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionBank {
-  const filePath = fileUrlOrPath instanceof URL ? fileUrlOrPath : path.resolve(fileUrlOrPath);
-  const rawContent = fs.readFileSync(filePath, 'utf8');
+  const rawContent = readProjectTextFile(fileUrlOrPath);
   const rawQuestionBank = JSON.parse(rawContent) as RawQuestionBankFile;
   const questions = rawQuestionBank.questions.map((rawQuestion) => normalizeQuestion(rawQuestion));
   const typeCounts = countQuestionTypes(questions);

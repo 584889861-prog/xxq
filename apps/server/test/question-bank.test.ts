@@ -1,7 +1,10 @@
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { loadQuestionBankFromFile, QUESTION_TYPE_COUNTS } from '../src/core/question-bank.js';
 
 const RAW_BANK_FILE = new URL('../../../data/raw/xiaoqiqiao_1337_questions_with_images.json', import.meta.url);
+const LATEST_BANK_FILE = new URL('../../../xiaoqiqiao_1337_questions_with_images.json', import.meta.url);
 
 describe('question bank parser', () => {
   it('loads the scraped bank and validates fixed type counts', () => {
@@ -11,6 +14,13 @@ describe('question bank parser', () => {
     expect(questionBank.typeCounts).toEqual(QUESTION_TYPE_COUNTS);
   });
 
+  it('rejects question bank files outside the project root', () => {
+    const outsideProjectBankPath = path.resolve(process.cwd(), '..', '..', '..', 'xqq-question-bank.json');
+    const outsideProjectBankFile = pathToFileURL(outsideProjectBankPath);
+
+    expect(() => loadQuestionBankFromFile(outsideProjectBankFile)).toThrow(/outside project root/i);
+  });
+
   it('rewrites image references to deployable local public paths', () => {
     const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
     const questionWithImages = questionBank.questions.find((question) => question.images.length > 0);
@@ -18,5 +28,30 @@ describe('question bank parser', () => {
     expect(questionWithImages).toBeDefined();
     expect(questionWithImages?.images[0]?.publicPath).toMatch(/^\/question-images\//);
     expect(questionWithImages?.answerHtml).toContain('/question-images/');
+  });
+
+  it('loads the latest field-specific image bank format', () => {
+    const questionBank = loadQuestionBankFromFile(LATEST_BANK_FILE);
+    const questionWithQuestionImage = questionBank.questions.find((question) => question.questionNumber === 1);
+    const questionWithAnswerImage = questionBank.questions.find((question) => question.questionNumber === 6);
+
+    expect(questionBank.questions).toHaveLength(910);
+    expect(questionWithQuestionImage?.referenceAnswer).toBe('错');
+    expect(questionWithQuestionImage?.questionHtml).toContain('/question-images/1677464907-bc7a6703d03c.png');
+    expect(questionWithQuestionImage?.images).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        field: 'questionHtml',
+        url: 'https://img.xiaoqiqiao.com/tiku/1337/1677464907.png',
+        relativePath: 'images/1677464907-bc7a6703d03c.png',
+        localPath: expect.stringContaining('1677464907-bc7a6703d03c.png'),
+        publicPath: '/question-images/1677464907-bc7a6703d03c.png'
+      })
+    ]));
+    expect(questionWithAnswerImage?.answerHtml).toContain('/question-images/1678076384-b2541d891289.png');
+    expect(questionWithAnswerImage?.explanationHtml).toContain('/question-images/1678076384-b2541d891289.png');
+    expect(questionWithAnswerImage?.images).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'answerHtml', localPath: expect.stringContaining('1678076384-b2541d891289.png') }),
+      expect.objectContaining({ field: 'explanationHtml', localPath: expect.stringContaining('1678076384-b2541d891289.png') })
+    ]));
   });
 });
