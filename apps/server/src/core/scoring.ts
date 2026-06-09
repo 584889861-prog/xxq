@@ -1,0 +1,94 @@
+import type { JudgementResult, NormalizedAnswer, QuestionType } from './types.js';
+
+const MAPPING_ANSWER_PATTERN = /^[A-Z]+-\d+$/i;
+
+export function normalizeReferenceAnswer(rawAnswer: string, questionType: QuestionType): NormalizedAnswer {
+  return {
+    type: questionType,
+    raw: rawAnswer,
+    values: normalizeAnswerValues(questionType, [rawAnswer])
+  };
+}
+
+export function judgeAnswer(
+  questionType: QuestionType,
+  referenceAnswer: NormalizedAnswer,
+  submittedAnswers: string[]
+): JudgementResult {
+  const submittedValues = normalizeAnswerValues(questionType, submittedAnswers);
+  const referenceValues = referenceAnswer.values;
+  const isCorrect = answersEqual(questionType, referenceValues, submittedValues);
+
+  return {
+    isCorrect,
+    submittedValues,
+    referenceValues
+  };
+}
+
+export function normalizeAnswerValues(questionType: QuestionType, answerValues: string[]): string[] {
+  const flattenedAnswers = answerValues
+    .flatMap((answerValue) => splitAnswerValue(answerValue))
+    .map((answerValue) => normalizeSingleValue(questionType, answerValue))
+    .filter((answerValue) => answerValue.length > 0);
+
+  if (questionType === '多选' || questionType === '拖拽' || questionType === '连线') {
+    return [...new Set(flattenedAnswers)];
+  }
+
+  return flattenedAnswers.slice(0, 1);
+}
+
+function splitAnswerValue(answerValue: string): string[] {
+  const trimmedAnswer = answerValue.trim();
+  if (trimmedAnswer.length === 0) {
+    return [];
+  }
+
+  if (MAPPING_ANSWER_PATTERN.test(trimmedAnswer)) {
+    return [trimmedAnswer];
+  }
+
+  return trimmedAnswer.split(/[，,、\s]+/u);
+}
+
+function normalizeSingleValue(questionType: QuestionType, answerValue: string): string {
+  const compactValue = answerValue.trim().replace(/\s+/gu, '');
+
+  if (questionType === '判断') {
+    if (compactValue === '正确') {
+      return '对';
+    }
+    if (compactValue === '错误') {
+      return '错';
+    }
+    return compactValue;
+  }
+
+  if (questionType === '填空') {
+    return compactValue.normalize('NFKC');
+  }
+
+  return compactValue.toUpperCase();
+}
+
+function answersEqual(questionType: QuestionType, referenceValues: string[], submittedValues: string[]): boolean {
+  if (referenceValues.length !== submittedValues.length) {
+    return false;
+  }
+
+  if (questionType === '多选' || questionType === '拖拽' || questionType === '连线') {
+    const submittedSet = new Set(submittedValues);
+    return referenceValues.every((referenceValue) => submittedSet.has(referenceValue));
+  }
+
+  if (questionType === '填空') {
+    return normalizeFillValue(referenceValues[0] ?? '') === normalizeFillValue(submittedValues[0] ?? '');
+  }
+
+  return referenceValues[0] === submittedValues[0];
+}
+
+function normalizeFillValue(answerValue: string): string {
+  return answerValue.trim().replace(/\s+/gu, '').normalize('NFKC').toLocaleLowerCase();
+}
