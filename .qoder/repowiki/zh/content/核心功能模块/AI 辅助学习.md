@@ -1,0 +1,455 @@
+# AI 辅助学习
+
+<cite>
+**本文引用的文件**
+- [apps/server/src/app.ts](file://apps/server/src/app.ts)
+- [apps/server/src/config.ts](file://apps/server/src/config.ts)
+- [apps/server/src/core/types.ts](file://apps/server/src/core/types.ts)
+- [apps/server/src/core/classification.ts](file://apps/server/src/core/classification.ts)
+- [apps/server/src/core/question-bank.ts](file://apps/server/src/core/question-bank.ts)
+- [apps/server/src/db/repository.ts](file://apps/server/src/db/repository.ts)
+- [apps/server/src/db/mysql-repository.ts](file://apps/server/src/db/mysql-repository.ts)
+- [apps/server/src/db/schema.sql](file://apps/server/src/db/schema.sql)
+- [apps/server/src/scripts/generate-classification.ts](file://apps/server/src/scripts/generate-classification.ts)
+- [apps/web/src/api/client.ts](file://apps/web/src/api/client.ts)
+- [apps/server/package.json](file://apps/server/package.json)
+- [data/classified/question-classification.json](file://data/classified/question-classification.json)
+</cite>
+
+## 目录
+1. [简介](#简介)
+2. [项目结构](#项目结构)
+3. [核心组件](#核心组件)
+4. [架构总览](#架构总览)
+5. [详细组件分析](#详细组件分析)
+6. [依赖关系分析](#依赖关系分析)
+7. [性能考虑](#性能考虑)
+8. [故障排查指南](#故障排查指南)
+9. [结论](#结论)
+10. [附录](#附录)
+
+## 简介
+本文件面向 XiaoQiqiao 学习平台的 AI 辅助学习功能，系统性阐述以下能力的设计与实现：
+- 智能讲解：基于本地题库与结构化元数据，生成面向知识点与章节的讲解摘要
+- 相似题目推荐：以题干关键词与知识点为核心，构造语义近似的题目
+- 章节总结：按章节聚合知识点，给出复习建议与优先级提示
+- 知识图谱应用：通过章节规则、知识点抽取与标签体系，构建题目的语义拓扑
+- 个性化推荐与学习建议：结合用户作答状态与弱项，动态调整练习模式与目标
+- 智能答疑：在现有接口基础上，可扩展接入外部大模型 API 实现问答增强
+- 性能优化与成本控制：缓存策略、查询索引与批处理
+- 调试工具与效果评估：分类覆盖率校验、统计指标与前端 API 客户端
+
+## 项目结构
+后端采用 Express + MySQL，核心模块包括：
+- 应用入口与路由：统一暴露 /api/... 接口，含认证、练习、答题、统计、AI 辅助等功能
+- 数据层：MySQL 关系型存储，提供用户、题目、章节、知识点、作答记录等表
+- 核心逻辑：题库加载与归一化、分类与难度推断、评分与状态更新
+- 脚本：生成分类文件、导入题库
+
+```mermaid
+graph TB
+subgraph "Web 前端"
+FE["apps/web/src/api/client.ts"]
+end
+subgraph "Server 后端"
+APP["apps/server/src/app.ts"]
+CFG["apps/server/src/config.ts"]
+REPO_IF["apps/server/src/db/repository.ts"]
+MYSQL_REPO["apps/server/src/db/mysql-repository.ts"]
+TYPES["apps/server/src/core/types.ts"]
+CLASS["apps/server/src/core/classification.ts"]
+QBANK["apps/server/src/core/question-bank.ts"]
+SCHEMA["apps/server/src/db/schema.sql"]
+SCRIPT["apps/server/src/scripts/generate-classification.ts"]
+end
+subgraph "数据"
+DB["MySQL 表: users, questions, chapters, knowledge_points, ..."]
+CLASS_JSON["data/classified/question-classification.json"]
+end
+FE --> APP
+APP --> REPO_IF
+REPO_IF --> MYSQL_REPO
+MYSQL_REPO --> DB
+APP --> TYPES
+APP --> CLASS
+APP --> QBANK
+SCRIPT --> CLASS
+CLASS --> CLASS_JSON
+CFG --> APP
+SCHEMA --> DB
+```
+
+图表来源
+- [apps/server/src/app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
+- [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
+- [apps/server/src/db/mysql-repository.ts:40-54](file://apps/server/src/db/mysql-repository.ts#L40-L54)
+- [apps/server/src/core/classification.ts:97-173](file://apps/server/src/core/classification.ts#L97-L173)
+- [apps/server/src/core/question-bank.ts:53-72](file://apps/server/src/core/question-bank.ts#L53-L72)
+- [apps/server/src/db/schema.sql:1-211](file://apps/server/src/db/schema.sql#L1-L211)
+- [apps/server/src/scripts/generate-classification.ts:1-13](file://apps/server/src/scripts/generate-classification.ts#L1-L13)
+- [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
+
+章节来源
+- [apps/server/src/app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
+- [apps/server/src/db/schema.sql:1-211](file://apps/server/src/db/schema.sql#L1-L211)
+
+## 核心组件
+- 应用与路由
+  - 提供 /api/ai/explain、/api/ai/similar、/api/ai/summary 三个 AI 相关接口，均需登录态
+  - 内置 Zod 参数校验，确保输入规范
+- 数据仓库接口
+  - 统一抽象 StudyRepository，定义搜索、练习、答题、统计、计划等能力
+- MySQL 实现
+  - 基于连接池封装 CRUD 与聚合查询，支持按章节、知识点、标签、难度等筛选
+- 分类与难度推断
+  - 基于章节规则与题干关键词，推断章节、知识点、难度与标签
+- 题库加载与归一化
+  - 规范化 HTML、图片引用与答案约束，构建标准化题库对象
+- 知识图谱
+  - 章节集合、知识点与标签构成轻量知识图谱，支撑相似度与推荐
+
+章节来源
+- [apps/server/src/app.ts:100-108](file://apps/server/src/app.ts#L100-L108)
+- [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
+- [apps/server/src/db/mysql-repository.ts:40-54](file://apps/server/src/db/mysql-repository.ts#L40-L54)
+- [apps/server/src/core/classification.ts:97-173](file://apps/server/src/core/classification.ts#L97-L173)
+- [apps/server/src/core/question-bank.ts:53-72](file://apps/server/src/core/question-bank.ts#L53-L72)
+
+## 架构总览
+AI 辅助学习由“数据+规则+接口”三部分组成：
+- 数据：题库、章节、知识点、用户状态、作答记录
+- 规则：章节关键词规则、知识点抽取、难度与标签推断
+- 接口：讲题、相似题、章节总结；可扩展智能答疑
+
+```mermaid
+sequenceDiagram
+participant C as "客户端"
+participant S as "后端应用(app.ts)"
+participant R as "仓库(mysql-repository.ts)"
+participant D as "数据库(schema.sql)"
+C->>S : POST /api/ai/explain {questionId}
+S->>R : getQuestion(userId, questionId)
+R->>D : SELECT ... JOIN chapters/knowledge_points
+D-->>R : 题目数据
+R-->>S : StudyQuestion
+S->>S : buildLocalExplanation(question)
+S-->>C : {content}
+C->>S : POST /api/ai/similar {questionId}
+S->>R : getQuestion(userId, questionId)
+R-->>S : StudyQuestion
+S->>S : buildSimilarQuestion(question)
+S-->>C : {question,...}
+C->>S : POST /api/ai/summary {chapter}
+S->>R : searchQuestions(userId, chapter=..., limit=20)
+R->>D : SELECT ... WHERE chapter=?
+D-->>R : 题目列表
+R-->>S : StudyQuestion[]
+S->>S : buildChapterSummary(chapter, questions)
+S-->>C : {content}
+```
+
+图表来源
+- [apps/server/src/app.ts:424-464](file://apps/server/src/app.ts#L424-L464)
+- [apps/server/src/db/mysql-repository.ts:627-655](file://apps/server/src/db/mysql-repository.ts#L627-L655)
+- [apps/server/src/db/schema.sql:29-55](file://apps/server/src/db/schema.sql#L29-L55)
+
+## 详细组件分析
+
+### 智能讲解（/api/ai/explain）
+- 输入：questionId
+- 流程：根据 questionId 查询题目，若存在则拼装“考点、章节、参考答案、讲解”等信息返回
+- 输出：content 字符串
+- 特点：完全基于本地题库与结构化元数据，无需外部调用
+
+```mermaid
+flowchart TD
+Start(["接收请求"]) --> Parse["参数校验(AI_QUESTION_SCHEMA)"]
+Parse --> GetQ["查询题目(getQuestion)"]
+GetQ --> Found{"找到题目?"}
+Found --> |否| Err["返回 404"]
+Found --> |是| Build["拼装讲解(buildLocalExplanation)"]
+Build --> Return["返回 content"]
+```
+
+图表来源
+- [apps/server/src/app.ts:424-436](file://apps/server/src/app.ts#L424-L436)
+- [apps/server/src/app.ts:526-529](file://apps/server/src/app.ts#L526-L529)
+
+章节来源
+- [apps/server/src/app.ts:424-436](file://apps/server/src/app.ts#L424-L436)
+- [apps/server/src/app.ts:526-529](file://apps/server/src/app.ts#L526-L529)
+
+### 相似题目推荐（/api/ai/similar）
+- 输入：questionId
+- 流程：查询题目，基于题型与知识点构造“类似题”，包含选项与解析建议
+- 输出：新的题目对象（题干、类型、选项、参考答案、解析）
+- 特点：启发式构造，适配不同题型，提升练习多样性
+
+```mermaid
+flowchart TD
+Start(["接收请求"]) --> Parse["参数校验(AI_QUESTION_SCHEMA)"]
+Parse --> GetQ["查询题目(getQuestion)"]
+GetQ --> Found{"找到题目?"}
+Found --> |否| Err["返回 404"]
+Found --> |是| Similar["构造类似题(buildSimilarQuestion)"]
+Similar --> Return["返回新题目"]
+```
+
+图表来源
+- [apps/server/src/app.ts:438-450](file://apps/server/src/app.ts#L438-L450)
+- [apps/server/src/app.ts:531-541](file://apps/server/src/app.ts#L531-L541)
+
+章节来源
+- [apps/server/src/app.ts:438-450](file://apps/server/src/app.ts#L438-L450)
+- [apps/server/src/app.ts:531-541](file://apps/server/src/app.ts#L531-L541)
+
+### 章节总结（/api/ai/summary）
+- 输入：chapter
+- 流程：按章节检索题目（限制数量），提取知识点集合，输出复习要点与建议
+- 输出：content 字符串
+- 特点：聚焦高频与核心知识点，给出阶段性复习建议
+
+```mermaid
+flowchart TD
+Start(["接收请求"]) --> Parse["参数校验(AI_SUMMARY_SCHEMA)"]
+Parse --> Search["按章节检索(searchQuestions)"]
+Search --> Summ["汇总知识点(buildChapterSummary)"]
+Summ --> Return["返回 content"]
+```
+
+图表来源
+- [apps/server/src/app.ts:452-464](file://apps/server/src/app.ts#L452-L464)
+- [apps/server/src/app.ts:543-546](file://apps/server/src/app.ts#L543-L546)
+- [apps/server/src/db/mysql-repository.ts:118-121](file://apps/server/src/db/mysql-repository.ts#L118-L121)
+
+章节来源
+- [apps/server/src/app.ts:452-464](file://apps/server/src/app.ts#L452-L464)
+- [apps/server/src/app.ts:543-546](file://apps/server/src/app.ts#L543-L546)
+
+### AI 讲题算法与语义匹配技术
+- 章节规则匹配
+  - 基于关键词集合与题干/解析/参考答案的组合文本，计算匹配得分，选择最高分章节
+  - 若无匹配，默认归入“防火墙基础与安全区域”
+- 知识点抽取
+  - 从题干中抽取主题词，结合题型动作（流程、场景、配置、默认、易错、匹配）生成“知识点”
+  - 对常见术语进行规范化（如 IPSec、NAT-T、URL 过滤等）
+- 难度与标签推断
+  - 根据题型、图像数量、答案约束、关键词等综合判定难度
+  - 标签包括“高频”“重点”“易错”，并自动标注高频知识点
+- 语义匹配
+  - 通过关键词匹配与规则打分实现语义近似，用于相似题构造与章节归类
+
+```mermaid
+flowchart TD
+Q["输入 Question"] --> Text["构建可检索文本(buildSearchableText)"]
+Text --> Score["章节规则打分(CHAPTER_RULES)"]
+Score --> Select["选择最佳章节"]
+Select --> KP["抽取知识点(buildKnowledgePoint)"]
+KP --> Diff["推断难度(inferDifficulty)"]
+Diff --> Tags["推断标签(inferTags)"]
+Tags --> Out["输出分类结果"]
+```
+
+图表来源
+- [apps/server/src/core/classification.ts:144-173](file://apps/server/src/core/classification.ts#L144-L173)
+- [apps/server/src/core/classification.ts:175-187](file://apps/server/src/core/classification.ts#L175-L187)
+- [apps/server/src/core/classification.ts:189-230](file://apps/server/src/core/classification.ts#L189-L230)
+- [apps/server/src/core/classification.ts:232-246](file://apps/server/src/core/classification.ts#L232-L246)
+- [apps/server/src/core/classification.ts:248-274](file://apps/server/src/core/classification.ts#L248-L274)
+
+章节来源
+- [apps/server/src/core/classification.ts:97-173](file://apps/server/src/core/classification.ts#L97-L173)
+
+### 知识图谱应用
+- 章节与知识点
+  - 章节集合固定，知识点按章节唯一，形成两级树形结构
+- 标签体系
+  - “高频”“重点”“易错”等标签作为节点属性，用于筛选与推荐
+- 分类文件
+  - 生成并持久化的分类 JSON 文件，覆盖全部 910 题，确保覆盖率与一致性
+
+```mermaid
+erDiagram
+CHAPTERS {
+string name PK
+}
+KNOWLEDGE_POINTS {
+bigint id PK
+bigint chapter_id FK
+string name
+}
+QUESTIONS {
+bigint id PK
+bigint chapter_id FK
+bigint knowledge_point_id FK
+string difficulty
+string source_type
+}
+CHAPTERS ||--o{ KNOWLEDGE_POINTS : "包含"
+KNOWLEDGE_POINTS ||--o{ QUESTIONS : "包含"
+```
+
+图表来源
+- [apps/server/src/db/schema.sql:16-55](file://apps/server/src/db/schema.sql#L16-L55)
+- [apps/server/src/core/classification.ts:3-18](file://apps/server/src/core/classification.ts#L3-L18)
+- [data/classified/question-classification.json:1-100](file://data/classified/question-classification.json#L1-L100)
+
+章节来源
+- [apps/server/src/db/schema.sql:16-55](file://apps/server/src/db/schema.sql#L16-L55)
+- [apps/server/src/core/classification.ts:3-18](file://apps/server/src/core/classification.ts#L3-L18)
+- [apps/server/src/scripts/generate-classification.ts:1-13](file://apps/server/src/scripts/generate-classification.ts#L1-L13)
+- [data/classified/question-classification.json:1-100](file://data/classified/question-classification.json#L1-L100)
+
+### 个性化推荐与学习建议
+- 练习模式
+  - 支持顺序、随机、章节、知识点、错题、收藏、未答、高频、到期复习、重复等模式
+  - 结合用户状态（收藏、重要、掌握程度、复习等级、下次复习时间）动态筛选
+- 学习计划与任务
+  - 设置考试日期、每日目标、提醒时间
+  - 计算剩余天数、今日待复习数，生成“今日建议刷 X 题，待复习 Y 题”的摘要
+- 弱项与趋势
+  - 基于作答记录统计章节准确率、弱知识点 Top N、考试趋势
+
+```mermaid
+sequenceDiagram
+participant C as "客户端"
+participant S as "后端应用"
+participant R as "仓库"
+participant D as "数据库"
+C->>S : POST /api/practice/sessions {mode, filters}
+S->>R : createPracticeSession(...)
+R->>D : INSERT practice_sessions
+D-->>R : 返回 sessionId
+C->>S : GET /api/practice/sessions/ : id/questions
+S->>R : getPracticeQuestions(userId, sessionId)
+R->>D : SELECT question_ids
+D-->>R : question_ids
+R->>R : getQuestionsByIdsForUser(...)
+R-->>S : StudyQuestion[]
+S-->>C : 题目列表
+```
+
+图表来源
+- [apps/server/src/app.ts:223-252](file://apps/server/src/app.ts#L223-L252)
+- [apps/server/src/db/mysql-repository.ts:39-54](file://apps/server/src/db/mysql-repository.ts#L39-L54)
+- [apps/server/src/db/mysql-repository.ts:403-405](file://apps/server/src/db/mysql-repository.ts#L403-L405)
+- [apps/server/src/db/mysql-repository.ts:627-655](file://apps/server/src/db/mysql-repository.ts#L627-L655)
+
+章节来源
+- [apps/server/src/app.ts:223-252](file://apps/server/src/app.ts#L223-L252)
+- [apps/server/src/db/mysql-repository.ts:212-247](file://apps/server/src/db/mysql-repository.ts#L212-L247)
+- [apps/server/src/db/mysql-repository.ts:501-560](file://apps/server/src/db/mysql-repository.ts#L501-L560)
+
+### 智能答疑（可扩展）
+- 当前接口未直接对接外部大模型，但可在此基础上扩展：
+  - 在 /api/ai/explain 或新增 /api/ai/chat 中接入第三方 LLM API
+  - 将用户问题与上下文（当前题目、知识点、历史作答）拼接后发送
+  - 返回流式或非流式回答，前端渲染
+- 注意事项
+  - 控制上下文长度，避免超出模型上下文窗口
+  - 对敏感信息脱敏，仅传递必要字段
+  - 增加重试与降级策略，保障稳定性
+
+[本节为概念性扩展说明，不直接分析具体文件]
+
+### 题库加载与归一化
+- 加载与校验
+  - 读取 JSON，校验总数与题型分布
+- 归一化
+  - 图片去重与公共路径映射、HTML 清洗与图片补全、答案约束提取、参考答案标准化
+- 输出
+  - 标准化 Question 对象，便于后续分类与展示
+
+```mermaid
+flowchart TD
+Load["读取题库(JSON)"] --> Normalize["normalizeQuestion(...)"]
+Normalize --> Images["图片归一化(normalizeQuestionImagesForStorage)"]
+Images --> Sanitize["HTML 清洗(sanitizeQuestionHtml)"]
+Sanitize --> Out["标准化题库"]
+```
+
+图表来源
+- [apps/server/src/core/question-bank.ts:53-72](file://apps/server/src/core/question-bank.ts#L53-L72)
+- [apps/server/src/core/question-bank.ts:111-134](file://apps/server/src/core/question-bank.ts#L111-L134)
+- [apps/server/src/core/question-bank.ts:229-272](file://apps/server/src/core/question-bank.ts#L229-L272)
+
+章节来源
+- [apps/server/src/core/question-bank.ts:53-72](file://apps/server/src/core/question-bank.ts#L53-L72)
+- [apps/server/src/core/question-bank.ts:111-134](file://apps/server/src/core/question-bank.ts#L111-L134)
+
+## 依赖关系分析
+- 应用层依赖仓库接口，仓库层依赖 MySQL 实现与核心分类/题库模块
+- 分类脚本依赖题库加载与分类模块，生成分类 JSON
+- 前端通过统一 API 客户端发起请求，遵循后端接口契约
+
+```mermaid
+graph LR
+APP["app.ts"] --> REPO_IF["repository.ts"]
+REPO_IF --> MYSQL_REPO["mysql-repository.ts"]
+APP --> TYPES["types.ts"]
+APP --> CLASS["classification.ts"]
+APP --> QBANK["question-bank.ts"]
+SCRIPT["generate-classification.ts"] --> CLASS
+CLASS --> CLASS_JSON["question-classification.json"]
+FE["web client.ts"] --> APP
+```
+
+图表来源
+- [apps/server/src/app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
+- [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
+- [apps/server/src/db/mysql-repository.ts:40-54](file://apps/server/src/db/mysql-repository.ts#L40-L54)
+- [apps/server/src/core/classification.ts:97-173](file://apps/server/src/core/classification.ts#L97-L173)
+- [apps/server/src/core/question-bank.ts:53-72](file://apps/server/src/core/question-bank.ts#L53-L72)
+- [apps/server/src/scripts/generate-classification.ts:1-13](file://apps/server/src/scripts/generate-classification.ts#L1-L13)
+- [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
+
+章节来源
+- [apps/server/src/app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
+- [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
+- [apps/server/src/db/mysql-repository.ts:40-54](file://apps/server/src/db/mysql-repository.ts#L40-L54)
+
+## 性能考虑
+- 数据库层面
+  - 为 questions 建立多列索引（type、chapter、knowledge_point、difficulty），减少筛选开销
+  - 使用连接池与批量查询，避免 N+1 查询
+- 应用层面
+  - 对高频接口（如 /api/ai/similar、/api/ai/summary）增加内存缓存（章节-知识点-题目集合）
+  - 限制返回条数（如章节总结 limit=20），避免超大数据集
+- 分类与脚本
+  - 分类生成脚本一次性执行，避免运行时重复计算
+- 前端交互
+  - 使用分页与懒加载，避免一次性渲染大量题目
+
+[本节提供通用指导，不直接分析具体文件]
+
+## 故障排查指南
+- 参数校验失败
+  - 检查请求体是否符合 Zod Schema（如 questionId、chapter、limit 等）
+- 题目不存在
+  - /api/ai/explain 与 /api/ai/similar 在找不到题目时返回 404
+- 登录态失效
+  - 所有 /api/... 接口需要登录态，未登录返回 401
+- 分类覆盖率异常
+  - 使用分类脚本生成分类文件，并通过覆盖率校验函数验证
+- 前端请求失败
+  - 使用统一 API 客户端封装 fetch，错误时抛出异常，便于定位
+
+章节来源
+- [apps/server/src/app.ts:549-566](file://apps/server/src/app.ts#L549-L566)
+- [apps/server/src/app.ts:424-436](file://apps/server/src/app.ts#L424-L436)
+- [apps/server/src/app.ts:438-450](file://apps/server/src/app.ts#L438-L450)
+- [apps/server/src/scripts/generate-classification.ts:1-13](file://apps/server/src/scripts/generate-classification.ts#L1-L13)
+- [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
+
+## 结论
+XiaoQiqiao 平台的 AI 辅助学习以“规则+知识图谱”为核心，实现了本地化的智能讲解、相似题推荐与章节总结。通过完善的仓库接口与 MySQL 存储，配合分类脚本与前端 API 客户端，形成了可扩展、可维护的体系。未来可在保持本地能力的基础上，按需接入外部大模型 API，进一步增强智能答疑与个性化建议。
+
+## 附录
+- 环境变量与配置
+  - 通过环境变量加载数据库、会话密钥、管理员账号等配置
+- 依赖与脚本
+  - 包含开发、构建、测试、分类生成与题库导入脚本
+
+章节来源
+- [apps/server/src/config.ts:23-41](file://apps/server/src/config.ts#L23-L41)
+- [apps/server/package.json:7-14](file://apps/server/package.json#L7-L14)
