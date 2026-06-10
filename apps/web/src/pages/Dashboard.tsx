@@ -1,86 +1,106 @@
 
 import {
-  AimOutlined,
-  BarChartOutlined,
-  BookOutlined,
-  CalendarOutlined,
-  ClockCircleOutlined,
-  CloseCircleOutlined,
-  EditOutlined,
-  FlagOutlined,
-  PlayCircleOutlined,
   ReloadOutlined,
-  StarOutlined,
 } from '@ant-design/icons';
-import { Badge, Button as AntdButton, Card, Col, List, Row, Tag } from 'antd';
-import { Column, Gauge, Line } from '@ant-design/charts';
+import { Badge, List, Tag } from 'antd';
+import { Bar, Line, Liquid, Pie } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
 import type { CategoryResponse, StatsOverview } from '../api/client';
 import {
   CHART_COLORS,
-  CHART_PERCENT_MAX,
-  DASHBOARD_CHART_ITEM_LIMIT,
-  DASHBOARD_GAUGE_SIZE,
-  REVIEW_INTERVAL_TEXT,
 } from '../appConstants';
 import { IconButton } from '../components/IconButton';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
 import { MotionList, MotionValue } from '../motion';
-import type { PracticeMode, PracticeRunMode, ViewName } from '../types';
 import { clampPercent } from '../utils/questionHelpers';
 
-const STUDY_MODE_GRID_GUTTER: [number, number] = [14, 14];
-const STUDY_MODE_COLUMN_SPAN = {
-  xs: 24,
-  lg: 8,
-} as const;
+const PERCENT_DENOMINATOR = 100;
+const ANSWER_MIX_TOTAL_LABEL = '已答题';
+const ANSWER_MIX_CORRECT_LABEL = '答对';
+const ANSWER_MIX_WRONG_LABEL = '答错';
+const ANSWER_MIX_PENDING_LABEL = '待完成';
+const DASHBOARD_CHAPTER_CHART_LIMIT = 8;
+const DASHBOARD_EXAM_TREND_LIMIT = 8;
+const DASHBOARD_LIQUID_HEIGHT = 220;
+const DASHBOARD_RING_HEIGHT = 220;
+const DASHBOARD_BAR_HEIGHT = 292;
+const DASHBOARD_LINE_HEIGHT = 292;
 
 export function Dashboard({
   stats,
   categories,
-  onStartPractice,
-  onStartExam,
-  onOpenView,
   onRefresh
 }: {
   stats: StatsOverview | null;
   categories: CategoryResponse | null;
-  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
-  onStartExam: () => Promise<void>;
-  onOpenView: (viewName: ViewName) => void;
   onRefresh: () => Promise<void>;
 }) {
+  const totalQuestionCount = (categories?.chapters ?? []).reduce((sum, chapter) => sum + chapter.questionCount, 0);
+  const progressPercent = clampPercent(stats?.progressPercent ?? 0);
+  const correctRate = clampPercent(stats?.correctRate ?? 0);
+  const answeredCoveragePercent = totalQuestionCount > 0
+    ? clampPercent(Math.round(((stats?.totalAnswered ?? 0) / totalQuestionCount) * PERCENT_DENOMINATOR))
+    : progressPercent;
+  const wrongRate = (stats?.totalAnswered ?? 0) > 0
+    ? clampPercent(Math.round(((stats?.wrongCount ?? 0) / (stats?.totalAnswered ?? 1)) * PERCENT_DENOMINATOR))
+    : 0;
   const dashboardMetrics: MetricGridItem[] = [
-    { key: 'totalAnswered', label: '累计答题', value: stats?.totalAnswered ?? 0 },
-    { key: 'correctRate', label: '正确率', value: `${stats?.correctRate ?? 0}%` },
-    { key: 'wrongCount', label: '错题数', value: stats?.wrongCount ?? 0 },
-    { key: 'highFrequencyWrongCount', label: '高频错题', value: stats?.highFrequencyWrongCount ?? 0 },
-    { key: 'todayAnswered', label: '今日完成', value: stats?.todayAnswered ?? 0 },
-    { key: 'streakDays', label: '连续学习', value: `${stats?.streakDays ?? 0}天` },
-    { key: 'progressPercent', label: '学习进度', value: `${stats?.progressPercent ?? 0}%` },
-  ];
-  const studyModeCards = [
     {
-      key: 'review-center',
-      title: '今日复习中心',
-      description: `错题 ${stats?.wrongCount ?? 0} 道，今日已刷 ${stats?.todayAnswered ?? 0} 道`,
-      actionLabel: '开始',
-      onClick: () => onStartPractice('reviewDue', '今日待复习', { skipMastered: true }),
+      key: 'totalAnswered',
+      label: '累计答题',
+      value: stats?.totalAnswered ?? 0,
+      description: totalQuestionCount > 0 ? `覆盖 ${answeredCoveragePercent}% / ${totalQuestionCount} 题` : '等待题库数据',
+      progressPercent: answeredCoveragePercent,
+      accentColor: CHART_COLORS.info,
     },
     {
-      key: 'smart-repeat',
-      title: '智能组题',
-      description: '未掌握、反复错题、高频题优先，自动跳过已掌握题',
-      actionLabel: '组题',
-      onClick: () => onStartPractice('repeat', '智能强化组题', { skipMastered: true }),
+      key: 'correctRate',
+      label: '正确率',
+      value: `${correctRate}%`,
+      description: '答题质量指数',
+      progressPercent: correctRate,
+      accentColor: CHART_COLORS.success,
     },
     {
-      key: 'ebbinghaus',
-      title: '艾宾浩斯复习',
-      description: REVIEW_INTERVAL_TEXT,
-      actionLabel: '复习',
-      onClick: () => onStartPractice('reviewDue', '艾宾浩斯复习'),
+      key: 'wrongCount',
+      label: '错题数',
+      value: stats?.wrongCount ?? 0,
+      description: `错题占比 ${wrongRate}%`,
+      progressPercent: wrongRate,
+      accentColor: CHART_COLORS.danger,
+    },
+    {
+      key: 'highFrequencyWrongCount',
+      label: '高频错题',
+      value: stats?.highFrequencyWrongCount ?? 0,
+      description: '优先强化队列',
+      progressPercent: clampPercent((stats?.highFrequencyWrongCount ?? 0) * 10),
+      accentColor: CHART_COLORS.warning,
+    },
+    {
+      key: 'todayAnswered',
+      label: '今日完成',
+      value: stats?.todayAnswered ?? 0,
+      description: '今日刷题节奏',
+      progressPercent: clampPercent((stats?.todayAnswered ?? 0) * 2),
+      accentColor: CHART_COLORS.progress,
+    },
+    {
+      key: 'streakDays',
+      label: '连续学习',
+      value: `${stats?.streakDays ?? 0}天`,
+      description: '连续学习天数',
+      progressPercent: clampPercent((stats?.streakDays ?? 0) * 8),
+      accentColor: CHART_COLORS.accuracy,
+    },
+    {
+      key: 'progressPercent',
+      label: '学习进度',
+      value: `${progressPercent}%`,
+      description: '总题库完成率',
+      progressPercent,
+      accentColor: CHART_COLORS.progress,
     },
   ];
   const chapterItems = categories?.chapters ?? [];
@@ -91,67 +111,6 @@ export function Dashboard({
       <PageHeader title="学习工作台" action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={onRefresh} />} />
       <MetricGrid items={dashboardMetrics} />
       <DashboardCharts stats={stats} categories={categories} />
-      <MotionList className="actionBand" type="alpha">
-        <AntdButton key="sequential" type="primary" icon={<PlayCircleOutlined />} onClick={() => onStartPractice('sequential', '顺序刷题')}>
-          顺序刷题
-        </AntdButton>
-        <AntdButton key="random" className="actionSecondary" icon={<ReloadOutlined />} onClick={() => onStartPractice('random', '随机刷题')}>
-          随机刷题
-        </AntdButton>
-        <AntdButton key="wrong" type="primary" icon={<CloseCircleOutlined />} onClick={() => onStartPractice('wrong', '错题本')}>
-          错题本
-        </AntdButton>
-        <AntdButton key="unattempted" className="actionSecondary" icon={<AimOutlined />} onClick={() => onStartPractice('unattempted', '只刷未做题')}>
-          未做题
-        </AntdButton>
-        <AntdButton key="highFrequency" type="primary" icon={<FlagOutlined />} onClick={() => onStartPractice('highFrequency', '高频题练习')}>
-          高频题
-        </AntdButton>
-        <AntdButton key="highFrequencyWrong" type="primary" icon={<CloseCircleOutlined />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
-          高频错题
-        </AntdButton>
-        <AntdButton key="reviewDue" type="primary" icon={<CalendarOutlined />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>
-          待复习
-        </AntdButton>
-        <AntdButton key="memorize" type="primary" icon={<BookOutlined />} onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
-          背题模式
-        </AntdButton>
-        <AntdButton key="speed" type="primary" icon={<AimOutlined />} onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
-          秒刷模式
-        </AntdButton>
-        <AntdButton key="exam" className="actionSecondary" icon={<ClockCircleOutlined />} onClick={onStartExam}>
-          模拟考试
-        </AntdButton>
-        <AntdButton key="cramPack" type="primary" icon={<StarOutlined />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
-          必背题包
-        </AntdButton>
-        <AntdButton key="favorite" className="actionSecondary" icon={<StarOutlined />} onClick={() => onStartPractice('favorite', '收藏题')}>
-          收藏题
-        </AntdButton>
-        <AntdButton key="stats" className="actionSecondary" icon={<BarChartOutlined />} onClick={() => onOpenView('stats')}>
-          数据统计
-        </AntdButton>
-        <AntdButton key="bank" className="actionSecondary" icon={<EditOutlined />} onClick={() => onOpenView('bank')}>
-          题库管理
-        </AntdButton>
-        <AntdButton key="plan" className="actionSecondary" icon={<CalendarOutlined />} onClick={() => onOpenView('plan')}>
-          学习计划
-        </AntdButton>
-      </MotionList>
-      <Row className="studyModeGrid" gutter={STUDY_MODE_GRID_GUTTER}>
-        {studyModeCards.map((item) => (
-          <Col key={item.key} {...STUDY_MODE_COLUMN_SPAN}>
-            <Card
-              className="studyModePanel"
-              title={item.title}
-              extra={<AntdButton type="primary" onClick={item.onClick}>{item.actionLabel}</AntdButton>}
-              bordered
-            >
-              <span>{item.description}</span>
-            </Card>
-          </Col>
-        ))}
-      </Row>
       <div className="sectionSplit">
         <div>
           <h2>章节练习</h2>
@@ -160,14 +119,7 @@ export function Dashboard({
             dataSource={chapterItems}
             locale={{ emptyText: '暂无章节数据' }}
             renderItem={(chapter) => (
-              <List.Item
-                className="chapterListItem"
-                actions={[
-                  <AntdButton key="start" type="link" onClick={() => onStartPractice('chapter', chapter.name, { chapter: chapter.name })}>
-                    开始
-                  </AntdButton>,
-                ]}
-              >
+              <List.Item className="chapterListItem">
                 <List.Item.Meta title={chapter.name} description={`${chapter.questionCount} 题`} />
                 <Tag color="processing">{chapter.correctRate}%</Tag>
               </List.Item>
@@ -196,15 +148,25 @@ export function Dashboard({
 function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; categories: CategoryResponse | null }) {
   const progressPercent = clampPercent(stats?.progressPercent ?? 0);
   const correctRate = clampPercent(stats?.correctRate ?? 0);
+  const totalQuestionCount = (categories?.chapters ?? []).reduce((sum, chapter) => sum + chapter.questionCount, 0);
+  const totalAnswered = stats?.totalAnswered ?? 0;
+  const wrongCount = stats?.wrongCount ?? 0;
+  const correctCount = Math.max(totalAnswered - wrongCount, 0);
+  const pendingCount = Math.max(totalQuestionCount - totalAnswered, 0);
+  const answerMixData = [
+    { type: ANSWER_MIX_CORRECT_LABEL, value: correctCount },
+    { type: ANSWER_MIX_WRONG_LABEL, value: wrongCount },
+    { type: ANSWER_MIX_PENDING_LABEL, value: pendingCount },
+  ].filter((item) => item.value > 0);
   const chapterChartData = (categories?.chapters ?? [])
-    .slice(0, DASHBOARD_CHART_ITEM_LIMIT)
+    .slice(0, DASHBOARD_CHAPTER_CHART_LIMIT)
     .map((chapter) => ({
       chapter: chapter.name,
       correctRate: clampPercent(chapter.correctRate),
       answeredText: `${chapter.answered}/${chapter.questionCount}`,
     }));
   const examChartData = (stats?.examTrend ?? [])
-    .slice(-DASHBOARD_CHART_ITEM_LIMIT)
+    .slice(-DASHBOARD_EXAM_TREND_LIMIT)
     .map((exam) => ({
       exam: `第${exam.examId}次`,
       score: clampPercent(exam.score),
@@ -216,49 +178,65 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
   const accuracyText = stats
     ? `错题 ${stats.wrongCount} 道，收藏 ${stats.favoriteCount} 道`
     : '暂无正确率数据';
+  const progressRatio = progressPercent / PERCENT_DENOMINATOR;
+  const answerMixColors = [CHART_COLORS.success, CHART_COLORS.danger, CHART_COLORS.stable];
 
   return (
-    <MotionList className="dashboardChartGridPro">
-      <ProCard key="progress" title="学习进度" bordered>
-        <div className="dashboardGaugeBody">
-          <Gauge
-            data={progressPercent / CHART_PERCENT_MAX}
-            height={DASHBOARD_GAUGE_SIZE}
+    <MotionList className="dashboardCockpitGrid">
+      <ProCard key="progress" className="dashboardCockpitCard dashboardLiquidCard" title="学习进度" bordered>
+        <div className="dashboardLiquidLayout">
+          <Liquid
+            percent={progressRatio}
+            height={DASHBOARD_LIQUID_HEIGHT}
             style={{ fill: CHART_COLORS.progress }}
-            statistic={{ content: { formatter: () => `${progressPercent}%` } }}
           />
-          <div className="dashboardGaugeCopy">
+          <div className="dashboardChartCopy">
+            <span>{ANSWER_MIX_TOTAL_LABEL}</span>
             <strong><MotionValue value={`${progressPercent}%`} /></strong>
             <span>{completedText}</span>
           </div>
         </div>
       </ProCard>
-      <ProCard key="accuracy" title="答题正确率" bordered>
-        <div className="dashboardGaugeBody">
-          <Gauge
-            data={correctRate / CHART_PERCENT_MAX}
-            height={DASHBOARD_GAUGE_SIZE}
-            style={{ fill: CHART_COLORS.accuracy }}
-            statistic={{ content: { formatter: () => `${correctRate}%` } }}
+      <ProCard key="accuracy" className="dashboardCockpitCard dashboardRingCard" title="答题正确率" bordered>
+        <div className="dashboardRingWrap">
+          <Pie
+            data={answerMixData.length > 0 ? answerMixData : [{ type: ANSWER_MIX_PENDING_LABEL, value: 1 }]}
+            angleField="value"
+            colorField="type"
+            innerRadius={0.72}
+            radius={0.9}
+            height={DASHBOARD_RING_HEIGHT}
+            legend={false}
+            label={false}
+            scale={{ color: { range: answerMixColors } }}
+            tooltip={{ items: [{ field: 'value', name: '题数' }] }}
           />
-          <div className="dashboardGaugeCopy">
+          <div className="dashboardRingCenter">
             <strong><MotionValue value={`${correctRate}%`} /></strong>
-            <span>{accuracyText}</span>
+            <span>正确率</span>
           </div>
         </div>
+        <div className="dashboardChartCopy compact">
+          <span>{accuracyText}</span>
+        </div>
       </ProCard>
-      <ProCard key="chapters" title="章节正确率" bordered>
+      <ProCard key="chapters" className="dashboardCockpitCard dashboardChapterCard" title="章节正确率" bordered>
         {chapterChartData.length === 0 && <span className="emptyText">暂无章节数据</span>}
         {chapterChartData.length > 0 && (
-          <Column
+          <Bar
             data={chapterChartData}
-            xField="chapter"
-            yField="correctRate"
-            height={180}
+            xField="correctRate"
+            yField="chapter"
+            height={DASHBOARD_BAR_HEIGHT}
             colorField="chapter"
+            scale={{ x: { domain: [0, PERCENT_DENOMINATOR] } }}
             axis={{
-              x: { labelAutoRotate: false, labelAutoHide: true },
-              y: { title: false },
+              x: { title: false, labelFormatter: (value: number) => `${value}%` },
+              y: { title: false, labelAutoHide: false },
+            }}
+            label={{
+              text: (item: { correctRate: number }) => `${item.correctRate}%`,
+              position: 'right',
             }}
             tooltip={{
               items: [
@@ -269,17 +247,23 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
           />
         )}
       </ProCard>
-      <ProCard key="exams" title="考试趋势" bordered>
-        {examChartData.length === 0 && <span className="emptyText">暂无考试记录</span>}
+      <ProCard key="exams" className="dashboardCockpitCard dashboardExamCard" title="考试趋势" bordered>
+        {examChartData.length === 0 && (
+          <div className="dashboardEmptyExam">
+            <strong>暂无考试记录</strong>
+            <span>完成模拟考试后会生成分数趋势</span>
+          </div>
+        )}
         {examChartData.length > 0 && (
           <Line
             data={examChartData}
             xField="exam"
             yField="score"
-            height={180}
+            height={DASHBOARD_LINE_HEIGHT}
             shapeField="smooth"
-            style={{ stroke: CHART_COLORS.trend }}
-            point={{ sizeField: 4 }}
+            scale={{ y: { domain: [0, PERCENT_DENOMINATOR] } }}
+            style={{ stroke: CHART_COLORS.info, lineWidth: 3 }}
+            point={{ sizeField: 5 }}
             tooltip={{
               items: [
                 { field: 'score', name: '分数' },
@@ -288,6 +272,25 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
             }}
           />
         )}
+      </ProCard>
+      <ProCard key="mix" className="dashboardCockpitCard dashboardMixCard" title="答题结构" bordered>
+        <div className="dashboardMixList">
+          <span>
+            <em style={{ background: CHART_COLORS.success }} />
+            答对 <strong>{correctCount}</strong>
+          </span>
+          <span>
+            <em style={{ background: CHART_COLORS.danger }} />
+            答错 <strong>{wrongCount}</strong>
+          </span>
+          <span>
+            <em style={{ background: CHART_COLORS.stable }} />
+            待完成 <strong>{pendingCount}</strong>
+          </span>
+        </div>
+        <div className="dashboardChartCopy compact">
+          <span>总题库 {totalQuestionCount || 0} 题</span>
+        </div>
       </ProCard>
     </MotionList>
   );

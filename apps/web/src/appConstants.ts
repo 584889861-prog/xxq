@@ -37,6 +37,11 @@ export const CHART_COLORS = {
   progress: '#16736f',
   accuracy: '#c9792f',
   trend: '#16736f',
+  warning: '#d97706',
+  danger: '#c2410c',
+  info: '#2563eb',
+  stable: '#475569',
+  success: '#16a34a',
 } as const;
 export const AI_EXPLAIN_QUICK_PROMPTS = [
   { label: '考什么', prompt: '这题考什么？请指出核心考点和常见陷阱。' },

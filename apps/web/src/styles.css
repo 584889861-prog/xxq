@@ -51,39 +51,173 @@ button:not(.ant-btn):not(.adm-button) {
 }
 
 .loginPage {
-  background: linear-gradient(135deg, #22324a, #2f6f73 55%, #d58b36);
+  width: 100%;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(22, 115, 111, 0.14), rgba(37, 99, 235, 0.08) 45%, rgba(201, 121, 47, 0.16)),
+    #eef3f7;
+  padding: clamp(18px, 4vw, 44px);
 }
 
-.loginPanel {
-  width: min(380px, calc(100vw - 32px));
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 28px;
+.desktopLoginPage {
+  place-items: stretch;
+}
+
+.loginShell {
+  width: min(1120px, 100%);
+  min-height: min(720px, calc(100vh - 88px));
   display: grid;
-  gap: 18px;
-  box-shadow: 0 18px 60px rgba(17, 24, 39, 0.28);
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.75fr);
+  align-self: center;
+  margin: auto;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
 }
 
-.proLoginPanel {
+.loginVisualPanel {
+  display: grid;
+  align-content: space-between;
+  gap: 32px;
+  padding: clamp(28px, 4vw, 54px);
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(17, 36, 57, 0.96), rgba(22, 115, 111, 0.96) 58%, rgba(201, 121, 47, 0.9)),
+    #112439;
+}
+
+.loginBrandLine,
+.loginFormHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.loginBrandLine strong,
+.loginFormHeader h2 {
   display: block;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
 }
 
-.proLoginPanel :where(.ant-pro-form-login-container) {
-  padding: 0;
+.loginBrandLine span,
+.loginFormHeader p,
+.loginHeroCopy p,
+.loginStatGrid small,
+.loginSignalList small {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
 }
 
-.proLoginPanel :where(.ant-pro-form-login-header) {
-  margin-bottom: 18px;
+.loginHeroCopy {
+  max-width: 620px;
+  display: grid;
+  gap: 16px;
 }
 
-.proLoginPanel :where(.ant-pro-form-login-logo) {
-  width: 54px;
-  height: 54px;
+.loginHeroCopy h1 {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.loginHeroCopy p {
+  max-width: 520px;
+  font-size: 16px;
+}
+
+.loginStatGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.loginStatGrid span {
+  display: grid;
+  gap: 4px;
+  min-height: 104px;
+  align-content: center;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+}
+
+.loginStatGrid strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.loginStatGrid em {
+  color: rgba(255, 255, 255, 0.74);
+  font-style: normal;
+  font-size: 14px;
+}
+
+.loginSignalList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.loginSignalList span {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.loginSignalList i {
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
-  color: #ffffff;
-  background: #16736f;
+  color: #112439;
+  background: #ffffff;
   border-radius: 8px;
+  font-style: normal;
+}
+
+.loginSignalList strong {
+  font-size: 15px;
+}
+
+.loginFormCard.ant-pro-card {
+  display: grid;
+  align-content: center;
+  background: #ffffff;
+}
+
+.loginFormCard .ant-pro-card-body {
+  display: grid;
+  gap: 20px;
+  padding: clamp(26px, 4vw, 46px);
+}
+
+.loginFormHeader .loginMark {
+  width: 50px;
+  height: 50px;
+}
+
+.loginFormHeader h2 {
+  color: #17212b;
+  font-size: 26px;
+}
+
+.loginFormHeader p {
+  color: #617083;
+}
+
+.loginForm .ant-pro-form-login-submit {
+  width: 100%;
 }
 
 .loginAlert {
@@ -456,10 +590,13 @@ section {
 
 .metric {
   min-height: 96px;
+  overflow: hidden;
 }
 
 .metric .ant-card-body {
   padding: 18px;
+  display: grid;
+  gap: 8px;
 }
 
 .metric .ant-statistic-title {
@@ -471,6 +608,28 @@ section {
   color: #17212b;
   font-size: 30px;
   font-weight: 800;
+}
+
+.metricDescription {
+  color: #617083;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.metricTrack {
+  height: 4px;
+  display: block;
+  overflow: hidden;
+  background: #e8eef4;
+  border-radius: 999px;
+}
+
+.metricTrackFill {
+  height: 100%;
+  display: block;
+  min-width: 3px;
+  border-radius: inherit;
+  transition: width 420ms ease;
 }
 
 .actionBand {
@@ -545,19 +704,149 @@ section {
   padding: 0 16px;
 }
 
-.dashboardChartGridPro {
+.dashboardCockpitGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 22px;
 }
 
-.dashboardChartGridPro .ant-pro-card {
+.dashboardCockpitGrid .ant-pro-card {
   min-width: 0;
 }
 
-.dashboardChartGridPro .ant-pro-card-body {
-  min-height: 214px;
+.dashboardCockpitCard.ant-pro-card {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.dashboardLiquidCard,
+.dashboardRingCard,
+.dashboardMixCard {
+  grid-column: span 2;
+}
+
+.dashboardChapterCard {
+  grid-column: span 4;
+}
+
+.dashboardExamCard {
+  grid-column: span 2;
+}
+
+.dashboardMixCard {
+  order: 3;
+}
+
+.dashboardChapterCard {
+  order: 4;
+}
+
+.dashboardExamCard {
+  order: 5;
+}
+
+.dashboardCockpitGrid .ant-pro-card-body {
+  min-height: 260px;
+}
+
+.dashboardLiquidLayout {
+  min-height: 238px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 0.7fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboardRingWrap {
+  position: relative;
+  min-height: 220px;
+}
+
+.dashboardRingCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.dashboardRingCenter strong {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.dashboardRingCenter span {
+  margin-top: 6px;
+  color: #617083;
+  font-size: 13px;
+}
+
+.dashboardChartCopy {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.dashboardChartCopy strong {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.dashboardChartCopy span {
+  color: #617083;
+  line-height: 1.5;
+}
+
+.dashboardChartCopy.compact {
+  margin-top: 8px;
+}
+
+.dashboardEmptyExam {
+  min-height: 292px;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  color: #617083;
+  text-align: center;
+  background:
+    linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-radius: 8px;
+}
+
+.dashboardEmptyExam strong {
+  color: #17212b;
+}
+
+.dashboardMixList {
+  min-height: 186px;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.dashboardMixList span {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: #617083;
+}
+
+.dashboardMixList em {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  font-style: normal;
+}
+
+.dashboardMixList strong {
+  color: #17212b;
+  font-size: 24px;
 }
 
 .statsChartGrid {
@@ -891,6 +1180,68 @@ section {
 .toolbarLine {
   justify-content: space-between;
   margin-bottom: 14px;
+}
+
+.practiceSettingsPanel {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(320px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fbfd;
+}
+
+.practiceModeSwitch,
+.practiceSwitchGrid,
+.mobileAnswerSheetFooter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.practiceModeSwitch .ant-btn {
+  min-height: 38px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.practiceSwitchGrid {
+  flex-wrap: wrap;
+}
+
+.practiceSwitchGrid label {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #ffffff;
+  color: #17212b;
+  font-weight: 700;
+}
+
+.launcherDescription {
+  margin: 0 0 14px;
+  color: #617083;
+  line-height: 1.6;
+}
+
+.launcherForm .ant-input-number {
+  width: 100%;
+}
+
+.mobileAnswerSheetFooter {
+  justify-content: flex-end;
+}
+
+.mobileAnswerSheetFooter .ant-btn {
+  min-width: 96px;
 }
 
 .revealActions {
@@ -1306,6 +1657,7 @@ section {
 .dark .weakItem,
 .dark .studyModePanel,
 .dark .assistPanel,
+.dark .practiceSettingsPanel,
 .dark .filterPanel,
 .dark .editorPanel,
 .dark .planEditor,
@@ -1318,10 +1670,13 @@ section {
 
 .dark .chapterListItem .ant-list-item-meta-description,
 .dark .emptyText,
+.dark .metricDescription,
 .dark .metric .ant-statistic-title,
 .dark .pageHeaderSubtitle.ant-typography,
 .dark .studyModePanel span,
 .dark .dashboardGaugeCopy span,
+.dark .dashboardChartCopy span,
+.dark .dashboardRingCenter span,
 .dark .shortcutHint,
 .dark .tagLine > span,
 .dark .questionListItem span,
@@ -1332,11 +1687,34 @@ section {
   color: #9fb1c3;
 }
 
+.dark .practiceSwitchGrid label {
+  background: #111820;
+  border-color: #2d3b48;
+  color: #e6edf3;
+}
+
+.dark .launcherDescription {
+  color: #9fb1c3;
+}
+
 .dark .metric .ant-statistic-content,
 .dark .chapterListItem .ant-list-item-meta-title,
 .dark .weakItem .ant-list-item-meta-title,
-.dark .studyModePanel .ant-card-head-title {
+.dark .studyModePanel .ant-card-head-title,
+.dark .dashboardMixList strong,
+.dark .dashboardEmptyExam strong {
   color: #e6edf3;
+}
+
+.dark .metricTrack {
+  background: #22303d;
+}
+
+.dark .dashboardEmptyExam {
+  background:
+    linear-gradient(90deg, rgba(96, 165, 250, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(96, 165, 250, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .dark .assistPanelHeader,
@@ -1414,8 +1792,21 @@ section {
 }
 
 @media (max-width: 1100px) {
-  .dashboardChartGridPro {
+  .dashboardCockpitGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboardLiquidCard,
+  .dashboardRingCard,
+  .dashboardMixCard,
+  .dashboardChapterCard,
+  .dashboardExamCard {
+    grid-column: span 1;
+  }
+
+  .dashboardChapterCard,
+  .dashboardExamCard {
+    grid-column: span 2;
   }
 }
 
@@ -1448,12 +1839,39 @@ section {
     min-width: 0;
   }
 
-  .loginPanel {
-    padding: 22px;
+  .loginPage {
+    padding: 12px;
   }
 
-  .loginPanel h1 {
-    font-size: 23px;
+  .loginShell {
+    min-height: calc(100vh - 24px);
+    grid-template-columns: 1fr;
+  }
+
+  .loginVisualPanel {
+    padding: 22px;
+    gap: 18px;
+  }
+
+  .loginHeroCopy h1 {
+    font-size: 28px;
+  }
+
+  .loginHeroCopy p {
+    font-size: 14px;
+  }
+
+  .loginStatGrid,
+  .loginSignalList {
+    grid-template-columns: 1fr;
+  }
+
+  .loginSignalList {
+    display: none;
+  }
+
+  .loginFormCard .ant-pro-card-body {
+    padding: 22px;
   }
 
   .pageHeader {
@@ -1488,14 +1906,26 @@ section {
     font-size: 22px;
   }
 
-  .dashboardChartGridPro {
+  .dashboardCockpitGrid {
     grid-template-columns: 1fr;
     gap: 8px;
     margin-bottom: 12px;
   }
 
-  .dashboardChartGridPro .ant-pro-card-body {
+  .dashboardCockpitGrid .ant-pro-card-body {
     min-height: 0;
+  }
+
+  .dashboardLiquidCard,
+  .dashboardRingCard,
+  .dashboardMixCard,
+  .dashboardChapterCard,
+  .dashboardExamCard {
+    grid-column: span 1;
+  }
+
+  .dashboardLiquidLayout {
+    grid-template-columns: 1fr;
   }
 
   .statsChartGrid {
@@ -1522,6 +1952,33 @@ section {
     min-height: 40px;
     min-width: 0;
     padding: 0 10px;
+  }
+
+  .practiceSettingsPanel {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 10px;
+  }
+
+  .practiceModeSwitch,
+  .practiceSwitchGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .practiceModeSwitch .ant-btn,
+  .practiceSettingsPanel > .ant-btn,
+  .practiceSwitchGrid label {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .practiceSwitchGrid label {
+    min-height: 44px;
+    padding: 7px 9px;
+    font-size: 13px;
   }
 
   .studyModeGrid {
@@ -1700,6 +2157,17 @@ section {
   .mobileQuestionBar .ant-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+  }
+
+  .mobileAnswerSheetFooter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mobileAnswerSheetFooter .ant-btn {
+    width: 100%;
+    min-width: 0;
   }
 
   .dark .mobileQuestionBar .ant-btn {

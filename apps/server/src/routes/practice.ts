@@ -50,5 +50,10 @@ export function createPracticeRouter(input: RouteDependencies) {
     });
   });
 
+  router.delete('/practice/progress', auth, async (request, response) => {
+    await input.repository.resetPracticeProgress(request.user.id);
+    response.json({ ok: true });
+  });
+
   return router;
 }

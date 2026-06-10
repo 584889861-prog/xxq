@@ -54,6 +54,8 @@ const DEFAULT_USER_ID = 1;
 const DEFAULT_LIMIT = 20;
 const MASTERED_CORRECT_STREAK = 3;
 const IMPORTANT_WRONG_THRESHOLD = 2;
+const ANSWER_SOURCE_PRACTICE = 'practice';
+const ANSWER_SOURCE_EXAM = 'exam';
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
@@ -238,6 +240,18 @@ class MemoryRepository implements StudyRepository {
     if (input.skipMastered) {
       selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
     }
+    if (input.mode === 'sequential') {
+      const practiceAnsweredQuestionIds = new Set(
+        this.answerRecords
+          .filter((record) => record.userId === input.userId && record.source === ANSWER_SOURCE_PRACTICE)
+          .map((record) => record.questionId)
+      );
+      selectedQuestions = [...selectedQuestions].sort((leftQuestion, rightQuestion) => {
+        const leftQuestionWasAnswered = practiceAnsweredQuestionIds.has(leftQuestion.id) ? 1 : 0;
+        const rightQuestionWasAnswered = practiceAnsweredQuestionIds.has(rightQuestion.id) ? 1 : 0;
+        return leftQuestionWasAnswered - rightQuestionWasAnswered || leftQuestion.id - rightQuestion.id;
+      });
+    }
     if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue') {
       selectedQuestions = shuffleQuestions(selectedQuestions);
     }
@@ -282,7 +296,32 @@ class MemoryRepository implements StudyRepository {
       throw new BadRequestError('Question is not part of this practice session');
     }
 
-    return this.recordAnswer(input.userId, input.questionId, input.answers, input.elapsedSeconds, 'practice');
+    return this.recordAnswer(input.userId, input.questionId, input.answers, input.elapsedSeconds, ANSWER_SOURCE_PRACTICE);
+  }
+
+  async resetPracticeProgress(userId: number): Promise<void> {
+    for (let index = this.answerRecords.length - 1; index >= 0; index -= 1) {
+      const answerRecord = this.answerRecords[index];
+      if (answerRecord?.userId === userId && answerRecord.source === ANSWER_SOURCE_PRACTICE) {
+        this.answerRecords.splice(index, 1);
+      }
+    }
+    this.practiceSessions.clear();
+    for (const [stateKey, state] of this.questionStates) {
+      if (!stateKey.startsWith(`${userId}:`)) {
+        continue;
+      }
+      Object.assign(state, {
+        mastery: null,
+        reviewLevel: 0,
+        nextReviewAt: null,
+        wrongCount: 0,
+        correctCount: 0,
+        answeredCount: 0,
+        lastAnsweredAt: null,
+      });
+    }
+    this.rebuildQuestionStatesFromAnswerHistory(userId);
   }
 
   async updateQuestionState(input: {
@@ -358,7 +397,7 @@ class MemoryRepository implements StudyRepository {
 
     for (const questionId of examSession.questionIds) {
       const answer = input.answers.find((item) => item.questionId === questionId);
-      const answerResult = await this.recordAnswer(input.userId, questionId, answer?.answers ?? [], answer?.elapsedSeconds ?? 0, 'exam');
+      const answerResult = await this.recordAnswer(input.userId, questionId, answer?.answers ?? [], answer?.elapsedSeconds ?? 0, ANSWER_SOURCE_EXAM);
       elapsedSeconds += answer?.elapsedSeconds ?? 0;
       if (answerResult.result.isCorrect) {
         correctCount += 1;
@@ -388,7 +427,7 @@ class MemoryRepository implements StudyRepository {
     const todayAnswered = userAnswerRecords.filter((record) => record.answeredAt.toISOString().slice(0, 10) === todayKey).length;
     const elapsedTotal = userAnswerRecords.reduce((total, record) => total + record.elapsedSeconds, 0);
     const questions = this.getAllQuestionsForUser(userId);
-    const wrongCount = questions.filter((question) => question.state.wrongCount > 0 && question.state.correctCount === 0).length;
+    const wrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
     const favoriteCount = questions.filter((question) => question.state.isFavorite).length;
 
     return {
@@ -491,6 +530,7 @@ class MemoryRepository implements StudyRepository {
     state.lastAnsweredAt = new Date().toISOString();
     if (result.isCorrect) {
       state.correctCount += 1;
+      state.wrongCount = 0;
     } else {
       state.wrongCount += 1;
     }
@@ -514,6 +554,36 @@ class MemoryRepository implements StudyRepository {
       question: this.getQuestionForUser(userId, questionId)!,
       state
     };
+  }
+
+  private rebuildQuestionStatesFromAnswerHistory(userId: number): void {
+    const answerRecordsByQuestion = new Map<number, InternalAnswerRecord[]>();
+    for (const answerRecord of this.answerRecords.filter((record) => record.userId === userId)) {
+      const questionAnswerRecords = answerRecordsByQuestion.get(answerRecord.questionId) ?? [];
+      questionAnswerRecords.push(answerRecord);
+      answerRecordsByQuestion.set(answerRecord.questionId, questionAnswerRecords);
+    }
+
+    for (const [questionId, questionAnswerRecords] of answerRecordsByQuestion) {
+      const sortedQuestionAnswerRecords = [...questionAnswerRecords].sort((leftRecord, rightRecord) => (
+        leftRecord.answeredAt.getTime() - rightRecord.answeredAt.getTime()
+      ));
+      const state = this.getOrCreateState(userId, questionId);
+      const recentAnswerCorrectnessNewestFirst = sortedQuestionAnswerRecords
+        .slice(-MASTERED_CORRECT_STREAK)
+        .map((record) => record.isCorrect)
+        .reverse();
+      state.answeredCount = sortedQuestionAnswerRecords.length;
+      state.correctCount = sortedQuestionAnswerRecords.filter((record) => record.isCorrect).length;
+      state.wrongCount = countUnresolvedWrongRecords(sortedQuestionAnswerRecords);
+      state.lastAnsweredAt = sortedQuestionAnswerRecords.at(-1)?.answeredAt.toISOString() ?? null;
+      Object.assign(state, resolveReviewStateAfterAnswer({
+        currentState: state,
+        recentAnswerCorrectnessNewestFirst,
+        masteredCorrectStreak: MASTERED_CORRECT_STREAK,
+        importantWrongThreshold: IMPORTANT_WRONG_THRESHOLD,
+      }));
+    }
   }
 
   private getAllQuestionsForUser(userId: number): StudyQuestion[] {
@@ -745,6 +815,21 @@ function updateLearningState(state: QuestionState, questionAnswerRecords: Intern
     masteredCorrectStreak: MASTERED_CORRECT_STREAK,
     importantWrongThreshold: IMPORTANT_WRONG_THRESHOLD,
   }));
+}
+
+function countUnresolvedWrongRecords(answerRecords: InternalAnswerRecord[]): number {
+  let unresolvedWrongCount = 0;
+  for (let index = answerRecords.length - 1; index >= 0; index -= 1) {
+    const answerRecord = answerRecords[index];
+    if (!answerRecord) {
+      continue;
+    }
+    if (answerRecord.isCorrect) {
+      break;
+    }
+    unresolvedWrongCount += 1;
+  }
+  return unresolvedWrongCount;
 }
 
 function calculateStreakDays(answeredDates: Date[]): number {
