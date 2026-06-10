@@ -1,20 +1,21 @@
 
 import { useState } from 'react';
-import { App as AntdApp, Spin } from 'antd';
+import { ReloadOutlined, RobotOutlined } from '@ant-design/icons';
+import { Spin } from 'antd';
 import { Column, Line } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
-import { Bot, RefreshCcw } from 'lucide-react';
 import { apiStreamText, type CategoryResponse, type StatsOverview } from '../api/client';
 import { CHART_COLORS } from '../appConstants';
 import { AiResult } from '../components/AiResult';
 import { IconButton } from '../components/IconButton';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
+import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList } from '../motion';
 import { clampPercent } from '../utils/questionHelpers';
 
 export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | null; categories: CategoryResponse | null; onRefresh: () => Promise<void> }) {
-  const { notification } = AntdApp.useApp();
+  const { notification } = useAppFeedback();
   const [aiMistakeContent, setAiMistakeContent] = useState('');
   const [isAiMistakeLoading, setIsAiMistakeLoading] = useState(false);
   const chapterAccuracyData = (stats?.chapterAccuracy.length ? stats.chapterAccuracy : (categories?.chapters ?? []))
@@ -62,8 +63,8 @@ export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverv
         title="数据统计"
         action={(
           <div className="headerActions">
-            <IconButton label="AI 总结错因" icon={<Bot size={17} />} onClick={analyzeMistakes} />
-            <IconButton label="刷新" icon={<RefreshCcw size={17} />} onClick={onRefresh} />
+            <IconButton label="AI 总结错因" icon={<RobotOutlined />} onClick={analyzeMistakes} />
+            <IconButton label="刷新" icon={<ReloadOutlined />} onClick={onRefresh} />
           </div>
         )}
       />
@@ -101,7 +102,7 @@ export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverv
               yField="score"
               height={300}
               shapeField="smooth"
-              colorField={() => CHART_COLORS.trend}
+              style={{ stroke: CHART_COLORS.trend }}
               point={{ sizeField: 4 }}
               tooltip={{
                 items: [

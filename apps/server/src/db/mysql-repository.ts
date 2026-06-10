@@ -353,6 +353,11 @@ class MySqlRepository implements StudyRepository {
     nextReviewAt?: string | null;
   }): Promise<QuestionState> {
     await withTransaction(this.pool, async (connection) => {
+      const existingQuestionRows = await queryRows(connection, 'SELECT id FROM questions WHERE id = ? LIMIT 1', [input.questionId]);
+      if (existingQuestionRows.length === 0) {
+        throw new NotFoundError('题目不存在');
+      }
+
       await this.ensureQuestionState(input.userId, input.questionId, connection);
 
       const updateFields: string[] = [];

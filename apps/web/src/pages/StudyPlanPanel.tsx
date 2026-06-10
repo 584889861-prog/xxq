@@ -1,8 +1,16 @@
 
 import { useEffect, useState } from 'react';
-import { App as AntdApp, Button as AntdButton, DatePicker, Form, InputNumber, List, Spin, Tag, TimePicker, Tooltip } from 'antd';
+import {
+  AimOutlined,
+  CalendarOutlined,
+  CloseCircleOutlined,
+  FlagOutlined,
+  ReloadOutlined,
+  RobotOutlined,
+  StarOutlined,
+} from '@ant-design/icons';
+import { Button as AntdButton, DatePicker, Form, InputNumber, List, Spin, Tag, TimePicker, Tooltip } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { Bookmark, Bot, CalendarDays, Flag, RefreshCcw, Target, XCircle } from 'lucide-react';
 import { apiRequest, apiStreamText, type StudyPlan, type TodayStudyTask } from '../api/client';
 import {
   DATE_FORMAT,
@@ -17,6 +25,7 @@ import { STUDY_PLAN_CONSTANTS } from '../constants';
 import { AiResult } from '../components/AiResult';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
+import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
 
@@ -41,7 +50,7 @@ export function StudyPlanPanel({
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onError: (message: string) => void;
 }) {
-  const { message, notification } = AntdApp.useApp();
+  const { message, notification } = useAppFeedback();
   const [planForm] = Form.useForm<StudyPlanFormValues>();
   const [aiPlanForm] = Form.useForm<AiStudyPlanFormValues>();
   const [plan, setPlan] = useState<StudyPlan | null>(null);
@@ -241,14 +250,14 @@ export function StudyPlanPanel({
           />
         </Form.Item>
         <Form.Item>
-          <AntdButton type="primary" htmlType="submit" icon={<CalendarDays size={18} />}>保存计划</AntdButton>
+          <AntdButton type="primary" htmlType="submit" icon={<CalendarOutlined />}>保存计划</AntdButton>
         </Form.Item>
       </Form>
       <div className="aiPlanPanel">
         <div className="editorSectionTitle">
-          <span><Bot size={17} /> AI 复习计划</span>
+          <span><RobotOutlined /> AI 复习计划</span>
           <Tooltip title="生成复习计划">
-            <AntdButton type="text" icon={<Bot size={17} />} onClick={() => aiPlanForm.submit()} disabled={isAiPlanLoading} aria-label="生成复习计划" />
+            <AntdButton type="text" icon={<RobotOutlined />} onClick={() => aiPlanForm.submit()} disabled={isAiPlanLoading} aria-label="生成复习计划" />
           </Tooltip>
         </div>
       <Form<AiStudyPlanFormValues>
@@ -304,18 +313,18 @@ export function StudyPlanPanel({
             />
           </Form.Item>
           <Form.Item>
-            <AntdButton type="primary" htmlType="submit" icon={<Bot size={18} />} disabled={isAiPlanLoading}>生成计划</AntdButton>
+            <AntdButton type="primary" htmlType="submit" icon={<RobotOutlined />} disabled={isAiPlanLoading}>生成计划</AntdButton>
           </Form.Item>
         </Form>
         <AiResult content={aiPlanContent} isLoading={isAiPlanLoading} />
       </div>
       <MotionList className="actionBand" type="alpha">
-        <AntdButton key="today-task" type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}>今日任务</AntdButton>
-        <AntdButton key="review-due" type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>待复习题</AntdButton>
-        <AntdButton key="repeat" type="primary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('repeat', '反复练习')}>反复练习</AntdButton>
-        <AntdButton key="high-frequency-wrong" type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题</AntdButton>
-        <AntdButton key="high-frequency" type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}>冲刺计划</AntdButton>
-        <AntdButton key="cram-pack" type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包</AntdButton>
+        <AntdButton key="today-task" type="primary" icon={<AimOutlined />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}>今日任务</AntdButton>
+        <AntdButton key="review-due" type="primary" icon={<CalendarOutlined />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>待复习题</AntdButton>
+        <AntdButton key="repeat" type="primary" icon={<ReloadOutlined />} onClick={() => onStartPractice('repeat', '反复练习')}>反复练习</AntdButton>
+        <AntdButton key="high-frequency-wrong" type="primary" icon={<CloseCircleOutlined />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题</AntdButton>
+        <AntdButton key="high-frequency" type="primary" icon={<FlagOutlined />} onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}>冲刺计划</AntdButton>
+        <AntdButton key="cram-pack" type="primary" icon={<StarOutlined />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包</AntdButton>
       </MotionList>
       <List
         className="weakList"

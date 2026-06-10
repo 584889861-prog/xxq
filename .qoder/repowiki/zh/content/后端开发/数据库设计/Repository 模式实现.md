@@ -5,31 +5,25 @@
 - [repository.ts](file://apps/server/src/db/repository.ts)
 - [mysql-repository.ts](file://apps/server/src/db/mysql-repository.ts)
 - [memory-repository.ts](file://apps/server/src/db/memory-repository.ts)
-- [exam-repository.ts](file://apps/server/src/db/repositories/exam-repository.ts)
-- [practice-repository.ts](file://apps/server/src/db/repositories/practice-repository.ts)
 - [user-repository.ts](file://apps/server/src/db/repositories/user-repository.ts)
 - [question-repository.ts](file://apps/server/src/db/repositories/question-repository.ts)
-- [interaction-repository.ts](file://apps/server/src/db/repositories/interaction-repository.ts)
+- [practice-repository.ts](file://apps/server/src/db/repositories/practice-repository.ts)
+- [exam-repository.ts](file://apps/server/src/db/repositories/exam-repository.ts)
 - [stats-repository.ts](file://apps/server/src/db/repositories/stats-repository.ts)
 - [study-plan-repository.ts](file://apps/server/src/db/repositories/study-plan-repository.ts)
-- [types.ts](file://apps/server/src/core/types.ts)
+- [interaction-repository.ts](file://apps/server/src/db/repositories/interaction-repository.ts)
 - [schema.sql](file://apps/server/src/db/schema.sql)
-- [security-utils.ts](file://apps/server/src/utils/security-utils.ts)
 - [app.ts](file://apps/server/src/app.ts)
 - [config.ts](file://apps/server/src/config.ts)
 - [index.ts](file://apps/server/src/index.ts)
-- [api.test.ts](file://apps/server/test/api.test.ts)
-- [scoring.ts](file://apps/server/src/core/scoring.ts)
-- [exam.ts](file://apps/server/src/routes/exam.ts)
-- [practice.ts](file://apps/server/src/routes/practice.ts)
 </cite>
 
 ## 更新摘要
 **所做更改**
+- 更新架构概览，反映从单一 StudyRepository 接口到专门仓库接口的重构
 - 新增专门仓库接口设计章节，详细介绍各功能领域的专用接口
-- 更新 MySQLRepository 实现，反映改进的查询优化和缓存策略
-- 增强依赖注入和接口隔离原则的应用说明
-- 完善架构图和组件关系图，展示新的模块化设计
+- 更新 MySQLRepository 实现细节，反映事务管理和批量操作的增强
+- 完善依赖注入和接口隔离原则的应用说明
 - 补充专门仓库类的实现细节和使用场景
 
 ## 目录
@@ -47,7 +41,7 @@
 
 XiaoQiqiao 学习平台采用增强的 Repository 模式实现了数据访问层与业务逻辑层的深度解耦。该模式通过专门的仓库接口定义了学习平台的完整数据访问需求，包括用户认证、题目管理、练习操作、考试处理、统计分析、学习计划和交互功能等核心领域。系统提供了两种实现：MySQLRepository（生产环境）和 MemoryRepository（测试和开发环境），支持依赖注入和接口隔离原则的应用。
 
-**更新** 平台现已采用模块化的仓库设计，将原本集中在 StudyRepository 接口中的功能拆分为专门的仓库接口，提升了代码的内聚性和可维护性。
+**更新** 平台现已采用模块化的仓库设计，将原本集中在 StudyRepository 接口中的功能拆分为专门的仓库接口，提升了代码的内聚性和可维护性。这种重构使得每个仓库接口专注于特定的功能领域，实现了更好的关注点分离和更清晰的职责划分。
 
 Repository 模式的核心优势在于：
 - **模块化设计**：功能按领域划分到专门的仓库接口
@@ -112,7 +106,7 @@ MemoryRepo --> Memory
 
 **章节来源**
 - [repository.ts:1-212](file://apps/server/src/db/repository.ts#L1-L212)
-- [mysql-repository.ts:57-59](file://apps/server/src/db/mysql-repository.ts#L57-L59)
+- [mysql-repository.ts:61-69](file://apps/server/src/db/mysql-repository.ts#L61-L69)
 - [memory-repository.ts:72-106](file://apps/server/src/db/memory-repository.ts#L72-L106)
 
 ## 核心组件

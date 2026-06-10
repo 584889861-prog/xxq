@@ -1,8 +1,20 @@
 
+import {
+  AimOutlined,
+  BarChartOutlined,
+  BookOutlined,
+  CalendarOutlined,
+  ClockCircleOutlined,
+  CloseCircleOutlined,
+  EditOutlined,
+  FlagOutlined,
+  PlayCircleOutlined,
+  ReloadOutlined,
+  StarOutlined,
+} from '@ant-design/icons';
 import { Badge, Button as AntdButton, Card, Col, List, Row, Tag } from 'antd';
 import { Column, Gauge, Line } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
-import { BarChart3, Bookmark, BookOpen, CalendarDays, Edit3, Flag, Play, RefreshCcw, Target, Timer, XCircle } from 'lucide-react';
 import type { CategoryResponse, StatsOverview } from '../api/client';
 import {
   CHART_COLORS,
@@ -76,53 +88,53 @@ export function Dashboard({
 
   return (
     <section>
-      <PageHeader title="学习工作台" action={<IconButton label="刷新" icon={<RefreshCcw size={17} />} onClick={onRefresh} />} />
+      <PageHeader title="学习工作台" action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={onRefresh} />} />
       <MetricGrid items={dashboardMetrics} />
       <DashboardCharts stats={stats} categories={categories} />
       <MotionList className="actionBand" type="alpha">
-        <AntdButton key="sequential" type="primary" icon={<Play size={18} />} onClick={() => onStartPractice('sequential', '顺序刷题')}>
+        <AntdButton key="sequential" type="primary" icon={<PlayCircleOutlined />} onClick={() => onStartPractice('sequential', '顺序刷题')}>
           顺序刷题
         </AntdButton>
-        <AntdButton key="random" className="actionSecondary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('random', '随机刷题')}>
+        <AntdButton key="random" className="actionSecondary" icon={<ReloadOutlined />} onClick={() => onStartPractice('random', '随机刷题')}>
           随机刷题
         </AntdButton>
-        <AntdButton key="wrong" type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('wrong', '错题本')}>
+        <AntdButton key="wrong" type="primary" icon={<CloseCircleOutlined />} onClick={() => onStartPractice('wrong', '错题本')}>
           错题本
         </AntdButton>
-        <AntdButton key="unattempted" className="actionSecondary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '只刷未做题')}>
+        <AntdButton key="unattempted" className="actionSecondary" icon={<AimOutlined />} onClick={() => onStartPractice('unattempted', '只刷未做题')}>
           未做题
         </AntdButton>
-        <AntdButton key="highFrequency" type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '高频题练习')}>
+        <AntdButton key="highFrequency" type="primary" icon={<FlagOutlined />} onClick={() => onStartPractice('highFrequency', '高频题练习')}>
           高频题
         </AntdButton>
-        <AntdButton key="highFrequencyWrong" type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
+        <AntdButton key="highFrequencyWrong" type="primary" icon={<CloseCircleOutlined />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
           高频错题
         </AntdButton>
-        <AntdButton key="reviewDue" type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>
+        <AntdButton key="reviewDue" type="primary" icon={<CalendarOutlined />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>
           待复习
         </AntdButton>
-        <AntdButton key="memorize" type="primary" icon={<BookOpen size={18} />} onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
+        <AntdButton key="memorize" type="primary" icon={<BookOutlined />} onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
           背题模式
         </AntdButton>
-        <AntdButton key="speed" type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
+        <AntdButton key="speed" type="primary" icon={<AimOutlined />} onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
           秒刷模式
         </AntdButton>
-        <AntdButton key="exam" className="actionSecondary" icon={<Timer size={18} />} onClick={onStartExam}>
+        <AntdButton key="exam" className="actionSecondary" icon={<ClockCircleOutlined />} onClick={onStartExam}>
           模拟考试
         </AntdButton>
-        <AntdButton key="cramPack" type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
+        <AntdButton key="cramPack" type="primary" icon={<StarOutlined />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
           必背题包
         </AntdButton>
-        <AntdButton key="favorite" className="actionSecondary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('favorite', '收藏题')}>
+        <AntdButton key="favorite" className="actionSecondary" icon={<StarOutlined />} onClick={() => onStartPractice('favorite', '收藏题')}>
           收藏题
         </AntdButton>
-        <AntdButton key="stats" className="actionSecondary" icon={<BarChart3 size={18} />} onClick={() => onOpenView('stats')}>
+        <AntdButton key="stats" className="actionSecondary" icon={<BarChartOutlined />} onClick={() => onOpenView('stats')}>
           数据统计
         </AntdButton>
-        <AntdButton key="bank" className="actionSecondary" icon={<Edit3 size={18} />} onClick={() => onOpenView('bank')}>
+        <AntdButton key="bank" className="actionSecondary" icon={<EditOutlined />} onClick={() => onOpenView('bank')}>
           题库管理
         </AntdButton>
-        <AntdButton key="plan" className="actionSecondary" icon={<CalendarDays size={18} />} onClick={() => onOpenView('plan')}>
+        <AntdButton key="plan" className="actionSecondary" icon={<CalendarOutlined />} onClick={() => onOpenView('plan')}>
           学习计划
         </AntdButton>
       </MotionList>
@@ -210,9 +222,9 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       <ProCard key="progress" title="学习进度" bordered>
         <div className="dashboardGaugeBody">
           <Gauge
-            percent={progressPercent / CHART_PERCENT_MAX}
+            data={progressPercent / CHART_PERCENT_MAX}
             height={DASHBOARD_GAUGE_SIZE}
-            range={{ color: CHART_COLORS.progress }}
+            style={{ fill: CHART_COLORS.progress }}
             statistic={{ content: { formatter: () => `${progressPercent}%` } }}
           />
           <div className="dashboardGaugeCopy">
@@ -224,9 +236,9 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       <ProCard key="accuracy" title="答题正确率" bordered>
         <div className="dashboardGaugeBody">
           <Gauge
-            percent={correctRate / CHART_PERCENT_MAX}
+            data={correctRate / CHART_PERCENT_MAX}
             height={DASHBOARD_GAUGE_SIZE}
-            range={{ color: CHART_COLORS.accuracy }}
+            style={{ fill: CHART_COLORS.accuracy }}
             statistic={{ content: { formatter: () => `${correctRate}%` } }}
           />
           <div className="dashboardGaugeCopy">
@@ -266,7 +278,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
             yField="score"
             height={180}
             shapeField="smooth"
-            colorField={() => CHART_COLORS.trend}
+            style={{ stroke: CHART_COLORS.trend }}
             point={{ sizeField: 4 }}
             tooltip={{
               items: [

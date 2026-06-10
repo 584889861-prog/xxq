@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from 'react';
-import { App as AntdApp, Button as AntdButton, Drawer, Empty, Form, Input, List, Pagination, Select } from 'antd';
+import { CheckCircleOutlined, FilterOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Drawer, Empty, Form, Input, Select, Table, type TableColumnsType } from 'antd';
 import { ProForm, ProFormSelect, ProFormText, ProFormTextArea } from '@ant-design/pro-components';
-import { CheckCircle2, Filter, Search } from 'lucide-react';
 import { apiRequest, type CategoryResponse, type StudyQuestion } from '../api/client';
 import {
   IMAGE_RELATIVE_PATH_PATTERN,
@@ -13,7 +13,39 @@ import {
 } from '../appConstants';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionImageEditor } from '../components/QuestionImageEditor';
+import { useAppFeedback } from '../hooks/useAppFeedback';
 import type { PracticeMode, PracticeRunMode } from '../types';
+
+const QUESTION_TABLE_COLUMNS: TableColumnsType<StudyQuestion> = [
+  {
+    title: '编号',
+    dataIndex: 'questionNumber',
+    width: 84,
+    render: (questionNumber: number) => `#${questionNumber}`,
+  },
+  {
+    title: '题型',
+    dataIndex: 'type',
+    width: 96,
+  },
+  {
+    title: '题干',
+    dataIndex: 'question',
+    ellipsis: true,
+  },
+  {
+    title: '章节',
+    dataIndex: 'chapter',
+    ellipsis: true,
+    responsive: ['md'],
+  },
+  {
+    title: '难度',
+    dataIndex: 'difficulty',
+    width: 96,
+    responsive: ['lg'],
+  },
+];
 
 export function QuestionBankPanel({
   categories,
@@ -24,7 +56,7 @@ export function QuestionBankPanel({
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onError: (message: string) => void;
 }) {
-  const { message } = AntdApp.useApp();
+  const { message } = useAppFeedback();
   const [keyword, setKeyword] = useState('');
   const [chapter, setChapter] = useState('');
   const [type, setType] = useState('');
@@ -200,45 +232,44 @@ export function QuestionBankPanel({
           <Select value={tag} onChange={setTag} options={[...QUESTION_TAG_FILTER_OPTIONS]} />
         </Form.Item>
         <Form.Item>
-          <AntdButton type="primary" htmlType="submit" icon={<Search size={18} />}>搜索</AntdButton>
+          <AntdButton type="primary" htmlType="submit" icon={<SearchOutlined />}>搜索</AntdButton>
         </Form.Item>
       </Form>
       <div className="managerGrid">
         <div className="questionListPanel">
-          <List
-            className="questionList"
+          <Table<StudyQuestion>
+            className="questionTable"
+            rowKey="id"
+            columns={QUESTION_TABLE_COLUMNS}
             dataSource={questions}
             locale={{ emptyText: '暂无题目' }}
-            renderItem={(question) => (
-              <List.Item
-                className={selectedQuestion?.id === question.id ? 'questionListItem active' : 'questionListItem'}
-                onClick={() => openQuestionEditor(question)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
-                    openQuestionEditor(question);
-                  }
-                }}
-                role="button"
-                tabIndex={0}
-              >
-                <List.Item.Meta
-                  title={`#${question.questionNumber} ${question.type}`}
-                  description={question.question}
-                />
-              </List.Item>
-            )}
+            size="middle"
+            pagination={{
+              current: currentPage,
+              pageSize,
+              pageSizeOptions: QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String),
+              total: paginationTotal,
+              showSizeChanger: true,
+              hideOnSinglePage: paginationTotal <= pageSize,
+            }}
+            rowClassName={(question) => selectedQuestion?.id === question.id ? 'questionTableRow active' : 'questionTableRow'}
+            onChange={(pagination) => {
+              void searchQuestions(
+                pagination.current ?? QUESTION_BANK_FIRST_PAGE,
+                pagination.pageSize ?? pageSize,
+              );
+            }}
+            onRow={(question) => ({
+              onClick: () => openQuestionEditor(question),
+              onKeyDown: (event) => {
+                if (event.key === 'Enter') {
+                  openQuestionEditor(question);
+                }
+              },
+              role: 'button',
+              tabIndex: 0,
+            })}
           />
-          {paginationTotal > pageSize && (
-            <Pagination
-              className="questionPagination"
-              current={currentPage}
-              pageSize={pageSize}
-              pageSizeOptions={QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String)}
-              total={paginationTotal}
-              showSizeChanger
-              onChange={(nextPage, nextPageSize) => void searchQuestions(nextPage, nextPageSize)}
-            />
-          )}
         </div>
         <div className="editorPanel">
           <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择左侧题目后在抽屉中编辑" />
@@ -306,8 +337,8 @@ export function QuestionBankPanel({
               }}
             />
             <div className="questionActions">
-              <AntdButton type="primary" htmlType="submit" icon={<CheckCircle2 size={18} />}>保存题目</AntdButton>
-              <AntdButton icon={<Filter size={18} />} onClick={() => onStartPractice('knowledge', selectedQuestion.knowledgePoint, { knowledgePoint: selectedQuestion.knowledgePoint })}>
+              <AntdButton type="primary" htmlType="submit" icon={<CheckCircleOutlined />}>保存题目</AntdButton>
+              <AntdButton icon={<FilterOutlined />} onClick={() => onStartPractice('knowledge', selectedQuestion.knowledgePoint, { knowledgePoint: selectedQuestion.knowledgePoint })}>
                 练这个知识点
               </AntdButton>
             </div>

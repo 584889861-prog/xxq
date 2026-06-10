@@ -1,5 +1,7 @@
 
 import { Alert, ConfigProvider, FloatButton, Spin, theme } from 'antd';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { useCallback } from 'react';
 import {
   BACK_TOP_DESKTOP_BOTTOM_OFFSET,
   BACK_TOP_MOBILE_BOTTOM_OFFSET,
@@ -10,7 +12,7 @@ import {
 import { DesktopAppShell, MobileAppShell } from './components/AppShell';
 import { EmptyPanel } from './components/EmptyPanel';
 import { LoginScreen } from './components/LoginScreen';
-import { getNavigationLabel } from './components/navigation';
+import { getNavigationLabel, getViewNameFromPathname, getViewPath } from './components/navigation';
 import { useAppController } from './hooks/useAppController';
 import { Dashboard } from './pages/Dashboard';
 import { ExamPanel } from './pages/ExamPanel';
@@ -22,11 +24,16 @@ import { useIsMobile } from './responsive';
 
 export function App() {
   const isMobile = useIsMobile();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activeView = getViewNameFromPathname(location.pathname);
+  const navigateToView = useCallback((viewName: typeof activeView) => {
+    navigate(getViewPath(viewName));
+  }, [navigate]);
   const {
     user,
     stats,
     categories,
-    activeView,
     practiceState,
     examState,
     darkMode,
@@ -42,37 +49,50 @@ export function App() {
     startExam,
     activateNavigation,
     toggleDarkMode,
-  } = useAppController();
+  } = useAppController({ onViewChange: navigateToView });
 
-  function renderActiveView() {
+  function renderRoutedViews() {
     return (
       <>
         {errorMessage && <Alert className="error" type="error" message={errorMessage} showIcon />}
-        {activeView === 'dashboard' && (
-          <Dashboard
-            stats={stats}
-            categories={categories}
-            onStartPractice={startPractice}
-            onStartExam={startExam}
-            onOpenView={openView}
-            onRefresh={refreshDashboard}
+        <Routes>
+          <Route path="/" element={<Navigate to={getViewPath('dashboard')} replace />} />
+          <Route
+            path={getViewPath('dashboard')}
+            element={(
+              <Dashboard
+                stats={stats}
+                categories={categories}
+                onStartPractice={startPractice}
+                onStartExam={startExam}
+                onOpenView={openView}
+                onRefresh={refreshDashboard}
+              />
+            )}
           />
-        )}
-        {(activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && practiceState && (
-          <PracticePanel practiceState={practiceState} onRefresh={refreshDashboard} onError={setErrorMessage} />
-        )}
-        {(activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && !practiceState && (
-          <EmptyPanel title={getNavigationLabel(activeView)} text="请选择练习入口" />
-        )}
-        {activeView === 'exam' && examState && (
-          <ExamPanel examState={examState} onExamChange={(state) => setExamState(state)} onRefresh={refreshDashboard} onError={setErrorMessage} />
-        )}
-        {activeView === 'exam' && !examState && <EmptyPanel title="模拟考试" text="请先创建考试" />}
-        {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} />}
-        {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
-        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onError={setErrorMessage} />}
+          <Route path={getViewPath('practice')} element={renderPracticeView('practice')} />
+          <Route path={getViewPath('wrong')} element={renderPracticeView('wrong')} />
+          <Route path={getViewPath('favorite')} element={renderPracticeView('favorite')} />
+          <Route path={getViewPath('exam')} element={renderExamView()} />
+          <Route path={getViewPath('stats')} element={<StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} />} />
+          <Route path={getViewPath('bank')} element={<QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />} />
+          <Route path={getViewPath('plan')} element={<StudyPlanPanel onStartPractice={startPractice} onError={setErrorMessage} />} />
+          <Route path="*" element={<Navigate to={getViewPath('dashboard')} replace />} />
+        </Routes>
       </>
     );
+  }
+
+  function renderPracticeView(viewName: typeof activeView) {
+    return practiceState
+      ? <PracticePanel practiceState={practiceState} onRefresh={refreshDashboard} onError={setErrorMessage} />
+      : <EmptyPanel title={getNavigationLabel(viewName)} text="请选择练习入口" />;
+  }
+
+  function renderExamView() {
+    return examState
+      ? <ExamPanel examState={examState} onExamChange={(state) => setExamState(state)} onRefresh={refreshDashboard} onError={setErrorMessage} />
+      : <EmptyPanel title="模拟考试" text="请先创建考试" />;
   }
 
   if (isLoading) {
@@ -101,7 +121,7 @@ export function App() {
             onNavigate={activateNavigation}
             onToggleDarkMode={toggleDarkMode}
           >
-            {renderActiveView()}
+            {renderRoutedViews()}
           </MobileAppShell>
         ) : (
           <DesktopAppShell
@@ -112,7 +132,7 @@ export function App() {
             onNavigate={activateNavigation}
             onToggleDarkMode={toggleDarkMode}
           >
-            {renderActiveView()}
+            {renderRoutedViews()}
           </DesktopAppShell>
         )}
         <FloatButton.BackTop

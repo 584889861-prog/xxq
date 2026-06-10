@@ -7,28 +7,25 @@
 - [apps/server/src/index.ts](file://apps/server/src/index.ts)
 - [apps/server/src/ai/openai-compatible-client.ts](file://apps/server/src/ai/openai-compatible-client.ts)
 - [apps/server/src/ai/prompt-security.ts](file://apps/server/src/ai/prompt-security.ts)
-- [apps/server/src/core/types.ts](file://apps/server/src/core/types.ts)
-- [apps/server/src/core/classification.ts](file://apps/server/src/core/classification.ts)
-- [apps/server/src/core/question-bank.ts](file://apps/server/src/core/question-bank.ts)
-- [apps/server/src/db/repository.ts](file://apps/server/src/db/repository.ts)
-- [apps/server/src/db/mysql-repository.ts](file://apps/server/src/db/mysql-repository.ts)
-- [apps/server/src/db/schema.sql](file://apps/server/src/db/schema.sql)
-- [apps/server/src/scripts/generate-classification.ts](file://apps/server/src/scripts/generate-classification.ts)
+- [apps/server/src/ai/fallbacks.ts](file://apps/server/src/ai/fallbacks.ts)
+- [apps/server/src/routes/ai.ts](file://apps/server/src/routes/ai.ts)
+- [apps/server/src/schemas/ai.schema.ts](file://apps/server/src/schemas/ai.schema.ts)
+- [apps/server/test/api.test.ts](file://apps/server/test/api.test.ts)
 - [apps/web/src/api/client.ts](file://apps/web/src/api/client.ts)
+- [apps/web/src/appConstants.ts](file://apps/web/src/appConstants.ts)
 - [apps/web/src/constants.ts](file://apps/web/src/constants.ts)
 - [apps/web/src/App.tsx](file://apps/web/src/App.tsx)
-- [apps/server/package.json](file://apps/server/package.json)
 - [packages/shared/src/index.ts](file://packages/shared/src/index.ts)
 - [data/classified/question-classification.json](file://data/classified/question-classification.json)
 </cite>
 
 ## 更新摘要
 **所做更改**
-- 新增提示净化与安全约束机制，防止提示词注入攻击
-- 扩展内存辅助类型支持，新增类比解释和速记法两种类型
-- 增强 AI 客户端的安全性与稳定性，包括输入长度限制和模式检测
-- 优化变体种子参数支持，提升相似题目生成的可控性
-- 完善前端 AI 工具集成，支持更多记忆口诀类型
+- 新增完整的AI流式功能：解释题目、记忆辅助、章节总结、错因分析、学习计划生成等流式接口
+- 实现SSE事件处理机制，支持chunk、done、error三种事件类型
+- 完善fallback机制，确保流式中断时的优雅降级
+- 新增流式AI助手接口和SSE响应处理函数
+- 增强前端流式请求处理，支持实时内容渲染
 
 ## 目录
 1. [简介](#简介)
@@ -54,6 +51,9 @@
 - 个性化推荐与学习建议：结合用户作答状态与弱项，动态调整练习模式与目标
 - 智能答疑：在现有接口基础上，可扩展接入外部大模型 API 实现问答增强
 - AI 配置管理：支持环境变量配置和运行时切换，提供灵活的服务集成方案
+- **新增**：AI流式功能：支持解释题目、记忆辅助、章节总结、错因分析、学习计划生成等流式接口
+- **新增**：SSE事件处理：实现chunk、done、error三种事件类型，支持实时内容传输
+- **新增**：完整fallback机制：确保流式中断时的优雅降级和错误处理
 - 性能优化与成本控制：缓存策略、查询索引与批处理
 - 调试工具与效果评估：分类覆盖率校验、统计指标与前端 API 客户端
 
@@ -64,6 +64,8 @@
 - 提示安全：内置提示净化与安全约束机制，防止提示词注入攻击
 - 数据层：MySQL 关系型存储，提供用户、题目、章节、知识点、作答记录等表
 - 核心逻辑：题库加载与归一化、分类与难度推断、评分与状态更新
+- **新增**：流式AI路由：支持/stream后缀的流式接口，实现SSE事件传输
+- **新增**：SSE处理：实现流式响应处理、事件分发和错误恢复机制
 - 脚本：生成分类文件、导入题库
 
 ```mermaid
@@ -79,12 +81,15 @@ CFG["apps/server/src/config.ts"]
 IDX["apps/server/src/index.ts"]
 AI["apps/server/src/ai/openai-compatible-client.ts"]
 SEC["apps/server/src/ai/prompt-security.ts"]
+FB["apps/server/src/ai/fallbacks.ts"]
+ROUTER["apps/server/src/routes/ai.ts"]
+SCHEMA["apps/server/src/schemas/ai.schema.ts"]
 REPO_IF["apps/server/src/db/repository.ts"]
 MYSQL_REPO["apps/server/src/db/mysql-repository.ts"]
 TYPES["apps/server/src/core/types.ts"]
 CLASS["apps/server/src/core/classification.ts"]
 QBANK["apps/server/src/core/question-bank.ts"]
-SCHEMA["apps/server/src/db/schema.sql"]
+SCHEMA_SQL["apps/server/src/db/schema.sql"]
 SCRIPT["apps/server/src/scripts/generate-classification.ts"]
 END
 subgraph "数据"
@@ -93,9 +98,12 @@ CLASS_JSON["data/classified/question-classification.json"]
 END
 FE --> APP
 CONST --> FE
-APPTXS --> FE
+APPTSX --> FE
 APP --> AI
 APP --> SEC
+APP --> FB
+APP --> ROUTER
+APP --> SCHEMA
 APP --> REPO_IF
 REPO_IF --> MYSQL_REPO
 MYSQL_REPO --> DB
@@ -107,7 +115,11 @@ CLASS --> CLASS_JSON
 CFG --> APP
 IDX --> CFG
 IDX --> AI
-SCHEMA --> DB
+SCHEMA --> APP
+SCHEMA --> ROUTER
+SCHEMA --> SCHEMA_SQL
+SEC --> APP
+FB --> APP
 ```
 
 **图表来源**
@@ -116,6 +128,9 @@ SCHEMA --> DB
 - [apps/server/src/index.ts:1-19](file://apps/server/src/index.ts#L1-L19)
 - [apps/server/src/ai/openai-compatible-client.ts:73-197](file://apps/server/src/ai/openai-compatible-client.ts#L73-L197)
 - [apps/server/src/ai/prompt-security.ts:1-32](file://apps/server/src/ai/prompt-security.ts#L1-L32)
+- [apps/server/src/ai/fallbacks.ts:165-184](file://apps/server/src/ai/fallbacks.ts#L165-L184)
+- [apps/server/src/routes/ai.ts:34-215](file://apps/server/src/routes/ai.ts#L34-L215)
+- [apps/server/src/schemas/ai.schema.ts:1-45](file://apps/server/src/schemas/ai.schema.ts#L1-L45)
 
 **章节来源**
 - [apps/server/src/app.ts:148-571](file://apps/server/src/app.ts#L148-L571)
@@ -124,15 +139,25 @@ SCHEMA --> DB
 ## 核心组件
 - 应用与路由
   - 提供 /api/ai/explain、/api/ai/similar、/api/ai/summary、/api/ai/memory、/api/ai/mistakes、/api/ai/study-plan 六个 AI 相关接口，均需登录态
+  - **新增**：提供/stream后缀的流式接口，支持实时内容传输
   - 内置 Zod 参数校验，确保输入规范
   - 支持 AI 助手与本地回退机制
 - OpenAI 兼容客户端
   - 提供统一的 StudyAiAssistant 接口
   - 支持记忆口诀、错因分析、学习计划生成等高级功能
+  - **新增**：支持流式接口，实现AsyncIterable<string>返回
   - 支持多种 AI 服务提供商（OpenAI、本地部署等）
   - 实现变体种子参数支持，基于种子生成稳定的相似题目变体
   - 集成温度控制机制，针对不同任务设置合适的生成温度
   - **新增**：内置提示净化与安全约束机制，防止提示词注入攻击
+- **新增**：流式AI路由处理
+  - 实现streamAiTextResponse函数，统一处理流式响应
+  - 支持SSE事件类型：chunk（内容块）、done（完成）、error（错误）
+  - 实现完整的fallback机制，确保流式中断时的优雅降级
+- **新增**：SSE事件处理
+  - startSseResponse：初始化SSE响应头
+  - writeTextAsSseChunks：将文本分割为SSE事件块
+  - writeSseEvent：发送SSE事件到客户端
 - 提示安全模块
   - **新增**：提供 AI_USER_PROMPT_MAX_LENGTH 常量，限制用户提示长度
   - **新增**：实现控制字符清理、多余空白处理和提示词注入检测
@@ -153,89 +178,99 @@ SCHEMA --> DB
 
 **章节来源**
 - [apps/server/src/app.ts:450-566](file://apps/server/src/app.ts#L450-L566)
-- [apps/server/src/ai/openai-compatible-client.ts:28-35](file://apps/server/src/ai/openai-compatible-client.ts#L28-L35)
+- [apps/server/src/ai/openai-compatible-client.ts:28-39](file://apps/server/src/ai/openai-compatible-client.ts#L28-L39)
 - [apps/server/src/ai/prompt-security.ts:12-31](file://apps/server/src/ai/prompt-security.ts#L12-L31)
 - [apps/server/src/config.ts:22-29](file://apps/server/src/config.ts#L22-L29)
 - [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
 - [apps/server/src/db/mysql-repository.ts:40-54](file://apps/server/src/db/mysql-repository.ts#L40-L54)
 - [apps/server/src/core/classification.ts:97-173](file://apps/server/src/core/classification.ts#L97-L173)
 - [apps/server/src/core/question-bank.ts:53-72](file://apps/server/src/core/question-bank.ts#L53-L72)
+- [apps/server/src/routes/ai.ts:217-269](file://apps/server/src/routes/ai.ts#L217-L269)
 
 ## 架构总览
-AI 辅助学习由"数据+规则+接口+AI 客户端+安全模块"五部分组成：
+AI 辅助学习由"数据+规则+接口+AI 客户端+安全模块+流式处理"六部分组成：
 - 数据：题库、章节、知识点、用户状态、作答记录、学习计划
 - 规则：章节关键词规则、知识点抽取、难度与标签推断
 - 接口：讲题、相似题、章节总结、记忆口诀、错因分析、学习计划；可扩展智能答疑
 - AI 客户端：OpenAI 兼容接口，支持多种服务提供商
 - 安全模块：提示净化与安全约束，防止提示词注入攻击
+- **新增**：流式处理：SSE事件传输，支持实时内容渲染
+- **新增**：fallback机制：确保流式中断时的优雅降级
 
 ```mermaid
 sequenceDiagram
 participant C as "客户端"
-participant S as "后端应用(app.ts)"
+participant S as "后端应用(routes/ai.ts)"
 participant PS as "提示安全(p.prompt-security.ts)"
 participant A as "AI 客户端(openai-compatible-client.ts)"
 participant R as "仓库(mysql-repository.ts)"
 participant D as "数据库(schema.sql)"
-C->>S : POST /api/ai/explain {questionId, prompt}
+C->>S : POST /api/ai/explain/stream {questionId, prompt}
 S->>PS : sanitizeAiUserPrompt(prompt)
 PS-->>S : 净化后的提示
 S->>R : getQuestion(userId, questionId)
 R->>D : SELECT ... JOIN chapters/knowledge_points
 D-->>R : 题目数据
 R-->>S : StudyQuestion
-S->>A : explainQuestion(question, sanitizedPrompt)
-A->>A : requestModelText(messages, {temperature : 0.2})
-A-->>S : 讲解内容
-S-->>C : {content}
-C->>S : POST /api/ai/similar {questionId, variantSeed?}
-S->>PS : sanitizeAiUserPrompt(variantSeed, 80)
-PS-->>S : 净化后的种子
+S->>A : streamExplainQuestion(question, sanitizedPrompt)
+A->>A : requestModelTextStream(messages, {temperature : 0.2})
+A-->>S : AsyncIterable<string>
+S->>S : streamAiTextResponse()
+S->>C : SSE chunk事件实时传输
+S-->>C : SSE done事件传输完成
+C->>S : POST /api/ai/memory/stream {questionId, kind}
 S->>R : getQuestion(userId, questionId)
 R-->>S : StudyQuestion
-S->>A : createSimilarQuestion(question, sanitizedSeed)
-A->>A : requestModelText(messages, {temperature : 0.75})
-A-->>S : 相似题目
-S-->>C : {question}
-C->>S : POST /api/ai/memory {questionId, kind}
-S->>R : getQuestion(userId, questionId)
-R-->>S : StudyQuestion
-S->>A : createMemoryAid(question, kind)
-A-->>S : 记忆口诀内容
-S-->>C : {content}
-C->>S : POST /api/ai/mistakes
+S->>A : streamCreateMemoryAid(question, kind)
+A-->>S : AsyncIterable<string>
+S->>S : streamAiTextResponse()
+S->>C : SSE chunk事件实时传输
+S-->>C : SSE done事件传输完成
+C->>S : POST /api/ai/summary/stream {chapter}
+S->>R : searchQuestions(userId, chapter, limit)
+R-->>S : StudyQuestion[]
+S->>A : streamSummarizeChapter(chapter, questions)
+A-->>S : AsyncIterable<string>
+S->>S : streamAiTextResponse()
+S->>C : SSE chunk事件实时传输
+S-->>C : SSE done事件传输完成
+C->>S : POST /api/ai/mistakes/stream
 S->>R : getStats(userId)
-S->>R : searchQuestions(scope : wrong, limit : 30)
-R->>D : SELECT ... WHERE scope = 'wrong'
-D-->>R : 错题列表
+S->>R : searchQuestions(scope : wrong, limit)
 R-->>S : stats, wrongQuestions
-S->>A : analyzeMistakes(input)
-A-->>S : 错因分析
-S-->>C : {content}
-C->>S : POST /api/ai/study-plan {remainingDays, dailyHours, ...}
+S->>A : streamAnalyzeMistakes(input)
+A-->>S : AsyncIterable<string>
+S->>S : streamAiTextResponse()
+S->>C : SSE chunk事件实时传输
+S-->>C : SSE done事件传输完成
+C->>S : POST /api/ai/study-plan/stream {remainingDays, dailyHours, ...}
 S->>R : getStats(userId)
 S->>R : getTodayStudyTask(userId)
-R->>D : SELECT ... FROM study_plans
-D-->>R : 学习计划
 R-->>S : stats, todayTask
-S->>A : generateStudyPlan(input)
-A-->>S : 学习计划
-S-->>C : {content}
+S->>A : streamGenerateStudyPlan(input)
+A-->>S : AsyncIterable<string>
+S->>S : streamAiTextResponse()
+S->>C : SSE chunk事件实时传输
+S-->>C : SSE done事件传输完成
 ```
 
 **图表来源**
-- [apps/server/src/app.ts:450-566](file://apps/server/src/app.ts#L450-L566)
-- [apps/server/src/ai/openai-compatible-client.ts:75-196](file://apps/server/src/ai/openai-compatible-client.ts#L75-L196)
+- [apps/server/src/routes/ai.ts:56-69](file://apps/server/src/routes/ai.ts#L56-L69)
+- [apps/server/src/routes/ai.ts:102-116](file://apps/server/src/routes/ai.ts#L102-L116)
+- [apps/server/src/routes/ai.ts:133-146](file://apps/server/src/routes/ai.ts#L133-L146)
+- [apps/server/src/routes/ai.ts:162-174](file://apps/server/src/routes/ai.ts#L162-L174)
+- [apps/server/src/routes/ai.ts:195-212](file://apps/server/src/routes/ai.ts#L195-L212)
+- [apps/server/src/ai/openai-compatible-client.ts:84-114](file://apps/server/src/ai/openai-compatible-client.ts#L84-L114)
 - [apps/server/src/ai/prompt-security.ts:12-27](file://apps/server/src/ai/prompt-security.ts#L12-L27)
-- [apps/server/src/db/mysql-repository.ts:502-561](file://apps/server/src/db/mysql-repository.ts#L502-L561)
-- [apps/server/src/db/schema.sql:158-165](file://apps/server/src/db/schema.sql#L158-L165)
 
 ## 详细组件分析
 
-### 智能讲解（/api/ai/explain）
+### 智能讲解（/api/ai/explain 与 /api/ai/explain/stream）
+- **新增**：支持流式和非流式两种模式
 - 输入：questionId、prompt（可选）
 - 流程：根据 questionId 查询题目，调用 AI 助手生成讲解，若 AI 不可用则使用本地回退
 - 输出：content 字符串
+- **新增**：流式版本通过SSE实时传输内容块，支持chunk、done事件
 - 特点：支持自定义讲解提示，完全基于本地题库与结构化元数据，无需外部调用
 - **新增**：内置提示净化机制，自动清理控制字符和多余空白，限制提示长度
 
@@ -246,24 +281,31 @@ Parse --> Sanitize["提示净化(sanitizeAiUserPrompt)"]
 Sanitize --> GetQ["查询题目(getQuestion)"]
 GetQ --> Found{"找到题目?"}
 Found --> |否| Err["返回 404"]
-Found --> |是| RunAI["runAiAssistant(explainQuestion)"]
+Found --> |是| Mode{"请求模式?"}
+Mode --> |非流式| RunAI["runAiAssistant(explainQuestion)"]
+Mode --> |流式| StreamAI["streamExplainQuestion"]
 RunAI --> Fallback{"AI 可用?"}
+StreamAI --> HasStream{"AI 支持流式?"}
 Fallback --> |是| AI["AI 助手生成讲解<br/>温度: 0.2"]
 Fallback --> |否| Local["本地回退(buildLocalExplanation)"]
+HasStream --> |是| SSE["SSE实时传输<br/>chunk事件"]
+HasStream --> |否| Fallback
 AI --> Return["返回 content"]
 Local --> Return
+SSE --> Done["SSE done事件"]
+Done --> Return
 ```
 
 **图表来源**
-- [apps/server/src/app.ts:450-467](file://apps/server/src/app.ts#L450-L467)
-- [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
-- [apps/server/src/app.ts:628-638](file://apps/server/src/app.ts#L628-L638)
+- [apps/server/src/routes/ai.ts:41-69](file://apps/server/src/routes/ai.ts#L41-L69)
+- [apps/server/src/routes/ai.ts:217-269](file://apps/server/src/routes/ai.ts#L217-L269)
+- [apps/server/src/ai/openai-compatible-client.ts:81-86](file://apps/server/src/ai/openai-compatible-client.ts#L81-L86)
 - [apps/server/src/ai/prompt-security.ts:12-27](file://apps/server/src/ai/prompt-security.ts#L12-L27)
 
 **章节来源**
-- [apps/server/src/app.ts:450-467](file://apps/server/src/app.ts#L450-L467)
-- [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
-- [apps/server/src/app.ts:628-638](file://apps/server/src/app.ts#L628-L638)
+- [apps/server/src/routes/ai.ts:41-69](file://apps/server/src/routes/ai.ts#L41-L69)
+- [apps/server/src/routes/ai.ts:217-269](file://apps/server/src/routes/ai.ts#L217-L269)
+- [apps/server/src/ai/openai-compatible-client.ts:81-86](file://apps/server/src/ai/openai-compatible-client.ts#L81-L86)
 - [apps/server/src/ai/prompt-security.ts:12-27](file://apps/server/src/ai/prompt-security.ts#L12-L27)
 
 ### 相似题目推荐（/api/ai/similar）
@@ -290,23 +332,20 @@ Local --> Return
 ```
 
 **图表来源**
-- [apps/server/src/app.ts:469-486](file://apps/server/src/app.ts#L469-L486)
-- [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
-- [apps/server/src/app.ts:640-650](file://apps/server/src/app.ts#L640-L650)
-- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
+- [apps/server/src/routes/ai.ts:71-84](file://apps/server/src/routes/ai.ts#L71-L84)
+- [apps/server/src/ai/openai-compatible-client.ts:87-90](file://apps/server/src/ai/openai-compatible-client.ts#L87-L90)
 - [apps/server/src/ai/prompt-security.ts:12-27](file://apps/server/src/ai/prompt-security.ts#L12-L27)
 
 **章节来源**
-- [apps/server/src/app.ts:469-486](file://apps/server/src/app.ts#L469-L486)
-- [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
-- [apps/server/src/app.ts:640-650](file://apps/server/src/app.ts#L640-L650)
-- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
+- [apps/server/src/routes/ai.ts:71-84](file://apps/server/src/routes/ai.ts#L71-L84)
+- [apps/server/src/ai/openai-compatible-client.ts:87-90](file://apps/server/src/ai/openai-compatible-client.ts#L87-L90)
 - [apps/server/src/ai/prompt-security.ts:12-27](file://apps/server/src/ai/prompt-security.ts#L12-L27)
 
-### 章节总结（/api/ai/summary）
+### 章节总结（/api/ai/summary 与 /api/ai/summary/stream）
 - 输入：chapter
 - 流程：按章节检索题目（限制数量），调用 AI 助手生成总结，若 AI 不可用则使用本地回退
 - 输出：content 字符串
+- **新增**：流式版本支持实时内容传输
 - 特点：聚焦高频与核心知识点，给出阶段性复习建议
 
 ```mermaid
@@ -322,19 +361,18 @@ Local --> Return
 ```
 
 **图表来源**
-- [apps/server/src/app.ts:507-524](file://apps/server/src/app.ts#L507-L524)
-- [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
-- [apps/server/src/app.ts:652-655](file://apps/server/src/app.ts#L652-L655)
+- [apps/server/src/routes/ai.ts:118-146](file://apps/server/src/routes/ai.ts#L118-L146)
+- [apps/server/src/ai/openai-compatible-client.ts:91-96](file://apps/server/src/ai/openai-compatible-client.ts#L91-L96)
 
 **章节来源**
-- [apps/server/src/app.ts:507-524](file://apps/server/src/app.ts#L507-L524)
-- [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
-- [apps/server/src/app.ts:652-655](file://apps/server/src/app.ts#L652-L655)
+- [apps/server/src/routes/ai.ts:118-146](file://apps/server/src/routes/ai.ts#L118-L146)
+- [apps/server/src/ai/openai-compatible-client.ts:91-96](file://apps/server/src/ai/openai-compatible-client.ts#L91-L96)
 
-### 记忆口诀生成（/api/ai/memory）
+### 记忆口诀生成（/api/ai/memory 与 /api/ai/memory/stream）
 - 输入：questionId、kind（mnemonic、analogy、speed、knowledgeSummary、cheatSheet）
 - 流程：查询题目，调用 AI 助手生成指定类型的记忆技巧
 - 输出：content 字符串
+- **新增**：流式版本支持实时内容传输
 - 特点：提供多种记忆方法，包括口诀、类比、速记法、知识点总结、考前小抄
 - **新增**：支持七种记忆类型，每种类型都有专门的生成策略
 - **新增**：内置提示净化机制，确保用户输入的安全性
@@ -351,17 +389,18 @@ AI --> Return["返回 content"]
 ```
 
 **图表来源**
-- [apps/server/src/app.ts:488-505](file://apps/server/src/app.ts#L488-L505)
-- [apps/server/src/ai/openai-compatible-client.ts:140-160](file://apps/server/src/ai/openai-compatible-client.ts#L140-L160)
+- [apps/server/src/routes/ai.ts:86-116](file://apps/server/src/routes/ai.ts#L86-L116)
+- [apps/server/src/ai/openai-compatible-client.ts:97-102](file://apps/server/src/ai/openai-compatible-client.ts#L97-L102)
 
 **章节来源**
-- [apps/server/src/app.ts:488-505](file://apps/server/src/app.ts#L488-L505)
-- [apps/server/src/ai/openai-compatible-client.ts:140-160](file://apps/server/src/ai/openai-compatible-client.ts#L140-L160)
+- [apps/server/src/routes/ai.ts:86-116](file://apps/server/src/routes/ai.ts#L86-L116)
+- [apps/server/src/ai/openai-compatible-client.ts:97-102](file://apps/server/src/ai/openai-compatible-client.ts#L97-L102)
 
-### 错因分析（/api/ai/mistakes）
+### 错因分析（/api/ai/mistakes 与 /api/ai/mistakes/stream）
 - 输入：无
 - 流程：获取用户统计数据和错题样本，调用 AI 助手分析错因
 - 输出：content 字符串
+- **新增**：流式版本支持实时内容传输
 - 特点：基于统计和错题样本判断用户主要失分模式，给出可执行训练建议
 
 ```mermaid
@@ -374,17 +413,18 @@ AI --> Return["返回 content"]
 ```
 
 **图表来源**
-- [apps/server/src/app.ts:526-542](file://apps/server/src/app.ts#L526-L542)
-- [apps/server/src/ai/openai-compatible-client.ts:161-180](file://apps/server/src/ai/openai-compatible-client.ts#L161-L180)
+- [apps/server/src/routes/ai.ts:148-174](file://apps/server/src/routes/ai.ts#L148-L174)
+- [apps/server/src/ai/openai-compatible-client.ts:103-108](file://apps/server/src/ai/openai-compatible-client.ts#L103-L108)
 
 **章节来源**
-- [apps/server/src/app.ts:526-542](file://apps/server/src/app.ts#L526-L542)
-- [apps/server/src/ai/openai-compatible-client.ts:161-180](file://apps/server/src/ai/openai-compatible-client.ts#L161-L180)
+- [apps/server/src/routes/ai.ts:148-174](file://apps/server/src/routes/ai.ts#L148-L174)
+- [apps/server/src/ai/openai-compatible-client.ts:103-108](file://apps/server/src/ai/openai-compatible-client.ts#L103-L108)
 
-### 学习计划生成（/api/ai/study-plan）
+### 学习计划生成（/api/ai/study-plan 与 /api/ai/study-plan/stream）
 - 输入：remainingDays、dailyHours、totalQuestions、targetScore 等
 - 流程：获取用户统计数据和今日学习任务，调用 AI 助手生成学习计划
 - 输出：content 字符串
+- **新增**：流式版本支持实时内容传输
 - 特点：根据用户学习目标和进度，制定个性化备考计划
 
 ```mermaid
@@ -398,12 +438,71 @@ AI --> Return["返回 content"]
 ```
 
 **图表来源**
-- [apps/server/src/app.ts:544-566](file://apps/server/src/app.ts#L544-L566)
-- [apps/server/src/ai/openai-compatible-client.ts:181-195](file://apps/server/src/ai/openai-compatible-client.ts#L181-L195)
+- [apps/server/src/routes/ai.ts:176-212](file://apps/server/src/routes/ai.ts#L176-L212)
+- [apps/server/src/ai/openai-compatible-client.ts:109-114](file://apps/server/src/ai/openai-compatible-client.ts#L109-L114)
 
 **章节来源**
-- [apps/server/src/app.ts:544-566](file://apps/server/src/app.ts#L544-L566)
-- [apps/server/src/ai/openai-compatible-client.ts:181-195](file://apps/server/src/ai/openai-compatible-client.ts#L181-L195)
+- [apps/server/src/routes/ai.ts:176-212](file://apps/server/src/routes/ai.ts#L176-L212)
+- [apps/server/src/ai/openai-compatible-client.ts:109-114](file://apps/server/src/ai/openai-compatible-client.ts#L109-L114)
+
+### **新增**：流式AI路由处理
+- **新增**：streamAiTextResponse函数，统一处理所有流式AI请求
+- **新增**：支持SSE事件类型：chunk（内容块）、done（完成）、error（错误）
+- **新增**：实现完整的fallback机制，确保流式中断时的优雅降级
+- **新增**：流式响应头设置：Content-Type: text/event-stream; charset=utf-8
+- **新增**：流式内容分块：SSE_CHUNK_SIZE = 64字节
+
+```mermaid
+flowchart TD
+Start(["接收流式请求"]) --> Init["初始化SSE响应<br/>startSseResponse()"]
+Init --> TryStream{"AI支持流式?"}
+TryStream --> |是| StreamLoop["for await (const chunk of stream)"]
+StreamLoop --> SendChunk["writeSseEvent(chunk)<br/>event: chunk"]
+SendChunk --> StreamEnd["writeSseEvent(done)<br/>event: done"]
+TryStream --> |否| TextCall["runAiAssistant(textCall, fallback)"]
+TextCall --> ChunkSplit["writeTextAsSseChunks()<br/>按64字节分块"]
+ChunkSplit --> SendAll["发送所有chunk事件"]
+SendAll --> DoneEvent["writeSseEvent(done)<br/>event: done"]
+TryStream --> |异常| CatchBlock["try/catch处理"]
+CatchBlock --> HasSent{"是否已发送chunk?"}
+HasSent --> |是| SendError["writeSseEvent(error)<br/>event: error"]
+HasSent --> |否| FallbackSend["发送fallback内容"]
+FallbackSend --> DoneEvent
+```
+
+**图表来源**
+- [apps/server/src/routes/ai.ts:217-269](file://apps/server/src/routes/ai.ts#L217-L269)
+- [apps/server/src/routes/ai.ts:271-292](file://apps/server/src/routes/ai.ts#L271-L292)
+
+**章节来源**
+- [apps/server/src/routes/ai.ts:217-269](file://apps/server/src/routes/ai.ts#L217-L269)
+- [apps/server/src/routes/ai.ts:271-292](file://apps/server/src/routes/ai.ts#L271-L292)
+
+### **新增**：SSE事件处理机制
+- **新增**：SSE_CHUNK_SIZE = 64：内容块大小限制
+- **新增**：SSE_DONE_EVENT = 'done'：传输完成事件
+- **新增**：SSE_CHUNK_EVENT = 'chunk'：内容块事件
+- **新增**：SSE_ERROR_EVENT = 'error'：错误事件
+- **新增**：SSE_CONTENT_TYPE = 'text/event-stream; charset=utf-8'：SSE内容类型
+- **新增**：startSseResponse：设置SSE响应头，包括Cache-Control、Connection等
+- **新增**：writeTextAsSseChunks：将长文本按64字节分割为多个chunk事件
+- **新增**：writeSseEvent：发送SSE事件的标准格式
+
+**章节来源**
+- [apps/server/src/routes/ai.ts:28-32](file://apps/server/src/routes/ai.ts#L28-L32)
+- [apps/server/src/routes/ai.ts:271-292](file://apps/server/src/routes/ai.ts#L271-L292)
+
+### **新增**：前端流式请求处理
+- **新增**：apiStreamText函数：支持SSE流式请求
+- **新增**：Accept: 'text/event-stream'：设置SSE请求头
+- **新增**：consumeServerSentEvent：解析SSE事件
+- **新增**：onContent回调：实时接收和处理流式内容
+- **新增**：错误处理：当收到error事件时抛出ApiRequestError
+- **新增**：done事件检测：当收到done事件时结束流式传输
+
+**章节来源**
+- [apps/web/src/api/client.ts:185-247](file://apps/web/src/api/client.ts#L185-L247)
+- [apps/web/src/api/client.ts:257-280](file://apps/web/src/api/client.ts#L257-L280)
 
 ### AI 讲题算法与语义匹配技术
 - 章节规则匹配
@@ -556,6 +655,7 @@ Create --> App["createApp(aiAssistant)"]
 - 当前接口未直接对接外部大模型，但可在此基础上扩展：
   - 在 /api/ai/explain 或新增 /api/ai/chat 中接入第三方 LLM API
   - 将用户问题与上下文（当前题目、知识点、历史作答）拼接后发送
+  - **新增**：支持流式和非流式两种模式，提供更好的用户体验
   - 返回流式或非流式回答，前端渲染
 - 注意事项
   - 控制上下文长度，避免超出模型上下文窗口
@@ -615,12 +715,12 @@ Temperature --> Output["返回相似题目"]
 
 **图表来源**
 - [apps/server/src/ai/openai-compatible-client.ts:100-124](file://apps/server/src/ai/openai-compatible-client.ts#L100-L124)
-- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
+- [apps/server/src/routes/ai.ts:676-735](file://apps/server/src/routes/ai.ts#L676-L735)
 - [apps/server/src/ai/prompt-security.ts:12-27](file://apps/server/src/ai/prompt-security.ts#L12-L27)
 
 **章节来源**
 - [apps/server/src/ai/openai-compatible-client.ts:100-124](file://apps/server/src/ai/openai-compatible-client.ts#L100-L124)
-- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
+- [apps/server/src/routes/ai.ts:676-735](file://apps/server/src/routes/ai.ts#L676-L735)
 - [apps/server/src/ai/prompt-security.ts:12-27](file://apps/server/src/ai/prompt-security.ts#L12-L27)
 
 ### 提示净化与安全约束机制
@@ -654,11 +754,16 @@ Safe --> |否| Reject["拒绝请求<br/>返回错误"]
 - 前端通过统一 API 客户端发起请求，遵循后端接口契约
 - **新增**：前端常量文件支持记忆口诀类型的定义
 - **新增**：提示安全模块为所有 AI 接口提供统一的安全防护
+- **新增**：流式AI路由依赖SSE事件处理和fallback机制
+- **新增**：前端流式请求依赖SSE事件解析和错误处理
 
 ```mermaid
 graph LR
 APP["app.ts"] --> AI["openai-compatible-client.ts"]
 APP --> SEC["prompt-security.ts"]
+APP --> FB["fallbacks.ts"]
+APP --> ROUTER["routes/ai.ts"]
+APP --> SCHEMA["schemas/ai.schema.ts"]
 APP --> REPO_IF["repository.ts"]
 REPO_IF --> MYSQL_REPO["mysql-repository.ts"]
 APP --> TYPES["types.ts"]
@@ -673,12 +778,19 @@ CFG["config.ts"] --> APP
 IDX["index.ts"] --> CFG
 IDX --> AI
 SEC --> APP
+FB --> APP
+ROUTER --> APP
+SCHEMA --> APP
+SCHEMA --> ROUTER
+SCHEMA --> SCHEMA_SQL
 ```
 
 **图表来源**
 - [apps/server/src/app.ts:148-571](file://apps/server/src/app.ts#L148-L571)
 - [apps/server/src/ai/openai-compatible-client.ts:73-197](file://apps/server/src/ai/openai-compatible-client.ts#L73-L197)
 - [apps/server/src/ai/prompt-security.ts:1-32](file://apps/server/src/ai/prompt-security.ts#L1-L32)
+- [apps/server/src/ai/fallbacks.ts:165-184](file://apps/server/src/ai/fallbacks.ts#L165-L184)
+- [apps/server/src/routes/ai.ts:34-215](file://apps/server/src/routes/ai.ts#L34-L215)
 - [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
 - [apps/server/src/db/mysql-repository.ts:40-54](file://apps/server/src/db/mysql-repository.ts#L40-L54)
 - [apps/server/src/core/classification.ts:97-173](file://apps/server/src/core/classification.ts#L97-L173)
@@ -694,6 +806,8 @@ SEC --> APP
 - [apps/server/src/app.ts:148-571](file://apps/server/src/app.ts#L148-L571)
 - [apps/server/src/ai/openai-compatible-client.ts:73-197](file://apps/server/src/ai/openai-compatible-client.ts#L73-L197)
 - [apps/server/src/ai/prompt-security.ts:1-32](file://apps/server/src/ai/prompt-security.ts#L1-L32)
+- [apps/server/src/ai/fallbacks.ts:165-184](file://apps/server/src/ai/fallbacks.ts#L165-L184)
+- [apps/server/src/routes/ai.ts:34-215](file://apps/server/src/routes/ai.ts#L34-L215)
 - [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
 - [apps/server/src/db/mysql-repository.ts:40-54](file://apps/server/src/db/mysql-repository.ts#L40-L54)
 
@@ -707,17 +821,21 @@ SEC --> APP
   - AI 请求添加超时控制和错误降级
   - **新增**：温度控制减少不必要的高创造性输出，降低模型负载
   - **新增**：提示净化机制减少无效请求，提升系统安全性
+  - **新增**：SSE流式传输优化：64字节分块，减少网络延迟
+  - **新增**：流式响应头设置：Cache-Control: no-cache, Connection: keep-alive
 - 分类与脚本
   - 分类生成脚本一次性执行，避免运行时重复计算
 - 前端交互
   - 使用分页与懒加载，避免一次性渲染大量题目
   - **新增**：前端常量定义支持记忆口诀类型，减少重复定义
   - **新增**：支持七种记忆类型，提供更丰富的学习体验
+  - **新增**：流式内容实时渲染，提升用户体验
 - AI 服务
   - 支持响应内容存储控制，减少不必要的数据传输
   - 限制单次请求的最大 token 数量
   - **新增**：变体种子参数支持，避免重复生成相同题目
   - **新增**：内置安全约束，防止恶意请求影响系统稳定性
+  - **新增**：流式接口支持，提供更好的实时体验
 
 ## 故障排查指南
 - 参数校验失败
@@ -732,30 +850,43 @@ SEC --> APP
   - 检查 AI 配置是否正确设置，API 密钥是否有效
   - 查看 AI 服务响应状态码和错误信息
   - **新增**：检查温度参数和响应内容存储配置
+  - **新增**：检查流式接口是否支持AsyncIterable返回
 - 分类覆盖率异常
   - 使用分类脚本生成分类文件，并通过覆盖率校验函数验证
 - 前端请求失败
   - 使用统一 API 客户端封装 fetch，错误时抛出异常，便于定位
-  - **新增**：检查记忆口诀类型常量定义是否正确
-  - **新增**：验证提示净化机制是否正常工作
+  - **新增**：检查SSE流式请求头设置（Accept: text/event-stream）
+  - **新增**：验证SSE事件解析是否正确
+  - **新增**：检查流式内容回调函数是否正常执行
+  - **新增**：验证错误事件处理机制
 - 安全相关问题
   - **新增**：检查提示词注入检测是否生效
   - **新增**：验证控制字符清理是否正确执行
   - **新增**：确认长度限制是否按预期工作
+- **新增**：流式功能故障排查
+  - **新增**：检查SSE响应头是否正确设置
+  - **新增**：验证流式事件分发机制
+  - **新增**：确认fallback机制在流式中断时正常工作
+  - **新增**：检查流式内容分块大小（64字节）
 
 **章节来源**
+- [apps/server/src/routes/ai.ts:217-269](file://apps/server/src/routes/ai.ts#L217-L269)
 - [apps/server/src/app.ts:549-566](file://apps/server/src/app.ts#L549-L566)
 - [apps/server/src/app.ts:450-467](file://apps/server/src/app.ts#L450-L467)
 - [apps/server/src/app.ts:469-486](file://apps/server/src/app.ts#L469-L486)
 - [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
-- [apps/server/src/scripts/generate-classification.ts:1-13](file://apps/server/src/scripts/generate-classification.ts#L1-L13)
-- [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
 - [apps/server/src/ai/prompt-security.ts:12-31](file://apps/server/src/ai/prompt-security.ts#L12-L31)
+- [apps/server/test/api.test.ts:522-555](file://apps/server/test/api.test.ts#L522-L555)
 
 ## 结论
-XiaoQiqiao 平台的 AI 辅助学习以"规则+知识图谱+AI 客户端+安全模块"为核心，实现了本地化的智能讲解、相似题推荐、章节总结，以及新增的记忆口诀生成、错因分析和学习计划生成功能。通过 OpenAI 兼容客户端和灵活的配置管理，平台能够无缝集成多种 AI 服务提供商，提供更强大的 AI 辅助学习能力。
+XiaoQiqiao 平台的 AI 辅助学习以"规则+知识图谱+AI 客户端+安全模块+流式处理"为核心，实现了本地化的智能讲解、相似题推荐、章节总结，以及新增的记忆口诀生成、错因分析和学习计划生成功能。通过 OpenAI 兼容客户端和灵活的配置管理，平台能够无缝集成多种 AI 服务提供商，提供更强大的 AI 辅助学习能力。
 
 **主要新增功能**：
+- **新增**：完整的AI流式功能，支持解释题目、记忆辅助、章节总结、错因分析、学习计划生成等流式接口
+- **新增**：SSE事件处理机制，实现chunk、done、error三种事件类型，支持实时内容传输
+- **新增**：完善的fallback机制，确保流式中断时的优雅降级和错误处理
+- **新增**：流式AI路由处理，统一处理所有流式AI请求
+- **新增**：前端流式请求处理，支持实时内容渲染和错误处理
 - **提示净化与安全约束**：内置多层次安全防护，防止提示词注入攻击
 - **内存辅助类型扩展**：支持七种记忆类型，提供更丰富的学习体验
 - **变体种子参数支持**：实现基于种子的稳定题目变体生成，支持用户自定义种子
@@ -763,7 +894,7 @@ XiaoQiqiao 平台的 AI 辅助学习以"规则+知识图谱+AI 客户端+安全�
 - **增强的相似题目生成**：基于变体种子生成更多样化的题目变体
 - **前端工具集成**：支持更多记忆口诀类型，提升用户体验
 
-原有的本地 AI 功能与新 AI 兼容客户端结合，形成了可扩展、可维护且安全的体系。通过内置的安全机制，平台能够在享受 AI 能力的同时，有效防范潜在的安全风险。未来可在保持本地能力的基础上，按需接入更多外部大模型 API，进一步增强智能答疑与个性化建议。
+原有的本地 AI 功能与新 AI 兼容客户端结合，形成了可扩展、可维护且安全的体系。通过内置的安全机制和流式处理能力，平台能够在享受 AI 能力的同时，有效防范潜在的安全风险，并提供更好的用户体验。未来可在保持本地能力的基础上，按需接入更多外部大模型 API，进一步增强智能答疑与个性化建议。
 
 ## 附录
 - 环境变量与配置
@@ -779,11 +910,21 @@ XiaoQiqiao 平台的 AI 辅助学习以"规则+知识图谱+AI 客户端+安全�
 - **新增**：内存辅助类型
   - 支持 mnemonic、analogy、speed、knowledgeSummary、cheatSheet 五种类型
   - **新增**：类比解释和速记法两种类型，丰富学习资源
+- **新增**：流式功能配置
+  - SSE事件类型定义：chunk、done、error
+  - 流式响应头设置：Content-Type、Cache-Control、Connection等
+  - 内容分块大小：64字节
+  - 流式AI助手接口：支持AsyncIterable<string>返回
+- **新增**：测试覆盖
+  - 流式功能测试：验证SSE事件处理和错误恢复机制
+  - fallback机制测试：验证流式中断时的降级处理
 
 **章节来源**
 - [apps/server/src/config.ts:23-41](file://apps/server/src/config.ts#L23-L41)
 - [apps/server/src/config.ts:96-110](file://apps/server/src/config.ts#L96-L110)
-- [apps/server/package.json:7-14](file://apps/server/package.json#L7-L14)
-- [apps/web/src/constants.ts:40-45](file://apps/web/src/constants.ts#L40-L45)
+- [apps/server/src/routes/ai.ts:28-32](file://apps/server/src/routes/ai.ts#L28-L32)
+- [apps/server/src/routes/ai.ts:271-292](file://apps/server/src/routes/ai.ts#L271-L292)
+- [apps/server/test/api.test.ts:522-555](file://apps/server/test/api.test.ts#L522-L555)
+- [apps/web/src/api/client.ts:185-247](file://apps/web/src/api/client.ts#L185-L247)
 - [packages/shared/src/index.ts:1-32](file://packages/shared/src/index.ts#L1-L32)
 - [apps/server/src/ai/prompt-security.ts:1-32](file://apps/server/src/ai/prompt-security.ts#L1-L32)
