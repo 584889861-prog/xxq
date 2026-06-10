@@ -1,3 +1,4 @@
+import '@ant-design/v5-patch-for-react-19';
 import React, { type ReactElement } from 'react';
 import { App as AntdApp, ConfigProvider } from 'antd';
 import { QueryClientProvider } from '@tanstack/react-query';
