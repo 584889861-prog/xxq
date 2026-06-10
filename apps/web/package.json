@@ -8,7 +8,7 @@
     "dev": "umi dev",
     "design:check": "node ../../scripts/check-frontend-design.mjs",
     "prebuild": "npm run build -w @xqq-study/shared && npm run design:check",
-    "build": "umi setup && tsc -p tsconfig.json --noEmit --incremental false && umi build",
+    "build": "umi setup && tsc -p tsconfig.json --noEmit --incremental false && umi build && node ../../scripts/inject-web-boot-loading.mjs",
     "prepreview": "npm run build -w @xqq-study/shared",
     "preview": "umi preview"
   },

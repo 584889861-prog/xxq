@@ -374,7 +374,7 @@ function buildMistakeAnalysisContext(input: MistakeAnalysisInput): string {
     '',
     '错题样本：',
     input.wrongQuestions.slice(0, MAX_MISTAKE_QUESTIONS).map((question) => (
-      `#${question.questionNumber} ${question.type} ${question.knowledgePoint} 连续错${question.state.wrongCount}次 对${question.state.correctCount}次`
+      `#${question.questionNumber} ${question.type} ${question.knowledgePoint} 待攻克连续错${question.state.wrongCount}次 历史答对${question.state.correctCount}次`
     )).join('\n') || '暂无错题样本',
   ].join('\n');
 }

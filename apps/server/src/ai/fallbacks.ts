@@ -116,11 +116,11 @@ export function buildMistakeAnalysis(stats: Awaited<ReturnType<StudyRepository['
     return '当前错题样本不足，暂时没有明显错因。建议先完成一组随机题或模拟考试，再生成错因分析。';
   }
 
-  const wrongTypeCounts = new Map<string, number>();
+  const unresolvedWrongTypeCounts = new Map<string, number>();
   for (const question of wrongQuestions) {
-    wrongTypeCounts.set(question.type, (wrongTypeCounts.get(question.type) ?? 0) + question.state.wrongCount);
+    unresolvedWrongTypeCounts.set(question.type, (unresolvedWrongTypeCounts.get(question.type) ?? 0) + question.state.wrongCount);
   }
-  const topWrongType = [...wrongTypeCounts.entries()].sort((left, right) => right[1] - left[1])[0];
+  const topWrongType = [...unresolvedWrongTypeCounts.entries()].sort((left, right) => right[1] - left[1])[0];
   const topWeakPoint = stats.weakKnowledgePoints[0];
   const weakestChapter = stats.chapterAccuracy
     .filter((item) => item.answered > 0)
@@ -136,7 +136,7 @@ export function buildMistakeAnalysis(stats: Awaited<ReturnType<StudyRepository['
   return [
     `待攻克错题样本：本次纳入 ${wrongQuestions.length} 道，${wrongQuestionPreview || '暂无可展示题号'}。`,
     `错因判断：${typeAdvice}`,
-    topWeakPoint ? `薄弱知识点：${topWeakPoint.knowledgePoint}，错 ${topWeakPoint.wrongCount} 次，已做 ${topWeakPoint.answered} 次。` : '薄弱知识点：当前样本有限，先扩大答题样本。',
+    topWeakPoint ? `薄弱知识点：${topWeakPoint.knowledgePoint}，历史错答 ${topWeakPoint.wrongCount} 次，已做 ${topWeakPoint.answered} 次。` : '薄弱知识点：当前样本有限，先扩大答题样本。',
     weakestChapter ? `薄弱章节：${weakestChapter.chapter}，当前正确率 ${weakestChapter.correctRate}%，建议先复盘该章节高频错题。` : '薄弱章节：当前章节样本有限，先完成至少一轮章节练习。',
     `总体表现：累计答题 ${stats.totalAnswered} 次，正确率 ${stats.correctRate}%，当前待攻克 ${stats.unresolvedWrongCount} 道，历史错答 ${stats.historicalWrongAnswerCount} 次。`,
     '训练建议：先复盘错题解析，再做 10-20 道同题型专项，最后用随机题验证是否还会漏选或误判。',
@@ -150,15 +150,15 @@ export function buildAiStudyPlan(input: StudyPlanGenerationInput): string {
   const mockExamCount = Math.max(1, Math.floor(input.remainingDays / 7));
   const weakPointText = input.stats.weakKnowledgePoints
     .slice(0, 3)
-    .map((item) => `${item.knowledgePoint}(${item.wrongCount}错)`)
+    .map((item) => `${item.knowledgePoint}(历史错答${item.wrongCount}次)`)
     .join('、') || '当前暂无明显薄弱点';
   const accuracyGap = Math.max(0, input.targetScore - input.stats.correctRate);
 
   return [
-    `每日任务：每天 ${input.dailyHours} 小时，完成新题 ${newQuestionTarget} 道、错题/复习题 ${reviewQuestionTarget} 道，先处理 ${input.todayTask.todayDueCount} 道到期复习题。`,
+    `每日任务：每天 ${input.dailyHours} 小时，完成新题 ${newQuestionTarget} 道、待攻克错题/复习题 ${reviewQuestionTarget} 道，先处理 ${input.todayTask.todayDueCount} 道到期复习题。`,
     `每周目标：每周至少完成 ${dailyQuestionTarget * 6} 道题，当前正确率 ${input.stats.correctRate}%，距离目标约 ${accuracyGap} 分。`,
     `模拟考试安排：未来 ${input.remainingDays} 天安排 ${mockExamCount} 次模拟考试，最后 3 天只做复盘和高频题。`,
-    `错题复习安排：优先处理 ${weakPointText}，答对后从待攻克队列移出，每次复盘记录“错因、正确边界、下次识别关键词”。`,
+    `待攻克错题复习安排：优先处理 ${weakPointText}，答对后从待攻克队列移出，每次复盘记录“错因、正确边界、下次识别关键词”。`,
     `考前冲刺安排：最后阶段集中看高频题、错题、口诀和考前小抄，避免继续大量开新题。`,
   ].join('\n');
 }
