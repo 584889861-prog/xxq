@@ -11,6 +11,8 @@
 - [apps/server/src/db/memory-repository.ts](file://apps/server/src/db/memory-repository.ts)
 - [apps/server/src/db/schema.sql](file://apps/server/src/db/schema.sql)
 - [apps/server/src/core/types.ts](file://apps/server/src/core/types.ts)
+- [apps/server/src/constants.ts](file://apps/server/src/constants.ts)
+- [packages/shared/src/index.ts](file://packages/shared/src/index.ts)
 - [apps/web/src/api/client.ts](file://apps/web/src/api/client.ts)
 - [apps/server/test/api.test.ts](file://apps/server/test/api.test.ts)
 </cite>
@@ -46,11 +48,13 @@ F["MySQL 实现<br/>apps/server/src/db/mysql-repository.ts"]
 G["内存实现(测试)<br/>apps/server/src/db/memory-repository.ts"]
 H["数据库模式<br/>apps/server/src/db/schema.sql"]
 I["核心类型<br/>apps/server/src/core/types.ts"]
+J["常量定义<br/>apps/server/src/constants.ts"]
+K["共享类型定义<br/>packages/shared/src/index.ts"]
 end
 subgraph "客户端"
-J["前端 API 客户端<br/>apps/web/src/api/client.ts"]
+L["前端 API 客户端<br/>apps/web/src/api/client.ts"]
 end
-J --> A
+L --> A
 A --> E
 E --> F
 E --> G
@@ -58,6 +62,8 @@ F --> H
 C --> A
 B --> C
 D --> A
+J --> A
+K --> A
 ```
 
 **图表来源**
@@ -70,6 +76,8 @@ D --> A
 - [apps/server/src/db/memory-repository.ts:50-62](file://apps/server/src/db/memory-repository.ts#L50-L62)
 - [apps/server/src/db/schema.sql:1-211](file://apps/server/src/db/schema.sql#L1-L211)
 - [apps/server/src/core/types.ts:1-116](file://apps/server/src/core/types.ts#L1-L116)
+- [apps/server/src/constants.ts:1-59](file://apps/server/src/constants.ts#L1-L59)
+- [packages/shared/src/index.ts:1-32](file://packages/shared/src/index.ts#L1-L32)
 - [apps/web/src/api/client.ts:1-148](file://apps/web/src/api/client.ts#L1-L148)
 
 **章节来源**
@@ -82,6 +90,8 @@ D --> A
 - [apps/server/src/db/memory-repository.ts:50-62](file://apps/server/src/db/memory-repository.ts#L50-L62)
 - [apps/server/src/db/schema.sql:1-211](file://apps/server/src/db/schema.sql#L1-L211)
 - [apps/server/src/core/types.ts:1-116](file://apps/server/src/core/types.ts#L1-L116)
+- [apps/server/src/constants.ts:1-59](file://apps/server/src/constants.ts#L1-L59)
+- [packages/shared/src/index.ts:1-32](file://packages/shared/src/index.ts#L1-L32)
 - [apps/web/src/api/client.ts:1-148](file://apps/web/src/api/client.ts#L1-L148)
 
 ## 核心组件
@@ -89,11 +99,14 @@ D --> A
 - 认证中间件：requireAuth 校验会话与用户有效性。
 - 数据校验：大量使用 Zod Schema 对请求体/查询参数进行强约束。
 - 仓储层：StudyRepository 抽象，MySQL 与内存两种实现，支持练习、考试、统计、交互等业务。
+- 配置系统：提供公共应用配置（/api/config），包含练习、考试、学习计划和 AI 功能的限制参数。
 - 前端客户端：统一 fetch 封装，自动携带 Cookie，错误抛出标准化消息。
 
 **章节来源**
 - [apps/server/src/app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
 - [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
+- [apps/server/src/constants.ts:1-59](file://apps/server/src/constants.ts#L1-L59)
+- [packages/shared/src/index.ts:1-32](file://packages/shared/src/index.ts#L1-L32)
 - [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
 
 ## 架构总览
@@ -123,6 +136,51 @@ APP-->>FE : JSON 响应
 
 ## 详细接口说明
 
+### 应用配置接口
+- 获取应用配置
+  - 方法与路径：GET /api/config
+  - 请求参数：无
+  - 成功响应：PublicAppConfig 对象，包含练习、考试、学习计划和 AI 功能的限制参数
+  - 安全性：仅返回公共配置，不包含任何敏感信息
+
+应用配置响应示例：
+```json
+{
+  "practice": {
+    "defaultBatchSize": 20,
+    "wrongFavoriteMax": 200,
+    "cramPackMax": 100,
+    "maxBatchSize": 910
+  },
+  "exam": {
+    "defaultQuestionCount": 60,
+    "minQuestionCount": 10,
+    "maxQuestionCount": 910,
+    "defaultDurationMinutes": 90,
+    "maxDurationMinutes": 600
+  },
+  "studyPlan": {
+    "defaultDailyGoal": 60,
+    "maxDailyGoal": 500,
+    "defaultTargetScore": 85,
+    "maxTargetScore": 100,
+    "defaultReminderTime": "20:30"
+  },
+  "ai": {
+    "memoryAidKinds": ["mnemonic", "analogy", "speed", "knowledgeSummary", "cheatSheet"]
+  }
+}
+```
+
+**更新** 新增 /api/config 端点，用于向客户端提供应用配置数据
+
+**章节来源**
+- [apps/server/src/app.ts:230-232](file://apps/server/src/app.ts#L230-L232)
+- [apps/server/src/app.ts:123-147](file://apps/server/src/app.ts#L123-L147)
+- [apps/server/test/api.test.ts:68-79](file://apps/server/test/api.test.ts#L68-L79)
+- [apps/server/src/constants.ts:26-53](file://apps/server/src/constants.ts#L26-L53)
+- [packages/shared/src/index.ts:7-31](file://packages/shared/src/index.ts#L7-L31)
+
 ### 认证接口
 - 登录
   - 方法与路径：POST /api/auth/login
@@ -141,7 +199,7 @@ APP-->>FE : JSON 响应
 - 测试断言：响应体包含 user.username
 
 **章节来源**
-- [apps/server/src/app.ts:149-174](file://apps/server/src/app.ts#L149-L174)
+- [apps/server/src/app.ts:234-259](file://apps/server/src/app.ts#L234-L259)
 - [apps/server/test/api.test.ts:56-66](file://apps/server/test/api.test.ts#L56-L66)
 
 ### 题库接口
@@ -166,9 +224,7 @@ APP-->>FE : JSON 响应
 - GET /api/questions 返回包含 images 的字段，且 images 中 publicPath 由服务端生成
 
 **章节来源**
-- [apps/server/src/app.ts:176-221](file://apps/server/src/app.ts#L176-L221)
-- [apps/server/src/app.ts:184-208](file://apps/server/src/app.ts#L184-L208)
-- [apps/server/src/app.ts:210-221](file://apps/server/src/app.ts#L210-L221)
+- [apps/server/src/app.ts:261-306](file://apps/server/src/app.ts#L261-L306)
 - [apps/server/test/api.test.ts:144-171](file://apps/server/test/api.test.ts#L144-L171)
 - [apps/server/test/api.test.ts:173-210](file://apps/server/test/api.test.ts#L173-L210)
 
@@ -186,12 +242,10 @@ APP-->>FE : JSON 响应
   - 成功响应：{ result, question, state }
 
 请求/响应示例（来自测试）
-- POST /api/practice/sessions 创建顺序练习，随后 GET 获取题目并提交答案，断言错误题会被纳入“错题”练习会话
+- POST /api/practice/sessions 创建顺序练习，随后 GET 获取题目并提交答案，断言错误题会被纳入"错题"练习会话
 
 **章节来源**
-- [apps/server/src/app.ts:223-274](file://apps/server/src/app.ts#L223-L274)
-- [apps/server/src/app.ts:244-252](file://apps/server/src/app.ts#L244-L252)
-- [apps/server/src/app.ts:254-274](file://apps/server/src/app.ts#L254-L274)
+- [apps/server/src/app.ts:308-359](file://apps/server/src/app.ts#L308-L359)
 - [apps/server/test/api.test.ts:68-90](file://apps/server/test/api.test.ts#L68-L90)
 
 ### 考试接口
@@ -212,9 +266,7 @@ APP-->>FE : JSON 响应
 - POST /api/exams 创建考试后，提交答案，断言重复提交返回 409
 
 **章节来源**
-- [apps/server/src/app.ts:294-333](file://apps/server/src/app.ts#L294-L333)
-- [apps/server/src/app.ts:309-319](file://apps/server/src/app.ts#L309-L319)
-- [apps/server/src/app.ts:321-333](file://apps/server/src/app.ts#L321-L333)
+- [apps/server/src/app.ts:379-418](file://apps/server/src/app.ts#L379-L418)
 - [apps/server/test/api.test.ts:104-124](file://apps/server/test/api.test.ts#L104-L124)
 
 ### 统计与计划接口
@@ -237,9 +289,7 @@ APP-->>FE : JSON 响应
 - GET /api/study-plan/today 返回阶段与摘要
 
 **章节来源**
-- [apps/server/src/app.ts:335-370](file://apps/server/src/app.ts#L335-L370)
-- [apps/server/src/app.ts:343-360](file://apps/server/src/app.ts#L343-L360)
-- [apps/server/src/app.ts:362-369](file://apps/server/src/app.ts#L362-L369)
+- [apps/server/src/app.ts:420-454](file://apps/server/src/app.ts#L420-L454)
 - [apps/server/test/api.test.ts:254-268](file://apps/server/test/api.test.ts#L254-L268)
 
 ### 互动与笔记接口
@@ -263,7 +313,7 @@ APP-->>FE : JSON 响应
 - 在同一题目上分别添加笔记、反馈、评论，并一次性获取全部互动
 
 **章节来源**
-- [apps/server/src/app.ts:371-422](file://apps/server/src/app.ts#L371-L422)
+- [apps/server/src/app.ts:456-507](file://apps/server/src/app.ts#L456-L507)
 - [apps/server/test/api.test.ts:270-283](file://apps/server/test/api.test.ts#L270-L283)
 
 ### AI 接口
@@ -279,18 +329,31 @@ APP-->>FE : JSON 响应
   - 方法与路径：POST /api/ai/summary
   - 请求体（Zod 校验）：chapter
   - 成功响应：{ content: string }
+- 记忆辅助
+  - 方法与路径：POST /api/ai/memory
+  - 请求体（Zod 校验）：questionId、kind
+  - 成功响应：{ content: string }
+- 错题分析
+  - 方法与路径：POST /api/ai/mistakes
+  - 请求体：无
+  - 成功响应：{ content: string }
+- 学习计划生成
+  - 方法与路径：POST /api/ai/study-plan
+  - 请求体（Zod 校验）：remainingDays、dailyHours、totalQuestions、targetScore
+  - 成功响应：{ content: string }
 
 请求/响应示例（来自测试）
 - 三个 AI 接口均在登录后可用，返回本地生成内容
 
 **章节来源**
-- [apps/server/src/app.ts:424-464](file://apps/server/src/app.ts#L424-L464)
+- [apps/server/src/app.ts:509-625](file://apps/server/src/app.ts#L509-L625)
 - [apps/server/test/api.test.ts:285-297](file://apps/server/test/api.test.ts#L285-L297)
 
 ## 依赖关系分析
 - 路由层依赖仓储层接口，不直接依赖具体实现，便于替换为 MySQL 或其他持久化方案。
 - Zod Schema 在路由层集中校验，确保输入合法性，减少后续分支判断。
 - 错误处理集中在 handleError，区分 Zod 参数错误、冲突错误与其他错误，统一返回标准格式。
+- 配置系统独立于业务逻辑，通过常量和共享类型定义提供统一的应用配置。
 
 ```mermaid
 classDiagram
@@ -320,6 +383,12 @@ class StudyRepository {
 }
 class MySqlRepository
 class MemoryRepository
+class PublicAppConfig {
++practice : PracticeConfig
++exam : ExamConfig
++studyPlan : StudyPlanConfig
++ai : AiConfig
+}
 StudyRepository <|.. MySqlRepository
 StudyRepository <|.. MemoryRepository
 ```
@@ -328,17 +397,20 @@ StudyRepository <|.. MemoryRepository
 - [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
 - [apps/server/src/db/mysql-repository.ts:56-560](file://apps/server/src/db/mysql-repository.ts#L56-L560)
 - [apps/server/src/db/memory-repository.ts:64-659](file://apps/server/src/db/memory-repository.ts#L64-L659)
+- [apps/server/src/app.ts:123-147](file://apps/server/src/app.ts#L123-L147)
 
 **章节来源**
 - [apps/server/src/db/repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
 - [apps/server/src/db/mysql-repository.ts:56-560](file://apps/server/src/db/mysql-repository.ts#L56-L560)
 - [apps/server/src/db/memory-repository.ts:64-659](file://apps/server/src/db/memory-repository.ts#L64-L659)
+- [apps/server/src/app.ts:123-147](file://apps/server/src/app.ts#L123-L147)
 
 ## 性能与扩展性
 - 会话与静态资源：启用 express-session 并设置 Cookie 属性；题图静态托管开启缓存头，降低带宽与延迟。
 - 查询限制：搜索与练习默认上限控制在合理范围，避免大结果集。
 - 数据库索引：schema 已针对常用查询列建立索引，如问题类型、章节、知识点、难度等。
 - 扩展建议：分页、异步批处理、缓存热点数据（如分类统计）、连接池参数调优。
+- 配置缓存：应用配置接口无需认证，可被浏览器缓存以减少请求次数。
 
 **章节来源**
 - [apps/server/src/app.ts:128-147](file://apps/server/src/app.ts#L128-L147)
@@ -381,6 +453,7 @@ Err --> |无| Resp200["返回 JSON"]
 - 包版本：后端包版本为 0.1.0，遵循语义化版本的主版本号 0 表示不稳定，建议在 v1.0.0 之前谨慎变更。
 - 向后兼容：当前路由以 /api 前缀提供，建议未来引入 /api/v1 前缀并在升级时保留旧接口一段时间。
 - 数据库迁移：提供建库与升级脚本，建议在生产环境执行前核对字段与索引一致性。
+- 配置兼容性：应用配置接口返回的数据结构保持稳定，便于前端缓存和使用。
 
 **章节来源**
 - [apps/server/package.json:4-4](file://apps/server/package.json#L4-L4)
@@ -391,8 +464,10 @@ Err --> |无| Resp200["返回 JSON"]
 ## 前端集成指南
 - 统一请求封装：apiRequest 自动携带 Cookie、设置 Content-Type、非 2xx 抛出错误。
 - 类型模型：前端 client.ts 提供 Question、PracticeSession、ExamReport、StudyPlan、StatsOverview 等完整 TypeScript 接口，便于 IDE 提示与编译期检查。
+- 应用配置使用：首次加载页面时调用 GET /api/config 获取配置，缓存到内存中用于 UI 控制和表单限制。
 - 使用步骤
   - 登录后保持会话，后续请求自动附带 Cookie。
+  - 首次访问时调用 GET /api/config 获取应用配置，设置练习、考试、学习计划的默认值和最大限制。
   - 调用 GET /api/questions 查询题目列表，再按需调用 GET /api/questions/:id 获取详情。
   - 创建练习会话并轮询题目，提交答案后更新本地状态。
   - 考试流程：POST /api/exams -> GET /api/exams/:id/questions -> POST /api/exams/:id/submit。
@@ -400,14 +475,16 @@ Err --> |无| Resp200["返回 JSON"]
 
 请求/响应示例（来自测试）
 - 登录后访问 /api/auth/me 获取用户信息
+- GET /api/config 返回完整的应用配置，包含练习、考试、学习计划和 AI 功能的限制参数
 - 创建练习会话并提交答案，断言统计变化
 - 设置学习计划并获取今日任务
 
 **章节来源**
 - [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
 - [apps/server/test/api.test.ts:56-66](file://apps/server/test/api.test.ts#L56-L66)
+- [apps/server/test/api.test.ts:68-79](file://apps/server/test/api.test.ts#L68-L79)
 - [apps/server/test/api.test.ts:126-142](file://apps/server/test/api.test.ts#L126-L142)
 - [apps/server/test/api.test.ts:254-268](file://apps/server/test/api.test.ts#L254-L268)
 
 ## 结论
-本文档系统梳理了 XiaoQiqiao 学习平台的 RESTful API，明确了各模块接口规范、数据校验策略、错误处理与前端集成方式。建议在生产环境中引入版本前缀、完善鉴权与速率限制、持续演进数据库索引与缓存策略，并在升级时通过迁移脚本保障向后兼容。
+本文档系统梳理了 XiaoQiqiao 学习平台的 RESTful API，明确了各模块接口规范、数据校验策略、错误处理与前端集成方式。新增的 /api/config 端点为前端提供了应用配置数据，有助于实现更好的用户体验和功能限制。建议在生产环境中引入版本前缀、完善鉴权与速率限制、持续演进数据库索引与缓存策略，并在升级时通过迁移脚本保障向后兼容。
