@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { Alert, ConfigProvider, FloatButton, Spin, theme } from 'antd';
-import { history, useLocation } from 'umi';
+import { history, useLocation } from '@@/exports';
 import {
   BACK_TOP_DESKTOP_BOTTOM_OFFSET,
   BACK_TOP_MOBILE_BOTTOM_OFFSET,

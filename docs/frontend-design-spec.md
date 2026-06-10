@@ -1,12 +1,13 @@
 # 前端设计规范
 
-本项目的前端体验以 Ant Design 4.x 设计模式为基础，并结合当前技术栈固定为：
+本项目的前端体验以 Ant Design 5 设计模式为基础，并结合当前技术栈固定为：
 
+- 脚手架与路由：Umi.js / `umi`
 - PC 端：Ant Design Pro / `@ant-design/pro-components`
 - 移动端：Ant Design Mobile / `antd-mobile`
 - 图表：Ant Design Charts / `@ant-design/charts`
-- 动效：Ant Motion 组件体系 / `rc-queue-anim`、`rc-tween-one`
-- 通用 Hook：ahooks / `ahooks`
+- 动效：`apps/web/src/motion.tsx` 封装的 CSS transition
+- 响应式：Ant Design Grid / `Grid.useBreakpoint`
 
 参考来源：
 
@@ -40,13 +41,13 @@
 2. 移动端外壳必须使用 `NavBar` 和 `TabBar`，移动登录与移动表单使用 `antd-mobile` 的 `Card`、`Form`、`Input`、`Button`。
 3. 图表必须使用 `@ant-design/charts`，禁止继续使用手写 SVG/CSS 柱状图、折线图、仪表盘。
 4. 表单输入、选择器、按钮、分段控制、反馈提示必须使用 Ant Design 或 Ant Design Mobile 组件。
-5. 禁止在 `apps/web/src/App.tsx` 新增原生 `<button>`、`<input>`、`<select>`、`<textarea>`。
+5. 禁止在 `apps/web/src/RootApp.tsx` 和页面组件中新增原生 `<button>`、`<input>`、`<select>`、`<textarea>`。
 6. 禁止恢复旧的自研 `shell`、`sidebar`、`main`、`brand`、`mobileMorePanel` 导航壳层。
-7. 图标按钮优先使用组件库按钮承载 `lucide-react` 图标，并提供清晰文本或 `title`。
+7. 图标按钮优先使用组件库按钮承载 `@ant-design/icons` 图标，并提供清晰文本或 `title`。
 8. 空状态使用统一 `EmptyPanel` 或组件库空状态，不在页面内写临时说明块。
 9. 动效必须通过 `apps/web/src/motion.tsx` 的 `MotionPage`、`MotionList`、`MotionValue` 封装使用。
-10. 禁止在业务页面直接散落 `rc-queue-anim` / `rc-tween-one` 参数；新增动效先扩展封装。
-11. 响应式判断、键盘事件、事件监听等通用 Hook 优先使用 ahooks；业务页面不得直接手写 `matchMedia`、`addEventListener`、`removeEventListener`。
+10. 禁止在业务页面直接散落底层动画参数；新增动效先扩展封装。
+11. 响应式判断使用 `Grid.useBreakpoint` 封装；键盘事件、事件监听等通用能力必须进入 hooks 层，业务页面不得直接手写 `matchMedia`、`addEventListener`、`removeEventListener`。
 12. 移动端断点必须通过 `apps/web/src/responsive.ts` 暴露，禁止在页面组件中重复维护媒体查询字符串。
 
 ## 页面模式
@@ -60,11 +61,11 @@
 ## 动效模式
 
 1. 页面切换使用 `MotionPage`，仅做短时长透明度和轻微位移过渡。
-2. 指标、操作入口、章节列表、图表卡片使用 `MotionList`，按 Ant Motion 的队列入场模式呈现。
+2. 指标、操作入口、章节列表、图表卡片使用 `MotionList`，按 CSS transition 的轻量入场模式呈现。
 3. 数值刷新使用 `MotionValue`，表达状态变化即可，不做循环动画。
 4. 尊重系统 `prefers-reduced-motion` 设置；用户偏好减少动画时必须直接渲染静态内容。
 5. 动画不得阻塞表单输入、答题提交、登录过期拦截、考试计时等关键流程。
-6. 动效相关事件监听必须通过 ahooks 封装，避免组件内手写订阅和清理逻辑。
+6. 动效相关事件监听必须收敛在 `motion.tsx`，避免业务组件内手写订阅和清理逻辑。
 
 ## 变更检查
 
@@ -75,4 +76,4 @@ npm run design:check -w apps/web
 npm run build -w apps/web
 ```
 
-`design:check` 会拦截原生控件、旧壳层样式、旧手写图表样式、业务层手写媒体查询和事件订阅的回归。若确有例外，必须先更新本规范并说明为什么组件库或 ahooks 不能覆盖该场景。
+`design:check` 会拦截原生控件、旧壳层样式、旧手写图表样式、业务层手写媒体查询和事件订阅的回归。若确有例外，必须先更新本规范并说明为什么组件库或 hooks 封装不能覆盖该场景。

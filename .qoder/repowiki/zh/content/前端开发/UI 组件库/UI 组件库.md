@@ -12,6 +12,16 @@
 - [docs/frontend-design-spec.md](file://docs/frontend-design-spec.md)
 - [apps/server/src/db/repository.ts](file://apps/server/src/db/repository.ts)
 - [apps/server/src/core/types.ts](file://apps/server/src/core/types.ts)
+- [apps/web/src/components/AppShell.tsx](file://apps/web/src/components/AppShell.tsx)
+- [apps/web/src/components/LoginScreen.tsx](file://apps/web/src/components/LoginScreen.tsx)
+- [apps/web/src/components/QuestionViewer.tsx](file://apps/web/src/components/QuestionViewer.tsx)
+- [apps/web/src/components/MetricGrid.tsx](file://apps/web/src/components/MetricGrid.tsx)
+- [apps/web/src/components/Metric.tsx](file://apps/web/src/components/Metric.tsx)
+- [apps/web/src/pages/Dashboard.tsx](file://apps/web/src/pages/Dashboard.tsx)
+- [apps/web/src/pages/StatsPanel.tsx](file://apps/web/src/pages/StatsPanel.tsx)
+- [apps/web/src/pages/QuestionBankPanel.tsx](file://apps/web/src/pages/QuestionBankPanel.tsx)
+- [apps/web/src/pages/PracticePanel.tsx](file://apps/web/src/pages/PracticePanel.tsx)
+- [apps/web/src/components/navigation.tsx](file://apps/web/src/components/navigation.tsx)
 </cite>
 
 ## 更新摘要
@@ -127,10 +137,10 @@ REP --> T
   - 关键行为：过滤出 HTML 中未包含的图片，交给 ImageGallery 渲染
 
 **章节来源**
-- [apps/web/src/App.tsx:1372-1430](file://apps/web/src/App.tsx#L1372-L1430)
-- [apps/web/src/App.tsx:1482-1549](file://apps/web/src/App.tsx#L1482-L1549)
-- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
-- [apps/web/src/App.tsx:1453-1462](file://apps/web/src/App.tsx#L1453-L1462)
+- [apps/web/src/components/QuestionViewer.tsx:15-74](file://apps/web/src/components/QuestionViewer.tsx#L15-L74)
+- [apps/web/src/components/QuestionViewer.tsx:143-200](file://apps/web/src/components/QuestionViewer.tsx#L143-L200)
+- [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
+- [apps/web/src/components/QuestionViewer.tsx:112-121](file://apps/web/src/components/QuestionViewer.tsx#L112-L121)
 
 ## 架构总览
 下图展示应用主流程：用户登录后进入仪表盘，选择练习/考试模式，进入对应面板；面板内通过 QuestionViewer 展示题目，AnswerControl 处理答案输入，ImageGallery 展示图片；同时支持收藏、标记、AI 辅助、互动记录等功能。新架构采用 ProLayout 作为桌面端主要布局容器，antd-mobile 的 NavBar 和 TabBar 作为移动端导航基础，严格遵循设计规范约束。
@@ -225,7 +235,7 @@ SPEC --> PF
   - QuestionViewer -> ImageGallery：向下传递题干/答案/解析中的图片
 
 **章节来源**
-- [apps/web/src/App.tsx:1372-1430](file://apps/web/src/App.tsx#L1372-L1430)
+- [apps/web/src/components/QuestionViewer.tsx:15-74](file://apps/web/src/components/QuestionViewer.tsx#L15-L74)
 
 ### AnswerControl 组件
 - 功能要点
@@ -246,7 +256,7 @@ SPEC --> PF
   - 与 ImageGallery 协作展示选项图片
 
 **章节来源**
-- [apps/web/src/App.tsx:1482-1549](file://apps/web/src/App.tsx#L1482-L1549)
+- [apps/web/src/components/QuestionViewer.tsx:143-200](file://apps/web/src/components/QuestionViewer.tsx#L143-L200)
 
 ### ImageGallery 组件
 - 功能要点
@@ -258,7 +268,7 @@ SPEC --> PF
   - 由 QuestionViewer/HtmlContentWithImages 调用，展示题干/选项/答案/解析中的图片
 
 **章节来源**
-- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
+- [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
 
 ### HtmlContentWithImages 组件
 - 功能要点
@@ -271,7 +281,7 @@ SPEC --> PF
   - 过滤出 HTML 中未包含的图片，交给 ImageGallery 渲染
 
 **章节来源**
-- [apps/web/src/App.tsx:1453-1462](file://apps/web/src/App.tsx#L1453-L1462)
+- [apps/web/src/components/QuestionViewer.tsx:112-121](file://apps/web/src/components/QuestionViewer.tsx#L112-L121)
 
 ## 新组件体系
 
@@ -294,7 +304,7 @@ SPEC --> PF
   - 自定义菜单项渲染
 
 **章节来源**
-- [apps/web/src/App.tsx:397-436](file://apps/web/src/App.tsx#L397-L436)
+- [apps/web/src/components/AppShell.tsx:41-72](file://apps/web/src/components/AppShell.tsx#L41-L72)
 
 ### ProCard 组件
 - 功能要点
@@ -311,8 +321,8 @@ SPEC --> PF
   - 主题色系支持
 
 **章节来源**
-- [apps/web/src/App.tsx:745-758](file://apps/web/src/App.tsx#L745-L758)
-- [apps/web/src/App.tsx:773-794](file://apps/web/src/App.tsx#L773-L794)
+- [apps/web/src/pages/Dashboard.tsx:196-294](file://apps/web/src/pages/Dashboard.tsx#L196-L294)
+- [apps/web/src/pages/StatsPanel.tsx:73-116](file://apps/web/src/pages/StatsPanel.tsx#L73-L116)
 
 ### StatisticCard 组件
 - 功能要点
@@ -328,7 +338,8 @@ SPEC --> PF
   - 主题色系适配
 
 **章节来源**
-- [apps/web/src/App.tsx:2053-2057](file://apps/web/src/App.tsx#L2053-L2057)
+- [apps/web/src/components/MetricGrid.tsx:19-31](file://apps/web/src/components/MetricGrid.tsx#L19-L31)
+- [apps/web/src/components/Metric.tsx:5-11](file://apps/web/src/components/Metric.tsx#L5-L11)
 
 ### ProForm 组件系列
 - ProForm
@@ -352,11 +363,8 @@ SPEC --> PF
   - 表单联动
 
 **章节来源**
-- [apps/web/src/App.tsx:1696-1722](file://apps/web/src/App.tsx#L1696-L1722)
-- [apps/web/src/App.tsx:1701-1727](file://apps/web/src/App.tsx#L1701-L1727)
-- [apps/web/src/App.tsx:1714-1720](file://apps/web/src/App.tsx#L1714-L1720)
-- [apps/web/src/App.tsx:1881-1907](file://apps/web/src/App.tsx#L1881-L1907)
-- [apps/web/src/App.tsx:1913-1942](file://apps/web/src/App.tsx#L1913-L1942)
+- [apps/web/src/components/LoginScreen.tsx:78-106](file://apps/web/src/components/LoginScreen.tsx#L78-L106)
+- [apps/web/src/pages/QuestionBankPanel.tsx:302-327](file://apps/web/src/pages/QuestionBankPanel.tsx#L302-L327)
 
 ## 响应式架构
 
@@ -373,7 +381,7 @@ SPEC --> PF
   - 响应式布局
 
 **章节来源**
-- [apps/web/src/App.tsx:368-439](file://apps/web/src/App.tsx#L368-L439)
+- [apps/web/src/components/AppShell.tsx:11-90](file://apps/web/src/components/AppShell.tsx#L11-L90)
 
 ### 移动端架构（antd-mobile）
 - 组件结构
@@ -391,19 +399,19 @@ SPEC --> PF
   - 响应式断点适配
 
 **章节来源**
-- [apps/web/src/App.tsx:441-484](file://apps/web/src/App.tsx#L441-L484)
+- [apps/web/src/components/AppShell.tsx:92-136](file://apps/web/src/components/AppShell.tsx#L92-L136)
 
 ### 响应式钩子（useIsMobile）
 - 功能要点
   - 提供统一的响应式判断逻辑
-  - 基于 ahooks 的 configResponsive 实现
-  - 支持桌面端断点：761px及以上
-  - 支持移动端断点：760px及以下
+  - 基于 antd 的 Grid.useBreakpoint 实现
+  - 支持桌面端断点：md 及以上
+  - 支持移动端断点：md 以下
 - 属性接口
   - 返回 boolean 值表示是否为移动端
 
 **章节来源**
-- [apps/web/src/responsive.ts:1-18](file://apps/web/src/responsive.ts#L1-L18)
+- [apps/web/src/responsive.ts:1-10](file://apps/web/src/responsive.ts#L1-L10)
 
 ## 设计规范约束
 平台严格遵循前端设计规范，确保组件使用的一致性和可维护性：
@@ -415,11 +423,11 @@ SPEC --> PF
 4. 表单输入、选择器、按钮、分段控制、反馈提示必须使用 Ant Design 或 Ant Design Mobile 组件
 5. 禁止在业务页面直接使用原生 `<button>`、`<input>`、`<select>`、`<textarea>`
 6. 禁止恢复旧的自研 `shell`、`sidebar`、`main`、`brand`、`mobileMorePanel` 导航壳层
-7. 图标按钮优先使用组件库按钮承载 `lucide-react` 图标，并提供清晰文本或 `title`
+7. 图标按钮优先使用组件库按钮承载 `@ant-design/icons` 图标，并提供清晰文本或 `title`
 8. 空状态使用统一 `EmptyPanel` 或组件库空状态，不在页面内写临时说明块
 9. 动效必须通过 `apps/web/src/motion.tsx` 的 `MotionPage`、`MotionList`、`MotionValue` 封装使用
 10. 禁止在业务页面直接散落 `rc-queue-anim` / `rc-tween-one` 参数；新增动效先扩展封装
-11. 响应式判断、键盘事件、事件监听等通用 Hook 优先使用 ahooks；业务页面不得直接手写 `matchMedia`、`addEventListener`、`removeEventListener`
+11. 响应式判断、键盘事件、事件监听等通用 Hook 优先使用 antd Hooks；业务页面不得直接手写 `matchMedia`、`addEventListener`、`removeEventListener`
 12. 移动端断点必须通过 `apps/web/src/responsive.ts` 暴露，禁止在页面组件中重复维护媒体查询字符串
 
 ### 设计价值观
@@ -439,7 +447,7 @@ SPEC --> PF
   - Ant Design Mobile：antd-mobile（移动端组件库）
   - 图表组件：@ant-design/charts（Gauge、Column、Line）
   - 动效组件：rc-queue-anim、rc-tween-one（Ant Motion 组件体系）
-  - 通用 Hook：ahooks（响应式、事件监听等）
+  - 通用 Hook：antd Hooks（Grid、Breakpoint 等）
 - 类型依赖
   - Web 前端使用 api/client.ts 中的 StudyQuestion、QuestionImage、QuestionOption 等类型
   - 服务端 repository.ts 定义了 StudyQuestion、PracticeSession、ExamSession、ExamReport、StudyStats 等接口，供前端通过 apiRequest 获取
@@ -460,7 +468,7 @@ SPEC --> PF
   - ImageGallery 仅在 images 非空时渲染，避免空渲染开销
   - 图片最大高度限制，避免大图撑高布局导致重排
 - 响应式性能
-  - 使用媒体查询动态切换组件
+  - 使用 Grid.useBreakpoint 动态切换组件
   - 移动端组件轻量化设计
 - 状态管理
   - 组件状态隔离，避免全局状态污染
@@ -468,10 +476,10 @@ SPEC --> PF
 - 动效性能
   - 支持系统 `prefers-reduced-motion` 设置
   - 用户偏好减少动画时直接渲染静态内容
-  - 动效使用 ahooks 封装，避免内存泄漏
+  - 动效使用封装，避免内存泄漏
 
 **章节来源**
-- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
+- [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
 - [apps/web/src/styles.css:430-484](file://apps/web/src/styles.css#L430-L484)
 - [apps/web/src/motion.tsx:6-14](file://apps/web/src/motion.tsx#L6-L14)
 
@@ -497,12 +505,12 @@ SPEC --> PF
 - 动效问题
   - 检查是否使用了正确的动效组件封装
   - 确认系统动画偏好设置
-  - 验证动效事件监听是否通过 ahooks 实现
+  - 验证动效事件监听是否通过 antd Hooks 实现
 
 **章节来源**
-- [apps/web/src/App.tsx:1372-1430](file://apps/web/src/App.tsx#L1372-L1430)
-- [apps/web/src/App.tsx:1482-1549](file://apps/web/src/App.tsx#L1482-L1549)
-- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
+- [apps/web/src/components/QuestionViewer.tsx:15-74](file://apps/web/src/components/QuestionViewer.tsx#L15-L74)
+- [apps/web/src/components/QuestionViewer.tsx:143-200](file://apps/web/src/components/QuestionViewer.tsx#L143-L200)
+- [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
 - [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)
 
 ## 结论
@@ -537,6 +545,6 @@ SPEC --> PF
 
 **章节来源**
 - [apps/web/src/styles.css:430-484](file://apps/web/src/styles.css#L430-L484)
-- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
-- [apps/web/src/App.tsx:2053-2057](file://apps/web/src/App.tsx#L2053-L2057)
+- [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
+- [apps/web/src/components/MetricGrid.tsx:19-31](file://apps/web/src/components/MetricGrid.tsx#L19-L31)
 - [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)

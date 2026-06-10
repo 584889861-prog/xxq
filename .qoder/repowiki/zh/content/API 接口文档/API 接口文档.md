@@ -12,6 +12,15 @@
 - [client.ts](file://apps/web/src/api/client.ts)
 - [api.test.ts](file://apps/server/test/api.test.ts)
 - [session.d.ts](file://apps/server/src/session.d.ts)
+- [openapi.ts](file://apps/server/src/docs/openapi.ts)
+- [docs.ts](file://apps/server/src/routes/docs.ts)
+- [ai.ts](file://apps/server/src/routes/ai.ts)
+- [ai.schema.ts](file://apps/server/src/schemas/ai.schema.ts)
+- [fallbacks.ts](file://apps/server/src/ai/fallbacks.ts)
+- [openai-compatible-client.ts](file://apps/server/src/ai/openai-compatible-client.ts)
+- [common.schema.ts](file://apps/server/src/schemas/common.schema.ts)
+- [auth.ts](file://apps/server/src/middleware/auth.ts)
+- [constants.ts](file://apps/server/src/constants.ts)
 </cite>
 
 ## 目录
@@ -25,7 +34,9 @@
 8. [错误处理](#错误处理)
 9. [性能考虑](#性能考虑)
 10. [故障排除指南](#故障排除指南)
-11. [结论](#结论)
+11. [API文档系统](#api文档系统)
+12. [AI流式接口](#ai流式接口)
+13. [结论](#结论)
 
 ## 简介
 
@@ -37,7 +48,7 @@ XiaoQiqiao 学习平台是一个基于 Web 的智能学习管理系统，提供�
 - 多种练习模式（顺序、随机、按章节、按知识点等）
 - 模拟考试系统
 - 学习进度跟踪与统计
-- AI 辅助学习功能
+- AI 辅助学习功能（含流式响应）
 
 ## 项目结构
 
@@ -46,13 +57,16 @@ graph TB
 subgraph "应用层"
 WEB[Web 前端<br/>React 应用]
 SERVER[Server 后端<br/>Express 应用]
+DOCS[API 文档系统<br/>Swagger UI]
+AI[AI 服务<br/>OpenAI 兼容]
 end
 subgraph "服务层"
 AUTH[认证服务]
 PRACTICE[练习服务]
 EXAM[考试服务]
 STATS[统计服务]
-AI[AI 辅助服务]
+AI_SERVICE[AI 辅助服务]
+DOCS_SERVICE[文档服务]
 end
 subgraph "数据层"
 MYSQL[(MySQL 数据库)]
@@ -63,21 +77,23 @@ SERVER --> AUTH
 SERVER --> PRACTICE
 SERVER --> EXAM
 SERVER --> STATS
-SERVER --> AI
+SERVER --> AI_SERVICE
+SERVER --> DOCS_SERVICE
 AUTH --> MYSQL
 PRACTICE --> MYSQL
 EXAM --> MYSQL
 STATS --> MYSQL
-AI --> MYSQL
+AI_SERVICE --> AI
+DOCS_SERVICE --> DOCS
 SERVER --> IMAGES
 ```
 
 **图表来源**
-- [app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
+- [app.ts:56-122](file://apps/server/src/app.ts#L56-L122)
 - [index.ts:1-16](file://apps/server/src/index.ts#L1-L16)
 
 **章节来源**
-- [app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
+- [app.ts:56-122](file://apps/server/src/app.ts#L56-L122)
 - [index.ts:1-16](file://apps/server/src/index.ts#L1-L16)
 
 ## 核心组件
@@ -85,7 +101,8 @@ SERVER --> IMAGES
 ### 应用入口与配置
 - **应用创建**: `createApp()` 函数构建 Express 应用实例
 - **配置管理**: 通过环境变量加载数据库连接、会话密钥等配置
-- **中间件**: CORS、JSON 解析、会话管理、静态资源服务
+- **中间件**: CORS、JSON 解析、会话管理、静态资源服务、安全头设置
+- **文档集成**: 自动注册 OpenAPI 文档和 Swagger UI
 
 ### 数据访问层
 - **Repository 接口**: 定义统一的数据访问抽象
@@ -97,9 +114,10 @@ SERVER --> IMAGES
 - **练习模块**: 多种练习模式的实现
 - **考试模块**: 模拟考试的创建与评分
 - **统计模块**: 学习进度与表现统计
+- **AI 模块**: 多种 AI 助手功能，支持流式响应
 
 **章节来源**
-- [app.ts:122-469](file://apps/server/src/app.ts#L122-L469)
+- [app.ts:56-122](file://apps/server/src/app.ts#L56-L122)
 - [repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
 - [mysql-repository.ts:39-53](file://apps/server/src/db/mysql-repository.ts#L39-L53)
 
@@ -108,27 +126,30 @@ SERVER --> IMAGES
 ```mermaid
 sequenceDiagram
 participant Client as 客户端
+participant Docs as 文档服务
 participant Auth as 认证服务
 participant Practice as 练习服务
 participant Exam as 考试服务
 participant Stats as 统计服务
+participant AIService as AI 服务
+participant AIClient as AI 客户端
 participant DB as MySQL 数据库
+Client->>Docs : GET /api-docs
+Docs->>DB : 生成 OpenAPI 规范
+DB-->>Docs : 返回规范
+Docs-->>Client : Swagger UI
 Client->>Auth : POST /api/auth/login
 Auth->>DB : 验证用户凭据
 DB-->>Auth : 用户信息
 Auth-->>Client : 登录成功
+Client->>AIService : POST /api/ai/explain/stream
+AIService->>AIClient : 流式生成讲解
+AIClient-->>AIService : 流式响应
+AIService-->>Client : SSE 流式数据
 Client->>Practice : POST /api/practice/sessions
 Practice->>DB : 查询题目
 DB-->>Practice : 题目列表
 Practice-->>Client : 练习会话
-Client->>Practice : POST /api/practice/sessions/ : id/answers
-Practice->>DB : 记录答案
-DB-->>Practice : 更新状态
-Practice-->>Client : 答案结果
-Client->>Exam : POST /api/exams
-Exam->>DB : 创建考试
-DB-->>Exam : 考试信息
-Exam-->>Client : 考试题目
 Client->>Stats : GET /api/stats/overview
 Stats->>DB : 统计查询
 DB-->>Stats : 统计数据
@@ -136,8 +157,9 @@ Stats-->>Client : 概览统计
 ```
 
 **图表来源**
-- [app.ts:149-361](file://apps/server/src/app.ts#L149-L361)
-- [mysql-repository.ts:58-87](file://apps/server/src/db/mysql-repository.ts#L58-L87)
+- [app.ts:109-118](file://apps/server/src/app.ts#L109-L118)
+- [docs.ts:29-46](file://apps/server/src/routes/docs.ts#L29-L46)
+- [ai.ts:41-69](file://apps/server/src/routes/ai.ts#L41-L69)
 
 ## 详细接口规范
 
@@ -194,7 +216,7 @@ Stats-->>Client : 概览统计
   ```
 
 **章节来源**
-- [app.ts:149-174](file://apps/server/src/app.ts#L149-L174)
+- [app.ts:206-240](file://apps/server/src/app.ts#L206-L240)
 
 ### 题库管理接口
 
@@ -302,7 +324,7 @@ Stats-->>Client : 概览统计
   ```
 
 **章节来源**
-- [app.ts:176-221](file://apps/server/src/app.ts#L176-L221)
+- [app.ts:242-336](file://apps/server/src/app.ts#L242-L336)
 - [repository.ts:190-197](file://apps/server/src/db/repository.ts#L190-L197)
 
 ### 练习管理接口
@@ -398,7 +420,7 @@ Stats-->>Client : 概览统计
   ```
 
 **章节来源**
-- [app.ts:223-292](file://apps/server/src/app.ts#L223-L292)
+- [app.ts:338-377](file://apps/server/src/app.ts#L338-L377)
 - [repository.ts:198-216](file://apps/server/src/db/repository.ts#L198-L216)
 
 ### 考试系统接口
@@ -472,7 +494,7 @@ Stats-->>Client : 概览统计
   ```
 
 **章节来源**
-- [app.ts:294-333](file://apps/server/src/app.ts#L294-L333)
+- [app.ts:379-419](file://apps/server/src/app.ts#L379-L419)
 - [repository.ts:217-227](file://apps/server/src/db/repository.ts#L217-L227)
 
 ### 统计查询接口
@@ -517,7 +539,7 @@ Stats-->>Client : 概览统计
   ```
 
 **章节来源**
-- [app.ts:335-341](file://apps/server/src/app.ts#L335-L341)
+- [app.ts:421-432](file://apps/server/src/app.ts#L421-L432)
 - [repository.ts:228-228](file://apps/server/src/db/repository.ts#L228-L228)
 
 ### 学习计划接口
@@ -581,7 +603,7 @@ Stats-->>Client : 概览统计
   ```
 
 **章节来源**
-- [app.ts:343-369](file://apps/server/src/app.ts#L343-L369)
+- [app.ts:434-467](file://apps/server/src/app.ts#L434-L467)
 - [repository.ts:229-231](file://apps/server/src/db/repository.ts#L229-L231)
 
 ### 题目互动接口
@@ -637,19 +659,20 @@ Stats-->>Client : 概览统计
   ```
 
 **章节来源**
-- [app.ts:371-422](file://apps/server/src/app.ts#L371-L422)
+- [app.ts:469-507](file://apps/server/src/app.ts#L469-L507)
 - [repository.ts:232-235](file://apps/server/src/db/repository.ts#L232-L235)
 
 ### AI 辅助接口
 
-#### 本地题目解析
+#### AI 讲解题目
 - **方法**: POST
 - **路径**: `/api/ai/explain`
 - **认证**: 需要登录
 - **请求体**:
   ```json
   {
-    "questionId": number
+    "questionId": number,
+    "prompt": "string|null"
   }
   ```
 - **响应体**:
@@ -659,6 +682,23 @@ Stats-->>Client : 概览统计
   }
   ```
 
+#### AI 流式讲解题目
+- **方法**: POST
+- **路径**: `/api/ai/explain/stream`
+- **认证**: 需要登录
+- **请求体**:
+  ```json
+  {
+    "questionId": number,
+    "prompt": "string|null"
+  }
+  ```
+- **响应体**: Server-Sent Events 流式响应
+- **事件类型**:
+  - `chunk`: 数据块事件，包含 `content` 字段
+  - `done`: 完成事件，表示流结束
+  - `error`: 错误事件，包含错误消息
+
 #### 生成相似题目
 - **方法**: POST
 - **路径**: `/api/ai/similar`
@@ -666,7 +706,8 @@ Stats-->>Client : 概览统计
 - **请求体**:
   ```json
   {
-    "questionId": number
+    "questionId": number,
+    "variantSeed": "string|null"
   }
   ```
 - **响应体**:
@@ -688,6 +729,37 @@ Stats-->>Client : 概览统计
   }
   ```
 
+#### AI 生成记忆辅助
+- **方法**: POST
+- **路径**: `/api/ai/memory`
+- **认证**: 需要登录
+- **请求体**:
+  ```json
+  {
+    "questionId": number,
+    "kind": "mnemonic|analogy|speed|knowledgeSummary|cheatSheet"
+  }
+  ```
+- **响应体**:
+  ```json
+  {
+    "content": "string"
+  }
+  ```
+
+#### AI 流式生成记忆辅助
+- **方法**: POST
+- **路径**: `/api/ai/memory/stream`
+- **认证**: 需要登录
+- **请求体**:
+  ```json
+  {
+    "questionId": number,
+    "kind": "mnemonic|analogy|speed|knowledgeSummary|cheatSheet"
+  }
+  ```
+- **响应体**: Server-Sent Events 流式响应
+
 #### 章节知识总结
 - **方法**: POST
 - **路径**: `/api/ai/summary`
@@ -705,8 +777,72 @@ Stats-->>Client : 概览统计
   }
   ```
 
+#### AI 流式章节总结
+- **方法**: POST
+- **路径**: `/api/ai/summary/stream`
+- **认证**: 需要登录
+- **请求体**:
+  ```json
+  {
+    "chapter": "string"
+  }
+  ```
+- **响应体**: Server-Sent Events 流式响应
+
+#### AI 错因分析
+- **方法**: POST
+- **路径**: `/api/ai/mistakes`
+- **认证**: 需要登录
+- **响应体**:
+  ```json
+  {
+    "content": "string"
+  }
+  ```
+
+#### AI 流式错因分析
+- **方法**: POST
+- **路径**: `/api/ai/mistakes/stream`
+- **认证**: 需要登录
+- **响应体**: Server-Sent Events 流式响应
+
+#### AI 生成复习计划
+- **方法**: POST
+- **路径**: `/api/ai/study-plan`
+- **认证**: 需要登录
+- **请求体**:
+  ```json
+  {
+    "remainingDays": number,
+    "dailyHours": number,
+    "totalQuestions": number,
+    "targetScore": number
+  }
+  ```
+- **响应体**:
+  ```json
+  {
+    "content": "string"
+  }
+  ```
+
+#### AI 流式生成复习计划
+- **方法**: POST
+- **路径**: `/api/ai/study-plan/stream`
+- **认证**: 需要登录
+- **请求体**:
+  ```json
+  {
+    "remainingDays": number,
+    "dailyHours": number,
+    "totalQuestions": number,
+    "targetScore": number
+  }
+  ```
+- **响应体**: Server-Sent Events 流式响应
+
 **章节来源**
-- [app.ts:424-464](file://apps/server/src/app.ts#L424-L464)
+- [app.ts:469-507](file://apps/server/src/app.ts#L469-L507)
 
 ## 认证与权限
 
@@ -747,7 +883,7 @@ Valid --> |否| Unauthorized[401 未授权]
 ```
 
 **图表来源**
-- [app.ts:471-492](file://apps/server/src/app.ts#L471-L492)
+- [app.ts:149-174](file://apps/server/src/app.ts#L149-L174)
 - [session.d.ts:1-8](file://apps/server/src/session.d.ts#L1-L8)
 
 **章节来源**
@@ -986,6 +1122,11 @@ OkResponse --> End
    - 减少网络往返次数
    - 优化事务处理
 
+3. **AI 流式响应优化**:
+   - SSE 流式传输减少延迟
+   - 分块传输提高用户体验
+   - 自动回退机制保证稳定性
+
 ## 故障排除指南
 
 ### 常见问题诊断
@@ -1026,6 +1167,18 @@ OkResponse --> End
 2. 检查会话状态
 3. 重试提交操作
 
+#### AI 流式响应中断
+**症状**: SSE 流式响应提前结束
+**可能原因**:
+- AI 服务不可用
+- 网络连接中断
+- 流式传输超时
+
+**解决步骤**:
+1. 检查 AI 服务状态
+2. 验证网络连接
+3. 重试请求或使用非流式接口
+
 ### 调试工具
 
 #### 开发环境调试
@@ -1041,6 +1194,118 @@ OkResponse --> End
 **章节来源**
 - [api.test.ts:56-142](file://apps/server/test/api.test.ts#L56-L142)
 
+## API文档系统
+
+### OpenAPI 规范生成
+
+平台使用 `@asteasolutions/zod-to-openapi` 自动生成完整的 OpenAPI 3.0 规范：
+
+- **自动生成**: 基于路由定义和 Zod 验证模式自动创建 API 规范
+- **类型安全**: 确保 API 规范与代码实现保持同步
+- **标签分类**: 按功能模块自动分类 API 端点
+- **安全定义**: 定义会话 Cookie 认证方案
+
+### Swagger UI 集成
+
+- **文档访问**: 通过 `/api-docs` 路径访问交互式文档界面
+- **实时预览**: 支持直接在浏览器中测试 API 接口
+- **安全策略**: 配置严格的 CSP 策略确保文档安全
+- **授权支持**: 支持在文档中进行登录授权测试
+
+### 文档路由配置
+
+```mermaid
+flowchart TD
+Request[请求 /api-docs] --> Generate[生成 OpenAPI JSON]
+Generate --> Cache[缓存文档]
+Cache --> ServeUI[提供 Swagger UI]
+ServeUI --> Interactive[交互式测试]
+Interactive --> Auth[会话认证]
+Auth --> TestAPI[测试 API 接口]
+```
+
+**图表来源**
+- [docs.ts:29-46](file://apps/server/src/routes/docs.ts#L29-L46)
+- [openapi.ts:35-65](file://apps/server/src/docs/openapi.ts#L35-L65)
+
+**章节来源**
+- [docs.ts:29-46](file://apps/server/src/routes/docs.ts#L29-L46)
+- [openapi.ts:35-65](file://apps/server/src/docs/openapi.ts#L35-L65)
+
+## AI流式接口
+
+### SSE 流式响应机制
+
+平台实现了完整的 Server-Sent Events (SSE) 流式响应系统：
+
+#### 流式响应格式
+- **Content-Type**: `text/event-stream; charset=utf-8`
+- **事件类型**:
+  - `chunk`: 数据块事件，包含 `content` 字段
+  - `done`: 完成事件，表示流结束
+  - `error`: 错误事件，包含错误消息
+
+#### 流式传输特性
+- **分块传输**: 默认 64 字符分块，支持大文本流式传输
+- **自动回退**: AI 服务不可用时自动回退到普通响应
+- **中断处理**: 网络中断时发送错误事件并优雅结束
+
+#### 流式接口列表
+- `/api/ai/explain/stream`
+- `/api/ai/memory/stream`
+- `/api/ai/summary/stream`
+- `/api/ai/mistakes/stream`
+- `/api/ai/study-plan/stream`
+
+### AI 助手功能
+
+#### 题目讲解
+- **输入**: 题目ID + 可选用户提问
+- **输出**: 中文讲解内容
+- **流式**: 支持实时逐步输出
+
+#### 相似题目生成
+- **输入**: 题目ID + 变体种子
+- **输出**: 结构化相似题目
+- **验证**: 使用 Zod 模式验证 JSON 输出
+
+#### 记忆辅助生成
+- **输入**: 题目ID + 记忆类型
+- **输出**: 不同类型的记忆技巧
+- **类型**: 口诀、类比、速记法、知识点总结、考前小抄
+
+#### 章节总结
+- **输入**: 章节名称
+- **输出**: 章节学习要点和复习建议
+
+#### 错因分析
+- **输入**: 用户统计和错题样本
+- **输出**: 个性化错因分析和训练建议
+
+#### 学习计划
+- **输入**: 考试信息和学习进度
+- **输出**: 个性化复习计划
+
+### AI 客户端集成
+
+#### OpenAI 兼容接口
+- **协议**: OpenAI Chat Completions API 兼容
+- **消息格式**: 系统消息 + 用户消息
+- **流式支持**: 完整的 SSE 流式传输
+- **错误处理**: 详细的错误信息和回退机制
+
+#### 配置选项
+- **基础URL**: AI 服务地址
+- **API Key**: 认证密钥
+- **模型**: 使用的 AI 模型
+- **超时**: 请求超时时间
+- **输出长度**: 最大输出令牌数
+
+**章节来源**
+- [ai.ts:217-293](file://apps/server/src/routes/ai.ts#L217-L293)
+- [openai-compatible-client.ts:79-116](file://apps/server/src/ai/openai-compatible-client.ts#L79-L116)
+- [fallbacks.ts:166-184](file://apps/server/src/ai/fallbacks.ts#L166-L184)
+
 ## 结论
 
 XiaoQiqiao 学习平台提供了完整的在线学习解决方案，具有以下特点：
@@ -1050,17 +1315,22 @@ XiaoQiqiao 学习平台提供了完整的在线学习解决方案，具有以下
 3. **数据安全**: 采用会话认证，保护用户隐私和数据安全
 4. **性能优化**: 合理的数据库设计和查询优化
 5. **错误处理**: 完善的错误处理机制和用户友好的错误提示
+6. **文档完善**: 自动生成 OpenAPI 规范和交互式 Swagger UI
+7. **AI 集成**: 全面的 AI 助手功能，支持流式响应
+8. **用户体验**: SSE 流式传输提供流畅的 AI 交互体验
 
-平台支持多种学习模式，包括顺序练习、随机练习、按章节练习、按知识点练习等，能够满足不同用户的学习需求。同时，内置的 AI 辅助功能为用户提供个性化的学习支持。
+平台支持多种学习模式，包括顺序练习、随机练习、按章节练习、按知识点练习等，能够满足不同用户的学习需求。内置的 AI 辅助功能为用户提供个性化的学习支持，包括题目讲解、相似题目生成、记忆辅助、章节总结、错因分析和学习计划制定。
 
 对于前端开发者，建议：
 - 使用提供的 TypeScript 类型定义确保类型安全
 - 遵循 RESTful API 设计原则
 - 实现适当的错误处理和用户反馈
 - 考虑离线缓存和性能优化
+- 利用 OpenAPI 文档进行接口测试和集成
 
 对于后端开发者，建议：
 - 继续完善数据库索引和查询优化
 - 增加更多的监控和日志功能
 - 考虑引入缓存层提升性能
 - 扩展更多 AI 辅助功能
+- 优化 AI 流式响应的性能和稳定性
