@@ -1,5 +1,8 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
-import { App as AntdApp, Progress } from 'antd';
+import { App as AntdApp, Button as AntdButton, ConfigProvider, Space, Tag, theme } from 'antd';
+import { Column, Gauge, Line } from '@ant-design/charts';
+import { PageContainer, ProCard, ProLayout, StatisticCard, type MenuDataItem } from '@ant-design/pro-components';
+import { Button as MobileButton, Card as MobileCard, Grid as MobileGrid, NavBar, TabBar } from 'antd-mobile';
 import { AI_MEMORY_KINDS, type AiMemoryKind } from '@xqq-study/shared';
 import {
   BarChart3,
@@ -55,6 +58,13 @@ type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' 
 type PracticeRunMode = 'normal' | 'memorize' | 'speed';
 type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMasked' | 'answerMasked' | 'explanationMasked';
 
+interface NavigationItem {
+  key: ViewName;
+  label: string;
+  icon: ReactNode;
+  priority: 'primary' | 'secondary';
+}
+
 interface PracticeState {
   session: PracticeSession;
   questions: StudyQuestion[];
@@ -85,6 +95,7 @@ const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
 const OPTION_LABEL_CODE_OFFSET = 'A'.charCodeAt(0);
 const AUTH_EXPIRED_MESSAGE_KEY = 'auth-expired';
 const AUTH_EXPIRED_MESSAGE_DURATION_SECONDS = 4;
+const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
 const DASHBOARD_CHART_ITEM_LIMIT = 6;
 const CHART_PERCENT_MAX = 100;
 const CHART_PERCENT_MIN = 0;
@@ -121,9 +132,20 @@ const MASTERY_LEVELS = [
   { score: 4, label: '基本会' },
   { score: 5, label: '已掌握' },
 ] as const;
+const NAVIGATION_ITEMS: NavigationItem[] = [
+  { key: 'dashboard', label: '工作台', icon: <BookOpen size={18} />, priority: 'primary' },
+  { key: 'practice', label: '顺序刷题', icon: <Play size={18} />, priority: 'primary' },
+  { key: 'wrong', label: '错题本', icon: <XCircle size={18} />, priority: 'primary' },
+  { key: 'favorite', label: '收藏题', icon: <Bookmark size={18} />, priority: 'secondary' },
+  { key: 'exam', label: '模拟考试', icon: <Timer size={18} />, priority: 'secondary' },
+  { key: 'stats', label: '数据统计', icon: <BarChart3 size={18} />, priority: 'secondary' },
+  { key: 'bank', label: '题库管理', icon: <Edit3 size={18} />, priority: 'secondary' },
+  { key: 'plan', label: '学习计划', icon: <CalendarDays size={18} />, priority: 'secondary' },
+];
 
 export function App() {
   const { message } = AntdApp.useApp();
+  const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
@@ -239,95 +261,33 @@ export function App() {
     setActiveView('exam');
   }
 
-  if (isLoading) {
-    return <div className="boot">加载中</div>;
+  async function activateNavigation(viewName: ViewName) {
+    if (viewName === 'practice') {
+      await startPractice('sequential', '顺序刷题');
+      return;
+    }
+
+    if (viewName === 'wrong') {
+      await startPractice('wrong', '错题本');
+      return;
+    }
+
+    if (viewName === 'favorite') {
+      await startPractice('favorite', '收藏题');
+      return;
+    }
+
+    if (viewName === 'exam') {
+      await startExam();
+      return;
+    }
+
+    openView(viewName);
   }
 
-  if (!user) {
-    return <LoginScreen errorMessage={errorMessage} onLogin={handleLogin} onError={setErrorMessage} />;
-  }
-
-  return (
-    <div className={darkMode ? 'shell dark' : 'shell'}>
-      <aside className="sidebar">
-        <div className="brand">
-          <ShieldCheck size={26} />
-          <div>
-            <strong>HCIP 安全刷题</strong>
-            <span>{user.username}</span>
-          </div>
-        </div>
-        <nav>
-          <button className={`mobilePrimary ${activeView === 'dashboard' ? 'active' : ''}`} onClick={() => openView('dashboard')}>
-            <BookOpen size={18} /> 工作台
-          </button>
-          <button className={`mobilePrimary ${activeView === 'practice' && practiceState?.runMode === 'normal' ? 'active' : ''}`} onClick={() => startPractice('sequential', '顺序刷题')}>
-            <Play size={18} /> 顺序刷题
-          </button>
-          <button className={`mobilePrimary ${practiceState?.runMode === 'memorize' ? 'active' : ''}`} onClick={() => startPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
-            <BookOpen size={18} /> 背题模式
-          </button>
-          <button className={`mobilePrimary ${practiceState?.runMode === 'speed' ? 'active' : ''}`} onClick={() => startPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
-            <Target size={18} /> 秒刷模式
-          </button>
-          <button className="mobileSecondary" onClick={() => startPractice('random', '随机刷题')}>
-            <RefreshCcw size={18} /> 随机刷题
-          </button>
-          <button className={`mobilePrimary ${activeView === 'wrong' ? 'active' : ''}`} onClick={() => startPractice('wrong', '错题本')}>
-            <XCircle size={18} /> 错题本
-          </button>
-          <button className={`mobileSecondary ${activeView === 'favorite' ? 'active' : ''}`} onClick={() => startPractice('favorite', '收藏题')}>
-            <Bookmark size={18} /> 收藏题
-          </button>
-          <button className={`mobileSecondary ${activeView === 'exam' ? 'active' : ''}`} onClick={startExam}>
-            <Timer size={18} /> 模拟考试
-          </button>
-          <button className={`mobileSecondary ${activeView === 'stats' ? 'active' : ''}`} onClick={() => openView('stats')}>
-            <BarChart3 size={18} /> 数据统计
-          </button>
-          <button className={`mobileSecondary ${activeView === 'bank' ? 'active' : ''}`} onClick={() => openView('bank')}>
-            <Edit3 size={18} /> 题库管理
-          </button>
-          <button className={`mobileSecondary ${activeView === 'plan' ? 'active' : ''}`} onClick={() => openView('plan')}>
-            <CalendarDays size={18} /> 学习计划
-          </button>
-          <button className={`mobileMoreButton ${mobileMenuOpen ? 'active' : ''}`} onClick={() => setMobileMenuOpen((value) => !value)}>
-            <MoreHorizontal size={18} /> 更多
-          </button>
-        </nav>
-        <div className={`mobileMorePanel ${mobileMenuOpen ? 'open' : ''}`}>
-          <button onClick={() => { setMobileMenuOpen(false); void startPractice('random', '随机刷题'); }}>
-            <RefreshCcw size={18} /> 随机刷题
-          </button>
-          <button className={activeView === 'favorite' ? 'active' : ''} onClick={() => { setMobileMenuOpen(false); void startPractice('favorite', '收藏题'); }}>
-            <Bookmark size={18} /> 收藏题
-          </button>
-          <button className={activeView === 'exam' ? 'active' : ''} onClick={() => { setMobileMenuOpen(false); void startExam(); }}>
-            <Timer size={18} /> 模拟考试
-          </button>
-          <button className={activeView === 'stats' ? 'active' : ''} onClick={() => openView('stats')}>
-            <BarChart3 size={18} /> 数据统计
-          </button>
-          <button className={activeView === 'bank' ? 'active' : ''} onClick={() => openView('bank')}>
-            <Edit3 size={18} /> 题库管理
-          </button>
-          <button className={activeView === 'plan' ? 'active' : ''} onClick={() => openView('plan')}>
-            <CalendarDays size={18} /> 学习计划
-          </button>
-          <button onClick={() => { setMobileMenuOpen(false); void handleLogout(); }}>
-            <LogOut size={18} /> 退出登录
-          </button>
-        </div>
-        <button className="modeSwitch" onClick={() => setDarkMode((value) => !value)} title={darkMode ? '日间模式' : '夜间模式'} aria-label={darkMode ? '日间模式' : '夜间模式'}>
-          {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-          <span>{darkMode ? '日间模式' : '夜间模式'}</span>
-        </button>
-        <button className="logout" onClick={handleLogout}>
-          <LogOut size={18} /> 退出
-        </button>
-      </aside>
-
-      <main className="main">
+  function renderActiveView() {
+    return (
+      <>
         {errorMessage && <div className="error">{errorMessage}</div>}
         {activeView === 'dashboard' && (
           <Dashboard
@@ -342,13 +302,171 @@ export function App() {
         {(activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && practiceState && (
           <PracticePanel practiceState={practiceState} onRefresh={refreshDashboard} onError={setErrorMessage} />
         )}
+        {(activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && !practiceState && (
+          <EmptyPanel title={getNavigationLabel(activeView)} text="请选择练习入口" />
+        )}
         {activeView === 'exam' && examState && (
           <ExamPanel examState={examState} onExamChange={setExamState} onRefresh={refreshDashboard} onError={setErrorMessage} />
         )}
+        {activeView === 'exam' && !examState && <EmptyPanel title="模拟考试" text="请先创建考试" />}
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
         {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onError={setErrorMessage} />}
-      </main>
+      </>
+    );
+  }
+
+  if (isLoading) {
+    return <div className="boot">加载中</div>;
+  }
+
+  if (!user) {
+    return <LoginScreen errorMessage={errorMessage} onLogin={handleLogin} onError={setErrorMessage} />;
+  }
+
+  return (
+    <ConfigProvider theme={{ algorithm: darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm }}>
+      {isMobile ? (
+        <MobileAppShell
+          activeView={activeView}
+          darkMode={darkMode}
+          user={user}
+          onLogout={handleLogout}
+          onNavigate={activateNavigation}
+          onToggleDarkMode={() => setDarkMode((value) => !value)}
+        >
+          {renderActiveView()}
+        </MobileAppShell>
+      ) : (
+        <DesktopAppShell
+          activeView={activeView}
+          darkMode={darkMode}
+          user={user}
+          onLogout={handleLogout}
+          onNavigate={activateNavigation}
+          onToggleDarkMode={() => setDarkMode((value) => !value)}
+        >
+          {renderActiveView()}
+        </DesktopAppShell>
+      )}
+    </ConfigProvider>
+  );
+}
+
+function DesktopAppShell({
+  activeView,
+  darkMode,
+  user,
+  children,
+  onLogout,
+  onNavigate,
+  onToggleDarkMode
+}: {
+  activeView: ViewName;
+  darkMode: boolean;
+  user: User;
+  children: ReactNode;
+  onLogout: () => Promise<void>;
+  onNavigate: (viewName: ViewName) => Promise<void>;
+  onToggleDarkMode: () => void;
+}) {
+  const route = {
+    path: '/',
+    routes: NAVIGATION_ITEMS.map((item) => ({
+      path: `/${item.key}`,
+      key: item.key,
+      name: item.label,
+      icon: item.icon,
+    })),
+  };
+
+  return (
+    <div className={darkMode ? 'proAppShell dark' : 'proAppShell'}>
+      <ProLayout
+        title="HCIP 安全刷题"
+        logo={<ShieldCheck size={24} />}
+        route={route}
+        location={{ pathname: `/${activeView}` }}
+        menu={{ type: 'group' }}
+        menuItemRender={(item: MenuDataItem, dom: ReactNode) => {
+          const viewName = item.key as ViewName | undefined;
+          return (
+            <span className="proMenuItem" onClick={() => viewName && void onNavigate(viewName)}>
+              {dom}
+            </span>
+          );
+        }}
+        avatarProps={{
+          title: user.username,
+          size: 'small',
+        }}
+        actionsRender={() => [
+          <AntdButton
+            key="theme"
+            type="text"
+            icon={darkMode ? <Sun size={17} /> : <Moon size={17} />}
+            onClick={onToggleDarkMode}
+          >
+            {darkMode ? '日间' : '夜间'}
+          </AntdButton>,
+          <AntdButton key="logout" type="text" icon={<LogOut size={17} />} onClick={() => void onLogout()}>
+            退出
+          </AntdButton>,
+        ]}
+      >
+        <PageContainer
+          title={getNavigationLabel(activeView)}
+          subTitle={activeView === 'dashboard' ? '按练习、考试、复习节奏统一调度' : undefined}
+          extra={activeView === 'dashboard' ? <Tag color="success">Pro 工作台</Tag> : undefined}
+        >
+          <main className="proAppContent">{children}</main>
+        </PageContainer>
+      </ProLayout>
+    </div>
+  );
+}
+
+function MobileAppShell({
+  activeView,
+  darkMode,
+  user,
+  children,
+  onLogout,
+  onNavigate,
+  onToggleDarkMode
+}: {
+  activeView: ViewName;
+  darkMode: boolean;
+  user: User;
+  children: ReactNode;
+  onLogout: () => Promise<void>;
+  onNavigate: (viewName: ViewName) => Promise<void>;
+  onToggleDarkMode: () => void;
+}) {
+  return (
+    <div className={darkMode ? 'mobileAppShell dark' : 'mobileAppShell'}>
+      <NavBar
+        back={null}
+        right={(
+          <div className="mobileShellActions">
+            <MobileButton size="mini" fill="none" onClick={onToggleDarkMode}>
+              {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+            </MobileButton>
+            <MobileButton size="mini" fill="none" onClick={() => void onLogout()}>
+              <LogOut size={17} />
+            </MobileButton>
+          </div>
+        )}
+      >
+        <span className="mobileShellTitle">HCIP 安全刷题</span>
+      </NavBar>
+      <div className="mobileShellUser">{user.username}</div>
+      <main className="mobileAppContent">{children}</main>
+      <TabBar activeKey={activeView} onChange={(key) => void onNavigate(key as ViewName)} className="mobileRouteTabs">
+        {NAVIGATION_ITEMS.map((item) => (
+          <TabBar.Item key={item.key} icon={item.icon} title={item.label} />
+        ))}
+      </TabBar>
     </div>
   );
 }
@@ -541,12 +659,19 @@ function Dashboard({
 function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; categories: CategoryResponse | null }) {
   const progressPercent = clampPercent(stats?.progressPercent ?? 0);
   const correctRate = clampPercent(stats?.correctRate ?? 0);
-  const chapterRows = (categories?.chapters ?? [])
+  const chapterChartData = (categories?.chapters ?? [])
     .slice(0, DASHBOARD_CHART_ITEM_LIMIT)
     .map((chapter) => ({
-      label: chapter.name,
-      value: clampPercent(chapter.correctRate),
-      caption: `${chapter.answered}/${chapter.questionCount}`,
+      chapter: chapter.name,
+      correctRate: clampPercent(chapter.correctRate),
+      answeredText: `${chapter.answered}/${chapter.questionCount}`,
+    }));
+  const examChartData = (stats?.examTrend ?? [])
+    .slice(-DASHBOARD_CHART_ITEM_LIMIT)
+    .map((exam) => ({
+      exam: `第${exam.examId}次`,
+      score: clampPercent(exam.score),
+      submittedAt: exam.submittedAt.slice(0, 10),
     }));
   const completedText = stats
     ? `累计 ${stats.totalAnswered} 题，今日 ${stats.todayAnswered} 题`
@@ -556,127 +681,77 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
     : '暂无正确率数据';
 
   return (
-    <div className="dashboardChartGrid">
-      <div className="dashboardChartPanel dashboardGaugePanel">
-        <h2>学习进度</h2>
+    <div className="dashboardChartGridPro">
+      <ProCard title="学习进度" bordered>
         <div className="dashboardGaugeBody">
-          <Progress
-            type="dashboard"
-            percent={progressPercent}
-            size={DASHBOARD_GAUGE_SIZE}
-            strokeColor={CHART_COLORS.progress}
+          <Gauge
+            percent={progressPercent / CHART_PERCENT_MAX}
+            height={DASHBOARD_GAUGE_SIZE}
+            range={{ color: CHART_COLORS.progress }}
+            statistic={{ content: { formatter: () => `${progressPercent}%` } }}
           />
           <div className="dashboardGaugeCopy">
             <strong>{progressPercent}%</strong>
             <span>{completedText}</span>
           </div>
         </div>
-      </div>
-      <div className="dashboardChartPanel dashboardGaugePanel">
-        <h2>答题正确率</h2>
+      </ProCard>
+      <ProCard title="答题正确率" bordered>
         <div className="dashboardGaugeBody">
-          <Progress
-            type="circle"
-            percent={correctRate}
-            size={DASHBOARD_GAUGE_SIZE}
-            strokeColor={CHART_COLORS.accuracy}
+          <Gauge
+            percent={correctRate / CHART_PERCENT_MAX}
+            height={DASHBOARD_GAUGE_SIZE}
+            range={{ color: CHART_COLORS.accuracy }}
+            statistic={{ content: { formatter: () => `${correctRate}%` } }}
           />
           <div className="dashboardGaugeCopy">
             <strong>{correctRate}%</strong>
             <span>{accuracyText}</span>
           </div>
         </div>
-      </div>
-      <DashboardBarChart title="章节正确率" rows={chapterRows} emptyText="暂无章节数据" />
-      <ExamTrendChart exams={stats?.examTrend ?? []} />
-    </div>
-  );
-}
-
-function DashboardBarChart({
-  title,
-  rows,
-  emptyText
-}: {
-  title: string;
-  rows: Array<{ label: string; value: number; caption: string }>;
-  emptyText: string;
-}) {
-  return (
-    <div className="dashboardChartPanel">
-      <h2>{title}</h2>
-      <div className="dashboardBarMini">
-        {rows.length === 0 && <span className="emptyText">{emptyText}</span>}
-        {rows.map((row) => {
-          const visiblePercent = row.value > CHART_PERCENT_MIN
-            ? Math.max(row.value, CHART_MIN_VISIBLE_PERCENT)
-            : CHART_PERCENT_MIN;
-          return (
-            <div key={row.label} className="dashboardBarRow">
-              <span>{row.label}</span>
-              <div className="dashboardBarTrack" aria-label={`${row.label}正确率${row.value}%`}>
-                <i style={{ width: `${visiblePercent}%` }} />
-              </div>
-              <strong>{row.value}%</strong>
-              <small>{row.caption}</small>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function ExamTrendChart({ exams }: { exams: StatsOverview['examTrend'] }) {
-  const recentExams = exams.slice(-DASHBOARD_CHART_ITEM_LIMIT);
-  const chartPoints = buildTrendChartPoints(recentExams);
-  const polylinePoints = chartPoints.map((point) => `${point.x},${point.y}`).join(' ');
-  const latestExam = recentExams[recentExams.length - 1];
-  const averageScore = recentExams.length > 0
-    ? Math.round(recentExams.reduce((sum, exam) => sum + exam.score, 0) / recentExams.length)
-    : 0;
-
-  return (
-    <div className="dashboardChartPanel">
-      <div className="dashboardTrendHeader">
-        <h2>考试趋势</h2>
-        {latestExam && <span>最近 {clampPercent(latestExam.score)} 分</span>}
-      </div>
-      {recentExams.length === 0 && <span className="emptyText">暂无考试记录</span>}
-      {recentExams.length > 0 && (
-        <>
-          <svg className="dashboardTrendSvg" viewBox={`0 0 ${DASHBOARD_TREND_WIDTH} ${DASHBOARD_TREND_HEIGHT}`} role="img" aria-label="考试分数趋势图">
-            <line
-              className="dashboardTrendGrid"
-              x1={DASHBOARD_TREND_PADDING}
-              y1={DASHBOARD_TREND_PADDING}
-              x2={DASHBOARD_TREND_PADDING}
-              y2={DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING}
-            />
-            <line
-              className="dashboardTrendGrid"
-              x1={DASHBOARD_TREND_PADDING}
-              y1={DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING}
-              x2={DASHBOARD_TREND_WIDTH - DASHBOARD_TREND_PADDING}
-              y2={DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING}
-            />
-            {chartPoints.length > 1 && <polyline className="dashboardTrendLine" points={polylinePoints} />}
-            {chartPoints.map((point) => (
-              <g key={point.label}>
-                <circle className="dashboardTrendDot" cx={point.x} cy={point.y} r={DASHBOARD_TREND_DOT_RADIUS}>
-                  <title>{`${point.label}：${point.value}分`}</title>
-                </circle>
-                <text className="dashboardTrendScore" x={point.x} y={point.y - DASHBOARD_TREND_PADDING / 2}>{point.value}</text>
-                <text className="dashboardTrendLabel" x={point.x} y={DASHBOARD_TREND_HEIGHT - 4}>{point.label}</text>
-              </g>
-            ))}
-          </svg>
-          <div className="dashboardTrendSummary">
-            <span>平均 {averageScore} 分</span>
-            <span>样本 {recentExams.length} 次</span>
-          </div>
-        </>
-      )}
+      </ProCard>
+      <ProCard title="章节正确率" bordered>
+        {chapterChartData.length === 0 && <span className="emptyText">暂无章节数据</span>}
+        {chapterChartData.length > 0 && (
+          <Column
+            data={chapterChartData}
+            xField="chapter"
+            yField="correctRate"
+            height={180}
+            colorField="chapter"
+            axis={{
+              x: { labelAutoRotate: false, labelAutoHide: true },
+              y: { title: false },
+            }}
+            tooltip={{
+              items: [
+                { field: 'correctRate', name: '正确率', valueFormatter: (value: number) => `${value}%` },
+                { field: 'answeredText', name: '已答/总题' },
+              ],
+            }}
+          />
+        )}
+      </ProCard>
+      <ProCard title="考试趋势" bordered>
+        {examChartData.length === 0 && <span className="emptyText">暂无考试记录</span>}
+        {examChartData.length > 0 && (
+          <Line
+            data={examChartData}
+            xField="exam"
+            yField="score"
+            height={180}
+            shapeField="smooth"
+            colorField={() => CHART_COLORS.trend}
+            point={{ sizeField: 4 }}
+            tooltip={{
+              items: [
+                { field: 'score', name: '分数' },
+                { field: 'submittedAt', name: '交卷日期' },
+              ],
+            }}
+          />
+        )}
+      </ProCard>
     </div>
   );
 }
@@ -1831,10 +1906,7 @@ function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | n
 
 function Metric({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="metric">
-      <span>{label}</span>
-      <strong>{value}</strong>
-    </div>
+    <StatisticCard className="metric" statistic={{ title: label, value }} />
   );
 }
 
@@ -1863,32 +1935,34 @@ function ProgressPill({ value }: { value: number }) {
   return <span className="progressPill"><Target size={17} /> {value}%</span>;
 }
 
+function getNavigationLabel(viewName: ViewName): string {
+  return NAVIGATION_ITEMS.find((item) => item.key === viewName)?.label ?? '工作台';
+}
+
+function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+
+  useEffect(() => {
+    const mediaQueryList = window.matchMedia(query);
+    setMatches(mediaQueryList.matches);
+    const handleChange = (event: MediaQueryListEvent) => {
+      setMatches(event.matches);
+    };
+    mediaQueryList.addEventListener('change', handleChange);
+    return () => {
+      mediaQueryList.removeEventListener('change', handleChange);
+    };
+  }, [query]);
+
+  return matches;
+}
+
 function clampPercent(value: number): number {
   if (!Number.isFinite(value)) {
     return CHART_PERCENT_MIN;
   }
 
   return Math.min(CHART_PERCENT_MAX, Math.max(CHART_PERCENT_MIN, Math.round(value)));
-}
-
-function buildTrendChartPoints(exams: StatsOverview['examTrend']) {
-  const chartLeft = DASHBOARD_TREND_PADDING;
-  const chartRight = DASHBOARD_TREND_WIDTH - DASHBOARD_TREND_PADDING;
-  const chartBottom = DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING;
-  const chartHeight = DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING * 2;
-  const horizontalStep = exams.length > 1 ? (chartRight - chartLeft) / (exams.length - 1) : 0;
-
-  return exams.map((exam, examIndex) => {
-    const score = clampPercent(exam.score);
-    const x = exams.length > 1 ? chartLeft + horizontalStep * examIndex : DASHBOARD_TREND_WIDTH / 2;
-    const y = chartBottom - (score / CHART_PERCENT_MAX) * chartHeight;
-    return {
-      x,
-      y,
-      value: score,
-      label: `#${exam.examId}`,
-    };
-  });
 }
 
 function getMasteryLevel(question: StudyQuestion) {

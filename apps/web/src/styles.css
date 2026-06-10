@@ -24,8 +24,11 @@ select {
 }
 
 button {
-  border: 0;
   cursor: pointer;
+}
+
+button:not(.ant-btn):not(.adm-button) {
+  border: 0;
 }
 
 .boot,
@@ -114,6 +117,89 @@ button {
   border: 1px solid #efb6b6;
   border-radius: 6px;
   padding: 10px 12px;
+}
+
+.proAppShell {
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+.proAppShell.dark {
+  background: #111820;
+}
+
+.proAppShell .ant-pro-layout .ant-pro-layout-content {
+  padding-block: 18px;
+}
+
+.proAppContent {
+  min-width: 0;
+}
+
+.proMenuItem {
+  display: block;
+}
+
+.mobileAppShell {
+  min-height: 100dvh;
+  background: #f4f6f8;
+  color: #17212b;
+  --adm-color-primary: #16736f;
+}
+
+.mobileAppShell.dark {
+  background: #111820;
+  color: #e6edf3;
+  --adm-color-background: #111820;
+  --adm-color-text: #e6edf3;
+  --adm-color-text-secondary: #9fb1c3;
+  --adm-color-border: #2d3b48;
+}
+
+.mobileAppShell .adm-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--adm-color-background, #ffffff);
+  border-bottom: 1px solid var(--adm-color-border, #dce4ea);
+}
+
+.mobileShellTitle {
+  font-weight: 800;
+}
+
+.mobileShellActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobileShellUser {
+  padding: 8px 14px 0;
+  color: #617083;
+  font-size: 12px;
+}
+
+.mobileAppContent {
+  min-width: 0;
+  padding: 10px 12px calc(80px + env(safe-area-inset-bottom));
+}
+
+.mobileAppContent section {
+  max-width: none;
+}
+
+.mobileRouteTabs {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 30;
+  background: var(--adm-color-background, #ffffff);
+  border-top: 1px solid var(--adm-color-border, #dce4ea);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobileRouteTabs .adm-tab-bar-item {
+  min-width: 56px;
 }
 
 .shell {
@@ -310,6 +396,29 @@ section {
   color: #ffffff;
   background: #16736f;
   font-weight: 700;
+}
+
+.dashboardChartGridPro {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.dashboardChartGridPro .ant-pro-card {
+  min-width: 0;
+}
+
+.dashboardChartGridPro .ant-pro-card-body {
+  min-height: 214px;
+}
+
+.metric.ant-pro-card {
+  min-height: 96px;
+}
+
+.metric .ant-pro-card-body {
+  padding: 18px;
 }
 
 .dashboardChartGrid {
@@ -1186,6 +1295,7 @@ section {
 }
 
 @media (max-width: 1100px) {
+  .dashboardChartGridPro,
   .dashboardChartGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1430,10 +1540,15 @@ section {
     font-size: 22px;
   }
 
+  .dashboardChartGridPro,
   .dashboardChartGrid {
     grid-template-columns: 1fr;
     gap: 8px;
     margin-bottom: 12px;
+  }
+
+  .dashboardChartGridPro .ant-pro-card-body {
+    min-height: 0;
   }
 
   .dashboardChartPanel {
