@@ -4,6 +4,12 @@
  */
 
 const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const DEFAULT_JSON_SANITIZE_MAX_DEPTH = 30;
+
+interface DeepSanitizeOptions {
+  maxDepth?: number;
+  currentDepth?: number;
+}
 
 /**
  * 深度清理对象，防止原型污染
@@ -13,7 +19,14 @@ const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
  * @returns 清理后的安全值
  * @performance 对大型嵌套对象可能产生CPU开销，建议配合深度限制使用
  */
-function deepSanitize(value: unknown): unknown {
+function deepSanitize(value: unknown, options: DeepSanitizeOptions = {}): unknown {
+  const maxDepth = options.maxDepth ?? DEFAULT_JSON_SANITIZE_MAX_DEPTH;
+  const currentDepth = options.currentDepth ?? 0;
+
+  if (currentDepth > maxDepth) {
+    throw new Error(`JSON exceeds maximum nesting depth of ${maxDepth}`);
+  }
+
   if (value === null || value === undefined) {
     return value;
   }
@@ -23,7 +36,7 @@ function deepSanitize(value: unknown): unknown {
   }
   
   if (Array.isArray(value)) {
-    return value.map(item => deepSanitize(item));
+    return value.map(item => deepSanitize(item, { maxDepth, currentDepth: currentDepth + 1 }));
   }
   
   // 创建无原型对象，彻底隔离原型链
@@ -31,10 +44,10 @@ function deepSanitize(value: unknown): unknown {
   
   for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
     // 跳过危险键，防止原型污染攻击
-    if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+    if (DANGEROUS_KEYS.has(key)) {
       continue;
     }
-    sanitized[key] = deepSanitize(val);
+    sanitized[key] = deepSanitize(val, { maxDepth, currentDepth: currentDepth + 1 });
   }
   
   return sanitized;
@@ -59,7 +72,7 @@ function deepSanitize(value: unknown): unknown {
  * safeJsonParse('')   // 返回: null
  * ```
  */
-export function safeJsonParse(text: string | null | undefined): unknown {
+export function safeJsonParse(text: string | null | undefined, options?: { maxDepth?: number }): unknown {
   // 处理 NULL/undefined/空字符串，避免不必要的解析尝试
   if (text === null || text === undefined || (typeof text === 'string' && text.trim() === '')) {
     return null;
@@ -67,7 +80,7 @@ export function safeJsonParse(text: string | null | undefined): unknown {
   
   try {
     const parsed = JSON.parse(text);
-    return deepSanitize(parsed);
+    return deepSanitize(parsed, { maxDepth: options?.maxDepth });
   } catch (error) {
     throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }

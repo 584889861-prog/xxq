@@ -44,13 +44,12 @@ import {
   TodayStudyTask,
   User,
 } from './api/client';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from './constants';
+import { AI_MEMORY_KINDS, EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, type AiMemoryKind } from './constants';
 
 type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
 type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack' | 'repeat';
 type PracticeRunMode = 'normal' | 'memorize' | 'speed';
 type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMasked' | 'answerMasked' | 'explanationMasked';
-type AiMemoryKind = 'mnemonic' | 'analogy' | 'speed' | 'knowledgeSummary' | 'cheatSheet';
 
 interface PracticeState {
   session: PracticeSession;
@@ -75,6 +74,7 @@ interface AiSimilarQuestionDraft {
 
 
 const QUESTION_IMAGE_FIELDS = ['questionHtml', 'answerHtml', 'explanationHtml'] as const;
+const OPTION_IMAGE_FIELD_PREFIX = 'option:';
 const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
 const SPEED_ANSWER_KEYS = ['A', 'B', 'C', 'D'] as const;
 const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
@@ -85,13 +85,14 @@ const AI_EXPLAIN_QUICK_PROMPTS = [
   { label: '口诀', prompt: '有没有口诀？请给一个适合考前背诵的口诀。' },
   { label: '做法', prompt: '这类题怎么做？请给解题步骤。' },
 ] as const;
-const AI_MEMORY_ACTIONS: Array<{ label: string; kind: AiMemoryKind }> = [
-  { label: '生成口诀', kind: 'mnemonic' },
-  { label: '生成类比', kind: 'analogy' },
-  { label: '速记法', kind: 'speed' },
-  { label: '知识点总结', kind: 'knowledgeSummary' },
-  { label: '考前小抄', kind: 'cheatSheet' },
-];
+const AI_MEMORY_ACTION_LABELS: Record<AiMemoryKind, string> = {
+  mnemonic: '生成口诀',
+  analogy: '生成类比',
+  speed: '速记法',
+  knowledgeSummary: '知识点总结',
+  cheatSheet: '考前小抄',
+};
+const AI_MEMORY_ACTIONS = AI_MEMORY_KINDS.map((kind) => ({ label: AI_MEMORY_ACTION_LABELS[kind], kind }));
 const MASTERY_LEVELS = [
   { score: 0, label: '未做' },
   { score: 1, label: '完全不会' },
@@ -1206,12 +1207,25 @@ function AnswerControl({
               }}
             />
             <span>{option.key && question.type !== '判断' ? `${option.key}. ` : ''}{option.text}</span>
-            <ImageGallery images={option.images} />
+            <ImageGallery images={getOptionImages(question, option)} />
           </label>
         );
       })}
     </div>
   );
+}
+
+function getOptionImages(question: StudyQuestion, option: StudyQuestion['options'][number]): QuestionImage[] {
+  const optionImages = option.images ?? [];
+  if (optionImages.length > 0) {
+    return optionImages;
+  }
+
+  return question.images.filter((image) => image.field === optionImageField(option.key));
+}
+
+function optionImageField(optionKey: string): string {
+  return `${OPTION_IMAGE_FIELD_PREFIX}${optionKey.trim().toUpperCase()}`;
 }
 
 function QuestionBankPanel({
@@ -1528,8 +1542,8 @@ function StudyPlanPanel({
       </div>
       <div className="planEditor">
         <label>考试日期<input type="date" value={examDate} onChange={(event) => setExamDate(event.target.value)} /></label>
-        <label>每日刷题目标<input type="number" value={dailyGoal} onChange={(event) => setDailyGoal(Number(event.target.value))} /></label>
-        <label>目标分<input type="number" value={targetScore} onChange={(event) => setTargetScore(Number(event.target.value))} /></label>
+        <label>每日刷题目标<input type="number" min={1} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL} value={dailyGoal} onChange={(event) => setDailyGoal(Number(event.target.value))} /></label>
+        <label>目标分<input type="number" min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} value={targetScore} onChange={(event) => setTargetScore(Number(event.target.value))} /></label>
         <label>提醒时间<input value={reminderTime} onChange={(event) => setReminderTime(event.target.value)} /></label>
         <button className="primary" onClick={savePlan}><CalendarDays size={18} /> 保存计划</button>
       </div>
@@ -1542,7 +1556,7 @@ function StudyPlanPanel({
           <label>剩余天数<input type="number" value={aiRemainingDays} onChange={(event) => setAiRemainingDays(Number(event.target.value))} /></label>
           <label>每天小时<input type="number" value={aiDailyHours} step="0.5" onChange={(event) => setAiDailyHours(Number(event.target.value))} /></label>
           <label>题库题数<input type="number" value={aiTotalQuestions} onChange={(event) => setAiTotalQuestions(Number(event.target.value))} /></label>
-          <label>目标分<input type="number" value={aiTargetScore} onChange={(event) => setAiTargetScore(Number(event.target.value))} /></label>
+          <label>目标分<input type="number" min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} value={aiTargetScore} onChange={(event) => setAiTargetScore(Number(event.target.value))} /></label>
           <button className="primary" onClick={generateAiStudyPlan} disabled={isAiPlanLoading}><Bot size={18} /> 生成计划</button>
         </div>
         {aiPlanContent && <pre className="aiResult" aria-busy={isAiPlanLoading}>{aiPlanContent}</pre>}

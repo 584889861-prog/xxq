@@ -3,8 +3,8 @@ import session from 'express-session';
 import cors from 'cors';
 import path from 'node:path';
 import { z } from 'zod';
-import type { MemoryAidKind, StudyAiAssistant, StudyPlanGenerationInput } from './ai/openai-compatible-client.js';
-import { PRACTICE_LIMITS, EXAM_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
+import { MEMORY_AID_KINDS, type MemoryAidKind, type StudyAiAssistant, type StudyPlanGenerationInput } from './ai/openai-compatible-client.js';
+import { QUESTION_BANK_CONSTANTS, PRACTICE_LIMITS, EXAM_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
 import type { AppUser, MasteryState, PracticeMode, StudyQuestion, StudyRepository } from './db/repository.js';
 
 interface CreateAppInput {
@@ -103,6 +103,10 @@ const CONTENT_SCHEMA = z.object({
 });
 
 const AI_PROMPT_MAX_LENGTH = 160;
+const AI_CONTEXT_LIMITS = {
+  SUMMARY_QUESTIONS: 20,
+  WRONG_QUESTIONS: 30,
+} as const;
 const AI_PLAN_LIMITS = {
   MAX_REMAINING_DAYS: 365,
   MAX_DAILY_HOURS: 12,
@@ -120,7 +124,7 @@ const AI_EXPLAIN_SCHEMA = AI_QUESTION_SCHEMA.extend({
 });
 
 const AI_MEMORY_SCHEMA = AI_QUESTION_SCHEMA.extend({
-  kind: z.enum(['mnemonic', 'analogy', 'speed', 'knowledgeSummary', 'cheatSheet']),
+  kind: z.enum(MEMORY_AID_KINDS),
 });
 
 const AI_SUMMARY_SCHEMA = z.object({
@@ -173,6 +177,37 @@ export function createApp(input: CreateAppInput): express.Express {
       maxAge: '30d',
     }));
   }
+
+  app.get('/api/config', (_request, response) => {
+    response.json({
+      questionBank: {
+        totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
+      },
+      practice: {
+        defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
+        wrongFavoriteMax: PRACTICE_LIMITS.WRONG_FAVORITE_MAX,
+        cramPackMax: PRACTICE_LIMITS.CRAM_PACK_MAX,
+        maxAllowed: PRACTICE_LIMITS.MAX_ALLOWED,
+      },
+      exam: {
+        defaultQuestionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+        minQuestionCount: EXAM_CONSTANTS.MIN_QUESTION_COUNT,
+        maxQuestionCount: EXAM_CONSTANTS.MAX_QUESTION_COUNT,
+        defaultDurationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+        maxDurationMinutes: EXAM_CONSTANTS.MAX_DURATION_MINUTES,
+      },
+      studyPlan: {
+        defaultDailyGoal: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL,
+        maxDailyGoal: STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL,
+        defaultTargetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
+        maxTargetScore: STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE,
+        defaultReminderTime: STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME,
+      },
+      ai: {
+        memoryAidKinds: MEMORY_AID_KINDS,
+      },
+    });
+  });
 
   app.post('/api/auth/login', async (request, response, next) => {
     try {
@@ -512,7 +547,7 @@ export function createApp(input: CreateAppInput): express.Express {
       const questions = await input.repository.searchQuestions({
         userId: (request as AuthenticatedRequest).user.id,
         chapter: body.chapter,
-        limit: 20
+        limit: AI_CONTEXT_LIMITS.SUMMARY_QUESTIONS
       });
       const content = await runAiAssistant(
         () => input.aiAssistant?.summarizeChapter(body.chapter, questions),
@@ -530,7 +565,7 @@ export function createApp(input: CreateAppInput): express.Express {
       const userId = (request as AuthenticatedRequest).user.id;
       const [stats, wrongQuestions] = await Promise.all([
         input.repository.getStats(userId),
-        input.repository.searchQuestions({ userId, scope: 'wrong', limit: 30 })
+        input.repository.searchQuestions({ userId, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS })
       ]);
       const content = await runAiAssistant(
         () => input.aiAssistant?.analyzeMistakes?.({ stats, wrongQuestions }),
@@ -722,24 +757,25 @@ function buildMemoryAid(question: StudyQuestion, kind: MemoryAidKind): string {
   };
   const title = memoryAidTitleMap[kind];
   const coreText = `${question.knowledgePoint}：先看定义，再看适用场景，最后排除和它边界相反的说法。`;
+  const trapHint = buildQuestionTrapHint(question);
 
   if (kind === 'mnemonic') {
-    return `${title}：定义场景先对齐，默认边界再排雷。\n用法：看到 ${question.knowledgePoint}，先问“它解决什么问题”，再核对参考答案 ${question.referenceAnswer}。`;
+    return `${title}：定义场景先对齐，对象动作再排雷。\n用法：看到 ${question.knowledgePoint}，先问“它解决什么问题”，再核对参考答案 ${question.referenceAnswer}。\n易错点：${trapHint}`;
   }
 
   if (kind === 'analogy') {
-    return `${title}：把 ${question.knowledgePoint} 当成安全体系里的“规则开关”，题目问的就是开关何时打开、打开后保护什么。\n${coreText}`;
+    return `${title}：把 ${question.knowledgePoint} 当成安全体系里的“规则开关”，题目问的就是开关何时打开、打开后保护什么。\n${coreText}\n边界：${trapHint}`;
   }
 
   if (kind === 'speed') {
-    return `${title}：题型 ${question.type}，先圈关键词“${question.knowledgePoint}”，再看选项是否偷换对象、场景或默认行为。`;
+    return `${title}：题型 ${question.type}，先圈关键词“${question.knowledgePoint}”，再看选项是否偷换对象、场景或默认行为。\n答案锚点：${question.referenceAnswer}。`;
   }
 
   if (kind === 'cheatSheet') {
-    return `${title}：\n1. 考点：${question.knowledgePoint}\n2. 章节：${question.chapter}\n3. 参考答案：${question.referenceAnswer}\n4. 易错：混淆适用场景和默认行为。`;
+    return `${title}：\n1. 考点：${question.knowledgePoint}\n2. 章节：${question.chapter}\n3. 参考答案：${question.referenceAnswer}\n4. 易错：${trapHint}`;
   }
 
-  return `${title}：${coreText}\n本题参考答案：${question.referenceAnswer}。`;
+  return `${title}：${coreText}\n本题参考答案：${question.referenceAnswer}。\n复盘重点：${trapHint}`;
 }
 
 function buildMistakeAnalysis(stats: Awaited<ReturnType<StudyRepository['getStats']>>, wrongQuestions: StudyQuestion[]): string {
@@ -753,13 +789,22 @@ function buildMistakeAnalysis(stats: Awaited<ReturnType<StudyRepository['getStat
   }
   const topWrongType = [...wrongTypeCounts.entries()].sort((left, right) => right[1] - left[1])[0];
   const topWeakPoint = stats.weakKnowledgePoints[0];
+  const weakestChapter = stats.chapterAccuracy
+    .filter((item) => item.answered > 0)
+    .sort((left, right) => left.correctRate - right.correctRate)[0];
+  const wrongQuestionPreview = wrongQuestions
+    .slice(0, 5)
+    .map((question) => `#${question.questionNumber} ${question.type}/${question.knowledgePoint}`)
+    .join('；');
   const typeAdvice = topWrongType?.[0] === '多选'
     ? '你多选题失分更集中，建议开启“多选专项训练”，重点练漏选和干扰项排除。'
     : `你在${topWrongType?.[0] ?? '当前题型'}上失分较多，建议先做同题型专项，再回到混合训练。`;
 
   return [
+    `错题样本：本次纳入 ${wrongQuestions.length} 道，${wrongQuestionPreview || '暂无可展示题号'}。`,
     `错因判断：${typeAdvice}`,
     topWeakPoint ? `薄弱知识点：${topWeakPoint.knowledgePoint}，错 ${topWeakPoint.wrongCount} 次，已做 ${topWeakPoint.answered} 次。` : '薄弱知识点：当前样本有限，先扩大答题样本。',
+    weakestChapter ? `薄弱章节：${weakestChapter.chapter}，当前正确率 ${weakestChapter.correctRate}%，建议先复盘该章节高频错题。` : '薄弱章节：当前章节样本有限，先完成至少一轮章节练习。',
     `总体表现：累计答题 ${stats.totalAnswered}，正确率 ${stats.correctRate}%，错题 ${stats.wrongCount} 道。`,
     '训练建议：先复盘错题解析，再做 10-20 道同题型专项，最后用随机题验证是否还会漏选或误判。',
   ].join('\n');
@@ -770,14 +815,35 @@ function buildAiStudyPlan(input: StudyPlanGenerationInput): string {
   const reviewQuestionTarget = Math.ceil(dailyQuestionTarget * 0.4);
   const newQuestionTarget = Math.max(0, dailyQuestionTarget - reviewQuestionTarget);
   const mockExamCount = Math.max(1, Math.floor(input.remainingDays / 7));
+  const weakPointText = input.stats.weakKnowledgePoints
+    .slice(0, 3)
+    .map((item) => `${item.knowledgePoint}(${item.wrongCount}错)`)
+    .join('、') || '当前暂无明显薄弱点';
+  const accuracyGap = Math.max(0, input.targetScore - input.stats.correctRate);
 
   return [
-    `每日任务：每天 ${input.dailyHours} 小时，完成新题 ${newQuestionTarget} 道、错题/复习题 ${reviewQuestionTarget} 道，结束前用 10 分钟记录错因。`,
-    `每周目标：每周至少完成 ${dailyQuestionTarget * 6} 道题，把正确率稳定推到 ${input.targetScore}% 附近。`,
+    `每日任务：每天 ${input.dailyHours} 小时，完成新题 ${newQuestionTarget} 道、错题/复习题 ${reviewQuestionTarget} 道，先处理 ${input.todayTask.todayDueCount} 道到期复习题。`,
+    `每周目标：每周至少完成 ${dailyQuestionTarget * 6} 道题，当前正确率 ${input.stats.correctRate}%，距离目标约 ${accuracyGap} 分。`,
     `模拟考试安排：未来 ${input.remainingDays} 天安排 ${mockExamCount} 次模拟考试，最后 3 天只做复盘和高频题。`,
-    `错题复习安排：优先处理 ${input.todayTask.todayDueCount} 道待复习题，再按薄弱知识点刷题。`,
+    `错题复习安排：优先处理 ${weakPointText}，每次复盘记录“错因、正确边界、下次识别关键词”。`,
     `考前冲刺安排：最后阶段集中看高频题、错题、口诀和考前小抄，避免继续大量开新题。`,
   ].join('\n');
+}
+
+function buildQuestionTrapHint(question: StudyQuestion): string {
+  if (question.type === '多选') {
+    return '重点防漏选，逐个选项判断是否同时满足题干限定。';
+  }
+
+  if (question.type === '判断') {
+    return '重点看绝对化表述和默认行为，遇到“必须、只能、所有”要回到定义核对。';
+  }
+
+  if (question.type === '填空') {
+    return question.answerConstraint ? `注意答案格式：${question.answerConstraint}。` : '注意标准术语、大小写和缩写形式。';
+  }
+
+  return '重点排除偷换对象、场景或处理动作的干扰项。';
 }
 
 async function runAiAssistant<T>(assistantCall: () => Promise<T> | undefined, fallback: () => T, taskName: string): Promise<T> {

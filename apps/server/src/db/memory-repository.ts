@@ -3,7 +3,7 @@ import { buildHeuristicClassification } from '../core/classification.js';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
-import { PRACTICE_LIMITS, REVIEW_SCHEDULE_DAYS, STUDY_PLAN_CONSTANTS } from '../constants.js';
+import { PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from '../constants.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -25,6 +25,13 @@ import type {
   TodayStudyTask,
   UpdateQuestionInput
 } from './repository.js';
+import {
+  calculateReviewLevelAfterCorrectAnswer,
+  calculateReviewLevelAfterCorrectStreak,
+  calculateReviewLevelForMastery,
+  nextReviewDateForLevel,
+  nextReviewDateForMastery,
+} from './review-schedule.js';
 
 interface CreateMemoryRepositoryInput {
   username: string;
@@ -297,13 +304,7 @@ class MemoryRepository implements StudyRepository {
     }
     if (input.mastery !== undefined) {
       state.mastery = input.mastery;
-      if (input.mastery === '掌握') {
-        state.reviewLevel = Math.max(state.reviewLevel, 2);
-      } else if (input.mastery === '模糊') {
-        state.reviewLevel = Math.max(state.reviewLevel, 1);
-      } else {
-        state.reviewLevel = 0;
-      }
+      state.reviewLevel = calculateReviewLevelForMastery(input.mastery, state.reviewLevel);
       state.nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, state.reviewLevel) : state.nextReviewAt;
     }
     if (input.reviewLevel !== undefined) {
@@ -741,7 +742,7 @@ function updateLearningState(state: QuestionState, questionAnswerRecords: Intern
 
   if (correctStreak) {
     state.mastery = '掌握';
-    state.reviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, Math.max(state.reviewLevel + 1, 3));
+    state.reviewLevel = calculateReviewLevelAfterCorrectStreak(state.reviewLevel);
     state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
     return;
   }
@@ -762,22 +763,8 @@ function updateLearningState(state: QuestionState, questionAnswerRecords: Intern
   if (!state.mastery) {
     state.mastery = '模糊';
   }
-  state.reviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, state.reviewLevel + 1);
+  state.reviewLevel = calculateReviewLevelAfterCorrectAnswer(state.reviewLevel);
   state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
-}
-
-function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number): string {
-  const minimumReviewLevelByMastery: Record<MasteryState, number> = {
-    掌握: 3,
-    模糊: 1,
-    不会: 0
-  };
-  return nextReviewDateForLevel(Math.max(reviewLevel, minimumReviewLevelByMastery[mastery]));
-}
-
-function nextReviewDateForLevel(reviewLevel: number): string {
-  const intervalDays = REVIEW_SCHEDULE_DAYS[Math.min(reviewLevel, REVIEW_SCHEDULE_DAYS.length - 1)] ?? 1;
-  return new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000).toISOString();
 }
 
 function calculateStreakDays(answeredDates: Date[]): number {

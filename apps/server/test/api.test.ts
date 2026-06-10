@@ -65,6 +65,18 @@ describe('api', () => {
     expect(response.body.user.username).toBe('admin');
   });
 
+  it('returns public app constraints without exposing secrets', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+
+    const response = await request(app).get('/api/config').expect(200);
+
+    expect(response.body.questionBank.totalQuestions).toBe(910);
+    expect(response.body.exam.maxDurationMinutes).toBe(600);
+    expect(response.body.studyPlan.defaultDailyGoal).toBe(60);
+    expect(response.body.ai.memoryAidKinds).toEqual(expect.arrayContaining(['mnemonic', 'cheatSheet']));
+    expect(JSON.stringify(response.body)).not.toContain('secret');
+  });
+
   it('creates a practice session, judges answers, and updates wrong question stats', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
