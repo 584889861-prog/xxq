@@ -5,18 +5,21 @@ import { fileURLToPath } from 'node:url';
 
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB_SOURCE_DIR = path.join(PROJECT_ROOT, 'apps', 'web', 'src');
-const APP_FILE = path.join(WEB_SOURCE_DIR, 'App.tsx');
+const APP_FILE = path.join(WEB_SOURCE_DIR, 'RootApp.tsx');
 const STYLE_FILE = path.join(WEB_SOURCE_DIR, 'styles.css');
 const MOTION_FILE = path.join(WEB_SOURCE_DIR, 'motion.tsx');
 const RESPONSIVE_FILE = path.join(WEB_SOURCE_DIR, 'responsive.ts');
+const WINDOW_EVENT_HOOK_FILE = path.join(WEB_SOURCE_DIR, 'hooks', 'useWindowEvent.ts');
 const SPEC_FILE = path.join(PROJECT_ROOT, 'docs', 'frontend-design-spec.md');
 const SOURCE_FILE_EXTENSIONS = new Set(['.ts', '.tsx']);
+const GENERATED_SOURCE_DIRECTORY_NAMES = new Set(['.umi']);
 const FORBIDDEN_SOURCE_EXCLUDED_FILES = new Set([
   MOTION_FILE,
+  WINDOW_EVENT_HOOK_FILE,
 ]);
 
 const REQUIRED_APP_IMPORTS = [
-  'ahooks',
+  '@@/exports',
   '@ant-design/pro-components',
   'antd-mobile',
   '@ant-design/charts',
@@ -30,20 +33,18 @@ const REQUIRED_APP_PATTERNS = [
   { name: '移动端 NavBar', pattern: /\bNavBar\b/u },
   { name: '移动端 TabBar', pattern: /\bTabBar\b/u },
   { name: 'Ant Design Charts 图表', pattern: /\b(Column|Gauge|Line)\b/u },
-  { name: 'Ant Motion 页面动效', pattern: /\bMotionPage\b/u },
-  { name: 'Ant Motion 列表动效', pattern: /\bMotionList\b/u },
+  { name: 'CSS 页面动效', pattern: /\bMotionPage\b/u },
+  { name: 'CSS 列表动效', pattern: /\bMotionList\b/u },
 ];
 
 const REQUIRED_MOTION_PATTERNS = [
-  { name: 'QueueAnim 队列动效', pattern: /from 'rc-queue-anim'/u },
-  { name: 'TweenOne 补间动效', pattern: /from 'rc-tween-one'/u },
-  { name: 'ahooks 事件监听', pattern: /\buseEventListener\b/u },
+  { name: 'CSS 过渡动效封装', pattern: /\bMotionList\b/u },
+  { name: '数值刷新动效封装', pattern: /\bMotionValue\b/u },
   { name: '减少动态效果兼容', pattern: /prefers-reduced-motion/u },
 ];
 
 const REQUIRED_RESPONSIVE_PATTERNS = [
-  { name: 'ahooks 响应式封装', pattern: /from 'ahooks'/u },
-  { name: '响应式配置', pattern: /\bconfigResponsive\b/u },
+  { name: 'Ant Design Grid 响应式封装', pattern: /\bGrid\.useBreakpoint\b/u },
   { name: '移动端断点常量', pattern: /\bMOBILE_BREAKPOINT_PX\b/u },
   { name: '移动端判断 Hook', pattern: /\buseIsMobile\b/u },
 ];
@@ -77,8 +78,8 @@ const REQUIRED_SPEC_PATTERNS = [
   { name: 'Ant Design Pro 约束', pattern: /Ant Design Pro/u },
   { name: 'Ant Design Mobile 约束', pattern: /Ant Design Mobile/u },
   { name: 'Ant Design Charts 约束', pattern: /Ant Design Charts/u },
-  { name: 'Ant Motion 约束', pattern: /Ant Motion/u },
-  { name: 'ahooks 约束', pattern: /ahooks/u },
+  { name: 'Umi 脚手架约束', pattern: /Umi\.js|Umi/u },
+  { name: 'Ant Design 5 约束', pattern: /Ant Design 5/u },
   { name: '设计原则', pattern: /亲密性|直截了当|足不出户|简化交互/u },
 ];
 
@@ -112,6 +113,10 @@ function collectSourceFiles(directoryPath) {
   for (const entry of entries) {
     const entryPath = path.join(directoryPath, entry.name);
     if (entry.isDirectory()) {
+      if (GENERATED_SOURCE_DIRECTORY_NAMES.has(entry.name)) {
+        continue;
+      }
+
       files.push(...collectSourceFiles(entryPath));
       continue;
     }

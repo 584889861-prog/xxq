@@ -8,7 +8,7 @@
     "dev": "umi dev",
     "design:check": "node ../../scripts/check-frontend-design.mjs",
     "prebuild": "npm run build -w @xqq-study/shared && npm run design:check",
-    "build": "tsc -p tsconfig.json --noEmit --incremental false && umi build",
+    "build": "umi setup && tsc -p tsconfig.json --noEmit --incremental false && umi build",
     "prepreview": "npm run build -w @xqq-study/shared",
     "preview": "umi preview"
   },
@@ -19,13 +19,13 @@
     "@xqq-study/shared": "0.1.0",
     "antd": "^5.29.3",
     "antd-mobile": "^5.42.3",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "umi": "^4.6.61"
   },
   "devDependencies": {
-    "@types/react": "^19.0.1",
-    "@types/react-dom": "^19.0.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "typescript": "^5.7.2"
   }
 }

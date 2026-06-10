@@ -1,35 +1,46 @@
-/node_modules/
-/.env
-/.env.local
+# Dependencies
+node_modules/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+!deploy/.env.example
+
+# Build outputs and compiler caches
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.umi/
+.umi-production/
+.umi-test/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local IDE and tool state
+.idea/
+.vscode/
+.playwright-mcp/
+
+# OS and accidental local files
+.DS_Store
+Thumbs.db
+nul
+
+# Deployment archives
+.deploy/
+deploy/*.tgz
+deploy/*.tar.gz
+deploy/*.zip
+
+# Generated import/export staging files.
+# Canonical raw data lives under data/raw/ and is intentionally not ignored.
 /images/
-/xiaoqiqiao_1337_image_manifest.csv
-/xiaoqiqiao_1337_image_manifest.json
-/xiaoqiqiao_1337_questions.csv
-/xiaoqiqiao_1337_questions.json
-/xiaoqiqiao_1337_questions.md
-/xiaoqiqiao_1337_questions_with_images.json
-/xiaoqiqiao_1337_questions_with_images.md
-/xiaoqiqiao_1337_summary.json
-/apps/server/node_modules/
-/apps/server/dist/
-/xiaoqiqiao_1337_audit.json
-/.deploy/
-/apps/web/dist/
-/apps/web/dist/
-/apps/web/node_modules/
-/logs/
-/dev-web.log
-/dev-web-*.log
-/packages/shared/dist/
-/dev-web-motion.err.log
-/dev-web-motion.out.log
-/nul
-/.playwright-mcp/console-2026-06-10T05-50-55-786Z.log
-/.playwright-mcp/console-2026-06-10T05-57-29-155Z.log
-/.playwright-mcp/page-2026-06-10T05-50-56-994Z.yml
-/.playwright-mcp/page-2026-06-10T05-51-39-807Z.yml
-/.playwright-mcp/page-2026-06-10T05-57-30-076Z.yml
-/deploy/xqq-study-dist-20260610-1343.tgz
-/deploy/xqq-study-runtime-meta-20260610-1345.tgz
-/deploy/xqq-study-server-dist-20260610-1348.tgz
-/deploy/xqq-study-web-dist-20260610-1356.tgz
+/xiaoqiqiao_1337_*

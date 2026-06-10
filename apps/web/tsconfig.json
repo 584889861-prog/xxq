@@ -8,11 +8,14 @@
     "baseUrl": ".",
     "noEmit": true,
     "paths": {
-      "umi": [
-        "src/.umi/exports"
+      "@@/*": [
+        "src/.umi/*"
       ]
     },
-    "types": []
+    "types": [
+      "react",
+      "react-dom"
+    ]
   },
   "include": [
     "src"

@@ -34,6 +34,7 @@ import { ProgressPill } from '../components/ProgressPill';
 import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewer';
 import { Segmented } from '../components/Segmented';
 import { useAppFeedback } from '../hooks/useAppFeedback';
+import { useWindowEvent } from '../hooks/useWindowEvent';
 import type { AiSimilarQuestionDraft, MemorizeDisplayMode, PracticeState } from '../types';
 import {
   formatSimilarQuestionDraft,
@@ -179,14 +180,7 @@ export function PracticePanel({
     }
   }
 
-  useEffect(() => {
-    if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
-      return undefined;
-    }
-
-    window.addEventListener('keydown', handlePracticeKeyDown);
-    return () => window.removeEventListener('keydown', handlePracticeKeyDown);
-  });
+  useWindowEvent('keydown', handlePracticeKeyDown, Boolean(currentQuestion && (isSpeedMode || isMemorizeMode)));
 
   function resetStudyModeRevealState() {
     setIsAnswerRevealed(false);

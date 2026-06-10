@@ -7,6 +7,7 @@ export default defineConfig({
   npmClient: 'npm',
   title: '背题刷题',
   history: { type: 'browser' },
+  esbuildMinifyIIFE: true,
   proxy: {
     '/api': {
       target: API_PROXY_TARGET,
