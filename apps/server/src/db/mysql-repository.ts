@@ -1,9 +1,11 @@
 import bcrypt from 'bcryptjs';
-import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
+import { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
+import { ConflictError } from '../core/errors.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
 import { PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from '../constants.js';
+import { createJsonCache } from '../infra/cache.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import type {
   AnswerRecordResult,
@@ -14,6 +16,7 @@ import type {
   ExamSession,
   MasteryState,
   PracticeSession,
+  PracticeMode,
   QuestionInteraction,
   QuestionInteractions,
   QuestionState,
@@ -30,38 +33,39 @@ import {
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
 
-interface MySqlRepositoryConfig {
-  host: string;
-  port: number;
-  user: string;
-  password: string;
-  database: string;
-}
-
 type DbRow = Record<string, unknown>;
 
 const DEFAULT_LIMIT = 20;
+const DEFAULT_SEARCH_LIMIT = 100;
 const MASTERED_CORRECT_STREAK = 3;
 const IMPORTANT_WRONG_THRESHOLD = 2;
+const HIGH_FREQUENCY_TAG = '高频';
+const USER_CACHE_TTL_MS = 30_000;
+const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
+const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
+const SQL_CRAM_PACK_PRIORITY_ORDER = `
+  (
+    CASE WHEN uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW() THEN 100 ELSE 0 END
+    + CASE WHEN COALESCE(uqs.is_important, 0) = 1 THEN 80 ELSE 0 END
+    + COALESCE(uqs.wrong_count, 0) * 12
+    + CASE WHEN ${highFrequencyExistsSql()} THEN 30 ELSE 0 END
+    + CASE WHEN uqs.mastery = '不会' THEN 25 ELSE 0 END
+    + CASE WHEN uqs.mastery = '模糊' THEN 15 ELSE 0 END
+  ) DESC,
+  q.question_number ASC`;
 
-export function createMySqlRepository(config: MySqlRepositoryConfig): StudyRepository {
-  const pool = mysql.createPool({
-    host: config.host,
-    port: config.port,
-    user: config.user,
-    password: config.password,
-    database: config.database,
-    charset: 'utf8mb4',
-    waitForConnections: true,
-    connectionLimit: 10,
-    namedPlaceholders: false,
-    multipleStatements: false // 显式禁用,防止SQL注入风险
-  });
-
+export function createMySqlRepository(pool: Pool): StudyRepository {
   return new MySqlRepository(pool);
 }
 
 class MySqlRepository implements StudyRepository {
+  private readonly categoriesCache = createJsonCache<Awaited<ReturnType<StudyRepository['getCategories']>>>({
+    ttlMs: USER_CACHE_TTL_MS,
+  });
+  private readonly statsCache = createJsonCache<StudyStats>({
+    ttlMs: USER_CACHE_TTL_MS,
+  });
+
   constructor(private readonly pool: Pool) {}
 
   async verifyLogin(username: string, password: string): Promise<AppUser | null> {
@@ -96,36 +100,68 @@ class MySqlRepository implements StudyRepository {
   }
 
   async getCategories(userId: number) {
-    const questions = await this.getAllQuestionsForUser(userId);
-    const chapterMap = new Map<string, { name: string; questionCount: number; answered: number; correct: number }>();
-    const typeMap = new Map<string, number>();
-    const difficultyMap = new Map<string, number>();
-
-    for (const question of questions) {
-      const chapterStats = chapterMap.get(question.chapter) ?? { name: question.chapter, questionCount: 0, answered: 0, correct: 0 };
-      chapterStats.questionCount += 1;
-      chapterStats.answered += question.state.answeredCount;
-      chapterStats.correct += question.state.correctCount;
-      chapterMap.set(question.chapter, chapterStats);
-      typeMap.set(question.type, (typeMap.get(question.type) ?? 0) + 1);
-      difficultyMap.set(question.difficulty, (difficultyMap.get(question.difficulty) ?? 0) + 1);
+    const cacheKey = getUserCacheKey('categories', userId);
+    const cachedCategories = this.categoriesCache.get(cacheKey);
+    if (cachedCategories) {
+      return cachedCategories;
     }
 
-    return {
-      chapters: [...chapterMap.values()].map((chapterStats) => ({
-        name: chapterStats.name,
-        questionCount: chapterStats.questionCount,
-        answered: chapterStats.answered,
-        correctRate: toRate(chapterStats.correct, chapterStats.answered)
+    const [chapterRows, typeRows, difficultyRows] = await Promise.all([
+      queryRows(
+        this.pool,
+        `SELECT c.name, COUNT(q.id) AS question_count,
+                COALESCE(SUM(uqs.answered_count), 0) AS answered,
+                COALESCE(SUM(uqs.correct_count), 0) AS correct
+         FROM questions q
+         JOIN chapters c ON c.id = q.chapter_id
+         LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+         GROUP BY c.id, c.name
+         ORDER BY c.name ASC`,
+        [userId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT type, COUNT(*) AS question_count
+         FROM questions
+         GROUP BY type
+         ORDER BY type ASC`
+      ),
+      queryRows(
+        this.pool,
+        `SELECT difficulty, COUNT(*) AS question_count
+         FROM questions
+         GROUP BY difficulty
+         ORDER BY difficulty ASC`
+      ),
+    ]);
+
+    const categories = {
+      chapters: chapterRows.map((row) => ({
+        name: String(row.name),
+        questionCount: Number(row.question_count),
+        answered: Number(row.answered),
+        correctRate: toRate(Number(row.correct), Number(row.answered)),
       })),
-      questionTypes: [...typeMap.entries()].map(([type, questionCount]) => ({ type, questionCount })),
-      difficulties: [...difficultyMap.entries()].map(([difficulty, questionCount]) => ({ difficulty, questionCount }))
+      questionTypes: typeRows.map((row) => ({
+        type: String(row.type),
+        questionCount: Number(row.question_count),
+      })),
+      difficulties: difficultyRows.map((row) => ({
+        difficulty: String(row.difficulty),
+        questionCount: Number(row.question_count),
+      })),
     };
+    this.categoriesCache.set(cacheKey, categories);
+    return categories;
   }
 
   async searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]> {
-    const questions = await this.getAllQuestionsForUser(input.userId);
-    return this.applyQuestionFilters(questions, input).slice(0, input.limit ?? 100);
+    const rows = await this.selectQuestionRows(input, {
+      limit: input.limit ?? DEFAULT_SEARCH_LIMIT,
+      offset: input.offset ?? 0,
+      orderBy: input.scope === 'cramPack' ? SQL_CRAM_PACK_PRIORITY_ORDER : SQL_ASCENDING_QUESTION_ORDER,
+    });
+    return this.hydrateQuestions(input.userId, rows);
   }
 
   async getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null> {
@@ -207,6 +243,7 @@ class MySqlRepository implements StudyRepository {
       await this.pool.execute('DELETE FROM question_tag_map WHERE question_id = ?', [input.questionId]);
       await this.replaceQuestionTags(input.questionId, input.tags);
     }
+    this.clearUserCaches();
 
     const updatedQuestion = await this.getQuestion(1, input.questionId);
     if (!updatedQuestion) {
@@ -216,57 +253,9 @@ class MySqlRepository implements StudyRepository {
   }
 
   async createPracticeSession(input: CreatePracticeInput): Promise<PracticeSession> {
-    let questions = await this.getAllQuestionsForUser(input.userId);
-
-    if (input.mode === 'chapter' && input.chapter) {
-      questions = questions.filter((question) => question.chapter === input.chapter);
-    }
-    questions = this.applyQuestionFilters(questions, input);
-    if (input.mode === 'wrong') {
-      questions = questions.filter((question) => question.state.wrongCount > 0);
-    }
-    if (input.mode === 'favorite') {
-      questions = questions.filter((question) => question.state.isFavorite);
-    }
-    if (input.mode === 'knowledge' && input.knowledgePoint) {
-      questions = questions.filter((question) => question.knowledgePoint === input.knowledgePoint);
-    }
-    if (input.mode === 'unattempted') {
-      questions = questions.filter((question) => question.state.answeredCount === 0);
-    }
-    if (input.mode === 'highFrequency') {
-      questions = questions.filter((question) => question.tags.includes('高频'));
-    }
-    if (input.mode === 'highFrequencyWrong') {
-      questions = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
-    }
-    if (input.mode === 'reviewDue') {
-      questions = questions.filter((question) => isReviewDue(question.state));
-    }
-    if (input.mode === 'cramPack') {
-      questions = questions
-        .filter(isCramPackQuestion)
-        .sort(compareCramPackPriority);
-    }
-    if (input.mode === 'repeat') {
-      questions = questions.filter((question) => question.state.mastery !== '掌握');
-    }
-    if (input.type) {
-      questions = questions.filter((question) => question.type === input.type);
-    }
-    if (input.difficulty) {
-      questions = questions.filter((question) => question.difficulty === input.difficulty);
-    }
-    if (input.skipMastered) {
-      questions = questions.filter((question) => question.state.mastery !== '掌握');
-    }
-    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue') {
-      questions = shuffleItems(questions);
-    }
-
-    const defaultLimit = input.mode === 'cramPack' ? PRACTICE_LIMITS.CRAM_PACK_MAX : questions.length;
+    const defaultLimit = input.mode === 'cramPack' ? PRACTICE_LIMITS.CRAM_PACK_MAX : PRACTICE_LIMITS.MAX_ALLOWED;
     const limit = input.limit ?? (input.mode === 'sequential' ? DEFAULT_LIMIT : defaultLimit);
-    const questionIds = questions.slice(0, limit).map((question) => question.id);
+    const questionIds = await this.selectPracticeQuestionIds(input, limit);
     const [result] = await this.pool.execute<ResultSetHeader>(
       'INSERT INTO practice_sessions (user_id, mode, question_ids) VALUES (?, ?, ?)',
       [input.userId, input.mode, JSON.stringify(questionIds)]
@@ -383,13 +372,17 @@ class MySqlRepository implements StudyRepository {
       );
     }
 
+    this.invalidateUserCaches(input.userId);
     return this.getQuestionState(input.userId, input.questionId);
   }
 
   async createExam(input: { userId: number; questionCount: number; durationMinutes: number }): Promise<ExamSession> {
-    const questionIds = shuffleItems(await this.getAllQuestionsForUser(input.userId))
-      .slice(0, input.questionCount)
-      .map((question) => question.id);
+    const rows = await queryRows(
+      this.pool,
+      'SELECT id FROM questions ORDER BY RAND() LIMIT ?',
+      [input.questionCount]
+    );
+    const questionIds = rows.map((row) => Number(row.id));
 
     const [result] = await this.pool.execute<ResultSetHeader>(
       'INSERT INTO exam_sessions (user_id, question_ids, duration_minutes, total_questions) VALUES (?, ?, ?, ?)',
@@ -432,9 +425,7 @@ class MySqlRepository implements StudyRepository {
       throw new Error('Exam not found');
     }
     if (examRow.submitted_at) {
-      const duplicateSubmitError = new Error('Exam already submitted');
-      duplicateSubmitError.name = 'ConflictError';
-      throw duplicateSubmitError;
+      throw new ConflictError('Exam already submitted');
     }
 
     const questionIds = parseJsonNumberArray(examRow.question_ids);
@@ -483,47 +474,87 @@ class MySqlRepository implements StudyRepository {
   }
 
   async getStats(userId: number): Promise<StudyStats> {
-    const answerRows = await queryRows(
-      this.pool,
-      'SELECT question_id, is_correct, elapsed_seconds, answered_at FROM answer_records WHERE user_id = ? ORDER BY answered_at ASC',
-      [userId]
-    );
-    const totalAnswered = answerRows.length;
-    const correctCount = answerRows.filter((row) => Boolean(row.is_correct)).length;
-    const todayKey = new Date().toISOString().slice(0, 10);
-    const todayAnswered = answerRows.filter((row) => dateToIso(row.answered_at).slice(0, 10) === todayKey).length;
-    const elapsedTotal = answerRows.reduce((total, row) => total + Number(row.elapsed_seconds), 0);
-    const stateRows = await queryRows(this.pool, 'SELECT is_favorite, wrong_count, correct_count FROM user_question_state WHERE user_id = ?', [userId]);
-    const wrongCount = stateRows.filter((row) => Number(row.wrong_count) > 0 && Number(row.correct_count) === 0).length;
-    const favoriteCount = stateRows.filter((row) => Boolean(row.is_favorite)).length;
-    const highFrequencyWrongRows = await queryRows(
-      this.pool,
-      `SELECT COUNT(DISTINCT q.id) AS count_value
-       FROM questions q
-       JOIN question_tag_map qtm ON qtm.question_id = q.id
-       JOIN question_tags qt ON qt.id = qtm.tag_id
-       JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
-       WHERE qt.name = '高频' AND uqs.wrong_count > 0`,
-      [userId]
-    );
-    const questionCountRows = await queryRows(this.pool, 'SELECT COUNT(*) AS count_value FROM questions');
-    const questionCount = Number(questionCountRows[0]?.count_value ?? 0);
-    const answeredQuestionCount = new Set(answerRows.map((row) => Number(row.question_id))).size;
+    const cacheKey = getUserCacheKey('stats', userId);
+    const cachedStats = this.statsCache.get(cacheKey);
+    if (cachedStats) {
+      return cachedStats;
+    }
 
-    return {
+    const [
+      answerSummaryRows,
+      stateSummaryRows,
+      highFrequencyWrongRows,
+      questionCountRows,
+      answeredQuestionCountRows,
+      answeredDateRows,
+      chapterAccuracy,
+      weakKnowledgePoints,
+      examTrend,
+    ] = await Promise.all([
+      queryRows(
+        this.pool,
+        `SELECT COUNT(*) AS total_answered,
+                COALESCE(SUM(CASE WHEN is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                COALESCE(SUM(CASE WHEN DATE(answered_at) = CURRENT_DATE THEN 1 ELSE 0 END), 0) AS today_answered,
+                COALESCE(ROUND(AVG(elapsed_seconds)), 0) AS average_elapsed_seconds
+         FROM answer_records
+         WHERE user_id = ?`,
+        [userId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT COALESCE(SUM(CASE WHEN wrong_count > 0 AND correct_count = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+                COALESCE(SUM(CASE WHEN is_favorite = 1 THEN 1 ELSE 0 END), 0) AS favorite_count
+         FROM user_question_state
+         WHERE user_id = ?`,
+        [userId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT COUNT(DISTINCT q.id) AS count_value
+         FROM questions q
+         JOIN question_tag_map qtm ON qtm.question_id = q.id
+         JOIN question_tags qt ON qt.id = qtm.tag_id
+         JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+         WHERE qt.name = ? AND uqs.wrong_count > 0`,
+        [userId, HIGH_FREQUENCY_TAG]
+      ),
+      queryRows(this.pool, 'SELECT COUNT(*) AS count_value FROM questions'),
+      queryRows(this.pool, 'SELECT COUNT(DISTINCT question_id) AS count_value FROM answer_records WHERE user_id = ?', [userId]),
+      queryRows(
+        this.pool,
+        `SELECT DISTINCT DATE(answered_at) AS answered_date
+         FROM answer_records
+         WHERE user_id = ?
+         ORDER BY answered_date DESC`,
+        [userId]
+      ),
+      this.buildChapterAccuracy(userId),
+      this.buildWeakKnowledgePoints(userId),
+      this.buildExamTrend(userId),
+    ]);
+    const answerSummary = answerSummaryRows[0] ?? {};
+    const stateSummary = stateSummaryRows[0] ?? {};
+    const totalAnswered = Number(answerSummary.total_answered ?? 0);
+    const correctCount = Number(answerSummary.correct_count ?? 0);
+    const questionCount = Number(questionCountRows[0]?.count_value ?? 0);
+    const answeredQuestionCount = Number(answeredQuestionCountRows[0]?.count_value ?? 0);
+    const stats = {
       totalAnswered,
       correctRate: toRate(correctCount, totalAnswered),
-      wrongCount,
-      favoriteCount,
-      todayAnswered,
-      averageElapsedSeconds: totalAnswered === 0 ? 0 : Math.round(elapsedTotal / totalAnswered),
-      chapterAccuracy: await this.buildChapterAccuracy(userId),
-      weakKnowledgePoints: await this.buildWeakKnowledgePoints(userId),
-      examTrend: await this.buildExamTrend(userId),
+      wrongCount: Number(stateSummary.wrong_count ?? 0),
+      favoriteCount: Number(stateSummary.favorite_count ?? 0),
+      todayAnswered: Number(answerSummary.today_answered ?? 0),
+      averageElapsedSeconds: Number(answerSummary.average_elapsed_seconds ?? 0),
+      chapterAccuracy,
+      weakKnowledgePoints,
+      examTrend,
       highFrequencyWrongCount: Number(highFrequencyWrongRows[0]?.count_value ?? 0),
-      streakDays: calculateStreakDays(answerRows.map((row) => new Date(dateToIso(row.answered_at)))),
-      progressPercent: toRate(answeredQuestionCount, questionCount)
+      streakDays: calculateStreakDaysFromDateKeys(answeredDateRows.map((row) => dateToIso(row.answered_date).slice(0, 10))),
+      progressPercent: toRate(answeredQuestionCount, questionCount),
     };
+    this.statsCache.set(cacheKey, stats);
+    return stats;
   }
 
   async upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; targetScore?: number; reminderTime?: string | null }): Promise<StudyPlan> {
@@ -700,18 +731,175 @@ class MySqlRepository implements StudyRepository {
         questionId
       ]
     );
+    this.invalidateUserCaches(userId);
   }
 
-  private async getAllQuestionsForUser(userId: number): Promise<StudyQuestion[]> {
-    const rows = await queryRows(
+  private async selectQuestionRows(input: SearchQuestionsInput, options: { limit: number; offset: number; orderBy: string }): Promise<DbRow[]> {
+    const filters = this.buildQuestionFilterParts(input);
+    return queryRows(
       this.pool,
       `SELECT q.*, c.name AS chapter_name, kp.name AS knowledge_point_name
        FROM questions q
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
-       ORDER BY q.question_number ASC`
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       ${filters.whereSql}
+       ORDER BY ${options.orderBy}
+       LIMIT ? OFFSET ?`,
+      [input.userId, ...filters.params, limitSqlNumber(options.limit), limitSqlNumber(options.offset)]
     );
-    return this.hydrateQuestions(userId, rows);
+  }
+
+  private async selectPracticeQuestionIds(input: CreatePracticeInput, limit: number): Promise<number[]> {
+    const filters = this.buildQuestionFilterParts(input);
+    const orderBy = this.resolvePracticeOrderBy(input.mode);
+    const rows = await queryRows(
+      this.pool,
+      `SELECT q.id
+       FROM questions q
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       ${filters.whereSql}
+       ORDER BY ${orderBy}
+       LIMIT ?`,
+      [input.userId, ...filters.params, limitSqlNumber(limit)]
+    );
+    return rows.map((row) => Number(row.id));
+  }
+
+  private buildQuestionFilterParts(input: SearchQuestionsInput | CreatePracticeInput): { whereSql: string; params: unknown[] } {
+    const whereClauses: string[] = [];
+    const params: unknown[] = [];
+
+    if (input.chapter) {
+      whereClauses.push('c.name = ?');
+      params.push(input.chapter);
+    }
+    if (input.knowledgePoint) {
+      whereClauses.push('kp.name = ?');
+      params.push(input.knowledgePoint);
+    }
+    if (input.type) {
+      whereClauses.push('q.type = ?');
+      params.push(input.type);
+    }
+    if (input.difficulty) {
+      whereClauses.push('q.difficulty = ?');
+      params.push(input.difficulty);
+    }
+    if ('source' in input && input.source) {
+      whereClauses.push('q.source_type = ?');
+      params.push(input.source);
+    }
+    if (input.tag) {
+      whereClauses.push(tagExistsSql());
+      params.push(input.tag);
+    }
+    if (input.keyword) {
+      const keywordPattern = `%${escapeSqlLike(input.keyword.toLocaleLowerCase())}%`;
+      whereClauses.push(`(
+        LOWER(q.question_text) LIKE ? ESCAPE '\\\\'
+        OR LOWER(q.explanation) LIKE ? ESCAPE '\\\\'
+        OR LOWER(q.reference_answer) LIKE ? ESCAPE '\\\\'
+        OR LOWER(c.name) LIKE ? ESCAPE '\\\\'
+        OR LOWER(kp.name) LIKE ? ESCAPE '\\\\'
+        OR LOWER(q.source_type) LIKE ? ESCAPE '\\\\'
+        OR EXISTS (
+          SELECT 1
+          FROM question_tag_map keyword_qtm
+          JOIN question_tags keyword_qt ON keyword_qt.id = keyword_qtm.tag_id
+          WHERE keyword_qtm.question_id = q.id AND LOWER(keyword_qt.name) LIKE ? ESCAPE '\\\\'
+        )
+      )`);
+      params.push(keywordPattern, keywordPattern, keywordPattern, keywordPattern, keywordPattern, keywordPattern, keywordPattern);
+    }
+
+    if ('scope' in input && input.scope) {
+      this.addQuestionScopeFilter(input.scope, whereClauses);
+    }
+    if ('mode' in input) {
+      this.addPracticeModeFilter(input, whereClauses);
+    }
+    if ('skipMastered' in input && input.skipMastered) {
+      whereClauses.push("COALESCE(uqs.mastery, '') <> '掌握'");
+    }
+
+    return {
+      whereSql: whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '',
+      params,
+    };
+  }
+
+  private addQuestionScopeFilter(scope: NonNullable<SearchQuestionsInput['scope']>, whereClauses: string[]): void {
+    if (scope === 'wrong') {
+      whereClauses.push('COALESCE(uqs.wrong_count, 0) > 0');
+    }
+    if (scope === 'favorite') {
+      whereClauses.push('COALESCE(uqs.is_favorite, 0) = 1');
+    }
+    if (scope === 'unattempted') {
+      whereClauses.push('COALESCE(uqs.answered_count, 0) = 0');
+    }
+    if (scope === 'highFrequency') {
+      whereClauses.push(highFrequencyExistsSql());
+    }
+    if (scope === 'highFrequencyWrong') {
+      whereClauses.push(`${highFrequencyExistsSql()} AND COALESCE(uqs.wrong_count, 0) > 0`);
+    }
+    if (scope === 'reviewDue') {
+      whereClauses.push('uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW()');
+    }
+    if (scope === 'cramPack') {
+      whereClauses.push(cramPackWhereSql());
+    }
+  }
+
+  private addPracticeModeFilter(input: CreatePracticeInput, whereClauses: string[]): void {
+    if (input.mode === 'wrong') {
+      whereClauses.push('COALESCE(uqs.wrong_count, 0) > 0');
+    }
+    if (input.mode === 'favorite') {
+      whereClauses.push('COALESCE(uqs.is_favorite, 0) = 1');
+    }
+    if (input.mode === 'unattempted') {
+      whereClauses.push('COALESCE(uqs.answered_count, 0) = 0');
+    }
+    if (input.mode === 'highFrequency') {
+      whereClauses.push(highFrequencyExistsSql());
+    }
+    if (input.mode === 'highFrequencyWrong') {
+      whereClauses.push(`${highFrequencyExistsSql()} AND COALESCE(uqs.wrong_count, 0) > 0`);
+    }
+    if (input.mode === 'reviewDue') {
+      whereClauses.push('uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW()');
+    }
+    if (input.mode === 'cramPack') {
+      whereClauses.push(cramPackWhereSql());
+    }
+    if (input.mode === 'repeat') {
+      whereClauses.push("COALESCE(uqs.mastery, '') <> '掌握'");
+    }
+  }
+
+  private resolvePracticeOrderBy(mode: PracticeMode): string {
+    if (mode === 'random' || mode === 'highFrequency' || mode === 'highFrequencyWrong' || mode === 'reviewDue') {
+      return SQL_RANDOM_QUESTION_ORDER;
+    }
+    if (mode === 'cramPack') {
+      return SQL_CRAM_PACK_PRIORITY_ORDER;
+    }
+    return SQL_ASCENDING_QUESTION_ORDER;
+  }
+
+  private invalidateUserCaches(userId: number): void {
+    this.categoriesCache.delete(getUserCacheKey('categories', userId));
+    this.statsCache.delete(getUserCacheKey('stats', userId));
+  }
+
+  private clearUserCaches(): void {
+    this.categoriesCache.clear();
+    this.statsCache.clear();
   }
 
   private async getQuestionsByIdsForUser(userId: number, questionIds: number[]): Promise<Map<number, StudyQuestion>> {
@@ -995,64 +1183,6 @@ class MySqlRepository implements StudyRepository {
     }
   }
 
-  private applyQuestionFilters<T extends StudyQuestion>(questions: T[], input: SearchQuestionsInput | CreatePracticeInput): T[] {
-    let filteredQuestions = questions;
-    if (input.chapter) {
-      filteredQuestions = filteredQuestions.filter((question) => question.chapter === input.chapter);
-    }
-    if (input.knowledgePoint) {
-      filteredQuestions = filteredQuestions.filter((question) => question.knowledgePoint === input.knowledgePoint);
-    }
-    if (input.type) {
-      filteredQuestions = filteredQuestions.filter((question) => question.type === input.type);
-    }
-    if (input.difficulty) {
-      filteredQuestions = filteredQuestions.filter((question) => question.difficulty === input.difficulty);
-    }
-    if ('source' in input && input.source) {
-      filteredQuestions = filteredQuestions.filter((question) => question.source === input.source);
-    }
-    if (input.tag) {
-      filteredQuestions = filteredQuestions.filter((question) => question.tags.includes(input.tag!));
-    }
-    if (input.keyword) {
-      const keyword = input.keyword.toLocaleLowerCase();
-      filteredQuestions = filteredQuestions.filter((question) => [
-        question.question,
-        question.explanation,
-        question.referenceAnswer,
-        question.chapter,
-        question.knowledgePoint,
-        question.source,
-        ...question.tags
-      ].join(' ').toLocaleLowerCase().includes(keyword));
-    }
-    if ('scope' in input && input.scope) {
-      if (input.scope === 'wrong') {
-        filteredQuestions = filteredQuestions.filter((question) => question.state.wrongCount > 0);
-      }
-      if (input.scope === 'favorite') {
-        filteredQuestions = filteredQuestions.filter((question) => question.state.isFavorite);
-      }
-      if (input.scope === 'unattempted') {
-        filteredQuestions = filteredQuestions.filter((question) => question.state.answeredCount === 0);
-      }
-      if (input.scope === 'highFrequency') {
-        filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频'));
-      }
-      if (input.scope === 'highFrequencyWrong') {
-        filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
-      }
-      if (input.scope === 'reviewDue') {
-        filteredQuestions = filteredQuestions.filter((question) => isReviewDue(question.state));
-      }
-      if (input.scope === 'cramPack') {
-        filteredQuestions = filteredQuestions.filter(isCramPackQuestion).sort(compareCramPackPriority);
-      }
-    }
-    return filteredQuestions;
-  }
-
   private async addInteraction(
     tableName: 'question_notes' | 'question_feedback' | 'question_comments',
     input: { userId: number; questionId: number; content: string }
@@ -1086,6 +1216,49 @@ async function queryRows(pool: Pool, sql: string, params: unknown[] = []): Promi
   return rows as DbRow[];
 }
 
+function tagExistsSql(): string {
+  return `EXISTS (
+    SELECT 1
+    FROM question_tag_map tag_filter_qtm
+    JOIN question_tags tag_filter_qt ON tag_filter_qt.id = tag_filter_qtm.tag_id
+    WHERE tag_filter_qtm.question_id = q.id AND tag_filter_qt.name = ?
+  )`;
+}
+
+function highFrequencyExistsSql(): string {
+  return `EXISTS (
+    SELECT 1
+    FROM question_tag_map high_frequency_qtm
+    JOIN question_tags high_frequency_qt ON high_frequency_qt.id = high_frequency_qtm.tag_id
+    WHERE high_frequency_qtm.question_id = q.id AND high_frequency_qt.name = '${HIGH_FREQUENCY_TAG}'
+  )`;
+}
+
+function cramPackWhereSql(): string {
+  return `(
+    COALESCE(uqs.is_important, 0) = 1
+    OR COALESCE(uqs.wrong_count, 0) > 0
+    OR uqs.mastery IN ('不会', '模糊')
+    OR ${highFrequencyExistsSql()}
+    OR (uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW())
+  )`;
+}
+
+function escapeSqlLike(value: string): string {
+  return value.replace(/[\\%_]/gu, (character) => `\\${character}`);
+}
+
+function limitSqlNumber(value: number): number {
+  if (!Number.isFinite(value)) {
+    return DEFAULT_SEARCH_LIMIT;
+  }
+  return Math.max(0, Math.min(PRACTICE_LIMITS.MAX_ALLOWED, Math.trunc(value)));
+}
+
+function getUserCacheKey(namespace: string, userId: number): string {
+  return `${namespace}:${userId}`;
+}
+
 function parseJsonNumberArray(value: unknown): number[] {
   if (typeof value !== 'string') {
     return [];
@@ -1110,10 +1283,6 @@ function createDefaultState(questionId: number): QuestionState {
     answeredCount: 0,
     lastAnsweredAt: null
   };
-}
-
-function shuffleItems<T>(items: T[]): T[] {
-  return [...items].sort(() => Math.random() - 0.5);
 }
 
 function toRate(correctCount: number, totalCount: number): number {
@@ -1156,46 +1325,8 @@ function mapInteraction(row: DbRow): QuestionInteraction {
   };
 }
 
-function isReviewDue(state: QuestionState): boolean {
-  return Boolean(state.nextReviewAt && Date.parse(state.nextReviewAt) <= Date.now());
-}
-
-function isCramPackQuestion(question: StudyQuestion): boolean {
-  return question.state.isImportant
-    || question.state.wrongCount > 0
-    || question.state.mastery === '不会'
-    || question.state.mastery === '模糊'
-    || question.tags.includes('高频')
-    || isReviewDue(question.state);
-}
-
-function compareCramPackPriority(leftQuestion: StudyQuestion, rightQuestion: StudyQuestion): number {
-  return cramPackPriority(rightQuestion) - cramPackPriority(leftQuestion);
-}
-
-function cramPackPriority(question: StudyQuestion): number {
-  let priority = 0;
-  if (isReviewDue(question.state)) {
-    priority += 100;
-  }
-  if (question.state.isImportant) {
-    priority += 80;
-  }
-  priority += question.state.wrongCount * 12;
-  if (question.tags.includes('高频')) {
-    priority += 30;
-  }
-  if (question.state.mastery === '不会') {
-    priority += 25;
-  }
-  if (question.state.mastery === '模糊') {
-    priority += 15;
-  }
-  return priority;
-}
-
-function calculateStreakDays(answeredDates: Date[]): number {
-  const answeredDaySet = new Set(answeredDates.map((date) => date.toISOString().slice(0, 10)));
+function calculateStreakDaysFromDateKeys(answeredDateKeys: string[]): number {
+  const answeredDaySet = new Set(answeredDateKeys);
   let streakDays = 0;
   const cursor = new Date();
   while (answeredDaySet.has(cursor.toISOString().slice(0, 10))) {
