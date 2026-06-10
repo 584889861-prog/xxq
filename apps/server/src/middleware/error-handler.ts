@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { z } from 'zod';
-import { AppError, ConflictError } from '../core/errors.js';
+import { AppError } from '../core/errors.js';
 import { logger } from '../infra/logger.js';
 
 const INTERNAL_ERROR_MESSAGE = '服务器内部错误';
@@ -17,11 +17,6 @@ export function handleError(error: unknown, request: Request, response: Response
       ...(error.code ? { code: error.code } : {}),
       message: error.expose ? error.message : INTERNAL_ERROR_MESSAGE,
     });
-    return;
-  }
-
-  if (error instanceof Error && error.name === ConflictError.name) {
-    response.status(409).json({ message: error.message });
     return;
   }
 

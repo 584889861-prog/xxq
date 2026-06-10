@@ -1,7 +1,7 @@
 import { createApp } from './app.js';
 import { createOpenAiCompatibleAssistant } from './ai/openai-compatible-client.js';
 import { loadConfig } from './config.js';
-import { createMySqlPool, createMySqlSessionStore } from './db/connection.js';
+import { createMySqlPool, createMySqlSessionStore, getMySqlPoolMetrics } from './db/connection.js';
 import { createMySqlRepository } from './db/mysql-repository.js';
 import { logger } from './infra/logger.js';
 import { registerGracefulShutdown } from './infra/shutdown.js';
@@ -22,6 +22,9 @@ const app = createApp({
   trustProxy: process.env.NODE_ENV === 'production' ? 1 : undefined,
   healthCheck: async () => {
     await pool.query('SELECT 1');
+    return {
+      pool: getMySqlPoolMetrics(pool),
+    };
   },
 });
 

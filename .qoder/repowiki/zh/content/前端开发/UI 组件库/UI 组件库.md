@@ -7,6 +7,9 @@
 - [apps/web/src/styles.css](file://apps/web/src/styles.css)
 - [apps/web/package.json](file://apps/web/package.json)
 - [apps/web/src/api/client.ts](file://apps/web/src/api/client.ts)
+- [apps/web/src/responsive.ts](file://apps/web/src/responsive.ts)
+- [apps/web/src/motion.tsx](file://apps/web/src/motion.tsx)
+- [docs/frontend-design-spec.md](file://docs/frontend-design-spec.md)
 - [apps/server/src/db/repository.ts](file://apps/server/src/db/repository.ts)
 - [apps/server/src/core/types.ts](file://apps/server/src/core/types.ts)
 </cite>
@@ -17,6 +20,7 @@
 - 新增 antd-mobile 移动端组件：NavBar、TabBar、Button、Card、Form 等
 - 引入响应式桌面/移动端双架构设计
 - 更新组件库依赖结构和样式适配
+- 实施严格的设计规范约束和组件使用规范
 
 ## 目录
 1. [简介](#简介)
@@ -26,17 +30,18 @@
 5. [详细组件分析](#详细组件分析)
 6. [新组件体系](#新组件体系)
 7. [响应式架构](#响应式架构)
-8. [依赖关系分析](#依赖关系分析)
-9. [性能考量](#性能考量)
-10. [故障排查指南](#故障排查指南)
-11. [结论](#结论)
-12. [附录](#附录)
+8. [设计规范约束](#设计规范约束)
+9. [依赖关系分析](#依赖关系分析)
+10. [性能考量](#性能考量)
+11. [故障排查指南](#故障排查指南)
+12. [结论](#结论)
+13. [附录](#附录)
 
 ## 简介
-本文件为 XiaoQiqiao 学习平台的 UI 组件库文档，聚焦于全新的组件化架构设计。平台现已采用 Ant Design Pro 组件体系与 antd-mobile 移动端组件相结合的混合架构，提供桌面端专业工作台与移动端便捷体验的双重支持。文档涵盖核心交互组件（QuestionViewer、AnswerControl、ImageGallery）以及新增的 ProLayout、ProCard、StatisticCard 等专业组件的设计与使用方法。
+本文件为 XiaoQiqiao 学习平台的 UI 组件库文档，聚焦于全新的组件化架构设计。平台现已采用 Ant Design Pro 组件体系与 antd-mobile 移动端组件相结合的混合架构，提供桌面端专业工作台与移动端便捷体验的双重支持。文档涵盖核心交互组件（QuestionViewer、AnswerControl、ImageGallery）以及新增的 ProLayout、ProCard、StatisticCard 等专业组件的设计与使用方法，严格遵循前端设计规范约束。
 
 ## 项目结构
-Web 前端采用 React + TypeScript 构建，集成 Ant Design Pro 和 antd-mobile 双组件体系。应用通过 main.tsx 挂载 App，App.tsx 实现响应式桌面/移动端双架构，styles.css 统一管理样式，API 类型定义位于 api/client.ts，服务端类型与仓储接口位于 server 侧。
+Web 前端采用 React + TypeScript 构建，集成 Ant Design Pro 和 antd-mobile 双组件体系。应用通过 main.tsx 挂载 App，App.tsx 实现响应式桌面/移动端双架构，styles.css 统一管理样式，API 类型定义位于 api/client.ts，服务端类型与仓储接口位于 server 侧。整个架构严格遵循前端设计规范，确保组件使用的一致性和可维护性。
 
 ```mermaid
 graph TB
@@ -44,48 +49,60 @@ subgraph "浏览器"
 M["main.tsx<br/>应用入口"]
 A["App.tsx<br/>主应用与面板"]
 S["styles.css<br/>全局样式"]
-end
+MO["motion.tsx<br/>动效组件"]
+R["responsive.ts<br/>响应式钩子"]
+END
 subgraph "Ant Design Pro 组件"
 PL["ProLayout<br/>布局容器"]
 PC["ProCard<br/>卡片容器"]
 SC["StatisticCard<br/>统计卡片"]
 PF["ProForm<br/>表单组件"]
-end
+PFC["ProFormText<br/>文本输入"]
+PFD["ProFormDigit<br/>数字输入"]
+PFTA["ProFormTextArea<br/>文本域"]
+END
 subgraph "Ant Design Mobile 组件"
 NB["NavBar<br/>导航栏"]
 TB["TabBar<br/>底部导航"]
 MB["MobileButton<br/>移动按钮"]
 MC["MobileCard<br/>移动卡片"]
 MF["MobileForm<br/>移动表单"]
-end
+MI["MobileInput<br/>移动输入"]
+END
 subgraph "服务端"
-R["repository.ts<br/>仓储接口/类型"]
+REP["repository.ts<br/>仓储接口/类型"]
 T["types.ts<br/>核心类型"]
-end
+END
 M --> A
 A --> S
+A --> MO
+A --> R
 A --> PL
 A --> PC
 A --> SC
 A --> PF
+A --> PFC
+A --> PFD
+A --> PFTA
 A --> NB
 A --> TB
 A --> MB
 A --> MC
 A --> MF
-A --> R
-R --> T
+A --> MI
+A --> REP
+REP --> T
 ```
 
 **图表来源**
 - [apps/web/src/main.tsx:1-18](file://apps/web/src/main.tsx#L1-L18)
-- [apps/web/src/App.tsx:1-54](file://apps/web/src/App.tsx#L1-L54)
+- [apps/web/src/App.tsx:1-58](file://apps/web/src/App.tsx#L1-L58)
 - [apps/web/src/styles.css:155-200](file://apps/web/src/styles.css#L155-L200)
 - [apps/web/package.json:14-25](file://apps/web/package.json#L14-L25)
 
 **章节来源**
 - [apps/web/src/main.tsx:1-18](file://apps/web/src/main.tsx#L1-L18)
-- [apps/web/src/App.tsx:1-54](file://apps/web/src/App.tsx#L1-L54)
+- [apps/web/src/App.tsx:1-58](file://apps/web/src/App.tsx#L1-L58)
 - [apps/web/src/styles.css:155-200](file://apps/web/src/styles.css#L155-L200)
 - [apps/web/package.json:14-25](file://apps/web/package.json#L14-L25)
 
@@ -104,14 +121,19 @@ R --> T
   - 职责：展示与当前上下文相关的图片资源
   - 关键 props：images
   - 关键行为：遍历 images 渲染 img 标签；当 images 为空返回 null
+- HtmlContentWithImages
+  - 职责：渲染 HTML 文本并自动补充缺失的图片
+  - 关键 props：className、html、images
+  - 关键行为：过滤出 HTML 中未包含的图片，交给 ImageGallery 渲染
 
 **章节来源**
-- [apps/web/src/App.tsx:1367-1425](file://apps/web/src/App.tsx#L1367-L1425)
-- [apps/web/src/App.tsx:1477-1544](file://apps/web/src/App.tsx#L1477-L1544)
-- [apps/web/src/App.tsx:1459-1471](file://apps/web/src/App.tsx#L1459-L1471)
+- [apps/web/src/App.tsx:1372-1430](file://apps/web/src/App.tsx#L1372-L1430)
+- [apps/web/src/App.tsx:1482-1549](file://apps/web/src/App.tsx#L1482-L1549)
+- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
+- [apps/web/src/App.tsx:1453-1462](file://apps/web/src/App.tsx#L1453-L1462)
 
 ## 架构总览
-下图展示应用主流程：用户登录后进入仪表盘，选择练习/考试模式，进入对应面板；面板内通过 QuestionViewer 展示题目，AnswerControl 处理答案输入，ImageGallery 展示图片；同时支持收藏、标记、AI 辅助、互动记录等功能。新架构采用 ProLayout 作为桌面端主要布局容器，antd-mobile 的 NavBar 和 TabBar 作为移动端导航基础。
+下图展示应用主流程：用户登录后进入仪表盘，选择练习/考试模式，进入对应面板；面板内通过 QuestionViewer 展示题目，AnswerControl 处理答案输入，ImageGallery 展示图片；同时支持收藏、标记、AI 辅助、互动记录等功能。新架构采用 ProLayout 作为桌面端主要布局容器，antd-mobile 的 NavBar 和 TabBar 作为移动端导航基础，严格遵循设计规范约束。
 
 ```mermaid
 graph TB
@@ -123,19 +145,28 @@ E["考试面板<br/>ExamPanel"]
 QV["QuestionViewer"]
 AC["AnswerControl"]
 IG["ImageGallery"]
+HCI["HtmlContentWithImages"]
 subgraph "桌面端 ProLayout 架构"
 PL["ProLayout<br/>主布局容器"]
 PC1["ProCard<br/>统计卡片"]
 PC2["ProCard<br/>图表卡片"]
 SC["StatisticCard<br/>指标卡片"]
-end
+PF["ProForm<br/>表单组件"]
+PFT["ProFormText<br/>文本输入"]
+PFD["ProFormDigit<br/>数字输入"]
+PFTA["ProFormTextArea<br/>文本域"]
+END
 subgraph "移动端 Mobile 架构"
 NB["NavBar<br/>导航栏"]
 TB["TabBar<br/>底部导航"]
 MB["MobileButton<br/>移动按钮"]
 MC["MobileCard<br/>移动卡片"]
 MF["MobileForm<br/>移动表单"]
-end
+MI["MobileInput<br/>移动输入"]
+END
+subgraph "设计规范约束"
+SPEC["frontend-design-spec.md<br/>设计规范"]
+END
 U --> L
 L --> D
 D --> P
@@ -144,18 +175,27 @@ P --> QV
 E --> QV
 QV --> AC
 QV --> IG
+QV --> HCI
 PL --> PC1
 PL --> PC2
 SC --> PC1
+PF --> PFT
+PF --> PFD
+PF --> PFTA
 NB --> MB
 NB --> MC
 TB --> MF
+TB --> MI
+SPEC --> PL
+SPEC --> NB
+SPEC --> PF
 ```
 
 **图表来源**
 - [apps/web/src/App.tsx:368-446](file://apps/web/src/App.tsx#L368-L446)
 - [apps/web/src/App.tsx:441-484](file://apps/web/src/App.tsx#L441-L484)
-- [apps/web/src/App.tsx:2048-2052](file://apps/web/src/App.tsx#L2048-L2052)
+- [apps/web/src/App.tsx:2053-2057](file://apps/web/src/App.tsx#L2053-L2057)
+- [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)
 
 ## 详细组件分析
 
@@ -185,7 +225,7 @@ TB --> MF
   - QuestionViewer -> ImageGallery：向下传递题干/答案/解析中的图片
 
 **章节来源**
-- [apps/web/src/App.tsx:1367-1425](file://apps/web/src/App.tsx#L1367-L1425)
+- [apps/web/src/App.tsx:1372-1430](file://apps/web/src/App.tsx#L1372-L1430)
 
 ### AnswerControl 组件
 - 功能要点
@@ -206,7 +246,7 @@ TB --> MF
   - 与 ImageGallery 协作展示选项图片
 
 **章节来源**
-- [apps/web/src/App.tsx:1477-1544](file://apps/web/src/App.tsx#L1477-L1544)
+- [apps/web/src/App.tsx:1482-1549](file://apps/web/src/App.tsx#L1482-L1549)
 
 ### ImageGallery 组件
 - 功能要点
@@ -218,7 +258,7 @@ TB --> MF
   - 由 QuestionViewer/HtmlContentWithImages 调用，展示题干/选项/答案/解析中的图片
 
 **章节来源**
-- [apps/web/src/App.tsx:1459-1471](file://apps/web/src/App.tsx#L1459-L1471)
+- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
 
 ### HtmlContentWithImages 组件
 - 功能要点
@@ -231,7 +271,7 @@ TB --> MF
   - 过滤出 HTML 中未包含的图片，交给 ImageGallery 渲染
 
 **章节来源**
-- [apps/web/src/App.tsx:1448-1457](file://apps/web/src/App.tsx#L1448-L1457)
+- [apps/web/src/App.tsx:1453-1462](file://apps/web/src/App.tsx#L1453-L1462)
 
 ## 新组件体系
 
@@ -288,13 +328,19 @@ TB --> MF
   - 主题色系适配
 
 **章节来源**
-- [apps/web/src/App.tsx:2048-2052](file://apps/web/src/App.tsx#L2048-L2052)
+- [apps/web/src/App.tsx:2053-2057](file://apps/web/src/App.tsx#L2053-L2057)
 
-### ProForm 组件
-- 功能要点
+### ProForm 组件系列
+- ProForm
   - 专业表单组件，支持多种字段类型
   - 提供表单验证、提交控制等功能
   - 与 Ant Design Form 集成
+- ProFormText
+  - 文本输入表单字段
+- ProFormDigit
+  - 数字输入表单字段
+- ProFormTextArea
+  - 多行文本输入表单字段
 - 属性接口
   - submitter: SubmitterProps
   - layout: FormLayout
@@ -307,6 +353,10 @@ TB --> MF
 
 **章节来源**
 - [apps/web/src/App.tsx:1696-1722](file://apps/web/src/App.tsx#L1696-L1722)
+- [apps/web/src/App.tsx:1701-1727](file://apps/web/src/App.tsx#L1701-L1727)
+- [apps/web/src/App.tsx:1714-1720](file://apps/web/src/App.tsx#L1714-L1720)
+- [apps/web/src/App.tsx:1881-1907](file://apps/web/src/App.tsx#L1881-L1907)
+- [apps/web/src/App.tsx:1913-1942](file://apps/web/src/App.tsx#L1913-L1942)
 
 ## 响应式架构
 
@@ -333,6 +383,7 @@ TB --> MF
   - MobileButton：移动按钮
   - MobileCard：移动卡片
   - MobileForm：移动表单
+  - MobileInput：移动输入
 - 特点
   - 触摸友好的交互设计
   - 底部导航栏
@@ -342,12 +393,53 @@ TB --> MF
 **章节来源**
 - [apps/web/src/App.tsx:441-484](file://apps/web/src/App.tsx#L441-L484)
 
+### 响应式钩子（useIsMobile）
+- 功能要点
+  - 提供统一的响应式判断逻辑
+  - 基于 ahooks 的 configResponsive 实现
+  - 支持桌面端断点：761px及以上
+  - 支持移动端断点：760px及以下
+- 属性接口
+  - 返回 boolean 值表示是否为移动端
+
+**章节来源**
+- [apps/web/src/responsive.ts:1-18](file://apps/web/src/responsive.ts#L1-L18)
+
+## 设计规范约束
+平台严格遵循前端设计规范，确保组件使用的一致性和可维护性：
+
+### 组件使用约束
+1. PC 外壳必须使用 `ProLayout` 和 `PageContainer`，页面内容使用 `ProCard`、`StatisticCard`、`ProForm` 系列组件组织
+2. 移动端外壳必须使用 `NavBar` 和 `TabBar`，移动登录与移动表单使用 `antd-mobile` 的 `Card`、`Form`、`Input`、`Button`
+3. 图表必须使用 `@ant-design/charts`，禁止继续使用手写 SVG/CSS 柱状图、折线图、仪表盘
+4. 表单输入、选择器、按钮、分段控制、反馈提示必须使用 Ant Design 或 Ant Design Mobile 组件
+5. 禁止在业务页面直接使用原生 `<button>`、`<input>`、`<select>`、`<textarea>`
+6. 禁止恢复旧的自研 `shell`、`sidebar`、`main`、`brand`、`mobileMorePanel` 导航壳层
+7. 图标按钮优先使用组件库按钮承载 `lucide-react` 图标，并提供清晰文本或 `title`
+8. 空状态使用统一 `EmptyPanel` 或组件库空状态，不在页面内写临时说明块
+9. 动效必须通过 `apps/web/src/motion.tsx` 的 `MotionPage`、`MotionList`、`MotionValue` 封装使用
+10. 禁止在业务页面直接散落 `rc-queue-anim` / `rc-tween-one` 参数；新增动效先扩展封装
+11. 响应式判断、键盘事件、事件监听等通用 Hook 优先使用 ahooks；业务页面不得直接手写 `matchMedia`、`addEventListener`、`removeEventListener`
+12. 移动端断点必须通过 `apps/web/src/responsive.ts` 暴露，禁止在页面组件中重复维护媒体查询字符串
+
+### 设计价值观
+1. 自然：界面要贴合刷题、复习、考试、统计的真实工作流，减少刻意装饰和营销式表达
+2. 确定：所有操作必须给出清晰反馈；登录过期、提交失败、AI 生成失败等状态不能沉默
+3. 意义感：优先展示对学习决策有用的信息，如正确率、待复习、弱项、趋势，而不是堆叠装饰性指标
+4. 生长性：新增页面必须复用同一套布局、表单、按钮、反馈和图表模式，避免重新发明局部 UI
+
+**章节来源**
+- [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)
+- [docs/frontend-design-spec.md:18-36](file://docs/frontend-design-spec.md#L18-L36)
+
 ## 依赖关系分析
 - 组件依赖
-  - Ant Design Pro：@ant-design/pro-components（ProLayout、ProCard、StatisticCard、ProForm）
+  - Ant Design Pro：@ant-design/pro-components（ProLayout、ProCard、StatisticCard、ProForm 系列）
   - Ant Design：antd（基础组件库）
   - Ant Design Mobile：antd-mobile（移动端组件库）
   - 图表组件：@ant-design/charts（Gauge、Column、Line）
+  - 动效组件：rc-queue-anim、rc-tween-one（Ant Motion 组件体系）
+  - 通用 Hook：ahooks（响应式、事件监听等）
 - 类型依赖
   - Web 前端使用 api/client.ts 中的 StudyQuestion、QuestionImage、QuestionOption 等类型
   - 服务端 repository.ts 定义了 StudyQuestion、PracticeSession、ExamSession、ExamReport、StudyStats 等接口，供前端通过 apiRequest 获取
@@ -373,10 +465,15 @@ TB --> MF
 - 状态管理
   - 组件状态隔离，避免全局状态污染
   - 条件渲染减少不必要的组件实例化
+- 动效性能
+  - 支持系统 `prefers-reduced-motion` 设置
+  - 用户偏好减少动画时直接渲染静态内容
+  - 动效使用 ahooks 封装，避免内存泄漏
 
 **章节来源**
-- [apps/web/src/App.tsx:1459-1471](file://apps/web/src/App.tsx#L1459-L1471)
+- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
 - [apps/web/src/styles.css:430-484](file://apps/web/src/styles.css#L430-L484)
+- [apps/web/src/motion.tsx:6-14](file://apps/web/src/motion.tsx#L6-L14)
 
 ## 故障排查指南
 - ProLayout 组件问题
@@ -393,17 +490,25 @@ TB --> MF
 - 答案无法提交
   - 确认 PracticePanel/ExamPanel 的提交逻辑是否被禁用（如考试倒计时结束或已交卷）
   - 检查 AnswerControl 的 disabled 状态
-- 交互异常
-  - 检查 onSelectedAnswersChange 回调链路是否正确传递
-  - 确认父组件状态更新逻辑（如 PracticePanel 的 selectedAnswers/answeredQuestions）
+- 组件规范违规
+  - 检查是否使用了原生 HTML 元素而非组件库组件
+  - 确认是否遵循了设计规范约束
+  - 验证响应式断点是否通过响应式钩子实现
+- 动效问题
+  - 检查是否使用了正确的动效组件封装
+  - 确认系统动画偏好设置
+  - 验证动效事件监听是否通过 ahooks 实现
 
 **章节来源**
-- [apps/web/src/App.tsx:1367-1425](file://apps/web/src/App.tsx#L1367-L1425)
-- [apps/web/src/App.tsx:1477-1544](file://apps/web/src/App.tsx#L1477-L1544)
-- [apps/web/src/App.tsx:1459-1471](file://apps/web/src/App.tsx#L1459-L1471)
+- [apps/web/src/App.tsx:1372-1430](file://apps/web/src/App.tsx#L1372-L1430)
+- [apps/web/src/App.tsx:1482-1549](file://apps/web/src/App.tsx#L1482-L1549)
+- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
+- [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)
 
 ## 结论
-本文档系统梳理了 XiaoQiqiao 学习平台 UI 组件库的全新架构设计，包括原有的 QuestionViewer、AnswerControl、ImageGallery 核心组件，以及新增的 Ant Design Pro 组件体系（ProLayout、ProCard、StatisticCard、ProForm）和 antd-mobile 移动端组件（NavBar、TabBar、MobileButton、MobileCard、MobileForm）。新架构实现了桌面端专业工作台与移动端便捷体验的双重支持，提供了响应式、可扩展的组件化解决方案。遵循本文的最佳实践，前端开发者可以高效地利用这些专业组件，构建高质量的学习平台界面。
+本文档系统梳理了 XiaoQiqiao 学习平台 UI 组件库的全新架构设计，包括原有的 QuestionViewer、AnswerControl、ImageGallery 核心组件，以及新增的 Ant Design Pro 组件体系（ProLayout、ProCard、StatisticCard、ProForm 系列）和 antd-mobile 移动端组件（NavBar、TabBar、MobileButton、MobileCard、MobileForm、MobileInput）。新架构实现了桌面端专业工作台与移动端便捷体验的双重支持，提供了响应式、可扩展的组件化解决方案。
+
+严格的设计规范约束确保了组件使用的一致性和可维护性，包括组件使用约束、设计价值观、设计原则落地等。遵循本文的最佳实践，前端开发者可以高效地利用这些专业组件，构建高质量的学习平台界面，同时确保符合平台的设计规范要求。
 
 ## 附录
 
@@ -424,8 +529,14 @@ TB --> MF
   - ProLayout + ProCard + StatisticCard 实现专业仪表盘
   - antd-mobile 组件实现移动端原生体验
   - 条件渲染实现响应式组件切换
+- 设计规范遵循
+  - 严格使用组件库组件而非原生元素
+  - 遵循统一的组件使用约束
+  - 通过响应式钩子实现响应式判断
+  - 使用封装的动效组件确保性能
 
 **章节来源**
 - [apps/web/src/styles.css:430-484](file://apps/web/src/styles.css#L430-L484)
-- [apps/web/src/App.tsx:1459-1471](file://apps/web/src/App.tsx#L1459-L1471)
-- [apps/web/src/App.tsx:2048-2052](file://apps/web/src/App.tsx#L2048-L2052)
+- [apps/web/src/App.tsx:1464-1476](file://apps/web/src/App.tsx#L1464-L1476)
+- [apps/web/src/App.tsx:2053-2057](file://apps/web/src/App.tsx#L2053-L2057)
+- [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)

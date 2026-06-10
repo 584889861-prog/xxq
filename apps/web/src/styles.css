@@ -38,6 +38,18 @@ button:not(.ant-btn):not(.adm-button) {
   place-items: center;
 }
 
+.appErrorBoundary {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.bootSpinContent {
+  width: 128px;
+  height: 72px;
+}
+
 .loginPage {
   background: linear-gradient(135deg, #22324a, #2f6f73 55%, #d58b36);
 }
@@ -108,7 +120,7 @@ button:not(.ant-btn):not(.adm-button) {
 }
 
 .loginPanel h1,
-.pageHeader h1 {
+.pageHeaderTitle.ant-typography {
   margin: 0;
   letter-spacing: 0;
 }
@@ -167,6 +179,10 @@ button:not(.ant-btn):not(.adm-button) {
 
 .proAppContent {
   min-width: 0;
+}
+
+.appBreadcrumb {
+  margin-bottom: 12px;
 }
 
 .proMenuItem {
@@ -235,9 +251,16 @@ button:not(.ant-btn):not(.adm-button) {
   min-width: 56px;
 }
 
-.mobileQuestionBar,
-.mobileAnswerDrawer {
+.mobileQuestionBar {
   display: none;
+}
+
+.mobileAnswerSheet .ant-drawer-body {
+  padding: 14px;
+}
+
+.mobileAnswerSheet .answerBox {
+  margin-top: 0;
 }
 
 section {
@@ -255,19 +278,25 @@ section {
   margin-bottom: 18px;
 }
 
-.pageHeader h1 {
-  font-size: 28px;
+.pageHeaderCopy {
+  min-width: 0;
 }
 
-.pageHeader span {
+.pageHeaderTitle.ant-typography {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.pageHeaderSubtitle.ant-typography {
   color: #617083;
 }
 
 .metricGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
   margin-bottom: 18px;
+}
+
+.metricGrid .ant-col {
+  min-width: 0;
 }
 
 .metric,
@@ -280,17 +309,21 @@ section {
 
 .metric {
   min-height: 96px;
-  padding: 18px;
-  display: grid;
-  gap: 8px;
 }
 
-.metric span {
+.metric .ant-card-body {
+  padding: 18px;
+}
+
+.metric .ant-statistic-title {
+  margin-bottom: 8px;
   color: #617083;
 }
 
-.metric strong {
+.metric .ant-statistic-content {
+  color: #17212b;
   font-size: 30px;
+  font-weight: 800;
 }
 
 .actionBand {
@@ -316,32 +349,41 @@ section {
 }
 
 .studyModeGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
   margin-bottom: 22px;
 }
 
-.studyModePanel {
+.studyModeGrid .ant-col {
+  min-width: 0;
+}
+
+.studyModePanel.ant-card {
+  height: 100%;
   min-width: 0;
   min-height: 104px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
   background: #ffffff;
-  border: 1px solid #dce4ea;
+  border-color: #dce4ea;
   border-radius: 8px;
-  padding: 16px;
 }
 
-.studyModePanel div {
+.studyModePanel .ant-card-head {
+  min-height: 52px;
+  padding-inline: 16px;
+}
+
+.studyModePanel .ant-card-head-title {
   min-width: 0;
-  display: grid;
-  gap: 6px;
+  font-weight: 800;
 }
 
-.studyModePanel strong,
+.studyModePanel .ant-card-extra {
+  min-width: max-content;
+}
+
+.studyModePanel .ant-card-body {
+  min-width: 0;
+  padding: 0 16px 16px;
+}
+
 .studyModePanel span {
   overflow-wrap: anywhere;
 }
@@ -381,12 +423,21 @@ section {
   min-width: 0;
 }
 
-.metric.ant-pro-card {
-  min-height: 96px;
+.examReportPanel {
+  display: grid;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 16px;
 }
 
-.metric .ant-pro-card-body {
-  padding: 18px;
+.examSteps {
+  margin-bottom: 16px;
+}
+
+.examReportPanel .examSteps {
+  margin-bottom: 0;
 }
 
 .dashboardGaugeBody {
@@ -424,43 +475,51 @@ section {
 
 .chapterList,
 .weakList {
+  margin: 0;
+}
+
+.chapterList .ant-list-items,
+.weakList .ant-list-items {
   display: grid;
   gap: 8px;
 }
 
-.chapterRow,
-.weakItem {
+.chapterListItem.ant-list-item,
+.weakItem.ant-list-item {
   min-height: 46px;
   background: #ffffff;
   border: 1px solid #dce4ea;
   border-radius: 6px;
   padding: 10px 12px;
+  border-block-end: 1px solid #dce4ea;
 }
 
-.chapterRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.chapterListItem .ant-list-item-meta,
+.weakItem .ant-list-item-meta {
+  min-width: 0;
+}
+
+.chapterListItem .ant-list-item-meta-title,
+.weakItem .ant-list-item-meta-title {
+  margin-bottom: 2px;
   color: #17212b;
+  overflow-wrap: anywhere;
 }
 
-.chapterRow small,
+.chapterListItem .ant-list-item-meta-description,
 .emptyText {
   color: #617083;
 }
 
 .weakItem {
-  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   min-width: 0;
 }
 
-.chapterRow span,
-.weakItem span {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.weakItem .ant-badge-count {
+  box-shadow: none;
 }
 
 .questionPanel {
@@ -476,7 +535,27 @@ section {
   margin-bottom: 14px;
 }
 
-.questionMeta span,
+.questionMeta.ant-descriptions {
+  display: block;
+}
+
+.questionMeta .ant-descriptions-view {
+  overflow: visible;
+}
+
+.questionMeta .ant-descriptions-row > th,
+.questionMeta .ant-descriptions-row > td {
+  padding-bottom: 8px;
+}
+
+.questionMeta .ant-descriptions-item-label {
+  color: #617083;
+}
+
+.questionMeta .ant-tag {
+  margin-inline-end: 0;
+}
+
 .tagLine em,
 .progressPill,
 .timer {
@@ -490,6 +569,14 @@ section {
   color: #365068;
   font-style: normal;
   font-size: 13px;
+}
+
+.progressPill .ant-tag {
+  margin-inline-end: 0;
+}
+
+.progressPill .ant-progress {
+  display: inline-flex;
 }
 
 .questionText {
@@ -513,7 +600,13 @@ section {
   margin-top: 10px;
 }
 
-.imageGallery img {
+.imageGallery .ant-image {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.imageGallery img,
+.imageGallery .ant-image-img {
   width: auto;
   max-height: 420px;
   background: #ffffff;
@@ -523,6 +616,10 @@ section {
 .optionList {
   display: grid;
   gap: 10px;
+}
+
+.answerChoiceGroup {
+  width: 100%;
 }
 
 .optionList label {
@@ -570,6 +667,32 @@ section {
   border-radius: 6px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+.answerBox.ant-collapse {
+  border-left: 4px solid #16736f;
+}
+
+.answerBox.ant-collapse > .ant-collapse-item {
+  border-bottom-color: #cfe6e1;
+}
+
+.answerBox.ant-collapse > .ant-collapse-item:last-child {
+  border-bottom: 0;
+}
+
+.answerBox .ant-collapse-header {
+  padding: 6px 0;
+  font-weight: 800;
+}
+
+.answerBox .ant-collapse-content {
+  background: transparent;
+  border-top: 0;
+}
+
+.answerBox .ant-collapse-content-box {
+  padding: 4px 0 10px;
 }
 
 .questionActions,
@@ -694,36 +817,40 @@ section {
 }
 
 .assistPanel {
-  display: grid;
-  gap: 14px;
   margin-top: 16px;
+  overflow: hidden;
+}
+
+.assistPanel.ant-collapse > .ant-collapse-item {
+  border-bottom: 0;
+}
+
+.assistPanel .ant-collapse-header {
+  align-items: center;
   padding: 16px;
 }
 
-.assistPanel summary {
+.assistPanel .ant-collapse-content-box {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-top: 1px solid #dce4ea;
+}
+
+.assistPanelHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  cursor: pointer;
-  list-style: none;
   color: #17212b;
   font-weight: 700;
+  width: 100%;
 }
 
-.assistPanel summary::-webkit-details-marker {
-  display: none;
-}
-
-.assistPanel summary small {
+.assistPanelHeader small {
   color: #617083;
   font-weight: 400;
   text-align: right;
-}
-
-.assistPanel[open] summary {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #dce4ea;
 }
 
 .assistActions {
@@ -745,7 +872,6 @@ section {
   padding: 0 10px;
 }
 
-.assistPanel pre,
 .aiResult {
   margin: 0;
   white-space: pre-wrap;
@@ -757,15 +883,24 @@ section {
   padding: 12px;
 }
 
+.aiResultText.ant-typography {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
 .aiResult {
   margin-bottom: 16px;
 }
 
 .interactionEditor {
   display: grid;
-  grid-template-columns: auto minmax(180px, 1fr) auto;
+  grid-template-columns: minmax(180px, 1fr) auto;
   align-items: stretch;
   gap: 10px;
+}
+
+.interactionTabs .ant-tabs-nav {
+  margin-bottom: 8px;
 }
 
 .interactionEditor textarea {
@@ -774,16 +909,21 @@ section {
 }
 
 .interactionList {
+  display: block;
+}
+
+.interactionList .ant-list-items {
   display: grid;
   gap: 8px;
 }
 
-.interactionList div {
+.interactionList .ant-list-item {
   background: #f6faf9;
   border: 1px solid #dce4ea;
   border-radius: 6px;
   padding: 10px 12px;
   line-height: 1.5;
+  border-block-end: 1px solid #dce4ea;
 }
 
 .filterPanel {
@@ -801,12 +941,21 @@ section {
   align-items: start;
 }
 
+.questionListPanel {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
 .questionList {
   max-height: calc(100vh - 210px);
-  display: grid;
-  gap: 8px;
   overflow: auto;
   padding-right: 4px;
+}
+
+.questionList .ant-list-items {
+  display: grid;
+  gap: 8px;
 }
 
 .questionListItem {
@@ -821,18 +970,35 @@ section {
   color: #17212b;
 }
 
+.questionListItem.ant-list-item {
+  padding: 10px 12px;
+  border-block-end: 1px solid #dce4ea;
+}
+
 .questionListItem.active {
   border-color: #16736f;
   box-shadow: inset 3px 0 0 #16736f;
 }
 
-.questionListItem span {
+.questionListItem span,
+.questionListItem .ant-list-item-meta-description {
   color: #617083;
   display: -webkit-box;
   overflow: hidden;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   line-height: 1.45;
+}
+
+.questionListItem .ant-list-item-meta-title {
+  margin-bottom: 6px;
+  color: inherit;
+  font-weight: 700;
+}
+
+.questionPagination {
+  display: flex;
+  justify-content: center;
 }
 
 .editorPanel,
@@ -855,7 +1021,12 @@ section {
   resize: vertical;
 }
 
+.questionEditorDrawer .ant-drawer-body {
+  padding: 16px;
+}
+
 .questionEditorForm .ant-form-item,
+.filterPanel .ant-form-item,
 .planEditor .ant-form-item,
 .aiPlanForm .ant-form-item {
   margin-bottom: 0;
@@ -863,7 +1034,9 @@ section {
 
 .questionEditorForm .ant-input,
 .filterPanel .ant-input,
+.filterPanel .ant-input-search,
 .filterPanel .ant-select,
+.planEditor .ant-picker,
 .planEditor .ant-input,
 .planEditor .ant-input-number,
 .aiPlanForm .ant-input-number,
@@ -953,6 +1126,10 @@ section {
   color: #617083;
 }
 
+.emptyPanel .ant-empty {
+  margin: 0;
+}
+
 .dark {
   background: #111820;
   color: #e6edf3;
@@ -961,7 +1138,7 @@ section {
 .dark .metric,
 .dark .questionPanel,
 .dark .emptyPanel,
-.dark .chapterRow,
+.dark .chapterListItem,
 .dark .weakItem,
 .dark .studyModePanel,
 .dark .assistPanel,
@@ -975,10 +1152,10 @@ section {
   color: #e6edf3;
 }
 
-.dark .chapterRow small,
+.dark .chapterListItem .ant-list-item-meta-description,
 .dark .emptyText,
-.dark .metric span,
-.dark .pageHeader span,
+.dark .metric .ant-statistic-title,
+.dark .pageHeaderSubtitle.ant-typography,
 .dark .studyModePanel span,
 .dark .dashboardGaugeCopy span,
 .dark .shortcutHint,
@@ -987,16 +1164,27 @@ section {
 .dark .editorPanel label,
 .dark .planEditor label,
 .dark .aiPlanForm label,
-.dark .assistPanel summary small {
+.dark .assistPanelHeader small {
   color: #9fb1c3;
 }
 
-.dark .assistPanel summary {
+.dark .metric .ant-statistic-content,
+.dark .chapterListItem .ant-list-item-meta-title,
+.dark .weakItem .ant-list-item-meta-title,
+.dark .studyModePanel .ant-card-head-title {
   color: #e6edf3;
 }
 
-.dark .assistPanel[open] summary {
+.dark .assistPanelHeader,
+.dark .assistPanel .ant-collapse-header {
+  color: #e6edf3;
+}
+
+.dark .assistPanel .ant-collapse-content,
+.dark .assistPanel .ant-collapse-content-box {
   border-bottom-color: #2d3b48;
+  border-top-color: #2d3b48;
+  background: #17212b;
 }
 
 .dark .answerInput,
@@ -1008,19 +1196,22 @@ section {
   color: #e6edf3;
 }
 
-.dark .questionMeta span,
+.dark .questionMeta .ant-tag,
 .dark .tagLine em,
 .dark .progressPill,
 .dark .timer,
 .dark .memoryStrip span,
 .dark .maskedBlock,
 .dark .reversePrompt,
-.dark .assistPanel pre,
 .dark .aiResult,
-.dark .interactionList div {
+.dark .interactionList .ant-list-item {
   background: #22303d;
   border-color: #2d3b48;
   color: #d8e3ec;
+}
+
+.dark .questionMeta .ant-descriptions-item-label {
+  color: #9fb1c3;
 }
 
 .dark .optionList label {
@@ -1042,14 +1233,17 @@ section {
   background: #153c39;
 }
 
+.dark .answerBox.ant-collapse > .ant-collapse-item {
+  border-bottom-color: #2d3b48;
+}
+
 .dark .actionBand .ant-btn.actionSecondary {
   color: #e6edf3;
   background: #111820;
   border-color: #2d3b48;
 }
 
-.dark .mobileQuestionBar,
-.dark .mobileAnswerDrawer {
+.dark .mobileQuestionBar {
   background: #17212b;
   border-color: #2d3b48;
   color: #e6edf3;
@@ -1062,8 +1256,6 @@ section {
 }
 
 @media (max-width: 900px) {
-  .metricGrid,
-  .studyModeGrid,
   .sectionSplit,
   .managerGrid,
   .filterPanel,
@@ -1108,27 +1300,27 @@ section {
     margin-bottom: 10px;
   }
 
-  .pageHeader h1 {
+  .pageHeaderTitle.ant-typography {
     font-size: 22px;
   }
 
   .metricGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
     margin-bottom: 10px;
   }
 
   .metric {
     min-height: 68px;
-    padding: 10px;
-    gap: 4px;
   }
 
-  .metric span {
+  .metric .ant-card-body {
+    padding: 10px;
+  }
+
+  .metric .ant-statistic-title {
     font-size: 12px;
   }
 
-  .metric strong {
+  .metric .ant-statistic-content {
     font-size: 22px;
   }
 
@@ -1173,12 +1365,23 @@ section {
     margin-bottom: 12px;
   }
 
-  .studyModePanel {
+  .studyModePanel.ant-card {
     min-height: 76px;
-    grid-template-columns: 1fr;
-    align-items: stretch;
+  }
+
+  .studyModePanel .ant-card-head {
+    align-items: flex-start;
+    padding: 12px 12px 8px;
+  }
+
+  .studyModePanel .ant-card-head-wrapper {
+    align-items: flex-start;
+    flex-direction: column;
     gap: 8px;
-    padding: 12px;
+  }
+
+  .studyModePanel .ant-card-body {
+    padding: 0 12px 12px;
   }
 
   .studyModePanel .ant-btn {
@@ -1186,8 +1389,8 @@ section {
     width: 100%;
   }
 
-  .chapterRow,
-  .weakItem {
+  .chapterListItem.ant-list-item,
+  .weakItem.ant-list-item {
     align-items: flex-start;
     flex-direction: column;
   }
@@ -1281,13 +1484,13 @@ section {
     padding: 12px;
   }
 
-  .assistPanel summary {
+  .assistPanelHeader {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
   }
 
-  .assistPanel summary small {
+  .assistPanelHeader small {
     text-align: left;
   }
 
@@ -1310,8 +1513,7 @@ section {
     box-shadow: 0 -8px 24px rgba(17, 24, 39, 0.12);
   }
 
-  .mobileQuestionBar .ant-btn,
-  .mobileAnswerDrawerHeader .ant-btn {
+  .mobileQuestionBar .ant-btn {
     min-height: 42px;
     display: inline-flex;
     align-items: center;
@@ -1336,47 +1538,7 @@ section {
     cursor: not-allowed;
   }
 
-  .mobileAnswerDrawer {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: calc(116px + env(safe-area-inset-bottom));
-    z-index: 28;
-    max-height: min(54vh, 460px);
-    display: block;
-    padding: 14px;
-    overflow: auto;
-    background: #ffffff;
-    border-top: 1px solid #dce4ea;
-    border-radius: 8px 8px 0 0;
-    box-shadow: 0 -18px 42px rgba(17, 24, 39, 0.22);
-    transform: translateY(calc(100% + 140px));
-    transition: transform 0.2s ease;
-  }
-
-  .mobileAnswerDrawer.open {
-    transform: translateY(0);
-  }
-
-  .mobileAnswerDrawer .answerBox {
-    margin-top: 10px;
-  }
-
-  .mobileAnswerDrawerHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .mobileAnswerDrawerHeader .ant-btn {
-    width: 38px;
-    min-height: 38px;
-    padding: 0;
-  }
-
-  .dark .mobileQuestionBar .ant-btn,
-  .dark .mobileAnswerDrawerHeader .ant-btn {
+  .dark .mobileQuestionBar .ant-btn {
     color: #e6edf3;
     background: #111820;
     border-color: #2d3b48;

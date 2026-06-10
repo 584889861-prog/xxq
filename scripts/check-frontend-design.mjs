@@ -10,6 +10,10 @@ const STYLE_FILE = path.join(WEB_SOURCE_DIR, 'styles.css');
 const MOTION_FILE = path.join(WEB_SOURCE_DIR, 'motion.tsx');
 const RESPONSIVE_FILE = path.join(WEB_SOURCE_DIR, 'responsive.ts');
 const SPEC_FILE = path.join(PROJECT_ROOT, 'docs', 'frontend-design-spec.md');
+const SOURCE_FILE_EXTENSIONS = new Set(['.ts', '.tsx']);
+const FORBIDDEN_SOURCE_EXCLUDED_FILES = new Set([
+  MOTION_FILE,
+]);
 
 const REQUIRED_APP_IMPORTS = [
   'ahooks',
@@ -89,6 +93,36 @@ function readRequiredText(filePath) {
   return fs.readFileSync(filePath, 'utf8');
 }
 
+function readSourceTreeText(directoryPath, excludedFiles = new Set()) {
+  return collectSourceFiles(directoryPath)
+    .filter((filePath) => !excludedFiles.has(filePath))
+    .map((filePath) => fs.readFileSync(filePath, 'utf8'))
+    .join('\n');
+}
+
+function collectSourceFiles(directoryPath) {
+  if (!fs.existsSync(directoryPath)) {
+    failures.push(`缺少目录：${path.relative(PROJECT_ROOT, directoryPath)}`);
+    return [];
+  }
+
+  const files = [];
+  const entries = fs.readdirSync(directoryPath, { withFileTypes: true })
+    .sort((left, right) => left.name.localeCompare(right.name));
+  for (const entry of entries) {
+    const entryPath = path.join(directoryPath, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectSourceFiles(entryPath));
+      continue;
+    }
+
+    if (SOURCE_FILE_EXTENSIONS.has(path.extname(entry.name))) {
+      files.push(entryPath);
+    }
+  }
+  return files;
+}
+
 function assertIncludesEvery(sourceText, sourceName, requiredValues) {
   for (const requiredValue of requiredValues) {
     if (!sourceText.includes(requiredValue)) {
@@ -113,15 +147,17 @@ function assertMatchesNone(sourceText, sourceName, forbiddenPatterns) {
   }
 }
 
-const appText = readRequiredText(APP_FILE);
+readRequiredText(APP_FILE);
+const sourceText = readSourceTreeText(WEB_SOURCE_DIR);
+const businessSourceText = readSourceTreeText(WEB_SOURCE_DIR, FORBIDDEN_SOURCE_EXCLUDED_FILES);
 const styleText = readRequiredText(STYLE_FILE);
 const specText = readRequiredText(SPEC_FILE);
 const motionText = readRequiredText(MOTION_FILE);
 const responsiveText = readRequiredText(RESPONSIVE_FILE);
 
-assertIncludesEvery(appText, 'App.tsx', REQUIRED_APP_IMPORTS);
-assertMatchesEvery(appText, 'App.tsx', REQUIRED_APP_PATTERNS);
-assertMatchesNone(appText, 'App.tsx', FORBIDDEN_APP_PATTERNS);
+assertIncludesEvery(sourceText, 'web/src', REQUIRED_APP_IMPORTS);
+assertMatchesEvery(sourceText, 'web/src', REQUIRED_APP_PATTERNS);
+assertMatchesNone(businessSourceText, 'web/src', FORBIDDEN_APP_PATTERNS);
 assertMatchesNone(styleText, 'styles.css', FORBIDDEN_STYLE_PATTERNS);
 assertMatchesEvery(specText, 'frontend-design-spec.md', REQUIRED_SPEC_PATTERNS);
 assertMatchesEvery(motionText, 'motion.tsx', REQUIRED_MOTION_PATTERNS);

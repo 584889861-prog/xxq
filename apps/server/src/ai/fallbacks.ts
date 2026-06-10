@@ -164,16 +164,22 @@ export function buildAiStudyPlan(input: StudyPlanGenerationInput): string {
 }
 
 export async function runAiAssistant<T>(assistantCall: () => Promise<T> | undefined, fallback: () => T, taskName: string): Promise<T> {
+  const startedAt = Date.now();
   try {
     const assistantResult = assistantCall();
     if (!assistantResult) {
-      return fallback();
+      const fallbackResult = fallback();
+      logger.info({ taskName, durationMs: Date.now() - startedAt, usedFallback: true }, 'AI assistant completed');
+      return fallbackResult;
     }
 
-    return await assistantResult;
+    const result = await assistantResult;
+    logger.info({ taskName, durationMs: Date.now() - startedAt, usedFallback: false }, 'AI assistant completed');
+    return result;
   } catch (error) {
-    logger.warn({ error, taskName }, 'AI assistant fallback used');
-    return fallback();
+    const fallbackResult = fallback();
+    logger.warn({ error, taskName, durationMs: Date.now() - startedAt, usedFallback: true }, 'AI assistant fallback used');
+    return fallbackResult;
   }
 }
 

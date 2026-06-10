@@ -1,5 +1,4 @@
-import { ReactNode, useState } from 'react';
-import { useEventListener } from 'ahooks';
+import { ReactNode, useEffect, useState } from 'react';
 import QueueAnim from 'rc-queue-anim';
 import TweenOne from 'rc-tween-one';
 
@@ -91,9 +90,23 @@ export function MotionValue({ value }: { value: string | number }) {
 function usePrefersReducedMotion(): boolean {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(getPrefersReducedMotion);
 
-  useEventListener(MEDIA_QUERY_CHANGE_EVENT, (event) => {
-    setPrefersReducedMotion((event as MediaQueryListEvent).matches);
-  }, { target: getReducedMotionMediaQueryList });
+  useEffect(() => {
+    const reducedMotionMediaQueryList = getReducedMotionMediaQueryList();
+    if (!reducedMotionMediaQueryList) {
+      return undefined;
+    }
+
+    function handleReducedMotionChange(event: MediaQueryListEvent) {
+      setPrefersReducedMotion(event.matches);
+    }
+
+    setPrefersReducedMotion(reducedMotionMediaQueryList.matches);
+    reducedMotionMediaQueryList.addEventListener(MEDIA_QUERY_CHANGE_EVENT, handleReducedMotionChange);
+
+    return () => {
+      reducedMotionMediaQueryList.removeEventListener(MEDIA_QUERY_CHANGE_EVENT, handleReducedMotionChange);
+    };
+  }, []);
 
   return prefersReducedMotion;
 }
@@ -102,10 +115,10 @@ function getPrefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
-function getReducedMotionMediaQueryList(): Window | undefined {
+function getReducedMotionMediaQueryList(): MediaQueryList | null {
   if (typeof window === 'undefined') {
-    return undefined;
+    return null;
   }
 
-  return window.matchMedia(REDUCED_MOTION_QUERY) as unknown as Window;
+  return window.matchMedia(REDUCED_MOTION_QUERY);
 }

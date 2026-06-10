@@ -138,6 +138,7 @@ type AuthExpiredListener = (message: string) => void;
 const AUTH_EXPIRED_STATUS = 401;
 const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
 const DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';
+const STREAM_REQUEST_FAILURE_MESSAGE = '流式请求失败';
 const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);
 const authExpiredListeners = new Set<AuthExpiredListener>();
 
@@ -181,12 +182,152 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   return response.json() as Promise<T>;
 }
 
+export async function apiStreamText(
+  path: string,
+  init: RequestInit = {},
+  onContent?: (content: string) => void
+): Promise<string> {
+  const response = await fetch(path, {
+    ...init,
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream',
+      ...(init.headers ?? {}),
+    },
+  });
+
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => ({ message: STREAM_REQUEST_FAILURE_MESSAGE }));
+    const errorMessage = getErrorMessage(errorBody);
+    if (response.status === AUTH_EXPIRED_STATUS && !AUTH_STATUS_SILENT_PATHS.has(path)) {
+      notifyAuthExpired(errorMessage || AUTH_EXPIRED_MESSAGE);
+    }
+    throw new ApiRequestError(errorMessage, response.status, errorBody);
+  }
+
+  if (!response.body) {
+    throw new ApiRequestError(STREAM_REQUEST_FAILURE_MESSAGE, response.status, null);
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let bufferedText = '';
+  let streamedContent = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    bufferedText += decoder.decode(value, { stream: !done });
+    const rawEvents = bufferedText.split(/\r?\n\r?\n/u);
+    bufferedText = rawEvents.pop() ?? '';
+
+    for (const rawEvent of rawEvents) {
+      const shouldStop = consumeServerSentEvent(rawEvent, (chunk) => {
+        streamedContent += chunk;
+        onContent?.(streamedContent);
+      });
+      if (shouldStop) {
+        return streamedContent;
+      }
+    }
+
+    if (done) {
+      break;
+    }
+  }
+
+  if (bufferedText.trim()) {
+    consumeServerSentEvent(bufferedText, (chunk) => {
+      streamedContent += chunk;
+      onContent?.(streamedContent);
+    });
+  }
+
+  return streamedContent;
+}
+
 function getErrorMessage(errorBody: unknown): string {
   if (isErrorBody(errorBody) && errorBody.message.trim().length > 0) {
     return errorBody.message;
   }
 
   return DEFAULT_REQUEST_FAILURE_MESSAGE;
+}
+
+function consumeServerSentEvent(rawEvent: string, onChunk: (chunk: string) => void): boolean {
+  const event = parseServerSentEvent(rawEvent);
+  if (!event) {
+    return false;
+  }
+
+  if (event.eventName === 'done') {
+    return true;
+  }
+
+  if (event.eventName === 'error') {
+    const errorBody = parseEventData(event.data);
+    throw new ApiRequestError(getErrorMessage(errorBody), 500, errorBody);
+  }
+
+  if (event.eventName === 'chunk') {
+    const eventBody = parseEventData(event.data);
+    if (isStreamChunkBody(eventBody)) {
+      onChunk(eventBody.content);
+    }
+  }
+
+  return false;
+}
+
+function parseServerSentEvent(rawEvent: string): { eventName: string; data: string } | null {
+  const dataLines: string[] = [];
+  let eventName = 'message';
+
+  for (const line of rawEvent.split(/\r?\n/u)) {
+    if (!line || line.startsWith(':')) {
+      continue;
+    }
+
+    const separatorIndex = line.indexOf(':');
+    const fieldName = separatorIndex === -1 ? line : line.slice(0, separatorIndex);
+    let fieldValue = separatorIndex === -1 ? '' : line.slice(separatorIndex + 1);
+    if (fieldValue.startsWith(' ')) {
+      fieldValue = fieldValue.slice(1);
+    }
+
+    if (fieldName === 'event') {
+      eventName = fieldValue;
+    }
+    if (fieldName === 'data') {
+      dataLines.push(fieldValue);
+    }
+  }
+
+  if (dataLines.length === 0) {
+    return null;
+  }
+
+  return {
+    eventName,
+    data: dataLines.join('\n'),
+  };
+}
+
+function parseEventData(data: string): unknown {
+  try {
+    return JSON.parse(data) as unknown;
+  } catch {
+    return { message: STREAM_REQUEST_FAILURE_MESSAGE };
+  }
+}
+
+function isStreamChunkBody(value: unknown): value is { content: string } {
+  return Boolean(
+    value
+    && typeof value === 'object'
+    && 'content' in value
+    && typeof (value as { content: unknown }).content === 'string'
+  );
 }
 
 function isErrorBody(value: unknown): value is { message: string } {

@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type Response } from 'express';
 import type { MemoryAidKind } from '@xqq-study/shared';
 import type { StudyPlanGenerationInput } from '../ai/openai-compatible-client.js';
 import {
@@ -11,6 +11,7 @@ import {
   runAiAssistant,
 } from '../ai/fallbacks.js';
 import { NotFoundError } from '../core/errors.js';
+import { logger } from '../infra/logger.js';
 import { requireAuth } from '../middleware/auth.js';
 import { aiRateLimiter } from '../middleware/rate-limiters.js';
 import { validateBody } from '../middleware/validate.js';
@@ -23,6 +24,12 @@ import {
 } from '../schemas/ai.schema.js';
 import { AI_STUDY_PLAN_SCHEMA } from '../schemas/study-plan.schema.js';
 import type { RouteDependencies } from './types.js';
+
+const SSE_CHUNK_SIZE = 64;
+const SSE_DONE_EVENT = 'done';
+const SSE_CHUNK_EVENT = 'chunk';
+const SSE_ERROR_EVENT = 'error';
+const SSE_CONTENT_TYPE = 'text/event-stream; charset=utf-8';
 
 export function createAiRouter(input: RouteDependencies) {
   const router = Router();
@@ -44,6 +51,21 @@ export function createAiRouter(input: RouteDependencies) {
       'explain question'
     );
     response.json({ content });
+  });
+
+  router.post('/explain/stream', validateBody(AI_EXPLAIN_SCHEMA), async (request, response) => {
+    const body = request.body;
+    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    if (!question) {
+      throw new NotFoundError('题目不存在');
+    }
+
+    await streamAiTextResponse(response, {
+      taskName: 'stream explain question',
+      streamCall: () => input.aiAssistant?.streamExplainQuestion?.(question, body.prompt),
+      textCall: () => input.aiAssistant?.explainQuestion(question, body.prompt),
+      fallback: () => buildLocalExplanation(question, body.prompt),
+    });
   });
 
   router.post('/similar', validateBody(AI_QUESTION_SCHEMA), async (request, response) => {
@@ -77,6 +99,22 @@ export function createAiRouter(input: RouteDependencies) {
     response.json({ content });
   });
 
+  router.post('/memory/stream', validateBody(AI_MEMORY_SCHEMA), async (request, response) => {
+    const body = request.body;
+    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    if (!question) {
+      throw new NotFoundError('题目不存在');
+    }
+
+    const memoryAidKind = body.kind as MemoryAidKind;
+    await streamAiTextResponse(response, {
+      taskName: 'stream create memory aid',
+      streamCall: () => input.aiAssistant?.streamCreateMemoryAid?.(question, memoryAidKind),
+      textCall: () => input.aiAssistant?.createMemoryAid?.(question, memoryAidKind),
+      fallback: () => buildMemoryAid(question, memoryAidKind),
+    });
+  });
+
   router.post('/summary', validateBody(AI_SUMMARY_SCHEMA), async (request, response) => {
     const body = request.body;
     const questions = await input.repository.searchQuestions({
@@ -92,6 +130,21 @@ export function createAiRouter(input: RouteDependencies) {
     response.json({ content });
   });
 
+  router.post('/summary/stream', validateBody(AI_SUMMARY_SCHEMA), async (request, response) => {
+    const body = request.body;
+    const questions = await input.repository.searchQuestions({
+      userId: request.user.id,
+      chapter: body.chapter,
+      limit: AI_CONTEXT_LIMITS.SUMMARY_QUESTIONS,
+    });
+    await streamAiTextResponse(response, {
+      taskName: 'stream summarize chapter',
+      streamCall: () => input.aiAssistant?.streamSummarizeChapter?.(body.chapter, questions),
+      textCall: () => input.aiAssistant?.summarizeChapter(body.chapter, questions),
+      fallback: () => buildChapterSummary(body.chapter, questions),
+    });
+  });
+
   router.post('/mistakes', async (request, response) => {
     const userId = request.user.id;
     const [stats, wrongQuestions] = await Promise.all([
@@ -104,6 +157,20 @@ export function createAiRouter(input: RouteDependencies) {
       'analyze mistakes'
     );
     response.json({ content });
+  });
+
+  router.post('/mistakes/stream', async (request, response) => {
+    const userId = request.user.id;
+    const [stats, wrongQuestions] = await Promise.all([
+      input.repository.getStats(userId),
+      input.repository.searchQuestions({ userId, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
+    ]);
+    await streamAiTextResponse(response, {
+      taskName: 'stream analyze mistakes',
+      streamCall: () => input.aiAssistant?.streamAnalyzeMistakes?.({ stats, wrongQuestions }),
+      textCall: () => input.aiAssistant?.analyzeMistakes?.({ stats, wrongQuestions }),
+      fallback: () => buildMistakeAnalysis(stats, wrongQuestions),
+    });
   });
 
   router.post('/study-plan', validateBody(AI_STUDY_PLAN_SCHEMA), async (request, response) => {
@@ -125,5 +192,101 @@ export function createAiRouter(input: RouteDependencies) {
     response.json({ content });
   });
 
+  router.post('/study-plan/stream', validateBody(AI_STUDY_PLAN_SCHEMA), async (request, response) => {
+    const userId = request.user.id;
+    const [stats, todayTask] = await Promise.all([
+      input.repository.getStats(userId),
+      input.repository.getTodayStudyTask(userId),
+    ]);
+    const planInput: StudyPlanGenerationInput = {
+      ...request.body,
+      stats,
+      todayTask,
+    };
+    await streamAiTextResponse(response, {
+      taskName: 'stream generate study plan',
+      streamCall: () => input.aiAssistant?.streamGenerateStudyPlan?.(planInput),
+      textCall: () => input.aiAssistant?.generateStudyPlan?.(planInput),
+      fallback: () => buildAiStudyPlan(planInput),
+    });
+  });
+
   return router;
+}
+
+async function streamAiTextResponse(
+  response: Response,
+  input: {
+    taskName: string;
+    streamCall: () => AsyncIterable<string> | undefined;
+    textCall: () => Promise<string> | undefined;
+    fallback: () => string;
+  }
+): Promise<void> {
+  const startedAt = Date.now();
+  startSseResponse(response);
+  let hasSentChunk = false;
+  let chunkCount = 0;
+  let interrupted = false;
+
+  try {
+    const streamResult = input.streamCall();
+    if (streamResult) {
+      for await (const chunk of streamResult) {
+        if (!chunk) {
+          continue;
+        }
+        hasSentChunk = true;
+        chunkCount += 1;
+        writeSseEvent(response, SSE_CHUNK_EVENT, { content: chunk });
+      }
+      writeSseEvent(response, SSE_DONE_EVENT, {});
+      return;
+    }
+
+    const content = await runAiAssistant(input.textCall, input.fallback, input.taskName);
+    chunkCount += writeTextAsSseChunks(response, content);
+    writeSseEvent(response, SSE_DONE_EVENT, {});
+  } catch (error) {
+    logger.warn({ error, taskName: input.taskName }, 'AI assistant stream fallback used');
+    if (hasSentChunk) {
+      interrupted = true;
+      writeSseEvent(response, SSE_ERROR_EVENT, { message: 'AI 生成中断，请重试' });
+      return;
+    }
+
+    chunkCount += writeTextAsSseChunks(response, input.fallback());
+    writeSseEvent(response, SSE_DONE_EVENT, {});
+  } finally {
+    logger.info({
+      taskName: input.taskName,
+      chunkCount,
+      durationMs: Date.now() - startedAt,
+      interrupted,
+    }, 'AI assistant stream completed');
+    response.end();
+  }
+}
+
+function startSseResponse(response: Response): void {
+  response.status(200);
+  response.setHeader('Content-Type', SSE_CONTENT_TYPE);
+  response.setHeader('Cache-Control', 'no-cache, no-transform');
+  response.setHeader('Connection', 'keep-alive');
+  response.setHeader('X-Accel-Buffering', 'no');
+  response.flushHeaders?.();
+}
+
+function writeTextAsSseChunks(response: Response, content: string): number {
+  let chunkCount = 0;
+  for (let index = 0; index < content.length; index += SSE_CHUNK_SIZE) {
+    chunkCount += 1;
+    writeSseEvent(response, SSE_CHUNK_EVENT, { content: content.slice(index, index + SSE_CHUNK_SIZE) });
+  }
+  return chunkCount;
+}
+
+function writeSseEvent(response: Response, eventName: string, data: unknown): void {
+  response.write(`event: ${eventName}\n`);
+  response.write(`data: ${JSON.stringify(data)}\n\n`);
 }

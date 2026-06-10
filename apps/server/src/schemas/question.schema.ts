@@ -1,8 +1,11 @@
 import { z } from 'zod';
 import { PRACTICE_LIMITS } from '../constants.js';
 
+const SEARCH_KEYWORD_MAX_LENGTH = 200;
+const QUESTION_HTML_MAX_LENGTH = 500_000;
+
 export const SEARCH_QUESTIONS_SCHEMA = z.object({
-  keyword: z.string().optional(),
+  keyword: z.string().max(SEARCH_KEYWORD_MAX_LENGTH).optional(),
   chapter: z.string().optional(),
   knowledgePoint: z.string().optional(),
   type: z.string().optional(),
@@ -23,7 +26,7 @@ export const QUESTION_IMAGE_SCHEMA = z.object({
 
 export const UPDATE_QUESTION_SCHEMA = z.object({
   question: z.string().min(1).optional(),
-  questionHtml: z.string().optional(),
+  questionHtml: z.string().max(QUESTION_HTML_MAX_LENGTH).optional(),
   options: z.array(z.object({
     key: z.string().min(1).max(20),
     text: z.string().min(1),
@@ -33,9 +36,9 @@ export const UPDATE_QUESTION_SCHEMA = z.object({
   images: z.array(QUESTION_IMAGE_SCHEMA).optional(),
   referenceAnswer: z.string().min(1).optional(),
   answerText: z.string().optional(),
-  answerHtml: z.string().optional(),
+  answerHtml: z.string().max(QUESTION_HTML_MAX_LENGTH).optional(),
   explanation: z.string().optional(),
-  explanationHtml: z.string().optional(),
+  explanationHtml: z.string().max(QUESTION_HTML_MAX_LENGTH).optional(),
   answerConstraint: z.string().nullable().optional(),
   chapter: z.string().min(1).optional(),
   knowledgePoint: z.string().min(1).optional(),

@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { PRACTICE_LIMITS } from '../constants.js';
 
+const PRACTICE_KEYWORD_MAX_LENGTH = 200;
+
 export const CREATE_PRACTICE_SCHEMA = z.object({
   mode: z.enum(['sequential', 'random', 'chapter', 'knowledge', 'wrong', 'favorite', 'unattempted', 'highFrequency', 'highFrequencyWrong', 'reviewDue', 'cramPack', 'repeat']),
   limit: z.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
@@ -9,7 +11,7 @@ export const CREATE_PRACTICE_SCHEMA = z.object({
   type: z.string().optional(),
   difficulty: z.string().optional(),
   tag: z.string().optional(),
-  keyword: z.string().optional(),
+  keyword: z.string().max(PRACTICE_KEYWORD_MAX_LENGTH).optional(),
   skipMastered: z.boolean().optional(),
 });
 
