@@ -1,8 +1,8 @@
-import { FormEvent, ReactNode, useEffect, useState } from 'react';
-import { App as AntdApp, Button as AntdButton, ConfigProvider, Space, Tag, theme } from 'antd';
+import { ReactNode, useEffect, useState } from 'react';
+import { Alert, App as AntdApp, Button as AntdButton, Checkbox, ConfigProvider, Input, Radio, Select, Segmented as AntdSegmented, Tag, theme } from 'antd';
 import { Column, Gauge, Line } from '@ant-design/charts';
-import { PageContainer, ProCard, ProLayout, StatisticCard, type MenuDataItem } from '@ant-design/pro-components';
-import { Button as MobileButton, Card as MobileCard, Grid as MobileGrid, NavBar, TabBar } from 'antd-mobile';
+import { LoginForm, PageContainer, ProCard, ProForm, ProFormDigit, ProFormText, ProFormTextArea, ProLayout, StatisticCard, type MenuDataItem } from '@ant-design/pro-components';
+import { Button as MobileButton, Card as MobileCard, Form as MobileForm, Input as MobileInput, NavBar, NoticeBar, TabBar } from 'antd-mobile';
 import { AI_MEMORY_KINDS, type AiMemoryKind } from '@xqq-study/shared';
 import {
   BarChart3,
@@ -86,25 +86,30 @@ interface AiSimilarQuestionDraft {
   options?: string[];
 }
 
+interface LoginFormValues {
+  username: string;
+  password: string;
+}
 
 const QUESTION_IMAGE_FIELDS = ['questionHtml', 'answerHtml', 'explanationHtml'] as const;
 const OPTION_IMAGE_FIELD_PREFIX = 'option:';
 const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
 const SPEED_ANSWER_KEYS = ['A', 'B', 'C', 'D'] as const;
+const SPEED_MODE_NEXT_DELAY_MS = 180;
 const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
 const OPTION_LABEL_CODE_OFFSET = 'A'.charCodeAt(0);
 const AUTH_EXPIRED_MESSAGE_KEY = 'auth-expired';
 const AUTH_EXPIRED_MESSAGE_DURATION_SECONDS = 4;
 const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
 const DASHBOARD_CHART_ITEM_LIMIT = 6;
+const QUESTION_BANK_SEARCH_LIMIT = 80;
+const INTERACTION_PREVIEW_LIMIT = 5;
+const DEFAULT_AI_PLAN_REMAINING_DAYS = 20;
+const DEFAULT_AI_PLAN_DAILY_HOURS = 2;
+const DEFAULT_AI_PLAN_TOTAL_QUESTIONS = 900;
 const CHART_PERCENT_MAX = 100;
 const CHART_PERCENT_MIN = 0;
-const CHART_MIN_VISIBLE_PERCENT = 2;
 const DASHBOARD_GAUGE_SIZE = 112;
-const DASHBOARD_TREND_WIDTH = 360;
-const DASHBOARD_TREND_HEIGHT = 148;
-const DASHBOARD_TREND_PADDING = 22;
-const DASHBOARD_TREND_DOT_RADIUS = 4;
 const CHART_COLORS = {
   progress: '#16736f',
   accuracy: '#c9792f',
@@ -124,6 +129,13 @@ const AI_MEMORY_ACTION_LABELS: Record<AiMemoryKind, string> = {
   cheatSheet: '考前小抄',
 };
 const AI_MEMORY_ACTIONS = AI_MEMORY_KINDS.map((kind) => ({ label: AI_MEMORY_ACTION_LABELS[kind], kind }));
+const QUESTION_TAG_FILTER_OPTIONS = [
+  { value: '', label: '全部标签' },
+  { value: '高频', label: '高频' },
+  { value: '重点', label: '重点' },
+  { value: '易错', label: '易错' },
+] as const;
+const QUESTION_IMAGE_FIELD_OPTIONS = QUESTION_IMAGE_FIELDS.map((field) => ({ value: field, label: field }));
 const MASTERY_LEVELS = [
   { score: 0, label: '未做' },
   { score: 1, label: '完全不会' },
@@ -325,7 +337,7 @@ export function App() {
   }
 
   return (
-    <ConfigProvider theme={{ algorithm: darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm }}>
+    <ConfigProvider theme={{ algorithm: darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm, token: { borderRadius: 6, colorPrimary: CHART_COLORS.progress } }}>
       {isMobile ? (
         <MobileAppShell
           activeView={activeView}
@@ -480,47 +492,94 @@ function LoginScreen({
   onLogin: (username: string, password: string) => Promise<void>;
   onError: (message: string) => void;
 }) {
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('');
+  const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
   const [submitting, setSubmitting] = useState(false);
 
-  async function submitLogin(event: FormEvent) {
-    event.preventDefault();
+  async function submitLogin(values: LoginFormValues): Promise<boolean> {
     setSubmitting(true);
     try {
-      await onLogin(username, password);
+      await onLogin(values.username, values.password);
+      return true;
     } catch (error) {
       onError(error instanceof Error ? error.message : '登录失败');
+      return false;
     } finally {
       setSubmitting(false);
     }
   }
 
+  if (isMobile) {
+    return (
+      <div className="loginPage mobileLoginPage">
+        <MobileCard className="mobileLoginCard">
+          <div className="loginMark">
+            <ShieldCheck size={34} />
+          </div>
+          <h1>HCIP 安全刷题</h1>
+          {errorMessage && <NoticeBar color="alert" content={errorMessage} className="loginAlert" />}
+          <MobileForm
+            layout="vertical"
+            initialValues={{ username: 'admin', password: '' }}
+            footer={(
+              <MobileButton block color="primary" type="submit" loading={submitting}>
+                登录
+              </MobileButton>
+            )}
+            onFinish={(values) => {
+              void submitLogin(values as LoginFormValues);
+            }}
+          >
+            <MobileForm.Item
+              name="username"
+              label="账号"
+              rules={[{ required: true, message: '请输入账号' }]}
+            >
+              <MobileInput autoComplete="username" placeholder="请输入账号" />
+            </MobileForm.Item>
+            <MobileForm.Item
+              name="password"
+              label="密码"
+              rules={[{ required: true, message: '请输入密码' }]}
+            >
+              <MobileInput autoComplete="current-password" placeholder="请输入密码" type="password" />
+            </MobileForm.Item>
+          </MobileForm>
+        </MobileCard>
+      </div>
+    );
+  }
+
   return (
     <div className="loginPage">
-      <form className="loginPanel" onSubmit={submitLogin}>
-        <div className="loginMark">
-          <ShieldCheck size={34} />
-        </div>
-        <h1>HCIP 安全刷题</h1>
-        <label>
-          账号
-          <input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" />
-        </label>
-        <label>
-          密码
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            autoComplete="current-password"
-          />
-        </label>
-        {errorMessage && <div className="formError">{errorMessage}</div>}
-        <button type="submit" disabled={submitting}>
-          <ShieldCheck size={18} /> 登录
-        </button>
-      </form>
+      <LoginForm<LoginFormValues>
+        className="loginPanel proLoginPanel"
+        title="HCIP 安全刷题"
+        logo={<ShieldCheck size={34} />}
+        initialValues={{ username: 'admin', password: '' }}
+        submitter={{
+          searchConfig: { submitText: '登录' },
+          submitButtonProps: {
+            icon: <ShieldCheck size={18} />,
+            loading: submitting,
+            block: true,
+          },
+        }}
+        onFinish={submitLogin}
+      >
+        {errorMessage && <Alert type="error" message={errorMessage} showIcon className="loginAlert" />}
+        <ProFormText
+          name="username"
+          label="账号"
+          fieldProps={{ autoComplete: 'username' }}
+          rules={[{ required: true, message: '请输入账号' }]}
+        />
+        <ProFormText.Password
+          name="password"
+          label="密码"
+          fieldProps={{ autoComplete: 'current-password' }}
+          rules={[{ required: true, message: '请输入密码' }]}
+        />
+      </LoginForm>
     </div>
   );
 }
@@ -554,51 +613,51 @@ function Dashboard({
       </div>
       <DashboardCharts stats={stats} categories={categories} />
       <div className="actionBand">
-        <button className="actionPrimary" onClick={() => onStartPractice('sequential', '顺序刷题')}>
-          <Play size={18} /> 顺序刷题
-        </button>
-        <button className="actionSecondary" onClick={() => onStartPractice('random', '随机刷题')}>
-          <RefreshCcw size={18} /> 随机刷题
-        </button>
-        <button className="actionPrimary" onClick={() => onStartPractice('wrong', '错题本')}>
-          <XCircle size={18} /> 错题本
-        </button>
-        <button className="actionSecondary" onClick={() => onStartPractice('unattempted', '只刷未做题')}>
-          <Target size={18} /> 未做题
-        </button>
-        <button className="actionPrimary" onClick={() => onStartPractice('highFrequency', '高频题练习')}>
-          <Flag size={18} /> 高频题
-        </button>
-        <button className="actionPrimary" onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
-          <XCircle size={18} /> 高频错题
-        </button>
-        <button className="actionPrimary" onClick={() => onStartPractice('reviewDue', '今日待复习')}>
-          <CalendarDays size={18} /> 待复习
-        </button>
-        <button className="actionPrimary" onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
-          <BookOpen size={18} /> 背题模式
-        </button>
-        <button className="actionPrimary" onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
-          <Target size={18} /> 秒刷模式
-        </button>
-        <button className="actionSecondary" onClick={onStartExam}>
-          <Timer size={18} /> 模拟考试
-        </button>
-        <button className="actionPrimary" onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
-          <Bookmark size={18} /> 必背题包
-        </button>
-        <button className="actionSecondary" onClick={() => onStartPractice('favorite', '收藏题')}>
-          <Bookmark size={18} /> 收藏题
-        </button>
-        <button className="actionSecondary" onClick={() => onOpenView('stats')}>
-          <BarChart3 size={18} /> 数据统计
-        </button>
-        <button className="actionSecondary" onClick={() => onOpenView('bank')}>
-          <Edit3 size={18} /> 题库管理
-        </button>
-        <button className="actionSecondary" onClick={() => onOpenView('plan')}>
-          <CalendarDays size={18} /> 学习计划
-        </button>
+        <AntdButton type="primary" icon={<Play size={18} />} onClick={() => onStartPractice('sequential', '顺序刷题')}>
+          顺序刷题
+        </AntdButton>
+        <AntdButton className="actionSecondary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('random', '随机刷题')}>
+          随机刷题
+        </AntdButton>
+        <AntdButton type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('wrong', '错题本')}>
+          错题本
+        </AntdButton>
+        <AntdButton className="actionSecondary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '只刷未做题')}>
+          未做题
+        </AntdButton>
+        <AntdButton type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '高频题练习')}>
+          高频题
+        </AntdButton>
+        <AntdButton type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
+          高频错题
+        </AntdButton>
+        <AntdButton type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>
+          待复习
+        </AntdButton>
+        <AntdButton type="primary" icon={<BookOpen size={18} />} onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
+          背题模式
+        </AntdButton>
+        <AntdButton type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
+          秒刷模式
+        </AntdButton>
+        <AntdButton className="actionSecondary" icon={<Timer size={18} />} onClick={onStartExam}>
+          模拟考试
+        </AntdButton>
+        <AntdButton type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
+          必背题包
+        </AntdButton>
+        <AntdButton className="actionSecondary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('favorite', '收藏题')}>
+          收藏题
+        </AntdButton>
+        <AntdButton className="actionSecondary" icon={<BarChart3 size={18} />} onClick={() => onOpenView('stats')}>
+          数据统计
+        </AntdButton>
+        <AntdButton className="actionSecondary" icon={<Edit3 size={18} />} onClick={() => onOpenView('bank')}>
+          题库管理
+        </AntdButton>
+        <AntdButton className="actionSecondary" icon={<CalendarDays size={18} />} onClick={() => onOpenView('plan')}>
+          学习计划
+        </AntdButton>
       </div>
       <div className="studyModeGrid">
         <div className="studyModePanel">
@@ -606,21 +665,21 @@ function Dashboard({
             <strong>今日复习中心</strong>
             <span>错题 {stats?.wrongCount ?? 0} 道，今日已刷 {stats?.todayAnswered ?? 0} 道</span>
           </div>
-          <button onClick={() => onStartPractice('reviewDue', '今日待复习', { skipMastered: true })}>开始</button>
+          <AntdButton type="primary" onClick={() => onStartPractice('reviewDue', '今日待复习', { skipMastered: true })}>开始</AntdButton>
         </div>
         <div className="studyModePanel">
           <div>
             <strong>智能组题</strong>
             <span>未掌握、反复错题、高频题优先，自动跳过已掌握题</span>
           </div>
-          <button onClick={() => onStartPractice('repeat', '智能强化组题', { skipMastered: true })}>组题</button>
+          <AntdButton type="primary" onClick={() => onStartPractice('repeat', '智能强化组题', { skipMastered: true })}>组题</AntdButton>
         </div>
         <div className="studyModePanel">
           <div>
             <strong>艾宾浩斯复习</strong>
             <span>{REVIEW_INTERVAL_TEXT}</span>
           </div>
-          <button onClick={() => onStartPractice('reviewDue', '艾宾浩斯复习')}>复习</button>
+          <AntdButton type="primary" onClick={() => onStartPractice('reviewDue', '艾宾浩斯复习')}>复习</AntdButton>
         </div>
       </div>
       <div className="sectionSplit">
@@ -628,14 +687,15 @@ function Dashboard({
           <h2>章节练习</h2>
           <div className="chapterList">
             {(categories?.chapters ?? []).map((chapter) => (
-              <button
+              <AntdButton
                 key={chapter.name}
                 className="chapterRow"
+                block
                 onClick={() => onStartPractice('chapter', chapter.name, { chapter: chapter.name })}
               >
                 <span>{chapter.name}</span>
                 <small>{chapter.questionCount} 题 · {chapter.correctRate}%</small>
-              </button>
+              </AntdButton>
             ))}
           </div>
         </div>
@@ -901,7 +961,7 @@ function PracticePanel({
       setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question }));
       await onRefresh();
       if (isSpeedMode) {
-        window.setTimeout(() => goToQuestion(currentIndex + 1), 180);
+        window.setTimeout(() => goToQuestion(currentIndex + 1), SPEED_MODE_NEXT_DELAY_MS);
       } else {
         setIsAnswerDrawerOpen(true);
       }
@@ -1109,30 +1169,31 @@ function PracticePanel({
         />
         {(isMemorizeMode || isSpeedMode) && (
           <>
-            <button onClick={() => markMastery('掌握')}>会了</button>
-            <button onClick={() => markMastery('模糊')}>模糊</button>
-            <button onClick={() => markMastery('不会')}>不会</button>
+            <AntdButton onClick={() => markMastery('掌握')}>会了</AntdButton>
+            <AntdButton onClick={() => markMastery('模糊')}>模糊</AntdButton>
+            <AntdButton onClick={() => markMastery('不会')}>不会</AntdButton>
           </>
         )}
         {!hasSubmittedAnswer && !isMemorizeMode && (
-          <button className="primary" onClick={submitAnswer} disabled={!canSubmitAnswer}>
-            <CheckCircle2 size={18} /> 确定
-          </button>
+          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircle2 size={18} />} onClick={submitAnswer} disabled={!canSubmitAnswer}>
+            确定
+          </AntdButton>
         )}
       </div>
       <div className="pager practicePager">
-        <button
+        <AntdButton
           disabled={currentIndex === 0}
+          icon={<ChevronLeft size={18} />}
           onClick={() => goToQuestion(currentIndex - 1)}
         >
-          <ChevronLeft size={18} /> 上一题
-        </button>
-        <button
+          上一题
+        </AntdButton>
+        <AntdButton
           disabled={currentIndex >= practiceState.questions.length - 1}
           onClick={() => goToQuestion(currentIndex + 1)}
         >
           下一题 <ChevronRight size={18} />
-        </button>
+        </AntdButton>
       </div>
       <details className="assistPanel">
         <summary>
@@ -1147,56 +1208,54 @@ function PracticePanel({
         </div>
         <div className="assistQuickGrid">
           {displayQuestion.options.map((option) => (
-            <button key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
+            <AntdButton key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
               {option.key} 对错
-            </button>
+            </AntdButton>
           ))}
           {AI_EXPLAIN_QUICK_PROMPTS.map((item) => (
-            <button key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</button>
+            <AntdButton key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</AntdButton>
           ))}
           {AI_MEMORY_ACTIONS.map((item) => (
-            <button key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</button>
+            <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
           ))}
         </div>
         {aiContent && <pre aria-busy={isAiLoading}>{aiContent}</pre>}
         <div className="interactionEditor">
           <Segmented value={interactionType} options={['notes', 'feedback', 'comments']} labels={{ notes: '笔记', feedback: '纠错', comments: '评论' }} onChange={(value) => setInteractionType(value as 'notes' | 'feedback' | 'comments')} />
-          <textarea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
-          <button className="primary" onClick={addInteraction}>
-            <NotebookPen size={18} /> 保存
-          </button>
+          <Input.TextArea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
+          <AntdButton type="primary" icon={<NotebookPen size={18} />} onClick={addInteraction}>
+            保存
+          </AntdButton>
         </div>
         {interactions && (
           <div className="interactionList">
-            {[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, 5).map((item) => (
+            {[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, INTERACTION_PREVIEW_LIMIT).map((item) => (
               <div key={`${item.id}-${item.createdAt}`}>{item.content}</div>
             ))}
           </div>
         )}
       </details>
       <div className="mobileQuestionBar">
-        <button disabled={currentIndex === 0} onClick={() => goToQuestion(currentIndex - 1)}>
-          <ChevronLeft size={18} /> 上一题
-        </button>
+        <AntdButton disabled={currentIndex === 0} icon={<ChevronLeft size={18} />} onClick={() => goToQuestion(currentIndex - 1)}>
+          上一题
+        </AntdButton>
         {!isMemorizeMode && !hasSubmittedAnswer ? (
-          <button className="primary" disabled={!canSubmitAnswer} onClick={submitAnswer}>
-            <CheckCircle2 size={18} /> 确定
-          </button>
+          <AntdButton type="primary" disabled={!canSubmitAnswer} icon={<CheckCircle2 size={18} />} onClick={submitAnswer}>
+            确定
+          </AntdButton>
         ) : (
-          <button className="primary" disabled={!canShowAnswerDrawer} onClick={openAnswerDrawer}>
-            <BookOpen size={18} /> 解析
-          </button>
+          <AntdButton type="primary" disabled={!canShowAnswerDrawer} icon={<BookOpen size={18} />} onClick={openAnswerDrawer}>
+            解析
+          </AntdButton>
         )}
-        <button disabled={currentIndex >= practiceState.questions.length - 1} onClick={() => goToQuestion(currentIndex + 1)}>
+        <AntdButton disabled={currentIndex >= practiceState.questions.length - 1} onClick={() => goToQuestion(currentIndex + 1)}>
           下一题 <ChevronRight size={18} />
-        </button>
+        </AntdButton>
       </div>
       <div className={`mobileAnswerDrawer ${isAnswerDrawerOpen ? 'open' : ''}`} aria-hidden={!isAnswerDrawerOpen}>
         <div className="mobileAnswerDrawerHeader">
           <strong>答案与解析</strong>
-          <button onClick={() => setIsAnswerDrawerOpen(false)} aria-label="关闭解析">
-            <XCircle size={18} />
-          </button>
+          <AntdButton type="text" icon={<XCircle size={18} />} onClick={() => setIsAnswerDrawerOpen(false)} aria-label="关闭解析" />
         </div>
         <QuestionAnswerPanel
           question={displayQuestion}
@@ -1291,15 +1350,15 @@ function ExamPanel({
         onSelectedAnswersChange={(answers) => setAnswerMap((current) => ({ ...current, [currentQuestion.id]: answers }))}
       />
       <div className="pager">
-        <button disabled={currentIndex === 0} onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))}>
-          <ChevronLeft size={18} /> 上一题
-        </button>
-        <button disabled={currentIndex >= examState.questions.length - 1} onClick={() => setCurrentIndex((value) => Math.min(examState.questions.length - 1, value + 1))}>
+        <AntdButton disabled={currentIndex === 0} icon={<ChevronLeft size={18} />} onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))}>
+          上一题
+        </AntdButton>
+        <AntdButton disabled={currentIndex >= examState.questions.length - 1} onClick={() => setCurrentIndex((value) => Math.min(examState.questions.length - 1, value + 1))}>
           下一题 <ChevronRight size={18} />
-        </button>
-        <button className="danger" onClick={submitExam}>
-          <ClipboardList size={18} /> 交卷
-        </button>
+        </AntdButton>
+        <AntdButton className="examSubmitButton" danger type="primary" icon={<ClipboardList size={18} />} onClick={submitExam}>
+          交卷
+        </AntdButton>
       </div>
     </section>
   );
@@ -1428,7 +1487,7 @@ function AnswerControl({
 }) {
   if (question.type === '填空') {
     return (
-      <input
+      <Input
         className="answerInput"
         disabled={disabled}
         value={selectedAnswers[0] ?? ''}
@@ -1439,7 +1498,7 @@ function AnswerControl({
 
   if (question.type === '拖拽' || question.type === '连线') {
     return (
-      <textarea
+      <Input.TextArea
         className="answerInput mapInput"
         disabled={disabled}
         value={selectedAnswers.join('，')}
@@ -1455,20 +1514,27 @@ function AnswerControl({
         const checked = selectedAnswers.includes(option.key) || selectedAnswers.includes(option.text);
         return (
           <label key={option.key} className={checked ? 'selected' : ''}>
-            <input
-              type={isMultiple ? 'checkbox' : 'radio'}
-              name={`question-${question.id}`}
-              disabled={disabled}
-              checked={checked}
-              onChange={(event) => {
-                if (isMultiple) {
+            {isMultiple ? (
+              <Checkbox
+                disabled={disabled}
+                checked={checked}
+                onChange={(event) => {
                   onChange(event.target.checked ? [...selectedAnswers, option.key] : selectedAnswers.filter((value) => value !== option.key));
-                } else {
+                }}
+              />
+            ) : (
+              <Radio
+                name={`question-${question.id}`}
+                disabled={disabled}
+                checked={checked}
+                onChange={() => {
                   onChange(question.type === '判断' ? [option.text] : [option.key]);
-                }
-              }}
-            />
-            <span>{option.key && question.type !== '判断' ? `${option.key}. ` : ''}{option.text}</span>
+                }}
+              />
+            )}
+            <span>
+              {option.key && question.type !== '判断' ? `${option.key}. ` : ''}{option.text}
+            </span>
             <ImageGallery images={getOptionImages(question, option)} />
           </label>
         );
@@ -1515,7 +1581,7 @@ function QuestionBankPanel({
     if (type) query.set('type', type);
     if (difficulty) query.set('difficulty', difficulty);
     if (tag) query.set('tag', tag);
-    query.set('limit', '80');
+    query.set('limit', String(QUESTION_BANK_SEARCH_LIMIT));
     const response = await apiRequest<{ questions: StudyQuestion[] }>(`/api/questions?${query.toString()}`);
     setQuestions(response.questions);
     if (response.questions[0]) {
@@ -1587,66 +1653,73 @@ function QuestionBankPanel({
     <section>
       <PageHeader title="题库管理" subtitle="编辑题干、答案、解析、分类、难度、来源和标签" />
       <div className="filterPanel">
-        <input placeholder="搜索题干、解析、知识点" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
-        <select value={chapter} onChange={(event) => setChapter(event.target.value)}>
-          <option value="">全部章节</option>
-          {(categories?.chapters ?? []).map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
-        </select>
-        <select value={type} onChange={(event) => setType(event.target.value)}>
-          <option value="">全部题型</option>
-          {(categories?.questionTypes ?? []).map((item) => <option key={item.type} value={item.type}>{item.type}</option>)}
-        </select>
-        <select value={difficulty} onChange={(event) => setDifficulty(event.target.value)}>
-          <option value="">全部难度</option>
-          {(categories?.difficulties ?? []).map((item) => <option key={item.difficulty} value={item.difficulty}>{item.difficulty}</option>)}
-        </select>
-        <select value={tag} onChange={(event) => setTag(event.target.value)}>
-          <option value="">全部标签</option>
-          <option value="高频">高频</option>
-          <option value="重点">重点</option>
-          <option value="易错">易错</option>
-        </select>
-        <button className="primary" onClick={searchQuestions}><Search size={18} /> 搜索</button>
+        <Input allowClear placeholder="搜索题干、解析、知识点" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+        <Select
+          value={chapter}
+          onChange={setChapter}
+          options={[
+            { value: '', label: '全部章节' },
+            ...(categories?.chapters ?? []).map((item) => ({ value: item.name, label: item.name })),
+          ]}
+        />
+        <Select
+          value={type}
+          onChange={setType}
+          options={[
+            { value: '', label: '全部题型' },
+            ...(categories?.questionTypes ?? []).map((item) => ({ value: item.type, label: item.type })),
+          ]}
+        />
+        <Select
+          value={difficulty}
+          onChange={setDifficulty}
+          options={[
+            { value: '', label: '全部难度' },
+            ...(categories?.difficulties ?? []).map((item) => ({ value: item.difficulty, label: item.difficulty })),
+          ]}
+        />
+        <Select value={tag} onChange={setTag} options={[...QUESTION_TAG_FILTER_OPTIONS]} />
+        <AntdButton type="primary" icon={<Search size={18} />} onClick={searchQuestions}>搜索</AntdButton>
       </div>
       <div className="managerGrid">
         <div className="questionList">
           {questions.map((question) => (
-            <button key={question.id} className={selectedQuestion?.id === question.id ? 'questionListItem active' : 'questionListItem'} onClick={() => selectQuestion(question)}>
+            <AntdButton key={question.id} block className={selectedQuestion?.id === question.id ? 'questionListItem active' : 'questionListItem'} onClick={() => selectQuestion(question)}>
               <strong>#{question.questionNumber} {question.type}</strong>
               <span>{question.question}</span>
-            </button>
+            </AntdButton>
           ))}
         </div>
         <div className="editorPanel">
           {!selectedQuestion && <EmptyPanel title="题目编辑" text="请选择题目" />}
           {selectedQuestion && (
-            <>
-              <label>题干<textarea value={editDraft.question ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, question: event.target.value }))} /></label>
-              <label>题干 HTML<textarea value={editDraft.questionHtml ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, questionHtml: event.target.value }))} /></label>
-              <label>正确答案<input value={editDraft.referenceAnswer ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, referenceAnswer: event.target.value }))} /></label>
-              <label>答案 HTML<textarea value={editDraft.answerHtml ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, answerHtml: event.target.value }))} /></label>
-              <label>答案解析<textarea value={editDraft.explanation ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, explanation: event.target.value }))} /></label>
-              <label>解析 HTML<textarea value={editDraft.explanationHtml ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, explanationHtml: event.target.value }))} /></label>
+            <ProForm submitter={false} layout="vertical" className="questionEditorForm">
+              <ProFormTextArea label="题干" fieldProps={{ value: editDraft.question ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, question: event.target.value })) }} />
+              <ProFormTextArea label="题干 HTML" fieldProps={{ value: editDraft.questionHtml ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, questionHtml: event.target.value })) }} />
+              <ProFormText label="正确答案" fieldProps={{ value: editDraft.referenceAnswer ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, referenceAnswer: event.target.value })) }} />
+              <ProFormTextArea label="答案 HTML" fieldProps={{ value: editDraft.answerHtml ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, answerHtml: event.target.value })) }} />
+              <ProFormTextArea label="答案解析" fieldProps={{ value: editDraft.explanation ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, explanation: event.target.value })) }} />
+              <ProFormTextArea label="解析 HTML" fieldProps={{ value: editDraft.explanationHtml ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, explanationHtml: event.target.value })) }} />
               <QuestionImageEditor
                 images={editDraft.images ?? []}
                 onChange={(images) => setEditDraft((current) => ({ ...current, images }))}
               />
               <div className="editorRow">
-                <label>章节<input value={editDraft.chapter ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, chapter: event.target.value }))} /></label>
-                <label>知识点<input value={editDraft.knowledgePoint ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, knowledgePoint: event.target.value }))} /></label>
+                <ProFormText label="章节" fieldProps={{ value: editDraft.chapter ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, chapter: event.target.value })) }} />
+                <ProFormText label="知识点" fieldProps={{ value: editDraft.knowledgePoint ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, knowledgePoint: event.target.value })) }} />
               </div>
               <div className="editorRow">
-                <label>难度<input value={editDraft.difficulty ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, difficulty: event.target.value }))} /></label>
-                <label>来源<input value={editDraft.source ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, source: event.target.value }))} /></label>
+                <ProFormText label="难度" fieldProps={{ value: editDraft.difficulty ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, difficulty: event.target.value })) }} />
+                <ProFormText label="来源" fieldProps={{ value: editDraft.source ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, source: event.target.value })) }} />
               </div>
-              <label>标签<input value={editDraft.tagsText ?? ''} onChange={(event) => setEditDraft((current) => ({ ...current, tagsText: event.target.value }))} /></label>
+              <ProFormText label="标签" fieldProps={{ value: editDraft.tagsText ?? '', onChange: (event) => setEditDraft((current) => ({ ...current, tagsText: event.target.value })) }} />
               <div className="questionActions">
-                <button className="primary" onClick={saveQuestion}><CheckCircle2 size={18} /> 保存题目</button>
-                <button onClick={() => onStartPractice('knowledge', selectedQuestion.knowledgePoint, { knowledgePoint: selectedQuestion.knowledgePoint })}>
-                  <Filter size={18} /> 练这个知识点
-                </button>
+                <AntdButton type="primary" icon={<CheckCircle2 size={18} />} onClick={saveQuestion}>保存题目</AntdButton>
+                <AntdButton icon={<Filter size={18} />} onClick={() => onStartPractice('knowledge', selectedQuestion.knowledgePoint, { knowledgePoint: selectedQuestion.knowledgePoint })}>
+                  练这个知识点
+                </AntdButton>
               </div>
-            </>
+            </ProForm>
           )}
         </div>
       </div>
@@ -1692,18 +1765,16 @@ function QuestionImageEditor({ images, onChange }: { images: QuestionImage[]; on
     <div className="imageEditor">
       <div className="editorSectionTitle">
         <span><ImageIcon size={17} /> 图片</span>
-        <button type="button" onClick={addImage} title="添加图片"><Plus size={17} /></button>
+        <AntdButton type="text" icon={<Plus size={17} />} onClick={addImage} title="添加图片" />
       </div>
       {images.map((image, imageIndex) => (
         <div className="imageEditRow" key={`${image.field}:${image.relativePath}:${imageIndex}`}>
-          <select value={image.field} onChange={(event) => updateImage(imageIndex, { field: event.target.value })}>
-            {QUESTION_IMAGE_FIELDS.map((field) => <option key={field} value={field}>{field}</option>)}
-          </select>
-          <input value={image.url} placeholder="url" onChange={(event) => updateImage(imageIndex, { url: event.target.value })} />
-          <input value={image.relativePath} placeholder="relativePath" onChange={(event) => updateImage(imageIndex, { relativePath: event.target.value })} />
-          <input value={image.localPath} placeholder="localPath" onChange={(event) => updateImage(imageIndex, { localPath: event.target.value })} />
+          <Select value={image.field} onChange={(field) => updateImage(imageIndex, { field })} options={QUESTION_IMAGE_FIELD_OPTIONS} />
+          <Input value={image.url} placeholder="url" onChange={(event) => updateImage(imageIndex, { url: event.target.value })} />
+          <Input value={image.relativePath} placeholder="relativePath" onChange={(event) => updateImage(imageIndex, { relativePath: event.target.value })} />
+          <Input value={image.localPath} placeholder="localPath" onChange={(event) => updateImage(imageIndex, { localPath: event.target.value })} />
           {IMAGE_RELATIVE_PATH_PATTERN.test(image.relativePath) && <img src={publicPathForRelativePath(image.relativePath)} alt="" />}
-          <button type="button" onClick={() => removeImage(imageIndex)} title="删除图片"><Trash2 size={17} /></button>
+          <AntdButton type="text" danger icon={<Trash2 size={17} />} onClick={() => removeImage(imageIndex)} title="删除图片" />
         </div>
       ))}
     </div>
@@ -1728,10 +1799,10 @@ function StudyPlanPanel({
   const [dailyGoal, setDailyGoal] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL);
   const [targetScore, setTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [reminderTime, setReminderTime] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
-  const [aiRemainingDays, setAiRemainingDays] = useState(20);
-  const [aiDailyHours, setAiDailyHours] = useState(2);
-  const [aiTotalQuestions, setAiTotalQuestions] = useState(900);
-  const [aiTargetScore, setAiTargetScore] = useState(85);
+  const [aiRemainingDays, setAiRemainingDays] = useState(DEFAULT_AI_PLAN_REMAINING_DAYS);
+  const [aiDailyHours, setAiDailyHours] = useState(DEFAULT_AI_PLAN_DAILY_HOURS);
+  const [aiTotalQuestions, setAiTotalQuestions] = useState(DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
+  const [aiTargetScore, setAiTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [aiPlanContent, setAiPlanContent] = useState('');
   const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
 
@@ -1742,14 +1813,14 @@ function StudyPlanPanel({
     ]);
     setPlan(planResponse.plan);
     setTask(taskResponse.task);
-    setAiRemainingDays(taskResponse.task.remainingDays || 20);
-    setAiTotalQuestions(taskResponse.task.unattemptedCount || 900);
+    setAiRemainingDays(taskResponse.task.remainingDays || DEFAULT_AI_PLAN_REMAINING_DAYS);
+    setAiTotalQuestions(taskResponse.task.unattemptedCount || DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
     if (planResponse.plan) {
       setExamDate(planResponse.plan.examDate);
       setDailyGoal(planResponse.plan.dailyGoal);
       setTargetScore(planResponse.plan.targetScore);
       setAiTargetScore(planResponse.plan.targetScore);
-      setReminderTime(planResponse.plan.reminderTime ?? '20:30');
+      setReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
     }
   }
 
@@ -1802,34 +1873,75 @@ function StudyPlanPanel({
         <Metric label="今日待复习" value={task?.todayDueCount ?? 0} />
         <Metric label="未做题" value={task?.unattemptedCount ?? 0} />
       </div>
-      <div className="planEditor">
-        <label>考试日期<input type="date" value={examDate} onChange={(event) => setExamDate(event.target.value)} /></label>
-        <label>每日刷题目标<input type="number" min={1} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL} value={dailyGoal} onChange={(event) => setDailyGoal(Number(event.target.value))} /></label>
-        <label>目标分<input type="number" min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} value={targetScore} onChange={(event) => setTargetScore(Number(event.target.value))} /></label>
-        <label>提醒时间<input value={reminderTime} onChange={(event) => setReminderTime(event.target.value)} /></label>
-        <button className="primary" onClick={savePlan}><CalendarDays size={18} /> 保存计划</button>
-      </div>
+      <ProForm className="planEditor" layout="vertical" submitter={false}>
+        <ProFormText
+          name="examDate"
+          label="考试日期"
+          fieldProps={{ type: 'date', value: examDate, onChange: (event) => setExamDate(event.target.value) }}
+        />
+        <ProFormDigit
+          name="dailyGoal"
+          label="每日刷题目标"
+          min={1}
+          max={STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL}
+          fieldProps={{ value: dailyGoal, onChange: (value) => setDailyGoal(Number(value ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL)) }}
+        />
+        <ProFormDigit
+          name="targetScore"
+          label="目标分"
+          min={1}
+          max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE}
+          fieldProps={{ value: targetScore, onChange: (value) => setTargetScore(Number(value ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE)) }}
+        />
+        <ProFormText
+          name="reminderTime"
+          label="提醒时间"
+          fieldProps={{ type: 'time', value: reminderTime, onChange: (event) => setReminderTime(event.target.value) }}
+        />
+        <AntdButton type="primary" icon={<CalendarDays size={18} />} onClick={savePlan}>保存计划</AntdButton>
+      </ProForm>
       <div className="aiPlanPanel">
         <div className="editorSectionTitle">
           <span><Bot size={17} /> AI 复习计划</span>
-          <button type="button" onClick={generateAiStudyPlan} disabled={isAiPlanLoading} title="生成复习计划"><Bot size={17} /></button>
+          <AntdButton type="text" icon={<Bot size={17} />} onClick={generateAiStudyPlan} disabled={isAiPlanLoading} title="生成复习计划" />
         </div>
-        <div className="aiPlanForm">
-          <label>剩余天数<input type="number" value={aiRemainingDays} onChange={(event) => setAiRemainingDays(Number(event.target.value))} /></label>
-          <label>每天小时<input type="number" value={aiDailyHours} step="0.5" onChange={(event) => setAiDailyHours(Number(event.target.value))} /></label>
-          <label>题库题数<input type="number" value={aiTotalQuestions} onChange={(event) => setAiTotalQuestions(Number(event.target.value))} /></label>
-          <label>目标分<input type="number" min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} value={aiTargetScore} onChange={(event) => setAiTargetScore(Number(event.target.value))} /></label>
-          <button className="primary" onClick={generateAiStudyPlan} disabled={isAiPlanLoading}><Bot size={18} /> 生成计划</button>
-        </div>
+        <ProForm className="aiPlanForm" layout="vertical" submitter={false}>
+          <ProFormDigit
+            name="aiRemainingDays"
+            label="剩余天数"
+            min={1}
+            fieldProps={{ value: aiRemainingDays, onChange: (value) => setAiRemainingDays(Number(value ?? DEFAULT_AI_PLAN_REMAINING_DAYS)) }}
+          />
+          <ProFormDigit
+            name="aiDailyHours"
+            label="每天小时"
+            min={0.5}
+            fieldProps={{ step: 0.5, value: aiDailyHours, onChange: (value) => setAiDailyHours(Number(value ?? DEFAULT_AI_PLAN_DAILY_HOURS)) }}
+          />
+          <ProFormDigit
+            name="aiTotalQuestions"
+            label="题库题数"
+            min={1}
+            fieldProps={{ value: aiTotalQuestions, onChange: (value) => setAiTotalQuestions(Number(value ?? DEFAULT_AI_PLAN_TOTAL_QUESTIONS)) }}
+          />
+          <ProFormDigit
+            name="aiTargetScore"
+            label="目标分"
+            min={1}
+            max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE}
+            fieldProps={{ value: aiTargetScore, onChange: (value) => setAiTargetScore(Number(value ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE)) }}
+          />
+          <AntdButton type="primary" icon={<Bot size={18} />} onClick={generateAiStudyPlan} disabled={isAiPlanLoading}>生成计划</AntdButton>
+        </ProForm>
         {aiPlanContent && <pre className="aiResult" aria-busy={isAiPlanLoading}>{aiPlanContent}</pre>}
       </div>
       <div className="actionBand">
-        <button onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}><Target size={18} /> 今日任务</button>
-        <button onClick={() => onStartPractice('reviewDue', '今日待复习')}><CalendarDays size={18} /> 待复习题</button>
-        <button onClick={() => onStartPractice('repeat', '反复练习')}><RefreshCcw size={18} /> 反复练习</button>
-        <button onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}><XCircle size={18} /> 高频错题</button>
-        <button onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}><Flag size={18} /> 冲刺计划</button>
-        <button onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}><Bookmark size={18} /> 必背题包</button>
+        <AntdButton type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}>今日任务</AntdButton>
+        <AntdButton type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>待复习题</AntdButton>
+        <AntdButton type="primary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('repeat', '反复练习')}>反复练习</AntdButton>
+        <AntdButton type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题</AntdButton>
+        <AntdButton type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}>冲刺计划</AntdButton>
+        <AntdButton type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包</AntdButton>
       </div>
       <div className="weakList">
         {(task?.phases ?? []).map((phase) => <div key={phase} className="weakItem"><span>{phase}</span></div>)}
@@ -1841,6 +1953,17 @@ function StudyPlanPanel({
 function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | null; categories: CategoryResponse | null; onRefresh: () => Promise<void> }) {
   const [aiMistakeContent, setAiMistakeContent] = useState('');
   const [isAiMistakeLoading, setIsAiMistakeLoading] = useState(false);
+  const chapterAccuracyData = (stats?.chapterAccuracy.length ? stats.chapterAccuracy : (categories?.chapters ?? []))
+    .map((chapter) => ({
+      chapter: 'chapter' in chapter ? chapter.chapter : chapter.name,
+      correctRate: clampPercent(chapter.correctRate),
+      answered: chapter.answered,
+    }));
+  const examTrendData = (stats?.examTrend ?? []).map((exam) => ({
+    exam: `第${exam.examId}次`,
+    score: clampPercent(exam.score),
+    submittedAt: exam.submittedAt.slice(0, 10),
+  }));
 
   async function analyzeMistakes() {
     setIsAiMistakeLoading(true);
@@ -1874,31 +1997,49 @@ function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | n
         <Metric label="高频错题" value={stats?.highFrequencyWrongCount ?? 0} />
       </div>
       {aiMistakeContent && <pre className="aiResult" aria-busy={isAiMistakeLoading}>{aiMistakeContent}</pre>}
-      <div className="sectionSplit">
-        <div>
-          <h2>章节正确率</h2>
-          <div className="barList">
-            {(categories?.chapters ?? []).map((chapter) => (
-              <div key={chapter.name} className="barRow">
-                <span>{chapter.name}</span>
-                <div><i style={{ width: `${chapter.correctRate}%` }} /></div>
-                <strong>{chapter.correctRate}%</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2>考试趋势</h2>
-          <div className="weakList">
-            {(stats?.examTrend ?? []).length === 0 && <span className="emptyText">暂无考试记录</span>}
-            {(stats?.examTrend ?? []).map((exam) => (
-              <div key={exam.examId} className="weakItem">
-                <span>第 {exam.examId} 次</span>
-                <strong>{exam.score}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="statsChartGrid">
+        <ProCard title="章节正确率" bordered>
+          {chapterAccuracyData.length === 0 && <span className="emptyText">暂无章节数据</span>}
+          {chapterAccuracyData.length > 0 && (
+            <Column
+              data={chapterAccuracyData}
+              xField="chapter"
+              yField="correctRate"
+              height={300}
+              colorField="chapter"
+              axis={{
+                x: { labelAutoHide: true },
+                y: { title: false },
+              }}
+              tooltip={{
+                items: [
+                  { field: 'correctRate', name: '正确率', valueFormatter: (value: number) => `${value}%` },
+                  { field: 'answered', name: '已答题数' },
+                ],
+              }}
+            />
+          )}
+        </ProCard>
+        <ProCard title="考试趋势" bordered>
+          {examTrendData.length === 0 && <span className="emptyText">暂无考试记录</span>}
+          {examTrendData.length > 0 && (
+            <Line
+              data={examTrendData}
+              xField="exam"
+              yField="score"
+              height={300}
+              shapeField="smooth"
+              colorField={() => CHART_COLORS.trend}
+              point={{ sizeField: 4 }}
+              tooltip={{
+                items: [
+                  { field: 'score', name: '分数' },
+                  { field: 'submittedAt', name: '交卷日期' },
+                ],
+              }}
+            />
+          )}
+        </ProCard>
       </div>
     </section>
   );
@@ -1924,10 +2065,9 @@ function PageHeader({ title, subtitle, action }: { title: string; subtitle?: str
 
 function IconButton({ label, icon, onClick }: { label: string; icon: ReactNode; onClick: () => void | Promise<void> }) {
   return (
-    <button className="iconButton" onClick={onClick} title={label}>
-      {icon}
+    <AntdButton className="iconButton" icon={icon} onClick={onClick} title={label}>
       {label}
-    </button>
+    </AntdButton>
   );
 }
 
@@ -1997,14 +2137,18 @@ function Segmented({
   labels?: Record<string, string>;
   onChange: (value: string) => void;
 }) {
+  const segmentedOptions = options.map((option) => ({
+    label: labels?.[option] ?? option,
+    value: option,
+  }));
+
   return (
-    <div className="segmented">
-      {options.map((option) => (
-        <button key={option} className={value === option ? 'active' : ''} onClick={() => onChange(option)}>
-          {labels?.[option] ?? option}
-        </button>
-      ))}
-    </div>
+    <AntdSegmented
+      className="appSegmented"
+      value={value}
+      options={segmentedOptions}
+      onChange={(nextValue) => onChange(String(nextValue))}
+    />
   );
 }
 
