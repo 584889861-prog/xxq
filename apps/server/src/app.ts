@@ -3,8 +3,10 @@ import session from 'express-session';
 import cors from 'cors';
 import path from 'node:path';
 import { z } from 'zod';
-import { MEMORY_AID_KINDS, type MemoryAidKind, type StudyAiAssistant, type StudyPlanGenerationInput } from './ai/openai-compatible-client.js';
-import { QUESTION_BANK_CONSTANTS, PRACTICE_LIMITS, EXAM_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
+import { MEMORY_AID_KINDS, type MemoryAidKind, type PublicAppConfig } from '@xqq-study/shared';
+import { type StudyAiAssistant, type StudyPlanGenerationInput } from './ai/openai-compatible-client.js';
+import { AI_USER_PROMPT_MAX_LENGTH, isSafeAiUserPrompt, sanitizeAiUserPrompt } from './ai/prompt-security.js';
+import { PRACTICE_LIMITS, EXAM_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
 import type { AppUser, MasteryState, PracticeMode, StudyQuestion, StudyRepository } from './db/repository.js';
 
 interface CreateAppInput {
@@ -102,7 +104,7 @@ const CONTENT_SCHEMA = z.object({
   content: z.string().min(1).max(2000),
 });
 
-const AI_PROMPT_MAX_LENGTH = 160;
+const AI_VARIANT_SEED_MAX_LENGTH = 80;
 const AI_CONTEXT_LIMITS = {
   SUMMARY_QUESTIONS: 20,
   WRONG_QUESTIONS: 30,
@@ -113,14 +115,61 @@ const AI_PLAN_LIMITS = {
   MAX_TOTAL_QUESTIONS: 5000,
   MAX_TARGET_SCORE: 100,
 } as const;
+const SESSION_COOKIE_NAME = 'xqq.sid';
+const SESSION_COOKIE_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 30;
+const QUESTION_IMAGE_CACHE_MAX_AGE = '30d';
+const AUTH_EXPIRED_CODE = 'AUTH_EXPIRED';
+const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
+const PUBLIC_APP_CONFIG: PublicAppConfig = {
+  practice: {
+    defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
+    wrongFavoriteMax: PRACTICE_LIMITS.WRONG_FAVORITE_MAX,
+    cramPackMax: PRACTICE_LIMITS.CRAM_PACK_MAX,
+    maxBatchSize: PRACTICE_LIMITS.MAX_ALLOWED,
+  },
+  exam: {
+    defaultQuestionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+    minQuestionCount: EXAM_CONSTANTS.MIN_QUESTION_COUNT,
+    maxQuestionCount: EXAM_CONSTANTS.MAX_QUESTION_COUNT,
+    defaultDurationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+    maxDurationMinutes: EXAM_CONSTANTS.MAX_DURATION_MINUTES,
+  },
+  studyPlan: {
+    defaultDailyGoal: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL,
+    maxDailyGoal: STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL,
+    defaultTargetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
+    maxTargetScore: STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE,
+    defaultReminderTime: STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME,
+  },
+  ai: {
+    memoryAidKinds: MEMORY_AID_KINDS,
+  },
+};
+
+const AI_EXPLAIN_PROMPT_SCHEMA = z.preprocess(
+  (value) => typeof value === 'string' ? sanitizeAiUserPrompt(value) : value,
+  z.string()
+    .min(1)
+    .max(AI_USER_PROMPT_MAX_LENGTH)
+    .refine(isSafeAiUserPrompt, { message: 'AI 提问包含不支持的指令' })
+    .optional()
+);
+
+const AI_VARIANT_SEED_SCHEMA = z.preprocess(
+  (value) => typeof value === 'string' ? sanitizeAiUserPrompt(value, AI_VARIANT_SEED_MAX_LENGTH) : value,
+  z.string()
+    .min(1)
+    .max(AI_VARIANT_SEED_MAX_LENGTH)
+    .optional()
+);
 
 const AI_QUESTION_SCHEMA = z.object({
   questionId: z.number().int().positive(),
-  variantSeed: z.string().min(1).max(80).optional(),
+  variantSeed: AI_VARIANT_SEED_SCHEMA,
 });
 
 const AI_EXPLAIN_SCHEMA = AI_QUESTION_SCHEMA.extend({
-  prompt: z.string().min(1).max(AI_PROMPT_MAX_LENGTH).optional(),
+  prompt: AI_EXPLAIN_PROMPT_SCHEMA,
 });
 
 const AI_MEMORY_SCHEMA = AI_QUESTION_SCHEMA.extend({
@@ -158,7 +207,7 @@ export function createApp(input: CreateAppInput): express.Express {
   app.use(cors({ origin: false }));
   app.use(express.json({ limit: '1mb' }));
   app.use(session({
-    name: 'xqq.sid',
+    name: SESSION_COOKIE_NAME,
     secret: input.sessionSecret,
     resave: false,
     saveUninitialized: false,
@@ -166,7 +215,7 @@ export function createApp(input: CreateAppInput): express.Express {
       httpOnly: true,
       sameSite: 'lax',
       secure: false,
-      maxAge: 1000 * 60 * 60 * 24 * 30,
+      maxAge: SESSION_COOKIE_MAX_AGE_MS,
     }
   }));
 
@@ -174,39 +223,12 @@ export function createApp(input: CreateAppInput): express.Express {
     app.use('/question-images', express.static(path.resolve(input.questionImagesDir), {
       index: false,
       immutable: true,
-      maxAge: '30d',
+      maxAge: QUESTION_IMAGE_CACHE_MAX_AGE,
     }));
   }
 
   app.get('/api/config', (_request, response) => {
-    response.json({
-      questionBank: {
-        totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
-      },
-      practice: {
-        defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-        wrongFavoriteMax: PRACTICE_LIMITS.WRONG_FAVORITE_MAX,
-        cramPackMax: PRACTICE_LIMITS.CRAM_PACK_MAX,
-        maxAllowed: PRACTICE_LIMITS.MAX_ALLOWED,
-      },
-      exam: {
-        defaultQuestionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
-        minQuestionCount: EXAM_CONSTANTS.MIN_QUESTION_COUNT,
-        maxQuestionCount: EXAM_CONSTANTS.MAX_QUESTION_COUNT,
-        defaultDurationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
-        maxDurationMinutes: EXAM_CONSTANTS.MAX_DURATION_MINUTES,
-      },
-      studyPlan: {
-        defaultDailyGoal: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL,
-        maxDailyGoal: STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL,
-        defaultTargetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
-        maxTargetScore: STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE,
-        defaultReminderTime: STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME,
-      },
-      ai: {
-        memoryAidKinds: MEMORY_AID_KINDS,
-      },
-    });
+    response.json(PUBLIC_APP_CONFIG);
   });
 
   app.post('/api/auth/login', async (request, response, next) => {
@@ -227,7 +249,7 @@ export function createApp(input: CreateAppInput): express.Express {
 
   app.post('/api/auth/logout', requireAuth(input.repository), (request, response) => {
     request.session.destroy(() => {
-      response.clearCookie('xqq.sid');
+      response.clearCookie(SESSION_COOKIE_NAME);
       response.json({ ok: true });
     });
   });
@@ -612,13 +634,13 @@ function requireAuth(repository: StudyRepository) {
     try {
       const userId = request.session.userId;
       if (!userId) {
-        response.status(401).json({ message: '请先登录' });
+        response.status(401).json({ code: AUTH_EXPIRED_CODE, message: AUTH_EXPIRED_MESSAGE });
         return;
       }
 
       const user = await repository.getUserById(userId);
       if (!user) {
-        response.status(401).json({ message: '登录已失效' });
+        response.status(401).json({ code: AUTH_EXPIRED_CODE, message: AUTH_EXPIRED_MESSAGE });
         return;
       }
 

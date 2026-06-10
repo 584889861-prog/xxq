@@ -133,6 +133,32 @@ export interface QuestionInteractions {
   comments: QuestionInteraction[];
 }
 
+type AuthExpiredListener = (message: string) => void;
+
+const AUTH_EXPIRED_STATUS = 401;
+const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
+const DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';
+const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);
+const authExpiredListeners = new Set<AuthExpiredListener>();
+
+export class ApiRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly body: unknown
+  ) {
+    super(message);
+    this.name = 'ApiRequestError';
+  }
+}
+
+export function subscribeAuthExpired(listener: AuthExpiredListener): () => void {
+  authExpiredListeners.add(listener);
+  return () => {
+    authExpiredListeners.delete(listener);
+  };
+}
+
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(path, {
     ...init,
@@ -144,9 +170,36 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   });
 
   if (!response.ok) {
-    const errorBody = await response.json().catch(() => ({ message: '请求失败' }));
-    throw new Error(errorBody.message ?? '请求失败');
+    const errorBody = await response.json().catch(() => ({ message: DEFAULT_REQUEST_FAILURE_MESSAGE }));
+    const errorMessage = getErrorMessage(errorBody);
+    if (response.status === AUTH_EXPIRED_STATUS && !AUTH_STATUS_SILENT_PATHS.has(path)) {
+      notifyAuthExpired(errorMessage || AUTH_EXPIRED_MESSAGE);
+    }
+    throw new ApiRequestError(errorMessage, response.status, errorBody);
   }
 
   return response.json() as Promise<T>;
+}
+
+function getErrorMessage(errorBody: unknown): string {
+  if (isErrorBody(errorBody) && errorBody.message.trim().length > 0) {
+    return errorBody.message;
+  }
+
+  return DEFAULT_REQUEST_FAILURE_MESSAGE;
+}
+
+function isErrorBody(value: unknown): value is { message: string } {
+  return Boolean(
+    value
+    && typeof value === 'object'
+    && 'message' in value
+    && typeof (value as { message: unknown }).message === 'string'
+  );
+}
+
+function notifyAuthExpired(message: string): void {
+  for (const listener of authExpiredListeners) {
+    listener(message || AUTH_EXPIRED_MESSAGE);
+  }
 }

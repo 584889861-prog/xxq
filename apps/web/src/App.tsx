@@ -1,4 +1,6 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
+import { App as AntdApp, Progress } from 'antd';
+import { AI_MEMORY_KINDS, type AiMemoryKind } from '@xqq-study/shared';
 import {
   BarChart3,
   Bookmark,
@@ -31,6 +33,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  ApiRequestError,
   apiRequest,
   CategoryResponse,
   ExamReport,
@@ -43,8 +46,9 @@ import {
   StudyQuestion,
   TodayStudyTask,
   User,
+  subscribeAuthExpired,
 } from './api/client';
-import { AI_MEMORY_KINDS, EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, type AiMemoryKind } from './constants';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from './constants';
 
 type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
 type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack' | 'repeat';
@@ -79,6 +83,22 @@ const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
 const SPEED_ANSWER_KEYS = ['A', 'B', 'C', 'D'] as const;
 const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
 const OPTION_LABEL_CODE_OFFSET = 'A'.charCodeAt(0);
+const AUTH_EXPIRED_MESSAGE_KEY = 'auth-expired';
+const AUTH_EXPIRED_MESSAGE_DURATION_SECONDS = 4;
+const DASHBOARD_CHART_ITEM_LIMIT = 6;
+const CHART_PERCENT_MAX = 100;
+const CHART_PERCENT_MIN = 0;
+const CHART_MIN_VISIBLE_PERCENT = 2;
+const DASHBOARD_GAUGE_SIZE = 112;
+const DASHBOARD_TREND_WIDTH = 360;
+const DASHBOARD_TREND_HEIGHT = 148;
+const DASHBOARD_TREND_PADDING = 22;
+const DASHBOARD_TREND_DOT_RADIUS = 4;
+const CHART_COLORS = {
+  progress: '#16736f',
+  accuracy: '#c9792f',
+  trend: '#16736f',
+} as const;
 const AI_EXPLAIN_QUICK_PROMPTS = [
   { label: '考什么', prompt: '这题考什么？请指出核心考点和常见陷阱。' },
   { label: '怎么记', prompt: '这题怎么记住？请给记忆方法。' },
@@ -103,6 +123,7 @@ const MASTERY_LEVELS = [
 ] as const;
 
 export function App() {
+  const { message } = AntdApp.useApp();
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
@@ -113,6 +134,15 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+
+  useEffect(() => subscribeAuthExpired((authMessage) => {
+    clearSessionState(authMessage);
+    message.warning({
+      key: AUTH_EXPIRED_MESSAGE_KEY,
+      content: authMessage,
+      duration: AUTH_EXPIRED_MESSAGE_DURATION_SECONDS,
+    });
+  }), [message]);
 
   useEffect(() => {
     apiRequest<{ user: User }>('/api/auth/me')
@@ -145,13 +175,26 @@ export function App() {
 
   async function handleLogout() {
     setMobileMenuOpen(false);
-    await apiRequest('/api/auth/logout', { method: 'POST' });
+    try {
+      await apiRequest('/api/auth/logout', { method: 'POST' });
+    } catch (error) {
+      if (error instanceof ApiRequestError && error.status === 401) {
+        return;
+      }
+      throw error;
+    }
+    clearSessionState();
+  }
+
+  function clearSessionState(nextErrorMessage = '') {
     setUser(null);
     setPracticeState(null);
     setExamState(null);
     setStats(null);
     setCategories(null);
     setActiveView('dashboard');
+    setMobileMenuOpen(false);
+    setErrorMessage(nextErrorMessage);
   }
 
   function openView(viewName: ViewName) {
@@ -391,6 +434,7 @@ function Dashboard({
         <Metric label="连续学习" value={`${stats?.streakDays ?? 0}天`} />
         <Metric label="学习进度" value={`${stats?.progressPercent ?? 0}%`} />
       </div>
+      <DashboardCharts stats={stats} categories={categories} />
       <div className="actionBand">
         <button className="actionPrimary" onClick={() => onStartPractice('sequential', '顺序刷题')}>
           <Play size={18} /> 顺序刷题
@@ -491,6 +535,149 @@ function Dashboard({
         </div>
       </div>
     </section>
+  );
+}
+
+function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; categories: CategoryResponse | null }) {
+  const progressPercent = clampPercent(stats?.progressPercent ?? 0);
+  const correctRate = clampPercent(stats?.correctRate ?? 0);
+  const chapterRows = (categories?.chapters ?? [])
+    .slice(0, DASHBOARD_CHART_ITEM_LIMIT)
+    .map((chapter) => ({
+      label: chapter.name,
+      value: clampPercent(chapter.correctRate),
+      caption: `${chapter.answered}/${chapter.questionCount}`,
+    }));
+  const completedText = stats
+    ? `累计 ${stats.totalAnswered} 题，今日 ${stats.todayAnswered} 题`
+    : '暂无答题数据';
+  const accuracyText = stats
+    ? `错题 ${stats.wrongCount} 道，收藏 ${stats.favoriteCount} 道`
+    : '暂无正确率数据';
+
+  return (
+    <div className="dashboardChartGrid">
+      <div className="dashboardChartPanel dashboardGaugePanel">
+        <h2>学习进度</h2>
+        <div className="dashboardGaugeBody">
+          <Progress
+            type="dashboard"
+            percent={progressPercent}
+            size={DASHBOARD_GAUGE_SIZE}
+            strokeColor={CHART_COLORS.progress}
+          />
+          <div className="dashboardGaugeCopy">
+            <strong>{progressPercent}%</strong>
+            <span>{completedText}</span>
+          </div>
+        </div>
+      </div>
+      <div className="dashboardChartPanel dashboardGaugePanel">
+        <h2>答题正确率</h2>
+        <div className="dashboardGaugeBody">
+          <Progress
+            type="circle"
+            percent={correctRate}
+            size={DASHBOARD_GAUGE_SIZE}
+            strokeColor={CHART_COLORS.accuracy}
+          />
+          <div className="dashboardGaugeCopy">
+            <strong>{correctRate}%</strong>
+            <span>{accuracyText}</span>
+          </div>
+        </div>
+      </div>
+      <DashboardBarChart title="章节正确率" rows={chapterRows} emptyText="暂无章节数据" />
+      <ExamTrendChart exams={stats?.examTrend ?? []} />
+    </div>
+  );
+}
+
+function DashboardBarChart({
+  title,
+  rows,
+  emptyText
+}: {
+  title: string;
+  rows: Array<{ label: string; value: number; caption: string }>;
+  emptyText: string;
+}) {
+  return (
+    <div className="dashboardChartPanel">
+      <h2>{title}</h2>
+      <div className="dashboardBarMini">
+        {rows.length === 0 && <span className="emptyText">{emptyText}</span>}
+        {rows.map((row) => {
+          const visiblePercent = row.value > CHART_PERCENT_MIN
+            ? Math.max(row.value, CHART_MIN_VISIBLE_PERCENT)
+            : CHART_PERCENT_MIN;
+          return (
+            <div key={row.label} className="dashboardBarRow">
+              <span>{row.label}</span>
+              <div className="dashboardBarTrack" aria-label={`${row.label}正确率${row.value}%`}>
+                <i style={{ width: `${visiblePercent}%` }} />
+              </div>
+              <strong>{row.value}%</strong>
+              <small>{row.caption}</small>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ExamTrendChart({ exams }: { exams: StatsOverview['examTrend'] }) {
+  const recentExams = exams.slice(-DASHBOARD_CHART_ITEM_LIMIT);
+  const chartPoints = buildTrendChartPoints(recentExams);
+  const polylinePoints = chartPoints.map((point) => `${point.x},${point.y}`).join(' ');
+  const latestExam = recentExams[recentExams.length - 1];
+  const averageScore = recentExams.length > 0
+    ? Math.round(recentExams.reduce((sum, exam) => sum + exam.score, 0) / recentExams.length)
+    : 0;
+
+  return (
+    <div className="dashboardChartPanel">
+      <div className="dashboardTrendHeader">
+        <h2>考试趋势</h2>
+        {latestExam && <span>最近 {clampPercent(latestExam.score)} 分</span>}
+      </div>
+      {recentExams.length === 0 && <span className="emptyText">暂无考试记录</span>}
+      {recentExams.length > 0 && (
+        <>
+          <svg className="dashboardTrendSvg" viewBox={`0 0 ${DASHBOARD_TREND_WIDTH} ${DASHBOARD_TREND_HEIGHT}`} role="img" aria-label="考试分数趋势图">
+            <line
+              className="dashboardTrendGrid"
+              x1={DASHBOARD_TREND_PADDING}
+              y1={DASHBOARD_TREND_PADDING}
+              x2={DASHBOARD_TREND_PADDING}
+              y2={DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING}
+            />
+            <line
+              className="dashboardTrendGrid"
+              x1={DASHBOARD_TREND_PADDING}
+              y1={DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING}
+              x2={DASHBOARD_TREND_WIDTH - DASHBOARD_TREND_PADDING}
+              y2={DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING}
+            />
+            {chartPoints.length > 1 && <polyline className="dashboardTrendLine" points={polylinePoints} />}
+            {chartPoints.map((point) => (
+              <g key={point.label}>
+                <circle className="dashboardTrendDot" cx={point.x} cy={point.y} r={DASHBOARD_TREND_DOT_RADIUS}>
+                  <title>{`${point.label}：${point.value}分`}</title>
+                </circle>
+                <text className="dashboardTrendScore" x={point.x} y={point.y - DASHBOARD_TREND_PADDING / 2}>{point.value}</text>
+                <text className="dashboardTrendLabel" x={point.x} y={DASHBOARD_TREND_HEIGHT - 4}>{point.label}</text>
+              </g>
+            ))}
+          </svg>
+          <div className="dashboardTrendSummary">
+            <span>平均 {averageScore} 分</span>
+            <span>样本 {recentExams.length} 次</span>
+          </div>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -1674,6 +1861,34 @@ function IconButton({ label, icon, onClick }: { label: string; icon: ReactNode; 
 
 function ProgressPill({ value }: { value: number }) {
   return <span className="progressPill"><Target size={17} /> {value}%</span>;
+}
+
+function clampPercent(value: number): number {
+  if (!Number.isFinite(value)) {
+    return CHART_PERCENT_MIN;
+  }
+
+  return Math.min(CHART_PERCENT_MAX, Math.max(CHART_PERCENT_MIN, Math.round(value)));
+}
+
+function buildTrendChartPoints(exams: StatsOverview['examTrend']) {
+  const chartLeft = DASHBOARD_TREND_PADDING;
+  const chartRight = DASHBOARD_TREND_WIDTH - DASHBOARD_TREND_PADDING;
+  const chartBottom = DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING;
+  const chartHeight = DASHBOARD_TREND_HEIGHT - DASHBOARD_TREND_PADDING * 2;
+  const horizontalStep = exams.length > 1 ? (chartRight - chartLeft) / (exams.length - 1) : 0;
+
+  return exams.map((exam, examIndex) => {
+    const score = clampPercent(exam.score);
+    const x = exams.length > 1 ? chartLeft + horizontalStep * examIndex : DASHBOARD_TREND_WIDTH / 2;
+    const y = chartBottom - (score / CHART_PERCENT_MAX) * chartHeight;
+    return {
+      x,
+      y,
+      value: score,
+      label: `#${exam.examId}`,
+    };
+  });
 }
 
 function getMasteryLevel(question: StudyQuestion) {

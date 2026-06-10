@@ -26,11 +26,8 @@ import type {
   UpdateQuestionInput
 } from './repository.js';
 import {
-  calculateReviewLevelAfterCorrectAnswer,
-  calculateReviewLevelAfterCorrectStreak,
-  calculateReviewLevelForMastery,
-  nextReviewDateForLevel,
-  nextReviewDateForMastery,
+  resolveReviewStateAfterAnswer,
+  resolveReviewStateForManualMastery,
 } from './review-schedule.js';
 
 interface CreateMemoryRepositoryInput {
@@ -303,9 +300,7 @@ class MemoryRepository implements StudyRepository {
       state.isImportant = input.isImportant;
     }
     if (input.mastery !== undefined) {
-      state.mastery = input.mastery;
-      state.reviewLevel = calculateReviewLevelForMastery(input.mastery, state.reviewLevel);
-      state.nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, state.reviewLevel) : state.nextReviewAt;
+      Object.assign(state, resolveReviewStateForManualMastery(state, input.mastery));
     }
     if (input.reviewLevel !== undefined) {
       state.reviewLevel = input.reviewLevel;
@@ -736,35 +731,16 @@ function cramPackPriority(question: StudyQuestion): number {
 }
 
 function updateLearningState(state: QuestionState, questionAnswerRecords: InternalAnswerRecord[]) {
-  const recentAnswerRecords = questionAnswerRecords.slice(-MASTERED_CORRECT_STREAK);
-  const correctStreak = recentAnswerRecords.length === MASTERED_CORRECT_STREAK
-    && recentAnswerRecords.every((record) => record.isCorrect);
-
-  if (correctStreak) {
-    state.mastery = '掌握';
-    state.reviewLevel = calculateReviewLevelAfterCorrectStreak(state.reviewLevel);
-    state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
-    return;
-  }
-
-  const latestAnswerRecord = questionAnswerRecords.at(-1);
-  if (!latestAnswerRecord) {
-    return;
-  }
-
-  if (!latestAnswerRecord.isCorrect) {
-    state.mastery = state.wrongCount >= IMPORTANT_WRONG_THRESHOLD ? '不会' : '模糊';
-    state.isImportant = state.isImportant || state.wrongCount >= IMPORTANT_WRONG_THRESHOLD;
-    state.reviewLevel = 0;
-    state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
-    return;
-  }
-
-  if (!state.mastery) {
-    state.mastery = '模糊';
-  }
-  state.reviewLevel = calculateReviewLevelAfterCorrectAnswer(state.reviewLevel);
-  state.nextReviewAt = nextReviewDateForLevel(state.reviewLevel);
+  const recentAnswerCorrectnessNewestFirst = questionAnswerRecords
+    .slice(-MASTERED_CORRECT_STREAK)
+    .map((record) => record.isCorrect)
+    .reverse();
+  Object.assign(state, resolveReviewStateAfterAnswer({
+    currentState: state,
+    recentAnswerCorrectnessNewestFirst,
+    masteredCorrectStreak: MASTERED_CORRECT_STREAK,
+    importantWrongThreshold: IMPORTANT_WRONG_THRESHOLD,
+  }));
 }
 
 function calculateStreakDays(answeredDates: Date[]): number {

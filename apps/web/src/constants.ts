@@ -35,10 +35,3 @@ export const STUDY_PLAN_CONSTANTS = {
   MAX_TARGET_SCORE: 100,
   DEFAULT_REMINDER_TIME: '20:30',
 } as const;
-
-/**
- * AI 记忆辅助类型
- */
-export const AI_MEMORY_KINDS = ['mnemonic', 'analogy', 'speed', 'knowledgeSummary', 'cheatSheet'] as const;
-
-export type AiMemoryKind = (typeof AI_MEMORY_KINDS)[number];

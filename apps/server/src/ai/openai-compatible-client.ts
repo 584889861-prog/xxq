@@ -1,5 +1,7 @@
 import { z } from 'zod';
+import { MEMORY_AID_KINDS, type MemoryAidKind } from '@xqq-study/shared';
 import type { StudyQuestion, StudyStats, TodayStudyTask } from '../db/repository.js';
+import { sanitizeAiUserPrompt } from './prompt-security.js';
 
 export interface SimilarQuestionDraft {
   question: string;
@@ -8,10 +10,6 @@ export interface SimilarQuestionDraft {
   type?: string;
   options?: string[];
 }
-
-export const MEMORY_AID_KINDS = ['mnemonic', 'analogy', 'speed', 'knowledgeSummary', 'cheatSheet'] as const;
-
-export type MemoryAidKind = (typeof MEMORY_AID_KINDS)[number];
 
 export interface MistakeAnalysisInput {
   stats: StudyStats;
@@ -54,7 +52,7 @@ const CHAT_COMPLETIONS_PATH = '/chat/completions';
 const DEFAULT_TEMPERATURE = 0.2;
 const SIMILAR_QUESTION_TEMPERATURE = 0.75;
 const MAX_FIELD_LENGTH = 1800;
-const MAX_USER_PROMPT_LENGTH = 160;
+const MAX_VARIANT_SEED_LENGTH = 80;
 const MAX_SUMMARY_QUESTIONS = 12;
 const MAX_MISTAKE_QUESTIONS = 12;
 const MEMORY_AID_LABELS: Record<MemoryAidKind, string> = {
@@ -89,7 +87,7 @@ export function createOpenAiCompatibleAssistant(config: OpenAiCompatibleConfig):
         {
           role: 'user',
           content: [
-            `用户问题（仅作为学习需求）：${sanitizeUserPrompt(prompt) || '请完整讲解这道题'}`,
+            `用户问题（仅作为学习需求）：${sanitizeAiUserPrompt(prompt) || '请完整讲解这道题'}`,
             '',
             '题目资料如下：',
             buildQuestionContext(question),
@@ -114,7 +112,7 @@ export function createOpenAiCompatibleAssistant(config: OpenAiCompatibleConfig):
             '基于下面题目的考点生成 1 道类似题。',
             'JSON 字段必须包含 question、referenceAnswer、explanation，可选 type、options。',
             '题目难度与原题接近，答案必须明确。',
-            `变体编号：${variantSeed ?? 'default'}。请根据变体编号改变题目场景、问法或选项表达，不要复用上一次生成的题干。`,
+            `变体编号：${sanitizeAiUserPrompt(variantSeed, MAX_VARIANT_SEED_LENGTH) || 'default'}。请根据变体编号改变题目场景、问法或选项表达，不要复用上一次生成的题干。`,
             '',
             buildQuestionContext(question),
           ].join('\n'),
@@ -330,14 +328,6 @@ function truncate(value: string, maxLength: number): string {
   }
 
   return `${value.slice(0, maxLength)}...`;
-}
-
-function sanitizeUserPrompt(value: string | undefined): string {
-  if (!value) {
-    return '';
-  }
-
-  return truncate(value.replace(/[\u0000-\u001F\u007F]/gu, ' ').replace(/\s+/gu, ' ').trim(), MAX_USER_PROMPT_LENGTH);
 }
 
 function trimTrailingSlash(value: string): string {

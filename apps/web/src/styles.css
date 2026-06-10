@@ -312,6 +312,157 @@ section {
   font-weight: 700;
 }
 
+.dashboardChartGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.dashboardChartPanel {
+  min-width: 0;
+  min-height: 218px;
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.dashboardChartPanel h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.dashboardGaugePanel {
+  align-content: start;
+}
+
+.dashboardGaugeBody {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dashboardGaugeCopy {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.dashboardGaugeCopy strong {
+  font-size: 28px;
+}
+
+.dashboardGaugeCopy span,
+.dashboardBarRow small,
+.dashboardTrendHeader span,
+.dashboardTrendSummary span {
+  color: #617083;
+  line-height: 1.5;
+}
+
+.dashboardBarMini {
+  display: grid;
+  gap: 9px;
+}
+
+.dashboardBarRow {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(72px, 1fr) minmax(86px, 1.2fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboardBarRow span,
+.dashboardBarRow small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboardBarRow small {
+  grid-column: 1 / -1;
+  font-size: 12px;
+}
+
+.dashboardBarTrack {
+  height: 9px;
+  overflow: hidden;
+  background: #e8eff4;
+  border-radius: 999px;
+}
+
+.dashboardBarTrack i {
+  display: block;
+  height: 100%;
+  background: #16736f;
+  border-radius: inherit;
+}
+
+.dashboardTrendHeader {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dashboardTrendSvg {
+  width: 100%;
+  height: auto;
+  color: #16736f;
+  overflow: visible;
+}
+
+.dashboardTrendGrid {
+  stroke: #dce4ea;
+  stroke-width: 1;
+}
+
+.dashboardTrendLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.dashboardTrendDot {
+  fill: #ffffff;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.dashboardTrendScore,
+.dashboardTrendLabel {
+  fill: #617083;
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.dashboardTrendScore {
+  font-weight: 700;
+}
+
+.dashboardTrendSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboardTrendSummary span {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: #eef3f6;
+}
+
 .sectionSplit {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
@@ -906,6 +1057,7 @@ section {
 .dark .metric,
 .dark .questionPanel,
 .dark .emptyPanel,
+.dark .dashboardChartPanel,
 .dark .chapterRow,
 .dark .weakItem,
 .dark .barRow,
@@ -926,6 +1078,10 @@ section {
 .dark .metric span,
 .dark .pageHeader span,
 .dark .studyModePanel span,
+.dark .dashboardGaugeCopy span,
+.dark .dashboardBarRow small,
+.dark .dashboardTrendHeader span,
+.dark .dashboardTrendSummary span,
 .dark .shortcutHint,
 .dark .tagLine > span,
 .dark .questionListItem span,
@@ -973,10 +1129,27 @@ section {
 .dark .assistPanel pre,
 .dark .aiResult,
 .dark .interactionList div,
-.dark .barRow div {
+.dark .barRow div,
+.dark .dashboardBarTrack,
+.dark .dashboardTrendSummary span {
   background: #22303d;
   border-color: #2d3b48;
   color: #d8e3ec;
+}
+
+.dark .dashboardTrendGrid {
+  stroke: #2d3b48;
+}
+
+.dark .dashboardTrendDot {
+  fill: #17212b;
+}
+
+.dark .dashboardTrendScore,
+.dark .dashboardTrendLabel,
+.dark .dashboardChartPanel :where(.ant-progress-text) {
+  color: #e6edf3;
+  fill: #d8e3ec;
 }
 
 .dark .optionList label {
@@ -1010,6 +1183,12 @@ section {
   background: #17212b;
   border-color: #2d3b48;
   color: #e6edf3;
+}
+
+@media (max-width: 1100px) {
+  .dashboardChartGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -1249,6 +1428,29 @@ section {
 
   .metric strong {
     font-size: 22px;
+  }
+
+  .dashboardChartGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .dashboardChartPanel {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .dashboardGaugeBody {
+    justify-content: space-between;
+  }
+
+  .dashboardGaugeCopy strong {
+    font-size: 24px;
+  }
+
+  .dashboardBarRow {
+    grid-template-columns: minmax(72px, 1fr) minmax(80px, 1.2fr) auto;
   }
 
   .actionBand {
