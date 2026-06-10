@@ -91,6 +91,8 @@ describe('api', () => {
     expect(documentResponse.body.paths['/api/auth/login'].post.requestBody).toBeDefined();
     expect(documentResponse.body.paths['/api/questions/{id}/state'].patch.security).toEqual([{ SessionCookie: [] }]);
     expect(documentResponse.body.components.securitySchemes.SessionCookie.in).toBe('cookie');
+    expect(documentResponse.body.components.schemas.StatsResponse.properties.unresolvedWrongCount.description).toContain('待解决');
+    expect(documentResponse.body.components.schemas.StatsResponse.properties.wrongCount.description).toContain('unresolvedWrongCount');
     expect(uiResponse.text).toContain('小七巧刷题 API 文档');
     expect(uiResponse.text).toContain('swagger-ui');
     expect(uiResponse.headers['content-security-policy']).toContain("script-src 'self' 'unsafe-inline'");
@@ -271,7 +273,7 @@ describe('api', () => {
     expect(submitResponse.body.report.score).toBe(50);
   });
 
-  it('returns overview stats after answering questions', async () => {
+  it('keeps historical wrong answers while clearing unresolved wrong stats after a correct answer', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
@@ -279,18 +281,34 @@ describe('api', () => {
 
     await agent
       .post(`/api/practice/sessions/${sessionResponse.body.session.id}/answers`)
+      .send({ questionId: 1, answers: ['A'], elapsedSeconds: 5 })
+      .expect(200);
+
+    const statsAfterWrongResponse = await agent.get('/api/stats/overview').expect(200);
+
+    expect(statsAfterWrongResponse.body.totalAnswered).toBe(1);
+    expect(statsAfterWrongResponse.body.answeredQuestionCount).toBe(1);
+    expect(statsAfterWrongResponse.body.correctAnswerCount).toBe(0);
+    expect(statsAfterWrongResponse.body.historicalWrongAnswerCount).toBe(1);
+    expect(statsAfterWrongResponse.body.unresolvedWrongCount).toBe(1);
+    expect(statsAfterWrongResponse.body.wrongCount).toBe(1);
+
+    await agent
+      .post(`/api/practice/sessions/${sessionResponse.body.session.id}/answers`)
       .send({ questionId: 1, answers: ['B'], elapsedSeconds: 5 })
       .expect(200);
 
     const statsResponse = await agent.get('/api/stats/overview').expect(200);
+    const wrongSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'wrong', limit: 10 }).expect(200);
 
-    expect(statsResponse.body.totalAnswered).toBe(1);
+    expect(statsResponse.body.totalAnswered).toBe(2);
     expect(statsResponse.body.answeredQuestionCount).toBe(1);
     expect(statsResponse.body.correctAnswerCount).toBe(1);
-    expect(statsResponse.body.historicalWrongAnswerCount).toBe(0);
+    expect(statsResponse.body.historicalWrongAnswerCount).toBe(1);
     expect(statsResponse.body.unresolvedWrongCount).toBe(0);
-    expect(statsResponse.body.correctRate).toBe(100);
+    expect(statsResponse.body.correctRate).toBe(50);
     expect(statsResponse.body.wrongCount).toBe(0);
+    expect(wrongSessionResponse.body.session.questionIds).not.toContain(1);
   });
 
   it('edits question metadata and searches by keyword, tag, source, and knowledge point', async () => {

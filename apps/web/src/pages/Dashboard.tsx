@@ -22,6 +22,7 @@ const ANSWER_MIX_TOTAL_LABEL = '题库覆盖';
 const ANSWER_MIX_CORRECT_LABEL = '历史答对';
 const ANSWER_MIX_WRONG_LABEL = '历史错答';
 const ANSWER_MIX_PENDING_LABEL = '未做题';
+const ANSWER_MIX_EMPTY_LABEL = '暂无记录';
 const DASHBOARD_CHAPTER_CHART_LIMIT = 8;
 const DASHBOARD_EXAM_TREND_LIMIT = 8;
 const DASHBOARD_LIQUID_HEIGHT = 188;
@@ -175,10 +176,9 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
     favoriteCount: stats?.favoriteCount ?? 0,
     examCount: stats?.examTrend?.length ?? 0,
   });
-  const answerMixData = [
+  const answerAttemptMixData = [
     { type: ANSWER_MIX_CORRECT_LABEL, value: correctAnswerCount },
     { type: ANSWER_MIX_WRONG_LABEL, value: historicalWrongAnswerCount },
-    { type: ANSWER_MIX_PENDING_LABEL, value: pendingCount },
   ].filter((item) => item.value > 0);
   const chapterChartData = (categories?.chapters ?? [])
     .slice(0, DASHBOARD_CHAPTER_CHART_LIMIT)
@@ -201,7 +201,9 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
     ? `待攻克 ${unresolvedWrongCount} 道，历史错答 ${historicalWrongAnswerCount} 次`
     : '暂无正确率数据';
   const progressRatio = progressPercent / PERCENT_DENOMINATOR;
-  const answerMixColors = [CHART_COLORS.success, CHART_COLORS.danger, CHART_COLORS.stable];
+  const answerAttemptMixColors = answerAttemptMixData.length > 0
+    ? [CHART_COLORS.success, CHART_COLORS.danger]
+    : [CHART_COLORS.stable];
 
   return (
     <MotionList className="dashboardCockpitGrid">
@@ -222,7 +224,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       <ProCard key="accuracy" className="dashboardCockpitCard dashboardRingCard" title="答题正确率" bordered>
         <div className="dashboardRingWrap">
           <Pie
-            data={answerMixData.length > 0 ? answerMixData : [{ type: ANSWER_MIX_PENDING_LABEL, value: 1 }]}
+            data={answerAttemptMixData.length > 0 ? answerAttemptMixData : [{ type: ANSWER_MIX_EMPTY_LABEL, value: 1 }]}
             angleField="value"
             colorField="type"
             innerRadius={0.72}
@@ -230,8 +232,8 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
             height={DASHBOARD_RING_HEIGHT}
             legend={false}
             label={false}
-            scale={{ color: { range: answerMixColors } }}
-            tooltip={{ items: [{ field: 'value', name: '题数' }] }}
+            scale={{ color: { range: answerAttemptMixColors } }}
+            tooltip={{ items: [{ field: 'value', name: '次数' }] }}
           />
           <div className="dashboardRingCenter">
             <strong><MotionValue value={`${correctRate}%`} /></strong>
@@ -342,15 +344,15 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
         <div className="dashboardMixList">
           <span>
             <em style={{ background: CHART_COLORS.success }} />
-            答对 <strong>{correctAnswerCount}</strong>
+            答对次数 <strong>{correctAnswerCount}</strong>
           </span>
           <span>
             <em style={{ background: CHART_COLORS.danger }} />
-            错答 <strong>{historicalWrongAnswerCount}</strong>
+            错答次数 <strong>{historicalWrongAnswerCount}</strong>
           </span>
           <span>
             <em style={{ background: CHART_COLORS.stable }} />
-            未做 <strong>{pendingCount}</strong>
+            未做题 <strong>{pendingCount}</strong>
           </span>
         </div>
         <div className="dashboardChartCopy compact">
