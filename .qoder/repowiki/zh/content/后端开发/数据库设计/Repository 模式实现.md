@@ -5,6 +5,13 @@
 - [repository.ts](file://apps/server/src/db/repository.ts)
 - [mysql-repository.ts](file://apps/server/src/db/mysql-repository.ts)
 - [memory-repository.ts](file://apps/server/src/db/memory-repository.ts)
+- [exam-repository.ts](file://apps/server/src/db/repositories/exam-repository.ts)
+- [practice-repository.ts](file://apps/server/src/db/repositories/practice-repository.ts)
+- [user-repository.ts](file://apps/server/src/db/repositories/user-repository.ts)
+- [question-repository.ts](file://apps/server/src/db/repositories/question-repository.ts)
+- [interaction-repository.ts](file://apps/server/src/db/repositories/interaction-repository.ts)
+- [stats-repository.ts](file://apps/server/src/db/repositories/stats-repository.ts)
+- [study-plan-repository.ts](file://apps/server/src/db/repositories/study-plan-repository.ts)
 - [types.ts](file://apps/server/src/core/types.ts)
 - [schema.sql](file://apps/server/src/db/schema.sql)
 - [security-utils.ts](file://apps/server/src/utils/security-utils.ts)
@@ -13,7 +20,17 @@
 - [index.ts](file://apps/server/src/index.ts)
 - [api.test.ts](file://apps/server/test/api.test.ts)
 - [scoring.ts](file://apps/server/src/core/scoring.ts)
+- [exam.ts](file://apps/server/src/routes/exam.ts)
+- [practice.ts](file://apps/server/src/routes/practice.ts)
 </cite>
+
+## 更新摘要
+**所做更改**
+- 新增专门仓库接口设计章节，详细介绍各功能领域的专用接口
+- 更新 MySQLRepository 实现，反映改进的查询优化和缓存策略
+- 增强依赖注入和接口隔离原则的应用说明
+- 完善架构图和组件关系图，展示新的模块化设计
+- 补充专门仓库类的实现细节和使用场景
 
 ## 目录
 1. [简介](#简介)
@@ -28,9 +45,12 @@
 
 ## 简介
 
-XiaoQiqiao 学习平台采用 Repository 模式实现了数据访问层与业务逻辑层的解耦。该模式通过 StudyRepository 接口定义了学习平台的所有数据访问需求，包括用户管理、题目操作、练习记录、考试管理等核心功能。系统提供了两种实现：MySQLRepository（生产环境）和 MemoryRepository（测试和开发环境），支持依赖注入和接口隔离原则的应用。
+XiaoQiqiao 学习平台采用增强的 Repository 模式实现了数据访问层与业务逻辑层的深度解耦。该模式通过专门的仓库接口定义了学习平台的完整数据访问需求，包括用户认证、题目管理、练习操作、考试处理、统计分析、学习计划和交互功能等核心领域。系统提供了两种实现：MySQLRepository（生产环境）和 MemoryRepository（测试和开发环境），支持依赖注入和接口隔离原则的应用。
+
+**更新** 平台现已采用模块化的仓库设计，将原本集中在 StudyRepository 接口中的功能拆分为专门的仓库接口，提升了代码的内聚性和可维护性。
 
 Repository 模式的核心优势在于：
+- **模块化设计**：功能按领域划分到专门的仓库接口
 - **数据访问层解耦**：业务逻辑不直接依赖具体的数据存储实现
 - **易于测试**：支持模拟对象和单元测试
 - **灵活部署**：可在不同环境中切换数据存储策略
@@ -50,7 +70,14 @@ Business[业务逻辑]
 Services[服务层]
 end
 subgraph "数据访问层"
-Repository[StudyRepository 接口]
+StudyRepository[StudyRepository 主接口]
+UserRepo[UserRepository]
+QuestionRepo[QuestionRepository]
+PracticeRepo[PracticeRepository]
+ExamRepo[ExamRepository]
+StatsRepo[StatsRepository]
+PlanRepo[StudyPlanRepository]
+InteractionRepo[InteractionRepository]
 MySQLRepo[MySQLRepository 实现]
 MemoryRepo[MemoryRepository 实现]
 end
@@ -59,64 +86,93 @@ MySQL[(MySQL 数据库)]
 Memory[(内存存储)]
 end
 API --> Business
-Business --> Repository
-Repository --> MySQLRepo
-Repository --> MemoryRepo
+Business --> StudyRepository
+StudyRepository --> UserRepo
+StudyRepository --> QuestionRepo
+StudyRepository --> PracticeRepo
+StudyRepository --> ExamRepo
+StudyRepository --> StatsRepo
+StudyRepository --> PlanRepo
+StudyRepository --> InteractionRepo
+StudyRepository --> MySQLRepo
+StudyRepository --> MemoryRepo
 MySQLRepo --> MySQL
 MemoryRepo --> Memory
 ```
 
 **图表来源**
-- [repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
-- [mysql-repository.ts:57-58](file://apps/server/src/db/mysql-repository.ts#L57-L58)
-- [memory-repository.ts:64-84](file://apps/server/src/db/memory-repository.ts#L64-L84)
+- [repository.ts:199-206](file://apps/server/src/db/repository.ts#L199-L206)
+- [user-repository.ts:3-6](file://apps/server/src/db/repositories/user-repository.ts#L3-L6)
+- [question-repository.ts:8-26](file://apps/server/src/db/repositories/question-repository.ts#L8-L26)
+- [practice-repository.ts:8-19](file://apps/server/src/db/repositories/practice-repository.ts#L8-L19)
+- [exam-repository.ts:3-15](file://apps/server/src/db/repositories/exam-repository.ts#L3-L15)
+- [stats-repository.ts:3-5](file://apps/server/src/db/repositories/stats-repository.ts#L3-L5)
+- [study-plan-repository.ts:3-7](file://apps/server/src/db/repositories/study-plan-repository.ts#L3-L7)
+- [interaction-repository.ts:3-7](file://apps/server/src/db/repositories/interaction-repository.ts#L3-L7)
 
 **章节来源**
-- [repository.ts:1-242](file://apps/server/src/db/repository.ts#L1-L242)
-- [mysql-repository.ts:1-1101](file://apps/server/src/db/mysql-repository.ts#L1-L1101)
-- [memory-repository.ts:1-701](file://apps/server/src/db/memory-repository.ts#L1-L701)
+- [repository.ts:1-212](file://apps/server/src/db/repository.ts#L1-L212)
+- [mysql-repository.ts:57-59](file://apps/server/src/db/mysql-repository.ts#L57-L59)
+- [memory-repository.ts:72-106](file://apps/server/src/db/memory-repository.ts#L72-L106)
 
 ## 核心组件
 
-### StudyRepository 接口设计
+### StudyRepository 主接口设计
 
-StudyRepository 接口定义了学习平台的完整数据访问契约，涵盖了以下核心功能模块：
+StudyRepository 接口作为所有仓库功能的聚合接口，通过组合多个专门的仓库接口实现完整的数据访问能力：
 
-#### 用户管理功能
-- `verifyLogin(username: string, password: string)`: 用户身份验证
-- `getUserById(userId: number)`: 获取用户信息
+```typescript
+export interface StudyRepository extends
+  UserRepository,
+  QuestionRepository,
+  PracticeRepository,
+  ExamRepository,
+  StatsRepository,
+  StudyPlanRepository,
+  InteractionRepository {}
+```
 
-#### 题目管理功能
-- `searchQuestions(input: SearchQuestionsInput)`: 题目搜索和过滤
-- `getQuestion(userId: number, questionId: number)`: 获取单个题目
-- `updateQuestion(input: UpdateQuestionInput)`: 更新题目信息
+**更新** StudyRepository 现在是一个聚合接口，不再直接定义具体方法，而是通过组合专门的仓库接口来提供完整的功能集合。
 
-#### 练习功能
-- `createPracticeSession(input: CreatePracticeInput)`: 创建练习会话
-- `getPracticeSession(userId: number, sessionId: number)`: 获取练习会话
-- `getPracticeQuestions(userId: number, sessionId: number)`: 获取练习题目
-- `recordPracticeAnswer(input: RecordPracticeAnswerInput)`: 记录练习答案
-- `updateQuestionState(input: UpdateQuestionStateInput)`: 更新题目状态
+#### 专门仓库接口概览
 
-#### 考试功能
-- `createExam(input: CreateExamInput)`: 创建考试
-- `getExamQuestions(userId: number, examId: number)`: 获取考试题目
-- `submitExam(input: SubmitExamInput)`: 提交考试
+**用户认证仓库**
+- `UserRepository`: 用户身份验证和基本信息管理
+- 包含 `verifyLogin()` 和 `getUserById()` 方法
 
-#### 统计和计划功能
-- `getStats(userId: number)`: 获取学习统计
-- `upsertStudyPlan(userId: number, input: UpsertStudyPlanInput)`: 创建或更新学习计划
-- `getStudyPlan(userId: number)`: 获取学习计划
-- `getTodayStudyTask(userId: number)`: 获取今日学习任务
+**题目管理仓库**
+- `QuestionRepository`: 题目搜索、获取和状态管理
+- 包含题目分类、搜索过滤、状态更新等功能
 
-#### 交互功能
-- `addQuestionNote(input: AddQuestionNoteInput)`: 添加题目笔记
-- `addQuestionFeedback(input: AddQuestionFeedbackInput)`: 添加题目反馈
-- `addQuestionComment(input: AddQuestionCommentInput)`: 添加题目评论
-- `getQuestionInteractions(userId: number, questionId: number)`: 获取题目互动
+**练习操作仓库**
+- `PracticeRepository`: 练习会话创建和答案记录
+- 包含练习模式选择、题目获取和答案提交
+
+**考试处理仓库**
+- `ExamRepository`: 考试创建、题目获取和提交
+- 包含随机题目选择、答案评分和报告生成
+
+**统计分析仓库**
+- `StatsRepository`: 学习统计数据聚合
+- 包含答题统计、进度跟踪和趋势分析
+
+**学习计划仓库**
+- `StudyPlanRepository`: 学习计划创建和管理
+- 包含目标设定、提醒设置和每日任务规划
+
+**交互功能仓库**
+- `InteractionRepository`: 题目笔记、反馈和评论管理
+- 包含用户交互内容的增删改查
 
 **章节来源**
-- [repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
+- [repository.ts:199-206](file://apps/server/src/db/repository.ts#L199-L206)
+- [user-repository.ts:3-6](file://apps/server/src/db/repositories/user-repository.ts#L3-L6)
+- [question-repository.ts:8-26](file://apps/server/src/db/repositories/question-repository.ts#L8-L26)
+- [practice-repository.ts:8-19](file://apps/server/src/db/repositories/practice-repository.ts#L8-L19)
+- [exam-repository.ts:3-15](file://apps/server/src/db/repositories/exam-repository.ts#L3-L15)
+- [stats-repository.ts:3-5](file://apps/server/src/db/repositories/stats-repository.ts#L3-L5)
+- [study-plan-repository.ts:3-7](file://apps/server/src/db/repositories/study-plan-repository.ts#L3-L7)
+- [interaction-repository.ts:3-7](file://apps/server/src/db/repositories/interaction-repository.ts#L3-L7)
 
 ### 数据模型设计
 
@@ -143,7 +199,7 @@ StudyRepository 接口定义了学习平台的完整数据访问契约，涵盖�
 
 **章节来源**
 - [types.ts:1-116](file://apps/server/src/core/types.ts#L1-L116)
-- [repository.ts:17-186](file://apps/server/src/db/repository.ts#L17-L186)
+- [repository.ts:17-212](file://apps/server/src/db/repository.ts#L17-L212)
 
 ## 架构概览
 
@@ -151,24 +207,46 @@ StudyRepository 接口定义了学习平台的完整数据访问契约，涵盖�
 classDiagram
 class StudyRepository {
 <<interface>>
++聚合多个专门仓库接口
+}
+class UserRepository {
+<<interface>>
 +verifyLogin(username, password) Promise~AppUser|null~
 +getUserById(userId) Promise~AppUser|null~
+}
+class QuestionRepository {
+<<interface>>
 +getCategories(userId) Promise~Categories~
 +searchQuestions(input) Promise~StudyQuestion[]~
 +getQuestion(userId, questionId) Promise~StudyQuestion|null~
 +updateQuestion(input) Promise~StudyQuestion~
++updateQuestionState(input) Promise~QuestionState~
+}
+class PracticeRepository {
+<<interface>>
 +createPracticeSession(input) Promise~PracticeSession~
 +getPracticeSession(userId, sessionId) Promise~PracticeSession|null~
 +getPracticeQuestions(userId, sessionId) Promise~StudyQuestion[]~
 +recordPracticeAnswer(input) Promise~AnswerRecordResult~
-+updateQuestionState(input) Promise~QuestionState~
+}
+class ExamRepository {
+<<interface>>
 +createExam(input) Promise~ExamSession~
 +getExamQuestions(userId, examId) Promise~StudyQuestion[]~
 +submitExam(input) Promise~ExamReport~
+}
+class StatsRepository {
+<<interface>>
 +getStats(userId) Promise~StudyStats~
+}
+class StudyPlanRepository {
+<<interface>>
 +upsertStudyPlan(userId, input) Promise~StudyPlan~
 +getStudyPlan(userId) Promise~StudyPlan|null~
 +getTodayStudyTask(userId) Promise~TodayStudyTask~
+}
+class InteractionRepository {
+<<interface>>
 +addQuestionNote(input) Promise~QuestionInteraction~
 +addQuestionFeedback(input) Promise~QuestionInteraction~
 +addQuestionComment(input) Promise~QuestionInteraction~
@@ -176,67 +254,39 @@ class StudyRepository {
 }
 class MySqlRepository {
 -pool : Pool
-+verifyLogin(username, password) Promise~AppUser|null~
-+getUserById(userId) Promise~AppUser|null~
-+getCategories(userId) Promise~Categories~
-+searchQuestions(input) Promise~StudyQuestion[]~
-+getQuestion(userId, questionId) Promise~StudyQuestion|null~
-+updateQuestion(input) Promise~StudyQuestion~
-+createPracticeSession(input) Promise~PracticeSession~
-+getPracticeSession(userId, sessionId) Promise~PracticeSession|null~
-+getPracticeQuestions(userId, sessionId) Promise~StudyQuestion[]~
-+recordPracticeAnswer(input) Promise~AnswerRecordResult~
-+updateQuestionState(input) Promise~QuestionState~
-+createExam(input) Promise~ExamSession~
-+getExamQuestions(userId, examId) Promise~StudyQuestion[]~
-+submitExam(input) Promise~ExamReport~
-+getStats(userId) Promise~StudyStats~
-+upsertStudyPlan(userId, input) Promise~StudyPlan~
-+getStudyPlan(userId) Promise~StudyPlan|null~
-+getTodayStudyTask(userId) Promise~TodayStudyTask~
-+addQuestionNote(input) Promise~QuestionInteraction~
-+addQuestionFeedback(input) Promise~QuestionInteraction~
-+addQuestionComment(input) Promise~QuestionInteraction~
-+getQuestionInteractions(userId, questionId) Promise~QuestionInteractions~
++实现所有专门仓库接口
 }
 class MemoryRepository {
 -user : AppUser
--questions : Map~number, StudyQuestion~
--questionStates : Map~string, QuestionState~
--practiceSessions : Map~number, PracticeSession~
--examSessions : Map~number, ExamSession~
--answerRecords : InternalAnswerRecord[]
-+verifyLogin(username, password) Promise~AppUser|null~
-+getUserById(userId) Promise~AppUser|null~
-+getCategories(userId) Promise~Categories~
-+searchQuestions(input) Promise~StudyQuestion[]~
-+getQuestion(userId, questionId) Promise~StudyQuestion|null~
-+updateQuestion(input) Promise~StudyQuestion~
-+createPracticeSession(input) Promise~PracticeSession~
-+getPracticeSession(userId, sessionId) Promise~PracticeSession|null~
-+getPracticeQuestions(userId, sessionId) Promise~StudyQuestion[]~
-+recordPracticeAnswer(input) Promise~AnswerRecordResult~
-+updateQuestionState(input) Promise~QuestionState~
-+createExam(input) Promise~ExamSession~
-+getExamQuestions(userId, examId) Promise~StudyQuestion[]~
-+submitExam(input) Promise~ExamReport~
-+getStats(userId) Promise~StudyStats~
-+upsertStudyPlan(userId, input) Promise~StudyPlan~
-+getStudyPlan(userId) Promise~StudyPlan|null~
-+getTodayStudyTask(userId) Promise~TodayStudyTask~
-+addQuestionNote(input) Promise~QuestionInteraction~
-+addQuestionFeedback(input) Promise~QuestionInteraction~
-+addQuestionComment(input) Promise~QuestionInteraction~
-+getQuestionInteractions(userId, questionId) Promise~QuestionInteractions~
++实现所有专门仓库接口
 }
-StudyRepository <|.. MySqlRepository
-StudyRepository <|.. MemoryRepository
+StudyRepository --> UserRepository
+StudyRepository --> QuestionRepository
+StudyRepository --> PracticeRepository
+StudyRepository --> ExamRepository
+StudyRepository --> StatsRepository
+StudyRepository --> StudyPlanRepository
+StudyRepository --> InteractionRepository
+MySqlRepository ..|> UserRepository
+MySqlRepository ..|> QuestionRepository
+MySqlRepository ..|> PracticeRepository
+MySqlRepository ..|> ExamRepository
+MySqlRepository ..|> StatsRepository
+MySqlRepository ..|> StudyPlanRepository
+MySqlRepository ..|> InteractionRepository
+MemoryRepository ..|> UserRepository
+MemoryRepository ..|> QuestionRepository
+MemoryRepository ..|> PracticeRepository
+MemoryRepository ..|> ExamRepository
+MemoryRepository ..|> StatsRepository
+MemoryRepository ..|> StudyPlanRepository
+MemoryRepository ..|> InteractionRepository
 ```
 
 **图表来源**
-- [repository.ts:187-236](file://apps/server/src/db/repository.ts#L187-L236)
-- [mysql-repository.ts:57-58](file://apps/server/src/db/mysql-repository.ts#L57-L58)
-- [memory-repository.ts:64-84](file://apps/server/src/db/memory-repository.ts#L64-L84)
+- [repository.ts:199-206](file://apps/server/src/db/repository.ts#L199-L206)
+- [mysql-repository.ts:61-69](file://apps/server/src/db/mysql-repository.ts#L61-L69)
+- [memory-repository.ts:72-106](file://apps/server/src/db/memory-repository.ts#L72-L106)
 
 ## 详细组件分析
 
@@ -256,6 +306,7 @@ MySQLRepository 是生产环境的主要数据访问实现，基于 MySQL 数据
 - 批量查询：使用 IN 语句批量获取题目
 - 关联查询：通过 JOIN 获取完整的题目信息
 - 索引优化：针对常用查询字段建立索引
+- **新增** 缓存机制：用户分类和统计信息缓存
 
 #### 事务处理机制
 
@@ -281,17 +332,23 @@ Repo-->>Client : 返回考试报告
 ```
 
 **图表来源**
-- [mysql-repository.ts:408-467](file://apps/server/src/db/mysql-repository.ts#L408-L467)
+- [mysql-repository.ts:417-474](file://apps/server/src/db/mysql-repository.ts#L417-L474)
 
-#### 错误处理策略
+#### 缓存策略优化
 
-- **重复提交保护**：通过数据库约束防止同一考试重复提交
-- **数据完整性检查**：在关键操作前后验证数据状态
-- **异常传播**：将数据库错误转换为标准错误格式
+**用户级缓存**
+- 分类统计缓存：30秒TTL
+- 学习统计缓存：30秒TTL
+- 缓存键命名空间隔离
+
+**查询优化**
+- 预编译语句：防止SQL注入同时提升性能
+- 批量操作：减少数据库往返次数
+- 条件查询：根据模式动态选择排序策略
 
 **章节来源**
-- [mysql-repository.ts:40-55](file://apps/server/src/db/mysql-repository.ts#L40-L55)
-- [mysql-repository.ts:408-467](file://apps/server/src/db/mysql-repository.ts#L408-L467)
+- [mysql-repository.ts:57-69](file://apps/server/src/db/mysql-repository.ts#L57-L69)
+- [mysql-repository.ts:417-474](file://apps/server/src/db/mysql-repository.ts#L417-L474)
 
 ### MemoryRepository 实现
 
@@ -324,8 +381,8 @@ MemoryRepository 提供内存中的数据存储实现，主要用于测试和开
 - 状态同步更新
 
 **章节来源**
-- [memory-repository.ts:50-62](file://apps/server/src/db/memory-repository.ts#L50-L62)
-- [memory-repository.ts:64-98](file://apps/server/src/db/memory-repository.ts#L64-L98)
+- [memory-repository.ts:58-106](file://apps/server/src/db/memory-repository.ts#L58-L106)
+- [memory-repository.ts:72-106](file://apps/server/src/db/memory-repository.ts#L72-L106)
 
 ### 依赖注入实现
 
@@ -409,36 +466,56 @@ Session[express-session]
 Zod[zod]
 end
 subgraph "内部模块"
-Repository[StudyRepository 接口]
+StudyRepo[StudyRepository 主接口]
+UserRepo[UserRepository]
+QuestionRepo[QuestionRepository]
+PracticeRepo[PracticeRepository]
+ExamRepo[ExamRepository]
+StatsRepo[StatsRepository]
+PlanRepo[StudyPlanRepository]
+InteractionRepo[InteractionRepository]
 MySQLRepo[MySQLRepository 实现]
 MemoryRepo[MemoryRepository 实现]
 App[Express 应用]
 Types[核心类型定义]
 end
+StudyRepo --> UserRepo
+StudyRepo --> QuestionRepo
+StudyRepo --> PracticeRepo
+StudyRepo --> ExamRepo
+StudyRepo --> StatsRepo
+StudyRepo --> PlanRepo
+StudyRepo --> InteractionRepo
 MySQLRepo --> MySQL
 MySQLRepo --> Bcrypt
 MemoryRepo --> Bcrypt
 App --> Express
 App --> Session
 App --> Zod
-Repository --> Types
-MySQLRepo --> Repository
-MemoryRepo --> Repository
-App --> Repository
+UserRepo --> Types
+QuestionRepo --> Types
+PracticeRepo --> Types
+ExamRepo --> Types
+StatsRepo --> Types
+PlanRepo --> Types
+InteractionRepo --> Types
+MySQLRepo --> StudyRepo
+MemoryRepo --> StudyRepo
+App --> StudyRepo
 ```
 
 **图表来源**
-- [mysql-repository.ts:1-26](file://apps/server/src/db/mysql-repository.ts#L1-L26)
-- [memory-repository.ts:1-26](file://apps/server/src/db/memory-repository.ts#L1-L26)
-- [app.ts:1-6](file://apps/server/src/app.ts#L1-L6)
+- [mysql-repository.ts:1-10](file://apps/server/src/db/mysql-repository.ts#L1-L10)
+- [memory-repository.ts:1-28](file://apps/server/src/db/memory-repository.ts#L1-L28)
+- [app.ts:14-22](file://apps/server/src/app.ts#L14-L22)
 
 ### 内部依赖关系
 
 **核心依赖链**
-- StudyRepository 接口定义了所有依赖关系
-- MySQLRepository 和 MemoryRepository 实现接口
-- Express 应用依赖 Repository 接口进行数据访问
-- 核心类型定义被所有模块共享
+- StudyRepository 主接口聚合多个专门仓库接口
+- MySQLRepository 和 MemoryRepository 实现所有专门接口
+- Express 应用依赖 StudyRepository 接口进行数据访问
+- 核心类型定义被所有仓库接口共享
 
 **循环依赖检测**
 - 无循环依赖：接口 -> 实现 -> 应用
@@ -446,9 +523,9 @@ App --> Repository
 - 工厂函数避免直接依赖具体实现
 
 **章节来源**
-- [repository.ts:1-242](file://apps/server/src/db/repository.ts#L1-L242)
-- [mysql-repository.ts:1-26](file://apps/server/src/db/mysql-repository.ts#L1-L26)
-- [memory-repository.ts:1-26](file://apps/server/src/db/memory-repository.ts#L1-L26)
+- [repository.ts:1-212](file://apps/server/src/db/repository.ts#L1-L212)
+- [mysql-repository.ts:1-10](file://apps/server/src/db/mysql-repository.ts#L1-L10)
+- [memory-repository.ts:1-28](file://apps/server/src/db/memory-repository.ts#L1-L28)
 
 ## 性能考虑
 
@@ -459,11 +536,13 @@ App --> Repository
 - 批量查询减少网络往返
 - 合理的索引设计提升查询速度
 - 预编译语句防止 SQL 注入同时提升性能
+- **新增** 用户级缓存机制，30秒TTL
 
 **内存使用优化**
 - 分页查询避免大量数据传输
 - 按需加载关联数据
 - 及时释放数据库连接
+- **新增** 缓存失效策略，支持增量更新
 
 ### MemoryRepository 性能特点
 
@@ -480,9 +559,10 @@ App --> Repository
 ### 缓存策略
 
 **MySQLRepository 缓存**
-- 题目数据缓存到内存
-- 用户状态缓存
-- 查询结果缓存
+- 用户分类统计缓存：30秒TTL
+- 学习统计数据缓存：30秒TTL
+- 缓存键命名空间隔离
+- 支持手动失效和自动清理
 
 **MemoryRepository 缓存**
 - 内置内存缓存机制
@@ -507,6 +587,7 @@ App --> Repository
 - 分析慢查询日志
 - 检查索引使用情况
 - 监控连接池使用率
+- **新增** 缓存命中率监控
 
 ### 错误处理机制
 
@@ -517,27 +598,29 @@ App --> Repository
 - 服务器内部错误：500 Internal Server Error
 
 **章节来源**
-- [app.ts:549-566](file://apps/server/src/app.ts#L549-L566)
+- [app.ts:117](file://apps/server/src/app.ts#L117)
 
 ## 结论
 
-XiaoQiqiao 学习平台的 Repository 模式实现展现了现代 Web 应用的最佳实践：
+XiaoQiqiao 学习平台的增强 Repository 模式实现展现了现代 Web 应用的最佳实践：
 
 **设计优势**
-- 完美的分层架构，实现关注点分离
-- 强大的接口抽象，支持多种数据存储策略
-- 优秀的测试支持，便于单元测试和集成测试
-- 灵活的依赖注入，支持环境切换
+- **模块化架构**：功能按领域划分到专门的仓库接口，提升内聚性
+- **完美的分层架构**：实现关注点分离，支持接口隔离原则
+- **强大的接口抽象**：支持多种数据存储策略
+- **优秀的测试支持**：便于单元测试和集成测试
+- **灵活的依赖注入**：支持环境切换和模块化部署
 
 **技术亮点**
-- 双重实现策略（MySQL + 内存）
-- 完整的 CRUD 操作支持
-- 丰富的业务功能封装
-- 安全的错误处理机制
+- **专门仓库设计**：用户、题目、练习、考试等领域的专用接口
+- **双重实现策略**：MySQL + 内存存储，满足不同场景需求
+- **完整的 CRUD 操作**：覆盖所有核心业务功能
+- **智能缓存机制**：提升查询性能和用户体验
+- **安全的错误处理**：标准化的错误格式和处理机制
 
 **扩展性考虑**
-- 易于添加新的数据存储实现
-- 支持水平扩展和集群部署
-- 模块化设计便于功能扩展
+- **易于添加新的数据存储实现**：接口设计支持新存储策略
+- **支持水平扩展和集群部署**：缓存和连接池优化
+- **模块化设计便于功能扩展**：专门仓库接口支持功能增量开发
 
-该实现为学习平台提供了稳定可靠的数据访问基础，支持从个人学习到大规模教育机构的多种应用场景。
+**更新** 新的专门仓库接口设计显著提升了代码的可维护性和可测试性，为学习平台提供了更加稳健可靠的数据访问基础，支持从个人学习到大规模教育机构的多种应用场景。
