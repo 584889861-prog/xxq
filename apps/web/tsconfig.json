@@ -5,10 +5,14 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
+    "baseUrl": ".",
     "noEmit": true,
-    "types": [
-      "vite/client"
-    ]
+    "paths": {
+      "umi": [
+        "src/.umi/exports"
+      ]
+    },
+    "types": []
   },
   "include": [
     "src"

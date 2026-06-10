@@ -12,7 +12,9 @@
     "test": "npm run test -w apps/server",
     "build": "npm run build -w apps/server && npm run build -w apps/web",
     "dev:server": "npm run dev -w apps/server",
+    "dev:server:log": "node scripts/run-with-log.mjs dev-server npm run dev:server",
     "dev:web": "npm run dev -w apps/web",
+    "dev:web:log": "node scripts/run-with-log.mjs dev-web npm run dev:web",
     "classify": "npm run classify -w apps/server",
     "import": "npm run import -w apps/server"
   },
