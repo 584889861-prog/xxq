@@ -35,6 +35,9 @@ export interface QuestionState {
   mastery: MasteryState | null;
   reviewLevel: number;
   nextReviewAt: string | null;
+  /**
+   * Current unresolved wrong-answer streak. A correct answer resets it to 0.
+   */
   wrongCount: number;
   correctCount: number;
   answeredCount: number;
@@ -89,7 +92,14 @@ export interface ExamReport {
 
 export interface StudyStats {
   totalAnswered: number;
+  answeredQuestionCount: number;
+  correctAnswerCount: number;
+  historicalWrongAnswerCount: number;
+  unresolvedWrongCount: number;
   correctRate: number;
+  /**
+   * Backward-compatible alias of unresolvedWrongCount.
+   */
   wrongCount: number;
   favoriteCount: number;
   todayAnswered: number;

@@ -196,6 +196,47 @@ describe('api', () => {
     expect(wrongQuestions.body.questions[0].id).toBe(firstQuestionId);
   });
 
+  it('keeps historical wrong answers while removing resolved questions from wrong practice', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const sessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 1 }).expect(200);
+    const sessionId = sessionResponse.body.session.id;
+    const questionId = sessionResponse.body.session.questionIds[0];
+
+    await agent
+      .post(`/api/practice/sessions/${sessionId}/answers`)
+      .send({ questionId, answers: ['A'], elapsedSeconds: 8 })
+      .expect(200);
+
+    const unresolvedStatsResponse = await agent.get('/api/stats/overview').expect(200);
+    const unresolvedWrongSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'wrong', limit: 10 }).expect(200);
+    const unresolvedWrongQuestionsResponse = await agent.get(`/api/practice/sessions/${unresolvedWrongSessionResponse.body.session.id}/questions`).expect(200);
+
+    expect(unresolvedStatsResponse.body.wrongCount).toBe(1);
+    expect(unresolvedStatsResponse.body.unresolvedWrongCount).toBe(1);
+    expect(unresolvedStatsResponse.body.historicalWrongAnswerCount).toBe(1);
+    expect(unresolvedWrongQuestionsResponse.body.questions.map((question: { id: number }) => question.id)).toEqual([questionId]);
+
+    await agent
+      .post(`/api/practice/sessions/${sessionId}/answers`)
+      .send({ questionId, answers: ['B'], elapsedSeconds: 8 })
+      .expect(200);
+
+    const resolvedStatsResponse = await agent.get('/api/stats/overview').expect(200);
+    const resolvedWrongSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'wrong', limit: 10 }).expect(200);
+    const resolvedWrongQuestionsResponse = await agent.get(`/api/practice/sessions/${resolvedWrongSessionResponse.body.session.id}/questions`).expect(200);
+
+    expect(resolvedStatsResponse.body.totalAnswered).toBe(2);
+    expect(resolvedStatsResponse.body.answeredQuestionCount).toBe(1);
+    expect(resolvedStatsResponse.body.correctAnswerCount).toBe(1);
+    expect(resolvedStatsResponse.body.historicalWrongAnswerCount).toBe(1);
+    expect(resolvedStatsResponse.body.unresolvedWrongCount).toBe(0);
+    expect(resolvedStatsResponse.body.wrongCount).toBe(0);
+    expect(resolvedWrongQuestionsResponse.body.questions).toHaveLength(0);
+  });
+
   it('toggles favorite state and creates favorite-only practice sessions', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
@@ -244,6 +285,10 @@ describe('api', () => {
     const statsResponse = await agent.get('/api/stats/overview').expect(200);
 
     expect(statsResponse.body.totalAnswered).toBe(1);
+    expect(statsResponse.body.answeredQuestionCount).toBe(1);
+    expect(statsResponse.body.correctAnswerCount).toBe(1);
+    expect(statsResponse.body.historicalWrongAnswerCount).toBe(0);
+    expect(statsResponse.body.unresolvedWrongCount).toBe(0);
     expect(statsResponse.body.correctRate).toBe(100);
     expect(statsResponse.body.wrongCount).toBe(0);
   });

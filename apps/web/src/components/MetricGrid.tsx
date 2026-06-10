@@ -5,9 +5,10 @@ const METRIC_GRID_GUTTER: [number, number] = [14, 14];
 const METRIC_COLUMN_SPAN = {
   xs: 12,
   sm: 12,
-  md: 8,
-  lg: 6,
-  xl: 6,
+  md: 6,
+  lg: 4,
+  xl: 3,
+  xxl: 3,
 } as const;
 
 export interface MetricGridItem {

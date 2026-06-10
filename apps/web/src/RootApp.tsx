@@ -251,7 +251,6 @@ export function RootApp() {
           <MobileAppShell
             activeView={activeView}
             darkMode={darkMode}
-            user={user}
             onLogout={handleLogout}
             onNavigate={activateNavigation}
             onToggleDarkMode={toggleDarkMode}

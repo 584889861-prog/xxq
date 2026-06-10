@@ -18,10 +18,10 @@ import { MotionList, MotionValue } from '../motion';
 import { clampPercent } from '../utils/questionHelpers';
 
 const PERCENT_DENOMINATOR = 100;
-const ANSWER_MIX_TOTAL_LABEL = '已答题';
-const ANSWER_MIX_CORRECT_LABEL = '答对';
-const ANSWER_MIX_WRONG_LABEL = '答错';
-const ANSWER_MIX_PENDING_LABEL = '待完成';
+const ANSWER_MIX_TOTAL_LABEL = '题库覆盖';
+const ANSWER_MIX_CORRECT_LABEL = '历史答对';
+const ANSWER_MIX_WRONG_LABEL = '历史错答';
+const ANSWER_MIX_PENDING_LABEL = '未做题';
 const DASHBOARD_CHAPTER_CHART_LIMIT = 8;
 const DASHBOARD_EXAM_TREND_LIMIT = 8;
 const DASHBOARD_LIQUID_HEIGHT = 188;
@@ -48,18 +48,20 @@ export function Dashboard({
   const totalQuestionCount = (categories?.chapters ?? []).reduce((sum, chapter) => sum + chapter.questionCount, 0);
   const progressPercent = clampPercent(stats?.progressPercent ?? 0);
   const correctRate = clampPercent(stats?.correctRate ?? 0);
+  const answeredQuestionCount = stats?.answeredQuestionCount ?? 0;
+  const unresolvedWrongCount = stats?.unresolvedWrongCount ?? stats?.wrongCount ?? 0;
   const answeredCoveragePercent = totalQuestionCount > 0
-    ? clampPercent(Math.round(((stats?.totalAnswered ?? 0) / totalQuestionCount) * PERCENT_DENOMINATOR))
+    ? clampPercent(Math.round((answeredQuestionCount / totalQuestionCount) * PERCENT_DENOMINATOR))
     : progressPercent;
-  const wrongRate = (stats?.totalAnswered ?? 0) > 0
-    ? clampPercent(Math.round(((stats?.wrongCount ?? 0) / (stats?.totalAnswered ?? 1)) * PERCENT_DENOMINATOR))
+  const unresolvedWrongRate = totalQuestionCount > 0
+    ? clampPercent(Math.round((unresolvedWrongCount / totalQuestionCount) * PERCENT_DENOMINATOR))
     : 0;
   const dashboardMetrics: MetricGridItem[] = [
     {
       key: 'totalAnswered',
       label: '累计答题',
       value: stats?.totalAnswered ?? 0,
-      description: totalQuestionCount > 0 ? `覆盖 ${answeredCoveragePercent}% / ${totalQuestionCount} 题` : '等待题库数据',
+      description: totalQuestionCount > 0 ? `覆盖 ${answeredQuestionCount}/${totalQuestionCount} 题` : '等待题库数据',
       progressPercent: answeredCoveragePercent,
       accentColor: CHART_COLORS.info,
     },
@@ -73,15 +75,15 @@ export function Dashboard({
     },
     {
       key: 'wrongCount',
-      label: '错题数',
-      value: stats?.wrongCount ?? 0,
-      description: `错题占比 ${wrongRate}%`,
-      progressPercent: wrongRate,
+      label: '待攻克错题',
+      value: unresolvedWrongCount,
+      description: `答对后移出，占题库 ${unresolvedWrongRate}%`,
+      progressPercent: unresolvedWrongRate,
       accentColor: CHART_COLORS.danger,
     },
     {
       key: 'highFrequencyWrongCount',
-      label: '高频错题',
+      label: '高频待攻克',
       value: stats?.highFrequencyWrongCount ?? 0,
       description: '优先强化队列',
       progressPercent: clampPercent((stats?.highFrequencyWrongCount ?? 0) * 10),
@@ -159,21 +161,23 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
   const correctRate = clampPercent(stats?.correctRate ?? 0);
   const totalQuestionCount = (categories?.chapters ?? []).reduce((sum, chapter) => sum + chapter.questionCount, 0);
   const totalAnswered = stats?.totalAnswered ?? 0;
-  const wrongCount = stats?.wrongCount ?? 0;
-  const correctCount = Math.max(totalAnswered - wrongCount, 0);
-  const pendingCount = Math.max(totalQuestionCount - totalAnswered, 0);
+  const answeredQuestionCount = stats?.answeredQuestionCount ?? 0;
+  const unresolvedWrongCount = stats?.unresolvedWrongCount ?? stats?.wrongCount ?? 0;
+  const historicalWrongAnswerCount = stats?.historicalWrongAnswerCount ?? 0;
+  const correctAnswerCount = stats?.correctAnswerCount ?? Math.max(totalAnswered - historicalWrongAnswerCount, 0);
+  const pendingCount = Math.max(totalQuestionCount - answeredQuestionCount, 0);
   const networkGraphData = createDashboardNetworkGraphData({
     totalQuestionCount,
     progressPercent,
     correctRate,
-    wrongCount,
+    unresolvedWrongCount,
     highFrequencyWrongCount: stats?.highFrequencyWrongCount ?? 0,
     favoriteCount: stats?.favoriteCount ?? 0,
     examCount: stats?.examTrend?.length ?? 0,
   });
   const answerMixData = [
-    { type: ANSWER_MIX_CORRECT_LABEL, value: correctCount },
-    { type: ANSWER_MIX_WRONG_LABEL, value: wrongCount },
+    { type: ANSWER_MIX_CORRECT_LABEL, value: correctAnswerCount },
+    { type: ANSWER_MIX_WRONG_LABEL, value: historicalWrongAnswerCount },
     { type: ANSWER_MIX_PENDING_LABEL, value: pendingCount },
   ].filter((item) => item.value > 0);
   const chapterChartData = (categories?.chapters ?? [])
@@ -191,10 +195,10 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       submittedAt: exam.submittedAt.slice(0, 10),
     }));
   const completedText = stats
-    ? `累计 ${stats.totalAnswered} 题，今日 ${stats.todayAnswered} 题`
+    ? `覆盖 ${answeredQuestionCount} 题，今日 ${stats.todayAnswered} 次`
     : '暂无答题数据';
   const accuracyText = stats
-    ? `错题 ${stats.wrongCount} 道，收藏 ${stats.favoriteCount} 道`
+    ? `待攻克 ${unresolvedWrongCount} 道，历史错答 ${historicalWrongAnswerCount} 次`
     : '暂无正确率数据';
   const progressRatio = progressPercent / PERCENT_DENOMINATOR;
   const answerMixColors = [CHART_COLORS.success, CHART_COLORS.danger, CHART_COLORS.stable];
@@ -338,15 +342,15 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
         <div className="dashboardMixList">
           <span>
             <em style={{ background: CHART_COLORS.success }} />
-            答对 <strong>{correctCount}</strong>
+            答对 <strong>{correctAnswerCount}</strong>
           </span>
           <span>
             <em style={{ background: CHART_COLORS.danger }} />
-            答错 <strong>{wrongCount}</strong>
+            错答 <strong>{historicalWrongAnswerCount}</strong>
           </span>
           <span>
             <em style={{ background: CHART_COLORS.stable }} />
-            待完成 <strong>{pendingCount}</strong>
+            未做 <strong>{pendingCount}</strong>
           </span>
         </div>
         <div className="dashboardChartCopy compact">
@@ -361,7 +365,7 @@ function createDashboardNetworkGraphData({
   totalQuestionCount,
   progressPercent,
   correctRate,
-  wrongCount,
+  unresolvedWrongCount,
   highFrequencyWrongCount,
   favoriteCount,
   examCount,
@@ -369,7 +373,7 @@ function createDashboardNetworkGraphData({
   totalQuestionCount: number;
   progressPercent: number;
   correctRate: number;
-  wrongCount: number;
+  unresolvedWrongCount: number;
   highFrequencyWrongCount: number;
   favoriteCount: number;
   examCount: number;
@@ -409,10 +413,10 @@ function createDashboardNetworkGraphData({
       {
         id: 'wrong',
         data: {
-          label: '错题本',
-          value: wrongCount,
+          label: '待攻克',
+          value: unresolvedWrongCount,
           color: CHART_COLORS.danger,
-          size: sizedNode(wrongCount),
+          size: sizedNode(unresolvedWrongCount),
         },
       },
       {
