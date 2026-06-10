@@ -194,6 +194,10 @@ export function RootApp() {
     setPracticeLaunchConfig(null);
   }
 
+  const currentPageTitle = (activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && practiceState
+    ? practiceState.title
+    : getNavigationLabel(activeView);
+
   function renderRoutedView() {
     return (
       <>
@@ -258,6 +262,7 @@ export function RootApp() {
           <DesktopAppShell
             activeView={activeView}
             darkMode={darkMode}
+            pageTitle={currentPageTitle}
             user={user}
             onLogout={handleLogout}
             onMenuAction={handleSidebarMenuAction}

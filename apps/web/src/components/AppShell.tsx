@@ -10,7 +10,7 @@ import {
   getNavigationLabel,
   getViewPath,
   isViewName,
-  NAVIGATION_ITEMS,
+  MOBILE_NAVIGATION_ITEMS,
   SIDEBAR_NAVIGATION_ITEMS,
   type SidebarMenuActionKey,
   type SidebarNavigationItem,
@@ -19,6 +19,7 @@ import {
 export function DesktopAppShell({
   activeView,
   darkMode,
+  pageTitle,
   user,
   children,
   onLogout,
@@ -28,6 +29,7 @@ export function DesktopAppShell({
 }: {
   activeView: ViewName;
   darkMode: boolean;
+  pageTitle?: string;
   user: User;
   children: ReactNode;
   onLogout: () => Promise<void>;
@@ -35,7 +37,7 @@ export function DesktopAppShell({
   onNavigate: (viewName: ViewName) => Promise<void>;
   onToggleDarkMode: () => void;
 }) {
-  const activeNavigationLabel = getNavigationLabel(activeView);
+  const activeNavigationLabel = pageTitle ?? getNavigationLabel(activeView);
   const route = {
     path: '/',
     routes: SIDEBAR_NAVIGATION_ITEMS.map(toProLayoutRoute),
@@ -152,7 +154,7 @@ export function MobileAppShell({
       <div className="mobileShellUser">{user.username}</div>
       <main className="mobileAppContent">{children}</main>
       <TabBar activeKey={activeView} onChange={(key) => void onNavigate(key as ViewName)} className="mobileRouteTabs">
-        {NAVIGATION_ITEMS.map((item) => (
+        {MOBILE_NAVIGATION_ITEMS.map((item) => (
           <TabBar.Item key={item.key} icon={item.icon} title={item.label} />
         ))}
       </TabBar>

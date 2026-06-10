@@ -107,6 +107,7 @@ export function ExamPanel({
   }
 
   const answeredQuestionCount = examState.questions.filter((question) => (answerMap[question.id] ?? []).length > 0).length;
+  const unansweredQuestionCount = examState.questions.length - answeredQuestionCount;
   const examStepIndex = answeredQuestionCount === examState.questions.length ? EXAM_STEP_REVIEW_INDEX : 0;
 
   return (
@@ -140,7 +141,7 @@ export function ExamPanel({
         </AntdButton>
         <Popconfirm
           title="确认交卷"
-          description="交卷后将生成考试报告，无法继续修改本次答案。"
+          description={`当前已答 ${answeredQuestionCount}/${examState.questions.length}，仍有 ${unansweredQuestionCount} 题未答。交卷后无法继续修改。`}
           okText="交卷"
           cancelText="继续答题"
           onConfirm={submitExam}

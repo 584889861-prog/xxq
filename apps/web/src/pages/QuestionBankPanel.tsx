@@ -280,6 +280,7 @@ export function QuestionBankPanel({
         title={selectedQuestion ? `编辑题目 #${selectedQuestion.questionNumber}` : '题目编辑'}
         width={820}
         open={isEditorOpen && Boolean(selectedQuestion)}
+        mask={false}
         onClose={() => setIsEditorOpen(false)}
       >
         {selectedQuestion && (

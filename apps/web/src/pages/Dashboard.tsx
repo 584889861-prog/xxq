@@ -4,7 +4,9 @@ import {
 } from '@ant-design/icons';
 import { Badge, List, Tag } from 'antd';
 import { Bar, Line, Liquid, Pie } from '@ant-design/charts';
+import { NetworkGraph } from '@ant-design/graphs';
 import { ProCard } from '@ant-design/pro-components';
+import type { EdgeData, GraphData, NodeData } from '@antv/g6';
 import type { CategoryResponse, StatsOverview } from '../api/client';
 import {
   CHART_COLORS,
@@ -22,10 +24,17 @@ const ANSWER_MIX_WRONG_LABEL = '答错';
 const ANSWER_MIX_PENDING_LABEL = '待完成';
 const DASHBOARD_CHAPTER_CHART_LIMIT = 8;
 const DASHBOARD_EXAM_TREND_LIMIT = 8;
-const DASHBOARD_LIQUID_HEIGHT = 220;
-const DASHBOARD_RING_HEIGHT = 220;
-const DASHBOARD_BAR_HEIGHT = 292;
-const DASHBOARD_LINE_HEIGHT = 292;
+const DASHBOARD_LIQUID_HEIGHT = 188;
+const DASHBOARD_RING_HEIGHT = 188;
+const DASHBOARD_BAR_HEIGHT = 248;
+const DASHBOARD_LINE_HEIGHT = 248;
+const DASHBOARD_NETWORK_HEIGHT = 258;
+const DASHBOARD_NETWORK_CORE_SIZE = 54;
+const DASHBOARD_NETWORK_NODE_SIZE = 36;
+const DASHBOARD_NETWORK_NODE_SIZE_STEP = 0.16;
+const DASHBOARD_NETWORK_NODE_SIZE_MAX_EXTRA = 20;
+const DASHBOARD_NETWORK_EDGE_COLOR = '#b8c5d2';
+const DASHBOARD_NETWORK_LABEL_COLOR = '#17212b';
 
 export function Dashboard({
   stats,
@@ -153,6 +162,15 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
   const wrongCount = stats?.wrongCount ?? 0;
   const correctCount = Math.max(totalAnswered - wrongCount, 0);
   const pendingCount = Math.max(totalQuestionCount - totalAnswered, 0);
+  const networkGraphData = createDashboardNetworkGraphData({
+    totalQuestionCount,
+    progressPercent,
+    correctRate,
+    wrongCount,
+    highFrequencyWrongCount: stats?.highFrequencyWrongCount ?? 0,
+    favoriteCount: stats?.favoriteCount ?? 0,
+    examCount: stats?.examTrend?.length ?? 0,
+  });
   const answerMixData = [
     { type: ANSWER_MIX_CORRECT_LABEL, value: correctCount },
     { type: ANSWER_MIX_WRONG_LABEL, value: wrongCount },
@@ -218,6 +236,49 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
         </div>
         <div className="dashboardChartCopy compact">
           <span>{accuracyText}</span>
+        </div>
+      </ProCard>
+      <ProCard key="network" className="dashboardCockpitCard dashboardNetworkCard" title="学习关系网络" bordered>
+        <div className="dashboardNetworkGraph">
+          <NetworkGraph
+            data={networkGraphData}
+            height={DASHBOARD_NETWORK_HEIGHT}
+            animation={false}
+            layout={{
+              type: 'd3-force',
+              link: {
+                distance: 96,
+                strength: 0.72,
+              },
+              collide: {
+                radius: 40,
+              },
+              manyBody: {
+                strength: -680,
+              },
+              x: {},
+              y: {},
+            }}
+            node={{
+              type: 'circle',
+              style: getDashboardNetworkNodeStyle,
+            }}
+            edge={{
+              type: 'line',
+              style: getDashboardNetworkEdgeStyle,
+            }}
+            behaviors={[
+              { key: 'drag-element', type: 'drag-element' },
+              { key: 'zoom-canvas', type: 'zoom-canvas' },
+              { key: 'drag-canvas', type: 'drag-canvas' },
+            ]}
+          />
+        </div>
+        <div className="dashboardNetworkLegend">
+          <span><em style={{ background: CHART_COLORS.progress }} />题库</span>
+          <span><em style={{ background: CHART_COLORS.info }} />进度</span>
+          <span><em style={{ background: CHART_COLORS.warning }} />复习</span>
+          <span><em style={{ background: CHART_COLORS.success }} />考试</span>
         </div>
       </ProCard>
       <ProCard key="chapters" className="dashboardCockpitCard dashboardChapterCard" title="章节正确率" bordered>
@@ -294,4 +355,156 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       </ProCard>
     </MotionList>
   );
+}
+
+function createDashboardNetworkGraphData({
+  totalQuestionCount,
+  progressPercent,
+  correctRate,
+  wrongCount,
+  highFrequencyWrongCount,
+  favoriteCount,
+  examCount,
+}: {
+  totalQuestionCount: number;
+  progressPercent: number;
+  correctRate: number;
+  wrongCount: number;
+  highFrequencyWrongCount: number;
+  favoriteCount: number;
+  examCount: number;
+}): GraphData {
+  const sizedNode = (value: number) => DASHBOARD_NETWORK_NODE_SIZE
+    + Math.min(DASHBOARD_NETWORK_NODE_SIZE_MAX_EXTRA, value * DASHBOARD_NETWORK_NODE_SIZE_STEP);
+
+  return {
+    nodes: [
+      {
+        id: 'library',
+        data: {
+          label: '总题库',
+          value: totalQuestionCount,
+          color: CHART_COLORS.progress,
+          size: DASHBOARD_NETWORK_CORE_SIZE,
+        },
+      },
+      {
+        id: 'progress',
+        data: {
+          label: '顺序进度',
+          value: `${progressPercent}%`,
+          color: CHART_COLORS.info,
+          size: sizedNode(progressPercent),
+        },
+      },
+      {
+        id: 'accuracy',
+        data: {
+          label: '正确率',
+          value: `${correctRate}%`,
+          color: CHART_COLORS.success,
+          size: sizedNode(correctRate),
+        },
+      },
+      {
+        id: 'wrong',
+        data: {
+          label: '错题本',
+          value: wrongCount,
+          color: CHART_COLORS.danger,
+          size: sizedNode(wrongCount),
+        },
+      },
+      {
+        id: 'highFrequency',
+        data: {
+          label: '高频题',
+          value: highFrequencyWrongCount,
+          color: CHART_COLORS.warning,
+          size: sizedNode(highFrequencyWrongCount),
+        },
+      },
+      {
+        id: 'favorite',
+        data: {
+          label: '收藏题',
+          value: favoriteCount,
+          color: CHART_COLORS.accuracy,
+          size: sizedNode(favoriteCount),
+        },
+      },
+      {
+        id: 'exam',
+        data: {
+          label: '模拟考试',
+          value: examCount,
+          color: CHART_COLORS.stable,
+          size: sizedNode(examCount * 10),
+        },
+      },
+    ],
+    edges: [
+      { source: 'library', target: 'progress', data: { weight: 2 } },
+      { source: 'progress', target: 'accuracy', data: { weight: 2 } },
+      { source: 'accuracy', target: 'exam', data: { weight: 1.6 } },
+      { source: 'wrong', target: 'highFrequency', data: { weight: 1.4, dashed: true } },
+      { source: 'wrong', target: 'accuracy', data: { weight: 1.2, dashed: true } },
+      { source: 'favorite', target: 'exam', data: { weight: 1.2 } },
+      { source: 'highFrequency', target: 'exam', data: { weight: 1.2 } },
+      { source: 'library', target: 'wrong', data: { weight: 1 } },
+      { source: 'library', target: 'favorite', data: { weight: 1 } },
+    ],
+  };
+}
+
+function getDashboardNetworkNodeStyle(nodeData: NodeData) {
+  const nodeColor = getNetworkStringData(nodeData, 'color', CHART_COLORS.info);
+  const nodeLabel = getNetworkStringData(nodeData, 'label', String(nodeData.id));
+  const nodeValue = getNetworkStringData(nodeData, 'value', '');
+  const nodeSize = getNetworkNumberData(nodeData, 'size', DASHBOARD_NETWORK_NODE_SIZE);
+
+  return {
+    size: nodeSize,
+    fill: nodeColor,
+    fillOpacity: 0.92,
+    stroke: '#ffffff',
+    lineWidth: 2,
+    shadowBlur: 8,
+    shadowColor: 'rgba(15, 23, 42, 0.16)',
+    labelText: nodeValue ? `${nodeLabel}\n${nodeValue}` : nodeLabel,
+    labelFill: DASHBOARD_NETWORK_LABEL_COLOR,
+    labelFontSize: 12,
+    labelFontWeight: 700,
+    labelLineHeight: 16,
+    labelPlacement: 'bottom',
+    labelOffsetY: 8,
+  };
+}
+
+function getDashboardNetworkEdgeStyle(edgeData: EdgeData) {
+  const edgeWeight = getNetworkNumberData(edgeData, 'weight', 1);
+  const isDashedEdge = Boolean(edgeData.data?.dashed);
+
+  return {
+    stroke: DASHBOARD_NETWORK_EDGE_COLOR,
+    strokeOpacity: 0.72,
+    lineWidth: edgeWeight,
+    lineDash: isDashedEdge ? [5, 5] : undefined,
+  };
+}
+
+function getNetworkStringData(itemData: NodeData | EdgeData, key: string, fallbackValue: string) {
+  const rawValue = itemData.data?.[key];
+  if (typeof rawValue === 'string') {
+    return rawValue;
+  }
+  if (typeof rawValue === 'number') {
+    return String(rawValue);
+  }
+  return fallbackValue;
+}
+
+function getNetworkNumberData(itemData: NodeData | EdgeData, key: string, fallbackValue: number) {
+  const rawValue = itemData.data?.[key];
+  return typeof rawValue === 'number' ? rawValue : fallbackValue;
 }
