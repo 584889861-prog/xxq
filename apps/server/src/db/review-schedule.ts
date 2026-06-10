@@ -23,6 +23,16 @@ export const REVIEW_LEVEL_LIMITS = {
   MAX_REVIEW_LEVEL: number;
 };
 
+export interface ReviewStateSnapshot {
+  mastery: MasteryState | null;
+  reviewLevel: number;
+  nextReviewAt: string | null;
+  wrongCount: number;
+  isImportant: boolean;
+}
+
+export type ReviewStateTransition = Pick<ReviewStateSnapshot, 'mastery' | 'reviewLevel' | 'nextReviewAt' | 'isImportant'>;
+
 export function calculateReviewLevelForMastery(mastery: MasteryState | null, currentReviewLevel: number): number {
   if (!mastery) {
     return 0;
@@ -39,9 +49,73 @@ export function calculateReviewLevelAfterCorrectAnswer(currentReviewLevel: numbe
   return clampReviewLevel(currentReviewLevel + 1);
 }
 
-export function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number): string {
+export function resolveReviewStateForManualMastery(
+  currentState: ReviewStateSnapshot,
+  mastery: MasteryState | null,
+  now = new Date()
+): ReviewStateTransition {
+  const reviewLevel = calculateReviewLevelForMastery(mastery, currentState.reviewLevel);
+  return {
+    mastery,
+    reviewLevel,
+    nextReviewAt: mastery ? nextReviewDateForMastery(mastery, reviewLevel, now) : currentState.nextReviewAt,
+    isImportant: currentState.isImportant,
+  };
+}
+
+export function resolveReviewStateAfterAnswer(input: {
+  currentState: ReviewStateSnapshot;
+  recentAnswerCorrectnessNewestFirst: readonly boolean[];
+  masteredCorrectStreak: number;
+  importantWrongThreshold: number;
+  now?: Date;
+}): ReviewStateTransition {
+  const recentAnswerCorrectness = input.recentAnswerCorrectnessNewestFirst.slice(0, input.masteredCorrectStreak);
+  if (recentAnswerCorrectness.length === 0) {
+    return {
+      mastery: input.currentState.mastery,
+      reviewLevel: input.currentState.reviewLevel,
+      nextReviewAt: input.currentState.nextReviewAt,
+      isImportant: input.currentState.isImportant,
+    };
+  }
+
+  const correctStreak = recentAnswerCorrectness.length === input.masteredCorrectStreak
+    && recentAnswerCorrectness.every(Boolean);
+  const latestAnswerIsCorrect = recentAnswerCorrectness[0] ?? false;
+
+  if (correctStreak) {
+    const reviewLevel = calculateReviewLevelAfterCorrectStreak(input.currentState.reviewLevel);
+    return {
+      mastery: '掌握',
+      reviewLevel,
+      nextReviewAt: nextReviewDateForLevel(reviewLevel, input.now),
+      isImportant: input.currentState.isImportant,
+    };
+  }
+
+  if (!latestAnswerIsCorrect) {
+    const mastery = input.currentState.wrongCount >= input.importantWrongThreshold ? '不会' : '模糊';
+    return {
+      mastery,
+      reviewLevel: 0,
+      nextReviewAt: nextReviewDateForLevel(0, input.now),
+      isImportant: input.currentState.isImportant || input.currentState.wrongCount >= input.importantWrongThreshold,
+    };
+  }
+
+  const reviewLevel = calculateReviewLevelAfterCorrectAnswer(input.currentState.reviewLevel);
+  return {
+    mastery: input.currentState.mastery ?? '模糊',
+    reviewLevel,
+    nextReviewAt: nextReviewDateForLevel(reviewLevel, input.now),
+    isImportant: input.currentState.isImportant,
+  };
+}
+
+export function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number, now = new Date()): string {
   const scheduleLevel = Math.max(reviewLevel, REVIEW_LEVEL_LIMITS.MIN_SCHEDULE_LEVEL_BY_MASTERY[mastery]);
-  return nextReviewDateForLevel(scheduleLevel);
+  return nextReviewDateForLevel(scheduleLevel, now);
 }
 
 export function nextReviewDateForLevel(reviewLevel: number, now = new Date()): string {

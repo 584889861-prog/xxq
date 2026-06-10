@@ -5,14 +5,20 @@
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
+    "predev": "npm run build -w @xqq-study/shared",
     "dev": "tsx watch src/index.ts",
+    "prebuild": "npm run build -w @xqq-study/shared",
     "build": "tsc -p tsconfig.json && node -e \"const fs=require('fs');fs.mkdirSync('dist/db',{recursive:true});fs.copyFileSync('src/db/schema.sql','dist/db/schema.sql')\"",
     "start": "node dist/index.js",
+    "pretest": "npm run build -w @xqq-study/shared",
     "test": "vitest run",
+    "preclassify": "npm run build -w @xqq-study/shared",
     "classify": "tsx src/scripts/generate-classification.ts",
+    "preimport": "npm run build -w @xqq-study/shared",
     "import": "tsx src/scripts/import-question-bank.ts"
   },
   "dependencies": {
+    "@xqq-study/shared": "0.1.0",
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
