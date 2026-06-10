@@ -3,7 +3,7 @@ import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
-import { PRACTICE_LIMITS, REVIEW_SCHEDULE_DAYS, STUDY_PLAN_CONSTANTS } from '../constants.js';
+import { PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from '../constants.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import type {
   AnswerRecordResult,
@@ -25,6 +25,13 @@ import type {
   TodayStudyTask,
   UpdateQuestionInput
 } from './repository.js';
+import {
+  calculateReviewLevelAfterCorrectAnswer,
+  calculateReviewLevelAfterCorrectStreak,
+  nextReviewDateForLevel,
+  REVIEW_LEVEL_LIMITS,
+  REVIEW_SCHEDULE_INTERVAL_DAYS,
+} from './review-schedule.js';
 
 interface MySqlRepositoryConfig {
   host: string;
@@ -351,19 +358,13 @@ class MySqlRepository implements StudyRepository {
       );
     }
     if (input.mastery !== undefined) {
-      const currentState = await this.getQuestionState(input.userId, input.questionId);
-      let reviewLevel: number;
-      if (input.mastery === '掌握') {
-        reviewLevel = Math.max(currentState.reviewLevel, 2);
-      } else if (input.mastery === '模糊') {
-        reviewLevel = Math.max(currentState.reviewLevel, 1);
-      } else {
-        reviewLevel = 0;
-      }
-      const nextReviewAt = input.mastery ? nextReviewDateForMastery(input.mastery, reviewLevel) : currentState.nextReviewAt;
+      const reviewLevelSqlExpression = reviewLevelSqlExpressionForMastery(input.mastery);
+      const nextReviewAtSqlExpression = nextReviewAtSqlExpressionForMastery(input.mastery);
       await this.pool.execute(
-        'UPDATE user_question_state SET mastery = ?, review_level = ?, next_review_at = ? WHERE user_id = ? AND question_id = ?',
-        [input.mastery, reviewLevel, nextReviewAt ? new Date(nextReviewAt) : null, input.userId, input.questionId]
+        `UPDATE user_question_state
+         SET mastery = ?, review_level = ${reviewLevelSqlExpression}, next_review_at = ${nextReviewAtSqlExpression}
+         WHERE user_id = ? AND question_id = ?`,
+        [input.mastery, input.userId, input.questionId]
       );
     }
     if (input.reviewLevel !== undefined) {
@@ -687,7 +688,7 @@ class MySqlRepository implements StudyRepository {
 
     if (correctStreak) {
       nextMastery = '掌握';
-      nextReviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, Math.max(currentState.reviewLevel + 1, 3));
+      nextReviewLevel = calculateReviewLevelAfterCorrectStreak(currentState.reviewLevel);
       nextReviewAt = nextReviewDateForLevel(nextReviewLevel);
     } else if (!latestAnswerIsCorrect) {
       nextMastery = currentState.wrongCount >= IMPORTANT_WRONG_THRESHOLD ? '不会' : '模糊';
@@ -696,7 +697,7 @@ class MySqlRepository implements StudyRepository {
       nextIsImportant = currentState.isImportant || currentState.wrongCount >= IMPORTANT_WRONG_THRESHOLD;
     } else {
       nextMastery = currentState.mastery ?? '模糊';
-      nextReviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, currentState.reviewLevel + 1);
+      nextReviewLevel = calculateReviewLevelAfterCorrectAnswer(currentState.reviewLevel);
       nextReviewAt = nextReviewDateForLevel(nextReviewLevel);
     }
 
@@ -1200,20 +1201,6 @@ function cramPackPriority(question: StudyQuestion): number {
   return priority;
 }
 
-function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number): string {
-  const minimumReviewLevelByMastery: Record<MasteryState, number> = {
-    掌握: 3,
-    模糊: 1,
-    不会: 0
-  };
-  return nextReviewDateForLevel(Math.max(reviewLevel, minimumReviewLevelByMastery[mastery]));
-}
-
-function nextReviewDateForLevel(reviewLevel: number): string {
-  const intervalDays = REVIEW_SCHEDULE_DAYS[Math.min(reviewLevel, REVIEW_SCHEDULE_DAYS.length - 1)] ?? 1;
-  return new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000).toISOString();
-}
-
 function calculateStreakDays(answeredDates: Date[]): number {
   const answeredDaySet = new Set(answeredDates.map((date) => date.toISOString().slice(0, 10)));
   let streakDays = 0;
@@ -1223,4 +1210,48 @@ function calculateStreakDays(answeredDates: Date[]): number {
     cursor.setDate(cursor.getDate() - 1);
   }
   return streakDays;
+}
+
+function reviewLevelSqlExpressionForMastery(mastery: MasteryState | null): string {
+  if (!mastery) {
+    return '0';
+  }
+
+  if (mastery === '掌握') {
+    return `GREATEST(review_level, ${REVIEW_LEVEL_LIMITS.MIN_STORED_LEVEL_BY_MASTERY.掌握})`;
+  }
+
+  if (mastery === '模糊') {
+    return `GREATEST(review_level, ${REVIEW_LEVEL_LIMITS.MIN_STORED_LEVEL_BY_MASTERY.模糊})`;
+  }
+
+  return `${REVIEW_LEVEL_LIMITS.MIN_STORED_LEVEL_BY_MASTERY.不会}`;
+}
+
+function nextReviewAtSqlExpressionForMastery(mastery: MasteryState | null): string {
+  if (!mastery) {
+    return 'next_review_at';
+  }
+
+  return `DATE_ADD(NOW(), INTERVAL ${reviewIntervalDaysSqlExpression(reviewScheduleLevelSqlExpressionForMastery(mastery))} DAY)`;
+}
+
+function reviewScheduleLevelSqlExpressionForMastery(mastery: MasteryState): string {
+  if (mastery === '掌握') {
+    return `GREATEST(review_level, ${REVIEW_LEVEL_LIMITS.MIN_SCHEDULE_LEVEL_BY_MASTERY.掌握})`;
+  }
+
+  if (mastery === '模糊') {
+    return `GREATEST(review_level, ${REVIEW_LEVEL_LIMITS.MIN_SCHEDULE_LEVEL_BY_MASTERY.模糊})`;
+  }
+
+  return `${REVIEW_LEVEL_LIMITS.MIN_SCHEDULE_LEVEL_BY_MASTERY.不会}`;
+}
+
+function reviewIntervalDaysSqlExpression(reviewLevelSqlExpression: string): string {
+  const reviewLevelCaseBranches = REVIEW_SCHEDULE_INTERVAL_DAYS
+    .map((intervalDays, reviewLevel) => `WHEN ${reviewLevel} THEN ${intervalDays}`)
+    .join(' ');
+
+  return `CASE LEAST(GREATEST(${reviewLevelSqlExpression}, 0), ${REVIEW_LEVEL_LIMITS.MAX_REVIEW_LEVEL}) ${reviewLevelCaseBranches} ELSE 1 END`;
 }
