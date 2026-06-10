@@ -74,6 +74,7 @@ const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
   autoAdvanceOnCorrect: true,
   revealAnswerOnWrong: true,
 };
+const AUTO_REFRESH_WRONG_MODES = new Set(['wrong', 'highFrequencyWrong']);
 
 export function PracticePanel({
   practiceState,
@@ -253,6 +254,11 @@ export function PracticePanel({
       setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question }));
       setAnswerResults((current) => ({ ...current, [currentQuestion.id]: { isCorrect: response.result.isCorrect } }));
       await onRefresh();
+      if (response.result.isCorrect && AUTO_REFRESH_WRONG_MODES.has(practiceState.session.mode)) {
+        message.success('已答对并移出当前错题队列');
+        await onStartPractice(practiceState.session.mode as PracticeMode, practiceState.title);
+        return;
+      }
       if (isSpeedMode || (response.result.isCorrect && practiceSettings.autoAdvanceOnCorrect)) {
         message.success(
           response.result.isCorrect && currentIndex < practiceState.questions.length - 1

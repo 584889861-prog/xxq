@@ -308,11 +308,57 @@ button:not(.ant-btn):not(.adm-button) {
 }
 
 .proAppShell .ant-pro-layout .ant-pro-layout-content {
-  padding-block: 18px;
+  padding-block: 12px;
 }
 
 .proAppContent {
   min-width: 0;
+}
+
+.proAppShell .ant-pro-page-container-children-content {
+  padding-inline: clamp(16px, 2vw, 28px);
+  padding-block-start: 12px;
+}
+
+.proAppShell .ant-pro-sider .ant-menu-root > .ant-menu-item,
+.proAppShell .ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-submenu-title {
+  min-height: 40px;
+  margin: 4px 10px;
+  border-radius: 6px;
+  color: #365068;
+  font-weight: 800;
+}
+
+.proAppShell .ant-pro-sider .ant-menu-root > .ant-menu-submenu-open > .ant-menu-submenu-title,
+.proAppShell .ant-pro-sider .ant-menu-root > .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  background: #e8f5f2;
+  color: #16736f;
+}
+
+.proAppShell .ant-pro-sider .ant-menu-sub {
+  padding: 2px 0 6px;
+  background: transparent;
+}
+
+.proAppShell .ant-pro-sider .ant-menu-sub .ant-menu-item {
+  min-height: 34px;
+  height: 34px;
+  margin: 2px 10px 2px 22px;
+  border-left: 2px solid rgba(22, 115, 111, 0.18);
+  border-radius: 0 6px 6px 0;
+  color: #52677b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.proAppShell .ant-pro-sider .ant-menu-sub .ant-menu-item .ant-menu-title-content {
+  margin-inline-start: 8px;
+}
+
+.proAppShell .ant-pro-sider .ant-menu-item-selected {
+  background: #dff3ef;
+  color: #16736f;
+  font-weight: 800;
 }
 
 .appBreadcrumb {
@@ -545,7 +591,8 @@ button:not(.ant-btn):not(.adm-button) {
 }
 
 section {
-  max-width: 1180px;
+  width: min(100%, 1440px);
+  max-width: 1440px;
   margin: 0 auto;
   min-width: 0;
 }
@@ -589,14 +636,14 @@ section {
 }
 
 .metric {
-  min-height: 96px;
+  min-height: 88px;
   overflow: hidden;
 }
 
 .metric .ant-card-body {
-  padding: 18px;
+  padding: 14px;
   display: grid;
-  gap: 8px;
+  gap: 7px;
 }
 
 .metric .ant-statistic-title {
@@ -606,7 +653,7 @@ section {
 
 .metric .ant-statistic-content {
   color: #17212b;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 800;
 }
 
@@ -706,7 +753,7 @@ section {
 
 .dashboardCockpitGrid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 22px;
 }
@@ -721,21 +768,28 @@ section {
 }
 
 .dashboardLiquidCard,
-.dashboardRingCard,
-.dashboardMixCard {
-  grid-column: span 2;
+.dashboardRingCard {
+  grid-column: span 3;
+}
+
+.dashboardNetworkCard {
+  grid-column: span 6;
 }
 
 .dashboardChapterCard {
-  grid-column: span 4;
+  grid-column: span 5;
 }
 
 .dashboardExamCard {
-  grid-column: span 2;
+  grid-column: span 4;
 }
 
 .dashboardMixCard {
-  order: 3;
+  grid-column: span 3;
+}
+
+.dashboardMixCard {
+  order: 6;
 }
 
 .dashboardChapterCard {
@@ -747,20 +801,20 @@ section {
 }
 
 .dashboardCockpitGrid .ant-pro-card-body {
-  min-height: 260px;
+  min-height: 226px;
 }
 
 .dashboardLiquidLayout {
-  min-height: 238px;
+  min-height: 204px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(120px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .dashboardRingWrap {
   position: relative;
-  min-height: 220px;
+  min-height: 188px;
 }
 
 .dashboardRingCenter {
@@ -790,7 +844,7 @@ section {
 }
 
 .dashboardChartCopy strong {
-  font-size: 36px;
+  font-size: 32px;
   line-height: 1;
 }
 
@@ -804,7 +858,7 @@ section {
 }
 
 .dashboardEmptyExam {
-  min-height: 292px;
+  min-height: 248px;
   display: grid;
   place-content: center;
   gap: 8px;
@@ -822,7 +876,7 @@ section {
 }
 
 .dashboardMixList {
-  min-height: 186px;
+  min-height: 154px;
   display: grid;
   align-content: center;
   gap: 12px;
@@ -847,6 +901,43 @@ section {
 .dashboardMixList strong {
   color: #17212b;
   font-size: 24px;
+}
+
+.dashboardNetworkCard .ant-pro-card-body {
+  display: grid;
+  gap: 8px;
+}
+
+.dashboardNetworkGraph {
+  min-height: 258px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(22, 115, 111, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    #f8fbfd;
+  background-size: 26px 26px;
+}
+
+.dashboardNetworkLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: #617083;
+  font-size: 12px;
+}
+
+.dashboardNetworkLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboardNetworkLegend em {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  font-style: normal;
 }
 
 .statsChartGrid {
@@ -1710,11 +1801,39 @@ section {
   background: #22303d;
 }
 
+.proAppShell.dark .ant-pro-sider .ant-menu-root > .ant-menu-item,
+.proAppShell.dark .ant-pro-sider .ant-menu-root > .ant-menu-submenu > .ant-menu-submenu-title {
+  color: #d8e3ec;
+}
+
+.proAppShell.dark .ant-pro-sider .ant-menu-root > .ant-menu-submenu-open > .ant-menu-submenu-title,
+.proAppShell.dark .ant-pro-sider .ant-menu-root > .ant-menu-submenu-selected > .ant-menu-submenu-title,
+.proAppShell.dark .ant-pro-sider .ant-menu-item-selected {
+  background: #153c39;
+  color: #7dd3c7;
+}
+
+.proAppShell.dark .ant-pro-sider .ant-menu-sub .ant-menu-item {
+  border-left-color: rgba(125, 211, 199, 0.24);
+  color: #9fb1c3;
+}
+
 .dark .dashboardEmptyExam {
   background:
     linear-gradient(90deg, rgba(96, 165, 250, 0.1) 1px, transparent 1px),
     linear-gradient(rgba(96, 165, 250, 0.1) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+.dark .dashboardNetworkGraph {
+  background:
+    linear-gradient(90deg, rgba(125, 211, 199, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+    #111820;
+}
+
+.dark .dashboardNetworkLegend {
+  color: #9fb1c3;
 }
 
 .dark .assistPanelHeader,
@@ -1791,19 +1910,40 @@ section {
   color: #e6edf3;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
+  .dashboardCockpitGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .dashboardLiquidCard,
+  .dashboardRingCard,
+  .dashboardMixCard {
+    grid-column: span 2;
+  }
+
+  .dashboardNetworkCard,
+  .dashboardChapterCard,
+  .dashboardExamCard {
+    grid-column: span 3;
+  }
+
+  .dashboardExamCard {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 900px) {
   .dashboardCockpitGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .dashboardLiquidCard,
   .dashboardRingCard,
-  .dashboardMixCard,
-  .dashboardChapterCard,
-  .dashboardExamCard {
+  .dashboardMixCard {
     grid-column: span 1;
   }
 
+  .dashboardNetworkCard,
   .dashboardChapterCard,
   .dashboardExamCard {
     grid-column: span 2;
@@ -1919,6 +2059,7 @@ section {
   .dashboardLiquidCard,
   .dashboardRingCard,
   .dashboardMixCard,
+  .dashboardNetworkCard,
   .dashboardChapterCard,
   .dashboardExamCard {
     grid-column: span 1;
@@ -1926,6 +2067,10 @@ section {
 
   .dashboardLiquidLayout {
     grid-template-columns: 1fr;
+  }
+
+  .dashboardNetworkGraph {
+    min-height: 226px;
   }
 
   .statsChartGrid {
