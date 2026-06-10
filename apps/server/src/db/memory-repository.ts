@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { buildHeuristicClassification } from '../core/classification.js';
-import { ConflictError } from '../core/errors.js';
+import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
@@ -159,7 +159,7 @@ class MemoryRepository implements StudyRepository {
   async updateQuestion(input: UpdateQuestionInput): Promise<StudyQuestion> {
     const existingQuestion = this.questions.get(input.questionId);
     if (!existingQuestion) {
-      throw new Error(`Question ${input.questionId} not found`);
+      throw new NotFoundError(`Question ${input.questionId} not found`);
     }
 
     const updatedQuestion: StudyQuestion = {
@@ -279,7 +279,7 @@ class MemoryRepository implements StudyRepository {
   }): Promise<AnswerRecordResult> {
     const session = this.practiceSessions.get(input.sessionId);
     if (!session || !session.questionIds.includes(input.questionId)) {
-      throw new Error('Question is not part of this practice session');
+      throw new BadRequestError('Question is not part of this practice session');
     }
 
     return this.recordAnswer(input.userId, input.questionId, input.answers, input.elapsedSeconds, 'practice');
@@ -342,7 +342,7 @@ class MemoryRepository implements StudyRepository {
   async submitExam(input: { userId: number; examId: number; answers: ExamAnswerInput[] }): Promise<ExamReport> {
     const examSession = this.examSessions.get(input.examId);
     if (!examSession) {
-      throw new Error('Exam not found');
+      throw new NotFoundError('Exam not found');
     }
     if (examSession.submittedAt) {
       throw new ConflictError('Exam already submitted');
@@ -477,7 +477,7 @@ class MemoryRepository implements StudyRepository {
   ): AnswerRecordResult {
     const question = this.getQuestionForUser(userId, questionId);
     if (!question) {
-      throw new Error(`Question ${questionId} not found`);
+      throw new NotFoundError(`Question ${questionId} not found`);
     }
 
     const referenceAnswer = normalizeReferenceAnswer(question.referenceAnswer, question.type);

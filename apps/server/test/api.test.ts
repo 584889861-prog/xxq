@@ -78,6 +78,77 @@ describe('api', () => {
     expect(JSON.stringify(response.body)).not.toContain('secret');
   });
 
+  it('reports service and database health', async () => {
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      healthCheck: async () => ({
+        pool: {
+          total: 2,
+          active: 1,
+          free: 1,
+          status: 'ok',
+        },
+      }),
+    });
+
+    const serviceResponse = await request(app).get('/health').expect(200);
+    const dbResponse = await request(app).get('/health/db').expect(200);
+
+    expect(serviceResponse.body.status).toBe('ok');
+    expect(serviceResponse.body.uptime).toBeGreaterThanOrEqual(0);
+    expect(dbResponse.body.status).toBe('ok');
+    expect(dbResponse.body.pool.free).toBe(1);
+  });
+
+  it('returns degraded or error status for unhealthy database checks', async () => {
+    const degradedApp = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      healthCheck: async () => ({
+        pool: {
+          total: 10,
+          active: 10,
+          free: 0,
+          status: 'degraded',
+        },
+      }),
+    });
+    const errorApp = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      healthCheck: async () => {
+        throw new Error('db unavailable');
+      },
+    });
+
+    const degradedResponse = await request(degradedApp).get('/health/db').expect(503);
+    const errorResponse = await request(errorApp).get('/health/db').expect(503);
+
+    expect(degradedResponse.body.status).toBe('degraded');
+    expect(errorResponse.body.status).toBe('error');
+  });
+
+  it('returns structured errors for missing resources and invalid input', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const missingQuestionResponse = await agent.get('/api/questions/999').expect(404);
+    const invalidPracticeResponse = await agent
+      .post('/api/practice/sessions')
+      .send({ mode: 'random', limit: 0 })
+      .expect(400);
+    const missingPracticeSessionResponse = await agent
+      .post('/api/practice/sessions/999/answers')
+      .send({ questionId: 1, answers: ['B'], elapsedSeconds: 3 })
+      .expect(400);
+
+    expect(missingQuestionResponse.body.message).toContain('题目不存在');
+    expect(invalidPracticeResponse.body.issues.length).toBeGreaterThan(0);
+    expect(missingPracticeSessionResponse.body.message).toContain('Question is not part');
+  });
+
   it('creates a practice session, judges answers, and updates wrong question stats', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
@@ -361,6 +432,11 @@ describe('api', () => {
       .post('/api/ai/study-plan')
       .send({ remainingDays: 20, dailyHours: 2, totalQuestions: 900, targetScore: 85 })
       .expect(200);
+    const explainStreamResponse = await agent
+      .post('/api/ai/explain/stream')
+      .send({ questionId: 1, prompt: '为什么选 B？' })
+      .expect(200)
+      .expect('Content-Type', /text\/event-stream/);
 
     expect(explainResponse.body.content).toContain('本题考点');
     expect(similarResponse.body.question.question).toContain('类似题');
@@ -368,6 +444,9 @@ describe('api', () => {
     expect(memoryResponse.body.content).toContain('口诀');
     expect(mistakesResponse.body.content).toContain('错题样本');
     expect(planResponse.body.content).toContain('每日任务');
+    expect(explainStreamResponse.text).toContain('event: chunk');
+    expect(explainStreamResponse.text).toContain('本题考点');
+    expect(explainStreamResponse.text).toContain('event: done');
   });
 
   it('rejects unsafe AI prompt instructions on the server', async () => {
@@ -390,6 +469,10 @@ describe('api', () => {
       aiAssistant: {
         async explainQuestion() {
           return '模型讲题结果';
+        },
+        async *streamExplainQuestion() {
+          yield '模型';
+          yield '流式讲题';
         },
         async createSimilarQuestion() {
           return {
@@ -424,6 +507,7 @@ describe('api', () => {
       .post('/api/ai/study-plan')
       .send({ remainingDays: 20, dailyHours: 2, totalQuestions: 900, targetScore: 85 })
       .expect(200);
+    const streamResponse = await agent.post('/api/ai/explain/stream').send({ questionId: 1 }).expect(200);
 
     expect(explainResponse.body.content).toBe('模型讲题结果');
     expect(similarResponse.body.question.question).toBe('模型生成类似题');
@@ -431,5 +515,41 @@ describe('api', () => {
     expect(memoryResponse.body.content).toBe('模型记忆口诀');
     expect(mistakesResponse.body.content).toBe('模型错因分析');
     expect(planResponse.body.content).toBe('模型复习计划');
+    expect(streamResponse.text).toContain('模型');
+    expect(streamResponse.text).toContain('流式讲题');
+  });
+
+  it('emits an SSE error event when an AI stream is interrupted', async () => {
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        async explainQuestion() {
+          return '模型讲题结果';
+        },
+        async *streamExplainQuestion() {
+          yield '前半段';
+          throw new Error('stream interrupted');
+        },
+        async createSimilarQuestion() {
+          return {
+            question: '模型生成类似题',
+            referenceAnswer: 'A',
+            explanation: '模型类似题解析',
+          };
+        },
+        async summarizeChapter() {
+          return '模型章节总结';
+        },
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const streamResponse = await agent.post('/api/ai/explain/stream').send({ questionId: 1 }).expect(200);
+
+    expect(streamResponse.text).toContain('event: chunk');
+    expect(streamResponse.text).toContain('前半段');
+    expect(streamResponse.text).toContain('event: error');
   });
 });

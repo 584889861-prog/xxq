@@ -3,6 +3,11 @@ import type { Store } from 'express-session';
 import type { StudyAiAssistant } from '../ai/openai-compatible-client.js';
 import type { StudyRepository } from '../db/repository.js';
 
+export interface HealthCheckResult {
+  status?: 'ok' | 'degraded';
+  [key: string]: unknown;
+}
+
 export interface CreateAppInput {
   repository: StudyRepository;
   sessionSecret: string;
@@ -11,13 +16,13 @@ export interface CreateAppInput {
   sessionStore?: Store;
   secureCookies?: boolean;
   trustProxy?: boolean | number | string;
-  healthCheck?: () => Promise<void>;
+  healthCheck?: () => Promise<HealthCheckResult | void>;
 }
 
 export interface RouteDependencies {
   repository: StudyRepository;
   aiAssistant?: StudyAiAssistant;
-  healthCheck?: () => Promise<void>;
+  healthCheck?: () => Promise<HealthCheckResult | void>;
 }
 
 export interface ConfigRouteDependencies {

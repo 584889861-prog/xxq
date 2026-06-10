@@ -1,11 +1,12 @@
 import bcrypt from 'bcryptjs';
-import { type Pool, type ResultSetHeader } from 'mysql2/promise';
+import { type Pool, type PoolConnection, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
-import { ConflictError } from '../core/errors.js';
+import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
 import { PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from '../constants.js';
 import { createJsonCache } from '../infra/cache.js';
+import { logger } from '../infra/logger.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import type {
   AnswerRecordResult,
@@ -34,9 +35,18 @@ import {
 } from './review-schedule.js';
 
 type DbRow = Record<string, unknown>;
+type DbExecutor = Pick<Pool, 'query' | 'execute'>;
+
+interface ExamAnswerJudgement {
+  questionId: number;
+  submittedAnswers: string[];
+  elapsedSeconds: number;
+  result: ReturnType<typeof judgeAnswer>;
+}
 
 const DEFAULT_LIMIT = 20;
 const DEFAULT_SEARCH_LIMIT = 100;
+const SLOW_QUERY_THRESHOLD_MS = 100;
 const MASTERED_CORRECT_STREAK = 3;
 const IMPORTANT_WRONG_THRESHOLD = 2;
 const HIGH_FREQUENCY_TAG = '高频';
@@ -170,84 +180,96 @@ class MySqlRepository implements StudyRepository {
   }
 
   async updateQuestion(input: UpdateQuestionInput): Promise<StudyQuestion> {
-    const existingQuestionRows = await queryRows(this.pool, 'SELECT id FROM questions WHERE id = ? LIMIT 1', [input.questionId]);
-    if (!existingQuestionRows[0]) {
-      throw new Error(`Question ${input.questionId} not found`);
-    }
+    await withTransaction(this.pool, async (connection) => {
+      const existingQuestionRows = await queryRows(connection, 'SELECT id FROM questions WHERE id = ? LIMIT 1', [input.questionId]);
+      if (!existingQuestionRows[0]) {
+        throw new NotFoundError(`Question ${input.questionId} not found`);
+      }
 
-    let chapterId: number | null = null;
-    let knowledgePointId: number | null = null;
-    if (input.chapter || input.knowledgePoint) {
-      const currentRows = await queryRows(
-        this.pool,
-        `SELECT q.chapter_id, q.knowledge_point_id, c.name AS chapter_name, kp.name AS knowledge_point_name
-         FROM questions q
-         JOIN chapters c ON c.id = q.chapter_id
-         JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
-         WHERE q.id = ? LIMIT 1`,
-        [input.questionId]
-      );
-      const currentRow = currentRows[0];
-      const chapterName = input.chapter ?? String(currentRow?.chapter_name ?? '未分类');
-      const knowledgePointName = input.knowledgePoint ?? String(currentRow?.knowledge_point_name ?? '未分类知识点');
-      chapterId = await this.ensureChapter(chapterName);
-      knowledgePointId = await this.ensureKnowledgePoint(chapterId, knowledgePointName);
-    }
+      let chapterId: number | null = null;
+      let knowledgePointId: number | null = null;
+      if (input.chapter || input.knowledgePoint) {
+        const currentRows = await queryRows(
+          connection,
+          `SELECT q.chapter_id, q.knowledge_point_id, c.name AS chapter_name, kp.name AS knowledge_point_name
+           FROM questions q
+           JOIN chapters c ON c.id = q.chapter_id
+           JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+           WHERE q.id = ? LIMIT 1`,
+          [input.questionId]
+        );
+        const currentRow = currentRows[0];
+        const chapterName = input.chapter ?? String(currentRow?.chapter_name ?? '未分类');
+        const knowledgePointName = input.knowledgePoint ?? String(currentRow?.knowledge_point_name ?? '未分类知识点');
+        chapterId = await this.ensureChapter(chapterName, connection);
+        knowledgePointId = await this.ensureKnowledgePoint(chapterId, knowledgePointName, connection);
+      }
 
-    const updateFields: string[] = [];
-    const updateValues: unknown[] = [];
-    addUpdateField(updateFields, updateValues, 'question_text', input.question);
-    addUpdateField(updateFields, updateValues, 'question_html', input.questionHtml);
-    addUpdateField(updateFields, updateValues, 'reference_answer', input.referenceAnswer);
-    addUpdateField(updateFields, updateValues, 'answer_text', input.answerText);
-    addUpdateField(updateFields, updateValues, 'answer_html', input.answerHtml);
-    addUpdateField(updateFields, updateValues, 'explanation', input.explanation);
-    addUpdateField(updateFields, updateValues, 'explanation_html', input.explanationHtml);
-    addUpdateField(updateFields, updateValues, 'answer_constraint', input.answerConstraint);
-    addUpdateField(updateFields, updateValues, 'difficulty', input.difficulty);
-    addUpdateField(updateFields, updateValues, 'source_type', input.source);
-    addUpdateField(updateFields, updateValues, 'chapter_id', chapterId ?? undefined);
-    addUpdateField(updateFields, updateValues, 'knowledge_point_id', knowledgePointId ?? undefined);
+      const updateFields: string[] = [];
+      const updateValues: unknown[] = [];
+      addUpdateField(updateFields, updateValues, 'question_text', input.question);
+      addUpdateField(updateFields, updateValues, 'question_html', input.questionHtml);
+      addUpdateField(updateFields, updateValues, 'reference_answer', input.referenceAnswer);
+      addUpdateField(updateFields, updateValues, 'answer_text', input.answerText);
+      addUpdateField(updateFields, updateValues, 'answer_html', input.answerHtml);
+      addUpdateField(updateFields, updateValues, 'explanation', input.explanation);
+      addUpdateField(updateFields, updateValues, 'explanation_html', input.explanationHtml);
+      addUpdateField(updateFields, updateValues, 'answer_constraint', input.answerConstraint);
+      addUpdateField(updateFields, updateValues, 'difficulty', input.difficulty);
+      addUpdateField(updateFields, updateValues, 'source_type', input.source);
+      addUpdateField(updateFields, updateValues, 'chapter_id', chapterId ?? undefined);
+      addUpdateField(updateFields, updateValues, 'knowledge_point_id', knowledgePointId ?? undefined);
 
-    if (updateFields.length > 0) {
-      await this.pool.query(
-        `UPDATE questions SET ${updateFields.join(', ')} WHERE id = ?`,
-        [...updateValues, input.questionId]
-      );
-    }
-
-    if (input.options) {
-      await this.pool.execute('DELETE FROM question_options WHERE question_id = ?', [input.questionId]);
-      for (const [optionIndex, option] of input.options.entries()) {
-        await this.pool.execute(
-          `INSERT INTO question_options (question_id, option_key, option_text, option_html, is_reference, sort_order)
-           VALUES (?, ?, ?, ?, ?, ?)`,
-          [input.questionId, option.key.trim().toUpperCase(), option.text.trim(), option.html ?? option.text, option.isReference ? 1 : 0, optionIndex]
+      if (updateFields.length > 0) {
+        await connection.query(
+          `UPDATE questions SET ${updateFields.join(', ')} WHERE id = ?`,
+          [...updateValues, input.questionId]
         );
       }
-    }
 
-    if (input.images) {
-      const normalizedImages = normalizeQuestionImagesForStorage(input.images);
-      await this.pool.execute('DELETE FROM question_images WHERE question_id = ?', [input.questionId]);
-      for (const image of normalizedImages) {
-        await this.pool.execute(
-          `INSERT INTO question_images (question_id, field_name, url, relative_path, local_path, public_path)
-           VALUES (?, ?, ?, ?, ?, ?)`,
-          [input.questionId, image.field, image.url, image.relativePath, image.localPath, image.publicPath]
+      if (input.options) {
+        await connection.execute('DELETE FROM question_options WHERE question_id = ?', [input.questionId]);
+        await executeBulkInsert(
+          connection,
+          'INSERT INTO question_options (question_id, option_key, option_text, option_html, is_reference, sort_order)',
+          input.options.map((option, optionIndex) => [
+            input.questionId,
+            option.key.trim().toUpperCase(),
+            option.text.trim(),
+            option.html ?? option.text,
+            option.isReference ? 1 : 0,
+            optionIndex,
+          ])
         );
       }
-    }
 
-    if (input.tags) {
-      await this.pool.execute('DELETE FROM question_tag_map WHERE question_id = ?', [input.questionId]);
-      await this.replaceQuestionTags(input.questionId, input.tags);
-    }
+      if (input.images) {
+        const normalizedImages = normalizeQuestionImagesForStorage(input.images);
+        await connection.execute('DELETE FROM question_images WHERE question_id = ?', [input.questionId]);
+        await executeBulkInsert(
+          connection,
+          'INSERT INTO question_images (question_id, field_name, url, relative_path, local_path, public_path)',
+          normalizedImages.map((image) => [
+            input.questionId,
+            image.field,
+            image.url,
+            image.relativePath,
+            image.localPath,
+            image.publicPath,
+          ])
+        );
+      }
+
+      if (input.tags) {
+        await connection.execute('DELETE FROM question_tag_map WHERE question_id = ?', [input.questionId]);
+        await this.replaceQuestionTags(input.questionId, input.tags, connection);
+      }
+    });
     this.clearUserCaches();
 
     const updatedQuestion = await this.getQuestion(1, input.questionId);
     if (!updatedQuestion) {
-      throw new Error(`Question ${input.questionId} not found after update`);
+      throw new NotFoundError(`Question ${input.questionId} not found after update`);
     }
     return updatedQuestion;
   }
@@ -256,6 +278,7 @@ class MySqlRepository implements StudyRepository {
     const defaultLimit = input.mode === 'cramPack' ? PRACTICE_LIMITS.CRAM_PACK_MAX : PRACTICE_LIMITS.MAX_ALLOWED;
     const limit = input.limit ?? (input.mode === 'sequential' ? DEFAULT_LIMIT : defaultLimit);
     const questionIds = await this.selectPracticeQuestionIds(input, limit);
+    await this.ensureQuestionStates(input.userId, questionIds);
     const [result] = await this.pool.execute<ResultSetHeader>(
       'INSERT INTO practice_sessions (user_id, mode, question_ids) VALUES (?, ?, ?)',
       [input.userId, input.mode, JSON.stringify(questionIds)]
@@ -307,7 +330,7 @@ class MySqlRepository implements StudyRepository {
   }): Promise<AnswerRecordResult> {
     const session = await this.getPracticeSession(input.userId, input.sessionId);
     if (!session || !session.questionIds.includes(input.questionId)) {
-      throw new Error('Question is not part of this practice session');
+      throw new BadRequestError('Question is not part of this practice session');
     }
 
     return this.recordAnswer({
@@ -329,48 +352,39 @@ class MySqlRepository implements StudyRepository {
     reviewLevel?: number;
     nextReviewAt?: string | null;
   }): Promise<QuestionState> {
-    await this.ensureQuestionState(input.userId, input.questionId);
+    await withTransaction(this.pool, async (connection) => {
+      await this.ensureQuestionState(input.userId, input.questionId, connection);
 
-    if (typeof input.isFavorite === 'boolean') {
-      await this.pool.execute(
-        'UPDATE user_question_state SET is_favorite = ? WHERE user_id = ? AND question_id = ?',
-        [input.isFavorite ? 1 : 0, input.userId, input.questionId]
-      );
-    }
-    if (typeof input.isImportant === 'boolean') {
-      await this.pool.execute(
-        'UPDATE user_question_state SET is_important = ? WHERE user_id = ? AND question_id = ?',
-        [input.isImportant ? 1 : 0, input.userId, input.questionId]
-      );
-    }
-    if (input.mastery !== undefined) {
-      const currentState = await this.getQuestionState(input.userId, input.questionId);
-      const nextReviewState = resolveReviewStateForManualMastery(currentState, input.mastery);
-      await this.pool.execute(
-        `UPDATE user_question_state
-         SET mastery = ?, review_level = ?, next_review_at = ?
-         WHERE user_id = ? AND question_id = ?`,
-        [
-          nextReviewState.mastery,
-          nextReviewState.reviewLevel,
-          nextReviewState.nextReviewAt ? new Date(nextReviewState.nextReviewAt) : null,
-          input.userId,
-          input.questionId
-        ]
-      );
-    }
-    if (input.reviewLevel !== undefined) {
-      await this.pool.execute(
-        'UPDATE user_question_state SET review_level = ? WHERE user_id = ? AND question_id = ?',
-        [input.reviewLevel, input.userId, input.questionId]
-      );
-    }
-    if (input.nextReviewAt !== undefined) {
-      await this.pool.execute(
-        'UPDATE user_question_state SET next_review_at = ? WHERE user_id = ? AND question_id = ?',
-        [input.nextReviewAt ? new Date(input.nextReviewAt) : null, input.userId, input.questionId]
-      );
-    }
+      const updateFields: string[] = [];
+      const updateValues: unknown[] = [];
+      addUpdateField(updateFields, updateValues, 'is_favorite', typeof input.isFavorite === 'boolean' ? (input.isFavorite ? 1 : 0) : undefined);
+      addUpdateField(updateFields, updateValues, 'is_important', typeof input.isImportant === 'boolean' ? (input.isImportant ? 1 : 0) : undefined);
+
+      if (input.mastery !== undefined) {
+        const currentState = await this.getQuestionState(input.userId, input.questionId, connection);
+        const nextReviewState = resolveReviewStateForManualMastery(currentState, input.mastery);
+        addUpdateField(updateFields, updateValues, 'mastery', nextReviewState.mastery);
+        addUpdateField(updateFields, updateValues, 'review_level', input.reviewLevel ?? nextReviewState.reviewLevel);
+        addUpdateField(
+          updateFields,
+          updateValues,
+          'next_review_at',
+          input.nextReviewAt !== undefined
+            ? (input.nextReviewAt ? new Date(input.nextReviewAt) : null)
+            : (nextReviewState.nextReviewAt ? new Date(nextReviewState.nextReviewAt) : null)
+        );
+      } else {
+        addUpdateField(updateFields, updateValues, 'review_level', input.reviewLevel);
+        addUpdateField(updateFields, updateValues, 'next_review_at', input.nextReviewAt !== undefined ? (input.nextReviewAt ? new Date(input.nextReviewAt) : null) : undefined);
+      }
+
+      if (updateFields.length > 0) {
+        await connection.execute(
+          `UPDATE user_question_state SET ${updateFields.join(', ')} WHERE user_id = ? AND question_id = ?`,
+          [...updateValues, input.userId, input.questionId] as never[]
+        );
+      }
+    });
 
     this.invalidateUserCaches(input.userId);
     return this.getQuestionState(input.userId, input.questionId);
@@ -379,10 +393,10 @@ class MySqlRepository implements StudyRepository {
   async createExam(input: { userId: number; questionCount: number; durationMinutes: number }): Promise<ExamSession> {
     const rows = await queryRows(
       this.pool,
-      'SELECT id FROM questions ORDER BY RAND() LIMIT ?',
-      [input.questionCount]
+      'SELECT id FROM questions ORDER BY id ASC'
     );
-    const questionIds = rows.map((row) => Number(row.id));
+    const questionIds = shuffleNumbers(rows.map((row) => Number(row.id))).slice(0, input.questionCount);
+    await this.ensureQuestionStates(input.userId, questionIds);
 
     const [result] = await this.pool.execute<ResultSetHeader>(
       'INSERT INTO exam_sessions (user_id, question_ids, duration_minutes, total_questions) VALUES (?, ?, ?, ?)',
@@ -422,39 +436,35 @@ class MySqlRepository implements StudyRepository {
     );
     const examRow = rows[0];
     if (!examRow) {
-      throw new Error('Exam not found');
+      throw new NotFoundError('Exam not found');
     }
     if (examRow.submitted_at) {
       throw new ConflictError('Exam already submitted');
     }
 
     const questionIds = parseJsonNumberArray(examRow.question_ids);
-    let correctCount = 0;
-    let elapsedSeconds = 0;
-    const wrongQuestionIds: number[] = [];
-
-    for (const questionId of questionIds) {
-      const answer = input.answers.find((item) => item.questionId === questionId);
-      const answerResult = await this.recordAnswer({
-        userId: input.userId,
-        questionId,
-        answers: answer?.answers ?? [],
-        elapsedSeconds: answer?.elapsedSeconds ?? 0,
-        source: 'exam',
-        sessionId: null
-      });
-      elapsedSeconds += answer?.elapsedSeconds ?? 0;
-      if (answerResult.result.isCorrect) {
-        correctCount += 1;
-      } else {
-        wrongQuestionIds.push(questionId);
+    const questionMap = await this.getQuestionsByIdsForUser(input.userId, questionIds);
+    const answersByQuestion = new Map(input.answers.map((answer) => [answer.questionId, answer]));
+    const answerJudgements = questionIds.map<ExamAnswerJudgement>((questionId) => {
+      const question = questionMap.get(questionId);
+      if (!question) {
+        throw new NotFoundError(`Question ${questionId} not found`);
       }
+      const answer = answersByQuestion.get(questionId);
+      const submittedAnswers = answer?.answers ?? [];
+      return {
+        questionId,
+        submittedAnswers,
+        elapsedSeconds: answer?.elapsedSeconds ?? 0,
+        result: judgeAnswer(question.type, normalizeReferenceAnswer(question.referenceAnswer, question.type), submittedAnswers),
+      };
+    });
 
-      await this.pool.execute(
-        'INSERT INTO exam_answers (exam_id, question_id, submitted_answer, is_correct, elapsed_seconds) VALUES (?, ?, ?, ?, ?)',
-        [input.examId, questionId, JSON.stringify(answerResult.result.submittedValues), answerResult.result.isCorrect ? 1 : 0, answer?.elapsedSeconds ?? 0]
-      );
-    }
+    const correctCount = answerJudgements.filter((answerJudgement) => answerJudgement.result.isCorrect).length;
+    const elapsedSeconds = answerJudgements.reduce((totalElapsedSeconds, answerJudgement) => totalElapsedSeconds + answerJudgement.elapsedSeconds, 0);
+    const wrongQuestionIds = answerJudgements
+      .filter((answerJudgement) => !answerJudgement.result.isCorrect)
+      .map((answerJudgement) => answerJudgement.questionId);
 
     const report: ExamReport = {
       examId: input.examId,
@@ -465,10 +475,35 @@ class MySqlRepository implements StudyRepository {
       wrongQuestionIds,
     };
 
-    await this.pool.execute(
-      'UPDATE exam_sessions SET submitted_at = NOW(), score = ?, correct_count = ?, elapsed_seconds = ?, wrong_question_ids = ? WHERE id = ? AND user_id = ?',
-      [report.score, report.correctCount, report.elapsedSeconds, JSON.stringify(wrongQuestionIds), input.examId, input.userId]
-    );
+    await withTransaction(this.pool, async (connection) => {
+      const lockRows = await queryRows(
+        connection,
+        'SELECT submitted_at FROM exam_sessions WHERE id = ? AND user_id = ? LIMIT 1 FOR UPDATE',
+        [input.examId, input.userId]
+      );
+      const lockedExamRow = lockRows[0];
+      if (!lockedExamRow) {
+        throw new NotFoundError('Exam not found');
+      }
+      if (lockedExamRow.submitted_at) {
+        throw new ConflictError('Exam already submitted');
+      }
+
+      await this.ensureQuestionStates(input.userId, questionIds, connection);
+      for (const answerJudgement of answerJudgements) {
+        await this.applyAnswerCounters(input.userId, answerJudgement.questionId, answerJudgement.result.isCorrect, connection);
+      }
+      await this.insertAnswerRecords(input.userId, 'exam', null, answerJudgements, connection);
+      await this.insertExamAnswers(input.examId, answerJudgements, connection);
+      for (const questionId of new Set(questionIds)) {
+        await this.updateLearningStateFromAnswer(input.userId, questionId, connection);
+      }
+      await connection.execute(
+        'UPDATE exam_sessions SET submitted_at = NOW(), score = ?, correct_count = ?, elapsed_seconds = ?, wrong_question_ids = ? WHERE id = ? AND user_id = ?',
+        [report.score, report.correctCount, report.elapsedSeconds, JSON.stringify(wrongQuestionIds), input.examId, input.userId]
+      );
+    });
+    this.invalidateUserCaches(input.userId);
 
     return report;
   }
@@ -666,28 +701,29 @@ class MySqlRepository implements StudyRepository {
     const questionMap = await this.getQuestionsByIdsForUser(input.userId, [input.questionId]);
     const question = questionMap.get(input.questionId);
     if (!question) {
-      throw new Error(`Question ${input.questionId} not found`);
+      throw new NotFoundError(`Question ${input.questionId} not found`);
     }
 
     const result = judgeAnswer(question.type, normalizeReferenceAnswer(question.referenceAnswer, question.type), input.answers);
-    await this.ensureQuestionState(input.userId, input.questionId);
-    await this.pool.execute(
-      `UPDATE user_question_state
-       SET answered_count = answered_count + 1,
-           correct_count = correct_count + ?,
-           wrong_count = wrong_count + ?,
-           last_answered_at = NOW()
-       WHERE user_id = ? AND question_id = ?`,
-      [result.isCorrect ? 1 : 0, result.isCorrect ? 0 : 1, input.userId, input.questionId]
-    );
-    await this.pool.execute(
-      `INSERT INTO answer_records (user_id, question_id, session_id, source, submitted_answer, is_correct, elapsed_seconds)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [input.userId, input.questionId, input.sessionId, input.source, JSON.stringify(result.submittedValues), result.isCorrect ? 1 : 0, input.elapsedSeconds]
-    );
-    await this.updateLearningStateFromAnswer(input.userId, input.questionId);
-
-    const state = await this.getQuestionState(input.userId, input.questionId);
+    const state = await withTransaction(this.pool, async (connection) => {
+      await this.ensureQuestionState(input.userId, input.questionId, connection);
+      await this.applyAnswerCounters(input.userId, input.questionId, result.isCorrect, connection);
+      await this.insertAnswerRecords(
+        input.userId,
+        input.source,
+        input.sessionId,
+        [{
+          questionId: input.questionId,
+          submittedAnswers: input.answers,
+          elapsedSeconds: input.elapsedSeconds,
+          result,
+        }],
+        connection
+      );
+      await this.updateLearningStateFromAnswer(input.userId, input.questionId, connection);
+      return this.getQuestionState(input.userId, input.questionId, connection);
+    });
+    this.invalidateUserCaches(input.userId);
     const updatedQuestion = {
       ...question,
       state,
@@ -700,9 +736,57 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
-  private async updateLearningStateFromAnswer(userId: number, questionId: number): Promise<void> {
+  private async applyAnswerCounters(userId: number, questionId: number, isCorrect: boolean, executor: DbExecutor = this.pool): Promise<void> {
+    await executor.execute(
+      `UPDATE user_question_state
+       SET answered_count = answered_count + 1,
+           correct_count = correct_count + ?,
+           wrong_count = wrong_count + ?,
+           last_answered_at = NOW()
+       WHERE user_id = ? AND question_id = ?`,
+      [isCorrect ? 1 : 0, isCorrect ? 0 : 1, userId, questionId]
+    );
+  }
+
+  private async insertAnswerRecords(
+    userId: number,
+    source: 'practice' | 'exam',
+    sessionId: number | null,
+    answerJudgements: ExamAnswerJudgement[],
+    executor: DbExecutor = this.pool
+  ): Promise<void> {
+    await executeBulkInsert(
+      executor,
+      'INSERT INTO answer_records (user_id, question_id, session_id, source, submitted_answer, is_correct, elapsed_seconds)',
+      answerJudgements.map((answerJudgement) => [
+        userId,
+        answerJudgement.questionId,
+        sessionId,
+        source,
+        JSON.stringify(answerJudgement.result.submittedValues),
+        answerJudgement.result.isCorrect ? 1 : 0,
+        answerJudgement.elapsedSeconds,
+      ])
+    );
+  }
+
+  private async insertExamAnswers(examId: number, answerJudgements: ExamAnswerJudgement[], executor: DbExecutor = this.pool): Promise<void> {
+    await executeBulkInsert(
+      executor,
+      'INSERT INTO exam_answers (exam_id, question_id, submitted_answer, is_correct, elapsed_seconds)',
+      answerJudgements.map((answerJudgement) => [
+        examId,
+        answerJudgement.questionId,
+        JSON.stringify(answerJudgement.result.submittedValues),
+        answerJudgement.result.isCorrect ? 1 : 0,
+        answerJudgement.elapsedSeconds,
+      ])
+    );
+  }
+
+  private async updateLearningStateFromAnswer(userId: number, questionId: number, executor: DbExecutor = this.pool): Promise<void> {
     const recentRows = await queryRows(
-      this.pool,
+      executor,
       `SELECT is_correct
        FROM answer_records
        WHERE user_id = ? AND question_id = ?
@@ -710,7 +794,7 @@ class MySqlRepository implements StudyRepository {
        LIMIT ?`,
       [userId, questionId, MASTERED_CORRECT_STREAK]
     );
-    const currentState = await this.getQuestionState(userId, questionId);
+    const currentState = await this.getQuestionState(userId, questionId, executor);
     const nextReviewState = resolveReviewStateAfterAnswer({
       currentState,
       recentAnswerCorrectnessNewestFirst: recentRows.map((row) => Boolean(row.is_correct)),
@@ -718,7 +802,7 @@ class MySqlRepository implements StudyRepository {
       importantWrongThreshold: IMPORTANT_WRONG_THRESHOLD,
     });
 
-    await this.pool.execute(
+    await executor.execute(
       `UPDATE user_question_state
        SET mastery = ?, review_level = ?, next_review_at = ?, is_important = ?
        WHERE user_id = ? AND question_id = ?`,
@@ -731,7 +815,6 @@ class MySqlRepository implements StudyRepository {
         questionId
       ]
     );
-    this.invalidateUserCaches(userId);
   }
 
   private async selectQuestionRows(input: SearchQuestionsInput, options: { limit: number; offset: number; orderBy: string }): Promise<DbRow[]> {
@@ -1062,19 +1145,23 @@ class MySqlRepository implements StudyRepository {
     return statesByQuestion;
   }
 
-  private async ensureQuestionState(userId: number, questionId: number): Promise<void> {
-    await this.pool.execute(
+  private async ensureQuestionState(userId: number, questionId: number, executor: DbExecutor = this.pool): Promise<void> {
+    await this.ensureQuestionStates(userId, [questionId], executor);
+  }
+
+  private async ensureQuestionStates(userId: number, questionIds: number[], executor: DbExecutor = this.pool): Promise<void> {
+    const uniqueQuestionIds = [...new Set(questionIds)].filter((questionId) => Number.isFinite(questionId));
+    await executeBulkInsert(
+      executor,
       `INSERT IGNORE INTO user_question_state
-       (user_id, question_id, is_favorite, is_important, mastery, review_level, next_review_at, wrong_count, correct_count, answered_count)
-       VALUES (?, ?, 0, 0, NULL, 0, NULL, 0, 0, 0)`,
-      [userId, questionId]
+       (user_id, question_id, is_favorite, is_important, mastery, review_level, next_review_at, wrong_count, correct_count, answered_count)`,
+      uniqueQuestionIds.map((questionId) => [userId, questionId, 0, 0, null, 0, null, 0, 0, 0])
     );
   }
 
-  private async getQuestionState(userId: number, questionId: number): Promise<QuestionState> {
-    await this.ensureQuestionState(userId, questionId);
+  private async getQuestionState(userId: number, questionId: number, executor: DbExecutor = this.pool): Promise<QuestionState> {
     const rows = await queryRows(
-      this.pool,
+      executor,
       `SELECT question_id, is_favorite, is_important, mastery, review_level, next_review_at, wrong_count, correct_count, answered_count, last_answered_at
        FROM user_question_state
        WHERE user_id = ? AND question_id = ?`,
@@ -1158,29 +1245,46 @@ class MySqlRepository implements StudyRepository {
     }));
   }
 
-  private async ensureChapter(chapterName: string): Promise<number> {
-    await this.pool.execute('INSERT IGNORE INTO chapters (name) VALUES (?)', [chapterName]);
-    const rows = await queryRows(this.pool, 'SELECT id FROM chapters WHERE name = ? LIMIT 1', [chapterName]);
+  private async ensureChapter(chapterName: string, executor: DbExecutor = this.pool): Promise<number> {
+    await executor.execute('INSERT IGNORE INTO chapters (name) VALUES (?)', [chapterName]);
+    const rows = await queryRows(executor, 'SELECT id FROM chapters WHERE name = ? LIMIT 1', [chapterName]);
     return Number(rows[0]?.id);
   }
 
-  private async ensureKnowledgePoint(chapterId: number, knowledgePointName: string): Promise<number> {
-    await this.pool.execute('INSERT IGNORE INTO knowledge_points (chapter_id, name) VALUES (?, ?)', [chapterId, knowledgePointName]);
+  private async ensureKnowledgePoint(chapterId: number, knowledgePointName: string, executor: DbExecutor = this.pool): Promise<number> {
+    await executor.execute('INSERT IGNORE INTO knowledge_points (chapter_id, name) VALUES (?, ?)', [chapterId, knowledgePointName]);
     const rows = await queryRows(
-      this.pool,
+      executor,
       'SELECT id FROM knowledge_points WHERE chapter_id = ? AND name = ? LIMIT 1',
       [chapterId, knowledgePointName]
     );
     return Number(rows[0]?.id);
   }
 
-  private async replaceQuestionTags(questionId: number, tags: string[]): Promise<void> {
-    for (const tag of tags) {
-      await this.pool.execute('INSERT IGNORE INTO question_tags (name) VALUES (?)', [tag]);
-      const rows = await queryRows(this.pool, 'SELECT id FROM question_tags WHERE name = ? LIMIT 1', [tag]);
-      const tagId = Number(rows[0]?.id);
-      await this.pool.execute('INSERT IGNORE INTO question_tag_map (question_id, tag_id) VALUES (?, ?)', [questionId, tagId]);
+  private async replaceQuestionTags(questionId: number, tags: string[], executor: DbExecutor = this.pool): Promise<void> {
+    const normalizedTags = [...new Set(tags.map((tag) => tag.trim()).filter(Boolean))];
+    if (normalizedTags.length === 0) {
+      return;
     }
+
+    await executeBulkInsert(
+      executor,
+      'INSERT IGNORE INTO question_tags (name)',
+      normalizedTags.map((tag) => [tag])
+    );
+    const rows = await queryRows(
+      executor,
+      `SELECT id, name FROM question_tags WHERE name IN (${normalizedTags.map(() => '?').join(',')})`,
+      normalizedTags
+    );
+    const tagMapRows = rows
+      .map((row) => [questionId, Number(row.id)])
+      .filter((row) => Number.isFinite(row[1]));
+    await executeBulkInsert(
+      executor,
+      'INSERT IGNORE INTO question_tag_map (question_id, tag_id)',
+      tagMapRows
+    );
   }
 
   private async addInteraction(
@@ -1211,9 +1315,53 @@ class MySqlRepository implements StudyRepository {
   }
 }
 
-async function queryRows(pool: Pool, sql: string, params: unknown[] = []): Promise<DbRow[]> {
-  const [rows] = await pool.query(sql, params);
+async function withTransaction<T>(pool: Pool, operation: (connection: PoolConnection) => Promise<T>): Promise<T> {
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    const result = await operation(connection);
+    await connection.commit();
+    return result;
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
+}
+
+async function queryRows(executor: DbExecutor, sql: string, params: unknown[] = []): Promise<DbRow[]> {
+  const startedAt = Date.now();
+  const [rows] = await executor.query(sql, params);
+  logSlowQuery(sql, params, startedAt);
   return rows as DbRow[];
+}
+
+async function executeBulkInsert(executor: DbExecutor, insertPrefix: string, rows: unknown[][]): Promise<void> {
+  if (rows.length === 0) {
+    return;
+  }
+
+  const columnPlaceholders = rows[0]?.map(() => '?').join(', ');
+  if (!columnPlaceholders) {
+    return;
+  }
+
+  const valuesSql = rows.map(() => `(${columnPlaceholders})`).join(', ');
+  await executor.execute(`${insertPrefix} VALUES ${valuesSql}`, rows.flat() as never[]);
+}
+
+function logSlowQuery(sql: string, params: unknown[], startedAt: number): void {
+  const durationMs = Date.now() - startedAt;
+  if (durationMs < SLOW_QUERY_THRESHOLD_MS) {
+    return;
+  }
+
+  logger.warn({
+    durationMs,
+    sql: sql.replace(/\s+/gu, ' ').trim(),
+    params,
+  }, 'slow query detected');
 }
 
 function tagExistsSql(): string {
@@ -1253,6 +1401,21 @@ function limitSqlNumber(value: number): number {
     return DEFAULT_SEARCH_LIMIT;
   }
   return Math.max(0, Math.min(PRACTICE_LIMITS.MAX_ALLOWED, Math.trunc(value)));
+}
+
+function shuffleNumbers(values: number[]): number[] {
+  const shuffledValues = [...values];
+  for (let index = shuffledValues.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    const currentValue = shuffledValues[index];
+    const swapValue = shuffledValues[swapIndex];
+    if (currentValue === undefined || swapValue === undefined) {
+      continue;
+    }
+    shuffledValues[index] = swapValue;
+    shuffledValues[swapIndex] = currentValue;
+  }
+  return shuffledValues;
 }
 
 function getUserCacheKey(namespace: string, userId: number): string {

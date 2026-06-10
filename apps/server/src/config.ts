@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import { z } from 'zod';
 
 dotenv.config();
 dotenv.config({ path: '.env.local', override: true });
@@ -34,77 +35,76 @@ const DEFAULT_AI_MODEL = 'gpt-5.4-mini';
 const DEFAULT_AI_TIMEOUT_MS = 45_000;
 const DEFAULT_AI_MAX_OUTPUT_TOKENS = 4096;
 
+const CONFIG_SCHEMA = z.object({
+  PORT: z.coerce.number().int().positive().default(3001),
+  HOST: z.string().default('127.0.0.1'),
+  SESSION_SECRET: z.string().min(16),
+  DB_HOST: z.string().default('127.0.0.1'),
+  DB_PORT: z.coerce.number().int().positive().default(3306),
+  DB_USER: z.string().min(1),
+  DB_PASSWORD: z.string(),
+  DB_NAME: z.string().min(1),
+  ADMIN_USERNAME: z.string().min(1).default('admin'),
+  ADMIN_PASSWORD: z.string().min(1),
+  QUESTION_IMAGES_DIR: z.string().min(1).default('images'),
+  AI_OPENAI_BASE_URL: z.string().url().optional(),
+  OPENAI_BASE_URL: z.string().url().optional(),
+  AI_OPENAI_API_KEY: z.string().optional(),
+  OPENAI_API_KEY: z.string().optional(),
+  AI_OPENAI_MODEL: z.string().min(1).default(DEFAULT_AI_MODEL),
+  AI_OPENAI_TIMEOUT_MS: z.coerce.number().int().positive().default(DEFAULT_AI_TIMEOUT_MS),
+  AI_OPENAI_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(DEFAULT_AI_MAX_OUTPUT_TOKENS),
+  AI_OPENAI_STORE: z.enum(['true', 'false']).default('false'),
+}).passthrough();
+
+type ParsedEnvironment = z.infer<typeof CONFIG_SCHEMA>;
+
 export function loadConfig(): AppConfig {
+  const environment = parseEnvironment();
   return {
-    port: numberFromEnv('PORT', 3001),
-    host: process.env.HOST ?? '127.0.0.1',
-    sessionSecret: requiredEnv('SESSION_SECRET'),
+    port: environment.PORT,
+    host: environment.HOST,
+    sessionSecret: environment.SESSION_SECRET,
     database: {
-      host: process.env.DB_HOST ?? '127.0.0.1',
-      port: numberFromEnv('DB_PORT', 3306),
-      user: requiredEnv('DB_USER'),
-      password: requiredEnv('DB_PASSWORD'),
-      database: requiredEnv('DB_NAME'),
+      host: environment.DB_HOST,
+      port: environment.DB_PORT,
+      user: environment.DB_USER,
+      password: environment.DB_PASSWORD,
+      database: environment.DB_NAME,
     },
     admin: {
-      username: process.env.ADMIN_USERNAME ?? 'admin',
-      password: requiredEnv('ADMIN_PASSWORD'),
+      username: environment.ADMIN_USERNAME,
+      password: environment.ADMIN_PASSWORD,
     },
-    questionImagesDir: process.env.QUESTION_IMAGES_DIR ?? 'images',
-    ai: loadAiConfig(),
+    questionImagesDir: environment.QUESTION_IMAGES_DIR,
+    ai: loadAiConfig(environment),
   };
 }
 
-function requiredEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing required environment variable ${name}`);
+function parseEnvironment(): ParsedEnvironment {
+  const result = CONFIG_SCHEMA.safeParse(process.env);
+  if (result.success) {
+    return result.data;
   }
-  return value;
+
+  const issueSummary = result.error.issues
+    .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
+    .join('; ');
+  throw new Error(`Invalid environment configuration: ${issueSummary}`);
 }
 
-function numberFromEnv(name: string, defaultValue: number): number {
-  const value = process.env[name];
-  if (!value) {
-    return defaultValue;
-  }
-
-  const parsedValue = Number(value);
-  if (!Number.isFinite(parsedValue)) {
-    throw new Error(`Invalid numeric environment variable ${name}`);
-  }
-  return parsedValue;
-}
-
-function booleanFromEnv(name: string, defaultValue: boolean): boolean {
-  const value = process.env[name];
-  if (!value) {
-    return defaultValue;
-  }
-
-  if (value === 'true') {
-    return true;
-  }
-
-  if (value === 'false') {
-    return false;
-  }
-
-  throw new Error(`Invalid boolean environment variable ${name}`);
-}
-
-function loadAiConfig(): AppConfig['ai'] {
-  const apiKey = process.env.AI_OPENAI_API_KEY ?? process.env.OPENAI_API_KEY;
+function loadAiConfig(environment: ParsedEnvironment): AppConfig['ai'] {
+  const apiKey = environment.AI_OPENAI_API_KEY ?? environment.OPENAI_API_KEY;
   if (!apiKey) {
     return undefined;
   }
 
   return {
-    baseUrl: process.env.AI_OPENAI_BASE_URL ?? process.env.OPENAI_BASE_URL ?? DEFAULT_AI_BASE_URL,
+    baseUrl: environment.AI_OPENAI_BASE_URL ?? environment.OPENAI_BASE_URL ?? DEFAULT_AI_BASE_URL,
     apiKey,
-    model: process.env.AI_OPENAI_MODEL ?? DEFAULT_AI_MODEL,
-    timeoutMs: numberFromEnv('AI_OPENAI_TIMEOUT_MS', DEFAULT_AI_TIMEOUT_MS),
-    maxOutputTokens: numberFromEnv('AI_OPENAI_MAX_OUTPUT_TOKENS', DEFAULT_AI_MAX_OUTPUT_TOKENS),
-    store: booleanFromEnv('AI_OPENAI_STORE', false),
+    model: environment.AI_OPENAI_MODEL,
+    timeoutMs: environment.AI_OPENAI_TIMEOUT_MS,
+    maxOutputTokens: environment.AI_OPENAI_MAX_OUTPUT_TOKENS,
+    store: environment.AI_OPENAI_STORE === 'true',
   };
 }

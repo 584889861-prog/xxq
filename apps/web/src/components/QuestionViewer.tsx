@@ -1,0 +1,239 @@
+
+import { Checkbox, Collapse, Descriptions, Image, Input, Radio, Tag } from 'antd';
+import type { QuestionImage, StudyQuestion } from '../api/client';
+import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
+import { MotionList } from '../motion';
+import type { MemorizeDisplayMode } from '../types';
+
+const QUESTION_META_COLUMN = {
+  xs: 1,
+  sm: 2,
+  md: 4,
+} as const;
+const QUESTION_ANSWER_COLLAPSE_KEYS = ['answer', 'explanation'];
+
+export function QuestionViewer({
+  question,
+  selectedAnswers,
+  answered,
+  displayMode = 'questionFirst',
+  revealAnswer,
+  revealExplanation,
+  revealOptions = true,
+  onSelectedAnswersChange
+}: {
+  question: StudyQuestion;
+  selectedAnswers: string[];
+  answered: boolean;
+  displayMode?: MemorizeDisplayMode;
+  revealAnswer?: boolean;
+  revealExplanation?: boolean;
+  revealOptions?: boolean;
+  onSelectedAnswersChange: (answers: string[]) => void;
+}) {
+  const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
+  const shouldShowAnswerContent = revealAnswer ?? answered;
+  const shouldShowExplanationContent = revealExplanation ?? answered;
+  const shouldShowAnswerBox = answered && (shouldShowAnswerContent || shouldShowExplanationContent || displayMode === 'answerMasked' || displayMode === 'explanationMasked');
+  const questionMetaItems = [
+    { key: 'number', label: '题号', children: <Tag color="default">#{question.questionNumber}</Tag> },
+    { key: 'type', label: '题型', children: <Tag color="processing">{question.type}</Tag> },
+    { key: 'chapter', label: '章节', children: <Tag>{question.chapter}</Tag> },
+    { key: 'difficulty', label: '难度', children: <Tag color="warning">{question.difficulty || '未标注'}</Tag> },
+  ];
+
+  return (
+    <article className="questionPanel">
+      <Descriptions className="questionMeta" size="small" column={QUESTION_META_COLUMN} items={questionMetaItems} />
+      {shouldShowQuestionContent ? (
+        <HtmlContentWithImages
+          className="questionText"
+          html={question.questionHtml || question.question}
+          images={question.images.filter((image) => image.field === 'questionHtml')}
+        />
+      ) : (
+        <div className="reversePrompt">
+          <span>参考答案</span>
+          <strong>{question.referenceAnswer}</strong>
+        </div>
+      )}
+      {revealOptions ? (
+        <AnswerControl question={question} selectedAnswers={selectedAnswers} disabled={answered} onChange={onSelectedAnswersChange} />
+      ) : (
+        <div className="maskedBlock">选项已遮挡</div>
+      )}
+      <div className="tagLine">
+        <span>{question.knowledgePoint}</span>
+        {question.tags.map((tag) => <em key={tag}>{tag}</em>)}
+      </div>
+      {shouldShowAnswerBox && (
+        <QuestionAnswerPanel question={question} showAnswer={shouldShowAnswerContent} showExplanation={shouldShowExplanationContent} />
+      )}
+    </article>
+  );
+}
+
+export function QuestionAnswerPanel({
+  question,
+  showAnswer,
+  showExplanation,
+}: {
+  question: StudyQuestion;
+  showAnswer: boolean;
+  showExplanation: boolean;
+}) {
+  const answerImages = question.images.filter((image) => image.field === 'answerHtml' || image.field === 'explanationHtml');
+  const answerDetailHtml = question.explanationHtml || (!question.explanation ? question.answerHtml ?? '' : '');
+  const answerContent = showAnswer
+    ? <strong>参考答案：{question.referenceAnswer}</strong>
+    : <div className="maskedBlock">答案已遮挡</div>;
+  const explanationContent = showExplanation ? (
+    <>
+      {question.explanation && <p>{question.explanation}</p>}
+      <HtmlContentWithImages html={answerDetailHtml} images={answerImages} />
+    </>
+  ) : (
+    <div className="maskedBlock">解析已遮挡</div>
+  );
+
+  return (
+    <Collapse
+      className="answerBox"
+      bordered={false}
+      defaultActiveKey={QUESTION_ANSWER_COLLAPSE_KEYS}
+      items={[
+        { key: 'answer', label: '参考答案', children: answerContent },
+        { key: 'explanation', label: '答案解析', children: explanationContent },
+      ]}
+    />
+  );
+}
+
+function HtmlContentWithImages({ className, html, images }: { className?: string; html: string; images: QuestionImage[] }) {
+  const missingImages = images.filter((image) => !htmlContainsImage(html, image));
+
+  return (
+    <div className={className}>
+      {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
+      <ImageGallery images={missingImages} />
+    </div>
+  );
+}
+
+function ImageGallery({ images }: { images: QuestionImage[] }) {
+  if (images.length === 0) {
+    return null;
+  }
+
+  return (
+    <Image.PreviewGroup>
+      <div className="imageGallery">
+        {images.map((image) => (
+          <Image key={`${image.field}:${image.relativePath}`} src={image.publicPath} alt="题目图片" />
+        ))}
+      </div>
+    </Image.PreviewGroup>
+  );
+}
+
+function htmlContainsImage(html: string, image: QuestionImage): boolean {
+  return html.includes(image.publicPath) || html.includes(image.url) || html.includes(image.relativePath);
+}
+
+function AnswerControl({
+  question,
+  selectedAnswers,
+  disabled,
+  onChange
+}: {
+  question: StudyQuestion;
+  selectedAnswers: string[];
+  disabled: boolean;
+  onChange: (answers: string[]) => void;
+}) {
+  if (question.type === '填空') {
+    return (
+      <Input
+        className="answerInput"
+        disabled={disabled}
+        value={selectedAnswers[0] ?? ''}
+        onChange={(event) => onChange([event.target.value])}
+      />
+    );
+  }
+
+  if (question.type === '拖拽' || question.type === '连线') {
+    return (
+      <Input.TextArea
+        className="answerInput mapInput"
+        disabled={disabled}
+        value={selectedAnswers.join('，')}
+        onChange={(event) => onChange(event.target.value.split(/[，,、\s]+/u).filter(Boolean))}
+      />
+    );
+  }
+
+  const isMultiple = question.type === '多选';
+  if (isMultiple) {
+    return (
+      <Checkbox.Group
+        className="answerChoiceGroup"
+        disabled={disabled}
+        value={selectedAnswers}
+        onChange={(values) => onChange(values.map(String))}
+      >
+        <MotionList className="optionList">
+          {question.options.map((option) => {
+            const checked = selectedAnswers.includes(option.key);
+            return (
+              <Checkbox key={option.key} className={checked ? 'selected' : ''} value={option.key}>
+                <span>
+                  {option.key ? `${option.key}. ` : ''}{option.text}
+                </span>
+                <ImageGallery images={getOptionImages(question, option)} />
+              </Checkbox>
+            );
+          })}
+        </MotionList>
+      </Checkbox.Group>
+    );
+  }
+
+  const selectedRadioValue = selectedAnswers[0] ?? '';
+  return (
+    <Radio.Group
+      className="answerChoiceGroup"
+      disabled={disabled}
+      value={selectedRadioValue}
+      onChange={(event) => onChange([String(event.target.value)])}
+    >
+      <MotionList className="optionList">
+        {question.options.map((option) => {
+          const optionValue = question.type === '判断' ? option.text : option.key;
+          const checked = selectedRadioValue === optionValue;
+          return (
+            <Radio key={option.key} className={checked ? 'selected' : ''} value={optionValue}>
+              <span>
+                {option.key && question.type !== '判断' ? `${option.key}. ` : ''}{option.text}
+              </span>
+              <ImageGallery images={getOptionImages(question, option)} />
+            </Radio>
+          );
+        })}
+      </MotionList>
+    </Radio.Group>
+  );
+}
+
+function getOptionImages(question: StudyQuestion, option: StudyQuestion['options'][number]): QuestionImage[] {
+  const optionImages = option.images ?? [];
+  if (optionImages.length > 0) {
+    return optionImages;
+  }
+
+  return question.images.filter((image) => image.field === optionImageField(option.key));
+}
+
+function optionImageField(optionKey: string): string {
+  return `${OPTION_IMAGE_FIELD_PREFIX}${optionKey.trim().toUpperCase()}`;
+}

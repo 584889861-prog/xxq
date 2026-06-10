@@ -1,0 +1,580 @@
+
+import { useEffect, useState } from 'react';
+import { App as AntdApp, Button as AntdButton, Collapse, Drawer, Input, List, Spin, Tabs } from 'antd';
+import type { AiMemoryKind } from '@xqq-study/shared';
+import {
+  BookOpen,
+  Bot,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Flag,
+  MessageSquare,
+  NotebookPen,
+  RefreshCcw,
+  Star,
+} from 'lucide-react';
+import { apiRequest, apiStreamText, type QuestionInteractions, type StudyQuestion } from '../api/client';
+import {
+  AI_EXPLAIN_QUICK_PROMPTS,
+  AI_MEMORY_ACTIONS,
+  ANSWER_SUBMIT_SHORTCUT_KEY,
+  INTERACTION_PREVIEW_LIMIT,
+  NEXT_QUESTION_SHORTCUT_KEY,
+  PREVIOUS_QUESTION_SHORTCUT_KEY,
+  SPEED_ANSWER_KEYS,
+  SPEED_MODE_NEXT_DELAY_MS,
+} from '../appConstants';
+import { EmptyPanel } from '../components/EmptyPanel';
+import { AiResult } from '../components/AiResult';
+import { IconButton } from '../components/IconButton';
+import { PageHeader } from '../components/PageHeader';
+import { ProgressPill } from '../components/ProgressPill';
+import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewer';
+import { Segmented } from '../components/Segmented';
+import type { AiSimilarQuestionDraft, MemorizeDisplayMode, PracticeState } from '../types';
+import {
+  formatSimilarQuestionDraft,
+  getMasteryLevel,
+  getNormalizedKeyboardKey,
+  hasSelectedAnswer,
+  isKeyboardEventFromTextInput,
+  speakText,
+} from '../utils/questionHelpers';
+
+type InteractionType = 'notes' | 'feedback' | 'comments';
+type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
+
+const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
+  notes: '笔记',
+  feedback: '纠错',
+  comments: '评论',
+};
+
+const INTERACTION_TAB_ITEMS = Object.entries(INTERACTION_TYPE_LABELS).map(([key, label]) => ({
+  key,
+  label,
+}));
+const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
+  explain: 'AI 讲题已生成',
+  similar: '类似题已生成',
+  summary: '章节总结已生成',
+  memory: '记忆内容已生成',
+};
+
+export function PracticePanel({
+  practiceState,
+  onRefresh,
+  onError
+}: {
+  practiceState: PracticeState;
+  onRefresh: () => Promise<void>;
+  onError: (message: string) => void;
+}) {
+  const { message, notification } = AntdApp.useApp();
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
+  const [answeredQuestions, setAnsweredQuestions] = useState<Record<number, StudyQuestion>>({});
+  const [questionStateOverrides, setQuestionStateOverrides] = useState<Record<number, StudyQuestion['state']>>({});
+  const [answerMode, setAnswerMode] = useState<'immediate' | 'batch'>('immediate');
+  const [showBatchAnswers, setShowBatchAnswers] = useState(false);
+  const [memorizeDisplayMode, setMemorizeDisplayMode] = useState<MemorizeDisplayMode>('questionFirst');
+  const [isAnswerRevealed, setIsAnswerRevealed] = useState(false);
+  const [isExplanationRevealed, setIsExplanationRevealed] = useState(false);
+  const [areOptionsRevealed, setAreOptionsRevealed] = useState(false);
+  const [interactionText, setInteractionText] = useState('');
+  const [interactionType, setInteractionType] = useState<InteractionType>('notes');
+  const [interactions, setInteractions] = useState<QuestionInteractions | null>(null);
+  const [aiContent, setAiContent] = useState('');
+  const [isAiLoading, setIsAiLoading] = useState(false);
+  const [isAnswerDrawerOpen, setIsAnswerDrawerOpen] = useState(false);
+  const currentQuestion = practiceState.questions[currentIndex];
+  const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
+  const isMemorizeMode = practiceState.runMode === 'memorize';
+  const isSpeedMode = practiceState.runMode === 'speed';
+  const isFetchedMemorizeDetail = isMemorizeMode && Boolean(answeredQuestion);
+  const hasSubmittedAnswer = Boolean(answeredQuestion) && !isFetchedMemorizeDetail;
+
+  useEffect(() => {
+    setCurrentIndex(0);
+    setSelectedAnswers([]);
+    setAnsweredQuestions({});
+    setQuestionStateOverrides({});
+    setShowBatchAnswers(false);
+    setIsAnswerDrawerOpen(false);
+    resetStudyModeRevealState();
+  }, [practiceState.session.id]);
+
+  useEffect(() => {
+    setInteractions(null);
+    setAiContent('');
+    setIsAnswerDrawerOpen(false);
+    if (!currentQuestion) {
+      return;
+    }
+    apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`)
+      .then(setInteractions)
+      .catch(() => setInteractions(null));
+    if (isMemorizeMode) {
+      apiRequest<{ question: StudyQuestion }>(`/api/questions/${currentQuestion.id}`)
+        .then((response) => setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question })))
+        .catch(() => undefined);
+    }
+  }, [currentQuestion?.id, isMemorizeMode, practiceState.session.id]);
+
+  useEffect(() => {
+    if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
+      return undefined;
+    }
+
+    function handlePracticeKeyDown(event: KeyboardEvent) {
+      if (!currentQuestion || isKeyboardEventFromTextInput(event)) {
+        return;
+      }
+
+      const normalizedKey = getNormalizedKeyboardKey(event);
+      const isPracticeShortcut = normalizedKey === NEXT_QUESTION_SHORTCUT_KEY
+        || normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY
+        || normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY
+        || SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number]);
+
+      if (!isPracticeShortcut) {
+        return;
+      }
+
+      if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
+        event.preventDefault();
+        goToQuestion(currentIndex + 1);
+        return;
+      }
+      if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
+        event.preventDefault();
+        goToQuestion(currentIndex - 1);
+        return;
+      }
+      if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
+        event.preventDefault();
+        void submitAnswer();
+        return;
+      }
+      if (!SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number])) {
+        return;
+      }
+
+      const targetOption = currentQuestion.options.find((option) => option.key.toUpperCase() === normalizedKey);
+      if (!targetOption) {
+        return;
+      }
+
+      event.preventDefault();
+      if (currentQuestion.type === '多选') {
+        setSelectedAnswers((currentAnswers) => (
+          currentAnswers.includes(targetOption.key)
+            ? currentAnswers.filter((answer) => answer !== targetOption.key)
+            : [...currentAnswers, targetOption.key]
+        ));
+      } else {
+        setSelectedAnswers(currentQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
+      }
+    }
+
+    window.addEventListener('keydown', handlePracticeKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handlePracticeKeyDown);
+    };
+  }, [currentIndex, currentQuestion, hasSubmittedAnswer, isMemorizeMode, isSpeedMode, selectedAnswers]);
+
+  function resetStudyModeRevealState() {
+    setIsAnswerRevealed(false);
+    setIsExplanationRevealed(false);
+    setAreOptionsRevealed(false);
+  }
+
+  function goToQuestion(targetIndex: number) {
+    const safeTargetIndex = Math.min(Math.max(targetIndex, 0), practiceState.questions.length - 1);
+    setCurrentIndex(safeTargetIndex);
+    setSelectedAnswers([]);
+    setIsAnswerDrawerOpen(false);
+    resetStudyModeRevealState();
+  }
+
+  async function submitAnswer() {
+    if (!currentQuestion) {
+      return;
+    }
+    try {
+      const response = await apiRequest<{ result: { isCorrect: boolean }; question: StudyQuestion }>(
+        `/api/practice/sessions/${practiceState.session.id}/answers`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            questionId: currentQuestion.id,
+            answers: selectedAnswers,
+            elapsedSeconds: 0,
+          }),
+        },
+      );
+      setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question }));
+      await onRefresh();
+      message.success('答案已提交');
+      if (isSpeedMode) {
+        window.setTimeout(() => goToQuestion(currentIndex + 1), SPEED_MODE_NEXT_DELAY_MS);
+      } else {
+        setIsAnswerDrawerOpen(true);
+      }
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '提交失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
+  async function updateState(questionId: number, patch: Record<string, unknown>): Promise<StudyQuestion['state'] | null> {
+    try {
+      const response = await apiRequest<{ state: StudyQuestion['state'] }>(`/api/questions/${questionId}/state`, {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      });
+      setQuestionStateOverrides((current) => ({ ...current, [questionId]: response.state }));
+      setAnsweredQuestions((current) => {
+        const existingQuestion = current[questionId];
+        return existingQuestion ? { ...current, [questionId]: { ...existingQuestion, state: response.state } } : current;
+      });
+      await onRefresh();
+      message.success('题目状态已更新');
+      return response.state;
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '更新状态失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+      return null;
+    }
+  }
+
+  async function markMastery(mastery: '掌握' | '模糊' | '不会') {
+    if (!currentQuestion) {
+      return;
+    }
+    const updatedState = await updateState(currentQuestion.id, { mastery });
+    if (updatedState && (isMemorizeMode || isSpeedMode)) {
+      goToQuestion(currentIndex + 1);
+    }
+  }
+
+  async function addInteraction() {
+    if (!currentQuestion) {
+      return;
+    }
+
+    if (interactionText.trim().length === 0) {
+      message.warning('请输入互动内容');
+      return;
+    }
+    const endpoint = interactionType === 'notes'
+      ? 'notes'
+      : interactionType === 'feedback'
+        ? 'feedback'
+        : 'comments';
+    try {
+      await apiRequest(`/api/questions/${currentQuestion.id}/${endpoint}`, {
+        method: 'POST',
+        body: JSON.stringify({ content: interactionText.trim() }),
+      });
+      setInteractionText('');
+      setInteractions(await apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`));
+      message.success(`${INTERACTION_TYPE_LABELS[interactionType]}已保存`);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '保存互动失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
+  async function runAiTool(tool: AiToolType, options: { prompt?: string; kind?: AiMemoryKind } = {}) {
+    if (!currentQuestion) {
+      return;
+    }
+    setIsAiLoading(true);
+    setAiContent('');
+    try {
+      if (tool === 'summary') {
+        const content = await apiStreamText('/api/ai/summary/stream', {
+          method: 'POST',
+          body: JSON.stringify({ chapter: currentQuestion.chapter }),
+        }, setAiContent);
+        setAiContent(content);
+        showAiSuccessNotification(tool);
+        return;
+      }
+
+      if (tool === 'memory') {
+        const content = await apiStreamText('/api/ai/memory/stream', {
+          method: 'POST',
+          body: JSON.stringify({ questionId: currentQuestion.id, kind: options.kind ?? 'mnemonic' }),
+        }, setAiContent);
+        setAiContent(content);
+        showAiSuccessNotification(tool);
+        return;
+      }
+
+      if (tool === 'similar') {
+        const variantSeed = `${currentQuestion.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const response = await apiRequest<{ question: AiSimilarQuestionDraft }>('/api/ai/similar', {
+          method: 'POST',
+          body: JSON.stringify({ questionId: currentQuestion.id, variantSeed }),
+        });
+        setAiContent(formatSimilarQuestionDraft(response.question));
+        showAiSuccessNotification(tool);
+        return;
+      }
+
+      const content = await apiStreamText('/api/ai/explain/stream', {
+        method: 'POST',
+        body: JSON.stringify({ questionId: currentQuestion.id, prompt: options.prompt }),
+      }, setAiContent);
+      setAiContent(content);
+      showAiSuccessNotification(tool);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'AI 生成失败';
+      setAiContent(errorMessage);
+      notification.error({ message: 'AI 生成失败', description: errorMessage });
+      onError(errorMessage);
+    } finally {
+      setIsAiLoading(false);
+    }
+  }
+
+  function showAiSuccessNotification(tool: AiToolType) {
+    notification.success({
+      message: AI_TOOL_NOTIFICATION_TITLES[tool],
+      description: '可在 AI 辅助面板查看结果。',
+    });
+  }
+
+  if (!currentQuestion) {
+    return <EmptyPanel title={practiceState.title} text="暂无题目" />;
+  }
+
+  const shouldShowAnswer = hasSubmittedAnswer && (answerMode === 'immediate' || showBatchAnswers);
+  const displayQuestion = answeredQuestion ?? {
+    ...currentQuestion,
+    state: questionStateOverrides[currentQuestion.id] ?? currentQuestion.state,
+  };
+  const masteryLevel = getMasteryLevel(displayQuestion);
+  const shouldShowViewerAnswer = shouldShowAnswer || isMemorizeMode;
+  const shouldRevealAnswer = shouldShowAnswer || isAnswerRevealed || memorizeDisplayMode === 'answerFirst';
+  const shouldRevealExplanation = shouldShowAnswer || isExplanationRevealed;
+  const shouldRevealOptions = !isMemorizeMode || memorizeDisplayMode !== 'optionsMasked' || areOptionsRevealed;
+  const canSubmitAnswer = hasSelectedAnswer(displayQuestion, selectedAnswers);
+  const canShowAnswerDrawer = isMemorizeMode || hasSubmittedAnswer || showBatchAnswers;
+
+  function openAnswerDrawer() {
+    if (isMemorizeMode) {
+      setIsAnswerRevealed(true);
+      setIsExplanationRevealed(true);
+    } else if (answerMode === 'batch') {
+      setShowBatchAnswers(true);
+    }
+    setIsAnswerDrawerOpen(true);
+  }
+
+  return (
+    <section>
+      <Spin fullscreen spinning={isAiLoading} tip="AI 生成中" />
+      <PageHeader
+        title={practiceState.title}
+        subtitle={`${currentIndex + 1}/${practiceState.questions.length}`}
+        action={<ProgressPill value={practiceState.questions.length === 0 ? 0 : Math.round(((currentIndex + 1) / practiceState.questions.length) * 100)} />}
+      />
+      <div className="toolbarLine">
+        {isMemorizeMode ? (
+          <Segmented
+            value={memorizeDisplayMode}
+            options={['questionFirst', 'answerFirst', 'optionsMasked', 'answerMasked', 'explanationMasked']}
+            labels={{
+              questionFirst: '题干',
+              answerFirst: '答案反推',
+              optionsMasked: '遮选项',
+              answerMasked: '遮答案',
+              explanationMasked: '遮解析'
+            }}
+            onChange={(value) => {
+              setMemorizeDisplayMode(value as MemorizeDisplayMode);
+              resetStudyModeRevealState();
+            }}
+          />
+        ) : (
+          <Segmented value={answerMode} options={['immediate', 'batch']} labels={{ immediate: '立即看答案', batch: '整组看答案' }} onChange={(value) => setAnswerMode(value as 'immediate' | 'batch')} />
+        )}
+        {isMemorizeMode && (
+          <div className="revealActions">
+            <IconButton label="显示答案" icon={<CheckCircle2 size={17} />} onClick={() => setIsAnswerRevealed(true)} />
+            <IconButton label="显示解析" icon={<BookOpen size={17} />} onClick={() => setIsExplanationRevealed(true)} />
+            {memorizeDisplayMode === 'optionsMasked' && <IconButton label="显示选项" icon={<ClipboardList size={17} />} onClick={() => setAreOptionsRevealed(true)} />}
+          </div>
+        )}
+        {isSpeedMode && <span className="shortcutHint">A/B/C/D 选项 · Enter 提交 · 方向键切题</span>}
+        {!isMemorizeMode && answerMode === 'batch' && (
+          <IconButton label="显示整组答案" icon={<BookOpen size={17} />} onClick={() => setShowBatchAnswers(true)} />
+        )}
+      </div>
+      <div className="memoryStrip">
+        <span>熟练度 {masteryLevel.score}：{masteryLevel.label}</span>
+        <span>答对 {displayQuestion.state.correctCount} 次</span>
+        <span>答错 {displayQuestion.state.wrongCount} 次</span>
+        <span>下次复习 {displayQuestion.state.nextReviewAt ? displayQuestion.state.nextReviewAt.slice(0, 10) : '待安排'}</span>
+      </div>
+      <QuestionViewer
+        question={displayQuestion}
+        selectedAnswers={selectedAnswers}
+        answered={shouldShowViewerAnswer}
+        displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
+        revealAnswer={shouldRevealAnswer}
+        revealExplanation={shouldRevealExplanation}
+        revealOptions={shouldRevealOptions}
+        onSelectedAnswersChange={setSelectedAnswers}
+      />
+      <div className="questionActions">
+        <IconButton
+          label={displayQuestion.state.isFavorite ? '取消收藏' : '收藏'}
+          icon={<Star size={17} />}
+          onClick={() => {
+            void updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite });
+          }}
+        />
+        <IconButton
+          label={displayQuestion.state.isImportant ? '取消重点' : '重点题'}
+          icon={<Flag size={17} />}
+          onClick={() => {
+            void updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant });
+          }}
+        />
+        <Segmented
+          value={displayQuestion.state.mastery ?? ''}
+          options={['掌握', '模糊', '不会']}
+          onChange={(value) => updateState(displayQuestion.id, { mastery: value })}
+        />
+        {(isMemorizeMode || isSpeedMode) && (
+          <>
+            <AntdButton onClick={() => markMastery('掌握')}>会了</AntdButton>
+            <AntdButton onClick={() => markMastery('模糊')}>模糊</AntdButton>
+            <AntdButton onClick={() => markMastery('不会')}>不会</AntdButton>
+          </>
+        )}
+        {!hasSubmittedAnswer && !isMemorizeMode && (
+          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircle2 size={18} />} onClick={submitAnswer} disabled={!canSubmitAnswer}>
+            确定
+          </AntdButton>
+        )}
+      </div>
+      <div className="pager practicePager">
+        <AntdButton
+          disabled={currentIndex === 0}
+          icon={<ChevronLeft size={18} />}
+          onClick={() => goToQuestion(currentIndex - 1)}
+        >
+          上一题
+        </AntdButton>
+        <AntdButton
+          disabled={currentIndex >= practiceState.questions.length - 1}
+          onClick={() => goToQuestion(currentIndex + 1)}
+        >
+          下一题 <ChevronRight size={18} />
+        </AntdButton>
+      </div>
+      <Collapse
+        className="assistPanel"
+        items={[{
+          key: 'assist',
+          label: (
+            <div className="assistPanelHeader">
+              <span>AI 辅助与笔记</span>
+              <small>{aiContent ? '已生成内容' : '讲题、类似题、口诀、笔记'}</small>
+            </div>
+          ),
+          children: (
+            <>
+              <div className="assistActions">
+                <IconButton label="AI 讲题" icon={<Bot size={17} />} onClick={() => runAiTool('explain')} />
+                <IconButton label="生成类似题" icon={<RefreshCcw size={17} />} onClick={() => runAiTool('similar')} />
+                <IconButton label="总结章节" icon={<NotebookPen size={17} />} onClick={() => runAiTool('summary')} />
+                <IconButton label="语音读题" icon={<MessageSquare size={17} />} onClick={() => speakText(displayQuestion.question)} />
+              </div>
+              <div className="assistQuickGrid">
+                {displayQuestion.options.map((option) => (
+                  <AntdButton key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
+                    {option.key} 对错
+                  </AntdButton>
+                ))}
+                {AI_EXPLAIN_QUICK_PROMPTS.map((item) => (
+                  <AntdButton key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</AntdButton>
+                ))}
+                {AI_MEMORY_ACTIONS.map((item) => (
+                  <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
+                ))}
+              </div>
+              <AiResult content={aiContent} isLoading={isAiLoading} />
+              <Tabs
+                className="interactionTabs"
+                activeKey={interactionType}
+                items={INTERACTION_TAB_ITEMS}
+                onChange={(value) => setInteractionType(value as InteractionType)}
+              />
+              <div className="interactionEditor">
+                <Input.TextArea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
+                <AntdButton type="primary" icon={<NotebookPen size={18} />} onClick={addInteraction}>
+                  保存{INTERACTION_TYPE_LABELS[interactionType]}
+                </AntdButton>
+              </div>
+              {interactions && (
+                <List
+                  className="interactionList"
+                  dataSource={[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, INTERACTION_PREVIEW_LIMIT)}
+                  locale={{ emptyText: '暂无互动记录' }}
+                  renderItem={(item) => (
+                    <List.Item key={`${item.id}-${item.createdAt}`}>
+                      {item.content}
+                    </List.Item>
+                  )}
+                />
+              )}
+            </>
+          ),
+        }]}
+      />
+      <div className="mobileQuestionBar">
+        <AntdButton disabled={currentIndex === 0} icon={<ChevronLeft size={18} />} onClick={() => goToQuestion(currentIndex - 1)}>
+          上一题
+        </AntdButton>
+        {!isMemorizeMode && !hasSubmittedAnswer ? (
+          <AntdButton type="primary" disabled={!canSubmitAnswer} icon={<CheckCircle2 size={18} />} onClick={submitAnswer}>
+            确定
+          </AntdButton>
+        ) : (
+          <AntdButton type="primary" disabled={!canShowAnswerDrawer} icon={<BookOpen size={18} />} onClick={openAnswerDrawer}>
+            解析
+          </AntdButton>
+        )}
+        <AntdButton disabled={currentIndex >= practiceState.questions.length - 1} onClick={() => goToQuestion(currentIndex + 1)}>
+          下一题 <ChevronRight size={18} />
+        </AntdButton>
+      </div>
+      <Drawer
+        className="mobileAnswerSheet"
+        title="答案与解析"
+        placement="bottom"
+        height="54vh"
+        open={isAnswerDrawerOpen}
+        onClose={() => setIsAnswerDrawerOpen(false)}
+      >
+        <QuestionAnswerPanel
+          question={displayQuestion}
+          showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
+          showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
+        />
+      </Drawer>
+    </section>
+  );
+}

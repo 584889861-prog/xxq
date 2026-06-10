@@ -1,17 +1,34 @@
-import { configResponsive, useResponsive } from 'ahooks';
+import { useEffect, useState } from 'react';
 
 export const MOBILE_BREAKPOINT_PX = 760;
 
-const DESKTOP_BREAKPOINT_PX = MOBILE_BREAKPOINT_PX + 1;
-const RESPONSIVE_BREAKPOINTS = {
-  mobile: 0,
-  desktop: DESKTOP_BREAKPOINT_PX,
-} as const;
-
-configResponsive(RESPONSIVE_BREAKPOINTS);
+const MOBILE_MEDIA_QUERY = `(max-width: ${MOBILE_BREAKPOINT_PX}px)`;
+const MEDIA_QUERY_CHANGE_EVENT = 'change';
 
 export function useIsMobile(): boolean {
-  const responsiveInfo = useResponsive();
+  const [isMobile, setIsMobile] = useState(getIsMobileViewport);
 
-  return !responsiveInfo.desktop;
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const mobileMediaQueryList = window.matchMedia(MOBILE_MEDIA_QUERY);
+    function handleMobileViewportChange(event: MediaQueryListEvent) {
+      setIsMobile(event.matches);
+    }
+
+    setIsMobile(mobileMediaQueryList.matches);
+    mobileMediaQueryList.addEventListener(MEDIA_QUERY_CHANGE_EVENT, handleMobileViewportChange);
+
+    return () => {
+      mobileMediaQueryList.removeEventListener(MEDIA_QUERY_CHANGE_EVENT, handleMobileViewportChange);
+    };
+  }, []);
+
+  return isMobile;
+}
+
+function getIsMobileViewport(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia(MOBILE_MEDIA_QUERY).matches;
 }

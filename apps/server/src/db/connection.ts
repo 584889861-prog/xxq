@@ -18,6 +18,14 @@ export interface ClosableSessionStore extends Store {
   close?: () => Promise<void>;
 }
 
+export interface MySqlPoolMetrics {
+  total: number;
+  free: number;
+  active: number;
+  connectionLimit: number;
+  status: 'ok' | 'degraded';
+}
+
 export function createMySqlPool(config: MySqlConnectionConfig): Pool {
   return mysql.createPool({
     host: config.host,
@@ -31,6 +39,31 @@ export function createMySqlPool(config: MySqlConnectionConfig): Pool {
     namedPlaceholders: false,
     multipleStatements: false,
   });
+}
+
+export function getMySqlPoolMetrics(pool: Pool): MySqlPoolMetrics {
+  const internalPool = (pool as unknown as {
+    pool?: {
+      _allConnections?: unknown[];
+      _freeConnections?: unknown[];
+      config?: {
+        connectionLimit?: number;
+      };
+    };
+  }).pool;
+  const total = internalPool?._allConnections?.length ?? 0;
+  const free = internalPool?._freeConnections?.length ?? 0;
+  const connectionLimit = internalPool?.config?.connectionLimit ?? MYSQL_CONNECTION_LIMIT;
+  const active = Math.max(0, total - free);
+  const status = free === 0 && total >= connectionLimit ? 'degraded' : 'ok';
+
+  return {
+    total,
+    free,
+    active,
+    connectionLimit,
+    status,
+  };
 }
 
 export function createMySqlSessionStore(pool: Pool, sessionExpirationMs: number): ClosableSessionStore {
