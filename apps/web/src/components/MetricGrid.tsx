@@ -14,6 +14,9 @@ export interface MetricGridItem {
   key: string;
   label: string;
   value: string | number;
+  description?: string;
+  progressPercent?: number;
+  accentColor?: string;
 }
 
 export function MetricGrid({ items }: { items: MetricGridItem[] }) {
@@ -23,6 +26,18 @@ export function MetricGrid({ items }: { items: MetricGridItem[] }) {
         <Col key={item.key} {...METRIC_COLUMN_SPAN}>
           <Card className="metric" bordered>
             <Statistic title={item.label} value={item.value} valueRender={() => <MotionValue value={item.value} />} />
+            {item.description && <span className="metricDescription">{item.description}</span>}
+            {typeof item.progressPercent === 'number' && (
+              <span className="metricTrack" aria-hidden="true">
+                <span
+                  className="metricTrackFill"
+                  style={{
+                    width: `${Math.max(0, Math.min(100, item.progressPercent))}%`,
+                    background: item.accentColor,
+                  }}
+                />
+              </span>
+            )}
           </Card>
         </Col>
       ))}

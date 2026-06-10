@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   BookOutlined,
   CheckCircleOutlined,
+  ClearOutlined,
   FlagOutlined,
   FormOutlined,
   LeftOutlined,
@@ -13,7 +14,7 @@ import {
   StarOutlined,
   UnorderedListOutlined,
 } from '@ant-design/icons';
-import { Button as AntdButton, Collapse, Drawer, Input, List, Spin, Tabs } from 'antd';
+import { Button as AntdButton, Collapse, Drawer, Input, List, Popconfirm, Spin, Switch, Tabs } from 'antd';
 import type { AiMemoryKind } from '@xqq-study/shared';
 import { apiRequest, apiStreamText, type QuestionInteractions, type StudyQuestion } from '../api/client';
 import {
@@ -35,7 +36,7 @@ import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewe
 import { Segmented } from '../components/Segmented';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { useWindowEvent } from '../hooks/useWindowEvent';
-import type { AiSimilarQuestionDraft, MemorizeDisplayMode, PracticeState } from '../types';
+import type { AiSimilarQuestionDraft, MemorizeDisplayMode, PracticeMode, PracticeRunMode, PracticeState } from '../types';
 import {
   formatSimilarQuestionDraft,
   getMasteryLevel,
@@ -47,6 +48,10 @@ import {
 
 type InteractionType = 'notes' | 'feedback' | 'comments';
 type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
+type PracticeSettings = {
+  autoAdvanceOnCorrect: boolean;
+  revealAnswerOnWrong: boolean;
+};
 
 const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
   notes: '笔记',
@@ -64,13 +69,20 @@ const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
   summary: '章节总结已生成',
   memory: '记忆内容已生成',
 };
+const PRACTICE_SETTINGS_STORAGE_KEY = 'xqq-study.practice-settings';
+const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
+  autoAdvanceOnCorrect: true,
+  revealAnswerOnWrong: true,
+};
 
 export function PracticePanel({
   practiceState,
+  onStartPractice,
   onRefresh,
   onError
 }: {
   practiceState: PracticeState;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onRefresh: () => Promise<void>;
   onError: (message: string) => void;
 }) {
@@ -91,6 +103,10 @@ export function PracticePanel({
   const [aiContent, setAiContent] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [isAnswerDrawerOpen, setIsAnswerDrawerOpen] = useState(false);
+  const [answerResults, setAnswerResults] = useState<Record<number, { isCorrect: boolean }>>({});
+  const [practiceSettings, setPracticeSettings] = useState<PracticeSettings>(loadPracticeSettings);
+  const [isAnswerSubmitting, setIsAnswerSubmitting] = useState(false);
+  const [isResettingPracticeProgress, setIsResettingPracticeProgress] = useState(false);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
   const isMemorizeMode = practiceState.runMode === 'memorize';
@@ -102,11 +118,16 @@ export function PracticePanel({
     setCurrentIndex(0);
     setSelectedAnswers([]);
     setAnsweredQuestions({});
+    setAnswerResults({});
     setQuestionStateOverrides({});
     setShowBatchAnswers(false);
     setIsAnswerDrawerOpen(false);
     resetStudyModeRevealState();
   }, [practiceState.session.id]);
+
+  useEffect(() => {
+    savePracticeSettings(practiceSettings);
+  }, [practiceSettings]);
 
   useEffect(() => {
     setInteractions(null);
@@ -196,10 +217,27 @@ export function PracticePanel({
     resetStudyModeRevealState();
   }
 
+  function goToNextQuestionOrFinish() {
+    if (currentIndex < practiceState.questions.length - 1) {
+      goToQuestion(currentIndex + 1);
+      return;
+    }
+    setIsAnswerDrawerOpen(false);
+    message.info('本组练习已完成');
+  }
+
+  function updatePracticeSetting(settingKey: keyof PracticeSettings, value: boolean) {
+    setPracticeSettings((currentSettings) => ({
+      ...currentSettings,
+      [settingKey]: value,
+    }));
+  }
+
   async function submitAnswer() {
     if (!currentQuestion) {
       return;
     }
+    setIsAnswerSubmitting(true);
     try {
       const response = await apiRequest<{ result: { isCorrect: boolean }; question: StudyQuestion }>(
         `/api/practice/sessions/${practiceState.session.id}/answers`,
@@ -213,17 +251,49 @@ export function PracticePanel({
         },
       );
       setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question }));
+      setAnswerResults((current) => ({ ...current, [currentQuestion.id]: { isCorrect: response.result.isCorrect } }));
       await onRefresh();
-      message.success('答案已提交');
-      if (isSpeedMode) {
-        window.setTimeout(() => goToQuestion(currentIndex + 1), SPEED_MODE_NEXT_DELAY_MS);
-      } else {
-        setIsAnswerDrawerOpen(true);
+      if (isSpeedMode || (response.result.isCorrect && practiceSettings.autoAdvanceOnCorrect)) {
+        message.success(
+          response.result.isCorrect && currentIndex < practiceState.questions.length - 1
+            ? '答对，已自动进入下一题'
+            : '答案已提交'
+        );
+        window.setTimeout(goToNextQuestionOrFinish, SPEED_MODE_NEXT_DELAY_MS);
+        return;
       }
+      if (!response.result.isCorrect && practiceSettings.revealAnswerOnWrong) {
+        message.warning('答错了，先看答案和解析');
+        setIsAnswerDrawerOpen(true);
+        return;
+      }
+      if (answerMode === 'immediate') {
+        setIsAnswerDrawerOpen(true);
+        return;
+      }
+      message.success('答案已提交');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '提交失败';
       message.error(errorMessage);
       onError(errorMessage);
+    } finally {
+      setIsAnswerSubmitting(false);
+    }
+  }
+
+  async function resetPracticeProgress() {
+    setIsResettingPracticeProgress(true);
+    try {
+      await apiRequest('/api/practice/progress', { method: 'DELETE' });
+      await onRefresh();
+      message.success('练习进度已清空');
+      await onStartPractice('sequential', '顺序刷题');
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '清空练习进度失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    } finally {
+      setIsResettingPracticeProgress(false);
     }
   }
 
@@ -349,11 +419,25 @@ export function PracticePanel({
     });
   }
 
+  const currentAnswerResult = currentQuestion ? answerResults[currentQuestion.id] : undefined;
+  const shouldRevealWrongAnswer = currentAnswerResult?.isCorrect === false && practiceSettings.revealAnswerOnWrong;
+  const shouldShowAnswer = hasSubmittedAnswer && (answerMode === 'immediate' || showBatchAnswers || shouldRevealWrongAnswer);
   if (!currentQuestion) {
-    return <EmptyPanel title={practiceState.title} text="暂无题目" />;
+    return (
+      <>
+        <PracticeSettingsPanel
+          practiceMode={practiceState.session.mode as PracticeMode}
+          practiceSettings={practiceSettings}
+          isResettingPracticeProgress={isResettingPracticeProgress}
+          onStartPractice={onStartPractice}
+          onSettingChange={updatePracticeSetting}
+          onResetPracticeProgress={resetPracticeProgress}
+        />
+        <EmptyPanel title={practiceState.title} text="当前模式暂无可练习题目" />
+      </>
+    );
   }
 
-  const shouldShowAnswer = hasSubmittedAnswer && (answerMode === 'immediate' || showBatchAnswers);
   const displayQuestion = answeredQuestion ?? {
     ...currentQuestion,
     state: questionStateOverrides[currentQuestion.id] ?? currentQuestion.state,
@@ -383,6 +467,14 @@ export function PracticePanel({
         title={practiceState.title}
         subtitle={`${currentIndex + 1}/${practiceState.questions.length}`}
         action={<ProgressPill value={practiceState.questions.length === 0 ? 0 : Math.round(((currentIndex + 1) / practiceState.questions.length) * 100)} />}
+      />
+      <PracticeSettingsPanel
+        practiceMode={practiceState.session.mode as PracticeMode}
+        practiceSettings={practiceSettings}
+        isResettingPracticeProgress={isResettingPracticeProgress}
+        onStartPractice={onStartPractice}
+        onSettingChange={updatePracticeSetting}
+        onResetPracticeProgress={resetPracticeProgress}
       />
       <div className="toolbarLine">
         {isMemorizeMode ? (
@@ -460,7 +552,7 @@ export function PracticePanel({
           </>
         )}
         {!hasSubmittedAnswer && !isMemorizeMode && (
-          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircleOutlined />} onClick={submitAnswer} disabled={!canSubmitAnswer}>
+          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircleOutlined />} onClick={submitAnswer} disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting}>
             确定
           </AntdButton>
         )}
@@ -545,7 +637,7 @@ export function PracticePanel({
           上一题
         </AntdButton>
         {!isMemorizeMode && !hasSubmittedAnswer ? (
-          <AntdButton type="primary" disabled={!canSubmitAnswer} icon={<CheckCircleOutlined />} onClick={submitAnswer}>
+          <AntdButton type="primary" disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting} icon={<CheckCircleOutlined />} onClick={submitAnswer}>
             确定
           </AntdButton>
         ) : (
@@ -564,6 +656,14 @@ export function PracticePanel({
         height="54vh"
         open={isAnswerDrawerOpen}
         onClose={() => setIsAnswerDrawerOpen(false)}
+        footer={(
+          <div className="mobileAnswerSheetFooter">
+            <AntdButton onClick={() => setIsAnswerDrawerOpen(false)}>关闭</AntdButton>
+            <AntdButton type="primary" icon={<RightOutlined />} onClick={goToNextQuestionOrFinish}>
+              {currentIndex >= practiceState.questions.length - 1 ? '完成' : '下一题'}
+            </AntdButton>
+          </div>
+        )}
       >
         <QuestionAnswerPanel
           question={displayQuestion}
@@ -573,4 +673,98 @@ export function PracticePanel({
       </Drawer>
     </section>
   );
+}
+
+function PracticeSettingsPanel({
+  practiceMode,
+  practiceSettings,
+  isResettingPracticeProgress,
+  onStartPractice,
+  onSettingChange,
+  onResetPracticeProgress,
+}: {
+  practiceMode: PracticeMode;
+  practiceSettings: PracticeSettings;
+  isResettingPracticeProgress: boolean;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
+  onSettingChange: (settingKey: keyof PracticeSettings, value: boolean) => void;
+  onResetPracticeProgress: () => Promise<void>;
+}) {
+  return (
+    <div className="practiceSettingsPanel">
+      <div className="practiceModeSwitch">
+        <AntdButton
+          type={practiceMode === 'sequential' ? 'primary' : 'default'}
+          icon={<CheckCircleOutlined />}
+          onClick={() => onStartPractice('sequential', '顺序刷题')}
+        >
+          顺序刷题
+        </AntdButton>
+        <AntdButton
+          type={practiceMode === 'random' ? 'primary' : 'default'}
+          icon={<ReloadOutlined />}
+          onClick={() => onStartPractice('random', '乱序刷题')}
+        >
+          乱序刷题
+        </AntdButton>
+      </div>
+      <div className="practiceSwitchGrid">
+        <label>
+          <span>答对自动下一题</span>
+          <Switch
+            checked={practiceSettings.autoAdvanceOnCorrect}
+            onChange={(checked) => onSettingChange('autoAdvanceOnCorrect', checked)}
+          />
+        </label>
+        <label>
+          <span>答错显示答案解析</span>
+          <Switch
+            checked={practiceSettings.revealAnswerOnWrong}
+            onChange={(checked) => onSettingChange('revealAnswerOnWrong', checked)}
+          />
+        </label>
+      </div>
+      <Popconfirm
+        title="清空练习进度"
+        description="会清空顺序刷题、乱序刷题等练习记录，并从第 1 题重新开始。"
+        okText="清空"
+        cancelText="取消"
+        onConfirm={onResetPracticeProgress}
+      >
+        <AntdButton danger loading={isResettingPracticeProgress} icon={<ClearOutlined />}>
+          清空练习进度
+        </AntdButton>
+      </Popconfirm>
+    </div>
+  );
+}
+
+function loadPracticeSettings(): PracticeSettings {
+  if (typeof window === 'undefined') {
+    return DEFAULT_PRACTICE_SETTINGS;
+  }
+  try {
+    const rawSettings = window.localStorage.getItem(PRACTICE_SETTINGS_STORAGE_KEY);
+    if (!rawSettings) {
+      return DEFAULT_PRACTICE_SETTINGS;
+    }
+    const parsedSettings = JSON.parse(rawSettings) as Partial<PracticeSettings>;
+    return {
+      autoAdvanceOnCorrect: typeof parsedSettings.autoAdvanceOnCorrect === 'boolean'
+        ? parsedSettings.autoAdvanceOnCorrect
+        : DEFAULT_PRACTICE_SETTINGS.autoAdvanceOnCorrect,
+      revealAnswerOnWrong: typeof parsedSettings.revealAnswerOnWrong === 'boolean'
+        ? parsedSettings.revealAnswerOnWrong
+        : DEFAULT_PRACTICE_SETTINGS.revealAnswerOnWrong,
+    };
+  } catch {
+    return DEFAULT_PRACTICE_SETTINGS;
+  }
+}
+
+function savePracticeSettings(practiceSettings: PracticeSettings): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  window.localStorage.setItem(PRACTICE_SETTINGS_STORAGE_KEY, JSON.stringify(practiceSettings));
 }

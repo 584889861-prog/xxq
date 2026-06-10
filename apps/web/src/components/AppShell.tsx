@@ -6,7 +6,15 @@ import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-com
 import { Button as MobileButton, NavBar, TabBar } from 'antd-mobile';
 import type { User } from '../api/client';
 import type { ViewName } from '../types';
-import { getNavigationLabel, getViewPath, NAVIGATION_ITEMS } from './navigation';
+import {
+  getNavigationLabel,
+  getViewPath,
+  isViewName,
+  NAVIGATION_ITEMS,
+  SIDEBAR_NAVIGATION_ITEMS,
+  type SidebarMenuActionKey,
+  type SidebarNavigationItem,
+} from './navigation';
 
 export function DesktopAppShell({
   activeView,
@@ -14,6 +22,7 @@ export function DesktopAppShell({
   user,
   children,
   onLogout,
+  onMenuAction,
   onNavigate,
   onToggleDarkMode
 }: {
@@ -22,18 +31,14 @@ export function DesktopAppShell({
   user: User;
   children: ReactNode;
   onLogout: () => Promise<void>;
+  onMenuAction: (actionKey: SidebarMenuActionKey) => Promise<void>;
   onNavigate: (viewName: ViewName) => Promise<void>;
   onToggleDarkMode: () => void;
 }) {
   const activeNavigationLabel = getNavigationLabel(activeView);
   const route = {
     path: '/',
-    routes: NAVIGATION_ITEMS.map((item) => ({
-      path: getViewPath(item.key),
-      key: item.key,
-      name: item.label,
-      icon: item.icon,
-    })),
+    routes: SIDEBAR_NAVIGATION_ITEMS.map(toProLayoutRoute),
   };
 
   return (
@@ -45,9 +50,20 @@ export function DesktopAppShell({
         location={{ pathname: getViewPath(activeView) }}
         menu={{ type: 'group' }}
         menuItemRender={(item: MenuDataItem, dom: ReactNode) => {
-          const viewName = item.key as ViewName | undefined;
+          const menuKey = String(item.key ?? '');
           return (
-            <span className="proMenuItem" onClick={() => viewName && void onNavigate(viewName)}>
+            <span
+              className="proMenuItem"
+              onClick={() => {
+                if (isViewName(menuKey)) {
+                  void onNavigate(menuKey);
+                  return;
+                }
+                if (menuKey) {
+                  void onMenuAction(menuKey as SidebarMenuActionKey);
+                }
+              }}
+            >
               {dom}
             </span>
           );
@@ -87,6 +103,16 @@ export function DesktopAppShell({
       </ProLayout>
     </div>
   );
+}
+
+function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
+  return {
+    path: item.viewName ? getViewPath(item.viewName) : undefined,
+    key: item.key,
+    name: item.label,
+    icon: item.icon,
+    routes: item.children?.map(toProLayoutRoute),
+  };
 }
 
 export function MobileAppShell({

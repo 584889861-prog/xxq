@@ -16,4 +16,5 @@ export interface PracticeRepository {
     answers: string[];
     elapsedSeconds: number;
   }): Promise<AnswerRecordResult>;
+  resetPracticeProgress(userId: number): Promise<void>;
 }

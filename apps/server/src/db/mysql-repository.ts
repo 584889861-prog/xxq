@@ -49,12 +49,20 @@ interface ExamAnswerJudgement {
   result: ReturnType<typeof judgeAnswer>;
 }
 
+interface AnswerHistoryRow {
+  questionId: number;
+  isCorrect: boolean;
+  answeredAt: Date;
+}
+
 const DEFAULT_LIMIT = 20;
 const DEFAULT_SEARCH_LIMIT = 100;
 const SLOW_QUERY_THRESHOLD_MS = 100;
 const MASTERED_CORRECT_STREAK = 3;
 const IMPORTANT_WRONG_THRESHOLD = 2;
 const HIGH_FREQUENCY_TAG = '高频';
+const ANSWER_SOURCE_PRACTICE = 'practice';
+const ANSWER_SOURCE_EXAM = 'exam';
 const USER_CACHE_TTL_MS = 30_000;
 const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
 const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
@@ -343,9 +351,35 @@ class MySqlRepository implements StudyRepository {
       questionId: input.questionId,
       answers: input.answers,
       elapsedSeconds: input.elapsedSeconds,
-      source: 'practice',
+      source: ANSWER_SOURCE_PRACTICE,
       sessionId: input.sessionId
     });
+  }
+
+  async resetPracticeProgress(userId: number): Promise<void> {
+    await withTransaction(this.pool, async (connection) => {
+      await executeStatement(
+        connection,
+        'DELETE FROM answer_records WHERE user_id = ? AND source = ?',
+        [userId, ANSWER_SOURCE_PRACTICE]
+      );
+      await executeStatement(connection, 'DELETE FROM practice_sessions WHERE user_id = ?', [userId]);
+      await executeStatement(
+        connection,
+        `UPDATE user_question_state
+         SET mastery = NULL,
+             review_level = 0,
+             next_review_at = NULL,
+             wrong_count = 0,
+             correct_count = 0,
+             answered_count = 0,
+             last_answered_at = NULL
+         WHERE user_id = ?`,
+        [userId]
+      );
+      await this.rebuildQuestionStatesFromAnswerHistory(userId, connection);
+    });
+    this.invalidateUserCaches(userId);
   }
 
   async updateQuestionState(input: {
@@ -503,7 +537,7 @@ class MySqlRepository implements StudyRepository {
       for (const answerJudgement of answerJudgements) {
         await this.applyAnswerCounters(input.userId, answerJudgement.questionId, answerJudgement.result.isCorrect, connection);
       }
-      await this.insertAnswerRecords(input.userId, 'exam', null, answerJudgements, connection);
+      await this.insertAnswerRecords(input.userId, ANSWER_SOURCE_EXAM, null, answerJudgements, connection);
       await this.insertExamAnswers(input.examId, answerJudgements, connection);
       for (const questionId of new Set(questionIds)) {
         await this.updateLearningStateFromAnswer(input.userId, questionId, connection);
@@ -548,7 +582,7 @@ class MySqlRepository implements StudyRepository {
       ),
       queryRows(
         this.pool,
-        `SELECT COALESCE(SUM(CASE WHEN wrong_count > 0 AND correct_count = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+        `SELECT COALESCE(SUM(CASE WHEN wrong_count > 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
                 COALESCE(SUM(CASE WHEN is_favorite = 1 THEN 1 ELSE 0 END), 0) AS favorite_count
          FROM user_question_state
          WHERE user_id = ?`,
@@ -752,10 +786,10 @@ class MySqlRepository implements StudyRepository {
       `UPDATE user_question_state
        SET answered_count = answered_count + 1,
            correct_count = correct_count + ?,
-           wrong_count = wrong_count + ?,
+           wrong_count = CASE WHEN ? = 1 THEN 0 ELSE wrong_count + 1 END,
            last_answered_at = NOW()
        WHERE user_id = ? AND question_id = ?`,
-      [isCorrect ? 1 : 0, isCorrect ? 0 : 1, userId, questionId]
+      [isCorrect ? 1 : 0, isCorrect ? 1 : 0, userId, questionId]
     );
   }
 
@@ -829,6 +863,76 @@ class MySqlRepository implements StudyRepository {
     );
   }
 
+  private async rebuildQuestionStatesFromAnswerHistory(userId: number, executor: DbExecutor = this.pool): Promise<void> {
+    const rows = await queryRows(
+      executor,
+      `SELECT question_id, is_correct, answered_at
+       FROM answer_records
+       WHERE user_id = ?
+       ORDER BY question_id ASC, answered_at ASC, id ASC`,
+      [userId]
+    );
+    const answerRowsByQuestion = new Map<number, AnswerHistoryRow[]>();
+    for (const row of rows) {
+      const questionId = Number(row.question_id);
+      const answerRows = answerRowsByQuestion.get(questionId) ?? [];
+      answerRows.push({
+        questionId,
+        isCorrect: Boolean(row.is_correct),
+        answeredAt: row.answered_at instanceof Date ? row.answered_at : new Date(String(row.answered_at)),
+      });
+      answerRowsByQuestion.set(questionId, answerRows);
+    }
+
+    const questionIds = [...answerRowsByQuestion.keys()];
+    await this.ensureQuestionStates(userId, questionIds, executor);
+    for (const [questionId, answerRows] of answerRowsByQuestion) {
+      const correctCount = answerRows.filter((answerRow) => answerRow.isCorrect).length;
+      const wrongCount = countUnresolvedWrongAnswers(answerRows);
+      const recentAnswerCorrectnessNewestFirst = answerRows
+        .slice(-MASTERED_CORRECT_STREAK)
+        .map((answerRow) => answerRow.isCorrect)
+        .reverse();
+      const currentState = {
+        ...(await this.getQuestionState(userId, questionId, executor)),
+        wrongCount,
+      };
+      const nextReviewState = resolveReviewStateAfterAnswer({
+        currentState,
+        recentAnswerCorrectnessNewestFirst,
+        masteredCorrectStreak: MASTERED_CORRECT_STREAK,
+        importantWrongThreshold: IMPORTANT_WRONG_THRESHOLD,
+      });
+      const lastAnsweredAt = answerRows.at(-1)?.answeredAt ?? null;
+
+      await executeStatement(
+        executor,
+        `UPDATE user_question_state
+         SET mastery = ?,
+             review_level = ?,
+             next_review_at = ?,
+             is_important = ?,
+             wrong_count = ?,
+             correct_count = ?,
+             answered_count = ?,
+             last_answered_at = ?
+         WHERE user_id = ? AND question_id = ?`,
+        [
+          nextReviewState.mastery,
+          nextReviewState.reviewLevel,
+          nextReviewState.nextReviewAt ? new Date(nextReviewState.nextReviewAt) : null,
+          nextReviewState.isImportant ? 1 : 0,
+          wrongCount,
+          correctCount,
+          answerRows.length,
+          lastAnsweredAt,
+          userId,
+          questionId,
+        ]
+      );
+    }
+  }
+
   private async selectQuestionRows(input: SearchQuestionsInput, options: { limit: number; offset: number; orderBy: string }): Promise<DbRow[]> {
     const filters = this.buildQuestionFilterParts(input);
     return queryRows(
@@ -846,6 +950,10 @@ class MySqlRepository implements StudyRepository {
   }
 
   private async selectPracticeQuestionIds(input: CreatePracticeInput, limit: number): Promise<number[]> {
+    if (input.mode === 'sequential') {
+      return this.selectSequentialPracticeQuestionIds(input, limit);
+    }
+
     const filters = this.buildQuestionFilterParts(input);
     const orderBy = this.resolvePracticeOrderBy(input.mode);
     const rows = await queryRows(
@@ -859,6 +967,25 @@ class MySqlRepository implements StudyRepository {
        ORDER BY ${orderBy}
        LIMIT ?`,
       [input.userId, ...filters.params, limitSqlNumber(limit)]
+    );
+    return rows.map((row) => Number(row.id));
+  }
+
+  private async selectSequentialPracticeQuestionIds(input: CreatePracticeInput, limit: number): Promise<number[]> {
+    const filters = this.buildQuestionFilterParts(input);
+    const normalizedLimit = limitSqlNumber(limit);
+    const rows = await queryRows(
+      this.pool,
+      `SELECT q.id
+       FROM questions q
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       ${filters.whereSql}
+       ORDER BY CASE WHEN ${practiceAnswerExistsSql()} THEN 1 ELSE 0 END ASC,
+                q.question_number ASC
+       LIMIT ?`,
+      [input.userId, ...filters.params, input.userId, normalizedLimit]
     );
     return rows.map((row) => Number(row.id));
   }
@@ -1354,6 +1481,31 @@ function cramPackWhereSql(): string {
     OR ${highFrequencyExistsSql()}
     OR (uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW())
   )`;
+}
+
+function practiceAnswerExistsSql(): string {
+  return `EXISTS (
+    SELECT 1
+    FROM answer_records sequential_answer_records
+    WHERE sequential_answer_records.user_id = ?
+      AND sequential_answer_records.question_id = q.id
+      AND sequential_answer_records.source = '${ANSWER_SOURCE_PRACTICE}'
+  )`;
+}
+
+function countUnresolvedWrongAnswers(answerRows: AnswerHistoryRow[]): number {
+  let unresolvedWrongCount = 0;
+  for (let index = answerRows.length - 1; index >= 0; index -= 1) {
+    const answerRow = answerRows[index];
+    if (!answerRow) {
+      continue;
+    }
+    if (answerRow.isCorrect) {
+      break;
+    }
+    unresolvedWrongCount += 1;
+  }
+  return unresolvedWrongCount;
 }
 
 function escapeSqlLike(value: string): string {
