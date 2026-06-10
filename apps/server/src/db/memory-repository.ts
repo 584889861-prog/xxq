@@ -423,17 +423,23 @@ class MemoryRepository implements StudyRepository {
     const userAnswerRecords = this.answerRecords.filter((record) => record.userId === userId);
     const totalAnswered = userAnswerRecords.length;
     const correctCount = userAnswerRecords.filter((record) => record.isCorrect).length;
+    const historicalWrongAnswerCount = totalAnswered - correctCount;
+    const answeredQuestionCount = new Set(userAnswerRecords.map((record) => record.questionId)).size;
     const todayKey = new Date().toISOString().slice(0, 10);
     const todayAnswered = userAnswerRecords.filter((record) => record.answeredAt.toISOString().slice(0, 10) === todayKey).length;
     const elapsedTotal = userAnswerRecords.reduce((total, record) => total + record.elapsedSeconds, 0);
     const questions = this.getAllQuestionsForUser(userId);
-    const wrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
+    const unresolvedWrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
     const favoriteCount = questions.filter((question) => question.state.isFavorite).length;
 
     return {
       totalAnswered,
+      answeredQuestionCount,
+      correctAnswerCount: correctCount,
+      historicalWrongAnswerCount,
+      unresolvedWrongCount,
       correctRate: toRate(correctCount, totalAnswered),
-      wrongCount,
+      wrongCount: unresolvedWrongCount,
       favoriteCount,
       todayAnswered,
       averageElapsedSeconds: totalAnswered === 0 ? 0 : Math.round(elapsedTotal / totalAnswered),
@@ -448,7 +454,7 @@ class MemoryRepository implements StudyRepository {
         })),
       highFrequencyWrongCount: questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0).length,
       streakDays: calculateStreakDays(userAnswerRecords.map((record) => record.answeredAt)),
-      progressPercent: toRate(questions.filter((question) => question.state.answeredCount > 0).length, questions.length)
+      progressPercent: toRate(answeredQuestionCount, questions.length)
     };
   }
 

@@ -125,7 +125,7 @@ export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = [
   },
   {
     key: 'planGroup',
-    label: '学习计划',
+    label: '计划中心',
     icon: <ScheduleOutlined />,
     children: [
       { key: 'plan', label: '学习计划', icon: <CalendarOutlined />, viewName: 'plan' },

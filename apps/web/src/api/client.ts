@@ -29,6 +29,9 @@ export interface QuestionState {
   mastery: '掌握' | '模糊' | '不会' | null;
   reviewLevel: number;
   nextReviewAt: string | null;
+  /**
+   * 当前未解决的连续错误次数，答对后会重置为 0。
+   */
   wrongCount: number;
   correctCount: number;
   answeredCount: number;
@@ -89,7 +92,14 @@ export interface CategoryResponse {
 
 export interface StatsOverview {
   totalAnswered: number;
+  answeredQuestionCount: number;
+  correctAnswerCount: number;
+  historicalWrongAnswerCount: number;
+  unresolvedWrongCount: number;
   correctRate: number;
+  /**
+   * 兼容旧字段，等同于 unresolvedWrongCount。
+   */
   wrongCount: number;
   favoriteCount: number;
   todayAnswered: number;

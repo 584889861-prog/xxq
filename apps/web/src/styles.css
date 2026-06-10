@@ -2254,18 +2254,26 @@ section {
   }
 
   .practiceProgressDashboard,
-  .practiceFilterBar,
+  .practiceFilterBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .practiceJumpControl {
-    grid-template-columns: 1fr;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .questionNumberCard {
-    max-height: 152px;
-    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    max-height: none;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
     gap: 6px;
+    padding-bottom: 2px;
   }
 
   .questionNumberButton {
+    flex: 0 0 40px;
     height: 32px;
     font-size: 11px;
   }

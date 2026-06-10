@@ -31,10 +31,13 @@ export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverv
   }));
   const statisticMetrics: MetricGridItem[] = [
     { key: 'totalAnswered', label: '累计答题', value: stats?.totalAnswered ?? 0 },
+    { key: 'answeredQuestionCount', label: '覆盖题目', value: stats?.answeredQuestionCount ?? 0 },
     { key: 'correctRate', label: '正确率', value: `${stats?.correctRate ?? 0}%` },
+    { key: 'historicalWrongAnswerCount', label: '历史错答', value: stats?.historicalWrongAnswerCount ?? 0 },
+    { key: 'unresolvedWrongCount', label: '待攻克错题', value: stats?.unresolvedWrongCount ?? stats?.wrongCount ?? 0 },
     { key: 'averageElapsedSeconds', label: '平均用时', value: `${stats?.averageElapsedSeconds ?? 0}s` },
     { key: 'favoriteCount', label: '收藏题', value: stats?.favoriteCount ?? 0 },
-    { key: 'highFrequencyWrongCount', label: '高频错题', value: stats?.highFrequencyWrongCount ?? 0 },
+    { key: 'highFrequencyWrongCount', label: '高频待攻克', value: stats?.highFrequencyWrongCount ?? 0 },
   ];
 
   async function analyzeMistakes() {

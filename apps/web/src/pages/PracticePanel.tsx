@@ -597,6 +597,16 @@ export function PracticePanel({
         onTypeFilterChange={setActiveTypeFilter}
         onJump={jumpToQuestionNumber}
       />
+      <QuestionViewer
+        question={displayQuestion}
+        selectedAnswers={selectedAnswers}
+        answered={shouldShowViewerAnswer}
+        displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
+        revealAnswer={shouldRevealAnswer}
+        revealExplanation={shouldRevealExplanation}
+        revealOptions={shouldRevealOptions}
+        onSelectedAnswersChange={setSelectedAnswers}
+      />
       <div className="toolbarLine">
         {isMemorizeMode ? (
           <Segmented
@@ -632,19 +642,9 @@ export function PracticePanel({
       <div className="memoryStrip">
         <span>熟练度 {masteryLevel.score}：{masteryLevel.label}</span>
         <span>答对 {displayQuestion.state.correctCount} 次</span>
-        <span>答错 {displayQuestion.state.wrongCount} 次</span>
+        <span>连续答错 {displayQuestion.state.wrongCount} 次</span>
         <span>下次复习 {displayQuestion.state.nextReviewAt ? displayQuestion.state.nextReviewAt.slice(0, 10) : '待安排'}</span>
       </div>
-      <QuestionViewer
-        question={displayQuestion}
-        selectedAnswers={selectedAnswers}
-        answered={shouldShowViewerAnswer}
-        displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
-        revealAnswer={shouldRevealAnswer}
-        revealExplanation={shouldRevealExplanation}
-        revealOptions={shouldRevealOptions}
-        onSelectedAnswersChange={setSelectedAnswers}
-      />
       <div className="questionActions">
         <IconButton
           label={displayQuestion.state.isFavorite ? '取消收藏' : '收藏'}

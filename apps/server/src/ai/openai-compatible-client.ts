@@ -364,15 +364,17 @@ function buildQuestionContext(question: StudyQuestion): string {
 function buildMistakeAnalysisContext(input: MistakeAnalysisInput): string {
   return [
     `累计答题：${input.stats.totalAnswered}`,
+    `覆盖题目：${input.stats.answeredQuestionCount}`,
     `正确率：${input.stats.correctRate}%`,
-    `错题数：${input.stats.wrongCount}`,
+    `当前待攻克错题：${input.stats.unresolvedWrongCount}`,
+    `历史错答次数：${input.stats.historicalWrongAnswerCount}`,
     `今日完成：${input.stats.todayAnswered}`,
     `平均用时：${input.stats.averageElapsedSeconds}s`,
     `薄弱知识点：${input.stats.weakKnowledgePoints.map((item) => `${item.knowledgePoint}(${item.wrongCount}/${item.answered})`).join('、') || '暂无'}`,
     '',
     '错题样本：',
     input.wrongQuestions.slice(0, MAX_MISTAKE_QUESTIONS).map((question) => (
-      `#${question.questionNumber} ${question.type} ${question.knowledgePoint} 错${question.state.wrongCount}次 对${question.state.correctCount}次`
+      `#${question.questionNumber} ${question.type} ${question.knowledgePoint} 连续错${question.state.wrongCount}次 对${question.state.correctCount}次`
     )).join('\n') || '暂无错题样本',
   ].join('\n');
 }
@@ -382,7 +384,8 @@ function buildStudyPlanContext(input: StudyPlanGenerationInput): string {
     `备考输入：还有 ${input.remainingDays} 天考试，每天 ${input.dailyHours} 小时，题库 ${input.totalQuestions} 道，目标 ${input.targetScore} 分。`,
     `当前正确率：${input.stats.correctRate}%`,
     `当前学习进度：${input.stats.progressPercent}%`,
-    `当前错题数：${input.stats.wrongCount}`,
+    `当前待攻克错题：${input.stats.unresolvedWrongCount}`,
+    `历史错答次数：${input.stats.historicalWrongAnswerCount}`,
     `今日待复习：${input.todayTask.todayDueCount}`,
     `未做题：${input.todayTask.unattemptedCount}`,
     `已有阶段建议：${input.todayTask.phases.join('；')}`,

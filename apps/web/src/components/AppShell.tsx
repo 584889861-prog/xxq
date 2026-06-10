@@ -120,7 +120,6 @@ function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
 export function MobileAppShell({
   activeView,
   darkMode,
-  user,
   children,
   onLogout,
   onNavigate,
@@ -128,7 +127,6 @@ export function MobileAppShell({
 }: {
   activeView: ViewName;
   darkMode: boolean;
-  user: User;
   children: ReactNode;
   onLogout: () => Promise<void>;
   onNavigate: (viewName: ViewName) => Promise<void>;
@@ -151,7 +149,6 @@ export function MobileAppShell({
       >
         <span className="mobileShellTitle">HCIP 安全刷题</span>
       </NavBar>
-      <div className="mobileShellUser">{user.username}</div>
       <main className="mobileAppContent">{children}</main>
       <TabBar activeKey={activeView} onChange={(key) => void onNavigate(key as ViewName)} className="mobileRouteTabs">
         {MOBILE_NAVIGATION_ITEMS.map((item) => (

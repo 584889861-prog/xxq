@@ -574,6 +574,7 @@ class MySqlRepository implements StudyRepository {
         this.pool,
         `SELECT COUNT(*) AS total_answered,
                 COALESCE(SUM(CASE WHEN is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                COALESCE(SUM(CASE WHEN is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_answer_count,
                 COALESCE(SUM(CASE WHEN DATE(answered_at) = CURRENT_DATE THEN 1 ELSE 0 END), 0) AS today_answered,
                 COALESCE(ROUND(AVG(elapsed_seconds)), 0) AS average_elapsed_seconds
          FROM answer_records
@@ -616,12 +617,18 @@ class MySqlRepository implements StudyRepository {
     const stateSummary = stateSummaryRows[0] ?? {};
     const totalAnswered = Number(answerSummary.total_answered ?? 0);
     const correctCount = Number(answerSummary.correct_count ?? 0);
+    const historicalWrongAnswerCount = Number(answerSummary.wrong_answer_count ?? Math.max(totalAnswered - correctCount, 0));
     const questionCount = Number(questionCountRows[0]?.count_value ?? 0);
     const answeredQuestionCount = Number(answeredQuestionCountRows[0]?.count_value ?? 0);
+    const unresolvedWrongCount = Number(stateSummary.wrong_count ?? 0);
     const stats = {
       totalAnswered,
+      answeredQuestionCount,
+      correctAnswerCount: correctCount,
+      historicalWrongAnswerCount,
+      unresolvedWrongCount,
       correctRate: toRate(correctCount, totalAnswered),
-      wrongCount: Number(stateSummary.wrong_count ?? 0),
+      wrongCount: unresolvedWrongCount,
       favoriteCount: Number(stateSummary.favorite_count ?? 0),
       todayAnswered: Number(answerSummary.today_answered ?? 0),
       averageElapsedSeconds: Number(answerSummary.average_elapsed_seconds ?? 0),
