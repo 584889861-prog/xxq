@@ -27,7 +27,7 @@ export interface StudyPlanGenerationInput {
 
 export interface StudyAiAssistant {
   explainQuestion(question: StudyQuestion, prompt?: string): Promise<string>;
-  createSimilarQuestion(question: StudyQuestion): Promise<SimilarQuestionDraft>;
+  createSimilarQuestion(question: StudyQuestion, variantSeed?: string): Promise<SimilarQuestionDraft>;
   summarizeChapter(chapter: string, questions: StudyQuestion[]): Promise<string>;
   createMemoryAid?(question: StudyQuestion, kind: MemoryAidKind): Promise<string>;
   analyzeMistakes?(input: MistakeAnalysisInput): Promise<string>;
@@ -50,6 +50,7 @@ interface ChatMessage {
 
 const CHAT_COMPLETIONS_PATH = '/chat/completions';
 const DEFAULT_TEMPERATURE = 0.2;
+const SIMILAR_QUESTION_TEMPERATURE = 0.75;
 const MAX_FIELD_LENGTH = 1800;
 const MAX_SUMMARY_QUESTIONS = 12;
 const MAX_MISTAKE_QUESTIONS = 12;
@@ -92,7 +93,7 @@ export function createOpenAiCompatibleAssistant(config: OpenAiCompatibleConfig):
         },
       ]);
     },
-    async createSimilarQuestion(question) {
+    async createSimilarQuestion(question, variantSeed) {
       const modelText = await requestModelText(config, [
         {
           role: 'system',
@@ -108,11 +109,12 @@ export function createOpenAiCompatibleAssistant(config: OpenAiCompatibleConfig):
             '基于下面题目的考点生成 1 道类似题。',
             'JSON 字段必须包含 question、referenceAnswer、explanation，可选 type、options。',
             '题目难度与原题接近，答案必须明确。',
+            `变体编号：${variantSeed ?? 'default'}。请根据变体编号改变题目场景、问法或选项表达，不要复用上一次生成的题干。`,
             '',
             buildQuestionContext(question),
           ].join('\n'),
         },
-      ]);
+      ], { temperature: SIMILAR_QUESTION_TEMPERATURE });
       return SIMILAR_QUESTION_SCHEMA.parse(parseJsonObject(modelText));
     },
     summarizeChapter(chapter, questions) {
@@ -196,7 +198,7 @@ export function createOpenAiCompatibleAssistant(config: OpenAiCompatibleConfig):
   };
 }
 
-async function requestModelText(config: OpenAiCompatibleConfig, messages: ChatMessage[]): Promise<string> {
+async function requestModelText(config: OpenAiCompatibleConfig, messages: ChatMessage[], options: { temperature?: number } = {}): Promise<string> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), config.timeoutMs);
 
@@ -211,7 +213,7 @@ async function requestModelText(config: OpenAiCompatibleConfig, messages: ChatMe
       body: JSON.stringify({
         model: config.model,
         messages,
-        temperature: DEFAULT_TEMPERATURE,
+        temperature: options.temperature ?? DEFAULT_TEMPERATURE,
         max_tokens: config.maxOutputTokens,
         store: config.store,
       }),

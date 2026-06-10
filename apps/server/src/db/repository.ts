@@ -9,7 +9,9 @@ export type PracticeMode =
   | 'favorite'
   | 'unattempted'
   | 'highFrequency'
+  | 'highFrequencyWrong'
   | 'reviewDue'
+  | 'cramPack'
   | 'repeat';
 
 export type MasteryState = '掌握' | '模糊' | '不会';
@@ -100,6 +102,7 @@ export interface StudyStats {
     score: number;
     submittedAt: string;
   }>;
+  highFrequencyWrongCount: number;
   streakDays: number;
   progressPercent: number;
 }
@@ -126,7 +129,7 @@ export interface SearchQuestionsInput {
   difficulty?: string;
   source?: string;
   tag?: string;
-  scope?: 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'reviewDue';
+  scope?: 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack';
   limit?: number;
 }
 
@@ -157,6 +160,7 @@ export interface UpdateQuestionInput {
 export interface StudyPlan {
   examDate: string;
   dailyGoal: number;
+  targetScore: number;
   reminderTime: string | null;
   updatedAt: string;
 }
@@ -226,7 +230,7 @@ export interface StudyRepository {
     answers: ExamAnswerInput[];
   }): Promise<ExamReport>;
   getStats(userId: number): Promise<StudyStats>;
-  upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; reminderTime?: string | null }): Promise<StudyPlan>;
+  upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; targetScore?: number; reminderTime?: string | null }): Promise<StudyPlan>;
   getStudyPlan(userId: number): Promise<StudyPlan | null>;
   getTodayStudyTask(userId: number): Promise<TodayStudyTask>;
   addQuestionNote(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction>;

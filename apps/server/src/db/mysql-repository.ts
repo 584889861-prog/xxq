@@ -3,6 +3,7 @@ import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
+import { PRACTICE_LIMITS, REVIEW_SCHEDULE_DAYS, STUDY_PLAN_CONSTANTS } from '../constants.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import type {
   AnswerRecordResult,
@@ -36,6 +37,8 @@ interface MySqlRepositoryConfig {
 type DbRow = Record<string, unknown>;
 
 const DEFAULT_LIMIT = 20;
+const MASTERED_CORRECT_STREAK = 3;
+const IMPORTANT_WRONG_THRESHOLD = 2;
 
 export function createMySqlRepository(config: MySqlRepositoryConfig): StudyRepository {
   const pool = mysql.createPool({
@@ -230,8 +233,16 @@ class MySqlRepository implements StudyRepository {
     if (input.mode === 'highFrequency') {
       questions = questions.filter((question) => question.tags.includes('高频'));
     }
+    if (input.mode === 'highFrequencyWrong') {
+      questions = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
+    }
     if (input.mode === 'reviewDue') {
       questions = questions.filter((question) => isReviewDue(question.state));
+    }
+    if (input.mode === 'cramPack') {
+      questions = questions
+        .filter(isCramPackQuestion)
+        .sort(compareCramPackPriority);
     }
     if (input.mode === 'repeat') {
       questions = questions.filter((question) => question.state.mastery !== '掌握');
@@ -245,11 +256,12 @@ class MySqlRepository implements StudyRepository {
     if (input.skipMastered) {
       questions = questions.filter((question) => question.state.mastery !== '掌握');
     }
-    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'reviewDue') {
+    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue') {
       questions = shuffleItems(questions);
     }
 
-    const limit = input.limit ?? (input.mode === 'sequential' ? DEFAULT_LIMIT : questions.length);
+    const defaultLimit = input.mode === 'cramPack' ? PRACTICE_LIMITS.CRAM_PACK_MAX : questions.length;
+    const limit = input.limit ?? (input.mode === 'sequential' ? DEFAULT_LIMIT : defaultLimit);
     const questionIds = questions.slice(0, limit).map((question) => question.id);
     const [result] = await this.pool.execute<ResultSetHeader>(
       'INSERT INTO practice_sessions (user_id, mode, question_ids) VALUES (?, ?, ?)',
@@ -480,6 +492,16 @@ class MySqlRepository implements StudyRepository {
     const stateRows = await queryRows(this.pool, 'SELECT is_favorite, wrong_count, correct_count FROM user_question_state WHERE user_id = ?', [userId]);
     const wrongCount = stateRows.filter((row) => Number(row.wrong_count) > 0 && Number(row.correct_count) === 0).length;
     const favoriteCount = stateRows.filter((row) => Boolean(row.is_favorite)).length;
+    const highFrequencyWrongRows = await queryRows(
+      this.pool,
+      `SELECT COUNT(DISTINCT q.id) AS count_value
+       FROM questions q
+       JOIN question_tag_map qtm ON qtm.question_id = q.id
+       JOIN question_tags qt ON qt.id = qtm.tag_id
+       JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       WHERE qt.name = '高频' AND uqs.wrong_count > 0`,
+      [userId]
+    );
     const questionCountRows = await queryRows(this.pool, 'SELECT COUNT(*) AS count_value FROM questions');
     const questionCount = Number(questionCountRows[0]?.count_value ?? 0);
     const answeredQuestionCount = new Set(answerRows.map((row) => Number(row.question_id))).size;
@@ -494,17 +516,18 @@ class MySqlRepository implements StudyRepository {
       chapterAccuracy: await this.buildChapterAccuracy(userId),
       weakKnowledgePoints: await this.buildWeakKnowledgePoints(userId),
       examTrend: await this.buildExamTrend(userId),
+      highFrequencyWrongCount: Number(highFrequencyWrongRows[0]?.count_value ?? 0),
       streakDays: calculateStreakDays(answerRows.map((row) => new Date(dateToIso(row.answered_at)))),
       progressPercent: toRate(answeredQuestionCount, questionCount)
     };
   }
 
-  async upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; reminderTime?: string | null }): Promise<StudyPlan> {
+  async upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; targetScore?: number; reminderTime?: string | null }): Promise<StudyPlan> {
     await this.pool.execute(
-      `INSERT INTO study_plans (user_id, exam_date, daily_goal, reminder_time)
-       VALUES (?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE exam_date = VALUES(exam_date), daily_goal = VALUES(daily_goal), reminder_time = VALUES(reminder_time)`,
-      [userId, input.examDate, input.dailyGoal, input.reminderTime ?? null]
+      `INSERT INTO study_plans (user_id, exam_date, daily_goal, target_score, reminder_time)
+       VALUES (?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE exam_date = VALUES(exam_date), daily_goal = VALUES(daily_goal), target_score = VALUES(target_score), reminder_time = VALUES(reminder_time)`,
+      [userId, input.examDate, input.dailyGoal, input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE, input.reminderTime ?? null]
     );
     const plan = await this.getStudyPlan(userId);
     if (!plan) {
@@ -516,7 +539,7 @@ class MySqlRepository implements StudyRepository {
   async getStudyPlan(userId: number): Promise<StudyPlan | null> {
     const rows = await queryRows(
       this.pool,
-      'SELECT exam_date, daily_goal, reminder_time, updated_at FROM study_plans WHERE user_id = ? LIMIT 1',
+      'SELECT exam_date, daily_goal, target_score, reminder_time, updated_at FROM study_plans WHERE user_id = ? LIMIT 1',
       [userId]
     );
     const row = rows[0];
@@ -526,6 +549,7 @@ class MySqlRepository implements StudyRepository {
     return {
       examDate: dateToIso(row.exam_date).slice(0, 10),
       dailyGoal: Number(row.daily_goal),
+      targetScore: Number(row.target_score ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE),
       reminderTime: row.reminder_time ? String(row.reminder_time) : null,
       updatedAt: dateToIso(row.updated_at)
     };
@@ -535,6 +559,7 @@ class MySqlRepository implements StudyRepository {
     const plan = await this.getStudyPlan(userId) ?? {
       examDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
       dailyGoal: 60,
+      targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
       reminderTime: null,
       updatedAt: new Date().toISOString()
     };
@@ -550,13 +575,27 @@ class MySqlRepository implements StudyRepository {
     const row = rows[0] ?? {};
     const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
     const todayDueCount = Number(row.due_count ?? 0);
+    const cramPackCountRows = await queryRows(
+      this.pool,
+      `SELECT COUNT(*) AS count_value
+       FROM questions q
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       LEFT JOIN question_tag_map qtm ON qtm.question_id = q.id
+       LEFT JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = '高频'
+       WHERE COALESCE(uqs.is_important, 0) = 1
+          OR COALESCE(uqs.wrong_count, 0) > 0
+          OR uqs.mastery IN ('不会', '模糊')
+          OR qt.id IS NOT NULL
+          OR (uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW())`,
+      [userId]
+    );
     return {
       dailyQuestionGoal: plan.dailyGoal,
       remainingDays,
       todayDueCount,
       unattemptedCount: Number(row.unattempted_count ?? 0),
       phases: ['第一轮完成未做题', '第二轮复刷错题和模糊题', '最后阶段模拟考试和高频题'],
-      summary: `距离考试 ${remainingDays} 天，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题。`
+      summary: `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${Number(cramPackCountRows[0]?.count_value ?? 0)} 题。`
     };
   }
 
@@ -611,6 +650,7 @@ class MySqlRepository implements StudyRepository {
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [input.userId, input.questionId, input.sessionId, input.source, JSON.stringify(result.submittedValues), result.isCorrect ? 1 : 0, input.elapsedSeconds]
     );
+    await this.updateLearningStateFromAnswer(input.userId, input.questionId);
 
     const state = await this.getQuestionState(input.userId, input.questionId);
     const updatedQuestion = {
@@ -623,6 +663,49 @@ class MySqlRepository implements StudyRepository {
       question: updatedQuestion,
       state,
     };
+  }
+
+  private async updateLearningStateFromAnswer(userId: number, questionId: number): Promise<void> {
+    const recentRows = await queryRows(
+      this.pool,
+      `SELECT is_correct
+       FROM answer_records
+       WHERE user_id = ? AND question_id = ?
+       ORDER BY answered_at DESC, id DESC
+       LIMIT ?`,
+      [userId, questionId, MASTERED_CORRECT_STREAK]
+    );
+    const currentState = await this.getQuestionState(userId, questionId);
+    const latestAnswerIsCorrect = Boolean(recentRows[0]?.is_correct);
+    const correctStreak = recentRows.length === MASTERED_CORRECT_STREAK
+      && recentRows.every((row) => Boolean(row.is_correct));
+
+    let nextMastery = currentState.mastery;
+    let nextReviewLevel = currentState.reviewLevel;
+    let nextReviewAt = currentState.nextReviewAt;
+    let nextIsImportant = currentState.isImportant;
+
+    if (correctStreak) {
+      nextMastery = '掌握';
+      nextReviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, Math.max(currentState.reviewLevel + 1, 3));
+      nextReviewAt = nextReviewDateForLevel(nextReviewLevel);
+    } else if (!latestAnswerIsCorrect) {
+      nextMastery = currentState.wrongCount >= IMPORTANT_WRONG_THRESHOLD ? '不会' : '模糊';
+      nextReviewLevel = 0;
+      nextReviewAt = nextReviewDateForLevel(nextReviewLevel);
+      nextIsImportant = currentState.isImportant || currentState.wrongCount >= IMPORTANT_WRONG_THRESHOLD;
+    } else {
+      nextMastery = currentState.mastery ?? '模糊';
+      nextReviewLevel = Math.min(REVIEW_SCHEDULE_DAYS.length - 1, currentState.reviewLevel + 1);
+      nextReviewAt = nextReviewDateForLevel(nextReviewLevel);
+    }
+
+    await this.pool.execute(
+      `UPDATE user_question_state
+       SET mastery = ?, review_level = ?, next_review_at = ?, is_important = ?
+       WHERE user_id = ? AND question_id = ?`,
+      [nextMastery, nextReviewLevel, nextReviewAt ? new Date(nextReviewAt) : null, nextIsImportant ? 1 : 0, userId, questionId]
+    );
   }
 
   private async getAllQuestionsForUser(userId: number): Promise<StudyQuestion[]> {
@@ -963,8 +1046,14 @@ class MySqlRepository implements StudyRepository {
       if (input.scope === 'highFrequency') {
         filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频'));
       }
+      if (input.scope === 'highFrequencyWrong') {
+        filteredQuestions = filteredQuestions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
+      }
       if (input.scope === 'reviewDue') {
         filteredQuestions = filteredQuestions.filter((question) => isReviewDue(question.state));
+      }
+      if (input.scope === 'cramPack') {
+        filteredQuestions = filteredQuestions.filter(isCramPackQuestion).sort(compareCramPackPriority);
       }
     }
     return filteredQuestions;
@@ -1077,14 +1166,51 @@ function isReviewDue(state: QuestionState): boolean {
   return Boolean(state.nextReviewAt && Date.parse(state.nextReviewAt) <= Date.now());
 }
 
+function isCramPackQuestion(question: StudyQuestion): boolean {
+  return question.state.isImportant
+    || question.state.wrongCount > 0
+    || question.state.mastery === '不会'
+    || question.state.mastery === '模糊'
+    || question.tags.includes('高频')
+    || isReviewDue(question.state);
+}
+
+function compareCramPackPriority(leftQuestion: StudyQuestion, rightQuestion: StudyQuestion): number {
+  return cramPackPriority(rightQuestion) - cramPackPriority(leftQuestion);
+}
+
+function cramPackPriority(question: StudyQuestion): number {
+  let priority = 0;
+  if (isReviewDue(question.state)) {
+    priority += 100;
+  }
+  if (question.state.isImportant) {
+    priority += 80;
+  }
+  priority += question.state.wrongCount * 12;
+  if (question.tags.includes('高频')) {
+    priority += 30;
+  }
+  if (question.state.mastery === '不会') {
+    priority += 25;
+  }
+  if (question.state.mastery === '模糊') {
+    priority += 15;
+  }
+  return priority;
+}
+
 function nextReviewDateForMastery(mastery: MasteryState, reviewLevel: number): string {
-  const dayIntervals: Record<MasteryState, number[]> = {
-    掌握: [7, 14, 21],
-    模糊: [1, 3, 7],
-    不会: [0, 1, 2]
+  const minimumReviewLevelByMastery: Record<MasteryState, number> = {
+    掌握: 3,
+    模糊: 1,
+    不会: 0
   };
-  const intervals = dayIntervals[mastery];
-  const intervalDays = intervals[Math.min(reviewLevel, intervals.length - 1)] ?? 1;
+  return nextReviewDateForLevel(Math.max(reviewLevel, minimumReviewLevelByMastery[mastery]));
+}
+
+function nextReviewDateForLevel(reviewLevel: number): string {
+  const intervalDays = REVIEW_SCHEDULE_DAYS[Math.min(reviewLevel, REVIEW_SCHEDULE_DAYS.length - 1)] ?? 1;
   return new Date(Date.now() + intervalDays * 24 * 60 * 60 * 1000).toISOString();
 }
 

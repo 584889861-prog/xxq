@@ -11,6 +11,7 @@ export const QUESTION_BANK_CONSTANTS = {
 export const PRACTICE_LIMITS = {
   DEFAULT_BATCH_SIZE: 20,
   WRONG_FAVORITE_MAX: 200,
+  CRAM_PACK_MAX: 100,
 } as const;
 
 /**
@@ -28,5 +29,6 @@ export const EXAM_CONSTANTS = {
  */
 export const STUDY_PLAN_CONSTANTS = {
   DEFAULT_DAILY_GOAL: 60,
+  DEFAULT_TARGET_SCORE: 85,
   DEFAULT_REMINDER_TIME: '20:30',
 } as const;

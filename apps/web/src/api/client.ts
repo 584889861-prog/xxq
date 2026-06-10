@@ -98,6 +98,7 @@ export interface StatsOverview {
   chapterAccuracy: Array<{ chapter: string; answered: number; correctRate: number }>;
   weakKnowledgePoints: Array<{ knowledgePoint: string; wrongCount: number; answered: number }>;
   examTrend: Array<{ examId: number; score: number; submittedAt: string }>;
+  highFrequencyWrongCount: number;
   streakDays: number;
   progressPercent: number;
 }
@@ -105,6 +106,7 @@ export interface StatsOverview {
 export interface StudyPlan {
   examDate: string;
   dailyGoal: number;
+  targetScore: number;
   reminderTime: string | null;
   updatedAt: string;
 }
