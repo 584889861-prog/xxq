@@ -6,8 +6,13 @@ import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
 import { PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from '../constants.js';
 import { createJsonCache } from '../infra/cache.js';
-import { logger } from '../infra/logger.js';
 import { safeJsonParse } from '../utils/security-utils.js';
+import {
+  queryRows,
+  executeBulkInsert,
+  withTransaction,
+  executeStatement,
+} from './sql-utils.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -742,7 +747,8 @@ class MySqlRepository implements StudyRepository {
   }
 
   private async applyAnswerCounters(userId: number, questionId: number, isCorrect: boolean, executor: DbExecutor = this.pool): Promise<void> {
-    await executor.execute(
+    await executeStatement(
+      executor,
       `UPDATE user_question_state
        SET answered_count = answered_count + 1,
            correct_count = correct_count + ?,
@@ -807,7 +813,8 @@ class MySqlRepository implements StudyRepository {
       importantWrongThreshold: IMPORTANT_WRONG_THRESHOLD,
     });
 
-    await executor.execute(
+    await executeStatement(
+      executor,
       `UPDATE user_question_state
        SET mastery = ?, review_level = ?, next_review_at = ?, is_important = ?
        WHERE user_id = ? AND question_id = ?`,
@@ -1251,13 +1258,13 @@ class MySqlRepository implements StudyRepository {
   }
 
   private async ensureChapter(chapterName: string, executor: DbExecutor = this.pool): Promise<number> {
-    await executor.execute('INSERT IGNORE INTO chapters (name) VALUES (?)', [chapterName]);
+    await executeStatement(executor, 'INSERT IGNORE INTO chapters (name) VALUES (?)', [chapterName]);
     const rows = await queryRows(executor, 'SELECT id FROM chapters WHERE name = ? LIMIT 1', [chapterName]);
     return Number(rows[0]?.id);
   }
 
   private async ensureKnowledgePoint(chapterId: number, knowledgePointName: string, executor: DbExecutor = this.pool): Promise<number> {
-    await executor.execute('INSERT IGNORE INTO knowledge_points (chapter_id, name) VALUES (?, ?)', [chapterId, knowledgePointName]);
+    await executeStatement(executor, 'INSERT IGNORE INTO knowledge_points (chapter_id, name) VALUES (?, ?)', [chapterId, knowledgePointName]);
     const rows = await queryRows(
       executor,
       'SELECT id FROM knowledge_points WHERE chapter_id = ? AND name = ? LIMIT 1',
@@ -1320,54 +1327,6 @@ class MySqlRepository implements StudyRepository {
   }
 }
 
-async function withTransaction<T>(pool: Pool, operation: (connection: PoolConnection) => Promise<T>): Promise<T> {
-  const connection = await pool.getConnection();
-  try {
-    await connection.beginTransaction();
-    const result = await operation(connection);
-    await connection.commit();
-    return result;
-  } catch (error) {
-    await connection.rollback();
-    throw error;
-  } finally {
-    connection.release();
-  }
-}
-
-async function queryRows(executor: DbExecutor, sql: string, params: unknown[] = []): Promise<DbRow[]> {
-  const startedAt = Date.now();
-  const [rows] = await executor.query(sql, params);
-  logSlowQuery(sql, params, startedAt);
-  return rows as DbRow[];
-}
-
-async function executeBulkInsert(executor: DbExecutor, insertPrefix: string, rows: unknown[][]): Promise<void> {
-  if (rows.length === 0) {
-    return;
-  }
-
-  const columnPlaceholders = rows[0]?.map(() => '?').join(', ');
-  if (!columnPlaceholders) {
-    return;
-  }
-
-  const valuesSql = rows.map(() => `(${columnPlaceholders})`).join(', ');
-  await executor.execute(`${insertPrefix} VALUES ${valuesSql}`, rows.flat() as never[]);
-}
-
-function logSlowQuery(sql: string, params: unknown[], startedAt: number): void {
-  const durationMs = Date.now() - startedAt;
-  if (durationMs < SLOW_QUERY_THRESHOLD_MS) {
-    return;
-  }
-
-  logger.warn({
-    durationMs,
-    sql: sql.replace(/\s+/gu, ' ').trim(),
-    params,
-  }, 'slow query detected');
-}
 
 function tagExistsSql(): string {
   return `EXISTS (
