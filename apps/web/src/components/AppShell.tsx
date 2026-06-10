@@ -111,7 +111,7 @@ function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
     key: item.key,
     name: item.label,
     icon: item.icon,
-    routes: item.children?.map(toProLayoutRoute),
+    children: item.children?.map(toProLayoutRoute),
   };
 }
 

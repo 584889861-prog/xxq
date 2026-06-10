@@ -136,7 +136,9 @@ export interface QuestionInteractions {
 type AuthExpiredListener = (message: string) => void;
 
 const AUTH_EXPIRED_STATUS = 401;
+const REQUEST_ABORTED_STATUS = 499;
 const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
+const REQUEST_ABORTED_MESSAGE = '请求已取消';
 const DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';
 const STREAM_REQUEST_FAILURE_MESSAGE = '流式请求失败';
 const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);
@@ -161,14 +163,7 @@ export function subscribeAuthExpired(listener: AuthExpiredListener): () => void 
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(path, {
-    ...init,
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(init.headers ?? {}),
-    },
-  });
+  const response = await fetchWithApiError(path, init, DEFAULT_REQUEST_FAILURE_MESSAGE);
 
   if (!response.ok) {
     const errorBody = await response.json().catch(() => ({ message: DEFAULT_REQUEST_FAILURE_MESSAGE }));
@@ -187,15 +182,13 @@ export async function apiStreamText(
   init: RequestInit = {},
   onContent?: (content: string) => void
 ): Promise<string> {
-  const response = await fetch(path, {
+  const response = await fetchWithApiError(path, {
     ...init,
-    credentials: 'include',
     headers: {
-      'Content-Type': 'application/json',
       Accept: 'text/event-stream',
       ...(init.headers ?? {}),
     },
-  });
+  }, STREAM_REQUEST_FAILURE_MESSAGE);
 
   if (!response.ok) {
     const errorBody = await response.json().catch(() => ({ message: STREAM_REQUEST_FAILURE_MESSAGE }));
@@ -215,35 +208,62 @@ export async function apiStreamText(
   let bufferedText = '';
   let streamedContent = '';
 
-  while (true) {
-    const { done, value } = await reader.read();
-    bufferedText += decoder.decode(value, { stream: !done });
-    const rawEvents = bufferedText.split(/\r?\n\r?\n/u);
-    bufferedText = rawEvents.pop() ?? '';
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      bufferedText += decoder.decode(value, { stream: !done });
+      const rawEvents = bufferedText.split(/\r?\n\r?\n/u);
+      bufferedText = rawEvents.pop() ?? '';
 
-    for (const rawEvent of rawEvents) {
-      const shouldStop = consumeServerSentEvent(rawEvent, (chunk) => {
-        streamedContent += chunk;
-        onContent?.(streamedContent);
-      });
-      if (shouldStop) {
-        return streamedContent;
+      for (const rawEvent of rawEvents) {
+        const shouldStop = consumeServerSentEvent(rawEvent, (chunk) => {
+          streamedContent += chunk;
+          onContent?.(streamedContent);
+        });
+        if (shouldStop) {
+          return streamedContent;
+        }
+      }
+
+      if (done) {
+        break;
       }
     }
 
-    if (done) {
-      break;
+    if (bufferedText.trim()) {
+      consumeServerSentEvent(bufferedText, (chunk) => {
+        streamedContent += chunk;
+        onContent?.(streamedContent);
+      });
     }
-  }
 
-  if (bufferedText.trim()) {
-    consumeServerSentEvent(bufferedText, (chunk) => {
-      streamedContent += chunk;
-      onContent?.(streamedContent);
+    return streamedContent;
+  } catch (error) {
+    if (isAbortError(error)) {
+      throw new ApiRequestError(REQUEST_ABORTED_MESSAGE, REQUEST_ABORTED_STATUS, null);
+    }
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+async function fetchWithApiError(path: string, init: RequestInit, fallbackMessage: string): Promise<Response> {
+  try {
+    return await fetch(path, {
+      ...init,
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(init.headers ?? {}),
+      },
     });
+  } catch (error) {
+    if (isAbortError(error)) {
+      throw new ApiRequestError(REQUEST_ABORTED_MESSAGE, REQUEST_ABORTED_STATUS, null);
+    }
+    throw new ApiRequestError(fallbackMessage, 0, null);
   }
-
-  return streamedContent;
 }
 
 function getErrorMessage(errorBody: unknown): string {
@@ -337,6 +357,10 @@ function isErrorBody(value: unknown): value is { message: string } {
     && 'message' in value
     && typeof (value as { message: unknown }).message === 'string'
   );
+}
+
+function isAbortError(error: unknown): boolean {
+  return error instanceof Error && error.name === 'AbortError';
 }
 
 function notifyAuthExpired(message: string): void {
