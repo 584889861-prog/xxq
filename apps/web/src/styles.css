@@ -1317,6 +1317,112 @@ section {
   font-weight: 700;
 }
 
+.practiceNavigatorPanel {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.practiceProgressDashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.practiceProgressDashboard > div {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  border: 1px solid #e1e8ee;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f8fbfd;
+}
+
+.practiceProgressDashboard span,
+.practiceFilterBar,
+.questionNumberCard {
+  color: #617083;
+}
+
+.practiceProgressDashboard strong {
+  color: #17212b;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.practiceFilterBar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) minmax(120px, 0.72fr) minmax(120px, 0.72fr) minmax(220px, 0.9fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.practiceJumpControl {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) auto;
+  gap: 8px;
+}
+
+.practiceFilterBar .ant-select,
+.practiceJumpControl .ant-input-number {
+  width: 100%;
+}
+
+.questionNumberCard {
+  max-height: 176px;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 7px;
+  border-top: 1px solid #edf2f6;
+  padding-top: 12px;
+}
+
+.questionNumberButton {
+  min-width: 0;
+  height: 34px;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  background: #fbfcfd;
+  color: #365068;
+  font-size: 12px;
+  font-weight: 800;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.questionNumberButton:hover {
+  border-color: #16736f;
+  box-shadow: 0 5px 14px rgba(22, 115, 111, 0.14);
+  transform: translateY(-1px);
+}
+
+.questionNumberButton.current {
+  color: #ffffff;
+  background: #16736f;
+  border-color: #16736f;
+}
+
+.questionNumberButton.answered:not(.current) {
+  color: #166534;
+  background: #edf8f0;
+  border-color: #b9e3c2;
+}
+
+.questionNumberButton.wrong:not(.current) {
+  color: #9a3412;
+  background: #fff3ed;
+  border-color: #f4c7ad;
+}
+
+.questionNumberButton.favorite:not(.current) {
+  box-shadow: inset 0 -3px 0 rgba(201, 121, 47, 0.42);
+}
+
 .launcherDescription {
   margin: 0 0 14px;
   color: #617083;
@@ -1749,6 +1855,7 @@ section {
 .dark .studyModePanel,
 .dark .assistPanel,
 .dark .practiceSettingsPanel,
+.dark .practiceNavigatorPanel,
 .dark .filterPanel,
 .dark .editorPanel,
 .dark .planEditor,
@@ -1782,6 +1889,40 @@ section {
   background: #111820;
   border-color: #2d3b48;
   color: #e6edf3;
+}
+
+.dark .practiceProgressDashboard > div,
+.dark .questionNumberButton {
+  background: #111820;
+  border-color: #2d3b48;
+  color: #d8e3ec;
+}
+
+.dark .practiceProgressDashboard strong {
+  color: #e6edf3;
+}
+
+.dark .questionNumberCard {
+  border-top-color: #2d3b48;
+  color: #9fb1c3;
+}
+
+.dark .questionNumberButton.current {
+  color: #ffffff;
+  background: #16736f;
+  border-color: #16736f;
+}
+
+.dark .questionNumberButton.answered:not(.current) {
+  color: #86efac;
+  background: #12351f;
+  border-color: #2f6f42;
+}
+
+.dark .questionNumberButton.wrong:not(.current) {
+  color: #fdba74;
+  background: #3a1d10;
+  border-color: #7c3a17;
 }
 
 .dark .launcherDescription {
@@ -2104,6 +2245,29 @@ section {
     gap: 8px;
     margin-bottom: 12px;
     padding: 10px;
+  }
+
+  .practiceNavigatorPanel {
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px;
+  }
+
+  .practiceProgressDashboard,
+  .practiceFilterBar,
+  .practiceJumpControl {
+    grid-template-columns: 1fr;
+  }
+
+  .questionNumberCard {
+    max-height: 152px;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 6px;
+  }
+
+  .questionNumberButton {
+    height: 32px;
+    font-size: 11px;
   }
 
   .practiceModeSwitch,
