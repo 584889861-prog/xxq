@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react';
+import { useKeyPress } from 'ahooks';
 import { Alert, App as AntdApp, Button as AntdButton, Checkbox, ConfigProvider, Input, Radio, Select, Segmented as AntdSegmented, Tag, theme } from 'antd';
 import { Column, Gauge, Line } from '@ant-design/charts';
 import { LoginForm, PageContainer, ProCard, ProForm, ProFormDigit, ProFormText, ProFormTextArea, ProLayout, StatisticCard, type MenuDataItem } from '@ant-design/pro-components';
@@ -52,6 +53,8 @@ import {
   subscribeAuthExpired,
 } from './api/client';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from './constants';
+import { MotionList, MotionPage, MotionValue } from './motion';
+import { useIsMobile } from './responsive';
 
 type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
 type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack' | 'repeat';
@@ -95,12 +98,15 @@ const QUESTION_IMAGE_FIELDS = ['questionHtml', 'answerHtml', 'explanationHtml'] 
 const OPTION_IMAGE_FIELD_PREFIX = 'option:';
 const IMAGE_RELATIVE_PATH_PATTERN = /^images\/[^/\\]+$/u;
 const SPEED_ANSWER_KEYS = ['A', 'B', 'C', 'D'] as const;
+const NEXT_QUESTION_SHORTCUT_KEY = 'ARROWRIGHT';
+const PREVIOUS_QUESTION_SHORTCUT_KEY = 'ARROWLEFT';
+const ANSWER_SUBMIT_SHORTCUT_KEY = 'ENTER';
+const KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR = 'input, textarea, select';
 const SPEED_MODE_NEXT_DELAY_MS = 180;
 const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
 const OPTION_LABEL_CODE_OFFSET = 'A'.charCodeAt(0);
 const AUTH_EXPIRED_MESSAGE_KEY = 'auth-expired';
 const AUTH_EXPIRED_MESSAGE_DURATION_SECONDS = 4;
-const MOBILE_MEDIA_QUERY = '(max-width: 760px)';
 const DASHBOARD_CHART_ITEM_LIMIT = 6;
 const QUESTION_BANK_SEARCH_LIMIT = 80;
 const INTERACTION_PREVIEW_LIMIT = 5;
@@ -157,7 +163,7 @@ const NAVIGATION_ITEMS: NavigationItem[] = [
 
 export function App() {
   const { message } = AntdApp.useApp();
-  const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
+  const isMobile = useIsMobile();
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
@@ -492,7 +498,7 @@ function LoginScreen({
   onLogin: (username: string, password: string) => Promise<void>;
   onError: (message: string) => void;
 }) {
-  const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
+  const isMobile = useIsMobile();
   const [submitting, setSubmitting] = useState(false);
 
   async function submitLogin(values: LoginFormValues): Promise<boolean> {
@@ -602,90 +608,90 @@ function Dashboard({
   return (
     <section>
       <PageHeader title="学习工作台" action={<IconButton label="刷新" icon={<RefreshCcw size={17} />} onClick={onRefresh} />} />
-      <div className="metricGrid">
-        <Metric label="累计答题" value={stats?.totalAnswered ?? 0} />
-        <Metric label="正确率" value={`${stats?.correctRate ?? 0}%`} />
-        <Metric label="错题数" value={stats?.wrongCount ?? 0} />
-        <Metric label="高频错题" value={stats?.highFrequencyWrongCount ?? 0} />
-        <Metric label="今日完成" value={stats?.todayAnswered ?? 0} />
-        <Metric label="连续学习" value={`${stats?.streakDays ?? 0}天`} />
-        <Metric label="学习进度" value={`${stats?.progressPercent ?? 0}%`} />
-      </div>
+      <MotionList className="metricGrid">
+        <Metric key="totalAnswered" label="累计答题" value={stats?.totalAnswered ?? 0} />
+        <Metric key="correctRate" label="正确率" value={`${stats?.correctRate ?? 0}%`} />
+        <Metric key="wrongCount" label="错题数" value={stats?.wrongCount ?? 0} />
+        <Metric key="highFrequencyWrongCount" label="高频错题" value={stats?.highFrequencyWrongCount ?? 0} />
+        <Metric key="todayAnswered" label="今日完成" value={stats?.todayAnswered ?? 0} />
+        <Metric key="streakDays" label="连续学习" value={`${stats?.streakDays ?? 0}天`} />
+        <Metric key="progressPercent" label="学习进度" value={`${stats?.progressPercent ?? 0}%`} />
+      </MotionList>
       <DashboardCharts stats={stats} categories={categories} />
-      <div className="actionBand">
-        <AntdButton type="primary" icon={<Play size={18} />} onClick={() => onStartPractice('sequential', '顺序刷题')}>
+      <MotionList className="actionBand" type="alpha">
+        <AntdButton key="sequential" type="primary" icon={<Play size={18} />} onClick={() => onStartPractice('sequential', '顺序刷题')}>
           顺序刷题
         </AntdButton>
-        <AntdButton className="actionSecondary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('random', '随机刷题')}>
+        <AntdButton key="random" className="actionSecondary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('random', '随机刷题')}>
           随机刷题
         </AntdButton>
-        <AntdButton type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('wrong', '错题本')}>
+        <AntdButton key="wrong" type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('wrong', '错题本')}>
           错题本
         </AntdButton>
-        <AntdButton className="actionSecondary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '只刷未做题')}>
+        <AntdButton key="unattempted" className="actionSecondary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '只刷未做题')}>
           未做题
         </AntdButton>
-        <AntdButton type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '高频题练习')}>
+        <AntdButton key="highFrequency" type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '高频题练习')}>
           高频题
         </AntdButton>
-        <AntdButton type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
+        <AntdButton key="highFrequencyWrong" type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>
           高频错题
         </AntdButton>
-        <AntdButton type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>
+        <AntdButton key="reviewDue" type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>
           待复习
         </AntdButton>
-        <AntdButton type="primary" icon={<BookOpen size={18} />} onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
+        <AntdButton key="memorize" type="primary" icon={<BookOpen size={18} />} onClick={() => onStartPractice('reviewDue', '题目背诵模式', { skipMastered: true }, 'memorize')}>
           背题模式
         </AntdButton>
-        <AntdButton type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
+        <AntdButton key="speed" type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('random', '秒刷模式', { skipMastered: true }, 'speed')}>
           秒刷模式
         </AntdButton>
-        <AntdButton className="actionSecondary" icon={<Timer size={18} />} onClick={onStartExam}>
+        <AntdButton key="exam" className="actionSecondary" icon={<Timer size={18} />} onClick={onStartExam}>
           模拟考试
         </AntdButton>
-        <AntdButton type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
+        <AntdButton key="cramPack" type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>
           必背题包
         </AntdButton>
-        <AntdButton className="actionSecondary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('favorite', '收藏题')}>
+        <AntdButton key="favorite" className="actionSecondary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('favorite', '收藏题')}>
           收藏题
         </AntdButton>
-        <AntdButton className="actionSecondary" icon={<BarChart3 size={18} />} onClick={() => onOpenView('stats')}>
+        <AntdButton key="stats" className="actionSecondary" icon={<BarChart3 size={18} />} onClick={() => onOpenView('stats')}>
           数据统计
         </AntdButton>
-        <AntdButton className="actionSecondary" icon={<Edit3 size={18} />} onClick={() => onOpenView('bank')}>
+        <AntdButton key="bank" className="actionSecondary" icon={<Edit3 size={18} />} onClick={() => onOpenView('bank')}>
           题库管理
         </AntdButton>
-        <AntdButton className="actionSecondary" icon={<CalendarDays size={18} />} onClick={() => onOpenView('plan')}>
+        <AntdButton key="plan" className="actionSecondary" icon={<CalendarDays size={18} />} onClick={() => onOpenView('plan')}>
           学习计划
         </AntdButton>
-      </div>
-      <div className="studyModeGrid">
-        <div className="studyModePanel">
+      </MotionList>
+      <MotionList className="studyModeGrid">
+        <div key="review-center" className="studyModePanel">
           <div>
             <strong>今日复习中心</strong>
             <span>错题 {stats?.wrongCount ?? 0} 道，今日已刷 {stats?.todayAnswered ?? 0} 道</span>
           </div>
           <AntdButton type="primary" onClick={() => onStartPractice('reviewDue', '今日待复习', { skipMastered: true })}>开始</AntdButton>
         </div>
-        <div className="studyModePanel">
+        <div key="smart-repeat" className="studyModePanel">
           <div>
             <strong>智能组题</strong>
             <span>未掌握、反复错题、高频题优先，自动跳过已掌握题</span>
           </div>
           <AntdButton type="primary" onClick={() => onStartPractice('repeat', '智能强化组题', { skipMastered: true })}>组题</AntdButton>
         </div>
-        <div className="studyModePanel">
+        <div key="ebbinghaus" className="studyModePanel">
           <div>
             <strong>艾宾浩斯复习</strong>
             <span>{REVIEW_INTERVAL_TEXT}</span>
           </div>
           <AntdButton type="primary" onClick={() => onStartPractice('reviewDue', '艾宾浩斯复习')}>复习</AntdButton>
         </div>
-      </div>
+      </MotionList>
       <div className="sectionSplit">
         <div>
           <h2>章节练习</h2>
-          <div className="chapterList">
+          <MotionList className="chapterList">
             {(categories?.chapters ?? []).map((chapter) => (
               <AntdButton
                 key={chapter.name}
@@ -697,7 +703,7 @@ function Dashboard({
                 <small>{chapter.questionCount} 题 · {chapter.correctRate}%</small>
               </AntdButton>
             ))}
-          </div>
+          </MotionList>
         </div>
         <div>
           <h2>薄弱知识点</h2>
@@ -741,8 +747,8 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
     : '暂无正确率数据';
 
   return (
-    <div className="dashboardChartGridPro">
-      <ProCard title="学习进度" bordered>
+    <MotionList className="dashboardChartGridPro">
+      <ProCard key="progress" title="学习进度" bordered>
         <div className="dashboardGaugeBody">
           <Gauge
             percent={progressPercent / CHART_PERCENT_MAX}
@@ -751,12 +757,12 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
             statistic={{ content: { formatter: () => `${progressPercent}%` } }}
           />
           <div className="dashboardGaugeCopy">
-            <strong>{progressPercent}%</strong>
+            <strong><MotionValue value={`${progressPercent}%`} /></strong>
             <span>{completedText}</span>
           </div>
         </div>
       </ProCard>
-      <ProCard title="答题正确率" bordered>
+      <ProCard key="accuracy" title="答题正确率" bordered>
         <div className="dashboardGaugeBody">
           <Gauge
             percent={correctRate / CHART_PERCENT_MAX}
@@ -765,12 +771,12 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
             statistic={{ content: { formatter: () => `${correctRate}%` } }}
           />
           <div className="dashboardGaugeCopy">
-            <strong>{correctRate}%</strong>
+            <strong><MotionValue value={`${correctRate}%`} /></strong>
             <span>{accuracyText}</span>
           </div>
         </div>
       </ProCard>
-      <ProCard title="章节正确率" bordered>
+      <ProCard key="chapters" title="章节正确率" bordered>
         {chapterChartData.length === 0 && <span className="emptyText">暂无章节数据</span>}
         {chapterChartData.length > 0 && (
           <Column
@@ -792,7 +798,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
           />
         )}
       </ProCard>
-      <ProCard title="考试趋势" bordered>
+      <ProCard key="exams" title="考试趋势" bordered>
         {examChartData.length === 0 && <span className="emptyText">暂无考试记录</span>}
         {examChartData.length > 0 && (
           <Line
@@ -812,7 +818,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
           />
         )}
       </ProCard>
-    </div>
+    </MotionList>
   );
 }
 
@@ -875,58 +881,57 @@ function PracticePanel({
     }
   }, [currentQuestion?.id, isMemorizeMode, practiceState.session.id]);
 
-  useEffect(() => {
-    if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
+  useKeyPress((event) => {
+    if (!currentQuestion || (!isSpeedMode && !isMemorizeMode) || isKeyboardEventFromTextInput(event)) {
+      return false;
+    }
+
+    const normalizedKey = getNormalizedKeyboardKey(event);
+    return normalizedKey === NEXT_QUESTION_SHORTCUT_KEY
+      || normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY
+      || normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY
+      || SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number]);
+  }, (event) => {
+    if (!currentQuestion) {
       return;
     }
-    const activeQuestion = currentQuestion;
 
-    function handleKeyboardShortcut(event: KeyboardEvent) {
-      const eventTarget = event.target as HTMLElement | null;
-      if (eventTarget?.closest('input, textarea, select')) {
-        return;
-      }
-
-      const normalizedKey = event.key.toUpperCase();
-      if (normalizedKey === 'ARROWRIGHT') {
-        event.preventDefault();
-        goToQuestion(currentIndex + 1);
-        return;
-      }
-      if (normalizedKey === 'ARROWLEFT') {
-        event.preventDefault();
-        goToQuestion(currentIndex - 1);
-        return;
-      }
-      if (normalizedKey === 'ENTER' && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
-        event.preventDefault();
-        void submitAnswer();
-        return;
-      }
-      if (!SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number])) {
-        return;
-      }
-
-      const targetOption = activeQuestion.options.find((option) => option.key.toUpperCase() === normalizedKey);
-      if (!targetOption) {
-        return;
-      }
-
+    const normalizedKey = getNormalizedKeyboardKey(event);
+    if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
       event.preventDefault();
-      if (activeQuestion.type === '多选') {
-        setSelectedAnswers((currentAnswers) => (
-          currentAnswers.includes(targetOption.key)
-            ? currentAnswers.filter((answer) => answer !== targetOption.key)
-            : [...currentAnswers, targetOption.key]
-        ));
-      } else {
-        setSelectedAnswers(activeQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
-      }
+      goToQuestion(currentIndex + 1);
+      return;
+    }
+    if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
+      event.preventDefault();
+      goToQuestion(currentIndex - 1);
+      return;
+    }
+    if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
+      event.preventDefault();
+      void submitAnswer();
+      return;
+    }
+    if (!SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number])) {
+      return;
     }
 
-    window.addEventListener('keydown', handleKeyboardShortcut);
-    return () => window.removeEventListener('keydown', handleKeyboardShortcut);
-  }, [currentIndex, currentQuestion, hasSubmittedAnswer, isMemorizeMode, isSpeedMode, selectedAnswers]);
+    const targetOption = currentQuestion.options.find((option) => option.key.toUpperCase() === normalizedKey);
+    if (!targetOption) {
+      return;
+    }
+
+    event.preventDefault();
+    if (currentQuestion.type === '多选') {
+      setSelectedAnswers((currentAnswers) => (
+        currentAnswers.includes(targetOption.key)
+          ? currentAnswers.filter((answer) => answer !== targetOption.key)
+          : [...currentAnswers, targetOption.key]
+      ));
+    } else {
+      setSelectedAnswers(currentQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
+    }
+  });
 
   function resetStudyModeRevealState() {
     setIsAnswerRevealed(false);
@@ -1509,7 +1514,7 @@ function AnswerControl({
 
   const isMultiple = question.type === '多选';
   return (
-    <div className="optionList">
+    <MotionList className="optionList">
       {question.options.map((option) => {
         const checked = selectedAnswers.includes(option.key) || selectedAnswers.includes(option.text);
         return (
@@ -1539,7 +1544,7 @@ function AnswerControl({
           </label>
         );
       })}
-    </div>
+    </MotionList>
   );
 }
 
@@ -1867,12 +1872,12 @@ function StudyPlanPanel({
   return (
     <section>
       <PageHeader title="学习计划" subtitle={task?.summary} />
-      <div className="metricGrid">
-        <Metric label="每日目标" value={task?.dailyQuestionGoal ?? dailyGoal} />
-        <Metric label="距离考试" value={`${task?.remainingDays ?? 0}天`} />
-        <Metric label="今日待复习" value={task?.todayDueCount ?? 0} />
-        <Metric label="未做题" value={task?.unattemptedCount ?? 0} />
-      </div>
+      <MotionList className="metricGrid">
+        <Metric key="dailyQuestionGoal" label="每日目标" value={task?.dailyQuestionGoal ?? dailyGoal} />
+        <Metric key="remainingDays" label="距离考试" value={`${task?.remainingDays ?? 0}天`} />
+        <Metric key="todayDueCount" label="今日待复习" value={task?.todayDueCount ?? 0} />
+        <Metric key="unattemptedCount" label="未做题" value={task?.unattemptedCount ?? 0} />
+      </MotionList>
       <ProForm className="planEditor" layout="vertical" submitter={false}>
         <ProFormText
           name="examDate"
@@ -1935,17 +1940,17 @@ function StudyPlanPanel({
         </ProForm>
         {aiPlanContent && <pre className="aiResult" aria-busy={isAiPlanLoading}>{aiPlanContent}</pre>}
       </div>
-      <div className="actionBand">
-        <AntdButton type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}>今日任务</AntdButton>
-        <AntdButton type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>待复习题</AntdButton>
-        <AntdButton type="primary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('repeat', '反复练习')}>反复练习</AntdButton>
-        <AntdButton type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题</AntdButton>
-        <AntdButton type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}>冲刺计划</AntdButton>
-        <AntdButton type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包</AntdButton>
-      </div>
-      <div className="weakList">
+      <MotionList className="actionBand" type="alpha">
+        <AntdButton key="today-task" type="primary" icon={<Target size={18} />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}>今日任务</AntdButton>
+        <AntdButton key="review-due" type="primary" icon={<CalendarDays size={18} />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>待复习题</AntdButton>
+        <AntdButton key="repeat" type="primary" icon={<RefreshCcw size={18} />} onClick={() => onStartPractice('repeat', '反复练习')}>反复练习</AntdButton>
+        <AntdButton key="high-frequency-wrong" type="primary" icon={<XCircle size={18} />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题</AntdButton>
+        <AntdButton key="high-frequency" type="primary" icon={<Flag size={18} />} onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}>冲刺计划</AntdButton>
+        <AntdButton key="cram-pack" type="primary" icon={<Bookmark size={18} />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包</AntdButton>
+      </MotionList>
+      <MotionList className="weakList">
         {(task?.phases ?? []).map((phase) => <div key={phase} className="weakItem"><span>{phase}</span></div>)}
-      </div>
+      </MotionList>
     </section>
   );
 }
@@ -1989,16 +1994,16 @@ function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | n
           </div>
         )}
       />
-      <div className="metricGrid">
-        <Metric label="累计答题" value={stats?.totalAnswered ?? 0} />
-        <Metric label="正确率" value={`${stats?.correctRate ?? 0}%`} />
-        <Metric label="平均用时" value={`${stats?.averageElapsedSeconds ?? 0}s`} />
-        <Metric label="收藏题" value={stats?.favoriteCount ?? 0} />
-        <Metric label="高频错题" value={stats?.highFrequencyWrongCount ?? 0} />
-      </div>
+      <MotionList className="metricGrid">
+        <Metric key="totalAnswered" label="累计答题" value={stats?.totalAnswered ?? 0} />
+        <Metric key="correctRate" label="正确率" value={`${stats?.correctRate ?? 0}%`} />
+        <Metric key="averageElapsedSeconds" label="平均用时" value={`${stats?.averageElapsedSeconds ?? 0}s`} />
+        <Metric key="favoriteCount" label="收藏题" value={stats?.favoriteCount ?? 0} />
+        <Metric key="highFrequencyWrongCount" label="高频错题" value={stats?.highFrequencyWrongCount ?? 0} />
+      </MotionList>
       {aiMistakeContent && <pre className="aiResult" aria-busy={isAiMistakeLoading}>{aiMistakeContent}</pre>}
-      <div className="statsChartGrid">
-        <ProCard title="章节正确率" bordered>
+      <MotionList className="statsChartGrid">
+        <ProCard key="chapterAccuracy" title="章节正确率" bordered>
           {chapterAccuracyData.length === 0 && <span className="emptyText">暂无章节数据</span>}
           {chapterAccuracyData.length > 0 && (
             <Column
@@ -2020,7 +2025,7 @@ function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | n
             />
           )}
         </ProCard>
-        <ProCard title="考试趋势" bordered>
+        <ProCard key="examTrend" title="考试趋势" bordered>
           {examTrendData.length === 0 && <span className="emptyText">暂无考试记录</span>}
           {examTrendData.length > 0 && (
             <Line
@@ -2040,7 +2045,7 @@ function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | n
             />
           )}
         </ProCard>
-      </div>
+      </MotionList>
     </section>
   );
 }
@@ -2072,29 +2077,20 @@ function IconButton({ label, icon, onClick }: { label: string; icon: ReactNode; 
 }
 
 function ProgressPill({ value }: { value: number }) {
-  return <span className="progressPill"><Target size={17} /> {value}%</span>;
+  return <span className="progressPill"><Target size={17} /> <MotionValue value={`${value}%`} /></span>;
 }
 
 function getNavigationLabel(viewName: ViewName): string {
   return NAVIGATION_ITEMS.find((item) => item.key === viewName)?.label ?? '工作台';
 }
 
-function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+function isKeyboardEventFromTextInput(event: KeyboardEvent): boolean {
+  return event.target instanceof HTMLElement
+    && Boolean(event.target.closest(KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR));
+}
 
-  useEffect(() => {
-    const mediaQueryList = window.matchMedia(query);
-    setMatches(mediaQueryList.matches);
-    const handleChange = (event: MediaQueryListEvent) => {
-      setMatches(event.matches);
-    };
-    mediaQueryList.addEventListener('change', handleChange);
-    return () => {
-      mediaQueryList.removeEventListener('change', handleChange);
-    };
-  }, [query]);
-
-  return matches;
+function getNormalizedKeyboardKey(event: KeyboardEvent): string {
+  return event.key.toUpperCase();
 }
 
 function clampPercent(value: number): number {

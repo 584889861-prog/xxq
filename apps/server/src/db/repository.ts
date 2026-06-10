@@ -1,4 +1,11 @@
 import type { JudgementResult, Question, QuestionClassification, QuestionImage } from '../core/types.js';
+import type { ExamRepository } from './repositories/exam-repository.js';
+import type { InteractionRepository } from './repositories/interaction-repository.js';
+import type { PracticeRepository } from './repositories/practice-repository.js';
+import type { QuestionRepository } from './repositories/question-repository.js';
+import type { StatsRepository } from './repositories/stats-repository.js';
+import type { StudyPlanRepository } from './repositories/study-plan-repository.js';
+import type { UserRepository } from './repositories/user-repository.js';
 
 export type PracticeMode =
   | 'sequential'
@@ -131,6 +138,7 @@ export interface SearchQuestionsInput {
   tag?: string;
   scope?: 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack';
   limit?: number;
+  offset?: number;
 }
 
 export interface UpdateQuestionInput {
@@ -188,56 +196,14 @@ export interface QuestionInteractions {
   comments: QuestionInteraction[];
 }
 
-export interface StudyRepository {
-  verifyLogin(username: string, password: string): Promise<AppUser | null>;
-  getUserById(userId: number): Promise<AppUser | null>;
-  getCategories(userId: number): Promise<{
-    chapters: Array<{ name: string; questionCount: number; answered: number; correctRate: number }>;
-    questionTypes: Array<{ type: string; questionCount: number }>;
-    difficulties: Array<{ difficulty: string; questionCount: number }>;
-  }>;
-  searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]>;
-  getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null>;
-  updateQuestion(input: UpdateQuestionInput): Promise<StudyQuestion>;
-  createPracticeSession(input: CreatePracticeInput): Promise<PracticeSession>;
-  getPracticeSession(userId: number, sessionId: number): Promise<PracticeSession | null>;
-  getPracticeQuestions(userId: number, sessionId: number): Promise<StudyQuestion[]>;
-  recordPracticeAnswer(input: {
-    userId: number;
-    sessionId: number;
-    questionId: number;
-    answers: string[];
-    elapsedSeconds: number;
-  }): Promise<AnswerRecordResult>;
-  updateQuestionState(input: {
-    userId: number;
-    questionId: number;
-    isFavorite?: boolean;
-    isImportant?: boolean;
-    mastery?: MasteryState | null;
-    reviewLevel?: number;
-    nextReviewAt?: string | null;
-  }): Promise<QuestionState>;
-  createExam(input: {
-    userId: number;
-    questionCount: number;
-    durationMinutes: number;
-  }): Promise<ExamSession>;
-  getExamQuestions(userId: number, examId: number): Promise<StudyQuestion[]>;
-  submitExam(input: {
-    userId: number;
-    examId: number;
-    answers: ExamAnswerInput[];
-  }): Promise<ExamReport>;
-  getStats(userId: number): Promise<StudyStats>;
-  upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; targetScore?: number; reminderTime?: string | null }): Promise<StudyPlan>;
-  getStudyPlan(userId: number): Promise<StudyPlan | null>;
-  getTodayStudyTask(userId: number): Promise<TodayStudyTask>;
-  addQuestionNote(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction>;
-  addQuestionFeedback(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction>;
-  addQuestionComment(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction>;
-  getQuestionInteractions(userId: number, questionId: number): Promise<QuestionInteractions>;
-}
+export interface StudyRepository extends
+  UserRepository,
+  QuestionRepository,
+  PracticeRepository,
+  ExamRepository,
+  StatsRepository,
+  StudyPlanRepository,
+  InteractionRepository {}
 
 export interface RepositorySeedQuestion {
   question: Question;

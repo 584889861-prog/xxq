@@ -235,80 +235,9 @@ button:not(.ant-btn):not(.adm-button) {
   min-width: 56px;
 }
 
-.shell {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 250px 1fr;
-}
-
-.sidebar {
-  background: #1f2933;
-  color: #f8fafc;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 58px;
-}
-
-.brand div {
-  display: grid;
-  gap: 4px;
-}
-
-.brand span {
-  color: #aebdcc;
-  font-size: 13px;
-}
-
-.sidebar nav {
-  display: grid;
-  gap: 8px;
-}
-
-.sidebar button,
-.modeSwitch,
-.logout {
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #dbe7ef;
-  background: transparent;
-  border-radius: 6px;
-  padding: 0 12px;
-  text-align: left;
-}
-
-.sidebar button.active,
-.sidebar button:hover,
-.modeSwitch:hover,
-.logout:hover {
-  background: #314252;
-  color: #ffffff;
-}
-
-.sidebar .mobileMoreButton,
-.mobileMorePanel,
 .mobileQuestionBar,
 .mobileAnswerDrawer {
   display: none;
-}
-
-.logout {
-  margin-top: auto;
-}
-
-.main {
-  padding: 28px;
-  overflow: auto;
-  min-width: 0;
 }
 
 section {
@@ -1029,10 +958,6 @@ section {
   color: #e6edf3;
 }
 
-.dark .main {
-  background: #111820;
-}
-
 .dark .metric,
 .dark .questionPanel,
 .dark .emptyPanel,
@@ -1123,7 +1048,6 @@ section {
   border-color: #2d3b48;
 }
 
-.dark .mobileMorePanel,
 .dark .mobileQuestionBar,
 .dark .mobileAnswerDrawer {
   background: #17212b;
@@ -1132,27 +1056,12 @@ section {
 }
 
 @media (max-width: 1100px) {
-  .dashboardChartGridPro,
-  .dashboardChartGrid {
+  .dashboardChartGridPro {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
-  .shell {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-
-  .sidebar nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .metricGrid,
   .studyModeGrid,
   .sectionSplit,
@@ -1177,9 +1086,6 @@ section {
 }
 
 @media (max-width: 560px) {
-  .shell,
-  .sidebar,
-  .main,
   section {
     width: 100%;
     max-width: 100vw;
@@ -1192,157 +1098,6 @@ section {
 
   .loginPanel h1 {
     font-size: 23px;
-  }
-
-  .shell {
-    display: block;
-    min-height: 100dvh;
-  }
-
-  .sidebar {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 60px;
-    z-index: 30;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 60px 8px 12px;
-    overflow-x: hidden;
-    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.16);
-  }
-
-  .brand {
-    min-height: 44px;
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .brand div {
-    min-width: 0;
-  }
-
-  .brand strong {
-    font-size: 15px;
-  }
-
-  .brand strong,
-  .brand span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .sidebar nav {
-    position: fixed;
-    inset: auto 0 0 0;
-    z-index: 31;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    overflow-x: hidden;
-    background: #1f2933;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 -8px 24px rgba(17, 24, 39, 0.18);
-  }
-
-  .sidebar nav button {
-    min-width: 0;
-    min-height: 50px;
-    justify-content: center;
-    flex-direction: column;
-    gap: 3px;
-    border-radius: 6px;
-    padding: 4px 2px;
-    text-align: center;
-    font-size: 11px;
-    line-height: 1.15;
-  }
-
-  .sidebar nav button svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .sidebar nav .mobileSecondary {
-    display: none;
-  }
-
-  .sidebar nav .mobileMoreButton {
-    display: flex;
-  }
-
-  .mobileMorePanel {
-    position: fixed;
-    right: 8px;
-    bottom: calc(66px + env(safe-area-inset-bottom));
-    z-index: 33;
-    width: min(260px, calc(100vw - 16px));
-    display: none;
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 10px;
-    background: #ffffff;
-    border: 1px solid #dce4ea;
-    border-radius: 8px;
-    box-shadow: 0 18px 42px rgba(17, 24, 39, 0.24);
-  }
-
-  .mobileMorePanel.open {
-    display: grid;
-  }
-
-  .mobileMorePanel button {
-    min-height: 42px;
-    justify-content: flex-start;
-    gap: 10px;
-    color: #17212b;
-    background: transparent;
-    border-radius: 6px;
-    padding: 0 12px;
-  }
-
-  .mobileMorePanel button.active,
-  .mobileMorePanel button:hover {
-    background: #e9f5f3;
-    color: #16736f;
-  }
-
-  .modeSwitch,
-  .logout {
-    min-height: 38px;
-    min-width: 0;
-  }
-
-  .modeSwitch {
-    position: fixed;
-    top: 10px;
-    right: 12px;
-    z-index: 32;
-    width: 40px;
-    height: 40px;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: #314252;
-    padding: 0;
-  }
-
-  .modeSwitch span {
-    display: none;
-  }
-
-  .sidebar .logout {
-    display: none;
-  }
-
-  .main {
-    min-height: 100dvh;
-    padding: 74px 12px 152px;
-    overflow-x: hidden;
   }
 
   .pageHeader {
@@ -1377,8 +1132,7 @@ section {
     font-size: 22px;
   }
 
-  .dashboardChartGridPro,
-  .dashboardChartGrid {
+  .dashboardChartGridPro {
     grid-template-columns: 1fr;
     gap: 8px;
     margin-bottom: 12px;
@@ -1621,7 +1375,6 @@ section {
     padding: 0;
   }
 
-  .dark .mobileMorePanel button,
   .dark .mobileQuestionBar .ant-btn,
   .dark .mobileAnswerDrawerHeader .ant-btn {
     color: #e6edf3;

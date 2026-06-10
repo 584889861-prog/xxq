@@ -1,0 +1,20 @@
+import { z } from 'zod';
+import { PRACTICE_LIMITS } from '../constants.js';
+
+export const CREATE_PRACTICE_SCHEMA = z.object({
+  mode: z.enum(['sequential', 'random', 'chapter', 'knowledge', 'wrong', 'favorite', 'unattempted', 'highFrequency', 'highFrequencyWrong', 'reviewDue', 'cramPack', 'repeat']),
+  limit: z.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
+  chapter: z.string().optional(),
+  knowledgePoint: z.string().optional(),
+  type: z.string().optional(),
+  difficulty: z.string().optional(),
+  tag: z.string().optional(),
+  keyword: z.string().optional(),
+  skipMastered: z.boolean().optional(),
+});
+
+export const SUBMIT_ANSWER_SCHEMA = z.object({
+  questionId: z.number().int().positive(),
+  answers: z.array(z.string()).default([]),
+  elapsedSeconds: z.number().int().min(0).max(24 * 60 * 60).default(0),
+});

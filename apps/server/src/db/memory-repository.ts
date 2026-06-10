@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { buildHeuristicClassification } from '../core/classification.js';
+import { ConflictError } from '../core/errors.js';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
@@ -146,8 +147,9 @@ class MemoryRepository implements StudyRepository {
   }
 
   async searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]> {
+    const offset = input.offset ?? 0;
     return this.applyQuestionFilters(this.getAllQuestionsForUser(input.userId), input)
-      .slice(0, input.limit ?? 100);
+      .slice(offset, offset + (input.limit ?? 100));
   }
 
   async getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null> {
@@ -343,9 +345,7 @@ class MemoryRepository implements StudyRepository {
       throw new Error('Exam not found');
     }
     if (examSession.submittedAt) {
-      const duplicateSubmitError = new Error('Exam already submitted');
-      duplicateSubmitError.name = 'ConflictError';
-      throw duplicateSubmitError;
+      throw new ConflictError('Exam already submitted');
     }
 
     let correctCount = 0;
