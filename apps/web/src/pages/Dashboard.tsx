@@ -476,7 +476,7 @@ function getDashboardNetworkNodeStyle(nodeData: NodeData) {
     labelFontSize: 12,
     labelFontWeight: 700,
     labelLineHeight: 16,
-    labelPlacement: 'bottom',
+    labelPlacement: 'bottom' as const,
     labelOffsetY: 8,
   };
 }

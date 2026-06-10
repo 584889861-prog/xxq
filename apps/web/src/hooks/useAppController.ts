@@ -12,7 +12,7 @@ import {
   type User,
 } from '../api/client';
 import { AUTH_EXPIRED_MESSAGE_DURATION_SECONDS, AUTH_EXPIRED_MESSAGE_KEY } from '../appConstants';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS } from '../constants';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from '../constants';
 import type { ExamState, PracticeMode, PracticeRunMode, PracticeState, ViewName } from '../types';
 import { useAppFeedback } from './useAppFeedback';
 
@@ -102,11 +102,13 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
     setErrorMessage('');
     setMobileMenuOpen(false);
-    const defaultPracticeLimit = mode === 'wrong' || mode === 'favorite'
-      ? PRACTICE_LIMITS.WRONG_FAVORITE_MAX
-      : mode === 'cramPack'
-        ? PRACTICE_LIMITS.CRAM_PACK_MAX
-        : PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
+    const defaultPracticeLimit = mode === 'sequential'
+      ? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS
+      : mode === 'wrong' || mode === 'favorite'
+        ? PRACTICE_LIMITS.WRONG_FAVORITE_MAX
+        : mode === 'cramPack'
+          ? PRACTICE_LIMITS.CRAM_PACK_MAX
+          : PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
     const response = await apiRequest<{ session: PracticeSession }>('/api/practice/sessions', {
       method: 'POST',
       body: JSON.stringify({ mode, limit: defaultPracticeLimit, ...extra }),
