@@ -142,6 +142,7 @@ export function PracticePanel({
   const [aiContent, setAiContent] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [isAnswerDrawerOpen, setIsAnswerDrawerOpen] = useState(false);
+  const [isQuestionSheetOpen, setIsQuestionSheetOpen] = useState(false);
   const [answerResults, setAnswerResults] = useState<Record<number, { isCorrect: boolean }>>({});
   const [practiceSettings, setPracticeSettings] = useState<PracticeSettings>(loadPracticeSettings);
   const [isAnswerSubmitting, setIsAnswerSubmitting] = useState(false);
@@ -210,12 +211,12 @@ export function PracticePanel({
 
     if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
       event.preventDefault();
-      goToQuestion(currentIndex + 1);
+      goToAdjacentQuestion(1);
       return;
     }
     if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
       event.preventDefault();
-      goToQuestion(currentIndex - 1);
+      goToAdjacentQuestion(-1);
       return;
     }
     if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
@@ -260,9 +261,30 @@ export function PracticePanel({
     resetStudyModeRevealState();
   }
 
+  function getAdjacentQuestionIndex(step: -1 | 1): number | null {
+    const filteredPosition = filteredQuestionNavigationItems.findIndex((item) => item.index === currentIndex);
+    if (filteredPosition >= 0) {
+      return filteredQuestionNavigationItems[filteredPosition + step]?.index ?? null;
+    }
+    const targetIndex = currentIndex + step;
+    if (targetIndex < 0 || targetIndex >= practiceState.questions.length) {
+      return null;
+    }
+    return targetIndex;
+  }
+
+  function goToAdjacentQuestion(step: -1 | 1) {
+    const adjacentQuestionIndex = getAdjacentQuestionIndex(step);
+    if (adjacentQuestionIndex === null) {
+      return;
+    }
+    goToQuestion(adjacentQuestionIndex);
+  }
+
   function goToNextQuestionOrFinish() {
-    if (currentIndex < practiceState.questions.length - 1) {
-      goToQuestion(currentIndex + 1);
+    const nextQuestionIndex = getAdjacentQuestionIndex(1);
+    if (nextQuestionIndex !== null) {
+      goToQuestion(nextQuestionIndex);
       return;
     }
     setIsAnswerDrawerOpen(false);
@@ -334,7 +356,7 @@ export function PracticePanel({
     try {
       await apiRequest('/api/practice/progress', { method: 'DELETE' });
       await onRefresh();
-      message.success('练习进度已清空');
+      message.success('练习进度已清空，考试记录已保留');
       await onStartPractice('sequential', '顺序刷题');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '清空练习进度失败';
@@ -373,7 +395,7 @@ export function PracticePanel({
     }
     const updatedState = await updateState(currentQuestion.id, { mastery });
     if (updatedState && (isMemorizeMode || isSpeedMode)) {
-      goToQuestion(currentIndex + 1);
+      goToAdjacentQuestion(1);
     }
   }
 
@@ -498,13 +520,30 @@ export function PracticePanel({
       isQuestionVisibleByPracticeFilters(item, activeChapterFilter, activeTypeFilter, activeStatusFilter)
     ))
   ), [activeChapterFilter, activeStatusFilter, activeTypeFilter, questionNavigationItems]);
-  const answeredInCurrentGroupCount = questionNavigationItems.filter((item) => item.isAnswered).length;
-  const currentPositionPercent = practiceState.questions.length === 0
+  const displayTotalCount = filteredQuestionNavigationItems.length;
+  const currentFilteredPosition = filteredQuestionNavigationItems.findIndex((item) => item.index === currentIndex);
+  const currentDisplayPosition = currentFilteredPosition >= 0 ? currentFilteredPosition + 1 : 0;
+  const answeredInCurrentGroupCount = filteredQuestionNavigationItems.filter((item) => item.isAnswered).length;
+  const currentPositionPercent = displayTotalCount === 0
     ? 0
-    : Math.round(((currentIndex + 1) / practiceState.questions.length) * PERCENT_DENOMINATOR);
-  const answeredProgressPercent = practiceState.questions.length === 0
+    : Math.round((currentDisplayPosition / displayTotalCount) * PERCENT_DENOMINATOR);
+  const answeredProgressPercent = displayTotalCount === 0
     ? 0
-    : Math.round((answeredInCurrentGroupCount / practiceState.questions.length) * PERCENT_DENOMINATOR);
+    : Math.round((answeredInCurrentGroupCount / displayTotalCount) * PERCENT_DENOMINATOR);
+
+  useEffect(() => {
+    if (filteredQuestionNavigationItems.length === 0) {
+      return;
+    }
+    if (filteredQuestionNavigationItems.some((item) => item.index === currentIndex)) {
+      return;
+    }
+    const firstFilteredQuestion = filteredQuestionNavigationItems[0];
+    if (!firstFilteredQuestion) {
+      return;
+    }
+    goToQuestion(firstFilteredQuestion.index);
+  }, [currentIndex, filteredQuestionNavigationItems]);
 
   if (!currentQuestion) {
     return (
@@ -533,6 +572,8 @@ export function PracticePanel({
   const shouldRevealOptions = !isMemorizeMode || memorizeDisplayMode !== 'optionsMasked' || areOptionsRevealed;
   const canSubmitAnswer = hasSelectedAnswer(displayQuestion, selectedAnswers);
   const canShowAnswerDrawer = isMemorizeMode || hasSubmittedAnswer || showBatchAnswers;
+  const previousQuestionIndex = getAdjacentQuestionIndex(-1);
+  const nextQuestionIndex = getAdjacentQuestionIndex(1);
 
   function openAnswerDrawer() {
     if (isMemorizeMode) {
@@ -566,8 +607,8 @@ export function PracticePanel({
       <Spin fullscreen spinning={isAiLoading} tip="AI 生成中" />
       <PageHeader
         title={practiceState.title}
-        subtitle={`${currentIndex + 1}/${practiceState.questions.length}`}
-        action={<ProgressPill value={practiceState.questions.length === 0 ? 0 : Math.round(((currentIndex + 1) / practiceState.questions.length) * 100)} />}
+        subtitle={`${currentDisplayPosition || currentIndex + 1}/${displayTotalCount || practiceState.questions.length}`}
+        action={<ProgressPill value={currentPositionPercent} />}
       />
       <PracticeSettingsPanel
         practiceMode={practiceState.session.mode as PracticeMode}
@@ -577,6 +618,7 @@ export function PracticePanel({
         onSettingChange={updatePracticeSetting}
         onResetPracticeProgress={resetPracticeProgress}
       />
+      <div className="practiceWorkspace">
       <PracticeNavigationPanel
         activeChapterFilter={activeChapterFilter}
         activeStatusFilter={activeStatusFilter}
@@ -585,7 +627,9 @@ export function PracticePanel({
         answeredProgressPercent={answeredProgressPercent}
         chapterFilterOptions={chapterFilterOptions}
         currentIndex={currentIndex}
+        currentDisplayPosition={currentDisplayPosition}
         currentPositionPercent={currentPositionPercent}
+        displayTotalCount={displayTotalCount}
         filteredQuestionNavigationItems={filteredQuestionNavigationItems}
         jumpQuestionNumber={jumpQuestionNumber}
         totalCount={practiceState.questions.length}
@@ -596,7 +640,9 @@ export function PracticePanel({
         onStatusFilterChange={setActiveStatusFilter}
         onTypeFilterChange={setActiveTypeFilter}
         onJump={jumpToQuestionNumber}
+        onOpenQuestionSheet={() => setIsQuestionSheetOpen(true)}
       />
+      <div className="practiceQuestionColumn">
       <QuestionViewer
         question={displayQuestion}
         selectedAnswers={selectedAnswers}
@@ -677,18 +723,29 @@ export function PracticePanel({
             确定
           </AntdButton>
         )}
-      </div>
-      <div className="pager practicePager">
         <AntdButton
-          disabled={currentIndex === 0}
+          className="desktopInlinePagerButton"
+          disabled={previousQuestionIndex === null}
           icon={<LeftOutlined />}
-          onClick={() => goToQuestion(currentIndex - 1)}
+          onClick={() => goToAdjacentQuestion(-1)}
         >
           上一题
         </AntdButton>
         <AntdButton
-          disabled={currentIndex >= practiceState.questions.length - 1}
-          onClick={() => goToQuestion(currentIndex + 1)}
+          className="desktopInlinePagerButton"
+          disabled={nextQuestionIndex === null}
+          onClick={() => goToAdjacentQuestion(1)}
+        >
+          下一题 <RightOutlined />
+        </AntdButton>
+      </div>
+      <div className="pager practicePager">
+        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => goToAdjacentQuestion(-1)}>
+          上一题
+        </AntdButton>
+        <AntdButton
+          disabled={nextQuestionIndex === null}
+          onClick={() => goToAdjacentQuestion(1)}
         >
           下一题 <RightOutlined />
         </AntdButton>
@@ -753,8 +810,10 @@ export function PracticePanel({
           ),
         }]}
       />
+      </div>
+      </div>
       <div className="mobileQuestionBar">
-        <AntdButton disabled={currentIndex === 0} icon={<LeftOutlined />} onClick={() => goToQuestion(currentIndex - 1)}>
+        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => goToAdjacentQuestion(-1)}>
           上一题
         </AntdButton>
         {!isMemorizeMode && !hasSubmittedAnswer ? (
@@ -766,7 +825,7 @@ export function PracticePanel({
             解析
           </AntdButton>
         )}
-        <AntdButton disabled={currentIndex >= practiceState.questions.length - 1} onClick={() => goToQuestion(currentIndex + 1)}>
+        <AntdButton disabled={nextQuestionIndex === null} onClick={() => goToAdjacentQuestion(1)}>
           下一题 <RightOutlined />
         </AntdButton>
       </div>
@@ -781,7 +840,7 @@ export function PracticePanel({
           <div className="mobileAnswerSheetFooter">
             <AntdButton onClick={() => setIsAnswerDrawerOpen(false)}>关闭</AntdButton>
             <AntdButton type="primary" icon={<RightOutlined />} onClick={goToNextQuestionOrFinish}>
-              {currentIndex >= practiceState.questions.length - 1 ? '完成' : '下一题'}
+              {nextQuestionIndex === null ? '完成' : '下一题'}
             </AntdButton>
           </div>
         )}
@@ -791,6 +850,30 @@ export function PracticePanel({
           showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
           showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
         />
+      </Drawer>
+      <Drawer
+        className="mobileQuestionSheet"
+        title="题号导航"
+        placement="bottom"
+        height="70vh"
+        open={isQuestionSheetOpen}
+        onClose={() => setIsQuestionSheetOpen(false)}
+      >
+        <div className="mobileQuestionSheetGrid" aria-label="移动端题号导航答题卡">
+          {filteredQuestionNavigationItems.length === 0 && <span className="emptyText">当前筛选没有题目</span>}
+          {filteredQuestionNavigationItems.map((item) => (
+            <AntdButton
+              key={item.question.id}
+              className={getQuestionNavigationButtonClassName(item, currentIndex)}
+              onClick={() => {
+                goToQuestion(item.index);
+                setIsQuestionSheetOpen(false);
+              }}
+            >
+              {item.question.questionNumber}
+            </AntdButton>
+          ))}
+        </div>
       </Drawer>
     </section>
   );
@@ -804,7 +887,9 @@ function PracticeNavigationPanel({
   answeredProgressPercent,
   chapterFilterOptions,
   currentIndex,
+  currentDisplayPosition,
   currentPositionPercent,
+  displayTotalCount,
   filteredQuestionNavigationItems,
   jumpQuestionNumber,
   totalCount,
@@ -815,6 +900,7 @@ function PracticeNavigationPanel({
   onQuestionSelect,
   onStatusFilterChange,
   onTypeFilterChange,
+  onOpenQuestionSheet,
 }: {
   activeChapterFilter: string;
   activeStatusFilter: PracticeStatusFilter;
@@ -823,7 +909,9 @@ function PracticeNavigationPanel({
   answeredProgressPercent: number;
   chapterFilterOptions: PracticeFilterOption[];
   currentIndex: number;
+  currentDisplayPosition: number;
   currentPositionPercent: number;
+  displayTotalCount: number;
   filteredQuestionNavigationItems: QuestionNavigationItem[];
   jumpQuestionNumber: number | null;
   totalCount: number;
@@ -834,18 +922,19 @@ function PracticeNavigationPanel({
   onQuestionSelect: (index: number) => void;
   onStatusFilterChange: (value: PracticeStatusFilter) => void;
   onTypeFilterChange: (value: string) => void;
+  onOpenQuestionSheet: () => void;
 }) {
   return (
     <div className="practiceNavigatorPanel">
       <div className="practiceProgressDashboard">
         <div>
           <span>当前位置</span>
-          <strong>{currentIndex + 1}/{totalCount}</strong>
+          <strong>{currentDisplayPosition || 0}/{displayTotalCount}</strong>
           <Progress percent={currentPositionPercent} showInfo={false} strokeColor="#16736f" />
         </div>
         <div>
           <span>本组已答</span>
-          <strong>{answeredCount}/{totalCount}</strong>
+          <strong>{answeredCount}/{displayTotalCount}</strong>
           <Progress percent={answeredProgressPercent} showInfo={false} strokeColor="#16a34a" />
         </div>
       </div>
@@ -895,6 +984,9 @@ function PracticeNavigationPanel({
           </AntdButton>
         ))}
       </div>
+      <AntdButton className="mobileQuestionSheetButton" icon={<UnorderedListOutlined />} onClick={onOpenQuestionSheet}>
+        展开答题卡
+      </AntdButton>
     </div>
   );
 }
@@ -950,7 +1042,7 @@ function PracticeSettingsPanel({
       </div>
       <Popconfirm
         title="清空练习进度"
-        description="会清空顺序刷题、乱序刷题等练习记录，并从第 1 题重新开始。"
+        description="会清空顺序刷题、乱序刷题等练习记录，并从第 1 题重新开始；模拟考试记录会保留。"
         okText="清空"
         cancelText="取消"
         onConfirm={onResetPracticeProgress}

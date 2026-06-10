@@ -327,11 +327,11 @@ export function StudyPlanPanel({
         <AntdButton key="cram-pack" type="primary" icon={<StarOutlined />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包</AntdButton>
       </MotionList>
       <List
-        className="weakList"
+        className="weakList phaseList"
         dataSource={task?.phases ?? []}
         locale={{ emptyText: '暂无阶段安排' }}
         renderItem={(phase, phaseIndex) => (
-          <List.Item className="weakItem">
+          <List.Item className="weakItem phaseItem">
             <List.Item.Meta title={phase} />
             <Tag color="processing">阶段 {phaseIndex + 1}</Tag>
           </List.Item>

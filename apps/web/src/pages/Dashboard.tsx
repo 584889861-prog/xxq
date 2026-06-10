@@ -3,7 +3,7 @@ import {
   ReloadOutlined,
 } from '@ant-design/icons';
 import { Badge, List, Tag } from 'antd';
-import { Bar, Line, Liquid, Pie } from '@ant-design/charts';
+import { Line, Liquid, Pie } from '@ant-design/charts';
 import { NetworkGraph } from '@ant-design/graphs';
 import { ProCard } from '@ant-design/pro-components';
 import type { EdgeData, GraphData, NodeData } from '@antv/g6';
@@ -11,6 +11,7 @@ import type { CategoryResponse, StatsOverview } from '../api/client';
 import {
   CHART_COLORS,
 } from '../appConstants';
+import { ChapterAccuracyChart } from '../components/ChapterAccuracyChart';
 import { IconButton } from '../components/IconButton';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
@@ -27,7 +28,6 @@ const DASHBOARD_CHAPTER_CHART_LIMIT = 8;
 const DASHBOARD_EXAM_TREND_LIMIT = 8;
 const DASHBOARD_LIQUID_HEIGHT = 188;
 const DASHBOARD_RING_HEIGHT = 188;
-const DASHBOARD_BAR_HEIGHT = 248;
 const DASHBOARD_LINE_HEIGHT = 248;
 const DASHBOARD_NETWORK_HEIGHT = 258;
 const DASHBOARD_NETWORK_CORE_SIZE = 54;
@@ -290,28 +290,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       <ProCard key="chapters" className="dashboardCockpitCard dashboardChapterCard" title="章节正确率" bordered>
         {chapterChartData.length === 0 && <span className="emptyText">暂无章节数据</span>}
         {chapterChartData.length > 0 && (
-          <Bar
-            data={chapterChartData}
-            xField="correctRate"
-            yField="chapter"
-            height={DASHBOARD_BAR_HEIGHT}
-            colorField="chapter"
-            scale={{ x: { domain: [0, PERCENT_DENOMINATOR] } }}
-            axis={{
-              x: { title: false, labelFormatter: (value: number) => `${value}%` },
-              y: { title: false, labelAutoHide: false },
-            }}
-            label={{
-              text: (item: { correctRate: number }) => `${item.correctRate}%`,
-              position: 'right',
-            }}
-            tooltip={{
-              items: [
-                { field: 'correctRate', name: '正确率', valueFormatter: (value: number) => `${value}%` },
-                { field: 'answeredText', name: '已答/总题' },
-              ],
-            }}
-          />
+          <ChapterAccuracyChart data={chapterChartData} />
         )}
       </ProCard>
       <ProCard key="exams" className="dashboardCockpitCard dashboardExamCard" title="考试趋势" bordered>

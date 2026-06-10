@@ -988,11 +988,16 @@ class MySqlRepository implements StudyRepository {
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       LEFT JOIN (
+         SELECT DISTINCT question_id
+         FROM answer_records
+         WHERE user_id = ? AND source = ?
+       ) sequential_practice_answers ON sequential_practice_answers.question_id = q.id
        ${filters.whereSql}
-       ORDER BY CASE WHEN ${practiceAnswerExistsSql()} THEN 1 ELSE 0 END ASC,
+       ORDER BY CASE WHEN sequential_practice_answers.question_id IS NULL THEN 0 ELSE 1 END ASC,
                 q.question_number ASC
        LIMIT ?`,
-      [input.userId, ...filters.params, input.userId, normalizedLimit]
+      [input.userId, input.userId, ANSWER_SOURCE_PRACTICE, ...filters.params, normalizedLimit]
     );
     return rows.map((row) => Number(row.id));
   }
@@ -1487,16 +1492,6 @@ function cramPackWhereSql(): string {
     OR uqs.mastery IN ('不会', '模糊')
     OR ${highFrequencyExistsSql()}
     OR (uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW())
-  )`;
-}
-
-function practiceAnswerExistsSql(): string {
-  return `EXISTS (
-    SELECT 1
-    FROM answer_records sequential_answer_records
-    WHERE sequential_answer_records.user_id = ?
-      AND sequential_answer_records.question_id = q.id
-      AND sequential_answer_records.source = '${ANSWER_SOURCE_PRACTICE}'
   )`;
 }
 
