@@ -1,0 +1,2244 @@
+{
+  "cwd": "D:\\IDEA\\xqq\\apps\\web",
+  "pkg": {
+    "name": "@xqq-study/web",
+    "private": true,
+    "version": "0.1.0",
+    "type": "module",
+    "scripts": {
+      "predev": "npm run build -w @xqq-study/shared",
+      "dev": "umi dev",
+      "design:check": "node ../../scripts/check-frontend-design.mjs",
+      "prebuild": "npm run build -w @xqq-study/shared && npm run design:check",
+      "build": "tsc -p tsconfig.json --noEmit --incremental false && umi build",
+      "prepreview": "npm run build -w @xqq-study/shared",
+      "preview": "umi preview"
+    },
+    "dependencies": {
+      "@ant-design/charts": "^2.6.7",
+      "@ant-design/icons": "^5.6.1",
+      "@ant-design/pro-components": "^2.8.10",
+      "@xqq-study/shared": "0.1.0",
+      "antd": "^5.29.3",
+      "antd-mobile": "^5.42.3",
+      "react": "^19.0.0",
+      "react-dom": "^19.0.0",
+      "umi": "^4.6.61"
+    },
+    "devDependencies": {
+      "@types/react": "^19.0.1",
+      "@types/react-dom": "^19.0.2",
+      "typescript": "^5.7.2"
+    }
+  },
+  "pkgPath": "D:\\IDEA\\xqq\\apps\\web\\package.json",
+  "plugins": {
+    "@umijs/core/dist/service/servicePlugin": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "preset",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/core/dist/service/servicePlugin.js",
+      "id": "@umijs/core/dist/service/servicePlugin",
+      "key": "servicePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "preset",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/index.js",
+      "id": "@umijs/preset-umi",
+      "key": "umi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 10
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/registerMethods": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/registerMethods.js",
+      "id": "@umijs/preset-umi/dist/registerMethods",
+      "key": "registerMethods",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            1
+          ]
+        },
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "@umijs/did-you-know": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/did-you-know/dist/plugin.js",
+      "id": "@umijs/did-you-know",
+      "key": "umijsDidYouKnow",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            4
+          ]
+        },
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/404/404": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/404/404.js",
+      "id": "@umijs/preset-umi/dist/features/404/404",
+      "key": "404",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyRoutes": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/aiDev/aiDev": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev.js",
+      "id": "@umijs/preset-umi/dist/features/aiDev/aiDev",
+      "key": "aiDev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/appData/appData": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/appData/appData.js",
+      "id": "@umijs/preset-umi/dist/features/appData/appData",
+      "key": "appData",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            486
+          ]
+        },
+        "register": 44
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/appData/umiInfo": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/appData/umiInfo.js",
+      "id": "@umijs/preset-umi/dist/features/appData/umiInfo",
+      "key": "umiInfo",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/check/check": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/check/check.js",
+      "id": "@umijs/preset-umi/dist/features/check/check",
+      "key": "check",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheckConfig": [
+            0
+          ],
+          "onCheck": [
+            1
+          ]
+        },
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/check/babel722": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/check/babel722.js",
+      "id": "@umijs/preset-umi/dist/features/check/babel722",
+      "key": "babel722",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheck": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/codeSplitting/codeSplitting": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting.js",
+      "id": "@umijs/preset-umi/dist/features/codeSplitting/codeSplitting",
+      "key": "codeSplitting",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/configPlugins/configPlugins": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins.js",
+      "id": "@umijs/preset-umi/dist/features/configPlugins/configPlugins",
+      "key": "configPlugins",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            1
+          ]
+        },
+        "register": 10
+      },
+      "enableBy": "register"
+    },
+    "virtual: config-title": {
+      "id": "virtual: config-title",
+      "key": "title",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styles": {
+      "id": "virtual: config-styles",
+      "key": "styles",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-scripts": {
+      "id": "virtual: config-scripts",
+      "key": "scripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routes": {
+      "id": "virtual: config-routes",
+      "key": "routes",
+      "config": {
+        "onChange": "regenerateTmpFiles"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routeLoader": {
+      "id": "virtual: config-routeLoader",
+      "key": "routeLoader",
+      "config": {
+        "default": {
+          "moduleType": "esm"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-reactRouter5Compat": {
+      "id": "virtual: config-reactRouter5Compat",
+      "key": "reactRouter5Compat",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-presets": {
+      "id": "virtual: config-presets",
+      "key": "presets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-plugins": {
+      "id": "virtual: config-plugins",
+      "key": "plugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-npmClient": {
+      "id": "virtual: config-npmClient",
+      "key": "npmClient",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mountElementId": {
+      "id": "virtual: config-mountElementId",
+      "key": "mountElementId",
+      "config": {
+        "default": "root"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-metas": {
+      "id": "virtual: config-metas",
+      "key": "metas",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-links": {
+      "id": "virtual: config-links",
+      "key": "links",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-historyWithQuery": {
+      "id": "virtual: config-historyWithQuery",
+      "key": "historyWithQuery",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-history": {
+      "id": "virtual: config-history",
+      "key": "history",
+      "config": {
+        "default": {
+          "type": "browser"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-headScripts": {
+      "id": "virtual: config-headScripts",
+      "key": "headScripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esbuildMinifyIIFE": {
+      "id": "virtual: config-esbuildMinifyIIFE",
+      "key": "esbuildMinifyIIFE",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionRoutes": {
+      "id": "virtual: config-conventionRoutes",
+      "key": "conventionRoutes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionLayout": {
+      "id": "virtual: config-conventionLayout",
+      "key": "conventionLayout",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-base": {
+      "id": "virtual: config-base",
+      "key": "base",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-analyze": {
+      "id": "virtual: config-analyze",
+      "key": "analyze",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-writeToDisk": {
+      "id": "virtual: config-writeToDisk",
+      "key": "writeToDisk",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-transformRuntime": {
+      "id": "virtual: config-transformRuntime",
+      "key": "transformRuntime",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-theme": {
+      "id": "virtual: config-theme",
+      "key": "theme",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-targets": {
+      "id": "virtual: config-targets",
+      "key": "targets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgr": {
+      "id": "virtual: config-svgr",
+      "key": "svgr",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgo": {
+      "id": "virtual: config-svgo",
+      "key": "svgo",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-stylusLoader": {
+      "id": "virtual: config-stylusLoader",
+      "key": "stylusLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styleLoader": {
+      "id": "virtual: config-styleLoader",
+      "key": "styleLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspilerOptions": {
+      "id": "virtual: config-srcTranspilerOptions",
+      "key": "srcTranspilerOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspiler": {
+      "id": "virtual: config-srcTranspiler",
+      "key": "srcTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-sassLoader": {
+      "id": "virtual: config-sassLoader",
+      "key": "sassLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-runtimePublicPath": {
+      "id": "virtual: config-runtimePublicPath",
+      "key": "runtimePublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-purgeCSS": {
+      "id": "virtual: config-purgeCSS",
+      "key": "purgeCSS",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-publicPath": {
+      "id": "virtual: config-publicPath",
+      "key": "publicPath",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-proxy": {
+      "id": "virtual: config-proxy",
+      "key": "proxy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-postcssLoader": {
+      "id": "virtual: config-postcssLoader",
+      "key": "postcssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-outputPath": {
+      "id": "virtual: config-outputPath",
+      "key": "outputPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-normalCSSLoaderModules": {
+      "id": "virtual: config-normalCSSLoaderModules",
+      "key": "normalCSSLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mfsu": {
+      "id": "virtual: config-mfsu",
+      "key": "mfsu",
+      "config": {
+        "default": {
+          "strategy": "eager"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mdx": {
+      "id": "virtual: config-mdx",
+      "key": "mdx",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-manifest": {
+      "id": "virtual: config-manifest",
+      "key": "manifest",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-lessLoader": {
+      "id": "virtual: config-lessLoader",
+      "key": "lessLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifierOptions": {
+      "id": "virtual: config-jsMinifierOptions",
+      "key": "jsMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifier": {
+      "id": "virtual: config-jsMinifier",
+      "key": "jsMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-inlineLimit": {
+      "id": "virtual: config-inlineLimit",
+      "key": "inlineLimit",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-ignoreMomentLocale": {
+      "id": "virtual: config-ignoreMomentLocale",
+      "key": "ignoreMomentLocale",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-https": {
+      "id": "virtual: config-https",
+      "key": "https",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-hash": {
+      "id": "virtual: config-hash",
+      "key": "hash",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-forkTSChecker": {
+      "id": "virtual: config-forkTSChecker",
+      "key": "forkTSChecker",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-fastRefresh": {
+      "id": "virtual: config-fastRefresh",
+      "key": "fastRefresh",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraPostCSSPlugins": {
+      "id": "virtual: config-extraPostCSSPlugins",
+      "key": "extraPostCSSPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPresets": {
+      "id": "virtual: config-extraBabelPresets",
+      "key": "extraBabelPresets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPlugins": {
+      "id": "virtual: config-extraBabelPlugins",
+      "key": "extraBabelPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelIncludes": {
+      "id": "virtual: config-extraBabelIncludes",
+      "key": "extraBabelIncludes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-externals": {
+      "id": "virtual: config-externals",
+      "key": "externals",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esm": {
+      "id": "virtual: config-esm",
+      "key": "esm",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-devtool": {
+      "id": "virtual: config-devtool",
+      "key": "devtool",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-depTranspiler": {
+      "id": "virtual: config-depTranspiler",
+      "key": "depTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-define": {
+      "id": "virtual: config-define",
+      "key": "define",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-deadCode": {
+      "id": "virtual: config-deadCode",
+      "key": "deadCode",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssPublicPath": {
+      "id": "virtual: config-cssPublicPath",
+      "key": "cssPublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifierOptions": {
+      "id": "virtual: config-cssMinifierOptions",
+      "key": "cssMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifier": {
+      "id": "virtual: config-cssMinifier",
+      "key": "cssMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoaderModules": {
+      "id": "virtual: config-cssLoaderModules",
+      "key": "cssLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoader": {
+      "id": "virtual: config-cssLoader",
+      "key": "cssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-copy": {
+      "id": "virtual: config-copy",
+      "key": "copy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-checkDepCssModules": {
+      "id": "virtual: config-checkDepCssModules",
+      "key": "checkDepCssModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-chainWebpack": {
+      "id": "virtual: config-chainWebpack",
+      "key": "chainWebpack",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cacheDirectoryPath": {
+      "id": "virtual: config-cacheDirectoryPath",
+      "key": "cacheDirectoryPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-babelLoaderCustomize": {
+      "id": "virtual: config-babelLoaderCustomize",
+      "key": "babelLoaderCustomize",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoprefixer": {
+      "id": "virtual: config-autoprefixer",
+      "key": "autoprefixer",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoCSSModules": {
+      "id": "virtual: config-autoCSSModules",
+      "key": "autoCSSModules",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-alias": {
+      "id": "virtual: config-alias",
+      "key": "alias",
+      "config": {
+        "default": {
+          "umi": "@@/exports",
+          "react": "D:\\IDEA\\xqq\\apps\\web\\node_modules\\react",
+          "react-dom": "D:\\IDEA\\xqq\\apps\\web\\node_modules\\react-dom",
+          "react-router": "D:\\IDEA\\xqq\\node_modules\\@umijs\\preset-umi\\node_modules\\react-router",
+          "react-router-dom": "D:\\IDEA\\xqq\\node_modules\\@umijs\\preset-umi\\node_modules\\react-router-dom"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "@umijs/preset-umi/dist/features/crossorigin/crossorigin": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin.js",
+      "id": "@umijs/preset-umi/dist/features/crossorigin/crossorigin",
+      "key": "crossorigin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand.js",
+      "id": "@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand",
+      "key": "depsOnDemand",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            1
+          ]
+        },
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/devTool/devTool": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/devTool/devTool.js",
+      "id": "@umijs/preset-umi/dist/features/devTool/devTool",
+      "key": "devTool",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker.js",
+      "id": "@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker",
+      "key": "esbuildHelperChecker",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 142
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/esmi/esmi": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/esmi/esmi.js",
+      "id": "@umijs/preset-umi/dist/features/esmi/esmi",
+      "key": "esmi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 57
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/exportStatic/exportStatic": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic.js",
+      "id": "@umijs/preset-umi/dist/features/exportStatic/exportStatic",
+      "key": "exportStatic",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 30
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/favicons/favicons": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/favicons/favicons.js",
+      "id": "@umijs/preset-umi/dist/features/favicons/favicons",
+      "key": "favicons",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/helmet/helmet": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/helmet/helmet.js",
+      "id": "@umijs/preset-umi/dist/features/helmet/helmet",
+      "key": "helmet",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/icons/icons": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/icons/icons.js",
+      "id": "@umijs/preset-umi/dist/features/icons/icons",
+      "key": "icons",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/mock/mock": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/mock/mock.js",
+      "id": "@umijs/preset-umi/dist/features/mock/mock",
+      "key": "mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 49
+      }
+    },
+    "@umijs/preset-umi/dist/features/mpa/mpa": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/mpa/mpa.js",
+      "id": "@umijs/preset-umi/dist/features/mpa/mpa",
+      "key": "mpa",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/okam/okam": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/okam/okam.js",
+      "id": "@umijs/preset-umi/dist/features/okam/okam",
+      "key": "okam",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "@umijs/preset-umi/dist/features/overrides/overrides": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/overrides/overrides.js",
+      "id": "@umijs/preset-umi/dist/features/overrides/overrides",
+      "key": "overrides",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/phantomDependency/phantomDependency": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency.js",
+      "id": "@umijs/preset-umi/dist/features/phantomDependency/phantomDependency",
+      "key": "phantomDependency",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/polyfill/polyfill": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill.js",
+      "id": "@umijs/preset-umi/dist/features/polyfill/polyfill",
+      "key": "polyfill",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            1
+          ]
+        },
+        "register": 2
+      }
+    },
+    "@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill.js",
+      "id": "@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill",
+      "key": "publicPathPolyfill",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/prepare/prepare": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/prepare/prepare.js",
+      "id": "@umijs/preset-umi/dist/features/prepare/prepare",
+      "key": "prepare",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/routePrefetch/routePrefetch": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch.js",
+      "id": "@umijs/preset-umi/dist/features/routePrefetch/routePrefetch",
+      "key": "routePrefetch",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/stagewise/stagewise": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise.js",
+      "id": "@umijs/preset-umi/dist/features/stagewise/stagewise",
+      "key": "stagewise",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/terminal/terminal": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/terminal/terminal.js",
+      "id": "@umijs/preset-umi/dist/features/terminal/terminal",
+      "key": "terminal",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/tmpFiles/tmpFiles": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles.js",
+      "id": "@umijs/preset-umi/dist/features/tmpFiles/tmpFiles",
+      "key": "tmpFiles",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 6
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/clientLoader/clientLoader": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader.js",
+      "id": "@umijs/preset-umi/dist/features/clientLoader/clientLoader",
+      "key": "clientLoader",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/routeProps/routeProps": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps.js",
+      "id": "@umijs/preset-umi/dist/features/routeProps/routeProps",
+      "key": "routeProps",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "@umijs/preset-umi/dist/features/ssr/ssr": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/ssr/ssr.js",
+      "id": "@umijs/preset-umi/dist/features/ssr/ssr",
+      "key": "ssr",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/tmpFiles/configTypes": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes.js",
+      "id": "@umijs/preset-umi/dist/features/tmpFiles/configTypes",
+      "key": "configTypes",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/transform/transform": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/transform/transform.js",
+      "id": "@umijs/preset-umi/dist/features/transform/transform",
+      "key": "transform",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/lowImport/lowImport": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport.js",
+      "id": "@umijs/preset-umi/dist/features/lowImport/lowImport",
+      "key": "lowImport",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/vite/vite": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/vite/vite.js",
+      "id": "@umijs/preset-umi/dist/features/vite/vite",
+      "key": "vite",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/apiRoute/apiRoute": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute.js",
+      "id": "@umijs/preset-umi/dist/features/apiRoute/apiRoute",
+      "key": "apiRoute",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 8
+      }
+    },
+    "@umijs/preset-umi/dist/features/monorepo/redirect": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/monorepo/redirect.js",
+      "id": "@umijs/preset-umi/dist/features/monorepo/redirect",
+      "key": "monorepoRedirect",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 35
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/test/test": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/test/test.js",
+      "id": "@umijs/preset-umi/dist/features/test/test",
+      "key": "test",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "@umijs/preset-umi/dist/features/clickToComponent/clickToComponent": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent.js",
+      "id": "@umijs/preset-umi/dist/features/clickToComponent/clickToComponent",
+      "key": "clickToComponent",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/legacy/legacy": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/legacy/legacy.js",
+      "id": "@umijs/preset-umi/dist/features/legacy/legacy",
+      "key": "legacy",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose.js",
+      "id": "@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose",
+      "key": "classPropertiesLoose",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/webpack/webpack": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/webpack/webpack.js",
+      "id": "@umijs/preset-umi/dist/features/webpack/webpack",
+      "key": "preset-umi:webpack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "@umijs/preset-umi/dist/features/swc/swc": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/swc/swc.js",
+      "id": "@umijs/preset-umi/dist/features/swc/swc",
+      "key": "swc",
+      "config": {},
+      "time": {
+        "hooks": {
+          "addOnDemandDeps": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/features/ui/ui": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/ui/ui.js",
+      "id": "@umijs/preset-umi/dist/features/ui/ui",
+      "key": "ui",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      }
+    },
+    "@umijs/preset-umi/dist/features/mako/mako": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/mako/mako.js",
+      "id": "@umijs/preset-umi/dist/features/mako/mako",
+      "key": "mako",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/utoopack/utoopack": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack.js",
+      "id": "@umijs/preset-umi/dist/features/utoopack/utoopack",
+      "key": "utoopack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian.js",
+      "id": "@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian",
+      "key": "hmrGuardian",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      }
+    },
+    "@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad.js",
+      "id": "@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad",
+      "key": "routePreloadOnLoad",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 47
+      }
+    },
+    "@umijs/preset-umi/dist/features/forget/forget": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/forget/forget.js",
+      "id": "@umijs/preset-umi/dist/features/forget/forget",
+      "key": "forget",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "@umijs/preset-umi/dist/features/bundler/bundler": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/features/bundler/bundler.js",
+      "id": "@umijs/preset-umi/dist/features/bundler/bundler",
+      "key": "preset-umi:bundler",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/build": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/build.js",
+      "id": "@umijs/preset-umi/dist/commands/build",
+      "key": "build",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 7
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/config/config": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/config/config.js",
+      "id": "@umijs/preset-umi/dist/commands/config/config",
+      "key": "config",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 79
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/dev/dev": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/dev/dev.js",
+      "id": "@umijs/preset-umi/dist/commands/dev/dev",
+      "key": "dev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 92
+      }
+    },
+    "@umijs/preset-umi/dist/commands/help": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/help.js",
+      "id": "@umijs/preset-umi/dist/commands/help",
+      "key": "help",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/lint": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/lint.js",
+      "id": "@umijs/preset-umi/dist/commands/lint",
+      "key": "lint",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/setup": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/setup.js",
+      "id": "@umijs/preset-umi/dist/commands/setup",
+      "key": "setup",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/deadcode": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/deadcode.js",
+      "id": "@umijs/preset-umi/dist/commands/deadcode",
+      "key": "deadcode",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/version": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/version.js",
+      "id": "@umijs/preset-umi/dist/commands/version",
+      "key": "version",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/page": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/page.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/page",
+      "key": "generator:page",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 7
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/prettier": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/prettier.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/prettier",
+      "key": "generator:prettier",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/tsconfig": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/tsconfig",
+      "key": "generator:tsconfig",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/jest": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/jest.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/jest",
+      "key": "generator:jest",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/tailwindcss": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/tailwindcss",
+      "key": "generator:tailwindcss",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/dva": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/dva.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/dva",
+      "key": "generator:dva",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/component": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/component.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/component",
+      "key": "generator:component",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/mock": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/mock.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/mock",
+      "key": "generator:mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/cypress": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/cypress.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/cypress",
+      "key": "generator:cypress",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/api": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/api.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/api",
+      "key": "generator:api",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/generators/precommit": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/generators/precommit.js",
+      "id": "@umijs/preset-umi/dist/commands/generators/precommit",
+      "key": "generator:precommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/plugin": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/plugin.js",
+      "id": "@umijs/preset-umi/dist/commands/plugin",
+      "key": "command:plugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/verify-commit": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/verify-commit.js",
+      "id": "@umijs/preset-umi/dist/commands/verify-commit",
+      "key": "verifyCommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/preview": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/preview.js",
+      "id": "@umijs/preset-umi/dist/commands/preview",
+      "key": "preview",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 68
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi/dist/commands/mfsu/mfsu": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu.js",
+      "id": "@umijs/preset-umi/dist/commands/mfsu/mfsu",
+      "key": "mfsu-cli",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "@umijs/plugin-run": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/plugin-run/dist/index.js",
+      "id": "@umijs/plugin-run",
+      "key": "run",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 7
+      },
+      "enableBy": "register"
+    },
+    "@umijs/core/dist/service/generatePlugin": {
+      "cwd": "D:\\IDEA\\xqq\\apps\\web",
+      "type": "plugin",
+      "path": "D:/IDEA/xqq/node_modules/@umijs/core/dist/service/generatePlugin.js",
+      "id": "@umijs/core/dist/service/generatePlugin",
+      "key": "generatePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    }
+  },
+  "presets": [],
+  "name": "setup",
+  "args": {
+    "_": []
+  },
+  "userConfig": {
+    "npmClient": "npm",
+    "title": "背题刷题",
+    "history": {
+      "type": "browser"
+    },
+    "proxy": {
+      "/api": {
+        "target": "http://127.0.0.1:3001",
+        "changeOrigin": true
+      },
+      "/question-images": {
+        "target": "http://127.0.0.1:3001",
+        "changeOrigin": true
+      }
+    },
+    "routes": [
+      {
+        "path": "/",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/dashboard",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/practice",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/wrong",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/favorite",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/exam",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/stats",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/bank",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/plan",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "*",
+        "component": "@/pages/AppPage"
+      }
+    ]
+  },
+  "mainConfigFile": "D:\\IDEA\\xqq\\apps\\web\\config\\config.ts",
+  "config": {
+    "routeLoader": {
+      "moduleType": "esm"
+    },
+    "mountElementId": "root",
+    "history": {
+      "type": "browser"
+    },
+    "base": "/",
+    "svgr": {},
+    "publicPath": "/",
+    "mfsu": {
+      "strategy": "eager"
+    },
+    "ignoreMomentLocale": true,
+    "externals": {},
+    "autoCSSModules": true,
+    "alias": {
+      "umi": "@@/exports",
+      "react": "D:\\IDEA\\xqq\\apps\\web\\node_modules\\react",
+      "react-dom": "D:\\IDEA\\xqq\\apps\\web\\node_modules\\react-dom",
+      "react-router": "D:\\IDEA\\xqq\\node_modules\\@umijs\\preset-umi\\node_modules\\react-router",
+      "react-router-dom": "D:\\IDEA\\xqq\\node_modules\\@umijs\\preset-umi\\node_modules\\react-router-dom",
+      "@": "D:/IDEA/xqq/apps/web/src",
+      "@@": "D:/IDEA/xqq/apps/web/src/.umi",
+      "regenerator-runtime": "D:\\IDEA\\xqq\\node_modules\\regenerator-runtime"
+    },
+    "npmClient": "npm",
+    "title": "背题刷题",
+    "proxy": {
+      "/api": {
+        "target": "http://127.0.0.1:3001",
+        "changeOrigin": true
+      },
+      "/question-images": {
+        "target": "http://127.0.0.1:3001",
+        "changeOrigin": true
+      }
+    },
+    "routes": [
+      {
+        "path": "/",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/dashboard",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/practice",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/wrong",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/favorite",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/exam",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/stats",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/bank",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "/plan",
+        "component": "@/pages/AppPage"
+      },
+      {
+        "path": "*",
+        "component": "@/pages/AppPage"
+      }
+    ],
+    "targets": {
+      "chrome": 80
+    }
+  },
+  "routes": {
+    "1": {
+      "path": "/",
+      "file": "@/pages/AppPage.tsx",
+      "id": "1",
+      "absPath": "/",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "2": {
+      "path": "/dashboard",
+      "file": "@/pages/AppPage.tsx",
+      "id": "2",
+      "absPath": "/dashboard",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "3": {
+      "path": "/practice",
+      "file": "@/pages/AppPage.tsx",
+      "id": "3",
+      "absPath": "/practice",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "4": {
+      "path": "/wrong",
+      "file": "@/pages/AppPage.tsx",
+      "id": "4",
+      "absPath": "/wrong",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "5": {
+      "path": "/favorite",
+      "file": "@/pages/AppPage.tsx",
+      "id": "5",
+      "absPath": "/favorite",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "6": {
+      "path": "/exam",
+      "file": "@/pages/AppPage.tsx",
+      "id": "6",
+      "absPath": "/exam",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "7": {
+      "path": "/stats",
+      "file": "@/pages/AppPage.tsx",
+      "id": "7",
+      "absPath": "/stats",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "8": {
+      "path": "/bank",
+      "file": "@/pages/AppPage.tsx",
+      "id": "8",
+      "absPath": "/bank",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "9": {
+      "path": "/plan",
+      "file": "@/pages/AppPage.tsx",
+      "id": "9",
+      "absPath": "/plan",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    },
+    "10": {
+      "path": "*",
+      "file": "@/pages/AppPage.tsx",
+      "id": "10",
+      "absPath": "/*",
+      "__content": "import { RootApp } from '../RootApp';\n\nexport default RootApp;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/IDEA/xqq/apps/web/src/pages/AppPage.tsx"
+    }
+  },
+  "apiRoutes": {
+    "client": {
+      "path": "client",
+      "id": "client",
+      "file": "client.ts",
+      "absPath": "/client",
+      "__content": "export interface User {\n  id: number;\n  username: string;\n}\n\nexport interface QuestionOption {\n  key: string;\n  text: string;\n  html: string;\n  isReference: boolean;\n  /**\n   * 选项专属图片列表,正常由后端填充,前端渲染时保留字段回退\n   */\n  images: QuestionImage[];\n}\n\nexport interface QuestionImage {\n  field: string;\n  url: string;\n  relativePath: string;\n  localPath: string;\n  publicPath: string;\n}\n\nexport interface QuestionState {\n  questionId: number;\n  isFavorite: boolean;\n  isImportant: boolean;\n  mastery: '掌握' | '模糊' | '不会' | null;\n  reviewLevel: number;\n  nextReviewAt: string | null;\n  wrongCount: number;\n  correctCount: number;\n  answeredCount: number;\n  lastAnsweredAt: string | null;\n}\n\nexport interface StudyQuestion {\n  id: number;\n  questionNumber: number;\n  type: string;\n  question: string;\n  questionHtml: string;\n  options: QuestionOption[];\n  answerConstraint: string | null;\n  images: QuestionImage[];\n  chapter: string;\n  knowledgePoint: string;\n  difficulty: string;\n  source: string;\n  tags: string[];\n  state: QuestionState;\n  referenceAnswer?: string;\n  answerText?: string;\n  answerHtml?: string;\n  explanation?: string;\n  explanationHtml?: string;\n}\n\nexport interface PracticeSession {\n  id: number;\n  mode: string;\n  questionIds: number[];\n  createdAt: string;\n}\n\nexport interface ExamSession {\n  id: number;\n  questionIds: number[];\n  durationMinutes: number;\n  startedAt: string;\n  submittedAt: string | null;\n}\n\nexport interface ExamReport {\n  examId: number;\n  totalQuestions: number;\n  correctCount: number;\n  score: number;\n  elapsedSeconds: number;\n  wrongQuestionIds: number[];\n}\n\nexport interface CategoryResponse {\n  chapters: Array<{ name: string; questionCount: number; answered: number; correctRate: number }>;\n  questionTypes: Array<{ type: string; questionCount: number }>;\n  difficulties: Array<{ difficulty: string; questionCount: number }>;\n}\n\nexport interface StatsOverview {\n  totalAnswered: number;\n  correctRate: number;\n  wrongCount: number;\n  favoriteCount: number;\n  todayAnswered: number;\n  averageElapsedSeconds: number;\n  chapterAccuracy: Array<{ chapter: string; answered: number; correctRate: number }>;\n  weakKnowledgePoints: Array<{ knowledgePoint: string; wrongCount: number; answered: number }>;\n  examTrend: Array<{ examId: number; score: number; submittedAt: string }>;\n  highFrequencyWrongCount: number;\n  streakDays: number;\n  progressPercent: number;\n}\n\nexport interface StudyPlan {\n  examDate: string;\n  dailyGoal: number;\n  targetScore: number;\n  reminderTime: string | null;\n  updatedAt: string;\n}\n\nexport interface TodayStudyTask {\n  dailyQuestionGoal: number;\n  remainingDays: number;\n  todayDueCount: number;\n  unattemptedCount: number;\n  phases: string[];\n  summary: string;\n}\n\nexport interface QuestionInteraction {\n  id: number;\n  questionId: number;\n  userId: number;\n  content: string;\n  createdAt: string;\n}\n\nexport interface QuestionInteractions {\n  notes: QuestionInteraction[];\n  feedback: QuestionInteraction[];\n  comments: QuestionInteraction[];\n}\n\ntype AuthExpiredListener = (message: string) => void;\n\nconst AUTH_EXPIRED_STATUS = 401;\nconst AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';\nconst DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';\nconst STREAM_REQUEST_FAILURE_MESSAGE = '流式请求失败';\nconst AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);\nconst authExpiredListeners = new Set<AuthExpiredListener>();\n\nexport class ApiRequestError extends Error {\n  constructor(\n    message: string,\n    readonly status: number,\n    readonly body: unknown\n  ) {\n    super(message);\n    this.name = 'ApiRequestError';\n  }\n}\n\nexport function subscribeAuthExpired(listener: AuthExpiredListener): () => void {\n  authExpiredListeners.add(listener);\n  return () => {\n    authExpiredListeners.delete(listener);\n  };\n}\n\nexport async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {\n  const response = await fetch(path, {\n    ...init,\n    credentials: 'include',\n    headers: {\n      'Content-Type': 'application/json',\n      ...(init.headers ?? {}),\n    },\n  });\n\n  if (!response.ok) {\n    const errorBody = await response.json().catch(() => ({ message: DEFAULT_REQUEST_FAILURE_MESSAGE }));\n    const errorMessage = getErrorMessage(errorBody);\n    if (response.status === AUTH_EXPIRED_STATUS && !AUTH_STATUS_SILENT_PATHS.has(path)) {\n      notifyAuthExpired(errorMessage || AUTH_EXPIRED_MESSAGE);\n    }\n    throw new ApiRequestError(errorMessage, response.status, errorBody);\n  }\n\n  return response.json() as Promise<T>;\n}\n\nexport async function apiStreamText(\n  path: string,\n  init: RequestInit = {},\n  onContent?: (content: string) => void\n): Promise<string> {\n  const response = await fetch(path, {\n    ...init,\n    credentials: 'include',\n    headers: {\n      'Content-Type': 'application/json',\n      Accept: 'text/event-stream',\n      ...(init.headers ?? {}),\n    },\n  });\n\n  if (!response.ok) {\n    const errorBody = await response.json().catch(() => ({ message: STREAM_REQUEST_FAILURE_MESSAGE }));\n    const errorMessage = getErrorMessage(errorBody);\n    if (response.status === AUTH_EXPIRED_STATUS && !AUTH_STATUS_SILENT_PATHS.has(path)) {\n      notifyAuthExpired(errorMessage || AUTH_EXPIRED_MESSAGE);\n    }\n    throw new ApiRequestError(errorMessage, response.status, errorBody);\n  }\n\n  if (!response.body) {\n    throw new ApiRequestError(STREAM_REQUEST_FAILURE_MESSAGE, response.status, null);\n  }\n\n  const reader = response.body.getReader();\n  const decoder = new TextDecoder();\n  let bufferedText = '';\n  let streamedContent = '';\n\n  while (true) {\n    const { done, value } = await reader.read();\n    bufferedText += decoder.decode(value, { stream: !done });\n    const rawEvents = bufferedText.split(/\\r?\\n\\r?\\n/u);\n    bufferedText = rawEvents.pop() ?? '';\n\n    for (const rawEvent of rawEvents) {\n      const shouldStop = consumeServerSentEvent(rawEvent, (chunk) => {\n        streamedContent += chunk;\n        onContent?.(streamedContent);\n      });\n      if (shouldStop) {\n        return streamedContent;\n      }\n    }\n\n    if (done) {\n      break;\n    }\n  }\n\n  if (bufferedText.trim()) {\n    consumeServerSentEvent(bufferedText, (chunk) => {\n      streamedContent += chunk;\n      onContent?.(streamedContent);\n    });\n  }\n\n  return streamedContent;\n}\n\nfunction getErrorMessage(errorBody: unknown): string {\n  if (isErrorBody(errorBody) && errorBody.message.trim().length > 0) {\n    return errorBody.message;\n  }\n\n  return DEFAULT_REQUEST_FAILURE_MESSAGE;\n}\n\nfunction consumeServerSentEvent(rawEvent: string, onChunk: (chunk: string) => void): boolean {\n  const event = parseServerSentEvent(rawEvent);\n  if (!event) {\n    return false;\n  }\n\n  if (event.eventName === 'done') {\n    return true;\n  }\n\n  if (event.eventName === 'error') {\n    const errorBody = parseEventData(event.data);\n    throw new ApiRequestError(getErrorMessage(errorBody), 500, errorBody);\n  }\n\n  if (event.eventName === 'chunk') {\n    const eventBody = parseEventData(event.data);\n    if (isStreamChunkBody(eventBody)) {\n      onChunk(eventBody.content);\n    }\n  }\n\n  return false;\n}\n\nfunction parseServerSentEvent(rawEvent: string): { eventName: string; data: string } | null {\n  const dataLines: string[] = [];\n  let eventName = 'message';\n\n  for (const line of rawEvent.split(/\\r?\\n/u)) {\n    if (!line || line.startsWith(':')) {\n      continue;\n    }\n\n    const separatorIndex = line.indexOf(':');\n    const fieldName = separatorIndex === -1 ? line : line.slice(0, separatorIndex);\n    let fieldValue = separatorIndex === -1 ? '' : line.slice(separatorIndex + 1);\n    if (fieldValue.startsWith(' ')) {\n      fieldValue = fieldValue.slice(1);\n    }\n\n    if (fieldName === 'event') {\n      eventName = fieldValue;\n    }\n    if (fieldName === 'data') {\n      dataLines.push(fieldValue);\n    }\n  }\n\n  if (dataLines.length === 0) {\n    return null;\n  }\n\n  return {\n    eventName,\n    data: dataLines.join('\\n'),\n  };\n}\n\nfunction parseEventData(data: string): unknown {\n  try {\n    return JSON.parse(data) as unknown;\n  } catch {\n    return { message: STREAM_REQUEST_FAILURE_MESSAGE };\n  }\n}\n\nfunction isStreamChunkBody(value: unknown): value is { content: string } {\n  return Boolean(\n    value\n    && typeof value === 'object'\n    && 'content' in value\n    && typeof (value as { content: unknown }).content === 'string'\n  );\n}\n\nfunction isErrorBody(value: unknown): value is { message: string } {\n  return Boolean(\n    value\n    && typeof value === 'object'\n    && 'message' in value\n    && typeof (value as { message: unknown }).message === 'string'\n  );\n}\n\nfunction notifyAuthExpired(message: string): void {\n  for (const listener of authExpiredListeners) {\n    listener(message || AUTH_EXPIRED_MESSAGE);\n  }\n}\n"
+    }
+  },
+  "hasSrcDir": true,
+  "npmClient": "npm",
+  "umi": {
+    "version": "4.6.61",
+    "name": "Umi",
+    "importSource": "umi",
+    "cliName": "umi"
+  },
+  "bundleStatus": {
+    "done": false
+  },
+  "mfsuBundleStatus": {
+    "done": false
+  },
+  "react": {
+    "version": "19.2.7",
+    "path": "D:\\IDEA\\xqq\\apps\\web\\node_modules\\react"
+  },
+  "react-dom": {
+    "version": "19.2.7",
+    "path": "D:\\IDEA\\xqq\\apps\\web\\node_modules\\react-dom"
+  },
+  "appJS": {
+    "path": "D:\\IDEA\\xqq\\apps\\web\\src\\app.tsx",
+    "exports": [
+      "rootContainer"
+    ]
+  },
+  "locale": "zh-CN",
+  "globalCSS": [],
+  "globalJS": [],
+  "overridesCSS": [],
+  "bundler": "webpack",
+  "git": {
+    "originUrl": "git@codeup.aliyun.com:6a21551a0528ac04c961e54a/xxq.git"
+  },
+  "framework": "react",
+  "typescript": {
+    "tsVersion": "5.9.3",
+    "tslibVersion": "2.8.1"
+  },
+  "faviconFiles": []
+}
