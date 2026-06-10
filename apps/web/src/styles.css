@@ -263,6 +263,153 @@ button:not(.ant-btn):not(.adm-button) {
   margin-top: 0;
 }
 
+.motionPageEnter {
+  animation: motionPageEnter 260ms ease-out both;
+}
+
+.motionListEnter > * {
+  animation: motionListFromBottom 240ms ease-out both;
+}
+
+.motionList-alpha > * {
+  animation-name: motionListAlpha;
+}
+
+.motionList-left > * {
+  animation-name: motionListFromLeft;
+}
+
+.motionList-right > * {
+  animation-name: motionListFromRight;
+}
+
+.motionList-top > * {
+  animation-name: motionListFromTop;
+}
+
+.motionList-scale > * {
+  animation-name: motionListScale;
+}
+
+.motionListEnter > *:nth-child(2) {
+  animation-delay: 36ms;
+}
+
+.motionListEnter > *:nth-child(3) {
+  animation-delay: 72ms;
+}
+
+.motionListEnter > *:nth-child(4) {
+  animation-delay: 108ms;
+}
+
+.motionListEnter > *:nth-child(5) {
+  animation-delay: 144ms;
+}
+
+.motionListEnter > *:nth-child(6) {
+  animation-delay: 180ms;
+}
+
+.motionValueEnter {
+  display: inline-block;
+  animation: motionValueEnter 220ms ease-out both;
+}
+
+@keyframes motionPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motionListAlpha {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motionListFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motionListFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motionListFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes motionListFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes motionListScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes motionValueEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 section {
   max-width: 1180px;
   margin: 0 auto;
@@ -945,6 +1092,23 @@ section {
   min-width: 0;
   display: grid;
   gap: 12px;
+}
+
+.questionTable {
+  max-height: calc(100vh - 210px);
+  overflow: auto;
+}
+
+.questionTableRow {
+  cursor: pointer;
+}
+
+.questionTableRow.active > td {
+  border-color: #16736f;
+}
+
+.questionTableRow.active > td:first-child {
+  box-shadow: inset 3px 0 0 #16736f;
 }
 
 .questionList {

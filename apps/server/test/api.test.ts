@@ -78,6 +78,24 @@ describe('api', () => {
     expect(JSON.stringify(response.body)).not.toContain('secret');
   });
 
+  it('serves OpenAPI JSON and Swagger UI', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+
+    const documentResponse = await request(app).get('/api-docs/openapi.json').expect(200);
+    const uiResponse = await request(app)
+      .get('/api-docs')
+      .expect(200)
+      .expect('Content-Type', /html/);
+
+    expect(documentResponse.body.openapi).toBe('3.0.0');
+    expect(documentResponse.body.paths['/api/auth/login'].post.requestBody).toBeDefined();
+    expect(documentResponse.body.paths['/api/questions/{id}/state'].patch.security).toEqual([{ SessionCookie: [] }]);
+    expect(documentResponse.body.components.securitySchemes.SessionCookie.in).toBe('cookie');
+    expect(uiResponse.text).toContain('小七巧刷题 API 文档');
+    expect(uiResponse.text).toContain('swagger-ui');
+    expect(uiResponse.headers['content-security-policy']).toContain("script-src 'self' 'unsafe-inline'");
+  });
+
   it('reports service and database health', async () => {
     const app = createApp({
       repository,
@@ -135,6 +153,10 @@ describe('api', () => {
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
 
     const missingQuestionResponse = await agent.get('/api/questions/999').expect(404);
+    const missingQuestionStateResponse = await agent
+      .patch('/api/questions/999/state')
+      .send({ isFavorite: true })
+      .expect(404);
     const invalidPracticeResponse = await agent
       .post('/api/practice/sessions')
       .send({ mode: 'random', limit: 0 })
@@ -145,6 +167,7 @@ describe('api', () => {
       .expect(400);
 
     expect(missingQuestionResponse.body.message).toContain('题目不存在');
+    expect(missingQuestionStateResponse.body.message).toContain('题目不存在');
     expect(invalidPracticeResponse.body.issues.length).toBeGreaterThan(0);
     expect(missingPracticeSessionResponse.body.message).toContain('Question is not part');
   });

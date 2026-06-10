@@ -1,12 +1,12 @@
 
 import type { ReactNode } from 'react';
+import { LogoutOutlined, MoonOutlined, SafetyCertificateOutlined, SunOutlined } from '@ant-design/icons';
 import { Breadcrumb, Button as AntdButton, Tag } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
 import { Button as MobileButton, NavBar, TabBar } from 'antd-mobile';
-import { LogOut, Moon, ShieldCheck, Sun } from 'lucide-react';
 import type { User } from '../api/client';
 import type { ViewName } from '../types';
-import { getNavigationLabel, NAVIGATION_ITEMS } from './navigation';
+import { getNavigationLabel, getViewPath, NAVIGATION_ITEMS } from './navigation';
 
 export function DesktopAppShell({
   activeView,
@@ -29,7 +29,7 @@ export function DesktopAppShell({
   const route = {
     path: '/',
     routes: NAVIGATION_ITEMS.map((item) => ({
-      path: `/${item.key}`,
+      path: getViewPath(item.key),
       key: item.key,
       name: item.label,
       icon: item.icon,
@@ -40,9 +40,9 @@ export function DesktopAppShell({
     <div className={darkMode ? 'proAppShell dark' : 'proAppShell'}>
       <ProLayout
         title="HCIP 安全刷题"
-        logo={<ShieldCheck size={24} />}
+        logo={<SafetyCertificateOutlined style={{ fontSize: 24 }} />}
         route={route}
-        location={{ pathname: `/${activeView}` }}
+        location={{ pathname: getViewPath(activeView) }}
         menu={{ type: 'group' }}
         menuItemRender={(item: MenuDataItem, dom: ReactNode) => {
           const viewName = item.key as ViewName | undefined;
@@ -60,12 +60,12 @@ export function DesktopAppShell({
           <AntdButton
             key="theme"
             type="text"
-            icon={darkMode ? <Sun size={17} /> : <Moon size={17} />}
+            icon={darkMode ? <SunOutlined /> : <MoonOutlined />}
             onClick={onToggleDarkMode}
           >
             {darkMode ? '日间' : '夜间'}
           </AntdButton>,
-          <AntdButton key="logout" type="text" icon={<LogOut size={17} />} onClick={() => void onLogout()}>
+          <AntdButton key="logout" type="text" icon={<LogoutOutlined />} onClick={() => void onLogout()}>
             退出
           </AntdButton>,
         ]}
@@ -113,10 +113,10 @@ export function MobileAppShell({
         right={(
           <div className="mobileShellActions">
             <MobileButton size="mini" fill="none" onClick={onToggleDarkMode}>
-              {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+              {darkMode ? <SunOutlined /> : <MoonOutlined />}
             </MobileButton>
             <MobileButton size="mini" fill="none" onClick={() => void onLogout()}>
-              <LogOut size={17} />
+              <LogoutOutlined />
             </MobileButton>
           </div>
         )}

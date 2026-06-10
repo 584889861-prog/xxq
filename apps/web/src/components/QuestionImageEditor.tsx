@@ -1,6 +1,6 @@
 
+import { DeleteOutlined, PictureOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Image, Input, Popconfirm, Select, Tooltip } from 'antd';
-import { ImageIcon, Plus, Trash2 } from 'lucide-react';
 import type { QuestionImage } from '../api/client';
 import { IMAGE_RELATIVE_PATH_PATTERN, QUESTION_IMAGE_FIELD_OPTIONS } from '../appConstants';
 
@@ -41,9 +41,9 @@ export function QuestionImageEditor({ images, onChange }: { images: QuestionImag
   return (
     <div className="imageEditor">
       <div className="editorSectionTitle">
-        <span><ImageIcon size={17} /> 图片</span>
+        <span><PictureOutlined /> 图片</span>
         <Tooltip title="添加图片">
-          <AntdButton type="text" icon={<Plus size={17} />} onClick={addImage} aria-label="添加图片" />
+          <AntdButton type="text" icon={<PlusOutlined />} onClick={addImage} aria-label="添加图片" />
         </Tooltip>
       </div>
       {images.map((image, imageIndex) => (
@@ -68,7 +68,7 @@ export function QuestionImageEditor({ images, onChange }: { images: QuestionImag
             cancelText="取消"
             onConfirm={() => removeImage(imageIndex)}
           >
-            <AntdButton type="text" danger icon={<Trash2 size={17} />} aria-label="删除图片" />
+            <AntdButton type="text" danger icon={<DeleteOutlined />} aria-label="删除图片" />
           </Popconfirm>
         </div>
       ))}

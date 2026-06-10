@@ -14,6 +14,7 @@ import { SESSION_COOKIE_MAX_AGE_MS, SESSION_COOKIE_NAME } from './middleware/aut
 import { createAiRouter } from './routes/ai.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createConfigRouter } from './routes/config.js';
+import { createDocsRouter } from './routes/docs.js';
 import { createExamRouter } from './routes/exam.js';
 import { createHealthRouter } from './routes/health.js';
 import { createPracticeRouter } from './routes/practice.js';
@@ -75,6 +76,7 @@ export function createApp(input: CreateAppInput): express.Express {
   }));
   app.use(cors({ origin: false }));
   app.use(compression());
+  app.use(createDocsRouter());
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use(session({
     name: SESSION_COOKIE_NAME,

@@ -1,6 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { ReloadOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Result } from 'antd';
-import { RefreshCcw } from 'lucide-react';
 
 interface AppErrorBoundaryState {
   hasError: boolean;
@@ -28,7 +28,7 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, AppErro
             title="页面出错"
             subTitle="当前页面遇到异常，请刷新后重试。"
             extra={(
-              <AntdButton type="primary" icon={<RefreshCcw size={18} />} onClick={() => window.location.reload()}>
+              <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
                 刷新页面
               </AntdButton>
             )}

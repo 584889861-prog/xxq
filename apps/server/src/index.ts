@@ -1,46 +1,21 @@
-import { createApp } from './app.js';
-import { createOpenAiCompatibleAssistant } from './ai/openai-compatible-client.js';
-import { loadConfig } from './config.js';
-import { createMySqlPool, createMySqlSessionStore, getMySqlPoolMetrics } from './db/connection.js';
-import { createMySqlRepository } from './db/mysql-repository.js';
+import 'reflect-metadata';
+import { NestFactory } from '@nestjs/core';
+import type { AppConfig } from './config.js';
 import { logger } from './infra/logger.js';
-import { registerGracefulShutdown } from './infra/shutdown.js';
-import { SESSION_COOKIE_MAX_AGE_MS } from './middleware/auth.js';
+import { AppModule } from './nest/app.module.js';
+import { APP_CONFIG } from './nest/tokens.js';
 
-const config = loadConfig();
-const pool = createMySqlPool(config.database);
-const repository = createMySqlRepository(pool);
-const sessionStore = createMySqlSessionStore(pool, SESSION_COOKIE_MAX_AGE_MS);
-const aiAssistant = config.ai ? createOpenAiCompatibleAssistant(config.ai) : undefined;
-const app = createApp({
-  repository,
-  sessionSecret: config.sessionSecret,
-  questionImagesDir: config.questionImagesDir,
-  aiAssistant,
-  sessionStore,
-  secureCookies: process.env.NODE_ENV === 'production',
-  trustProxy: process.env.NODE_ENV === 'production' ? 1 : undefined,
-  healthCheck: async () => {
-    await pool.query('SELECT 1');
-    return {
-      pool: getMySqlPoolMetrics(pool),
-    };
-  },
-});
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(AppModule, { logger: false });
+  app.enableShutdownHooks();
 
-const server = app.listen(config.port, config.host, () => {
-  logger.info({ host: config.host, port: config.port }, 'xqq-study server listening');
-});
+  const config = app.get<AppConfig>(APP_CONFIG);
+  await app.listen(config.port, config.host);
 
-registerGracefulShutdown({
-  server,
-  logger,
-  cleanupTasks: [
-    async () => {
-      await sessionStore.close?.();
-    },
-    async () => {
-      await pool.end();
-    },
-  ],
+  logger.info({ host: config.host, port: config.port }, 'xqq-study NestJS server listening');
+}
+
+void bootstrap().catch((error: unknown) => {
+  logger.fatal({ error }, 'xqq-study NestJS server failed to start');
+  process.exitCode = 1;
 });

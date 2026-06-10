@@ -1,15 +1,10 @@
-import { ReactNode, useEffect, useState } from 'react';
-import QueueAnim from 'rc-queue-anim';
-import TweenOne from 'rc-tween-one';
+import { type ReactNode, useEffect, useState } from 'react';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const MEDIA_QUERY_CHANGE_EVENT = 'change';
-const PAGE_MOTION_DURATION_MS = 260;
-const LIST_MOTION_DURATION_MS = 240;
-const LIST_MOTION_INTERVAL_MS = 36;
-const VALUE_MOTION_DURATION_MS = 220;
-const PAGE_MOTION_Y_OFFSET = 12;
-const LIST_MOTION_Y_OFFSET = 10;
+const MOTION_PAGE_ENTER_CLASS = 'motionPageEnter';
+const MOTION_LIST_ENTER_CLASS = 'motionListEnter';
+const MOTION_VALUE_ENTER_CLASS = 'motionValueEnter';
 
 export function MotionPage({
   motionKey,
@@ -21,19 +16,13 @@ export function MotionPage({
   className?: string;
 }) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
-    <TweenOne
+    <div
       key={motionKey}
-      component="div"
-      className={className}
-      animation={{ opacity: 0, y: PAGE_MOTION_Y_OFFSET, duration: PAGE_MOTION_DURATION_MS, ease: 'easeOutQuad', type: 'from' }}
+      className={combineClassNames(className, !prefersReducedMotion && MOTION_PAGE_ENTER_CLASS)}
     >
       {children}
-    </TweenOne>
+    </div>
   );
 }
 
@@ -47,43 +36,24 @@ export function MotionList({
   type?: 'alpha' | 'left' | 'right' | 'top' | 'bottom' | 'scale';
 }) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
-    <QueueAnim
-      component="div"
-      className={className}
-      type={type}
-      animConfig={[
-        { opacity: [1, 0], translateY: [0, LIST_MOTION_Y_OFFSET] },
-        { opacity: [1, 0], translateY: [0, LIST_MOTION_Y_OFFSET] },
-      ]}
-      duration={LIST_MOTION_DURATION_MS}
-      interval={LIST_MOTION_INTERVAL_MS}
-      ease="easeOutQuad"
-      appear
+    <div
+      className={combineClassNames(className, !prefersReducedMotion && MOTION_LIST_ENTER_CLASS, !prefersReducedMotion && `motionList-${type}`)}
     >
       {children}
-    </QueueAnim>
+    </div>
   );
 }
 
 export function MotionValue({ value }: { value: string | number }) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  if (prefersReducedMotion) {
-    return <span>{value}</span>;
-  }
-
   return (
-    <TweenOne
+    <span
       key={String(value)}
-      component="span"
-      animation={{ opacity: 0, scale: 0.96, duration: VALUE_MOTION_DURATION_MS, ease: 'easeOutQuad', type: 'from' }}
+      className={combineClassNames(!prefersReducedMotion && MOTION_VALUE_ENTER_CLASS)}
     >
       {value}
-    </TweenOne>
+    </span>
   );
 }
 
@@ -96,16 +66,14 @@ function usePrefersReducedMotion(): boolean {
       return undefined;
     }
 
-    function handleReducedMotionChange(event: MediaQueryListEvent) {
-      setPrefersReducedMotion(event.matches);
+    function handleMotionPreferenceChange(event: MediaQueryListEvent) {
+      if (isMediaQueryListEvent(event)) {
+        setPrefersReducedMotion(event.matches);
+      }
     }
 
-    setPrefersReducedMotion(reducedMotionMediaQueryList.matches);
-    reducedMotionMediaQueryList.addEventListener(MEDIA_QUERY_CHANGE_EVENT, handleReducedMotionChange);
-
-    return () => {
-      reducedMotionMediaQueryList.removeEventListener(MEDIA_QUERY_CHANGE_EVENT, handleReducedMotionChange);
-    };
+    reducedMotionMediaQueryList.addEventListener(MEDIA_QUERY_CHANGE_EVENT, handleMotionPreferenceChange);
+    return () => reducedMotionMediaQueryList.removeEventListener(MEDIA_QUERY_CHANGE_EVENT, handleMotionPreferenceChange);
   }, []);
 
   return prefersReducedMotion;
@@ -121,4 +89,12 @@ function getReducedMotionMediaQueryList(): MediaQueryList | null {
   }
 
   return window.matchMedia(REDUCED_MOTION_QUERY);
+}
+
+function isMediaQueryListEvent(event: Event): event is MediaQueryListEvent {
+  return 'matches' in event;
+}
+
+function combineClassNames(...classNames: Array<string | false | undefined>): string {
+  return classNames.filter(Boolean).join(' ');
 }

@@ -1,0 +1,85 @@
+import { spawn } from 'node:child_process';
+import { createWriteStream, mkdirSync } from 'node:fs';
+import path from 'node:path';
+
+const DEFAULT_LOG_DIRECTORY = 'logs';
+const LOG_DIRECTORY_ENVIRONMENT_KEY = 'LOG_DIR';
+const INVALID_SERVICE_NAME_PATTERN = /[^a-zA-Z0-9._-]+/g;
+const FALLBACK_SERVICE_NAME = 'service';
+const SUCCESS_EXIT_CODE = 0;
+const FAILURE_EXIT_CODE = 1;
+
+const [, , rawServiceName, command, ...commandArguments] = process.argv;
+
+if (!rawServiceName || !command) {
+  console.error('Usage: node scripts/run-with-log.mjs <service-name> <command> [...args]');
+  process.exit(FAILURE_EXIT_CODE);
+}
+
+const serviceName = sanitizeServiceName(rawServiceName);
+const logDirectory = path.resolve(process.env[LOG_DIRECTORY_ENVIRONMENT_KEY]?.trim() || DEFAULT_LOG_DIRECTORY);
+const stdoutLogFilePath = path.join(logDirectory, `${serviceName}.out.log`);
+const stderrLogFilePath = path.join(logDirectory, `${serviceName}.err.log`);
+
+mkdirSync(logDirectory, { recursive: true });
+
+const stdoutLogStream = createWriteStream(stdoutLogFilePath, { flags: 'a' });
+const stderrLogStream = createWriteStream(stderrLogFilePath, { flags: 'a' });
+const commandFileName = resolveCommandFileName(command);
+const childProcess = spawn(commandFileName, commandArguments, {
+  env: process.env,
+  stdio: ['inherit', 'pipe', 'pipe'],
+});
+
+childProcess.stdout.pipe(process.stdout);
+childProcess.stdout.pipe(stdoutLogStream);
+childProcess.stderr.pipe(process.stderr);
+childProcess.stderr.pipe(stderrLogStream);
+
+childProcess.on('error', (error) => {
+  console.error(`Failed to start ${serviceName}:`, error);
+  process.exitCode = FAILURE_EXIT_CODE;
+});
+
+childProcess.on('close', (exitCode, signal) => {
+  stdoutLogStream.end();
+  stderrLogStream.end();
+
+  if (signal) {
+    process.exitCode = FAILURE_EXIT_CODE;
+    return;
+  }
+
+  process.exitCode = exitCode ?? SUCCESS_EXIT_CODE;
+});
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    childProcess.kill(signal);
+  });
+}
+
+function sanitizeServiceName(serviceName) {
+  const sanitizedServiceName = serviceName
+    .trim()
+    .replace(INVALID_SERVICE_NAME_PATTERN, '-')
+    .replaceAll('..', '.');
+
+  return sanitizedServiceName || FALLBACK_SERVICE_NAME;
+}
+
+function resolveCommandFileName(commandName) {
+  if (process.platform !== 'win32') {
+    return commandName;
+  }
+
+  if (path.extname(commandName)) {
+    return commandName;
+  }
+
+  if (commandName === 'npm' || commandName === 'npx') {
+    return `${commandName}.cmd`;
+  }
+
+  return commandName;
+}

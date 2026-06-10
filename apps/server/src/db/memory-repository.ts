@@ -294,6 +294,10 @@ class MemoryRepository implements StudyRepository {
     reviewLevel?: number;
     nextReviewAt?: string | null;
   }): Promise<QuestionState> {
+    if (!this.questions.has(input.questionId)) {
+      throw new NotFoundError('题目不存在');
+    }
+
     const state = this.getOrCreateState(input.userId, input.questionId);
     if (typeof input.isFavorite === 'boolean') {
       state.isFavorite = input.isFavorite;

@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from 'react';
-import { App as AntdApp } from 'antd';
 import {
   ApiRequestError,
   apiRequest,
@@ -15,13 +14,17 @@ import {
 import { AUTH_EXPIRED_MESSAGE_DURATION_SECONDS, AUTH_EXPIRED_MESSAGE_KEY } from '../appConstants';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS } from '../constants';
 import type { ExamState, PracticeMode, PracticeRunMode, PracticeState, ViewName } from '../types';
+import { useAppFeedback } from './useAppFeedback';
 
-export function useAppController() {
-  const { message } = AntdApp.useApp();
+interface UseAppControllerOptions {
+  onViewChange?: (viewName: ViewName) => void;
+}
+
+export function useAppController({ onViewChange }: UseAppControllerOptions = {}) {
+  const { message } = useAppFeedback();
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
-  const [activeView, setActiveView] = useState<ViewName>('dashboard');
   const [practiceState, setPracticeState] = useState<PracticeState | null>(null);
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [darkMode, setDarkMode] = useState(false);
@@ -86,14 +89,14 @@ export function useAppController() {
     setExamState(null);
     setStats(null);
     setCategories(null);
-    setActiveView('dashboard');
     setMobileMenuOpen(false);
     setErrorMessage(nextErrorMessage);
+    onViewChange?.('dashboard');
   }
 
   function openView(viewName: ViewName) {
     setMobileMenuOpen(false);
-    setActiveView(viewName);
+    onViewChange?.(viewName);
   }
 
   async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
@@ -117,7 +120,7 @@ export function useAppController() {
     } else if (mode === 'favorite') {
       viewName = 'favorite';
     }
-    setActiveView(viewName);
+    onViewChange?.(viewName);
   }
 
   async function startExam() {
@@ -131,7 +134,7 @@ export function useAppController() {
       }),
     });
     setExamState({ exam: response.exam, questions: response.questions, report: null });
-    setActiveView('exam');
+    onViewChange?.('exam');
   }
 
   async function activateNavigation(viewName: ViewName) {
@@ -162,7 +165,6 @@ export function useAppController() {
     user,
     stats,
     categories,
-    activeView,
     practiceState,
     examState,
     darkMode,

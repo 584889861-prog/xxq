@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from 'react';
-import { App as AntdApp, Button as AntdButton, Descriptions, Popconfirm, Result, Steps } from 'antd';
-import { ChevronLeft, ChevronRight, ClipboardList, Timer } from 'lucide-react';
+import { ClockCircleOutlined, LeftOutlined, ProfileOutlined, RightOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Descriptions, Popconfirm, Result, Steps } from 'antd';
 import { apiRequest, type ExamReport } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionViewer } from '../components/QuestionViewer';
+import { useAppFeedback } from '../hooks/useAppFeedback';
 import type { ExamState } from '../types';
 import { formatDuration } from '../utils/questionHelpers';
 
@@ -23,7 +24,7 @@ export function ExamPanel({
   onRefresh: () => Promise<void>;
   onError: (message: string) => void;
 }) {
-  const { message } = AntdApp.useApp();
+  const { message } = useAppFeedback();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerMap, setAnswerMap] = useState<Record<number, string[]>>({});
   const [remainingSeconds, setRemainingSeconds] = useState(examState.exam.durationMinutes * 60);
@@ -113,7 +114,7 @@ export function ExamPanel({
       <PageHeader
         title="模拟考试"
         subtitle={`${currentIndex + 1}/${examState.questions.length}`}
-        action={<span className="timer"><Timer size={17} /> {formatDuration(remainingSeconds)}</span>}
+        action={<span className="timer"><ClockCircleOutlined /> {formatDuration(remainingSeconds)}</span>}
       />
       <Steps
         className="examSteps"
@@ -131,11 +132,11 @@ export function ExamPanel({
         onSelectedAnswersChange={(answers) => setAnswerMap((current) => ({ ...current, [currentQuestion.id]: answers }))}
       />
       <div className="pager">
-        <AntdButton disabled={currentIndex === 0} icon={<ChevronLeft size={18} />} onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))}>
+        <AntdButton disabled={currentIndex === 0} icon={<LeftOutlined />} onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))}>
           上一题
         </AntdButton>
         <AntdButton disabled={currentIndex >= examState.questions.length - 1} onClick={() => setCurrentIndex((value) => Math.min(examState.questions.length - 1, value + 1))}>
-          下一题 <ChevronRight size={18} />
+          下一题 <RightOutlined />
         </AntdButton>
         <Popconfirm
           title="确认交卷"
@@ -144,7 +145,7 @@ export function ExamPanel({
           cancelText="继续答题"
           onConfirm={submitExam}
         >
-          <AntdButton className="examSubmitButton" danger type="primary" icon={<ClipboardList size={18} />}>
+          <AntdButton className="examSubmitButton" danger type="primary" icon={<ProfileOutlined />}>
             交卷
           </AntdButton>
         </Popconfirm>

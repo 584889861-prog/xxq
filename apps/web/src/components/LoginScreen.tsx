@@ -1,9 +1,9 @@
 
 import { useState } from 'react';
+import { SafetyCertificateOutlined } from '@ant-design/icons';
 import { Alert } from 'antd';
 import { LoginForm, ProFormText } from '@ant-design/pro-components';
 import { Button as MobileButton, Card as MobileCard, Form as MobileForm, Input as MobileInput, NoticeBar } from 'antd-mobile';
-import { ShieldCheck } from 'lucide-react';
 import { useIsMobile } from '../responsive';
 import type { LoginFormValues } from '../types';
 
@@ -37,7 +37,7 @@ export function LoginScreen({
       <div className="loginPage mobileLoginPage">
         <MobileCard className="mobileLoginCard">
           <div className="loginMark">
-            <ShieldCheck size={34} />
+            <SafetyCertificateOutlined style={{ fontSize: 34 }} />
           </div>
           <h1>HCIP 安全刷题</h1>
           {errorMessage && <NoticeBar color="alert" content={errorMessage} className="loginAlert" />}
@@ -78,12 +78,12 @@ export function LoginScreen({
       <LoginForm<LoginFormValues>
         className="loginPanel proLoginPanel"
         title="HCIP 安全刷题"
-        logo={<ShieldCheck size={34} />}
+        logo={<SafetyCertificateOutlined style={{ fontSize: 34 }} />}
         initialValues={{ username: 'admin', password: '' }}
         submitter={{
           searchConfig: { submitText: '登录' },
           submitButtonProps: {
-            icon: <ShieldCheck size={18} />,
+            icon: <SafetyCertificateOutlined />,
             loading: submitting,
             block: true,
           },

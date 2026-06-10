@@ -1,20 +1,20 @@
 
 import { useEffect, useState } from 'react';
-import { App as AntdApp, Button as AntdButton, Collapse, Drawer, Input, List, Spin, Tabs } from 'antd';
-import type { AiMemoryKind } from '@xqq-study/shared';
 import {
-  BookOpen,
-  Bot,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  ClipboardList,
-  Flag,
-  MessageSquare,
-  NotebookPen,
-  RefreshCcw,
-  Star,
-} from 'lucide-react';
+  BookOutlined,
+  CheckCircleOutlined,
+  FlagOutlined,
+  FormOutlined,
+  LeftOutlined,
+  MessageOutlined,
+  ReloadOutlined,
+  RightOutlined,
+  RobotOutlined,
+  StarOutlined,
+  UnorderedListOutlined,
+} from '@ant-design/icons';
+import { Button as AntdButton, Collapse, Drawer, Input, List, Spin, Tabs } from 'antd';
+import type { AiMemoryKind } from '@xqq-study/shared';
 import { apiRequest, apiStreamText, type QuestionInteractions, type StudyQuestion } from '../api/client';
 import {
   AI_EXPLAIN_QUICK_PROMPTS,
@@ -33,6 +33,7 @@ import { PageHeader } from '../components/PageHeader';
 import { ProgressPill } from '../components/ProgressPill';
 import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewer';
 import { Segmented } from '../components/Segmented';
+import { useAppFeedback } from '../hooks/useAppFeedback';
 import type { AiSimilarQuestionDraft, MemorizeDisplayMode, PracticeState } from '../types';
 import {
   formatSimilarQuestionDraft,
@@ -72,7 +73,7 @@ export function PracticePanel({
   onRefresh: () => Promise<void>;
   onError: (message: string) => void;
 }) {
-  const { message, notification } = AntdApp.useApp();
+  const { message, notification } = useAppFeedback();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<number, StudyQuestion>>({});
@@ -123,68 +124,69 @@ export function PracticePanel({
     }
   }, [currentQuestion?.id, isMemorizeMode, practiceState.session.id]);
 
+  function handlePracticeKeyDown(event: KeyboardEvent) {
+    if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
+      return;
+    }
+
+    if (isKeyboardEventFromTextInput(event)) {
+      return;
+    }
+
+    const normalizedKey = getNormalizedKeyboardKey(event);
+    const isPracticeShortcut = normalizedKey === NEXT_QUESTION_SHORTCUT_KEY
+      || normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY
+      || normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY
+      || SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number]);
+
+    if (!isPracticeShortcut) {
+      return;
+    }
+
+    if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
+      event.preventDefault();
+      goToQuestion(currentIndex + 1);
+      return;
+    }
+    if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
+      event.preventDefault();
+      goToQuestion(currentIndex - 1);
+      return;
+    }
+    if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
+      event.preventDefault();
+      void submitAnswer();
+      return;
+    }
+    if (!SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number])) {
+      return;
+    }
+
+    const targetOption = currentQuestion.options.find((option) => option.key.toUpperCase() === normalizedKey);
+    if (!targetOption) {
+      return;
+    }
+
+    event.preventDefault();
+    if (currentQuestion.type === '多选') {
+      setSelectedAnswers((currentAnswers) => (
+        currentAnswers.includes(targetOption.key)
+          ? currentAnswers.filter((answer) => answer !== targetOption.key)
+          : [...currentAnswers, targetOption.key]
+      ));
+    } else {
+      setSelectedAnswers(currentQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
+    }
+  }
+
   useEffect(() => {
     if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
       return undefined;
     }
 
-    function handlePracticeKeyDown(event: KeyboardEvent) {
-      if (!currentQuestion || isKeyboardEventFromTextInput(event)) {
-        return;
-      }
-
-      const normalizedKey = getNormalizedKeyboardKey(event);
-      const isPracticeShortcut = normalizedKey === NEXT_QUESTION_SHORTCUT_KEY
-        || normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY
-        || normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY
-        || SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number]);
-
-      if (!isPracticeShortcut) {
-        return;
-      }
-
-      if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
-        event.preventDefault();
-        goToQuestion(currentIndex + 1);
-        return;
-      }
-      if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
-        event.preventDefault();
-        goToQuestion(currentIndex - 1);
-        return;
-      }
-      if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
-        event.preventDefault();
-        void submitAnswer();
-        return;
-      }
-      if (!SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number])) {
-        return;
-      }
-
-      const targetOption = currentQuestion.options.find((option) => option.key.toUpperCase() === normalizedKey);
-      if (!targetOption) {
-        return;
-      }
-
-      event.preventDefault();
-      if (currentQuestion.type === '多选') {
-        setSelectedAnswers((currentAnswers) => (
-          currentAnswers.includes(targetOption.key)
-            ? currentAnswers.filter((answer) => answer !== targetOption.key)
-            : [...currentAnswers, targetOption.key]
-        ));
-      } else {
-        setSelectedAnswers(currentQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
-      }
-    }
-
     window.addEventListener('keydown', handlePracticeKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', handlePracticeKeyDown);
-    };
-  }, [currentIndex, currentQuestion, hasSubmittedAnswer, isMemorizeMode, isSpeedMode, selectedAnswers]);
+    return () => window.removeEventListener('keydown', handlePracticeKeyDown);
+  });
 
   function resetStudyModeRevealState() {
     setIsAnswerRevealed(false);
@@ -410,14 +412,14 @@ export function PracticePanel({
         )}
         {isMemorizeMode && (
           <div className="revealActions">
-            <IconButton label="显示答案" icon={<CheckCircle2 size={17} />} onClick={() => setIsAnswerRevealed(true)} />
-            <IconButton label="显示解析" icon={<BookOpen size={17} />} onClick={() => setIsExplanationRevealed(true)} />
-            {memorizeDisplayMode === 'optionsMasked' && <IconButton label="显示选项" icon={<ClipboardList size={17} />} onClick={() => setAreOptionsRevealed(true)} />}
+            <IconButton label="显示答案" icon={<CheckCircleOutlined />} onClick={() => setIsAnswerRevealed(true)} />
+            <IconButton label="显示解析" icon={<BookOutlined />} onClick={() => setIsExplanationRevealed(true)} />
+            {memorizeDisplayMode === 'optionsMasked' && <IconButton label="显示选项" icon={<UnorderedListOutlined />} onClick={() => setAreOptionsRevealed(true)} />}
           </div>
         )}
         {isSpeedMode && <span className="shortcutHint">A/B/C/D 选项 · Enter 提交 · 方向键切题</span>}
         {!isMemorizeMode && answerMode === 'batch' && (
-          <IconButton label="显示整组答案" icon={<BookOpen size={17} />} onClick={() => setShowBatchAnswers(true)} />
+          <IconButton label="显示整组答案" icon={<BookOutlined />} onClick={() => setShowBatchAnswers(true)} />
         )}
       </div>
       <div className="memoryStrip">
@@ -439,14 +441,14 @@ export function PracticePanel({
       <div className="questionActions">
         <IconButton
           label={displayQuestion.state.isFavorite ? '取消收藏' : '收藏'}
-          icon={<Star size={17} />}
+          icon={<StarOutlined />}
           onClick={() => {
             void updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite });
           }}
         />
         <IconButton
           label={displayQuestion.state.isImportant ? '取消重点' : '重点题'}
-          icon={<Flag size={17} />}
+          icon={<FlagOutlined />}
           onClick={() => {
             void updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant });
           }}
@@ -464,7 +466,7 @@ export function PracticePanel({
           </>
         )}
         {!hasSubmittedAnswer && !isMemorizeMode && (
-          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircle2 size={18} />} onClick={submitAnswer} disabled={!canSubmitAnswer}>
+          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircleOutlined />} onClick={submitAnswer} disabled={!canSubmitAnswer}>
             确定
           </AntdButton>
         )}
@@ -472,7 +474,7 @@ export function PracticePanel({
       <div className="pager practicePager">
         <AntdButton
           disabled={currentIndex === 0}
-          icon={<ChevronLeft size={18} />}
+          icon={<LeftOutlined />}
           onClick={() => goToQuestion(currentIndex - 1)}
         >
           上一题
@@ -481,7 +483,7 @@ export function PracticePanel({
           disabled={currentIndex >= practiceState.questions.length - 1}
           onClick={() => goToQuestion(currentIndex + 1)}
         >
-          下一题 <ChevronRight size={18} />
+          下一题 <RightOutlined />
         </AntdButton>
       </div>
       <Collapse
@@ -497,10 +499,10 @@ export function PracticePanel({
           children: (
             <>
               <div className="assistActions">
-                <IconButton label="AI 讲题" icon={<Bot size={17} />} onClick={() => runAiTool('explain')} />
-                <IconButton label="生成类似题" icon={<RefreshCcw size={17} />} onClick={() => runAiTool('similar')} />
-                <IconButton label="总结章节" icon={<NotebookPen size={17} />} onClick={() => runAiTool('summary')} />
-                <IconButton label="语音读题" icon={<MessageSquare size={17} />} onClick={() => speakText(displayQuestion.question)} />
+                <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
+                <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
+                <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
+                <IconButton label="语音读题" icon={<MessageOutlined />} onClick={() => speakText(displayQuestion.question)} />
               </div>
               <div className="assistQuickGrid">
                 {displayQuestion.options.map((option) => (
@@ -524,7 +526,7 @@ export function PracticePanel({
               />
               <div className="interactionEditor">
                 <Input.TextArea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
-                <AntdButton type="primary" icon={<NotebookPen size={18} />} onClick={addInteraction}>
+                <AntdButton type="primary" icon={<FormOutlined />} onClick={addInteraction}>
                   保存{INTERACTION_TYPE_LABELS[interactionType]}
                 </AntdButton>
               </div>
@@ -545,20 +547,20 @@ export function PracticePanel({
         }]}
       />
       <div className="mobileQuestionBar">
-        <AntdButton disabled={currentIndex === 0} icon={<ChevronLeft size={18} />} onClick={() => goToQuestion(currentIndex - 1)}>
+        <AntdButton disabled={currentIndex === 0} icon={<LeftOutlined />} onClick={() => goToQuestion(currentIndex - 1)}>
           上一题
         </AntdButton>
         {!isMemorizeMode && !hasSubmittedAnswer ? (
-          <AntdButton type="primary" disabled={!canSubmitAnswer} icon={<CheckCircle2 size={18} />} onClick={submitAnswer}>
+          <AntdButton type="primary" disabled={!canSubmitAnswer} icon={<CheckCircleOutlined />} onClick={submitAnswer}>
             确定
           </AntdButton>
         ) : (
-          <AntdButton type="primary" disabled={!canShowAnswerDrawer} icon={<BookOpen size={18} />} onClick={openAnswerDrawer}>
+          <AntdButton type="primary" disabled={!canShowAnswerDrawer} icon={<BookOutlined />} onClick={openAnswerDrawer}>
             解析
           </AntdButton>
         )}
         <AntdButton disabled={currentIndex >= practiceState.questions.length - 1} onClick={() => goToQuestion(currentIndex + 1)}>
-          下一题 <ChevronRight size={18} />
+          下一题 <RightOutlined />
         </AntdButton>
       </div>
       <Drawer
