@@ -24,8 +24,11 @@ select {
 }
 
 button {
-  border: 0;
   cursor: pointer;
+}
+
+button:not(.ant-btn):not(.adm-button) {
+  border: 0;
 }
 
 .boot,
@@ -47,6 +50,51 @@ button {
   display: grid;
   gap: 18px;
   box-shadow: 0 18px 60px rgba(17, 24, 39, 0.28);
+}
+
+.proLoginPanel {
+  display: block;
+}
+
+.proLoginPanel :where(.ant-pro-form-login-container) {
+  padding: 0;
+}
+
+.proLoginPanel :where(.ant-pro-form-login-header) {
+  margin-bottom: 18px;
+}
+
+.proLoginPanel :where(.ant-pro-form-login-logo) {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #16736f;
+  border-radius: 8px;
+}
+
+.loginAlert {
+  margin-bottom: 14px;
+}
+
+.mobileLoginPage {
+  padding: 18px;
+}
+
+.mobileLoginCard {
+  width: min(420px, 100%);
+  border-radius: 8px;
+}
+
+.mobileLoginCard :where(.adm-card-body) {
+  display: grid;
+  gap: 18px;
+}
+
+.mobileLoginCard h1 {
+  margin: 0;
+  font-size: 23px;
 }
 
 .loginMark {
@@ -75,15 +123,7 @@ button {
   font-weight: 600;
 }
 
-.loginPanel input,
-.answerInput,
-.filterPanel input,
-.filterPanel select,
-.editorPanel input,
-.editorPanel textarea,
-.planEditor input,
-.aiPlanForm input,
-.interactionEditor textarea {
+.answerInput {
   min-height: 42px;
   border: 1px solid #cfd8df;
   border-radius: 6px;
@@ -92,18 +132,14 @@ button {
   color: #17212b;
 }
 
-.loginPanel button,
-.primary,
-.actionBand button,
-.danger {
+.actionBand .ant-btn,
+.studyModePanel .ant-btn {
   min-height: 42px;
   border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #ffffff;
-  background: #16736f;
   font-weight: 700;
 }
 
@@ -114,6 +150,89 @@ button {
   border: 1px solid #efb6b6;
   border-radius: 6px;
   padding: 10px 12px;
+}
+
+.proAppShell {
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+.proAppShell.dark {
+  background: #111820;
+}
+
+.proAppShell .ant-pro-layout .ant-pro-layout-content {
+  padding-block: 18px;
+}
+
+.proAppContent {
+  min-width: 0;
+}
+
+.proMenuItem {
+  display: block;
+}
+
+.mobileAppShell {
+  min-height: 100dvh;
+  background: #f4f6f8;
+  color: #17212b;
+  --adm-color-primary: #16736f;
+}
+
+.mobileAppShell.dark {
+  background: #111820;
+  color: #e6edf3;
+  --adm-color-background: #111820;
+  --adm-color-text: #e6edf3;
+  --adm-color-text-secondary: #9fb1c3;
+  --adm-color-border: #2d3b48;
+}
+
+.mobileAppShell .adm-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--adm-color-background, #ffffff);
+  border-bottom: 1px solid var(--adm-color-border, #dce4ea);
+}
+
+.mobileShellTitle {
+  font-weight: 800;
+}
+
+.mobileShellActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobileShellUser {
+  padding: 8px 14px 0;
+  color: #617083;
+  font-size: 12px;
+}
+
+.mobileAppContent {
+  min-width: 0;
+  padding: 10px 12px calc(80px + env(safe-area-inset-bottom));
+}
+
+.mobileAppContent section {
+  max-width: none;
+}
+
+.mobileRouteTabs {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 30;
+  background: var(--adm-color-background, #ffffff);
+  border-top: 1px solid var(--adm-color-border, #dce4ea);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobileRouteTabs .adm-tab-bar-item {
+  min-width: 56px;
 }
 
 .shell {
@@ -252,17 +371,17 @@ section {
   margin-bottom: 22px;
 }
 
-.actionBand button {
+.actionBand .ant-btn {
   padding: 0 16px;
 }
 
-.actionBand button.actionSecondary {
+.actionBand .ant-btn.actionSecondary {
   color: #17212b;
   background: #ffffff;
   border: 1px solid #cfd8df;
 }
 
-.actionBand button.actionSecondary:hover {
+.actionBand .ant-btn.actionSecondary:hover {
   border-color: #16736f;
   color: #16736f;
 }
@@ -303,41 +422,42 @@ section {
   line-height: 1.5;
 }
 
-.studyModePanel button {
+.studyModePanel .ant-btn {
   min-height: 38px;
-  border-radius: 6px;
   padding: 0 16px;
-  color: #ffffff;
-  background: #16736f;
-  font-weight: 700;
 }
 
-.dashboardChartGrid {
+.dashboardChartGridPro {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 22px;
 }
 
-.dashboardChartPanel {
+.dashboardChartGridPro .ant-pro-card {
   min-width: 0;
-  min-height: 218px;
+}
+
+.dashboardChartGridPro .ant-pro-card-body {
+  min-height: 214px;
+}
+
+.statsChartGrid {
   display: grid;
-  align-content: space-between;
-  gap: 12px;
-  background: #ffffff;
-  border: 1px solid #dce4ea;
-  border-radius: 8px;
-  padding: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.dashboardChartPanel h2 {
-  margin: 0;
-  font-size: 16px;
+.statsChartGrid .ant-pro-card {
+  min-width: 0;
 }
 
-.dashboardGaugePanel {
-  align-content: start;
+.metric.ant-pro-card {
+  min-height: 96px;
+}
+
+.metric .ant-pro-card-body {
+  padding: 18px;
 }
 
 .dashboardGaugeBody {
@@ -357,110 +477,9 @@ section {
   font-size: 28px;
 }
 
-.dashboardGaugeCopy span,
-.dashboardBarRow small,
-.dashboardTrendHeader span,
-.dashboardTrendSummary span {
+.dashboardGaugeCopy span {
   color: #617083;
   line-height: 1.5;
-}
-
-.dashboardBarMini {
-  display: grid;
-  gap: 9px;
-}
-
-.dashboardBarRow {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(72px, 1fr) minmax(86px, 1.2fr) auto;
-  align-items: center;
-  gap: 8px;
-}
-
-.dashboardBarRow span,
-.dashboardBarRow small {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.dashboardBarRow small {
-  grid-column: 1 / -1;
-  font-size: 12px;
-}
-
-.dashboardBarTrack {
-  height: 9px;
-  overflow: hidden;
-  background: #e8eff4;
-  border-radius: 999px;
-}
-
-.dashboardBarTrack i {
-  display: block;
-  height: 100%;
-  background: #16736f;
-  border-radius: inherit;
-}
-
-.dashboardTrendHeader {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.dashboardTrendSvg {
-  width: 100%;
-  height: auto;
-  color: #16736f;
-  overflow: visible;
-}
-
-.dashboardTrendGrid {
-  stroke: #dce4ea;
-  stroke-width: 1;
-}
-
-.dashboardTrendLine {
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 3;
-}
-
-.dashboardTrendDot {
-  fill: #ffffff;
-  stroke: currentColor;
-  stroke-width: 3;
-}
-
-.dashboardTrendScore,
-.dashboardTrendLabel {
-  fill: #617083;
-  font-size: 12px;
-  text-anchor: middle;
-}
-
-.dashboardTrendScore {
-  font-weight: 700;
-}
-
-.dashboardTrendSummary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.dashboardTrendSummary span {
-  min-height: 26px;
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 3px 9px;
-  background: #eef3f6;
 }
 
 .sectionSplit {
@@ -475,15 +494,13 @@ section {
 }
 
 .chapterList,
-.weakList,
-.barList {
+.weakList {
   display: grid;
   gap: 8px;
 }
 
 .chapterRow,
-.weakItem,
-.barRow {
+.weakItem {
   min-height: 46px;
   background: #ffffff;
   border: 1px solid #dce4ea;
@@ -512,8 +529,7 @@ section {
 }
 
 .chapterRow span,
-.weakItem span,
-.barRow span {
+.weakItem span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -642,10 +658,9 @@ section {
   justify-content: space-between;
 }
 
-.pager button,
-.iconButton,
-.questionActions > button,
-.segmented button {
+.pager .ant-btn,
+.iconButton.ant-btn,
+.questionActions > .ant-btn {
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -658,7 +673,7 @@ section {
   color: #17212b;
 }
 
-.pager button:disabled {
+.pager .ant-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -670,48 +685,8 @@ section {
   gap: 10px;
 }
 
-.segmented {
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(86px, max-content);
-  border: 1px solid #cfd8df;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.segmented button {
-  border: 0;
-  border-radius: 0;
-}
-
-.segmented button.active {
-  background: #16736f;
-  color: #ffffff;
-}
-
-.danger {
-  background: #b94c3d;
-  padding: 0 16px;
-}
-
-.barRow {
-  display: grid;
-  grid-template-columns: minmax(160px, 1fr) minmax(120px, 220px) 52px;
-  align-items: center;
-  gap: 10px;
-}
-
-.barRow div {
-  height: 10px;
-  background: #e5ebf0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.barRow i {
-  display: block;
-  height: 100%;
-  background: #16736f;
+.appSegmented {
+  min-width: 0;
 }
 
 .toolbarLine {
@@ -832,7 +807,7 @@ section {
   gap: 8px;
 }
 
-.assistQuickGrid button {
+.assistQuickGrid .ant-btn {
   min-height: 36px;
   border: 1px solid #cfd8df;
   border-radius: 6px;
@@ -939,29 +914,33 @@ section {
   padding: 16px;
 }
 
-.editorPanel label,
-.planEditor label,
-.aiPlanForm label {
-  display: grid;
-  gap: 7px;
+.editorPanel .ant-form-item-label > label,
+.planEditor .ant-form-item-label > label,
+.aiPlanForm .ant-form-item-label > label {
   color: #45596d;
   font-weight: 700;
 }
 
-.editorPanel textarea {
+.questionEditorForm textarea {
   min-height: 112px;
   resize: vertical;
 }
 
-.editorPanel input,
-.editorPanel textarea,
-.filterPanel input,
-.filterPanel select,
-.planEditor input,
-.aiPlanForm input,
-.interactionEditor textarea,
-.imageEditRow input,
-.imageEditRow select {
+.questionEditorForm .ant-form-item,
+.planEditor .ant-form-item,
+.aiPlanForm .ant-form-item {
+  margin-bottom: 0;
+}
+
+.questionEditorForm .ant-input,
+.filterPanel .ant-input,
+.filterPanel .ant-select,
+.planEditor .ant-input,
+.planEditor .ant-input-number,
+.aiPlanForm .ant-input-number,
+.interactionEditor .ant-input,
+.imageEditRow .ant-input,
+.imageEditRow .ant-select {
   width: 100%;
   min-width: 0;
 }
@@ -992,8 +971,8 @@ section {
   gap: 7px;
 }
 
-.editorSectionTitle button,
-.imageEditRow button {
+.editorSectionTitle .ant-btn,
+.imageEditRow .ant-btn {
   min-height: 36px;
   width: 40px;
   justify-content: center;
@@ -1057,10 +1036,8 @@ section {
 .dark .metric,
 .dark .questionPanel,
 .dark .emptyPanel,
-.dark .dashboardChartPanel,
 .dark .chapterRow,
 .dark .weakItem,
-.dark .barRow,
 .dark .studyModePanel,
 .dark .assistPanel,
 .dark .filterPanel,
@@ -1079,9 +1056,6 @@ section {
 .dark .pageHeader span,
 .dark .studyModePanel span,
 .dark .dashboardGaugeCopy span,
-.dark .dashboardBarRow small,
-.dark .dashboardTrendHeader span,
-.dark .dashboardTrendSummary span,
 .dark .shortcutHint,
 .dark .tagLine > span,
 .dark .questionListItem span,
@@ -1100,20 +1074,10 @@ section {
   border-bottom-color: #2d3b48;
 }
 
-.dark .loginPanel input,
 .dark .answerInput,
-.dark .filterPanel input,
-.dark .filterPanel select,
-.dark .editorPanel input,
-.dark .editorPanel select,
-.dark .editorPanel textarea,
-.dark .planEditor input,
-.dark .aiPlanForm input,
-.dark .interactionEditor textarea,
-.dark .pager button,
-.dark .iconButton,
-.dark .segmented button,
-.dark .assistQuickGrid button {
+.dark .pager .ant-btn,
+.dark .iconButton.ant-btn,
+.dark .assistQuickGrid .ant-btn {
   background: #111820;
   border-color: #2d3b48;
   color: #e6edf3;
@@ -1128,28 +1092,10 @@ section {
 .dark .reversePrompt,
 .dark .assistPanel pre,
 .dark .aiResult,
-.dark .interactionList div,
-.dark .barRow div,
-.dark .dashboardBarTrack,
-.dark .dashboardTrendSummary span {
+.dark .interactionList div {
   background: #22303d;
   border-color: #2d3b48;
   color: #d8e3ec;
-}
-
-.dark .dashboardTrendGrid {
-  stroke: #2d3b48;
-}
-
-.dark .dashboardTrendDot {
-  fill: #17212b;
-}
-
-.dark .dashboardTrendScore,
-.dark .dashboardTrendLabel,
-.dark .dashboardChartPanel :where(.ant-progress-text) {
-  color: #e6edf3;
-  fill: #d8e3ec;
 }
 
 .dark .optionList label {
@@ -1171,7 +1117,7 @@ section {
   background: #153c39;
 }
 
-.dark .actionBand button.actionSecondary {
+.dark .actionBand .ant-btn.actionSecondary {
   color: #e6edf3;
   background: #111820;
   border-color: #2d3b48;
@@ -1186,6 +1132,7 @@ section {
 }
 
 @media (max-width: 1100px) {
+  .dashboardChartGridPro,
   .dashboardChartGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1430,15 +1377,20 @@ section {
     font-size: 22px;
   }
 
+  .dashboardChartGridPro,
   .dashboardChartGrid {
     grid-template-columns: 1fr;
     gap: 8px;
     margin-bottom: 12px;
   }
 
-  .dashboardChartPanel {
+  .dashboardChartGridPro .ant-pro-card-body {
     min-height: 0;
-    padding: 12px;
+  }
+
+  .statsChartGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .dashboardGaugeBody {
@@ -1449,10 +1401,6 @@ section {
     font-size: 24px;
   }
 
-  .dashboardBarRow {
-    grid-template-columns: minmax(72px, 1fr) minmax(80px, 1.2fr) auto;
-  }
-
   .actionBand {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1460,7 +1408,7 @@ section {
     margin-bottom: 12px;
   }
 
-  .actionBand button {
+  .actionBand .ant-btn {
     min-height: 40px;
     min-width: 0;
     padding: 0 10px;
@@ -1479,13 +1427,9 @@ section {
     padding: 12px;
   }
 
-  .studyModePanel button {
+  .studyModePanel .ant-btn {
     min-height: 36px;
     width: 100%;
-  }
-
-  .barRow {
-    grid-template-columns: 1fr;
   }
 
   .chapterRow,
@@ -1533,12 +1477,12 @@ section {
     gap: 8px;
   }
 
-  .questionActions .segmented,
-  .questionActions .primary {
+  .questionActions .appSegmented,
+  .questionActions .desktopSubmitButton {
     grid-column: 1 / -1;
   }
 
-  .questionActions .primary,
+  .questionActions .desktopSubmitButton,
   .pager.practicePager {
     display: none;
   }
@@ -1555,32 +1499,23 @@ section {
     margin-top: 10px;
   }
 
-  .pager .danger {
+  .pager .examSubmitButton {
     grid-column: 1 / -1;
   }
 
-  .segmented {
+  .appSegmented {
     width: 100%;
-    grid-auto-flow: unset;
-    grid-auto-columns: auto;
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   }
 
   .iconButton,
-  .pager button,
-  .questionActions button,
-  .actionBand button,
-  .assistActions button,
+  .pager .ant-btn,
+  .questionActions .ant-btn,
+  .actionBand .ant-btn,
+  .assistActions .ant-btn,
   .revealActions button,
   .interactionEditor button {
     width: 100%;
     min-width: 0;
-  }
-
-  .segmented button {
-    min-width: 0;
-    padding: 0 8px;
-    white-space: nowrap;
   }
 
   .assistQuickGrid {
@@ -1621,8 +1556,8 @@ section {
     box-shadow: 0 -8px 24px rgba(17, 24, 39, 0.12);
   }
 
-  .mobileQuestionBar button,
-  .mobileAnswerDrawerHeader button {
+  .mobileQuestionBar .ant-btn,
+  .mobileAnswerDrawerHeader .ant-btn {
     min-height: 42px;
     display: inline-flex;
     align-items: center;
@@ -1636,13 +1571,13 @@ section {
     font-weight: 700;
   }
 
-  .mobileQuestionBar .primary {
+  .mobileQuestionBar .ant-btn-primary {
     color: #ffffff;
     background: #16736f;
     border-color: #16736f;
   }
 
-  .mobileQuestionBar button:disabled {
+  .mobileQuestionBar .ant-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
@@ -1680,31 +1615,31 @@ section {
     gap: 12px;
   }
 
-  .mobileAnswerDrawerHeader button {
+  .mobileAnswerDrawerHeader .ant-btn {
     width: 38px;
     min-height: 38px;
     padding: 0;
   }
 
   .dark .mobileMorePanel button,
-  .dark .mobileQuestionBar button,
-  .dark .mobileAnswerDrawerHeader button {
+  .dark .mobileQuestionBar .ant-btn,
+  .dark .mobileAnswerDrawerHeader .ant-btn {
     color: #e6edf3;
     background: #111820;
     border-color: #2d3b48;
   }
 
-  .dark .mobileQuestionBar .primary {
+  .dark .mobileQuestionBar .ant-btn-primary {
     color: #ffffff;
     background: #16736f;
     border-color: #16736f;
   }
 
-  .filterPanel button {
+  .filterPanel .ant-btn {
     min-height: 42px;
   }
 
-  .imageEditRow select {
+  .imageEditRow .ant-select {
     min-height: 42px;
   }
 
