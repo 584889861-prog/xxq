@@ -14,6 +14,7 @@
 - [apps/server/src/db/schema.sql](file://apps/server/src/db/schema.sql)
 - [apps/server/src/scripts/generate-classification.ts](file://apps/server/src/scripts/generate-classification.ts)
 - [apps/web/src/api/client.ts](file://apps/web/src/api/client.ts)
+- [apps/web/src/constants.ts](file://apps/web/src/constants.ts)
 - [apps/server/package.json](file://apps/server/package.json)
 - [data/classified/question-classification.json](file://data/classified/question-classification.json)
 </cite>
@@ -21,6 +22,8 @@
 ## 更新摘要
 **所做更改**
 - 新增完整的 OpenAI 兼容 AI 客户端，支持记忆口诀、错因分析、学习计划生成功能
+- 新增变体种子参数支持，实现基于种子的相似题目生成机制
+- 新增温度控制机制，针对不同AI任务设置合适的温度值
 - 原有本地 AI 功能与新 AI 兼容客户端结合，提供更强大的 AI 辅助学习能力
 - 新增 AI 配置管理，支持环境变量配置和运行时切换
 - 扩展 AI 接口，新增 /api/ai/memory、/api/ai/mistakes、/api/ai/study-plan 等接口
@@ -41,9 +44,9 @@
 ## 简介
 本文件面向 XiaoQiqiao 学习平台的 AI 辅助学习功能，系统性阐述以下能力的设计与实现：
 - 智能讲解：基于本地题库与结构化元数据，生成面向知识点与章节的讲解摘要
-- 相似题目推荐：以题干关键词与知识点为核心，构造语义近似的题目
+- 相似题目推荐：以题干关键词与知识点为核心，构造语义近似的题目，支持变体种子参数
 - 章节总结：按章节聚合知识点，给出复习建议与优先级提示
-- 记忆口诀生成：提供多种记忆技巧，包括口诀、类比、速记法等
+- 记忆口诀生成：提供多种记忆技巧，包括口诀、类比、速记法等，支持五种记忆类型
 - 错因分析：基于用户作答统计和错题样本，提供针对性训练建议
 - 学习计划生成：根据用户学习目标和进度，制定个性化备考计划
 - 知识图谱应用：通过章节规则、知识点抽取与标签体系，构建题目的语义拓扑
@@ -65,6 +68,7 @@
 graph TB
 subgraph "Web 前端"
 FE["apps/web/src/api/client.ts"]
+CONST["apps/web/src/constants.ts"]
 end
 subgraph "Server 后端"
 APP["apps/server/src/app.ts"]
@@ -84,6 +88,7 @@ DB["MySQL 表: users, questions, chapters, knowledge_points, study_plans, ..."]
 CLASS_JSON["data/classified/question-classification.json"]
 end
 FE --> APP
+CONST --> FE
 APP --> AI
 APP --> REPO_IF
 REPO_IF --> MYSQL_REPO
@@ -118,6 +123,8 @@ SCHEMA --> DB
   - 提供统一的 StudyAiAssistant 接口
   - 支持记忆口诀、错因分析、学习计划生成等高级功能
   - 支持多种 AI 服务提供商（OpenAI、本地部署等）
+  - 实现变体种子参数支持，基于种子生成稳定的相似题目变体
+  - 集成温度控制机制，针对不同任务设置合适的生成温度
 - AI 配置管理
   - 通过环境变量配置 AI 服务参数
   - 支持运行时启用/禁用 AI 功能
@@ -161,9 +168,16 @@ R->>D : SELECT ... JOIN chapters/knowledge_points
 D-->>R : 题目数据
 R-->>S : StudyQuestion
 S->>A : explainQuestion(question, prompt)
-A->>A : requestModelText(messages)
+A->>A : requestModelText(messages, {temperature : 0.2})
 A-->>S : 讲解内容
 S-->>C : {content}
+C->>S : POST /api/ai/similar {questionId, variantSeed?}
+S->>R : getQuestion(userId, questionId)
+R-->>S : StudyQuestion
+S->>A : createSimilarQuestion(question, variantSeed)
+A->>A : requestModelText(messages, {temperature : 0.75})
+A-->>S : 相似题目
+S-->>C : {question}
 C->>S : POST /api/ai/memory {questionId, kind}
 S->>R : getQuestion(userId, questionId)
 R-->>S : StudyQuestion
@@ -212,7 +226,7 @@ GetQ --> Found{"找到题目?"}
 Found --> |否| Err["返回 404"]
 Found --> |是| RunAI["runAiAssistant(explainQuestion)"]
 RunAI --> Fallback{"AI 可用?"}
-Fallback --> |是| AI["AI 助手生成讲解"]
+Fallback --> |是| AI["AI 助手生成讲解<br/>温度: 0.2"]
 Fallback --> |否| Local["本地回退(buildLocalExplanation)"]
 AI --> Return["返回 content"]
 Local --> Return
@@ -229,21 +243,22 @@ Local --> Return
 - [apps/server/src/app.ts:628-638](file://apps/server/src/app.ts#L628-L638)
 
 ### 相似题目推荐（/api/ai/similar）
-- 输入：questionId
+- 输入：questionId、variantSeed（可选）
 - 流程：查询题目，调用 AI 助手生成类似题目，若 AI 不可用则使用本地回退
 - 输出：新的题目对象（题干、类型、选项、参考答案、解析）
 - 特点：AI 生成 JSON 格式的题目，启发式构造，适配不同题型，提升练习多样性
+- **新增**：支持变体种子参数，基于种子生成稳定的相似题目变体
 
 ```mermaid
 flowchart TD
-Start(["接收请求"]) --> Parse["参数校验(AI_QUESTION_SCHEMA)"]
+Start(["接收请求"]) --> Parse["参数校验(AI_QUESTION_SCHEMA)<br/>支持 variantSeed"]
 Parse --> GetQ["查询题目(getQuestion)"]
 GetQ --> Found{"找到题目?"}
 Found --> |否| Err["返回 404"]
 Found --> |是| RunAI["runAiAssistant(createSimilarQuestion)"]
 RunAI --> Fallback{"AI 可用?"}
-Fallback --> |是| AI["AI 助手生成题目"]
-Fallback --> |否| Local["本地回退(buildSimilarQuestion)"]
+Fallback --> |是| AI["AI 助手生成题目<br/>温度: 0.75<br/>基于种子生成变体"]
+Fallback --> |否| Local["本地回退(buildSimilarQuestion)<br/>基于种子生成变体"]
 AI --> Return["返回新题目"]
 Local --> Return
 ```
@@ -252,11 +267,13 @@ Local --> Return
 - [apps/server/src/app.ts:469-486](file://apps/server/src/app.ts#L469-L486)
 - [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
 - [apps/server/src/app.ts:640-650](file://apps/server/src/app.ts#L640-L650)
+- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
 
 **章节来源**
 - [apps/server/src/app.ts:469-486](file://apps/server/src/app.ts#L469-L486)
 - [apps/server/src/app.ts:725-737](file://apps/server/src/app.ts#L725-L737)
 - [apps/server/src/app.ts:640-650](file://apps/server/src/app.ts#L640-L650)
+- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
 
 ### 章节总结（/api/ai/summary）
 - 输入：chapter
@@ -291,6 +308,7 @@ Local --> Return
 - 流程：查询题目，调用 AI 助手生成指定类型的记忆技巧
 - 输出：content 字符串
 - 特点：提供多种记忆方法，包括口诀、类比、速记法、知识点总结、考前小抄
+- **新增**：支持五种记忆类型，每种类型都有专门的生成策略
 
 ```mermaid
 flowchart TD
@@ -299,7 +317,7 @@ Parse --> GetQ["查询题目(getQuestion)"]
 GetQ --> Found{"找到题目?"}
 Found --> |否| Err["返回 404"]
 Found --> |是| RunAI["runAiAssistant(createMemoryAid)"]
-RunAI --> AI["AI 助手生成记忆口诀"]
+RunAI --> AI["AI 助手生成记忆口诀<br/>温度: 0.2"]
 AI --> Return["返回 content"]
 ```
 
@@ -476,6 +494,7 @@ S-->>C : 题目列表
 - 环境变量配置
   - 支持 AI_OPENAI_API_KEY、AI_OPENAI_BASE_URL、AI_OPENAI_MODEL 等环境变量
   - 默认超时时间为 45 秒，最大输出 token 为 4096
+  - 支持温度控制和响应内容存储配置
 - 运行时切换
   - 通过 config.ai 配置决定是否启用 AI 助手
   - 支持多种 AI 服务提供商（OpenAI、本地部署等）
@@ -488,7 +507,7 @@ flowchart TD
 Config["loadConfig()"] --> LoadAI["loadAiConfig()"]
 LoadAI --> CheckKey{"AI_OPENAI_API_KEY 存在?"}
 CheckKey --> |否| Disabled["返回 undefined"]
-CheckKey --> |是| Enabled["返回 AI 配置"]
+CheckKey --> |是| Enabled["返回 AI 配置<br/>包含温度、存储等参数"]
 Enabled --> Create["createOpenAiCompatibleAssistant()"]
 Disabled --> Create
 Create --> App["createApp(aiAssistant)"]
@@ -538,11 +557,43 @@ Sanitize --> Out["标准化题库"]
 - [apps/server/src/core/question-bank.ts:53-72](file://apps/server/src/core/question-bank.ts#L53-L72)
 - [apps/server/src/core/question-bank.ts:111-134](file://apps/server/src/core/question-bank.ts#L111-L134)
 
+### 变体种子参数支持与温度控制机制
+- **变体种子参数支持**
+  - 在 createSimilarQuestion 接口中新增 variantSeed 参数
+  - 基于种子字符串生成稳定的哈希值，确保相同种子产生相同的题目变体
+  - 支持用户自定义种子，实现个性化的题目变体生成
+- **温度控制机制**
+  - 默认温度值：0.2，适用于需要稳定输出的任务（讲解、记忆口诀、章节总结）
+  - 相似题目温度值：0.75，提高创造性，生成更多样化的题目变体
+  - 通过不同的温度值平衡稳定性和创造性
+- **记忆口诀类型扩展**
+  - 支持五种记忆类型：mnemonic（口诀）、analogy（类比）、speed（速记法）、knowledgeSummary（知识点总结）、cheatSheet（考前小抄）
+  - 每种类型都有专门的生成策略和输出格式
+
+```mermaid
+flowchart TD
+Seed["接收 variantSeed 参数"] --> Hash["生成哈希值<br/>hashText(seedSource)"]
+Hash --> Index["计算变体索引<br/>variantIndex = hashValue % variants.length"]
+Index --> Variant["选择变体模板"]
+Variant --> Generate["生成相似题目<br/>基于模板和种子"]
+Generate --> Temperature["应用温度控制<br/>SIMILAR_QUESTION_TEMPERATURE = 0.75"]
+Temperature --> Output["返回相似题目"]
+```
+
+**图表来源**
+- [apps/server/src/ai/openai-compatible-client.ts:100-124](file://apps/server/src/ai/openai-compatible-client.ts#L100-L124)
+- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
+
+**章节来源**
+- [apps/server/src/ai/openai-compatible-client.ts:100-124](file://apps/server/src/ai/openai-compatible-client.ts#L100-L124)
+- [apps/server/src/app.ts:676-735](file://apps/server/src/app.ts#L676-L735)
+
 ## 依赖关系分析
 - 应用层依赖仓库接口和 AI 客户端，仓库层依赖 MySQL 实现与核心分类/题库模块
 - AI 客户端提供统一接口，支持多种服务提供商
 - 分类脚本依赖题库加载与分类模块，生成分类 JSON
 - 前端通过统一 API 客户端发起请求，遵循后端接口契约
+- **新增**：前端常量文件支持记忆口诀类型的定义
 
 ```mermaid
 graph LR
@@ -555,6 +606,7 @@ APP --> QBANK["question-bank.ts"]
 SCRIPT["generate-classification.ts"] --> CLASS
 CLASS --> CLASS_JSON["question-classification.json"]
 FE["web client.ts"] --> APP
+CONST["web constants.ts"] --> FE
 CFG["config.ts"] --> APP
 IDX["index.ts"] --> CFG
 IDX --> AI
@@ -571,6 +623,7 @@ IDX --> AI
 - [apps/server/src/config.ts:37-111](file://apps/server/src/config.ts#L37-L111)
 - [apps/server/src/index.ts:1-19](file://apps/server/src/index.ts#L1-L19)
 - [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
+- [apps/web/src/constants.ts:40-45](file://apps/web/src/constants.ts#L40-L45)
 
 **章节来源**
 - [apps/server/src/app.ts:148-571](file://apps/server/src/app.ts#L148-L571)
@@ -586,17 +639,21 @@ IDX --> AI
   - 对高频接口（如 /api/ai/similar、/api/ai/summary）增加内存缓存（章节-知识点-题目集合）
   - 限制返回条数（如章节总结 limit=20），避免超大数据集
   - AI 请求添加超时控制和错误降级
+  - **新增**：温度控制减少不必要的高创造性输出，降低模型负载
 - 分类与脚本
   - 分类生成脚本一次性执行，避免运行时重复计算
 - 前端交互
   - 使用分页与懒加载，避免一次性渲染大量题目
+  - **新增**：前端常量定义支持记忆口诀类型，减少重复定义
 - AI 服务
   - 支持响应内容存储控制，减少不必要的数据传输
   - 限制单次请求的最大 token 数量
+  - **新增**：变体种子参数支持，避免重复生成相同题目
 
 ## 故障排查指南
 - 参数校验失败
-  - 检查请求体是否符合 Zod Schema（如 questionId、chapter、limit、kind 等）
+  - 检查请求体是否符合 Zod Schema（如 questionId、chapter、limit、kind、variantSeed 等）
+  - **新增**：变体种子参数长度限制（1-80字符）
 - 题目不存在
   - /api/ai/explain 与 /api/ai/similar 在找不到题目时返回 404
 - 登录态失效
@@ -604,10 +661,12 @@ IDX --> AI
 - AI 助手不可用
   - 检查 AI 配置是否正确设置，API 密钥是否有效
   - 查看 AI 服务响应状态码和错误信息
+  - **新增**：检查温度参数和响应内容存储配置
 - 分类覆盖率异常
   - 使用分类脚本生成分类文件，并通过覆盖率校验函数验证
 - 前端请求失败
   - 使用统一 API 客户端封装 fetch，错误时抛出异常，便于定位
+  - **新增**：检查记忆口诀类型常量定义是否正确
 
 **章节来源**
 - [apps/server/src/app.ts:549-566](file://apps/server/src/app.ts#L549-L566)
@@ -618,16 +677,28 @@ IDX --> AI
 - [apps/web/src/api/client.ts:131-147](file://apps/web/src/api/client.ts#L131-L147)
 
 ## 结论
-XiaoQiqiao 平台的 AI 辅助学习以"规则+知识图谱+AI 客户端"为核心，实现了本地化的智能讲解、相似题推荐、章节总结，以及新增的记忆口诀生成、错因分析和学习计划生成功能。通过 OpenAI 兼容客户端和灵活的配置管理，平台能够无缝集成多种 AI 服务提供商，提供更强大的 AI 辅助学习能力。原有的本地 AI 功能与新 AI 兼容客户端结合，形成了可扩展、可维护的体系。未来可在保持本地能力的基础上，按需接入更多外部大模型 API，进一步增强智能答疑与个性化建议。
+XiaoQiqiao 平台的 AI 辅助学习以"规则+知识图谱+AI 客户端"为核心，实现了本地化的智能讲解、相似题推荐、章节总结，以及新增的记忆口诀生成、错因分析和学习计划生成功能。通过 OpenAI 兼容客户端和灵活的配置管理，平台能够无缝集成多种 AI 服务提供商，提供更强大的 AI 辅助学习能力。
+
+**主要新增功能**：
+- **变体种子参数支持**：实现基于种子的稳定题目变体生成，支持用户自定义种子
+- **温度控制机制**：针对不同任务设置合适的温度值，平衡稳定性和创造性
+- **记忆口诀类型扩展**：支持五种记忆类型，提供多样化的记忆技巧
+- **增强的相似题目生成**：基于变体种子生成更多样化的题目变体
+
+原有的本地 AI 功能与新 AI 兼容客户端结合，形成了可扩展、可维护的体系。未来可在保持本地能力的基础上，按需接入更多外部大模型 API，进一步增强智能答疑与个性化建议。
 
 ## 附录
 - 环境变量与配置
   - 通过环境变量加载数据库、会话密钥、管理员账号、AI 服务配置等
   - 支持多种 AI 服务提供商的配置方式
+  - **新增**：支持温度控制和响应内容存储配置
 - 依赖与脚本
   - 包含开发、构建、测试、分类生成与题库导入脚本
+- **新增**：前端常量定义
+  - 支持记忆口诀类型的前端定义，便于统一管理和使用
 
 **章节来源**
 - [apps/server/src/config.ts:23-41](file://apps/server/src/config.ts#L23-L41)
 - [apps/server/src/config.ts:96-110](file://apps/server/src/config.ts#L96-L110)
 - [apps/server/package.json:7-14](file://apps/server/package.json#L7-L14)
+- [apps/web/src/constants.ts:40-45](file://apps/web/src/constants.ts#L40-L45)
