@@ -4,9 +4,7 @@ import {
 } from '@ant-design/icons';
 import { Badge, List, Tag } from 'antd';
 import { Line, Liquid, Pie } from '@ant-design/charts';
-import { NetworkGraph } from '@ant-design/graphs';
 import { ProCard } from '@ant-design/pro-components';
-import type { EdgeData, GraphData, NodeData } from '@antv/g6';
 import type { CategoryResponse, StatsOverview } from '../api/client';
 import {
   CHART_COLORS,
@@ -32,10 +30,48 @@ const DASHBOARD_LINE_HEIGHT = 248;
 const DASHBOARD_NETWORK_HEIGHT = 258;
 const DASHBOARD_NETWORK_CORE_SIZE = 54;
 const DASHBOARD_NETWORK_NODE_SIZE = 36;
-const DASHBOARD_NETWORK_NODE_SIZE_STEP = 0.16;
-const DASHBOARD_NETWORK_NODE_SIZE_MAX_EXTRA = 20;
+const DASHBOARD_NETWORK_SIZE_SCALE = 0.16;
+const DASHBOARD_NETWORK_MAX_SIZE_EXTRA = 20;
 const DASHBOARD_NETWORK_EDGE_COLOR = '#b8c5d2';
-const DASHBOARD_NETWORK_LABEL_COLOR = '#17212b';
+const DASHBOARD_NETWORK_NODE_POSITIONS: Record<DashboardNetworkNodeId, { x: number; y: number }> = {
+  library: { x: 50, y: 46 },
+  progress: { x: 25, y: 22 },
+  accuracy: { x: 75, y: 25 },
+  wrong: { x: 26, y: 74 },
+  highFrequency: { x: 50, y: 82 },
+  favorite: { x: 73, y: 68 },
+  exam: { x: 52, y: 18 },
+};
+const ANSWER_MIX_COLOR_MAP: Record<string, string> = {
+  [ANSWER_MIX_CORRECT_LABEL]: CHART_COLORS.success,
+  [ANSWER_MIX_WRONG_LABEL]: CHART_COLORS.danger,
+  [ANSWER_MIX_PENDING_LABEL]: CHART_COLORS.stable,
+  [ANSWER_MIX_EMPTY_LABEL]: CHART_COLORS.stable,
+};
+
+type DashboardNetworkNodeId = 'library' | 'progress' | 'accuracy' | 'wrong' | 'highFrequency' | 'favorite' | 'exam';
+
+interface DashboardNetworkNode {
+  id: DashboardNetworkNodeId;
+  label: string;
+  value: string | number;
+  color: string;
+  size: number;
+  x: number;
+  y: number;
+}
+
+interface DashboardNetworkEdge {
+  source: DashboardNetworkNodeId;
+  target: DashboardNetworkNodeId;
+  weight: number;
+  dashed?: boolean;
+}
+
+interface DashboardNetworkGraphData {
+  nodes: DashboardNetworkNode[];
+  edges: DashboardNetworkEdge[];
+}
 
 export function Dashboard({
   stats,
@@ -179,6 +215,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
   const answerAttemptMixData = [
     { type: ANSWER_MIX_CORRECT_LABEL, value: correctAnswerCount },
     { type: ANSWER_MIX_WRONG_LABEL, value: historicalWrongAnswerCount },
+    { type: ANSWER_MIX_PENDING_LABEL, value: pendingCount },
   ].filter((item) => item.value > 0);
   const chapterChartData = (categories?.chapters ?? [])
     .slice(0, DASHBOARD_CHAPTER_CHART_LIMIT)
@@ -202,7 +239,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
     : '暂无正确率数据';
   const progressRatio = progressPercent / PERCENT_DENOMINATOR;
   const answerAttemptMixColors = answerAttemptMixData.length > 0
-    ? [CHART_COLORS.success, CHART_COLORS.danger]
+    ? answerAttemptMixData.map((item) => ANSWER_MIX_COLOR_MAP[item.type] ?? CHART_COLORS.stable)
     : [CHART_COLORS.stable];
 
   return (
@@ -246,39 +283,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       </ProCard>
       <ProCard key="network" className="dashboardCockpitCard dashboardNetworkCard" title="学习关系网络" bordered>
         <div className="dashboardNetworkGraph">
-          <NetworkGraph
-            data={networkGraphData}
-            height={DASHBOARD_NETWORK_HEIGHT}
-            animation={false}
-            layout={{
-              type: 'd3-force',
-              link: {
-                distance: 96,
-                strength: 0.72,
-              },
-              collide: {
-                radius: 40,
-              },
-              manyBody: {
-                strength: -680,
-              },
-              x: {},
-              y: {},
-            }}
-            node={{
-              type: 'circle',
-              style: getDashboardNetworkNodeStyle,
-            }}
-            edge={{
-              type: 'line',
-              style: getDashboardNetworkEdgeStyle,
-            }}
-            behaviors={[
-              { key: 'drag-element', type: 'drag-element' },
-              { key: 'zoom-canvas', type: 'zoom-canvas' },
-              { key: 'drag-canvas', type: 'drag-canvas' },
-            ]}
-          />
+          <DashboardNetworkMap data={networkGraphData} />
         </div>
         <div className="dashboardNetworkLegend">
           <span><em style={{ background: CHART_COLORS.progress }} />题库</span>
@@ -358,138 +363,97 @@ function createDashboardNetworkGraphData({
   highFrequencyWrongCount: number;
   favoriteCount: number;
   examCount: number;
-}): GraphData {
-  const sizedNode = (value: number) => DASHBOARD_NETWORK_NODE_SIZE
-    + Math.min(DASHBOARD_NETWORK_NODE_SIZE_MAX_EXTRA, value * DASHBOARD_NETWORK_NODE_SIZE_STEP);
-
+}): DashboardNetworkGraphData {
   return {
     nodes: [
-      {
-        id: 'library',
-        data: {
-          label: '总题库',
-          value: totalQuestionCount,
-          color: CHART_COLORS.progress,
-          size: DASHBOARD_NETWORK_CORE_SIZE,
-        },
-      },
-      {
-        id: 'progress',
-        data: {
-          label: '顺序进度',
-          value: `${progressPercent}%`,
-          color: CHART_COLORS.info,
-          size: sizedNode(progressPercent),
-        },
-      },
-      {
-        id: 'accuracy',
-        data: {
-          label: '正确率',
-          value: `${correctRate}%`,
-          color: CHART_COLORS.success,
-          size: sizedNode(correctRate),
-        },
-      },
-      {
-        id: 'wrong',
-        data: {
-          label: '待攻克',
-          value: unresolvedWrongCount,
-          color: CHART_COLORS.danger,
-          size: sizedNode(unresolvedWrongCount),
-        },
-      },
-      {
-        id: 'highFrequency',
-        data: {
-          label: '高频题',
-          value: highFrequencyWrongCount,
-          color: CHART_COLORS.warning,
-          size: sizedNode(highFrequencyWrongCount),
-        },
-      },
-      {
-        id: 'favorite',
-        data: {
-          label: '收藏题',
-          value: favoriteCount,
-          color: CHART_COLORS.accuracy,
-          size: sizedNode(favoriteCount),
-        },
-      },
-      {
-        id: 'exam',
-        data: {
-          label: '模拟考试',
-          value: examCount,
-          color: CHART_COLORS.stable,
-          size: sizedNode(examCount * 10),
-        },
-      },
+      createDashboardNetworkNode('library', '总题库', totalQuestionCount, CHART_COLORS.progress, DASHBOARD_NETWORK_CORE_SIZE),
+      createDashboardNetworkNode('progress', '顺序进度', `${progressPercent}%`, CHART_COLORS.info, getDashboardNetworkNodeSize(progressPercent)),
+      createDashboardNetworkNode('accuracy', '正确率', `${correctRate}%`, CHART_COLORS.success, getDashboardNetworkNodeSize(correctRate)),
+      createDashboardNetworkNode('wrong', '待攻克', unresolvedWrongCount, CHART_COLORS.danger, getDashboardNetworkNodeSize(unresolvedWrongCount)),
+      createDashboardNetworkNode('highFrequency', '高频题', highFrequencyWrongCount, CHART_COLORS.warning, getDashboardNetworkNodeSize(highFrequencyWrongCount)),
+      createDashboardNetworkNode('favorite', '收藏题', favoriteCount, CHART_COLORS.accuracy, getDashboardNetworkNodeSize(favoriteCount)),
+      createDashboardNetworkNode('exam', '模拟考试', examCount, CHART_COLORS.stable, getDashboardNetworkNodeSize(examCount * 10)),
     ],
     edges: [
-      { source: 'library', target: 'progress', data: { weight: 2 } },
-      { source: 'progress', target: 'accuracy', data: { weight: 2 } },
-      { source: 'accuracy', target: 'exam', data: { weight: 1.6 } },
-      { source: 'wrong', target: 'highFrequency', data: { weight: 1.4, dashed: true } },
-      { source: 'wrong', target: 'accuracy', data: { weight: 1.2, dashed: true } },
-      { source: 'favorite', target: 'exam', data: { weight: 1.2 } },
-      { source: 'highFrequency', target: 'exam', data: { weight: 1.2 } },
-      { source: 'library', target: 'wrong', data: { weight: 1 } },
-      { source: 'library', target: 'favorite', data: { weight: 1 } },
+      { source: 'library', target: 'progress', weight: 2 },
+      { source: 'progress', target: 'accuracy', weight: 2 },
+      { source: 'accuracy', target: 'exam', weight: 1.6 },
+      { source: 'wrong', target: 'highFrequency', weight: 1.4, dashed: true },
+      { source: 'wrong', target: 'accuracy', weight: 1.2, dashed: true },
+      { source: 'favorite', target: 'exam', weight: 1.2 },
+      { source: 'highFrequency', target: 'exam', weight: 1.2 },
+      { source: 'library', target: 'wrong', weight: 1 },
+      { source: 'library', target: 'favorite', weight: 1 },
     ],
   };
 }
 
-function getDashboardNetworkNodeStyle(nodeData: NodeData) {
-  const nodeColor = getNetworkStringData(nodeData, 'color', CHART_COLORS.info);
-  const nodeLabel = getNetworkStringData(nodeData, 'label', String(nodeData.id));
-  const nodeValue = getNetworkStringData(nodeData, 'value', '');
-  const nodeSize = getNetworkNumberData(nodeData, 'size', DASHBOARD_NETWORK_NODE_SIZE);
+function DashboardNetworkMap({ data }: { data: DashboardNetworkGraphData }) {
+  const nodeById = new Map(data.nodes.map((node) => [node.id, node]));
 
+  return (
+    <div className="dashboardNetworkMap" style={{ minHeight: DASHBOARD_NETWORK_HEIGHT }}>
+      <svg className="dashboardNetworkEdges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+        {data.edges.map((edge) => {
+          const sourceNode = nodeById.get(edge.source);
+          const targetNode = nodeById.get(edge.target);
+          if (!sourceNode || !targetNode) {
+            return null;
+          }
+          return (
+            <line
+              key={`${edge.source}-${edge.target}`}
+              x1={sourceNode.x}
+              y1={sourceNode.y}
+              x2={targetNode.x}
+              y2={targetNode.y}
+              stroke={DASHBOARD_NETWORK_EDGE_COLOR}
+              strokeDasharray={edge.dashed ? '4 4' : undefined}
+              strokeLinecap="round"
+              strokeOpacity="0.72"
+              strokeWidth={edge.weight}
+            />
+          );
+        })}
+      </svg>
+      {data.nodes.map((node) => (
+        <div
+          key={node.id}
+          className="dashboardNetworkNode"
+          style={{
+            left: `${node.x}%`,
+            top: `${node.y}%`,
+            width: node.size,
+            height: node.size,
+            background: node.color,
+          }}
+        >
+          <strong>{node.value}</strong>
+          <span>{node.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function createDashboardNetworkNode(
+  id: DashboardNetworkNodeId,
+  label: string,
+  value: string | number,
+  color: string,
+  size: number,
+): DashboardNetworkNode {
+  const position = DASHBOARD_NETWORK_NODE_POSITIONS[id];
   return {
-    size: nodeSize,
-    fill: nodeColor,
-    fillOpacity: 0.92,
-    stroke: '#ffffff',
-    lineWidth: 2,
-    shadowBlur: 8,
-    shadowColor: 'rgba(15, 23, 42, 0.16)',
-    labelText: nodeValue ? `${nodeLabel}\n${nodeValue}` : nodeLabel,
-    labelFill: DASHBOARD_NETWORK_LABEL_COLOR,
-    labelFontSize: 12,
-    labelFontWeight: 700,
-    labelLineHeight: 16,
-    labelPlacement: 'bottom' as const,
-    labelOffsetY: 8,
+    id,
+    label,
+    value,
+    color,
+    size,
+    ...position,
   };
 }
 
-function getDashboardNetworkEdgeStyle(edgeData: EdgeData) {
-  const edgeWeight = getNetworkNumberData(edgeData, 'weight', 1);
-  const isDashedEdge = Boolean(edgeData.data?.dashed);
-
-  return {
-    stroke: DASHBOARD_NETWORK_EDGE_COLOR,
-    strokeOpacity: 0.72,
-    lineWidth: edgeWeight,
-    lineDash: isDashedEdge ? [5, 5] : undefined,
-  };
-}
-
-function getNetworkStringData(itemData: NodeData | EdgeData, key: string, fallbackValue: string) {
-  const rawValue = itemData.data?.[key];
-  if (typeof rawValue === 'string') {
-    return rawValue;
-  }
-  if (typeof rawValue === 'number') {
-    return String(rawValue);
-  }
-  return fallbackValue;
-}
-
-function getNetworkNumberData(itemData: NodeData | EdgeData, key: string, fallbackValue: number) {
-  const rawValue = itemData.data?.[key];
-  return typeof rawValue === 'number' ? rawValue : fallbackValue;
+function getDashboardNetworkNodeSize(value: number): number {
+  return DASHBOARD_NETWORK_NODE_SIZE + Math.min(DASHBOARD_NETWORK_MAX_SIZE_EXTRA, value * DASHBOARD_NETWORK_SIZE_SCALE);
 }

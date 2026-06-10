@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { QUESTION_SCOPE_VALUES } from '@xqq-study/shared';
 import { PRACTICE_LIMITS } from '../constants.js';
 
 const SEARCH_KEYWORD_MAX_LENGTH = 200;
@@ -12,7 +13,7 @@ export const SEARCH_QUESTIONS_SCHEMA = z.object({
   difficulty: z.string().optional(),
   source: z.string().optional(),
   tag: z.string().optional(),
-  scope: z.enum(['wrong', 'favorite', 'unattempted', 'highFrequency', 'highFrequencyWrong', 'reviewDue', 'cramPack']).optional(),
+  scope: z.enum(QUESTION_SCOPE_VALUES).optional(),
   limit: z.coerce.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
   offset: z.coerce.number().int().min(0).optional(),
 });

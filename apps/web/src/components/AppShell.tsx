@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { LogoutOutlined, MoonOutlined, SafetyCertificateOutlined, SunOutlined } from '@ant-design/icons';
 import { Breadcrumb, Button as AntdButton, Tag } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
-import { Button as MobileButton, NavBar, TabBar } from 'antd-mobile';
+import { Button as MobileButton, Dialog, NavBar, TabBar } from 'antd-mobile';
 import type { User } from '../api/client';
 import type { ViewName } from '../types';
 import {
@@ -108,12 +108,13 @@ export function DesktopAppShell({
 }
 
 function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
+  const childRoutes = item.children?.map(toProLayoutRoute);
   return {
     path: item.viewName ? getViewPath(item.viewName) : undefined,
     key: item.key,
     name: item.label,
     icon: item.icon,
-    children: item.children?.map(toProLayoutRoute),
+    children: childRoutes,
   };
 }
 
@@ -132,16 +133,28 @@ export function MobileAppShell({
   onNavigate: (viewName: ViewName) => Promise<void>;
   onToggleDarkMode: () => void;
 }) {
+  async function confirmMobileLogout() {
+    const confirmed = await Dialog.confirm({
+      title: '退出登录',
+      content: '确认退出当前账号？',
+      confirmText: '退出',
+      cancelText: '取消',
+    });
+    if (confirmed) {
+      await onLogout();
+    }
+  }
+
   return (
     <div className={darkMode ? 'mobileAppShell dark' : 'mobileAppShell'}>
       <NavBar
         back={null}
         right={(
           <div className="mobileShellActions">
-            <MobileButton size="mini" fill="none" onClick={onToggleDarkMode}>
+            <MobileButton className="mobileShellIconButton" fill="none" onClick={onToggleDarkMode}>
               {darkMode ? <SunOutlined /> : <MoonOutlined />}
             </MobileButton>
-            <MobileButton size="mini" fill="none" onClick={() => void onLogout()}>
+            <MobileButton className="mobileShellIconButton" fill="none" onClick={() => void confirmMobileLogout()}>
               <LogoutOutlined />
             </MobileButton>
           </div>

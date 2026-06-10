@@ -1,3 +1,5 @@
+import type { PracticeMode, PublicAppConfig } from '@xqq-study/shared';
+
 export interface User {
   id: number;
   username: string;
@@ -62,7 +64,7 @@ export interface StudyQuestion {
 
 export interface PracticeSession {
   id: number;
-  mode: string;
+  mode: PracticeMode;
   questionIds: number[];
   createdAt: string;
 }
@@ -143,9 +145,12 @@ export interface QuestionInteractions {
   comments: QuestionInteraction[];
 }
 
+export type { PublicAppConfig };
+
 type AuthExpiredListener = (message: string) => void;
 
 const AUTH_EXPIRED_STATUS = 401;
+// 前端内部取消哨兵；浏览器 AbortError 通常不会携带真实 HTTP 499 响应。
 const REQUEST_ABORTED_STATUS = 499;
 const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
 const REQUEST_ABORTED_MESSAGE = '请求已取消';
@@ -155,13 +160,17 @@ const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);
 const authExpiredListeners = new Set<AuthExpiredListener>();
 
 export class ApiRequestError extends Error {
+  readonly cause?: unknown;
+
   constructor(
     message: string,
     readonly status: number,
-    readonly body: unknown
+    readonly body: unknown,
+    options: { cause?: unknown } = {}
   ) {
     super(message);
     this.name = 'ApiRequestError';
+    this.cause = options.cause;
   }
 }
 
@@ -250,7 +259,7 @@ export async function apiStreamText(
     return streamedContent;
   } catch (error) {
     if (isAbortError(error)) {
-      throw new ApiRequestError(REQUEST_ABORTED_MESSAGE, REQUEST_ABORTED_STATUS, null);
+      throw new ApiRequestError(REQUEST_ABORTED_MESSAGE, REQUEST_ABORTED_STATUS, null, { cause: error });
     }
     throw error;
   } finally {
@@ -270,9 +279,9 @@ async function fetchWithApiError(path: string, init: RequestInit, fallbackMessag
     });
   } catch (error) {
     if (isAbortError(error)) {
-      throw new ApiRequestError(REQUEST_ABORTED_MESSAGE, REQUEST_ABORTED_STATUS, null);
+      throw new ApiRequestError(REQUEST_ABORTED_MESSAGE, REQUEST_ABORTED_STATUS, null, { cause: error });
     }
-    throw new ApiRequestError(fallbackMessage, 0, null);
+    throw new ApiRequestError(fallbackMessage, 0, null, { cause: error });
   }
 }
 

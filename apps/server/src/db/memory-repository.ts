@@ -431,14 +431,31 @@ class MemoryRepository implements StudyRepository {
   }
 
   async getStats(userId: number): Promise<StudyStats> {
-    const userAnswerRecords = this.answerRecords.filter((record) => record.userId === userId);
-    const totalAnswered = userAnswerRecords.length;
-    const correctCount = userAnswerRecords.filter((record) => record.isCorrect).length;
-    const historicalWrongAnswerCount = totalAnswered - correctCount;
-    const answeredQuestionCount = new Set(userAnswerRecords.map((record) => record.questionId)).size;
+    const userAnswerRecords: InternalAnswerRecord[] = [];
+    const answeredQuestionIds = new Set<number>();
     const todayKey = new Date().toISOString().slice(0, 10);
-    const todayAnswered = userAnswerRecords.filter((record) => record.answeredAt.toISOString().slice(0, 10) === todayKey).length;
-    const elapsedTotal = userAnswerRecords.reduce((total, record) => total + record.elapsedSeconds, 0);
+    let correctCount = 0;
+    let todayAnswered = 0;
+    let elapsedTotal = 0;
+
+    for (const answerRecord of this.answerRecords) {
+      if (answerRecord.userId !== userId) {
+        continue;
+      }
+      userAnswerRecords.push(answerRecord);
+      answeredQuestionIds.add(answerRecord.questionId);
+      if (answerRecord.isCorrect) {
+        correctCount += 1;
+      }
+      if (answerRecord.answeredAt.toISOString().slice(0, 10) === todayKey) {
+        todayAnswered += 1;
+      }
+      elapsedTotal += answerRecord.elapsedSeconds;
+    }
+
+    const totalAnswered = userAnswerRecords.length;
+    const historicalWrongAnswerCount = totalAnswered - correctCount;
+    const answeredQuestionCount = answeredQuestionIds.size;
     const questions = this.getAllQuestionsForUser(userId);
     const unresolvedWrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
     const favoriteCount = questions.filter((question) => question.state.isFavorite).length;

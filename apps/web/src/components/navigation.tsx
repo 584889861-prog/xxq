@@ -23,16 +23,10 @@ import {
   UnorderedListOutlined,
 } from '@ant-design/icons';
 import type { ReactNode } from 'react';
-import type { NavigationItem, ViewName } from '../types';
+import type { PracticeLaunchProfileKey } from '@xqq-study/shared';
+import type { NavigationItem, PracticeState, ViewName } from '../types';
 
-export type SidebarMenuActionKey =
-  | 'practice-random'
-  | 'practice-unattempted'
-  | 'practice-high-frequency'
-  | 'practice-cram-pack'
-  | 'review-center'
-  | 'review-smart-repeat'
-  | 'review-ebbinghaus';
+export type SidebarMenuActionKey = PracticeLaunchProfileKey;
 
 export interface SidebarNavigationItem {
   key: string;
@@ -41,6 +35,20 @@ export interface SidebarNavigationItem {
   viewName?: ViewName;
   actionKey?: SidebarMenuActionKey;
   children?: SidebarNavigationItem[];
+}
+
+interface NavigationTreeItem {
+  key: string;
+  label: string;
+  icon: ReactNode;
+  viewName?: ViewName;
+  actionKey?: SidebarMenuActionKey;
+  priority?: NavigationItem['priority'];
+  mobile?: {
+    label?: string;
+    icon?: ReactNode;
+  };
+  children?: NavigationTreeItem[];
 }
 
 const VIEW_PATHS: Record<ViewName, string> = {
@@ -54,33 +62,28 @@ const VIEW_PATHS: Record<ViewName, string> = {
   plan: '/plan',
 };
 
-export const NAVIGATION_ITEMS: NavigationItem[] = [
-  { key: 'dashboard', label: '工作台', icon: <DashboardOutlined />, priority: 'primary' },
-  { key: 'practice', label: '顺序刷题', icon: <PlayCircleOutlined />, priority: 'primary' },
-  { key: 'wrong', label: '错题本', icon: <CloseCircleOutlined />, priority: 'primary' },
-  { key: 'favorite', label: '收藏题', icon: <HeartOutlined />, priority: 'secondary' },
-  { key: 'exam', label: '模拟考试', icon: <FileDoneOutlined />, priority: 'secondary' },
-  { key: 'stats', label: '数据统计', icon: <LineChartOutlined />, priority: 'secondary' },
-  { key: 'bank', label: '题库管理', icon: <EditOutlined />, priority: 'secondary' },
-  { key: 'plan', label: '学习计划', icon: <ScheduleOutlined />, priority: 'secondary' },
-];
-
-export const MOBILE_NAVIGATION_ITEMS: NavigationItem[] = [
-  { key: 'dashboard', label: '工作台', icon: <DashboardOutlined />, priority: 'primary' },
-  { key: 'practice', label: '练习', icon: <ReadOutlined />, priority: 'primary' },
-  { key: 'wrong', label: '复习', icon: <CloseCircleOutlined />, priority: 'primary' },
-  { key: 'exam', label: '考试', icon: <FileDoneOutlined />, priority: 'secondary' },
-  { key: 'plan', label: '计划', icon: <ScheduleOutlined />, priority: 'secondary' },
-];
-
-export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = [
-  { key: 'dashboard', label: '工作台', icon: <DashboardOutlined />, viewName: 'dashboard' },
+const NAVIGATION_TREE: NavigationTreeItem[] = [
+  {
+    key: 'dashboard',
+    label: '工作台',
+    icon: <DashboardOutlined />,
+    viewName: 'dashboard',
+    priority: 'primary',
+    mobile: {},
+  },
   {
     key: 'practiceGroup',
     label: '练习中心',
     icon: <ReadOutlined />,
     children: [
-      { key: 'practice', label: '顺序刷题', icon: <PlayCircleOutlined />, viewName: 'practice' },
+      {
+        key: 'practice',
+        label: '顺序刷题',
+        icon: <PlayCircleOutlined />,
+        viewName: 'practice',
+        priority: 'primary',
+        mobile: { label: '练习', icon: <ReadOutlined /> },
+      },
       { key: 'practice-random', label: '乱序刷题', icon: <SwapOutlined />, actionKey: 'practice-random' },
       { key: 'practice-unattempted', label: '未做题', icon: <UnorderedListOutlined />, actionKey: 'practice-unattempted' },
       { key: 'practice-high-frequency', label: '高频题', icon: <ThunderboltOutlined />, actionKey: 'practice-high-frequency' },
@@ -92,8 +95,15 @@ export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = [
     label: '复习中心',
     icon: <ReconciliationOutlined />,
     children: [
-      { key: 'wrong', label: '错题本', icon: <CloseCircleOutlined />, viewName: 'wrong' },
-      { key: 'favorite', label: '收藏题', icon: <HeartOutlined />, viewName: 'favorite' },
+      {
+        key: 'wrong',
+        label: '错题本',
+        icon: <CloseCircleOutlined />,
+        viewName: 'wrong',
+        priority: 'primary',
+        mobile: { label: '复习' },
+      },
+      { key: 'favorite', label: '收藏题', icon: <HeartOutlined />, viewName: 'favorite', priority: 'secondary' },
       { key: 'review-center', label: '综合复习', icon: <BranchesOutlined />, actionKey: 'review-center' },
       { key: 'review-smart-repeat', label: '智能组题', icon: <RobotOutlined />, actionKey: 'review-smart-repeat' },
       { key: 'review-ebbinghaus', label: '艾宾浩斯复习', icon: <FieldTimeOutlined />, actionKey: 'review-ebbinghaus' },
@@ -104,7 +114,14 @@ export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = [
     label: '考试中心',
     icon: <FileDoneOutlined />,
     children: [
-      { key: 'exam', label: '模拟考试', icon: <ClockCircleOutlined />, viewName: 'exam' },
+      {
+        key: 'exam',
+        label: '模拟考试',
+        icon: <ClockCircleOutlined />,
+        viewName: 'exam',
+        priority: 'secondary',
+        mobile: { label: '考试', icon: <FileDoneOutlined /> },
+      },
     ],
   },
   {
@@ -112,7 +129,7 @@ export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = [
     label: '数据分析',
     icon: <FundProjectionScreenOutlined />,
     children: [
-      { key: 'stats', label: '数据统计', icon: <LineChartOutlined />, viewName: 'stats' },
+      { key: 'stats', label: '数据统计', icon: <LineChartOutlined />, viewName: 'stats', priority: 'secondary' },
     ],
   },
   {
@@ -120,7 +137,7 @@ export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = [
     label: '题库',
     icon: <DatabaseOutlined />,
     children: [
-      { key: 'bank', label: '题库管理', icon: <EditOutlined />, viewName: 'bank' },
+      { key: 'bank', label: '题库管理', icon: <EditOutlined />, viewName: 'bank', priority: 'secondary' },
     ],
   },
   {
@@ -128,13 +145,48 @@ export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = [
     label: '计划中心',
     icon: <ScheduleOutlined />,
     children: [
-      { key: 'plan', label: '学习计划', icon: <CalendarOutlined />, viewName: 'plan' },
+      {
+        key: 'plan',
+        label: '学习计划',
+        icon: <CalendarOutlined />,
+        viewName: 'plan',
+        priority: 'secondary',
+        mobile: { label: '计划', icon: <ScheduleOutlined /> },
+      },
     ],
   },
 ];
 
+const VIEW_NAVIGATION_ITEMS = flattenNavigationTree(NAVIGATION_TREE)
+  .filter((item): item is NavigationTreeItem & { viewName: ViewName } => Boolean(item.viewName));
+
+export const NAVIGATION_ITEMS: NavigationItem[] = VIEW_NAVIGATION_ITEMS.map((item) => ({
+  key: item.viewName,
+  label: item.label,
+  icon: item.icon,
+  priority: item.priority ?? 'secondary',
+}));
+
+export const MOBILE_NAVIGATION_ITEMS: NavigationItem[] = VIEW_NAVIGATION_ITEMS
+  .filter((item) => item.mobile)
+  .map((item) => ({
+    key: item.viewName,
+    label: item.mobile?.label ?? item.label,
+    icon: item.mobile?.icon ?? item.icon,
+    priority: item.priority ?? 'secondary',
+  }));
+
+export const SIDEBAR_NAVIGATION_ITEMS: SidebarNavigationItem[] = NAVIGATION_TREE.map(toSidebarNavigationItem);
+
 export function getNavigationLabel(viewName: ViewName): string {
   return NAVIGATION_ITEMS.find((item) => item.key === viewName)?.label ?? '工作台';
+}
+
+export function getRuntimePageTitle(viewName: ViewName, options: { practiceState?: PracticeState | null } = {}): string {
+  if ((viewName === 'practice' || viewName === 'wrong' || viewName === 'favorite') && options.practiceState) {
+    return options.practiceState.title;
+  }
+  return getNavigationLabel(viewName);
 }
 
 export function getViewPath(viewName: ViewName): string {
@@ -149,4 +201,19 @@ export function getViewNameFromPathname(pathname: string): ViewName {
 
 export function isViewName(value: string): value is ViewName {
   return value in VIEW_PATHS;
+}
+
+function flattenNavigationTree(items: NavigationTreeItem[]): NavigationTreeItem[] {
+  return items.flatMap((item) => [item, ...flattenNavigationTree(item.children ?? [])]);
+}
+
+function toSidebarNavigationItem(item: NavigationTreeItem): SidebarNavigationItem {
+  return {
+    key: item.key,
+    label: item.label,
+    icon: item.icon,
+    viewName: item.viewName,
+    actionKey: item.actionKey,
+    children: item.children?.map(toSidebarNavigationItem),
+  };
 }

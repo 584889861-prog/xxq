@@ -31,8 +31,21 @@ export function createAuthRouter(input: RouteDependencies) {
     });
   });
 
-  router.get('/me', requireAuth(input.repository), (request, response) => {
-    response.json({ user: request.user });
+  router.get('/me', async (request, response) => {
+    const userId = request.session.userId;
+    if (!userId) {
+      response.json({ user: null });
+      return;
+    }
+
+    const user = await input.repository.getUserById(userId);
+    if (!user) {
+      response.clearCookie(SESSION_COOKIE_NAME);
+      response.json({ user: null });
+      return;
+    }
+
+    response.json({ user });
   });
 
   return router;

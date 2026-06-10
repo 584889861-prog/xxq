@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { ClockCircleOutlined, LeftOutlined, ProfileOutlined, RightOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Descriptions, Popconfirm, Result, Steps } from 'antd';
+import { Button as AntdButton, Descriptions, Modal, Progress, Result, Steps } from 'antd';
 import { apiRequest, type ExamReport } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
@@ -28,6 +28,8 @@ export function ExamPanel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerMap, setAnswerMap] = useState<Record<number, string[]>>({});
   const [remainingSeconds, setRemainingSeconds] = useState(examState.exam.durationMinutes * 60);
+  const [isSubmitConfirmOpen, setIsSubmitConfirmOpen] = useState(false);
+  const [isExamSubmitting, setIsExamSubmitting] = useState(false);
   const currentQuestion = examState.questions[currentIndex];
 
   useEffect(() => {
@@ -47,6 +49,10 @@ export function ExamPanel({
   }, [remainingSeconds, examState.report]);
 
   async function submitExam() {
+    if (isExamSubmitting) {
+      return;
+    }
+    setIsExamSubmitting(true);
     try {
       const response = await apiRequest<{ report: ExamReport }>(`/api/exams/${examState.exam.id}/submit`, {
         method: 'POST',
@@ -60,11 +66,14 @@ export function ExamPanel({
       });
       onExamChange({ ...examState, report: response.report });
       await onRefresh();
+      setIsSubmitConfirmOpen(false);
       message.success('交卷成功，考试报告已生成');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '交卷失败';
       message.error(errorMessage);
       onError(errorMessage);
+    } finally {
+      setIsExamSubmitting(false);
     }
   }
 
@@ -126,31 +135,68 @@ export function ExamPanel({
           { title: '交卷', description: '生成报告' },
         ]}
       />
-      <QuestionViewer
-        question={currentQuestion}
-        selectedAnswers={answerMap[currentQuestion.id] ?? []}
-        answered={false}
-        onSelectedAnswersChange={(answers) => setAnswerMap((current) => ({ ...current, [currentQuestion.id]: answers }))}
-      />
-      <div className="pager">
-        <AntdButton disabled={currentIndex === 0} icon={<LeftOutlined />} onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))}>
-          上一题
-        </AntdButton>
-        <AntdButton disabled={currentIndex >= examState.questions.length - 1} onClick={() => setCurrentIndex((value) => Math.min(examState.questions.length - 1, value + 1))}>
-          下一题 <RightOutlined />
-        </AntdButton>
-        <Popconfirm
-          title="确认交卷"
-          description={`当前已答 ${answeredQuestionCount}/${examState.questions.length}，仍有 ${unansweredQuestionCount} 题未答。交卷后无法继续修改。`}
-          okText="交卷"
-          cancelText="继续答题"
-          onConfirm={submitExam}
-        >
-          <AntdButton className="examSubmitButton" danger type="primary" icon={<ProfileOutlined />}>
-            交卷
-          </AntdButton>
-        </Popconfirm>
+      <div className="examWorkspace">
+        <div className="examQuestionColumn">
+          <QuestionViewer
+            question={currentQuestion}
+            selectedAnswers={answerMap[currentQuestion.id] ?? []}
+            answered={false}
+            onSelectedAnswersChange={(answers) => setAnswerMap((current) => ({ ...current, [currentQuestion.id]: answers }))}
+          />
+          <div className="pager">
+            <AntdButton disabled={currentIndex === 0} icon={<LeftOutlined />} onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))}>
+              上一题
+            </AntdButton>
+            <AntdButton disabled={currentIndex >= examState.questions.length - 1} onClick={() => setCurrentIndex((value) => Math.min(examState.questions.length - 1, value + 1))}>
+              下一题 <RightOutlined />
+            </AntdButton>
+            <AntdButton className="examSubmitButton" danger type="primary" icon={<ProfileOutlined />} onClick={() => setIsSubmitConfirmOpen(true)}>
+              交卷
+            </AntdButton>
+          </div>
+        </div>
+        <div className="examNavigatorPanel">
+          <div className="examNavigatorSummary">
+            <span>答题进度</span>
+            <strong>{answeredQuestionCount}/{examState.questions.length}</strong>
+            <Progress percent={Math.round((answeredQuestionCount / examState.questions.length) * 100)} showInfo={false} strokeColor="#16736f" />
+          </div>
+          <div className="examAnswerSheet" aria-label="考试答题卡">
+            {examState.questions.map((question, questionIndex) => (
+              <AntdButton
+                key={question.id}
+                className={getExamAnswerSheetButtonClassName(questionIndex, currentIndex, answerMap[question.id])}
+                onClick={() => setCurrentIndex(questionIndex)}
+              >
+                {questionIndex + 1}
+              </AntdButton>
+            ))}
+          </div>
+        </div>
       </div>
+      <Modal
+        title="确认交卷"
+        open={isSubmitConfirmOpen}
+        okText="确认交卷"
+        cancelText="继续答题"
+        okButtonProps={{ danger: true, loading: isExamSubmitting }}
+        onCancel={() => setIsSubmitConfirmOpen(false)}
+        onOk={() => void submitExam()}
+      >
+        <p>当前已答 {answeredQuestionCount}/{examState.questions.length}，仍有 {unansweredQuestionCount} 题未答。</p>
+        <p>交卷后会立即生成考试报告，答案无法继续修改。</p>
+      </Modal>
     </section>
   );
+}
+
+function getExamAnswerSheetButtonClassName(questionIndex: number, currentIndex: number, answers: string[] | undefined) {
+  const classNames = ['examAnswerSheetButton'];
+  if (questionIndex === currentIndex) {
+    classNames.push('current');
+  }
+  if ((answers ?? []).length > 0) {
+    classNames.push('answered');
+  }
+  return classNames.join(' ');
 }
