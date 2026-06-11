@@ -988,16 +988,11 @@ class MySqlRepository implements StudyRepository {
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
-       LEFT JOIN (
-         SELECT DISTINCT question_id
-         FROM answer_records
-         WHERE user_id = ? AND source = ?
-       ) sequential_practice_answers ON sequential_practice_answers.question_id = q.id
        ${filters.whereSql}
-       ORDER BY CASE WHEN sequential_practice_answers.question_id IS NULL THEN 0 ELSE 1 END ASC,
+       ORDER BY CASE WHEN COALESCE(uqs.answered_count, 0) = 0 THEN 0 ELSE 1 END ASC,
                 q.question_number ASC
        LIMIT ?`,
-      [input.userId, input.userId, ANSWER_SOURCE_PRACTICE, ...filters.params, normalizedLimit]
+      [input.userId, ...filters.params, normalizedLimit]
     );
     return rows.map((row) => Number(row.id));
   }

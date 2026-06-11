@@ -9,6 +9,18 @@ import 'antd/dist/reset.css';
 import 'antd-mobile/es/global';
 import './styles.css';
 
+interface ClientRenderOptions {
+  useStream?: boolean;
+  [key: string]: unknown;
+}
+
+export function modifyClientRenderOpts(options: ClientRenderOptions): ClientRenderOptions {
+  return {
+    ...options,
+    useStream: false,
+  };
+}
+
 export function rootContainer(container: ReactElement) {
   return (
     <QueryClientProvider client={queryClient}>

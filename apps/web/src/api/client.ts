@@ -148,8 +148,16 @@ export interface QuestionInteractions {
 export type { PublicAppConfig };
 
 type AuthExpiredListener = (message: string) => void;
+type ClientJsonRequestCache = Map<string, { fetchedAt: number; promise: Promise<unknown> }>;
+
+declare global {
+  interface Window {
+    __xqqStudyJsonRequestCache__?: ClientJsonRequestCache;
+  }
+}
 
 const AUTH_EXPIRED_STATUS = 401;
+const DEFAULT_HTTP_METHOD = 'GET';
 // 前端内部取消哨兵；浏览器 AbortError 通常不会携带真实 HTTP 499 响应。
 const REQUEST_ABORTED_STATUS = 499;
 const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
@@ -158,7 +166,12 @@ const DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';
 const STREAM_REQUEST_FAILURE_MESSAGE = '流式请求失败';
 const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);
 const CLIENT_CACHEABLE_PATHS = new Set(['/api/config']);
+const CLIENT_JSON_CACHE_TTL_MS: Readonly<Record<string, number>> = {
+  '/api/auth/me': 5_000,
+  '/api/config': 5 * 60_000,
+};
 const authExpiredListeners = new Set<AuthExpiredListener>();
+const fallbackClientJsonRequestCache: ClientJsonRequestCache = new Map();
 
 export class ApiRequestError extends Error {
   readonly cause?: unknown;
@@ -183,6 +196,15 @@ export function subscribeAuthExpired(listener: AuthExpiredListener): () => void 
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const cachedRequest = getCachedJsonRequest<T>(path, init);
+  if (cachedRequest) {
+    return cachedRequest;
+  }
+
+  return requestJson<T>(path, init);
+}
+
+async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetchWithApiError(path, init, DEFAULT_REQUEST_FAILURE_MESSAGE);
 
   if (!response.ok) {
@@ -194,7 +216,9 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     throw new ApiRequestError(errorMessage, response.status, errorBody);
   }
 
-  return response.json() as Promise<T>;
+  const responseBody = await response.json() as T;
+  invalidateClientJsonCacheAfterRequest(path, init);
+  return responseBody;
 }
 
 export async function apiStreamText(
@@ -285,6 +309,61 @@ async function fetchWithApiError(path: string, init: RequestInit, fallbackMessag
     }
     throw new ApiRequestError(fallbackMessage, 0, null, { cause: error });
   }
+}
+
+function getCachedJsonRequest<T>(path: string, init: RequestInit): Promise<T> | null {
+  const cacheTtlMs = CLIENT_JSON_CACHE_TTL_MS[path];
+  if (!cacheTtlMs || !canUseClientJsonCache(init)) {
+    return null;
+  }
+
+  const now = Date.now();
+  const clientJsonRequestCache = getClientJsonRequestCache();
+  const cachedRequest = clientJsonRequestCache.get(path);
+  if (cachedRequest && now - cachedRequest.fetchedAt < cacheTtlMs) {
+    return cachedRequest.promise as Promise<T>;
+  }
+
+  const requestPromise = requestJson<T>(path, init)
+    .catch((error) => {
+      clientJsonRequestCache.delete(path);
+      throw error;
+    });
+  clientJsonRequestCache.set(path, {
+    fetchedAt: now,
+    promise: requestPromise,
+  });
+  return requestPromise;
+}
+
+function canUseClientJsonCache(init: RequestInit): boolean {
+  return Boolean(
+    getRequestMethod(init) === DEFAULT_HTTP_METHOD
+    && init.body === undefined
+  );
+}
+
+function getRequestMethod(init: RequestInit): string {
+  return (init.method ?? DEFAULT_HTTP_METHOD).toUpperCase();
+}
+
+function invalidateClientJsonCacheAfterRequest(path: string, init: RequestInit): void {
+  if (getRequestMethod(init) === DEFAULT_HTTP_METHOD) {
+    return;
+  }
+
+  if (path === '/api/auth/login' || path === '/api/auth/logout') {
+    getClientJsonRequestCache().delete('/api/auth/me');
+  }
+}
+
+function getClientJsonRequestCache(): ClientJsonRequestCache {
+  if (typeof window === 'undefined') {
+    return fallbackClientJsonRequestCache;
+  }
+
+  window.__xqqStudyJsonRequestCache__ ??= new Map();
+  return window.__xqqStudyJsonRequestCache__;
 }
 
 function getErrorMessage(errorBody: unknown): string {

@@ -78,6 +78,9 @@ type PracticeFilterOption = {
   value: string;
   label: string;
 };
+type SubmitAnswerOptions = {
+  advanceAfterSubmit?: boolean;
+};
 
 const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
   notes: '笔记',
@@ -215,12 +218,12 @@ export function PracticePanel({
 
     if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
       event.preventDefault();
-      goToAdjacentQuestion(1);
+      void goToAdjacentQuestion(1);
       return;
     }
     if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
       event.preventDefault();
-      goToAdjacentQuestion(-1);
+      void goToAdjacentQuestion(-1);
       return;
     }
     if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
@@ -277,7 +280,12 @@ export function PracticePanel({
     return targetIndex;
   }
 
-  function goToAdjacentQuestion(step: -1 | 1) {
+  async function goToAdjacentQuestion(step: -1 | 1) {
+    if (step === 1 && canSubmitCurrentQuestionBeforeNavigation()) {
+      await submitAnswer({ advanceAfterSubmit: true });
+      return;
+    }
+
     const adjacentQuestionIndex = getAdjacentQuestionIndex(step);
     if (adjacentQuestionIndex === null) {
       return;
@@ -302,7 +310,16 @@ export function PracticePanel({
     }));
   }
 
-  async function submitAnswer() {
+  function canSubmitCurrentQuestionBeforeNavigation(): boolean {
+    return Boolean(
+      currentQuestion
+      && !isMemorizeMode
+      && !hasSubmittedAnswer
+      && hasSelectedAnswer(currentQuestion, selectedAnswers)
+    );
+  }
+
+  async function submitAnswer(options: SubmitAnswerOptions = {}) {
     if (!currentQuestion) {
       return;
     }
@@ -328,6 +345,11 @@ export function PracticePanel({
         return;
       }
       refreshDashboardInBackground();
+      if (options.advanceAfterSubmit) {
+        showAnswerResultMessage(response.result.isCorrect, getAdjacentQuestionIndex(1) !== null);
+        window.setTimeout(goToNextQuestionOrFinish, SPEED_MODE_NEXT_DELAY_MS);
+        return;
+      }
       if (isSpeedMode || (response.result.isCorrect && practiceSettings.autoAdvanceOnCorrect)) {
         message.success(
           response.result.isCorrect && currentIndex < practiceState.questions.length - 1
@@ -354,6 +376,14 @@ export function PracticePanel({
     } finally {
       setIsAnswerSubmitting(false);
     }
+  }
+
+  function showAnswerResultMessage(isCorrect: boolean, willAdvance: boolean): void {
+    if (isCorrect) {
+      message.success(willAdvance ? '答对了，已保存并进入下一题' : '答对了');
+      return;
+    }
+    message.warning(willAdvance ? '答错了，已保存并进入下一题' : '答错了');
   }
 
   async function refreshResolvedWrongPracticeQueue() {
@@ -417,7 +447,7 @@ export function PracticePanel({
     }
     const updatedState = await updateState(currentQuestion.id, { mastery });
     if (updatedState && (isMemorizeMode || isSpeedMode)) {
-      goToAdjacentQuestion(1);
+      void goToAdjacentQuestion(1);
     }
   }
 
@@ -589,7 +619,7 @@ export function PracticePanel({
         isAnswered: Boolean(answerResult) || questionState.answeredCount > 0,
         isWrong: answerResult?.isCorrect === false || questionState.wrongCount > 0,
       };
-    })
+    }).sort(compareQuestionNavigationItems)
   ), [answerResults, answeredQuestions, practiceState.questions, questionStateOverrides]);
   const chapterFilterOptions = useMemo(
     () => createPracticeFilterOptions(practiceState.questions.map((question) => question.chapter), '全部章节'),
@@ -824,7 +854,7 @@ export function PracticePanel({
           </>
         )}
         {!hasSubmittedAnswer && !isMemorizeMode && (
-          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircleOutlined />} onClick={submitAnswer} disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting}>
+          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircleOutlined />} onClick={() => void submitAnswer()} disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting}>
             确定
           </AntdButton>
         )}
@@ -832,25 +862,27 @@ export function PracticePanel({
           className="desktopInlinePagerButton"
           disabled={previousQuestionIndex === null}
           icon={<LeftOutlined />}
-          onClick={() => goToAdjacentQuestion(-1)}
+          onClick={() => void goToAdjacentQuestion(-1)}
         >
           上一题
         </AntdButton>
         <AntdButton
           className="desktopInlinePagerButton"
-          disabled={nextQuestionIndex === null}
-          onClick={() => goToAdjacentQuestion(1)}
+          disabled={nextQuestionIndex === null && !canSubmitCurrentQuestionBeforeNavigation()}
+          loading={isAnswerSubmitting}
+          onClick={() => void goToAdjacentQuestion(1)}
         >
           下一题 <RightOutlined />
         </AntdButton>
       </div>
       <div className="pager practicePager">
-        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => goToAdjacentQuestion(-1)}>
+        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => void goToAdjacentQuestion(-1)}>
           上一题
         </AntdButton>
         <AntdButton
-          disabled={nextQuestionIndex === null}
-          onClick={() => goToAdjacentQuestion(1)}
+          disabled={nextQuestionIndex === null && !canSubmitCurrentQuestionBeforeNavigation()}
+          loading={isAnswerSubmitting}
+          onClick={() => void goToAdjacentQuestion(1)}
         >
           下一题 <RightOutlined />
         </AntdButton>
@@ -918,11 +950,11 @@ export function PracticePanel({
       </div>
       </div>
       <div className="mobileQuestionBar">
-        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => goToAdjacentQuestion(-1)}>
+        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => void goToAdjacentQuestion(-1)}>
           上一题
         </AntdButton>
         {!isMemorizeMode && !hasSubmittedAnswer ? (
-          <AntdButton type="primary" disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting} icon={<CheckCircleOutlined />} onClick={submitAnswer}>
+          <AntdButton type="primary" disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting} icon={<CheckCircleOutlined />} onClick={() => void submitAnswer()}>
             确定
           </AntdButton>
         ) : (
@@ -930,7 +962,7 @@ export function PracticePanel({
             解析
           </AntdButton>
         )}
-        <AntdButton disabled={nextQuestionIndex === null} onClick={() => goToAdjacentQuestion(1)}>
+        <AntdButton disabled={nextQuestionIndex === null && !canSubmitCurrentQuestionBeforeNavigation()} loading={isAnswerSubmitting} onClick={() => void goToAdjacentQuestion(1)}>
           下一题 <RightOutlined />
         </AntdButton>
       </div>
@@ -1187,6 +1219,10 @@ function getPracticeQuestionState(
   questionStateOverrides: Record<number, StudyQuestion['state']>,
 ) {
   return questionStateOverrides[question.id] ?? answeredQuestions[question.id]?.state ?? question.state;
+}
+
+function compareQuestionNavigationItems(left: QuestionNavigationItem, right: QuestionNavigationItem): number {
+  return left.question.questionNumber - right.question.questionNumber || left.index - right.index;
 }
 
 function isQuestionVisibleByPracticeFilters(

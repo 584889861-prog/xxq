@@ -41,6 +41,7 @@ interface BootstrapAppRuntimeCache {
   promise: Promise<BootstrapAppSnapshot> | null;
   snapshot: BootstrapAppSnapshot | null;
   fetchedAt: number;
+  requestedAt: number;
 }
 
 interface DashboardSnapshotRuntimeCache {
@@ -57,12 +58,14 @@ declare global {
 }
 
 const BOOTSTRAP_SNAPSHOT_STALE_MS = 30_000;
+const BOOTSTRAP_RETRY_COOLDOWN_MS = 5_000;
 const DASHBOARD_SNAPSHOT_STALE_MS = 8_000;
 
 const fallbackBootstrapCache: BootstrapAppRuntimeCache = {
   promise: null,
   snapshot: null,
   fetchedAt: 0,
+  requestedAt: 0,
 };
 const fallbackDashboardCache: DashboardSnapshotRuntimeCache = {
   promise: null,
@@ -80,7 +83,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => subscribeAuthExpired((authMessage) => {
@@ -96,13 +99,23 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     let isDisposed = false;
 
     async function bootstrapApp() {
-      const snapshot = await getBootstrapAppSnapshot();
-      if (!isDisposed) {
-        setPublicConfig(snapshot.publicConfig);
-        setUser(snapshot.user);
-        setStats(snapshot.stats);
-        setCategories(snapshot.categories);
-        setIsLoading(false);
+      try {
+        const snapshot = await getBootstrapAppSnapshot();
+        if (!isDisposed) {
+          setPublicConfig(snapshot.publicConfig);
+          setUser(snapshot.user);
+          setStats(snapshot.stats);
+          setCategories(snapshot.categories);
+        }
+      } catch (error) {
+        console.error('Bootstrap application failed', error);
+        if (!isDisposed) {
+          setErrorMessage(error instanceof Error ? error.message : '初始化失败，请稍后重试');
+        }
+      } finally {
+        if (!isDisposed) {
+          setIsLoading(false);
+        }
       }
     }
 
@@ -247,7 +260,11 @@ function getBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
   if (cache.snapshot && now - cache.fetchedAt < BOOTSTRAP_SNAPSHOT_STALE_MS) {
     return Promise.resolve(cache.snapshot);
   }
+  if (cache.promise && now - cache.requestedAt < BOOTSTRAP_RETRY_COOLDOWN_MS) {
+    return cache.promise;
+  }
   if (!cache.promise) {
+    cache.requestedAt = now;
     cache.promise = fetchBootstrapAppSnapshot()
       .then((snapshot) => {
         cache.snapshot = snapshot;
@@ -320,6 +337,7 @@ function resetBootstrapAppSnapshot(): void {
   bootstrapCache.promise = null;
   bootstrapCache.snapshot = null;
   bootstrapCache.fetchedAt = 0;
+  bootstrapCache.requestedAt = 0;
 
   const dashboardCache = getDashboardCache();
   dashboardCache.promise = null;
@@ -341,6 +359,7 @@ function getBootstrapCache(): BootstrapAppRuntimeCache {
     promise: null,
     snapshot: null,
     fetchedAt: 0,
+    requestedAt: 0,
   };
   return window.__xqqStudyBootstrapCache__;
 }

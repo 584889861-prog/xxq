@@ -6,6 +6,7 @@ import { ProCard, ProForm, ProFormText } from '@ant-design/pro-components';
 import { Button as MobileButton, Card as MobileCard, Form as MobileForm, Input as MobileInput, NoticeBar } from 'antd-mobile';
 import { useIsMobile } from '../responsive';
 import type { LoginFormValues } from '../types';
+import { BuildVersion } from './BuildVersion';
 
 const LOGIN_OPERATION_STATS = [
   { label: '题库覆盖', value: '910', suffix: '题' },
@@ -80,6 +81,7 @@ export function LoginScreen({
             </MobileForm.Item>
           </MobileForm>
         </MobileCard>
+        <BuildVersion className="loginBuildVersion" />
       </div>
     );
   }
@@ -161,6 +163,7 @@ export function LoginScreen({
           </ProForm>
         </ProCard>
       </section>
+      <BuildVersion className="loginBuildVersion" />
     </div>
   );
 }
