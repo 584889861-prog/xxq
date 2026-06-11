@@ -1,10 +1,11 @@
 
 import type { ReactNode } from 'react';
+import type { PracticeMode as SharedPracticeMode, PracticeRunMode as SharedPracticeRunMode } from '@xqq-study/shared';
 import type { ExamReport, ExamSession, PracticeSession, StudyQuestion } from './api/client';
 
 export type ViewName = 'dashboard' | 'practice' | 'wrong' | 'favorite' | 'exam' | 'stats' | 'bank' | 'plan';
-export type PracticeMode = 'sequential' | 'random' | 'chapter' | 'knowledge' | 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack' | 'repeat';
-export type PracticeRunMode = 'normal' | 'memorize' | 'speed';
+export type PracticeMode = SharedPracticeMode;
+export type PracticeRunMode = SharedPracticeRunMode;
 export type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMasked' | 'answerMasked' | 'explanationMasked';
 
 export interface NavigationItem {

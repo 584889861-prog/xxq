@@ -7,6 +7,7 @@ import {
   type CategoryResponse,
   type ExamSession,
   type PracticeSession,
+  type PublicAppConfig,
   type StatsOverview,
   type StudyQuestion,
   type User,
@@ -20,11 +21,61 @@ interface UseAppControllerOptions {
   onViewChange?: (viewName: ViewName) => void;
 }
 
+interface DashboardSnapshot {
+  stats: StatsOverview;
+  categories: CategoryResponse;
+}
+
+interface DashboardRefreshOptions {
+  force?: boolean;
+}
+
+interface BootstrapAppSnapshot {
+  publicConfig: PublicAppConfig | null;
+  user: User | null;
+  stats: StatsOverview | null;
+  categories: CategoryResponse | null;
+}
+
+interface BootstrapAppRuntimeCache {
+  promise: Promise<BootstrapAppSnapshot> | null;
+  snapshot: BootstrapAppSnapshot | null;
+  fetchedAt: number;
+}
+
+interface DashboardSnapshotRuntimeCache {
+  promise: Promise<DashboardSnapshot> | null;
+  snapshot: DashboardSnapshot | null;
+  fetchedAt: number;
+}
+
+declare global {
+  interface Window {
+    __xqqStudyBootstrapCache__?: BootstrapAppRuntimeCache;
+    __xqqStudyDashboardCache__?: DashboardSnapshotRuntimeCache;
+  }
+}
+
+const BOOTSTRAP_SNAPSHOT_STALE_MS = 30_000;
+const DASHBOARD_SNAPSHOT_STALE_MS = 8_000;
+
+const fallbackBootstrapCache: BootstrapAppRuntimeCache = {
+  promise: null,
+  snapshot: null,
+  fetchedAt: 0,
+};
+const fallbackDashboardCache: DashboardSnapshotRuntimeCache = {
+  promise: null,
+  snapshot: null,
+  fetchedAt: 0,
+};
+
 export function useAppController({ onViewChange }: UseAppControllerOptions = {}) {
   const { message } = useAppFeedback();
   const [user, setUser] = useState<User | null>(null);
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
+  const [publicConfig, setPublicConfig] = useState<PublicAppConfig | null>(null);
   const [practiceState, setPracticeState] = useState<PracticeState | null>(null);
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [darkMode, setDarkMode] = useState(false);
@@ -42,32 +93,41 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   }), [message]);
 
   useEffect(() => {
-    apiRequest<{ user: User }>('/api/auth/me')
-      .then((response) => {
-        setUser(response.user);
-        return refreshDashboard();
-      })
-      .catch(() => setUser(null))
-      .finally(() => setIsLoading(false));
+    let isDisposed = false;
+
+    async function bootstrapApp() {
+      const snapshot = await getBootstrapAppSnapshot();
+      if (!isDisposed) {
+        setPublicConfig(snapshot.publicConfig);
+        setUser(snapshot.user);
+        setStats(snapshot.stats);
+        setCategories(snapshot.categories);
+        setIsLoading(false);
+      }
+    }
+
+    void bootstrapApp();
+
+    return () => {
+      isDisposed = true;
+    };
   }, []);
 
-  async function refreshDashboard() {
-    const [statsResponse, categoryResponse] = await Promise.all([
-      apiRequest<StatsOverview>('/api/stats/overview'),
-      apiRequest<CategoryResponse>('/api/banks/1/categories'),
-    ]);
-    setStats(statsResponse);
-    setCategories(categoryResponse);
+  async function refreshDashboard(options: DashboardRefreshOptions = { force: true }) {
+    const dashboardSnapshot = await getDashboardSnapshot(options);
+    setStats(dashboardSnapshot.stats);
+    setCategories(dashboardSnapshot.categories);
   }
 
   async function handleLogin(username: string, password: string) {
     setErrorMessage('');
+    resetBootstrapAppSnapshot();
     const response = await apiRequest<{ user: User }>('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ username, password }),
     });
     setUser(response.user);
-    await refreshDashboard();
+    await refreshDashboard({ force: true });
   }
 
   async function handleLogout() {
@@ -84,6 +144,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   }
 
   function clearSessionState(nextErrorMessage = '') {
+    resetBootstrapAppSnapshot();
     setUser(null);
     setPracticeState(null);
     setExamState(null);
@@ -102,20 +163,13 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
     setErrorMessage('');
     setMobileMenuOpen(false);
-    const defaultPracticeLimit = mode === 'sequential'
-      ? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS
-      : mode === 'wrong' || mode === 'favorite'
-        ? PRACTICE_LIMITS.WRONG_FAVORITE_MAX
-        : mode === 'cramPack'
-          ? PRACTICE_LIMITS.CRAM_PACK_MAX
-          : PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
-    const response = await apiRequest<{ session: PracticeSession }>('/api/practice/sessions', {
+    const defaultPracticeLimit = getDefaultPracticeLimit(mode, publicConfig);
+    const response = await apiRequest<{ session: PracticeSession; questions?: StudyQuestion[] }>('/api/practice/sessions', {
       method: 'POST',
       body: JSON.stringify({ mode, limit: defaultPracticeLimit, ...extra }),
     });
-    const sessionQuestionsPath = '/api/practice/sessions/' + response.session.id + '/questions';
-    const questionsResponse = await apiRequest<{ questions: StudyQuestion[] }>(sessionQuestionsPath);
-    setPracticeState({ session: response.session, questions: questionsResponse.questions, title, runMode });
+    const questions = response.questions ?? await fetchPracticeSessionQuestions(response.session.id);
+    setPracticeState({ session: response.session, questions, title, runMode });
     let viewName: ViewName = 'practice';
     if (mode === 'wrong') {
       viewName = 'wrong';
@@ -167,6 +221,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     user,
     stats,
     categories,
+    publicConfig,
     practiceState,
     examState,
     darkMode,
@@ -184,4 +239,135 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     activateNavigation,
     toggleDarkMode: () => setDarkMode((value) => !value),
   };
+}
+
+function getBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
+  const cache = getBootstrapCache();
+  const now = Date.now();
+  if (cache.snapshot && now - cache.fetchedAt < BOOTSTRAP_SNAPSHOT_STALE_MS) {
+    return Promise.resolve(cache.snapshot);
+  }
+  if (!cache.promise) {
+    cache.promise = fetchBootstrapAppSnapshot()
+      .then((snapshot) => {
+        cache.snapshot = snapshot;
+        cache.fetchedAt = Date.now();
+        return snapshot;
+      })
+      .finally(() => {
+        cache.promise = null;
+      });
+  }
+  return cache.promise;
+}
+
+async function fetchBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
+  const [publicConfigResult, sessionResult] = await Promise.allSettled([
+    apiRequest<PublicAppConfig>('/api/config'),
+    apiRequest<{ user: User | null }>('/api/auth/me'),
+  ]);
+  const publicConfig = publicConfigResult.status === 'fulfilled' ? publicConfigResult.value : null;
+  const user = sessionResult.status === 'fulfilled' ? sessionResult.value.user : null;
+  if (!user) {
+    return {
+      publicConfig,
+      user: null,
+      stats: null,
+      categories: null,
+    };
+  }
+  const dashboardSnapshot = await getDashboardSnapshot({ force: false }).catch(() => null);
+  return {
+    publicConfig,
+    user,
+    stats: dashboardSnapshot?.stats ?? null,
+    categories: dashboardSnapshot?.categories ?? null,
+  };
+}
+
+function getDashboardSnapshot(options: DashboardRefreshOptions = {}): Promise<DashboardSnapshot> {
+  const cache = getDashboardCache();
+  const now = Date.now();
+  if (!options.force && cache.snapshot && now - cache.fetchedAt < DASHBOARD_SNAPSHOT_STALE_MS) {
+    return Promise.resolve(cache.snapshot);
+  }
+  if (!options.force && cache.promise) {
+    return cache.promise;
+  }
+
+  cache.promise = fetchDashboardSnapshotFromApi()
+    .then((snapshot) => {
+      cache.snapshot = snapshot;
+      cache.fetchedAt = Date.now();
+      return snapshot;
+    })
+    .finally(() => {
+      cache.promise = null;
+    });
+  return cache.promise;
+}
+
+async function fetchDashboardSnapshotFromApi(): Promise<DashboardSnapshot> {
+  const [stats, categories] = await Promise.all([
+    apiRequest<StatsOverview>('/api/stats/overview'),
+    apiRequest<CategoryResponse>('/api/banks/1/categories'),
+  ]);
+  return { stats, categories };
+}
+
+function resetBootstrapAppSnapshot(): void {
+  const bootstrapCache = getBootstrapCache();
+  bootstrapCache.promise = null;
+  bootstrapCache.snapshot = null;
+  bootstrapCache.fetchedAt = 0;
+
+  const dashboardCache = getDashboardCache();
+  dashboardCache.promise = null;
+  dashboardCache.snapshot = null;
+  dashboardCache.fetchedAt = 0;
+}
+
+async function fetchPracticeSessionQuestions(sessionId: number): Promise<StudyQuestion[]> {
+  const sessionQuestionsPath = '/api/practice/sessions/' + sessionId + '/questions';
+  const questionsResponse = await apiRequest<{ questions: StudyQuestion[] }>(sessionQuestionsPath);
+  return questionsResponse.questions;
+}
+
+function getBootstrapCache(): BootstrapAppRuntimeCache {
+  if (typeof window === 'undefined') {
+    return fallbackBootstrapCache;
+  }
+  window.__xqqStudyBootstrapCache__ ??= {
+    promise: null,
+    snapshot: null,
+    fetchedAt: 0,
+  };
+  return window.__xqqStudyBootstrapCache__;
+}
+
+function getDashboardCache(): DashboardSnapshotRuntimeCache {
+  if (typeof window === 'undefined') {
+    return fallbackDashboardCache;
+  }
+  window.__xqqStudyDashboardCache__ ??= {
+    promise: null,
+    snapshot: null,
+    fetchedAt: 0,
+  };
+  return window.__xqqStudyDashboardCache__;
+}
+
+function getDefaultPracticeLimit(mode: PracticeMode, publicConfig: PublicAppConfig | null): number {
+  const practiceConfig = publicConfig?.practice;
+  const totalQuestions = practiceConfig?.totalQuestions ?? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
+  if (mode === 'sequential') {
+    return totalQuestions;
+  }
+  if (mode === 'wrong' || mode === 'favorite') {
+    return practiceConfig?.wrongFavoriteMax ?? PRACTICE_LIMITS.WRONG_FAVORITE_MAX;
+  }
+  if (mode === 'cramPack') {
+    return practiceConfig?.cramPackMax ?? PRACTICE_LIMITS.CRAM_PACK_MAX;
+  }
+  return practiceConfig?.defaultBatchSize ?? PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
 }

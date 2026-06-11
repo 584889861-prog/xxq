@@ -56,7 +56,8 @@ describe('api', () => {
   it('requires login before accessing protected resources', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
 
-    await request(app).get('/api/auth/me').expect(401);
+    const anonymousResponse = await request(app).get('/api/auth/me').expect(200);
+    expect(anonymousResponse.body.user).toBeNull();
 
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
@@ -71,7 +72,9 @@ describe('api', () => {
     const response = await request(app).get('/api/config').expect(200);
 
     expect(response.body.questionBank).toBeUndefined();
+    expect(response.body.practice.totalQuestions).toBe(910);
     expect(response.body.practice.maxBatchSize).toBe(910);
+    expect(response.body.practice.modes.map((mode: { mode: string }) => mode.mode)).toContain('cramPack');
     expect(response.body.exam.maxDurationMinutes).toBe(600);
     expect(response.body.studyPlan.defaultDailyGoal).toBe(60);
     expect(response.body.ai.memoryAidKinds).toEqual(expect.arrayContaining(['mnemonic', 'cheatSheet']));
@@ -271,6 +274,47 @@ describe('api', () => {
     expect(submitResponse.body.report.totalQuestions).toBe(2);
     expect(submitResponse.body.report.correctCount).toBe(1);
     expect(submitResponse.body.report.score).toBe(50);
+  });
+
+  it('clears practice progress while preserving exam answer history', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const practiceSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 1 }).expect(200);
+    const practiceSessionId = practiceSessionResponse.body.session.id;
+    const practiceQuestionId = practiceSessionResponse.body.session.questionIds[0];
+
+    await agent
+      .post(`/api/practice/sessions/${practiceSessionId}/answers`)
+      .send({ questionId: practiceQuestionId, answers: ['__wrong__'], elapsedSeconds: 6 })
+      .expect(200);
+
+    const examResponse = await agent.post('/api/exams').send({ questionCount: 1, durationMinutes: 30 }).expect(200);
+    const examId = examResponse.body.exam.id;
+    const examQuestionId = examResponse.body.exam.questionIds[0];
+
+    await agent
+      .post(`/api/exams/${examId}/submit`)
+      .send({ answers: [{ questionId: examQuestionId, answers: ['__wrong__'], elapsedSeconds: 12 }] })
+      .expect(200);
+
+    const statsBeforeResetResponse = await agent.get('/api/stats/overview').expect(200);
+    expect(statsBeforeResetResponse.body.totalAnswered).toBe(2);
+
+    await agent.delete('/api/practice/progress').expect(200);
+
+    const clearedPracticeQuestionsResponse = await agent.get(`/api/practice/sessions/${practiceSessionId}/questions`).expect(200);
+    const statsAfterResetResponse = await agent.get('/api/stats/overview').expect(200);
+    const wrongSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'wrong', limit: 10 }).expect(200);
+
+    expect(clearedPracticeQuestionsResponse.body.questions).toHaveLength(0);
+    expect(statsAfterResetResponse.body.totalAnswered).toBe(1);
+    expect(statsAfterResetResponse.body.correctAnswerCount).toBe(0);
+    expect(statsAfterResetResponse.body.historicalWrongAnswerCount).toBe(1);
+    expect(statsAfterResetResponse.body.unresolvedWrongCount).toBe(1);
+    expect(statsAfterResetResponse.body.wrongCount).toBe(1);
+    expect(wrongSessionResponse.body.session.questionIds).toContain(examQuestionId);
   });
 
   it('keeps historical wrong answers while clearing unresolved wrong stats after a correct answer', async () => {

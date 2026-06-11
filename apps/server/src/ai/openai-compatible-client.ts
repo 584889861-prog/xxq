@@ -53,6 +53,26 @@ interface ChatMessage {
   content: string;
 }
 
+interface MistakeAnalysisPromptContext {
+  totalAnswered: number;
+  answeredQuestionCount: number;
+  correctRate: number;
+  unresolvedWrongCount: number;
+  historicalWrongAnswerCount: number;
+  todayAnswered: number;
+  averageElapsedSeconds: number;
+  weakKnowledgePointsText: string;
+  wrongQuestionSamples: MistakeQuestionPromptSample[];
+}
+
+interface MistakeQuestionPromptSample {
+  questionNumber: number;
+  type: string;
+  knowledgePoint: string;
+  unresolvedWrongStreak: number;
+  historicalCorrectCount: number;
+}
+
 const CHAT_COMPLETIONS_PATH = '/chat/completions';
 const DEFAULT_TEMPERATURE = 0.2;
 const SIMILAR_QUESTION_TEMPERATURE = 0.75;
@@ -362,21 +382,46 @@ function buildQuestionContext(question: StudyQuestion): string {
 }
 
 function buildMistakeAnalysisContext(input: MistakeAnalysisInput): string {
+  const promptContext = createMistakeAnalysisPromptContext(input);
   return [
-    `累计答题：${input.stats.totalAnswered}`,
-    `覆盖题目：${input.stats.answeredQuestionCount}`,
-    `正确率：${input.stats.correctRate}%`,
-    `当前待攻克错题：${input.stats.unresolvedWrongCount}`,
-    `历史错答次数：${input.stats.historicalWrongAnswerCount}`,
-    `今日完成：${input.stats.todayAnswered}`,
-    `平均用时：${input.stats.averageElapsedSeconds}s`,
-    `薄弱知识点：${input.stats.weakKnowledgePoints.map((item) => `${item.knowledgePoint}(${item.wrongCount}/${item.answered})`).join('、') || '暂无'}`,
+    `累计答题：${promptContext.totalAnswered}`,
+    `覆盖题目：${promptContext.answeredQuestionCount}`,
+    `正确率：${promptContext.correctRate}%`,
+    `当前待攻克错题：${promptContext.unresolvedWrongCount}`,
+    `历史错答次数：${promptContext.historicalWrongAnswerCount}`,
+    `今日完成：${promptContext.todayAnswered}`,
+    `平均用时：${promptContext.averageElapsedSeconds}s`,
+    `薄弱知识点：${promptContext.weakKnowledgePointsText}`,
     '',
     '错题样本：',
-    input.wrongQuestions.slice(0, MAX_MISTAKE_QUESTIONS).map((question) => (
-      `#${question.questionNumber} ${question.type} ${question.knowledgePoint} 待攻克连续错${question.state.wrongCount}次 历史答对${question.state.correctCount}次`
-    )).join('\n') || '暂无错题样本',
+    promptContext.wrongQuestionSamples.map(formatMistakeQuestionPromptSample).join('\n') || '暂无错题样本',
   ].join('\n');
+}
+
+function createMistakeAnalysisPromptContext(input: MistakeAnalysisInput): MistakeAnalysisPromptContext {
+  return {
+    totalAnswered: input.stats.totalAnswered,
+    answeredQuestionCount: input.stats.answeredQuestionCount,
+    correctRate: input.stats.correctRate,
+    unresolvedWrongCount: input.stats.unresolvedWrongCount,
+    historicalWrongAnswerCount: input.stats.historicalWrongAnswerCount,
+    todayAnswered: input.stats.todayAnswered,
+    averageElapsedSeconds: input.stats.averageElapsedSeconds,
+    weakKnowledgePointsText: input.stats.weakKnowledgePoints
+      .map((item) => `${item.knowledgePoint}(历史错答${item.wrongCount}次/已做${item.answered}次)`)
+      .join('、') || '暂无',
+    wrongQuestionSamples: input.wrongQuestions.slice(0, MAX_MISTAKE_QUESTIONS).map((question) => ({
+      questionNumber: question.questionNumber,
+      type: question.type,
+      knowledgePoint: question.knowledgePoint,
+      unresolvedWrongStreak: question.state.wrongCount,
+      historicalCorrectCount: question.state.correctCount,
+    })),
+  };
+}
+
+function formatMistakeQuestionPromptSample(sample: MistakeQuestionPromptSample): string {
+  return `#${sample.questionNumber} ${sample.type} ${sample.knowledgePoint} 待攻克连续错${sample.unresolvedWrongStreak}次 历史答对${sample.historicalCorrectCount}次`;
 }
 
 function buildStudyPlanContext(input: StudyPlanGenerationInput): string {

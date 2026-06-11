@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, ConfigProvider, FloatButton, Spin, theme } from 'antd';
 import { history, useLocation } from '@@/exports';
+import { PRACTICE_LAUNCH_PROFILES, type PracticeLimitKey, type PublicAppConfig } from '@xqq-study/shared';
 import {
   BACK_TOP_DESKTOP_BOTTOM_OFFSET,
   BACK_TOP_MOBILE_BOTTOM_OFFSET,
@@ -13,6 +14,7 @@ import { EmptyPanel } from './components/EmptyPanel';
 import { LoginScreen } from './components/LoginScreen';
 import {
   getNavigationLabel,
+  getRuntimePageTitle,
   getViewNameFromPathname,
   getViewPath,
   type SidebarMenuActionKey,
@@ -22,6 +24,7 @@ import {
   type PracticeLaunchConfig,
   type PracticeLaunchValues,
 } from './components/PracticeLauncherModal';
+import { AppControllerProvider, useAppControllerContext } from './hooks/AppControllerContext';
 import { useAppController } from './hooks/useAppController';
 import { Dashboard } from './pages/Dashboard';
 import { ExamPanel } from './pages/ExamPanel';
@@ -33,92 +36,38 @@ import { useIsMobile } from './responsive';
 import type { ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
 
-const PRACTICE_LAUNCH_CONFIGS: Partial<Record<SidebarMenuActionKey, PracticeLaunchConfig>> = {
-  'practice-random': {
-    key: 'practice-random',
-    title: '乱序刷题',
-    description: '从题库中随机抽题，适合检测真实掌握情况。',
-    mode: 'random',
-    defaultLimit: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-    maxLimit: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
-    defaultSkipMastered: false,
-    allowSkipMastered: true,
-  },
-  'practice-unattempted': {
-    key: 'practice-unattempted',
-    title: '未做题',
-    description: '优先刷还没有练过的题，适合推进整体题库进度。',
-    mode: 'unattempted',
-    defaultLimit: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-    maxLimit: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
-    defaultSkipMastered: false,
-    allowSkipMastered: false,
-  },
-  'practice-high-frequency': {
-    key: 'practice-high-frequency',
-    title: '高频题',
-    description: '集中练习高频标签题目，适合考前强化。',
-    mode: 'highFrequency',
-    defaultLimit: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-    maxLimit: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
-    defaultSkipMastered: false,
-    allowSkipMastered: true,
-  },
-  'practice-cram-pack': {
-    key: 'practice-cram-pack',
-    title: '必背题包',
-    description: '综合错题、重点题、高频题和待复习题，生成考前冲刺题包。',
-    mode: 'cramPack',
-    defaultLimit: 50,
-    maxLimit: PRACTICE_LIMITS.CRAM_PACK_MAX,
-    defaultSkipMastered: true,
-    allowSkipMastered: true,
-  },
-  'review-center': {
-    key: 'review-center',
-    title: '复习中心',
-    description: '按错题、重点题、高频题和复习到期状态综合组题。',
-    mode: 'cramPack',
-    defaultLimit: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-    maxLimit: PRACTICE_LIMITS.CRAM_PACK_MAX,
-    defaultSkipMastered: true,
-    allowSkipMastered: true,
-  },
-  'review-smart-repeat': {
-    key: 'review-smart-repeat',
-    title: '智能组题',
-    description: '优先抽取未掌握和反复出错的题，自动避开已掌握题。',
-    mode: 'repeat',
-    defaultLimit: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-    maxLimit: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
-    defaultSkipMastered: true,
-    allowSkipMastered: true,
-  },
-  'review-ebbinghaus': {
-    key: 'review-ebbinghaus',
-    title: '艾宾浩斯复习',
-    description: '只抽取已经到复习时间的题，按记忆周期推进。',
-    mode: 'reviewDue',
-    defaultLimit: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-    maxLimit: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
-    defaultSkipMastered: false,
-    allowSkipMastered: true,
-  },
+const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
+  totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
+  defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
+  wrongFavoriteMax: PRACTICE_LIMITS.WRONG_FAVORITE_MAX,
+  cramPackMax: PRACTICE_LIMITS.CRAM_PACK_MAX,
+  maxBatchSize: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
 };
 
 export function RootApp() {
+  const navigateToView = useCallback((viewName: ViewName) => {
+    history.push(getViewPath(viewName));
+  }, []);
+  const appController = useAppController({ onViewChange: navigateToView });
+
+  return (
+    <AppControllerProvider value={appController}>
+      <RootAppContent />
+    </AppControllerProvider>
+  );
+}
+
+function RootAppContent() {
   const isMobile = useIsMobile();
   const location = useLocation();
   const activeView = getViewNameFromPathname(location.pathname);
   const autoStartViewRef = useRef<ViewName | null>(null);
   const [practiceLaunchConfig, setPracticeLaunchConfig] = useState<PracticeLaunchConfig | null>(null);
-  const navigateToView = useCallback((viewName: ViewName) => {
-    history.push(getViewPath(viewName));
-  }, []);
   const {
     user,
     stats,
     categories,
+    publicConfig,
     practiceState,
     examState,
     darkMode,
@@ -133,15 +82,22 @@ export function RootApp() {
     startExam,
     activateNavigation,
     toggleDarkMode,
-  } = useAppController({ onViewChange: navigateToView });
+  } = useAppControllerContext();
 
   useEffect(() => {
     const normalizedPathname = location.pathname.replace(/\/+$/u, '') || '/';
     const activeViewPath = getViewPath(activeView);
+    if (!isLoading && !user) {
+      return;
+    }
+    if (user && normalizedPathname === '/login') {
+      history.replace(activeViewPath);
+      return;
+    }
     if (normalizedPathname === '/' || normalizedPathname !== activeViewPath) {
       history.replace(activeViewPath);
     }
-  }, [activeView, location.pathname]);
+  }, [activeView, isLoading, location.pathname, user]);
 
   useEffect(() => {
     if (!user || isLoading) {
@@ -173,12 +129,12 @@ export function RootApp() {
   }, [activeView, examState, isLoading, practiceState, user]);
 
   const handleSidebarMenuAction = useCallback(async (actionKey: SidebarMenuActionKey) => {
-    const launchConfig = PRACTICE_LAUNCH_CONFIGS[actionKey];
+    const launchConfig = createPracticeLaunchConfig(actionKey, publicConfig);
     if (!launchConfig) {
       return;
     }
     setPracticeLaunchConfig(launchConfig);
-  }, []);
+  }, [publicConfig]);
 
   async function startConfiguredPractice(config: PracticeLaunchConfig, values: PracticeLaunchValues) {
     await startPractice(
@@ -194,9 +150,15 @@ export function RootApp() {
     setPracticeLaunchConfig(null);
   }
 
-  const currentPageTitle = (activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && practiceState
-    ? practiceState.title
-    : getNavigationLabel(activeView);
+  const currentPageTitle = getRuntimePageTitle(activeView, { practiceState });
+
+  useEffect(() => {
+    if (isLoading) {
+      document.title = '加载中 - HCIP 安全刷题';
+      return;
+    }
+    document.title = user ? `${currentPageTitle} - HCIP 安全刷题` : '登录 - HCIP 安全刷题';
+  }, [currentPageTitle, isLoading, user]);
 
   function renderRoutedView() {
     return (
@@ -287,4 +249,20 @@ export function RootApp() {
       </>
     </ConfigProvider>
   );
+}
+
+function createPracticeLaunchConfig(actionKey: SidebarMenuActionKey, publicConfig: PublicAppConfig | null): PracticeLaunchConfig | null {
+  const launchProfile = (publicConfig?.practice.modes ?? PRACTICE_LAUNCH_PROFILES).find((item) => item.key === actionKey);
+  if (!launchProfile) {
+    return null;
+  }
+  return {
+    ...launchProfile,
+    defaultLimit: getPracticeLimitValue(launchProfile.defaultLimitKey, publicConfig),
+    maxLimit: getPracticeLimitValue(launchProfile.maxLimitKey, publicConfig),
+  };
+}
+
+function getPracticeLimitValue(limitKey: PracticeLimitKey, publicConfig: PublicAppConfig | null): number {
+  return publicConfig?.practice[limitKey] ?? PRACTICE_LIMIT_FALLBACKS[limitKey];
 }

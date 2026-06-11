@@ -76,6 +76,7 @@ class MemoryRepository implements StudyRepository {
   private readonly questions = new Map<number, StudyQuestion>();
   private readonly questionStates = new Map<string, QuestionState>();
   private readonly practiceSessions = new Map<number, PracticeSession>();
+  private readonly practiceSessionOwners = new Map<number, number>();
   private readonly examSessions = new Map<number, InternalExamSession>();
   private readonly notes: QuestionInteraction[] = [];
   private readonly feedback: QuestionInteraction[] = [];
@@ -267,16 +268,20 @@ class MemoryRepository implements StudyRepository {
     };
     this.nextPracticeSessionId += 1;
     this.practiceSessions.set(session.id, session);
+    this.practiceSessionOwners.set(session.id, input.userId);
 
     return session;
   }
 
-  async getPracticeSession(_userId: number, sessionId: number): Promise<PracticeSession | null> {
+  async getPracticeSession(userId: number, sessionId: number): Promise<PracticeSession | null> {
+    if (this.practiceSessionOwners.get(sessionId) !== userId) {
+      return null;
+    }
     return this.practiceSessions.get(sessionId) ?? null;
   }
 
   async getPracticeQuestions(userId: number, sessionId: number): Promise<StudyQuestion[]> {
-    const session = this.practiceSessions.get(sessionId);
+    const session = await this.getPracticeSession(userId, sessionId);
     if (!session) {
       return [];
     }
@@ -291,7 +296,7 @@ class MemoryRepository implements StudyRepository {
     answers: string[];
     elapsedSeconds: number;
   }): Promise<AnswerRecordResult> {
-    const session = this.practiceSessions.get(input.sessionId);
+    const session = await this.getPracticeSession(input.userId, input.sessionId);
     if (!session || !session.questionIds.includes(input.questionId)) {
       throw new BadRequestError('Question is not part of this practice session');
     }
@@ -306,7 +311,13 @@ class MemoryRepository implements StudyRepository {
         this.answerRecords.splice(index, 1);
       }
     }
-    this.practiceSessions.clear();
+    for (const [sessionId, sessionUserId] of this.practiceSessionOwners) {
+      if (sessionUserId !== userId) {
+        continue;
+      }
+      this.practiceSessions.delete(sessionId);
+      this.practiceSessionOwners.delete(sessionId);
+    }
     for (const [stateKey, state] of this.questionStates) {
       if (!stateKey.startsWith(`${userId}:`)) {
         continue;
@@ -420,14 +431,31 @@ class MemoryRepository implements StudyRepository {
   }
 
   async getStats(userId: number): Promise<StudyStats> {
-    const userAnswerRecords = this.answerRecords.filter((record) => record.userId === userId);
-    const totalAnswered = userAnswerRecords.length;
-    const correctCount = userAnswerRecords.filter((record) => record.isCorrect).length;
-    const historicalWrongAnswerCount = totalAnswered - correctCount;
-    const answeredQuestionCount = new Set(userAnswerRecords.map((record) => record.questionId)).size;
+    const userAnswerRecords: InternalAnswerRecord[] = [];
+    const answeredQuestionIds = new Set<number>();
     const todayKey = new Date().toISOString().slice(0, 10);
-    const todayAnswered = userAnswerRecords.filter((record) => record.answeredAt.toISOString().slice(0, 10) === todayKey).length;
-    const elapsedTotal = userAnswerRecords.reduce((total, record) => total + record.elapsedSeconds, 0);
+    let correctCount = 0;
+    let todayAnswered = 0;
+    let elapsedTotal = 0;
+
+    for (const answerRecord of this.answerRecords) {
+      if (answerRecord.userId !== userId) {
+        continue;
+      }
+      userAnswerRecords.push(answerRecord);
+      answeredQuestionIds.add(answerRecord.questionId);
+      if (answerRecord.isCorrect) {
+        correctCount += 1;
+      }
+      if (answerRecord.answeredAt.toISOString().slice(0, 10) === todayKey) {
+        todayAnswered += 1;
+      }
+      elapsedTotal += answerRecord.elapsedSeconds;
+    }
+
+    const totalAnswered = userAnswerRecords.length;
+    const historicalWrongAnswerCount = totalAnswered - correctCount;
+    const answeredQuestionCount = answeredQuestionIds.size;
     const questions = this.getAllQuestionsForUser(userId);
     const unresolvedWrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
     const favoriteCount = questions.filter((question) => question.state.isFavorite).length;

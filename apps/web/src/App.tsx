@@ -1,3 +1,4 @@
+// TODO: antd 完整官方兼容 React 19 后移除此临时兼容层。
 import '@ant-design/v5-patch-for-react-19';
 import React, { type ReactElement } from 'react';
 import { App as AntdApp, ConfigProvider } from 'antd';

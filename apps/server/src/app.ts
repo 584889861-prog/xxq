@@ -5,8 +5,8 @@ import express from 'express';
 import helmet from 'helmet';
 import session from 'express-session';
 import path from 'node:path';
-import { MEMORY_AID_KINDS, type PublicAppConfig } from '@xqq-study/shared';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from './constants.js';
+import { MEMORY_AID_KINDS, PRACTICE_LAUNCH_PROFILES, type PublicAppConfig } from '@xqq-study/shared';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
 import { handleError } from './middleware/error-handler.js';
 import { requestLogger } from './middleware/request-logger.js';
 import { globalRateLimiter } from './middleware/rate-limiters.js';
@@ -29,10 +29,12 @@ const JSON_BODY_LIMIT = '1mb';
 const QUESTION_IMAGE_CACHE_MAX_AGE = '30d';
 const PUBLIC_APP_CONFIG: PublicAppConfig = {
   practice: {
+    totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
     defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
     wrongFavoriteMax: PRACTICE_LIMITS.WRONG_FAVORITE_MAX,
     cramPackMax: PRACTICE_LIMITS.CRAM_PACK_MAX,
     maxBatchSize: PRACTICE_LIMITS.MAX_ALLOWED,
+    modes: PRACTICE_LAUNCH_PROFILES,
   },
   exam: {
     defaultQuestionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,

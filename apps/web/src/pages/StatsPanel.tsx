@@ -2,11 +2,12 @@
 import { useState } from 'react';
 import { ReloadOutlined, RobotOutlined } from '@ant-design/icons';
 import { Spin } from 'antd';
-import { Column, Line } from '@ant-design/charts';
+import { Line } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
 import { apiStreamText, type CategoryResponse, type StatsOverview } from '../api/client';
 import { CHART_COLORS } from '../appConstants';
 import { AiResult } from '../components/AiResult';
+import { ChapterAccuracyChart } from '../components/ChapterAccuracyChart';
 import { IconButton } from '../components/IconButton';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
@@ -77,23 +78,7 @@ export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverv
         <ProCard key="chapterAccuracy" title="章节正确率" bordered>
           {chapterAccuracyData.length === 0 && <span className="emptyText">暂无章节数据</span>}
           {chapterAccuracyData.length > 0 && (
-            <Column
-              data={chapterAccuracyData}
-              xField="chapter"
-              yField="correctRate"
-              height={300}
-              colorField="chapter"
-              axis={{
-                x: { labelAutoHide: true },
-                y: { title: false },
-              }}
-              tooltip={{
-                items: [
-                  { field: 'correctRate', name: '正确率', valueFormatter: (value: number) => `${value}%` },
-                  { field: 'answered', name: '已答题数' },
-                ],
-              }}
-            />
+            <ChapterAccuracyChart data={chapterAccuracyData} />
           )}
         </ProCard>
         <ProCard key="examTrend" title="考试趋势" bordered>

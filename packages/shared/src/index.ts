@@ -4,12 +4,131 @@ export const MEMORY_AID_KINDS = AI_MEMORY_KINDS;
 export type AiMemoryKind = (typeof AI_MEMORY_KINDS)[number];
 export type MemoryAidKind = AiMemoryKind;
 
+export const PRACTICE_MODE_VALUES = [
+  'sequential',
+  'random',
+  'chapter',
+  'knowledge',
+  'wrong',
+  'favorite',
+  'unattempted',
+  'highFrequency',
+  'highFrequencyWrong',
+  'reviewDue',
+  'cramPack',
+  'repeat',
+] as const;
+
+export const QUESTION_SCOPE_VALUES = [
+  'wrong',
+  'favorite',
+  'unattempted',
+  'highFrequency',
+  'highFrequencyWrong',
+  'reviewDue',
+  'cramPack',
+] as const;
+
+export type PracticeMode = (typeof PRACTICE_MODE_VALUES)[number];
+export type PracticeRunMode = 'normal' | 'memorize' | 'speed';
+export type QuestionScope = (typeof QUESTION_SCOPE_VALUES)[number];
+export type PracticeLimitKey = 'defaultBatchSize' | 'wrongFavoriteMax' | 'cramPackMax' | 'maxBatchSize' | 'totalQuestions';
+
+export interface PracticeLaunchProfile {
+  key: string;
+  title: string;
+  description: string;
+  mode: PracticeMode;
+  defaultLimitKey: PracticeLimitKey;
+  maxLimitKey: PracticeLimitKey;
+  defaultSkipMastered: boolean;
+  allowSkipMastered: boolean;
+  runMode?: PracticeRunMode;
+}
+
+export const PRACTICE_LAUNCH_PROFILES = [
+  {
+    key: 'practice-random',
+    title: '乱序刷题',
+    description: '从题库中随机抽题，适合检测真实掌握情况。',
+    mode: 'random',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: false,
+    allowSkipMastered: true,
+  },
+  {
+    key: 'practice-unattempted',
+    title: '未做题',
+    description: '优先刷还没有练过的题，适合推进整体题库进度。',
+    mode: 'unattempted',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: false,
+    allowSkipMastered: false,
+  },
+  {
+    key: 'practice-high-frequency',
+    title: '高频题',
+    description: '集中练习高频标签题目，适合考前强化。',
+    mode: 'highFrequency',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: false,
+    allowSkipMastered: true,
+  },
+  {
+    key: 'practice-cram-pack',
+    title: '必背题包',
+    description: '综合错题、重点题、高频题和待复习题，生成考前冲刺题包。',
+    mode: 'cramPack',
+    defaultLimitKey: 'cramPackMax',
+    maxLimitKey: 'cramPackMax',
+    defaultSkipMastered: true,
+    allowSkipMastered: true,
+  },
+  {
+    key: 'review-center',
+    title: '复习中心',
+    description: '按错题、重点题、高频题和复习到期状态综合组题。',
+    mode: 'cramPack',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'cramPackMax',
+    defaultSkipMastered: true,
+    allowSkipMastered: true,
+  },
+  {
+    key: 'review-smart-repeat',
+    title: '智能组题',
+    description: '优先抽取未掌握和反复出错的题，自动避开已掌握题。',
+    mode: 'repeat',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: true,
+    allowSkipMastered: true,
+  },
+  {
+    key: 'review-ebbinghaus',
+    title: '艾宾浩斯复习',
+    description: '只抽取已经到复习时间的题，按记忆周期推进。',
+    mode: 'reviewDue',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: false,
+    allowSkipMastered: true,
+  },
+] as const satisfies readonly PracticeLaunchProfile[];
+
+export type PracticeLaunchProfileKey = (typeof PRACTICE_LAUNCH_PROFILES)[number]['key'];
+
 export interface PublicAppConfig {
   practice: {
+    totalQuestions: number;
     defaultBatchSize: number;
     wrongFavoriteMax: number;
     cramPackMax: number;
     maxBatchSize: number;
+    modes: readonly PracticeLaunchProfile[];
   };
   exam: {
     defaultQuestionCount: number;

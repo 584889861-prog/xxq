@@ -1,3 +1,4 @@
+import type { PracticeMode, QuestionScope } from '@xqq-study/shared';
 import type { JudgementResult, Question, QuestionClassification, QuestionImage } from '../core/types.js';
 import type { ExamRepository } from './repositories/exam-repository.js';
 import type { InteractionRepository } from './repositories/interaction-repository.js';
@@ -7,19 +8,7 @@ import type { StatsRepository } from './repositories/stats-repository.js';
 import type { StudyPlanRepository } from './repositories/study-plan-repository.js';
 import type { UserRepository } from './repositories/user-repository.js';
 
-export type PracticeMode =
-  | 'sequential'
-  | 'random'
-  | 'chapter'
-  | 'knowledge'
-  | 'wrong'
-  | 'favorite'
-  | 'unattempted'
-  | 'highFrequency'
-  | 'highFrequencyWrong'
-  | 'reviewDue'
-  | 'cramPack'
-  | 'repeat';
+export type { PracticeMode, QuestionScope } from '@xqq-study/shared';
 
 export type MasteryState = '掌握' | '模糊' | '不会';
 
@@ -146,7 +135,7 @@ export interface SearchQuestionsInput {
   difficulty?: string;
   source?: string;
   tag?: string;
-  scope?: 'wrong' | 'favorite' | 'unattempted' | 'highFrequency' | 'highFrequencyWrong' | 'reviewDue' | 'cramPack';
+  scope?: QuestionScope;
   limit?: number;
   offset?: number;
 }

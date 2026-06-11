@@ -133,6 +133,7 @@ CREATE TABLE IF NOT EXISTS answer_records (
   elapsed_seconds INT NOT NULL DEFAULT 0,
   answered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_answer_records_user_time (user_id, answered_at),
+  KEY idx_answer_records_user_source_question (user_id, source, question_id),
   KEY idx_answer_records_question (question_id),
   CONSTRAINT fk_answer_records_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
   CONSTRAINT fk_answer_records_question FOREIGN KEY (question_id) REFERENCES questions (id) ON DELETE CASCADE,
