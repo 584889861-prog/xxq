@@ -362,7 +362,10 @@ function registerPracticePaths(registry: OpenAPIRegistry, schemas: ReturnType<ty
     summary: '创建练习会话',
     request: { body: jsonRequest(schemas.createPracticeRequest) },
     responses: {
-      200: jsonResponse('练习会话', z.object({ session: z.object({}).passthrough() })),
+      200: jsonResponse('练习会话和本组题目', z.object({
+        session: z.object({}).passthrough(),
+        questions: z.array(z.object({}).passthrough()),
+      })),
       400: jsonResponse('参数校验失败', schemas.validationErrorResponse),
       401: jsonResponse('未登录', schemas.errorResponse),
     },

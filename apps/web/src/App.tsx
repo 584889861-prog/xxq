@@ -1,6 +1,6 @@
 // TODO: antd 完整官方兼容 React 19 后移除此临时兼容层。
 import '@ant-design/v5-patch-for-react-19';
-import React, { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { App as AntdApp, ConfigProvider } from 'antd';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
@@ -11,16 +11,14 @@ import './styles.css';
 
 export function rootContainer(container: ReactElement) {
   return (
-    <React.StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <ConfigProvider>
-          <AntdApp>
-            <AppErrorBoundary>
-              {container}
-            </AppErrorBoundary>
-          </AntdApp>
-        </ConfigProvider>
-      </QueryClientProvider>
-    </React.StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <ConfigProvider>
+        <AntdApp>
+          <AppErrorBoundary>
+            {container}
+          </AppErrorBoundary>
+        </AntdApp>
+      </ConfigProvider>
+    </QueryClientProvider>
   );
 }

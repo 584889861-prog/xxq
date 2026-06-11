@@ -25,7 +25,11 @@ export function createPracticeRouter(input: RouteDependencies) {
       keyword: body.keyword,
       skipMastered: body.skipMastered,
     });
-    response.json({ session: sessionResult });
+    const questions = await input.repository.getPracticeQuestions(request.user.id, sessionResult.id);
+    response.json({
+      session: sessionResult,
+      questions: questions.map((question) => serializeQuestion(question, false)),
+    });
   });
 
   router.get('/practice/sessions/:id/questions', auth, validateParams(ID_PARAM_SCHEMA), async (request, response) => {

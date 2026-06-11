@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOutlined,
   CheckCircleOutlined,
@@ -110,6 +110,7 @@ const PRACTICE_STATUS_FILTER_OPTIONS: Array<{ value: PracticeStatusFilter; label
   { value: 'favorite', label: '收藏' },
 ];
 const PERCENT_DENOMINATOR = 100;
+const MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD = 2;
 
 export function PracticePanel({
   practiceState,
@@ -119,7 +120,7 @@ export function PracticePanel({
 }: {
   practiceState: PracticeState;
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
-  onRefresh: () => Promise<void>;
+  onRefresh: (options?: { force?: boolean }) => Promise<void>;
   onError: (message: string) => void;
 }) {
   const { message, notification } = useAppFeedback();
@@ -152,6 +153,8 @@ export function PracticePanel({
   const [isAnswerSubmitting, setIsAnswerSubmitting] = useState(false);
   const [isResettingPracticeProgress, setIsResettingPracticeProgress] = useState(false);
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
+  const interactionRequestIdsRef = useRef<Set<number>>(new Set());
+  const questionDetailRequestIdsRef = useRef<Set<number>>(new Set());
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
   const isMemorizeMode = practiceState.runMode === 'memorize';
@@ -188,8 +191,8 @@ export function PracticePanel({
       return;
     }
     setInteractions(interactionCache[currentQuestion.id] ?? null);
-    warmQuestionSideData([currentIndex, currentIndex + 1, currentIndex - 1]);
-  }, [currentQuestion?.id, currentIndex, interactionCache, isMemorizeMode, practiceState.session.id, questionDetailCache]);
+    warmQuestionSideData(currentIndex);
+  }, [currentQuestion?.id, currentIndex, isMemorizeMode, practiceState.session.id]);
 
   function handlePracticeKeyDown(event: KeyboardEvent) {
     if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
@@ -305,7 +308,7 @@ export function PracticePanel({
     }
     setIsAnswerSubmitting(true);
     try {
-      const response = await apiRequest<{ result: { isCorrect: boolean }; question: StudyQuestion }>(
+      const response = await apiRequest<{ result: { isCorrect: boolean }; question: StudyQuestion; state: StudyQuestion['state'] }>(
         `/api/practice/sessions/${practiceState.session.id}/answers`,
         {
           method: 'POST',
@@ -318,6 +321,8 @@ export function PracticePanel({
       );
       setAnsweredQuestions((current) => ({ ...current, [currentQuestion.id]: response.question }));
       setAnswerResults((current) => ({ ...current, [currentQuestion.id]: { isCorrect: response.result.isCorrect } }));
+      setQuestionStateOverrides((current) => ({ ...current, [currentQuestion.id]: response.state }));
+      setQuestionDetailCache((current) => ({ ...current, [currentQuestion.id]: response.question }));
       if (response.result.isCorrect && AUTO_REFRESH_WRONG_MODES.has(practiceState.session.mode)) {
         await refreshResolvedWrongPracticeQueue();
         return;
@@ -354,7 +359,7 @@ export function PracticePanel({
   async function refreshResolvedWrongPracticeQueue() {
     setIsRefreshingPracticeQueue(true);
     try {
-      await onRefresh();
+      await onRefresh({ force: true });
       await onStartPractice(practiceState.session.mode as PracticeMode, practiceState.title);
       message.success('已答对并移出当前错题队列，队列已刷新');
     } finally {
@@ -363,7 +368,7 @@ export function PracticePanel({
   }
 
   function refreshDashboardInBackground() {
-    void onRefresh().catch((error: unknown) => {
+    void onRefresh({ force: false }).catch((error: unknown) => {
       onError(error instanceof Error ? error.message : '刷新统计失败');
     });
   }
@@ -372,7 +377,7 @@ export function PracticePanel({
     setIsResettingPracticeProgress(true);
     try {
       await apiRequest('/api/practice/progress', { method: 'DELETE' });
-      await onRefresh();
+      await onRefresh({ force: true });
       message.success('练习进度已清空，考试记录已保留');
       await onStartPractice('sequential', '顺序刷题');
     } catch (error) {
@@ -416,36 +421,64 @@ export function PracticePanel({
     }
   }
 
-  function warmQuestionSideData(targetIndexes: number[]) {
-    const targetQuestions = targetIndexes
-      .map((targetIndex) => practiceState.questions[targetIndex])
-      .filter((question): question is StudyQuestion => Boolean(question));
+  function warmQuestionSideData(anchorIndex: number) {
+    const currentTargetQuestion = practiceState.questions[anchorIndex];
+    if (currentTargetQuestion) {
+      loadQuestionInteractions(currentTargetQuestion);
+    }
 
-    for (const targetQuestion of targetQuestions) {
-      if (!interactionCache[targetQuestion.id]) {
-        void apiRequest<QuestionInteractions>(`/api/questions/${targetQuestion.id}/interactions`)
-          .then((response) => {
-            setInteractionCache((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response });
-            if (currentQuestion?.id === targetQuestion.id) {
-              setInteractions(response);
-            }
-          })
-          .catch(() => {
-            if (currentQuestion?.id === targetQuestion.id) {
-              setInteractions(null);
-            }
-          });
-      }
+    if (!isMemorizeMode) {
+      return;
+    }
 
-      if (isMemorizeMode && !questionDetailCache[targetQuestion.id] && !answeredQuestions[targetQuestion.id]) {
-        void apiRequest<{ question: StudyQuestion }>(`/api/questions/${targetQuestion.id}`)
-          .then((response) => {
-            setQuestionDetailCache((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response.question });
-            setAnsweredQuestions((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response.question });
-          })
-          .catch(() => undefined);
+    for (let offset = 0; offset <= MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD; offset += 1) {
+      const targetQuestion = practiceState.questions[anchorIndex + offset];
+      if (targetQuestion) {
+        loadQuestionDetail(targetQuestion);
       }
     }
+  }
+
+  function loadQuestionInteractions(targetQuestion: StudyQuestion) {
+    if (interactionCache[targetQuestion.id] || interactionRequestIdsRef.current.has(targetQuestion.id)) {
+      return;
+    }
+    interactionRequestIdsRef.current.add(targetQuestion.id);
+    void apiRequest<QuestionInteractions>(`/api/questions/${targetQuestion.id}/interactions`)
+      .then((response) => {
+        setInteractionCache((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response });
+        if (currentQuestion?.id === targetQuestion.id) {
+          setInteractions(response);
+        }
+      })
+      .catch(() => {
+        if (currentQuestion?.id === targetQuestion.id) {
+          setInteractions(null);
+        }
+      })
+      .finally(() => {
+        interactionRequestIdsRef.current.delete(targetQuestion.id);
+      });
+  }
+
+  function loadQuestionDetail(targetQuestion: StudyQuestion) {
+    if (
+      questionDetailCache[targetQuestion.id]
+      || answeredQuestions[targetQuestion.id]
+      || questionDetailRequestIdsRef.current.has(targetQuestion.id)
+    ) {
+      return;
+    }
+    questionDetailRequestIdsRef.current.add(targetQuestion.id);
+    void apiRequest<{ question: StudyQuestion }>(`/api/questions/${targetQuestion.id}`)
+      .then((response) => {
+        setQuestionDetailCache((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response.question });
+        setAnsweredQuestions((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response.question });
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        questionDetailRequestIdsRef.current.delete(targetQuestion.id);
+      });
   }
 
   async function addInteraction() {
@@ -468,7 +501,9 @@ export function PracticePanel({
         body: JSON.stringify({ content: interactionText.trim() }),
       });
       setInteractionText('');
-      setInteractions(await apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`));
+      const updatedInteractions = await apiRequest<QuestionInteractions>(`/api/questions/${currentQuestion.id}/interactions`);
+      setInteractions(updatedInteractions);
+      setInteractionCache((current) => ({ ...current, [currentQuestion.id]: updatedInteractions }));
       message.success(`${INTERACTION_TYPE_LABELS[interactionType]}已保存`);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '保存互动失败';
