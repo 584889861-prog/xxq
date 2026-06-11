@@ -158,6 +158,7 @@ export function PracticePanel({
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestIdsRef = useRef<Set<number>>(new Set());
+  const answerSubmitLockRef = useRef(false);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
   const isMemorizeMode = practiceState.runMode === 'memorize';
@@ -315,14 +316,16 @@ export function PracticePanel({
       currentQuestion
       && !isMemorizeMode
       && !hasSubmittedAnswer
+      && !isAnswerSubmitting
       && hasSelectedAnswer(currentQuestion, selectedAnswers)
     );
   }
 
   async function submitAnswer(options: SubmitAnswerOptions = {}) {
-    if (!currentQuestion) {
+    if (!currentQuestion || answerSubmitLockRef.current) {
       return;
     }
+    answerSubmitLockRef.current = true;
     setIsAnswerSubmitting(true);
     try {
       const response = await apiRequest<{ result: { isCorrect: boolean }; question: StudyQuestion; state: StudyQuestion['state'] }>(
@@ -374,6 +377,7 @@ export function PracticePanel({
       message.error(errorMessage);
       onError(errorMessage);
     } finally {
+      answerSubmitLockRef.current = false;
       setIsAnswerSubmitting(false);
     }
   }

@@ -7,6 +7,7 @@ const APP_ROUTE_COMPONENT = '@/pages/AppPage';
 const APP_BOOT_LOADING_STYLE = readBootLoadingStyle();
 const BUILD_VERSION_ENV_NAME = 'XQQ_STUDY_BUILD_VERSION';
 const APP_BUILD_VERSION = resolveAppBuildVersion();
+const APP_FAVICON_DATA_URL = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNTM1NWYiLz48cGF0aCBkPSJNMTUgMThoMzR2N0gxNXpNMTUgMzBoMjR2N0gxNXpNMTUgNDJoMzR2N0gxNXoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjM0IiByPSI4IiBmaWxsPSIjMzZkMzk5Ii8+PC9zdmc+';
 
 export default defineConfig({
   npmClient: 'npm',
@@ -14,6 +15,7 @@ export default defineConfig({
   history: { type: 'browser' },
   esbuildMinifyIIFE: true,
   hash: true,
+  favicons: [APP_FAVICON_DATA_URL],
   define: {
     XQQ_STUDY_BUILD_VERSION: JSON.stringify(APP_BUILD_VERSION),
   },
