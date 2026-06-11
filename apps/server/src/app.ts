@@ -27,6 +27,7 @@ export type { CreateAppInput } from './routes/types.js';
 
 const JSON_BODY_LIMIT = '1mb';
 const QUESTION_IMAGE_CACHE_MAX_AGE = '30d';
+const PRIVATE_API_CACHE_CONTROL = 'no-store, max-age=0';
 const PUBLIC_APP_CONFIG: PublicAppConfig = {
   practice: {
     totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -63,6 +64,7 @@ export function createApp(input: CreateAppInput): express.Express {
   }
 
   app.disable('x-powered-by');
+  app.set('etag', false);
   app.use(requestLogger);
   app.use(helmet({
     contentSecurityPolicy: {
@@ -111,6 +113,10 @@ export function createApp(input: CreateAppInput): express.Express {
   app.use(createHealthRouter(routeDependencies));
   app.use('/api', globalRateLimiter);
   app.use('/api', createConfigRouter({ publicConfig: PUBLIC_APP_CONFIG }));
+  app.use('/api', (_request, response, next) => {
+    response.setHeader('Cache-Control', PRIVATE_API_CACHE_CONTROL);
+    next();
+  });
   app.use('/api/auth', createAuthRouter(routeDependencies));
   app.use('/api', createQuestionsRouter(routeDependencies));
   app.use('/api', createPracticeRouter(routeDependencies));

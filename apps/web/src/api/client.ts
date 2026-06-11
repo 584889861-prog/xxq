@@ -157,6 +157,7 @@ const REQUEST_ABORTED_MESSAGE = '请求已取消';
 const DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';
 const STREAM_REQUEST_FAILURE_MESSAGE = '流式请求失败';
 const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);
+const CLIENT_CACHEABLE_PATHS = new Set(['/api/config']);
 const authExpiredListeners = new Set<AuthExpiredListener>();
 
 export class ApiRequestError extends Error {
@@ -272,6 +273,7 @@ async function fetchWithApiError(path: string, init: RequestInit, fallbackMessag
     return await fetch(path, {
       ...init,
       credentials: 'include',
+      cache: CLIENT_CACHEABLE_PATHS.has(path) ? 'default' : 'no-store',
       headers: {
         'Content-Type': 'application/json',
         ...(init.headers ?? {}),
