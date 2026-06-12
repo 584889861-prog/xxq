@@ -1,4 +1,5 @@
 
+import type { KeyboardEvent } from 'react';
 import {
   ReloadOutlined,
 } from '@ant-design/icons';
@@ -13,7 +14,9 @@ import { ChapterAccuracyChart } from '../components/ChapterAccuracyChart';
 import { IconButton } from '../components/IconButton';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
+import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList, MotionValue } from '../motion';
+import type { PracticeMode } from '../types';
 import { clampPercent } from '../utils/questionHelpers';
 
 const PERCENT_DENOMINATOR = 100;
@@ -28,20 +31,25 @@ const DASHBOARD_LIQUID_HEIGHT = 188;
 const DASHBOARD_RING_HEIGHT = 188;
 const DASHBOARD_LINE_HEIGHT = 248;
 const DASHBOARD_NETWORK_HEIGHT = 258;
+const DASHBOARD_NETWORK_LABEL_WIDTH = 104;
 const DASHBOARD_NETWORK_CORE_SIZE = 54;
 const DASHBOARD_NETWORK_NODE_SIZE = 36;
 const DASHBOARD_NETWORK_SIZE_SCALE = 0.16;
 const DASHBOARD_NETWORK_MAX_SIZE_EXTRA = 20;
+const DASHBOARD_NETWORK_EDGE_MIN_WEIGHT = 1.1;
+const DASHBOARD_NETWORK_EDGE_MAX_WEIGHT = 3.2;
+const DASHBOARD_NETWORK_EDGE_WEIGHT_SCALE = 0.026;
 const DASHBOARD_NETWORK_EDGE_COLOR = '#b8c5d2';
 const DASHBOARD_NETWORK_NODE_POSITIONS: Record<DashboardNetworkNodeId, { x: number; y: number }> = {
-  library: { x: 50, y: 46 },
-  progress: { x: 25, y: 22 },
-  accuracy: { x: 75, y: 25 },
-  wrong: { x: 26, y: 74 },
-  highFrequency: { x: 50, y: 82 },
-  favorite: { x: 73, y: 68 },
+  library: { x: 50, y: 50 },
+  answered: { x: 24, y: 30 },
+  pending: { x: 24, y: 72 },
+  accuracy: { x: 76, y: 30 },
+  wrong: { x: 76, y: 72 },
+  highFrequency: { x: 52, y: 84 },
   exam: { x: 52, y: 18 },
 };
+const DASHBOARD_ACTIVATE_KEYS = new Set(['Enter', ' ']);
 const ANSWER_MIX_COLOR_MAP: Record<string, string> = {
   [ANSWER_MIX_CORRECT_LABEL]: CHART_COLORS.success,
   [ANSWER_MIX_WRONG_LABEL]: CHART_COLORS.danger,
@@ -49,7 +57,7 @@ const ANSWER_MIX_COLOR_MAP: Record<string, string> = {
   [ANSWER_MIX_EMPTY_LABEL]: CHART_COLORS.stable,
 };
 
-type DashboardNetworkNodeId = 'library' | 'progress' | 'accuracy' | 'wrong' | 'highFrequency' | 'favorite' | 'exam';
+type DashboardNetworkNodeId = 'library' | 'answered' | 'pending' | 'accuracy' | 'wrong' | 'highFrequency' | 'exam';
 
 interface DashboardNetworkNode {
   id: DashboardNetworkNodeId;
@@ -76,12 +84,19 @@ interface DashboardNetworkGraphData {
 export function Dashboard({
   stats,
   categories,
-  onRefresh
+  onError,
+  onOpenStats,
+  onRefresh,
+  onStartPractice,
 }: {
   stats: StatsOverview | null;
   categories: CategoryResponse | null;
+  onError: (message: string) => void;
+  onOpenStats: () => void;
   onRefresh: () => Promise<void>;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
 }) {
+  const { message } = useAppFeedback();
   const totalQuestionCount = (categories?.chapters ?? []).reduce((sum, chapter) => sum + chapter.questionCount, 0);
   const progressPercent = clampPercent(stats?.progressPercent ?? 0);
   const correctRate = clampPercent(stats?.correctRate ?? 0);
@@ -98,7 +113,9 @@ export function Dashboard({
       key: 'totalAnswered',
       label: '累计答题',
       value: stats?.totalAnswered ?? 0,
+      ariaLabel: '查看累计答题数据',
       description: totalQuestionCount > 0 ? `覆盖 ${answeredQuestionCount}/${totalQuestionCount} 题` : '等待题库数据',
+      onClick: onOpenStats,
       progressPercent: answeredCoveragePercent,
       accentColor: CHART_COLORS.info,
     },
@@ -106,7 +123,9 @@ export function Dashboard({
       key: 'correctRate',
       label: '正确率',
       value: `${correctRate}%`,
+      ariaLabel: '查看正确率数据',
       description: '答题质量指数',
+      onClick: onOpenStats,
       progressPercent: correctRate,
       accentColor: CHART_COLORS.success,
     },
@@ -114,7 +133,9 @@ export function Dashboard({
       key: 'wrongCount',
       label: '待攻克错题',
       value: unresolvedWrongCount,
+      ariaLabel: '进入待攻克错题练习',
       description: `答对后移出，占题库 ${unresolvedWrongRate}%`,
+      onClick: () => startDashboardPractice('wrong', '待攻克错题'),
       progressPercent: unresolvedWrongRate,
       accentColor: CHART_COLORS.danger,
     },
@@ -122,7 +143,9 @@ export function Dashboard({
       key: 'highFrequencyWrongCount',
       label: '高频待攻克',
       value: stats?.highFrequencyWrongCount ?? 0,
+      ariaLabel: '进入高频待攻克练习',
       description: '优先强化队列',
+      onClick: () => startDashboardPractice('highFrequencyWrong', '高频待攻克'),
       progressPercent: clampPercent((stats?.highFrequencyWrongCount ?? 0) * 10),
       accentColor: CHART_COLORS.warning,
     },
@@ -130,7 +153,9 @@ export function Dashboard({
       key: 'todayAnswered',
       label: '今日完成',
       value: stats?.todayAnswered ?? 0,
+      ariaLabel: '查看今日完成数据',
       description: '今日刷题节奏',
+      onClick: onOpenStats,
       progressPercent: clampPercent((stats?.todayAnswered ?? 0) * 2),
       accentColor: CHART_COLORS.progress,
     },
@@ -138,7 +163,9 @@ export function Dashboard({
       key: 'streakDays',
       label: '连续学习',
       value: `${stats?.streakDays ?? 0}天`,
+      ariaLabel: '查看连续学习数据',
       description: '连续学习天数',
+      onClick: onOpenStats,
       progressPercent: clampPercent((stats?.streakDays ?? 0) * 8),
       accentColor: CHART_COLORS.accuracy,
     },
@@ -146,7 +173,9 @@ export function Dashboard({
       key: 'progressPercent',
       label: '学习进度',
       value: `${progressPercent}%`,
+      ariaLabel: '进入未做题练习',
       description: '总题库完成率',
+      onClick: () => startDashboardPractice('unattempted', '未做题推进'),
       progressPercent,
       accentColor: CHART_COLORS.progress,
     },
@@ -154,11 +183,38 @@ export function Dashboard({
   const chapterItems = categories?.chapters ?? [];
   const weakKnowledgePointItems = stats?.weakKnowledgePoints ?? [];
 
+  async function startDashboardPractice(mode: PracticeMode, title: string, extra?: Record<string, unknown>) {
+    try {
+      await onStartPractice(mode, title, extra);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建练习失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
+  function startChapterPractice(chapterName: string): void {
+    void startDashboardPractice('chapter', `${chapterName}章节练习`, { chapter: chapterName });
+  }
+
+  function startKnowledgePractice(knowledgePoint: string): void {
+    void startDashboardPractice('knowledge', `${knowledgePoint}知识点练习`, { knowledgePoint });
+  }
+
+  function handleDashboardItemKeyDown(event: KeyboardEvent<HTMLElement>, onActivate: () => void): void {
+    if (!DASHBOARD_ACTIVATE_KEYS.has(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+    onActivate();
+  }
+
   return (
     <section>
       <PageHeader title="学习工作台" action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={onRefresh} />} />
       <MetricGrid items={dashboardMetrics} />
-      <DashboardCharts stats={stats} categories={categories} />
+      <DashboardCharts stats={stats} categories={categories} onChapterPractice={startChapterPractice} />
       <div className="sectionSplit">
         <div>
           <h2>章节练习</h2>
@@ -167,7 +223,14 @@ export function Dashboard({
             dataSource={chapterItems}
             locale={{ emptyText: '暂无章节数据' }}
             renderItem={(chapter) => (
-              <List.Item className="chapterListItem">
+              <List.Item
+                className="chapterListItem interactiveListItem"
+                role="button"
+                tabIndex={0}
+                aria-label={`进入${chapter.name}章节练习`}
+                onClick={() => startChapterPractice(chapter.name)}
+                onKeyDown={(event) => handleDashboardItemKeyDown(event, () => startChapterPractice(chapter.name))}
+              >
                 <List.Item.Meta title={chapter.name} description={`${chapter.questionCount} 题`} />
                 <Tag color="processing">{chapter.correctRate}%</Tag>
               </List.Item>
@@ -181,7 +244,14 @@ export function Dashboard({
             dataSource={weakKnowledgePointItems}
             locale={{ emptyText: '暂无错题记录' }}
             renderItem={(item) => (
-              <List.Item className="weakItem">
+              <List.Item
+                className="weakItem interactiveListItem"
+                role="button"
+                tabIndex={0}
+                aria-label={`进入${item.knowledgePoint}知识点练习`}
+                onClick={() => startKnowledgePractice(item.knowledgePoint)}
+                onKeyDown={(event) => handleDashboardItemKeyDown(event, () => startKnowledgePractice(item.knowledgePoint))}
+              >
                 <List.Item.Meta title={item.knowledgePoint} />
                 <Badge count={`${item.wrongCount}/${item.answered}`} color={CHART_COLORS.accuracy} />
               </List.Item>
@@ -193,7 +263,15 @@ export function Dashboard({
   );
 }
 
-function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; categories: CategoryResponse | null }) {
+function DashboardCharts({
+  stats,
+  categories,
+  onChapterPractice,
+}: {
+  stats: StatsOverview | null;
+  categories: CategoryResponse | null;
+  onChapterPractice: (chapterName: string) => void;
+}) {
   const progressPercent = clampPercent(stats?.progressPercent ?? 0);
   const correctRate = clampPercent(stats?.correctRate ?? 0);
   const totalQuestionCount = (categories?.chapters ?? []).reduce((sum, chapter) => sum + chapter.questionCount, 0);
@@ -205,11 +283,11 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
   const pendingCount = Math.max(totalQuestionCount - answeredQuestionCount, 0);
   const networkGraphData = createDashboardNetworkGraphData({
     totalQuestionCount,
+    answeredQuestionCount,
     progressPercent,
     correctRate,
     unresolvedWrongCount,
     highFrequencyWrongCount: stats?.highFrequencyWrongCount ?? 0,
-    favoriteCount: stats?.favoriteCount ?? 0,
     examCount: stats?.examTrend?.length ?? 0,
   });
   const answerAttemptMixData = [
@@ -222,6 +300,8 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
     .map((chapter) => ({
       chapter: chapter.name,
       correctRate: clampPercent(chapter.correctRate),
+      answered: chapter.answered,
+      questionCount: chapter.questionCount,
       answeredText: `${chapter.answered}/${chapter.questionCount}`,
     }));
   const examChartData = (stats?.examTrend ?? [])
@@ -295,7 +375,7 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
       <ProCard key="chapters" className="dashboardCockpitCard dashboardChapterCard" title="章节正确率" bordered>
         {chapterChartData.length === 0 && <span className="emptyText">暂无章节数据</span>}
         {chapterChartData.length > 0 && (
-          <ChapterAccuracyChart data={chapterChartData} />
+          <ChapterAccuracyChart data={chapterChartData} onChapterClick={(chapter) => onChapterPractice(chapter.chapter)} />
         )}
       </ProCard>
       <ProCard key="exams" className="dashboardCockpitCard dashboardExamCard" title="考试趋势" bordered>
@@ -349,41 +429,53 @@ function DashboardCharts({ stats, categories }: { stats: StatsOverview | null; c
 
 function createDashboardNetworkGraphData({
   totalQuestionCount,
+  answeredQuestionCount,
   progressPercent,
   correctRate,
   unresolvedWrongCount,
   highFrequencyWrongCount,
-  favoriteCount,
   examCount,
 }: {
   totalQuestionCount: number;
+  answeredQuestionCount: number;
   progressPercent: number;
   correctRate: number;
   unresolvedWrongCount: number;
   highFrequencyWrongCount: number;
-  favoriteCount: number;
   examCount: number;
 }): DashboardNetworkGraphData {
+  const pendingQuestionCount = Math.max(totalQuestionCount - answeredQuestionCount, 0);
+  const answeredCoveragePercent = totalQuestionCount > 0
+    ? clampPercent(Math.round((answeredQuestionCount / totalQuestionCount) * PERCENT_DENOMINATOR))
+    : progressPercent;
+  const pendingCoveragePercent = totalQuestionCount > 0
+    ? clampPercent(Math.round((pendingQuestionCount / totalQuestionCount) * PERCENT_DENOMINATOR))
+    : 0;
+  const unresolvedWrongPercent = totalQuestionCount > 0
+    ? clampPercent(Math.round((unresolvedWrongCount / totalQuestionCount) * PERCENT_DENOMINATOR))
+    : 0;
+  const highFrequencyWrongPercent = unresolvedWrongCount > 0
+    ? clampPercent(Math.round((highFrequencyWrongCount / unresolvedWrongCount) * PERCENT_DENOMINATOR))
+    : 0;
+  const examTrendWeightPercent = examCount > 0 ? correctRate : 0;
+
   return {
     nodes: [
       createDashboardNetworkNode('library', '总题库', totalQuestionCount, CHART_COLORS.progress, DASHBOARD_NETWORK_CORE_SIZE),
-      createDashboardNetworkNode('progress', '顺序进度', `${progressPercent}%`, CHART_COLORS.info, getDashboardNetworkNodeSize(progressPercent)),
+      createDashboardNetworkNode('answered', '已覆盖', answeredQuestionCount, CHART_COLORS.info, getDashboardNetworkNodeSize(answeredCoveragePercent)),
+      createDashboardNetworkNode('pending', '未做题', pendingQuestionCount, CHART_COLORS.stable, getDashboardNetworkNodeSize(pendingCoveragePercent)),
       createDashboardNetworkNode('accuracy', '正确率', `${correctRate}%`, CHART_COLORS.success, getDashboardNetworkNodeSize(correctRate)),
       createDashboardNetworkNode('wrong', '待攻克', unresolvedWrongCount, CHART_COLORS.danger, getDashboardNetworkNodeSize(unresolvedWrongCount)),
-      createDashboardNetworkNode('highFrequency', '高频题', highFrequencyWrongCount, CHART_COLORS.warning, getDashboardNetworkNodeSize(highFrequencyWrongCount)),
-      createDashboardNetworkNode('favorite', '收藏题', favoriteCount, CHART_COLORS.accuracy, getDashboardNetworkNodeSize(favoriteCount)),
+      createDashboardNetworkNode('highFrequency', '高频待攻克', highFrequencyWrongCount, CHART_COLORS.warning, getDashboardNetworkNodeSize(highFrequencyWrongCount)),
       createDashboardNetworkNode('exam', '模拟考试', examCount, CHART_COLORS.stable, getDashboardNetworkNodeSize(examCount * 10)),
     ],
     edges: [
-      { source: 'library', target: 'progress', weight: 2 },
-      { source: 'progress', target: 'accuracy', weight: 2 },
-      { source: 'accuracy', target: 'exam', weight: 1.6 },
-      { source: 'wrong', target: 'highFrequency', weight: 1.4, dashed: true },
-      { source: 'wrong', target: 'accuracy', weight: 1.2, dashed: true },
-      { source: 'favorite', target: 'exam', weight: 1.2 },
-      { source: 'highFrequency', target: 'exam', weight: 1.2 },
-      { source: 'library', target: 'wrong', weight: 1 },
-      { source: 'library', target: 'favorite', weight: 1 },
+      { source: 'library', target: 'answered', weight: getDashboardNetworkEdgeWeight(answeredCoveragePercent) },
+      { source: 'library', target: 'pending', weight: getDashboardNetworkEdgeWeight(pendingCoveragePercent), dashed: pendingQuestionCount > 0 },
+      { source: 'answered', target: 'accuracy', weight: getDashboardNetworkEdgeWeight(correctRate) },
+      { source: 'answered', target: 'wrong', weight: getDashboardNetworkEdgeWeight(unresolvedWrongPercent), dashed: unresolvedWrongCount > 0 },
+      { source: 'wrong', target: 'highFrequency', weight: getDashboardNetworkEdgeWeight(highFrequencyWrongPercent), dashed: highFrequencyWrongCount > 0 },
+      { source: 'accuracy', target: 'exam', weight: getDashboardNetworkEdgeWeight(examTrendWeightPercent) },
     ],
   };
 }
@@ -423,13 +515,20 @@ function DashboardNetworkMap({ data }: { data: DashboardNetworkGraphData }) {
           style={{
             left: `${node.x}%`,
             top: `${node.y}%`,
-            width: node.size,
-            height: node.size,
-            background: node.color,
+            width: DASHBOARD_NETWORK_LABEL_WIDTH,
           }}
         >
-          <strong>{node.value}</strong>
-          <span>{node.label}</span>
+          <span
+            className="dashboardNetworkNodeBubble"
+            style={{
+              width: node.size,
+              height: node.size,
+              background: node.color,
+            }}
+          >
+            <strong>{node.value}</strong>
+          </span>
+          <span className="dashboardNetworkNodeLabel">{node.label}</span>
         </div>
       ))}
     </div>
@@ -456,4 +555,11 @@ function createDashboardNetworkNode(
 
 function getDashboardNetworkNodeSize(value: number): number {
   return DASHBOARD_NETWORK_NODE_SIZE + Math.min(DASHBOARD_NETWORK_MAX_SIZE_EXTRA, value * DASHBOARD_NETWORK_SIZE_SCALE);
+}
+
+function getDashboardNetworkEdgeWeight(percent: number): number {
+  return Math.min(
+    DASHBOARD_NETWORK_EDGE_MAX_WEIGHT,
+    DASHBOARD_NETWORK_EDGE_MIN_WEIGHT + clampPercent(percent) * DASHBOARD_NETWORK_EDGE_WEIGHT_SCALE,
+  );
 }

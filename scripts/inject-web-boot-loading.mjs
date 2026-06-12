@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import process from 'node:process';
 
 const INDEX_HTML_CANDIDATES = [
   resolve(process.cwd(), 'dist/index.html'),
@@ -23,7 +24,7 @@ if (!indexHtmlPath) {
 const indexHtml = readFileSync(indexHtmlPath, 'utf8');
 
 if (indexHtml.includes(BOOT_LOADING_MARKUP)) {
-  console.log(`Boot loading placeholder already exists in ${indexHtmlPath}`);
+  process.stdout.write(`Boot loading placeholder already exists in ${indexHtmlPath}\n`);
   process.exit(0);
 }
 
@@ -36,4 +37,4 @@ writeFileSync(
   indexHtml.replace(EMPTY_ROOT_MARKUP, `<div id="root">${BOOT_LOADING_MARKUP}</div>`),
 );
 
-console.log(`Injected boot loading placeholder into ${indexHtmlPath}`);
+process.stdout.write(`Injected boot loading placeholder into ${indexHtmlPath}\n`);

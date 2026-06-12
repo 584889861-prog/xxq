@@ -1,0 +1,176 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+APP_DIR="${APP_DIR:-/opt/xqq-study}"
+SERVICE_NAME="${SERVICE_NAME:-xqq-study}"
+STAGING_DIR="${STAGING_DIR:-/tmp/xqq-study-release}"
+BACKUP_ROOT="${BACKUP_ROOT:-${APP_DIR}/backups}"
+
+NODE_MODULES_NEW="${APP_DIR}/node_modules.new"
+NODE_MODULES_OLD="${APP_DIR}/node_modules.old"
+BACKUP_DIR=""
+SWAP_STARTED="false"
+
+log() {
+  printf '[deploy] %s\n' "$*"
+}
+
+fail() {
+  log "$*"
+  exit 1
+}
+
+require_command() {
+  command -v "$1" >/dev/null 2>&1 || fail "missing command: $1"
+}
+
+require_path() {
+  test -e "${STAGING_DIR}/$1" || fail "artifact missing: $1"
+}
+
+backup_path() {
+  local source_path="$1"
+  local backup_name="$2"
+
+  if [ -e "${source_path}" ]; then
+    cp -a "${source_path}" "${BACKUP_DIR}/${backup_name}"
+  fi
+}
+
+restore_path() {
+  local backup_path="$1"
+  local target_path="$2"
+
+  if [ -e "${backup_path}" ]; then
+    rm -rf "${target_path}"
+    cp -a "${backup_path}" "${target_path}"
+  fi
+}
+
+rollback() {
+  if [ "${SWAP_STARTED}" != "true" ] || [ -z "${BACKUP_DIR}" ]; then
+    return
+  fi
+
+  log "rolling back release"
+  systemctl stop "${SERVICE_NAME}" >/dev/null 2>&1 || true
+
+  restore_path "${BACKUP_DIR}/package.json" "${APP_DIR}/package.json"
+  restore_path "${BACKUP_DIR}/package-lock.json" "${APP_DIR}/package-lock.json"
+  restore_path "${BACKUP_DIR}/server-package.json" "${APP_DIR}/apps/server/package.json"
+  restore_path "${BACKUP_DIR}/web-package.json" "${APP_DIR}/apps/web/package.json"
+  restore_path "${BACKUP_DIR}/shared-package.json" "${APP_DIR}/packages/shared/package.json"
+  restore_path "${BACKUP_DIR}/server-dist" "${APP_DIR}/apps/server/dist"
+  restore_path "${BACKUP_DIR}/web-dist" "${APP_DIR}/apps/web/dist"
+  restore_path "${BACKUP_DIR}/shared-dist" "${APP_DIR}/packages/shared/dist"
+
+  if [ -d "${NODE_MODULES_OLD}" ]; then
+    rm -rf "${APP_DIR}/node_modules"
+    mv "${NODE_MODULES_OLD}" "${APP_DIR}/node_modules"
+  fi
+
+  systemctl start "${SERVICE_NAME}" >/dev/null 2>&1 || true
+}
+
+on_error() {
+  local exit_code="$?"
+  rollback
+  log "failed with exit code ${exit_code}"
+  journalctl -u "${SERVICE_NAME}" -n 80 --no-pager || true
+  exit "${exit_code}"
+}
+
+trap on_error ERR
+
+require_command npm
+require_command systemctl
+require_command curl
+require_command nginx
+
+test -d "${STAGING_DIR}" || fail "staging directory does not exist: ${STAGING_DIR}"
+test -f "${APP_DIR}/.env" || fail "missing runtime env file: ${APP_DIR}/.env"
+
+for path_to_check in \
+  package.json \
+  package-lock.json \
+  apps/server/package.json \
+  apps/server/dist \
+  apps/web/package.json \
+  apps/web/dist \
+  packages/shared/package.json \
+  packages/shared/dist
+do
+  require_path "${path_to_check}"
+done
+
+log "install production dependencies"
+cd "${STAGING_DIR}"
+npm ci --omit=dev --no-audit --no-fund
+
+log "prepare release"
+mkdir -p \
+  "${APP_DIR}/apps/server" \
+  "${APP_DIR}/apps/web" \
+  "${APP_DIR}/packages/shared" \
+  "${BACKUP_ROOT}"
+
+BACKUP_DIR="${BACKUP_ROOT}/$(date +%Y%m%d-%H%M%S)-flow"
+mkdir -p "${BACKUP_DIR}"
+
+backup_path "${APP_DIR}/package.json" "package.json"
+backup_path "${APP_DIR}/package-lock.json" "package-lock.json"
+backup_path "${APP_DIR}/apps/server/package.json" "server-package.json"
+backup_path "${APP_DIR}/apps/web/package.json" "web-package.json"
+backup_path "${APP_DIR}/packages/shared/package.json" "shared-package.json"
+backup_path "${APP_DIR}/apps/server/dist" "server-dist"
+backup_path "${APP_DIR}/apps/web/dist" "web-dist"
+backup_path "${APP_DIR}/packages/shared/dist" "shared-dist"
+
+rm -rf \
+  "${NODE_MODULES_NEW}" \
+  "${APP_DIR}/apps/server/dist.new" \
+  "${APP_DIR}/apps/web/dist.new" \
+  "${APP_DIR}/packages/shared/dist.new"
+
+mv "${STAGING_DIR}/node_modules" "${NODE_MODULES_NEW}"
+cp -a "${STAGING_DIR}/apps/server/dist" "${APP_DIR}/apps/server/dist.new"
+cp -a "${STAGING_DIR}/apps/web/dist" "${APP_DIR}/apps/web/dist.new"
+cp -a "${STAGING_DIR}/packages/shared/dist" "${APP_DIR}/packages/shared/dist.new"
+
+log "swap release files"
+SWAP_STARTED="true"
+systemctl stop "${SERVICE_NAME}"
+
+rm -rf "${NODE_MODULES_OLD}"
+if [ -d "${APP_DIR}/node_modules" ]; then
+  mv "${APP_DIR}/node_modules" "${NODE_MODULES_OLD}"
+fi
+mv "${NODE_MODULES_NEW}" "${APP_DIR}/node_modules"
+
+cp -a "${STAGING_DIR}/package.json" "${APP_DIR}/package.json"
+cp -a "${STAGING_DIR}/package-lock.json" "${APP_DIR}/package-lock.json"
+cp -a "${STAGING_DIR}/apps/server/package.json" "${APP_DIR}/apps/server/package.json"
+cp -a "${STAGING_DIR}/apps/web/package.json" "${APP_DIR}/apps/web/package.json"
+cp -a "${STAGING_DIR}/packages/shared/package.json" "${APP_DIR}/packages/shared/package.json"
+
+rm -rf "${APP_DIR}/apps/server/dist" "${APP_DIR}/apps/web/dist" "${APP_DIR}/packages/shared/dist"
+mv "${APP_DIR}/apps/server/dist.new" "${APP_DIR}/apps/server/dist"
+mv "${APP_DIR}/apps/web/dist.new" "${APP_DIR}/apps/web/dist"
+mv "${APP_DIR}/packages/shared/dist.new" "${APP_DIR}/packages/shared/dist"
+
+if [ -d "${STAGING_DIR}/deploy" ]; then
+  rm -rf "${APP_DIR}/deploy"
+  cp -a "${STAGING_DIR}/deploy" "${APP_DIR}/deploy"
+fi
+
+log "restart service"
+systemctl start "${SERVICE_NAME}"
+sleep 3
+systemctl is-active --quiet "${SERVICE_NAME}"
+curl -fsS http://127.0.0.1:3001/health >/dev/null
+
+nginx -t
+systemctl reload nginx
+
+rm -rf "${NODE_MODULES_OLD}"
+log "completed"
