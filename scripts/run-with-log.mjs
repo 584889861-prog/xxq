@@ -12,12 +12,15 @@ const FAILURE_EXIT_CODE = 1;
 const [, , rawServiceName, command, ...commandArguments] = process.argv;
 
 if (!rawServiceName || !command) {
-  console.error('Usage: node scripts/run-with-log.mjs <service-name> <command> [...args]');
+  process.stderr.write(
+    'Usage: node scripts/run-with-log.mjs <service-name> <command> [...args]\n',
+  );
   process.exit(FAILURE_EXIT_CODE);
 }
 
 const serviceName = sanitizeServiceName(rawServiceName);
-const logDirectory = path.resolve(process.env[LOG_DIRECTORY_ENVIRONMENT_KEY]?.trim() || DEFAULT_LOG_DIRECTORY);
+const configuredLogDirectory = process.env[LOG_DIRECTORY_ENVIRONMENT_KEY]?.trim();
+const logDirectory = path.resolve(configuredLogDirectory || DEFAULT_LOG_DIRECTORY);
 const stdoutLogFilePath = path.join(logDirectory, `${serviceName}.out.log`);
 const stderrLogFilePath = path.join(logDirectory, `${serviceName}.err.log`);
 
@@ -37,7 +40,7 @@ childProcess.stderr.pipe(process.stderr);
 childProcess.stderr.pipe(stderrLogStream);
 
 childProcess.on('error', (error) => {
-  console.error(`Failed to start ${serviceName}:`, error);
+  process.stderr.write(`Failed to start ${serviceName}: ${error.stack ?? error.message}\n`);
   process.exitCode = FAILURE_EXIT_CODE;
 });
 
@@ -59,8 +62,8 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
   });
 }
 
-function sanitizeServiceName(serviceName) {
-  const sanitizedServiceName = serviceName
+function sanitizeServiceName(serviceNameInput) {
+  const sanitizedServiceName = serviceNameInput
     .trim()
     .replace(INVALID_SERVICE_NAME_PATTERN, '-')
     .replaceAll('..', '.');

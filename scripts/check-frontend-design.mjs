@@ -58,7 +58,10 @@ const FORBIDDEN_APP_PATTERNS = [
   { name: '旧 sidebar class', pattern: /className=["'`{][^"'`}]*\bsidebar\b/u },
   { name: '旧 brand class', pattern: /className=["'`{][^"'`}]*\bbrand\b/u },
   { name: '旧 mobileMorePanel class', pattern: /mobileMorePanel/u },
-  { name: '旧手写图表 class', pattern: /dashboardTrend|dashboardBar|dashboardChartPanel|barRow|barList/u },
+  {
+    name: '旧手写图表 class',
+    pattern: /dashboardTrend|dashboardBar|dashboardChartPanel|barRow|barList/u,
+  },
   { name: '业务手写 matchMedia', pattern: /\bmatchMedia\b/u },
   { name: '业务自研媒体查询 Hook', pattern: /\buseMediaQuery\b/u },
   { name: '业务手写事件订阅', pattern: /\b(?:addEventListener|removeEventListener)\b/u },
@@ -169,11 +172,11 @@ assertMatchesEvery(motionText, 'motion.tsx', REQUIRED_MOTION_PATTERNS);
 assertMatchesEvery(responsiveText, 'responsive.ts', REQUIRED_RESPONSIVE_PATTERNS);
 
 if (failures.length > 0) {
-  console.error('前端设计规范检查失败：');
+  process.stderr.write('前端设计规范检查失败：\n');
   for (const failure of failures) {
-    console.error(`- ${failure}`);
+    process.stderr.write(`- ${failure}\n`);
   }
   process.exit(1);
 }
 
-console.log('前端设计规范检查通过');
+process.stdout.write('前端设计规范检查通过\n');
