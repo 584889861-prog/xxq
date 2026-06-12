@@ -20,6 +20,8 @@ export function QuestionViewer({
   revealAnswer,
   revealExplanation,
   revealOptions = true,
+  showMeta = true,
+  showAnswerPanel,
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
@@ -29,12 +31,19 @@ export function QuestionViewer({
   revealAnswer?: boolean;
   revealExplanation?: boolean;
   revealOptions?: boolean;
+  showMeta?: boolean;
+  showAnswerPanel?: boolean;
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
   const shouldShowAnswerContent = revealAnswer ?? answered;
   const shouldShowExplanationContent = revealExplanation ?? answered;
-  const shouldShowAnswerBox = answered && (shouldShowAnswerContent || shouldShowExplanationContent || displayMode === 'answerMasked' || displayMode === 'explanationMasked');
+  const shouldShowAnswerBox = (showAnswerPanel ?? answered) && (
+    shouldShowAnswerContent
+    || shouldShowExplanationContent
+    || displayMode === 'answerMasked'
+    || displayMode === 'explanationMasked'
+  );
   const questionMetaItems = [
     { key: 'number', label: '题号', children: <Tag color="default">#{question.questionNumber}</Tag> },
     { key: 'type', label: '题型', children: <Tag color="processing">{question.type}</Tag> },
@@ -44,7 +53,7 @@ export function QuestionViewer({
 
   return (
     <article className="questionPanel">
-      <Descriptions className="questionMeta" size="small" column={QUESTION_META_COLUMN} items={questionMetaItems} />
+      {showMeta && <Descriptions className="questionMeta" size="small" column={QUESTION_META_COLUMN} items={questionMetaItems} />}
       {shouldShowQuestionContent ? (
         <HtmlContentWithImages
           className="questionText"

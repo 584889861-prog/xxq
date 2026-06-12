@@ -15,6 +15,9 @@ export default defineConfig({
   history: { type: 'browser' },
   esbuildMinifyIIFE: true,
   hash: true,
+  codeSplitting: {
+    jsStrategy: 'granularChunks',
+  },
   favicons: [APP_FAVICON_DATA_URL],
   define: {
     XQQ_STUDY_BUILD_VERSION: JSON.stringify(APP_BUILD_VERSION),

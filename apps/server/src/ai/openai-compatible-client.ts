@@ -43,6 +43,7 @@ export interface OpenAiCompatibleConfig {
   baseUrl: string;
   apiKey: string;
   model: string;
+  reasoningEffort: 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh';
   timeoutMs: number;
   maxOutputTokens: number;
   store: boolean;
@@ -76,10 +77,12 @@ interface MistakeQuestionPromptSample {
 const CHAT_COMPLETIONS_PATH = '/chat/completions';
 const DEFAULT_TEMPERATURE = 0.2;
 const SIMILAR_QUESTION_TEMPERATURE = 0.75;
+const REASONING_MODELS_PATTERN = /^gpt-5(?:[.-]|$)/u;
 const MAX_FIELD_LENGTH = 1800;
 const MAX_VARIANT_SEED_LENGTH = 80;
 const MAX_SUMMARY_QUESTIONS = 12;
 const MAX_MISTAKE_QUESTIONS = 12;
+const ERROR_BODY_PREVIEW_LENGTH = 300;
 const MEMORY_AID_LABELS: Record<MemoryAidKind, string> = {
   mnemonic: '记忆口诀',
   analogy: '类比解释',
@@ -135,6 +138,11 @@ export function createOpenAiCompatibleAssistant(config: OpenAiCompatibleConfig):
   };
 }
 
+export const openAiCompatibleTestInternals = {
+  createChatCompletionBody,
+  normalizeAiErrorPreview,
+};
+
 async function requestModelText(config: OpenAiCompatibleConfig, messages: ChatMessage[], options: { temperature?: number } = {}): Promise<string> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), config.timeoutMs);
@@ -144,15 +152,14 @@ async function requestModelText(config: OpenAiCompatibleConfig, messages: ChatMe
       method: 'POST',
       signal: controller.signal,
       headers: {
+        Accept: 'application/json',
         Authorization: `Bearer ${config.apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(createChatCompletionBody(config, messages, options)),
     });
 
-    if (!response.ok) {
-      throw new Error(`AI service returned ${response.status}`);
-    }
+    await assertSuccessfulAiResponse(response, config);
 
     return extractAssistantText(await response.json());
   } finally {
@@ -169,6 +176,7 @@ async function* requestModelTextStream(config: OpenAiCompatibleConfig, messages:
       method: 'POST',
       signal: controller.signal,
       headers: {
+        Accept: 'text/event-stream, application/json',
         Authorization: `Bearer ${config.apiKey}`,
         'Content-Type': 'application/json',
       },
@@ -178,9 +186,7 @@ async function* requestModelTextStream(config: OpenAiCompatibleConfig, messages:
       }),
     });
 
-    if (!response.ok) {
-      throw new Error(`AI service returned ${response.status}`);
-    }
+    await assertSuccessfulAiResponse(response, config);
 
     if (!response.body) {
       throw new Error('AI service response has no stream body');
@@ -224,13 +230,73 @@ async function* requestModelTextStream(config: OpenAiCompatibleConfig, messages:
 }
 
 function createChatCompletionBody(config: OpenAiCompatibleConfig, messages: ChatMessage[], options: { temperature?: number }) {
-  return {
+  const requestBody: Record<string, unknown> = {
     model: config.model,
     messages,
     temperature: options.temperature ?? DEFAULT_TEMPERATURE,
-    max_tokens: config.maxOutputTokens,
     store: config.store,
   };
+
+  if (REASONING_MODELS_PATTERN.test(config.model)) {
+    requestBody.reasoning_effort = config.reasoningEffort;
+    requestBody.max_completion_tokens = config.maxOutputTokens;
+  } else {
+    requestBody.max_tokens = config.maxOutputTokens;
+  }
+
+  return requestBody;
+}
+
+async function assertSuccessfulAiResponse(response: Response, config: OpenAiCompatibleConfig): Promise<void> {
+  if (response.ok) {
+    return;
+  }
+
+  const responsePreview = normalizeAiErrorPreview(await response.text().catch(() => ''));
+  throw new Error([
+    `AI service returned ${response.status}`,
+    `model=${config.model}`,
+    responsePreview ? `body=${responsePreview}` : '',
+  ].filter(Boolean).join(' '));
+}
+
+function normalizeAiErrorPreview(responseText: string): string {
+  const compactText = responseText.replace(/\s+/gu, ' ').trim();
+  if (!compactText) {
+    return '';
+  }
+
+  try {
+    const parsedBody = JSON.parse(compactText) as unknown;
+    const parsedMessage = extractAiErrorMessage(parsedBody);
+    if (parsedMessage) {
+      return parsedMessage;
+    }
+  } catch {
+    // Plain HTML/text upstream errors are still useful once compacted below.
+  }
+
+  return compactText.slice(0, ERROR_BODY_PREVIEW_LENGTH);
+}
+
+function extractAiErrorMessage(value: unknown): string {
+  if (!isObject(value)) {
+    return '';
+  }
+
+  if (typeof value.message === 'string') {
+    return value.message;
+  }
+
+  if (typeof value.error === 'string') {
+    return value.error;
+  }
+
+  if (isObject(value.error) && typeof value.error.message === 'string') {
+    return value.error.message;
+  }
+
+  return '';
 }
 
 function buildExplainMessages(question: StudyQuestion, prompt?: string): ChatMessage[] {

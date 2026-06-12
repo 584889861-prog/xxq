@@ -1406,6 +1406,77 @@ section {
   margin-inline-end: 0;
 }
 
+.questionContextBar {
+  position: sticky;
+  top: 76px;
+  z-index: 18;
+  display: grid;
+  gap: 6px;
+  border: 1px solid #d9e5ec;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.questionContextBar.compact {
+  top: 0;
+  margin-bottom: 12px;
+  box-shadow: none;
+}
+
+.questionContextBar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.questionContextBar strong {
+  color: #16736f;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.questionContextBar span {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #eef4f8;
+  color: #45596d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.questionContextBar p {
+  margin: 0;
+  color: #17212b;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.questionMetaStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.questionMetaStrip span {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #eef4f8;
+  color: #45596d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .tagLine em,
 .progressPill,
 .timer {
@@ -1654,7 +1725,6 @@ section {
 }
 
 .practiceQuestionColumn .questionPanel {
-  order: 1;
   padding: 16px;
 }
 
@@ -1678,25 +1748,86 @@ section {
   margin-top: 10px;
 }
 
-.practiceQuestionColumn .questionActions {
-  order: 2;
-  margin-top: 0;
-}
-
-.practiceQuestionColumn .toolbarLine {
-  order: 3;
-}
-
-.practiceQuestionColumn .memoryStrip {
-  order: 4;
-}
-
-.practiceQuestionColumn .assistPanel {
-  order: 5;
-}
-
 .practiceQuestionColumn .practicePager {
   display: none;
+}
+
+.primaryQuestionActions {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.8fr) minmax(132px, 1fr) minmax(132px, 1fr) minmax(148px, 1.25fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.primaryQuestionActions .ant-btn {
+  min-height: 44px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.primaryNextButton.ant-btn {
+  box-shadow: 0 9px 22px rgba(22, 115, 111, 0.18);
+}
+
+.primaryRevealButton.ant-btn,
+.primarySubmitButton.ant-btn,
+.primaryPreviousButton.ant-btn {
+  background: #ffffff;
+  border-color: #cfd8df;
+  color: #17212b;
+}
+
+.questionSecondaryPanel.ant-collapse,
+.assistPanel.ant-collapse {
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.questionSecondaryPanel .ant-collapse-item,
+.assistPanel .ant-collapse-item {
+  border-bottom: 0;
+}
+
+.questionSecondaryPanel .ant-collapse-header,
+.assistPanel .ant-collapse-header {
+  align-items: center;
+  padding: 12px 14px;
+}
+
+.questionSecondaryPanel .ant-collapse-content,
+.assistPanel .ant-collapse-content {
+  border-top-color: #edf2f6;
+}
+
+.questionSecondaryPanel .ant-collapse-content-box,
+.assistPanel .ant-collapse-content-box {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+
+.secondaryPanelHeader,
+.assistPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.secondaryPanelHeader span,
+.assistPanelHeader span {
+  color: #17212b;
+  font-weight: 800;
+}
+
+.secondaryPanelHeader small,
+.assistPanelHeader small {
+  color: #617083;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: right;
 }
 
 .practiceWorkspace .practiceQuestionColumn {
@@ -2514,6 +2645,31 @@ section {
   border-color: #2aa198;
 }
 
+.dark .questionContextBar,
+.dark .questionMetaStrip span,
+.dark .questionSecondaryPanel.ant-collapse,
+.dark .primaryRevealButton.ant-btn,
+.dark .primarySubmitButton.ant-btn,
+.dark .primaryPreviousButton.ant-btn {
+  background: #17212b;
+  border-color: #2d3b48;
+  color: #e6edf3;
+}
+
+.dark .questionContextBar span {
+  background: #22303d;
+  color: #d8e3ec;
+}
+
+.dark .questionContextBar p,
+.dark .secondaryPanelHeader span {
+  color: #e6edf3;
+}
+
+.dark .secondaryPanelHeader small {
+  color: #9fb1c3;
+}
+
 .dark .answerBox {
   background: #153c39;
 }
@@ -2759,7 +2915,8 @@ section {
   }
 
   .practiceQuestionColumn {
-    display: block;
+    display: grid;
+    gap: 10px;
   }
 
   .practiceWorkspace .practiceNavigatorPanel {
@@ -2880,8 +3037,45 @@ section {
     padding: 14px;
   }
 
+  .practiceQuestionColumn .questionPanel {
+    border-radius: 8px;
+    padding: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.06);
+    touch-action: pan-y;
+  }
+
   .questionPanel > .answerBox {
     display: none;
+  }
+
+  .questionContextBar {
+    top: 50px;
+    padding: 9px 10px;
+  }
+
+  .questionContextBar p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 13px;
+  }
+
+  .questionContextBar.compact {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  .questionMetaStrip {
+    gap: 6px;
+  }
+
+  .questionMetaStrip span {
+    min-height: 26px;
+    padding: 3px 8px;
+    font-size: 12px;
   }
 
   .questionText {
@@ -2910,20 +3104,46 @@ section {
 
   .questionActions {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: 8px;
   }
 
-  .questionActions .appSegmented,
-  .questionActions .desktopSubmitButton {
+  .questionActions .appSegmented {
     grid-column: 1 / -1;
   }
 
-  .questionActions .desktopSubmitButton,
-  .questionActions .desktopInlinePagerButton,
-  .pager.practicePager {
-    display: none;
+  .primaryQuestionActions {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 8px;
+  }
+
+  .primaryQuestionActions .ant-btn {
+    min-height: 42px;
+    padding: 0 8px;
+  }
+
+  .primaryPreviousButton.ant-btn {
+    grid-column: 1;
+  }
+
+  .primarySubmitButton.ant-btn,
+  .primaryRevealButton.ant-btn {
+    grid-column: 2;
+  }
+
+  .primaryNextButton.ant-btn {
+    grid-column: 3;
+  }
+
+  .questionSecondaryPanel .ant-collapse-header,
+  .assistPanel .ant-collapse-header {
+    padding: 11px 12px;
+  }
+
+  .questionSecondaryPanel .ant-collapse-content-box,
+  .assistPanel .ant-collapse-content-box {
+    padding: 12px;
   }
 
   .revealActions {
@@ -3011,7 +3231,7 @@ section {
     bottom: calc(62px + env(safe-area-inset-bottom));
     z-index: 29;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr) minmax(0, 1.28fr);
     gap: 8px;
     padding: 8px 10px;
     background: #ffffff;
@@ -3037,6 +3257,15 @@ section {
     color: #ffffff;
     background: #16736f;
     border-color: #16736f;
+  }
+
+  .mobileQuestionBar .mobileNextButton.ant-btn-primary {
+    box-shadow: 0 8px 18px rgba(22, 115, 111, 0.22);
+  }
+
+  .mobileQuestionBar .mobileRevealButton.ant-btn,
+  .mobileQuestionBar .mobileSubmitButton.ant-btn {
+    background: #f8fbfd;
   }
 
   .mobileQuestionBar .ant-btn:disabled {
