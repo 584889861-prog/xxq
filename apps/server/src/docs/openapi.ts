@@ -91,6 +91,19 @@ function registerSchemas(registry: OpenAPIRegistry) {
     message: z.string(),
     issues: z.array(unknownObjectSchema).optional(),
   }));
+  const weakTrainingRecommendationSchema = registry.register('WeakTrainingRecommendation', z.object({
+    key: z.string(),
+    kind: z.enum(['chapter', 'type', 'knowledgePoint', 'wrongReview']),
+    title: z.string(),
+    target: z.string(),
+    correctRate: z.number().int().min(0).max(100),
+    wrongCount: z.number().int().min(0),
+    answeredCount: z.number().int().min(0),
+    recommendedCount: z.number().int().min(0),
+    reason: z.string(),
+    actionMode: z.string(),
+    actionExtra: unknownObjectSchema,
+  }));
 
   return {
     aiExplainRequest: registry.register('AiExplainRequest', AI_EXPLAIN_SCHEMA),
@@ -152,9 +165,13 @@ function registerSchemas(registry: OpenAPIRegistry) {
       favoriteCount: z.number().int().min(0),
       todayAnswered: z.number().int().min(0),
       averageElapsedSeconds: z.number().int().min(0),
+      dailyAnswerTrend: z.array(unknownObjectSchema),
       chapterAccuracy: z.array(unknownObjectSchema),
+      knowledgePointMastery: z.array(unknownObjectSchema),
       weakKnowledgePoints: z.array(unknownObjectSchema),
+      weakTrainingRecommendations: z.array(weakTrainingRecommendationSchema),
       examTrend: z.array(unknownObjectSchema),
+      examRankingSummary: unknownObjectSchema,
       highFrequencyWrongCount: z.number().int().min(0),
       streakDays: z.number().int().min(0),
       progressPercent: z.number().int().min(0).max(100),
@@ -163,7 +180,9 @@ function registerSchemas(registry: OpenAPIRegistry) {
       plan: unknownObjectSchema.nullable(),
     })),
     studyPlanTaskResponse: registry.register('TodayStudyTaskResponse', z.object({
-      task: unknownObjectSchema,
+      task: unknownObjectSchema.openapi({
+        description: '今日学习任务，包含考前冲刺计划 sprintPlan、补任务计划 catchUpPlan、学习闭环步骤和阶段建议。',
+      }),
     })),
     studyPlanUpsertRequest: registry.register('StudyPlanUpsertRequest', STUDY_PLAN_SCHEMA),
     submitExamRequest: registry.register('SubmitExamRequest', SUBMIT_EXAM_SCHEMA),

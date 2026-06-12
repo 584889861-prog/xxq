@@ -1216,6 +1216,85 @@ section {
   min-width: 0;
 }
 
+.rankingSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rankingSummaryGrid span {
+  min-width: 0;
+  min-height: 74px;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #f8fbfd;
+  text-align: center;
+}
+
+.rankingSummaryGrid strong {
+  color: #17212b;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.rankingSummaryGrid small {
+  color: #617083;
+  font-size: 12px;
+}
+
+.weakTrainingGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.weakTrainingCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #f8fbfd;
+}
+
+.weakTrainingCardContent {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.weakTrainingCardContent strong,
+.weakTrainingCardContent span,
+.weakTrainingCardContent small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.weakTrainingCardContent strong {
+  color: #17212b;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.weakTrainingCardContent span,
+.weakTrainingCardContent small {
+  grid-column: 1 / -1;
+  color: #617083;
+  line-height: 1.5;
+}
+
+.weakTrainingCardContent small {
+  font-size: 12px;
+}
+
 .releaseAlert {
   margin-bottom: 14px;
 }
@@ -1235,6 +1314,18 @@ section {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 0;
+}
+
+.releaseCommitList .ant-list-item {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+}
+
+.releaseCommitMeta {
+  color: #617083;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .releaseChangeBullet {
@@ -1294,6 +1385,178 @@ section {
   gap: 6px;
 }
 
+.catchUpPanel,
+.sprintPanel {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.catchUpPanel.active {
+  border-color: rgba(201, 121, 47, 0.44);
+  box-shadow: 0 10px 24px rgba(201, 121, 47, 0.08);
+}
+
+.sprintPanel {
+  border-color: rgba(190, 18, 60, 0.3);
+  box-shadow: 0 10px 24px rgba(190, 18, 60, 0.08);
+}
+
+.catchUpHeader,
+.sprintHeader {
+  display: grid;
+  gap: 8px;
+}
+
+.catchUpHeader > div,
+.sprintHeader > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.catchUpHeader strong,
+.sprintHeader strong {
+  color: #17212b;
+  font-size: 17px;
+}
+
+.catchUpHeader span,
+.sprintHeader span {
+  color: #617083;
+  line-height: 1.5;
+}
+
+.catchUpItemGrid,
+.sprintItemGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.catchUpItem,
+.sprintItem {
+  min-width: 0;
+  min-height: 142px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #f8fbfd;
+}
+
+.catchUpItem.high,
+.sprintItem.high {
+  border-color: rgba(190, 18, 60, 0.26);
+  background: #fff7f7;
+}
+
+.catchUpItem.medium,
+.sprintItem.medium {
+  border-color: rgba(37, 99, 235, 0.24);
+}
+
+.catchUpItem > div:first-child,
+.sprintItem > div:first-child {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.catchUpItem strong,
+.sprintItem strong {
+  color: #17212b;
+  font-size: 14px;
+}
+
+.catchUpItem span,
+.sprintItem span {
+  color: #617083;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.catchUpItemAction,
+.sprintItemAction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.catchUpItemAction b,
+.sprintItemAction b {
+  color: #17212b;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.studyLoopList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.studyLoopItem {
+  min-width: 0;
+  min-height: 126px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.studyLoopItem.active {
+  border-color: rgba(22, 115, 111, 0.42);
+  box-shadow: 0 10px 24px rgba(22, 115, 111, 0.1);
+}
+
+.studyLoopItemMain {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.studyLoopItemMain strong {
+  color: #17212b;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.studyLoopItemMain span {
+  color: #617083;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.studyLoopItemAction {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.studyLoopItemAction > span {
+  min-width: 0;
+  color: #435366;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
 .examReportPanel {
   display: grid;
   gap: 14px;
@@ -1309,6 +1572,74 @@ section {
 
 .examReportPanel .examSteps {
   margin-bottom: 0;
+}
+
+.examReportActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.examWrongReviewPanel {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #dce4ea;
+}
+
+.examWrongReviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.examWrongReviewHeader strong {
+  font-size: 16px;
+}
+
+.examWrongReviewHeader span,
+.examWrongReviewLabel span,
+.examWrongReviewMissing {
+  color: #617083;
+}
+
+.examWrongReviewLoading {
+  min-height: 96px;
+  display: grid;
+  place-items: center;
+}
+
+.examWrongReviewList.ant-collapse {
+  background: transparent;
+  border-radius: 8px;
+}
+
+.examWrongReviewList .ant-collapse-content-box {
+  padding: 12px;
+}
+
+.examWrongReviewList .questionPanel {
+  padding: 12px;
+  box-shadow: none;
+}
+
+.examWrongReviewList .questionPanel > .answerBox {
+  display: block;
+}
+
+.examWrongReviewLabel {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.examWrongReviewLabel span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .examWorkspace {
@@ -1576,6 +1907,11 @@ section {
   font-weight: 700;
 }
 
+.questionContextBar .questionCountdown {
+  background: #ecfdf5;
+  color: #047857;
+}
+
 .questionContextBar p {
   margin: 0;
   color: #17212b;
@@ -1615,6 +1951,20 @@ section {
   color: #365068;
   font-style: normal;
   font-size: 13px;
+}
+
+.practiceHeaderActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.timer.timeout,
+.questionContextBar .questionCountdown.expired {
+  background: #fff1f2;
+  color: #be123c;
 }
 
 .progressPill .ant-tag {
@@ -1981,6 +2331,29 @@ section {
   font-weight: 800;
 }
 
+.memorizeMasteryPrompt {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d9e5ec;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fbfd;
+}
+
+.memorizeMasteryPrompt span {
+  color: #365068;
+  font-weight: 800;
+}
+
+.memorizeMasteryPrompt > div {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .primaryNextButton.ant-btn {
   box-shadow: 0 9px 22px rgba(22, 115, 111, 0.18);
 }
@@ -2064,6 +2437,7 @@ section {
 }
 
 .practiceWorkspace .practiceFilterBar .ant-select:first-child,
+.practiceWorkspace .practiceQuestionSearch,
 .practiceWorkspace .practiceJumpControl {
   grid-column: 1 / -1;
 }
@@ -2686,6 +3060,7 @@ section {
 }
 
 .dark .releaseMetaItem span,
+.dark .releaseCommitMeta,
 .dark .releaseStatusPanel span {
   color: #9fb1c3;
 }
@@ -2699,6 +3074,33 @@ section {
   --progress-rail-label-color: #e6edf3;
   --progress-rail-meta-color: #9fb1c3;
   --progress-rail-track-background: #2d3b48;
+}
+
+.dark .rankingSummaryGrid span {
+  background: #111820;
+  border-color: #2d3b48;
+}
+
+.dark .rankingSummaryGrid strong {
+  color: #e6edf3;
+}
+
+.dark .rankingSummaryGrid small {
+  color: #9fb1c3;
+}
+
+.dark .weakTrainingCard {
+  background: #111820;
+  border-color: #2d3b48;
+}
+
+.dark .weakTrainingCardContent strong {
+  color: #e6edf3;
+}
+
+.dark .weakTrainingCardContent span,
+.dark .weakTrainingCardContent small {
+  color: #9fb1c3;
 }
 
 .dark .dashboardNetworkNodeLabel {
@@ -2718,6 +3120,70 @@ section {
   color: #e6edf3;
 }
 
+.dark .catchUpPanel,
+.dark .catchUpItem,
+.dark .sprintPanel,
+.dark .sprintItem {
+  background: #17212b;
+  border-color: #2d3b48;
+}
+
+.dark .sprintPanel {
+  border-color: #7a2a3f;
+  box-shadow: none;
+}
+
+.dark .catchUpPanel.active {
+  border-color: #a8732a;
+  box-shadow: none;
+}
+
+.dark .catchUpItem.high,
+.dark .sprintItem.high {
+  background: #2a1720;
+  border-color: #7a2a3f;
+}
+
+.dark .catchUpItem.medium,
+.dark .sprintItem.medium {
+  border-color: #2b5798;
+}
+
+.dark .catchUpHeader strong,
+.dark .catchUpItem strong,
+.dark .catchUpItemAction b,
+.dark .sprintHeader strong,
+.dark .sprintItem strong,
+.dark .sprintItemAction b {
+  color: #e6edf3;
+}
+
+.dark .catchUpHeader span,
+.dark .catchUpItem span,
+.dark .sprintHeader span,
+.dark .sprintItem span {
+  color: #9fb1c3;
+}
+
+.dark .studyLoopItem {
+  background: #17212b;
+  border-color: #2d3b48;
+}
+
+.dark .studyLoopItem.active {
+  border-color: #2aa198;
+  box-shadow: none;
+}
+
+.dark .studyLoopItemMain strong {
+  color: #e6edf3;
+}
+
+.dark .studyLoopItemMain span,
+.dark .studyLoopItemAction > span {
+  color: #9fb1c3;
+}
+
 .dark .practiceProgressDashboard > div,
 .dark .questionNumberButton {
   background: #111820;
@@ -2731,6 +3197,20 @@ section {
 
 .dark .examNavigatorSummary strong {
   color: #e6edf3;
+}
+
+.dark .examWrongReviewPanel {
+  border-top-color: #2d3b48;
+}
+
+.dark .examWrongReviewHeader span,
+.dark .examWrongReviewLabel span,
+.dark .examWrongReviewMissing {
+  color: #9fb1c3;
+}
+
+.dark .examWrongReviewList.ant-collapse {
+  border-color: #2d3b48;
 }
 
 .dark .examAnswerSheetButton.ant-btn {
@@ -2910,6 +3390,7 @@ section {
 
 .dark .questionContextBar,
 .dark .questionMetaStrip span,
+.dark .memorizeMasteryPrompt,
 .dark .questionSecondaryPanel.ant-collapse,
 .dark .primaryRevealButton.ant-btn,
 .dark .primarySubmitButton.ant-btn,
@@ -2924,7 +3405,19 @@ section {
   color: #d8e3ec;
 }
 
+.dark .questionContextBar .questionCountdown {
+  background: #153c39;
+  color: #7dd3c7;
+}
+
+.dark .timer.timeout,
+.dark .questionContextBar .questionCountdown.expired {
+  background: #431923;
+  color: #fda4af;
+}
+
 .dark .questionContextBar p,
+.dark .memorizeMasteryPrompt span,
 .dark .secondaryPanelHeader span {
   color: #e6edf3;
 }
@@ -3121,9 +3614,75 @@ section {
     gap: 8px;
   }
 
+  .rankingSummaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rankingSummaryGrid span {
+    min-height: 66px;
+  }
+
+  .weakTrainingCard {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .weakTrainingCard .ant-btn {
+    width: 100%;
+  }
+
   .releaseNotesGrid {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .catchUpPanel,
+  .sprintPanel {
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+
+  .catchUpItemGrid,
+  .sprintItemGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .catchUpItem,
+  .sprintItem {
+    min-height: 0;
+  }
+
+  .catchUpItemAction,
+  .sprintItemAction {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .catchUpItemAction .ant-btn,
+  .sprintItemAction .ant-btn {
+    width: 100%;
+  }
+
+  .studyLoopList {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .studyLoopItem {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .studyLoopItemAction {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .studyLoopItemAction .ant-btn {
+    width: 100%;
   }
 
   .progressRailList {
@@ -3251,6 +3810,24 @@ section {
   .practiceSettingsPanel > .ant-btn,
   .practiceSwitchGrid label {
     width: 100%;
+    min-width: 0;
+  }
+
+  .practiceHeaderActions {
+    justify-content: flex-start;
+  }
+
+  .memorizeMasteryPrompt {
+    grid-template-columns: 1fr;
+  }
+
+  .memorizeMasteryPrompt > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
+  .memorizeMasteryPrompt .ant-btn {
     min-width: 0;
   }
 
@@ -3463,6 +4040,25 @@ section {
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .examReportActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .examReportActions .ant-btn {
+    width: 100%;
+  }
+
+  .examWrongReviewHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .examWrongReviewLabel {
+    width: 100%;
   }
 
   .examQuestionColumn {

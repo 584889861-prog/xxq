@@ -2,6 +2,7 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { createMemoryRepository } from '../src/db/memory-repository.js';
+import { buildStudyCatchUpPlan, buildStudySprintPlan } from '../src/db/study-loop.js';
 import type { Question } from '../src/core/types.js';
 
 const TEST_QUESTIONS: Question[] = [
@@ -41,6 +42,12 @@ const TEST_QUESTIONS: Question[] = [
     images: []
   }
 ];
+
+function createDateKeyFromToday(daysFromToday: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysFromToday);
+  return date.toISOString().slice(0, 10);
+}
 
 describe('api', () => {
   let repository: Awaited<ReturnType<typeof createMemoryRepository>>;
@@ -96,6 +103,7 @@ describe('api', () => {
     expect(documentResponse.body.components.securitySchemes.SessionCookie.in).toBe('cookie');
     expect(documentResponse.body.components.schemas.StatsResponse.properties.unresolvedWrongCount.description).toContain('待解决');
     expect(documentResponse.body.components.schemas.StatsResponse.properties.wrongCount.description).toContain('unresolvedWrongCount');
+    expect(documentResponse.body.components.schemas.StatsResponse.properties.weakTrainingRecommendations.items.$ref).toContain('WeakTrainingRecommendation');
     expect(uiResponse.text).toContain('小七巧刷题 API 文档');
     expect(uiResponse.text).toContain('swagger-ui');
     expect(uiResponse.headers['content-security-policy']).toContain("script-src 'self' 'unsafe-inline'");
@@ -274,6 +282,25 @@ describe('api', () => {
     expect(submitResponse.body.report.totalQuestions).toBe(2);
     expect(submitResponse.body.report.correctCount).toBe(1);
     expect(submitResponse.body.report.score).toBe(50);
+    expect(submitResponse.body.report.elapsedSeconds).toBe(22);
+    expect(submitResponse.body.report.rank).toBe(1);
+    expect(submitResponse.body.report.totalAttempts).toBe(1);
+    expect(submitResponse.body.report.percentile).toBe(100);
+
+    const examStatsResponse = await agent.get('/api/stats/overview').expect(200);
+    expect(examStatsResponse.body.examTrend[0]).toEqual(expect.objectContaining({
+      score: 50,
+      rank: 1,
+      percentile: 100,
+      elapsedSeconds: 22,
+    }));
+    expect(examStatsResponse.body.examRankingSummary).toEqual(expect.objectContaining({
+      totalAttempts: 1,
+      latestRank: 1,
+      latestPercentile: 100,
+      bestScore: 50,
+      averageScore: 50,
+    }));
   });
 
   it('clears practice progress while preserving exam answer history', async () => {
@@ -352,6 +379,13 @@ describe('api', () => {
     expect(statsResponse.body.unresolvedWrongCount).toBe(0);
     expect(statsResponse.body.correctRate).toBe(50);
     expect(statsResponse.body.wrongCount).toBe(0);
+    expect(statsResponse.body.dailyAnswerTrend.at(-1)).toEqual(expect.objectContaining({
+      answered: 2,
+      correct: 1,
+      correctRate: 50,
+    }));
+    expect(statsResponse.body.knowledgePointMastery.length).toBeGreaterThan(0);
+    expect(statsResponse.body.knowledgePointMastery.some((item: { answeredCount: number }) => item.answeredCount > 0)).toBe(true);
     expect(wrongSessionResponse.body.session.questionIds).not.toContain(1);
   });
 
@@ -449,7 +483,7 @@ describe('api', () => {
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
 
     await agent.patch('/api/questions/1/state').send({ mastery: '掌握', nextReviewAt: new Date(Date.now() - 60_000).toISOString() }).expect(200);
-    await agent.patch('/api/questions/2/state').send({ isFavorite: true, mastery: '不会' }).expect(200);
+    const manualMasteryResponse = await agent.patch('/api/questions/2/state').send({ isFavorite: true, mastery: '不会' }).expect(200);
 
     const knowledgeSession = await agent
       .post('/api/practice/sessions')
@@ -459,6 +493,7 @@ describe('api', () => {
     const highFrequencySession = await agent.post('/api/practice/sessions').send({ mode: 'highFrequency' }).expect(200);
     const reviewSession = await agent.post('/api/practice/sessions').send({ mode: 'reviewDue' }).expect(200);
 
+    expect(manualMasteryResponse.body.state.isImportant).toBe(true);
     expect(knowledgeSession.body.session.questionIds).toContain(2);
     expect(unattemptedSession.body.session.questionIds).toContain(2);
     expect(highFrequencySession.body.session.questionIds.length).toBeGreaterThan(0);
@@ -497,6 +532,24 @@ describe('api', () => {
     expect(highFrequencyWrongSession.body.session.questionIds).toContain(1);
     expect(cramPackSession.body.session.questionIds).toContain(1);
     expect(statsResponse.body.highFrequencyWrongCount).toBe(1);
+    expect(statsResponse.body.weakTrainingRecommendations.map((item: { kind: string }) => item.kind)).toEqual(expect.arrayContaining([
+      'chapter',
+      'type',
+      'knowledgePoint',
+      'wrongReview',
+    ]));
+    expect(statsResponse.body.weakTrainingRecommendations.find((item: { kind: string }) => item.kind === 'chapter')).toEqual(expect.objectContaining({
+      actionMode: 'chapter',
+      recommendedCount: expect.any(Number),
+    }));
+    expect(statsResponse.body.weakTrainingRecommendations.find((item: { kind: string }) => item.kind === 'type')).toEqual(expect.objectContaining({
+      actionMode: 'random',
+      actionExtra: expect.objectContaining({ type: '单选' }),
+    }));
+    expect(statsResponse.body.weakTrainingRecommendations.find((item: { kind: string }) => item.kind === 'wrongReview')).toEqual(expect.objectContaining({
+      actionMode: 'wrong',
+      recommendedCount: expect.any(Number),
+    }));
 
     await agent
       .post(`/api/practice/sessions/${sessionId}/answers`)
@@ -531,6 +584,122 @@ describe('api', () => {
     expect(todayResponse.body.task.dailyQuestionGoal).toBe(60);
     expect(todayResponse.body.task.summary).toContain('目标 88 分');
     expect(todayResponse.body.task.phases.length).toBeGreaterThan(0);
+    expect(todayResponse.body.task.loopSteps.map((step: { key: string }) => step.key)).toEqual([
+      'goal',
+      'assign',
+      'practice',
+      'mistakes',
+      'mastery',
+      'review',
+      'exam',
+      'adjust',
+      'cram',
+    ]);
+    expect(todayResponse.body.task.unattemptedCount).toBeGreaterThan(0);
+    expect(todayResponse.body.task.cramPackCount).toBeGreaterThanOrEqual(0);
+    expect(todayResponse.body.task.todayAnsweredCount).toBe(0);
+    expect(todayResponse.body.task.yesterdayAnsweredCount).toBe(0);
+    expect(todayResponse.body.task.isSprintMode).toBe(false);
+    expect(todayResponse.body.task.sprintPlan.isActive).toBe(false);
+    expect(todayResponse.body.task.catchUpPlan.missedQuestionCount).toBe(0);
+    expect(todayResponse.body.task.catchUpPlan.adjustedNewQuestionGoal).toBe(2);
+  });
+
+  it('switches daily tasks into sprint mode during the final 7 days', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    await agent.patch('/api/questions/1').send({ tags: ['高频'] }).expect(200);
+    const sessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 1 }).expect(200);
+    await agent
+      .post(`/api/practice/sessions/${sessionResponse.body.session.id}/answers`)
+      .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
+      .expect(200);
+
+    await agent
+      .put('/api/study-plan')
+      .send({ examDate: createDateKeyFromToday(5), dailyGoal: 60, targetScore: 88, reminderTime: '20:30' })
+      .expect(200);
+    const todayResponse = await agent.get('/api/study-plan/today').expect(200);
+    const sprintPlan = todayResponse.body.task.sprintPlan;
+
+    expect(todayResponse.body.task.isSprintMode).toBe(true);
+    expect(todayResponse.body.task.highFrequencyCount).toBeGreaterThan(0);
+    expect(todayResponse.body.task.todayExamCount).toBe(0);
+    expect(sprintPlan.isActive).toBe(true);
+    expect(sprintPlan.adjustedNewQuestionGoal).toBeLessThan(todayResponse.body.task.dailyQuestionGoal);
+    expect(sprintPlan.mockExamGoal).toBe(1);
+    expect(sprintPlan.items.map((item: { key: string }) => item.key)).toEqual([
+      'sprint-wrong',
+      'sprint-high-frequency',
+      'sprint-mock-exam',
+      'sprint-review-wrong',
+      'sprint-cram-pack',
+      'sprint-new-question-compression',
+    ]);
+    expect(sprintPlan.items.find((item: { key: string }) => item.key === 'sprint-cram-pack')).toEqual(expect.objectContaining({
+      actionMode: 'cramPack',
+      actionRunMode: 'memorize',
+    }));
+    expect(todayResponse.body.task.loopSteps.find((step: { key: string }) => step.key === 'exam')).toEqual(expect.objectContaining({
+      status: 'active',
+      metric: '今日已模考 0 次',
+    }));
+    expect(todayResponse.body.task.phases).toEqual(expect.arrayContaining([
+      expect.stringContaining('每天至少完成 1 次'),
+      expect.stringContaining('普通新题压缩'),
+    ]));
+  });
+
+  it('builds sprint strategy by compressing low-value new questions', () => {
+    const sprintPlan = buildStudySprintPlan({
+      dailyQuestionGoal: 100,
+      remainingDays: 5,
+      todayDueCount: 18,
+      unattemptedCount: 800,
+      wrongCount: 50,
+      highFrequencyCount: 90,
+      highFrequencyWrongCount: 12,
+      cramPackCount: 80,
+      examCount: 2,
+      todayExamCount: 0,
+    });
+
+    expect(sprintPlan.isActive).toBe(true);
+    expect(sprintPlan.adjustedNewQuestionGoal).toBe(7);
+    expect(sprintPlan.wrongQuestionGoal).toBe(35);
+    expect(sprintPlan.highFrequencyQuestionGoal).toBe(12);
+    expect(sprintPlan.cramPackGoal).toBe(25);
+    expect(sprintPlan.mockExamGoal).toBe(1);
+    expect(sprintPlan.compressedLowValueCount).toBe(93);
+  });
+
+  it('splits missed daily work without delaying overdue review or high-frequency wrong questions', () => {
+    const catchUpPlan = buildStudyCatchUpPlan({
+      dailyQuestionGoal: 100,
+      remainingDays: 30,
+      todayDueCount: 12,
+      yesterdayAnsweredCount: 60,
+      unattemptedCount: 800,
+      highFrequencyWrongCount: 8,
+      sourceDate: '2026-06-11',
+      isTodayWeekend: false,
+    });
+
+    expect(catchUpPlan.missedQuestionCount).toBe(40);
+    expect(catchUpPlan.spreadDays).toBe(3);
+    expect(catchUpPlan.extraPerDay).toBe(14);
+    expect(catchUpPlan.priorityReviewCount).toBe(12);
+    expect(catchUpPlan.retainedHighFrequencyWrongCount).toBe(8);
+    expect(catchUpPlan.adjustedNewQuestionGoal).toBe(75);
+    expect(catchUpPlan.items.map((item) => item.key)).toEqual([
+      'overdue-review',
+      'high-frequency-wrong',
+      'catch-up-spread',
+      'new-question-adjust',
+      'low-priority-delay',
+      'weekend-catch-up',
+    ]);
   });
 
   it('stores notes, feedback, and comments for questions', async () => {

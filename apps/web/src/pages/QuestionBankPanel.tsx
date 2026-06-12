@@ -78,10 +78,11 @@ export function QuestionBankPanel({
     .filter((item) => item.value)
     .map((item) => ({ value: item.value, label: item.label }));
 
-  async function searchQuestions(pageNumber = currentPage, nextPageSize = pageSize) {
+  async function searchQuestions(pageNumber = currentPage, nextPageSize = pageSize, nextKeyword = keyword) {
     try {
       const query = new URLSearchParams();
-      if (keyword) query.set('keyword', keyword);
+      const trimmedKeyword = nextKeyword.trim();
+      if (trimmedKeyword) query.set('keyword', trimmedKeyword);
       if (chapter) query.set('chapter', chapter);
       if (type) query.set('type', type);
       if (difficulty) query.set('difficulty', difficulty);
@@ -110,6 +111,12 @@ export function QuestionBankPanel({
       message.error(errorMessage);
       onError(errorMessage);
     }
+  }
+
+  function searchFromFirstPage(nextKeyword = keyword) {
+    const trimmedKeyword = nextKeyword.trim();
+    setKeyword(trimmedKeyword);
+    void searchQuestions(QUESTION_BANK_FIRST_PAGE, pageSize, trimmedKeyword);
   }
 
   function selectQuestion(question: StudyQuestion) {
@@ -188,14 +195,14 @@ export function QuestionBankPanel({
   return (
     <section>
       <PageHeader title="题库管理" subtitle="编辑题干、答案、解析、分类、难度、来源和标签" />
-      <Form className="filterPanel" component="div" onFinish={() => void searchQuestions(QUESTION_BANK_FIRST_PAGE, pageSize)}>
+      <Form className="filterPanel" component="div">
         <Form.Item>
           <Input.Search
             allowClear
             placeholder="搜索题干、解析、知识点"
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
-            onSearch={() => void searchQuestions(QUESTION_BANK_FIRST_PAGE, pageSize)}
+            onSearch={(value) => searchFromFirstPage(value)}
           />
         </Form.Item>
         <Form.Item>
@@ -232,7 +239,7 @@ export function QuestionBankPanel({
           <Select value={tag} onChange={setTag} options={[...QUESTION_TAG_FILTER_OPTIONS]} />
         </Form.Item>
         <Form.Item>
-          <AntdButton type="primary" htmlType="submit" icon={<SearchOutlined />}>搜索</AntdButton>
+          <AntdButton type="primary" htmlType="button" icon={<SearchOutlined />} onClick={() => searchFromFirstPage()}>搜索</AntdButton>
         </Form.Item>
       </Form>
       <div className="managerGrid">

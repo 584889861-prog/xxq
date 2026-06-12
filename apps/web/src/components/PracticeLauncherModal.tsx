@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Form, InputNumber, Modal, Switch } from 'antd';
+import { Form, InputNumber, Modal, Select, Switch } from 'antd';
 import type { PracticeMode, PracticeRunMode } from '../types';
 
 export interface PracticeLaunchConfig {
@@ -12,17 +12,21 @@ export interface PracticeLaunchConfig {
   defaultSkipMastered: boolean;
   allowSkipMastered: boolean;
   runMode?: PracticeRunMode;
+  requiresDifficulty?: boolean;
+  difficultyOptions: Array<{ value: string; label: string }>;
   extra?: Record<string, unknown>;
 }
 
 export interface PracticeLaunchValues {
   limit: number;
   skipMastered: boolean;
+  difficulty?: string;
 }
 
 interface PracticeLaunchFormValues {
   limit: number;
   skipMastered: boolean;
+  difficulty?: string;
 }
 
 export function PracticeLauncherModal({
@@ -44,6 +48,7 @@ export function PracticeLauncherModal({
     form.setFieldsValue({
       limit: config.defaultLimit,
       skipMastered: config.defaultSkipMastered,
+      difficulty: config.requiresDifficulty ? config.difficultyOptions[0]?.value : undefined,
     });
   }, [config, form]);
 
@@ -87,6 +92,20 @@ export function PracticeLauncherModal({
             min={1}
             max={config?.maxLimit ?? 910}
             precision={0}
+          />
+        </Form.Item>
+        <Form.Item
+          name="difficulty"
+          label="练习难度"
+          rules={config?.requiresDifficulty ? [{ required: true, message: '请选择练习难度' }] : undefined}
+        >
+          <Select
+            allowClear={!config?.requiresDifficulty}
+            placeholder="全部难度"
+            options={config?.requiresDifficulty ? config.difficultyOptions : [
+              { value: '', label: '全部难度' },
+              ...(config?.difficultyOptions ?? []),
+            ]}
           />
         </Form.Item>
         <Form.Item

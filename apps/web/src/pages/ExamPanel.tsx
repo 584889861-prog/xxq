@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from 'react';
-import { ClockCircleOutlined, LeftOutlined, ProfileOutlined, RightOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Descriptions, Modal, Progress, Result, Steps } from 'antd';
-import { apiRequest, type ExamReport } from '../api/client';
+import { ClockCircleOutlined, FileSearchOutlined, LeftOutlined, ProfileOutlined, RightOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Collapse, Descriptions, Modal, Progress, Result, Spin, Steps, Tag } from 'antd';
+import { apiRequest, type ExamReport, type StudyQuestion } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionViewer } from '../components/QuestionViewer';
@@ -17,36 +17,97 @@ export function ExamPanel({
   examState,
   onExamChange,
   onRefresh,
+  onStartNewExam,
+  onStartWrongReview,
   onError
 }: {
   examState: ExamState;
   onExamChange: (state: ExamState) => void;
   onRefresh: () => Promise<void>;
+  onStartNewExam: () => Promise<void>;
+  onStartWrongReview: () => Promise<void>;
   onError: (message: string) => void;
 }) {
   const { message } = useAppFeedback();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerMap, setAnswerMap] = useState<Record<number, string[]>>({});
   const [remainingSeconds, setRemainingSeconds] = useState(examState.exam.durationMinutes * 60);
+  const [questionElapsedSecondsMap, setQuestionElapsedSecondsMap] = useState<Record<number, number>>({});
+  const [wrongQuestionMap, setWrongQuestionMap] = useState<Record<number, StudyQuestion>>({});
+  const [isWrongReviewLoading, setIsWrongReviewLoading] = useState(false);
   const [isSubmitConfirmOpen, setIsSubmitConfirmOpen] = useState(false);
   const [isExamSubmitting, setIsExamSubmitting] = useState(false);
   const currentQuestion = examState.questions[currentIndex];
+  const reportWrongQuestionKey = examState.report ? examState.report.wrongQuestionIds.join(',') : '';
 
   useEffect(() => {
-    if (examState.report) {
+    setCurrentIndex(0);
+    setAnswerMap({});
+    setRemainingSeconds(examState.exam.durationMinutes * 60);
+    setQuestionElapsedSecondsMap({});
+    setWrongQuestionMap({});
+    setIsSubmitConfirmOpen(false);
+    setIsExamSubmitting(false);
+  }, [examState.exam.durationMinutes, examState.exam.id]);
+
+  useEffect(() => {
+    if (examState.report || !currentQuestion || remainingSeconds <= 0) {
       return;
     }
     const timerId = window.setInterval(() => {
       setRemainingSeconds((current) => Math.max(0, current - 1));
+      setQuestionElapsedSecondsMap((current) => ({
+        ...current,
+        [currentQuestion.id]: (current[currentQuestion.id] ?? 0) + 1,
+      }));
     }, 1000);
     return () => window.clearInterval(timerId);
-  }, [examState.report]);
+  }, [currentQuestion, examState.report, remainingSeconds]);
 
   useEffect(() => {
     if (remainingSeconds === 0 && !examState.report) {
       void submitExam();
     }
   }, [remainingSeconds, examState.report]);
+
+  useEffect(() => {
+    const report = examState.report;
+    if (!report || report.wrongQuestionIds.length === 0) {
+      setWrongQuestionMap({});
+      return;
+    }
+
+    let isCancelled = false;
+    setIsWrongReviewLoading(true);
+    Promise.all(
+      report.wrongQuestionIds.map((questionId) => (
+        apiRequest<{ question: StudyQuestion }>(`/api/questions/${questionId}`).then((response) => response.question)
+      ))
+    )
+      .then((questions) => {
+        if (isCancelled) {
+          return;
+        }
+        setWrongQuestionMap(Object.fromEntries(questions.map((question) => [question.id, question])));
+      })
+      .catch((error: unknown) => {
+        if (isCancelled) {
+          return;
+        }
+        const errorMessage = error instanceof Error ? error.message : '错题回顾加载失败';
+        message.error(errorMessage);
+        onError(errorMessage);
+      })
+      .finally(() => {
+        if (!isCancelled) {
+          setIsWrongReviewLoading(false);
+        }
+      });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [examState.report?.examId, message, onError, reportWrongQuestionKey]);
 
   async function submitExam() {
     if (isExamSubmitting) {
@@ -60,7 +121,7 @@ export function ExamPanel({
           answers: examState.questions.map((question) => ({
             questionId: question.id,
             answers: answerMap[question.id] ?? [],
-            elapsedSeconds: 0,
+            elapsedSeconds: questionElapsedSecondsMap[question.id] ?? 0,
           })),
         }),
       });
@@ -77,10 +138,31 @@ export function ExamPanel({
     }
   }
 
+  async function startNewExam() {
+    try {
+      await onStartNewExam();
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建考试失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
+  async function startWrongReview() {
+    try {
+      await onStartWrongReview();
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建错题练习失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
   if (examState.report) {
+    const report = examState.report;
     return (
       <section>
-        <PageHeader title="考试报告" subtitle={`得分 ${examState.report.score}`} />
+        <PageHeader title="考试报告" subtitle={`第 ${report.rank}/${report.totalAttempts} 次模拟 · 得分 ${report.score}`} />
         <div className="examReportPanel">
           <Steps
             className="examSteps"
@@ -93,19 +175,72 @@ export function ExamPanel({
           />
           <Result
             status="success"
-            title={`得分 ${examState.report.score}`}
-            subTitle={`用时 ${formatDuration(examState.report.elapsedSeconds)}`}
+            title={`得分 ${report.score}`}
+            subTitle={`用时 ${formatDuration(report.elapsedSeconds)} · 历史排名第 ${report.rank}/${report.totalAttempts}`}
           />
           <Descriptions
             bordered
             column={{ xs: 1, sm: 2, md: 4 }}
             items={[
-              { key: 'totalQuestions', label: '总题数', children: examState.report.totalQuestions },
-              { key: 'correctCount', label: '答对', children: examState.report.correctCount },
-              { key: 'score', label: '正确率', children: `${examState.report.score}%` },
-              { key: 'wrongCount', label: '错题', children: examState.report.wrongQuestionIds.length },
+              { key: 'totalQuestions', label: '总题数', children: report.totalQuestions },
+              { key: 'correctCount', label: '答对', children: report.correctCount },
+              { key: 'score', label: '正确率', children: `${report.score}%` },
+              { key: 'elapsedSeconds', label: '实际用时', children: formatDuration(report.elapsedSeconds) },
+              { key: 'wrongCount', label: '错题', children: report.wrongQuestionIds.length },
+              { key: 'rank', label: '历史排名', children: `第 ${report.rank}/${report.totalAttempts}` },
+              { key: 'percentile', label: '历史领先', children: `${report.percentile}%` },
             ]}
           />
+          <div className="examReportActions">
+            <AntdButton type="primary" icon={<ProfileOutlined />} onClick={() => void startNewExam()}>
+              再考一次
+            </AntdButton>
+            <AntdButton icon={<FileSearchOutlined />} disabled={report.wrongQuestionIds.length === 0} onClick={() => void startWrongReview()}>
+              重做错题
+            </AntdButton>
+          </div>
+          {report.wrongQuestionIds.length > 0 && (
+            <div className="examWrongReviewPanel">
+              <div className="examWrongReviewHeader">
+                <strong>本次错题回顾</strong>
+                <span>{report.wrongQuestionIds.length} 道题已进入错题本</span>
+              </div>
+              {isWrongReviewLoading ? (
+                <div className="examWrongReviewLoading"><Spin tip="加载错题" /></div>
+              ) : (
+                <Collapse
+                  className="examWrongReviewList"
+                  items={report.wrongQuestionIds.map((questionId, questionIndex) => {
+                    const wrongQuestion = wrongQuestionMap[questionId];
+                    return {
+                      key: String(questionId),
+                      label: wrongQuestion ? (
+                        <span className="examWrongReviewLabel">
+                          <strong>#{wrongQuestion.questionNumber}</strong>
+                          <Tag>{wrongQuestion.type}</Tag>
+                          <span>{wrongQuestion.knowledgePoint}</span>
+                        </span>
+                      ) : `错题 ${questionIndex + 1}`,
+                      children: wrongQuestion ? (
+                        <QuestionViewer
+                          question={wrongQuestion}
+                          selectedAnswers={answerMap[wrongQuestion.id] ?? []}
+                          answered
+                          revealAnswer
+                          revealExplanation
+                          showAnswerPanel
+                          answerPanelDefaultActiveKeys={['answer', 'explanation']}
+                          onSelectedAnswersChange={() => undefined}
+                        />
+                      ) : (
+                        <div className="examWrongReviewMissing">错题详情暂不可用</div>
+                      ),
+                    };
+                  })}
+                />
+              )}
+            </div>
+          )}
         </div>
       </section>
     );

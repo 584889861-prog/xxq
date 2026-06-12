@@ -44,6 +44,7 @@ export interface PracticeLaunchProfile {
   defaultSkipMastered: boolean;
   allowSkipMastered: boolean;
   runMode?: PracticeRunMode;
+  requiresDifficulty?: boolean;
 }
 
 export const PRACTICE_LAUNCH_PROFILES = [
@@ -76,6 +77,28 @@ export const PRACTICE_LAUNCH_PROFILES = [
     maxLimitKey: 'totalQuestions',
     defaultSkipMastered: false,
     allowSkipMastered: true,
+  },
+  {
+    key: 'practice-difficulty',
+    title: '按难度练习',
+    description: '先选择难度，再抽取对应题目，适合分层训练和补弱。',
+    mode: 'random',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: false,
+    allowSkipMastered: true,
+    requiresDifficulty: true,
+  },
+  {
+    key: 'recite-memory',
+    title: '背题模式',
+    description: '先隐藏答案，查看后标记会了、模糊或不会，适合考前记忆和错题复盘。',
+    mode: 'cramPack',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'cramPackMax',
+    defaultSkipMastered: true,
+    allowSkipMastered: true,
+    runMode: 'memorize',
   },
   {
     key: 'practice-cram-pack',

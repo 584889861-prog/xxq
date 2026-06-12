@@ -9,9 +9,18 @@ import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
 import { MotionList } from '../motion';
 
+interface BuildCommit {
+  sha?: string;
+  shortSha?: string;
+  title?: string;
+  author?: string;
+  committedAt?: string;
+}
+
 interface BuildInfo {
   version?: string;
   appVersion?: string;
+  baseAppVersion?: string;
   buildNumber?: string;
   commitId?: string;
   commitSha?: string;
@@ -21,6 +30,7 @@ interface BuildInfo {
   pipelineName?: string;
   buildJobId?: string;
   builtAt?: string;
+  commits?: BuildCommit[];
   changes?: string[];
 }
 
@@ -32,13 +42,15 @@ export function ReleaseNotesPanel() {
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const version = buildInfo?.version ?? APP_BUILD_VERSION;
-  const changes = buildInfo?.changes ?? [];
+  const appVersion = buildInfo?.appVersion ?? APP_BUILD_VERSION;
+  const commits = buildInfo?.commits ?? [];
+  const changes = buildInfo?.changes ?? commits.map(formatCommitChange);
   const buildMetrics: MetricGridItem[] = useMemo(() => ([
     { key: 'version', label: '构建版本', value: version },
-    { key: 'appVersion', label: '应用版本', value: buildInfo?.appVersion ?? UNKNOWN_VALUE },
+    { key: 'appVersion', label: '应用版本', value: appVersion },
     { key: 'builtAt', label: '构建时间', value: formatBuildTime(buildInfo?.builtAt) },
     { key: 'branch', label: '代码分支', value: buildInfo?.branch ?? UNKNOWN_VALUE },
-  ]), [buildInfo, version]);
+  ]), [appVersion, buildInfo, version]);
 
   useEffect(() => {
     void loadBuildInfo();
@@ -97,6 +109,22 @@ export function ReleaseNotesPanel() {
             <ReleaseMeta label="提交标识" value={formatCommit(buildInfo)} />
           </div>
         </ProCard>
+        <ProCard key="commits" title="提交记录" bordered>
+          {commits.length === 0 ? (
+            <span className="emptyText">本次构建未读取到提交记录</span>
+          ) : (
+            <List
+              className="releaseCommitList"
+              dataSource={commits}
+              renderItem={(commit) => (
+                <List.Item>
+                  <Typography.Text strong>{commit.title || UNKNOWN_VALUE}</Typography.Text>
+                  <span className="releaseCommitMeta">{formatCommitMeta(commit)}</span>
+                </List.Item>
+              )}
+            />
+          )}
+        </ProCard>
         <ProCard key="status" title="定位信息" bordered>
           <div className="releaseStatusPanel">
             <CodeOutlined style={{ color: CHART_COLORS.info }} />
@@ -129,6 +157,7 @@ function normalizeBuildInfo(value: unknown): BuildInfo {
   return {
     version: readString(buildInfo.version),
     appVersion: readString(buildInfo.appVersion),
+    baseAppVersion: readString(buildInfo.baseAppVersion),
     buildNumber: readString(buildInfo.buildNumber),
     commitId: readString(buildInfo.commitId),
     commitSha: readString(buildInfo.commitSha),
@@ -138,9 +167,27 @@ function normalizeBuildInfo(value: unknown): BuildInfo {
     pipelineName: readString(buildInfo.pipelineName),
     buildJobId: readString(buildInfo.buildJobId),
     builtAt: readString(buildInfo.builtAt),
+    commits: Array.isArray(buildInfo.commits)
+      ? buildInfo.commits.map(normalizeBuildCommit).filter((commit) => commit.title || commit.shortSha || commit.sha)
+      : [],
     changes: Array.isArray(buildInfo.changes)
       ? buildInfo.changes.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
       : [],
+  };
+}
+
+function normalizeBuildCommit(value: unknown): BuildCommit {
+  if (!value || typeof value !== 'object') {
+    return {};
+  }
+
+  const commit = value as Record<string, unknown>;
+  return {
+    sha: readString(commit.sha),
+    shortSha: readString(commit.shortSha),
+    title: readString(commit.title),
+    author: readString(commit.author),
+    committedAt: readString(commit.committedAt),
   };
 }
 
@@ -177,4 +224,26 @@ function formatCommit(buildInfo: BuildInfo | null): string {
   }
 
   return commitText.length > 12 ? `${commitText.slice(0, 12)}...` : commitText;
+}
+
+function formatCommitChange(commit: BuildCommit): string {
+  return [commit.shortSha, commit.title].filter(Boolean).join(' ');
+}
+
+function formatCommitMeta(commit: BuildCommit): string {
+  const metaParts = [
+    commit.shortSha ?? formatShortSha(commit.sha),
+    commit.author,
+    formatBuildTime(commit.committedAt),
+  ].filter((item) => item && item !== UNKNOWN_VALUE);
+
+  return metaParts.length > 0 ? metaParts.join(' / ') : UNKNOWN_VALUE;
+}
+
+function formatShortSha(value?: string): string | undefined {
+  if (!value) {
+    return undefined;
+  }
+
+  return value.length > 12 ? value.slice(0, 12) : value;
 }

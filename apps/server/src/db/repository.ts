@@ -1,4 +1,4 @@
-import type { PracticeMode, QuestionScope } from '@xqq-study/shared';
+import type { PracticeMode, PracticeRunMode, QuestionScope } from '@xqq-study/shared';
 import type { JudgementResult, Question, QuestionClassification, QuestionImage } from '../core/types.js';
 import type { ExamRepository } from './repositories/exam-repository.js';
 import type { InteractionRepository } from './repositories/interaction-repository.js';
@@ -8,7 +8,7 @@ import type { StatsRepository } from './repositories/stats-repository.js';
 import type { StudyPlanRepository } from './repositories/study-plan-repository.js';
 import type { UserRepository } from './repositories/user-repository.js';
 
-export type { PracticeMode, QuestionScope } from '@xqq-study/shared';
+export type { PracticeMode, PracticeRunMode, QuestionScope } from '@xqq-study/shared';
 
 export type MasteryState = '掌握' | '模糊' | '不会';
 
@@ -77,6 +77,25 @@ export interface ExamReport {
   score: number;
   elapsedSeconds: number;
   wrongQuestionIds: number[];
+  rank: number;
+  totalAttempts: number;
+  percentile: number;
+}
+
+export type WeakTrainingRecommendationKind = 'chapter' | 'type' | 'knowledgePoint' | 'wrongReview';
+
+export interface WeakTrainingRecommendation {
+  key: string;
+  kind: WeakTrainingRecommendationKind;
+  title: string;
+  target: string;
+  correctRate: number;
+  wrongCount: number;
+  answeredCount: number;
+  recommendedCount: number;
+  reason: string;
+  actionMode: PracticeMode;
+  actionExtra: Record<string, string | number | boolean>;
 }
 
 export interface StudyStats {
@@ -93,21 +112,48 @@ export interface StudyStats {
   favoriteCount: number;
   todayAnswered: number;
   averageElapsedSeconds: number;
+  dailyAnswerTrend: Array<{
+    date: string;
+    answered: number;
+    correct: number;
+    correctRate: number;
+  }>;
   chapterAccuracy: Array<{
     chapter: string;
     answered: number;
     correctRate: number;
+  }>;
+  knowledgePointMastery: Array<{
+    knowledgePoint: string;
+    totalCount: number;
+    answeredQuestionCount: number;
+    answeredCount: number;
+    correctRate: number;
+    masteryRate: number;
+    masteredCount: number;
+    weakCount: number;
   }>;
   weakKnowledgePoints: Array<{
     knowledgePoint: string;
     wrongCount: number;
     answered: number;
   }>;
+  weakTrainingRecommendations: WeakTrainingRecommendation[];
   examTrend: Array<{
     examId: number;
     score: number;
+    elapsedSeconds: number;
+    rank: number;
+    percentile: number;
     submittedAt: string;
   }>;
+  examRankingSummary: {
+    totalAttempts: number;
+    latestRank: number;
+    latestPercentile: number;
+    bestScore: number;
+    averageScore: number;
+  };
   highFrequencyWrongCount: number;
   streakDays: number;
   progressPercent: number;
@@ -175,10 +221,83 @@ export interface StudyPlan {
 export interface TodayStudyTask {
   dailyQuestionGoal: number;
   remainingDays: number;
+  isSprintMode: boolean;
   todayDueCount: number;
+  todayAnsweredCount: number;
+  yesterdayAnsweredCount: number;
   unattemptedCount: number;
+  wrongCount: number;
+  highFrequencyCount: number;
+  highFrequencyWrongCount: number;
+  cramPackCount: number;
+  examCount: number;
+  todayExamCount: number;
+  sprintPlan: StudySprintPlan;
+  catchUpPlan: StudyCatchUpPlan;
+  loopSteps: StudyLoopStep[];
   phases: string[];
   summary: string;
+}
+
+export interface StudySprintPlan {
+  isActive: boolean;
+  remainingDays: number;
+  adjustedNewQuestionGoal: number;
+  wrongQuestionGoal: number;
+  highFrequencyQuestionGoal: number;
+  reviewQuestionGoal: number;
+  cramPackGoal: number;
+  mockExamGoal: number;
+  compressedLowValueCount: number;
+  summary: string;
+  items: StudySprintPlanItem[];
+}
+
+export interface StudySprintPlanItem {
+  key: string;
+  title: string;
+  description: string;
+  count: number;
+  priority: 'high' | 'medium' | 'low';
+  actionMode?: PracticeMode;
+  actionTarget?: 'exam';
+  actionRunMode?: PracticeRunMode;
+}
+
+export interface StudyCatchUpPlan {
+  missedQuestionCount: number;
+  sourceDate: string;
+  spreadDays: number;
+  extraPerDay: number;
+  adjustedNewQuestionGoal: number;
+  deferredLowPriorityCount: number;
+  priorityReviewCount: number;
+  retainedHighFrequencyWrongCount: number;
+  weekendCatchUpCount: number;
+  summary: string;
+  items: StudyCatchUpItem[];
+}
+
+export interface StudyCatchUpItem {
+  key: string;
+  title: string;
+  description: string;
+  count: number;
+  priority: 'high' | 'medium' | 'low';
+  actionMode?: PracticeMode;
+}
+
+export type StudyLoopStepStatus = 'done' | 'active' | 'upcoming';
+
+export interface StudyLoopStep {
+  key: string;
+  title: string;
+  description: string;
+  status: StudyLoopStepStatus;
+  metric: string;
+  actionLabel: string;
+  actionMode?: PracticeMode;
+  actionTarget?: 'plan' | 'exam';
 }
 
 export interface QuestionInteraction {

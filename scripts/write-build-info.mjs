@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -13,16 +14,23 @@ const BUILD_INFO_FILE_NAME = 'version.json';
 const PACKAGE_JSON_FILE = resolve(PROJECT_ROOT, 'package.json');
 const RELEASE_NOTES_FILE = resolve(PROJECT_ROOT, 'docs/current-release-notes.md');
 const BUILD_VERSION_ENVIRONMENT_KEY = 'XQQ_STUDY_BUILD_VERSION';
+const APP_VERSION_ENVIRONMENT_KEY = 'XQQ_STUDY_APP_VERSION';
 const RELEASE_NOTES_ENVIRONMENT_KEY = 'XQQ_STUDY_RELEASE_NOTES';
+const GIT_LOG_RANGE_ENVIRONMENT_KEY = 'XQQ_STUDY_GIT_LOG_RANGE';
+const GIT_LOG_LIMIT_ENVIRONMENT_KEY = 'XQQ_STUDY_GIT_LOG_LIMIT';
 const BUILD_NUMBER_ENVIRONMENT_KEY = 'BUILD_NUMBER';
 const CI_COMMIT_ID_ENVIRONMENT_KEY = 'CI_COMMIT_ID';
 const CI_COMMIT_SHA_ENVIRONMENT_KEY = 'CI_COMMIT_SHA';
+const CI_COMMIT_BEFORE_SHA_ENVIRONMENT_KEY = 'CI_COMMIT_BEFORE_SHA';
 const CI_COMMIT_REF_NAME_ENVIRONMENT_KEY = 'CI_COMMIT_REF_NAME';
 const CI_COMMIT_TITLE_ENVIRONMENT_KEY = 'CI_COMMIT_TITLE';
 const PIPELINE_ID_ENVIRONMENT_KEY = 'PIPELINE_ID';
 const PIPELINE_NAME_ENVIRONMENT_KEY = 'PIPELINE_NAME';
 const BUILD_JOB_ID_ENVIRONMENT_KEY = 'BUILD_JOB_ID';
 const LOCAL_BUILD_VERSION = 'local-dev';
+const DEFAULT_GIT_LOG_LIMIT = 20;
+const GIT_FIELD_SEPARATOR = '\x1f';
+const GIT_RECORD_SEPARATOR = '\x1e';
 
 const webDistDirectory = WEB_DIST_CANDIDATES.find((candidatePath) => existsSync(candidatePath))
   ?? WEB_DIST_CANDIDATES[0];
@@ -30,9 +38,12 @@ const buildInfoFilePath = join(webDistDirectory, BUILD_INFO_FILE_NAME);
 
 mkdirSync(webDistDirectory, { recursive: true });
 
+const packageVersion = readPackageVersion();
+const gitCommits = resolveGitCommits();
 const buildInfo = {
   version: resolveBuildVersion(),
-  appVersion: readPackageVersion(),
+  appVersion: resolveAppVersion(packageVersion),
+  baseAppVersion: packageVersion,
   buildNumber: readEnvironmentValue(BUILD_NUMBER_ENVIRONMENT_KEY),
   commitId: readEnvironmentValue(CI_COMMIT_ID_ENVIRONMENT_KEY),
   commitSha: readEnvironmentValue(CI_COMMIT_SHA_ENVIRONMENT_KEY),
@@ -42,7 +53,8 @@ const buildInfo = {
   pipelineName: readEnvironmentValue(PIPELINE_NAME_ENVIRONMENT_KEY),
   buildJobId: readEnvironmentValue(BUILD_JOB_ID_ENVIRONMENT_KEY),
   builtAt: new Date().toISOString(),
-  changes: resolveReleaseNotes(),
+  commits: gitCommits,
+  changes: resolveReleaseNotes(gitCommits),
 };
 
 writeFileSync(buildInfoFilePath, `${JSON.stringify(buildInfo, null, 2)}\n`);
@@ -50,8 +62,33 @@ process.stdout.write(`Wrote build info to ${buildInfoFilePath}\n`);
 
 function resolveBuildVersion() {
   return readEnvironmentValue(BUILD_VERSION_ENVIRONMENT_KEY)
-    ?? readEnvironmentValue(BUILD_NUMBER_ENVIRONMENT_KEY)
+    ?? formatBuildNumberVersion(readEnvironmentValue(BUILD_NUMBER_ENVIRONMENT_KEY))
     ?? LOCAL_BUILD_VERSION;
+}
+
+function resolveAppVersion(packageVersion) {
+  return readEnvironmentValue(APP_VERSION_ENVIRONMENT_KEY)
+    ?? formatIncrementalAppVersion(packageVersion, readEnvironmentValue(BUILD_NUMBER_ENVIRONMENT_KEY))
+    ?? packageVersion
+    ?? LOCAL_BUILD_VERSION;
+}
+
+function formatBuildNumberVersion(buildNumber) {
+  return buildNumber ? `build.${buildNumber}` : undefined;
+}
+
+function formatIncrementalAppVersion(packageVersion, buildNumber) {
+  if (!buildNumber) {
+    return undefined;
+  }
+
+  const baseVersion = packageVersion ?? '0.1.0';
+  const versionParts = baseVersion.split('.');
+  if (versionParts.length >= 2 && versionParts[0] && versionParts[1]) {
+    return `${versionParts[0]}.${versionParts[1]}.${buildNumber}`;
+  }
+
+  return `${baseVersion}.${buildNumber}`;
 }
 
 function readEnvironmentValue(environmentKey) {
@@ -68,7 +105,7 @@ function readPackageVersion() {
   }
 }
 
-function resolveReleaseNotes() {
+function resolveReleaseNotes(gitCommits) {
   const releaseNotesFromEnvironment = parseReleaseNotesText(
     readEnvironmentValue(RELEASE_NOTES_ENVIRONMENT_KEY) ?? '',
   );
@@ -76,11 +113,154 @@ function resolveReleaseNotes() {
     return releaseNotesFromEnvironment;
   }
 
+  if (gitCommits.length > 0) {
+    return gitCommits.map((commit) => formatCommitChange(commit));
+  }
+
   if (!existsSync(RELEASE_NOTES_FILE)) {
     return [];
   }
 
   return parseReleaseNotesText(readFileSync(RELEASE_NOTES_FILE, 'utf8'));
+}
+
+function resolveGitCommits() {
+  const commits = [
+    readEnvironmentCommit(),
+    ...readGitLogCommits(),
+  ].filter(Boolean);
+
+  const uniqueCommits = [];
+  const seenKeys = new Set();
+  for (const commit of commits) {
+    const commitKey = commit.sha || commit.shortSha || commit.title;
+    if (!commitKey || seenKeys.has(commitKey)) {
+      continue;
+    }
+
+    seenKeys.add(commitKey);
+    uniqueCommits.push(commit);
+  }
+
+  return uniqueCommits;
+}
+
+function readEnvironmentCommit() {
+  const title = cleanCommitTitle(readEnvironmentValue(CI_COMMIT_TITLE_ENVIRONMENT_KEY) ?? '');
+  const sha = readEnvironmentValue(CI_COMMIT_SHA_ENVIRONMENT_KEY);
+  const shortSha = readEnvironmentValue(CI_COMMIT_ID_ENVIRONMENT_KEY) ?? shortenCommitSha(sha);
+  if (!title && !sha && !shortSha) {
+    return null;
+  }
+
+  return {
+    sha,
+    shortSha,
+    title: title || '流水线提交',
+    author: undefined,
+    committedAt: undefined,
+  };
+}
+
+function readGitLogCommits() {
+  try {
+    const gitLogArguments = createGitLogArguments();
+    const gitLogOutput = execFileSync('git', gitLogArguments, {
+      cwd: PROJECT_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    return parseGitLogOutput(gitLogOutput);
+  } catch {
+    return [];
+  }
+}
+
+function createGitLogArguments() {
+  const gitLogLimit = resolveGitLogLimit();
+  const gitLogRange = resolveGitLogRange();
+  const argumentsList = [
+    'log',
+    `--max-count=${gitLogLimit}`,
+    `--pretty=format:%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1e`,
+  ];
+  if (gitLogRange) {
+    argumentsList.splice(1, 0, gitLogRange);
+  }
+
+  return argumentsList;
+}
+
+function resolveGitLogRange() {
+  const configuredRange = readEnvironmentValue(GIT_LOG_RANGE_ENVIRONMENT_KEY);
+  if (configuredRange) {
+    return configuredRange;
+  }
+
+  const beforeSha = readEnvironmentValue(CI_COMMIT_BEFORE_SHA_ENVIRONMENT_KEY);
+  const currentSha = readEnvironmentValue(CI_COMMIT_SHA_ENVIRONMENT_KEY);
+  if (beforeSha && currentSha && !isZeroCommitSha(beforeSha)) {
+    return `${beforeSha}..${currentSha}`;
+  }
+
+  return currentSha;
+}
+
+function resolveGitLogLimit() {
+  const rawGitLogLimit = readEnvironmentValue(GIT_LOG_LIMIT_ENVIRONMENT_KEY);
+  if (!rawGitLogLimit) {
+    return DEFAULT_GIT_LOG_LIMIT;
+  }
+
+  const gitLogLimit = Number(rawGitLogLimit);
+  if (!Number.isInteger(gitLogLimit) || gitLogLimit <= 0) {
+    return DEFAULT_GIT_LOG_LIMIT;
+  }
+
+  return Math.min(gitLogLimit, 100);
+}
+
+function parseGitLogOutput(gitLogOutput) {
+  return gitLogOutput
+    .split(GIT_RECORD_SEPARATOR)
+    .map((record) => record.trim())
+    .filter(Boolean)
+    .map((record) => {
+      const [sha, shortSha, title, author, committedAt] = record.split(GIT_FIELD_SEPARATOR);
+      return {
+        sha: readNonEmptyText(sha),
+        shortSha: readNonEmptyText(shortSha),
+        title: cleanCommitTitle(title ?? ''),
+        author: readNonEmptyText(author),
+        committedAt: readNonEmptyText(committedAt),
+      };
+    })
+    .filter((commit) => commit.title || commit.sha || commit.shortSha);
+}
+
+function formatCommitChange(commit) {
+  const commitLabel = commit.shortSha ? `${commit.shortSha} ` : '';
+  return `${commitLabel}${commit.title}`.trim();
+}
+
+function cleanCommitTitle(title) {
+  return title
+    .replace(/^`{3,}\s*/u, '')
+    .replace(/\s*`{3,}$/u, '')
+    .trim();
+}
+
+function shortenCommitSha(sha) {
+  return sha ? sha.slice(0, 12) : undefined;
+}
+
+function isZeroCommitSha(value) {
+  return /^0+$/u.test(value);
+}
+
+function readNonEmptyText(value) {
+  const text = value?.trim();
+  return text || undefined;
 }
 
 function parseReleaseNotesText(releaseNotesText) {

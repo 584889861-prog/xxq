@@ -38,6 +38,11 @@ import {
   resolveReviewStateAfterAnswer,
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
+import { buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
+import {
+  buildWeakTrainingRecommendations,
+  type WeakTrainingSourceStats,
+} from './weak-training.js';
 
 type DbRow = Record<string, unknown>;
 type DbExecutor = Pick<Pool, 'query' | 'execute'>;
@@ -64,6 +69,8 @@ const HIGH_FREQUENCY_TAG = '高频';
 const ANSWER_SOURCE_PRACTICE = 'practice';
 const ANSWER_SOURCE_EXAM = 'exam';
 const USER_CACHE_TTL_MS = 30_000;
+const DAILY_ANSWER_TREND_DAYS = 14;
+const KNOWLEDGE_MASTERY_LIMIT = 12;
 const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
 const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
 const SQL_CRAM_PACK_PRIORITY_ORDER = `
@@ -510,7 +517,7 @@ class MySqlRepository implements StudyRepository {
       .filter((answerJudgement) => !answerJudgement.result.isCorrect)
       .map((answerJudgement) => answerJudgement.questionId);
 
-    const report: ExamReport = {
+    const reportBase: Omit<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> = {
       examId: input.examId,
       totalQuestions: questionIds.length,
       correctCount,
@@ -518,6 +525,7 @@ class MySqlRepository implements StudyRepository {
       elapsedSeconds,
       wrongQuestionIds,
     };
+    let examRanking: Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> = createDefaultExamRanking();
 
     await withTransaction(this.pool, async (connection) => {
       const lockRows = await queryRows(
@@ -544,12 +552,16 @@ class MySqlRepository implements StudyRepository {
       }
       await connection.execute(
         'UPDATE exam_sessions SET submitted_at = NOW(), score = ?, correct_count = ?, elapsed_seconds = ?, wrong_question_ids = ? WHERE id = ? AND user_id = ?',
-        [report.score, report.correctCount, report.elapsedSeconds, JSON.stringify(wrongQuestionIds), input.examId, input.userId]
+        [reportBase.score, reportBase.correctCount, reportBase.elapsedSeconds, JSON.stringify(wrongQuestionIds), input.examId, input.userId]
       );
+      examRanking = await this.buildExamRanking(input.userId, reportBase.score, reportBase.elapsedSeconds, connection);
     });
     this.invalidateUserCaches(input.userId);
 
-    return report;
+    return {
+      ...reportBase,
+      ...examRanking,
+    };
   }
 
   async getStats(userId: number): Promise<StudyStats> {
@@ -566,8 +578,11 @@ class MySqlRepository implements StudyRepository {
       questionCountRows,
       answeredQuestionCountRows,
       answeredDateRows,
+      dailyAnswerTrend,
       chapterAccuracy,
+      knowledgePointMastery,
       weakKnowledgePoints,
+      weakTrainingRecommendations,
       examTrend,
     ] = await Promise.all([
       queryRows(
@@ -609,8 +624,11 @@ class MySqlRepository implements StudyRepository {
          ORDER BY answered_date DESC`,
         [userId]
       ),
+      this.buildDailyAnswerTrend(userId),
       this.buildChapterAccuracy(userId),
+      this.buildKnowledgePointMastery(userId),
       this.buildWeakKnowledgePoints(userId),
+      this.buildWeakTrainingRecommendations(userId),
       this.buildExamTrend(userId),
     ]);
     const answerSummary = answerSummaryRows[0] ?? {};
@@ -632,11 +650,15 @@ class MySqlRepository implements StudyRepository {
       favoriteCount: Number(stateSummary.favorite_count ?? 0),
       todayAnswered: Number(answerSummary.today_answered ?? 0),
       averageElapsedSeconds: Number(answerSummary.average_elapsed_seconds ?? 0),
+      dailyAnswerTrend,
       chapterAccuracy,
+      knowledgePointMastery,
       weakKnowledgePoints,
+      weakTrainingRecommendations,
       examTrend,
+      examRankingSummary: buildExamRankingSummary(examTrend),
       highFrequencyWrongCount: Number(highFrequencyWrongRows[0]?.count_value ?? 0),
-      streakDays: calculateStreakDaysFromDateKeys(answeredDateRows.map((row) => dateToIso(row.answered_date).slice(0, 10))),
+      streakDays: calculateStreakDaysFromDateKeys(answeredDateRows.map((row) => formatDateKey(row.answered_date))),
       progressPercent: toRate(answeredQuestionCount, questionCount),
     };
     this.statsCache.set(cacheKey, stats);
@@ -696,6 +718,7 @@ class MySqlRepository implements StudyRepository {
     const row = rows[0] ?? {};
     const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
     const todayDueCount = Number(row.due_count ?? 0);
+    const unattemptedCount = Number(row.unattempted_count ?? 0);
     const cramPackCountRows = await queryRows(
       this.pool,
       `SELECT COUNT(*) AS count_value
@@ -710,13 +733,107 @@ class MySqlRepository implements StudyRepository {
           OR (uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW())`,
       [userId]
     );
-    return {
+    const wrongCountRows = await queryRows(
+      this.pool,
+      `SELECT COALESCE(SUM(CASE WHEN wrong_count > 0 THEN 1 ELSE 0 END), 0) AS wrong_count
+       FROM user_question_state
+       WHERE user_id = ?`,
+      [userId]
+    );
+    const highFrequencyWrongRows = await queryRows(
+      this.pool,
+      `SELECT COUNT(DISTINCT q.id) AS count_value
+       FROM questions q
+       JOIN question_tag_map qtm ON qtm.question_id = q.id
+       JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = ?
+       JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       WHERE uqs.wrong_count > 0`,
+      [HIGH_FREQUENCY_TAG, userId]
+    );
+    const highFrequencyRows = await queryRows(
+      this.pool,
+      `SELECT COUNT(DISTINCT q.id) AS count_value
+       FROM questions q
+       JOIN question_tag_map qtm ON qtm.question_id = q.id
+       JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = ?`,
+      [HIGH_FREQUENCY_TAG]
+    );
+    const examCountRows = await queryRows(
+      this.pool,
+      'SELECT COUNT(*) AS count_value FROM exam_sessions WHERE user_id = ? AND submitted_at IS NOT NULL',
+      [userId]
+    );
+    const todayExamCountRows = await queryRows(
+      this.pool,
+      'SELECT COUNT(*) AS count_value FROM exam_sessions WHERE user_id = ? AND submitted_at IS NOT NULL AND DATE(submitted_at) = CURRENT_DATE',
+      [userId]
+    );
+    const todayKey = createRelativeDateKey(0);
+    const yesterdayKey = createRelativeDateKey(1);
+    const dailyProgressRows = await queryRows(
+      this.pool,
+      `SELECT DATE(answered_at) AS answer_date, COUNT(*) AS answered_count
+       FROM answer_records
+       WHERE user_id = ? AND DATE(answered_at) IN (?, ?)
+       GROUP BY DATE(answered_at)`,
+      [userId, todayKey, yesterdayKey]
+    );
+    const dailyProgressByDate = new Map(
+      dailyProgressRows.map((progressRow) => [formatDateKey(progressRow.answer_date), Number(progressRow.answered_count ?? 0)])
+    );
+    const wrongCount = Number(wrongCountRows[0]?.wrong_count ?? 0);
+    const highFrequencyCount = Number(highFrequencyRows[0]?.count_value ?? 0);
+    const highFrequencyWrongCount = Number(highFrequencyWrongRows[0]?.count_value ?? 0);
+    const cramPackCount = Number(cramPackCountRows[0]?.count_value ?? 0);
+    const examCount = Number(examCountRows[0]?.count_value ?? 0);
+    const todayExamCount = Number(todayExamCountRows[0]?.count_value ?? 0);
+    const todayAnsweredCount = dailyProgressByDate.get(todayKey) ?? 0;
+    const yesterdayAnsweredCount = dailyProgressByDate.get(yesterdayKey) ?? 0;
+    const catchUpYesterdayAnsweredCount = isPlanActiveBeforeToday(plan.updatedAt) ? yesterdayAnsweredCount : plan.dailyGoal;
+    const catchUpPlan = buildStudyCatchUpPlan({
       dailyQuestionGoal: plan.dailyGoal,
       remainingDays,
       todayDueCount,
-      unattemptedCount: Number(row.unattempted_count ?? 0),
-      phases: ['第一轮完成未做题', '第二轮复刷错题和模糊题', '最后阶段模拟考试和高频题'],
-      summary: `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${Number(cramPackCountRows[0]?.count_value ?? 0)} 题。`
+      yesterdayAnsweredCount: catchUpYesterdayAnsweredCount,
+      unattemptedCount,
+      highFrequencyWrongCount,
+      sourceDate: yesterdayKey,
+      isTodayWeekend: isWeekend(new Date()),
+    });
+    const studyLoopInput = {
+      dailyQuestionGoal: plan.dailyGoal,
+      remainingDays,
+      unattemptedCount,
+      wrongCount,
+      todayDueCount,
+      highFrequencyCount,
+      highFrequencyWrongCount,
+      cramPackCount,
+      examCount,
+      todayExamCount,
+    };
+    const sprintPlan = buildStudySprintPlan(studyLoopInput);
+    return {
+      dailyQuestionGoal: plan.dailyGoal,
+      remainingDays,
+      isSprintMode: sprintPlan.isActive,
+      todayDueCount,
+      todayAnsweredCount,
+      yesterdayAnsweredCount,
+      unattemptedCount,
+      wrongCount,
+      highFrequencyCount,
+      highFrequencyWrongCount,
+      cramPackCount,
+      examCount,
+      todayExamCount,
+      sprintPlan,
+      catchUpPlan,
+      loopSteps: buildStudyLoopSteps(studyLoopInput),
+      phases: buildStudyPhases(remainingDays, unattemptedCount, wrongCount, todayDueCount, examCount, sprintPlan, catchUpPlan),
+      summary: sprintPlan.isActive
+        ? `${sprintPlan.summary}${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
+        : `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
     };
   }
 
@@ -1352,6 +1469,76 @@ class MySqlRepository implements StudyRepository {
     }));
   }
 
+  private async buildDailyAnswerTrend(userId: number): Promise<StudyStats['dailyAnswerTrend']> {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT DATE(answered_at) AS answer_date,
+              COUNT(*) AS answered,
+              COALESCE(SUM(CASE WHEN is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count
+       FROM answer_records
+       WHERE user_id = ? AND answered_at >= DATE_SUB(CURRENT_DATE, INTERVAL ${DAILY_ANSWER_TREND_DAYS - 1} DAY)
+       GROUP BY DATE(answered_at)
+       ORDER BY answer_date ASC`,
+      [userId]
+    );
+    const answerCountByDate = new Map(
+      rows.map((row) => [
+        formatDateKey(row.answer_date),
+        {
+          answered: Number(row.answered ?? 0),
+          correct: Number(row.correct_count ?? 0),
+        },
+      ])
+    );
+
+    return createRecentDateKeys(DAILY_ANSWER_TREND_DAYS).map((date) => {
+      const dailyStats = answerCountByDate.get(date) ?? { answered: 0, correct: 0 };
+      return {
+        date,
+        answered: dailyStats.answered,
+        correct: dailyStats.correct,
+        correctRate: toRate(dailyStats.correct, dailyStats.answered),
+      };
+    });
+  }
+
+  private async buildKnowledgePointMastery(userId: number): Promise<StudyStats['knowledgePointMastery']> {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT kp.name AS knowledge_point,
+              COUNT(q.id) AS total_count,
+              COALESCE(SUM(CASE WHEN COALESCE(uqs.answered_count, 0) > 0 THEN 1 ELSE 0 END), 0) AS answered_question_count,
+              COALESCE(SUM(COALESCE(uqs.answered_count, 0)), 0) AS answered_count,
+              COALESCE(SUM(COALESCE(uqs.correct_count, 0)), 0) AS correct_count,
+              COALESCE(SUM(CASE WHEN uqs.mastery = '掌握' THEN 1 ELSE 0 END), 0) AS mastered_count,
+              COALESCE(SUM(CASE WHEN COALESCE(uqs.wrong_count, 0) > 0 OR uqs.mastery = '不会' THEN 1 ELSE 0 END), 0) AS weak_count
+       FROM questions q
+       JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       GROUP BY kp.id, kp.name
+       ORDER BY weak_count DESC, answered_question_count DESC, kp.name ASC
+       LIMIT ${KNOWLEDGE_MASTERY_LIMIT}`,
+      [userId]
+    );
+
+    return rows.map((row) => {
+      const totalCount = Number(row.total_count ?? 0);
+      const answeredCount = Number(row.answered_count ?? 0);
+      const correctCount = Number(row.correct_count ?? 0);
+      const masteredCount = Number(row.mastered_count ?? 0);
+      return {
+        knowledgePoint: String(row.knowledge_point),
+        totalCount,
+        answeredQuestionCount: Number(row.answered_question_count ?? 0),
+        answeredCount,
+        correctRate: toRate(correctCount, answeredCount),
+        masteryRate: toRate(masteredCount, totalCount),
+        masteredCount,
+        weakCount: Number(row.weak_count ?? 0),
+      };
+    });
+  }
+
   private async buildWeakKnowledgePoints(userId: number): Promise<StudyStats['weakKnowledgePoints']> {
     const rows = await queryRows(
       this.pool,
@@ -1374,10 +1561,92 @@ class MySqlRepository implements StudyRepository {
     }));
   }
 
+  private async buildWeakTrainingRecommendations(userId: number): Promise<StudyStats['weakTrainingRecommendations']> {
+    const [chapterRows, typeRows, knowledgePointRows, wrongReviewRows] = await Promise.all([
+      queryRows(
+        this.pool,
+        `SELECT c.name AS target,
+                COUNT(*) AS answered_count,
+                COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+                COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
+         FROM answer_records ar
+         JOIN questions q ON q.id = ar.question_id
+         JOIN chapters c ON c.id = q.chapter_id
+         WHERE ar.user_id = ?
+         GROUP BY c.name
+         HAVING wrong_count > 0
+         ORDER BY (wrong_count / answered_count) DESC, wrong_count DESC, answered_count DESC
+         LIMIT 8`,
+        [userId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT q.type AS target,
+                COUNT(*) AS answered_count,
+                COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+                COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
+         FROM answer_records ar
+         JOIN questions q ON q.id = ar.question_id
+         WHERE ar.user_id = ?
+         GROUP BY q.type
+         HAVING wrong_count > 0
+         ORDER BY (wrong_count / answered_count) DESC, wrong_count DESC, answered_count DESC
+         LIMIT 8`,
+        [userId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT kp.name AS target,
+                COUNT(*) AS answered_count,
+                COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+                COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
+         FROM answer_records ar
+         JOIN questions q ON q.id = ar.question_id
+         JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+         WHERE ar.user_id = ?
+         GROUP BY kp.name
+         HAVING wrong_count > 0
+         ORDER BY (wrong_count / answered_count) DESC, wrong_count DESC, answered_count DESC
+         LIMIT 8`,
+        [userId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT COUNT(*) AS wrong_question_count,
+                COALESCE(SUM(wrong_count), 0) AS wrong_count,
+                COALESCE(SUM(answered_count), 0) AS answered_count
+         FROM user_question_state
+         WHERE user_id = ? AND wrong_count > 0`,
+        [userId]
+      ),
+    ]);
+    const sourceStats: WeakTrainingSourceStats[] = [
+      ...chapterRows.map((row) => createWeakTrainingSourceStat('chapter', row)),
+      ...typeRows.map((row) => createWeakTrainingSourceStat('type', row)),
+      ...knowledgePointRows.map((row) => createWeakTrainingSourceStat('knowledgePoint', row)),
+    ];
+    const wrongReviewRow = wrongReviewRows[0];
+    if (wrongReviewRow) {
+      sourceStats.push({
+        kind: 'wrongReview',
+        target: '错题本',
+        answeredCount: Number(wrongReviewRow.answered_count ?? 0),
+        correctCount: 0,
+        wrongCount: Number(wrongReviewRow.wrong_count ?? 0),
+        wrongQuestionCount: Number(wrongReviewRow.wrong_question_count ?? 0),
+      });
+    }
+
+    return buildWeakTrainingRecommendations(sourceStats);
+  }
+
   private async buildExamTrend(userId: number): Promise<StudyStats['examTrend']> {
     const rows = await queryRows(
       this.pool,
-      `SELECT id, score, submitted_at
+      `SELECT id, score, elapsed_seconds, submitted_at
        FROM exam_sessions
        WHERE user_id = ? AND submitted_at IS NOT NULL
        ORDER BY submitted_at ASC`,
@@ -1387,8 +1656,39 @@ class MySqlRepository implements StudyRepository {
     return rows.map((row) => ({
       examId: Number(row.id),
       score: Number(row.score),
+      elapsedSeconds: Number(row.elapsed_seconds ?? 0),
+      ...calculateExamTrendRanking(row, rows),
       submittedAt: dateToIso(row.submitted_at)
     }));
+  }
+
+  private async buildExamRanking(
+    userId: number,
+    score: number,
+    elapsedSeconds: number,
+    executor: DbExecutor = this.pool
+  ): Promise<Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'>> {
+    const rows = await queryRows(
+      executor,
+      `SELECT COUNT(*) AS total_attempts,
+              COALESCE(SUM(CASE WHEN score > ? OR (score = ? AND elapsed_seconds > 0 AND elapsed_seconds < ?) THEN 1 ELSE 0 END), 0) AS better_attempts
+       FROM exam_sessions
+       WHERE user_id = ? AND submitted_at IS NOT NULL`,
+      [score, score, elapsedSeconds, userId]
+    );
+    const rankingRow = rows[0];
+    const totalAttempts = Math.max(0, Number(rankingRow?.total_attempts ?? 0));
+    const betterAttempts = Math.max(0, Number(rankingRow?.better_attempts ?? 0));
+    if (totalAttempts === 0) {
+      return createDefaultExamRanking();
+    }
+
+    const rank = Math.min(totalAttempts, betterAttempts + 1);
+    return {
+      rank,
+      totalAttempts,
+      percentile: Math.round(((totalAttempts - rank + 1) / totalAttempts) * 100),
+    };
   }
 
   private async ensureChapter(chapterName: string, executor: DbExecutor = this.pool): Promise<number> {
@@ -1461,6 +1761,17 @@ class MySqlRepository implements StudyRepository {
   }
 }
 
+
+function createWeakTrainingSourceStat(kind: WeakTrainingSourceStats['kind'], row: DbRow): WeakTrainingSourceStats {
+  return {
+    kind,
+    target: String(row.target ?? ''),
+    answeredCount: Number(row.answered_count ?? 0),
+    correctCount: Number(row.correct_count ?? 0),
+    wrongCount: Number(row.wrong_count ?? 0),
+    wrongQuestionCount: Number(row.wrong_question_count ?? 0),
+  };
+}
 
 function tagExistsSql(): string {
   return `EXISTS (
@@ -1568,6 +1879,101 @@ function toRate(correctCount: number, totalCount: number): number {
   return Math.round((correctCount / totalCount) * 100);
 }
 
+function createDefaultExamRanking(): Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> {
+  return {
+    rank: 1,
+    totalAttempts: 1,
+    percentile: 100,
+  };
+}
+
+function calculateExamTrendRanking(
+  currentExamRow: DbRow,
+  examRows: DbRow[]
+): Pick<StudyStats['examTrend'][number], 'rank' | 'percentile'> {
+  const totalAttempts = examRows.length;
+  if (totalAttempts === 0) {
+    return {
+      rank: 0,
+      percentile: 0,
+    };
+  }
+
+  const currentScore = Number(currentExamRow.score ?? 0);
+  const currentElapsedSeconds = Number(currentExamRow.elapsed_seconds ?? 0);
+  const betterAttempts = examRows.filter((examRow) => {
+    const score = Number(examRow.score ?? 0);
+    const elapsedSeconds = Number(examRow.elapsed_seconds ?? 0);
+    return score > currentScore || (score === currentScore && elapsedSeconds > 0 && elapsedSeconds < currentElapsedSeconds);
+  }).length;
+  const rank = Math.min(totalAttempts, betterAttempts + 1);
+  return {
+    rank,
+    percentile: Math.round(((totalAttempts - rank + 1) / totalAttempts) * 100),
+  };
+}
+
+function buildExamRankingSummary(examTrend: StudyStats['examTrend']): StudyStats['examRankingSummary'] {
+  if (examTrend.length === 0) {
+    return {
+      totalAttempts: 0,
+      latestRank: 0,
+      latestPercentile: 0,
+      bestScore: 0,
+      averageScore: 0,
+    };
+  }
+
+  const latestExam = examTrend.at(-1)!;
+  const totalScore = examTrend.reduce((scoreSum, exam) => scoreSum + exam.score, 0);
+  return {
+    totalAttempts: examTrend.length,
+    latestRank: latestExam.rank,
+    latestPercentile: latestExam.percentile,
+    bestScore: Math.max(...examTrend.map((exam) => exam.score)),
+    averageScore: Math.round(totalScore / examTrend.length),
+  };
+}
+
+function createRecentDateKeys(dayCount: number): string[] {
+  const dateKeys: string[] = [];
+  const cursor = new Date();
+  cursor.setHours(0, 0, 0, 0);
+  for (let dayOffset = dayCount - 1; dayOffset >= 0; dayOffset -= 1) {
+    const date = new Date(cursor);
+    date.setDate(cursor.getDate() - dayOffset);
+    dateKeys.push(formatDateKey(date));
+  }
+  return dateKeys;
+}
+
+function createRelativeDateKey(daysAgo: number): string {
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  date.setDate(date.getDate() - daysAgo);
+  return formatDateKey(date);
+}
+
+function isWeekend(date: Date): boolean {
+  const day = date.getDay();
+  return day === 0 || day === 6;
+}
+
+function isPlanActiveBeforeToday(updatedAt: string): boolean {
+  return formatDateKey(new Date(updatedAt)) < createRelativeDateKey(0);
+}
+
+function formatDateKey(value: unknown): string {
+  if (typeof value === 'string') {
+    return value.slice(0, 10);
+  }
+  const date = value instanceof Date ? value : new Date(String(value));
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 function dateToIso(value: unknown): string {
   if (value instanceof Date) {
     return value.toISOString();
@@ -1605,7 +2011,7 @@ function calculateStreakDaysFromDateKeys(answeredDateKeys: string[]): number {
   const answeredDaySet = new Set(answeredDateKeys);
   let streakDays = 0;
   const cursor = new Date();
-  while (answeredDaySet.has(cursor.toISOString().slice(0, 10))) {
+  while (answeredDaySet.has(formatDateKey(cursor))) {
     streakDays += 1;
     cursor.setDate(cursor.getDate() - 1);
   }

@@ -30,6 +30,11 @@ import {
   resolveReviewStateAfterAnswer,
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
+import { buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
+import {
+  buildWeakTrainingRecommendations,
+  type WeakTrainingSourceStats,
+} from './weak-training.js';
 
 interface CreateMemoryRepositoryInput {
   username: string;
@@ -47,6 +52,7 @@ interface InternalAnswerRecord {
 }
 
 interface InternalExamSession extends ExamSession {
+  userId: number;
   reports: ExamReport | null;
 }
 
@@ -56,6 +62,8 @@ const MASTERED_CORRECT_STREAK = 3;
 const IMPORTANT_WRONG_THRESHOLD = 2;
 const ANSWER_SOURCE_PRACTICE = 'practice';
 const ANSWER_SOURCE_EXAM = 'exam';
+const DAILY_ANSWER_TREND_DAYS = 14;
+const KNOWLEDGE_MASTERY_LIMIT = 12;
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
@@ -373,6 +381,7 @@ class MemoryRepository implements StudyRepository {
       .map((question) => question.id);
     const examSession: InternalExamSession = {
       id: this.nextExamSessionId,
+      userId: input.userId,
       questionIds,
       durationMinutes: input.durationMinutes,
       startedAt: new Date().toISOString(),
@@ -418,7 +427,7 @@ class MemoryRepository implements StudyRepository {
     }
 
     examSession.submittedAt = new Date().toISOString();
-    examSession.reports = {
+    const reportBase: Omit<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> = {
       examId: examSession.id,
       totalQuestions: examSession.questionIds.length,
       correctCount,
@@ -426,6 +435,11 @@ class MemoryRepository implements StudyRepository {
       elapsedSeconds,
       wrongQuestionIds
     };
+    examSession.reports = {
+      ...reportBase,
+      ...createDefaultExamRanking(),
+    };
+    Object.assign(examSession.reports, this.buildExamRanking(input.userId, reportBase.score, reportBase.elapsedSeconds));
 
     return examSession.reports;
   }
@@ -459,6 +473,7 @@ class MemoryRepository implements StudyRepository {
     const questions = this.getAllQuestionsForUser(userId);
     const unresolvedWrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
     const favoriteCount = questions.filter((question) => question.state.isFavorite).length;
+    const examTrend = this.buildExamTrend(userId);
 
     return {
       totalAnswered,
@@ -471,15 +486,13 @@ class MemoryRepository implements StudyRepository {
       favoriteCount,
       todayAnswered,
       averageElapsedSeconds: totalAnswered === 0 ? 0 : Math.round(elapsedTotal / totalAnswered),
+      dailyAnswerTrend: buildDailyAnswerTrend(userAnswerRecords, DAILY_ANSWER_TREND_DAYS),
       chapterAccuracy: this.buildChapterAccuracy(userId),
+      knowledgePointMastery: this.buildKnowledgePointMastery(userId),
       weakKnowledgePoints: this.buildWeakKnowledgePoints(userId),
-      examTrend: [...this.examSessions.values()]
-        .filter((examSession) => examSession.reports && examSession.submittedAt)
-        .map((examSession) => ({
-          examId: examSession.id,
-          score: examSession.reports?.score ?? 0,
-          submittedAt: examSession.submittedAt ?? ''
-        })),
+      weakTrainingRecommendations: this.buildWeakTrainingRecommendations(userId),
+      examTrend,
+      examRankingSummary: buildExamRankingSummary(examTrend),
       highFrequencyWrongCount: questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0).length,
       streakDays: calculateStreakDays(userAnswerRecords.map((record) => record.answeredAt)),
       progressPercent: toRate(answeredQuestionCount, questions.length)
@@ -513,15 +526,67 @@ class MemoryRepository implements StudyRepository {
     const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
     const todayDueCount = questions.filter((question) => isReviewDue(question.state)).length;
     const unattemptedCount = questions.filter((question) => question.state.answeredCount === 0).length;
+    const wrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
+    const highFrequencyCount = questions.filter((question) => question.tags.includes('高频')).length;
+    const highFrequencyWrongCount = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0).length;
     const cramPackCount = questions.filter(isCramPackQuestion).length;
+    const examCount = [...this.examSessions.values()]
+      .filter((examSession) => examSession.userId === userId && examSession.submittedAt)
+      .length;
+    const todayKey = createRelativeDateKey(0);
+    const todayExamCount = [...this.examSessions.values()]
+      .filter((examSession) => examSession.userId === userId && examSession.submittedAt?.slice(0, 10) === todayKey)
+      .length;
+    const yesterdayKey = createRelativeDateKey(1);
+    const dailyProgressByDate = this.buildRecentAnswerProgress(userId, [todayKey, yesterdayKey]);
+    const todayAnsweredCount = dailyProgressByDate.get(todayKey) ?? 0;
+    const yesterdayAnsweredCount = dailyProgressByDate.get(yesterdayKey) ?? 0;
+    const catchUpYesterdayAnsweredCount = isPlanActiveBeforeToday(plan.updatedAt) ? yesterdayAnsweredCount : plan.dailyGoal;
+    const catchUpPlan = buildStudyCatchUpPlan({
+      dailyQuestionGoal: plan.dailyGoal,
+      remainingDays,
+      todayDueCount,
+      yesterdayAnsweredCount: catchUpYesterdayAnsweredCount,
+      unattemptedCount,
+      highFrequencyWrongCount,
+      sourceDate: yesterdayKey,
+      isTodayWeekend: isWeekend(new Date()),
+    });
+    const studyLoopInput = {
+      dailyQuestionGoal: plan.dailyGoal,
+      remainingDays,
+      unattemptedCount,
+      wrongCount,
+      todayDueCount,
+      highFrequencyCount,
+      highFrequencyWrongCount,
+      cramPackCount,
+      examCount,
+      todayExamCount,
+    };
+    const sprintPlan = buildStudySprintPlan(studyLoopInput);
 
     return {
       dailyQuestionGoal: plan.dailyGoal,
       remainingDays,
+      isSprintMode: sprintPlan.isActive,
       todayDueCount,
+      todayAnsweredCount,
+      yesterdayAnsweredCount,
       unattemptedCount,
-      phases: ['第一轮完成未做题', '第二轮复刷错题和模糊题', '最后阶段模拟考试和高频题'],
-      summary: `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。`
+      wrongCount,
+      highFrequencyCount,
+      highFrequencyWrongCount,
+      cramPackCount,
+      examCount,
+      todayExamCount,
+      sprintPlan,
+      catchUpPlan,
+      loopSteps: buildStudyLoopSteps(studyLoopInput),
+      phases: buildStudyPhases(remainingDays, unattemptedCount, wrongCount, todayDueCount, examCount, sprintPlan, catchUpPlan),
+      summary: sprintPlan.isActive
+        ? `${sprintPlan.summary}${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
+        : `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
     };
   }
 
@@ -714,6 +779,181 @@ class MemoryRepository implements StudyRepository {
       }));
   }
 
+  private buildWeakTrainingRecommendations(userId: number): StudyStats['weakTrainingRecommendations'] {
+    const sourceStats = [
+      ...this.buildWeakTrainingSourceStats(userId, 'chapter'),
+      ...this.buildWeakTrainingSourceStats(userId, 'type'),
+      ...this.buildWeakTrainingSourceStats(userId, 'knowledgePoint'),
+    ];
+    const questions = this.getAllQuestionsForUser(userId);
+    const unresolvedWrongQuestions = questions.filter((question) => question.state.wrongCount > 0);
+    sourceStats.push({
+      kind: 'wrongReview',
+      target: '错题本',
+      answeredCount: unresolvedWrongQuestions.reduce((sum, question) => sum + question.state.answeredCount, 0),
+      correctCount: 0,
+      wrongCount: unresolvedWrongQuestions.reduce((sum, question) => sum + question.state.wrongCount, 0),
+      wrongQuestionCount: unresolvedWrongQuestions.length,
+    });
+
+    return buildWeakTrainingRecommendations(sourceStats);
+  }
+
+  private buildWeakTrainingSourceStats(
+    userId: number,
+    kind: Exclude<WeakTrainingSourceStats['kind'], 'wrongReview'>
+  ): WeakTrainingSourceStats[] {
+    const sourceStatsByTarget = new Map<string, WeakTrainingSourceStats>();
+
+    for (const record of this.answerRecords.filter((item) => item.userId === userId)) {
+      const question = this.questions.get(record.questionId);
+      if (!question) {
+        continue;
+      }
+      const target = getWeakTrainingTarget(question, kind);
+      const sourceStats = sourceStatsByTarget.get(target) ?? {
+        kind,
+        target,
+        answeredCount: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        wrongQuestionCount: 0,
+      };
+      sourceStats.answeredCount += 1;
+      if (record.isCorrect) {
+        sourceStats.correctCount += 1;
+      } else {
+        sourceStats.wrongCount += 1;
+      }
+      sourceStatsByTarget.set(target, sourceStats);
+    }
+
+    const wrongQuestionIdsByTarget = new Map<string, Set<number>>();
+    for (const record of this.answerRecords.filter((item) => item.userId === userId && !item.isCorrect)) {
+      const question = this.questions.get(record.questionId);
+      if (!question) {
+        continue;
+      }
+      const target = getWeakTrainingTarget(question, kind);
+      const questionIds = wrongQuestionIdsByTarget.get(target) ?? new Set<number>();
+      questionIds.add(record.questionId);
+      wrongQuestionIdsByTarget.set(target, questionIds);
+    }
+
+    return [...sourceStatsByTarget.values()].map((sourceStats) => ({
+      ...sourceStats,
+      wrongQuestionCount: wrongQuestionIdsByTarget.get(sourceStats.target)?.size ?? 0,
+    }));
+  }
+
+  private buildKnowledgePointMastery(userId: number): StudyStats['knowledgePointMastery'] {
+    const knowledgeStats = new Map<string, {
+      totalCount: number;
+      answeredQuestionCount: number;
+      answeredCount: number;
+      correctCount: number;
+      masteredCount: number;
+      weakCount: number;
+    }>();
+
+    for (const question of this.getAllQuestionsForUser(userId)) {
+      const stats = knowledgeStats.get(question.knowledgePoint) ?? {
+        totalCount: 0,
+        answeredQuestionCount: 0,
+        answeredCount: 0,
+        correctCount: 0,
+        masteredCount: 0,
+        weakCount: 0,
+      };
+      stats.totalCount += 1;
+      if (question.state.answeredCount > 0) {
+        stats.answeredQuestionCount += 1;
+      }
+      stats.answeredCount += question.state.answeredCount;
+      stats.correctCount += question.state.correctCount;
+      if (question.state.mastery === '掌握') {
+        stats.masteredCount += 1;
+      }
+      if (question.state.wrongCount > 0 || question.state.mastery === '不会') {
+        stats.weakCount += 1;
+      }
+      knowledgeStats.set(question.knowledgePoint, stats);
+    }
+
+    return [...knowledgeStats.entries()]
+      .sort((left, right) => right[1].weakCount - left[1].weakCount || right[1].answeredQuestionCount - left[1].answeredQuestionCount || left[0].localeCompare(right[0]))
+      .slice(0, KNOWLEDGE_MASTERY_LIMIT)
+      .map(([knowledgePoint, stats]) => ({
+        knowledgePoint,
+        totalCount: stats.totalCount,
+        answeredQuestionCount: stats.answeredQuestionCount,
+        answeredCount: stats.answeredCount,
+        correctRate: toRate(stats.correctCount, stats.answeredCount),
+        masteryRate: toRate(stats.masteredCount, stats.totalCount),
+        masteredCount: stats.masteredCount,
+        weakCount: stats.weakCount,
+      }));
+  }
+
+  private buildExamTrend(userId: number): StudyStats['examTrend'] {
+    const submittedExamSessions = [...this.examSessions.values()]
+      .filter((examSession) => examSession.userId === userId && examSession.reports && examSession.submittedAt)
+      .sort((leftExam, rightExam) => Date.parse(leftExam.submittedAt ?? '') - Date.parse(rightExam.submittedAt ?? ''));
+
+    return submittedExamSessions.map((examSession) => {
+      const examReport = examSession.reports!;
+      return {
+        examId: examSession.id,
+        score: examReport.score,
+        elapsedSeconds: examReport.elapsedSeconds,
+        ...calculateExamTrendRanking(examReport, submittedExamSessions.map((item) => item.reports!).filter(isExamReport)),
+        submittedAt: examSession.submittedAt ?? '',
+      };
+    });
+  }
+
+  private buildRecentAnswerProgress(userId: number, dateKeys: string[]): Map<string, number> {
+    const dateKeySet = new Set(dateKeys);
+    const progressByDate = new Map<string, number>();
+    for (const answerRecord of this.answerRecords) {
+      if (answerRecord.userId !== userId) {
+        continue;
+      }
+      const dateKey = formatDateKey(answerRecord.answeredAt);
+      if (!dateKeySet.has(dateKey)) {
+        continue;
+      }
+      progressByDate.set(dateKey, (progressByDate.get(dateKey) ?? 0) + 1);
+    }
+    return progressByDate;
+  }
+
+  private buildExamRanking(userId: number, score: number, elapsedSeconds: number): Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> {
+    const submittedExamSessions = [...this.examSessions.values()]
+      .filter((examSession) => examSession.userId === userId && examSession.submittedAt && examSession.reports);
+    const totalAttempts = submittedExamSessions.length;
+    if (totalAttempts === 0) {
+      return createDefaultExamRanking();
+    }
+
+    const betterAttempts = submittedExamSessions.filter((examSession) => {
+      const examReport = examSession.reports;
+      return Boolean(
+        examReport
+        && (
+          examReport.score > score
+          || (examReport.score === score && examReport.elapsedSeconds > 0 && examReport.elapsedSeconds < elapsedSeconds)
+        )
+      );
+    }).length;
+    const rank = Math.min(totalAttempts, betterAttempts + 1);
+    return {
+      rank,
+      totalAttempts,
+      percentile: Math.round(((totalAttempts - rank + 1) / totalAttempts) * 100),
+    };
+  }
+
   private applyQuestionFilters<T extends StudyQuestion>(questions: T[], input: SearchQuestionsInput | CreatePracticeInput): T[] {
     let filteredQuestions = questions;
     if (input.chapter) {
@@ -800,6 +1040,121 @@ function toRate(correctCount: number, totalCount: number): number {
   return Math.round((correctCount / totalCount) * 100);
 }
 
+function createDefaultExamRanking(): Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> {
+  return {
+    rank: 1,
+    totalAttempts: 1,
+    percentile: 100,
+  };
+}
+
+function buildDailyAnswerTrend(answerRecords: InternalAnswerRecord[], dayCount: number): StudyStats['dailyAnswerTrend'] {
+  const dailyStatsByDate = new Map<string, { answered: number; correct: number }>();
+  for (const answerRecord of answerRecords) {
+    const dateKey = formatDateKey(answerRecord.answeredAt);
+    const dailyStats = dailyStatsByDate.get(dateKey) ?? { answered: 0, correct: 0 };
+    dailyStats.answered += 1;
+    if (answerRecord.isCorrect) {
+      dailyStats.correct += 1;
+    }
+    dailyStatsByDate.set(dateKey, dailyStats);
+  }
+
+  return createRecentDateKeys(dayCount).map((date) => {
+    const dailyStats = dailyStatsByDate.get(date) ?? { answered: 0, correct: 0 };
+    return {
+      date,
+      answered: dailyStats.answered,
+      correct: dailyStats.correct,
+      correctRate: toRate(dailyStats.correct, dailyStats.answered),
+    };
+  });
+}
+
+function calculateExamTrendRanking(
+  currentExamReport: ExamReport,
+  examReports: ExamReport[]
+): Pick<StudyStats['examTrend'][number], 'rank' | 'percentile'> {
+  const totalAttempts = examReports.length;
+  if (totalAttempts === 0) {
+    return {
+      rank: 0,
+      percentile: 0,
+    };
+  }
+
+  const betterAttempts = examReports.filter((examReport) => (
+    examReport.score > currentExamReport.score
+    || (
+      examReport.score === currentExamReport.score
+      && examReport.elapsedSeconds > 0
+      && examReport.elapsedSeconds < currentExamReport.elapsedSeconds
+    )
+  )).length;
+  const rank = Math.min(totalAttempts, betterAttempts + 1);
+  return {
+    rank,
+    percentile: Math.round(((totalAttempts - rank + 1) / totalAttempts) * 100),
+  };
+}
+
+function buildExamRankingSummary(examTrend: StudyStats['examTrend']): StudyStats['examRankingSummary'] {
+  if (examTrend.length === 0) {
+    return {
+      totalAttempts: 0,
+      latestRank: 0,
+      latestPercentile: 0,
+      bestScore: 0,
+      averageScore: 0,
+    };
+  }
+
+  const latestExam = examTrend.at(-1)!;
+  const totalScore = examTrend.reduce((scoreSum, exam) => scoreSum + exam.score, 0);
+  return {
+    totalAttempts: examTrend.length,
+    latestRank: latestExam.rank,
+    latestPercentile: latestExam.percentile,
+    bestScore: Math.max(...examTrend.map((exam) => exam.score)),
+    averageScore: Math.round(totalScore / examTrend.length),
+  };
+}
+
+function createRecentDateKeys(dayCount: number): string[] {
+  const dateKeys: string[] = [];
+  const cursor = new Date();
+  cursor.setHours(0, 0, 0, 0);
+  for (let dayOffset = dayCount - 1; dayOffset >= 0; dayOffset -= 1) {
+    const date = new Date(cursor);
+    date.setDate(cursor.getDate() - dayOffset);
+    dateKeys.push(formatDateKey(date));
+  }
+  return dateKeys;
+}
+
+function createRelativeDateKey(daysAgo: number): string {
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  date.setDate(date.getDate() - daysAgo);
+  return formatDateKey(date);
+}
+
+function isWeekend(date: Date): boolean {
+  const day = date.getDay();
+  return day === 0 || day === 6;
+}
+
+function isPlanActiveBeforeToday(updatedAt: string): boolean {
+  return formatDateKey(new Date(updatedAt)) < createRelativeDateKey(0);
+}
+
+function formatDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 function isReviewDue(state: QuestionState): boolean {
   return Boolean(state.nextReviewAt && Date.parse(state.nextReviewAt) <= Date.now());
 }
@@ -867,10 +1222,10 @@ function countUnresolvedWrongRecords(answerRecords: InternalAnswerRecord[]): num
 }
 
 function calculateStreakDays(answeredDates: Date[]): number {
-  const answeredDaySet = new Set(answeredDates.map((date) => date.toISOString().slice(0, 10)));
+  const answeredDaySet = new Set(answeredDates.map(formatDateKey));
   let streakDays = 0;
   const cursor = new Date();
-  while (answeredDaySet.has(cursor.toISOString().slice(0, 10))) {
+  while (answeredDaySet.has(formatDateKey(cursor))) {
     streakDays += 1;
     cursor.setDate(cursor.getDate() - 1);
   }
@@ -879,4 +1234,21 @@ function calculateStreakDays(answeredDates: Date[]): number {
 
 function isStudyQuestion(question: StudyQuestion | null): question is StudyQuestion {
   return question !== null;
+}
+
+function getWeakTrainingTarget(
+  question: StudyQuestion,
+  kind: Exclude<WeakTrainingSourceStats['kind'], 'wrongReview'>
+): string {
+  if (kind === 'chapter') {
+    return question.chapter;
+  }
+  if (kind === 'type') {
+    return question.type;
+  }
+  return question.knowledgePoint;
+}
+
+function isExamReport(report: ExamReport | null): report is ExamReport {
+  return report !== null;
 }

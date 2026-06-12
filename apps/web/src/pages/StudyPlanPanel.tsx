@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   AimOutlined,
   CalendarOutlined,
+  CheckCircleOutlined,
   CloseCircleOutlined,
   FlagOutlined,
   ReloadOutlined,
@@ -11,7 +12,7 @@ import {
 } from '@ant-design/icons';
 import { Button as AntdButton, DatePicker, Form, InputNumber, List, Spin, Tag, TimePicker, Tooltip } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { apiRequest, apiStreamText, type StudyPlan, type TodayStudyTask } from '../api/client';
+import { apiRequest, apiStreamText, type StudyLoopStep, type StudyPlan, type StudySprintPlanItem, type TodayStudyTask } from '../api/client';
 import {
   DATE_FORMAT,
   DEFAULT_AI_PLAN_DAILY_HOURS,
@@ -45,9 +46,11 @@ interface AiStudyPlanFormValues {
 
 export function StudyPlanPanel({
   onStartPractice,
+  onStartExam,
   onError
 }: {
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
+  onStartExam: () => Promise<void>;
   onError: (message: string) => void;
 }) {
   const { message, notification } = useAppFeedback();
@@ -65,10 +68,19 @@ export function StudyPlanPanel({
   const [aiTargetScore, setAiTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [aiPlanContent, setAiPlanContent] = useState('');
   const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
+  const adjustedNewQuestionGoal = task?.sprintPlan.isActive
+    ? task.sprintPlan.adjustedNewQuestionGoal
+    : task?.catchUpPlan.adjustedNewQuestionGoal ?? dailyGoal;
   const studyPlanMetrics: MetricGridItem[] = [
     { key: 'dailyQuestionGoal', label: '每日目标', value: task?.dailyQuestionGoal ?? dailyGoal },
     { key: 'remainingDays', label: '距离考试', value: `${task?.remainingDays ?? 0}天` },
+    { key: 'sprintMode', label: '冲刺模式', value: task?.isSprintMode ? '已开启' : '未开启' },
     { key: 'todayDueCount', label: '今日待复习', value: task?.todayDueCount ?? 0 },
+    { key: 'todayAnsweredCount', label: '今日已完成', value: task?.todayAnsweredCount ?? 0 },
+    { key: 'yesterdayAnsweredCount', label: '昨日完成', value: task?.yesterdayAnsweredCount ?? 0 },
+    { key: 'catchUpExtra', label: '每日补题', value: task?.catchUpPlan.extraPerDay ?? 0 },
+    { key: 'todayExamCount', label: '今日模考', value: task?.todayExamCount ?? 0 },
+    { key: 'highFrequencyCount', label: '高频题', value: task?.highFrequencyCount ?? 0 },
     { key: 'unattemptedCount', label: '未做题', value: task?.unattemptedCount ?? 0 },
   ];
 
@@ -186,6 +198,53 @@ export function StudyPlanPanel({
     }
   }
 
+  async function runStudyLoopStep(step: StudyLoopStep) {
+    try {
+      if (step.actionTarget === 'exam') {
+        await onStartExam();
+        return;
+      }
+
+      if (step.actionMode) {
+        await onStartPractice(step.actionMode, step.title, getStudyLoopStepExtra(step, dailyGoal));
+      }
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '启动学习任务失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
+  async function runCatchUpItem(actionMode: PracticeMode | undefined) {
+    if (!actionMode) {
+      return;
+    }
+    try {
+      await onStartPractice(actionMode, '补任务专项', getCatchUpActionExtra(actionMode, task?.catchUpPlan.adjustedNewQuestionGoal ?? dailyGoal));
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '启动补任务失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
+  async function runSprintItem(item: StudySprintPlanItem) {
+    try {
+      if (item.actionTarget === 'exam') {
+        await onStartExam();
+        return;
+      }
+
+      if (item.actionMode) {
+        await onStartPractice(item.actionMode, item.title, getSprintActionExtra(item, task?.sprintPlan.adjustedNewQuestionGoal ?? dailyGoal), item.actionRunMode);
+      }
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '启动冲刺任务失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
   useEffect(() => {
     void loadPlan();
   }, []);
@@ -195,6 +254,98 @@ export function StudyPlanPanel({
       <Spin fullscreen spinning={isAiPlanLoading} tip="AI 复习计划生成中" />
       <PageHeader title="学习计划" subtitle={task?.summary} />
       <MetricGrid items={studyPlanMetrics} />
+      {task?.sprintPlan.isActive && (
+        <div className="sprintPanel">
+          <div className="sprintHeader">
+            <div>
+              <Tag color="red">考前冲刺</Tag>
+              <strong>冲刺模式已开启</strong>
+            </div>
+            <span>{task.sprintPlan.summary}</span>
+          </div>
+          <MotionList className="sprintItemGrid" type="alpha">
+            {task.sprintPlan.items.map((item) => (
+              <div key={item.key} className={`sprintItem ${item.priority}`}>
+                <div>
+                  <Tag color={getCatchUpPriorityColor(item.priority)}>{getCatchUpPriorityLabel(item.priority)}</Tag>
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                </div>
+                <div className="sprintItemAction">
+                  <b>{item.count}</b>
+                  <AntdButton
+                    size="small"
+                    disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
+                    type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
+                    onClick={() => void runSprintItem(item)}
+                  >
+                    开始
+                  </AntdButton>
+                </div>
+              </div>
+            ))}
+          </MotionList>
+        </div>
+      )}
+      {task?.catchUpPlan && (
+        <div className={`catchUpPanel ${task.catchUpPlan.missedQuestionCount > 0 ? 'active' : 'steady'}`}>
+          <div className="catchUpHeader">
+            <div>
+              <Tag color={task.catchUpPlan.missedQuestionCount > 0 ? 'warning' : 'success'}>
+                {task.catchUpPlan.missedQuestionCount > 0 ? '需要补任务' : '进度稳定'}
+              </Tag>
+              <strong>智能补任务</strong>
+            </div>
+            <span>{task.catchUpPlan.summary}</span>
+          </div>
+          <MotionList className="catchUpItemGrid" type="alpha">
+            {task.catchUpPlan.items.map((item) => (
+              <div key={item.key} className={`catchUpItem ${item.priority}`}>
+                <div>
+                  <Tag color={getCatchUpPriorityColor(item.priority)}>{getCatchUpPriorityLabel(item.priority)}</Tag>
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                </div>
+                <div className="catchUpItemAction">
+                  <b>{item.count}</b>
+                  <AntdButton
+                    size="small"
+                    disabled={!item.actionMode || item.count <= 0}
+                    type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
+                    onClick={() => void runCatchUpItem(item.actionMode)}
+                  >
+                    开始
+                  </AntdButton>
+                </div>
+              </div>
+            ))}
+          </MotionList>
+        </div>
+      )}
+      <MotionList className="studyLoopList" type="alpha">
+        {(task?.loopSteps ?? []).map((step) => (
+          <div key={step.key} className={`studyLoopItem ${step.status}`}>
+            <div className="studyLoopItemMain">
+              <Tag color={getStudyLoopStatusColor(step.status)} icon={step.status === 'done' ? <CheckCircleOutlined /> : undefined}>
+                {getStudyLoopStatusLabel(step.status)}
+              </Tag>
+              <strong>{step.title}</strong>
+              <span>{step.description}</span>
+            </div>
+            <div className="studyLoopItemAction">
+              <span>{step.metric}</span>
+              <AntdButton
+                type={step.status === 'active' ? 'primary' : 'default'}
+                size="small"
+                disabled={!step.actionMode && !step.actionTarget}
+                onClick={() => void runStudyLoopStep(step)}
+              >
+                {step.actionLabel}
+              </AntdButton>
+            </div>
+          </div>
+        ))}
+      </MotionList>
       <Form<StudyPlanFormValues>
         className="planEditor"
         form={planForm}
@@ -319,7 +470,7 @@ export function StudyPlanPanel({
         <AiResult content={aiPlanContent} isLoading={isAiPlanLoading} />
       </div>
       <MotionList className="actionBand" type="alpha">
-        <AntdButton key="today-task" type="primary" icon={<AimOutlined />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: dailyGoal })}>今日任务</AntdButton>
+        <AntdButton key="today-task" type="primary" icon={<AimOutlined />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: adjustedNewQuestionGoal })}>今日任务</AntdButton>
         <AntdButton key="review-due" type="primary" icon={<CalendarOutlined />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>待复习题</AntdButton>
         <AntdButton key="repeat" type="primary" icon={<ReloadOutlined />} onClick={() => onStartPractice('repeat', '反复练习')}>反复练习</AntdButton>
         <AntdButton key="high-frequency-wrong" type="primary" icon={<CloseCircleOutlined />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题</AntdButton>
@@ -343,4 +494,79 @@ export function StudyPlanPanel({
 
 function parseReminderTime(reminderTime: string) {
   return dayjs(`${TIME_PICKER_BASE_DATE}T${reminderTime}:00`);
+}
+
+function getStudyLoopStepExtra(step: StudyLoopStep, dailyGoal: number): Record<string, unknown> {
+  if (step.actionMode === 'unattempted') {
+    return { limit: dailyGoal };
+  }
+
+  if (step.actionMode === 'cramPack') {
+    return { skipMastered: true };
+  }
+
+  return {};
+}
+
+function getCatchUpActionExtra(actionMode: PracticeMode, adjustedNewQuestionGoal: number): Record<string, unknown> {
+  if (actionMode === 'unattempted') {
+    return { limit: adjustedNewQuestionGoal };
+  }
+  if (actionMode === 'repeat' || actionMode === 'cramPack') {
+    return { skipMastered: true };
+  }
+  return {};
+}
+
+function getSprintActionExtra(item: StudySprintPlanItem, adjustedNewQuestionGoal: number): Record<string, unknown> {
+  if (item.actionMode === 'unattempted') {
+    return { limit: adjustedNewQuestionGoal };
+  }
+  if (item.actionMode === 'cramPack') {
+    return { limit: item.count, skipMastered: true };
+  }
+  if (item.actionMode === 'wrong' || item.actionMode === 'highFrequency' || item.actionMode === 'highFrequencyWrong' || item.actionMode === 'reviewDue') {
+    return { limit: item.count, skipMastered: true };
+  }
+  return {};
+}
+
+function getCatchUpPriorityLabel(priority: 'high' | 'medium' | 'low'): string {
+  if (priority === 'high') {
+    return '高优先级';
+  }
+  if (priority === 'medium') {
+    return '中优先级';
+  }
+  return '低优先级';
+}
+
+function getCatchUpPriorityColor(priority: 'high' | 'medium' | 'low'): string {
+  if (priority === 'high') {
+    return 'error';
+  }
+  if (priority === 'medium') {
+    return 'processing';
+  }
+  return 'default';
+}
+
+function getStudyLoopStatusLabel(status: StudyLoopStep['status']): string {
+  if (status === 'done') {
+    return '已接入';
+  }
+  if (status === 'active') {
+    return '当前';
+  }
+  return '待推进';
+}
+
+function getStudyLoopStatusColor(status: StudyLoopStep['status']): string {
+  if (status === 'done') {
+    return 'success';
+  }
+  if (status === 'active') {
+    return 'processing';
+  }
+  return 'default';
 }

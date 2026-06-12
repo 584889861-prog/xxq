@@ -1,24 +1,46 @@
 
 import { useState } from 'react';
-import { ReloadOutlined, RobotOutlined } from '@ant-design/icons';
-import { Spin } from 'antd';
+import { PlayCircleOutlined, ReloadOutlined, RobotOutlined } from '@ant-design/icons';
+import { Button, Spin, Tag } from 'antd';
 import { Line } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
-import { apiStreamText, type CategoryResponse, type StatsOverview } from '../api/client';
+import { apiStreamText, type CategoryResponse, type StatsOverview, type WeakTrainingRecommendation } from '../api/client';
 import { CHART_COLORS } from '../appConstants';
 import { AiResult } from '../components/AiResult';
 import { ChapterAccuracyChart } from '../components/ChapterAccuracyChart';
 import { IconButton } from '../components/IconButton';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
+import { ProgressRailList } from '../components/ProgressRailList';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList } from '../motion';
-import { clampPercent } from '../utils/questionHelpers';
+import type { PracticeMode } from '../types';
+import { clampPercent, formatDuration } from '../utils/questionHelpers';
 
-export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverview | null; categories: CategoryResponse | null; onRefresh: () => Promise<void> }) {
+const EMPTY_DAILY_TREND_TEXT = '暂无每日刷题数据';
+const EMPTY_EXAM_TREND_TEXT = '暂无考试记录';
+const EMPTY_KNOWLEDGE_MASTERY_TEXT = '暂无知识点掌握数据';
+const EMPTY_WEAK_KNOWLEDGE_TEXT = '暂无高频错误知识点';
+const RANKING_EMPTY_TEXT = '还没有模拟考试排名';
+const EMPTY_WEAK_TRAINING_TEXT = '暂无薄弱训练推荐';
+
+interface StatsPanelProps {
+  stats: StatsOverview | null;
+  categories: CategoryResponse | null;
+  onRefresh: () => Promise<void>;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
+}
+
+export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: StatsPanelProps) {
   const { notification } = useAppFeedback();
   const [aiMistakeContent, setAiMistakeContent] = useState('');
   const [isAiMistakeLoading, setIsAiMistakeLoading] = useState(false);
+  const [launchingRecommendationKey, setLaunchingRecommendationKey] = useState('');
+  const dailyAnswerTrendData = (stats?.dailyAnswerTrend ?? []).map((item) => ({
+    date: item.date.slice(5),
+    answered: item.answered,
+    correctRate: item.correctRate,
+  }));
   const chapterAccuracyData = (stats?.chapterAccuracy.length ? stats.chapterAccuracy : (categories?.chapters ?? []))
     .map((chapter) => ({
       chapter: 'chapter' in chapter ? chapter.chapter : chapter.name,
@@ -28,17 +50,38 @@ export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverv
   const examTrendData = (stats?.examTrend ?? []).map((exam) => ({
     exam: `第${exam.examId}次`,
     score: clampPercent(exam.score),
+    rank: exam.rank,
+    percentile: exam.percentile,
+    elapsedSeconds: formatDuration(exam.elapsedSeconds),
     submittedAt: exam.submittedAt.slice(0, 10),
   }));
+  const knowledgePointMasteryData = (stats?.knowledgePointMastery ?? []).map((item) => ({
+    key: item.knowledgePoint,
+    label: item.knowledgePoint,
+    percent: clampPercent(item.masteryRate),
+    meta: `掌握 ${item.masteredCount}/${item.totalCount} · 正确率 ${item.correctRate}% · 薄弱 ${item.weakCount}`,
+  }));
+  const weakKnowledgePointData = (stats?.weakKnowledgePoints ?? []).map((item) => ({
+    key: item.knowledgePoint,
+    label: item.knowledgePoint,
+    percent: clampPercent(item.answered > 0 ? Math.round((item.wrongCount / item.answered) * 100) : 0),
+    meta: `错 ${item.wrongCount} 次 · 已答 ${item.answered} 次`,
+  }));
+  const weakTrainingRecommendations = stats?.weakTrainingRecommendations ?? [];
+  const examRankingSummary = stats?.examRankingSummary;
   const statisticMetrics: MetricGridItem[] = [
-    { key: 'totalAnswered', label: '累计答题', value: stats?.totalAnswered ?? 0 },
-    { key: 'answeredQuestionCount', label: '覆盖题目', value: stats?.answeredQuestionCount ?? 0 },
+    { key: 'totalAnswered', label: '总刷题数', value: stats?.totalAnswered ?? 0 },
     { key: 'correctRate', label: '正确率', value: `${stats?.correctRate ?? 0}%` },
+    { key: 'unresolvedWrongCount', label: '错题数量', value: stats?.unresolvedWrongCount ?? stats?.wrongCount ?? 0 },
+    { key: 'todayAnswered', label: '今日刷题', value: stats?.todayAnswered ?? 0 },
+    { key: 'streakDays', label: '连续学习', value: `${stats?.streakDays ?? 0}天` },
+    { key: 'averageElapsedSeconds', label: '平均答题时间', value: formatDuration(stats?.averageElapsedSeconds ?? 0) },
+    { key: 'progressPercent', label: '学习进度', value: `${stats?.progressPercent ?? 0}%` },
+    { key: 'latestRank', label: '最近考试排名', value: examRankingSummary?.totalAttempts ? `第${examRankingSummary.latestRank}/${examRankingSummary.totalAttempts}` : '-' },
+    { key: 'answeredQuestionCount', label: '覆盖题目', value: stats?.answeredQuestionCount ?? 0 },
     { key: 'historicalWrongAnswerCount', label: '历史错答', value: stats?.historicalWrongAnswerCount ?? 0 },
-    { key: 'unresolvedWrongCount', label: '待攻克错题', value: stats?.unresolvedWrongCount ?? stats?.wrongCount ?? 0 },
-    { key: 'averageElapsedSeconds', label: '平均用时', value: `${stats?.averageElapsedSeconds ?? 0}s` },
-    { key: 'favoriteCount', label: '收藏题', value: stats?.favoriteCount ?? 0 },
     { key: 'highFrequencyWrongCount', label: '高频待攻克', value: stats?.highFrequencyWrongCount ?? 0 },
+    { key: 'favoriteCount', label: '收藏题', value: stats?.favoriteCount ?? 0 },
   ];
 
   async function analyzeMistakes() {
@@ -60,6 +103,18 @@ export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverv
     }
   }
 
+  async function startWeakTraining(recommendation: WeakTrainingRecommendation) {
+    setLaunchingRecommendationKey(recommendation.key);
+    try {
+      await onStartPractice(recommendation.actionMode, recommendation.title, recommendation.actionExtra);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建薄弱训练失败';
+      notification.error({ message: '创建薄弱训练失败', description: errorMessage });
+    } finally {
+      setLaunchingRecommendationKey('');
+    }
+  }
+
   return (
     <section>
       <Spin fullscreen spinning={isAiMistakeLoading} tip="AI 错因分析中" />
@@ -75,33 +130,137 @@ export function StatsPanel({ stats, categories, onRefresh }: { stats: StatsOverv
       <MetricGrid items={statisticMetrics} />
       <AiResult content={aiMistakeContent} isLoading={isAiMistakeLoading} />
       <MotionList className="statsChartGrid">
-        <ProCard key="chapterAccuracy" title="章节正确率" bordered>
-          {chapterAccuracyData.length === 0 && <span className="emptyText">暂无章节数据</span>}
-          {chapterAccuracyData.length > 0 && (
-            <ChapterAccuracyChart data={chapterAccuracyData} />
+        <ProCard key="dailyAnswerTrend" title="每日刷题量" bordered>
+          {dailyAnswerTrendData.length === 0 && <span className="emptyText">{EMPTY_DAILY_TREND_TEXT}</span>}
+          {dailyAnswerTrendData.length > 0 && (
+            <Line
+              data={dailyAnswerTrendData}
+              xField="date"
+              yField="answered"
+              height={260}
+              shapeField="smooth"
+              style={{ stroke: CHART_COLORS.progress }}
+              point={{ sizeField: 4 }}
+              tooltip={{
+                items: [
+                  { field: 'answered', name: '刷题数' },
+                  { field: 'correctRate', name: '正确率' },
+                ],
+              }}
+            />
           )}
         </ProCard>
-        <ProCard key="examTrend" title="考试趋势" bordered>
-          {examTrendData.length === 0 && <span className="emptyText">暂无考试记录</span>}
+        <ProCard key="examTrend" title="模拟考试成绩趋势" bordered>
+          {examTrendData.length === 0 && <span className="emptyText">{EMPTY_EXAM_TREND_TEXT}</span>}
           {examTrendData.length > 0 && (
             <Line
               data={examTrendData}
               xField="exam"
               yField="score"
-              height={300}
+              height={260}
               shapeField="smooth"
               style={{ stroke: CHART_COLORS.trend }}
               point={{ sizeField: 4 }}
               tooltip={{
                 items: [
                   { field: 'score', name: '分数' },
+                  { field: 'rank', name: '历史排名' },
+                  { field: 'percentile', name: '历史领先' },
+                  { field: 'elapsedSeconds', name: '用时' },
                   { field: 'submittedAt', name: '交卷日期' },
                 ],
               }}
             />
           )}
         </ProCard>
+        <ProCard key="chapterAccuracy" title="章节正确率" bordered>
+          {chapterAccuracyData.length === 0 && <span className="emptyText">暂无章节数据</span>}
+          {chapterAccuracyData.length > 0 && (
+            <ChapterAccuracyChart data={chapterAccuracyData} />
+          )}
+        </ProCard>
+        <ProCard key="knowledgePointMastery" title="知识点掌握情况" bordered>
+          <ProgressRailList
+            ariaLabel="知识点掌握情况"
+            data={knowledgePointMasteryData}
+            emptyText={EMPTY_KNOWLEDGE_MASTERY_TEXT}
+          />
+        </ProCard>
+        <ProCard key="weakTrainingRecommendations" title="薄弱点训练" bordered>
+          {weakTrainingRecommendations.length === 0 && <span className="emptyText">{EMPTY_WEAK_TRAINING_TEXT}</span>}
+          {weakTrainingRecommendations.length > 0 && (
+            <div className="weakTrainingGrid">
+              {weakTrainingRecommendations.map((recommendation) => (
+                <article className="weakTrainingCard" key={recommendation.key}>
+                  <div className="weakTrainingCardContent">
+                    <Tag color={getWeakTrainingTagColor(recommendation.kind)}>
+                      {getWeakTrainingKindLabel(recommendation.kind)}
+                    </Tag>
+                    <strong>{recommendation.title}</strong>
+                    <span>{recommendation.reason}</span>
+                    <small>错 {recommendation.wrongCount} 次 · 已答 {recommendation.answeredCount} 次</small>
+                  </div>
+                  <Button
+                    type="primary"
+                    icon={<PlayCircleOutlined />}
+                    loading={launchingRecommendationKey === recommendation.key}
+                    onClick={() => void startWeakTraining(recommendation)}
+                  >
+                    开始训练
+                  </Button>
+                </article>
+              ))}
+            </div>
+          )}
+        </ProCard>
+        <ProCard key="weakKnowledgePoints" title="高频错误知识点" bordered>
+          <ProgressRailList
+            ariaLabel="高频错误知识点"
+            data={weakKnowledgePointData}
+            emptyText={EMPTY_WEAK_KNOWLEDGE_TEXT}
+            renderValue={(item) => item.meta?.split(' · ')[0] ?? '0错'}
+          />
+        </ProCard>
+        <ProCard key="examRankingSummary" title="排名统计" bordered>
+          {examRankingSummary && examRankingSummary.totalAttempts > 0 ? (
+            <div className="rankingSummaryGrid">
+              <span><strong>{examRankingSummary.totalAttempts}</strong><small>模拟次数</small></span>
+              <span><strong>第{examRankingSummary.latestRank}</strong><small>最近排名</small></span>
+              <span><strong>{examRankingSummary.latestPercentile}%</strong><small>历史领先</small></span>
+              <span><strong>{examRankingSummary.bestScore}</strong><small>历史最高分</small></span>
+              <span><strong>{examRankingSummary.averageScore}</strong><small>平均分</small></span>
+            </div>
+          ) : (
+            <span className="emptyText">{RANKING_EMPTY_TEXT}</span>
+          )}
+        </ProCard>
       </MotionList>
     </section>
   );
+}
+
+function getWeakTrainingKindLabel(kind: WeakTrainingRecommendation['kind']): string {
+  if (kind === 'chapter') {
+    return '薄弱章节';
+  }
+  if (kind === 'type') {
+    return '薄弱题型';
+  }
+  if (kind === 'knowledgePoint') {
+    return '薄弱知识点';
+  }
+  return '错题复盘';
+}
+
+function getWeakTrainingTagColor(kind: WeakTrainingRecommendation['kind']): string {
+  if (kind === 'wrongReview') {
+    return 'red';
+  }
+  if (kind === 'type') {
+    return 'geekblue';
+  }
+  if (kind === 'knowledgePoint') {
+    return 'cyan';
+  }
+  return 'orange';
 }

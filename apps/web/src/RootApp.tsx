@@ -27,6 +27,7 @@ import { useAppController } from './hooks/useAppController';
 import { useIsMobile } from './responsive';
 import type { ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
+import type { CategoryResponse } from './api/client';
 
 const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
 const DesktopAppShell = lazy(() => import('./components/AppShell').then((module) => ({ default: module.DesktopAppShell })));
@@ -134,12 +135,12 @@ function RootAppContent() {
   }, [activeView, examState, isLoading, practiceState, user]);
 
   const handleSidebarMenuAction = useCallback(async (actionKey: SidebarMenuActionKey) => {
-    const launchConfig = createPracticeLaunchConfig(actionKey, publicConfig);
+    const launchConfig = createPracticeLaunchConfig(actionKey, publicConfig, categories);
     if (!launchConfig) {
       return;
     }
     setPracticeLaunchConfig(launchConfig);
-  }, [publicConfig]);
+  }, [categories, publicConfig]);
 
   async function startConfiguredPractice(config: PracticeLaunchConfig, values: PracticeLaunchValues) {
     await startPractice(
@@ -149,6 +150,7 @@ function RootAppContent() {
         ...(config.extra ?? {}),
         limit: values.limit,
         skipMastered: values.skipMastered,
+        ...(values.difficulty ? { difficulty: values.difficulty } : {}),
       },
       config.runMode ?? 'normal',
     );
@@ -181,9 +183,9 @@ function RootAppContent() {
         )}
         {(activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && renderPracticeView(activeView)}
         {activeView === 'exam' && renderExamView()}
-        {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} />}
+        {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} onStartPractice={startPractice} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
-        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onError={setErrorMessage} />}
+        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onStartExam={startExam} onError={setErrorMessage} />}
         {activeView === 'updates' && <ReleaseNotesPanel />}
       </Suspense>
     );
@@ -197,7 +199,16 @@ function RootAppContent() {
 
   function renderExamView() {
     return examState
-      ? <ExamPanel examState={examState} onExamChange={(state) => setExamState(state)} onRefresh={refreshDashboard} onError={setErrorMessage} />
+      ? (
+        <ExamPanel
+          examState={examState}
+          onExamChange={(state) => setExamState(state)}
+          onRefresh={refreshDashboard}
+          onStartNewExam={startExam}
+          onStartWrongReview={() => startPractice('wrong', '考试错题回顾')}
+          onError={setErrorMessage}
+        />
+      )
       : <EmptyPanel title="模拟考试" text="请先创建考试" />;
   }
 
@@ -282,7 +293,11 @@ function RoutedViewFallback() {
   );
 }
 
-function createPracticeLaunchConfig(actionKey: SidebarMenuActionKey, publicConfig: PublicAppConfig | null): PracticeLaunchConfig | null {
+function createPracticeLaunchConfig(
+  actionKey: SidebarMenuActionKey,
+  publicConfig: PublicAppConfig | null,
+  categories: CategoryResponse | null,
+): PracticeLaunchConfig | null {
   const launchProfile = (publicConfig?.practice.modes ?? PRACTICE_LAUNCH_PROFILES).find((item) => item.key === actionKey);
   if (!launchProfile) {
     return null;
@@ -291,6 +306,10 @@ function createPracticeLaunchConfig(actionKey: SidebarMenuActionKey, publicConfi
     ...launchProfile,
     defaultLimit: getPracticeLimitValue(launchProfile.defaultLimitKey, publicConfig),
     maxLimit: getPracticeLimitValue(launchProfile.maxLimitKey, publicConfig),
+    difficultyOptions: (categories?.difficulties ?? []).map((item) => ({
+      value: item.difficulty,
+      label: `${item.difficulty}（${item.questionCount}）`,
+    })),
   };
 }
 

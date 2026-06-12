@@ -25,6 +25,7 @@ export function QuestionViewer({
   revealOptions = true,
   showMeta = true,
   showAnswerPanel,
+  answerPanelDefaultActiveKeys,
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
@@ -36,6 +37,7 @@ export function QuestionViewer({
   revealOptions?: boolean;
   showMeta?: boolean;
   showAnswerPanel?: boolean;
+  answerPanelDefaultActiveKeys?: string[];
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
@@ -79,7 +81,12 @@ export function QuestionViewer({
         {question.tags.map((tag) => <em key={tag}>{tag}</em>)}
       </div>
       {shouldShowAnswerBox && (
-        <QuestionAnswerPanel question={question} showAnswer={shouldShowAnswerContent} showExplanation={shouldShowExplanationContent} />
+        <QuestionAnswerPanel
+          question={question}
+          showAnswer={shouldShowAnswerContent}
+          showExplanation={shouldShowExplanationContent}
+          defaultActiveKeys={answerPanelDefaultActiveKeys}
+        />
       )}
     </article>
   );
@@ -89,10 +96,12 @@ export function QuestionAnswerPanel({
   question,
   showAnswer,
   showExplanation,
+  defaultActiveKeys = QUESTION_ANSWER_COLLAPSE_KEYS,
 }: {
   question: StudyQuestion;
   showAnswer: boolean;
   showExplanation: boolean;
+  defaultActiveKeys?: string[];
 }) {
   const answerImages = question.images.filter((image) => image.field === 'answerHtml' || image.field === 'explanationHtml');
   const answerDetailHtml = question.explanationHtml || (!question.explanation ? question.answerHtml ?? '' : '');
@@ -112,7 +121,7 @@ export function QuestionAnswerPanel({
     <Collapse
       className="answerBox"
       bordered={false}
-      defaultActiveKey={QUESTION_ANSWER_COLLAPSE_KEYS}
+      defaultActiveKey={defaultActiveKeys}
       items={[
         { key: 'answer', label: '参考答案', children: answerContent },
         { key: 'explanation', label: '答案解析', children: explanationContent },

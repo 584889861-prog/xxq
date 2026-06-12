@@ -59,7 +59,7 @@ export function resolveReviewStateForManualMastery(
     mastery,
     reviewLevel,
     nextReviewAt: mastery ? nextReviewDateForMastery(mastery, reviewLevel, now) : currentState.nextReviewAt,
-    isImportant: currentState.isImportant,
+    isImportant: mastery === '不会' ? true : currentState.isImportant,
   };
 }
 

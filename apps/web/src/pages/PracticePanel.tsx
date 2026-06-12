@@ -3,6 +3,7 @@ import { type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOutlined,
   CheckCircleOutlined,
+  ClockCircleOutlined,
   ClearOutlined,
   FlagOutlined,
   FormOutlined,
@@ -58,6 +59,7 @@ import {
   formatSimilarQuestionDraft,
   getMasteryLevel,
   getNormalizedKeyboardKey,
+  formatDuration,
   hasSelectedAnswer,
   isKeyboardEventFromTextInput,
   speakText,
@@ -127,6 +129,7 @@ const QUESTION_SWIPE_MIN_DISTANCE_PX = 72;
 const QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX = 96;
 const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
 const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
+const PRACTICE_QUESTION_COUNTDOWN_SECONDS = 90;
 
 export function PracticePanel({
   practiceState,
@@ -144,14 +147,16 @@ export function PracticePanel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeChapterFilter, setActiveChapterFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
   const [activeTypeFilter, setActiveTypeFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
+  const [activeDifficultyFilter, setActiveDifficultyFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
   const [activeStatusFilter, setActiveStatusFilter] = useState<PracticeStatusFilter>('all');
+  const [questionSearchKeyword, setQuestionSearchKeyword] = useState('');
   const [jumpQuestionNumber, setJumpQuestionNumber] = useState<number | null>(null);
   const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<number, StudyQuestion>>({});
   const [questionStateOverrides, setQuestionStateOverrides] = useState<Record<number, StudyQuestion['state']>>({});
   const [answerMode, setAnswerMode] = useState<'immediate' | 'batch'>('immediate');
   const [showBatchAnswers, setShowBatchAnswers] = useState(false);
-  const [memorizeDisplayMode, setMemorizeDisplayMode] = useState<MemorizeDisplayMode>('questionFirst');
+  const [memorizeDisplayMode, setMemorizeDisplayMode] = useState<MemorizeDisplayMode>('optionsMasked');
   const [isAnswerRevealed, setIsAnswerRevealed] = useState(false);
   const [isExplanationRevealed, setIsExplanationRevealed] = useState(false);
   const [areOptionsRevealed, setAreOptionsRevealed] = useState(false);
@@ -171,6 +176,7 @@ export function PracticePanel({
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
   const [answerDetailLoadingQuestionId, setAnswerDetailLoadingQuestionId] = useState<number | null>(null);
   const [shouldShowMobileQuestionBar, setShouldShowMobileQuestionBar] = useState(false);
+  const [currentQuestionElapsedSeconds, setCurrentQuestionElapsedSeconds] = useState(0);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
   const answerSubmitLockRef = useRef(false);
@@ -184,12 +190,16 @@ export function PracticePanel({
   const isMemorizeMode = practiceState.runMode === 'memorize';
   const isSpeedMode = practiceState.runMode === 'speed';
   const hasSubmittedAnswer = Boolean(answeredQuestion);
+  const hasRevealedCurrentAnswer = isAnswerRevealed || isExplanationRevealed;
+  const isQuestionTimerActive = Boolean(currentQuestion && !hasSubmittedAnswer && !hasRevealedCurrentAnswer && !isAnswerSubmitting);
 
   useEffect(() => {
     setCurrentIndex(0);
     setActiveChapterFilter(PRACTICE_FILTER_ALL_VALUE);
     setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
+    setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
     setActiveStatusFilter('all');
+    setQuestionSearchKeyword('');
     setJumpQuestionNumber(null);
     setSelectedAnswers([]);
     setAnsweredQuestions({});
@@ -200,12 +210,28 @@ export function PracticePanel({
     setShowBatchAnswers(false);
     setIsAnswerDrawerOpen(false);
     setAnswerDetailLoadingQuestionId(null);
+    setCurrentQuestionElapsedSeconds(0);
+    setMemorizeDisplayMode(practiceState.runMode === 'memorize' ? 'optionsMasked' : 'questionFirst');
     resetStudyModeRevealState();
-  }, [practiceState.session.id]);
+  }, [practiceState.runMode, practiceState.session.id]);
 
   useEffect(() => {
     savePracticeSettings(practiceSettings);
   }, [practiceSettings]);
+
+  useEffect(() => {
+    setCurrentQuestionElapsedSeconds(0);
+  }, [currentQuestion?.id, practiceState.session.id]);
+
+  useEffect(() => {
+    if (!isQuestionTimerActive) {
+      return;
+    }
+    const timerId = window.setInterval(() => {
+      setCurrentQuestionElapsedSeconds((currentSeconds) => currentSeconds + 1);
+    }, 1000);
+    return () => window.clearInterval(timerId);
+  }, [isQuestionTimerActive, currentQuestion?.id]);
 
   useEffect(() => {
     const primaryQuestionActionsElement = primaryQuestionActionsRef.current;
@@ -279,7 +305,7 @@ export function PracticePanel({
   }, [currentQuestion?.id, currentIndex, isMemorizeMode, practiceState.session.id]);
 
   function handlePracticeKeyDown(event: KeyboardEvent) {
-    if (!currentQuestion || (!isSpeedMode && !isMemorizeMode)) {
+    if (!currentQuestion) {
       return;
     }
 
@@ -307,12 +333,15 @@ export function PracticePanel({
       void goToAdjacentQuestion(-1);
       return;
     }
-    if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
+    if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && !isMemorizeMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
       event.preventDefault();
       void submitAnswer();
       return;
     }
     if (!SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number])) {
+      return;
+    }
+    if (isMemorizeMode) {
       return;
     }
 
@@ -333,7 +362,7 @@ export function PracticePanel({
     }
   }
 
-  useWindowEvent('keydown', handlePracticeKeyDown, Boolean(currentQuestion && (isSpeedMode || isMemorizeMode)));
+  useWindowEvent('keydown', handlePracticeKeyDown, Boolean(currentQuestion));
   useWindowEvent('scroll', handleMobileViewportChange, isMobile);
   useWindowEvent('resize', handleMobileViewportChange, isMobile);
 
@@ -448,7 +477,7 @@ export function PracticePanel({
           body: JSON.stringify({
             questionId: currentQuestion.id,
             answers: answersForSubmission,
-            elapsedSeconds: 0,
+            elapsedSeconds: currentQuestionElapsedSeconds,
           }),
         },
       );
@@ -825,11 +854,30 @@ export function PracticePanel({
     () => createPracticeFilterOptions(chapterFilteredQuestionNavigationItems.map((item) => item.question.type), '全部题型'),
     [chapterFilteredQuestionNavigationItems],
   );
+  const difficultyFilterOptions = useMemo(
+    () => createPracticeFilterOptions(
+      questionNavigationItems
+        .filter((item) => (
+          (activeChapterFilter === PRACTICE_FILTER_ALL_VALUE || item.question.chapter === activeChapterFilter)
+          && (activeTypeFilter === PRACTICE_FILTER_ALL_VALUE || item.question.type === activeTypeFilter)
+        ))
+        .map((item) => item.question.difficulty),
+      '全部难度'
+    ),
+    [activeChapterFilter, activeTypeFilter, questionNavigationItems],
+  );
   const filteredQuestionNavigationItems = useMemo(() => (
     questionNavigationItems.filter((item) => (
-      isQuestionVisibleByPracticeFilters(item, activeChapterFilter, activeTypeFilter, activeStatusFilter)
+      isQuestionVisibleByPracticeFilters(
+        item,
+        activeChapterFilter,
+        activeTypeFilter,
+        activeDifficultyFilter,
+        activeStatusFilter,
+        questionSearchKeyword,
+      )
     ))
-  ), [activeChapterFilter, activeStatusFilter, activeTypeFilter, questionNavigationItems]);
+  ), [activeChapterFilter, activeDifficultyFilter, activeStatusFilter, activeTypeFilter, questionNavigationItems, questionSearchKeyword]);
   const displayTotalCount = filteredQuestionNavigationItems.length;
   const currentFilteredPosition = filteredQuestionNavigationItems.findIndex((item) => item.index === currentIndex);
   const currentDisplayPosition = currentFilteredPosition >= 0 ? currentFilteredPosition + 1 : 0;
@@ -854,6 +902,16 @@ export function PracticePanel({
     }
     setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
   }, [activeTypeFilter, typeFilterOptions]);
+
+  useEffect(() => {
+    if (activeDifficultyFilter === PRACTICE_FILTER_ALL_VALUE) {
+      return;
+    }
+    if (difficultyFilterOptions.some((option) => option.value === activeDifficultyFilter)) {
+      return;
+    }
+    setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
+  }, [activeDifficultyFilter, difficultyFilterOptions]);
 
   useEffect(() => {
     if (filteredQuestionNavigationItems.length === 0) {
@@ -884,6 +942,7 @@ export function PracticePanel({
       <>
         <PracticeSettingsPanel
           practiceMode={practiceState.session.mode as PracticeMode}
+          practiceRunMode={practiceState.runMode}
           practiceSettings={practiceSettings}
           isResettingPracticeProgress={isResettingPracticeProgress}
           onStartPractice={onStartPractice}
@@ -902,7 +961,6 @@ export function PracticePanel({
     state: questionStateOverrides[currentQuestion.id] ?? currentQuestion.state,
   };
   const masteryLevel = getMasteryLevel(displayQuestion);
-  const hasRevealedCurrentAnswer = isAnswerRevealed || isExplanationRevealed;
   const shouldShowViewerAnswer = shouldShowAnswer || isMemorizeMode || hasRevealedCurrentAnswer;
   const shouldRevealAnswer = shouldShowAnswer || isAnswerRevealed || memorizeDisplayMode === 'answerFirst';
   const shouldRevealExplanation = shouldShowAnswer || isExplanationRevealed;
@@ -917,11 +975,16 @@ export function PracticePanel({
   const isCurrentAutoSubmitQuestion = shouldUseSubmitAction && isAutoSubmitQuestion(displayQuestion);
   const shouldShowManualSubmitButton = shouldUseSubmitAction && !isCurrentAutoSubmitQuestion;
   const questionContextPreview = createQuestionContextPreview(displayQuestion);
+  const countdownRemainingSeconds = Math.max(PRACTICE_QUESTION_COUNTDOWN_SECONDS - currentQuestionElapsedSeconds, 0);
+  const timerLabel = `${isMemorizeMode ? '思考' : '用时'} ${formatDuration(currentQuestionElapsedSeconds)}`;
+  const countdownLabel = countdownRemainingSeconds > 0
+    ? `倒计时 ${formatDuration(countdownRemainingSeconds)}`
+    : '已超时';
 
   function openAnswerDrawer() {
     if (isMemorizeMode) {
-      setIsAnswerRevealed(true);
-      setIsExplanationRevealed(true);
+      void revealCurrentAnswer();
+      return;
     } else if (answerMode === 'batch') {
       setShowBatchAnswers(true);
     } else {
@@ -988,10 +1051,18 @@ export function PracticePanel({
       <PageHeader
         title={practiceState.title}
         subtitle={`题号 #${displayQuestion.questionNumber} · 序列 ${currentDisplayPosition || currentIndex + 1}/${displayTotalCount || practiceState.questions.length}`}
-        action={<ProgressPill value={currentPositionPercent} />}
+        action={(
+          <div className="practiceHeaderActions">
+            <span className={countdownRemainingSeconds > 0 ? 'timer' : 'timer timeout'}>
+              <ClockCircleOutlined /> {timerLabel} · {countdownLabel}
+            </span>
+            <ProgressPill value={currentPositionPercent} />
+          </div>
+        )}
       />
       <PracticeSettingsPanel
         practiceMode={practiceState.session.mode as PracticeMode}
+        practiceRunMode={practiceState.runMode}
         practiceSettings={practiceSettings}
         isResettingPracticeProgress={isResettingPracticeProgress}
         onStartPractice={onStartPractice}
@@ -1001,6 +1072,7 @@ export function PracticePanel({
       <div className="practiceWorkspace">
         <PracticeNavigationPanel
           activeChapterFilter={activeChapterFilter}
+          activeDifficultyFilter={activeDifficultyFilter}
           activeStatusFilter={activeStatusFilter}
           activeTypeFilter={activeTypeFilter}
           answeredCount={answeredInCurrentGroupCount}
@@ -1011,19 +1083,27 @@ export function PracticePanel({
           currentQuestionNumber={displayQuestion.questionNumber}
           currentPositionPercent={currentPositionPercent}
           displayTotalCount={displayTotalCount}
+          difficultyFilterOptions={difficultyFilterOptions}
           filteredQuestionNavigationItems={filteredQuestionNavigationItems}
           jumpQuestionNumber={jumpQuestionNumber}
           maxQuestionNumber={maxQuestionNumber}
+          questionSearchKeyword={questionSearchKeyword}
           typeFilterOptions={typeFilterOptions}
           onChapterFilterChange={(value) => {
             setActiveChapterFilter(value);
             setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
+            setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
             setJumpQuestionNumber(null);
           }}
+          onDifficultyFilterChange={setActiveDifficultyFilter}
           onJumpQuestionNumberChange={setJumpQuestionNumber}
+          onQuestionSearchKeywordChange={setQuestionSearchKeyword}
           onQuestionSelect={goToQuestion}
           onStatusFilterChange={setActiveStatusFilter}
-          onTypeFilterChange={setActiveTypeFilter}
+          onTypeFilterChange={(value) => {
+            setActiveTypeFilter(value);
+            setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
+          }}
           onJump={jumpToQuestionNumber}
           onOpenQuestionSheet={() => setIsQuestionSheetOpen(true)}
         />
@@ -1037,6 +1117,9 @@ export function PracticePanel({
             currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
             displayTotalCount={displayTotalCount || practiceState.questions.length}
             preview={questionContextPreview}
+            timerLabel={timerLabel}
+            countdownLabel={countdownLabel}
+            isCountdownExpired={countdownRemainingSeconds === 0}
           />
           <QuestionViewer
             question={displayQuestion}
@@ -1048,6 +1131,7 @@ export function PracticePanel({
             revealAnswer={shouldRevealAnswer}
             revealExplanation={shouldRevealExplanation}
             revealOptions={shouldRevealOptions}
+            answerPanelDefaultActiveKeys={currentAnswerResult?.isCorrect ? ['answer'] : ['answer', 'explanation']}
             onSelectedAnswersChange={handleSelectedAnswersChange}
           />
           <div className="primaryQuestionActions" ref={primaryQuestionActionsRef}>
@@ -1086,14 +1170,14 @@ export function PracticePanel({
               </AntdButton>
             )}
             {isMemorizeMode && (
-              <>
-                <AntdButton className="primaryRevealButton" icon={<CheckCircleOutlined />} onClick={() => setIsAnswerRevealed(true)}>
-                  显示答案
-                </AntdButton>
-                <AntdButton className="primaryRevealButton" icon={<BookOutlined />} onClick={() => setIsExplanationRevealed(true)}>
-                  显示解析
-                </AntdButton>
-              </>
+              <AntdButton
+                className="primaryRevealButton"
+                icon={<BookOutlined />}
+                loading={isCurrentAnswerDetailLoading}
+                onClick={() => void revealCurrentAnswer()}
+              >
+                查看答案
+              </AntdButton>
             )}
             <AntdButton
               className="primaryNextButton"
@@ -1105,6 +1189,16 @@ export function PracticePanel({
               下一题 <RightOutlined />
             </AntdButton>
           </div>
+          {isMemorizeMode && (
+            <div className="memorizeMasteryPrompt">
+              <span>{hasRevealedCurrentAnswer ? '你对这题的掌握程度？' : '先思考，再查看答案后标记掌握程度'}</span>
+              <div>
+                <AntdButton disabled={!hasRevealedCurrentAnswer} onClick={() => markMastery('不会')}>不会</AntdButton>
+                <AntdButton disabled={!hasRevealedCurrentAnswer} onClick={() => markMastery('模糊')}>模糊</AntdButton>
+                <AntdButton type="primary" disabled={!hasRevealedCurrentAnswer} onClick={() => markMastery('掌握')}>会了</AntdButton>
+              </div>
+            </div>
+          )}
           <Collapse
             className="questionSecondaryPanel"
             items={[{
@@ -1144,7 +1238,7 @@ export function PracticePanel({
                       options={['掌握', '模糊', '不会']}
                       onChange={(value) => updateState(displayQuestion.id, { mastery: value })}
                     />
-                    {(isMemorizeMode || isSpeedMode) && (
+                    {isSpeedMode && (
                       <>
                         <AntdButton onClick={() => markMastery('掌握')}>会了</AntdButton>
                         <AntdButton onClick={() => markMastery('模糊')}>模糊</AntdButton>
@@ -1288,6 +1382,9 @@ export function PracticePanel({
           currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
           displayTotalCount={displayTotalCount || practiceState.questions.length}
           preview={questionContextPreview}
+          timerLabel={timerLabel}
+          countdownLabel={countdownLabel}
+          isCountdownExpired={countdownRemainingSeconds === 0}
           compact
         />
         <QuestionAnswerPanel
@@ -1309,6 +1406,9 @@ export function PracticePanel({
           currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
           displayTotalCount={displayTotalCount || practiceState.questions.length}
           preview={questionContextPreview}
+          timerLabel={timerLabel}
+          countdownLabel={countdownLabel}
+          isCountdownExpired={countdownRemainingSeconds === 0}
           compact
         />
         <div className="mobileQuestionSheetGrid" aria-label="移动端题号导航答题卡">
@@ -1334,6 +1434,7 @@ export function PracticePanel({
 
 function PracticeNavigationPanel({
   activeChapterFilter,
+  activeDifficultyFilter,
   activeStatusFilter,
   activeTypeFilter,
   answeredCount,
@@ -1344,19 +1445,24 @@ function PracticeNavigationPanel({
   currentQuestionNumber,
   currentPositionPercent,
   displayTotalCount,
+  difficultyFilterOptions,
   filteredQuestionNavigationItems,
   jumpQuestionNumber,
   maxQuestionNumber,
+  questionSearchKeyword,
   typeFilterOptions,
   onChapterFilterChange,
+  onDifficultyFilterChange,
   onJump,
   onJumpQuestionNumberChange,
+  onQuestionSearchKeywordChange,
   onQuestionSelect,
   onStatusFilterChange,
   onTypeFilterChange,
   onOpenQuestionSheet,
 }: {
   activeChapterFilter: string;
+  activeDifficultyFilter: string;
   activeStatusFilter: PracticeStatusFilter;
   activeTypeFilter: string;
   answeredCount: number;
@@ -1367,13 +1473,17 @@ function PracticeNavigationPanel({
   currentQuestionNumber: number;
   currentPositionPercent: number;
   displayTotalCount: number;
+  difficultyFilterOptions: PracticeFilterOption[];
   filteredQuestionNavigationItems: QuestionNavigationItem[];
   jumpQuestionNumber: number | null;
   maxQuestionNumber: number;
+  questionSearchKeyword: string;
   typeFilterOptions: PracticeFilterOption[];
   onChapterFilterChange: (value: string) => void;
+  onDifficultyFilterChange: (value: string) => void;
   onJump: () => void;
   onJumpQuestionNumberChange: (value: number | null) => void;
+  onQuestionSearchKeywordChange: (value: string) => void;
   onQuestionSelect: (index: number) => void;
   onStatusFilterChange: (value: PracticeStatusFilter) => void;
   onTypeFilterChange: (value: string) => void;
@@ -1421,10 +1531,25 @@ function PracticeNavigationPanel({
           onChange={onTypeFilterChange}
         />
         <Select
+          aria-label="难度筛选"
+          options={difficultyFilterOptions}
+          value={activeDifficultyFilter}
+          onChange={onDifficultyFilterChange}
+        />
+        <Select
           aria-label="答题状态筛选"
           options={PRACTICE_STATUS_FILTER_OPTIONS}
           value={activeStatusFilter}
           onChange={(value) => onStatusFilterChange(value as PracticeStatusFilter)}
+        />
+        <Input.Search
+          className="practiceQuestionSearch"
+          allowClear
+          aria-label="搜索本组题目"
+          placeholder="搜题号、题干、知识点"
+          value={questionSearchKeyword}
+          onChange={(event) => onQuestionSearchKeywordChange(event.target.value)}
+          onSearch={onQuestionSearchKeywordChange}
         />
         <div className="practiceJumpControl">
           <InputNumber
@@ -1465,12 +1590,18 @@ function QuestionContextBar({
   currentDisplayPosition,
   displayTotalCount,
   preview,
+  timerLabel,
+  countdownLabel,
+  isCountdownExpired,
   compact = false,
 }: {
   question: StudyQuestion;
   currentDisplayPosition: number;
   displayTotalCount: number;
   preview: string;
+  timerLabel: string;
+  countdownLabel: string;
+  isCountdownExpired: boolean;
   compact?: boolean;
 }) {
   return (
@@ -1479,6 +1610,8 @@ function QuestionContextBar({
         <strong>#{question.questionNumber}</strong>
         <span>{currentDisplayPosition}/{displayTotalCount}</span>
         <span>{question.type}</span>
+        <span>{timerLabel}</span>
+        <span className={isCountdownExpired ? 'questionCountdown expired' : 'questionCountdown'}>{countdownLabel}</span>
       </div>
       <p>{preview}</p>
     </div>
@@ -1500,6 +1633,7 @@ function QuestionMetaStrip({ question }: { question: StudyQuestion }) {
 
 function PracticeSettingsPanel({
   practiceMode,
+  practiceRunMode,
   practiceSettings,
   isResettingPracticeProgress,
   onStartPractice,
@@ -1507,6 +1641,7 @@ function PracticeSettingsPanel({
   onResetPracticeProgress,
 }: {
   practiceMode: PracticeMode;
+  practiceRunMode: PracticeRunMode;
   practiceSettings: PracticeSettings;
   isResettingPracticeProgress: boolean;
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
@@ -1529,6 +1664,13 @@ function PracticeSettingsPanel({
           onClick={() => onStartPractice('random', '乱序刷题')}
         >
           乱序刷题
+        </AntdButton>
+        <AntdButton
+          type={practiceRunMode === 'memorize' ? 'primary' : 'default'}
+          icon={<BookOutlined />}
+          onClick={() => onStartPractice('cramPack', '背题模式', { skipMastered: true }, 'memorize')}
+        >
+          背题模式
         </AntdButton>
       </div>
       <div className="practiceSwitchGrid">
@@ -1600,7 +1742,9 @@ function isQuestionVisibleByPracticeFilters(
   item: QuestionNavigationItem,
   activeChapterFilter: string,
   activeTypeFilter: string,
+  activeDifficultyFilter: string,
   activeStatusFilter: PracticeStatusFilter,
+  questionSearchKeyword: string,
 ) {
   if (activeChapterFilter !== PRACTICE_FILTER_ALL_VALUE && item.question.chapter !== activeChapterFilter) {
     return false;
@@ -1608,19 +1752,49 @@ function isQuestionVisibleByPracticeFilters(
   if (activeTypeFilter !== PRACTICE_FILTER_ALL_VALUE && item.question.type !== activeTypeFilter) {
     return false;
   }
+  if (activeDifficultyFilter !== PRACTICE_FILTER_ALL_VALUE && item.question.difficulty !== activeDifficultyFilter) {
+    return false;
+  }
+  let isVisibleByStatus = true;
   if (activeStatusFilter === 'unanswered') {
-    return !item.isAnswered;
+    isVisibleByStatus = !item.isAnswered;
   }
   if (activeStatusFilter === 'answered') {
-    return item.isAnswered;
+    isVisibleByStatus = item.isAnswered;
   }
   if (activeStatusFilter === 'wrong') {
-    return item.isWrong;
+    isVisibleByStatus = item.isWrong;
   }
   if (activeStatusFilter === 'favorite') {
-    return item.question.state.isFavorite;
+    isVisibleByStatus = item.question.state.isFavorite;
   }
-  return true;
+  return isVisibleByStatus && isQuestionMatchedBySearchKeyword(item.question, questionSearchKeyword);
+}
+
+function isQuestionMatchedBySearchKeyword(question: StudyQuestion, keyword: string): boolean {
+  const normalizedKeyword = normalizeQuestionSearchText(keyword);
+  if (!normalizedKeyword) {
+    return true;
+  }
+
+  const searchableText = [
+    String(question.questionNumber),
+    question.type,
+    question.chapter,
+    question.knowledgePoint,
+    question.difficulty,
+    question.source,
+    question.question,
+    stripHtml(question.questionHtml),
+    ...question.tags,
+    ...question.options.flatMap((option) => [option.key, option.text, stripHtml(option.html)]),
+  ].map(normalizeQuestionSearchText).join(' ');
+
+  return searchableText.includes(normalizedKeyword);
+}
+
+function normalizeQuestionSearchText(value: string): string {
+  return value.trim().toLocaleLowerCase();
 }
 
 function isAutoSubmitQuestion(question: StudyQuestion): boolean {
