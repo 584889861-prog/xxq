@@ -22,15 +22,18 @@
 - [apps/web/src/pages/QuestionBankPanel.tsx](file://apps/web/src/pages/QuestionBankPanel.tsx)
 - [apps/web/src/pages/PracticePanel.tsx](file://apps/web/src/pages/PracticePanel.tsx)
 - [apps/web/src/components/navigation.tsx](file://apps/web/src/components/navigation.tsx)
+- [apps/web/src/components/ChapterAccuracyChart.tsx](file://apps/web/src/components/ChapterAccuracyChart.tsx)
+- [apps/web/src/components/ProgressRailList.tsx](file://apps/web/src/components/ProgressRailList.tsx)
+- [apps/web/src/appConstants.ts](file://apps/web/src/appConstants.ts)
+- [apps/web/src/utils/questionHelpers.ts](file://apps/web/src/utils/questionHelpers.ts)
 </cite>
 
 ## 更新摘要
 **变更内容**   
-- 新增 Ant Design Pro 组件体系：ProLayout、ProCard、StatisticCard、ProForm 等
-- 新增 antd-mobile 移动端组件：NavBar、TabBar、Button、Card、Form 等
-- 引入响应式桌面/移动端双架构设计
-- 更新组件库依赖结构和样式适配
-- 实施严格的设计规范约束和组件使用规范
+- 新增 ChapterAccuracyChart 和 ProgressRailList 组件，提供章节正确率可视化功能
+- 扩展统计面板功能，增强进度跟踪和数据分析能力
+- 完善进度条组件体系，支持自定义颜色和交互功能
+- 增强数据可视化组件的可复用性和可扩展性
 
 ## 目录
 1. [简介](#简介)
@@ -39,16 +42,19 @@
 4. [架构总览](#架构总览)
 5. [详细组件分析](#详细组件分析)
 6. [新组件体系](#新组件体系)
-7. [响应式架构](#响应式架构)
-8. [设计规范约束](#设计规范约束)
-9. [依赖关系分析](#依赖关系分析)
-10. [性能考量](#性能考量)
-11. [故障排查指南](#故障排查指南)
-12. [结论](#结论)
-13. [附录](#附录)
+7. [进度可视化组件](#进度可视化组件)
+8. [响应式架构](#响应式架构)
+9. [设计规范约束](#设计规范约束)
+10. [依赖关系分析](#依赖关系分析)
+11. [性能考量](#性能考量)
+12. [故障排查指南](#故障排查指南)
+13. [结论](#结论)
+14. [附录](#附录)
 
 ## 简介
 本文件为 XiaoQiqiao 学习平台的 UI 组件库文档，聚焦于全新的组件化架构设计。平台现已采用 Ant Design Pro 组件体系与 antd-mobile 移动端组件相结合的混合架构，提供桌面端专业工作台与移动端便捷体验的双重支持。文档涵盖核心交互组件（QuestionViewer、AnswerControl、ImageGallery）以及新增的 ProLayout、ProCard、StatisticCard 等专业组件的设计与使用方法，严格遵循前端设计规范约束。
+
+**更新** 新增 ChapterAccuracyChart 和 ProgressRailList 组件，为统计面板提供专业的进度可视化功能，支持章节正确率跟踪和数据分析。
 
 ## 项目结构
 Web 前端采用 React + TypeScript 构建，集成 Ant Design Pro 和 antd-mobile 双组件体系。应用通过 main.tsx 挂载 App，App.tsx 实现响应式桌面/移动端双架构，styles.css 统一管理样式，API 类型定义位于 api/client.ts，服务端类型与仓储接口位于 server 侧。整个架构严格遵循前端设计规范，确保组件使用的一致性和可维护性。
@@ -79,6 +85,10 @@ MC["MobileCard<br/>移动卡片"]
 MF["MobileForm<br/>移动表单"]
 MI["MobileInput<br/>移动输入"]
 END
+subgraph "进度可视化组件"
+PAL["ChapterAccuracyChart<br/>章节正确率图表"]
+PRL["ProgressRailList<br/>进度条列表"]
+END
 subgraph "服务端"
 REP["repository.ts<br/>仓储接口/类型"]
 T["types.ts<br/>核心类型"]
@@ -100,6 +110,8 @@ A --> MB
 A --> MC
 A --> MF
 A --> MI
+A --> PAL
+A --> PRL
 A --> REP
 REP --> T
 ```
@@ -174,6 +186,10 @@ MC["MobileCard<br/>移动卡片"]
 MF["MobileForm<br/>移动表单"]
 MI["MobileInput<br/>移动输入"]
 END
+subgraph "进度可视化架构"
+PAL["ChapterAccuracyChart<br/>章节正确率图表"]
+PRL["ProgressRailList<br/>进度条列表"]
+END
 subgraph "设计规范约束"
 SPEC["frontend-design-spec.md<br/>设计规范"]
 END
@@ -196,6 +212,7 @@ NB --> MB
 NB --> MC
 TB --> MF
 TB --> MI
+PAL --> PRL
 SPEC --> PL
 SPEC --> NB
 SPEC --> PF
@@ -366,6 +383,89 @@ SPEC --> PF
 - [apps/web/src/components/LoginScreen.tsx:78-106](file://apps/web/src/components/LoginScreen.tsx#L78-L106)
 - [apps/web/src/pages/QuestionBankPanel.tsx:302-327](file://apps/web/src/pages/QuestionBankPanel.tsx#L302-L327)
 
+## 进度可视化组件
+
+### ProgressRailList 组件
+- 功能要点
+  - 作为通用进度条列表组件，提供进度可视化展示
+  - 支持自定义颜色停靠点、交互状态、元数据展示
+  - 提供默认的进度条渲染和键盘交互支持
+- 属性接口
+  - data: ProgressRailListItem[]
+  - colorStops?: ProgressRailColorStop[]
+  - emptyText?: string
+  - getItemClassName?: (item: ProgressRailListItem, safePercent: number) => string
+  - onItemClick?: (item: ProgressRailListItem) => void
+  - renderMeta?: (item: ProgressRailListItem, safePercent: number) => ReactNode
+  - renderValue?: (item: ProgressRailListItem, safePercent: number) => ReactNode
+- 关键特性
+  - CSS 变量驱动的颜色系统
+  - 响应式网格布局
+  - 键盘可访问性支持（Enter/Space）
+  - 自定义渲染函数扩展
+- 默认颜色配置
+  - 强势进度：≥85%（success 绿色）
+  - 稳定进度：≥60%（accuracy 橙色）
+  - 低进度：≥1%（danger 红色）
+  - 最低进度：≥0%（stable 灰色）
+
+**章节来源**
+- [apps/web/src/components/ProgressRailList.tsx:18-28](file://apps/web/src/components/ProgressRailList.tsx#L18-L28)
+- [apps/web/src/components/ProgressRailList.tsx:40-45](file://apps/web/src/components/ProgressRailList.tsx#L40-L45)
+- [apps/web/src/components/ProgressRailList.tsx:111-122](file://apps/web/src/components/ProgressRailList.tsx#L111-L122)
+
+### ChapterAccuracyChart 组件
+- 功能要点
+  - 专门用于显示章节正确率的图表组件
+  - 基于 ProgressRailList 构建，提供章节级别的进度可视化
+  - 支持章节点击事件处理和自定义元数据展示
+- 属性接口
+  - data: ChapterAccuracyChartItem[]
+  - onChapterClick?: (item: ChapterAccuracyChartItem) => void
+- 关键特性
+  - 自动转换数据格式（ChapterAccuracyChartItem -> ProgressRailListItem）
+  - 智能元数据生成（答题数量、完成状态）
+  - 章节名称映射和点击事件转发
+- 数据转换逻辑
+  - 将章节名称映射为唯一 key
+  - 计算进度百分比（使用 clampPercent 确保范围有效）
+  - 生成可访问性标签和交互状态
+
+**章节来源**
+- [apps/web/src/components/ChapterAccuracyChart.tsx:3-9](file://apps/web/src/components/ChapterAccuracyChart.tsx#L3-L9)
+- [apps/web/src/components/ChapterAccuracyChart.tsx:36-44](file://apps/web/src/components/ChapterAccuracyChart.tsx#L36-L44)
+- [apps/web/src/components/ChapterAccuracyChart.tsx:46-57](file://apps/web/src/components/ChapterAccuracyChart.tsx#L46-L57)
+
+### 组件间关系
+- ChapterAccuracyChart 依赖 ProgressRailList 实现具体的进度条渲染
+- 两者共享相同的颜色系统和交互模式
+- ChapterAccuracyChart 提供章节特定的数据转换和事件处理
+- ProgressRailList 作为底层组件，支持更广泛的应用场景
+
+```mermaid
+graph TB
+subgraph "进度可视化组件体系"
+PRL["ProgressRailList<br/>通用进度条列表"]
+PAL["ChapterAccuracyChart<br/>章节正确率图表"]
+END
+subgraph "数据转换层"
+CT["toProgressRailListItem<br/>数据格式转换"]
+AT["getAnsweredText<br/>元数据生成"]
+END
+subgraph "统计面板"
+SP["StatsPanel<br/>数据统计页面"]
+END
+PRL --> SP
+PAL --> PRL
+PAL --> CT
+PAL --> AT
+SP --> PAL
+```
+
+**图表来源**
+- [apps/web/src/components/ChapterAccuracyChart.tsx:11-34](file://apps/web/src/components/ChapterAccuracyChart.tsx#L11-L34)
+- [apps/web/src/components/ProgressRailList.tsx:47-109](file://apps/web/src/components/ProgressRailList.tsx#L47-L109)
+
 ## 响应式架构
 
 ### 桌面端架构（ProLayout）
@@ -454,11 +554,17 @@ SPEC --> PF
 - 数据模型关系
   - QuestionImage 字段标识图片归属（题干、答案、解析、选项等）
   - StudyQuestion 扩展自 Question，增加 id、章节、知识点、难度、来源、标签、状态等
+- 新增组件依赖
+  - ProgressRailList 依赖 appConstants 中的 CHART_COLORS 和 CHART_PERCENT_MIN/MAX
+  - ProgressRailList 使用 questionHelpers.clampPercent 进行百分比规范化
+  - ChapterAccuracyChart 依赖 ProgressRailList 和类型转换工具函数
 
 **章节来源**
 - [apps/web/package.json:14-25](file://apps/web/package.json#L14-L25)
 - [apps/web/src/api/client.ts:14-55](file://apps/web/src/api/client.ts#L14-L55)
 - [apps/server/src/db/repository.ts:35-42](file://apps/server/src/db/repository.ts#L35-L42)
+- [apps/web/src/components/ChapterAccuracyChart.tsx:1-1](file://apps/web/src/components/ChapterAccuracyChart.tsx#L1-L1)
+- [apps/web/src/components/ProgressRailList.tsx:1-4](file://apps/web/src/components/ProgressRailList.tsx#L1-L4)
 
 ## 性能考量
 - 组件懒加载
@@ -477,11 +583,16 @@ SPEC --> PF
   - 支持系统 `prefers-reduced-motion` 设置
   - 用户偏好减少动画时直接渲染静态内容
   - 动效使用封装，避免内存泄漏
+- 进度可视化性能
+  - ProgressRailList 使用 CSS 变量进行颜色计算，避免频繁重绘
+  - clampPercent 函数确保数值范围，减少边界条件检查
+  - 空状态快速渲染，避免不必要的 DOM 操作
 
 **章节来源**
 - [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
 - [apps/web/src/styles.css:430-484](file://apps/web/src/styles.css#L430-L484)
 - [apps/web/src/motion.tsx:6-14](file://apps/web/src/motion.tsx#L6-L14)
+- [apps/web/src/utils/questionHelpers.ts:21-27](file://apps/web/src/utils/questionHelpers.ts#L21-L27)
 
 ## 故障排查指南
 - ProLayout 组件问题
@@ -506,15 +617,24 @@ SPEC --> PF
   - 检查是否使用了正确的动效组件封装
   - 确认系统动画偏好设置
   - 验证动效事件监听是否通过 antd Hooks 实现
+- 进度可视化问题
+  - 检查 ProgressRailList 的 colorStops 配置是否正确
+  - 确认 ChapterAccuracyChart 的数据格式转换是否正常
+  - 验证 clampPercent 函数是否正确处理边界值
+  - 检查 CSS 变量是否正确设置
 
 **章节来源**
 - [apps/web/src/components/QuestionViewer.tsx:15-74](file://apps/web/src/components/QuestionViewer.tsx#L15-L74)
 - [apps/web/src/components/QuestionViewer.tsx:143-200](file://apps/web/src/components/QuestionViewer.tsx#L143-L200)
 - [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
+- [apps/web/src/components/ChapterAccuracyChart.tsx:36-44](file://apps/web/src/components/ChapterAccuracyChart.tsx#L36-L44)
+- [apps/web/src/components/ProgressRailList.tsx:164-167](file://apps/web/src/components/ProgressRailList.tsx#L164-L167)
 - [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)
 
 ## 结论
 本文档系统梳理了 XiaoQiqiao 学习平台 UI 组件库的全新架构设计，包括原有的 QuestionViewer、AnswerControl、ImageGallery 核心组件，以及新增的 Ant Design Pro 组件体系（ProLayout、ProCard、StatisticCard、ProForm 系列）和 antd-mobile 移动端组件（NavBar、TabBar、MobileButton、MobileCard、MobileForm、MobileInput）。新架构实现了桌面端专业工作台与移动端便捷体验的双重支持，提供了响应式、可扩展的组件化解决方案。
+
+**更新** 新增的 ChapterAccuracyChart 和 ProgressRailList 组件为统计面板提供了专业的进度可视化功能，支持章节正确率跟踪和数据分析。这两个组件基于统一的进度条渲染引擎，提供了灵活的颜色配置、交互支持和可访问性特性。
 
 严格的设计规范约束确保了组件使用的一致性和可维护性，包括组件使用约束、设计价值观、设计原则落地等。遵循本文的最佳实践，前端开发者可以高效地利用这些专业组件，构建高质量的学习平台界面，同时确保符合平台的设计规范要求。
 
@@ -529,22 +649,33 @@ SPEC --> PF
   - 使用 CSS Grid/Flex 实现响应式布局
   - 为图片容器设置最大高度与边框，保证一致性
   - 移动端样式与桌面端样式分离
+  - 利用 CSS 变量实现主题色系的统一管理
 - 可访问性支持
   - 为按钮与输入控件提供语义化标签与提示
   - 为图片提供替代文本（alt），确保可读性
   - 支持键盘导航和屏幕阅读器
+  - 实现焦点管理和键盘激活支持
 - 组件组合
   - ProLayout + ProCard + StatisticCard 实现专业仪表盘
   - antd-mobile 组件实现移动端原生体验
   - 条件渲染实现响应式组件切换
+  - ProgressRailList + ChapterAccuracyChart 实现进度可视化
 - 设计规范遵循
   - 严格使用组件库组件而非原生元素
   - 遵循统一的组件使用约束
   - 通过响应式钩子实现响应式判断
   - 使用封装的动效组件确保性能
+  - 遵循颜色系统和视觉规范
+- 数据处理最佳实践
+  - 使用 clampPercent 确保数值范围的有效性
+  - 实现数据格式转换的幂等性
+  - 提供默认值和错误处理机制
+  - 支持空状态的优雅降级
 
 **章节来源**
 - [apps/web/src/styles.css:430-484](file://apps/web/src/styles.css#L430-L484)
 - [apps/web/src/components/QuestionViewer.tsx:123-137](file://apps/web/src/components/QuestionViewer.tsx#L123-L137)
 - [apps/web/src/components/MetricGrid.tsx:19-31](file://apps/web/src/components/MetricGrid.tsx#L19-L31)
+- [apps/web/src/components/ProgressRailList.tsx:164-167](file://apps/web/src/components/ProgressRailList.tsx#L164-L167)
+- [apps/web/src/utils/questionHelpers.ts:21-27](file://apps/web/src/utils/questionHelpers.ts#L21-L27)
 - [docs/frontend-design-spec.md:37-51](file://docs/frontend-design-spec.md#L37-L51)
