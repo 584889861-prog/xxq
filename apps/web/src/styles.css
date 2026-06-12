@@ -739,6 +739,25 @@ section {
   overflow: hidden;
 }
 
+.metricInteractive {
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.metricInteractive:hover {
+  border-color: rgba(22, 115, 111, 0.34);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+.metricInteractive:focus-visible {
+  outline: 2px solid #16736f;
+  outline-offset: 3px;
+}
+
 .metric .ant-card-body {
   padding: 14px;
   display: grid;
@@ -1025,10 +1044,10 @@ section {
 
 .dashboardNetworkEdges {
   position: absolute;
-  inset: 8px;
+  inset: 0;
   z-index: 0;
-  width: calc(100% - 16px);
-  height: calc(100% - 16px);
+  width: 100%;
+  height: 100%;
 }
 
 .dashboardNetworkNode {
@@ -1036,32 +1055,41 @@ section {
   z-index: 1;
   transform: translate(-50%, -50%);
   display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  min-height: 64px;
+  color: #17212b;
+  text-align: center;
+}
+
+.dashboardNetworkNodeBubble {
+  display: grid;
   place-content: center;
-  gap: 2px;
   border: 2px solid #ffffff;
   border-radius: 999px;
   color: #ffffff;
-  text-align: center;
   box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
 }
 
-.dashboardNetworkNode strong,
-.dashboardNetworkNode span {
-  max-width: 88px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  line-height: 1.1;
-}
-
-.dashboardNetworkNode strong {
+.dashboardNetworkNodeBubble strong {
   font-size: 12px;
   font-weight: 800;
+  line-height: 1;
 }
 
-.dashboardNetworkNode span {
-  font-size: 10px;
+.dashboardNetworkNodeLabel {
+  max-width: 100%;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  color: #314155;
+  font-size: 11px;
   font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .dashboardNetworkLegend {
@@ -1325,6 +1353,25 @@ section {
   border-radius: 6px;
   padding: 10px 12px;
   border-block-end: 1px solid #dce4ea;
+}
+
+.interactiveListItem.ant-list-item {
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.interactiveListItem.ant-list-item:hover {
+  border-color: rgba(22, 115, 111, 0.34);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+.interactiveListItem.ant-list-item:focus-visible {
+  outline: 2px solid #16736f;
+  outline-offset: 3px;
 }
 
 .chapterListItem .ant-list-item-meta,
@@ -2469,6 +2516,11 @@ section {
   --progress-rail-label-color: #e6edf3;
   --progress-rail-meta-color: #9fb1c3;
   --progress-rail-track-background: #2d3b48;
+}
+
+.dark .dashboardNetworkNodeLabel {
+  background: rgba(23, 33, 43, 0.88);
+  color: #d8e2eb;
 }
 
 .dark .buildVersion,

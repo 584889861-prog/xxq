@@ -8,13 +8,27 @@ export interface ChapterAccuracyChartItem {
   answeredText?: string;
 }
 
-export function ChapterAccuracyChart({ data }: { data: ChapterAccuracyChartItem[] }) {
+export function ChapterAccuracyChart({
+  data,
+  onChapterClick,
+}: {
+  data: ChapterAccuracyChartItem[];
+  onChapterClick?: (item: ChapterAccuracyChartItem) => void;
+}) {
+  const itemByChapter = new Map(data.map((item) => [item.chapter, item]));
+
   return (
     <ProgressRailList
       ariaLabel="章节正确率"
       className="chapterAccuracyProgressList"
       data={data.map(toProgressRailListItem)}
       emptyText="暂无章节数据"
+      onItemClick={onChapterClick ? (item) => {
+        const chapterItem = itemByChapter.get(item.key);
+        if (chapterItem) {
+          onChapterClick(chapterItem);
+        }
+      } : undefined}
     />
   );
 }

@@ -12,7 +12,6 @@
 - [apps/server/src/schemas/ai.schema.ts](file://apps/server/src/schemas/ai.schema.ts)
 - [apps/server/test/api.test.ts](file://apps/server/test/api.test.ts)
 - [apps/web/src/api/client.ts](file://apps/web/src/api/client.ts)
-- [apps/web/src/appConstants.ts](file://apps/web/src/appConstants.ts)
 - [apps/web/src/constants.ts](file://apps/web/src/constants.ts)
 - [apps/web/src/App.tsx](file://apps/web/src/App.tsx)
 - [packages/shared/src/index.ts](file://packages/shared/src/index.ts)
@@ -29,6 +28,7 @@
 - 新增提示净化与安全约束机制，防止提示词注入攻击
 - 新增七种记忆口诀类型支持
 - 新增变体种子参数支持，实现稳定的题目变体生成
+- 新增温度控制机制，针对不同任务设置合适的生成温度
 
 ## 目录
 1. [简介](#简介)
@@ -60,6 +60,7 @@
 - **新增**：提示净化与安全约束：内置多层次安全防护，防止提示词注入攻击
 - **新增**：七种记忆口诀类型：支持mnemonic、analogy、speed、knowledgeSummary、cheatSheet等类型
 - **新增**：变体种子参数支持：实现基于种子的稳定题目变体生成
+- **新增**：温度控制机制：针对不同任务设置合适的生成温度，平衡稳定性和创造性
 - 性能优化与成本控制：缓存策略、查询索引与批处理
 - 调试工具与效果评估：分类覆盖率校验、统计指标与前端 API 客户端
 
@@ -861,7 +862,7 @@ SCHEMA --> SCHEMA_SQL
   - 使用分类脚本生成分类文件，并通过覆盖率校验函数验证
 - 前端请求失败
   - 使用统一 API 客户端封装 fetch，错误时抛出异常，便于定位
-  - **新增**：检查SSE流式请求头设置（Accept: text/event-stream）
+  - **新增**：检查SSE流式请求头设置（Accept: text-event-stream）
   - **新增**：验证SSE事件解析是否正确
   - **新增**：检查流式内容回调函数是否正常执行
   - **新增**：验证错误事件处理机制

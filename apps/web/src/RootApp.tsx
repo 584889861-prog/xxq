@@ -171,7 +171,10 @@ function RootAppContent() {
           <Dashboard
             stats={stats}
             categories={categories}
+            onError={setErrorMessage}
+            onOpenStats={() => history.push(getViewPath('stats'))}
             onRefresh={refreshDashboard}
+            onStartPractice={startPractice}
           />
         )}
         {(activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && renderPracticeView(activeView)}
