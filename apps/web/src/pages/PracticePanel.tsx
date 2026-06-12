@@ -35,6 +35,8 @@ import {
   AI_EXPLAIN_QUICK_PROMPTS,
   AI_MEMORY_ACTIONS,
   ANSWER_SUBMIT_SHORTCUT_KEY,
+  BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE,
+  BACK_TOP_MOBILE_FLOATING_ACTION_BOTTOM_OFFSET,
   INTERACTION_PREVIEW_LIMIT,
   NEXT_QUESTION_SHORTCUT_KEY,
   PREVIOUS_QUESTION_SHORTCUT_KEY,
@@ -124,6 +126,7 @@ const QUESTION_CONTEXT_PREVIEW_LIMIT = 118;
 const QUESTION_SWIPE_MIN_DISTANCE_PX = 72;
 const QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX = 96;
 const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
+const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
 
 export function PracticePanel({
   practiceState,
@@ -167,12 +170,15 @@ export function PracticePanel({
   const [isResettingPracticeProgress, setIsResettingPracticeProgress] = useState(false);
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
   const [answerDetailLoadingQuestionId, setAnswerDetailLoadingQuestionId] = useState<number | null>(null);
+  const [shouldShowMobileQuestionBar, setShouldShowMobileQuestionBar] = useState(false);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
   const answerSubmitLockRef = useRef(false);
   const answerRevealRequestQuestionIdRef = useRef<number | null>(null);
   const questionSwipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const currentQuestionNumberButtonRef = useRef<HTMLButtonElement | null>(null);
+  const primaryQuestionActionsRef = useRef<HTMLDivElement | null>(null);
+  const scheduleMobileQuestionBarVisibilityUpdateRef = useRef<(() => void) | null>(null);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
   const isMemorizeMode = practiceState.runMode === 'memorize';
@@ -200,6 +206,65 @@ export function PracticePanel({
   useEffect(() => {
     savePracticeSettings(practiceSettings);
   }, [practiceSettings]);
+
+  useEffect(() => {
+    const primaryQuestionActionsElement = primaryQuestionActionsRef.current;
+    if (!isMobile || primaryQuestionActionsElement === null) {
+      setShouldShowMobileQuestionBar(false);
+      return;
+    }
+    const observedPrimaryQuestionActions: HTMLDivElement = primaryQuestionActionsElement;
+
+    let animationFrameId: number | null = null;
+
+    function updateMobileQuestionBarVisibility() {
+      animationFrameId = null;
+      const actionBounds = observedPrimaryQuestionActions.getBoundingClientRect();
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      const usableViewportBottom = viewportHeight - MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX;
+      const isPrimaryActionVisible = actionBounds.bottom > 0 && actionBounds.top < usableViewportBottom;
+      setShouldShowMobileQuestionBar(!isPrimaryActionVisible);
+    }
+
+    function scheduleVisibilityUpdate() {
+      if (animationFrameId !== null) {
+        return;
+      }
+      animationFrameId = window.requestAnimationFrame(updateMobileQuestionBarVisibility);
+    }
+
+    const resizeObserver = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(scheduleVisibilityUpdate);
+
+    scheduleMobileQuestionBarVisibilityUpdateRef.current = scheduleVisibilityUpdate;
+    scheduleVisibilityUpdate();
+    resizeObserver?.observe(observedPrimaryQuestionActions);
+
+    return () => {
+      scheduleMobileQuestionBarVisibilityUpdateRef.current = null;
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+      resizeObserver?.disconnect();
+    };
+  }, [currentQuestion?.id, isMobile]);
+
+  useEffect(() => {
+    if (!isMobile || !shouldShowMobileQuestionBar) {
+      document.documentElement.style.removeProperty(BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE);
+      return;
+    }
+
+    document.documentElement.style.setProperty(
+      BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE,
+      `${BACK_TOP_MOBILE_FLOATING_ACTION_BOTTOM_OFFSET}px`,
+    );
+
+    return () => {
+      document.documentElement.style.removeProperty(BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE);
+    };
+  }, [isMobile, shouldShowMobileQuestionBar]);
 
   useEffect(() => {
     setAiContent('');
@@ -269,6 +334,12 @@ export function PracticePanel({
   }
 
   useWindowEvent('keydown', handlePracticeKeyDown, Boolean(currentQuestion && (isSpeedMode || isMemorizeMode)));
+  useWindowEvent('scroll', handleMobileViewportChange, isMobile);
+  useWindowEvent('resize', handleMobileViewportChange, isMobile);
+
+  function handleMobileViewportChange() {
+    scheduleMobileQuestionBarVisibilityUpdateRef.current?.();
+  }
 
   function resetStudyModeRevealState() {
     answerRevealRequestQuestionIdRef.current = null;
@@ -979,7 +1050,7 @@ export function PracticePanel({
             revealOptions={shouldRevealOptions}
             onSelectedAnswersChange={handleSelectedAnswersChange}
           />
-          <div className="primaryQuestionActions">
+          <div className="primaryQuestionActions" ref={primaryQuestionActionsRef}>
             <AntdButton
               className="primaryPreviousButton"
               disabled={previousQuestionIndex === null}
@@ -1177,23 +1248,25 @@ export function PracticePanel({
           />
         </div>
       </div>
-      <div className="mobileQuestionBar">
-        <AntdButton className="mobilePreviousButton" disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => void goToAdjacentQuestion(-1)}>
-          上一题
-        </AntdButton>
-        {shouldShowManualSubmitButton ? (
-          <AntdButton className="mobileSubmitButton" disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting} icon={<CheckCircleOutlined />} onClick={() => void submitAnswer()}>
-            确定
+      {isMobile && shouldShowMobileQuestionBar && (
+        <div className="mobileQuestionBar">
+          <AntdButton className="mobilePreviousButton" disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => void goToAdjacentQuestion(-1)}>
+            上一题
           </AntdButton>
-        ) : (
-          <AntdButton className="mobileRevealButton" disabled={!canShowAnswerDrawer && !isCurrentAutoSubmitQuestion} icon={<BookOutlined />} onClick={openAnswerDrawer}>
-            解析
+          {shouldShowManualSubmitButton ? (
+            <AntdButton className="mobileSubmitButton" disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting} icon={<CheckCircleOutlined />} onClick={() => void submitAnswer()}>
+              确定
+            </AntdButton>
+          ) : (
+            <AntdButton className="mobileRevealButton" disabled={!canShowAnswerDrawer && !isCurrentAutoSubmitQuestion} icon={<BookOutlined />} onClick={openAnswerDrawer}>
+              解析
+            </AntdButton>
+          )}
+          <AntdButton className="mobileNextButton" type="primary" disabled={nextQuestionIndex === null && !canSubmitCurrentQuestionBeforeNavigation()} loading={isAnswerSubmitting} onClick={() => void goToAdjacentQuestion(1)}>
+            下一题 <RightOutlined />
           </AntdButton>
-        )}
-        <AntdButton className="mobileNextButton" type="primary" disabled={nextQuestionIndex === null && !canSubmitCurrentQuestionBeforeNavigation()} loading={isAnswerSubmitting} onClick={() => void goToAdjacentQuestion(1)}>
-          下一题 <RightOutlined />
-        </AntdButton>
-      </div>
+        </div>
+      )}
       <Drawer
         className="mobileAnswerSheet"
         title="答案与解析"

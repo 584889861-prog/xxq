@@ -4,6 +4,7 @@ import { history, useLocation } from '@@/exports';
 import { PRACTICE_LAUNCH_PROFILES, type PracticeLimitKey, type PublicAppConfig } from '@xqq-study/shared';
 import {
   BACK_TOP_DESKTOP_BOTTOM_OFFSET,
+  BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE,
   BACK_TOP_MOBILE_BOTTOM_OFFSET,
   BACK_TOP_RIGHT_OFFSET,
   BACK_TOP_VISIBILITY_HEIGHT,
@@ -250,7 +251,9 @@ function RootAppContent() {
           visibilityHeight={BACK_TOP_VISIBILITY_HEIGHT}
           style={{
             right: BACK_TOP_RIGHT_OFFSET,
-            bottom: isMobile ? BACK_TOP_MOBILE_BOTTOM_OFFSET : BACK_TOP_DESKTOP_BOTTOM_OFFSET,
+            bottom: isMobile
+              ? `var(${BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE}, ${BACK_TOP_MOBILE_BOTTOM_OFFSET}px)`
+              : BACK_TOP_DESKTOP_BOTTOM_OFFSET,
           }}
         />
         {practiceLaunchConfig && (

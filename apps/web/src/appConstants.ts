@@ -33,6 +33,8 @@ export const BACK_TOP_VISIBILITY_HEIGHT = 240;
 export const BACK_TOP_RIGHT_OFFSET = 20;
 export const BACK_TOP_DESKTOP_BOTTOM_OFFSET = 32;
 export const BACK_TOP_MOBILE_BOTTOM_OFFSET = 96;
+export const BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE = '--xqq-mobile-back-top-bottom';
+export const BACK_TOP_MOBILE_FLOATING_ACTION_BOTTOM_OFFSET = 154;
 export const CHART_COLORS = {
   progress: '#16736f',
   accuracy: '#c9792f',
