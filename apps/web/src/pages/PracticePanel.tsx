@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOutlined,
   CheckCircleOutlined,
@@ -60,6 +60,7 @@ import {
   isKeyboardEventFromTextInput,
   speakText,
 } from '../utils/questionHelpers';
+import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
 
 type InteractionType = 'notes' | 'feedback' | 'comments';
 type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
@@ -77,6 +78,10 @@ type QuestionNavigationItem = {
 type PracticeFilterOption = {
   value: string;
   label: string;
+};
+type SubmitAnswerOptions = {
+  advanceAfterSubmit?: boolean;
+  answers?: string[];
 };
 
 const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
@@ -111,6 +116,14 @@ const PRACTICE_STATUS_FILTER_OPTIONS: Array<{ value: PracticeStatusFilter; label
 ];
 const PERCENT_DENOMINATOR = 100;
 const MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD = 2;
+const QUESTION_IMAGE_PREFETCH_LOOKAHEAD = 2;
+const QUESTION_IMAGE_PREFETCH_LOOKBEHIND = 1;
+const QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION = 8;
+const QUESTION_IMAGE_PREFETCH_MAX_TOTAL_IMAGES = 12;
+const QUESTION_CONTEXT_PREVIEW_LIMIT = 118;
+const QUESTION_SWIPE_MIN_DISTANCE_PX = 72;
+const QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX = 96;
+const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
 
 export function PracticePanel({
   practiceState,
@@ -153,14 +166,18 @@ export function PracticePanel({
   const [isAnswerSubmitting, setIsAnswerSubmitting] = useState(false);
   const [isResettingPracticeProgress, setIsResettingPracticeProgress] = useState(false);
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
+  const [answerDetailLoadingQuestionId, setAnswerDetailLoadingQuestionId] = useState<number | null>(null);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
-  const questionDetailRequestIdsRef = useRef<Set<number>>(new Set());
+  const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
+  const answerSubmitLockRef = useRef(false);
+  const answerRevealRequestQuestionIdRef = useRef<number | null>(null);
+  const questionSwipeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const currentQuestionNumberButtonRef = useRef<HTMLButtonElement | null>(null);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
   const isMemorizeMode = practiceState.runMode === 'memorize';
   const isSpeedMode = practiceState.runMode === 'speed';
-  const isFetchedMemorizeDetail = isMemorizeMode && Boolean(answeredQuestion);
-  const hasSubmittedAnswer = Boolean(answeredQuestion) && !isFetchedMemorizeDetail;
+  const hasSubmittedAnswer = Boolean(answeredQuestion);
 
   useEffect(() => {
     setCurrentIndex(0);
@@ -176,6 +193,7 @@ export function PracticePanel({
     setQuestionDetailCache({});
     setShowBatchAnswers(false);
     setIsAnswerDrawerOpen(false);
+    setAnswerDetailLoadingQuestionId(null);
     resetStudyModeRevealState();
   }, [practiceState.session.id]);
 
@@ -192,6 +210,7 @@ export function PracticePanel({
     }
     setInteractions(interactionCache[currentQuestion.id] ?? null);
     warmQuestionSideData(currentIndex);
+    warmNearbyQuestionImages(currentIndex);
   }, [currentQuestion?.id, currentIndex, isMemorizeMode, practiceState.session.id]);
 
   function handlePracticeKeyDown(event: KeyboardEvent) {
@@ -215,12 +234,12 @@ export function PracticePanel({
 
     if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
       event.preventDefault();
-      goToAdjacentQuestion(1);
+      void goToAdjacentQuestion(1);
       return;
     }
     if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
       event.preventDefault();
-      goToAdjacentQuestion(-1);
+      void goToAdjacentQuestion(-1);
       return;
     }
     if (normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY && isSpeedMode && selectedAnswers.length > 0 && !hasSubmittedAnswer) {
@@ -245,13 +264,14 @@ export function PracticePanel({
           : [...currentAnswers, targetOption.key]
       ));
     } else {
-      setSelectedAnswers(currentQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
+      handleSelectedAnswersChange(currentQuestion.type === '判断' ? [targetOption.text] : [targetOption.key]);
     }
   }
 
   useWindowEvent('keydown', handlePracticeKeyDown, Boolean(currentQuestion && (isSpeedMode || isMemorizeMode)));
 
   function resetStudyModeRevealState() {
+    answerRevealRequestQuestionIdRef.current = null;
     setIsAnswerRevealed(false);
     setIsExplanationRevealed(false);
     setAreOptionsRevealed(false);
@@ -277,7 +297,12 @@ export function PracticePanel({
     return targetIndex;
   }
 
-  function goToAdjacentQuestion(step: -1 | 1) {
+  async function goToAdjacentQuestion(step: -1 | 1) {
+    if (step === 1 && canSubmitCurrentQuestionBeforeNavigation()) {
+      await submitAnswer({ advanceAfterSubmit: true });
+      return;
+    }
+
     const adjacentQuestionIndex = getAdjacentQuestionIndex(step);
     if (adjacentQuestionIndex === null) {
       return;
@@ -302,10 +327,47 @@ export function PracticePanel({
     }));
   }
 
-  async function submitAnswer() {
-    if (!currentQuestion) {
+  function canSubmitCurrentQuestionBeforeNavigation(): boolean {
+    return Boolean(
+      currentQuestion
+      && !isMemorizeMode
+      && !hasSubmittedAnswer
+      && !isAnswerSubmitting
+      && !isAnswerRevealed
+      && !isExplanationRevealed
+      && hasSelectedAnswer(currentQuestion, selectedAnswers)
+    );
+  }
+
+  function handleSelectedAnswersChange(nextSelectedAnswers: string[]) {
+    setSelectedAnswers(nextSelectedAnswers);
+    if (!currentQuestion || currentQuestion.type === '多选' || !shouldAutoSubmitSelection()) {
       return;
     }
+    void submitAnswer({ answers: nextSelectedAnswers });
+  }
+
+  function shouldAutoSubmitSelection(): boolean {
+    return Boolean(
+      currentQuestion
+      && !isMemorizeMode
+      && !hasSubmittedAnswer
+      && !isAnswerSubmitting
+      && !isAnswerRevealed
+      && !isExplanationRevealed
+      && (currentQuestion.type === '单选' || currentQuestion.type === '判断')
+    );
+  }
+
+  async function submitAnswer(options: SubmitAnswerOptions = {}) {
+    if (!currentQuestion || answerSubmitLockRef.current) {
+      return;
+    }
+    const answersForSubmission = options.answers ?? selectedAnswers;
+    if (!hasSelectedAnswer(currentQuestion, answersForSubmission)) {
+      return;
+    }
+    answerSubmitLockRef.current = true;
     setIsAnswerSubmitting(true);
     try {
       const response = await apiRequest<{ result: { isCorrect: boolean }; question: StudyQuestion; state: StudyQuestion['state'] }>(
@@ -314,7 +376,7 @@ export function PracticePanel({
           method: 'POST',
           body: JSON.stringify({
             questionId: currentQuestion.id,
-            answers: selectedAnswers,
+            answers: answersForSubmission,
             elapsedSeconds: 0,
           }),
         },
@@ -328,6 +390,11 @@ export function PracticePanel({
         return;
       }
       refreshDashboardInBackground();
+      if (options.advanceAfterSubmit) {
+        showAnswerResultMessage(response.result.isCorrect, getAdjacentQuestionIndex(1) !== null);
+        window.setTimeout(goToNextQuestionOrFinish, SPEED_MODE_NEXT_DELAY_MS);
+        return;
+      }
       if (isSpeedMode || (response.result.isCorrect && practiceSettings.autoAdvanceOnCorrect)) {
         message.success(
           response.result.isCorrect && currentIndex < practiceState.questions.length - 1
@@ -352,8 +419,17 @@ export function PracticePanel({
       message.error(errorMessage);
       onError(errorMessage);
     } finally {
+      answerSubmitLockRef.current = false;
       setIsAnswerSubmitting(false);
     }
+  }
+
+  function showAnswerResultMessage(isCorrect: boolean, willAdvance: boolean): void {
+    if (isCorrect) {
+      message.success(willAdvance ? '答对了，已保存并进入下一题' : '答对了');
+      return;
+    }
+    message.warning(willAdvance ? '答错了，已保存并进入下一题' : '答错了');
   }
 
   async function refreshResolvedWrongPracticeQueue() {
@@ -417,7 +493,7 @@ export function PracticePanel({
     }
     const updatedState = await updateState(currentQuestion.id, { mastery });
     if (updatedState && (isMemorizeMode || isSpeedMode)) {
-      goToAdjacentQuestion(1);
+      void goToAdjacentQuestion(1);
     }
   }
 
@@ -462,23 +538,97 @@ export function PracticePanel({
   }
 
   function loadQuestionDetail(targetQuestion: StudyQuestion) {
-    if (
-      questionDetailCache[targetQuestion.id]
-      || answeredQuestions[targetQuestion.id]
-      || questionDetailRequestIdsRef.current.has(targetQuestion.id)
-    ) {
+    void ensureQuestionDetail(targetQuestion).catch(() => undefined);
+  }
+
+  function warmNearbyQuestionImages(anchorIndex: number) {
+    const nearbyQuestions = getNearbyQuestionsForImagePrefetch(anchorIndex);
+    if (nearbyQuestions.length === 0) {
       return;
     }
-    questionDetailRequestIdsRef.current.add(targetQuestion.id);
-    void apiRequest<{ question: StudyQuestion }>(`/api/questions/${targetQuestion.id}`)
-      .then((response) => {
-        setQuestionDetailCache((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response.question });
-        setAnsweredQuestions((current) => current[targetQuestion.id] ? current : { ...current, [targetQuestion.id]: response.question });
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        questionDetailRequestIdsRef.current.delete(targetQuestion.id);
+
+    scheduleQuestionImagePrefetch(nearbyQuestions, {
+      maxImagesPerQuestion: QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION,
+      maxTotalImages: QUESTION_IMAGE_PREFETCH_MAX_TOTAL_IMAGES,
+    });
+
+    const nearbyDetailRequests = nearbyQuestions.map((targetQuestion) => ensureQuestionDetail(targetQuestion).catch(() => targetQuestion));
+    void Promise.all(nearbyDetailRequests).then((detailedQuestions) => {
+      scheduleQuestionImagePrefetch(detailedQuestions, {
+        maxImagesPerQuestion: QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION,
+        maxTotalImages: QUESTION_IMAGE_PREFETCH_MAX_TOTAL_IMAGES,
       });
+    });
+  }
+
+  function getNearbyQuestionsForImagePrefetch(anchorIndex: number) {
+    const nearbyQuestions: StudyQuestion[] = [];
+    const startIndex = Math.max(0, anchorIndex - QUESTION_IMAGE_PREFETCH_LOOKBEHIND);
+    const endIndex = Math.min(practiceState.questions.length - 1, anchorIndex + QUESTION_IMAGE_PREFETCH_LOOKAHEAD);
+
+    for (let questionIndex = startIndex; questionIndex <= endIndex; questionIndex += 1) {
+      const targetQuestion = practiceState.questions[questionIndex];
+      if (targetQuestion) {
+        nearbyQuestions.push(questionDetailCache[targetQuestion.id] ?? answeredQuestions[targetQuestion.id] ?? targetQuestion);
+      }
+    }
+
+    return nearbyQuestions;
+  }
+
+  function ensureQuestionDetail(targetQuestion: StudyQuestion): Promise<StudyQuestion> {
+    const cachedQuestion = questionDetailCache[targetQuestion.id] ?? answeredQuestions[targetQuestion.id];
+    if (hasQuestionAnswerDetail(cachedQuestion)) {
+      return Promise.resolve(cachedQuestion);
+    }
+
+    const existingRequest = questionDetailRequestsRef.current.get(targetQuestion.id);
+    if (existingRequest) {
+      return existingRequest;
+    }
+
+    const requestPromise = apiRequest<{ question: StudyQuestion }>(`/api/questions/${targetQuestion.id}`)
+      .then((response) => {
+        setQuestionDetailCache((current) => (
+          hasQuestionAnswerDetail(current[targetQuestion.id])
+            ? current
+            : { ...current, [targetQuestion.id]: response.question }
+        ));
+        return response.question;
+      })
+      .finally(() => {
+        questionDetailRequestsRef.current.delete(targetQuestion.id);
+      });
+    questionDetailRequestsRef.current.set(targetQuestion.id, requestPromise);
+    return requestPromise;
+  }
+
+  async function revealCurrentAnswer() {
+    if (!currentQuestion) {
+      return;
+    }
+
+    const targetQuestion = currentQuestion;
+    answerRevealRequestQuestionIdRef.current = targetQuestion.id;
+    setAnswerMode('immediate');
+    setAnswerDetailLoadingQuestionId(targetQuestion.id);
+    try {
+      await ensureQuestionDetail(targetQuestion);
+      if (answerRevealRequestQuestionIdRef.current !== targetQuestion.id) {
+        return;
+      }
+      setIsAnswerRevealed(true);
+      setIsExplanationRevealed(true);
+      setIsAnswerDrawerOpen(isMobile);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '加载答案失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    } finally {
+      setAnswerDetailLoadingQuestionId((currentQuestionId) => (
+        currentQuestionId === targetQuestion.id ? null : currentQuestionId
+      ));
+    }
   }
 
   async function addInteraction() {
@@ -589,7 +739,7 @@ export function PracticePanel({
         isAnswered: Boolean(answerResult) || questionState.answeredCount > 0,
         isWrong: answerResult?.isCorrect === false || questionState.wrongCount > 0,
       };
-    })
+    }).sort(compareQuestionNavigationItems)
   ), [answerResults, answeredQuestions, practiceState.questions, questionStateOverrides]);
   const chapterFilterOptions = useMemo(
     () => createPracticeFilterOptions(practiceState.questions.map((question) => question.chapter), '全部章节'),
@@ -648,6 +798,16 @@ export function PracticePanel({
     goToQuestion(firstFilteredQuestion.index);
   }, [currentIndex, filteredQuestionNavigationItems]);
 
+  useEffect(() => {
+    if (!isQuestionSheetOpen || !currentQuestionNumberButtonRef.current) {
+      return;
+    }
+    currentQuestionNumberButtonRef.current.scrollIntoView({
+      block: 'center',
+      inline: 'center',
+    });
+  }, [currentIndex, isQuestionSheetOpen, filteredQuestionNavigationItems]);
+
   if (!currentQuestion) {
     return (
       <>
@@ -664,19 +824,28 @@ export function PracticePanel({
     );
   }
 
+  const currentQuestionDetail = questionDetailCache[currentQuestion.id];
   const displayQuestion = answeredQuestion ?? {
     ...currentQuestion,
+    ...(currentQuestionDetail ?? {}),
     state: questionStateOverrides[currentQuestion.id] ?? currentQuestion.state,
   };
   const masteryLevel = getMasteryLevel(displayQuestion);
-  const shouldShowViewerAnswer = shouldShowAnswer || isMemorizeMode;
+  const hasRevealedCurrentAnswer = isAnswerRevealed || isExplanationRevealed;
+  const shouldShowViewerAnswer = shouldShowAnswer || isMemorizeMode || hasRevealedCurrentAnswer;
   const shouldRevealAnswer = shouldShowAnswer || isAnswerRevealed || memorizeDisplayMode === 'answerFirst';
   const shouldRevealExplanation = shouldShowAnswer || isExplanationRevealed;
   const shouldRevealOptions = !isMemorizeMode || memorizeDisplayMode !== 'optionsMasked' || areOptionsRevealed;
-  const canSubmitAnswer = hasSelectedAnswer(displayQuestion, selectedAnswers);
-  const canShowAnswerDrawer = isMemorizeMode || hasSubmittedAnswer || showBatchAnswers;
+  const shouldDisableAnswerControl = hasSubmittedAnswer || isMemorizeMode || hasRevealedCurrentAnswer;
+  const shouldUseSubmitAction = !isMemorizeMode && !hasSubmittedAnswer && !hasRevealedCurrentAnswer;
+  const canSubmitAnswer = shouldUseSubmitAction && hasSelectedAnswer(displayQuestion, selectedAnswers);
+  const canShowAnswerDrawer = isMemorizeMode || hasSubmittedAnswer || showBatchAnswers || hasRevealedCurrentAnswer;
+  const isCurrentAnswerDetailLoading = answerDetailLoadingQuestionId === currentQuestion.id;
   const previousQuestionIndex = getAdjacentQuestionIndex(-1);
   const nextQuestionIndex = getAdjacentQuestionIndex(1);
+  const isCurrentAutoSubmitQuestion = shouldUseSubmitAction && isAutoSubmitQuestion(displayQuestion);
+  const shouldShowManualSubmitButton = shouldUseSubmitAction && !isCurrentAutoSubmitQuestion;
+  const questionContextPreview = createQuestionContextPreview(displayQuestion);
 
   function openAnswerDrawer() {
     if (isMemorizeMode) {
@@ -684,6 +853,9 @@ export function PracticePanel({
       setIsExplanationRevealed(true);
     } else if (answerMode === 'batch') {
       setShowBatchAnswers(true);
+    } else {
+      setIsAnswerRevealed(true);
+      setIsExplanationRevealed(true);
     }
     setIsAnswerDrawerOpen(true);
   }
@@ -699,6 +871,43 @@ export function PracticePanel({
       return;
     }
     message.warning(`当前筛选没有题号 #${jumpQuestionNumber}`);
+  }
+
+  function handleQuestionTouchStart(event: TouchEvent<HTMLDivElement>) {
+    if (!isMobile || event.touches.length === 0 || isTouchFromInteractiveElement(event.target)) {
+      return;
+    }
+    const touch = event.touches.item(0);
+    if (!touch) {
+      return;
+    }
+    questionSwipeStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleQuestionTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const swipeStartPosition = questionSwipeStartRef.current;
+    questionSwipeStartRef.current = null;
+    if (!isMobile || !swipeStartPosition || event.changedTouches.length === 0) {
+      return;
+    }
+
+    const touch = event.changedTouches.item(0);
+    if (!touch) {
+      return;
+    }
+    const horizontalDistance = touch.clientX - swipeStartPosition.x;
+    const verticalDistance = touch.clientY - swipeStartPosition.y;
+    const absoluteHorizontalDistance = Math.abs(horizontalDistance);
+    const absoluteVerticalDistance = Math.abs(verticalDistance);
+    if (
+      absoluteHorizontalDistance < QUESTION_SWIPE_MIN_DISTANCE_PX
+      || absoluteVerticalDistance > QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX
+      || absoluteHorizontalDistance < absoluteVerticalDistance * QUESTION_SWIPE_DIRECTION_RATIO
+    ) {
+      return;
+    }
+
+    void goToAdjacentQuestion(horizontalDistance < 0 ? 1 : -1);
   }
 
   return (
@@ -719,218 +928,269 @@ export function PracticePanel({
         onResetPracticeProgress={resetPracticeProgress}
       />
       <div className="practiceWorkspace">
-      <PracticeNavigationPanel
-        activeChapterFilter={activeChapterFilter}
-        activeStatusFilter={activeStatusFilter}
-        activeTypeFilter={activeTypeFilter}
-        answeredCount={answeredInCurrentGroupCount}
-        answeredProgressPercent={answeredProgressPercent}
-        chapterFilterOptions={chapterFilterOptions}
-        currentIndex={currentIndex}
-        currentDisplayPosition={currentDisplayPosition}
-        currentQuestionNumber={displayQuestion.questionNumber}
-        currentPositionPercent={currentPositionPercent}
-        displayTotalCount={displayTotalCount}
-        filteredQuestionNavigationItems={filteredQuestionNavigationItems}
-        jumpQuestionNumber={jumpQuestionNumber}
-        maxQuestionNumber={maxQuestionNumber}
-        typeFilterOptions={typeFilterOptions}
-        onChapterFilterChange={(value) => {
-          setActiveChapterFilter(value);
-          setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
-          setJumpQuestionNumber(null);
-        }}
-        onJumpQuestionNumberChange={setJumpQuestionNumber}
-        onQuestionSelect={goToQuestion}
-        onStatusFilterChange={setActiveStatusFilter}
-        onTypeFilterChange={setActiveTypeFilter}
-        onJump={jumpToQuestionNumber}
-        onOpenQuestionSheet={() => setIsQuestionSheetOpen(true)}
-      />
-      <div className="practiceQuestionColumn">
-      <QuestionViewer
-        question={displayQuestion}
-        selectedAnswers={selectedAnswers}
-        answered={shouldShowViewerAnswer}
-        displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
-        revealAnswer={shouldRevealAnswer}
-        revealExplanation={shouldRevealExplanation}
-        revealOptions={shouldRevealOptions}
-        onSelectedAnswersChange={setSelectedAnswers}
-      />
-      <div className="toolbarLine">
-        {isMemorizeMode ? (
-          <Segmented
-            value={memorizeDisplayMode}
-            options={['questionFirst', 'answerFirst', 'optionsMasked', 'answerMasked', 'explanationMasked']}
-            labels={{
-              questionFirst: '题干',
-              answerFirst: '答案反推',
-              optionsMasked: '遮选项',
-              answerMasked: '遮答案',
-              explanationMasked: '遮解析'
-            }}
-            onChange={(value) => {
-              setMemorizeDisplayMode(value as MemorizeDisplayMode);
-              resetStudyModeRevealState();
-            }}
+        <PracticeNavigationPanel
+          activeChapterFilter={activeChapterFilter}
+          activeStatusFilter={activeStatusFilter}
+          activeTypeFilter={activeTypeFilter}
+          answeredCount={answeredInCurrentGroupCount}
+          answeredProgressPercent={answeredProgressPercent}
+          chapterFilterOptions={chapterFilterOptions}
+          currentIndex={currentIndex}
+          currentDisplayPosition={currentDisplayPosition}
+          currentQuestionNumber={displayQuestion.questionNumber}
+          currentPositionPercent={currentPositionPercent}
+          displayTotalCount={displayTotalCount}
+          filteredQuestionNavigationItems={filteredQuestionNavigationItems}
+          jumpQuestionNumber={jumpQuestionNumber}
+          maxQuestionNumber={maxQuestionNumber}
+          typeFilterOptions={typeFilterOptions}
+          onChapterFilterChange={(value) => {
+            setActiveChapterFilter(value);
+            setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
+            setJumpQuestionNumber(null);
+          }}
+          onJumpQuestionNumberChange={setJumpQuestionNumber}
+          onQuestionSelect={goToQuestion}
+          onStatusFilterChange={setActiveStatusFilter}
+          onTypeFilterChange={setActiveTypeFilter}
+          onJump={jumpToQuestionNumber}
+          onOpenQuestionSheet={() => setIsQuestionSheetOpen(true)}
+        />
+        <div
+          className="practiceQuestionColumn"
+          onTouchStart={handleQuestionTouchStart}
+          onTouchEnd={handleQuestionTouchEnd}
+        >
+          <QuestionContextBar
+            question={displayQuestion}
+            currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
+            displayTotalCount={displayTotalCount || practiceState.questions.length}
+            preview={questionContextPreview}
           />
-        ) : (
-          <Segmented value={answerMode} options={['immediate', 'batch']} labels={{ immediate: '立即看答案', batch: '整组看答案' }} onChange={(value) => setAnswerMode(value as 'immediate' | 'batch')} />
-        )}
-        {isMemorizeMode && (
-          <div className="revealActions">
-            <IconButton label="显示答案" icon={<CheckCircleOutlined />} onClick={() => setIsAnswerRevealed(true)} />
-            <IconButton label="显示解析" icon={<BookOutlined />} onClick={() => setIsExplanationRevealed(true)} />
-            {memorizeDisplayMode === 'optionsMasked' && <IconButton label="显示选项" icon={<UnorderedListOutlined />} onClick={() => setAreOptionsRevealed(true)} />}
-          </div>
-        )}
-        {isSpeedMode && <span className="shortcutHint">A/B/C/D 选项 · Enter 提交 · 方向键切题</span>}
-        {!isMemorizeMode && answerMode === 'batch' && (
-          <IconButton label="显示整组答案" icon={<BookOutlined />} onClick={() => setShowBatchAnswers(true)} />
-        )}
-      </div>
-      <div className="memoryStrip">
-        <span>熟练度 {masteryLevel.score}：{masteryLevel.label}</span>
-        <span>答对 {displayQuestion.state.correctCount} 次</span>
-        <span>连续答错 {displayQuestion.state.wrongCount} 次</span>
-        <span>下次复习 {displayQuestion.state.nextReviewAt ? displayQuestion.state.nextReviewAt.slice(0, 10) : '待安排'}</span>
-      </div>
-      <div className="questionActions">
-        <IconButton
-          label={displayQuestion.state.isFavorite ? '取消收藏' : '收藏'}
-          icon={<StarOutlined />}
-          onClick={() => {
-            void updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite });
-          }}
-        />
-        <IconButton
-          label={displayQuestion.state.isImportant ? '取消重点' : '重点题'}
-          icon={<FlagOutlined />}
-          onClick={() => {
-            void updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant });
-          }}
-        />
-        <Segmented
-          value={displayQuestion.state.mastery ?? ''}
-          options={['掌握', '模糊', '不会']}
-          onChange={(value) => updateState(displayQuestion.id, { mastery: value })}
-        />
-        {(isMemorizeMode || isSpeedMode) && (
-          <>
-            <AntdButton onClick={() => markMastery('掌握')}>会了</AntdButton>
-            <AntdButton onClick={() => markMastery('模糊')}>模糊</AntdButton>
-            <AntdButton onClick={() => markMastery('不会')}>不会</AntdButton>
-          </>
-        )}
-        {!hasSubmittedAnswer && !isMemorizeMode && (
-          <AntdButton className="desktopSubmitButton" type="primary" icon={<CheckCircleOutlined />} onClick={submitAnswer} disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting}>
-            确定
-          </AntdButton>
-        )}
-        <AntdButton
-          className="desktopInlinePagerButton"
-          disabled={previousQuestionIndex === null}
-          icon={<LeftOutlined />}
-          onClick={() => goToAdjacentQuestion(-1)}
-        >
-          上一题
-        </AntdButton>
-        <AntdButton
-          className="desktopInlinePagerButton"
-          disabled={nextQuestionIndex === null}
-          onClick={() => goToAdjacentQuestion(1)}
-        >
-          下一题 <RightOutlined />
-        </AntdButton>
-      </div>
-      <div className="pager practicePager">
-        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => goToAdjacentQuestion(-1)}>
-          上一题
-        </AntdButton>
-        <AntdButton
-          disabled={nextQuestionIndex === null}
-          onClick={() => goToAdjacentQuestion(1)}
-        >
-          下一题 <RightOutlined />
-        </AntdButton>
-      </div>
-      <Collapse
-        className="assistPanel"
-        items={[{
-          key: 'assist',
-          label: (
-            <div className="assistPanelHeader">
-              <span>AI 辅助与笔记</span>
-              <small>{aiContent ? '已生成内容' : '讲题、类似题、口诀、笔记'}</small>
-            </div>
-          ),
-          children: (
-            <>
-              <div className="assistActions">
-                <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
-                <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
-                <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
-                <IconButton label="语音读题" icon={<MessageOutlined />} onClick={() => speakText(displayQuestion.question)} />
-              </div>
-              <div className="assistQuickGrid">
-                {displayQuestion.options.map((option) => (
-                  <AntdButton key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
-                    {option.key} 对错
-                  </AntdButton>
-                ))}
-                {AI_EXPLAIN_QUICK_PROMPTS.map((item) => (
-                  <AntdButton key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</AntdButton>
-                ))}
-                {AI_MEMORY_ACTIONS.map((item) => (
-                  <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
-                ))}
-              </div>
-              <AiResult content={aiContent} isLoading={isAiLoading} />
-              <Tabs
-                className="interactionTabs"
-                activeKey={interactionType}
-                items={INTERACTION_TAB_ITEMS}
-                onChange={(value) => setInteractionType(value as InteractionType)}
-              />
-              <div className="interactionEditor">
-                <Input.TextArea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
-                <AntdButton type="primary" icon={<FormOutlined />} onClick={addInteraction}>
-                  保存{INTERACTION_TYPE_LABELS[interactionType]}
+          <QuestionViewer
+            question={displayQuestion}
+            selectedAnswers={selectedAnswers}
+            answered={shouldDisableAnswerControl}
+            showMeta={false}
+            showAnswerPanel={shouldShowViewerAnswer}
+            displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
+            revealAnswer={shouldRevealAnswer}
+            revealExplanation={shouldRevealExplanation}
+            revealOptions={shouldRevealOptions}
+            onSelectedAnswersChange={handleSelectedAnswersChange}
+          />
+          <div className="primaryQuestionActions">
+            <AntdButton
+              className="primaryPreviousButton"
+              disabled={previousQuestionIndex === null}
+              icon={<LeftOutlined />}
+              onClick={() => void goToAdjacentQuestion(-1)}
+            >
+              上一题
+            </AntdButton>
+            {shouldShowManualSubmitButton && (
+              <AntdButton
+                className="primarySubmitButton"
+                icon={<CheckCircleOutlined />}
+                onClick={() => void submitAnswer()}
+                disabled={!canSubmitAnswer || isAnswerSubmitting}
+                loading={isAnswerSubmitting}
+              >
+                确定
+              </AntdButton>
+            )}
+            {!isMemorizeMode && (
+              <AntdButton
+                className="primaryRevealButton"
+                icon={<BookOutlined />}
+                loading={isCurrentAnswerDetailLoading}
+                onClick={() => void revealCurrentAnswer()}
+              >
+                立即看答案
+              </AntdButton>
+            )}
+            {!isMemorizeMode && answerMode === 'batch' && (
+              <AntdButton className="primaryRevealButton" icon={<BookOutlined />} onClick={() => setShowBatchAnswers(true)}>
+                看整组答案
+              </AntdButton>
+            )}
+            {isMemorizeMode && (
+              <>
+                <AntdButton className="primaryRevealButton" icon={<CheckCircleOutlined />} onClick={() => setIsAnswerRevealed(true)}>
+                  显示答案
                 </AntdButton>
-              </div>
-              {interactions && (
-                <List
-                  className="interactionList"
-                  dataSource={[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, INTERACTION_PREVIEW_LIMIT)}
-                  locale={{ emptyText: '暂无互动记录' }}
-                  renderItem={(item) => (
-                    <List.Item key={`${item.id}-${item.createdAt}`}>
-                      {item.content}
-                    </List.Item>
+                <AntdButton className="primaryRevealButton" icon={<BookOutlined />} onClick={() => setIsExplanationRevealed(true)}>
+                  显示解析
+                </AntdButton>
+              </>
+            )}
+            <AntdButton
+              className="primaryNextButton"
+              type="primary"
+              disabled={nextQuestionIndex === null && !canSubmitCurrentQuestionBeforeNavigation()}
+              loading={isAnswerSubmitting}
+              onClick={() => void goToAdjacentQuestion(1)}
+            >
+              下一题 <RightOutlined />
+            </AntdButton>
+          </div>
+          <Collapse
+            className="questionSecondaryPanel"
+            items={[{
+              key: 'secondary',
+              label: (
+                <div className="secondaryPanelHeader">
+                  <span>题目标记</span>
+                  <small>题号、难度、收藏、重点、熟练度</small>
+                </div>
+              ),
+              children: (
+                <>
+                  <QuestionMetaStrip question={displayQuestion} />
+                  <div className="memoryStrip">
+                    <span>熟练度 {masteryLevel.score}：{masteryLevel.label}</span>
+                    <span>答对 {displayQuestion.state.correctCount} 次</span>
+                    <span>连续答错 {displayQuestion.state.wrongCount} 次</span>
+                    <span>下次复习 {displayQuestion.state.nextReviewAt ? displayQuestion.state.nextReviewAt.slice(0, 10) : '待安排'}</span>
+                  </div>
+                  <div className="questionActions">
+                    <IconButton
+                      label={displayQuestion.state.isFavorite ? '取消收藏' : '收藏'}
+                      icon={<StarOutlined />}
+                      onClick={() => {
+                        void updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite });
+                      }}
+                    />
+                    <IconButton
+                      label={displayQuestion.state.isImportant ? '取消重点' : '重点题'}
+                      icon={<FlagOutlined />}
+                      onClick={() => {
+                        void updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant });
+                      }}
+                    />
+                    <Segmented
+                      value={displayQuestion.state.mastery ?? ''}
+                      options={['掌握', '模糊', '不会']}
+                      onChange={(value) => updateState(displayQuestion.id, { mastery: value })}
+                    />
+                    {(isMemorizeMode || isSpeedMode) && (
+                      <>
+                        <AntdButton onClick={() => markMastery('掌握')}>会了</AntdButton>
+                        <AntdButton onClick={() => markMastery('模糊')}>模糊</AntdButton>
+                        <AntdButton onClick={() => markMastery('不会')}>不会</AntdButton>
+                      </>
+                    )}
+                  </div>
+                  <div className="toolbarLine">
+                    {isMemorizeMode ? (
+                      <Segmented
+                        value={memorizeDisplayMode}
+                        options={['questionFirst', 'answerFirst', 'optionsMasked', 'answerMasked', 'explanationMasked']}
+                        labels={{
+                          questionFirst: '题干',
+                          answerFirst: '答案反推',
+                          optionsMasked: '遮选项',
+                          answerMasked: '遮答案',
+                          explanationMasked: '遮解析'
+                        }}
+                        onChange={(value) => {
+                          setMemorizeDisplayMode(value as MemorizeDisplayMode);
+                          resetStudyModeRevealState();
+                        }}
+                      />
+                    ) : (
+                      <Segmented
+                        value={answerMode}
+                        options={['immediate', 'batch']}
+                        labels={{ immediate: '答后立即', batch: '整组查看' }}
+                        onChange={(value) => setAnswerMode(value as 'immediate' | 'batch')}
+                      />
+                    )}
+                    {isMemorizeMode && memorizeDisplayMode === 'optionsMasked' && (
+                      <IconButton label="显示选项" icon={<UnorderedListOutlined />} onClick={() => setAreOptionsRevealed(true)} />
+                    )}
+                    {isSpeedMode && <span className="shortcutHint">A/B/C/D 选项 · Enter 提交 · 方向键切题</span>}
+                  </div>
+                </>
+              ),
+            }]}
+          />
+          <Collapse
+            className="assistPanel"
+            items={[{
+              key: 'assist',
+              label: (
+                <div className="assistPanelHeader">
+                  <span>AI 辅助与笔记</span>
+                  <small>{aiContent ? '已生成内容' : '讲题、类似题、口诀、笔记'}</small>
+                </div>
+              ),
+              children: (
+                <>
+                  <div className="assistActions">
+                    <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
+                    <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
+                    <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
+                    <IconButton label="语音读题" icon={<MessageOutlined />} onClick={() => speakText(displayQuestion.question)} />
+                  </div>
+                  <div className="assistQuickGrid">
+                    {displayQuestion.options.map((option) => (
+                      <AntdButton key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
+                        {option.key} 对错
+                      </AntdButton>
+                    ))}
+                    {AI_EXPLAIN_QUICK_PROMPTS.map((item) => (
+                      <AntdButton key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</AntdButton>
+                    ))}
+                    {AI_MEMORY_ACTIONS.map((item) => (
+                      <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
+                    ))}
+                  </div>
+                  <AiResult content={aiContent} isLoading={isAiLoading} />
+                  <Tabs
+                    className="interactionTabs"
+                    activeKey={interactionType}
+                    items={INTERACTION_TAB_ITEMS}
+                    onChange={(value) => setInteractionType(value as InteractionType)}
+                  />
+                  <div className="interactionEditor">
+                    <Input.TextArea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
+                    <AntdButton type="primary" icon={<FormOutlined />} onClick={addInteraction}>
+                      保存{INTERACTION_TYPE_LABELS[interactionType]}
+                    </AntdButton>
+                  </div>
+                  {interactions && (
+                    <List
+                      className="interactionList"
+                      dataSource={[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, INTERACTION_PREVIEW_LIMIT)}
+                      locale={{ emptyText: '暂无互动记录' }}
+                      renderItem={(item) => (
+                        <List.Item key={`${item.id}-${item.createdAt}`}>
+                          {item.content}
+                        </List.Item>
+                      )}
+                    />
                   )}
-                />
-              )}
-            </>
-          ),
-        }]}
-      />
-      </div>
+                </>
+              ),
+            }]}
+          />
+        </div>
       </div>
       <div className="mobileQuestionBar">
-        <AntdButton disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => goToAdjacentQuestion(-1)}>
+        <AntdButton className="mobilePreviousButton" disabled={previousQuestionIndex === null} icon={<LeftOutlined />} onClick={() => void goToAdjacentQuestion(-1)}>
           上一题
         </AntdButton>
-        {!isMemorizeMode && !hasSubmittedAnswer ? (
-          <AntdButton type="primary" disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting} icon={<CheckCircleOutlined />} onClick={submitAnswer}>
+        {shouldShowManualSubmitButton ? (
+          <AntdButton className="mobileSubmitButton" disabled={!canSubmitAnswer || isAnswerSubmitting} loading={isAnswerSubmitting} icon={<CheckCircleOutlined />} onClick={() => void submitAnswer()}>
             确定
           </AntdButton>
         ) : (
-          <AntdButton type="primary" disabled={!canShowAnswerDrawer} icon={<BookOutlined />} onClick={openAnswerDrawer}>
+          <AntdButton className="mobileRevealButton" disabled={!canShowAnswerDrawer && !isCurrentAutoSubmitQuestion} icon={<BookOutlined />} onClick={openAnswerDrawer}>
             解析
           </AntdButton>
         )}
-        <AntdButton disabled={nextQuestionIndex === null} onClick={() => goToAdjacentQuestion(1)}>
+        <AntdButton className="mobileNextButton" type="primary" disabled={nextQuestionIndex === null && !canSubmitCurrentQuestionBeforeNavigation()} loading={isAnswerSubmitting} onClick={() => void goToAdjacentQuestion(1)}>
           下一题 <RightOutlined />
         </AntdButton>
       </div>
@@ -950,6 +1210,13 @@ export function PracticePanel({
           </div>
         )}
       >
+        <QuestionContextBar
+          question={displayQuestion}
+          currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
+          displayTotalCount={displayTotalCount || practiceState.questions.length}
+          preview={questionContextPreview}
+          compact
+        />
         <QuestionAnswerPanel
           question={displayQuestion}
           showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
@@ -964,11 +1231,19 @@ export function PracticePanel({
         open={isQuestionSheetOpen}
         onClose={() => setIsQuestionSheetOpen(false)}
       >
+        <QuestionContextBar
+          question={displayQuestion}
+          currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
+          displayTotalCount={displayTotalCount || practiceState.questions.length}
+          preview={questionContextPreview}
+          compact
+        />
         <div className="mobileQuestionSheetGrid" aria-label="移动端题号导航答题卡">
           {filteredQuestionNavigationItems.length === 0 && <span className="emptyText">当前筛选没有题目</span>}
           {filteredQuestionNavigationItems.map((item) => (
             <AntdButton
               key={item.question.id}
+              ref={item.index === currentIndex ? currentQuestionNumberButtonRef : undefined}
               className={getQuestionNavigationButtonClassName(item, currentIndex)}
               onClick={() => {
                 goToQuestion(item.index);
@@ -1031,6 +1306,18 @@ function PracticeNavigationPanel({
   onTypeFilterChange: (value: string) => void;
   onOpenQuestionSheet: () => void;
 }) {
+  const currentDesktopQuestionButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!currentDesktopQuestionButtonRef.current) {
+      return;
+    }
+    currentDesktopQuestionButtonRef.current.scrollIntoView({
+      block: 'center',
+      inline: 'center',
+    });
+  }, [currentIndex, filteredQuestionNavigationItems]);
+
   return (
     <div className="practiceNavigatorPanel">
       <div className="practiceProgressDashboard">
@@ -1085,6 +1372,7 @@ function PracticeNavigationPanel({
         {filteredQuestionNavigationItems.map((item) => (
           <AntdButton
             key={item.question.id}
+            ref={item.index === currentIndex ? currentDesktopQuestionButtonRef : undefined}
             className={getQuestionNavigationButtonClassName(item, currentIndex)}
             onClick={() => onQuestionSelect(item.index)}
           >
@@ -1095,6 +1383,44 @@ function PracticeNavigationPanel({
       <AntdButton className="mobileQuestionSheetButton" icon={<UnorderedListOutlined />} onClick={onOpenQuestionSheet}>
         展开答题卡
       </AntdButton>
+    </div>
+  );
+}
+
+function QuestionContextBar({
+  question,
+  currentDisplayPosition,
+  displayTotalCount,
+  preview,
+  compact = false,
+}: {
+  question: StudyQuestion;
+  currentDisplayPosition: number;
+  displayTotalCount: number;
+  preview: string;
+  compact?: boolean;
+}) {
+  return (
+    <div className={compact ? 'questionContextBar compact' : 'questionContextBar'}>
+      <div>
+        <strong>#{question.questionNumber}</strong>
+        <span>{currentDisplayPosition}/{displayTotalCount}</span>
+        <span>{question.type}</span>
+      </div>
+      <p>{preview}</p>
+    </div>
+  );
+}
+
+function QuestionMetaStrip({ question }: { question: StudyQuestion }) {
+  return (
+    <div className="questionMetaStrip">
+      <span>题号 #{question.questionNumber}</span>
+      <span>{question.type}</span>
+      <span>{question.chapter}</span>
+      <span>难度 {question.difficulty || '未标注'}</span>
+      {question.state.isFavorite && <span>已收藏</span>}
+      {question.state.isImportant && <span>重点</span>}
     </div>
   );
 }
@@ -1189,6 +1515,14 @@ function getPracticeQuestionState(
   return questionStateOverrides[question.id] ?? answeredQuestions[question.id]?.state ?? question.state;
 }
 
+function hasQuestionAnswerDetail(question: StudyQuestion | undefined): question is StudyQuestion {
+  return Boolean(question?.referenceAnswer);
+}
+
+function compareQuestionNavigationItems(left: QuestionNavigationItem, right: QuestionNavigationItem): number {
+  return left.question.questionNumber - right.question.questionNumber || left.index - right.index;
+}
+
 function isQuestionVisibleByPracticeFilters(
   item: QuestionNavigationItem,
   activeChapterFilter: string,
@@ -1214,6 +1548,36 @@ function isQuestionVisibleByPracticeFilters(
     return item.question.state.isFavorite;
   }
   return true;
+}
+
+function isAutoSubmitQuestion(question: StudyQuestion): boolean {
+  return question.type === '单选' || question.type === '判断';
+}
+
+function createQuestionContextPreview(question: StudyQuestion): string {
+  const plainQuestionText = stripHtml(question.questionHtml || question.question);
+  if (plainQuestionText.length <= QUESTION_CONTEXT_PREVIEW_LIMIT) {
+    return plainQuestionText;
+  }
+  return `${plainQuestionText.slice(0, QUESTION_CONTEXT_PREVIEW_LIMIT)}...`;
+}
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/giu, ' ')
+    .replace(/<style[\s\S]*?<\/style>/giu, ' ')
+    .replace(/<[^>]+>/gu, ' ')
+    .replace(/&nbsp;/giu, ' ')
+    .replace(/&lt;/giu, '<')
+    .replace(/&gt;/giu, '>')
+    .replace(/&amp;/giu, '&')
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
+function isTouchFromInteractiveElement(target: EventTarget): boolean {
+  return target instanceof HTMLElement
+    && Boolean(target.closest('button, a, input, textarea, select, label, [role="button"], .ant-collapse, .ant-radio-wrapper, .ant-checkbox-wrapper'));
 }
 
 function getQuestionNavigationButtonClassName(item: QuestionNavigationItem, currentIndex: number) {

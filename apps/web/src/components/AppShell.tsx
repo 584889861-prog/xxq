@@ -15,6 +15,7 @@ import {
   type SidebarMenuActionKey,
   type SidebarNavigationItem,
 } from './navigation';
+import { BuildVersion } from './BuildVersion';
 
 export function DesktopAppShell({
   activeView,
@@ -101,6 +102,7 @@ export function DesktopAppShell({
             ]}
           />
           <main className="proAppContent">{children}</main>
+          <BuildVersion className="desktopBuildVersion" />
         </PageContainer>
       </ProLayout>
     </div>
@@ -162,7 +164,10 @@ export function MobileAppShell({
       >
         <span className="mobileShellTitle">HCIP 安全刷题</span>
       </NavBar>
-      <main className="mobileAppContent">{children}</main>
+      <main className="mobileAppContent">
+        {children}
+        <BuildVersion className="mobileBuildVersion" />
+      </main>
       <TabBar activeKey={activeView} onChange={(key) => void onNavigate(key as ViewName)} className="mobileRouteTabs">
         {MOBILE_NAVIGATION_ITEMS.map((item) => (
           <TabBar.Item key={item.key} icon={item.icon} title={item.label} />

@@ -1,8 +1,4 @@
-import { CHART_COLORS } from '../appConstants';
-import { clampPercent } from '../utils/questionHelpers';
-
-const STRONG_ACCURACY_THRESHOLD = 85;
-const PASS_ACCURACY_THRESHOLD = 60;
+import { ProgressRailList, type ProgressRailListItem } from './ProgressRailList';
 
 export interface ChapterAccuracyChartItem {
   chapter: string;
@@ -14,36 +10,23 @@ export interface ChapterAccuracyChartItem {
 
 export function ChapterAccuracyChart({ data }: { data: ChapterAccuracyChartItem[] }) {
   return (
-    <div className="chapterAccuracyRailChart" role="list">
-      {data.map((item) => {
-        const correctRate = clampPercent(item.correctRate);
-        const answeredText = getAnsweredText(item);
-        return (
-          <div
-            key={item.chapter}
-            className="chapterAccuracyRailItem"
-            role="listitem"
-            aria-label={`${item.chapter}正确率${correctRate}%`}
-          >
-            <div className="chapterAccuracyRailMeta">
-              <strong>{item.chapter}</strong>
-              <span>{answeredText}</span>
-            </div>
-            <div className="chapterAccuracyRailTrack">
-              <span
-                className="chapterAccuracyRailFill"
-                style={{
-                  width: `${correctRate}%`,
-                  backgroundColor: getAccuracyColor(correctRate),
-                }}
-              />
-            </div>
-            <b>{correctRate}%</b>
-          </div>
-        );
-      })}
-    </div>
+    <ProgressRailList
+      ariaLabel="章节正确率"
+      className="chapterAccuracyProgressList"
+      data={data.map(toProgressRailListItem)}
+      emptyText="暂无章节数据"
+    />
   );
+}
+
+function toProgressRailListItem(item: ChapterAccuracyChartItem): ProgressRailListItem {
+  return {
+    key: item.chapter,
+    label: item.chapter,
+    percent: item.correctRate,
+    meta: getAnsweredText(item),
+    ariaLabel: `${item.chapter}正确率${item.correctRate}%`,
+  };
 }
 
 function getAnsweredText(item: ChapterAccuracyChartItem): string {
@@ -57,17 +40,4 @@ function getAnsweredText(item: ChapterAccuracyChartItem): string {
     return `${item.answered} 题`;
   }
   return '暂无答题';
-}
-
-function getAccuracyColor(correctRate: number): string {
-  if (correctRate >= STRONG_ACCURACY_THRESHOLD) {
-    return CHART_COLORS.success;
-  }
-  if (correctRate >= PASS_ACCURACY_THRESHOLD) {
-    return CHART_COLORS.accuracy;
-  }
-  if (correctRate > 0) {
-    return CHART_COLORS.danger;
-  }
-  return CHART_COLORS.stable;
 }

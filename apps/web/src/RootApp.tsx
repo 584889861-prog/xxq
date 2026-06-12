@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, ConfigProvider, FloatButton, Spin, theme } from 'antd';
 import { history, useLocation } from '@@/exports';
 import { PRACTICE_LAUNCH_PROFILES, type PracticeLimitKey, type PublicAppConfig } from '@xqq-study/shared';
@@ -9,9 +9,7 @@ import {
   BACK_TOP_VISIBILITY_HEIGHT,
   CHART_COLORS,
 } from './appConstants';
-import { DesktopAppShell, MobileAppShell } from './components/AppShell';
 import { EmptyPanel } from './components/EmptyPanel';
-import { LoginScreen } from './components/LoginScreen';
 import {
   getNavigationLabel,
   getRuntimePageTitle,
@@ -20,21 +18,26 @@ import {
   type SidebarMenuActionKey,
 } from './components/navigation';
 import {
-  PracticeLauncherModal,
   type PracticeLaunchConfig,
   type PracticeLaunchValues,
 } from './components/PracticeLauncherModal';
 import { AppControllerProvider, useAppControllerContext } from './hooks/AppControllerContext';
 import { useAppController } from './hooks/useAppController';
-import { Dashboard } from './pages/Dashboard';
-import { ExamPanel } from './pages/ExamPanel';
-import { PracticePanel } from './pages/PracticePanel';
-import { QuestionBankPanel } from './pages/QuestionBankPanel';
-import { StatsPanel } from './pages/StatsPanel';
-import { StudyPlanPanel } from './pages/StudyPlanPanel';
 import { useIsMobile } from './responsive';
 import type { ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
+
+const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
+const DesktopAppShell = lazy(() => import('./components/AppShell').then((module) => ({ default: module.DesktopAppShell })));
+const ExamPanel = lazy(() => import('./pages/ExamPanel').then((module) => ({ default: module.ExamPanel })));
+const LoginScreen = lazy(() => import('./components/LoginScreen').then((module) => ({ default: module.LoginScreen })));
+const MobileAppShell = lazy(() => import('./components/AppShell').then((module) => ({ default: module.MobileAppShell })));
+const PracticePanel = lazy(() => import('./pages/PracticePanel').then((module) => ({ default: module.PracticePanel })));
+const PracticeLauncherModal = lazy(() => import('./components/PracticeLauncherModal').then((module) => ({ default: module.PracticeLauncherModal })));
+const QuestionBankPanel = lazy(() => import('./pages/QuestionBankPanel').then((module) => ({ default: module.QuestionBankPanel })));
+const StatsPanel = lazy(() => import('./pages/StatsPanel').then((module) => ({ default: module.StatsPanel })));
+const StudyPlanPanel = lazy(() => import('./pages/StudyPlanPanel').then((module) => ({ default: module.StudyPlanPanel })));
+const ROUTED_VIEW_LOADING_TIP = '页面加载中';
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
   totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -162,7 +165,7 @@ function RootAppContent() {
 
   function renderRoutedView() {
     return (
-      <>
+      <Suspense fallback={<RoutedViewFallback />}>
         {errorMessage && <Alert className="error" type="error" message={errorMessage} showIcon />}
         {activeView === 'dashboard' && (
           <Dashboard
@@ -176,7 +179,7 @@ function RootAppContent() {
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
         {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onError={setErrorMessage} />}
-      </>
+      </Suspense>
     );
   }
 
@@ -203,36 +206,42 @@ function RootAppContent() {
   }
 
   if (!user) {
-    return <LoginScreen errorMessage={errorMessage} onLogin={handleLogin} onError={setErrorMessage} />;
+    return (
+      <Suspense fallback={<RoutedViewFallback />}>
+        <LoginScreen errorMessage={errorMessage} onLogin={handleLogin} onError={setErrorMessage} />
+      </Suspense>
+    );
   }
 
   return (
     <ConfigProvider theme={{ algorithm: darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm, token: { borderRadius: 6, colorPrimary: CHART_COLORS.progress } }}>
       <>
-        {isMobile ? (
-          <MobileAppShell
-            activeView={activeView}
-            darkMode={darkMode}
-            onLogout={handleLogout}
-            onNavigate={activateNavigation}
-            onToggleDarkMode={toggleDarkMode}
-          >
-            {renderRoutedView()}
-          </MobileAppShell>
-        ) : (
-          <DesktopAppShell
-            activeView={activeView}
-            darkMode={darkMode}
-            pageTitle={currentPageTitle}
-            user={user}
-            onLogout={handleLogout}
-            onMenuAction={handleSidebarMenuAction}
-            onNavigate={activateNavigation}
-            onToggleDarkMode={toggleDarkMode}
-          >
-            {renderRoutedView()}
-          </DesktopAppShell>
-        )}
+        <Suspense fallback={<RoutedViewFallback />}>
+          {isMobile ? (
+            <MobileAppShell
+              activeView={activeView}
+              darkMode={darkMode}
+              onLogout={handleLogout}
+              onNavigate={activateNavigation}
+              onToggleDarkMode={toggleDarkMode}
+            >
+              {renderRoutedView()}
+            </MobileAppShell>
+          ) : (
+            <DesktopAppShell
+              activeView={activeView}
+              darkMode={darkMode}
+              pageTitle={currentPageTitle}
+              user={user}
+              onLogout={handleLogout}
+              onMenuAction={handleSidebarMenuAction}
+              onNavigate={activateNavigation}
+              onToggleDarkMode={toggleDarkMode}
+            >
+              {renderRoutedView()}
+            </DesktopAppShell>
+          )}
+        </Suspense>
         <FloatButton.BackTop
           tooltip="返回顶部"
           visibilityHeight={BACK_TOP_VISIBILITY_HEIGHT}
@@ -241,13 +250,27 @@ function RootAppContent() {
             bottom: isMobile ? BACK_TOP_MOBILE_BOTTOM_OFFSET : BACK_TOP_DESKTOP_BOTTOM_OFFSET,
           }}
         />
-        <PracticeLauncherModal
-          config={practiceLaunchConfig}
-          onCancel={() => setPracticeLaunchConfig(null)}
-          onStart={startConfiguredPractice}
-        />
+        {practiceLaunchConfig && (
+          <Suspense fallback={null}>
+            <PracticeLauncherModal
+              config={practiceLaunchConfig}
+              onCancel={() => setPracticeLaunchConfig(null)}
+              onStart={startConfiguredPractice}
+            />
+          </Suspense>
+        )}
       </>
     </ConfigProvider>
+  );
+}
+
+function RoutedViewFallback() {
+  return (
+    <div className="boot">
+      <Spin size="large" tip={ROUTED_VIEW_LOADING_TIP}>
+        <div className="bootSpinContent" />
+      </Spin>
+    </div>
   );
 }
 

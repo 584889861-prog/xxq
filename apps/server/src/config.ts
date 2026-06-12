@@ -4,6 +4,10 @@ import { z } from 'zod';
 dotenv.config();
 dotenv.config({ path: '.env.local', override: true });
 
+const AI_REASONING_EFFORT_VALUES = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh'] as const;
+
+type AiReasoningEffort = typeof AI_REASONING_EFFORT_VALUES[number];
+
 export interface AppConfig {
   port: number;
   host: string;
@@ -24,6 +28,7 @@ export interface AppConfig {
     baseUrl: string;
     apiKey: string;
     model: string;
+    reasoningEffort: AiReasoningEffort;
     timeoutMs: number;
     maxOutputTokens: number;
     store: boolean;
@@ -31,7 +36,8 @@ export interface AppConfig {
 }
 
 const DEFAULT_AI_BASE_URL = 'https://api.185101.xyz/v1';
-const DEFAULT_AI_MODEL = 'gpt-5.4-mini';
+const DEFAULT_AI_MODEL = 'gpt-5.5';
+const DEFAULT_AI_REASONING_EFFORT = 'low';
 const DEFAULT_AI_TIMEOUT_MS = 45_000;
 const DEFAULT_AI_MAX_OUTPUT_TOKENS = 4096;
 
@@ -52,6 +58,7 @@ const CONFIG_SCHEMA = z.object({
   AI_OPENAI_API_KEY: z.string().optional(),
   OPENAI_API_KEY: z.string().optional(),
   AI_OPENAI_MODEL: z.string().min(1).default(DEFAULT_AI_MODEL),
+  AI_OPENAI_REASONING_EFFORT: z.enum(AI_REASONING_EFFORT_VALUES).default(DEFAULT_AI_REASONING_EFFORT),
   AI_OPENAI_TIMEOUT_MS: z.coerce.number().int().positive().default(DEFAULT_AI_TIMEOUT_MS),
   AI_OPENAI_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(DEFAULT_AI_MAX_OUTPUT_TOKENS),
   AI_OPENAI_STORE: z.enum(['true', 'false']).default('false'),
@@ -103,6 +110,7 @@ function loadAiConfig(environment: ParsedEnvironment): AppConfig['ai'] {
     baseUrl: environment.AI_OPENAI_BASE_URL ?? environment.OPENAI_BASE_URL ?? DEFAULT_AI_BASE_URL,
     apiKey,
     model: environment.AI_OPENAI_MODEL,
+    reasoningEffort: environment.AI_OPENAI_REASONING_EFFORT,
     timeoutMs: environment.AI_OPENAI_TIMEOUT_MS,
     maxOutputTokens: environment.AI_OPENAI_MAX_OUTPUT_TOKENS,
     store: environment.AI_OPENAI_STORE === 'true',
