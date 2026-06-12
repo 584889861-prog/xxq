@@ -112,13 +112,16 @@ function normalizeQuestion(rawQuestion: RawQuestion): Question {
   const questionHtml = normalizeHtmlWithImages(rawQuestion.questionHtml ?? rawQuestion.question, images, questionImages);
   const answerHtml = normalizeHtmlWithImages(rawQuestion.answerHtml ?? '', images, answerImages);
   const explanationHtml = normalizeHtmlWithImages(rawQuestion.explanationHtml ?? '', images, explanationImages);
+  const normalizedRawOptions = rawQuestion.type === '连线'
+    ? extractConnectionOptions(rawQuestion.options) ?? rawQuestion.options
+    : rawQuestion.options;
 
   return {
     questionNumber: rawQuestion.questionNumber,
     type: rawQuestion.type,
     question: rawQuestion.question.trim(),
     questionHtml,
-    options: rawQuestion.options.map((rawOption) => normalizeOption(rawOption, images)),
+    options: normalizedRawOptions.map((rawOption) => normalizeOption(rawOption, images)),
     referenceAnswer: normalizeReferenceAnswer(rawQuestion),
     answerText: rawQuestion.answerText?.trim() ?? '',
     answerHtml,
@@ -127,6 +130,85 @@ function normalizeQuestion(rawQuestion: RawQuestion): Question {
     answerConstraint: extractAnswerConstraint(rawQuestion.question),
     images,
   };
+}
+
+function extractConnectionOptions(rawOptions: RawQuestion['options']): RawQuestion['options'] | null {
+  const drawOption = rawOptions.find((rawOption) => rawOption.html?.includes('draw-container'));
+  if (!drawOption?.html) {
+    return null;
+  }
+
+  const sourceOptions = extractConnectionListItems(drawOption.html, 'question-li', 'data-question');
+  const targetOptions = extractConnectionListItems(drawOption.html, 'answer-li', 'data-answer');
+  if (sourceOptions.length === 0 || targetOptions.length === 0) {
+    return null;
+  }
+
+  return [...sourceOptions, ...targetOptions].map((item) => ({
+    key: item.key,
+    text: item.text,
+    html: item.text,
+    isReference: false,
+  }));
+}
+
+function extractConnectionListItems(html: string, className: string, keyAttribute: string): RawQuestion['options'] {
+  const items: RawQuestion['options'] = [];
+  const listItemPattern = /<li\b([^>]*)>([\s\S]*?)<\/li>/giu;
+  let listItemMatch: RegExpExecArray | null;
+
+  while ((listItemMatch = listItemPattern.exec(html)) !== null) {
+    const attributes = listItemMatch[1] ?? '';
+    if (!hasHtmlClass(attributes, className)) {
+      continue;
+    }
+
+    const itemKey = readHtmlAttribute(attributes, keyAttribute)?.trim().toUpperCase();
+    const itemText = normalizeConnectionItemText(listItemMatch[2] ?? '');
+    if (!itemKey || !itemText) {
+      continue;
+    }
+
+    items.push({
+      key: itemKey,
+      text: itemText,
+      html: itemText,
+      isReference: false,
+    });
+  }
+
+  return items;
+}
+
+function hasHtmlClass(attributes: string, className: string): boolean {
+  return readHtmlAttribute(attributes, 'class')
+    ?.split(/\s+/u)
+    .includes(className) === true;
+}
+
+function readHtmlAttribute(attributes: string, attributeName: string): string | null {
+  const attributePattern = new RegExp(`${attributeName}=["']([^"']*)["']`, 'iu');
+  return attributePattern.exec(attributes)?.[1] ?? null;
+}
+
+function normalizeConnectionItemText(html: string): string {
+  return decodeHtmlText(stripHtmlTags(html))
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
+function stripHtmlTags(html: string): string {
+  return html.replace(/<[^>]+>/gu, ' ');
+}
+
+function decodeHtmlText(text: string): string {
+  return text
+    .replace(/&nbsp;/giu, ' ')
+    .replace(/&amp;/giu, '&')
+    .replace(/&lt;/giu, '<')
+    .replace(/&gt;/giu, '>')
+    .replace(/&quot;/giu, '"')
+    .replace(/&#39;/giu, "'");
 }
 
 function normalizeOption(rawOption: RawQuestion['options'][number], images: QuestionImage[]): QuestionOption {

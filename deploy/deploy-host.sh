@@ -11,6 +11,7 @@ NODE_MODULES_NEW="${APP_DIR}/node_modules.new"
 NODE_MODULES_OLD="${APP_DIR}/node_modules.old"
 WEB_DIST_CURRENT="${APP_DIR}/apps/web/dist"
 WEB_DIST_NEW="${APP_DIR}/apps/web/dist.new"
+CONNECTION_QUESTION_FIX_SCRIPT="${APP_DIR}/apps/server/dist/scripts/fix-connection-question-options.js"
 BACKUP_DIR=""
 SWAP_STARTED="false"
 REUSE_CURRENT_NODE_MODULES="false"
@@ -124,6 +125,14 @@ cleanup_old_web_assets() {
   find "${WEB_DIST_CURRENT}" -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' \) -mtime +"${WEB_ASSET_RETENTION_DAYS}" -delete || true
 }
 
+apply_connection_question_fix() {
+  test -f "${CONNECTION_QUESTION_FIX_SCRIPT}" || fail "missing connection question fix script: ${CONNECTION_QUESTION_FIX_SCRIPT}"
+
+  log "fix connection question options"
+  cd "${APP_DIR}"
+  node "${CONNECTION_QUESTION_FIX_SCRIPT}"
+}
+
 on_error() {
   local exit_code="$?"
   rollback
@@ -135,6 +144,7 @@ on_error() {
 trap on_error ERR
 
 require_command npm
+require_command node
 require_command systemctl
 require_command curl
 require_command nginx
@@ -215,6 +225,8 @@ if [ -d "${STAGING_DIR}/deploy" ]; then
   rm -rf "${APP_DIR}/deploy"
   cp -a "${STAGING_DIR}/deploy" "${APP_DIR}/deploy"
 fi
+
+apply_connection_question_fix
 
 log "restart service"
 systemctl start "${SERVICE_NAME}"

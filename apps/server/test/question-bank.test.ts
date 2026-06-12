@@ -34,6 +34,28 @@ describe('question bank parser', () => {
     expect(questionWithImages?.answerHtml).toContain('/question-images/');
   });
 
+  it('splits connection questions into source and target options', () => {
+    const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
+    const shortConnectionQuestion = questionBank.questions.find((question) => question.questionNumber === 487);
+    const longConnectionQuestion = questionBank.questions.find((question) => question.questionNumber === 897);
+
+    expect(shortConnectionQuestion?.type).toBe('连线');
+    expect(shortConnectionQuestion?.options).toEqual([
+      expect.objectContaining({ key: 'A', text: '802.1X认证' }),
+      expect.objectContaining({ key: 'B', text: 'Portal认证' }),
+      expect.objectContaining({ key: 'C', text: 'MAC地址认证' }),
+      expect.objectContaining({ key: '1', text: '员工PC接入有线网络场景' }),
+      expect.objectContaining({ key: '2', text: 'IP电话，打印机等哑终端接入的场景' }),
+      expect.objectContaining({ key: '3', text: '访客接入场景' }),
+    ]);
+    expect(longConnectionQuestion?.options).toHaveLength(20);
+    expect(longConnectionQuestion?.options.at(9)).toEqual(expect.objectContaining({
+      key: 'J',
+      text: 'RADIUS 服务器完成对客户端身份验证之后，通知设备认证成功',
+    }));
+    expect(longConnectionQuestion?.options.at(19)).toEqual(expect.objectContaining({ key: '10', text: '10' }));
+  });
+
   it('loads the latest field-specific image bank format', () => {
     const questionBank = loadQuestionBankFromFile(LATEST_BANK_FILE);
     const questionWithQuestionImage = questionBank.questions.find((question) => question.questionNumber === 1);

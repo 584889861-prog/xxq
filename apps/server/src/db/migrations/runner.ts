@@ -6,6 +6,7 @@ import { logger } from '../../infra/logger.js';
 
 const MIGRATION_TABLE_NAME = 'schema_migrations';
 const SQL_FILE_EXTENSION = '.sql';
+const SQL_LINE_COMMENT_PATTERN = /^\s*--.*$/u;
 
 export async function runMigrations(pool: Pool, migrationsDir = defaultMigrationsDir()): Promise<void> {
   await ensureMigrationTable(pool);
@@ -57,11 +58,15 @@ async function applyMigration(pool: Pool, migrationFileName: string, migrationSq
   }
 }
 
-function splitSqlStatements(migrationSql: string): string[] {
+export function splitSqlStatements(migrationSql: string): string[] {
   return migrationSql
     .split(/;\s*(?:\r?\n|$)/u)
-    .map((statement) => statement.trim())
-    .filter((statement) => statement.length > 0 && !statement.startsWith('--'));
+    .map((statement) => statement
+      .split(/\r?\n/u)
+      .filter((line) => !SQL_LINE_COMMENT_PATTERN.test(line))
+      .join('\n')
+      .trim())
+    .filter((statement) => statement.length > 0);
 }
 
 function defaultMigrationsDir(): string {

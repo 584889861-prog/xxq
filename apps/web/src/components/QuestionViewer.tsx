@@ -1,5 +1,6 @@
 
-import { Checkbox, Collapse, Descriptions, Image, Input, Radio, Tag } from 'antd';
+import { Button, Checkbox, Collapse, Descriptions, Image, Input, Radio, Tag } from 'antd';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { QuestionImage, StudyQuestion } from '../api/client';
 import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
@@ -11,6 +12,8 @@ const QUESTION_META_COLUMN = {
   md: 4,
 } as const;
 const QUESTION_ANSWER_COLLAPSE_KEYS = ['answer', 'explanation'];
+const CONNECTION_SOURCE_KEY_PATTERN = /^[A-Z]+$/u;
+const CONNECTION_TARGET_KEY_PATTERN = /^\d+$/u;
 
 export function QuestionViewer({
   question,
@@ -171,7 +174,11 @@ function AnswerControl({
     );
   }
 
-  if (question.type === '拖拽' || question.type === '连线') {
+  if (question.type === '连线') {
+    return <ConnectionAnswerControl question={question} selectedAnswers={selectedAnswers} disabled={disabled} onChange={onChange} />;
+  }
+
+  if (question.type === '拖拽') {
     return (
       <Input.TextArea
         className="answerInput mapInput"
@@ -232,6 +239,228 @@ function AnswerControl({
       </MotionList>
     </Radio.Group>
   );
+}
+
+function ConnectionAnswerControl({
+  question,
+  selectedAnswers,
+  disabled,
+  onChange,
+}: {
+  question: StudyQuestion;
+  selectedAnswers: string[];
+  disabled: boolean;
+  onChange: (answers: string[]) => void;
+}) {
+  const sourceItems = useMemo(
+    () => question.options.filter((option) => CONNECTION_SOURCE_KEY_PATTERN.test(option.key)),
+    [question.options]
+  );
+  const targetItems = useMemo(
+    () => question.options.filter((option) => CONNECTION_TARGET_KEY_PATTERN.test(option.key)),
+    [question.options]
+  );
+  const selectedPairMap = useMemo(() => createSelectedPairMap(selectedAnswers), [selectedAnswers]);
+  const firstUnpairedSource = sourceItems.find((item) => !selectedPairMap.has(item.key))?.key ?? sourceItems[0]?.key ?? '';
+  const [activeSourceKey, setActiveSourceKey] = useState(firstUnpairedSource);
+  const boardRef = useRef<HTMLDivElement | null>(null);
+  const sourceElementMapRef = useRef(new Map<string, HTMLElement>());
+  const targetElementMapRef = useRef(new Map<string, HTMLElement>());
+  const [connectionLines, setConnectionLines] = useState<ConnectionLine[]>([]);
+
+  useEffect(() => {
+    if (!sourceItems.some((item) => item.key === activeSourceKey)) {
+      setActiveSourceKey(firstUnpairedSource);
+    }
+  }, [activeSourceKey, firstUnpairedSource, sourceItems]);
+
+  useEffect(() => {
+    const boardElement = boardRef.current;
+    if (!boardElement) {
+      return;
+    }
+
+    const updateConnectionLines = () => {
+      setConnectionLines(createConnectionLines(boardElement, sourceElementMapRef.current, targetElementMapRef.current, selectedPairMap));
+    };
+    updateConnectionLines();
+
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updateConnectionLines);
+    resizeObserver?.observe(boardElement);
+    for (const sourceElement of sourceElementMapRef.current.values()) {
+      resizeObserver?.observe(sourceElement);
+    }
+    for (const targetElement of targetElementMapRef.current.values()) {
+      resizeObserver?.observe(targetElement);
+    }
+
+    return () => resizeObserver?.disconnect();
+  }, [selectedPairMap, sourceItems, targetItems]);
+
+  if (sourceItems.length === 0 || targetItems.length === 0) {
+    return (
+      <Input.TextArea
+        className="answerInput mapInput"
+        disabled={disabled}
+        value={selectedAnswers.join('，')}
+        onChange={(event) => onChange(event.target.value.split(/[，,、\s]+/u).filter(Boolean))}
+      />
+    );
+  }
+
+  function connectTarget(targetKey: string) {
+    if (disabled || !activeSourceKey) {
+      return;
+    }
+
+    const nextPairMap = new Map(selectedPairMap);
+    for (const [sourceKey, pairedTargetKey] of nextPairMap.entries()) {
+      if (pairedTargetKey === targetKey && sourceKey !== activeSourceKey) {
+        nextPairMap.delete(sourceKey);
+      }
+    }
+    nextPairMap.set(activeSourceKey, targetKey);
+    onChange(sourceItems
+      .filter((sourceItem) => nextPairMap.has(sourceItem.key))
+      .map((sourceItem) => `${sourceItem.key}-${nextPairMap.get(sourceItem.key)}`));
+
+    const nextSource = sourceItems.find((sourceItem) => sourceItem.key !== activeSourceKey && !nextPairMap.has(sourceItem.key));
+    if (nextSource) {
+      setActiveSourceKey(nextSource.key);
+    }
+  }
+
+  return (
+    <div className="connectionAnswerBoard" ref={boardRef}>
+      <svg className="connectionAnswerLines" aria-hidden="true">
+        {connectionLines.map((line) => (
+          <line
+            key={`${line.sourceKey}-${line.targetKey}`}
+            x1={line.x1}
+            y1={line.y1}
+            x2={line.x2}
+            y2={line.y2}
+          />
+        ))}
+      </svg>
+      <MotionList className="connectionColumn connectionSourceColumn">
+        {sourceItems.map((sourceItem) => {
+          const pairedTargetKey = selectedPairMap.get(sourceItem.key);
+          return (
+            <Button
+              key={sourceItem.key}
+              ref={(element) => updateElementRef(sourceElementMapRef.current, sourceItem.key, element)}
+              htmlType="button"
+              className={getConnectionItemClassName('connectionSourceItem', activeSourceKey === sourceItem.key, Boolean(pairedTargetKey))}
+              disabled={disabled}
+              onClick={() => setActiveSourceKey(sourceItem.key)}
+            >
+              <span>{sourceItem.key}</span>
+              <strong>{sourceItem.text}</strong>
+            </Button>
+          );
+        })}
+      </MotionList>
+      <MotionList className="connectionColumn connectionTargetColumn">
+        {targetItems.map((targetItem) => {
+          const pairedSourceKey = findPairedSourceKey(selectedPairMap, targetItem.key);
+          return (
+            <Button
+              key={targetItem.key}
+              ref={(element) => updateElementRef(targetElementMapRef.current, targetItem.key, element)}
+              htmlType="button"
+              className={getConnectionItemClassName('connectionTargetItem', pairedSourceKey === activeSourceKey, Boolean(pairedSourceKey))}
+              disabled={disabled}
+              onClick={() => connectTarget(targetItem.key)}
+            >
+              <span>{targetItem.key}</span>
+              <strong>{targetItem.text}</strong>
+            </Button>
+          );
+        })}
+      </MotionList>
+    </div>
+  );
+}
+
+type ConnectionLine = {
+  sourceKey: string;
+  targetKey: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+};
+
+function createSelectedPairMap(selectedAnswers: string[]): Map<string, string> {
+  const pairMap = new Map<string, string>();
+  for (const selectedAnswer of selectedAnswers) {
+    const pairMatch = /^([A-Z]+)-(\d+)$/iu.exec(selectedAnswer.trim());
+    const sourceKey = pairMatch?.[1];
+    const targetKey = pairMatch?.[2];
+    if (sourceKey && targetKey) {
+      pairMap.set(sourceKey.toUpperCase(), targetKey);
+    }
+  }
+  return pairMap;
+}
+
+function createConnectionLines(
+  boardElement: HTMLElement,
+  sourceElementMap: Map<string, HTMLElement>,
+  targetElementMap: Map<string, HTMLElement>,
+  selectedPairMap: Map<string, string>
+): ConnectionLine[] {
+  const boardRect = boardElement.getBoundingClientRect();
+  const lines: ConnectionLine[] = [];
+
+  for (const [sourceKey, targetKey] of selectedPairMap.entries()) {
+    const sourceElement = sourceElementMap.get(sourceKey);
+    const targetElement = targetElementMap.get(targetKey);
+    if (!sourceElement || !targetElement) {
+      continue;
+    }
+
+    const sourceRect = sourceElement.getBoundingClientRect();
+    const targetRect = targetElement.getBoundingClientRect();
+    lines.push({
+      sourceKey,
+      targetKey,
+      x1: sourceRect.right - boardRect.left,
+      y1: sourceRect.top + sourceRect.height / 2 - boardRect.top,
+      x2: targetRect.left - boardRect.left,
+      y2: targetRect.top + targetRect.height / 2 - boardRect.top,
+    });
+  }
+
+  return lines;
+}
+
+function updateElementRef(elementMap: Map<string, HTMLElement>, key: string, element: HTMLElement | null) {
+  if (element) {
+    elementMap.set(key, element);
+    return;
+  }
+
+  elementMap.delete(key);
+}
+
+function getConnectionItemClassName(baseClassName: string, active: boolean, paired: boolean): string {
+  return [
+    baseClassName,
+    active ? 'active' : '',
+    paired ? 'paired' : '',
+  ].filter(Boolean).join(' ');
+}
+
+function findPairedSourceKey(selectedPairMap: Map<string, string>, targetKey: string): string | null {
+  for (const [sourceKey, pairedTargetKey] of selectedPairMap.entries()) {
+    if (pairedTargetKey === targetKey) {
+      return sourceKey;
+    }
+  }
+
+  return null;
 }
 
 function getOptionImages(question: StudyQuestion, option: StudyQuestion['options'][number]): QuestionImage[] {

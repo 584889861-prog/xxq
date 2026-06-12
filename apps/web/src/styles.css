@@ -1690,6 +1690,97 @@ section {
   background: #e9f5f3;
 }
 
+.connectionAnswerBoard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr);
+  gap: clamp(44px, 10vw, 120px);
+  isolation: isolate;
+}
+
+.connectionAnswerLines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connectionAnswerLines line {
+  stroke: #16736f;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.72;
+}
+
+.connectionColumn {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.connectionSourceItem,
+.connectionTargetItem {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #cfd8df;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #17212b;
+  text-align: left;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.connectionSourceItem span,
+.connectionTargetItem span {
+  width: 30px;
+  min-height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #e8f5f2;
+  color: #16736f;
+  font-weight: 800;
+}
+
+.connectionSourceItem strong,
+.connectionTargetItem strong {
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.connectionSourceItem:hover,
+.connectionTargetItem:hover,
+.connectionSourceItem.active,
+.connectionTargetItem.active {
+  border-color: #16736f;
+  box-shadow: 0 12px 24px rgba(22, 115, 111, 0.14);
+  transform: translateY(-1px);
+}
+
+.connectionSourceItem.paired,
+.connectionTargetItem.paired {
+  border-color: #16736f;
+  background: #eff9f6;
+}
+
+.connectionSourceItem:disabled,
+.connectionTargetItem:disabled {
+  cursor: default;
+  transform: none;
+}
+
 .mapInput {
   min-height: 92px;
   width: 100%;
@@ -2789,6 +2880,34 @@ section {
   border-color: #2aa198;
 }
 
+.dark .connectionSourceItem,
+.dark .connectionTargetItem {
+  background: #111820;
+  border-color: #2d3b48;
+  color: #e6edf3;
+  box-shadow: none;
+}
+
+.dark .connectionSourceItem span,
+.dark .connectionTargetItem span {
+  background: #153c39;
+  color: #7dd3c7;
+}
+
+.dark .connectionSourceItem:hover,
+.dark .connectionTargetItem:hover,
+.dark .connectionSourceItem.active,
+.dark .connectionTargetItem.active,
+.dark .connectionSourceItem.paired,
+.dark .connectionTargetItem.paired {
+  border-color: #2aa198;
+  background: #153c39;
+}
+
+.dark .connectionAnswerLines line {
+  stroke: #7dd3c7;
+}
+
 .dark .questionContextBar,
 .dark .questionMetaStrip span,
 .dark .questionSecondaryPanel.ant-collapse,
@@ -3237,6 +3356,39 @@ section {
     align-items: flex-start;
     min-height: 44px;
     padding: 9px 10px;
+  }
+
+  .connectionAnswerBoard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .connectionColumn {
+    gap: 8px;
+  }
+
+  .connectionSourceItem,
+  .connectionTargetItem {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px;
+  }
+
+  .connectionSourceItem span,
+  .connectionTargetItem span {
+    width: 26px;
+    min-height: 26px;
+    font-size: 12px;
+  }
+
+  .connectionSourceItem strong,
+  .connectionTargetItem strong {
+    font-size: 13px;
+  }
+
+  .connectionAnswerLines line {
+    stroke-width: 2;
   }
 
   .toolbarLine,
