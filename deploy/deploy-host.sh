@@ -10,6 +10,7 @@ NODE_MODULES_NEW="${APP_DIR}/node_modules.new"
 NODE_MODULES_OLD="${APP_DIR}/node_modules.old"
 BACKUP_DIR=""
 SWAP_STARTED="false"
+REUSE_CURRENT_NODE_MODULES="false"
 
 log() {
   printf '[deploy] %s\n' "$*"
@@ -64,12 +65,33 @@ rollback() {
   restore_path "${BACKUP_DIR}/web-dist" "${APP_DIR}/apps/web/dist"
   restore_path "${BACKUP_DIR}/shared-dist" "${APP_DIR}/packages/shared/dist"
 
-  if [ -d "${NODE_MODULES_OLD}" ]; then
+  if [ "${REUSE_CURRENT_NODE_MODULES}" != "true" ] && [ -d "${NODE_MODULES_OLD}" ]; then
     rm -rf "${APP_DIR}/node_modules"
     mv "${NODE_MODULES_OLD}" "${APP_DIR}/node_modules"
   fi
 
   systemctl start "${SERVICE_NAME}" >/dev/null 2>&1 || true
+}
+
+prepare_dependencies() {
+  if [ -d "${STAGING_DIR}/node_modules" ]; then
+    log "use production dependencies from artifact"
+    mv "${STAGING_DIR}/node_modules" "${NODE_MODULES_NEW}"
+    return
+  fi
+
+  if [ -d "${APP_DIR}/node_modules" ] &&
+    [ -f "${APP_DIR}/package-lock.json" ] &&
+    cmp -s "${STAGING_DIR}/package-lock.json" "${APP_DIR}/package-lock.json"; then
+    log "reuse current production dependencies"
+    REUSE_CURRENT_NODE_MODULES="true"
+    return
+  fi
+
+  log "install production dependencies"
+  cd "${STAGING_DIR}"
+  npm ci --omit=dev --no-audit --no-fund
+  mv "${STAGING_DIR}/node_modules" "${NODE_MODULES_NEW}"
 }
 
 on_error() {
@@ -86,6 +108,7 @@ require_command npm
 require_command systemctl
 require_command curl
 require_command nginx
+require_command cmp
 
 test -d "${STAGING_DIR}" || fail "staging directory does not exist: ${STAGING_DIR}"
 test -f "${APP_DIR}/.env" || fail "missing runtime env file: ${APP_DIR}/.env"
@@ -103,9 +126,8 @@ do
   require_path "${path_to_check}"
 done
 
-log "install production dependencies"
-cd "${STAGING_DIR}"
-npm ci --omit=dev --no-audit --no-fund
+rm -rf "${NODE_MODULES_NEW}"
+prepare_dependencies
 
 log "prepare release"
 mkdir -p \
@@ -127,12 +149,10 @@ backup_path "${APP_DIR}/apps/web/dist" "web-dist"
 backup_path "${APP_DIR}/packages/shared/dist" "shared-dist"
 
 rm -rf \
-  "${NODE_MODULES_NEW}" \
   "${APP_DIR}/apps/server/dist.new" \
   "${APP_DIR}/apps/web/dist.new" \
   "${APP_DIR}/packages/shared/dist.new"
 
-mv "${STAGING_DIR}/node_modules" "${NODE_MODULES_NEW}"
 cp -a "${STAGING_DIR}/apps/server/dist" "${APP_DIR}/apps/server/dist.new"
 cp -a "${STAGING_DIR}/apps/web/dist" "${APP_DIR}/apps/web/dist.new"
 cp -a "${STAGING_DIR}/packages/shared/dist" "${APP_DIR}/packages/shared/dist.new"
@@ -141,11 +161,13 @@ log "swap release files"
 SWAP_STARTED="true"
 systemctl stop "${SERVICE_NAME}"
 
-rm -rf "${NODE_MODULES_OLD}"
-if [ -d "${APP_DIR}/node_modules" ]; then
-  mv "${APP_DIR}/node_modules" "${NODE_MODULES_OLD}"
+if [ "${REUSE_CURRENT_NODE_MODULES}" != "true" ]; then
+  rm -rf "${NODE_MODULES_OLD}"
+  if [ -d "${APP_DIR}/node_modules" ]; then
+    mv "${APP_DIR}/node_modules" "${NODE_MODULES_OLD}"
+  fi
+  mv "${NODE_MODULES_NEW}" "${APP_DIR}/node_modules"
 fi
-mv "${NODE_MODULES_NEW}" "${APP_DIR}/node_modules"
 
 cp -a "${STAGING_DIR}/package.json" "${APP_DIR}/package.json"
 cp -a "${STAGING_DIR}/package-lock.json" "${APP_DIR}/package-lock.json"
@@ -172,5 +194,7 @@ curl -fsS http://127.0.0.1:3001/health >/dev/null
 nginx -t
 systemctl reload nginx
 
-rm -rf "${NODE_MODULES_OLD}"
+if [ "${REUSE_CURRENT_NODE_MODULES}" != "true" ]; then
+  rm -rf "${NODE_MODULES_OLD}"
+fi
 log "completed"
