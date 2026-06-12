@@ -12,6 +12,7 @@ import {
   FireOutlined,
   FundProjectionScreenOutlined,
   HeartOutlined,
+  HistoryOutlined,
   LineChartOutlined,
   PlayCircleOutlined,
   ReadOutlined,
@@ -60,6 +61,7 @@ const VIEW_PATHS: Record<ViewName, string> = {
   stats: '/stats',
   bank: '/bank',
   plan: '/plan',
+  updates: '/updates',
 };
 
 const NAVIGATION_TREE: NavigationTreeItem[] = [
@@ -153,6 +155,14 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
         priority: 'secondary',
         mobile: { label: '计划', icon: <ScheduleOutlined /> },
       },
+    ],
+  },
+  {
+    key: 'systemGroup',
+    label: '系统',
+    icon: <HistoryOutlined />,
+    children: [
+      { key: 'updates', label: '更新日志', icon: <HistoryOutlined />, viewName: 'updates', priority: 'secondary' },
     ],
   },
 ];

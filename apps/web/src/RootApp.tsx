@@ -36,6 +36,7 @@ const MobileAppShell = lazy(() => import('./components/AppShell').then((module) 
 const PracticePanel = lazy(() => import('./pages/PracticePanel').then((module) => ({ default: module.PracticePanel })));
 const PracticeLauncherModal = lazy(() => import('./components/PracticeLauncherModal').then((module) => ({ default: module.PracticeLauncherModal })));
 const QuestionBankPanel = lazy(() => import('./pages/QuestionBankPanel').then((module) => ({ default: module.QuestionBankPanel })));
+const ReleaseNotesPanel = lazy(() => import('./pages/ReleaseNotesPanel').then((module) => ({ default: module.ReleaseNotesPanel })));
 const StatsPanel = lazy(() => import('./pages/StatsPanel').then((module) => ({ default: module.StatsPanel })));
 const StudyPlanPanel = lazy(() => import('./pages/StudyPlanPanel').then((module) => ({ default: module.StudyPlanPanel })));
 const ROUTED_VIEW_LOADING_TIP = '页面加载中';
@@ -183,6 +184,7 @@ function RootAppContent() {
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
         {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onError={setErrorMessage} />}
+        {activeView === 'updates' && <ReleaseNotesPanel />}
       </Suspense>
     );
   }

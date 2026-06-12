@@ -1,4 +1,7 @@
+import { history } from '@@/exports';
+import { Typography } from 'antd';
 import { APP_BUILD_VERSION } from '../buildInfo';
+import { getViewPath } from './navigation';
 
 interface BuildVersionProps {
   className?: string;
@@ -6,12 +9,13 @@ interface BuildVersionProps {
 
 export function BuildVersion({ className }: BuildVersionProps) {
   return (
-    <span
+    <Typography.Link
       className={getBuildVersionClassName(className)}
       aria-label={`当前构建版本 ${APP_BUILD_VERSION}`}
+      onClick={() => history.push(getViewPath('updates'))}
     >
       版本 {APP_BUILD_VERSION}
-    </span>
+    </Typography.Link>
   );
 }
 
