@@ -1,33 +1,15 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "baseUrl": ".",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "jsx": "react-jsx",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
     "noEmit": true,
-    "paths": {
-      "@/*": [
-        "apps/web/src/*"
-      ],
-      "@@/*": [
-        "apps/web/src/.umi/*"
-      ]
-    },
     "types": [
-      "node",
-      "react",
-      "react-dom"
+      "node"
     ]
   },
   "include": [
     "apps/server/src/**/*.ts",
-    "apps/web/config/**/*.ts",
-    "apps/web/src/**/*.ts",
-    "apps/web/src/**/*.tsx",
     "packages/shared/src/**/*.ts"
   ]
 }
