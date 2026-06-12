@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CodeOutlined, ReloadOutlined } from '@ant-design/icons';
-import { Alert, List, Spin, Tag, Typography } from 'antd';
+import { Alert, List, Spin, Typography } from 'antd';
 import { ProCard } from '@ant-design/pro-components';
 import { APP_BUILD_VERSION } from '../buildInfo';
 import { CHART_COLORS } from '../appConstants';

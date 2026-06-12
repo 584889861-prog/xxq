@@ -1216,6 +1216,84 @@ section {
   min-width: 0;
 }
 
+.releaseAlert {
+  margin-bottom: 14px;
+}
+
+.releaseNotesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.releaseNotesGrid .ant-pro-card {
+  min-width: 0;
+}
+
+.releaseChangeList .ant-list-item {
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.releaseChangeBullet {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: #16736f;
+  box-shadow: 0 0 0 4px rgba(22, 115, 111, 0.12);
+}
+
+.releaseMetaList {
+  display: grid;
+  gap: 12px;
+}
+
+.releaseMetaItem {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf2f6;
+}
+
+.releaseMetaItem:last-child {
+  border-bottom: 0;
+}
+
+.releaseMetaItem span,
+.releaseStatusPanel span {
+  color: #617083;
+  font-size: 13px;
+}
+
+.releaseMetaItem strong,
+.releaseStatusPanel strong {
+  min-width: 0;
+  color: #17212b;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.releaseStatusPanel {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.releaseStatusPanel > span.anticon {
+  margin-top: 2px;
+  font-size: 22px;
+}
+
+.releaseStatusPanel div {
+  display: grid;
+  gap: 6px;
+}
+
 .examReportPanel {
   display: grid;
   gap: 14px;
@@ -2512,6 +2590,20 @@ section {
   color: #9fb1c3;
 }
 
+.dark .releaseMetaItem {
+  border-bottom-color: #2d3b48;
+}
+
+.dark .releaseMetaItem span,
+.dark .releaseStatusPanel span {
+  color: #9fb1c3;
+}
+
+.dark .releaseMetaItem strong,
+.dark .releaseStatusPanel strong {
+  color: #e6edf3;
+}
+
 .dark .progressRailList {
   --progress-rail-label-color: #e6edf3;
   --progress-rail-meta-color: #9fb1c3;
@@ -2908,6 +3000,11 @@ section {
   .statsChartGrid {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  .releaseNotesGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .progressRailList {

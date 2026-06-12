@@ -5,9 +5,12 @@ APP_DIR="${APP_DIR:-/opt/xqq-study}"
 SERVICE_NAME="${SERVICE_NAME:-xqq-study}"
 STAGING_DIR="${STAGING_DIR:-/tmp/xqq-study-release}"
 BACKUP_ROOT="${BACKUP_ROOT:-${APP_DIR}/backups}"
+WEB_ASSET_RETENTION_DAYS="${WEB_ASSET_RETENTION_DAYS:-14}"
 
 NODE_MODULES_NEW="${APP_DIR}/node_modules.new"
 NODE_MODULES_OLD="${APP_DIR}/node_modules.old"
+WEB_DIST_CURRENT="${APP_DIR}/apps/web/dist"
+WEB_DIST_NEW="${APP_DIR}/apps/web/dist.new"
 BACKUP_DIR=""
 SWAP_STARTED="false"
 REUSE_CURRENT_NODE_MODULES="false"
@@ -94,6 +97,33 @@ prepare_dependencies() {
   mv "${STAGING_DIR}/node_modules" "${NODE_MODULES_NEW}"
 }
 
+publish_web_dist() {
+  mkdir -p "${WEB_DIST_CURRENT}"
+
+  find "${WEB_DIST_NEW}" -mindepth 1 -maxdepth 1 ! -name 'index.html' -exec cp -a -t "${WEB_DIST_CURRENT}" {} +
+
+  if [ -f "${WEB_DIST_NEW}/index.html" ]; then
+    cp -a "${WEB_DIST_NEW}/index.html" "${WEB_DIST_CURRENT}/index.html"
+  fi
+
+  rm -rf "${WEB_DIST_NEW}"
+}
+
+cleanup_old_web_assets() {
+  case "${WEB_ASSET_RETENTION_DAYS}" in
+    ''|*[!0-9]*)
+      log "skip old web asset cleanup because WEB_ASSET_RETENTION_DAYS is invalid"
+      return
+      ;;
+  esac
+
+  if [ "${WEB_ASSET_RETENTION_DAYS}" = "0" ]; then
+    return
+  fi
+
+  find "${WEB_DIST_CURRENT}" -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' \) -mtime +"${WEB_ASSET_RETENTION_DAYS}" -delete || true
+}
+
 on_error() {
   local exit_code="$?"
   rollback
@@ -109,6 +139,7 @@ require_command systemctl
 require_command curl
 require_command nginx
 require_command cmp
+require_command find
 
 test -d "${STAGING_DIR}" || fail "staging directory does not exist: ${STAGING_DIR}"
 test -f "${APP_DIR}/.env" || fail "missing runtime env file: ${APP_DIR}/.env"
@@ -150,11 +181,11 @@ backup_path "${APP_DIR}/packages/shared/dist" "shared-dist"
 
 rm -rf \
   "${APP_DIR}/apps/server/dist.new" \
-  "${APP_DIR}/apps/web/dist.new" \
+  "${WEB_DIST_NEW}" \
   "${APP_DIR}/packages/shared/dist.new"
 
 cp -a "${STAGING_DIR}/apps/server/dist" "${APP_DIR}/apps/server/dist.new"
-cp -a "${STAGING_DIR}/apps/web/dist" "${APP_DIR}/apps/web/dist.new"
+cp -a "${STAGING_DIR}/apps/web/dist" "${WEB_DIST_NEW}"
 cp -a "${STAGING_DIR}/packages/shared/dist" "${APP_DIR}/packages/shared/dist.new"
 
 log "swap release files"
@@ -175,10 +206,10 @@ cp -a "${STAGING_DIR}/apps/server/package.json" "${APP_DIR}/apps/server/package.
 cp -a "${STAGING_DIR}/apps/web/package.json" "${APP_DIR}/apps/web/package.json"
 cp -a "${STAGING_DIR}/packages/shared/package.json" "${APP_DIR}/packages/shared/package.json"
 
-rm -rf "${APP_DIR}/apps/server/dist" "${APP_DIR}/apps/web/dist" "${APP_DIR}/packages/shared/dist"
+rm -rf "${APP_DIR}/apps/server/dist" "${APP_DIR}/packages/shared/dist"
 mv "${APP_DIR}/apps/server/dist.new" "${APP_DIR}/apps/server/dist"
-mv "${APP_DIR}/apps/web/dist.new" "${APP_DIR}/apps/web/dist"
 mv "${APP_DIR}/packages/shared/dist.new" "${APP_DIR}/packages/shared/dist"
+publish_web_dist
 
 if [ -d "${STAGING_DIR}/deploy" ]; then
   rm -rf "${APP_DIR}/deploy"
@@ -193,6 +224,7 @@ curl -fsS http://127.0.0.1:3001/health >/dev/null
 
 nginx -t
 systemctl reload nginx
+cleanup_old_web_assets
 
 if [ "${REUSE_CURRENT_NODE_MODULES}" != "true" ]; then
   rm -rf "${NODE_MODULES_OLD}"
