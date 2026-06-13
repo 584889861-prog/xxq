@@ -1,5 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, ConfigProvider, FloatButton, Spin, theme } from 'antd';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
+import { ReloadOutlined } from '@ant-design/icons';
+import { Alert, Button as AntdButton, ConfigProvider, FloatButton, Spin, theme } from 'antd';
 import { history, useLocation } from '@@/exports';
 import { PRACTICE_LAUNCH_PROFILES, type PracticeLimitKey, type PublicAppConfig } from '@xqq-study/shared';
 import {
@@ -29,20 +30,24 @@ import type { ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
 import type { CategoryResponse } from './api/client';
 
-const Dashboard = lazy(() => import('./pages/Dashboard').then((module) => ({ default: module.Dashboard })));
-const DesktopAppShell = lazy(() => import('./components/AppShell').then((module) => ({ default: module.DesktopAppShell })));
-const ExamPanel = lazy(() => import('./pages/ExamPanel').then((module) => ({ default: module.ExamPanel })));
-const LoginScreen = lazy(() => import('./components/LoginScreen').then((module) => ({ default: module.LoginScreen })));
-const MobileAppShell = lazy(() => import('./components/AppShell').then((module) => ({ default: module.MobileAppShell })));
-const PracticePanel = lazy(() => import('./pages/PracticePanel').then((module) => ({ default: module.PracticePanel })));
-const PracticeLauncherModal = lazy(() => import('./components/PracticeLauncherModal').then((module) => ({ default: module.PracticeLauncherModal })));
-const QuestionBankPanel = lazy(() => import('./pages/QuestionBankPanel').then((module) => ({ default: module.QuestionBankPanel })));
-const ReleaseNotesPanel = lazy(() => import('./pages/ReleaseNotesPanel').then((module) => ({ default: module.ReleaseNotesPanel })));
-const ReviewTodayPanel = lazy(() => import('./pages/ReviewTodayPanel').then((module) => ({ default: module.ReviewTodayPanel })));
-const StatsPanel = lazy(() => import('./pages/StatsPanel').then((module) => ({ default: module.StatsPanel })));
-const StudyPlanPanel = lazy(() => import('./pages/StudyPlanPanel').then((module) => ({ default: module.StudyPlanPanel })));
-const WrongBookPanel = lazy(() => import('./pages/WrongBookPanel').then((module) => ({ default: module.WrongBookPanel })));
+const Dashboard = lazyRoute(() => import('./pages/Dashboard'), (module) => ({ default: module.Dashboard }));
+const DesktopAppShell = lazyRoute(() => import('./components/AppShell'), (module) => ({ default: module.DesktopAppShell }));
+const ExamPanel = lazyRoute(() => import('./pages/ExamPanel'), (module) => ({ default: module.ExamPanel }));
+const ExamStartPanel = lazyRoute(() => import('./pages/ExamPanel'), (module) => ({ default: module.ExamStartPanel }));
+const FavoritePanel = lazyRoute(() => import('./pages/FavoritePanel'), (module) => ({ default: module.FavoritePanel }));
+const LoginScreen = lazyRoute(() => import('./components/LoginScreen'), (module) => ({ default: module.LoginScreen }));
+const MobileAppShell = lazyRoute(() => import('./components/AppShell'), (module) => ({ default: module.MobileAppShell }));
+const PracticePanel = lazyRoute(() => import('./pages/PracticePanel'), (module) => ({ default: module.PracticePanel }));
+const PracticeLauncherModal = lazyRoute(() => import('./components/PracticeLauncherModal'), (module) => ({ default: module.PracticeLauncherModal }));
+const QuestionBankPanel = lazyRoute(() => import('./pages/QuestionBankPanel'), (module) => ({ default: module.QuestionBankPanel }));
+const ReleaseNotesPanel = lazyRoute(() => import('./pages/ReleaseNotesPanel'), (module) => ({ default: module.ReleaseNotesPanel }));
+const ReviewTodayPanel = lazyRoute(() => import('./pages/ReviewTodayPanel'), (module) => ({ default: module.ReviewTodayPanel }));
+const StatsPanel = lazyRoute(() => import('./pages/StatsPanel'), (module) => ({ default: module.StatsPanel }));
+const StudyPlanPanel = lazyRoute(() => import('./pages/StudyPlanPanel'), (module) => ({ default: module.StudyPlanPanel }));
+const WrongBookPanel = lazyRoute(() => import('./pages/WrongBookPanel'), (module) => ({ default: module.WrongBookPanel }));
 const ROUTED_VIEW_LOADING_TIP = '页面加载中';
+const ROUTED_VIEW_LOADING_RETRY_DELAY_MS = 3_000;
+const ROUTED_VIEW_IMPORT_RETRY_DELAY_MS = 800;
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
   totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -111,7 +116,7 @@ function RootAppContent() {
     if (!user || isLoading) {
       return;
     }
-    if ((activeView === 'practice' || activeView === 'favorite') && !practiceState) {
+    if (activeView === 'practice' && !practiceState) {
       if (autoStartViewRef.current === activeView) {
         return;
       }
@@ -122,17 +127,6 @@ function RootAppContent() {
           autoStartViewRef.current = null;
         });
       return;
-    }
-    if (activeView === 'exam' && !examState) {
-      if (autoStartViewRef.current === activeView) {
-        return;
-      }
-      autoStartViewRef.current = activeView;
-      void startExam()
-        .catch((error: unknown) => setErrorMessage(error instanceof Error ? error.message : '创建考试失败'))
-        .finally(() => {
-          autoStartViewRef.current = null;
-        });
     }
   }, [activeView, examState, isLoading, practiceState, user]);
 
@@ -181,7 +175,7 @@ function RootAppContent() {
             onOpenStats={() => history.push(getViewPath('stats'))}
             onRefresh={refreshDashboard}
             onStartPractice={startPractice}
-            onStartExam={startExam}
+            onStartExam={() => activateNavigation('exam')}
           />
         )}
         {(activeView === 'practice' || activeView === 'favorite') && renderPracticeView(activeView)}
@@ -190,13 +184,23 @@ function RootAppContent() {
         {activeView === 'exam' && renderExamView()}
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} onStartPractice={startPractice} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
-        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onStartExam={startExam} onError={setErrorMessage} />}
+        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onStartExam={() => activateNavigation('exam')} onError={setErrorMessage} />}
         {activeView === 'updates' && <ReleaseNotesPanel />}
       </Suspense>
     );
   }
 
   function renderPracticeView(viewName: ViewName) {
+    if (viewName === 'favorite' && practiceState?.session.mode !== 'favorite') {
+      return (
+        <FavoritePanel
+          categories={categories}
+          onError={setErrorMessage}
+          onRefresh={refreshDashboard}
+          onStartPractice={startPractice}
+        />
+      );
+    }
     return practiceState
       ? <PracticePanel practiceState={practiceState} onStartPractice={startPractice} onRefresh={refreshDashboard} onError={setErrorMessage} />
       : <EmptyPanel title={getNavigationLabel(viewName)} text="请选择练习入口" />;
@@ -220,7 +224,7 @@ function RootAppContent() {
           onError={setErrorMessage}
         />
       )
-      : <EmptyPanel title="模拟考试" text="请先创建考试" />;
+      : <ExamStartPanel publicConfig={publicConfig} onStartExam={startExam} onError={setErrorMessage} />;
   }
 
   if (isLoading) {
@@ -295,6 +299,26 @@ function RootAppContent() {
 }
 
 function RoutedViewFallback() {
+  const [showRetryAction, setShowRetryAction] = useState(false);
+
+  useEffect(() => {
+    const timerId = window.setTimeout(() => setShowRetryAction(true), ROUTED_VIEW_LOADING_RETRY_DELAY_MS);
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  if (showRetryAction) {
+    return (
+      <div className="routeLoadingPage">
+        <span className="routeLoadingMark" />
+        <strong>页面资源仍在加载</strong>
+        <span>如果首次进入遇到资源加载失败，可以重新加载后恢复。</span>
+        <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
+          重新加载
+        </AntdButton>
+      </div>
+    );
+  }
+
   return (
     <div className="boot">
       <Spin size="large" tip={ROUTED_VIEW_LOADING_TIP}>
@@ -302,6 +326,29 @@ function RoutedViewFallback() {
       </Spin>
     </div>
   );
+}
+
+function lazyRoute<TModule, TComponent extends ComponentType<any>>(
+  loadModule: () => Promise<TModule>,
+  resolveComponent: (module: TModule) => { default: TComponent },
+) {
+  return lazy(async () => resolveComponent(await loadRouteModule(loadModule)));
+}
+
+async function loadRouteModule<TModule>(loadModule: () => Promise<TModule>): Promise<TModule> {
+  try {
+    return await loadModule();
+  } catch (error) {
+    console.error('Routed view import failed, retrying once', error);
+    await waitForRouteRetry();
+    return loadModule();
+  }
+}
+
+function waitForRouteRetry(): Promise<void> {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ROUTED_VIEW_IMPORT_RETRY_DELAY_MS);
+  });
 }
 
 function createPracticeLaunchConfig(

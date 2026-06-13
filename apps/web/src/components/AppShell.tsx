@@ -1,7 +1,7 @@
 
-import type { ReactNode } from 'react';
-import { LogoutOutlined, MoonOutlined, SafetyCertificateOutlined, SunOutlined } from '@ant-design/icons';
-import { Breadcrumb, Button as AntdButton, Tag } from 'antd';
+import { useState, type ReactNode } from 'react';
+import { AimOutlined, LogoutOutlined, MoonOutlined, SafetyCertificateOutlined, SettingOutlined, SunOutlined } from '@ant-design/icons';
+import { Breadcrumb, Button as AntdButton, Descriptions, Drawer, Space, Tag } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
 import { Button as MobileButton, Dialog, NavBar, TabBar } from 'antd-mobile';
 import type { User } from '../api/client';
@@ -38,6 +38,7 @@ export function DesktopAppShell({
   onNavigate: (viewName: ViewName) => Promise<void>;
   onToggleDarkMode: () => void;
 }) {
+  const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState(false);
   const activeNavigationLabel = pageTitle ?? getNavigationLabel(activeView);
   const route = {
     path: '/',
@@ -74,6 +75,8 @@ export function DesktopAppShell({
         avatarProps={{
           title: user.username,
           size: 'small',
+          style: { cursor: 'pointer' },
+          onClick: () => setIsProfileDrawerOpen(true),
         }}
         actionsRender={() => [
           <AntdButton
@@ -104,6 +107,49 @@ export function DesktopAppShell({
           <main className="proAppContent">{children}</main>
           <BuildVersion className="desktopBuildVersion" />
         </PageContainer>
+        <Drawer
+          title="个人中心"
+          width={420}
+          open={isProfileDrawerOpen}
+          onClose={() => setIsProfileDrawerOpen(false)}
+        >
+          <div className="profileDrawerContent">
+            <Descriptions
+              column={1}
+              size="small"
+              items={[
+                { key: 'username', label: '账号', children: user.username },
+                { key: 'goal', label: '学习目标', children: '学习计划页统一维护考试日期、目标分和每日任务' },
+                { key: 'preference', label: '刷题偏好', children: '刷题页可设置本次题量、自动下一题和答错解析' },
+              ]}
+            />
+            <Space direction="vertical" className="profileDrawerActions">
+              <AntdButton
+                block
+                icon={<AimOutlined />}
+                onClick={() => {
+                  setIsProfileDrawerOpen(false);
+                  void onNavigate('plan');
+                }}
+              >
+                学习目标
+              </AntdButton>
+              <AntdButton
+                block
+                icon={<SettingOutlined />}
+                onClick={() => {
+                  setIsProfileDrawerOpen(false);
+                  void onNavigate('practice');
+                }}
+              >
+                刷题偏好
+              </AntdButton>
+              <AntdButton block danger icon={<LogoutOutlined />} onClick={() => void onLogout()}>
+                退出登录
+              </AntdButton>
+            </Space>
+          </div>
+        </Drawer>
       </ProLayout>
     </div>
   );

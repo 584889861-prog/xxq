@@ -8,6 +8,11 @@ export type PracticeMode = SharedPracticeMode;
 export type PracticeRunMode = SharedPracticeRunMode;
 export type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMasked' | 'answerMasked' | 'explanationMasked';
 
+export interface ExamStartOptions {
+  questionCount?: number;
+  durationMinutes?: number;
+}
+
 export interface NavigationItem {
   key: ViewName;
   label: string;

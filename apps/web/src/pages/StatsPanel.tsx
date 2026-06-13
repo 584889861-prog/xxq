@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { PlayCircleOutlined, ReloadOutlined, RobotOutlined } from '@ant-design/icons';
-import { Button, Spin, Tag } from 'antd';
+import { Button, Segmented, Spin, Tag } from 'antd';
 import { Line } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
 import { apiStreamText, type CategoryResponse, type StatsOverview, type WeakTrainingRecommendation } from '../api/client';
@@ -23,6 +23,14 @@ const EMPTY_KNOWLEDGE_MASTERY_TEXT = '暂无知识点掌握数据';
 const EMPTY_WEAK_KNOWLEDGE_TEXT = '暂无高频错误知识点';
 const RANKING_EMPTY_TEXT = '还没有模拟考试排名';
 const EMPTY_WEAK_TRAINING_TEXT = '暂无薄弱训练推荐';
+const WEAK_TRAINING_MINUTES_PER_QUESTION = 1.2;
+const WEAK_TRAINING_PRESET_OPTIONS = [
+  { label: '推荐', value: 'recommended' },
+  { label: '15分钟', value: '15m' },
+  { label: '30分钟', value: '30m' },
+  { label: '60分钟', value: '60m' },
+] as const;
+type WeakTrainingPresetKey = (typeof WEAK_TRAINING_PRESET_OPTIONS)[number]['value'];
 
 interface StatsPanelProps {
   stats: StatsOverview | null;
@@ -36,6 +44,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
   const [aiMistakeContent, setAiMistakeContent] = useState('');
   const [isAiMistakeLoading, setIsAiMistakeLoading] = useState(false);
   const [launchingRecommendationKey, setLaunchingRecommendationKey] = useState('');
+  const [weakTrainingPresetMap, setWeakTrainingPresetMap] = useState<Record<string, WeakTrainingPresetKey>>({});
   const dailyAnswerTrendData = (stats?.dailyAnswerTrend ?? []).map((item) => ({
     date: item.date.slice(5),
     answered: item.answered,
@@ -106,7 +115,10 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
   async function startWeakTraining(recommendation: WeakTrainingRecommendation) {
     setLaunchingRecommendationKey(recommendation.key);
     try {
-      await onStartPractice(recommendation.actionMode, recommendation.title, recommendation.actionExtra);
+      await onStartPractice(recommendation.actionMode, recommendation.title, {
+        ...recommendation.actionExtra,
+        limit: getWeakTrainingLimit(recommendation, weakTrainingPresetMap[recommendation.key] ?? 'recommended'),
+      });
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '创建薄弱训练失败';
       notification.error({ message: '创建薄弱训练失败', description: errorMessage });
@@ -198,7 +210,16 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
                     </Tag>
                     <strong>{recommendation.title}</strong>
                     <span>{recommendation.reason}</span>
-                    <small>错 {recommendation.wrongCount} 次 · 已答 {recommendation.answeredCount} 次</small>
+                    <small>推荐 {recommendation.recommendedCount} 道 · 错 {recommendation.wrongCount} 次 · 已答 {recommendation.answeredCount} 次</small>
+                    <Segmented
+                      size="small"
+                      value={weakTrainingPresetMap[recommendation.key] ?? 'recommended'}
+                      options={[...WEAK_TRAINING_PRESET_OPTIONS]}
+                      onChange={(value) => setWeakTrainingPresetMap((current) => ({
+                        ...current,
+                        [recommendation.key]: value as WeakTrainingPresetKey,
+                      }))}
+                    />
                   </div>
                   <Button
                     type="primary"
@@ -206,7 +227,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
                     loading={launchingRecommendationKey === recommendation.key}
                     onClick={() => void startWeakTraining(recommendation)}
                   >
-                    开始训练
+                    开始 {getWeakTrainingLimit(recommendation, weakTrainingPresetMap[recommendation.key] ?? 'recommended')} 题
                   </Button>
                 </article>
               ))}
@@ -237,6 +258,24 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
       </MotionList>
     </section>
   );
+}
+
+function getWeakTrainingLimit(recommendation: WeakTrainingRecommendation, presetKey: WeakTrainingPresetKey): number {
+  if (presetKey === '15m') {
+    return getWeakTrainingQuestionCountByMinutes(15, recommendation.recommendedCount);
+  }
+  if (presetKey === '30m') {
+    return getWeakTrainingQuestionCountByMinutes(30, recommendation.recommendedCount);
+  }
+  if (presetKey === '60m') {
+    return getWeakTrainingQuestionCountByMinutes(60, recommendation.recommendedCount);
+  }
+  return Math.max(1, recommendation.recommendedCount);
+}
+
+function getWeakTrainingQuestionCountByMinutes(minutes: number, fallbackCount: number): number {
+  const estimatedQuestionCount = Math.round(minutes / WEAK_TRAINING_MINUTES_PER_QUESTION);
+  return Math.max(1, Math.min(Math.max(fallbackCount, estimatedQuestionCount), estimatedQuestionCount));
 }
 
 function getWeakTrainingKindLabel(kind: WeakTrainingRecommendation['kind']): string {

@@ -451,6 +451,7 @@ export function StudyPlanPanel({
       <MetricGrid items={studyPlanMetrics} />
       {task && (
         <>
+          <PlanCadencePanel task={task} />
           <GoalOverviewPanel
             task={task}
             onRunAdvice={runAdviceItem}
@@ -860,6 +861,38 @@ export function StudyPlanPanel({
         )}
       />
     </section>
+  );
+}
+
+function PlanCadencePanel({ task }: { task: TodayStudyTask }) {
+  const dailyQuestionGoal = Math.max(1, task.dailyQuestionGoal);
+  const estimatedCompletionDays = task.unattemptedCount <= 0
+    ? 0
+    : Math.ceil(task.unattemptedCount / dailyQuestionGoal);
+  const cadenceStatus = estimatedCompletionDays <= task.remainingDays ? '节奏匹配' : '需要调整';
+  const cadenceDescription = estimatedCompletionDays <= task.remainingDays
+    ? `按每日 ${dailyQuestionGoal} 题推进，预计 ${estimatedCompletionDays} 天完成剩余新题。`
+    : `剩余 ${task.unattemptedCount} 题按每日 ${dailyQuestionGoal} 题预计 ${estimatedCompletionDays} 天，已超过剩余 ${task.remainingDays} 天。`;
+  const todayTaskBreakdown = task.dailyTasks
+    .filter((taskItem) => taskItem.totalCount > 0)
+    .map((taskItem) => `${taskItem.title} ${taskItem.totalCount}`)
+    .join(' · ');
+
+  return (
+    <div className={`planCadencePanel ${estimatedCompletionDays <= task.remainingDays ? 'steady' : 'warning'}`}>
+      <div>
+        <Tag color={estimatedCompletionDays <= task.remainingDays ? 'success' : 'warning'}>{cadenceStatus}</Tag>
+        <strong>计划口径</strong>
+        <span>{cadenceDescription}</span>
+      </div>
+      <div className="planCadenceStats">
+        <span><b>{task.unattemptedCount}</b><small>剩余未做</small></span>
+        <span><b>{dailyQuestionGoal}</b><small>每日目标</small></span>
+        <span><b>{estimatedCompletionDays}</b><small>预计完成天数</small></span>
+        <span><b>{task.remainingDays}</b><small>考试剩余天数</small></span>
+      </div>
+      <small>今日任务拆分：{todayTaskBreakdown || '暂无待执行任务'}</small>
+    </div>
   );
 }
 

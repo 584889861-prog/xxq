@@ -25,11 +25,11 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, AppErro
         <div className="appErrorBoundary">
           <Result
             status="500"
-            title="页面出错"
-            subTitle="当前页面遇到异常，请刷新后重试。"
+            title="页面资源加载失败"
+            subTitle="当前页面资源加载或运行异常，重新加载后会恢复到最新资源。"
             extra={(
               <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
-                刷新页面
+                重新加载
               </AntdButton>
             )}
           />

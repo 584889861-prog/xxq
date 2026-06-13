@@ -13,8 +13,8 @@ import {
   type User,
 } from '../api/client';
 import { AUTH_EXPIRED_MESSAGE_DURATION_SECONDS, AUTH_EXPIRED_MESSAGE_KEY } from '../appConstants';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from '../constants';
-import type { ExamState, PracticeMode, PracticeRunMode, PracticeState, ViewName } from '../types';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS } from '../constants';
+import type { ExamStartOptions, ExamState, PracticeMode, PracticeRunMode, PracticeState, ViewName } from '../types';
 import { useAppFeedback } from './useAppFeedback';
 
 interface UseAppControllerOptions {
@@ -83,7 +83,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => subscribeAuthExpired((authMessage) => {
@@ -134,13 +134,18 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
 
   async function handleLogin(username: string, password: string) {
     setErrorMessage('');
+    setIsLoading(true);
     resetBootstrapAppSnapshot();
-    const response = await apiRequest<{ user: User }>('/api/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ username, password }),
-    });
-    setUser(response.user);
-    await refreshDashboard({ force: true });
+    try {
+      const response = await apiRequest<{ user: User }>('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password }),
+      });
+      setUser(response.user);
+      await refreshDashboard({ force: true });
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   async function handleLogout() {
@@ -192,14 +197,14 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     onViewChange?.(viewName);
   }
 
-  async function startExam() {
+  async function startExam(options: ExamStartOptions = {}) {
     setErrorMessage('');
     setMobileMenuOpen(false);
     const response = await apiRequest<{ exam: ExamSession; questions: StudyQuestion[] }>('/api/exams', {
       method: 'POST',
       body: JSON.stringify({
-        questionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
-        durationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+        questionCount: options.questionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+        durationMinutes: options.durationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
       }),
     });
     setExamState({ exam: response.exam, questions: response.questions, report: null });
@@ -219,12 +224,14 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     }
 
     if (viewName === 'favorite') {
-      await startPractice('favorite', '收藏题');
+      setPracticeState(null);
+      openView(viewName);
       return;
     }
 
     if (viewName === 'exam') {
-      await startExam();
+      setExamState(null);
+      openView(viewName);
       return;
     }
 
@@ -379,9 +386,8 @@ function getDashboardCache(): DashboardSnapshotRuntimeCache {
 
 function getDefaultPracticeLimit(mode: PracticeMode, publicConfig: PublicAppConfig | null): number {
   const practiceConfig = publicConfig?.practice;
-  const totalQuestions = practiceConfig?.totalQuestions ?? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
   if (mode === 'sequential') {
-    return totalQuestions;
+    return practiceConfig?.defaultBatchSize ?? PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
   }
   if (mode === 'wrong' || mode === 'favorite') {
     return practiceConfig?.wrongFavoriteMax ?? PRACTICE_LIMITS.WRONG_FAVORITE_MAX;

@@ -4727,6 +4727,193 @@ section {
   color: #e6edf3;
 }
 
+.profileDrawerContent,
+.profileDrawerActions {
+  display: grid;
+  gap: 14px;
+}
+
+.profileDrawerActions {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.questionBankSummaryPanel,
+.favoriteModeBar,
+.examStartPanel,
+.planCadencePanel,
+.wrongBookRulePanel,
+.wrongRuleStrip {
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+}
+
+.questionBankSummaryPanel,
+.favoriteModeBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.favoriteModeBar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.questionBankSummaryPanel > div,
+.favoriteModeBar > div,
+.planCadencePanel > div:first-child,
+.wrongBookRulePanel > div {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.questionBankSummaryPanel strong,
+.favoriteModeBar strong,
+.planCadencePanel strong,
+.wrongBookRulePanel strong {
+  color: #17212b;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.questionBankSummaryPanel span,
+.favoriteModeBar span,
+.planCadencePanel span,
+.planCadencePanel small,
+.wrongBookRulePanel span,
+.wrongRuleStrip span {
+  color: #617083;
+  line-height: 1.5;
+}
+
+.wrongBookRulePanel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wrongBookRulePanel.detail,
+.wrongRuleStrip {
+  grid-template-columns: 1fr;
+}
+
+.wrongRuleStrip {
+  gap: 6px;
+  margin-top: 10px;
+  margin-bottom: 0;
+  background: #f8fbfd;
+}
+
+.examStartPanel {
+  display: grid;
+  gap: 16px;
+}
+
+.examStartConfig {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.examStartConfig label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.examStartConfig .ant-input-number,
+.examStartConfig .ant-select {
+  width: 100%;
+}
+
+.examStartActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.planCadencePanel {
+  display: grid;
+  gap: 12px;
+}
+
+.planCadencePanel.warning {
+  border-color: rgba(217, 119, 6, 0.38);
+  background: #fff8ed;
+}
+
+.planCadenceStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.planCadenceStats span {
+  min-height: 68px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 10px;
+  background: #f8fbfd;
+  border: 1px solid #e8eef4;
+  border-radius: 8px;
+}
+
+.planCadenceStats b {
+  color: #17212b;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.planCadenceStats small {
+  color: #617083;
+}
+
+.dark .profileDrawerContent,
+.dark .questionBankSummaryPanel,
+.dark .favoriteModeBar,
+.dark .examStartPanel,
+.dark .planCadencePanel,
+.dark .wrongBookRulePanel,
+.dark .wrongRuleStrip {
+  background: #17212b;
+  border-color: #2d3b48;
+  color: #e6edf3;
+}
+
+.dark .questionBankSummaryPanel strong,
+.dark .favoriteModeBar strong,
+.dark .planCadencePanel strong,
+.dark .wrongBookRulePanel strong,
+.dark .planCadenceStats b {
+  color: #e6edf3;
+}
+
+.dark .questionBankSummaryPanel span,
+.dark .favoriteModeBar span,
+.dark .planCadencePanel span,
+.dark .planCadencePanel small,
+.dark .wrongBookRulePanel span,
+.dark .wrongRuleStrip span,
+.dark .planCadenceStats small {
+  color: #9fb1c3;
+}
+
+.dark .planCadencePanel.warning {
+  background: #332617;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.dark .planCadenceStats span {
+  background: #111820;
+  border-color: #2d3b48;
+}
+
 @media (max-width: 1280px) {
   .dashboardSignalGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4792,9 +4979,17 @@ section {
   .reviewPackGrid,
   .reviewReasonItem,
   .wrongBookPriorityGrid,
+  .wrongBookRulePanel,
   .planEditor,
-  .aiPlanForm {
+  .aiPlanForm,
+  .questionBankSummaryPanel,
+  .favoriteModeBar,
+  .examStartConfig {
     grid-template-columns: 1fr;
+  }
+
+  .planCadenceStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .wrongQuestionCard {
@@ -4803,6 +4998,8 @@ section {
 
   .wrongQuestionCardActions,
   .wrongBookCategoryMeta,
+  .questionBankSummaryPanel,
+  .favoriteModeBar,
   .reviewReasonMeta {
     justify-content: flex-start;
   }
@@ -4977,6 +5174,20 @@ section {
 
   .rankingSummaryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planCadenceStats {
+    grid-template-columns: 1fr;
+  }
+
+  .examStartActions,
+  .questionBankSummaryPanel .ant-btn,
+  .favoriteModeBar .ant-btn {
+    width: 100%;
+  }
+
+  .examStartActions .ant-btn {
+    width: 100%;
   }
 
   .rankingSummaryGrid span {

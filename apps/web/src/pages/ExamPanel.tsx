@@ -1,17 +1,113 @@
 
 import { useEffect, useState } from 'react';
 import { ClockCircleOutlined, FileSearchOutlined, LeftOutlined, ProfileOutlined, RightOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Collapse, Descriptions, Modal, Progress, Result, Spin, Steps, Tag } from 'antd';
-import { apiRequest, type ExamReport, type StudyQuestion } from '../api/client';
+import { Button as AntdButton, Collapse, Descriptions, InputNumber, Modal, Progress, Result, Select, Spin, Steps, Tag } from 'antd';
+import { apiRequest, type ExamReport, type PublicAppConfig, type StudyQuestion } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionViewer } from '../components/QuestionViewer';
 import { useAppFeedback } from '../hooks/useAppFeedback';
-import type { ExamState } from '../types';
+import { EXAM_CONSTANTS } from '../constants';
+import type { ExamStartOptions, ExamState } from '../types';
 import { formatDuration } from '../utils/questionHelpers';
 
 const EXAM_STEP_REVIEW_INDEX = 1;
 const EXAM_STEP_REPORT_INDEX = 2;
+const EXAM_SCOPE_ALL_VALUE = 'all';
+const EXAM_SCOPE_OPTIONS = [{ value: EXAM_SCOPE_ALL_VALUE, label: '全题库随机' }] as const;
+
+export function ExamStartPanel({
+  publicConfig,
+  onStartExam,
+  onError,
+}: {
+  publicConfig: PublicAppConfig | null;
+  onStartExam: (options: Required<Pick<ExamStartOptions, 'questionCount' | 'durationMinutes'>>) => Promise<void>;
+  onError: (message: string) => void;
+}) {
+  const { message } = useAppFeedback();
+  const examConfig = publicConfig?.exam;
+  const defaultQuestionCount = examConfig?.defaultQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT;
+  const minQuestionCount = examConfig?.minQuestionCount ?? EXAM_CONSTANTS.MIN_QUESTION_COUNT;
+  const maxQuestionCount = examConfig?.maxQuestionCount ?? EXAM_CONSTANTS.MAX_QUESTION_COUNT;
+  const defaultDurationMinutes = examConfig?.defaultDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES;
+  const maxDurationMinutes = examConfig?.maxDurationMinutes ?? EXAM_CONSTANTS.MAX_DURATION_MINUTES;
+  const [questionCount, setQuestionCount] = useState(defaultQuestionCount);
+  const [durationMinutes, setDurationMinutes] = useState(defaultDurationMinutes);
+  const [isStarting, setIsStarting] = useState(false);
+
+  useEffect(() => {
+    setQuestionCount(defaultQuestionCount);
+    setDurationMinutes(defaultDurationMinutes);
+  }, [defaultDurationMinutes, defaultQuestionCount]);
+
+  async function startConfiguredExam() {
+    const normalizedQuestionCount = clampExamNumber(questionCount, minQuestionCount, maxQuestionCount);
+    const normalizedDurationMinutes = clampExamNumber(durationMinutes, 1, maxDurationMinutes);
+    setIsStarting(true);
+    try {
+      await onStartExam({
+        questionCount: normalizedQuestionCount,
+        durationMinutes: normalizedDurationMinutes,
+      });
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建考试失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    } finally {
+      setIsStarting(false);
+    }
+  }
+
+  return (
+    <section>
+      <PageHeader title="模拟考试" subtitle="确认题量、时长和计分规则后再开始计时" />
+      <div className="examStartPanel">
+        <div className="examStartConfig">
+          <label>
+            <span>考试范围</span>
+            <Select value={EXAM_SCOPE_ALL_VALUE} options={[...EXAM_SCOPE_OPTIONS]} disabled />
+          </label>
+          <label>
+            <span>题量</span>
+            <InputNumber
+              min={minQuestionCount}
+              max={maxQuestionCount}
+              precision={0}
+              value={questionCount}
+              onChange={(value) => setQuestionCount(typeof value === 'number' ? value : defaultQuestionCount)}
+            />
+          </label>
+          <label>
+            <span>时长（分钟）</span>
+            <InputNumber
+              min={1}
+              max={maxDurationMinutes}
+              precision={0}
+              value={durationMinutes}
+              onChange={(value) => setDurationMinutes(typeof value === 'number' ? value : defaultDurationMinutes)}
+            />
+          </label>
+        </div>
+        <Descriptions
+          bordered
+          column={{ xs: 1, sm: 2, md: 4 }}
+          items={[
+            { key: 'count', label: '本次题量', children: `${clampExamNumber(questionCount, minQuestionCount, maxQuestionCount)} 题` },
+            { key: 'duration', label: '倒计时', children: `${clampExamNumber(durationMinutes, 1, maxDurationMinutes)} 分钟` },
+            { key: 'score', label: '计分规则', children: '按正确率生成百分制报告' },
+            { key: 'history', label: '历史记录', children: '交卷后计入模拟考试历史' },
+          ]}
+        />
+        <div className="examStartActions">
+          <AntdButton type="primary" size="large" icon={<ProfileOutlined />} loading={isStarting} onClick={() => void startConfiguredExam()}>
+            开始考试
+          </AntdButton>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function ExamPanel({
   examState,
@@ -24,7 +120,7 @@ export function ExamPanel({
   examState: ExamState;
   onExamChange: (state: ExamState) => void;
   onRefresh: () => Promise<void>;
-  onStartNewExam: () => Promise<void>;
+  onStartNewExam: (options?: ExamStartOptions) => Promise<void>;
   onStartWrongReview: () => Promise<void>;
   onError: (message: string) => void;
 }) {
@@ -323,6 +419,13 @@ export function ExamPanel({
       </Modal>
     </section>
   );
+}
+
+function clampExamNumber(value: number, minValue: number, maxValue: number): number {
+  if (!Number.isFinite(value)) {
+    return minValue;
+  }
+  return Math.min(maxValue, Math.max(minValue, Math.trunc(value)));
 }
 
 function getExamAnswerSheetButtonClassName(questionIndex: number, currentIndex: number, answers: string[] | undefined) {

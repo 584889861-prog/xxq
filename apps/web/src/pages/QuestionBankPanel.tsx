@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
-import { CheckCircleOutlined, FilterOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Drawer, Empty, Form, Input, Select, Table, type TableColumnsType } from 'antd';
+import { CheckCircleOutlined, FilterOutlined, PlayCircleOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Drawer, Empty, Form, Input, Select, Table, Tag, type TableColumnsType } from 'antd';
 import { ProForm, ProFormSelect, ProFormText, ProFormTextArea } from '@ant-design/pro-components';
 import { apiRequest, type CategoryResponse, type StudyQuestion } from '../api/client';
 import {
@@ -15,6 +15,23 @@ import { PageHeader } from '../components/PageHeader';
 import { QuestionImageEditor } from '../components/QuestionImageEditor';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import type { PracticeMode, PracticeRunMode } from '../types';
+import { QUESTION_BANK_CONSTANTS } from '../constants';
+
+interface QuestionBankFilters {
+  keyword: string;
+  chapter: string;
+  type: string;
+  difficulty: string;
+  tag: string;
+}
+
+const DEFAULT_QUESTION_BANK_FILTERS: QuestionBankFilters = {
+  keyword: '',
+  chapter: '',
+  type: '',
+  difficulty: '',
+  tag: '',
+};
 
 const QUESTION_TABLE_COLUMNS: TableColumnsType<StudyQuestion> = [
   {
@@ -69,24 +86,33 @@ export function QuestionBankPanel({
   const [currentPage, setCurrentPage] = useState(QUESTION_BANK_FIRST_PAGE);
   const [pageSize, setPageSize] = useState(QUESTION_BANK_DEFAULT_PAGE_SIZE);
   const [hasNextPage, setHasNextPage] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const paginationTotal = hasNextPage
     ? currentPage * pageSize + 1
     : (currentPage - QUESTION_BANK_FIRST_PAGE) * pageSize + questions.length;
+  const activeFilters = { keyword, chapter, type, difficulty, tag };
+  const filteredQuestionCountText = hasNextPage ? `${currentPage * pageSize}+` : String(paginationTotal);
+  const practiceLimit = resolveQuestionBankPracticeLimit(activeFilters, categories, questions.length, hasNextPage, currentPage, pageSize);
   const chapterOptions = (categories?.chapters ?? []).map((item) => ({ value: item.name, label: item.name }));
   const difficultyOptions = (categories?.difficulties ?? []).map((item) => ({ value: item.difficulty, label: item.difficulty }));
   const tagOptions = QUESTION_TAG_FILTER_OPTIONS
     .filter((item) => item.value)
     .map((item) => ({ value: item.value, label: item.label }));
 
-  async function searchQuestions(pageNumber = currentPage, nextPageSize = pageSize, nextKeyword = keyword) {
+  async function searchQuestions(
+    pageNumber = currentPage,
+    nextPageSize = pageSize,
+    nextFilters: QuestionBankFilters = activeFilters,
+  ) {
+    setIsLoading(true);
     try {
       const query = new URLSearchParams();
-      const trimmedKeyword = nextKeyword.trim();
+      const trimmedKeyword = nextFilters.keyword.trim();
       if (trimmedKeyword) query.set('keyword', trimmedKeyword);
-      if (chapter) query.set('chapter', chapter);
-      if (type) query.set('type', type);
-      if (difficulty) query.set('difficulty', difficulty);
-      if (tag) query.set('tag', tag);
+      if (nextFilters.chapter) query.set('chapter', nextFilters.chapter);
+      if (nextFilters.type) query.set('type', nextFilters.type);
+      if (nextFilters.difficulty) query.set('difficulty', nextFilters.difficulty);
+      if (nextFilters.tag) query.set('tag', nextFilters.tag);
       query.set('limit', String(nextPageSize + 1));
       query.set('offset', String((pageNumber - QUESTION_BANK_FIRST_PAGE) * nextPageSize));
       const response = await apiRequest<{ questions: StudyQuestion[] }>(`/api/questions?${query.toString()}`);
@@ -110,13 +136,44 @@ export function QuestionBankPanel({
       const errorMessage = error instanceof Error ? error.message : '搜索题目失败';
       message.error(errorMessage);
       onError(errorMessage);
+    } finally {
+      setIsLoading(false);
     }
   }
 
   function searchFromFirstPage(nextKeyword = keyword) {
     const trimmedKeyword = nextKeyword.trim();
     setKeyword(trimmedKeyword);
-    void searchQuestions(QUESTION_BANK_FIRST_PAGE, pageSize, trimmedKeyword);
+    void searchQuestions(QUESTION_BANK_FIRST_PAGE, pageSize, { ...activeFilters, keyword: trimmedKeyword });
+  }
+
+  function updateFilters(nextValues: Partial<QuestionBankFilters>) {
+    const nextFilters = { ...activeFilters, ...nextValues };
+    setKeyword(nextFilters.keyword);
+    setChapter(nextFilters.chapter);
+    setType(nextFilters.type);
+    setDifficulty(nextFilters.difficulty);
+    setTag(nextFilters.tag);
+    void searchQuestions(QUESTION_BANK_FIRST_PAGE, pageSize, nextFilters);
+  }
+
+  async function startFilteredPractice() {
+    const practiceExtra = createQuestionBankPracticeExtra(activeFilters);
+    const practiceMode: PracticeMode = activeFilters.chapter ? 'chapter' : 'random';
+    try {
+      await onStartPractice(
+        practiceMode,
+        createQuestionBankPracticeTitle(activeFilters),
+        {
+          ...practiceExtra,
+          limit: practiceLimit,
+        },
+      );
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建章节练习失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
   }
 
   function selectQuestion(question: StudyQuestion) {
@@ -194,7 +251,7 @@ export function QuestionBankPanel({
 
   return (
     <section>
-      <PageHeader title="题库管理" subtitle="编辑题干、答案、解析、分类、难度、来源和标签" />
+      <PageHeader title="题库浏览" subtitle="按章节、题型、难度筛题，选定范围后直接开始练习" />
       <Form className="filterPanel" component="div">
         <Form.Item>
           <Input.Search
@@ -208,7 +265,7 @@ export function QuestionBankPanel({
         <Form.Item>
           <Select
             value={chapter}
-            onChange={setChapter}
+            onChange={(value) => updateFilters({ chapter: value })}
             options={[
               { value: '', label: '全部章节' },
               ...(categories?.chapters ?? []).map((item) => ({ value: item.name, label: item.name })),
@@ -218,7 +275,7 @@ export function QuestionBankPanel({
         <Form.Item>
           <Select
             value={type}
-            onChange={setType}
+            onChange={(value) => updateFilters({ type: value })}
             options={[
               { value: '', label: '全部题型' },
               ...(categories?.questionTypes ?? []).map((item) => ({ value: item.type, label: item.type })),
@@ -228,7 +285,7 @@ export function QuestionBankPanel({
         <Form.Item>
           <Select
             value={difficulty}
-            onChange={setDifficulty}
+            onChange={(value) => updateFilters({ difficulty: value })}
             options={[
               { value: '', label: '全部难度' },
               ...(categories?.difficulties ?? []).map((item) => ({ value: item.difficulty, label: item.difficulty })),
@@ -236,12 +293,22 @@ export function QuestionBankPanel({
           />
         </Form.Item>
         <Form.Item>
-          <Select value={tag} onChange={setTag} options={[...QUESTION_TAG_FILTER_OPTIONS]} />
+          <Select value={tag} onChange={(value) => updateFilters({ tag: value })} options={[...QUESTION_TAG_FILTER_OPTIONS]} />
         </Form.Item>
         <Form.Item>
           <AntdButton type="primary" htmlType="button" icon={<SearchOutlined />} onClick={() => searchFromFirstPage()}>搜索</AntdButton>
         </Form.Item>
       </Form>
+      <div className="questionBankSummaryPanel">
+        <div>
+          <Tag color={chapter ? 'processing' : 'default'}>{chapter || '全部章节'}</Tag>
+          <strong>{filteredQuestionCountText} 道题</strong>
+          <span>{createQuestionBankFilterSummary(activeFilters)}</span>
+        </div>
+        <AntdButton type="primary" icon={<PlayCircleOutlined />} disabled={questions.length === 0} onClick={() => void startFilteredPractice()}>
+          {chapter ? '开始章节练习' : '开始筛选练习'}
+        </AntdButton>
+      </div>
       <div className="managerGrid">
         <div className="questionListPanel">
           <Table<StudyQuestion>
@@ -249,6 +316,7 @@ export function QuestionBankPanel({
             rowKey="id"
             columns={QUESTION_TABLE_COLUMNS}
             dataSource={questions}
+            loading={isLoading}
             locale={{ emptyText: '暂无题目' }}
             size="middle"
             pagination={{
@@ -279,7 +347,7 @@ export function QuestionBankPanel({
           />
         </div>
         <div className="editorPanel">
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择左侧题目后在抽屉中编辑" />
+          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择左侧题目后查看详情" />
         </div>
       </div>
       <Drawer
@@ -359,4 +427,61 @@ export function QuestionBankPanel({
 
 function splitTagsText(tagsText: string | undefined): string[] {
   return String(tagsText ?? '').split(/[，,、\s]+/u).filter(Boolean);
+}
+
+function createQuestionBankPracticeExtra(filters: QuestionBankFilters): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries({
+      chapter: filters.chapter,
+      type: filters.type,
+      difficulty: filters.difficulty,
+      tag: filters.tag,
+      keyword: filters.keyword.trim(),
+    }).filter(([, value]) => value)
+  );
+}
+
+function createQuestionBankPracticeTitle(filters: QuestionBankFilters): string {
+  if (filters.chapter) {
+    return `${filters.chapter}章节练习`;
+  }
+  if (filters.keyword.trim()) {
+    return `题库搜索：${filters.keyword.trim()}`;
+  }
+  if (filters.type || filters.difficulty || filters.tag) {
+    return '题库筛选练习';
+  }
+  return '题库浏览练习';
+}
+
+function createQuestionBankFilterSummary(filters: QuestionBankFilters): string {
+  const filterLabels = [
+    filters.type && `题型 ${filters.type}`,
+    filters.difficulty && `难度 ${filters.difficulty}`,
+    filters.tag && `标签 ${filters.tag}`,
+    filters.keyword.trim() && `关键词 ${filters.keyword.trim()}`,
+  ].filter(Boolean);
+  return filterLabels.length > 0 ? filterLabels.join(' · ') : '当前范围可直接进入练习';
+}
+
+function resolveQuestionBankPracticeLimit(
+  filters: QuestionBankFilters,
+  categories: CategoryResponse | null,
+  visibleQuestionCount: number,
+  hasNextPage: boolean,
+  currentPage: number,
+  pageSize: number,
+): number {
+  const hasCompositeFilter = Boolean(filters.keyword.trim() || filters.type || filters.difficulty || filters.tag);
+  if (!hasCompositeFilter && filters.chapter) {
+    const chapterQuestionCount = categories?.chapters.find((item) => item.name === filters.chapter)?.questionCount;
+    if (chapterQuestionCount) {
+      return Math.min(chapterQuestionCount, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS);
+    }
+  }
+  if (!hasCompositeFilter && !filters.chapter) {
+    return QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
+  }
+  const knownQuestionCount = hasNextPage ? currentPage * pageSize : visibleQuestionCount;
+  return Math.max(1, Math.min(knownQuestionCount, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
 }

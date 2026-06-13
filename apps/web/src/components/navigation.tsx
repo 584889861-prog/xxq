@@ -102,7 +102,7 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
     children: [
       {
         key: 'review',
-        label: '艾宾浩斯复习',
+        label: '记忆复习',
         icon: <FieldTimeOutlined />,
         viewName: 'review',
         priority: 'primary',
@@ -134,7 +134,7 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
     label: '数据分析',
     icon: <FundProjectionScreenOutlined />,
     children: [
-      { key: 'stats', label: '数据统计', icon: <LineChartOutlined />, viewName: 'stats', priority: 'secondary' },
+      { key: 'stats', label: '学习数据', icon: <LineChartOutlined />, viewName: 'stats', priority: 'secondary' },
     ],
   },
   {
@@ -142,7 +142,7 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
     label: '题库',
     icon: <DatabaseOutlined />,
     children: [
-      { key: 'bank', label: '题库管理', icon: <EditOutlined />, viewName: 'bank', priority: 'secondary' },
+      { key: 'bank', label: '题库浏览', icon: <EditOutlined />, viewName: 'bank', priority: 'secondary' },
     ],
   },
   {

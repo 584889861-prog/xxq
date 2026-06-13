@@ -135,7 +135,7 @@ function buildCurrentStage(input: BuildStudyGoalInsightsInput, progress: StudyGo
       objectives: ['完成全部新题', '建立错题本', '找出薄弱章节'],
       progressText: `${progress.answeredQuestionCount} / ${progress.totalQuestions} 题`,
       progressPercent: progress.firstRoundCompletionRate,
-      estimatedDaysToComplete: calculateEstimatedDays(input.unattemptedCount, Math.max(1, input.catchUpPlan.adjustedNewQuestionGoal)),
+      estimatedDaysToComplete: calculateEstimatedDays(input.unattemptedCount, getDailyGoalCapacity(input)),
     };
   }
 
@@ -391,6 +391,10 @@ function calculateEstimatedDays(count: number, dailyCapacity: number): number {
     return 0;
   }
   return Math.max(1, Math.ceil(count / Math.max(1, dailyCapacity)));
+}
+
+function getDailyGoalCapacity(input: BuildStudyGoalInsightsInput): number {
+  return Math.max(1, input.plan.dailyGoal, input.plan.generatedPlan.dailyNewQuestions, input.catchUpPlan.adjustedNewQuestionGoal);
 }
 
 function calculateRate(value: number, total: number): number {

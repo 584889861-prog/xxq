@@ -44,6 +44,7 @@ import {
   SPEED_ANSWER_KEYS,
   SPEED_MODE_NEXT_DELAY_MS,
 } from '../appConstants';
+import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from '../constants';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { AiResult } from '../components/AiResult';
 import { IconButton } from '../components/IconButton';
@@ -72,7 +73,9 @@ type PracticeStatusFilter = 'all' | 'unanswered' | 'answered' | 'wrong' | 'favor
 type PracticeSettings = {
   autoAdvanceOnCorrect: boolean;
   revealAnswerOnWrong: boolean;
+  batchSize: number;
 };
+type PracticeBooleanSettingKey = Exclude<keyof PracticeSettings, 'batchSize'>;
 type QuestionNavigationItem = {
   question: StudyQuestion;
   index: number;
@@ -106,9 +109,13 @@ const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
 };
 const PRACTICE_SETTINGS_STORAGE_KEY = 'xqq-study.practice-settings';
 const PRACTICE_FILTER_ALL_VALUE = 'all';
+const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
+const WRONG_MASTERED_CORRECT_STREAK = 3;
+const WRONG_HIGH_RISK_THRESHOLD = 3;
 const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
   autoAdvanceOnCorrect: true,
   revealAnswerOnWrong: true,
+  batchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
 };
 const AUTO_REFRESH_WRONG_MODES = new Set(['wrong', 'highFrequencyWrong']);
 const PRACTICE_STATUS_FILTER_OPTIONS: Array<{ value: PracticeStatusFilter; label: string }> = [
@@ -420,10 +427,17 @@ export function PracticePanel({
     message.info('本组练习已完成');
   }
 
-  function updatePracticeSetting(settingKey: keyof PracticeSettings, value: boolean) {
+  function updatePracticeSetting(settingKey: PracticeBooleanSettingKey, value: boolean) {
     setPracticeSettings((currentSettings) => ({
       ...currentSettings,
       [settingKey]: value,
+    }));
+  }
+
+  function updatePracticeBatchSize(batchSize: unknown) {
+    setPracticeSettings((currentSettings) => ({
+      ...currentSettings,
+      batchSize: normalizePracticeBatchSize(batchSize),
     }));
   }
 
@@ -552,12 +566,19 @@ export function PracticePanel({
   async function resetPracticeProgress() {
     setIsResettingPracticeProgress(true);
     try {
-      await apiRequest('/api/practice/progress', { method: 'DELETE' });
-      await onRefresh({ force: true });
-      message.success('练习进度已清空，考试记录已保留');
-      await onStartPractice('sequential', '顺序刷题');
+      const currentQuestionIds = practiceState.questions.map((question) => question.id);
+      await onStartPractice(
+        practiceState.session.mode as PracticeMode,
+        practiceState.title,
+        {
+          questionIds: currentQuestionIds,
+          limit: currentQuestionIds.length,
+        },
+        practiceState.runMode,
+      );
+      message.success('已重开当前练习组，收藏、错题本和考试记录不受影响');
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : '清空练习进度失败';
+      const errorMessage = error instanceof Error ? error.message : '重开练习组失败';
       message.error(errorMessage);
       onError(errorMessage);
     } finally {
@@ -946,6 +967,7 @@ export function PracticePanel({
           practiceSettings={practiceSettings}
           isResettingPracticeProgress={isResettingPracticeProgress}
           onStartPractice={onStartPractice}
+          onBatchSizeChange={updatePracticeBatchSize}
           onSettingChange={updatePracticeSetting}
           onResetPracticeProgress={resetPracticeProgress}
         />
@@ -1066,6 +1088,7 @@ export function PracticePanel({
         practiceSettings={practiceSettings}
         isResettingPracticeProgress={isResettingPracticeProgress}
         onStartPractice={onStartPractice}
+        onBatchSizeChange={updatePracticeBatchSize}
         onSettingChange={updatePracticeSetting}
         onResetPracticeProgress={resetPracticeProgress}
       />
@@ -1217,6 +1240,10 @@ export function PracticePanel({
                     <span>答对 {displayQuestion.state.correctCount} 次</span>
                     <span>连续答错 {displayQuestion.state.wrongCount} 次</span>
                     <span>下次复习 {displayQuestion.state.nextReviewAt ? displayQuestion.state.nextReviewAt.slice(0, 10) : '待安排'}</span>
+                  </div>
+                  <div className="wrongRuleStrip">
+                    <span>答对会清零连续答错，连续答对 {WRONG_BASIC_MASTERED_CORRECT_STREAK} 次为基本掌握，{WRONG_MASTERED_CORRECT_STREAK} 次为已掌握。</span>
+                    <span>连续答错 {WRONG_HIGH_RISK_THRESHOLD} 次会进入高风险优先复习。</span>
                   </div>
                   <div className="questionActions">
                     <IconButton
@@ -1637,6 +1664,7 @@ function PracticeSettingsPanel({
   practiceSettings,
   isResettingPracticeProgress,
   onStartPractice,
+  onBatchSizeChange,
   onSettingChange,
   onResetPracticeProgress,
 }: {
@@ -1645,35 +1673,47 @@ function PracticeSettingsPanel({
   practiceSettings: PracticeSettings;
   isResettingPracticeProgress: boolean;
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
-  onSettingChange: (settingKey: keyof PracticeSettings, value: boolean) => void;
+  onBatchSizeChange: (batchSize: number | null) => void;
+  onSettingChange: (settingKey: PracticeBooleanSettingKey, value: boolean) => void;
   onResetPracticeProgress: () => Promise<void>;
 }) {
+  const practiceLimitExtra = { limit: practiceSettings.batchSize };
   return (
     <div className="practiceSettingsPanel">
       <div className="practiceModeSwitch">
         <AntdButton
           type={practiceMode === 'sequential' ? 'primary' : 'default'}
           icon={<CheckCircleOutlined />}
-          onClick={() => onStartPractice('sequential', '顺序刷题')}
+          onClick={() => onStartPractice('sequential', '顺序刷题', practiceLimitExtra)}
         >
           顺序刷题
         </AntdButton>
         <AntdButton
           type={practiceMode === 'random' ? 'primary' : 'default'}
           icon={<ReloadOutlined />}
-          onClick={() => onStartPractice('random', '乱序刷题')}
+          onClick={() => onStartPractice('random', '乱序刷题', practiceLimitExtra)}
         >
           乱序刷题
         </AntdButton>
         <AntdButton
           type={practiceRunMode === 'memorize' ? 'primary' : 'default'}
           icon={<BookOutlined />}
-          onClick={() => onStartPractice('cramPack', '背题模式', { skipMastered: true }, 'memorize')}
+          onClick={() => onStartPractice('cramPack', '背题模式', { ...practiceLimitExtra, skipMastered: true }, 'memorize')}
         >
           背题模式
         </AntdButton>
       </div>
       <div className="practiceSwitchGrid">
+        <label>
+          <span>每组题量</span>
+          <InputNumber
+            min={1}
+            max={QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS}
+            precision={0}
+            value={practiceSettings.batchSize}
+            onChange={onBatchSizeChange}
+          />
+        </label>
         <label>
           <span>答对自动下一题</span>
           <Switch
@@ -1690,14 +1730,14 @@ function PracticeSettingsPanel({
         </label>
       </div>
       <Popconfirm
-        title="清空练习进度"
-        description="会清空顺序刷题、乱序刷题等练习记录，并从第 1 题重新开始；模拟考试记录会保留。"
-        okText="清空"
+        title="重开当前练习组"
+        description="仅重置当前页面这组题的作答进度，不删除收藏、错题本、笔记、评论或模拟考试记录。"
+        okText="重开"
         cancelText="取消"
         onConfirm={onResetPracticeProgress}
       >
         <AntdButton danger loading={isResettingPracticeProgress} icon={<ClearOutlined />}>
-          清空练习进度
+          重开本组进度
         </AntdButton>
       </Popconfirm>
     </div>
@@ -1861,6 +1901,7 @@ function loadPracticeSettings(): PracticeSettings {
       revealAnswerOnWrong: typeof parsedSettings.revealAnswerOnWrong === 'boolean'
         ? parsedSettings.revealAnswerOnWrong
         : DEFAULT_PRACTICE_SETTINGS.revealAnswerOnWrong,
+      batchSize: normalizePracticeBatchSize(parsedSettings.batchSize),
     };
   } catch {
     return DEFAULT_PRACTICE_SETTINGS;
@@ -1872,4 +1913,12 @@ function savePracticeSettings(practiceSettings: PracticeSettings): void {
     return;
   }
   window.localStorage.setItem(PRACTICE_SETTINGS_STORAGE_KEY, JSON.stringify(practiceSettings));
+}
+
+function normalizePracticeBatchSize(value: unknown): number {
+  const numericValue = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numericValue)) {
+    return DEFAULT_PRACTICE_SETTINGS.batchSize;
+  }
+  return Math.min(QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS, Math.max(1, Math.trunc(numericValue)));
 }

@@ -30,6 +30,9 @@ import { formatDuration } from '../utils/questionHelpers';
 
 const DEFAULT_WRONG_BOOK_CATEGORY: WrongBookCategory = 'all';
 const WRONG_BOOK_PAGE_LIMIT = 50;
+const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
+const WRONG_MASTERED_CORRECT_STREAK = 3;
+const WRONG_HIGH_RISK_THRESHOLD = 3;
 const WRONG_REASON_OPTIONS: Array<{ label: string; value: WrongReasonType }> = [
   { label: '不会', value: 'UNKNOWN_KNOWLEDGE' },
   { label: '记混', value: 'MEMORY_CONFUSION' },
@@ -187,6 +190,16 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
             开始今日错题复习
           </Button>
         </div>
+        <div className="wrongBookRulePanel">
+          <div>
+            <strong>移出待复习规则</strong>
+            <span>答对后连续错题压力清零；连续答对 {WRONG_BASIC_MASTERED_CORRECT_STREAK} 次进入基本掌握，连续答对 {WRONG_MASTERED_CORRECT_STREAK} 次且手动/系统掌握为“掌握”时进入已掌握。</span>
+          </div>
+          <div>
+            <strong>风险升级规则</strong>
+            <span>累计或连续错题达到 {WRONG_HIGH_RISK_THRESHOLD} 次会进入高风险；反复错题、到期复习和高频错题会优先进入今日复习队列。</span>
+          </div>
+        </div>
 
         {priorityWrongQuestions.length > 0 && (
           <div className="wrongBookPriorityPanel">
@@ -326,6 +339,12 @@ function WrongBookDetailDrawer({
             <ExclamationCircleOutlined />
             <span>{detail.recommendation}</span>
           </div>
+          <div className="wrongBookRulePanel detail">
+            <div>
+              <strong>当前掌握进度</strong>
+              <span>{createWrongRuleProgressText(detail)}</span>
+            </div>
+          </div>
           <Descriptions
             size="small"
             column={2}
@@ -378,6 +397,19 @@ function WrongBookDetailDrawer({
       )}
     </Drawer>
   );
+}
+
+function createWrongRuleProgressText(detail: WrongBookQuestionDetail): string {
+  if (detail.wrongStatus === 'mastered') {
+    return '已达到已掌握标准，保留在已掌握错题中供考前回看。';
+  }
+  if (detail.wrongStatus === 'basic_mastered') {
+    return `已连续答对 ${detail.continuousCorrectCount} 次，再稳定答对 ${Math.max(0, WRONG_MASTERED_CORRECT_STREAK - detail.continuousCorrectCount)} 次可进入已掌握。`;
+  }
+  if (detail.continuousWrongCount >= WRONG_HIGH_RISK_THRESHOLD) {
+    return `已连续答错 ${detail.continuousWrongCount} 次，属于高风险题；下一次答对会先清零连续答错压力。`;
+  }
+  return `当前连续答对 ${detail.continuousCorrectCount} 次，连续答对 ${WRONG_BASIC_MASTERED_CORRECT_STREAK} 次进入基本掌握，${WRONG_MASTERED_CORRECT_STREAK} 次进入已掌握。`;
 }
 
 function createWrongBookSubtitle(summary: WrongBookSummary | null): string {
