@@ -1,6 +1,6 @@
 
 import { Button, Checkbox, Collapse, Descriptions, Image, Input, Radio, Tag } from 'antd';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { QuestionImage, StudyQuestion } from '../api/client';
 import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
@@ -26,6 +26,7 @@ export function QuestionViewer({
   showMeta = true,
   showAnswerPanel,
   answerPanelDefaultActiveKeys,
+  emptyExplanationAction,
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
@@ -38,6 +39,7 @@ export function QuestionViewer({
   showMeta?: boolean;
   showAnswerPanel?: boolean;
   answerPanelDefaultActiveKeys?: string[];
+  emptyExplanationAction?: ReactNode;
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
@@ -86,6 +88,7 @@ export function QuestionViewer({
           showAnswer={shouldShowAnswerContent}
           showExplanation={shouldShowExplanationContent}
           defaultActiveKeys={answerPanelDefaultActiveKeys}
+          emptyExplanationAction={emptyExplanationAction}
         />
       )}
     </article>
@@ -97,11 +100,13 @@ export function QuestionAnswerPanel({
   showAnswer,
   showExplanation,
   defaultActiveKeys = QUESTION_ANSWER_COLLAPSE_KEYS,
+  emptyExplanationAction,
 }: {
   question: StudyQuestion;
   showAnswer: boolean;
   showExplanation: boolean;
   defaultActiveKeys?: string[];
+  emptyExplanationAction?: ReactNode;
 }) {
   const answerImages = question.images.filter((image) => image.field === 'answerHtml' || image.field === 'explanationHtml');
   const answerDetailHtml = question.explanationHtml || (!question.explanation ? question.answerHtml ?? '' : '');
@@ -119,7 +124,11 @@ export function QuestionAnswerPanel({
           <HtmlContentWithImages html={answerDetailHtml} images={answerImages} />
         </>
       ) : (
-        <div className="answerEmptyState">暂无解析，已展示参考答案。</div>
+        <div className="answerEmptyState">
+          <strong>暂无人工解析</strong>
+          <span>题库当前只提供参考答案，请结合选项和题干复盘；需要补充说明时可使用下方补救入口。</span>
+          {emptyExplanationAction}
+        </div>
       )}
     </>
   ) : (

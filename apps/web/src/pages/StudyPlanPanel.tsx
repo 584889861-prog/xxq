@@ -54,6 +54,13 @@ interface AiStudyPlanFormValues {
   targetScore: number;
 }
 
+type StudyPlanViewMode = 'overview' | 'goal' | 'generate';
+
+const STUDY_PLAN_VIEW_MODE_OPTIONS: Array<{ label: string; value: StudyPlanViewMode }> = [
+  { label: '计划概览', value: 'overview' },
+  { label: '调整目标', value: 'goal' },
+  { label: '生成计划', value: 'generate' },
+];
 const GOAL_STEP_OPTIONS = [
   { label: '考试', value: 0 },
   { label: '策略', value: 1 },
@@ -139,7 +146,7 @@ export function StudyPlanPanel({
   const [aiTargetScore, setAiTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [aiPlanContent, setAiPlanContent] = useState('');
   const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
-  const [isGoalWizardVisible, setIsGoalWizardVisible] = useState(false);
+  const [planMode, setPlanMode] = useState<StudyPlanViewMode>('overview');
   const generatedPlanPreview = buildLocalGeneratedPlanPreview({
     examDate,
     totalQuestions,
@@ -235,7 +242,7 @@ export function StudyPlanPanel({
         }),
       });
       await loadPlan();
-      setIsGoalWizardVisible(false);
+      setPlanMode('overview');
       message.success('学习计划已保存');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '保存计划失败';
@@ -453,13 +460,19 @@ export function StudyPlanPanel({
         title="学习计划"
         subtitle={task?.summary}
         action={(
-          <AntdButton icon={<CalendarOutlined />} onClick={() => setIsGoalWizardVisible((visible) => !visible)}>
-            {isGoalWizardVisible ? '收起向导' : task ? '调整目标' : '新建计划'}
+          <AntdButton icon={<CalendarOutlined />} onClick={() => setPlanMode('goal')}>
+            {task ? '调整目标' : '新建计划'}
           </AntdButton>
         )}
       />
-      <MetricGrid items={studyPlanMetrics} />
-      {task && (
+      <Segmented
+        className="studyPlanModeTabs"
+        value={planMode}
+        options={STUDY_PLAN_VIEW_MODE_OPTIONS}
+        onChange={(value) => setPlanMode(value as StudyPlanViewMode)}
+      />
+      {planMode === 'overview' && <MetricGrid items={studyPlanMetrics} />}
+      {planMode === 'overview' && task && (
         <>
           <PlanCadencePanel task={task} />
           <GoalOverviewPanel
@@ -473,7 +486,7 @@ export function StudyPlanPanel({
           />
         </>
       )}
-      {isGoalWizardVisible && (
+      {planMode === 'goal' && (
         <Form<StudyPlanFormValues>
           className="goalWizard"
           form={planForm}
@@ -659,7 +672,7 @@ export function StudyPlanPanel({
           </div>
         </Form>
       )}
-      {task?.forgettingReminderPlan && (
+      {planMode === 'overview' && task?.forgettingReminderPlan && (
         <div className={`forgettingPanel ${task.forgettingReminderPlan.urgentCount > 0 ? 'active' : 'steady'}`}>
           <div className="forgettingHeader">
             <div>
@@ -696,7 +709,7 @@ export function StudyPlanPanel({
           </MotionList>
         </div>
       )}
-      {task?.sprintPlan.isActive && (
+      {planMode === 'overview' && task?.sprintPlan.isActive && (
         <div className="sprintPanel">
           <div className="sprintHeader">
             <div>
@@ -729,7 +742,7 @@ export function StudyPlanPanel({
           </MotionList>
         </div>
       )}
-      {task?.catchUpPlan && (
+      {planMode === 'overview' && task?.catchUpPlan && (
         <div className={`catchUpPanel ${task.catchUpPlan.missedQuestionCount > 0 ? 'active' : 'steady'}`}>
           <div className="catchUpHeader">
             <div>
@@ -764,114 +777,112 @@ export function StudyPlanPanel({
           </MotionList>
         </div>
       )}
-      <MotionList className="studyLoopList" type="alpha">
-        {(task?.loopSteps ?? []).map((step) => (
-          <div key={step.key} className={`studyLoopItem ${step.status}`}>
-            <div className="studyLoopItemMain">
-              <Tag color={getStudyLoopStatusColor(step.status)} icon={step.status === 'done' ? <CheckCircleOutlined /> : undefined}>
-                {getStudyLoopStatusLabel(step.status)}
-              </Tag>
-              <strong>{step.title}</strong>
-              <span>{step.description}</span>
+      {planMode === 'overview' && (
+        <MotionList className="studyLoopList" type="alpha">
+          {(task?.loopSteps ?? []).map((step) => (
+            <div key={step.key} className={`studyLoopItem ${step.status}`}>
+              <div className="studyLoopItemMain">
+                <Tag color={getStudyLoopStatusColor(step.status)} icon={step.status === 'done' ? <CheckCircleOutlined /> : undefined}>
+                  {getStudyLoopStatusLabel(step.status)}
+                </Tag>
+                <strong>{step.title}</strong>
+                <span>{step.description}</span>
+              </div>
+              <div className="studyLoopItemAction">
+                <span>{step.metric}</span>
+                <AntdButton
+                  type={step.status === 'active' ? 'primary' : 'default'}
+                  size="small"
+                  disabled={!step.actionMode && !step.actionTarget}
+                  onClick={() => void runStudyLoopStep(step)}
+                >
+                  {step.actionLabel}
+                </AntdButton>
+              </div>
             </div>
-            <div className="studyLoopItemAction">
-              <span>{step.metric}</span>
-              <AntdButton
-                type={step.status === 'active' ? 'primary' : 'default'}
-                size="small"
-                disabled={!step.actionMode && !step.actionTarget}
-                onClick={() => void runStudyLoopStep(step)}
-              >
-                {step.actionLabel}
-              </AntdButton>
-            </div>
+          ))}
+        </MotionList>
+      )}
+      {planMode === 'generate' && (
+        <div className="aiPlanPanel">
+          <div className="editorSectionTitle">
+            <span><RobotOutlined /> AI 复习计划</span>
+            <Tooltip title="生成复习计划">
+              <AntdButton type="text" icon={<RobotOutlined />} onClick={() => aiPlanForm.submit()} disabled={isAiPlanLoading} aria-label="生成复习计划" />
+            </Tooltip>
           </div>
-        ))}
-      </MotionList>
-      <div className="aiPlanPanel">
-        <div className="editorSectionTitle">
-          <span><RobotOutlined /> AI 复习计划</span>
-          <Tooltip title="生成复习计划">
-            <AntdButton type="text" icon={<RobotOutlined />} onClick={() => aiPlanForm.submit()} disabled={isAiPlanLoading} aria-label="生成复习计划" />
-          </Tooltip>
+          <Form<AiStudyPlanFormValues>
+            className="aiPlanForm"
+            form={aiPlanForm}
+            layout="vertical"
+            component="div"
+            initialValues={{
+              remainingDays: aiRemainingDays,
+              dailyHours: aiDailyHours,
+              totalQuestions: aiTotalQuestions,
+              targetScore: aiTargetScore,
+            }}
+            onValuesChange={(_, values: Partial<AiStudyPlanFormValues>) => syncAiPlanFormValues(values)}
+            onFinish={(values) => void generateAiStudyPlan(values)}
+          >
+            <Form.Item
+              name="remainingDays"
+              label="剩余天数"
+              rules={[{ required: true, message: '请输入剩余天数' }]}
+            >
+              <InputNumber min={1} />
+            </Form.Item>
+            <Form.Item
+              name="dailyHours"
+              label="每天小时"
+              rules={[{ required: true, message: '请输入每天学习小时数' }]}
+            >
+              <InputNumber min={0.5} step={0.5} />
+            </Form.Item>
+            <Form.Item
+              name="totalQuestions"
+              label="题库题数"
+              rules={[{ required: true, message: '请输入题库题数' }]}
+            >
+              <InputNumber min={1} />
+            </Form.Item>
+            <Form.Item
+              name="targetScore"
+              label="目标分"
+              rules={[{ required: true, message: '请输入目标分' }]}
+            >
+              <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} />
+            </Form.Item>
+            <Form.Item>
+              <AntdButton type="primary" htmlType="submit" icon={<RobotOutlined />} disabled={isAiPlanLoading}>生成计划</AntdButton>
+            </Form.Item>
+          </Form>
+          <AiResult content={aiPlanContent} isLoading={isAiPlanLoading} />
         </div>
-      <Form<AiStudyPlanFormValues>
-          className="aiPlanForm"
-          form={aiPlanForm}
-          layout="vertical"
-          component="div"
-          initialValues={{
-            remainingDays: aiRemainingDays,
-            dailyHours: aiDailyHours,
-            totalQuestions: aiTotalQuestions,
-            targetScore: aiTargetScore,
-          }}
-          onValuesChange={(_, values: Partial<AiStudyPlanFormValues>) => syncAiPlanFormValues(values)}
-          onFinish={(values) => void generateAiStudyPlan(values)}
-        >
-          <Form.Item
-            name="remainingDays"
-            label="剩余天数"
-            rules={[{ required: true, message: '请输入剩余天数' }]}
-          >
-            <InputNumber
-              min={1}
-            />
-          </Form.Item>
-          <Form.Item
-            name="dailyHours"
-            label="每天小时"
-            rules={[{ required: true, message: '请输入每天学习小时数' }]}
-          >
-            <InputNumber
-              min={0.5}
-              step={0.5}
-            />
-          </Form.Item>
-          <Form.Item
-            name="totalQuestions"
-            label="题库题数"
-            rules={[{ required: true, message: '请输入题库题数' }]}
-          >
-            <InputNumber
-              min={1}
-            />
-          </Form.Item>
-          <Form.Item
-            name="targetScore"
-            label="目标分"
-            rules={[{ required: true, message: '请输入目标分' }]}
-          >
-            <InputNumber
-              min={1}
-              max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE}
-            />
-          </Form.Item>
-          <Form.Item>
-            <AntdButton type="primary" htmlType="submit" icon={<RobotOutlined />} disabled={isAiPlanLoading}>生成计划</AntdButton>
-          </Form.Item>
-        </Form>
-        <AiResult content={aiPlanContent} isLoading={isAiPlanLoading} />
-      </div>
-      <MotionList className="actionBand" type="alpha">
-        <AntdButton key="today-task" type="primary" icon={<AimOutlined />} onClick={() => onStartPractice('unattempted', '每日未做题任务', { limit: adjustedNewQuestionGoal })}>今日任务</AntdButton>
-        <AntdButton key="review-due" type="primary" icon={<CalendarOutlined />} onClick={() => onStartPractice('reviewDue', '今日待复习')}>待复习题</AntdButton>
-        <AntdButton key="repeat" type="primary" icon={<ReloadOutlined />} onClick={() => onStartPractice('repeat', '反复练习')}>反复练习</AntdButton>
-        <AntdButton key="high-frequency-wrong" type="primary" icon={<CloseCircleOutlined />} onClick={() => onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题</AntdButton>
-        <AntdButton key="high-frequency" type="primary" icon={<FlagOutlined />} onClick={() => onStartPractice('highFrequency', '考前冲刺高频题')}>冲刺计划</AntdButton>
-        <AntdButton key="cram-pack" type="primary" icon={<StarOutlined />} onClick={() => onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包</AntdButton>
-      </MotionList>
-      <List
-        className="weakList phaseList"
-        dataSource={task?.phases ?? []}
-        locale={{ emptyText: '暂无阶段安排' }}
-        renderItem={(phase, phaseIndex) => (
-          <List.Item className="weakItem phaseItem">
-            <List.Item.Meta title={phase} />
-            <Tag color="processing">阶段 {phaseIndex + 1}</Tag>
-          </List.Item>
-        )}
-      />
+      )}
+      {planMode === 'overview' && (
+        <>
+          <MotionList className="actionBand planActionBand" type="alpha">
+            <AntdButton key="today-task" icon={<AimOutlined />} onClick={() => void onStartPractice('unattempted', '每日未做题任务', { limit: adjustedNewQuestionGoal })}>未做题筛选</AntdButton>
+            <AntdButton key="review-due" icon={<CalendarOutlined />} onClick={() => void onStartPractice('reviewDue', '今日待复习')}>待复习筛选</AntdButton>
+            <AntdButton key="repeat" icon={<ReloadOutlined />} onClick={() => void onStartPractice('repeat', '反复练习')}>反复练习筛选</AntdButton>
+            <AntdButton key="high-frequency-wrong" icon={<CloseCircleOutlined />} onClick={() => void onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题筛选</AntdButton>
+            <AntdButton key="high-frequency" icon={<FlagOutlined />} onClick={() => void onStartPractice('highFrequency', '考前冲刺高频题')}>高频题筛选</AntdButton>
+            <AntdButton key="cram-pack" icon={<StarOutlined />} onClick={() => void onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包筛选</AntdButton>
+          </MotionList>
+          <List
+            className="weakList phaseList"
+            dataSource={task?.phases ?? []}
+            locale={{ emptyText: '暂无阶段安排' }}
+            renderItem={(phase, phaseIndex) => (
+              <List.Item className="weakItem phaseItem">
+                <List.Item.Meta title={phase} />
+                <Tag color="processing">阶段 {phaseIndex + 1}</Tag>
+              </List.Item>
+            )}
+          />
+        </>
+      )}
     </section>
   );
 }

@@ -12,13 +12,14 @@ import {
   FireOutlined,
   FundProjectionScreenOutlined,
   HeartOutlined,
-  HistoryOutlined,
   LineChartOutlined,
+  NotificationOutlined,
   PlayCircleOutlined,
   ReadOutlined,
   ReconciliationOutlined,
   RobotOutlined,
   ScheduleOutlined,
+  SettingOutlined,
   SwapOutlined,
   ThunderboltOutlined,
   UnorderedListOutlined,
@@ -170,9 +171,9 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
   {
     key: 'systemGroup',
     label: '系统',
-    icon: <HistoryOutlined />,
+    icon: <SettingOutlined />,
     children: [
-      { key: 'updates', label: '更新日志', icon: <HistoryOutlined />, viewName: 'updates', priority: 'secondary' },
+      { key: 'updates', label: '更新日志', icon: <NotificationOutlined />, viewName: 'updates', priority: 'secondary' },
     ],
   },
 ];

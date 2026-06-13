@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
-import { CheckCircleOutlined, FilterOutlined, PlayCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Drawer, Empty, Form, Input, Select, Table, Tag, type TableColumnsType } from 'antd';
+import { CheckCircleOutlined, EditOutlined, FilterOutlined, PlayCircleOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Drawer, Empty, Form, Input, Select, Spin, Table, Tag, type TableColumnsType } from 'antd';
 import { ProForm, ProFormSelect, ProFormText, ProFormTextArea } from '@ant-design/pro-components';
 import { apiRequest, type CategoryResponse, type StudyQuestion } from '../api/client';
 import {
@@ -32,6 +32,9 @@ const DEFAULT_QUESTION_BANK_FILTERS: QuestionBankFilters = {
   difficulty: '',
   tag: '',
 };
+const QUESTION_BANK_MOBILE_STEM_PREVIEW_LENGTH = 150;
+const QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH = 42;
+const QUESTION_BANK_MOBILE_TAG_LIMIT = 3;
 
 const QUESTION_TABLE_COLUMNS: TableColumnsType<StudyQuestion> = [
   {
@@ -74,15 +77,16 @@ export function QuestionBankPanel({
   onError: (message: string) => void;
 }) {
   const { message } = useAppFeedback();
-  const [keyword, setKeyword] = useState('');
-  const [chapter, setChapter] = useState('');
-  const [type, setType] = useState('');
-  const [difficulty, setDifficulty] = useState('');
-  const [tag, setTag] = useState('');
+  const [keyword, setKeyword] = useState(DEFAULT_QUESTION_BANK_FILTERS.keyword);
+  const [chapter, setChapter] = useState(DEFAULT_QUESTION_BANK_FILTERS.chapter);
+  const [type, setType] = useState(DEFAULT_QUESTION_BANK_FILTERS.type);
+  const [difficulty, setDifficulty] = useState(DEFAULT_QUESTION_BANK_FILTERS.difficulty);
+  const [tag, setTag] = useState(DEFAULT_QUESTION_BANK_FILTERS.tag);
   const [questions, setQuestions] = useState<StudyQuestion[]>([]);
   const [selectedQuestion, setSelectedQuestion] = useState<StudyQuestion | null>(null);
   const [editDraft, setEditDraft] = useState<Partial<StudyQuestion & { tagsText: string }>>({});
   const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(QUESTION_BANK_FIRST_PAGE);
   const [pageSize, setPageSize] = useState(QUESTION_BANK_DEFAULT_PAGE_SIZE);
   const [hasNextPage, setHasNextPage] = useState(false);
@@ -249,17 +253,21 @@ export function QuestionBankPanel({
     void searchQuestions();
   }, []);
 
-  return (
-    <section>
-      <PageHeader title="题库浏览" subtitle="按章节、题型、难度筛题，选定范围后直接开始练习" />
-      <Form className="filterPanel" component="div">
+  function handleQuestionBankSearch(nextKeyword = keyword) {
+    searchFromFirstPage(nextKeyword);
+    setIsFilterDrawerOpen(false);
+  }
+
+  function renderQuestionBankFilterForm(className = 'filterPanel') {
+    return (
+      <Form className={className} component="div">
         <Form.Item>
           <Input.Search
             allowClear
             placeholder="搜索题干、解析、知识点"
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
-            onSearch={(value) => searchFromFirstPage(value)}
+            onSearch={handleQuestionBankSearch}
           />
         </Form.Item>
         <Form.Item>
@@ -296,9 +304,26 @@ export function QuestionBankPanel({
           <Select value={tag} onChange={(value) => updateFilters({ tag: value })} options={[...QUESTION_TAG_FILTER_OPTIONS]} />
         </Form.Item>
         <Form.Item>
-          <AntdButton type="primary" htmlType="button" icon={<SearchOutlined />} onClick={() => searchFromFirstPage()}>搜索</AntdButton>
+          <AntdButton type="primary" htmlType="button" icon={<SearchOutlined />} onClick={() => handleQuestionBankSearch()}>
+            搜索
+          </AntdButton>
         </Form.Item>
       </Form>
+    );
+  }
+
+  return (
+    <section>
+      <PageHeader title="题库浏览" subtitle="按章节、题型、难度筛题，选定范围后直接开始练习" />
+      <div className="questionBankFilterDesktop">
+        {renderQuestionBankFilterForm()}
+      </div>
+      <div className="questionBankMobileToolbar">
+        <AntdButton icon={<FilterOutlined />} onClick={() => setIsFilterDrawerOpen(true)}>
+          筛选
+        </AntdButton>
+        <span>{createQuestionBankFilterSummary(activeFilters)}</span>
+      </div>
       <div className="questionBankSummaryPanel">
         <div>
           <Tag color={chapter ? 'processing' : 'default'}>{chapter || '全部章节'}</Tag>
@@ -312,7 +337,7 @@ export function QuestionBankPanel({
       <div className="managerGrid">
         <div className="questionListPanel">
           <Table<StudyQuestion>
-            className="questionTable"
+            className="questionTable questionBankDesktopTable"
             rowKey="id"
             columns={QUESTION_TABLE_COLUMNS}
             dataSource={questions}
@@ -345,11 +370,27 @@ export function QuestionBankPanel({
               tabIndex: 0,
             })}
           />
+          <QuestionBankMobileList
+            isLoading={isLoading}
+            questions={questions}
+            selectedQuestionId={selectedQuestion?.id ?? null}
+            onOpenQuestionEditor={openQuestionEditor}
+          />
         </div>
         <div className="editorPanel">
           <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择左侧题目后查看详情" />
         </div>
       </div>
+      <Drawer
+        className="questionBankFilterDrawer"
+        title="筛选题库"
+        placement="bottom"
+        height="72vh"
+        open={isFilterDrawerOpen}
+        onClose={() => setIsFilterDrawerOpen(false)}
+      >
+        {renderQuestionBankFilterForm('filterPanel mobileQuestionBankFilterPanel')}
+      </Drawer>
       <Drawer
         className="questionEditorDrawer"
         title={selectedQuestion ? `编辑题目 #${selectedQuestion.questionNumber}` : '题目编辑'}
@@ -425,8 +466,100 @@ export function QuestionBankPanel({
   );
 }
 
+function QuestionBankMobileList({
+  isLoading,
+  questions,
+  selectedQuestionId,
+  onOpenQuestionEditor,
+}: {
+  isLoading: boolean;
+  questions: StudyQuestion[];
+  selectedQuestionId: number | null;
+  onOpenQuestionEditor: (question: StudyQuestion) => void;
+}) {
+  if (isLoading) {
+    return (
+      <div className="questionBankMobileList loading">
+        <Spin tip="加载题库" />
+      </div>
+    );
+  }
+
+  if (questions.length === 0) {
+    return (
+      <div className="questionBankMobileList empty">
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无题目" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="questionBankMobileList" aria-label="移动端题目列表">
+      {questions.map((question) => (
+        <article
+          key={question.id}
+          className={selectedQuestionId === question.id ? 'questionBankMobileCard active' : 'questionBankMobileCard'}
+          role="button"
+          tabIndex={0}
+          onClick={() => onOpenQuestionEditor(question)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              onOpenQuestionEditor(question);
+            }
+          }}
+        >
+          <div className="questionBankMobileCardHeader">
+            <strong>#{question.questionNumber}</strong>
+            <Tag color="processing">{question.type}</Tag>
+            <Tag>{question.difficulty || '未标难度'}</Tag>
+          </div>
+          <p>{createQuestionBankTextPreview(question.questionHtml || question.question, QUESTION_BANK_MOBILE_STEM_PREVIEW_LENGTH)}</p>
+          <div className="questionBankMobileCardMeta">
+            <span>{question.chapter}</span>
+            <span>{question.knowledgePoint || '未标知识点'}</span>
+          </div>
+          <div className="questionBankMobileCardTags">
+            {question.tags.slice(0, QUESTION_BANK_MOBILE_TAG_LIMIT).map((item) => <Tag key={item}>{item}</Tag>)}
+          </div>
+          <div className="questionBankMobileCardFooter">
+            <span>答案：{createQuestionBankTextPreview(question.answerText || question.referenceAnswer, QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH)}</span>
+            <span>解析：{createQuestionBankTextPreview(question.explanationHtml || question.explanation, QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH)}</span>
+            <AntdButton size="small" icon={<EditOutlined />} onClick={(event) => {
+              event.stopPropagation();
+              onOpenQuestionEditor(question);
+            }}>
+              编辑
+            </AntdButton>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 function splitTagsText(tagsText: string | undefined): string[] {
   return String(tagsText ?? '').split(/[，,、\s]+/u).filter(Boolean);
+}
+
+function createQuestionBankTextPreview(value: string | undefined, maxLength: number): string {
+  const plainText = stripQuestionBankHtml(String(value ?? ''));
+  if (!plainText) {
+    return '未填写';
+  }
+  return plainText.length > maxLength ? `${plainText.slice(0, maxLength)}...` : plainText;
+}
+
+function stripQuestionBankHtml(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/giu, ' ')
+    .replace(/<style[\s\S]*?<\/style>/giu, ' ')
+    .replace(/<[^>]+>/gu, ' ')
+    .replace(/&nbsp;/giu, ' ')
+    .replace(/&lt;/giu, '<')
+    .replace(/&gt;/giu, '>')
+    .replace(/&amp;/giu, '&')
+    .replace(/\s+/gu, ' ')
+    .trim();
 }
 
 function createQuestionBankPracticeExtra(filters: QuestionBankFilters): Record<string, string> {

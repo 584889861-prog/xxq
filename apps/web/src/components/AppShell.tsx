@@ -1,6 +1,16 @@
 
 import { useState, type ReactNode } from 'react';
-import { AimOutlined, LogoutOutlined, MoonOutlined, SafetyCertificateOutlined, SettingOutlined, SunOutlined } from '@ant-design/icons';
+import {
+  AimOutlined,
+  CloseCircleOutlined,
+  HeartOutlined,
+  LineChartOutlined,
+  LogoutOutlined,
+  MoonOutlined,
+  SafetyCertificateOutlined,
+  SettingOutlined,
+  SunOutlined,
+} from '@ant-design/icons';
 import { Breadcrumb, Button as AntdButton, Descriptions, Drawer, Space, Tag } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
 import { Button as MobileButton, Dialog, NavBar, TabBar } from 'antd-mobile';
@@ -213,6 +223,7 @@ function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
 export function MobileAppShell({
   activeView,
   darkMode,
+  hideBottomNavigation,
   user,
   children,
   onLogout,
@@ -221,6 +232,7 @@ export function MobileAppShell({
 }: {
   activeView: ViewName;
   darkMode: boolean;
+  hideBottomNavigation: boolean;
   user: User;
   children: ReactNode;
   onLogout: () => Promise<void>;
@@ -241,41 +253,39 @@ export function MobileAppShell({
     }
   }
 
+  const mobileShellClassName = [
+    'mobileAppShell',
+    darkMode ? 'dark' : '',
+    hideBottomNavigation ? 'immersive' : '',
+  ].filter(Boolean).join(' ');
+
   return (
-    <div className={darkMode ? 'mobileAppShell dark' : 'mobileAppShell'}>
+    <div className={mobileShellClassName}>
       <NavBar
         back={null}
         left={(
           <MobileButton
-            aria-label="个人/设置"
+            aria-label="打开快捷菜单"
             className="mobileShellProfileButton"
             fill="none"
             title="个人/设置"
             onClick={() => setIsProfileDrawerOpen(true)}
           >
             <SettingOutlined />
-            <span>设置</span>
+            <span>个人/设置</span>
           </MobileButton>
         )}
         right={(
           <div className="mobileShellActions">
             <MobileButton
               aria-label={darkMode ? '切换日间主题' : '切换夜间主题'}
-              className="mobileShellIconButton"
+              className="mobileShellTextButton"
               fill="none"
               title={darkMode ? '切换日间主题' : '切换夜间主题'}
               onClick={onToggleDarkMode}
             >
               {darkMode ? <SunOutlined /> : <MoonOutlined />}
-            </MobileButton>
-            <MobileButton
-              aria-label="退出登录"
-              className="mobileShellIconButton"
-              fill="none"
-              title="退出登录"
-              onClick={() => void confirmMobileLogout()}
-            >
-              <LogoutOutlined />
+              <span>{darkMode ? '日间' : '夜间'}</span>
             </MobileButton>
           </div>
         )}
@@ -286,20 +296,51 @@ export function MobileAppShell({
         {children}
         <BuildVersion className="mobileBuildVersion" />
       </main>
-      <TabBar activeKey={activeView} onChange={(key) => void onNavigate(key as ViewName)} className="mobileRouteTabs">
-        {MOBILE_NAVIGATION_ITEMS.map((item) => (
-          <TabBar.Item key={item.key} icon={item.icon} title={item.label} />
-        ))}
-      </TabBar>
+      {!hideBottomNavigation && (
+        <TabBar activeKey={activeView} onChange={(key) => void onNavigate(key as ViewName)} className="mobileRouteTabs">
+          {MOBILE_NAVIGATION_ITEMS.map((item) => (
+            <TabBar.Item key={item.key} icon={item.icon} title={item.label} />
+          ))}
+        </TabBar>
+      )}
       <Drawer
         className="mobileProfileDrawer"
-        title="个人中心"
+        title="快捷入口与个人中心"
         placement="bottom"
         height="auto"
         open={isProfileDrawerOpen}
         onClose={() => setIsProfileDrawerOpen(false)}
       >
         <div className="profileDrawerContent">
+          <div className="mobileQuickEntryGrid" aria-label="移动端快捷入口">
+            <AntdButton
+              icon={<CloseCircleOutlined />}
+              onClick={() => {
+                setIsProfileDrawerOpen(false);
+                void onNavigate('wrong');
+              }}
+            >
+              错题本
+            </AntdButton>
+            <AntdButton
+              icon={<HeartOutlined />}
+              onClick={() => {
+                setIsProfileDrawerOpen(false);
+                void onNavigate('favorite');
+              }}
+            >
+              收藏题
+            </AntdButton>
+            <AntdButton
+              icon={<LineChartOutlined />}
+              onClick={() => {
+                setIsProfileDrawerOpen(false);
+                void onNavigate('stats');
+              }}
+            >
+              数据统计
+            </AntdButton>
+          </div>
           <Descriptions
             column={1}
             size="small"

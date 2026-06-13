@@ -26,7 +26,7 @@ import {
 import { AppControllerProvider, useAppControllerContext } from './hooks/AppControllerContext';
 import { useAppController } from './hooks/useAppController';
 import { useIsMobile } from './responsive';
-import type { ViewName } from './types';
+import type { ExamState, PracticeState, ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
 import type { CategoryResponse } from './api/client';
 
@@ -296,6 +296,7 @@ function RootAppContent() {
             <MobileAppShell
               activeView={activeView}
               darkMode={darkMode}
+              hideBottomNavigation={shouldHideMobileBottomNavigation(activeView, practiceState, examState)}
               user={user}
               onLogout={handleLogout}
               onNavigate={activateNavigation}
@@ -340,6 +341,20 @@ function RootAppContent() {
       </>
     </ConfigProvider>
   );
+}
+
+function shouldHideMobileBottomNavigation(
+  activeView: ViewName,
+  practiceState: PracticeState | null,
+  examState: ExamState | null,
+): boolean {
+  if (activeView === 'practice' || activeView === 'favorite') {
+    return true;
+  }
+  if (activeView === 'wrong' && practiceState?.session.mode === 'wrong') {
+    return true;
+  }
+  return activeView === 'exam' && Boolean(examState);
 }
 
 function PracticeRouteLoading({ title }: { title: string }) {

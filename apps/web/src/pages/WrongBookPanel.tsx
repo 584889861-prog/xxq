@@ -30,6 +30,7 @@ import { formatDuration } from '../utils/questionHelpers';
 
 const DEFAULT_WRONG_BOOK_CATEGORY: WrongBookCategory = 'all';
 const WRONG_BOOK_PAGE_LIMIT = 50;
+const WRONG_BOOK_PRIMARY_ACTION_LABEL = '开始错题本练习';
 const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
 const WRONG_MASTERED_CORRECT_STREAK = 3;
 const WRONG_HIGH_RISK_THRESHOLD = 3;
@@ -51,6 +52,14 @@ const WRONG_STATUS_META: Record<WrongStatus, { label: string; color: string }> =
   mastered: { label: '已掌握', color: 'success' },
   high_risk: { label: '高风险', color: 'error' },
 };
+
+interface WrongBookPracticeScope {
+  mode: PracticeMode;
+  title: string;
+  sourceLabel: string;
+  sessionCount: number;
+  description: string;
+}
 
 interface WrongBookPanelProps {
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
@@ -80,6 +89,7 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
   ];
   const activeCategorySummary = summary?.categories.find((category) => category.key === activeCategory);
   const priorityWrongQuestions = wrongQuestions.slice(0, 2);
+  const primaryPracticeScope = createWrongBookPracticeScope(summary);
 
   useEffect(() => {
     void loadWrongBook(activeCategory);
@@ -102,10 +112,8 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
     }
   }
 
-  async function startTodayReview() {
-    const mode = (summary?.dueReviewCount ?? 0) > 0 ? 'reviewDue' : 'wrong';
-    const title = mode === 'reviewDue' ? '今日待复习错题' : '今日错题复习';
-    await startPractice(mode, title, { limit: WRONG_BOOK_PAGE_LIMIT });
+  async function startPrimaryWrongPractice() {
+    await startPractice(primaryPracticeScope.mode, primaryPracticeScope.title, { limit: primaryPracticeScope.sessionCount });
   }
 
   async function startSingleWrongRetry(card: WrongQuestionCard) {
@@ -173,13 +181,16 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
         <MetricGrid items={summaryMetrics} />
         <div className="wrongBookTaskPanel">
           <div>
-            <span>今天只需要处理</span>
-            <strong>{summary?.dueReviewCount ?? 0} 道</strong>
-            <small>{(summary?.repeatedWrongCount ?? 0) > 0 ? `${summary?.repeatedWrongCount ?? 0} 道反复错题需要优先关注` : '当前没有反复错题压力'}</small>
+            <span>{primaryPracticeScope.sourceLabel}</span>
+            <strong>{primaryPracticeScope.sessionCount} 道</strong>
+            <small>{primaryPracticeScope.description}</small>
           </div>
-          <Button type="primary" icon={<CalendarOutlined />} disabled={(summary?.totalWrongCount ?? 0) === 0} onClick={() => void startTodayReview()}>
-            开始今日错题复习
-          </Button>
+          <div className="wrongBookPrimaryAction">
+            <Button type="primary" icon={<CalendarOutlined />} disabled={primaryPracticeScope.sessionCount === 0} onClick={() => void startPrimaryWrongPractice()}>
+              {WRONG_BOOK_PRIMARY_ACTION_LABEL}
+            </Button>
+            <small>{primaryPracticeScope.sessionCount > 0 ? '点击后直接进入本次错题练习范围。' : primaryPracticeScope.description}</small>
+          </div>
         </div>
         <div className="wrongBookRulePanel">
           <div>
@@ -202,7 +213,6 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
                   card={card}
                   loading={detailLoadingQuestionId === card.questionId}
                   onOpen={() => void openWrongDetail(card)}
-                  onRetry={() => void startSingleWrongRetry(card)}
                 />
               ))}
             </div>
@@ -231,7 +241,6 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
                 card={card}
                 loading={detailLoadingQuestionId === card.questionId}
                 onOpen={() => void openWrongDetail(card)}
-                onRetry={() => void startSingleWrongRetry(card)}
               />
             </List.Item>
           )}
@@ -252,12 +261,10 @@ function WrongQuestionCardView({
   card,
   loading,
   onOpen,
-  onRetry,
 }: {
   card: WrongQuestionCard;
   loading: boolean;
   onOpen: () => void;
-  onRetry: () => void;
 }) {
   const statusMeta = WRONG_STATUS_META[card.wrongStatus];
   return (
@@ -281,7 +288,6 @@ function WrongQuestionCardView({
       </div>
       <div className="wrongQuestionCardActions">
         <Button size="small" loading={loading} icon={<HistoryOutlined />} onClick={onOpen}>详情</Button>
-        <Button size="small" type="primary" icon={<RetweetOutlined />} onClick={onRetry}>单题重做</Button>
       </div>
     </article>
   );
@@ -402,7 +408,39 @@ function createWrongBookSubtitle(summary: WrongBookSummary | null): string {
   if (!summary) {
     return '错题复习任务加载中';
   }
-  return `你有 ${summary.totalWrongCount} 道历史错题，其中今天只需要处理 ${summary.dueReviewCount} 道`;
+  return `历史错题 ${summary.totalWrongCount} 道；今日新增 ${summary.todayWrongCount} 道用于统计，主练习优先处理待复习 ${summary.dueReviewCount} 道`;
+}
+
+function createWrongBookPracticeScope(summary: WrongBookSummary | null): WrongBookPracticeScope {
+  const availableWrongCount = summary
+    ? Math.max(
+      summary.totalWrongCount,
+      summary.dueReviewCount,
+      summary.repeatedWrongCount,
+      summary.highFrequencyWrongCount,
+    )
+    : 0;
+  if (!summary || availableWrongCount <= 0) {
+    return {
+      mode: 'wrong',
+      title: '错题本练习',
+      sourceLabel: '暂无可练错题',
+      sessionCount: 0,
+      description: '当前没有错题进入练习范围；答错题目或复习计划更新后会自动生成。',
+    };
+  }
+
+  const hasDueReviewQuestions = summary.dueReviewCount > 0;
+  const sourceCount = hasDueReviewQuestions ? summary.dueReviewCount : availableWrongCount;
+  const sessionCount = Math.min(sourceCount, WRONG_BOOK_PAGE_LIMIT);
+  const sourceLabel = hasDueReviewQuestions ? '本次范围：待复习错题' : '本次范围：全部未解决错题';
+  return {
+    mode: hasDueReviewQuestions ? 'reviewDue' : 'wrong',
+    title: hasDueReviewQuestions ? '待复习错题练习' : '错题本练习',
+    sourceLabel,
+    sessionCount,
+    description: `从${hasDueReviewQuestions ? '待复习' : '历史未解决'} ${sourceCount} 道中取前 ${sessionCount} 道；今日错题 ${summary.todayWrongCount} 道是新增统计，不单独开入口。`,
+  };
 }
 
 function getWrongReasonLabel(reasonType: WrongReasonType): string {

@@ -1,12 +1,13 @@
 
 import { useEffect, useState } from 'react';
-import { ClockCircleOutlined, FileSearchOutlined, LeftOutlined, ProfileOutlined, RightOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Collapse, Descriptions, InputNumber, Modal, Progress, Result, Select, Spin, Steps, Tag } from 'antd';
+import { ClockCircleOutlined, FileSearchOutlined, LeftOutlined, ProfileOutlined, RightOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Collapse, Descriptions, Drawer, InputNumber, Modal, Progress, Result, Select, Spin, Steps, Tag } from 'antd';
 import { apiRequest, type ExamReport, type PublicAppConfig, type StudyQuestion } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionViewer } from '../components/QuestionViewer';
 import { useAppFeedback } from '../hooks/useAppFeedback';
+import { useIsMobile } from '../responsive';
 import { EXAM_CONSTANTS } from '../constants';
 import type { ExamStartOptions, ExamState } from '../types';
 import { formatDuration } from '../utils/questionHelpers';
@@ -125,6 +126,7 @@ export function ExamPanel({
   onError: (message: string) => void;
 }) {
   const { message } = useAppFeedback();
+  const isMobile = useIsMobile();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answerMap, setAnswerMap] = useState<Record<number, string[]>>({});
   const [remainingSeconds, setRemainingSeconds] = useState(examState.exam.durationMinutes * 60);
@@ -133,6 +135,7 @@ export function ExamPanel({
   const [isWrongReviewLoading, setIsWrongReviewLoading] = useState(false);
   const [isSubmitConfirmOpen, setIsSubmitConfirmOpen] = useState(false);
   const [isExamSubmitting, setIsExamSubmitting] = useState(false);
+  const [isMobileAnswerSheetOpen, setIsMobileAnswerSheetOpen] = useState(false);
   const currentQuestion = examState.questions[currentIndex];
   const reportWrongQuestionKey = examState.report ? examState.report.wrongQuestionIds.join(',') : '';
 
@@ -144,6 +147,7 @@ export function ExamPanel({
     setWrongQuestionMap({});
     setIsSubmitConfirmOpen(false);
     setIsExamSubmitting(false);
+    setIsMobileAnswerSheetOpen(false);
   }, [examState.exam.durationMinutes, examState.exam.id]);
 
   useEffect(() => {
@@ -370,15 +374,29 @@ export function ExamPanel({
         subtitle={`${currentIndex + 1}/${examState.questions.length}`}
         action={<span className="timer"><ClockCircleOutlined /> {formatDuration(remainingSeconds)}</span>}
       />
-      <Steps
-        className="examSteps"
-        current={examStepIndex}
-        items={[
-          { title: '答题', description: `已答 ${answeredQuestionCount}/${examState.questions.length}` },
-          { title: '检查', description: '确认未答题' },
-          { title: '交卷', description: '生成报告' },
-        ]}
-      />
+      {isMobile && (
+        <div className="mobileExamFocusBar">
+          <div>
+            <span>当前 {currentIndex + 1}/{examState.questions.length}</span>
+            <strong>已答 {answeredQuestionCount} 道</strong>
+            <Progress percent={Math.round((answeredQuestionCount / examState.questions.length) * 100)} showInfo={false} strokeColor="#16736f" />
+          </div>
+          <AntdButton icon={<UnorderedListOutlined />} onClick={() => setIsMobileAnswerSheetOpen(true)}>
+            答题卡
+          </AntdButton>
+        </div>
+      )}
+      {!isMobile && (
+        <Steps
+          className="examSteps"
+          current={examStepIndex}
+          items={[
+            { title: '答题', description: `已答 ${answeredQuestionCount}/${examState.questions.length}` },
+            { title: '检查', description: '确认未答题' },
+            { title: '交卷', description: '生成报告' },
+          ]}
+        />
+      )}
       <div className="examWorkspace">
         <div className="examQuestionColumn">
           <QuestionViewer
@@ -399,25 +417,45 @@ export function ExamPanel({
             </AntdButton>
           </div>
         </div>
-        <div className="examNavigatorPanel">
-          <div className="examNavigatorSummary">
-            <span>答题进度</span>
-            <strong>{answeredQuestionCount}/{examState.questions.length}</strong>
-            <Progress percent={Math.round((answeredQuestionCount / examState.questions.length) * 100)} showInfo={false} strokeColor="#16736f" />
+        {!isMobile && (
+          <div className="examNavigatorPanel">
+            <div className="examNavigatorSummary">
+              <span>答题进度</span>
+              <strong>{answeredQuestionCount}/{examState.questions.length}</strong>
+              <Progress percent={Math.round((answeredQuestionCount / examState.questions.length) * 100)} showInfo={false} strokeColor="#16736f" />
+            </div>
+            <ExamAnswerSheet
+              answerMap={answerMap}
+              currentIndex={currentIndex}
+              questions={examState.questions}
+              onSelectQuestion={setCurrentIndex}
+            />
           </div>
-          <div className="examAnswerSheet" aria-label="考试答题卡">
-            {examState.questions.map((question, questionIndex) => (
-              <AntdButton
-                key={question.id}
-                className={getExamAnswerSheetButtonClassName(questionIndex, currentIndex, answerMap[question.id])}
-                onClick={() => setCurrentIndex(questionIndex)}
-              >
-                {questionIndex + 1}
-              </AntdButton>
-            ))}
-          </div>
-        </div>
+        )}
       </div>
+      <Drawer
+        className="mobileExamAnswerSheetDrawer"
+        title="考试答题卡"
+        placement="bottom"
+        height="62vh"
+        open={isMobileAnswerSheetOpen}
+        onClose={() => setIsMobileAnswerSheetOpen(false)}
+      >
+        <div className="examNavigatorSummary mobile">
+          <span>答题进度</span>
+          <strong>{answeredQuestionCount}/{examState.questions.length}</strong>
+          <Progress percent={Math.round((answeredQuestionCount / examState.questions.length) * 100)} showInfo={false} strokeColor="#16736f" />
+        </div>
+        <ExamAnswerSheet
+          answerMap={answerMap}
+          currentIndex={currentIndex}
+          questions={examState.questions}
+          onSelectQuestion={(questionIndex) => {
+            setCurrentIndex(questionIndex);
+            setIsMobileAnswerSheetOpen(false);
+          }}
+        />
+      </Drawer>
       <Modal
         title="确认交卷"
         open={isSubmitConfirmOpen}
@@ -439,6 +477,32 @@ function clampExamNumber(value: number, minValue: number, maxValue: number): num
     return minValue;
   }
   return Math.min(maxValue, Math.max(minValue, Math.trunc(value)));
+}
+
+function ExamAnswerSheet({
+  answerMap,
+  currentIndex,
+  questions,
+  onSelectQuestion,
+}: {
+  answerMap: Record<number, string[]>;
+  currentIndex: number;
+  questions: StudyQuestion[];
+  onSelectQuestion: (questionIndex: number) => void;
+}) {
+  return (
+    <div className="examAnswerSheet" aria-label="考试答题卡">
+      {questions.map((question, questionIndex) => (
+        <AntdButton
+          key={question.id}
+          className={getExamAnswerSheetButtonClassName(questionIndex, currentIndex, answerMap[question.id])}
+          onClick={() => onSelectQuestion(questionIndex)}
+        >
+          {questionIndex + 1}
+        </AntdButton>
+      ))}
+    </div>
+  );
 }
 
 function getExamAnswerSheetButtonClassName(questionIndex: number, currentIndex: number, answers: string[] | undefined) {
