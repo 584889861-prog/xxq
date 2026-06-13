@@ -139,6 +139,7 @@ export function StudyPlanPanel({
   const [aiTargetScore, setAiTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [aiPlanContent, setAiPlanContent] = useState('');
   const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
+  const [isGoalWizardVisible, setIsGoalWizardVisible] = useState(false);
   const generatedPlanPreview = buildLocalGeneratedPlanPreview({
     examDate,
     totalQuestions,
@@ -216,7 +217,7 @@ export function StudyPlanPanel({
     const nextExamDate = values.examDate.format(DATE_FORMAT);
     const nextReminderTime = values.reminderTime.format(TIME_FORMAT);
     try {
-      const response = await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
+      await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
         method: 'PUT',
         body: JSON.stringify({
           examName: values.examName,
@@ -234,6 +235,7 @@ export function StudyPlanPanel({
         }),
       });
       await loadPlan();
+      setIsGoalWizardVisible(false);
       message.success('学习计划已保存');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '保存计划失败';
@@ -447,7 +449,15 @@ export function StudyPlanPanel({
   return (
     <section>
       <Spin fullscreen spinning={isAiPlanLoading} tip="AI 复习计划生成中" />
-      <PageHeader title="学习计划" subtitle={task?.summary} />
+      <PageHeader
+        title="学习计划"
+        subtitle={task?.summary}
+        action={(
+          <AntdButton icon={<CalendarOutlined />} onClick={() => setIsGoalWizardVisible((visible) => !visible)}>
+            {isGoalWizardVisible ? '收起向导' : task ? '调整目标' : '新建计划'}
+          </AntdButton>
+        )}
+      />
       <MetricGrid items={studyPlanMetrics} />
       {task && (
         <>
@@ -463,190 +473,192 @@ export function StudyPlanPanel({
           />
         </>
       )}
-      <Form<StudyPlanFormValues>
-        className="goalWizard"
-        form={planForm}
-        layout="vertical"
-        component="div"
-        initialValues={{
-          examName,
-          questionBankId,
-          examDate: dayjs(examDate),
-          totalQuestions,
-          targetScore,
-          dailyMinutesWeekday,
-          dailyMinutesWeekend,
-          baseLevel,
-          planIntensity,
-          secondRound,
-          mockExamEnabled,
-          reminderTime: parseReminderTime(reminderTime),
-        }}
-        onValuesChange={(_, values: Partial<StudyPlanFormValues>) => syncStudyPlanFormValues(values)}
-        onFinish={(values) => void savePlan(values)}
-      >
-        <div className="goalWizardHeader">
-          <div>
-            <Tag color="processing">第 {goalStep + 1} 步 / 共 {GOAL_STEP_COUNT} 步</Tag>
-            <strong>设置考试目标</strong>
-            <span>{generatedPlanPreview.strategyLabel}</span>
-          </div>
-          <Segmented
-            className="goalStepTabs"
-            value={goalStep}
-            options={GOAL_STEP_OPTIONS}
-            onChange={(value) => setGoalStep(Number(value))}
-          />
-        </div>
-        {goalStep === 0 && (
-          <div className="goalFormGrid">
-            <Form.Item
-              name="examName"
-              label="考试名称"
-              rules={[{ required: true, message: '请输入考试名称' }]}
-            >
-              <Input maxLength={120} placeholder="HCIP-Security" />
-            </Form.Item>
-            <Form.Item
-              name="examDate"
-              label="考试日期"
-              rules={[{ required: true, message: '请选择考试日期' }]}
-            >
-              <DatePicker allowClear={false} format={DATE_FORMAT} />
-            </Form.Item>
-            <Form.Item
-              name="questionBankId"
-              label="题库"
-              rules={[{ required: true, message: '请选择题库' }]}
-            >
-              <InputNumber min={1} disabled />
-            </Form.Item>
-            <Form.Item
-              name="totalQuestions"
-              label="题库总量"
-              rules={[{ required: true, message: '请输入题库题数' }]}
-            >
-              <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TOTAL_QUESTIONS} />
-            </Form.Item>
-          </div>
-        )}
-        {goalStep === 1 && (
-          <div className="goalFormGrid strategy">
-            <Form.Item
-              name="targetScore"
-              label="目标分"
-              rules={[{ required: true, message: '请输入目标分' }]}
-            >
-              <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} />
-            </Form.Item>
-            <Form.Item
-              name="dailyMinutesWeekday"
-              label="平日每日学习分钟"
-              rules={[{ required: true, message: '请输入平日学习时间' }]}
-            >
-              <InputNumber min={STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES} step={5} />
-            </Form.Item>
-            <Form.Item
-              name="dailyMinutesWeekend"
-              label="周末每日学习分钟"
-              rules={[{ required: true, message: '请输入周末学习时间' }]}
-            >
-              <InputNumber min={STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES} step={5} />
-            </Form.Item>
-            <Form.Item name="baseLevel" label="当前基础">
-              <Segmented options={BASE_LEVEL_OPTIONS} />
-            </Form.Item>
-            <Form.Item name="planIntensity" label="计划强度">
-              <Segmented options={PLAN_INTENSITY_OPTIONS} />
-            </Form.Item>
-            <Form.Item name="secondRound" label="是否二刷" valuePropName="checked">
-              <Switch checkedChildren="开启" unCheckedChildren="关闭" />
-            </Form.Item>
-            <Form.Item name="mockExamEnabled" label="加入模拟考试" valuePropName="checked">
-              <Switch checkedChildren="开启" unCheckedChildren="关闭" />
-            </Form.Item>
-          </div>
-        )}
-        {goalStep === GOAL_STEP_LAST_INDEX && (
-          <div className="goalPreview">
-            <div className="goalPreviewStats">
-              <div>
-                <span>距离考试</span>
-                <strong>{generatedPlanPreview.remainingDays} 天</strong>
-              </div>
-              <div>
-                <span>题库总量</span>
-                <strong>{generatedPlanPreview.totalQuestions} 题</strong>
-              </div>
-              <div>
-                <span>目标分</span>
-                <strong>{targetScore} 分</strong>
-              </div>
+      {isGoalWizardVisible && (
+        <Form<StudyPlanFormValues>
+          className="goalWizard"
+          form={planForm}
+          layout="vertical"
+          component="div"
+          initialValues={{
+            examName,
+            questionBankId,
+            examDate: dayjs(examDate),
+            totalQuestions,
+            targetScore,
+            dailyMinutesWeekday,
+            dailyMinutesWeekend,
+            baseLevel,
+            planIntensity,
+            secondRound,
+            mockExamEnabled,
+            reminderTime: parseReminderTime(reminderTime),
+          }}
+          onValuesChange={(_, values: Partial<StudyPlanFormValues>) => syncStudyPlanFormValues(values)}
+          onFinish={(values) => void savePlan(values)}
+        >
+          <div className="goalWizardHeader">
+            <div>
+              <Tag color="processing">第 {goalStep + 1} 步 / 共 {GOAL_STEP_COUNT} 步</Tag>
+              <strong>设置考试目标</strong>
+              <span>{generatedPlanPreview.strategyLabel}</span>
             </div>
-            <div className="generatedPlanGrid">
-              <div className="generatedPlanCard">
-                <span>新题练习</span>
-                <strong>{generatedPlanPreview.dailyNewQuestions}</strong>
-                <small>每日建议</small>
-              </div>
-              <div className="generatedPlanCard">
-                <span>今日复习</span>
-                <strong>{generatedPlanPreview.dailyReviewQuestions}</strong>
-                <small>按遗忘曲线推进</small>
-              </div>
-              <div className="generatedPlanCard">
-                <span>错题重刷</span>
-                <strong>{generatedPlanPreview.dailyWrongQuestions}</strong>
-                <small>优先保留高频错题</small>
-              </div>
-              <div className="generatedPlanCard">
-                <span>模拟考试</span>
-                <strong>{generatedPlanPreview.mockExamEveryDays > 0 ? `${generatedPlanPreview.mockExamEveryDays}天/次` : '不加入'}</strong>
-                <small>临近考试自动提频</small>
-              </div>
-              <div className="generatedPlanCard">
-                <span>预计用时</span>
-                <strong>{generatedPlanPreview.estimatedMinutes} 分钟</strong>
-                <small>每日平均</small>
-              </div>
+            <Segmented
+              className="goalStepTabs"
+              value={goalStep}
+              options={GOAL_STEP_OPTIONS}
+              onChange={(value) => setGoalStep(Number(value))}
+            />
+          </div>
+          {goalStep === 0 && (
+            <div className="goalFormGrid">
+              <Form.Item
+                name="examName"
+                label="考试名称"
+                rules={[{ required: true, message: '请输入考试名称' }]}
+              >
+                <Input maxLength={120} placeholder="HCIP-Security" />
+              </Form.Item>
+              <Form.Item
+                name="examDate"
+                label="考试日期"
+                rules={[{ required: true, message: '请选择考试日期' }]}
+              >
+                <DatePicker allowClear={false} format={DATE_FORMAT} />
+              </Form.Item>
+              <Form.Item
+                name="questionBankId"
+                label="题库"
+                rules={[{ required: true, message: '请选择题库' }]}
+              >
+                <InputNumber min={1} disabled />
+              </Form.Item>
+              <Form.Item
+                name="totalQuestions"
+                label="题库总量"
+                rules={[{ required: true, message: '请输入题库题数' }]}
+              >
+                <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TOTAL_QUESTIONS} />
+              </Form.Item>
             </div>
-            <MotionList className="goalPhaseList" type="alpha">
-              {generatedPlanPreview.phaseSummary.map((phase) => (
-                <div key={phase.key} className="goalPhaseItem">
-                  <Tag color="processing">{phase.dayRange}</Tag>
-                  <strong>{phase.title}</strong>
-                  <span>{phase.focus}</span>
+          )}
+          {goalStep === 1 && (
+            <div className="goalFormGrid strategy">
+              <Form.Item
+                name="targetScore"
+                label="目标分"
+                rules={[{ required: true, message: '请输入目标分' }]}
+              >
+                <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} />
+              </Form.Item>
+              <Form.Item
+                name="dailyMinutesWeekday"
+                label="平日每日学习分钟"
+                rules={[{ required: true, message: '请输入平日学习时间' }]}
+              >
+                <InputNumber min={STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES} step={5} />
+              </Form.Item>
+              <Form.Item
+                name="dailyMinutesWeekend"
+                label="周末每日学习分钟"
+                rules={[{ required: true, message: '请输入周末学习时间' }]}
+              >
+                <InputNumber min={STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES} step={5} />
+              </Form.Item>
+              <Form.Item name="baseLevel" label="当前基础">
+                <Segmented options={BASE_LEVEL_OPTIONS} />
+              </Form.Item>
+              <Form.Item name="planIntensity" label="计划强度">
+                <Segmented options={PLAN_INTENSITY_OPTIONS} />
+              </Form.Item>
+              <Form.Item name="secondRound" label="是否二刷" valuePropName="checked">
+                <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+              </Form.Item>
+              <Form.Item name="mockExamEnabled" label="加入模拟考试" valuePropName="checked">
+                <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+              </Form.Item>
+            </div>
+          )}
+          {goalStep === GOAL_STEP_LAST_INDEX && (
+            <div className="goalPreview">
+              <div className="goalPreviewStats">
+                <div>
+                  <span>距离考试</span>
+                  <strong>{generatedPlanPreview.remainingDays} 天</strong>
                 </div>
-              ))}
-            </MotionList>
-            <Form.Item
-              name="reminderTime"
-              label="提醒时间"
-              rules={[{ required: true, message: '请选择提醒时间' }]}
+                <div>
+                  <span>题库总量</span>
+                  <strong>{generatedPlanPreview.totalQuestions} 题</strong>
+                </div>
+                <div>
+                  <span>目标分</span>
+                  <strong>{targetScore} 分</strong>
+                </div>
+              </div>
+              <div className="generatedPlanGrid">
+                <div className="generatedPlanCard">
+                  <span>新题练习</span>
+                  <strong>{generatedPlanPreview.dailyNewQuestions}</strong>
+                  <small>每日建议</small>
+                </div>
+                <div className="generatedPlanCard">
+                  <span>今日复习</span>
+                  <strong>{generatedPlanPreview.dailyReviewQuestions}</strong>
+                  <small>按遗忘曲线推进</small>
+                </div>
+                <div className="generatedPlanCard">
+                  <span>错题重刷</span>
+                  <strong>{generatedPlanPreview.dailyWrongQuestions}</strong>
+                  <small>优先保留高频错题</small>
+                </div>
+                <div className="generatedPlanCard">
+                  <span>模拟考试</span>
+                  <strong>{generatedPlanPreview.mockExamEveryDays > 0 ? `${generatedPlanPreview.mockExamEveryDays}天/次` : '不加入'}</strong>
+                  <small>临近考试自动提频</small>
+                </div>
+                <div className="generatedPlanCard">
+                  <span>预计用时</span>
+                  <strong>{generatedPlanPreview.estimatedMinutes} 分钟</strong>
+                  <small>每日平均</small>
+                </div>
+              </div>
+              <MotionList className="goalPhaseList" type="alpha">
+                {generatedPlanPreview.phaseSummary.map((phase) => (
+                  <div key={phase.key} className="goalPhaseItem">
+                    <Tag color="processing">{phase.dayRange}</Tag>
+                    <strong>{phase.title}</strong>
+                    <span>{phase.focus}</span>
+                  </div>
+                ))}
+              </MotionList>
+              <Form.Item
+                name="reminderTime"
+                label="提醒时间"
+                rules={[{ required: true, message: '请选择提醒时间' }]}
+              >
+                <TimePicker allowClear={false} format={TIME_FORMAT} />
+              </Form.Item>
+            </div>
+          )}
+          <div className="goalWizardActions">
+            <AntdButton disabled={goalStep === 0} onClick={() => setGoalStep(Math.max(0, goalStep - 1))}>
+              上一步
+            </AntdButton>
+            <AntdButton
+              type="primary"
+              icon={<CalendarOutlined />}
+              onClick={() => {
+                if (goalStep < GOAL_STEP_LAST_INDEX) {
+                  setGoalStep(Math.min(GOAL_STEP_LAST_INDEX, goalStep + 1));
+                  return;
+                }
+                planForm.submit();
+              }}
             >
-              <TimePicker allowClear={false} format={TIME_FORMAT} />
-            </Form.Item>
+              {goalStep < GOAL_STEP_LAST_INDEX ? '下一步' : '确认计划'}
+            </AntdButton>
           </div>
-        )}
-        <div className="goalWizardActions">
-          <AntdButton disabled={goalStep === 0} onClick={() => setGoalStep(Math.max(0, goalStep - 1))}>
-            上一步
-          </AntdButton>
-          <AntdButton
-            type="primary"
-            icon={<CalendarOutlined />}
-            onClick={() => {
-              if (goalStep < GOAL_STEP_LAST_INDEX) {
-                setGoalStep(Math.min(GOAL_STEP_LAST_INDEX, goalStep + 1));
-                return;
-              }
-              planForm.submit();
-            }}
-          >
-            {goalStep < GOAL_STEP_LAST_INDEX ? '下一步' : '确认计划'}
-          </AntdButton>
-        </div>
-      </Form>
+        </Form>
+      )}
       {task?.forgettingReminderPlan && (
         <div className={`forgettingPanel ${task.forgettingReminderPlan.urgentCount > 0 ? 'active' : 'steady'}`}>
           <div className="forgettingHeader">

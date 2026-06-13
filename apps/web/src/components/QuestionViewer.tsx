@@ -105,13 +105,22 @@ export function QuestionAnswerPanel({
 }) {
   const answerImages = question.images.filter((image) => image.field === 'answerHtml' || image.field === 'explanationHtml');
   const answerDetailHtml = question.explanationHtml || (!question.explanation ? question.answerHtml ?? '' : '');
+  const hasExplanationContent = Boolean(question.explanation?.trim())
+    || hasDisplayableHtml(answerDetailHtml)
+    || answerImages.length > 0;
   const answerContent = showAnswer
     ? <strong>参考答案：{question.referenceAnswer}</strong>
     : <div className="maskedBlock">答案已遮挡</div>;
   const explanationContent = showExplanation ? (
     <>
-      {question.explanation && <p>{question.explanation}</p>}
-      <HtmlContentWithImages html={answerDetailHtml} images={answerImages} />
+      {hasExplanationContent ? (
+        <>
+          {question.explanation && <p>{question.explanation}</p>}
+          <HtmlContentWithImages html={answerDetailHtml} images={answerImages} />
+        </>
+      ) : (
+        <div className="answerEmptyState">暂无解析，已展示参考答案。</div>
+      )}
     </>
   ) : (
     <div className="maskedBlock">解析已遮挡</div>
@@ -159,6 +168,16 @@ function ImageGallery({ images }: { images: QuestionImage[] }) {
 
 function htmlContainsImage(html: string, image: QuestionImage): boolean {
   return html.includes(image.publicPath) || html.includes(image.url) || html.includes(image.relativePath);
+}
+
+function hasDisplayableHtml(html: string): boolean {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/giu, '')
+    .replace(/<style[\s\S]*?<\/style>/giu, '')
+    .replace(/<[^>]+>/gu, '')
+    .replace(/&nbsp;/giu, ' ')
+    .trim()
+    .length > 0;
 }
 
 function AnswerControl({

@@ -199,10 +199,22 @@ export function MobileAppShell({
         back={null}
         right={(
           <div className="mobileShellActions">
-            <MobileButton className="mobileShellIconButton" fill="none" onClick={onToggleDarkMode}>
+            <MobileButton
+              aria-label={darkMode ? '切换日间主题' : '切换夜间主题'}
+              className="mobileShellIconButton"
+              fill="none"
+              title={darkMode ? '切换日间主题' : '切换夜间主题'}
+              onClick={onToggleDarkMode}
+            >
               {darkMode ? <SunOutlined /> : <MoonOutlined />}
             </MobileButton>
-            <MobileButton className="mobileShellIconButton" fill="none" onClick={() => void confirmMobileLogout()}>
+            <MobileButton
+              aria-label="退出登录"
+              className="mobileShellIconButton"
+              fill="none"
+              title="退出登录"
+              onClick={() => void confirmMobileLogout()}
+            >
               <LogoutOutlined />
             </MobileButton>
           </div>

@@ -84,6 +84,9 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isStartingPractice, setIsStartingPractice] = useState(false);
+  const [pendingPracticeTitle, setPendingPracticeTitle] = useState('');
+  const [pendingPracticeView, setPendingPracticeView] = useState<ViewName | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => subscribeAuthExpired((authMessage) => {
@@ -181,20 +184,29 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
     setErrorMessage('');
     setMobileMenuOpen(false);
-    const defaultPracticeLimit = getDefaultPracticeLimit(mode, publicConfig);
-    const response = await apiRequest<{ session: PracticeSession; questions?: StudyQuestion[] }>('/api/practice/sessions', {
-      method: 'POST',
-      body: JSON.stringify({ mode, limit: defaultPracticeLimit, ...extra }),
-    });
-    const questions = response.questions ?? await fetchPracticeSessionQuestions(response.session.id);
-    setPracticeState({ session: response.session, questions, title, runMode });
     let viewName: ViewName = 'practice';
     if (mode === 'wrong') {
       viewName = 'wrong';
     } else if (mode === 'favorite') {
       viewName = 'favorite';
     }
+    setPendingPracticeTitle(title);
+    setPendingPracticeView(viewName);
+    setIsStartingPractice(true);
     onViewChange?.(viewName);
+    const defaultPracticeLimit = getDefaultPracticeLimit(mode, publicConfig);
+    try {
+      const response = await apiRequest<{ session: PracticeSession; questions?: StudyQuestion[] }>('/api/practice/sessions', {
+        method: 'POST',
+        body: JSON.stringify({ mode, limit: defaultPracticeLimit, ...extra }),
+      });
+      const questions = response.questions ?? await fetchPracticeSessionQuestions(response.session.id);
+      setPracticeState({ session: response.session, questions, title, runMode });
+    } finally {
+      setIsStartingPractice(false);
+      setPendingPracticeTitle('');
+      setPendingPracticeView(null);
+    }
   }
 
   async function startExam(options: ExamStartOptions = {}) {
@@ -248,6 +260,9 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     darkMode,
     mobileMenuOpen,
     isLoading,
+    isStartingPractice,
+    pendingPracticeTitle,
+    pendingPracticeView,
     errorMessage,
     setExamState,
     setErrorMessage,

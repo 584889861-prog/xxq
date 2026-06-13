@@ -90,6 +90,11 @@ type SubmitAnswerOptions = {
   advanceAfterSubmit?: boolean;
   answers?: string[];
 };
+type AutoAdvanceReviewEntry = {
+  index: number;
+  questionId: number;
+  questionNumber: number;
+};
 
 const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
   notes: '笔记',
@@ -137,6 +142,7 @@ const QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX = 96;
 const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
 const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
 const PRACTICE_QUESTION_COUNTDOWN_SECONDS = 90;
+const AUTO_ADVANCE_RESULT_HOLD_MS = 1_800;
 
 export function PracticePanel({
   practiceState,
@@ -177,6 +183,8 @@ export function PracticePanel({
   const [isAnswerDrawerOpen, setIsAnswerDrawerOpen] = useState(false);
   const [isQuestionSheetOpen, setIsQuestionSheetOpen] = useState(false);
   const [answerResults, setAnswerResults] = useState<Record<number, { isCorrect: boolean }>>({});
+  const [pendingAutoAdvanceQuestionId, setPendingAutoAdvanceQuestionId] = useState<number | null>(null);
+  const [lastAutoAdvanceReviewEntry, setLastAutoAdvanceReviewEntry] = useState<AutoAdvanceReviewEntry | null>(null);
   const [practiceSettings, setPracticeSettings] = useState<PracticeSettings>(loadPracticeSettings);
   const [isAnswerSubmitting, setIsAnswerSubmitting] = useState(false);
   const [isResettingPracticeProgress, setIsResettingPracticeProgress] = useState(false);
@@ -188,6 +196,7 @@ export function PracticePanel({
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
   const answerSubmitLockRef = useRef(false);
   const answerRevealRequestQuestionIdRef = useRef<number | null>(null);
+  const autoAdvanceTimerIdRef = useRef<number | null>(null);
   const questionSwipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const currentQuestionNumberButtonRef = useRef<HTMLButtonElement | null>(null);
   const primaryQuestionActionsRef = useRef<HTMLDivElement | null>(null);
@@ -211,6 +220,8 @@ export function PracticePanel({
     setSelectedAnswers([]);
     setAnsweredQuestions({});
     setAnswerResults({});
+    setPendingAutoAdvanceQuestionId(null);
+    setLastAutoAdvanceReviewEntry(null);
     setQuestionStateOverrides({});
     setInteractionCache({});
     setQuestionDetailCache({});
@@ -220,6 +231,7 @@ export function PracticePanel({
     setCurrentQuestionElapsedSeconds(0);
     setMemorizeDisplayMode(practiceState.runMode === 'memorize' ? 'optionsMasked' : 'questionFirst');
     resetStudyModeRevealState();
+    clearScheduledAutoAdvance();
   }, [practiceState.runMode, practiceState.session.id]);
 
   useEffect(() => {
@@ -241,8 +253,19 @@ export function PracticePanel({
   }, [isQuestionTimerActive, currentQuestion?.id]);
 
   useEffect(() => {
+    if (isMobile) {
+      setShouldShowMobileQuestionBar(true);
+      return;
+    }
+    setShouldShowMobileQuestionBar(false);
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (isMobile) {
+      return;
+    }
     const primaryQuestionActionsElement = primaryQuestionActionsRef.current;
-    if (!isMobile || primaryQuestionActionsElement === null) {
+    if (primaryQuestionActionsElement === null) {
       setShouldShowMobileQuestionBar(false);
       return;
     }
@@ -310,6 +333,13 @@ export function PracticePanel({
     warmQuestionSideData(currentIndex);
     warmNearbyQuestionImages(currentIndex);
   }, [currentQuestion?.id, currentIndex, isMemorizeMode, practiceState.session.id]);
+
+  useEffect(() => () => {
+    if (autoAdvanceTimerIdRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerIdRef.current);
+      autoAdvanceTimerIdRef.current = null;
+    }
+  }, []);
 
   function handlePracticeKeyDown(event: KeyboardEvent) {
     if (!currentQuestion) {
@@ -384,7 +414,17 @@ export function PracticePanel({
     setAreOptionsRevealed(false);
   }
 
+  function clearScheduledAutoAdvance() {
+    if (autoAdvanceTimerIdRef.current === null) {
+      return;
+    }
+    window.clearTimeout(autoAdvanceTimerIdRef.current);
+    autoAdvanceTimerIdRef.current = null;
+    setPendingAutoAdvanceQuestionId(null);
+  }
+
   function goToQuestion(targetIndex: number) {
+    clearScheduledAutoAdvance();
     const safeTargetIndex = Math.min(Math.max(targetIndex, 0), practiceState.questions.length - 1);
     setCurrentIndex(safeTargetIndex);
     setSelectedAnswers([]);
@@ -425,6 +465,39 @@ export function PracticePanel({
     }
     setIsAnswerDrawerOpen(false);
     message.info('本组练习已完成');
+  }
+
+  function scheduleAutoAdvanceAfterCorrect(answeredQuestionForReview: StudyQuestion) {
+    const nextQuestionIndex = getAdjacentQuestionIndex(1);
+    if (nextQuestionIndex === null) {
+      message.success('答对了，本组练习已完成');
+      return;
+    }
+    const reviewEntry: AutoAdvanceReviewEntry = {
+      index: currentIndex,
+      questionId: answeredQuestionForReview.id,
+      questionNumber: answeredQuestionForReview.questionNumber,
+    };
+    setPendingAutoAdvanceQuestionId(answeredQuestionForReview.id);
+    message.success('答对了，短暂停留后进入下一题');
+    autoAdvanceTimerIdRef.current = window.setTimeout(() => {
+      autoAdvanceTimerIdRef.current = null;
+      setPendingAutoAdvanceQuestionId(null);
+      setLastAutoAdvanceReviewEntry(reviewEntry);
+      goToQuestion(nextQuestionIndex);
+    }, AUTO_ADVANCE_RESULT_HOLD_MS);
+  }
+
+  function returnToAutoAdvancedQuestion() {
+    if (!lastAutoAdvanceReviewEntry) {
+      return;
+    }
+    const reviewEntry = lastAutoAdvanceReviewEntry;
+    setLastAutoAdvanceReviewEntry(null);
+    goToQuestion(reviewEntry.index);
+    setIsAnswerRevealed(true);
+    setIsExplanationRevealed(true);
+    setIsAnswerDrawerOpen(isMobile);
   }
 
   function updatePracticeSetting(settingKey: PracticeBooleanSettingKey, value: boolean) {
@@ -509,13 +582,8 @@ export function PracticePanel({
         window.setTimeout(goToNextQuestionOrFinish, SPEED_MODE_NEXT_DELAY_MS);
         return;
       }
-      if (isSpeedMode || (response.result.isCorrect && practiceSettings.autoAdvanceOnCorrect)) {
-        message.success(
-          response.result.isCorrect && currentIndex < practiceState.questions.length - 1
-            ? '答对，已自动进入下一题'
-            : '答案已提交'
-        );
-        window.setTimeout(goToNextQuestionOrFinish, SPEED_MODE_NEXT_DELAY_MS);
+      if (response.result.isCorrect && (isSpeedMode || practiceSettings.autoAdvanceOnCorrect)) {
+        scheduleAutoAdvanceAfterCorrect(response.question);
         return;
       }
       if (!response.result.isCorrect && practiceSettings.revealAnswerOnWrong) {
@@ -729,6 +797,7 @@ export function PracticePanel({
       return;
     }
 
+    clearScheduledAutoAdvance();
     const targetQuestion = currentQuestion;
     answerRevealRequestQuestionIdRef.current = targetQuestion.id;
     setAnswerMode('immediate');
@@ -857,7 +926,7 @@ export function PracticePanel({
           state: questionState,
         },
         index,
-        isAnswered: Boolean(answerResult) || questionState.answeredCount > 0,
+        isAnswered: Boolean(answerResult),
         isWrong: answerResult?.isCorrect === false || questionState.wrongCount > 0,
       };
     }).sort(compareQuestionNavigationItems)
@@ -909,10 +978,7 @@ export function PracticePanel({
   const answeredProgressPercent = displayTotalCount === 0
     ? 0
     : Math.round((answeredInCurrentGroupCount / displayTotalCount) * PERCENT_DENOMINATOR);
-  const maxQuestionNumber = practiceState.questions.reduce(
-    (currentMaxQuestionNumber, question) => Math.max(currentMaxQuestionNumber, question.questionNumber),
-    1,
-  );
+  const maxQuestionNumber = Math.max(displayTotalCount, 1);
 
   useEffect(() => {
     if (activeTypeFilter === PRACTICE_FILTER_ALL_VALUE) {
@@ -1004,6 +1070,7 @@ export function PracticePanel({
     : '已超时';
 
   function openAnswerDrawer() {
+    clearScheduledAutoAdvance();
     if (isMemorizeMode) {
       void revealCurrentAnswer();
       return;
@@ -1020,13 +1087,20 @@ export function PracticePanel({
     if (!jumpQuestionNumber) {
       return;
     }
-    const matchedQuestionItem = filteredQuestionNavigationItems.find((item) => item.question.questionNumber === jumpQuestionNumber);
+    const targetPosition = jumpQuestionNumber;
+    const matchedQuestionItem = filteredQuestionNavigationItems[targetPosition - 1];
     if (matchedQuestionItem) {
       goToQuestion(matchedQuestionItem.index);
-      message.success(`已跳转到题号 #${jumpQuestionNumber}`);
+      message.success(`已跳转到本组第 ${targetPosition} 题，题库题号 #${matchedQuestionItem.question.questionNumber}`);
       return;
     }
-    message.warning(`当前筛选没有题号 #${jumpQuestionNumber}`);
+    const nearestPosition = clampQuestionPosition(targetPosition, filteredQuestionNavigationItems.length);
+    const nearestQuestionItem = filteredQuestionNavigationItems[nearestPosition - 1];
+    if (nearestQuestionItem) {
+      message.warning(`当前本组只有 ${filteredQuestionNavigationItems.length} 题，可跳到最近的第 ${nearestPosition} 题（题库 #${nearestQuestionItem.question.questionNumber}）`);
+      return;
+    }
+    message.warning('当前筛选没有可跳转题目');
   }
 
   function handleQuestionTouchStart(event: TouchEvent<HTMLDivElement>) {
@@ -1144,6 +1218,14 @@ export function PracticePanel({
             countdownLabel={countdownLabel}
             isCountdownExpired={countdownRemainingSeconds === 0}
           />
+          {lastAutoAdvanceReviewEntry && (
+            <div className="autoAdvanceReviewNotice">
+              <span>上一题 #{lastAutoAdvanceReviewEntry.questionNumber} 已答对</span>
+              <AntdButton size="small" icon={<BookOutlined />} onClick={returnToAutoAdvancedQuestion}>
+                返回刚才解析
+              </AntdButton>
+            </div>
+          )}
           <QuestionViewer
             question={displayQuestion}
             selectedAnswers={selectedAnswers}
@@ -1154,9 +1236,36 @@ export function PracticePanel({
             revealAnswer={shouldRevealAnswer}
             revealExplanation={shouldRevealExplanation}
             revealOptions={shouldRevealOptions}
-            answerPanelDefaultActiveKeys={currentAnswerResult?.isCorrect ? ['answer'] : ['answer', 'explanation']}
+            answerPanelDefaultActiveKeys={shouldRevealExplanation ? ['answer', 'explanation'] : currentAnswerResult?.isCorrect ? ['answer'] : ['answer', 'explanation']}
             onSelectedAnswersChange={handleSelectedAnswersChange}
           />
+          {currentAnswerResult && (
+            <AnswerResultPanel
+              isCorrect={currentAnswerResult.isCorrect}
+              isAutoAdvancing={pendingAutoAdvanceQuestionId === displayQuestion.id}
+              onContinue={goToNextQuestionOrFinish}
+              onRevealAnswer={openAnswerDrawer}
+            />
+          )}
+          <div className="questionQuickActions">
+            <AntdButton
+              type={displayQuestion.state.isFavorite ? 'primary' : 'default'}
+              icon={<StarOutlined />}
+              onClick={() => {
+                void updateState(displayQuestion.id, { isFavorite: !displayQuestion.state.isFavorite });
+              }}
+            >
+              {displayQuestion.state.isFavorite ? '已收藏' : '收藏'}
+            </AntdButton>
+            <AntdButton
+              icon={<FlagOutlined />}
+              onClick={() => {
+                void updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant });
+              }}
+            >
+              {displayQuestion.state.isImportant ? '已重点' : '重点题'}
+            </AntdButton>
+          </div>
           <div className="primaryQuestionActions" ref={primaryQuestionActionsRef}>
             <AntdButton
               className="primaryPreviousButton"
@@ -1440,22 +1549,52 @@ export function PracticePanel({
         />
         <div className="mobileQuestionSheetGrid" aria-label="移动端题号导航答题卡">
           {filteredQuestionNavigationItems.length === 0 && <span className="emptyText">当前筛选没有题目</span>}
-          {filteredQuestionNavigationItems.map((item) => (
+          {filteredQuestionNavigationItems.map((item, itemPosition) => (
             <AntdButton
               key={item.question.id}
               ref={item.index === currentIndex ? currentQuestionNumberButtonRef : undefined}
               className={getQuestionNavigationButtonClassName(item, currentIndex)}
+              title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
               onClick={() => {
                 goToQuestion(item.index);
                 setIsQuestionSheetOpen(false);
               }}
             >
-              {item.question.questionNumber}
+              {itemPosition + 1}
             </AntdButton>
           ))}
         </div>
       </Drawer>
     </section>
+  );
+}
+
+function AnswerResultPanel({
+  isCorrect,
+  isAutoAdvancing,
+  onContinue,
+  onRevealAnswer,
+}: {
+  isCorrect: boolean;
+  isAutoAdvancing: boolean;
+  onContinue: () => void;
+  onRevealAnswer: () => void;
+}) {
+  return (
+    <div className={isCorrect ? 'answerResultPanel correct' : 'answerResultPanel wrong'}>
+      <div>
+        <strong>{isCorrect ? '答对了' : '答错了'}</strong>
+        <span>{isAutoAdvancing ? '短暂停留后自动进入下一题，也可以先看解析。' : '已保存本题结果，可查看解析或继续下一题。'}</span>
+      </div>
+      <div>
+        <AntdButton icon={<BookOutlined />} onClick={onRevealAnswer}>
+          查看解析
+        </AntdButton>
+        <AntdButton type="primary" icon={<RightOutlined />} onClick={onContinue}>
+          继续下一题
+        </AntdButton>
+      </div>
+    </div>
   );
 }
 
@@ -1579,11 +1718,12 @@ function PracticeNavigationPanel({
           onSearch={onQuestionSearchKeywordChange}
         />
         <div className="practiceJumpControl">
+          <span className="practiceJumpLabel">本组序号</span>
           <InputNumber
             min={1}
             max={maxQuestionNumber}
             value={jumpQuestionNumber}
-            placeholder="题号"
+            placeholder="输入序号"
             onChange={(value) => onJumpQuestionNumberChange(typeof value === 'number' ? value : null)}
             onPressEnter={onJump}
           />
@@ -1594,14 +1734,15 @@ function PracticeNavigationPanel({
       </div>
       <div className="questionNumberCard" aria-label="题号导航答题卡">
         {filteredQuestionNavigationItems.length === 0 && <span className="emptyText">当前筛选没有题目</span>}
-        {filteredQuestionNavigationItems.map((item) => (
+        {filteredQuestionNavigationItems.map((item, itemPosition) => (
           <AntdButton
             key={item.question.id}
             ref={item.index === currentIndex ? currentDesktopQuestionButtonRef : undefined}
             className={getQuestionNavigationButtonClassName(item, currentIndex)}
+            title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
             onClick={() => onQuestionSelect(item.index)}
           >
-            {item.question.questionNumber}
+            {itemPosition + 1}
           </AntdButton>
         ))}
       </div>
@@ -1835,6 +1976,13 @@ function isQuestionMatchedBySearchKeyword(question: StudyQuestion, keyword: stri
 
 function normalizeQuestionSearchText(value: string): string {
   return value.trim().toLocaleLowerCase();
+}
+
+function clampQuestionPosition(value: number, totalCount: number): number {
+  if (totalCount <= 0) {
+    return 0;
+  }
+  return Math.min(totalCount, Math.max(1, Math.trunc(value)));
 }
 
 function isAutoSubmitQuestion(question: StudyQuestion): boolean {

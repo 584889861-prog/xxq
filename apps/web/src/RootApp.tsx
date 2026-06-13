@@ -85,6 +85,9 @@ function RootAppContent() {
     examState,
     darkMode,
     isLoading,
+    isStartingPractice,
+    pendingPracticeTitle,
+    pendingPracticeView,
     errorMessage,
     setExamState,
     setErrorMessage,
@@ -153,7 +156,9 @@ function RootAppContent() {
     setPracticeLaunchConfig(null);
   }
 
-  const currentPageTitle = getRuntimePageTitle(activeView, { practiceState });
+  const currentPageTitle = isStartingPractice && pendingPracticeView === activeView && pendingPracticeTitle
+    ? pendingPracticeTitle
+    : getRuntimePageTitle(activeView, { practiceState });
 
   useEffect(() => {
     if (isLoading) {
@@ -191,6 +196,9 @@ function RootAppContent() {
   }
 
   function renderPracticeView(viewName: ViewName) {
+    if (isStartingPractice && pendingPracticeView === viewName) {
+      return <PracticeRouteLoading title={pendingPracticeTitle || getNavigationLabel(viewName)} />;
+    }
     if (viewName === 'favorite' && practiceState?.session.mode !== 'favorite') {
       return (
         <FavoritePanel
@@ -207,6 +215,9 @@ function RootAppContent() {
   }
 
   function renderWrongBookView() {
+    if (isStartingPractice && pendingPracticeView === 'wrong') {
+      return <PracticeRouteLoading title={pendingPracticeTitle || getNavigationLabel('wrong')} />;
+    }
     return practiceState?.session.mode === 'wrong'
       ? <PracticePanel practiceState={practiceState} onStartPractice={startPractice} onRefresh={refreshDashboard} onError={setErrorMessage} />
       : <WrongBookPanel onStartPractice={startPractice} onError={setErrorMessage} />;
@@ -295,6 +306,18 @@ function RootAppContent() {
         )}
       </>
     </ConfigProvider>
+  );
+}
+
+function PracticeRouteLoading({ title }: { title: string }) {
+  return (
+    <div className="routeLoadingPage compact">
+      <Spin size="large" tip="正在进入练习">
+        <div className="bootSpinContent" />
+      </Spin>
+      <strong>{title}</strong>
+      <span>正在创建练习队列</span>
+    </div>
   );
 }
 

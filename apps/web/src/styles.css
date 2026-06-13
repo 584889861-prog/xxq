@@ -59,6 +59,15 @@ button:not(.ant-btn):not(.adm-button) {
     #eef3f7;
 }
 
+.routeLoadingPage.compact {
+  min-height: 320px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(22, 115, 111, 0.08), rgba(37, 99, 235, 0.06)),
+    #ffffff;
+}
+
 .routeLoadingPage strong {
   font-size: 24px;
   font-weight: 800;
@@ -1210,6 +1219,38 @@ section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+.statsFocusPanel {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+}
+
+.statsFocusPanel > div {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.statsFocusPanel strong {
+  color: #17212b;
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.statsFocusPanel span {
+  color: #617083;
+  line-height: 1.45;
 }
 
 .statsChartGrid .ant-pro-card {
@@ -3281,6 +3322,83 @@ section {
   padding: 4px 0 10px;
 }
 
+.answerEmptyState {
+  border: 1px dashed #cfd8df;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #617083;
+  font-weight: 700;
+}
+
+.answerResultPanel,
+.autoAdvanceReviewNotice,
+.questionQuickActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.answerResultPanel {
+  justify-content: space-between;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fbfd;
+}
+
+.answerResultPanel.correct {
+  border-color: rgba(22, 163, 74, 0.32);
+  background: #f0fdf4;
+}
+
+.answerResultPanel.wrong {
+  border-color: rgba(190, 18, 60, 0.28);
+  background: #fff7f7;
+}
+
+.answerResultPanel > div:first-child {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.answerResultPanel strong {
+  color: #17212b;
+  font-size: 16px;
+}
+
+.answerResultPanel span,
+.autoAdvanceReviewNotice span {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.answerResultPanel > div:last-child {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.autoAdvanceReviewNotice {
+  justify-content: space-between;
+  border: 1px solid #cfe6e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #eef8f6;
+}
+
+.questionQuickActions {
+  justify-content: flex-start;
+}
+
+.questionQuickActions .ant-btn {
+  min-height: 38px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
 .questionActions,
 .pager,
 .toolbarLine,
@@ -3601,8 +3719,16 @@ section {
 
 .practiceJumpControl {
   display: grid;
-  grid-template-columns: minmax(90px, 1fr) auto;
+  grid-template-columns: auto minmax(90px, 1fr) auto;
   gap: 8px;
+  align-items: center;
+}
+
+.practiceJumpLabel {
+  color: #365068;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .practiceFilterBar .ant-select,
@@ -4466,14 +4592,30 @@ section {
 }
 
 .dark .practiceProgressDashboard > div,
+.dark .answerEmptyState,
+.dark .answerResultPanel,
+.dark .autoAdvanceReviewNotice,
+.dark .routeLoadingPage.compact,
+.dark .statsFocusPanel,
 .dark .questionNumberButton {
   background: #111820;
   border-color: #2d3b48;
   color: #d8e3ec;
 }
 
-.dark .practiceProgressDashboard strong {
+.dark .practiceProgressDashboard strong,
+.dark .answerResultPanel strong,
+.dark .routeLoadingPage strong,
+.dark .statsFocusPanel strong {
   color: #e6edf3;
+}
+
+.dark .answerResultPanel span,
+.dark .autoAdvanceReviewNotice span,
+.dark .routeLoadingPage span,
+.dark .statsFocusPanel span,
+.dark .practiceJumpLabel {
+  color: #9fb1c3;
 }
 
 .dark .examNavigatorSummary strong {
@@ -5172,6 +5314,15 @@ section {
     gap: 8px;
   }
 
+  .statsFocusPanel {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .statsFocusPanel .ant-btn {
+    width: 100%;
+  }
+
   .rankingSummaryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -5345,7 +5496,7 @@ section {
 
   .practiceJumpControl {
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .questionNumberCard {
@@ -5568,27 +5719,31 @@ section {
     grid-column: 1 / -1;
   }
 
+  .answerResultPanel,
+  .autoAdvanceReviewNotice {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .answerResultPanel > div:last-child {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .answerResultPanel .ant-btn,
+  .autoAdvanceReviewNotice .ant-btn,
+  .questionQuickActions .ant-btn {
+    width: 100%;
+  }
+
+  .questionQuickActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .primaryQuestionActions {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 8px;
-  }
-
-  .primaryQuestionActions .ant-btn {
-    min-height: 42px;
-    padding: 0 8px;
-  }
-
-  .primaryPreviousButton.ant-btn {
-    grid-column: 1;
-  }
-
-  .primarySubmitButton.ant-btn,
-  .primaryRevealButton.ant-btn {
-    grid-column: 2;
-  }
-
-  .primaryNextButton.ant-btn {
-    grid-column: 3;
+    display: none;
   }
 
   .questionSecondaryPanel .ant-collapse-header,

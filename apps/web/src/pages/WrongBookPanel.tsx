@@ -108,15 +108,6 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
     await startPractice(mode, title, { limit: WRONG_BOOK_PAGE_LIMIT });
   }
 
-  async function startCategoryReview(category: WrongBookCategory) {
-    const mode = getCategoryPracticeMode(category);
-    if (!mode) {
-      return;
-    }
-    const title = getCategoryPracticeTitle(category);
-    await startPractice(mode, title, { limit: WRONG_BOOK_PAGE_LIMIT });
-  }
-
   async function startSingleWrongRetry(card: WrongQuestionCard) {
     await startPractice('wrong', `重做错题 #${card.questionNumber}`, {
       questionId: card.questionId,
@@ -227,11 +218,6 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
           />
           <div className="wrongBookCategoryMeta">
             <span>{activeCategorySummary?.description}</span>
-            {getCategoryPracticeMode(activeCategory) && (
-              <Button size="small" icon={<RetweetOutlined />} onClick={() => void startCategoryReview(activeCategory)}>
-                {getCategoryPracticeTitle(activeCategory)}
-              </Button>
-            )}
           </div>
         </div>
 
@@ -295,7 +281,7 @@ function WrongQuestionCardView({
       </div>
       <div className="wrongQuestionCardActions">
         <Button size="small" loading={loading} icon={<HistoryOutlined />} onClick={onOpen}>详情</Button>
-        <Button size="small" type="primary" icon={<RetweetOutlined />} onClick={onRetry}>重做</Button>
+        <Button size="small" type="primary" icon={<RetweetOutlined />} onClick={onRetry}>单题重做</Button>
       </div>
     </article>
   );
@@ -321,7 +307,7 @@ function WrongBookDetailDrawer({
       title={detail ? `错题 #${detail.questionNumber}` : '错题详情'}
       open={Boolean(detail)}
       onClose={onClose}
-      extra={detail && <Button type="primary" icon={<RetweetOutlined />} onClick={() => onRetry(detail)}>重做</Button>}
+      extra={detail && <Button type="primary" icon={<RetweetOutlined />} onClick={() => onRetry(detail)}>单题重做</Button>}
     >
       {detail && (
         <div className="wrongBookDetail">
@@ -417,35 +403,6 @@ function createWrongBookSubtitle(summary: WrongBookSummary | null): string {
     return '错题复习任务加载中';
   }
   return `你有 ${summary.totalWrongCount} 道历史错题，其中今天只需要处理 ${summary.dueReviewCount} 道`;
-}
-
-function getCategoryPracticeMode(category: WrongBookCategory): PracticeMode | null {
-  if (category === 'mastered') {
-    return null;
-  }
-  if (category === 'dueReview') {
-    return 'reviewDue';
-  }
-  if (category === 'highFrequency') {
-    return 'highFrequencyWrong';
-  }
-  return 'wrong';
-}
-
-function getCategoryPracticeTitle(category: WrongBookCategory): string {
-  if (category === 'today') {
-    return '今日错题复习';
-  }
-  if (category === 'repeated') {
-    return '反复错题复习';
-  }
-  if (category === 'dueReview') {
-    return '待复习错题';
-  }
-  if (category === 'highFrequency') {
-    return '高频错题复习';
-  }
-  return '错题复习';
 }
 
 function getWrongReasonLabel(reasonType: WrongReasonType): string {

@@ -77,20 +77,14 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
     meta: `错 ${item.wrongCount} 次 · 已答 ${item.answered} 次`,
   }));
   const weakTrainingRecommendations = stats?.weakTrainingRecommendations ?? [];
+  const primaryWeakTrainingRecommendation = weakTrainingRecommendations[0];
   const examRankingSummary = stats?.examRankingSummary;
   const statisticMetrics: MetricGridItem[] = [
     { key: 'totalAnswered', label: '总刷题数', value: stats?.totalAnswered ?? 0 },
     { key: 'correctRate', label: '正确率', value: `${stats?.correctRate ?? 0}%` },
     { key: 'unresolvedWrongCount', label: '错题数量', value: stats?.unresolvedWrongCount ?? stats?.wrongCount ?? 0 },
-    { key: 'todayAnswered', label: '今日刷题', value: stats?.todayAnswered ?? 0 },
-    { key: 'streakDays', label: '连续学习', value: `${stats?.streakDays ?? 0}天` },
-    { key: 'averageElapsedSeconds', label: '平均答题时间', value: formatDuration(stats?.averageElapsedSeconds ?? 0) },
     { key: 'progressPercent', label: '学习进度', value: `${stats?.progressPercent ?? 0}%` },
-    { key: 'latestRank', label: '最近考试排名', value: examRankingSummary?.totalAttempts ? `第${examRankingSummary.latestRank}/${examRankingSummary.totalAttempts}` : '-' },
-    { key: 'answeredQuestionCount', label: '覆盖题目', value: stats?.answeredQuestionCount ?? 0 },
-    { key: 'historicalWrongAnswerCount', label: '历史错答', value: stats?.historicalWrongAnswerCount ?? 0 },
     { key: 'highFrequencyWrongCount', label: '高频待攻克', value: stats?.highFrequencyWrongCount ?? 0 },
-    { key: 'favoriteCount', label: '收藏题', value: stats?.favoriteCount ?? 0 },
   ];
 
   async function analyzeMistakes() {
@@ -127,19 +121,50 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
     }
   }
 
+  async function startPrimaryStatsAction() {
+    if (primaryWeakTrainingRecommendation) {
+      await startWeakTraining(primaryWeakTrainingRecommendation);
+      return;
+    }
+    try {
+      setLaunchingRecommendationKey('sequential');
+      await onStartPractice('sequential', '顺序刷题');
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建练习失败';
+      notification.error({ message: '创建练习失败', description: errorMessage });
+    } finally {
+      setLaunchingRecommendationKey('');
+    }
+  }
+
   return (
     <section>
       <Spin fullscreen spinning={isAiMistakeLoading} tip="AI 错因分析中" />
       <PageHeader
         title="数据统计"
-        action={(
-          <div className="headerActions">
-            <IconButton label="AI 总结错因" icon={<RobotOutlined />} onClick={analyzeMistakes} />
-            <IconButton label="刷新" icon={<ReloadOutlined />} onClick={onRefresh} />
-          </div>
-        )}
+        action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={onRefresh} />}
       />
       <MetricGrid items={statisticMetrics} />
+      <div className="statsFocusPanel">
+        <div>
+          <Tag color={primaryWeakTrainingRecommendation ? getWeakTrainingTagColor(primaryWeakTrainingRecommendation.kind) : 'processing'}>
+            {primaryWeakTrainingRecommendation ? getWeakTrainingKindLabel(primaryWeakTrainingRecommendation.kind) : '今日行动'}
+          </Tag>
+          <strong>{primaryWeakTrainingRecommendation?.title ?? '从顺序刷题继续推进'}</strong>
+          <span>{primaryWeakTrainingRecommendation?.reason ?? `今日已刷 ${stats?.todayAnswered ?? 0} 题，连续学习 ${stats?.streakDays ?? 0} 天。`}</span>
+        </div>
+        <Button
+          type="primary"
+          icon={<PlayCircleOutlined />}
+          loading={launchingRecommendationKey === (primaryWeakTrainingRecommendation?.key ?? 'sequential')}
+          onClick={() => void startPrimaryStatsAction()}
+        >
+          {primaryWeakTrainingRecommendation ? `开始 ${getWeakTrainingLimit(primaryWeakTrainingRecommendation, weakTrainingPresetMap[primaryWeakTrainingRecommendation.key] ?? 'recommended')} 题` : '开始练习'}
+        </Button>
+        <Button icon={<RobotOutlined />} onClick={() => void analyzeMistakes()}>
+          AI 错因
+        </Button>
+      </div>
       <AiResult content={aiMistakeContent} isLoading={isAiMistakeLoading} />
       <MotionList className="statsChartGrid">
         <ProCard key="dailyAnswerTrend" title="每日刷题量" bordered>

@@ -151,13 +151,13 @@ export function LoginScreen({
             <ProFormText
               name="username"
               label="账号"
-              fieldProps={{ autoComplete: 'username', size: 'large' }}
+              fieldProps={{ allowClear: true, autoComplete: 'username', placeholder: '请输入账号', size: 'large' }}
               rules={[{ required: true, message: '请输入账号' }]}
             />
             <ProFormText.Password
               name="password"
               label="密码"
-              fieldProps={{ autoComplete: 'current-password', size: 'large' }}
+              fieldProps={{ allowClear: true, autoComplete: 'current-password', placeholder: '请输入密码', size: 'large' }}
               rules={[{ required: true, message: '请输入密码' }]}
             />
           </ProForm>

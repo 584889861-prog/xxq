@@ -134,7 +134,14 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
     label: '数据分析',
     icon: <FundProjectionScreenOutlined />,
     children: [
-      { key: 'stats', label: '学习数据', icon: <LineChartOutlined />, viewName: 'stats', priority: 'secondary' },
+      {
+        key: 'stats',
+        label: '学习数据',
+        icon: <LineChartOutlined />,
+        viewName: 'stats',
+        priority: 'secondary',
+        mobile: { label: '数据', icon: <LineChartOutlined /> },
+      },
     ],
   },
   {
