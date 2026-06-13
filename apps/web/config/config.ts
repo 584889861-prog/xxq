@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { defineConfig } from 'umi';
 
@@ -10,8 +11,14 @@ const APP_BOOT_LOADING_STYLE = readBootLoadingStyle();
 const BUILD_VERSION_ENV_NAME = 'XQQ_STUDY_BUILD_VERSION';
 const APP_VERSION_ENV_NAME = 'XQQ_STUDY_APP_VERSION';
 const BUILD_NUMBER_ENV_NAME = 'BUILD_NUMBER';
+const CI_COMMIT_ID_ENV_NAME = 'CI_COMMIT_ID';
+const CI_COMMIT_SHA_ENV_NAME = 'CI_COMMIT_SHA';
+const CI_COMMIT_REF_NAME_ENV_NAME = 'CI_COMMIT_REF_NAME';
+const CI_COMMIT_TITLE_ENV_NAME = 'CI_COMMIT_TITLE';
+const BUILD_METADATA_COMMAND_TIMEOUT_MS = 2_000;
 const APP_BUILD_VERSION = resolveAppBuildVersion();
 const APP_VERSION = resolveAppVersion();
+const APP_BUILD_METADATA = resolveAppBuildMetadata();
 const APP_FAVICON_DATA_URL = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNTM1NWYiLz48cGF0aCBkPSJNMTUgMThoMzR2N0gxNXpNMTUgMzBoMjR2N0gxNXpNMTUgNDJoMzR2N0gxNXoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjM0IiByPSI4IiBmaWxsPSIjMzZkMzk5Ii8+PC9zdmc+';
 
 export default defineConfig({
@@ -27,6 +34,11 @@ export default defineConfig({
   define: {
     XQQ_STUDY_BUILD_VERSION: JSON.stringify(APP_BUILD_VERSION),
     XQQ_STUDY_APP_VERSION: JSON.stringify(APP_VERSION),
+    XQQ_STUDY_BUILT_AT: JSON.stringify(APP_BUILD_METADATA.builtAt),
+    XQQ_STUDY_BRANCH: JSON.stringify(APP_BUILD_METADATA.branch),
+    XQQ_STUDY_COMMIT_SHA: JSON.stringify(APP_BUILD_METADATA.commitSha),
+    XQQ_STUDY_COMMIT_ID: JSON.stringify(APP_BUILD_METADATA.commitId),
+    XQQ_STUDY_COMMIT_TITLE: JSON.stringify(APP_BUILD_METADATA.commitTitle),
   },
   styles: [APP_BOOT_LOADING_STYLE],
   proxy: {
@@ -73,6 +85,23 @@ function resolveAppVersion(): string {
   return packageVersion ?? APP_BUILD_VERSION;
 }
 
+function resolveAppBuildMetadata(): {
+  builtAt: string;
+  branch?: string;
+  commitSha?: string;
+  commitId?: string;
+  commitTitle?: string;
+} {
+  const commitSha = readEnvironmentText(CI_COMMIT_SHA_ENV_NAME) ?? readGitText(['rev-parse', 'HEAD']);
+  return {
+    builtAt: new Date().toISOString(),
+    branch: readEnvironmentText(CI_COMMIT_REF_NAME_ENV_NAME) ?? readGitText(['rev-parse', '--abbrev-ref', 'HEAD']),
+    commitSha,
+    commitId: readEnvironmentText(CI_COMMIT_ID_ENV_NAME) ?? shortenCommitSha(commitSha),
+    commitTitle: readEnvironmentText(CI_COMMIT_TITLE_ENV_NAME) ?? readGitText(['log', '-1', '--pretty=%s']),
+  };
+}
+
 function formatIncrementalAppVersion(packageVersion: string | undefined, buildNumber: string): string {
   const baseVersion = packageVersion ?? '0.1.0';
   const versionParts = baseVersion.split('.');
@@ -101,6 +130,30 @@ function readPackageVersion(): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+function readEnvironmentText(environmentKey: string): string | undefined {
+  const environmentValue = process.env[environmentKey]?.trim();
+  return environmentValue || undefined;
+}
+
+function readGitText(args: string[]): string | undefined {
+  try {
+    const gitOutput = execFileSync('git', args, {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: BUILD_METADATA_COMMAND_TIMEOUT_MS,
+    });
+    const trimmedGitOutput = gitOutput.trim();
+    return trimmedGitOutput || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function shortenCommitSha(commitSha?: string): string | undefined {
+  return commitSha ? commitSha.slice(0, 12) : undefined;
 }
 
 function resolveApiProxyTarget(): string {

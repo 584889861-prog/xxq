@@ -1,10 +1,24 @@
 declare const XQQ_STUDY_BUILD_VERSION: string | undefined;
 declare const XQQ_STUDY_APP_VERSION: string | undefined;
+declare const XQQ_STUDY_BUILT_AT: string | undefined;
+declare const XQQ_STUDY_BRANCH: string | undefined;
+declare const XQQ_STUDY_COMMIT_SHA: string | undefined;
+declare const XQQ_STUDY_COMMIT_ID: string | undefined;
+declare const XQQ_STUDY_COMMIT_TITLE: string | undefined;
 
 const FALLBACK_BUILD_VERSION = 'local-dev';
 
 export const APP_BUILD_VERSION = resolveBuildVersion();
 export const APP_VERSION = resolveAppVersion();
+export const APP_STATIC_BUILD_INFO = {
+  version: APP_BUILD_VERSION,
+  appVersion: APP_VERSION,
+  builtAt: resolveOptionalBuildString(XQQ_STUDY_BUILT_AT),
+  branch: resolveOptionalBuildString(XQQ_STUDY_BRANCH),
+  commitSha: resolveOptionalBuildString(XQQ_STUDY_COMMIT_SHA),
+  commitId: resolveOptionalBuildString(XQQ_STUDY_COMMIT_ID),
+  commitTitle: resolveOptionalBuildString(XQQ_STUDY_COMMIT_TITLE),
+};
 
 function resolveBuildVersion(): string {
   if (typeof XQQ_STUDY_BUILD_VERSION !== 'string') {
@@ -36,4 +50,12 @@ function stripWrappedQuotes(value: string): string {
   }
 
   return value;
+}
+
+function resolveOptionalBuildString(value: string | undefined): string | undefined {
+  if (typeof value !== 'string') {
+    return undefined;
+  }
+
+  return stripWrappedQuotes(value.trim()) || undefined;
 }

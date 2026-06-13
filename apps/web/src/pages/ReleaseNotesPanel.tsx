@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CodeOutlined, ReloadOutlined } from '@ant-design/icons';
 import { Alert, List, Spin, Typography } from 'antd';
 import { ProCard } from '@ant-design/pro-components';
-import { APP_BUILD_VERSION } from '../buildInfo';
+import { APP_BUILD_VERSION, APP_STATIC_BUILD_INFO, APP_VERSION } from '../buildInfo';
 import { CHART_COLORS } from '../appConstants';
 import { IconButton } from '../components/IconButton';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
@@ -42,14 +42,14 @@ export function ReleaseNotesPanel() {
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const version = buildInfo?.version ?? APP_BUILD_VERSION;
-  const appVersion = buildInfo?.appVersion ?? APP_BUILD_VERSION;
-  const commits = buildInfo?.commits ?? [];
-  const changes = buildInfo?.changes ?? commits.map(formatCommitChange);
+  const appVersion = buildInfo?.appVersion ?? APP_VERSION;
+  const commits = buildInfo?.commits?.length ? buildInfo.commits : createFallbackBuildCommits();
+  const changes = buildInfo?.changes?.length ? buildInfo.changes : commits.map(formatCommitChange);
   const buildMetrics: MetricGridItem[] = useMemo(() => ([
     { key: 'version', label: '构建版本', value: version },
     { key: 'appVersion', label: '应用版本', value: appVersion },
-    { key: 'builtAt', label: '构建时间', value: formatBuildTime(buildInfo?.builtAt) },
-    { key: 'branch', label: '代码分支', value: buildInfo?.branch ?? UNKNOWN_VALUE },
+    { key: 'builtAt', label: '构建时间', value: formatBuildTime(buildInfo?.builtAt ?? APP_STATIC_BUILD_INFO.builtAt) },
+    { key: 'branch', label: '代码分支', value: buildInfo?.branch ?? APP_STATIC_BUILD_INFO.branch ?? UNKNOWN_VALUE },
   ]), [appVersion, buildInfo, version]);
 
   useEffect(() => {
@@ -105,7 +105,7 @@ export function ReleaseNotesPanel() {
           <div className="releaseMetaList">
             <ReleaseMeta label="流水线" value={formatPipeline(buildInfo)} />
             <ReleaseMeta label="构建任务" value={buildInfo?.buildJobId} />
-            <ReleaseMeta label="提交标题" value={buildInfo?.commitTitle} />
+            <ReleaseMeta label="提交标题" value={buildInfo?.commitTitle ?? APP_STATIC_BUILD_INFO.commitTitle} />
             <ReleaseMeta label="提交标识" value={formatCommit(buildInfo)} />
           </div>
         </ProCard>
@@ -218,12 +218,28 @@ function formatPipeline(buildInfo: BuildInfo | null): string {
 }
 
 function formatCommit(buildInfo: BuildInfo | null): string {
-  const commitText = buildInfo?.commitId ?? buildInfo?.commitSha;
+  const commitText = buildInfo?.commitId
+    ?? buildInfo?.commitSha
+    ?? APP_STATIC_BUILD_INFO.commitId
+    ?? APP_STATIC_BUILD_INFO.commitSha;
   if (!commitText) {
     return UNKNOWN_VALUE;
   }
 
   return commitText.length > 12 ? `${commitText.slice(0, 12)}...` : commitText;
+}
+
+function createFallbackBuildCommits(): BuildCommit[] {
+  if (!APP_STATIC_BUILD_INFO.commitTitle && !APP_STATIC_BUILD_INFO.commitId && !APP_STATIC_BUILD_INFO.commitSha) {
+    return [];
+  }
+
+  return [{
+    sha: APP_STATIC_BUILD_INFO.commitSha,
+    shortSha: APP_STATIC_BUILD_INFO.commitId ?? formatShortSha(APP_STATIC_BUILD_INFO.commitSha),
+    title: APP_STATIC_BUILD_INFO.commitTitle,
+    committedAt: APP_STATIC_BUILD_INFO.builtAt,
+  }];
 }
 
 function formatCommitChange(commit: BuildCommit): string {

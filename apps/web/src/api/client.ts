@@ -569,7 +569,7 @@ const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
 const REQUEST_ABORTED_MESSAGE = '请求已取消';
 const DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';
 const STREAM_REQUEST_FAILURE_MESSAGE = '流式请求失败';
-const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/me']);
+const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/logout', '/api/auth/me']);
 const CLIENT_CACHEABLE_PATHS = new Set(['/api/config']);
 const CLIENT_JSON_CACHE_TTL_MS: Readonly<Record<string, number>> = {
   '/api/auth/me': 5_000,
@@ -598,6 +598,10 @@ export function subscribeAuthExpired(listener: AuthExpiredListener): () => void 
   return () => {
     authExpiredListeners.delete(listener);
   };
+}
+
+export function clearClientJsonRequestCache(): void {
+  getClientJsonRequestCache().clear();
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {

@@ -343,7 +343,20 @@ export function ExamPanel({
   }
 
   if (!currentQuestion) {
-    return <EmptyPanel title="模拟考试" text="暂无试题" />;
+    return (
+      <section>
+        <PageHeader
+          title="模拟考试"
+          subtitle="当前考试暂无可用试题"
+          action={(
+            <AntdButton type="primary" icon={<ProfileOutlined />} onClick={() => void startNewExam()}>
+              创建考试
+            </AntdButton>
+          )}
+        />
+        <EmptyPanel title="模拟考试" text="当前考试没有可用试题，请重新创建一场考试" />
+      </section>
+    );
   }
 
   const answeredQuestionCount = examState.questions.filter((question) => (answerMap[question.id] ?? []).length > 0).length;

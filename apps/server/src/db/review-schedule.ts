@@ -31,7 +31,8 @@ export interface ReviewStateSnapshot {
   isImportant: boolean;
 }
 
-export type ReviewStateTransition = Pick<ReviewStateSnapshot, 'mastery' | 'reviewLevel' | 'nextReviewAt' | 'isImportant'>;
+export type ReviewStateTransition = Pick<ReviewStateSnapshot, 'mastery' | 'reviewLevel' | 'nextReviewAt' | 'isImportant'>
+  & Partial<Pick<ReviewStateSnapshot, 'wrongCount'>>;
 
 export function calculateReviewLevelForMastery(mastery: MasteryState | null, currentReviewLevel: number): number {
   if (!mastery) {
@@ -60,6 +61,7 @@ export function resolveReviewStateForManualMastery(
     reviewLevel,
     nextReviewAt: mastery ? nextReviewDateForMastery(mastery, reviewLevel, now) : currentState.nextReviewAt,
     isImportant: mastery === '不会' ? true : currentState.isImportant,
+    wrongCount: mastery === '掌握' ? 0 : currentState.wrongCount,
   };
 }
 

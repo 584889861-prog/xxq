@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   ApiRequestError,
   apiRequest,
+  clearClientJsonRequestCache,
   subscribeAuthExpired,
   type CategoryResponse,
   type ExamSession,
@@ -153,15 +154,16 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
 
   async function handleLogout() {
     setMobileMenuOpen(false);
+    clearClientJsonRequestCache();
+    clearSessionState();
     try {
       await apiRequest('/api/auth/logout', { method: 'POST' });
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) {
         return;
       }
-      throw error;
+      console.error('Logout request failed after local session was cleared', error);
     }
-    clearSessionState();
   }
 
   function clearSessionState(nextErrorMessage = '') {
@@ -356,6 +358,7 @@ async function fetchDashboardSnapshotFromApi(): Promise<DashboardSnapshot> {
 }
 
 function resetBootstrapAppSnapshot(): void {
+  clearClientJsonRequestCache();
   const bootstrapCache = getBootstrapCache();
   bootstrapCache.promise = null;
   bootstrapCache.snapshot = null;

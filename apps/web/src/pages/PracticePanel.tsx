@@ -122,7 +122,15 @@ const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
   revealAnswerOnWrong: true,
   batchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
 };
-const AUTO_REFRESH_WRONG_MODES = new Set(['wrong', 'highFrequencyWrong']);
+const WRONG_QUEUE_REFRESH_MODES = new Set<PracticeMode>(['wrong', 'highFrequencyWrong', 'reviewDue', 'reviewSoon']);
+const RESET_PRACTICE_PROGRESS_TITLE = '清空练习进度';
+const RESET_PRACTICE_PROGRESS_DESCRIPTION = '清空所有日常练习进度并刷新当前题组，不删除收藏、错题原因或模拟考试记录。';
+const RESET_PRACTICE_PROGRESS_CONFIRM_TEXT = '清空';
+const RESET_PRACTICE_PROGRESS_SUCCESS_MESSAGE = '练习进度已清空，当前题组已刷新';
+const RESET_PRACTICE_PROGRESS_ERROR_MESSAGE = '清空练习进度失败';
+const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
+const WRONG_QUEUE_MASTERED_REFRESH_MESSAGE = '已标记掌握，当前错题队列已刷新';
+const WRONG_QUEUE_ANSWER_REFRESH_MESSAGE = '已答对并移出当前错题队列，队列已刷新';
 const PRACTICE_STATUS_FILTER_OPTIONS: Array<{ value: PracticeStatusFilter; label: string }> = [
   { value: 'all', label: '全部状态' },
   { value: 'unanswered', label: '未答' },
@@ -141,6 +149,8 @@ const QUESTION_SWIPE_MIN_DISTANCE_PX = 72;
 const QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX = 96;
 const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
 const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
+const MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX = 72;
+const MOBILE_QUESTION_SHEET_PAGE_SIZE = 120;
 const PRACTICE_QUESTION_COUNTDOWN_SECONDS = 90;
 const AUTO_ADVANCE_RESULT_HOLD_MS = 1_800;
 
@@ -191,6 +201,7 @@ export function PracticePanel({
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
   const [answerDetailLoadingQuestionId, setAnswerDetailLoadingQuestionId] = useState<number | null>(null);
   const [shouldShowMobileQuestionBar, setShouldShowMobileQuestionBar] = useState(false);
+  const [mobileQuestionSheetPageIndex, setMobileQuestionSheetPageIndex] = useState(0);
   const [currentQuestionElapsedSeconds, setCurrentQuestionElapsedSeconds] = useState(0);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
@@ -200,6 +211,7 @@ export function PracticePanel({
   const questionSwipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const currentQuestionNumberButtonRef = useRef<HTMLButtonElement | null>(null);
   const primaryQuestionActionsRef = useRef<HTMLDivElement | null>(null);
+  const practiceQuestionColumnRef = useRef<HTMLDivElement | null>(null);
   const scheduleMobileQuestionBarVisibilityUpdateRef = useRef<(() => void) | null>(null);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
@@ -253,12 +265,47 @@ export function PracticePanel({
   }, [isQuestionTimerActive, currentQuestion?.id]);
 
   useEffect(() => {
-    if (isMobile) {
-      setShouldShowMobileQuestionBar(true);
+    if (!isMobile) {
+      setShouldShowMobileQuestionBar(false);
       return;
     }
-    setShouldShowMobileQuestionBar(false);
-  }, [isMobile]);
+
+    let animationFrameId: number | null = null;
+
+    function updateMobileQuestionBarVisibility() {
+      animationFrameId = null;
+      const practiceQuestionColumnElement = practiceQuestionColumnRef.current;
+      if (practiceQuestionColumnElement === null) {
+        setShouldShowMobileQuestionBar(false);
+        return;
+      }
+
+      const questionColumnBounds = practiceQuestionColumnElement.getBoundingClientRect();
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      const hasReachedQuestionColumn = questionColumnBounds.top < viewportHeight - MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX;
+      const hasQuestionColumnBelowTop = questionColumnBounds.bottom > MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX;
+      setShouldShowMobileQuestionBar(hasReachedQuestionColumn && hasQuestionColumnBelowTop);
+    }
+
+    function scheduleVisibilityUpdate() {
+      if (animationFrameId !== null) {
+        return;
+      }
+      animationFrameId = window.requestAnimationFrame(updateMobileQuestionBarVisibility);
+    }
+
+    scheduleVisibilityUpdate();
+    window.addEventListener('scroll', scheduleVisibilityUpdate, { passive: true });
+    window.addEventListener('resize', scheduleVisibilityUpdate);
+
+    return () => {
+      if (animationFrameId !== null) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+      window.removeEventListener('scroll', scheduleVisibilityUpdate);
+      window.removeEventListener('resize', scheduleVisibilityUpdate);
+    };
+  }, [currentQuestion?.id, isMobile]);
 
   useEffect(() => {
     if (isMobile) {
@@ -572,8 +619,10 @@ export function PracticePanel({
       setAnswerResults((current) => ({ ...current, [currentQuestion.id]: { isCorrect: response.result.isCorrect } }));
       setQuestionStateOverrides((current) => ({ ...current, [currentQuestion.id]: response.state }));
       setQuestionDetailCache((current) => ({ ...current, [currentQuestion.id]: response.question }));
-      if (response.result.isCorrect && AUTO_REFRESH_WRONG_MODES.has(practiceState.session.mode)) {
-        await refreshResolvedWrongPracticeQueue();
+      if (response.result.isCorrect && WRONG_QUEUE_REFRESH_MODES.has(practiceState.session.mode as PracticeMode)) {
+        await refreshCurrentPracticeQueue(WRONG_QUEUE_ANSWER_REFRESH_MESSAGE, {
+          excludeQuestionId: currentQuestion.id,
+        });
         return;
       }
       refreshDashboardInBackground();
@@ -614,12 +663,21 @@ export function PracticePanel({
     message.warning(willAdvance ? '答错了，已保存并进入下一题' : '答错了');
   }
 
-  async function refreshResolvedWrongPracticeQueue() {
+  async function refreshCurrentPracticeQueue(
+    successMessage: string,
+    options: { excludeQuestionId?: number } = {},
+  ) {
     setIsRefreshingPracticeQueue(true);
     try {
+      const nextQuestionIds = practiceState.questions
+        .map((question) => question.id)
+        .filter((questionId) => questionId !== options.excludeQuestionId);
+      const extra = nextQuestionIds.length > 0
+        ? { questionIds: nextQuestionIds, limit: nextQuestionIds.length }
+        : undefined;
       await onRefresh({ force: true });
-      await onStartPractice(practiceState.session.mode as PracticeMode, practiceState.title);
-      message.success('已答对并移出当前错题队列，队列已刷新');
+      await onStartPractice(practiceState.session.mode as PracticeMode, practiceState.title, extra, practiceState.runMode);
+      message.success(successMessage);
     } finally {
       setIsRefreshingPracticeQueue(false);
     }
@@ -635,18 +693,20 @@ export function PracticePanel({
     setIsResettingPracticeProgress(true);
     try {
       const currentQuestionIds = practiceState.questions.map((question) => question.id);
+      const restartExtra = currentQuestionIds.length > 0
+        ? { questionIds: currentQuestionIds, limit: currentQuestionIds.length }
+        : undefined;
+      await apiRequest('/api/practice/progress', { method: 'DELETE' });
       await onStartPractice(
         practiceState.session.mode as PracticeMode,
         practiceState.title,
-        {
-          questionIds: currentQuestionIds,
-          limit: currentQuestionIds.length,
-        },
+        restartExtra,
         practiceState.runMode,
       );
-      message.success('已重开当前练习组，收藏、错题本和考试记录不受影响');
+      await onRefresh({ force: true });
+      message.success(RESET_PRACTICE_PROGRESS_SUCCESS_MESSAGE);
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : '重开练习组失败';
+      const errorMessage = error instanceof Error ? error.message : RESET_PRACTICE_PROGRESS_ERROR_MESSAGE;
       message.error(errorMessage);
       onError(errorMessage);
     } finally {
@@ -665,8 +725,12 @@ export function PracticePanel({
         const existingQuestion = current[questionId];
         return existingQuestion ? { ...current, [questionId]: { ...existingQuestion, state: response.state } } : current;
       });
+      if (patch.mastery === '掌握' && WRONG_QUEUE_REFRESH_MODES.has(practiceState.session.mode as PracticeMode)) {
+        await refreshCurrentPracticeQueue(WRONG_QUEUE_MASTERED_REFRESH_MESSAGE, { excludeQuestionId: questionId });
+        return response.state;
+      }
       refreshDashboardInBackground();
-      message.success('题目状态已更新');
+      message.success(QUESTION_STATE_UPDATED_MESSAGE);
       return response.state;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '更新状态失败';
@@ -979,6 +1043,14 @@ export function PracticePanel({
     ? 0
     : Math.round((answeredInCurrentGroupCount / displayTotalCount) * PERCENT_DENOMINATOR);
   const maxQuestionNumber = Math.max(displayTotalCount, 1);
+  const mobileQuestionSheetPageCount = getQuestionSheetPageCount(displayTotalCount);
+  const safeMobileQuestionSheetPageIndex = clampQuestionSheetPageIndex(mobileQuestionSheetPageIndex, displayTotalCount);
+  const mobileQuestionSheetPageStart = safeMobileQuestionSheetPageIndex * MOBILE_QUESTION_SHEET_PAGE_SIZE;
+  const mobileQuestionSheetPageEnd = Math.min(displayTotalCount, mobileQuestionSheetPageStart + MOBILE_QUESTION_SHEET_PAGE_SIZE);
+  const mobileQuestionSheetPageItems = filteredQuestionNavigationItems.slice(
+    mobileQuestionSheetPageStart,
+    mobileQuestionSheetPageEnd,
+  );
 
   useEffect(() => {
     if (activeTypeFilter === PRACTICE_FILTER_ALL_VALUE) {
@@ -1013,6 +1085,24 @@ export function PracticePanel({
     }
     goToQuestion(firstFilteredQuestion.index);
   }, [currentIndex, filteredQuestionNavigationItems]);
+
+  useEffect(() => {
+    setMobileQuestionSheetPageIndex((currentPageIndex) => (
+      clampQuestionSheetPageIndex(currentPageIndex, filteredQuestionNavigationItems.length)
+    ));
+  }, [filteredQuestionNavigationItems.length]);
+
+  useEffect(() => {
+    if (!isQuestionSheetOpen) {
+      return;
+    }
+    const currentQuestionSheetPosition = filteredQuestionNavigationItems.findIndex((item) => item.index === currentIndex);
+    setMobileQuestionSheetPageIndex(
+      currentQuestionSheetPosition >= 0
+        ? Math.floor(currentQuestionSheetPosition / MOBILE_QUESTION_SHEET_PAGE_SIZE)
+        : 0,
+    );
+  }, [currentIndex, isQuestionSheetOpen, filteredQuestionNavigationItems]);
 
   useEffect(() => {
     if (!isQuestionSheetOpen || !currentQuestionNumberButtonRef.current) {
@@ -1206,6 +1296,7 @@ export function PracticePanel({
         />
         <div
           className="practiceQuestionColumn"
+          ref={practiceQuestionColumnRef}
           onTouchStart={handleQuestionTouchStart}
           onTouchEnd={handleQuestionTouchEnd}
         >
@@ -1369,10 +1460,9 @@ export function PracticePanel({
                         void updateState(displayQuestion.id, { isImportant: !displayQuestion.state.isImportant });
                       }}
                     />
-                    <Segmented
-                      value={displayQuestion.state.mastery ?? ''}
-                      options={['掌握', '模糊', '不会']}
-                      onChange={(value) => updateState(displayQuestion.id, { mastery: value })}
+                    <MasteryActionGroup
+                      value={displayQuestion.state.mastery}
+                      onChange={(mastery) => updateState(displayQuestion.id, { mastery })}
                     />
                     {isSpeedMode && (
                       <>
@@ -1547,22 +1637,42 @@ export function PracticePanel({
           isCountdownExpired={countdownRemainingSeconds === 0}
           compact
         />
+        {mobileQuestionSheetPageCount > 1 && (
+          <div className="mobileQuestionSheetPager" aria-label="移动端题号导航分页">
+            <AntdButton
+              disabled={safeMobileQuestionSheetPageIndex === 0}
+              onClick={() => setMobileQuestionSheetPageIndex((pageIndex) => clampQuestionSheetPageIndex(pageIndex - 1, displayTotalCount))}
+            >
+              上一段
+            </AntdButton>
+            <span>{mobileQuestionSheetPageStart + 1}-{mobileQuestionSheetPageEnd}/{displayTotalCount}</span>
+            <AntdButton
+              disabled={safeMobileQuestionSheetPageIndex >= mobileQuestionSheetPageCount - 1}
+              onClick={() => setMobileQuestionSheetPageIndex((pageIndex) => clampQuestionSheetPageIndex(pageIndex + 1, displayTotalCount))}
+            >
+              下一段
+            </AntdButton>
+          </div>
+        )}
         <div className="mobileQuestionSheetGrid" aria-label="移动端题号导航答题卡">
           {filteredQuestionNavigationItems.length === 0 && <span className="emptyText">当前筛选没有题目</span>}
-          {filteredQuestionNavigationItems.map((item, itemPosition) => (
-            <AntdButton
-              key={item.question.id}
-              ref={item.index === currentIndex ? currentQuestionNumberButtonRef : undefined}
-              className={getQuestionNavigationButtonClassName(item, currentIndex)}
-              title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
-              onClick={() => {
-                goToQuestion(item.index);
-                setIsQuestionSheetOpen(false);
-              }}
-            >
-              {itemPosition + 1}
-            </AntdButton>
-          ))}
+          {mobileQuestionSheetPageItems.map((item, pageItemOffset) => {
+            const itemPosition = mobileQuestionSheetPageStart + pageItemOffset;
+            return (
+              <AntdButton
+                key={item.question.id}
+                ref={item.index === currentIndex ? currentQuestionNumberButtonRef : undefined}
+                className={getQuestionNavigationButtonClassName(item, currentIndex)}
+                title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
+                onClick={() => {
+                  goToQuestion(item.index);
+                  setIsQuestionSheetOpen(false);
+                }}
+              >
+                {itemPosition + 1}
+              </AntdButton>
+            );
+          })}
         </div>
       </Drawer>
     </section>
@@ -1594,6 +1704,29 @@ function AnswerResultPanel({
           继续下一题
         </AntdButton>
       </div>
+    </div>
+  );
+}
+
+function MasteryActionGroup({
+  value,
+  onChange,
+}: {
+  value: StudyQuestion['state']['mastery'];
+  onChange: (mastery: NonNullable<StudyQuestion['state']['mastery']>) => void | Promise<void>;
+}) {
+  const masteryOptions: Array<NonNullable<StudyQuestion['state']['mastery']>> = ['掌握', '模糊', '不会'];
+  return (
+    <div className="masteryActionGroup" aria-label="熟练度标记">
+      {masteryOptions.map((mastery) => (
+        <AntdButton
+          key={mastery}
+          type={value === mastery ? 'primary' : 'default'}
+          onClick={() => void onChange(mastery)}
+        >
+          {mastery}
+        </AntdButton>
+      ))}
     </div>
   );
 }
@@ -1871,14 +2004,14 @@ function PracticeSettingsPanel({
         </label>
       </div>
       <Popconfirm
-        title="重开当前练习组"
-        description="仅重置当前页面这组题的作答进度，不删除收藏、错题本、笔记、评论或模拟考试记录。"
-        okText="重开"
+        title={RESET_PRACTICE_PROGRESS_TITLE}
+        description={RESET_PRACTICE_PROGRESS_DESCRIPTION}
+        okText={RESET_PRACTICE_PROGRESS_CONFIRM_TEXT}
         cancelText="取消"
         onConfirm={onResetPracticeProgress}
       >
         <AntdButton danger loading={isResettingPracticeProgress} icon={<ClearOutlined />}>
-          重开本组进度
+          {RESET_PRACTICE_PROGRESS_TITLE}
         </AntdButton>
       </Popconfirm>
     </div>
@@ -1983,6 +2116,15 @@ function clampQuestionPosition(value: number, totalCount: number): number {
     return 0;
   }
   return Math.min(totalCount, Math.max(1, Math.trunc(value)));
+}
+
+function getQuestionSheetPageCount(itemCount: number): number {
+  return Math.max(1, Math.ceil(itemCount / MOBILE_QUESTION_SHEET_PAGE_SIZE));
+}
+
+function clampQuestionSheetPageIndex(value: number, itemCount: number): number {
+  const maxPageIndex = getQuestionSheetPageCount(itemCount) - 1;
+  return Math.min(maxPageIndex, Math.max(0, Math.trunc(value)));
 }
 
 function isAutoSubmitQuestion(question: StudyQuestion): boolean {

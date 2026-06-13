@@ -7,7 +7,9 @@ import { Button as MobileButton, Dialog, NavBar, TabBar } from 'antd-mobile';
 import type { User } from '../api/client';
 import type { ViewName } from '../types';
 import {
+  findViewNameByPathname,
   getNavigationLabel,
+  getSidebarActionKey,
   getViewPath,
   isViewName,
   MOBILE_NAVIGATION_ITEMS,
@@ -55,17 +57,23 @@ export function DesktopAppShell({
         menu={{ type: 'group' }}
         menuItemRender={(item: MenuDataItem, dom: ReactNode) => {
           const menuKey = String(item.key ?? '');
+          const menuPath = typeof item.path === 'string' ? item.path : '';
           return (
             <span
               className="proMenuItem"
-              onClick={() => {
-                if (isViewName(menuKey)) {
-                  void onNavigate(menuKey);
+              role="button"
+              tabIndex={0}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                handleDesktopMenuItemClick(menuKey, menuPath, onNavigate, onMenuAction);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') {
                   return;
                 }
-                if (menuKey) {
-                  void onMenuAction(menuKey as SidebarMenuActionKey);
-                }
+                event.preventDefault();
+                handleDesktopMenuItemClick(menuKey, menuPath, onNavigate, onMenuAction);
               }}
             >
               {dom}
@@ -79,6 +87,14 @@ export function DesktopAppShell({
           onClick: () => setIsProfileDrawerOpen(true),
         }}
         actionsRender={() => [
+          <AntdButton
+            key="profile"
+            type="text"
+            icon={<SettingOutlined />}
+            onClick={() => setIsProfileDrawerOpen(true)}
+          >
+            个人/设置
+          </AntdButton>,
           <AntdButton
             key="theme"
             type="text"
@@ -155,6 +171,32 @@ export function DesktopAppShell({
   );
 }
 
+function handleDesktopMenuItemClick(
+  menuKey: string,
+  menuPath: string,
+  onNavigate: (viewName: ViewName) => Promise<void>,
+  onMenuAction: (actionKey: SidebarMenuActionKey) => Promise<void>,
+): void {
+  const viewName = resolveDesktopMenuViewName(menuKey, menuPath);
+  if (viewName) {
+    void onNavigate(viewName);
+    return;
+  }
+
+  const actionKey = getSidebarActionKey(menuKey);
+  if (actionKey) {
+    void onMenuAction(actionKey);
+  }
+}
+
+function resolveDesktopMenuViewName(menuKey: string, menuPath: string): ViewName | null {
+  if (isViewName(menuKey)) {
+    return menuKey;
+  }
+
+  return findViewNameByPathname(menuPath) ?? findViewNameByPathname(menuKey);
+}
+
 function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
   const childRoutes = item.children?.map(toProLayoutRoute);
   return {
@@ -162,6 +204,8 @@ function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
     key: item.key,
     name: item.label,
     icon: item.icon,
+    viewName: item.viewName,
+    actionKey: item.actionKey,
     children: childRoutes,
   };
 }
@@ -169,6 +213,7 @@ function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
 export function MobileAppShell({
   activeView,
   darkMode,
+  user,
   children,
   onLogout,
   onNavigate,
@@ -176,11 +221,14 @@ export function MobileAppShell({
 }: {
   activeView: ViewName;
   darkMode: boolean;
+  user: User;
   children: ReactNode;
   onLogout: () => Promise<void>;
   onNavigate: (viewName: ViewName) => Promise<void>;
   onToggleDarkMode: () => void;
 }) {
+  const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState(false);
+
   async function confirmMobileLogout() {
     const confirmed = await Dialog.confirm({
       title: '退出登录',
@@ -197,6 +245,18 @@ export function MobileAppShell({
     <div className={darkMode ? 'mobileAppShell dark' : 'mobileAppShell'}>
       <NavBar
         back={null}
+        left={(
+          <MobileButton
+            aria-label="个人/设置"
+            className="mobileShellProfileButton"
+            fill="none"
+            title="个人/设置"
+            onClick={() => setIsProfileDrawerOpen(true)}
+          >
+            <SettingOutlined />
+            <span>设置</span>
+          </MobileButton>
+        )}
         right={(
           <div className="mobileShellActions">
             <MobileButton
@@ -231,6 +291,59 @@ export function MobileAppShell({
           <TabBar.Item key={item.key} icon={item.icon} title={item.label} />
         ))}
       </TabBar>
+      <Drawer
+        className="mobileProfileDrawer"
+        title="个人中心"
+        placement="bottom"
+        height="auto"
+        open={isProfileDrawerOpen}
+        onClose={() => setIsProfileDrawerOpen(false)}
+      >
+        <div className="profileDrawerContent">
+          <Descriptions
+            column={1}
+            size="small"
+            items={[
+              { key: 'username', label: '账号', children: user.username },
+              { key: 'goal', label: '学习目标', children: '学习计划页统一维护考试日期、目标分和每日任务' },
+              { key: 'preference', label: '刷题偏好', children: '刷题页可设置本次题量、自动下一题和答错解析' },
+            ]}
+          />
+          <Space direction="vertical" className="profileDrawerActions">
+            <AntdButton
+              block
+              icon={<AimOutlined />}
+              onClick={() => {
+                setIsProfileDrawerOpen(false);
+                void onNavigate('plan');
+              }}
+            >
+              学习目标
+            </AntdButton>
+            <AntdButton
+              block
+              icon={<SettingOutlined />}
+              onClick={() => {
+                setIsProfileDrawerOpen(false);
+                void onNavigate('practice');
+              }}
+            >
+              刷题偏好
+            </AntdButton>
+            <AntdButton
+              block
+              danger
+              icon={<LogoutOutlined />}
+              onClick={() => {
+                setIsProfileDrawerOpen(false);
+                void confirmMobileLogout();
+              }}
+            >
+              退出登录
+            </AntdButton>
+          </Space>
+        </div>
+      </Drawer>
     </div>
   );
 }

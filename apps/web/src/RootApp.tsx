@@ -48,6 +48,9 @@ const WrongBookPanel = lazyRoute(() => import('./pages/WrongBookPanel'), (module
 const ROUTED_VIEW_LOADING_TIP = '页面加载中';
 const ROUTED_VIEW_LOADING_RETRY_DELAY_MS = 3_000;
 const ROUTED_VIEW_IMPORT_RETRY_DELAY_MS = 800;
+const LOGIN_PATH = '/login';
+const PAGE_SCROLL_RESET_POSITION = 0;
+const MOBILE_APP_CONTENT_SELECTOR = '.mobileAppContent';
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
   totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -75,6 +78,7 @@ function RootAppContent() {
   const location = useLocation();
   const activeView = getViewNameFromPathname(location.pathname);
   const autoStartViewRef = useRef<ViewName | null>(null);
+  const previousActiveViewRef = useRef<ViewName | null>(null);
   const [practiceLaunchConfig, setPracticeLaunchConfig] = useState<PracticeLaunchConfig | null>(null);
   const {
     user,
@@ -104,9 +108,12 @@ function RootAppContent() {
     const normalizedPathname = location.pathname.replace(/\/+$/u, '') || '/';
     const activeViewPath = getViewPath(activeView);
     if (!isLoading && !user) {
+      if (normalizedPathname !== LOGIN_PATH) {
+        history.replace(LOGIN_PATH);
+      }
       return;
     }
-    if (user && normalizedPathname === '/login') {
+    if (user && normalizedPathname === LOGIN_PATH) {
       history.replace(activeViewPath);
       return;
     }
@@ -167,6 +174,31 @@ function RootAppContent() {
     }
     document.title = user ? `${currentPageTitle} - HCIP 安全刷题` : '登录 - HCIP 安全刷题';
   }, [currentPageTitle, isLoading, user]);
+
+  useEffect(() => {
+    if (!user || isLoading) {
+      return;
+    }
+    const previousActiveView = previousActiveViewRef.current;
+    previousActiveViewRef.current = activeView;
+    if (previousActiveView === null || previousActiveView === activeView) {
+      return;
+    }
+
+    const animationFrameId = window.requestAnimationFrame(() => {
+      window.scrollTo({
+        top: PAGE_SCROLL_RESET_POSITION,
+        left: PAGE_SCROLL_RESET_POSITION,
+        behavior: 'auto',
+      });
+      document.querySelector<HTMLElement>(MOBILE_APP_CONTENT_SELECTOR)?.scrollTo({
+        top: PAGE_SCROLL_RESET_POSITION,
+        left: PAGE_SCROLL_RESET_POSITION,
+        behavior: 'auto',
+      });
+    });
+    return () => window.cancelAnimationFrame(animationFrameId);
+  }, [activeView, isLoading, user]);
 
   function renderRoutedView() {
     return (
@@ -264,6 +296,7 @@ function RootAppContent() {
             <MobileAppShell
               activeView={activeView}
               darkMode={darkMode}
+              user={user}
               onLogout={handleLogout}
               onNavigate={activateNavigation}
               onToggleDarkMode={toggleDarkMode}

@@ -214,9 +214,18 @@ export function getViewPath(viewName: ViewName): string {
 }
 
 export function getViewNameFromPathname(pathname: string): ViewName {
+  return findViewNameByPathname(pathname) ?? 'dashboard';
+}
+
+export function findViewNameByPathname(pathname: string): ViewName | null {
   const normalizedPathname = pathname.replace(/\/+$/u, '') || '/';
   const matchedNavigationItem = NAVIGATION_ITEMS.find((item) => VIEW_PATHS[item.key] === normalizedPathname);
-  return matchedNavigationItem?.key ?? 'dashboard';
+  return matchedNavigationItem?.key ?? null;
+}
+
+export function getSidebarActionKey(key: string): SidebarMenuActionKey | null {
+  const matchedNavigationItem = flattenNavigationTree(NAVIGATION_TREE).find((item) => item.key === key);
+  return matchedNavigationItem?.actionKey ?? null;
 }
 
 export function isViewName(value: string): value is ViewName {

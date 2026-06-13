@@ -450,6 +450,7 @@ class MySqlRepository implements StudyRepository {
         const nextReviewState = resolveReviewStateForManualMastery(currentState, input.mastery);
         addUpdateField(updateFields, updateValues, 'mastery', nextReviewState.mastery);
         addUpdateField(updateFields, updateValues, 'review_level', input.reviewLevel ?? nextReviewState.reviewLevel);
+        addUpdateField(updateFields, updateValues, 'wrong_count', nextReviewState.wrongCount);
         addUpdateField(
           updateFields,
           updateValues,
