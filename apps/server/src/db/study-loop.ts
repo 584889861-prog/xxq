@@ -1,5 +1,15 @@
 import type { PracticeMode } from '@xqq-study/shared';
-import type { StudyCatchUpPlan, StudyLoopStep, StudySprintPlan } from './repository.js';
+import { STUDY_PLAN_CONSTANTS } from '../constants.js';
+import type {
+  DailyTaskItem,
+  ForgettingReminderPlan,
+  GeneratedStudyPlanPreview,
+  StudyBaseLevel,
+  StudyCatchUpPlan,
+  StudyLoopStep,
+  StudyPlanIntensity,
+  StudySprintPlan,
+} from './repository.js';
 
 export interface StudyLoopInput {
   dailyQuestionGoal: number;
@@ -14,9 +24,41 @@ export interface StudyLoopInput {
   todayExamCount: number;
 }
 
+export interface DailyTaskBuildInput extends StudyLoopInput {
+  taskDate: string;
+  generatedDailyNewQuestionGoal: number;
+  mockExamEveryDays: number;
+  daysSinceLastExam: number | null;
+  todayAnsweredCount: number;
+  sprintPlan: StudySprintPlan;
+  catchUpPlan: StudyCatchUpPlan;
+}
+
+export interface ForgettingReminderInput {
+  todayDueCount: number;
+  soonForgetCount: number;
+  highFrequencyWrongStreakCount: number;
+  daysSinceLastExam: number | null;
+  latestExamScore: number | null;
+  targetScore: number;
+}
+
+export interface GeneratedStudyPlanInput {
+  examDate: string;
+  totalQuestions: number;
+  dailyMinutesWeekday: number;
+  dailyMinutesWeekend: number;
+  baseLevel: StudyBaseLevel;
+  planIntensity: StudyPlanIntensity;
+  secondRound: boolean;
+  mockExamEnabled: boolean;
+  currentDate?: Date;
+}
+
 const SPRINT_MODE_REMAINING_DAYS = 7;
 const CRAM_PHASE_REMAINING_DAYS = 14;
 const REVIEW_PHASE_REMAINING_DAYS = 21;
+const MOCK_EXAM_REMINDER_DAYS = 5;
 const DEFAULT_CATCH_UP_SPREAD_DAYS = 3;
 const WEEKEND_CATCH_UP_RATIO = 0.4;
 const NEW_QUESTION_REDUCTION_RATIO = 0.3;
@@ -26,6 +68,99 @@ const SPRINT_WRONG_RATIO = 0.35;
 const SPRINT_HIGH_FREQUENCY_RATIO = 0.25;
 const SPRINT_CRAM_PACK_RATIO = 0.25;
 const SPRINT_MIN_NEW_QUESTION_LIMIT = 10;
+const DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
+const WEEKDAY_COUNT = 5;
+const WEEKEND_DAY_COUNT = 2;
+const WEEK_DAY_COUNT = WEEKDAY_COUNT + WEEKEND_DAY_COUNT;
+const MIN_DAILY_NEW_QUESTIONS = 5;
+const NEW_QUESTION_TIME_MINUTES = 1.2;
+const REVIEW_QUESTION_TIME_MINUTES = 0.75;
+const WRONG_QUESTION_TIME_MINUTES = 1;
+const MOCK_EXAM_SHARE_MINUTES = 20;
+const BASE_LEVEL_NEW_QUESTION_MULTIPLIERS: Record<StudyBaseLevel, number> = {
+  zero: 1.45,
+  basic: 1.15,
+  review: 0.75,
+};
+const PLAN_INTENSITY_MULTIPLIERS: Record<StudyPlanIntensity, number> = {
+  light: 0.82,
+  standard: 1.15,
+  sprint: 1.45,
+};
+const PLAN_INTENSITY_LABELS: Record<StudyPlanIntensity, string> = {
+  light: '轻松稳步',
+  standard: '稳妥通过',
+  sprint: '冲刺提分',
+};
+const PLAN_BASE_LEVEL_LABELS: Record<StudyBaseLevel, string> = {
+  zero: '零基础完整刷题',
+  basic: '有基础强化错题',
+  review: '冲刺复习抓重点',
+};
+const NORMAL_NEW_QUESTION_CAP_RATIO = 0.5;
+const NORMAL_REVIEW_RATIO = 0.3;
+const NORMAL_WRONG_RATIO = 0.2;
+const SPRINT_PLAN_NEW_QUESTION_CAP_RATIO = 0.25;
+const SPRINT_PLAN_REVIEW_RATIO = 0.35;
+const SPRINT_PLAN_WRONG_RATIO = 0.4;
+const NEW_TASK_MINUTES_PER_QUESTION = 0.6;
+const REVIEW_TASK_MINUTES_PER_QUESTION = 0.6;
+const WRONG_TASK_MINUTES_PER_QUESTION = 0.8;
+const MOCK_EXAM_TASK_MINUTES = 60;
+
+export function buildGeneratedStudyPlanPreview(input: GeneratedStudyPlanInput): GeneratedStudyPlanPreview {
+  const remainingDays = calculateRemainingDays(input.examDate, input.currentDate ?? new Date());
+  const totalQuestions = Math.max(1, input.totalQuestions);
+  const effectiveQuestionTotal = input.secondRound ? totalQuestions * 2 : totalQuestions;
+  const averageDailyMinutes = calculateAverageDailyMinutes(input.dailyMinutesWeekday, input.dailyMinutesWeekend);
+  const totalDailyQuestionBudget = clampNumber(
+    Math.floor(averageDailyMinutes / NEW_QUESTION_TIME_MINUTES),
+    MIN_DAILY_NEW_QUESTIONS,
+    STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL
+  );
+  const isSprintStrategy = input.planIntensity === 'sprint' || isSprintMode(remainingDays);
+  const newQuestionCapRatio = isSprintStrategy ? SPRINT_PLAN_NEW_QUESTION_CAP_RATIO : NORMAL_NEW_QUESTION_CAP_RATIO;
+  const reviewRatio = isSprintStrategy ? SPRINT_PLAN_REVIEW_RATIO : NORMAL_REVIEW_RATIO;
+  const wrongRatio = isSprintStrategy ? SPRINT_PLAN_WRONG_RATIO : NORMAL_WRONG_RATIO;
+  const scheduleNewQuestionCount = Math.ceil(
+    (effectiveQuestionTotal / remainingDays)
+    * BASE_LEVEL_NEW_QUESTION_MULTIPLIERS[input.baseLevel]
+    * PLAN_INTENSITY_MULTIPLIERS[input.planIntensity]
+  );
+  const dailyNewQuestions = clampNumber(
+    scheduleNewQuestionCount,
+    MIN_DAILY_NEW_QUESTIONS,
+    Math.max(MIN_DAILY_NEW_QUESTIONS, Math.floor(totalDailyQuestionBudget * newQuestionCapRatio))
+  );
+  const remainingBudgetAfterNewQuestions = Math.max(0, totalDailyQuestionBudget - dailyNewQuestions);
+  const dailyReviewQuestions = Math.min(
+    remainingBudgetAfterNewQuestions,
+    Math.ceil(totalDailyQuestionBudget * reviewRatio)
+  );
+  const dailyWrongQuestions = Math.min(
+    Math.max(0, remainingBudgetAfterNewQuestions - dailyReviewQuestions),
+    Math.ceil(totalDailyQuestionBudget * wrongRatio)
+  );
+  const mockExamEveryDays = resolveMockExamEveryDays(remainingDays, input.mockExamEnabled);
+  const estimatedMinutes = Math.ceil(
+    dailyNewQuestions * NEW_QUESTION_TIME_MINUTES
+    + dailyReviewQuestions * REVIEW_QUESTION_TIME_MINUTES
+    + dailyWrongQuestions * WRONG_QUESTION_TIME_MINUTES
+    + (mockExamEveryDays > 0 ? MOCK_EXAM_SHARE_MINUTES / mockExamEveryDays : 0)
+  );
+
+  return {
+    remainingDays,
+    totalQuestions,
+    dailyNewQuestions,
+    dailyReviewQuestions,
+    dailyWrongQuestions,
+    mockExamEveryDays,
+    estimatedMinutes,
+    strategyLabel: `${PLAN_BASE_LEVEL_LABELS[input.baseLevel]} · ${PLAN_INTENSITY_LABELS[input.planIntensity]}`,
+    phaseSummary: buildGeneratedPlanPhases(remainingDays),
+  };
+}
 
 export function buildStudyLoopSteps(input: StudyLoopInput): StudyLoopStep[] {
   const shouldSprint = isSprintMode(input.remainingDays);
@@ -117,6 +252,70 @@ export function buildStudyLoopSteps(input: StudyLoopInput): StudyLoopStep[] {
   ];
 }
 
+export function buildDailyTaskItems(input: DailyTaskBuildInput): DailyTaskItem[] {
+  const newQuestionGoal = input.sprintPlan.isActive
+    ? input.sprintPlan.adjustedNewQuestionGoal
+    : input.catchUpPlan.adjustedNewQuestionGoal;
+  const reviewQuestionGoal = Math.max(input.todayDueCount, input.catchUpPlan.priorityReviewCount, input.sprintPlan.reviewQuestionGoal);
+  const wrongQuestionGoal = Math.max(input.catchUpPlan.retainedHighFrequencyWrongCount, input.sprintPlan.wrongQuestionGoal, Math.min(input.wrongCount, Math.ceil(input.dailyQuestionGoal * 0.35)));
+  const mockExamGoal = input.todayExamCount > 0
+    ? 0
+    : input.sprintPlan.mockExamGoal > 0 || (input.mockExamEveryDays > 0 && (input.daysSinceLastExam === null || input.daysSinceLastExam >= input.mockExamEveryDays)) ? 1 : 0;
+  const taskSeeds = [
+    {
+      taskType: 'REVIEW',
+      title: '今日复习',
+      description: reviewQuestionGoal > 0 ? '先处理到期复习和快遗忘题。' : '今天没有必须复习题。',
+      totalCount: reviewQuestionGoal,
+      estimatedMinutes: estimateTaskMinutes(reviewQuestionGoal, REVIEW_TASK_MINUTES_PER_QUESTION),
+      priority: reviewQuestionGoal > 0 ? 'high' : 'medium',
+      actionMode: 'reviewDue',
+    },
+    {
+      taskType: 'WRONG_RETRY',
+      title: '错题重刷',
+      description: wrongQuestionGoal > 0 ? '高频错题和连续错题优先。' : '暂无待攻克错题。',
+      totalCount: wrongQuestionGoal,
+      estimatedMinutes: estimateTaskMinutes(wrongQuestionGoal, WRONG_TASK_MINUTES_PER_QUESTION),
+      priority: wrongQuestionGoal > 0 ? 'high' : 'medium',
+      actionMode: input.highFrequencyWrongCount > 0 ? 'highFrequencyWrong' : 'wrong',
+    },
+    {
+      taskType: 'NEW_QUESTION',
+      title: '新题练习',
+      description: input.sprintPlan.isActive ? '冲刺期压缩普通新题。' : '按计划推进题库覆盖。',
+      totalCount: Math.min(input.unattemptedCount, Math.max(0, newQuestionGoal || input.generatedDailyNewQuestionGoal)),
+      estimatedMinutes: estimateTaskMinutes(Math.max(0, newQuestionGoal || input.generatedDailyNewQuestionGoal), NEW_TASK_MINUTES_PER_QUESTION),
+      priority: input.sprintPlan.isActive ? 'low' : 'medium',
+      actionMode: 'unattempted',
+    },
+    {
+      taskType: 'MOCK_EXAM',
+      title: '模拟考试',
+      description: input.sprintPlan.isActive ? '冲刺期每天用模考校准分数。' : '用模考检查真实掌握度。',
+      totalCount: mockExamGoal,
+      estimatedMinutes: mockExamGoal > 0 ? MOCK_EXAM_TASK_MINUTES : 0,
+      priority: input.sprintPlan.isActive ? 'high' : 'medium',
+      actionTarget: 'exam',
+    },
+  ] satisfies Array<Omit<DailyTaskItem, 'id' | 'taskDate' | 'completedCount' | 'status' | 'actionExtra'> & { actionMode?: PracticeMode; actionTarget?: 'exam' }>;
+  const answerCompletedAllocator = createAnswerCompletedAllocator(input.todayAnsweredCount, taskSeeds.map((task) => task.totalCount));
+
+  return taskSeeds.map((taskSeed, taskIndex) => {
+    const completedCount = taskSeed.taskType === 'MOCK_EXAM'
+      ? Math.min(input.todayExamCount, taskSeed.totalCount)
+      : answerCompletedAllocator(taskIndex);
+    return {
+      ...taskSeed,
+      id: `${input.taskDate}-${taskSeed.taskType}`,
+      taskDate: input.taskDate,
+      completedCount,
+      status: resolveDailyTaskStatus(taskSeed.totalCount, completedCount),
+      actionExtra: taskSeed.actionMode ? createDailyTaskActionExtra(taskSeed.totalCount) : undefined,
+    };
+  });
+}
+
 export function buildStudySprintPlan(input: StudyLoopInput): StudySprintPlan {
   if (!isSprintMode(input.remainingDays)) {
     return {
@@ -205,6 +404,77 @@ export function buildStudySprintPlan(input: StudyLoopInput): StudySprintPlan {
         actionMode: adjustedNewQuestionGoal > 0 ? 'unattempted' : undefined,
       },
     ],
+  };
+}
+
+export function buildForgettingReminderPlan(input: ForgettingReminderInput): ForgettingReminderPlan {
+  const targetScoreGap = input.latestExamScore === null ? 0 : Math.max(0, input.targetScore - input.latestExamScore);
+  const mockExamReminderCount = input.daysSinceLastExam === null
+    ? 1
+    : input.daysSinceLastExam >= MOCK_EXAM_REMINDER_DAYS ? input.daysSinceLastExam : 0;
+  const items = [
+    {
+      key: 'due-review',
+      title: '今日必须复习',
+      description: input.todayDueCount > 0 ? `你有 ${input.todayDueCount} 道题今天必须复习。` : '今天没有必须复习题。',
+      count: input.todayDueCount,
+      priority: 'critical',
+      actionMode: 'reviewDue',
+    },
+    {
+      key: 'high-frequency-wrong-streak',
+      title: '高频错题连续错',
+      description: input.highFrequencyWrongStreakCount > 0
+        ? `你有 ${input.highFrequencyWrongStreakCount} 道高频错题连续错了 3 次。`
+        : '暂无连续错 3 次的高频错题。',
+      count: input.highFrequencyWrongStreakCount,
+      priority: 'critical',
+      actionMode: 'highFrequencyWrong',
+    },
+    {
+      key: 'mock-exam-gap',
+      title: '模拟考试提醒',
+      description: input.daysSinceLastExam === null
+        ? '你还没有做过模拟考试，建议先完成一次模考建立基线。'
+        : mockExamReminderCount > 0
+          ? `你已经 ${input.daysSinceLastExam} 天没做模拟考试。`
+          : `距离上次模拟考试 ${input.daysSinceLastExam} 天，节奏正常。`,
+      count: mockExamReminderCount,
+      priority: mockExamReminderCount > 0 ? 'high' : 'low',
+      actionTarget: 'exam',
+    },
+    {
+      key: 'target-score-gap',
+      title: '目标分差',
+      description: targetScoreGap > 0
+        ? `你距离目标分还差 ${targetScoreGap} 分。`
+        : input.latestExamScore === null
+          ? '还没有模考成绩，完成模考后会计算目标分差。'
+          : '最近模考已达到目标分。',
+      count: targetScoreGap,
+      priority: targetScoreGap > 0 ? 'high' : 'low',
+      actionTarget: targetScoreGap > 0 || input.latestExamScore === null ? 'exam' : undefined,
+    },
+    {
+      key: 'soon-forget',
+      title: '快要遗忘',
+      description: input.soonForgetCount > 0
+        ? `你有 ${input.soonForgetCount} 道题快要遗忘。`
+        : '未来 24 小时内暂无快到期复习题。',
+      count: input.soonForgetCount,
+      priority: input.soonForgetCount > 0 ? 'high' : 'low',
+      actionMode: 'reviewSoon',
+    },
+  ] satisfies ForgettingReminderPlan['items'];
+  const activeItems = items.filter((item) => item.count > 0);
+  const urgentCount = activeItems.filter((item) => item.priority === 'critical' || item.priority === 'high').length;
+
+  return {
+    summary: activeItems.length > 0
+      ? `今日有 ${activeItems.length} 条防遗忘提醒，先处理必须复习、连续错题和快遗忘题。`
+      : '今日暂无防遗忘压力，保持当前复习节奏。',
+    urgentCount,
+    items,
   };
 }
 
@@ -349,6 +619,101 @@ export function buildStudyPhases(
 
 export function isSprintMode(remainingDays: number): boolean {
   return remainingDays <= SPRINT_MODE_REMAINING_DAYS;
+}
+
+function calculateRemainingDays(examDate: string, currentDate: Date): number {
+  const [yearText, monthText, dayText] = examDate.split('-');
+  const targetDateUtc = Date.UTC(Number(yearText), Number(monthText) - 1, Number(dayText));
+  const currentDateUtc = Date.UTC(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+  return Math.max(1, Math.ceil((targetDateUtc - currentDateUtc) / DAY_MILLISECONDS));
+}
+
+function calculateAverageDailyMinutes(dailyMinutesWeekday: number, dailyMinutesWeekend: number): number {
+  return Math.max(
+    STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES,
+    Math.round(((dailyMinutesWeekday * WEEKDAY_COUNT) + (dailyMinutesWeekend * WEEKEND_DAY_COUNT)) / WEEK_DAY_COUNT)
+  );
+}
+
+function resolveMockExamEveryDays(remainingDays: number, mockExamEnabled: boolean): number {
+  if (!mockExamEnabled) {
+    return 0;
+  }
+  if (remainingDays <= SPRINT_MODE_REMAINING_DAYS) {
+    return 1;
+  }
+  if (remainingDays <= REVIEW_PHASE_REMAINING_DAYS) {
+    return 3;
+  }
+  return 7;
+}
+
+function buildGeneratedPlanPhases(remainingDays: number): GeneratedStudyPlanPreview['phaseSummary'] {
+  const firstPhaseEnd = Math.max(1, Math.ceil(remainingDays * 0.5));
+  const secondPhaseEnd = Math.max(firstPhaseEnd, Math.min(remainingDays, firstPhaseEnd + Math.ceil(remainingDays * 0.3)));
+
+  return [
+    {
+      key: 'new-question',
+      title: '前期主刷新题',
+      dayRange: createPhaseDayRange(1, firstPhaseEnd),
+      focus: '完成新题覆盖，同时把错题自动沉淀到复习队列。',
+    },
+    {
+      key: 'wrong-review',
+      title: '中期错题二刷',
+      dayRange: createPhaseDayRange(Math.min(remainingDays, firstPhaseEnd + 1), secondPhaseEnd),
+      focus: '错题、模糊题和到期复习优先，降低盲目开新题。',
+    },
+    {
+      key: 'mock-cram',
+      title: '后期模考冲刺',
+      dayRange: createPhaseDayRange(Math.min(remainingDays, secondPhaseEnd + 1), remainingDays),
+      focus: '模拟考试、必背题包和高频错题优先，压缩低价值任务。',
+    },
+  ];
+}
+
+function createPhaseDayRange(startDay: number, endDay: number): string {
+  const normalizedStartDay = Math.max(1, Math.min(startDay, endDay));
+  return `第 ${normalizedStartDay}-${endDay} 天`;
+}
+
+function clampNumber(value: number, minValue: number, maxValue: number): number {
+  return Math.min(maxValue, Math.max(minValue, value));
+}
+
+function estimateTaskMinutes(questionCount: number, minutesPerQuestion: number): number {
+  if (questionCount <= 0) {
+    return 0;
+  }
+  return Math.max(1, Math.ceil(questionCount * minutesPerQuestion));
+}
+
+function resolveDailyTaskStatus(totalCount: number, completedCount: number): DailyTaskItem['status'] {
+  if (totalCount <= 0 || completedCount >= totalCount) {
+    return 'completed';
+  }
+  if (completedCount > 0) {
+    return 'in_progress';
+  }
+  return 'pending';
+}
+
+function createAnswerCompletedAllocator(todayAnsweredCount: number, taskTotals: number[]): (taskIndex: number) => number {
+  let remainingAnsweredCount = Math.max(0, todayAnsweredCount);
+  return (taskIndex: number) => {
+    const taskTotal = Math.max(0, taskTotals[taskIndex] ?? 0);
+    const completedCount = Math.min(taskTotal, remainingAnsweredCount);
+    remainingAnsweredCount = Math.max(0, remainingAnsweredCount - completedCount);
+    return completedCount;
+  };
+}
+
+function createDailyTaskActionExtra(totalCount: number): Record<string, number> {
+  return {
+    limit: Math.max(1, totalCount),
+  };
 }
 
 function calculateSprintNewQuestionGoal(input: StudyLoopInput): number {

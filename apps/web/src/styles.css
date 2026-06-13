@@ -1386,7 +1386,8 @@ section {
 }
 
 .catchUpPanel,
-.sprintPanel {
+.sprintPanel,
+.forgettingPanel {
   display: grid;
   gap: 12px;
   margin-bottom: 16px;
@@ -1406,14 +1407,21 @@ section {
   box-shadow: 0 10px 24px rgba(190, 18, 60, 0.08);
 }
 
+.forgettingPanel.active {
+  border-color: rgba(190, 18, 60, 0.34);
+  box-shadow: 0 10px 24px rgba(190, 18, 60, 0.08);
+}
+
 .catchUpHeader,
-.sprintHeader {
+.sprintHeader,
+.forgettingHeader {
   display: grid;
   gap: 8px;
 }
 
 .catchUpHeader > div,
-.sprintHeader > div {
+.sprintHeader > div,
+.forgettingHeader > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1421,26 +1429,30 @@ section {
 }
 
 .catchUpHeader strong,
-.sprintHeader strong {
+.sprintHeader strong,
+.forgettingHeader strong {
   color: #17212b;
   font-size: 17px;
 }
 
 .catchUpHeader span,
-.sprintHeader span {
+.sprintHeader span,
+.forgettingHeader span {
   color: #617083;
   line-height: 1.5;
 }
 
 .catchUpItemGrid,
-.sprintItemGrid {
+.sprintItemGrid,
+.forgettingItemGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
 
 .catchUpItem,
-.sprintItem {
+.sprintItem,
+.forgettingItem {
   min-width: 0;
   min-height: 142px;
   display: grid;
@@ -1453,18 +1465,22 @@ section {
 }
 
 .catchUpItem.high,
-.sprintItem.high {
+.sprintItem.high,
+.forgettingItem.high,
+.forgettingItem.critical {
   border-color: rgba(190, 18, 60, 0.26);
   background: #fff7f7;
 }
 
 .catchUpItem.medium,
-.sprintItem.medium {
+.sprintItem.medium,
+.forgettingItem.medium {
   border-color: rgba(37, 99, 235, 0.24);
 }
 
 .catchUpItem > div:first-child,
-.sprintItem > div:first-child {
+.sprintItem > div:first-child,
+.forgettingItem > div:first-child {
   min-width: 0;
   display: grid;
   align-content: start;
@@ -1472,20 +1488,23 @@ section {
 }
 
 .catchUpItem strong,
-.sprintItem strong {
+.sprintItem strong,
+.forgettingItem strong {
   color: #17212b;
   font-size: 14px;
 }
 
 .catchUpItem span,
-.sprintItem span {
+.sprintItem span,
+.forgettingItem span {
   color: #617083;
   font-size: 12px;
   line-height: 1.45;
 }
 
 .catchUpItemAction,
-.sprintItemAction {
+.sprintItemAction,
+.forgettingItemAction {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -1493,7 +1512,8 @@ section {
 }
 
 .catchUpItemAction b,
-.sprintItemAction b {
+.sprintItemAction b,
+.forgettingItemAction b {
   color: #17212b;
   font-size: 22px;
   line-height: 1;
@@ -1555,6 +1575,325 @@ section {
   color: #435366;
   font-size: 12px;
   overflow-wrap: anywhere;
+}
+
+.todayTaskCenter {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.todayTaskHero {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+}
+
+.todayTaskCountdown,
+.todayTaskProgress,
+.todayTaskReminder,
+.todayTaskCard {
+  min-width: 0;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.todayTaskCountdown {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 16px;
+}
+
+.todayTaskCountdown > span,
+.todayTaskCountdown small,
+.todayTaskProgress span,
+.todayTaskCardMain span,
+.todayTaskCardMain small,
+.todayTaskCardFooter span,
+.todayTaskReminder span {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.todayTaskCountdown strong {
+  color: #17212b;
+  font-size: 34px;
+  line-height: 1.05;
+}
+
+.todayTaskProgress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 16px;
+}
+
+.todayTaskProgress .ant-progress {
+  grid-column: 1 / -1;
+}
+
+.todayTaskProgress strong,
+.todayTaskReminder strong {
+  display: block;
+  color: #17212b;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.todayTaskGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.todayTaskCard {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  padding: 14px;
+}
+
+.todayTaskCard.high {
+  border-color: rgba(190, 18, 60, 0.24);
+  box-shadow: 0 10px 24px rgba(190, 18, 60, 0.06);
+}
+
+.todayTaskCard.completed {
+  background: #f8fbfd;
+}
+
+.todayTaskCardHeader,
+.todayTaskCardFooter,
+.todayTaskReminder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.todayTaskCardMain {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.todayTaskCardMain > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.todayTaskCardMain strong {
+  color: #17212b;
+  font-size: 16px;
+}
+
+.todayTaskIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f3fbfa;
+  color: #16736f;
+  font-size: 22px;
+}
+
+.todayTaskIcon.review {
+  background: #f6f9ff;
+  color: #2563eb;
+}
+
+.todayTaskIcon.wrong,
+.todayTaskIcon.mock {
+  background: #fff7f7;
+  color: #be123c;
+}
+
+.todayTaskIcon.done {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.todayTaskCardFooter {
+  align-items: flex-end;
+}
+
+.todayTaskCardFooter .ant-btn {
+  min-width: 72px;
+}
+
+.todayTaskReminder {
+  padding: 14px;
+}
+
+.todayTaskReminder > div {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.goalWizard {
+  margin-bottom: 16px;
+}
+
+.goalWizardHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.goalWizardHeader > div {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+}
+
+.goalWizardHeader strong {
+  color: #17212b;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.goalWizardHeader span {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.goalStepTabs {
+  min-width: 210px;
+}
+
+.goalFormGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.goalFormGrid.strategy {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+
+.goalFormGrid .ant-segmented {
+  width: 100%;
+}
+
+.goalFormGrid .ant-segmented-group {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.goalPreview {
+  display: grid;
+  gap: 12px;
+}
+
+.goalPreviewStats,
+.generatedPlanGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.goalPreviewStats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.goalPreviewStats > div,
+.generatedPlanCard,
+.goalPhaseItem {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #f8fbfd;
+}
+
+.goalPreviewStats span,
+.generatedPlanCard span,
+.generatedPlanCard small,
+.goalPhaseItem span {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.goalPreviewStats strong,
+.generatedPlanCard strong,
+.goalPhaseItem strong {
+  color: #17212b;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.goalPreviewStats strong {
+  font-size: 22px;
+}
+
+.generatedPlanGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.generatedPlanCard strong {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.generatedPlanCard:nth-child(1) {
+  border-color: rgba(22, 115, 111, 0.28);
+  background: #f3fbfa;
+}
+
+.generatedPlanCard:nth-child(2) {
+  border-color: rgba(37, 99, 235, 0.24);
+  background: #f6f9ff;
+}
+
+.generatedPlanCard:nth-child(3) {
+  border-color: rgba(201, 121, 47, 0.28);
+  background: #fffaf3;
+}
+
+.generatedPlanCard:nth-child(4) {
+  border-color: rgba(190, 18, 60, 0.2);
+  background: #fff7f7;
+}
+
+.generatedPlanCard:nth-child(5) {
+  border-color: rgba(71, 85, 105, 0.22);
+  background: #f8fafc;
+}
+
+.goalPhaseList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.goalPhaseItem {
+  align-content: start;
+}
+
+.goalPhaseItem .ant-tag {
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.goalWizardActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .examReportPanel {
@@ -2673,6 +3012,7 @@ section {
 .assistPanel,
 .filterPanel,
 .editorPanel,
+.goalWizard,
 .planEditor,
 .aiPlanPanel {
   background: #ffffff;
@@ -2883,6 +3223,7 @@ section {
 }
 
 .editorPanel,
+.goalWizard,
 .planEditor,
 .aiPlanPanel {
   display: grid;
@@ -2891,6 +3232,7 @@ section {
 }
 
 .editorPanel .ant-form-item-label > label,
+.goalWizard .ant-form-item-label > label,
 .planEditor .ant-form-item-label > label,
 .aiPlanForm .ant-form-item-label > label {
   color: #45596d;
@@ -2908,6 +3250,7 @@ section {
 
 .questionEditorForm .ant-form-item,
 .filterPanel .ant-form-item,
+.goalWizard .ant-form-item,
 .planEditor .ant-form-item,
 .aiPlanForm .ant-form-item {
   margin-bottom: 0;
@@ -2917,6 +3260,9 @@ section {
 .filterPanel .ant-input,
 .filterPanel .ant-input-search,
 .filterPanel .ant-select,
+.goalWizard .ant-picker,
+.goalWizard .ant-input,
+.goalWizard .ant-input-number,
 .planEditor .ant-picker,
 .planEditor .ant-input,
 .planEditor .ant-input-number,
@@ -3028,6 +3374,7 @@ section {
 .dark .practiceNavigatorPanel,
 .dark .filterPanel,
 .dark .editorPanel,
+.dark .goalWizard,
 .dark .planEditor,
 .dark .aiPlanPanel,
 .dark .questionListItem {
@@ -3049,6 +3396,7 @@ section {
 .dark .tagLine > span,
 .dark .questionListItem span,
 .dark .editorPanel label,
+.dark .goalWizard label,
 .dark .planEditor label,
 .dark .aiPlanForm label,
 .dark .assistPanelHeader small {
@@ -3123,9 +3471,16 @@ section {
 .dark .catchUpPanel,
 .dark .catchUpItem,
 .dark .sprintPanel,
-.dark .sprintItem {
+.dark .sprintItem,
+.dark .forgettingPanel,
+.dark .forgettingItem {
   background: #17212b;
   border-color: #2d3b48;
+}
+
+.dark .forgettingPanel.active {
+  border-color: #7a2a3f;
+  box-shadow: none;
 }
 
 .dark .sprintPanel {
@@ -3139,13 +3494,16 @@ section {
 }
 
 .dark .catchUpItem.high,
-.dark .sprintItem.high {
+.dark .sprintItem.high,
+.dark .forgettingItem.high,
+.dark .forgettingItem.critical {
   background: #2a1720;
   border-color: #7a2a3f;
 }
 
 .dark .catchUpItem.medium,
-.dark .sprintItem.medium {
+.dark .sprintItem.medium,
+.dark .forgettingItem.medium {
   border-color: #2b5798;
 }
 
@@ -3154,14 +3512,19 @@ section {
 .dark .catchUpItemAction b,
 .dark .sprintHeader strong,
 .dark .sprintItem strong,
-.dark .sprintItemAction b {
+.dark .sprintItemAction b,
+.dark .forgettingHeader strong,
+.dark .forgettingItem strong,
+.dark .forgettingItemAction b {
   color: #e6edf3;
 }
 
 .dark .catchUpHeader span,
 .dark .catchUpItem span,
 .dark .sprintHeader span,
-.dark .sprintItem span {
+.dark .sprintItem span,
+.dark .forgettingHeader span,
+.dark .forgettingItem span {
   color: #9fb1c3;
 }
 
@@ -3182,6 +3545,57 @@ section {
 .dark .studyLoopItemMain span,
 .dark .studyLoopItemAction > span {
   color: #9fb1c3;
+}
+
+.dark .todayTaskCountdown,
+.dark .todayTaskProgress,
+.dark .todayTaskReminder,
+.dark .todayTaskCard {
+  background: #17212b;
+  border-color: #2d3b48;
+}
+
+.dark .todayTaskCard.completed {
+  background: #111820;
+}
+
+.dark .todayTaskCountdown strong,
+.dark .todayTaskProgress strong,
+.dark .todayTaskReminder strong,
+.dark .todayTaskCardMain strong {
+  color: #e6edf3;
+}
+
+.dark .todayTaskCountdown > span,
+.dark .todayTaskCountdown small,
+.dark .todayTaskProgress span,
+.dark .todayTaskCardMain span,
+.dark .todayTaskCardMain small,
+.dark .todayTaskCardFooter span,
+.dark .todayTaskReminder span {
+  color: #9fb1c3;
+}
+
+.dark .goalWizardHeader strong,
+.dark .goalPreviewStats strong,
+.dark .generatedPlanCard strong,
+.dark .goalPhaseItem strong {
+  color: #e6edf3;
+}
+
+.dark .goalWizardHeader span,
+.dark .goalPreviewStats span,
+.dark .generatedPlanCard span,
+.dark .generatedPlanCard small,
+.dark .goalPhaseItem span {
+  color: #9fb1c3;
+}
+
+.dark .goalPreviewStats > div,
+.dark .generatedPlanCard,
+.dark .goalPhaseItem {
+  background: #111820;
+  border-color: #2d3b48;
 }
 
 .dark .practiceProgressDashboard > div,
@@ -3489,9 +3903,26 @@ section {
 @media (max-width: 900px) {
   .sectionSplit,
   .managerGrid,
+  .todayTaskHero,
+  .todayTaskGrid,
   .filterPanel,
+  .goalWizardHeader,
+  .goalFormGrid,
+  .goalFormGrid.strategy,
+  .goalPreviewStats,
+  .generatedPlanGrid,
+  .goalPhaseList,
   .planEditor,
   .aiPlanForm {
+    grid-template-columns: 1fr;
+  }
+
+  .goalStepTabs {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .todayTaskProgress {
     grid-template-columns: 1fr;
   }
 
@@ -3637,31 +4068,36 @@ section {
   }
 
   .catchUpPanel,
-  .sprintPanel {
+  .sprintPanel,
+  .forgettingPanel {
     gap: 10px;
     margin-bottom: 12px;
     padding: 12px;
   }
 
   .catchUpItemGrid,
-  .sprintItemGrid {
+  .sprintItemGrid,
+  .forgettingItemGrid {
     grid-template-columns: 1fr;
     gap: 8px;
   }
 
   .catchUpItem,
-  .sprintItem {
+  .sprintItem,
+  .forgettingItem {
     min-height: 0;
   }
 
   .catchUpItemAction,
-  .sprintItemAction {
+  .sprintItemAction,
+  .forgettingItemAction {
     grid-template-columns: 1fr;
     align-items: stretch;
   }
 
   .catchUpItemAction .ant-btn,
-  .sprintItemAction .ant-btn {
+  .sprintItemAction .ant-btn,
+  .forgettingItemAction .ant-btn {
     width: 100%;
   }
 
@@ -4111,6 +4547,47 @@ section {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
+  }
+
+  .goalWizard {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .goalWizardActions {
+    flex-direction: column;
+  }
+
+  .goalWizardActions .ant-btn {
+    width: 100%;
+  }
+
+  .goalFormGrid .ant-segmented-group {
+    grid-template-columns: 1fr;
+  }
+
+  .todayTaskCenter {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .todayTaskCountdown,
+  .todayTaskProgress,
+  .todayTaskReminder,
+  .todayTaskCard {
+    padding: 12px;
+  }
+
+  .todayTaskCardFooter,
+  .todayTaskReminder {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .todayTaskCardFooter .ant-btn,
+  .todayTaskProgress .ant-btn,
+  .todayTaskReminder .ant-btn {
+    width: 100%;
   }
 
   .assistPanelHeader small {

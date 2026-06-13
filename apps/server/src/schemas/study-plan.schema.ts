@@ -14,10 +14,19 @@ function isValidDate(value: string): boolean {
 }
 
 export const STUDY_PLAN_SCHEMA = z.object({
+  examName: z.string().trim().min(1).max(120).default(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME),
+  questionBankId: z.number().int().positive().default(STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID),
   examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u).refine(isValidDate, { message: '考试日期不合法' }),
-  dailyGoal: z.number().int().positive().max(STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL),
+  dailyGoal: z.number().int().positive().max(STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL).optional(),
   targetScore: z.number().int().positive().max(STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE).default(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE),
   reminderTime: z.string().regex(/^\d{2}:\d{2}$/u).nullable().optional(),
+  totalQuestions: z.number().int().positive().max(STUDY_PLAN_CONSTANTS.MAX_TOTAL_QUESTIONS).optional(),
+  dailyMinutesWeekday: z.number().int().min(STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES).max(STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES).default(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY),
+  dailyMinutesWeekend: z.number().int().min(STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES).max(STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES).default(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND),
+  baseLevel: z.enum(['zero', 'basic', 'review']).default('zero'),
+  planIntensity: z.enum(['light', 'standard', 'sprint']).default('standard'),
+  secondRound: z.boolean().default(false),
+  mockExamEnabled: z.boolean().default(true),
 });
 
 export const AI_STUDY_PLAN_SCHEMA = z.object({

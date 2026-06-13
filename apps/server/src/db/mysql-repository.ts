@@ -27,18 +27,21 @@ import type {
   QuestionInteractions,
   QuestionState,
   SearchQuestionsInput,
+  StudyBaseLevel,
+  StudyPlanIntensity,
   StudyQuestion,
   StudyPlan,
   StudyRepository,
   StudyStats,
   TodayStudyTask,
+  UpsertStudyPlanInput,
   UpdateQuestionInput
 } from './repository.js';
 import {
   resolveReviewStateAfterAnswer,
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
-import { buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
+import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
 import {
   buildWeakTrainingRecommendations,
   type WeakTrainingSourceStats,
@@ -68,6 +71,8 @@ const IMPORTANT_WRONG_THRESHOLD = 2;
 const HIGH_FREQUENCY_TAG = '高频';
 const ANSWER_SOURCE_PRACTICE = 'practice';
 const ANSWER_SOURCE_EXAM = 'exam';
+const STUDY_BASE_LEVEL_VALUES = new Set<StudyBaseLevel>(['zero', 'basic', 'review']);
+const STUDY_PLAN_INTENSITY_VALUES = new Set<StudyPlanIntensity>(['light', 'standard', 'sprint']);
 const USER_CACHE_TTL_MS = 30_000;
 const DAILY_ANSWER_TREND_DAYS = 14;
 const KNOWLEDGE_MASTERY_LIMIT = 12;
@@ -665,12 +670,78 @@ class MySqlRepository implements StudyRepository {
     return stats;
   }
 
-  async upsertStudyPlan(userId: number, input: { examDate: string; dailyGoal: number; targetScore?: number; reminderTime?: string | null }): Promise<StudyPlan> {
+  async upsertStudyPlan(userId: number, input: UpsertStudyPlanInput): Promise<StudyPlan> {
+    const totalQuestions = input.totalQuestions ?? await this.getTotalQuestionCount();
+    const examName = input.examName?.trim() || STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME;
+    const questionBankId = input.questionBankId ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID;
+    const targetScore = input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE;
+    const dailyMinutesWeekday = input.dailyMinutesWeekday ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY;
+    const dailyMinutesWeekend = input.dailyMinutesWeekend ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND;
+    const baseLevel = input.baseLevel ?? 'zero';
+    const planIntensity = input.planIntensity ?? 'standard';
+    const secondRound = input.secondRound ?? false;
+    const mockExamEnabled = input.mockExamEnabled ?? true;
+    const generatedPlan = buildGeneratedStudyPlanPreview({
+      examDate: input.examDate,
+      totalQuestions,
+      dailyMinutesWeekday,
+      dailyMinutesWeekend,
+      baseLevel,
+      planIntensity,
+      secondRound,
+      mockExamEnabled,
+    });
+    const dailyGoal = input.dailyGoal
+      ?? generatedPlan.dailyNewQuestions + generatedPlan.dailyReviewQuestions + generatedPlan.dailyWrongQuestions;
+
     await this.pool.execute(
-      `INSERT INTO study_plans (user_id, exam_date, daily_goal, target_score, reminder_time)
-       VALUES (?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE exam_date = VALUES(exam_date), daily_goal = VALUES(daily_goal), target_score = VALUES(target_score), reminder_time = VALUES(reminder_time)`,
-      [userId, input.examDate, input.dailyGoal, input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE, input.reminderTime ?? null]
+      `INSERT INTO study_plans (
+         user_id,
+         exam_name,
+         question_bank_id,
+         exam_date,
+         daily_goal,
+         target_score,
+         reminder_time,
+         total_questions,
+         daily_minutes_weekday,
+         daily_minutes_weekend,
+         base_level,
+         plan_intensity,
+         second_round,
+         mock_exam_enabled
+       )
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         exam_name = VALUES(exam_name),
+         question_bank_id = VALUES(question_bank_id),
+         exam_date = VALUES(exam_date),
+         daily_goal = VALUES(daily_goal),
+         target_score = VALUES(target_score),
+         reminder_time = VALUES(reminder_time),
+         total_questions = VALUES(total_questions),
+         daily_minutes_weekday = VALUES(daily_minutes_weekday),
+         daily_minutes_weekend = VALUES(daily_minutes_weekend),
+         base_level = VALUES(base_level),
+         plan_intensity = VALUES(plan_intensity),
+         second_round = VALUES(second_round),
+         mock_exam_enabled = VALUES(mock_exam_enabled)`,
+      [
+        userId,
+        examName,
+        questionBankId,
+        input.examDate,
+        dailyGoal,
+        targetScore,
+        input.reminderTime ?? null,
+        totalQuestions,
+        dailyMinutesWeekday,
+        dailyMinutesWeekend,
+        baseLevel,
+        planIntensity,
+        secondRound ? 1 : 0,
+        mockExamEnabled ? 1 : 0,
+      ]
     );
     const plan = await this.getStudyPlan(userId);
     if (!plan) {
@@ -682,30 +753,71 @@ class MySqlRepository implements StudyRepository {
   async getStudyPlan(userId: number): Promise<StudyPlan | null> {
     const rows = await queryRows(
       this.pool,
-      'SELECT exam_date, daily_goal, target_score, reminder_time, updated_at FROM study_plans WHERE user_id = ? LIMIT 1',
+      `SELECT
+         exam_name,
+         question_bank_id,
+         exam_date,
+         daily_goal,
+         target_score,
+         reminder_time,
+         total_questions,
+         daily_minutes_weekday,
+         daily_minutes_weekend,
+         base_level,
+         plan_intensity,
+         second_round,
+         mock_exam_enabled,
+         updated_at
+       FROM study_plans
+       WHERE user_id = ?
+       LIMIT 1`,
       [userId]
     );
     const row = rows[0];
     if (!row) {
       return null;
     }
+    const examDate = dateToIso(row.exam_date).slice(0, 10);
+    const totalQuestions = Number(row.total_questions ?? await this.getTotalQuestionCount());
+    const dailyMinutesWeekday = Number(row.daily_minutes_weekday ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY);
+    const dailyMinutesWeekend = Number(row.daily_minutes_weekend ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND);
+    const baseLevel = parseStudyBaseLevel(row.base_level);
+    const planIntensity = parseStudyPlanIntensity(row.plan_intensity);
+    const secondRound = toBoolean(row.second_round);
+    const mockExamEnabled = row.mock_exam_enabled === undefined ? true : toBoolean(row.mock_exam_enabled);
+    const generatedPlan = buildGeneratedStudyPlanPreview({
+      examDate,
+      totalQuestions,
+      dailyMinutesWeekday,
+      dailyMinutesWeekend,
+      baseLevel,
+      planIntensity,
+      secondRound,
+      mockExamEnabled,
+    });
+
     return {
-      examDate: dateToIso(row.exam_date).slice(0, 10),
+      examName: String(row.exam_name ?? STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME),
+      questionBankId: Number(row.question_bank_id ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID),
+      examDate,
       dailyGoal: Number(row.daily_goal),
       targetScore: Number(row.target_score ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE),
       reminderTime: row.reminder_time ? String(row.reminder_time) : null,
+      totalQuestions,
+      dailyMinutesWeekday,
+      dailyMinutesWeekend,
+      baseLevel,
+      planIntensity,
+      secondRound,
+      mockExamEnabled,
+      generatedPlan,
       updatedAt: dateToIso(row.updated_at)
     };
   }
 
   async getTodayStudyTask(userId: number): Promise<TodayStudyTask> {
-    const plan = await this.getStudyPlan(userId) ?? {
-      examDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
-      dailyGoal: 60,
-      targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
-      reminderTime: null,
-      updatedAt: new Date().toISOString()
-    };
+    const savedPlan = await this.getStudyPlan(userId);
+    const plan = savedPlan ?? createDefaultStudyPlan(await this.getTotalQuestionCount());
     const rows = await queryRows(
       this.pool,
       `SELECT
@@ -750,6 +862,16 @@ class MySqlRepository implements StudyRepository {
        WHERE uqs.wrong_count > 0`,
       [HIGH_FREQUENCY_TAG, userId]
     );
+    const highFrequencyWrongStreakRows = await queryRows(
+      this.pool,
+      `SELECT COUNT(DISTINCT q.id) AS count_value
+       FROM questions q
+       JOIN question_tag_map qtm ON qtm.question_id = q.id
+       JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = ?
+       JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       WHERE uqs.wrong_count >= 3`,
+      [HIGH_FREQUENCY_TAG, userId]
+    );
     const highFrequencyRows = await queryRows(
       this.pool,
       `SELECT COUNT(DISTINCT q.id) AS count_value
@@ -768,6 +890,25 @@ class MySqlRepository implements StudyRepository {
       'SELECT COUNT(*) AS count_value FROM exam_sessions WHERE user_id = ? AND submitted_at IS NOT NULL AND DATE(submitted_at) = CURRENT_DATE',
       [userId]
     );
+    const latestExamRows = await queryRows(
+      this.pool,
+      `SELECT score, submitted_at
+       FROM exam_sessions
+       WHERE user_id = ? AND submitted_at IS NOT NULL
+       ORDER BY submitted_at DESC
+       LIMIT 1`,
+      [userId]
+    );
+    const soonForgetRows = await queryRows(
+      this.pool,
+      `SELECT COUNT(*) AS count_value
+       FROM user_question_state
+       WHERE user_id = ?
+         AND next_review_at IS NOT NULL
+         AND next_review_at > NOW()
+         AND next_review_at <= DATE_ADD(NOW(), INTERVAL 1 DAY)`,
+      [userId]
+    );
     const todayKey = createRelativeDateKey(0);
     const yesterdayKey = createRelativeDateKey(1);
     const dailyProgressRows = await queryRows(
@@ -784,9 +925,14 @@ class MySqlRepository implements StudyRepository {
     const wrongCount = Number(wrongCountRows[0]?.wrong_count ?? 0);
     const highFrequencyCount = Number(highFrequencyRows[0]?.count_value ?? 0);
     const highFrequencyWrongCount = Number(highFrequencyWrongRows[0]?.count_value ?? 0);
+    const highFrequencyWrongStreakCount = Number(highFrequencyWrongStreakRows[0]?.count_value ?? 0);
     const cramPackCount = Number(cramPackCountRows[0]?.count_value ?? 0);
     const examCount = Number(examCountRows[0]?.count_value ?? 0);
     const todayExamCount = Number(todayExamCountRows[0]?.count_value ?? 0);
+    const latestExamRow = latestExamRows[0];
+    const latestExamScore = latestExamRow ? Number(latestExamRow.score ?? 0) : null;
+    const daysSinceLastExam = latestExamRow ? calculateDaysSinceDate(latestExamRow.submitted_at) : null;
+    const soonForgetCount = Number(soonForgetRows[0]?.count_value ?? 0);
     const todayAnsweredCount = dailyProgressByDate.get(todayKey) ?? 0;
     const yesterdayAnsweredCount = dailyProgressByDate.get(yesterdayKey) ?? 0;
     const catchUpYesterdayAnsweredCount = isPlanActiveBeforeToday(plan.updatedAt) ? yesterdayAnsweredCount : plan.dailyGoal;
@@ -813,7 +959,27 @@ class MySqlRepository implements StudyRepository {
       todayExamCount,
     };
     const sprintPlan = buildStudySprintPlan(studyLoopInput);
+    const forgettingReminderPlan = buildForgettingReminderPlan({
+      todayDueCount,
+      soonForgetCount,
+      highFrequencyWrongStreakCount,
+      daysSinceLastExam,
+      latestExamScore,
+      targetScore: plan.targetScore,
+    });
+    const dailyTasks = buildDailyTaskItems({
+      ...studyLoopInput,
+      taskDate: todayKey,
+      generatedDailyNewQuestionGoal: plan.generatedPlan.dailyNewQuestions,
+      mockExamEveryDays: plan.generatedPlan.mockExamEveryDays,
+      daysSinceLastExam,
+      todayAnsweredCount,
+      sprintPlan,
+      catchUpPlan,
+    });
     return {
+      examName: plan.examName,
+      targetScore: plan.targetScore,
       dailyQuestionGoal: plan.dailyGoal,
       remainingDays,
       isSprintMode: sprintPlan.isActive,
@@ -827,7 +993,9 @@ class MySqlRepository implements StudyRepository {
       cramPackCount,
       examCount,
       todayExamCount,
+      dailyTasks,
       sprintPlan,
+      forgettingReminderPlan,
       catchUpPlan,
       loopSteps: buildStudyLoopSteps(studyLoopInput),
       phases: buildStudyPhases(remainingDays, unattemptedCount, wrongCount, todayDueCount, examCount, sprintPlan, catchUpPlan),
@@ -1196,6 +1364,9 @@ class MySqlRepository implements StudyRepository {
     if (scope === 'reviewDue') {
       whereClauses.push('uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW()');
     }
+    if (scope === 'reviewSoon') {
+      whereClauses.push('uqs.next_review_at IS NOT NULL AND uqs.next_review_at > NOW() AND uqs.next_review_at <= DATE_ADD(NOW(), INTERVAL 1 DAY)');
+    }
     if (scope === 'cramPack') {
       whereClauses.push(cramPackWhereSql());
     }
@@ -1220,6 +1391,9 @@ class MySqlRepository implements StudyRepository {
     if (input.mode === 'reviewDue') {
       whereClauses.push('uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW()');
     }
+    if (input.mode === 'reviewSoon') {
+      whereClauses.push('uqs.next_review_at IS NOT NULL AND uqs.next_review_at > NOW() AND uqs.next_review_at <= DATE_ADD(NOW(), INTERVAL 1 DAY)');
+    }
     if (input.mode === 'cramPack') {
       whereClauses.push(cramPackWhereSql());
     }
@@ -1229,7 +1403,7 @@ class MySqlRepository implements StudyRepository {
   }
 
   private resolvePracticeOrderBy(mode: PracticeMode): string {
-    if (mode === 'random' || mode === 'highFrequency' || mode === 'highFrequencyWrong' || mode === 'reviewDue') {
+    if (mode === 'random' || mode === 'highFrequency' || mode === 'highFrequencyWrong' || mode === 'reviewDue' || mode === 'reviewSoon') {
       return SQL_RANDOM_QUESTION_ORDER;
     }
     if (mode === 'cramPack') {
@@ -1759,6 +1933,11 @@ class MySqlRepository implements StudyRepository {
     );
     return rows.map(mapInteraction);
   }
+
+  private async getTotalQuestionCount(): Promise<number> {
+    const rows = await queryRows(this.pool, 'SELECT COUNT(*) AS count_value FROM questions');
+    return Math.max(1, Number(rows[0]?.count_value ?? 0));
+  }
 }
 
 
@@ -1771,6 +1950,52 @@ function createWeakTrainingSourceStat(kind: WeakTrainingSourceStats['kind'], row
     wrongCount: Number(row.wrong_count ?? 0),
     wrongQuestionCount: Number(row.wrong_question_count ?? 0),
   };
+}
+
+function createDefaultStudyPlan(totalQuestions: number): StudyPlan {
+  const examDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const generatedPlan = buildGeneratedStudyPlanPreview({
+    examDate,
+    totalQuestions,
+    dailyMinutesWeekday: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY,
+    dailyMinutesWeekend: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND,
+    baseLevel: 'zero',
+    planIntensity: 'standard',
+    secondRound: false,
+    mockExamEnabled: true,
+  });
+
+  return {
+    examName: STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME,
+    questionBankId: STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID,
+    examDate,
+    dailyGoal: generatedPlan.dailyNewQuestions + generatedPlan.dailyReviewQuestions + generatedPlan.dailyWrongQuestions,
+    targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
+    reminderTime: null,
+    totalQuestions,
+    dailyMinutesWeekday: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY,
+    dailyMinutesWeekend: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND,
+    baseLevel: 'zero',
+    planIntensity: 'standard',
+    secondRound: false,
+    mockExamEnabled: true,
+    generatedPlan,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function parseStudyBaseLevel(value: unknown): StudyBaseLevel {
+  const baseLevel = String(value ?? '');
+  return STUDY_BASE_LEVEL_VALUES.has(baseLevel as StudyBaseLevel) ? baseLevel as StudyBaseLevel : 'zero';
+}
+
+function parseStudyPlanIntensity(value: unknown): StudyPlanIntensity {
+  const planIntensity = String(value ?? '');
+  return STUDY_PLAN_INTENSITY_VALUES.has(planIntensity as StudyPlanIntensity) ? planIntensity as StudyPlanIntensity : 'standard';
+}
+
+function toBoolean(value: unknown): boolean {
+  return value === true || value === 1 || value === '1';
 }
 
 function tagExistsSql(): string {
@@ -1961,6 +2186,12 @@ function isWeekend(date: Date): boolean {
 
 function isPlanActiveBeforeToday(updatedAt: string): boolean {
   return formatDateKey(new Date(updatedAt)) < createRelativeDateKey(0);
+}
+
+function calculateDaysSinceDate(value: unknown): number {
+  const startDate = new Date(formatDateKey(value));
+  const today = new Date(createRelativeDateKey(0));
+  return Math.max(0, Math.floor((today.getTime() - startDate.getTime()) / (24 * 60 * 60 * 1000)));
 }
 
 function formatDateKey(value: unknown): string {

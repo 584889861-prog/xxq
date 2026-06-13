@@ -158,16 +158,66 @@ CREATE TABLE IF NOT EXISTS exam_sessions (
 
 CREATE TABLE IF NOT EXISTS study_plans (
   user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+  exam_name VARCHAR(120) NOT NULL DEFAULT 'HCIP-Security',
+  question_bank_id BIGINT UNSIGNED NOT NULL DEFAULT 1,
   exam_date DATE NOT NULL,
   daily_goal INT NOT NULL,
   target_score INT NOT NULL DEFAULT 85,
   reminder_time VARCHAR(10) NULL,
+  total_questions INT NOT NULL DEFAULT 910,
+  daily_minutes_weekday INT NOT NULL DEFAULT 120,
+  daily_minutes_weekend INT NOT NULL DEFAULT 180,
+  base_level VARCHAR(20) NOT NULL DEFAULT 'zero',
+  plan_intensity VARCHAR(20) NOT NULL DEFAULT 'standard',
+  second_round TINYINT(1) NOT NULL DEFAULT 0,
+  mock_exam_enabled TINYINT(1) NOT NULL DEFAULT 1,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_study_plans_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 ALTER TABLE study_plans
-  ADD COLUMN IF NOT EXISTS target_score INT NOT NULL DEFAULT 85 AFTER daily_goal;
+  ADD COLUMN IF NOT EXISTS exam_name VARCHAR(120) NOT NULL DEFAULT 'HCIP-Security' AFTER user_id,
+  ADD COLUMN IF NOT EXISTS question_bank_id BIGINT UNSIGNED NOT NULL DEFAULT 1 AFTER exam_name,
+  ADD COLUMN IF NOT EXISTS target_score INT NOT NULL DEFAULT 85 AFTER daily_goal,
+  ADD COLUMN IF NOT EXISTS total_questions INT NOT NULL DEFAULT 910 AFTER reminder_time,
+  ADD COLUMN IF NOT EXISTS daily_minutes_weekday INT NOT NULL DEFAULT 120 AFTER total_questions,
+  ADD COLUMN IF NOT EXISTS daily_minutes_weekend INT NOT NULL DEFAULT 180 AFTER daily_minutes_weekday,
+  ADD COLUMN IF NOT EXISTS base_level VARCHAR(20) NOT NULL DEFAULT 'zero' AFTER daily_minutes_weekend,
+  ADD COLUMN IF NOT EXISTS plan_intensity VARCHAR(20) NOT NULL DEFAULT 'standard' AFTER base_level,
+  ADD COLUMN IF NOT EXISTS second_round TINYINT(1) NOT NULL DEFAULT 0 AFTER plan_intensity,
+  ADD COLUMN IF NOT EXISTS mock_exam_enabled TINYINT(1) NOT NULL DEFAULT 1 AFTER second_round;
+
+CREATE TABLE IF NOT EXISTS daily_tasks (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  task_date DATE NOT NULL,
+  task_type VARCHAR(40) NOT NULL,
+  question_count INT NOT NULL DEFAULT 0,
+  completed_count INT NOT NULL DEFAULT 0,
+  estimated_minutes INT NOT NULL DEFAULT 0,
+  priority VARCHAR(20) NOT NULL DEFAULT 'medium',
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_daily_tasks_user_date_type (user_id, task_date, task_type),
+  KEY idx_daily_tasks_user_date (user_id, task_date),
+  CONSTRAINT fk_daily_tasks_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS daily_task_questions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  daily_task_id BIGINT UNSIGNED NOT NULL,
+  question_id BIGINT UNSIGNED NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
+  answer_result VARCHAR(20) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_daily_task_questions_task_question (daily_task_id, question_id),
+  KEY idx_daily_task_questions_task_order (daily_task_id, sort_order),
+  CONSTRAINT fk_daily_task_questions_task FOREIGN KEY (daily_task_id) REFERENCES daily_tasks (id) ON DELETE CASCADE,
+  CONSTRAINT fk_daily_task_questions_question FOREIGN KEY (question_id) REFERENCES questions (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS question_notes (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,

@@ -152,15 +152,50 @@ export interface WeakTrainingRecommendation {
   actionExtra: Record<string, string | number | boolean>;
 }
 
+export type StudyBaseLevel = 'zero' | 'basic' | 'review';
+
+export type StudyPlanIntensity = 'light' | 'standard' | 'sprint';
+
+export interface GeneratedStudyPlanPhase {
+  key: string;
+  title: string;
+  dayRange: string;
+  focus: string;
+}
+
+export interface GeneratedStudyPlanPreview {
+  remainingDays: number;
+  totalQuestions: number;
+  dailyNewQuestions: number;
+  dailyReviewQuestions: number;
+  dailyWrongQuestions: number;
+  mockExamEveryDays: number;
+  estimatedMinutes: number;
+  strategyLabel: string;
+  phaseSummary: GeneratedStudyPlanPhase[];
+}
+
 export interface StudyPlan {
+  examName: string;
+  questionBankId: number;
   examDate: string;
   dailyGoal: number;
   targetScore: number;
   reminderTime: string | null;
+  totalQuestions: number;
+  dailyMinutesWeekday: number;
+  dailyMinutesWeekend: number;
+  baseLevel: StudyBaseLevel;
+  planIntensity: StudyPlanIntensity;
+  secondRound: boolean;
+  mockExamEnabled: boolean;
+  generatedPlan: GeneratedStudyPlanPreview;
   updatedAt: string;
 }
 
 export interface TodayStudyTask {
+  examName: string;
+  targetScore: number;
   dailyQuestionGoal: number;
   remainingDays: number;
   isSprintMode: boolean;
@@ -174,11 +209,52 @@ export interface TodayStudyTask {
   cramPackCount: number;
   examCount: number;
   todayExamCount: number;
+  dailyTasks: DailyTaskItem[];
   sprintPlan: StudySprintPlan;
+  forgettingReminderPlan: ForgettingReminderPlan;
   catchUpPlan: StudyCatchUpPlan;
   loopSteps: StudyLoopStep[];
   phases: string[];
   summary: string;
+}
+
+export type DailyTaskType = 'NEW_QUESTION' | 'REVIEW' | 'WRONG_RETRY' | 'MOCK_EXAM' | 'WEAK_POINT' | 'FAVORITE';
+
+export type DailyTaskPriority = 'high' | 'medium' | 'low';
+
+export type DailyTaskStatus = 'pending' | 'in_progress' | 'completed' | 'expired' | 'skipped';
+
+export interface DailyTaskItem {
+  id: string;
+  taskDate: string;
+  taskType: DailyTaskType;
+  title: string;
+  description: string;
+  totalCount: number;
+  completedCount: number;
+  estimatedMinutes: number;
+  priority: DailyTaskPriority;
+  status: DailyTaskStatus;
+  actionMode?: PracticeMode;
+  actionTarget?: 'exam';
+  actionExtra?: Record<string, string | number | boolean>;
+}
+
+export interface ForgettingReminderPlan {
+  summary: string;
+  urgentCount: number;
+  items: ForgettingReminderItem[];
+}
+
+export interface ForgettingReminderItem {
+  key: string;
+  title: string;
+  description: string;
+  count: number;
+  priority: 'critical' | 'high' | 'medium' | 'low';
+  actionMode?: PracticeMode;
+  actionTarget?: 'exam';
+  actionRunMode?: PracticeRunMode;
 }
 
 export interface StudySprintPlan {

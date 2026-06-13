@@ -2,7 +2,7 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { createMemoryRepository } from '../src/db/memory-repository.js';
-import { buildStudyCatchUpPlan, buildStudySprintPlan } from '../src/db/study-loop.js';
+import { buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudySprintPlan } from '../src/db/study-loop.js';
 import type { Question } from '../src/core/types.js';
 
 const TEST_QUESTIONS: Question[] = [
@@ -580,6 +580,9 @@ describe('api', () => {
     const todayResponse = await agent.get('/api/study-plan/today').expect(200);
 
     expect(planResponse.body.plan.dailyGoal).toBe(60);
+    expect(planResponse.body.plan.examName).toBe('HCIP-Security');
+    expect(planResponse.body.plan.totalQuestions).toBe(TEST_QUESTIONS.length);
+    expect(planResponse.body.plan.generatedPlan.dailyNewQuestions).toBeGreaterThan(0);
     expect(planResponse.body.plan.targetScore).toBe(88);
     expect(todayResponse.body.task.dailyQuestionGoal).toBe(60);
     expect(todayResponse.body.task.summary).toContain('目标 88 分');
@@ -599,10 +602,117 @@ describe('api', () => {
     expect(todayResponse.body.task.cramPackCount).toBeGreaterThanOrEqual(0);
     expect(todayResponse.body.task.todayAnsweredCount).toBe(0);
     expect(todayResponse.body.task.yesterdayAnsweredCount).toBe(0);
+    expect(todayResponse.body.task.examName).toBe('HCIP-Security');
+    expect(todayResponse.body.task.targetScore).toBe(88);
+    expect(todayResponse.body.task.dailyTasks.map((item: { taskType: string }) => item.taskType)).toEqual([
+      'REVIEW',
+      'WRONG_RETRY',
+      'NEW_QUESTION',
+      'MOCK_EXAM',
+    ]);
+    expect(todayResponse.body.task.dailyTasks.find((item: { taskType: string }) => item.taskType === 'NEW_QUESTION')).toEqual(expect.objectContaining({
+      title: '新题练习',
+      actionMode: 'unattempted',
+      status: 'pending',
+    }));
     expect(todayResponse.body.task.isSprintMode).toBe(false);
     expect(todayResponse.body.task.sprintPlan.isActive).toBe(false);
+    expect(todayResponse.body.task.forgettingReminderPlan.items.map((item: { key: string }) => item.key)).toEqual([
+      'due-review',
+      'high-frequency-wrong-streak',
+      'mock-exam-gap',
+      'target-score-gap',
+      'soon-forget',
+    ]);
     expect(todayResponse.body.task.catchUpPlan.missedQuestionCount).toBe(0);
     expect(todayResponse.body.task.catchUpPlan.adjustedNewQuestionGoal).toBe(2);
+  });
+
+  it('generates a structured exam goal plan from target settings', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const planResponse = await agent
+      .put('/api/study-plan')
+      .send({
+        examName: 'HCIP-Security',
+        questionBankId: 1,
+        examDate: createDateKeyFromToday(30),
+        totalQuestions: 900,
+        targetScore: 85,
+        dailyMinutesWeekday: 120,
+        dailyMinutesWeekend: 180,
+        baseLevel: 'zero',
+        planIntensity: 'standard',
+        secondRound: true,
+        mockExamEnabled: true,
+        reminderTime: '20:30',
+      })
+      .expect(200);
+    const todayResponse = await agent.get('/api/study-plan/today').expect(200);
+
+    expect(planResponse.body.plan.examName).toBe('HCIP-Security');
+    expect(planResponse.body.plan.totalQuestions).toBe(900);
+    expect(planResponse.body.plan.secondRound).toBe(true);
+    expect(planResponse.body.plan.generatedPlan).toEqual(expect.objectContaining({
+      remainingDays: 30,
+      totalQuestions: 900,
+      mockExamEveryDays: 7,
+      strategyLabel: '零基础完整刷题 · 稳妥通过',
+    }));
+    expect(planResponse.body.plan.generatedPlan.dailyNewQuestions).toBeGreaterThan(0);
+    expect(planResponse.body.plan.dailyGoal).toBe(
+      planResponse.body.plan.generatedPlan.dailyNewQuestions
+      + planResponse.body.plan.generatedPlan.dailyReviewQuestions
+      + planResponse.body.plan.generatedPlan.dailyWrongQuestions
+    );
+    expect(todayResponse.body.task.dailyQuestionGoal).toBe(planResponse.body.plan.dailyGoal);
+    expect(todayResponse.body.task.dailyTasks.some((item: { estimatedMinutes: number }) => item.estimatedMinutes > 0)).toBe(true);
+  });
+
+  it('returns actionable forgetting reminders and review-soon sessions', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    await agent.patch('/api/questions/1').send({ tags: ['高频'] }).expect(200);
+    const sessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 1 }).expect(200);
+    for (let answerIndex = 0; answerIndex < 3; answerIndex += 1) {
+      await agent
+        .post(`/api/practice/sessions/${sessionResponse.body.session.id}/answers`)
+        .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
+        .expect(200);
+    }
+    await agent.patch('/api/questions/1/state').send({ nextReviewAt: new Date(Date.now() - 60_000).toISOString() }).expect(200);
+    await agent.patch('/api/questions/2/state').send({ mastery: '模糊', nextReviewAt: new Date(Date.now() + 60 * 60_000).toISOString() }).expect(200);
+    await agent
+      .put('/api/study-plan')
+      .send({ examDate: createDateKeyFromToday(20), dailyGoal: 60, targetScore: 88, reminderTime: '20:30' })
+      .expect(200);
+
+    const todayResponse = await agent.get('/api/study-plan/today').expect(200);
+    const reminderItems = todayResponse.body.task.forgettingReminderPlan.items;
+    const reviewSoonSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'reviewSoon', limit: 10 }).expect(200);
+
+    expect(todayResponse.body.task.forgettingReminderPlan.urgentCount).toBeGreaterThanOrEqual(4);
+    expect(reminderItems.find((item: { key: string }) => item.key === 'due-review')).toEqual(expect.objectContaining({
+      count: 1,
+      actionMode: 'reviewDue',
+    }));
+    expect(reminderItems.find((item: { key: string }) => item.key === 'high-frequency-wrong-streak')).toEqual(expect.objectContaining({
+      count: 1,
+      actionMode: 'highFrequencyWrong',
+    }));
+    expect(reminderItems.find((item: { key: string }) => item.key === 'mock-exam-gap')).toEqual(expect.objectContaining({
+      count: 1,
+      actionTarget: 'exam',
+    }));
+    expect(reminderItems.find((item: { key: string }) => item.key === 'soon-forget')).toEqual(expect.objectContaining({
+      count: 1,
+      actionMode: 'reviewSoon',
+    }));
+    expect(reviewSoonSessionResponse.body.session.questionIds).toContain(2);
+    expect(reviewSoonSessionResponse.body.session.questionIds).not.toContain(1);
   });
 
   it('switches daily tasks into sprint mode during the final 7 days', async () => {
@@ -672,6 +782,46 @@ describe('api', () => {
     expect(sprintPlan.cramPackGoal).toBe(25);
     expect(sprintPlan.mockExamGoal).toBe(1);
     expect(sprintPlan.compressedLowValueCount).toBe(93);
+  });
+
+  it('builds generated study plan preview from goal settings', () => {
+    const preview = buildGeneratedStudyPlanPreview({
+      examDate: '2026-07-12',
+      totalQuestions: 900,
+      dailyMinutesWeekday: 120,
+      dailyMinutesWeekend: 120,
+      baseLevel: 'zero',
+      planIntensity: 'standard',
+      secondRound: false,
+      mockExamEnabled: true,
+      currentDate: new Date('2026-06-12T00:00:00.000Z'),
+    });
+
+    expect(preview.remainingDays).toBe(30);
+    expect(preview.dailyNewQuestions).toBe(50);
+    expect(preview.dailyReviewQuestions).toBe(30);
+    expect(preview.dailyWrongQuestions).toBe(20);
+    expect(preview.mockExamEveryDays).toBe(7);
+    expect(preview.phaseSummary).toHaveLength(3);
+  });
+
+  it('builds forgetting reminders for review pressure, exam gaps, and target score gaps', () => {
+    const reminderPlan = buildForgettingReminderPlan({
+      todayDueCount: 36,
+      soonForgetCount: 80,
+      highFrequencyWrongStreakCount: 12,
+      daysSinceLastExam: 5,
+      latestExamScore: 77,
+      targetScore: 85,
+    });
+
+    expect(reminderPlan.urgentCount).toBe(5);
+    expect(reminderPlan.summary).toContain('5 条防遗忘提醒');
+    expect(reminderPlan.items.find((item) => item.key === 'due-review')).toEqual(expect.objectContaining({ count: 36 }));
+    expect(reminderPlan.items.find((item) => item.key === 'high-frequency-wrong-streak')).toEqual(expect.objectContaining({ count: 12 }));
+    expect(reminderPlan.items.find((item) => item.key === 'mock-exam-gap')).toEqual(expect.objectContaining({ count: 5 }));
+    expect(reminderPlan.items.find((item) => item.key === 'target-score-gap')).toEqual(expect.objectContaining({ count: 8 }));
+    expect(reminderPlan.items.find((item) => item.key === 'soon-forget')).toEqual(expect.objectContaining({ count: 80 }));
   });
 
   it('splits missed daily work without delaying overdue review or high-frequency wrong questions', () => {

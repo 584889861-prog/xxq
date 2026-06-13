@@ -19,18 +19,21 @@ import type {
   QuestionState,
   RepositorySeedQuestion,
   SearchQuestionsInput,
+  StudyBaseLevel,
+  StudyPlanIntensity,
   StudyQuestion,
   StudyPlan,
   StudyRepository,
   StudyStats,
   TodayStudyTask,
+  UpsertStudyPlanInput,
   UpdateQuestionInput
 } from './repository.js';
 import {
   resolveReviewStateAfterAnswer,
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
-import { buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
+import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
 import {
   buildWeakTrainingRecommendations,
   type WeakTrainingSourceStats,
@@ -64,6 +67,8 @@ const ANSWER_SOURCE_PRACTICE = 'practice';
 const ANSWER_SOURCE_EXAM = 'exam';
 const DAILY_ANSWER_TREND_DAYS = 14;
 const KNOWLEDGE_MASTERY_LIMIT = 12;
+const STUDY_BASE_LEVEL_VALUES = new Set<StudyBaseLevel>(['zero', 'basic', 'review']);
+const STUDY_PLAN_INTENSITY_VALUES = new Set<StudyPlanIntensity>(['light', 'standard', 'sprint']);
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
@@ -232,6 +237,9 @@ class MemoryRepository implements StudyRepository {
     if (input.mode === 'reviewDue') {
       selectedQuestions = selectedQuestions.filter((question) => isReviewDue(question.state));
     }
+    if (input.mode === 'reviewSoon') {
+      selectedQuestions = selectedQuestions.filter((question) => isReviewSoon(question.state));
+    }
     if (input.mode === 'cramPack') {
       selectedQuestions = selectedQuestions
         .filter(isCramPackQuestion)
@@ -261,7 +269,7 @@ class MemoryRepository implements StudyRepository {
         return leftQuestionWasAnswered - rightQuestionWasAnswered || leftQuestion.id - rightQuestion.id;
       });
     }
-    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue') {
+    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue' || input.mode === 'reviewSoon') {
       selectedQuestions = shuffleQuestions(selectedQuestions);
     }
 
@@ -499,12 +507,42 @@ class MemoryRepository implements StudyRepository {
     };
   }
 
-  async upsertStudyPlan(_userId: number, input: { examDate: string; dailyGoal: number; targetScore?: number; reminderTime?: string | null }): Promise<StudyPlan> {
-    this.studyPlan = {
+  async upsertStudyPlan(_userId: number, input: UpsertStudyPlanInput): Promise<StudyPlan> {
+    const totalQuestions = input.totalQuestions ?? this.questions.size;
+    const examName = input.examName?.trim() || STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME;
+    const questionBankId = input.questionBankId ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID;
+    const dailyMinutesWeekday = input.dailyMinutesWeekday ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY;
+    const dailyMinutesWeekend = input.dailyMinutesWeekend ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND;
+    const baseLevel = parseStudyBaseLevel(input.baseLevel);
+    const planIntensity = parseStudyPlanIntensity(input.planIntensity);
+    const secondRound = input.secondRound ?? false;
+    const mockExamEnabled = input.mockExamEnabled ?? true;
+    const generatedPlan = buildGeneratedStudyPlanPreview({
       examDate: input.examDate,
-      dailyGoal: input.dailyGoal,
+      totalQuestions,
+      dailyMinutesWeekday,
+      dailyMinutesWeekend,
+      baseLevel,
+      planIntensity,
+      secondRound,
+      mockExamEnabled,
+    });
+
+    this.studyPlan = {
+      examName,
+      questionBankId,
+      examDate: input.examDate,
+      dailyGoal: input.dailyGoal ?? generatedPlan.dailyNewQuestions + generatedPlan.dailyReviewQuestions + generatedPlan.dailyWrongQuestions,
       targetScore: input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
       reminderTime: input.reminderTime ?? null,
+      totalQuestions,
+      dailyMinutesWeekday,
+      dailyMinutesWeekend,
+      baseLevel,
+      planIntensity,
+      secondRound,
+      mockExamEnabled,
+      generatedPlan,
       updatedAt: new Date().toISOString()
     };
     return this.studyPlan;
@@ -516,19 +554,15 @@ class MemoryRepository implements StudyRepository {
 
   async getTodayStudyTask(userId: number): Promise<TodayStudyTask> {
     const questions = this.getAllQuestionsForUser(userId);
-    const plan = this.studyPlan ?? {
-      examDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
-      dailyGoal: 60,
-      targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
-      reminderTime: null,
-      updatedAt: new Date().toISOString()
-    };
+    const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
     const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
     const todayDueCount = questions.filter((question) => isReviewDue(question.state)).length;
+    const soonForgetCount = questions.filter((question) => isReviewSoon(question.state)).length;
     const unattemptedCount = questions.filter((question) => question.state.answeredCount === 0).length;
     const wrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
     const highFrequencyCount = questions.filter((question) => question.tags.includes('高频')).length;
     const highFrequencyWrongCount = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0).length;
+    const highFrequencyWrongStreakCount = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount >= 3).length;
     const cramPackCount = questions.filter(isCramPackQuestion).length;
     const examCount = [...this.examSessions.values()]
       .filter((examSession) => examSession.userId === userId && examSession.submittedAt)
@@ -537,6 +571,12 @@ class MemoryRepository implements StudyRepository {
     const todayExamCount = [...this.examSessions.values()]
       .filter((examSession) => examSession.userId === userId && examSession.submittedAt?.slice(0, 10) === todayKey)
       .length;
+    const latestExamSession = [...this.examSessions.values()]
+      .filter((examSession) => examSession.userId === userId && examSession.submittedAt && examSession.reports)
+      .sort((leftExam, rightExam) => Date.parse(rightExam.submittedAt ?? '') - Date.parse(leftExam.submittedAt ?? ''))
+      .at(0);
+    const latestExamScore = latestExamSession?.reports?.score ?? null;
+    const daysSinceLastExam = latestExamSession?.submittedAt ? calculateDaysSinceDateKey(latestExamSession.submittedAt.slice(0, 10)) : null;
     const yesterdayKey = createRelativeDateKey(1);
     const dailyProgressByDate = this.buildRecentAnswerProgress(userId, [todayKey, yesterdayKey]);
     const todayAnsweredCount = dailyProgressByDate.get(todayKey) ?? 0;
@@ -565,8 +605,28 @@ class MemoryRepository implements StudyRepository {
       todayExamCount,
     };
     const sprintPlan = buildStudySprintPlan(studyLoopInput);
+    const forgettingReminderPlan = buildForgettingReminderPlan({
+      todayDueCount,
+      soonForgetCount,
+      highFrequencyWrongStreakCount,
+      daysSinceLastExam,
+      latestExamScore,
+      targetScore: plan.targetScore,
+    });
+    const dailyTasks = buildDailyTaskItems({
+      ...studyLoopInput,
+      taskDate: todayKey,
+      generatedDailyNewQuestionGoal: plan.generatedPlan.dailyNewQuestions,
+      mockExamEveryDays: plan.generatedPlan.mockExamEveryDays,
+      daysSinceLastExam,
+      todayAnsweredCount,
+      sprintPlan,
+      catchUpPlan,
+    });
 
     return {
+      examName: plan.examName,
+      targetScore: plan.targetScore,
       dailyQuestionGoal: plan.dailyGoal,
       remainingDays,
       isSprintMode: sprintPlan.isActive,
@@ -580,7 +640,9 @@ class MemoryRepository implements StudyRepository {
       cramPackCount,
       examCount,
       todayExamCount,
+      dailyTasks,
       sprintPlan,
+      forgettingReminderPlan,
       catchUpPlan,
       loopSteps: buildStudyLoopSteps(studyLoopInput),
       phases: buildStudyPhases(remainingDays, unattemptedCount, wrongCount, todayDueCount, examCount, sprintPlan, catchUpPlan),
@@ -1005,6 +1067,9 @@ class MemoryRepository implements StudyRepository {
       if (input.scope === 'reviewDue') {
         filteredQuestions = filteredQuestions.filter((question) => isReviewDue(question.state));
       }
+      if (input.scope === 'reviewSoon') {
+        filteredQuestions = filteredQuestions.filter((question) => isReviewSoon(question.state));
+      }
       if (input.scope === 'cramPack') {
         filteredQuestions = filteredQuestions.filter(isCramPackQuestion).sort(compareCramPackPriority);
       }
@@ -1148,6 +1213,12 @@ function isPlanActiveBeforeToday(updatedAt: string): boolean {
   return formatDateKey(new Date(updatedAt)) < createRelativeDateKey(0);
 }
 
+function calculateDaysSinceDateKey(dateKey: string): number {
+  const startDate = new Date(dateKey);
+  const today = new Date(createRelativeDateKey(0));
+  return Math.max(0, Math.floor((today.getTime() - startDate.getTime()) / (24 * 60 * 60 * 1000)));
+}
+
 function formatDateKey(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -1157,6 +1228,15 @@ function formatDateKey(date: Date): string {
 
 function isReviewDue(state: QuestionState): boolean {
   return Boolean(state.nextReviewAt && Date.parse(state.nextReviewAt) <= Date.now());
+}
+
+function isReviewSoon(state: QuestionState): boolean {
+  if (!state.nextReviewAt) {
+    return false;
+  }
+  const nextReviewTime = Date.parse(state.nextReviewAt);
+  const now = Date.now();
+  return nextReviewTime > now && nextReviewTime <= now + 24 * 60 * 60 * 1000;
 }
 
 function isCramPackQuestion(question: StudyQuestion): boolean {
@@ -1234,6 +1314,48 @@ function calculateStreakDays(answeredDates: Date[]): number {
 
 function isStudyQuestion(question: StudyQuestion | null): question is StudyQuestion {
   return question !== null;
+}
+
+function createDefaultStudyPlan(totalQuestions: number): StudyPlan {
+  const examDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const generatedPlan = buildGeneratedStudyPlanPreview({
+    examDate,
+    totalQuestions,
+    dailyMinutesWeekday: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY,
+    dailyMinutesWeekend: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND,
+    baseLevel: 'zero',
+    planIntensity: 'standard',
+    secondRound: false,
+    mockExamEnabled: true,
+  });
+
+  return {
+    examName: STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME,
+    questionBankId: STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID,
+    examDate,
+    dailyGoal: generatedPlan.dailyNewQuestions + generatedPlan.dailyReviewQuestions + generatedPlan.dailyWrongQuestions,
+    targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
+    reminderTime: null,
+    totalQuestions,
+    dailyMinutesWeekday: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY,
+    dailyMinutesWeekend: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND,
+    baseLevel: 'zero',
+    planIntensity: 'standard',
+    secondRound: false,
+    mockExamEnabled: true,
+    generatedPlan,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function parseStudyBaseLevel(value: unknown): StudyBaseLevel {
+  const baseLevel = String(value ?? '');
+  return STUDY_BASE_LEVEL_VALUES.has(baseLevel as StudyBaseLevel) ? baseLevel as StudyBaseLevel : 'zero';
+}
+
+function parseStudyPlanIntensity(value: unknown): StudyPlanIntensity {
+  const planIntensity = String(value ?? '');
+  return STUDY_PLAN_INTENSITY_VALUES.has(planIntensity as StudyPlanIntensity) ? planIntensity as StudyPlanIntensity : 'standard';
 }
 
 function getWeakTrainingTarget(

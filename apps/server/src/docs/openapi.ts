@@ -181,7 +181,7 @@ function registerSchemas(registry: OpenAPIRegistry) {
     })),
     studyPlanTaskResponse: registry.register('TodayStudyTaskResponse', z.object({
       task: unknownObjectSchema.openapi({
-        description: '今日学习任务，包含考前冲刺计划 sprintPlan、补任务计划 catchUpPlan、学习闭环步骤和阶段建议。',
+        description: '今日学习任务，包含防遗忘提醒 forgettingReminderPlan、考前冲刺计划 sprintPlan、补任务计划 catchUpPlan、学习闭环步骤和阶段建议。',
       }),
     })),
     studyPlanUpsertRequest: registry.register('StudyPlanUpsertRequest', STUDY_PLAN_SCHEMA),

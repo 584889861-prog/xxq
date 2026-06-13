@@ -15,6 +15,7 @@ export const PRACTICE_MODE_VALUES = [
   'highFrequency',
   'highFrequencyWrong',
   'reviewDue',
+  'reviewSoon',
   'cramPack',
   'repeat',
 ] as const;
@@ -26,6 +27,7 @@ export const QUESTION_SCOPE_VALUES = [
   'highFrequency',
   'highFrequencyWrong',
   'reviewDue',
+  'reviewSoon',
   'cramPack',
 ] as const;
 
@@ -135,6 +137,16 @@ export const PRACTICE_LAUNCH_PROFILES = [
     title: '艾宾浩斯复习',
     description: '只抽取已经到复习时间的题，按记忆周期推进。',
     mode: 'reviewDue',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: false,
+    allowSkipMastered: true,
+  },
+  {
+    key: 'review-soon',
+    title: '快遗忘题',
+    description: '抽取未来 24 小时内即将到期的题，提前处理遗忘风险。',
+    mode: 'reviewSoon',
     defaultLimitKey: 'defaultBatchSize',
     maxLimitKey: 'totalQuestions',
     defaultSkipMastered: false,

@@ -5,14 +5,15 @@ import {
   CalendarOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
+  ExclamationCircleOutlined,
   FlagOutlined,
   ReloadOutlined,
   RobotOutlined,
   StarOutlined,
 } from '@ant-design/icons';
-import { Button as AntdButton, DatePicker, Form, InputNumber, List, Spin, Tag, TimePicker, Tooltip } from 'antd';
+import { Button as AntdButton, DatePicker, Form, Input, InputNumber, List, Segmented, Spin, Switch, Tag, TimePicker, Tooltip } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { apiRequest, apiStreamText, type StudyLoopStep, type StudyPlan, type StudySprintPlanItem, type TodayStudyTask } from '../api/client';
+import { apiRequest, apiStreamText, type ForgettingReminderItem, type GeneratedStudyPlanPreview, type StudyBaseLevel, type StudyLoopStep, type StudyPlan, type StudyPlanIntensity, type StudySprintPlanItem, type TodayStudyTask } from '../api/client';
 import {
   DATE_FORMAT,
   DEFAULT_AI_PLAN_DAILY_HOURS,
@@ -31,9 +32,17 @@ import { MotionList } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
 
 interface StudyPlanFormValues {
+  examName: string;
+  questionBankId: number;
   examDate: Dayjs;
-  dailyGoal: number;
+  totalQuestions: number;
   targetScore: number;
+  dailyMinutesWeekday: number;
+  dailyMinutesWeekend: number;
+  baseLevel: StudyBaseLevel;
+  planIntensity: StudyPlanIntensity;
+  secondRound: boolean;
+  mockExamEnabled: boolean;
   reminderTime: Dayjs;
 }
 
@@ -43,6 +52,59 @@ interface AiStudyPlanFormValues {
   totalQuestions: number;
   targetScore: number;
 }
+
+const GOAL_STEP_OPTIONS = [
+  { label: '考试', value: 0 },
+  { label: '策略', value: 1 },
+  { label: '确认', value: 2 },
+];
+const BASE_LEVEL_OPTIONS = [
+  { label: '零基础', value: 'zero' },
+  { label: '有基础', value: 'basic' },
+  { label: '冲刺中', value: 'review' },
+] satisfies Array<{ label: string; value: StudyBaseLevel }>;
+const PLAN_INTENSITY_OPTIONS = [
+  { label: '轻松', value: 'light' },
+  { label: '标准', value: 'standard' },
+  { label: '冲刺', value: 'sprint' },
+] satisfies Array<{ label: string; value: StudyPlanIntensity }>;
+const GOAL_STEP_LAST_INDEX = 2;
+const GOAL_STEP_COUNT = GOAL_STEP_LAST_INDEX + 1;
+const DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
+const WEEKDAY_COUNT = 5;
+const WEEKEND_DAY_COUNT = 2;
+const WEEK_DAY_COUNT = WEEKDAY_COUNT + WEEKEND_DAY_COUNT;
+const MIN_DAILY_NEW_QUESTIONS = 5;
+const NEW_QUESTION_TIME_MINUTES = 1.2;
+const REVIEW_QUESTION_TIME_MINUTES = 0.75;
+const WRONG_QUESTION_TIME_MINUTES = 1;
+const MOCK_EXAM_SHARE_MINUTES = 20;
+const NORMAL_NEW_QUESTION_CAP_RATIO = 0.5;
+const NORMAL_REVIEW_RATIO = 0.3;
+const NORMAL_WRONG_RATIO = 0.2;
+const SPRINT_PLAN_NEW_QUESTION_CAP_RATIO = 0.25;
+const SPRINT_PLAN_REVIEW_RATIO = 0.35;
+const SPRINT_PLAN_WRONG_RATIO = 0.4;
+const BASE_LEVEL_NEW_QUESTION_MULTIPLIERS: Record<StudyBaseLevel, number> = {
+  zero: 1.45,
+  basic: 1.15,
+  review: 0.75,
+};
+const PLAN_INTENSITY_MULTIPLIERS: Record<StudyPlanIntensity, number> = {
+  light: 0.82,
+  standard: 1.15,
+  sprint: 1.45,
+};
+const BASE_LEVEL_LABELS: Record<StudyBaseLevel, string> = {
+  zero: '零基础完整刷题',
+  basic: '有基础强化错题',
+  review: '冲刺复习抓重点',
+};
+const PLAN_INTENSITY_LABELS: Record<StudyPlanIntensity, string> = {
+  light: '轻松稳步',
+  standard: '稳妥通过',
+  sprint: '冲刺提分',
+};
 
 export function StudyPlanPanel({
   onStartPractice,
@@ -56,11 +118,19 @@ export function StudyPlanPanel({
   const { message, notification } = useAppFeedback();
   const [planForm] = Form.useForm<StudyPlanFormValues>();
   const [aiPlanForm] = Form.useForm<AiStudyPlanFormValues>();
-  const [plan, setPlan] = useState<StudyPlan | null>(null);
   const [task, setTask] = useState<TodayStudyTask | null>(null);
+  const [goalStep, setGoalStep] = useState(0);
+  const [examName, setExamName] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME);
+  const [questionBankId, setQuestionBankId] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID);
   const [examDate, setExamDate] = useState(DEFAULT_STUDY_PLAN_EXAM_DATE);
-  const [dailyGoal, setDailyGoal] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL);
+  const [totalQuestions, setTotalQuestions] = useState(DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
   const [targetScore, setTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
+  const [dailyMinutesWeekday, setDailyMinutesWeekday] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY);
+  const [dailyMinutesWeekend, setDailyMinutesWeekend] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND);
+  const [baseLevel, setBaseLevel] = useState<StudyBaseLevel>('zero');
+  const [planIntensity, setPlanIntensity] = useState<StudyPlanIntensity>('standard');
+  const [secondRound, setSecondRound] = useState(false);
+  const [mockExamEnabled, setMockExamEnabled] = useState(true);
   const [reminderTime, setReminderTime] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
   const [aiRemainingDays, setAiRemainingDays] = useState(DEFAULT_AI_PLAN_REMAINING_DAYS);
   const [aiDailyHours, setAiDailyHours] = useState(DEFAULT_AI_PLAN_DAILY_HOURS);
@@ -68,11 +138,22 @@ export function StudyPlanPanel({
   const [aiTargetScore, setAiTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [aiPlanContent, setAiPlanContent] = useState('');
   const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
+  const generatedPlanPreview = buildLocalGeneratedPlanPreview({
+    examDate,
+    totalQuestions,
+    dailyMinutesWeekday,
+    dailyMinutesWeekend,
+    baseLevel,
+    planIntensity,
+    secondRound,
+    mockExamEnabled,
+  });
+  const generatedDailyGoal = generatedPlanPreview.dailyNewQuestions + generatedPlanPreview.dailyReviewQuestions + generatedPlanPreview.dailyWrongQuestions;
   const adjustedNewQuestionGoal = task?.sprintPlan.isActive
     ? task.sprintPlan.adjustedNewQuestionGoal
-    : task?.catchUpPlan.adjustedNewQuestionGoal ?? dailyGoal;
+    : task?.catchUpPlan.adjustedNewQuestionGoal ?? generatedDailyGoal;
   const studyPlanMetrics: MetricGridItem[] = [
-    { key: 'dailyQuestionGoal', label: '每日目标', value: task?.dailyQuestionGoal ?? dailyGoal },
+    { key: 'dailyQuestionGoal', label: '每日目标', value: task?.dailyQuestionGoal ?? generatedDailyGoal },
     { key: 'remainingDays', label: '距离考试', value: `${task?.remainingDays ?? 0}天` },
     { key: 'sprintMode', label: '冲刺模式', value: task?.isSprintMode ? '已开启' : '未开启' },
     { key: 'todayDueCount', label: '今日待复习', value: task?.todayDueCount ?? 0 },
@@ -90,8 +171,7 @@ export function StudyPlanPanel({
       apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today'),
     ]);
     const nextRemainingDays = taskResponse.task.remainingDays || DEFAULT_AI_PLAN_REMAINING_DAYS;
-    const nextTotalQuestions = taskResponse.task.unattemptedCount || DEFAULT_AI_PLAN_TOTAL_QUESTIONS;
-    setPlan(planResponse.plan);
+    const nextTotalQuestions = planResponse.plan?.totalQuestions ?? DEFAULT_AI_PLAN_TOTAL_QUESTIONS;
     setTask(taskResponse.task);
     setAiRemainingDays(nextRemainingDays);
     setAiTotalQuestions(nextTotalQuestions);
@@ -102,15 +182,31 @@ export function StudyPlanPanel({
       targetScore: aiTargetScore,
     });
     if (planResponse.plan) {
+      setExamName(planResponse.plan.examName);
+      setQuestionBankId(planResponse.plan.questionBankId);
       setExamDate(planResponse.plan.examDate);
-      setDailyGoal(planResponse.plan.dailyGoal);
+      setTotalQuestions(planResponse.plan.totalQuestions);
       setTargetScore(planResponse.plan.targetScore);
+      setDailyMinutesWeekday(planResponse.plan.dailyMinutesWeekday);
+      setDailyMinutesWeekend(planResponse.plan.dailyMinutesWeekend);
+      setBaseLevel(planResponse.plan.baseLevel);
+      setPlanIntensity(planResponse.plan.planIntensity);
+      setSecondRound(planResponse.plan.secondRound);
+      setMockExamEnabled(planResponse.plan.mockExamEnabled);
       setAiTargetScore(planResponse.plan.targetScore);
       setReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
       planForm.setFieldsValue({
+        examName: planResponse.plan.examName,
+        questionBankId: planResponse.plan.questionBankId,
         examDate: dayjs(planResponse.plan.examDate),
-        dailyGoal: planResponse.plan.dailyGoal,
+        totalQuestions: planResponse.plan.totalQuestions,
         targetScore: planResponse.plan.targetScore,
+        dailyMinutesWeekday: planResponse.plan.dailyMinutesWeekday,
+        dailyMinutesWeekend: planResponse.plan.dailyMinutesWeekend,
+        baseLevel: planResponse.plan.baseLevel,
+        planIntensity: planResponse.plan.planIntensity,
+        secondRound: planResponse.plan.secondRound,
+        mockExamEnabled: planResponse.plan.mockExamEnabled,
         reminderTime: parseReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME),
       });
       aiPlanForm.setFieldValue('targetScore', planResponse.plan.targetScore);
@@ -124,13 +220,20 @@ export function StudyPlanPanel({
       const response = await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
         method: 'PUT',
         body: JSON.stringify({
+          examName: values.examName,
+          questionBankId: values.questionBankId,
           examDate: nextExamDate,
-          dailyGoal: values.dailyGoal,
+          totalQuestions: values.totalQuestions,
           targetScore: values.targetScore,
+          dailyMinutesWeekday: values.dailyMinutesWeekday,
+          dailyMinutesWeekend: values.dailyMinutesWeekend,
+          baseLevel: values.baseLevel,
+          planIntensity: values.planIntensity,
+          secondRound: values.secondRound,
+          mockExamEnabled: values.mockExamEnabled,
           reminderTime: nextReminderTime,
         }),
       });
-      setPlan(response.plan);
       await loadPlan();
       message.success('学习计划已保存');
     } catch (error) {
@@ -169,14 +272,38 @@ export function StudyPlanPanel({
   }
 
   function syncStudyPlanFormValues(values: Partial<StudyPlanFormValues>) {
+    if (typeof values.examName === 'string') {
+      setExamName(values.examName);
+    }
+    if (typeof values.questionBankId === 'number') {
+      setQuestionBankId(values.questionBankId);
+    }
     if (values.examDate) {
       setExamDate(values.examDate.format(DATE_FORMAT));
     }
-    if (typeof values.dailyGoal === 'number') {
-      setDailyGoal(values.dailyGoal);
+    if (typeof values.totalQuestions === 'number') {
+      setTotalQuestions(values.totalQuestions);
     }
     if (typeof values.targetScore === 'number') {
       setTargetScore(values.targetScore);
+    }
+    if (typeof values.dailyMinutesWeekday === 'number') {
+      setDailyMinutesWeekday(values.dailyMinutesWeekday);
+    }
+    if (typeof values.dailyMinutesWeekend === 'number') {
+      setDailyMinutesWeekend(values.dailyMinutesWeekend);
+    }
+    if (values.baseLevel) {
+      setBaseLevel(values.baseLevel);
+    }
+    if (values.planIntensity) {
+      setPlanIntensity(values.planIntensity);
+    }
+    if (typeof values.secondRound === 'boolean') {
+      setSecondRound(values.secondRound);
+    }
+    if (typeof values.mockExamEnabled === 'boolean') {
+      setMockExamEnabled(values.mockExamEnabled);
     }
     if (values.reminderTime) {
       setReminderTime(values.reminderTime.format(TIME_FORMAT));
@@ -206,7 +333,7 @@ export function StudyPlanPanel({
       }
 
       if (step.actionMode) {
-        await onStartPractice(step.actionMode, step.title, getStudyLoopStepExtra(step, dailyGoal));
+        await onStartPractice(step.actionMode, step.title, getStudyLoopStepExtra(step, generatedDailyGoal));
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动学习任务失败';
@@ -220,7 +347,7 @@ export function StudyPlanPanel({
       return;
     }
     try {
-      await onStartPractice(actionMode, '补任务专项', getCatchUpActionExtra(actionMode, task?.catchUpPlan.adjustedNewQuestionGoal ?? dailyGoal));
+      await onStartPractice(actionMode, '补任务专项', getCatchUpActionExtra(actionMode, task?.catchUpPlan.adjustedNewQuestionGoal ?? generatedDailyGoal));
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动补任务失败';
       message.error(errorMessage);
@@ -236,10 +363,27 @@ export function StudyPlanPanel({
       }
 
       if (item.actionMode) {
-        await onStartPractice(item.actionMode, item.title, getSprintActionExtra(item, task?.sprintPlan.adjustedNewQuestionGoal ?? dailyGoal), item.actionRunMode);
+        await onStartPractice(item.actionMode, item.title, getSprintActionExtra(item, task?.sprintPlan.adjustedNewQuestionGoal ?? generatedDailyGoal), item.actionRunMode);
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动冲刺任务失败';
+      message.error(errorMessage);
+      onError(errorMessage);
+    }
+  }
+
+  async function runForgettingReminderItem(item: ForgettingReminderItem) {
+    try {
+      if (item.actionTarget === 'exam') {
+        await onStartExam();
+        return;
+      }
+
+      if (item.actionMode) {
+        await onStartPractice(item.actionMode, item.title, getForgettingReminderActionExtra(item), item.actionRunMode);
+      }
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '启动防遗忘任务失败';
       message.error(errorMessage);
       onError(errorMessage);
     }
@@ -254,6 +398,227 @@ export function StudyPlanPanel({
       <Spin fullscreen spinning={isAiPlanLoading} tip="AI 复习计划生成中" />
       <PageHeader title="学习计划" subtitle={task?.summary} />
       <MetricGrid items={studyPlanMetrics} />
+      <Form<StudyPlanFormValues>
+        className="goalWizard"
+        form={planForm}
+        layout="vertical"
+        component="div"
+        initialValues={{
+          examName,
+          questionBankId,
+          examDate: dayjs(examDate),
+          totalQuestions,
+          targetScore,
+          dailyMinutesWeekday,
+          dailyMinutesWeekend,
+          baseLevel,
+          planIntensity,
+          secondRound,
+          mockExamEnabled,
+          reminderTime: parseReminderTime(reminderTime),
+        }}
+        onValuesChange={(_, values: Partial<StudyPlanFormValues>) => syncStudyPlanFormValues(values)}
+        onFinish={(values) => void savePlan(values)}
+      >
+        <div className="goalWizardHeader">
+          <div>
+            <Tag color="processing">第 {goalStep + 1} 步 / 共 {GOAL_STEP_COUNT} 步</Tag>
+            <strong>设置考试目标</strong>
+            <span>{generatedPlanPreview.strategyLabel}</span>
+          </div>
+          <Segmented
+            className="goalStepTabs"
+            value={goalStep}
+            options={GOAL_STEP_OPTIONS}
+            onChange={(value) => setGoalStep(Number(value))}
+          />
+        </div>
+        {goalStep === 0 && (
+          <div className="goalFormGrid">
+            <Form.Item
+              name="examName"
+              label="考试名称"
+              rules={[{ required: true, message: '请输入考试名称' }]}
+            >
+              <Input maxLength={120} placeholder="HCIP-Security" />
+            </Form.Item>
+            <Form.Item
+              name="examDate"
+              label="考试日期"
+              rules={[{ required: true, message: '请选择考试日期' }]}
+            >
+              <DatePicker allowClear={false} format={DATE_FORMAT} />
+            </Form.Item>
+            <Form.Item
+              name="questionBankId"
+              label="题库"
+              rules={[{ required: true, message: '请选择题库' }]}
+            >
+              <InputNumber min={1} disabled />
+            </Form.Item>
+            <Form.Item
+              name="totalQuestions"
+              label="题库总量"
+              rules={[{ required: true, message: '请输入题库题数' }]}
+            >
+              <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TOTAL_QUESTIONS} />
+            </Form.Item>
+          </div>
+        )}
+        {goalStep === 1 && (
+          <div className="goalFormGrid strategy">
+            <Form.Item
+              name="targetScore"
+              label="目标分"
+              rules={[{ required: true, message: '请输入目标分' }]}
+            >
+              <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE} />
+            </Form.Item>
+            <Form.Item
+              name="dailyMinutesWeekday"
+              label="平日每日学习分钟"
+              rules={[{ required: true, message: '请输入平日学习时间' }]}
+            >
+              <InputNumber min={STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES} step={5} />
+            </Form.Item>
+            <Form.Item
+              name="dailyMinutesWeekend"
+              label="周末每日学习分钟"
+              rules={[{ required: true, message: '请输入周末学习时间' }]}
+            >
+              <InputNumber min={STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES} max={STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES} step={5} />
+            </Form.Item>
+            <Form.Item name="baseLevel" label="当前基础">
+              <Segmented options={BASE_LEVEL_OPTIONS} />
+            </Form.Item>
+            <Form.Item name="planIntensity" label="计划强度">
+              <Segmented options={PLAN_INTENSITY_OPTIONS} />
+            </Form.Item>
+            <Form.Item name="secondRound" label="是否二刷" valuePropName="checked">
+              <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+            </Form.Item>
+            <Form.Item name="mockExamEnabled" label="加入模拟考试" valuePropName="checked">
+              <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+            </Form.Item>
+          </div>
+        )}
+        {goalStep === GOAL_STEP_LAST_INDEX && (
+          <div className="goalPreview">
+            <div className="goalPreviewStats">
+              <div>
+                <span>距离考试</span>
+                <strong>{generatedPlanPreview.remainingDays} 天</strong>
+              </div>
+              <div>
+                <span>题库总量</span>
+                <strong>{generatedPlanPreview.totalQuestions} 题</strong>
+              </div>
+              <div>
+                <span>目标分</span>
+                <strong>{targetScore} 分</strong>
+              </div>
+            </div>
+            <div className="generatedPlanGrid">
+              <div className="generatedPlanCard">
+                <span>新题练习</span>
+                <strong>{generatedPlanPreview.dailyNewQuestions}</strong>
+                <small>每日建议</small>
+              </div>
+              <div className="generatedPlanCard">
+                <span>今日复习</span>
+                <strong>{generatedPlanPreview.dailyReviewQuestions}</strong>
+                <small>按遗忘曲线推进</small>
+              </div>
+              <div className="generatedPlanCard">
+                <span>错题重刷</span>
+                <strong>{generatedPlanPreview.dailyWrongQuestions}</strong>
+                <small>优先保留高频错题</small>
+              </div>
+              <div className="generatedPlanCard">
+                <span>模拟考试</span>
+                <strong>{generatedPlanPreview.mockExamEveryDays > 0 ? `${generatedPlanPreview.mockExamEveryDays}天/次` : '不加入'}</strong>
+                <small>临近考试自动提频</small>
+              </div>
+              <div className="generatedPlanCard">
+                <span>预计用时</span>
+                <strong>{generatedPlanPreview.estimatedMinutes} 分钟</strong>
+                <small>每日平均</small>
+              </div>
+            </div>
+            <MotionList className="goalPhaseList" type="alpha">
+              {generatedPlanPreview.phaseSummary.map((phase) => (
+                <div key={phase.key} className="goalPhaseItem">
+                  <Tag color="processing">{phase.dayRange}</Tag>
+                  <strong>{phase.title}</strong>
+                  <span>{phase.focus}</span>
+                </div>
+              ))}
+            </MotionList>
+            <Form.Item
+              name="reminderTime"
+              label="提醒时间"
+              rules={[{ required: true, message: '请选择提醒时间' }]}
+            >
+              <TimePicker allowClear={false} format={TIME_FORMAT} />
+            </Form.Item>
+          </div>
+        )}
+        <div className="goalWizardActions">
+          <AntdButton disabled={goalStep === 0} onClick={() => setGoalStep(Math.max(0, goalStep - 1))}>
+            上一步
+          </AntdButton>
+          <AntdButton
+            type="primary"
+            icon={<CalendarOutlined />}
+            onClick={() => {
+              if (goalStep < GOAL_STEP_LAST_INDEX) {
+                setGoalStep(Math.min(GOAL_STEP_LAST_INDEX, goalStep + 1));
+                return;
+              }
+              planForm.submit();
+            }}
+          >
+            {goalStep < GOAL_STEP_LAST_INDEX ? '下一步' : '确认计划'}
+          </AntdButton>
+        </div>
+      </Form>
+      {task?.forgettingReminderPlan && (
+        <div className={`forgettingPanel ${task.forgettingReminderPlan.urgentCount > 0 ? 'active' : 'steady'}`}>
+          <div className="forgettingHeader">
+            <div>
+              <Tag color={task.forgettingReminderPlan.urgentCount > 0 ? 'error' : 'success'} icon={<ExclamationCircleOutlined />}>
+                {task.forgettingReminderPlan.urgentCount > 0 ? '需要处理' : '节奏稳定'}
+              </Tag>
+              <strong>防遗忘提醒</strong>
+            </div>
+            <span>{task.forgettingReminderPlan.summary}</span>
+          </div>
+          <MotionList className="forgettingItemGrid" type="alpha">
+            {task.forgettingReminderPlan.items.map((item) => (
+              <div key={item.key} className={`forgettingItem ${item.priority}`}>
+                <div>
+                  <Tag color={getForgettingReminderPriorityColor(item.priority)}>
+                    {getForgettingReminderPriorityLabel(item.priority)}
+                  </Tag>
+                  <strong>{item.title}</strong>
+                  <span>{item.description}</span>
+                </div>
+                <div className="forgettingItemAction">
+                  <b>{item.count}</b>
+                  <AntdButton
+                    size="small"
+                    disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
+                    type={(item.priority === 'critical' || item.priority === 'high') && item.count > 0 ? 'primary' : 'default'}
+                    onClick={() => void runForgettingReminderItem(item)}
+                  >
+                    处理
+                  </AntdButton>
+                </div>
+              </div>
+            ))}
+          </MotionList>
+        </div>
+      )}
       {task?.sprintPlan.isActive && (
         <div className="sprintPanel">
           <div className="sprintHeader">
@@ -346,64 +711,6 @@ export function StudyPlanPanel({
           </div>
         ))}
       </MotionList>
-      <Form<StudyPlanFormValues>
-        className="planEditor"
-        form={planForm}
-        layout="vertical"
-        component="div"
-        initialValues={{
-          examDate: dayjs(DEFAULT_STUDY_PLAN_EXAM_DATE),
-          dailyGoal,
-          targetScore,
-          reminderTime: parseReminderTime(reminderTime),
-        }}
-        onValuesChange={(_, values: Partial<StudyPlanFormValues>) => syncStudyPlanFormValues(values)}
-        onFinish={(values) => void savePlan(values)}
-      >
-        <Form.Item
-          name="examDate"
-          label="考试日期"
-          rules={[{ required: true, message: '请选择考试日期' }]}
-        >
-          <DatePicker
-            allowClear={false}
-            format={DATE_FORMAT}
-          />
-        </Form.Item>
-        <Form.Item
-          name="dailyGoal"
-          label="每日刷题目标"
-          rules={[{ required: true, message: '请输入每日刷题目标' }]}
-        >
-          <InputNumber
-            min={1}
-            max={STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL}
-          />
-        </Form.Item>
-        <Form.Item
-          name="targetScore"
-          label="目标分"
-          rules={[{ required: true, message: '请输入目标分' }]}
-        >
-          <InputNumber
-            min={1}
-            max={STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE}
-          />
-        </Form.Item>
-        <Form.Item
-          name="reminderTime"
-          label="提醒时间"
-          rules={[{ required: true, message: '请选择提醒时间' }]}
-        >
-          <TimePicker
-            allowClear={false}
-            format={TIME_FORMAT}
-          />
-        </Form.Item>
-        <Form.Item>
-          <AntdButton type="primary" htmlType="submit" icon={<CalendarOutlined />}>保存计划</AntdButton>
-        </Form.Item>
-      </Form>
       <div className="aiPlanPanel">
         <div className="editorSectionTitle">
           <span><RobotOutlined /> AI 复习计划</span>
@@ -496,6 +803,127 @@ function parseReminderTime(reminderTime: string) {
   return dayjs(`${TIME_PICKER_BASE_DATE}T${reminderTime}:00`);
 }
 
+function buildLocalGeneratedPlanPreview(input: {
+  examDate: string;
+  totalQuestions: number;
+  dailyMinutesWeekday: number;
+  dailyMinutesWeekend: number;
+  baseLevel: StudyBaseLevel;
+  planIntensity: StudyPlanIntensity;
+  secondRound: boolean;
+  mockExamEnabled: boolean;
+}): GeneratedStudyPlanPreview {
+  const remainingDays = calculateRemainingDays(input.examDate);
+  const totalQuestions = Math.max(1, input.totalQuestions);
+  const effectiveQuestionTotal = input.secondRound ? totalQuestions * 2 : totalQuestions;
+  const averageDailyMinutes = Math.max(
+    STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES,
+    Math.round(((input.dailyMinutesWeekday * WEEKDAY_COUNT) + (input.dailyMinutesWeekend * WEEKEND_DAY_COUNT)) / WEEK_DAY_COUNT)
+  );
+  const totalDailyQuestionBudget = clampNumber(
+    Math.floor(averageDailyMinutes / NEW_QUESTION_TIME_MINUTES),
+    MIN_DAILY_NEW_QUESTIONS,
+    STUDY_PLAN_CONSTANTS.MAX_DAILY_GOAL
+  );
+  const isSprintStrategy = input.planIntensity === 'sprint' || remainingDays <= 7;
+  const newQuestionCapRatio = isSprintStrategy ? SPRINT_PLAN_NEW_QUESTION_CAP_RATIO : NORMAL_NEW_QUESTION_CAP_RATIO;
+  const reviewRatio = isSprintStrategy ? SPRINT_PLAN_REVIEW_RATIO : NORMAL_REVIEW_RATIO;
+  const wrongRatio = isSprintStrategy ? SPRINT_PLAN_WRONG_RATIO : NORMAL_WRONG_RATIO;
+  const scheduleNewQuestionCount = Math.ceil(
+    (effectiveQuestionTotal / remainingDays)
+    * BASE_LEVEL_NEW_QUESTION_MULTIPLIERS[input.baseLevel]
+    * PLAN_INTENSITY_MULTIPLIERS[input.planIntensity]
+  );
+  const dailyNewQuestions = clampNumber(
+    scheduleNewQuestionCount,
+    MIN_DAILY_NEW_QUESTIONS,
+    Math.max(MIN_DAILY_NEW_QUESTIONS, Math.floor(totalDailyQuestionBudget * newQuestionCapRatio))
+  );
+  const remainingBudgetAfterNewQuestions = Math.max(0, totalDailyQuestionBudget - dailyNewQuestions);
+  const dailyReviewQuestions = Math.min(
+    remainingBudgetAfterNewQuestions,
+    Math.ceil(totalDailyQuestionBudget * reviewRatio)
+  );
+  const dailyWrongQuestions = Math.min(
+    Math.max(0, remainingBudgetAfterNewQuestions - dailyReviewQuestions),
+    Math.ceil(totalDailyQuestionBudget * wrongRatio)
+  );
+  const mockExamEveryDays = resolveMockExamEveryDays(remainingDays, input.mockExamEnabled);
+  const estimatedMinutes = Math.ceil(
+    dailyNewQuestions * NEW_QUESTION_TIME_MINUTES
+    + dailyReviewQuestions * REVIEW_QUESTION_TIME_MINUTES
+    + dailyWrongQuestions * WRONG_QUESTION_TIME_MINUTES
+    + (mockExamEveryDays > 0 ? MOCK_EXAM_SHARE_MINUTES / mockExamEveryDays : 0)
+  );
+
+  return {
+    remainingDays,
+    totalQuestions,
+    dailyNewQuestions,
+    dailyReviewQuestions,
+    dailyWrongQuestions,
+    mockExamEveryDays,
+    estimatedMinutes,
+    strategyLabel: `${BASE_LEVEL_LABELS[input.baseLevel]} · ${PLAN_INTENSITY_LABELS[input.planIntensity]}`,
+    phaseSummary: buildLocalGeneratedPlanPhases(remainingDays),
+  };
+}
+
+function calculateRemainingDays(examDate: string): number {
+  const [yearText, monthText, dayText] = examDate.split('-');
+  const targetDateUtc = Date.UTC(Number(yearText), Number(monthText) - 1, Number(dayText));
+  const now = new Date();
+  const currentDateUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(1, Math.ceil((targetDateUtc - currentDateUtc) / DAY_MILLISECONDS));
+}
+
+function resolveMockExamEveryDays(remainingDays: number, mockExamEnabled: boolean): number {
+  if (!mockExamEnabled) {
+    return 0;
+  }
+  if (remainingDays <= 7) {
+    return 1;
+  }
+  if (remainingDays <= 21) {
+    return 3;
+  }
+  return 7;
+}
+
+function buildLocalGeneratedPlanPhases(remainingDays: number): GeneratedStudyPlanPreview['phaseSummary'] {
+  const firstPhaseEnd = Math.max(1, Math.ceil(remainingDays * 0.5));
+  const secondPhaseEnd = Math.max(firstPhaseEnd, Math.min(remainingDays, firstPhaseEnd + Math.ceil(remainingDays * 0.3)));
+  return [
+    {
+      key: 'new-question',
+      title: '前期主刷新题',
+      dayRange: createPhaseDayRange(1, firstPhaseEnd),
+      focus: '完成新题覆盖，同时把错题自动沉淀到复习队列。',
+    },
+    {
+      key: 'wrong-review',
+      title: '中期错题二刷',
+      dayRange: createPhaseDayRange(Math.min(remainingDays, firstPhaseEnd + 1), secondPhaseEnd),
+      focus: '错题、模糊题和到期复习优先，降低盲目开新题。',
+    },
+    {
+      key: 'mock-cram',
+      title: '后期模考冲刺',
+      dayRange: createPhaseDayRange(Math.min(remainingDays, secondPhaseEnd + 1), remainingDays),
+      focus: '模拟考试、必背题包和高频错题优先，压缩低价值任务。',
+    },
+  ];
+}
+
+function createPhaseDayRange(startDay: number, endDay: number): string {
+  const normalizedStartDay = Math.max(1, Math.min(startDay, endDay));
+  return `第 ${normalizedStartDay}-${endDay} 天`;
+}
+
+function clampNumber(value: number, minValue: number, maxValue: number): number {
+  return Math.min(maxValue, Math.max(minValue, value));
+}
+
 function getStudyLoopStepExtra(step: StudyLoopStep, dailyGoal: number): Record<string, unknown> {
   if (step.actionMode === 'unattempted') {
     return { limit: dailyGoal };
@@ -529,6 +957,39 @@ function getSprintActionExtra(item: StudySprintPlanItem, adjustedNewQuestionGoal
     return { limit: item.count, skipMastered: true };
   }
   return {};
+}
+
+function getForgettingReminderActionExtra(item: ForgettingReminderItem): Record<string, unknown> {
+  if (item.actionMode === 'reviewDue' || item.actionMode === 'reviewSoon' || item.actionMode === 'highFrequencyWrong') {
+    return { limit: item.count };
+  }
+  return {};
+}
+
+function getForgettingReminderPriorityLabel(priority: ForgettingReminderItem['priority']): string {
+  if (priority === 'critical') {
+    return '必须处理';
+  }
+  if (priority === 'high') {
+    return '高风险';
+  }
+  if (priority === 'medium') {
+    return '提醒';
+  }
+  return '正常';
+}
+
+function getForgettingReminderPriorityColor(priority: ForgettingReminderItem['priority']): string {
+  if (priority === 'critical') {
+    return 'error';
+  }
+  if (priority === 'high') {
+    return 'warning';
+  }
+  if (priority === 'medium') {
+    return 'processing';
+  }
+  return 'default';
 }
 
 function getCatchUpPriorityLabel(priority: 'high' | 'medium' | 'low'): string {
