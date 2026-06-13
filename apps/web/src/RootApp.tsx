@@ -38,8 +38,10 @@ const PracticePanel = lazy(() => import('./pages/PracticePanel').then((module) =
 const PracticeLauncherModal = lazy(() => import('./components/PracticeLauncherModal').then((module) => ({ default: module.PracticeLauncherModal })));
 const QuestionBankPanel = lazy(() => import('./pages/QuestionBankPanel').then((module) => ({ default: module.QuestionBankPanel })));
 const ReleaseNotesPanel = lazy(() => import('./pages/ReleaseNotesPanel').then((module) => ({ default: module.ReleaseNotesPanel })));
+const ReviewTodayPanel = lazy(() => import('./pages/ReviewTodayPanel').then((module) => ({ default: module.ReviewTodayPanel })));
 const StatsPanel = lazy(() => import('./pages/StatsPanel').then((module) => ({ default: module.StatsPanel })));
 const StudyPlanPanel = lazy(() => import('./pages/StudyPlanPanel').then((module) => ({ default: module.StudyPlanPanel })));
+const WrongBookPanel = lazy(() => import('./pages/WrongBookPanel').then((module) => ({ default: module.WrongBookPanel })));
 const ROUTED_VIEW_LOADING_TIP = '页面加载中';
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
@@ -109,7 +111,7 @@ function RootAppContent() {
     if (!user || isLoading) {
       return;
     }
-    if ((activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && !practiceState) {
+    if ((activeView === 'practice' || activeView === 'favorite') && !practiceState) {
       if (autoStartViewRef.current === activeView) {
         return;
       }
@@ -182,7 +184,9 @@ function RootAppContent() {
             onStartExam={startExam}
           />
         )}
-        {(activeView === 'practice' || activeView === 'wrong' || activeView === 'favorite') && renderPracticeView(activeView)}
+        {(activeView === 'practice' || activeView === 'favorite') && renderPracticeView(activeView)}
+        {activeView === 'review' && <ReviewTodayPanel onStartPractice={startPractice} onError={setErrorMessage} />}
+        {activeView === 'wrong' && renderWrongBookView()}
         {activeView === 'exam' && renderExamView()}
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} onStartPractice={startPractice} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
@@ -196,6 +200,12 @@ function RootAppContent() {
     return practiceState
       ? <PracticePanel practiceState={practiceState} onStartPractice={startPractice} onRefresh={refreshDashboard} onError={setErrorMessage} />
       : <EmptyPanel title={getNavigationLabel(viewName)} text="请选择练习入口" />;
+  }
+
+  function renderWrongBookView() {
+    return practiceState?.session.mode === 'wrong'
+      ? <PracticePanel practiceState={practiceState} onStartPractice={startPractice} onRefresh={refreshDashboard} onError={setErrorMessage} />
+      : <WrongBookPanel onStartPractice={startPractice} onError={setErrorMessage} />;
   }
 
   function renderExamView() {

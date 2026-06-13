@@ -62,6 +62,81 @@ export interface StudyQuestion {
   explanationHtml?: string;
 }
 
+export type WrongBookCategory = 'all' | 'today' | 'repeated' | 'dueReview' | 'mastered' | 'highFrequency';
+export type WrongStatus = 'new_wrong' | 'repeated_wrong' | 'due_review' | 'basic_mastered' | 'mastered' | 'high_risk';
+export type WrongReasonType =
+  | 'UNKNOWN_KNOWLEDGE'
+  | 'MEMORY_CONFUSION'
+  | 'CARELESS'
+  | 'MISREAD_QUESTION'
+  | 'MULTI_SELECT_MISSING'
+  | 'CONCEPT_MISUNDERSTOOD'
+  | 'TIME_PRESSURE';
+export type WrongReasonSource = 'USER_MARKED' | 'SYSTEM_INFERRED' | 'AI_ANALYZED';
+
+export interface WrongBookSummaryCategory {
+  key: WrongBookCategory;
+  title: string;
+  count: number;
+  description: string;
+  actionMode?: PracticeMode;
+}
+
+export interface WrongBookSummary {
+  totalWrongCount: number;
+  todayWrongCount: number;
+  repeatedWrongCount: number;
+  dueReviewCount: number;
+  masteredCount: number;
+  highFrequencyWrongCount: number;
+  categories: WrongBookSummaryCategory[];
+}
+
+export interface WrongQuestionCard {
+  questionId: number;
+  questionNumber: number;
+  stemSummary: string;
+  questionType: string;
+  chapterName: string;
+  knowledgePointName: string;
+  wrongCount: number;
+  continuousWrongCount: number;
+  continuousCorrectCount: number;
+  masteryLevel: number;
+  wrongStatus: WrongStatus;
+  reviewPriority: number;
+  nextReviewAt: string | null;
+  lastWrongAt: string | null;
+  lastCorrectAt: string | null;
+  tags: string[];
+}
+
+export interface WrongAttemptHistory {
+  attemptId: number;
+  submittedAnswer: string[];
+  correctAnswer: string[];
+  isCorrect: boolean;
+  durationSeconds: number;
+  source: string;
+  createdAt: string;
+}
+
+export interface WrongReasonRecord {
+  id: number;
+  questionId: number;
+  attemptId: number | null;
+  reasonType: WrongReasonType;
+  reasonSource: WrongReasonSource;
+  createdAt: string;
+}
+
+export interface WrongBookQuestionDetail extends WrongQuestionCard {
+  question: StudyQuestion;
+  attemptHistory: WrongAttemptHistory[];
+  reasonRecords: WrongReasonRecord[];
+  recommendation: string;
+}
+
 export interface PracticeSession {
   id: number;
   mode: PracticeMode;
@@ -199,6 +274,15 @@ export interface TodayStudyTask {
   dailyQuestionGoal: number;
   remainingDays: number;
   isSprintMode: boolean;
+  goalProgress: StudyGoalProgress;
+  currentStage: StudyGoalStageProgress;
+  scorePrediction: StudyGoalScorePrediction;
+  achievementAdvice: StudyGoalAdviceItem[];
+  adjustmentSuggestion: StudyPlanAdjustmentSuggestion;
+  todayTaskProgressPercent: number;
+  todayEstimatedMinutes: number;
+  priorityTaskIds: string[];
+  recommendedTodayAction: TodayTaskAction;
   todayDueCount: number;
   todayAnsweredCount: number;
   yesterdayAnsweredCount: number;
@@ -216,6 +300,142 @@ export interface TodayStudyTask {
   loopSteps: StudyLoopStep[];
   phases: string[];
   summary: string;
+}
+
+export interface StudyGoalProgress {
+  totalQuestions: number;
+  answeredQuestionCount: number;
+  firstRoundCompletionRate: number;
+  masteredQuestionCount: number;
+  masteredRate: number;
+  historicalWrongQuestionCount: number;
+  wrongMasteryRate: number;
+  reviewCompletionRate: number;
+  mockExamCount: number;
+  unresolvedWrongCount: number;
+}
+
+export interface StudyGoalStageProgress {
+  key: 'first_round' | 'wrong_review' | 'mock_exam' | 'sprint' | 'final_light';
+  title: string;
+  description: string;
+  objectives: string[];
+  progressText: string;
+  progressPercent: number;
+  estimatedDaysToComplete: number;
+}
+
+export interface StudyGoalScorePrediction {
+  lowerScore: number;
+  upperScore: number;
+  targetScore: number;
+  gapText: string;
+  confidenceLabel: string;
+  factors: string[];
+}
+
+export interface StudyGoalAdviceItem {
+  key: string;
+  title: string;
+  description: string;
+  actionMode?: PracticeMode;
+  actionTarget?: 'exam' | 'plan';
+  actionExtra?: Record<string, string | number | boolean>;
+}
+
+export interface StudyPlanAdjustmentSuggestion {
+  isActive: boolean;
+  key: string;
+  title: string;
+  summary: string;
+  reason: string;
+  priority: 'high' | 'medium' | 'low';
+  changes: Array<{
+    label: string;
+    before: string;
+    after: string;
+  }>;
+  actions: Array<{
+    key: string;
+    label: string;
+    actionType: 'keep' | 'light' | 'reset' | 'sprint';
+  }>;
+}
+
+export interface TodayTaskAction {
+  title: string;
+  actionMode?: PracticeMode;
+  actionTarget?: 'exam';
+  actionExtra?: Record<string, string | number | boolean>;
+  actionRunMode?: PracticeRunMode;
+}
+
+export type ReviewTaskIntensity = 'quick' | 'standard' | 'complete';
+
+export type ReviewStudyMode = 'answer' | 'memorize' | 'mixed';
+
+export type ReviewTaskPackKey = 'highRisk' | 'overdue' | 'dueToday' | 'masteredCheck';
+
+export type ReviewQuestionStatus = 'high_risk' | 'overdue' | 'due_today' | 'mastered_check';
+
+export type PracticeActionExtraValue = string | number | boolean | number[];
+
+export type PracticeActionExtra = Record<string, PracticeActionExtraValue>;
+
+export interface TodayReviewQuestionItem {
+  questionId: number;
+  questionNumber: number;
+  stemSummary: string;
+  questionType: string;
+  chapterName: string;
+  knowledgePointName: string;
+  tags: string[];
+  mastery: QuestionState['mastery'];
+  reviewLevel: number;
+  wrongCount: number;
+  totalWrongCount: number;
+  reviewStatus: ReviewQuestionStatus;
+  priority: number;
+  reason: string;
+  nextReviewAt: string | null;
+  lastAnsweredAt: string | null;
+  lastWrongAt: string | null;
+  suggestedRunMode: PracticeRunMode;
+}
+
+export interface TodayReviewTaskPack {
+  key: ReviewTaskPackKey;
+  title: string;
+  description: string;
+  totalCount: number;
+  selectedCount: number;
+  estimatedMinutes: number;
+  priority: 'critical' | 'high' | 'medium' | 'low';
+  actionMode: PracticeMode;
+  actionRunMode: PracticeRunMode;
+  actionExtra: PracticeActionExtra;
+  questions: TodayReviewQuestionItem[];
+}
+
+export interface TodayReviewPlan {
+  examName: string;
+  targetScore: number;
+  remainingDays: number;
+  intensity: ReviewTaskIntensity;
+  mode: ReviewStudyMode;
+  totalReviewCount: number;
+  selectedReviewCount: number;
+  quickReviewCount: number;
+  completeReviewCount: number;
+  estimatedMinutes: number;
+  compressionNotice: string | null;
+  summary: string;
+  suggestedMode: ReviewStudyMode;
+  recommendedActionMode: PracticeMode;
+  recommendedActionRunMode: PracticeRunMode;
+  recommendedActionExtra: PracticeActionExtra;
+  packs: TodayReviewTaskPack[];
+  topQuestions: TodayReviewQuestionItem[];
 }
 
 export type DailyTaskType = 'NEW_QUESTION' | 'REVIEW' | 'WRONG_RETRY' | 'MOCK_EXAM' | 'WEAK_POINT' | 'FAVORITE';

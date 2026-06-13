@@ -207,6 +207,30 @@ describe('api', () => {
 
     expect(wrongQuestions.body.questions).toHaveLength(1);
     expect(wrongQuestions.body.questions[0].id).toBe(firstQuestionId);
+
+    const wrongBookSummaryResponse = await agent.get('/api/wrong-book/summary').expect(200);
+    const wrongBookListResponse = await agent.get('/api/wrong-book/questions?category=all').expect(200);
+    const wrongQuestionCard = wrongBookListResponse.body.questions[0];
+    const wrongBookDetailResponse = await agent.get(`/api/wrong-book/questions/${firstQuestionId}`).expect(200);
+    const firstAttempt = wrongBookDetailResponse.body.detail.attemptHistory[0];
+
+    expect(wrongBookSummaryResponse.body.totalWrongCount).toBe(1);
+    expect(wrongBookSummaryResponse.body.todayWrongCount).toBe(1);
+    expect(wrongQuestionCard.questionId).toBe(firstQuestionId);
+    expect(wrongQuestionCard.wrongCount).toBe(1);
+    expect(wrongQuestionCard.continuousWrongCount).toBe(1);
+    expect(wrongBookDetailResponse.body.detail.reasonRecords.some((record: { reasonSource: string }) => record.reasonSource === 'SYSTEM_INFERRED')).toBe(true);
+    expect(firstAttempt.submittedAnswer).toEqual(['A']);
+
+    await agent
+      .post(`/api/wrong-book/questions/${firstQuestionId}/reasons`)
+      .send({ attemptId: firstAttempt.attemptId, reasonType: 'CARELESS' })
+      .expect(200);
+    const markedReasonDetailResponse = await agent.get(`/api/wrong-book/questions/${firstQuestionId}`).expect(200);
+    expect(markedReasonDetailResponse.body.detail.reasonRecords.some((record: { reasonSource: string }) => record.reasonSource === 'USER_MARKED')).toBe(true);
+
+    const singleWrongSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'wrong', questionId: firstQuestionId, limit: 1 }).expect(200);
+    expect(singleWrongSessionResponse.body.session.questionIds).toEqual([firstQuestionId]);
   });
 
   it('keeps historical wrong answers while removing resolved questions from wrong practice', async () => {
@@ -713,6 +737,50 @@ describe('api', () => {
     }));
     expect(reviewSoonSessionResponse.body.session.questionIds).toContain(2);
     expect(reviewSoonSessionResponse.body.session.questionIds).not.toContain(1);
+  });
+
+  it('builds an Ebbinghaus today review plan with exact practice questions', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    await agent.patch('/api/questions/1').send({ tags: ['高频'] }).expect(200);
+    await agent.patch('/api/questions/2').send({ tags: ['高频'] }).expect(200);
+
+    const sessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 2 }).expect(200);
+    for (let answerIndex = 0; answerIndex < 3; answerIndex += 1) {
+      await agent
+        .post(`/api/practice/sessions/${sessionResponse.body.session.id}/answers`)
+        .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
+        .expect(200);
+    }
+    await agent.patch('/api/questions/1/state').send({ nextReviewAt: new Date(Date.now() - 60_000).toISOString() }).expect(200);
+    await agent.patch('/api/questions/2/state').send({ mastery: '掌握' }).expect(200);
+    await agent
+      .put('/api/study-plan')
+      .send({ examDate: createDateKeyFromToday(10), dailyGoal: 60, targetScore: 88, reminderTime: '20:30' })
+      .expect(200);
+
+    const reviewPlanResponse = await agent.get('/api/study-plan/review-today?intensity=quick&mode=memorize').expect(200);
+    const reviewPlan = reviewPlanResponse.body.plan;
+    const highRiskPack = reviewPlan.packs.find((pack: { key: string }) => pack.key === 'highRisk');
+    const masteredCheckPack = reviewPlan.packs.find((pack: { key: string }) => pack.key === 'masteredCheck');
+    const exactQuestionIds = reviewPlan.recommendedActionExtra.questionIds;
+    const exactPracticeResponse = await agent
+      .post('/api/practice/sessions')
+      .send({
+        mode: reviewPlan.recommendedActionMode,
+        ...reviewPlan.recommendedActionExtra,
+      })
+      .expect(200);
+
+    expect(reviewPlan.intensity).toBe('quick');
+    expect(reviewPlan.mode).toBe('memorize');
+    expect(reviewPlan.selectedReviewCount).toBe(2);
+    expect(reviewPlan.recommendedActionRunMode).toBe('memorize');
+    expect(highRiskPack).toEqual(expect.objectContaining({ selectedCount: 1 }));
+    expect(masteredCheckPack).toEqual(expect.objectContaining({ selectedCount: 1 }));
+    expect(exactQuestionIds).toEqual([1, 2]);
+    expect(exactPracticeResponse.body.session.questionIds).toEqual(exactQuestionIds);
   });
 
   it('switches daily tasks into sprint mode during the final 7 days', async () => {

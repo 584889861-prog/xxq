@@ -55,6 +55,7 @@ interface NavigationTreeItem {
 const VIEW_PATHS: Record<ViewName, string> = {
   dashboard: '/dashboard',
   practice: '/practice',
+  review: '/review',
   wrong: '/wrong',
   favorite: '/favorite',
   exam: '/exam',
@@ -100,17 +101,17 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
     icon: <ReconciliationOutlined />,
     children: [
       {
-        key: 'wrong',
-        label: '错题本',
-        icon: <CloseCircleOutlined />,
-        viewName: 'wrong',
+        key: 'review',
+        label: '艾宾浩斯复习',
+        icon: <FieldTimeOutlined />,
+        viewName: 'review',
         priority: 'primary',
         mobile: { label: '复习' },
       },
+      { key: 'wrong', label: '错题本', icon: <CloseCircleOutlined />, viewName: 'wrong', priority: 'secondary' },
       { key: 'favorite', label: '收藏题', icon: <HeartOutlined />, viewName: 'favorite', priority: 'secondary' },
       { key: 'review-center', label: '综合复习', icon: <BranchesOutlined />, actionKey: 'review-center' },
       { key: 'review-smart-repeat', label: '智能组题', icon: <RobotOutlined />, actionKey: 'review-smart-repeat' },
-      { key: 'review-ebbinghaus', label: '艾宾浩斯复习', icon: <FieldTimeOutlined />, actionKey: 'review-ebbinghaus' },
     ],
   },
   {

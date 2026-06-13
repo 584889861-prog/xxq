@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { requireAuth } from '../middleware/auth.js';
-import { validateBody } from '../middleware/validate.js';
-import { STUDY_PLAN_SCHEMA } from '../schemas/study-plan.schema.js';
+import { validateBody, validateQuery } from '../middleware/validate.js';
+import { STUDY_PLAN_SCHEMA, TODAY_REVIEW_QUERY_SCHEMA } from '../schemas/study-plan.schema.js';
 import type { RouteDependencies } from './types.js';
 
 export function createStudyPlanRouter(input: RouteDependencies) {
@@ -21,6 +21,16 @@ export function createStudyPlanRouter(input: RouteDependencies) {
   router.get('/study-plan/today', auth, async (request, response) => {
     const task = await input.repository.getTodayStudyTask(request.user.id);
     response.json({ task });
+  });
+
+  router.get('/study-plan/review-today', auth, validateQuery(TODAY_REVIEW_QUERY_SCHEMA), async (request, response) => {
+    const query = response.locals.query;
+    const plan = await input.repository.getTodayReviewPlan({
+      userId: request.user.id,
+      intensity: query.intensity,
+      mode: query.mode,
+    });
+    response.json({ plan });
   });
 
   return router;

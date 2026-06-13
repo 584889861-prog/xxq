@@ -20,7 +20,11 @@ import type {
   ExamAnswerInput,
   ExamReport,
   ExamSession,
+  GetTodayReviewPlanInput,
+  ListWrongBookQuestionsInput,
+  MarkWrongReasonInput,
   MasteryState,
+  TodayReviewPlan,
   PracticeSession,
   PracticeMode,
   QuestionInteraction,
@@ -35,23 +39,47 @@ import type {
   StudyStats,
   TodayStudyTask,
   UpsertStudyPlanInput,
-  UpdateQuestionInput
+  UpdateQuestionInput,
+  WrongAttemptHistory,
+  WrongBookQuestionDetail,
+  WrongBookSummary,
+  WrongQuestionCard,
+  WrongReasonRecord,
+  WrongReasonType
 } from './repository.js';
+import {
+  buildTodayReviewPlan,
+  type ReviewPlanQuestionCandidate,
+} from './review-plan.js';
 import {
   resolveReviewStateAfterAnswer,
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
+import { buildStudyGoalInsights } from './study-goal.js';
 import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
 import {
   buildWeakTrainingRecommendations,
   type WeakTrainingSourceStats,
 } from './weak-training.js';
+import {
+  answersHaveSameValues,
+  countContinuousCorrectFromNewestFirst,
+  createWrongBookRecommendation,
+  createWrongBookSummary,
+  createWrongQuestionStemSummary,
+  inferWrongReasonType,
+  normalizeWrongBookLimit,
+  normalizeWrongBookOffset,
+  resolveWrongReviewPriority,
+  resolveWrongStatus,
+} from './wrong-book.js';
 
 type DbRow = Record<string, unknown>;
 type DbExecutor = Pick<Pool, 'query' | 'execute'>;
 
 interface ExamAnswerJudgement {
   questionId: number;
+  questionType: Question['type'];
   submittedAnswers: string[];
   elapsedSeconds: number;
   result: ReturnType<typeof judgeAnswer>;
@@ -510,6 +538,7 @@ class MySqlRepository implements StudyRepository {
       const submittedAnswers = answer?.answers ?? [];
       return {
         questionId,
+        questionType: question.type,
         submittedAnswers,
         elapsedSeconds: answer?.elapsedSeconds ?? 0,
         result: judgeAnswer(question.type, normalizeReferenceAnswer(question.referenceAnswer, question.type), submittedAnswers),
@@ -551,6 +580,7 @@ class MySqlRepository implements StudyRepository {
         await this.applyAnswerCounters(input.userId, answerJudgement.questionId, answerJudgement.result.isCorrect, connection);
       }
       await this.insertAnswerRecords(input.userId, ANSWER_SOURCE_EXAM, null, answerJudgements, connection);
+      await this.insertInferredWrongReasonRecords(input.userId, answerJudgements, connection);
       await this.insertExamAnswers(input.examId, answerJudgements, connection);
       for (const questionId of new Set(questionIds)) {
         await this.updateLearningStateFromAnswer(input.userId, questionId, connection);
@@ -977,12 +1007,45 @@ class MySqlRepository implements StudyRepository {
       sprintPlan,
       catchUpPlan,
     });
+    const wrongQuestionProgressRows = await queryRows(
+      this.pool,
+      `SELECT COUNT(DISTINCT ar.question_id) AS historical_wrong_question_count,
+              COUNT(DISTINCT CASE
+                WHEN uqs.mastery = '掌握' AND COALESCE(uqs.wrong_count, 0) = 0 THEN ar.question_id
+                ELSE NULL
+              END) AS mastered_wrong_question_count
+       FROM answer_records ar
+       LEFT JOIN user_question_state uqs ON uqs.user_id = ar.user_id AND uqs.question_id = ar.question_id
+       WHERE ar.user_id = ? AND ar.is_correct = 0`,
+      [userId]
+    );
+    const wrongQuestionProgressRow = wrongQuestionProgressRows[0] ?? {};
+    const stats = await this.getStats(userId);
+    const goalInsights = buildStudyGoalInsights({
+      plan,
+      stats,
+      remainingDays,
+      todayDueCount,
+      todayAnsweredCount,
+      yesterdayAnsweredCount,
+      unattemptedCount,
+      highFrequencyWrongCount,
+      historicalWrongQuestionCount: Number(wrongQuestionProgressRow.historical_wrong_question_count ?? 0),
+      masteredWrongQuestionCount: Number(wrongQuestionProgressRow.mastered_wrong_question_count ?? 0),
+      examCount,
+      latestExamScore,
+      averageExamScore: latestExamScore,
+      dailyTasks,
+      sprintPlan,
+      catchUpPlan,
+    });
     return {
       examName: plan.examName,
       targetScore: plan.targetScore,
       dailyQuestionGoal: plan.dailyGoal,
       remainingDays,
       isSprintMode: sprintPlan.isActive,
+      ...goalInsights,
       todayDueCount,
       todayAnsweredCount,
       yesterdayAnsweredCount,
@@ -1003,6 +1066,19 @@ class MySqlRepository implements StudyRepository {
         ? `${sprintPlan.summary}${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
         : `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
     };
+  }
+
+  async getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan> {
+    const savedPlan = await this.getStudyPlan(input.userId);
+    const plan = savedPlan ?? createDefaultStudyPlan(await this.getTotalQuestionCount());
+    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    return buildTodayReviewPlan({
+      plan,
+      remainingDays,
+      candidates: await this.loadTodayReviewPlanCandidates(input.userId),
+      intensity: input.intensity,
+      mode: input.mode,
+    });
   }
 
   async addQuestionNote(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
@@ -1026,6 +1102,300 @@ class MySqlRepository implements StudyRepository {
     return { notes, feedback, comments };
   }
 
+  async getWrongBookSummary(userId: number): Promise<WrongBookSummary> {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT COUNT(*) AS total_wrong_count,
+              COALESCE(SUM(CASE WHEN DATE(answer_stats.last_wrong_at) = CURRENT_DATE THEN 1 ELSE 0 END), 0) AS today_wrong_count,
+              COALESCE(SUM(CASE WHEN answer_stats.total_wrong_count >= 2 OR COALESCE(uqs.wrong_count, 0) >= 2 THEN 1 ELSE 0 END), 0) AS repeated_wrong_count,
+              COALESCE(SUM(CASE WHEN uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW() AND COALESCE(uqs.mastery, '') <> '掌握' THEN 1 ELSE 0 END), 0) AS due_review_count,
+              COALESCE(SUM(CASE WHEN uqs.mastery = '掌握' AND COALESCE(uqs.wrong_count, 0) = 0 THEN 1 ELSE 0 END), 0) AS mastered_count,
+              COALESCE(SUM(CASE WHEN ${highFrequencyExistsSql()} THEN 1 ELSE 0 END), 0) AS high_frequency_wrong_count
+       FROM questions q
+       JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       JOIN (
+         SELECT question_id,
+                COALESCE(SUM(CASE WHEN is_correct = 0 THEN 1 ELSE 0 END), 0) AS total_wrong_count,
+                MAX(CASE WHEN is_correct = 0 THEN answered_at ELSE NULL END) AS last_wrong_at
+         FROM answer_records
+         WHERE user_id = ?
+         GROUP BY question_id
+       ) answer_stats ON answer_stats.question_id = q.id
+       WHERE answer_stats.total_wrong_count > 0`,
+      [userId, userId]
+    );
+    const row = rows[0] ?? {};
+    return createWrongBookSummary({
+      totalWrongCount: Number(row.total_wrong_count ?? 0),
+      todayWrongCount: Number(row.today_wrong_count ?? 0),
+      repeatedWrongCount: Number(row.repeated_wrong_count ?? 0),
+      dueReviewCount: Number(row.due_review_count ?? 0),
+      masteredCount: Number(row.mastered_count ?? 0),
+      highFrequencyWrongCount: Number(row.high_frequency_wrong_count ?? 0),
+    });
+  }
+
+  async listWrongBookQuestions(input: ListWrongBookQuestionsInput): Promise<WrongQuestionCard[]> {
+    const rows = await this.queryWrongBookRows({
+      userId: input.userId,
+      category: input.category ?? 'all',
+      limit: normalizeWrongBookLimit(input.limit),
+      offset: normalizeWrongBookOffset(input.offset),
+    });
+    return this.mapWrongBookRows(input.userId, rows);
+  }
+
+  async getWrongBookQuestionDetail(userId: number, questionId: number): Promise<WrongBookQuestionDetail | null> {
+    const rows = await this.queryWrongBookRows({
+      userId,
+      category: 'all',
+      limit: 1,
+      offset: 0,
+      questionId,
+    });
+    const card = (await this.mapWrongBookRows(userId, rows))[0];
+    if (!card) {
+      return null;
+    }
+
+    const question = await this.getQuestion(userId, questionId);
+    if (!question) {
+      return null;
+    }
+
+    const [attemptRows, reasonRows] = await Promise.all([
+      queryRows(
+        this.pool,
+        `SELECT id, submitted_answer, is_correct, elapsed_seconds, source, answered_at
+         FROM answer_records
+         WHERE user_id = ? AND question_id = ?
+         ORDER BY answered_at DESC, id DESC`,
+        [userId, questionId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT id, question_id, answer_record_id, reason_type, reason_source, created_at
+         FROM wrong_reason_records
+         WHERE user_id = ? AND question_id = ?
+         ORDER BY created_at DESC, id DESC`,
+        [userId, questionId]
+      ),
+    ]);
+    const referenceAnswer = normalizeReferenceAnswer(question.referenceAnswer, question.type);
+    const attemptHistory: WrongAttemptHistory[] = attemptRows.map((row) => ({
+      attemptId: Number(row.id),
+      submittedAnswer: parseJsonStringArray(row.submitted_answer),
+      correctAnswer: referenceAnswer.values,
+      isCorrect: Boolean(row.is_correct),
+      durationSeconds: Number(row.elapsed_seconds ?? 0),
+      source: String(row.source ?? ''),
+      createdAt: dateToIso(row.answered_at),
+    }));
+
+    return {
+      ...card,
+      question,
+      attemptHistory,
+      reasonRecords: reasonRows.map(mapWrongReasonRecord),
+      recommendation: createWrongBookRecommendation(card.wrongStatus, card.nextReviewAt),
+    };
+  }
+
+  async markWrongReason(input: MarkWrongReasonInput): Promise<WrongReasonRecord> {
+    const questionRows = await queryRows(this.pool, 'SELECT id FROM questions WHERE id = ? LIMIT 1', [input.questionId]);
+    if (!questionRows[0]) {
+      throw new NotFoundError('题目不存在');
+    }
+
+    const attemptId = input.attemptId ?? null;
+    if (attemptId !== null) {
+      const attemptRows = await queryRows(
+        this.pool,
+        'SELECT id FROM answer_records WHERE id = ? AND user_id = ? AND question_id = ? LIMIT 1',
+        [attemptId, input.userId, input.questionId]
+      );
+      if (!attemptRows[0]) {
+        throw new BadRequestError('答题记录不存在');
+      }
+    }
+
+    const [result] = await this.pool.execute<ResultSetHeader>(
+      `INSERT INTO wrong_reason_records (user_id, question_id, answer_record_id, reason_type, reason_source)
+       VALUES (?, ?, ?, ?, 'USER_MARKED')`,
+      [input.userId, input.questionId, attemptId, input.reasonType]
+    );
+    const rows = await queryRows(
+      this.pool,
+      `SELECT id, question_id, answer_record_id, reason_type, reason_source, created_at
+       FROM wrong_reason_records
+       WHERE id = ?`,
+      [result.insertId]
+    );
+    return mapWrongReasonRecord(rows[0]!);
+  }
+
+  private async queryWrongBookRows(input: {
+    userId: number;
+    category: NonNullable<ListWrongBookQuestionsInput['category']>;
+    limit: number;
+    offset: number;
+    questionId?: number;
+  }): Promise<DbRow[]> {
+    const whereClauses = ['answer_stats.total_wrong_count > 0'];
+    const params: unknown[] = [input.userId, input.userId];
+    if (input.questionId) {
+      whereClauses.push('q.id = ?');
+      params.push(input.questionId);
+    }
+    if (input.category === 'today') {
+      whereClauses.push('DATE(answer_stats.last_wrong_at) = CURRENT_DATE');
+    }
+    if (input.category === 'repeated') {
+      whereClauses.push('(answer_stats.total_wrong_count >= 2 OR COALESCE(uqs.wrong_count, 0) >= 2)');
+    }
+    if (input.category === 'dueReview') {
+      whereClauses.push("uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW() AND COALESCE(uqs.mastery, '') <> '掌握'");
+    }
+    if (input.category === 'mastered') {
+      whereClauses.push("uqs.mastery = '掌握' AND COALESCE(uqs.wrong_count, 0) = 0");
+    }
+    if (input.category === 'highFrequency') {
+      whereClauses.push(highFrequencyExistsSql());
+    }
+    params.push(limitSqlNumber(input.limit), limitSqlNumber(input.offset));
+
+    return queryRows(
+      this.pool,
+      `SELECT q.id AS question_id,
+              q.question_number,
+              q.type,
+              q.question_text,
+              q.question_html,
+              q.difficulty,
+              q.source_type,
+              c.name AS chapter_name,
+              kp.name AS knowledge_point_name,
+              uqs.mastery,
+              uqs.review_level,
+              uqs.next_review_at,
+              COALESCE(uqs.wrong_count, 0) AS continuous_wrong_count,
+              answer_stats.total_wrong_count,
+              answer_stats.last_wrong_at,
+              answer_stats.last_correct_at
+       FROM questions q
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+       JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       JOIN (
+         SELECT question_id,
+                COALESCE(SUM(CASE WHEN is_correct = 0 THEN 1 ELSE 0 END), 0) AS total_wrong_count,
+                MAX(CASE WHEN is_correct = 0 THEN answered_at ELSE NULL END) AS last_wrong_at,
+                MAX(CASE WHEN is_correct = 1 THEN answered_at ELSE NULL END) AS last_correct_at
+         FROM answer_records
+         WHERE user_id = ?
+         GROUP BY question_id
+       ) answer_stats ON answer_stats.question_id = q.id
+       WHERE ${whereClauses.join(' AND ')}
+       ORDER BY
+         CASE
+           WHEN COALESCE(uqs.wrong_count, 0) >= 3 OR (answer_stats.total_wrong_count >= 3 AND uqs.mastery = '不会') THEN 90
+           WHEN uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW() AND COALESCE(uqs.mastery, '') <> '掌握' THEN 85
+           WHEN answer_stats.total_wrong_count >= 2 OR COALESCE(uqs.wrong_count, 0) >= 2 THEN 70
+           ELSE 50
+         END DESC,
+         answer_stats.last_wrong_at DESC,
+         q.question_number ASC
+       LIMIT ? OFFSET ?`,
+      params
+    );
+  }
+
+  private async mapWrongBookRows(userId: number, rows: DbRow[]): Promise<WrongQuestionCard[]> {
+    const questionIds = rows.map((row) => Number(row.question_id));
+    const [tagsByQuestion, continuousCorrectCounts] = await Promise.all([
+      this.loadTags(questionIds),
+      this.loadContinuousCorrectCounts(userId, questionIds),
+    ]);
+    return rows.map((row) => {
+      const questionId = Number(row.question_id);
+      const tags = tagsByQuestion.get(questionId) ?? [];
+      const state: QuestionState = {
+        questionId,
+        isFavorite: false,
+        isImportant: false,
+        mastery: row.mastery ? String(row.mastery) as MasteryState : null,
+        reviewLevel: Number(row.review_level ?? 0),
+        nextReviewAt: row.next_review_at ? dateToIso(row.next_review_at) : null,
+        wrongCount: Number(row.continuous_wrong_count ?? 0),
+        correctCount: 0,
+        answeredCount: 0,
+        lastAnsweredAt: null,
+      };
+      const question = createWrongBookStudyQuestion(row, tags, state);
+      const totalWrongCount = Number(row.total_wrong_count ?? 0);
+      const continuousCorrectCount = continuousCorrectCounts.get(questionId) ?? 0;
+      const wrongStatus = resolveWrongStatus({
+        state,
+        totalWrongCount,
+        continuousCorrectCount,
+      });
+      return {
+        questionId,
+        questionNumber: question.questionNumber,
+        stemSummary: createWrongQuestionStemSummary(question),
+        questionType: question.type,
+        chapterName: question.chapter,
+        knowledgePointName: question.knowledgePoint,
+        wrongCount: totalWrongCount,
+        continuousWrongCount: state.wrongCount,
+        continuousCorrectCount,
+        masteryLevel: state.reviewLevel,
+        wrongStatus,
+        reviewPriority: resolveWrongReviewPriority(wrongStatus),
+        nextReviewAt: state.nextReviewAt,
+        lastWrongAt: row.last_wrong_at ? dateToIso(row.last_wrong_at) : null,
+        lastCorrectAt: row.last_correct_at ? dateToIso(row.last_correct_at) : null,
+        tags,
+      };
+    });
+  }
+
+  private async loadContinuousCorrectCounts(userId: number, questionIds: number[]): Promise<Map<number, number>> {
+    const uniqueQuestionIds = [...new Set(questionIds)].filter((questionId) => Number.isFinite(questionId));
+    const continuousCorrectCounts = new Map(uniqueQuestionIds.map((questionId) => [questionId, 0]));
+    if (uniqueQuestionIds.length === 0) {
+      return continuousCorrectCounts;
+    }
+
+    const rows = await queryRows(
+      this.pool,
+      `SELECT question_id, is_correct
+       FROM answer_records
+       WHERE user_id = ? AND question_id IN (${uniqueQuestionIds.map(() => '?').join(',')})
+       ORDER BY question_id ASC, answered_at DESC, id DESC`,
+      [userId, ...uniqueQuestionIds]
+    );
+    const closedQuestionIds = new Set<number>();
+    const answerCorrectnessByQuestion = new Map<number, boolean[]>();
+    for (const row of rows) {
+      const questionId = Number(row.question_id);
+      if (closedQuestionIds.has(questionId)) {
+        continue;
+      }
+      const answerCorrectness = answerCorrectnessByQuestion.get(questionId) ?? [];
+      const isCorrect = Boolean(row.is_correct);
+      answerCorrectness.push(isCorrect);
+      if (!isCorrect) {
+        closedQuestionIds.add(questionId);
+      }
+      answerCorrectnessByQuestion.set(questionId, answerCorrectness);
+    }
+    for (const [questionId, answerCorrectnessNewestFirst] of answerCorrectnessByQuestion) {
+      continuousCorrectCounts.set(questionId, countContinuousCorrectFromNewestFirst(answerCorrectnessNewestFirst));
+    }
+    return continuousCorrectCounts;
+  }
+
   private async recordAnswer(input: {
     userId: number;
     questionId: number;
@@ -1041,6 +1411,13 @@ class MySqlRepository implements StudyRepository {
     }
 
     const result = judgeAnswer(question.type, normalizeReferenceAnswer(question.referenceAnswer, question.type), input.answers);
+    const answerJudgement: ExamAnswerJudgement = {
+      questionId: input.questionId,
+      questionType: question.type,
+      submittedAnswers: input.answers,
+      elapsedSeconds: input.elapsedSeconds,
+      result,
+    };
     const state = await withTransaction(this.pool, async (connection) => {
       await this.ensureQuestionState(input.userId, input.questionId, connection);
       await this.applyAnswerCounters(input.userId, input.questionId, result.isCorrect, connection);
@@ -1048,14 +1425,10 @@ class MySqlRepository implements StudyRepository {
         input.userId,
         input.source,
         input.sessionId,
-        [{
-          questionId: input.questionId,
-          submittedAnswers: input.answers,
-          elapsedSeconds: input.elapsedSeconds,
-          result,
-        }],
+        [answerJudgement],
         connection
       );
+      await this.insertInferredWrongReasonRecords(input.userId, [answerJudgement], connection);
       await this.updateLearningStateFromAnswer(input.userId, input.questionId, connection);
       return this.getQuestionState(input.userId, input.questionId, connection);
     });
@@ -1105,6 +1478,65 @@ class MySqlRepository implements StudyRepository {
         answerJudgement.elapsedSeconds,
       ])
     );
+  }
+
+  private async insertInferredWrongReasonRecords(
+    userId: number,
+    answerJudgements: ExamAnswerJudgement[],
+    executor: DbExecutor = this.pool
+  ): Promise<void> {
+    const rows: unknown[][] = [];
+    for (const answerJudgement of answerJudgements) {
+      if (answerJudgement.result.isCorrect) {
+        continue;
+      }
+      const repeatedSameWrongAnswer = await this.hasRepeatedSameWrongAnswer(
+        userId,
+        answerJudgement.questionId,
+        answerJudgement.result.submittedValues,
+        executor
+      );
+      rows.push([
+        userId,
+        answerJudgement.questionId,
+        null,
+        inferWrongReasonType({
+          questionType: answerJudgement.questionType,
+          submittedAnswers: answerJudgement.result.submittedValues,
+          correctAnswers: answerJudgement.result.referenceValues,
+          elapsedSeconds: answerJudgement.elapsedSeconds,
+          repeatedSameWrongAnswer,
+        }),
+        'SYSTEM_INFERRED',
+      ]);
+    }
+
+    await executeBulkInsert(
+      executor,
+      'INSERT INTO wrong_reason_records (user_id, question_id, answer_record_id, reason_type, reason_source)',
+      rows
+    );
+  }
+
+  private async hasRepeatedSameWrongAnswer(
+    userId: number,
+    questionId: number,
+    submittedAnswers: string[],
+    executor: DbExecutor = this.pool
+  ): Promise<boolean> {
+    const rows = await queryRows(
+      executor,
+      `SELECT submitted_answer
+       FROM answer_records
+       WHERE user_id = ? AND question_id = ? AND is_correct = 0
+       ORDER BY answered_at DESC, id DESC
+       LIMIT 8`,
+      [userId, questionId]
+    );
+    const sameWrongAnswerCount = rows.filter((row) => (
+      answersHaveSameValues(parseJsonStringArray(row.submitted_answer), submittedAnswers)
+    )).length;
+    return sameWrongAnswerCount >= 2;
   }
 
   private async insertExamAnswers(examId: number, answerJudgements: ExamAnswerJudgement[], executor: DbExecutor = this.pool): Promise<void> {
@@ -1242,6 +1674,9 @@ class MySqlRepository implements StudyRepository {
   }
 
   private async selectPracticeQuestionIds(input: CreatePracticeInput, limit: number): Promise<number[]> {
+    if (input.questionIds && input.questionIds.length > 0) {
+      return this.selectExplicitPracticeQuestionIds(input.questionIds, limit);
+    }
     if (input.mode === 'sequential') {
       return this.selectSequentialPracticeQuestionIds(input, limit);
     }
@@ -1259,6 +1694,25 @@ class MySqlRepository implements StudyRepository {
        ORDER BY ${orderBy}
        LIMIT ?`,
       [input.userId, ...filters.params, limitSqlNumber(limit)]
+    );
+    return rows.map((row) => Number(row.id));
+  }
+
+  private async selectExplicitPracticeQuestionIds(questionIds: number[], limit: number): Promise<number[]> {
+    const uniqueQuestionIds = [...new Set(questionIds)].filter((questionId) => Number.isFinite(questionId));
+    if (uniqueQuestionIds.length === 0) {
+      return [];
+    }
+    const normalizedLimit = limitSqlNumber(limit);
+    const placeholders = uniqueQuestionIds.map(() => '?').join(',');
+    const rows = await queryRows(
+      this.pool,
+      `SELECT q.id
+       FROM questions q
+       WHERE q.id IN (${placeholders})
+       ORDER BY FIELD(q.id, ${placeholders})
+       LIMIT ?`,
+      [...uniqueQuestionIds, ...uniqueQuestionIds, normalizedLimit]
     );
     return rows.map((row) => Number(row.id));
   }
@@ -1286,6 +1740,10 @@ class MySqlRepository implements StudyRepository {
     const whereClauses: string[] = [];
     const params: unknown[] = [];
 
+    if ('questionId' in input && input.questionId) {
+      whereClauses.push('q.id = ?');
+      params.push(input.questionId);
+    }
     if (input.chapter) {
       whereClauses.push('c.name = ?');
       params.push(input.chapter);
@@ -1438,6 +1896,48 @@ class MySqlRepository implements StudyRepository {
     );
     const hydratedQuestions = await this.hydrateQuestions(userId, rows);
     return new Map(hydratedQuestions.map((question) => [question.id, question]));
+  }
+
+  private async loadTodayReviewPlanCandidates(userId: number): Promise<ReviewPlanQuestionCandidate[]> {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT q.*, c.name AS chapter_name, kp.name AS knowledge_point_name,
+              COALESCE(answer_stats.total_wrong_count, 0) AS total_wrong_count,
+              answer_stats.last_wrong_at,
+              answer_stats.last_correct_at
+       FROM questions q
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       LEFT JOIN (
+         SELECT question_id,
+                SUM(CASE WHEN is_correct = 0 THEN 1 ELSE 0 END) AS total_wrong_count,
+                MAX(CASE WHEN is_correct = 0 THEN answered_at ELSE NULL END) AS last_wrong_at,
+                MAX(CASE WHEN is_correct = 1 THEN answered_at ELSE NULL END) AS last_correct_at
+         FROM answer_records
+         WHERE user_id = ?
+         GROUP BY question_id
+       ) answer_stats ON answer_stats.question_id = q.id
+       WHERE COALESCE(answer_stats.total_wrong_count, 0) > 0
+          OR COALESCE(uqs.wrong_count, 0) > 0
+          OR COALESCE(uqs.is_important, 0) = 1
+          OR uqs.mastery IN ('不会', '模糊', '掌握')
+          OR uqs.next_review_at IS NOT NULL
+          OR ${highFrequencyExistsSql()}
+       ORDER BY q.question_number ASC`,
+      [userId, userId]
+    );
+    const rowsByQuestionId = new Map(rows.map((row) => [Number(row.id), row]));
+    const questions = await this.hydrateQuestions(userId, rows);
+    return questions.map((question) => {
+      const row = rowsByQuestionId.get(question.id) ?? {};
+      return {
+        question,
+        totalWrongCount: Number(row.total_wrong_count ?? 0),
+        lastWrongAt: row.last_wrong_at ? dateToIso(row.last_wrong_at) : null,
+        lastCorrectAt: row.last_correct_at ? dateToIso(row.last_correct_at) : null,
+      };
+    });
   }
 
   private async hydrateQuestions(userId: number, questionRows: DbRow[]): Promise<StudyQuestion[]> {
@@ -2082,6 +2582,17 @@ function parseJsonNumberArray(value: unknown): number[] {
   return parsedValue.map((item) => Number(item)).filter((item) => Number.isFinite(item));
 }
 
+function parseJsonStringArray(value: unknown): string[] {
+  if (typeof value !== 'string') {
+    return [];
+  }
+  const parsedValue = safeJsonParse(value) as unknown;
+  if (!Array.isArray(parsedValue)) {
+    return [];
+  }
+  return parsedValue.map((item) => String(item)).filter((item) => item.length > 0);
+}
+
 function createDefaultState(questionId: number): QuestionState {
   return {
     questionId,
@@ -2235,6 +2746,41 @@ function mapInteraction(row: DbRow): QuestionInteraction {
     questionId: Number(row.question_id),
     content: String(row.content),
     createdAt: dateToIso(row.created_at)
+  };
+}
+
+function mapWrongReasonRecord(row: DbRow): WrongReasonRecord {
+  return {
+    id: Number(row.id),
+    questionId: Number(row.question_id),
+    attemptId: row.answer_record_id === null || row.answer_record_id === undefined ? null : Number(row.answer_record_id),
+    reasonType: String(row.reason_type) as WrongReasonType,
+    reasonSource: String(row.reason_source) as WrongReasonRecord['reasonSource'],
+    createdAt: dateToIso(row.created_at),
+  };
+}
+
+function createWrongBookStudyQuestion(row: DbRow, tags: string[], state: QuestionState): StudyQuestion {
+  return {
+    id: Number(row.question_id),
+    questionNumber: Number(row.question_number),
+    type: String(row.type) as Question['type'],
+    question: String(row.question_text),
+    questionHtml: String(row.question_html ?? row.question_text),
+    options: [],
+    referenceAnswer: '',
+    answerText: '',
+    answerHtml: '',
+    explanation: '',
+    explanationHtml: '',
+    answerConstraint: null,
+    images: [],
+    chapter: String(row.chapter_name),
+    knowledgePoint: String(row.knowledge_point_name),
+    difficulty: String(row.difficulty ?? ''),
+    source: String(row.source_type ?? '章节题'),
+    tags,
+    state,
   };
 }
 

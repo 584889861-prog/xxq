@@ -12,6 +12,8 @@ import type {
   ExamAnswerInput,
   ExamReport,
   ExamSession,
+  ListWrongBookQuestionsInput,
+  MarkWrongReasonInput,
   MasteryState,
   PracticeSession,
   QuestionInteraction,
@@ -20,6 +22,8 @@ import type {
   RepositorySeedQuestion,
   SearchQuestionsInput,
   StudyBaseLevel,
+  TodayReviewPlan,
+  GetTodayReviewPlanInput,
   StudyPlanIntensity,
   StudyQuestion,
   StudyPlan,
@@ -27,17 +31,41 @@ import type {
   StudyStats,
   TodayStudyTask,
   UpsertStudyPlanInput,
-  UpdateQuestionInput
+  UpdateQuestionInput,
+  WrongAttemptHistory,
+  WrongBookQuestionDetail,
+  WrongBookSummary,
+  WrongQuestionCard,
+  WrongReasonRecord
 } from './repository.js';
+import {
+  buildTodayReviewPlan,
+  type ReviewPlanQuestionCandidate,
+} from './review-plan.js';
 import {
   resolveReviewStateAfterAnswer,
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
+import { buildStudyGoalInsights } from './study-goal.js';
 import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
 import {
   buildWeakTrainingRecommendations,
   type WeakTrainingSourceStats,
 } from './weak-training.js';
+import {
+  answersHaveSameValues,
+  countContinuousCorrectFromNewestFirst,
+  createLocalDateKey,
+  createWrongBookRecommendation,
+  createWrongBookSummary,
+  createWrongQuestionStemSummary,
+  inferWrongReasonType,
+  isWrongBookQuestionInCategory,
+  normalizeWrongBookLimit,
+  normalizeWrongBookOffset,
+  resolveWrongReviewPriority,
+  resolveWrongStatus,
+} from './wrong-book.js';
 
 interface CreateMemoryRepositoryInput {
   username: string;
@@ -46,12 +74,18 @@ interface CreateMemoryRepositoryInput {
 }
 
 interface InternalAnswerRecord {
+  id: number;
   userId: number;
   questionId: number;
+  submittedAnswer: string[];
   isCorrect: boolean;
   elapsedSeconds: number;
   answeredAt: Date;
   source: 'practice' | 'exam';
+}
+
+interface InternalWrongReasonRecord extends WrongReasonRecord {
+  userId: number;
 }
 
 interface InternalExamSession extends ExamSession {
@@ -95,10 +129,13 @@ class MemoryRepository implements StudyRepository {
   private readonly feedback: QuestionInteraction[] = [];
   private readonly comments: QuestionInteraction[] = [];
   private readonly answerRecords: InternalAnswerRecord[] = [];
+  private readonly wrongReasonRecords: InternalWrongReasonRecord[] = [];
   private studyPlan: StudyPlan | null = null;
   private nextPracticeSessionId = 1;
   private nextExamSessionId = 1;
   private nextInteractionId = 1;
+  private nextAnswerRecordId = 1;
+  private nextWrongReasonRecordId = 1;
 
   constructor(
     username: string,
@@ -212,65 +249,77 @@ class MemoryRepository implements StudyRepository {
   async createPracticeSession(input: CreatePracticeInput): Promise<PracticeSession> {
     let selectedQuestions = this.getAllQuestionsForUser(input.userId);
 
-    if (input.mode === 'chapter' && input.chapter) {
-      selectedQuestions = selectedQuestions.filter((question) => question.chapter === input.chapter);
-    }
-    selectedQuestions = this.applyQuestionFilters(selectedQuestions, input);
-    if (input.mode === 'wrong') {
-      selectedQuestions = selectedQuestions.filter((question) => question.state.wrongCount > 0);
-    }
-    if (input.mode === 'favorite') {
-      selectedQuestions = selectedQuestions.filter((question) => question.state.isFavorite);
-    }
-    if (input.mode === 'knowledge' && input.knowledgePoint) {
-      selectedQuestions = selectedQuestions.filter((question) => question.knowledgePoint === input.knowledgePoint);
-    }
-    if (input.mode === 'unattempted') {
-      selectedQuestions = selectedQuestions.filter((question) => question.state.answeredCount === 0);
-    }
-    if (input.mode === 'highFrequency') {
-      selectedQuestions = selectedQuestions.filter((question) => question.tags.includes('高频'));
-    }
-    if (input.mode === 'highFrequencyWrong') {
-      selectedQuestions = selectedQuestions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
-    }
-    if (input.mode === 'reviewDue') {
-      selectedQuestions = selectedQuestions.filter((question) => isReviewDue(question.state));
-    }
-    if (input.mode === 'reviewSoon') {
-      selectedQuestions = selectedQuestions.filter((question) => isReviewSoon(question.state));
-    }
-    if (input.mode === 'cramPack') {
+    if (input.questionIds && input.questionIds.length > 0) {
+      const explicitQuestionOrder = new Map(input.questionIds.map((questionId, index) => [questionId, index]));
       selectedQuestions = selectedQuestions
-        .filter(isCramPackQuestion)
-        .sort(compareCramPackPriority);
-    }
-    if (input.mode === 'repeat') {
-      selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
-    }
-    if (input.type) {
-      selectedQuestions = selectedQuestions.filter((question) => question.type === input.type);
-    }
-    if (input.difficulty) {
-      selectedQuestions = selectedQuestions.filter((question) => question.difficulty === input.difficulty);
-    }
-    if (input.skipMastered) {
-      selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
-    }
-    if (input.mode === 'sequential') {
-      const practiceAnsweredQuestionIds = new Set(
-        this.answerRecords
-          .filter((record) => record.userId === input.userId && record.source === ANSWER_SOURCE_PRACTICE)
-          .map((record) => record.questionId)
-      );
-      selectedQuestions = [...selectedQuestions].sort((leftQuestion, rightQuestion) => {
-        const leftQuestionWasAnswered = practiceAnsweredQuestionIds.has(leftQuestion.id) ? 1 : 0;
-        const rightQuestionWasAnswered = practiceAnsweredQuestionIds.has(rightQuestion.id) ? 1 : 0;
-        return leftQuestionWasAnswered - rightQuestionWasAnswered || leftQuestion.id - rightQuestion.id;
-      });
-    }
-    if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue' || input.mode === 'reviewSoon') {
-      selectedQuestions = shuffleQuestions(selectedQuestions);
+        .filter((question) => explicitQuestionOrder.has(question.id))
+        .sort((leftQuestion, rightQuestion) => (
+          (explicitQuestionOrder.get(leftQuestion.id) ?? 0) - (explicitQuestionOrder.get(rightQuestion.id) ?? 0)
+        ));
+    } else {
+      if (input.questionId) {
+        selectedQuestions = selectedQuestions.filter((question) => question.id === input.questionId);
+      }
+      if (input.mode === 'chapter' && input.chapter) {
+        selectedQuestions = selectedQuestions.filter((question) => question.chapter === input.chapter);
+      }
+      selectedQuestions = this.applyQuestionFilters(selectedQuestions, input);
+      if (input.mode === 'wrong') {
+        selectedQuestions = selectedQuestions.filter((question) => question.state.wrongCount > 0);
+      }
+      if (input.mode === 'favorite') {
+        selectedQuestions = selectedQuestions.filter((question) => question.state.isFavorite);
+      }
+      if (input.mode === 'knowledge' && input.knowledgePoint) {
+        selectedQuestions = selectedQuestions.filter((question) => question.knowledgePoint === input.knowledgePoint);
+      }
+      if (input.mode === 'unattempted') {
+        selectedQuestions = selectedQuestions.filter((question) => question.state.answeredCount === 0);
+      }
+      if (input.mode === 'highFrequency') {
+        selectedQuestions = selectedQuestions.filter((question) => question.tags.includes('高频'));
+      }
+      if (input.mode === 'highFrequencyWrong') {
+        selectedQuestions = selectedQuestions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0);
+      }
+      if (input.mode === 'reviewDue') {
+        selectedQuestions = selectedQuestions.filter((question) => isReviewDue(question.state));
+      }
+      if (input.mode === 'reviewSoon') {
+        selectedQuestions = selectedQuestions.filter((question) => isReviewSoon(question.state));
+      }
+      if (input.mode === 'cramPack') {
+        selectedQuestions = selectedQuestions
+          .filter(isCramPackQuestion)
+          .sort(compareCramPackPriority);
+      }
+      if (input.mode === 'repeat') {
+        selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
+      }
+      if (input.type) {
+        selectedQuestions = selectedQuestions.filter((question) => question.type === input.type);
+      }
+      if (input.difficulty) {
+        selectedQuestions = selectedQuestions.filter((question) => question.difficulty === input.difficulty);
+      }
+      if (input.skipMastered) {
+        selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
+      }
+      if (input.mode === 'sequential') {
+        const practiceAnsweredQuestionIds = new Set(
+          this.answerRecords
+            .filter((record) => record.userId === input.userId && record.source === ANSWER_SOURCE_PRACTICE)
+            .map((record) => record.questionId)
+        );
+        selectedQuestions = [...selectedQuestions].sort((leftQuestion, rightQuestion) => {
+          const leftQuestionWasAnswered = practiceAnsweredQuestionIds.has(leftQuestion.id) ? 1 : 0;
+          const rightQuestionWasAnswered = practiceAnsweredQuestionIds.has(rightQuestion.id) ? 1 : 0;
+          return leftQuestionWasAnswered - rightQuestionWasAnswered || leftQuestion.id - rightQuestion.id;
+        });
+      }
+      if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue' || input.mode === 'reviewSoon') {
+        selectedQuestions = shuffleQuestions(selectedQuestions);
+      }
     }
 
     const defaultLimit = input.mode === 'cramPack' ? PRACTICE_LIMITS.CRAM_PACK_MAX : selectedQuestions.length;
@@ -321,10 +370,18 @@ class MemoryRepository implements StudyRepository {
   }
 
   async resetPracticeProgress(userId: number): Promise<void> {
+    const removedAnswerRecordIds = new Set<number>();
     for (let index = this.answerRecords.length - 1; index >= 0; index -= 1) {
       const answerRecord = this.answerRecords[index];
       if (answerRecord?.userId === userId && answerRecord.source === ANSWER_SOURCE_PRACTICE) {
+        removedAnswerRecordIds.add(answerRecord.id);
         this.answerRecords.splice(index, 1);
+      }
+    }
+    for (let index = this.wrongReasonRecords.length - 1; index >= 0; index -= 1) {
+      const reasonRecord = this.wrongReasonRecords[index];
+      if (reasonRecord?.userId === userId && reasonRecord.attemptId !== null && removedAnswerRecordIds.has(reasonRecord.attemptId)) {
+        this.wrongReasonRecords.splice(index, 1);
       }
     }
     for (const [sessionId, sessionUserId] of this.practiceSessionOwners) {
@@ -576,6 +633,12 @@ class MemoryRepository implements StudyRepository {
       .sort((leftExam, rightExam) => Date.parse(rightExam.submittedAt ?? '') - Date.parse(leftExam.submittedAt ?? ''))
       .at(0);
     const latestExamScore = latestExamSession?.reports?.score ?? null;
+    const submittedExamScores = [...this.examSessions.values()]
+      .filter((examSession) => examSession.userId === userId && examSession.submittedAt && examSession.reports)
+      .map((examSession) => examSession.reports?.score ?? 0);
+    const averageExamScore = submittedExamScores.length > 0
+      ? Math.round(submittedExamScores.reduce((sum, score) => sum + score, 0) / submittedExamScores.length)
+      : null;
     const daysSinceLastExam = latestExamSession?.submittedAt ? calculateDaysSinceDateKey(latestExamSession.submittedAt.slice(0, 10)) : null;
     const yesterdayKey = createRelativeDateKey(1);
     const dailyProgressByDate = this.buildRecentAnswerProgress(userId, [todayKey, yesterdayKey]);
@@ -623,6 +686,35 @@ class MemoryRepository implements StudyRepository {
       sprintPlan,
       catchUpPlan,
     });
+    const stats = await this.getStats(userId);
+    const historicalWrongQuestionIds = new Set(
+      this.answerRecords
+        .filter((record) => record.userId === userId && !record.isCorrect)
+        .map((record) => record.questionId)
+    );
+    const masteredWrongQuestionCount = questions.filter((question) => (
+      historicalWrongQuestionIds.has(question.id)
+      && question.state.mastery === '掌握'
+      && question.state.wrongCount === 0
+    )).length;
+    const goalInsights = buildStudyGoalInsights({
+      plan,
+      stats,
+      remainingDays,
+      todayDueCount,
+      todayAnsweredCount,
+      yesterdayAnsweredCount,
+      unattemptedCount,
+      highFrequencyWrongCount,
+      historicalWrongQuestionCount: historicalWrongQuestionIds.size,
+      masteredWrongQuestionCount,
+      examCount,
+      latestExamScore,
+      averageExamScore,
+      dailyTasks,
+      sprintPlan,
+      catchUpPlan,
+    });
 
     return {
       examName: plan.examName,
@@ -630,6 +722,7 @@ class MemoryRepository implements StudyRepository {
       dailyQuestionGoal: plan.dailyGoal,
       remainingDays,
       isSprintMode: sprintPlan.isActive,
+      ...goalInsights,
       todayDueCount,
       todayAnsweredCount,
       yesterdayAnsweredCount,
@@ -652,6 +745,19 @@ class MemoryRepository implements StudyRepository {
     };
   }
 
+  async getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan> {
+    const questions = this.getAllQuestionsForUser(input.userId);
+    const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
+    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    return buildTodayReviewPlan({
+      plan,
+      remainingDays,
+      candidates: this.buildReviewPlanCandidates(input.userId, questions),
+      intensity: input.intensity,
+      mode: input.mode,
+    });
+  }
+
   async addQuestionNote(input: { userId: number; questionId: number; content: string }): Promise<QuestionInteraction> {
     return this.addInteraction(this.notes, input);
   }
@@ -670,6 +776,130 @@ class MemoryRepository implements StudyRepository {
       feedback: this.feedback.filter((item) => item.userId === userId && item.questionId === questionId),
       comments: this.comments.filter((item) => item.userId === userId && item.questionId === questionId)
     };
+  }
+
+  async getWrongBookSummary(userId: number): Promise<WrongBookSummary> {
+    const todayKey = createLocalDateKey(new Date());
+    const questionsById = new Map(this.getAllQuestionsForUser(userId).map((question) => [question.id, question]));
+    const wrongQuestionCards = this.buildWrongBookCards(userId);
+    return createWrongBookSummary({
+      totalWrongCount: wrongQuestionCards.length,
+      todayWrongCount: wrongQuestionCards.filter((card) => card.lastWrongAt?.startsWith(todayKey)).length,
+      repeatedWrongCount: wrongQuestionCards.filter((card) => card.wrongCount >= 2 || card.continuousWrongCount >= 2).length,
+      dueReviewCount: wrongQuestionCards.filter((card) => {
+        const question = questionsById.get(card.questionId);
+        return Boolean(question && isWrongBookQuestionInCategory({
+          category: 'dueReview',
+          question,
+          totalWrongCount: card.wrongCount,
+          continuousCorrectCount: card.continuousCorrectCount,
+          lastWrongAt: card.lastWrongAt,
+          todayKey,
+        }));
+      }).length,
+      masteredCount: wrongQuestionCards.filter((card) => {
+        const question = questionsById.get(card.questionId);
+        return Boolean(question && isWrongBookQuestionInCategory({
+          category: 'mastered',
+          question,
+          totalWrongCount: card.wrongCount,
+          continuousCorrectCount: card.continuousCorrectCount,
+          lastWrongAt: card.lastWrongAt,
+          todayKey,
+        }));
+      }).length,
+      highFrequencyWrongCount: wrongQuestionCards.filter((card) => card.tags.includes('高频')).length,
+    });
+  }
+
+  async listWrongBookQuestions(input: ListWrongBookQuestionsInput): Promise<WrongQuestionCard[]> {
+    const category = input.category ?? 'all';
+    const limit = normalizeWrongBookLimit(input.limit);
+    const offset = normalizeWrongBookOffset(input.offset);
+    const todayKey = createLocalDateKey(new Date());
+    const questionsById = new Map(this.getAllQuestionsForUser(input.userId).map((question) => [question.id, question]));
+    return this.buildWrongBookCards(input.userId)
+      .filter((card) => {
+        const question = questionsById.get(card.questionId);
+        return Boolean(question && isWrongBookQuestionInCategory({
+          category,
+          question,
+          totalWrongCount: card.wrongCount,
+          continuousCorrectCount: card.continuousCorrectCount,
+          lastWrongAt: card.lastWrongAt,
+          todayKey,
+        }));
+      })
+      .slice(offset, offset + limit);
+  }
+
+  async getWrongBookQuestionDetail(userId: number, questionId: number): Promise<WrongBookQuestionDetail | null> {
+    const question = this.getQuestionForUser(userId, questionId);
+    if (!question) {
+      return null;
+    }
+
+    const card = this.buildWrongQuestionCard(userId, question);
+    if (!card) {
+      return null;
+    }
+
+    const referenceAnswer = normalizeReferenceAnswer(question.referenceAnswer, question.type);
+    const attemptHistory: WrongAttemptHistory[] = this.getAnswerRecordsForQuestion(userId, questionId)
+      .map((answerRecord) => ({
+        attemptId: answerRecord.id,
+        submittedAnswer: answerRecord.submittedAnswer,
+        correctAnswer: referenceAnswer.values,
+        isCorrect: answerRecord.isCorrect,
+        durationSeconds: answerRecord.elapsedSeconds,
+        source: answerRecord.source,
+        createdAt: answerRecord.answeredAt.toISOString(),
+      }));
+    const reasonRecords = this.wrongReasonRecords
+      .filter((record) => record.userId === userId && record.questionId === questionId)
+      .sort((leftRecord, rightRecord) => rightRecord.createdAt.localeCompare(leftRecord.createdAt))
+      .map(({ userId: _userId, ...record }) => record);
+
+    return {
+      ...card,
+      question,
+      attemptHistory,
+      reasonRecords,
+      recommendation: createWrongBookRecommendation(card.wrongStatus, card.nextReviewAt),
+    };
+  }
+
+  async markWrongReason(input: MarkWrongReasonInput): Promise<WrongReasonRecord> {
+    const question = this.getQuestionForUser(input.userId, input.questionId);
+    if (!question) {
+      throw new NotFoundError('题目不存在');
+    }
+
+    const attemptId = input.attemptId ?? null;
+    if (attemptId !== null) {
+      const attemptExists = this.answerRecords.some((answerRecord) => (
+        answerRecord.id === attemptId
+        && answerRecord.userId === input.userId
+        && answerRecord.questionId === input.questionId
+      ));
+      if (!attemptExists) {
+        throw new BadRequestError('答题记录不存在');
+      }
+    }
+
+    const record: InternalWrongReasonRecord = {
+      id: this.nextWrongReasonRecordId,
+      userId: input.userId,
+      questionId: input.questionId,
+      attemptId,
+      reasonType: input.reasonType,
+      reasonSource: 'USER_MARKED',
+      createdAt: new Date().toISOString(),
+    };
+    this.nextWrongReasonRecordId += 1;
+    this.wrongReasonRecords.unshift(record);
+    const { userId: _userId, ...publicRecord } = record;
+    return publicRecord;
   }
 
   private recordAnswer(
@@ -696,15 +926,22 @@ class MemoryRepository implements StudyRepository {
       state.wrongCount += 1;
     }
 
+    const answeredAt = new Date();
     const answerRecord: InternalAnswerRecord = {
+      id: this.nextAnswerRecordId,
       userId,
       questionId,
+      submittedAnswer: result.submittedValues,
       isCorrect: result.isCorrect,
       elapsedSeconds,
-      answeredAt: new Date(),
+      answeredAt,
       source
     };
+    this.nextAnswerRecordId += 1;
     this.answerRecords.push(answerRecord);
+    if (!result.isCorrect) {
+      this.addInferredWrongReason(userId, question, answerRecord, result.referenceValues);
+    }
     updateLearningState(
       state,
       this.answerRecords.filter((record) => record.userId === userId && record.questionId === questionId)
@@ -715,6 +952,107 @@ class MemoryRepository implements StudyRepository {
       question: this.getQuestionForUser(userId, questionId)!,
       state
     };
+  }
+
+  private addInferredWrongReason(
+    userId: number,
+    question: StudyQuestion,
+    answerRecord: InternalAnswerRecord,
+    correctAnswers: string[]
+  ): void {
+    const priorWrongRecords = this.answerRecords.filter((record) => (
+      record.id !== answerRecord.id
+      && record.userId === userId
+      && record.questionId === answerRecord.questionId
+      && !record.isCorrect
+    ));
+    const repeatedSameWrongAnswer = priorWrongRecords.some((record) => (
+      answersHaveSameValues(record.submittedAnswer, answerRecord.submittedAnswer)
+    ));
+    this.wrongReasonRecords.unshift({
+      id: this.nextWrongReasonRecordId,
+      userId,
+      questionId: answerRecord.questionId,
+      attemptId: answerRecord.id,
+      reasonType: inferWrongReasonType({
+        questionType: question.type,
+        submittedAnswers: answerRecord.submittedAnswer,
+        correctAnswers,
+        elapsedSeconds: answerRecord.elapsedSeconds,
+        repeatedSameWrongAnswer,
+      }),
+      reasonSource: 'SYSTEM_INFERRED',
+      createdAt: answerRecord.answeredAt.toISOString(),
+    });
+    this.nextWrongReasonRecordId += 1;
+  }
+
+  private buildWrongBookCards(userId: number): WrongQuestionCard[] {
+    return this.getAllQuestionsForUser(userId)
+      .map((question) => this.buildWrongQuestionCard(userId, question))
+      .filter((card): card is WrongQuestionCard => Boolean(card))
+      .sort((leftCard, rightCard) => (
+        rightCard.reviewPriority - leftCard.reviewPriority
+        || Date.parse(rightCard.lastWrongAt ?? '') - Date.parse(leftCard.lastWrongAt ?? '')
+        || leftCard.questionNumber - rightCard.questionNumber
+      ));
+  }
+
+  private buildReviewPlanCandidates(userId: number, questions: StudyQuestion[]): ReviewPlanQuestionCandidate[] {
+    return questions.map((question) => {
+      const answerRecords = this.getAnswerRecordsForQuestion(userId, question.id);
+      return {
+        question,
+        totalWrongCount: answerRecords.filter((record) => !record.isCorrect).length,
+        lastWrongAt: answerRecords.find((record) => !record.isCorrect)?.answeredAt.toISOString() ?? null,
+        lastCorrectAt: answerRecords.find((record) => record.isCorrect)?.answeredAt.toISOString() ?? null,
+      };
+    });
+  }
+
+  private buildWrongQuestionCard(userId: number, question: StudyQuestion): WrongQuestionCard | null {
+    const answerRecords = this.getAnswerRecordsForQuestion(userId, question.id);
+    const totalWrongCount = answerRecords.filter((record) => !record.isCorrect).length;
+    if (totalWrongCount === 0) {
+      return null;
+    }
+
+    const answerCorrectnessNewestFirst = answerRecords.map((record) => record.isCorrect);
+    const continuousCorrectCount = countContinuousCorrectFromNewestFirst(answerCorrectnessNewestFirst);
+    const lastWrongAt = answerRecords.find((record) => !record.isCorrect)?.answeredAt.toISOString() ?? null;
+    const lastCorrectAt = answerRecords.find((record) => record.isCorrect)?.answeredAt.toISOString() ?? null;
+    const wrongStatus = resolveWrongStatus({
+      state: question.state,
+      totalWrongCount,
+      continuousCorrectCount,
+    });
+    return {
+      questionId: question.id,
+      questionNumber: question.questionNumber,
+      stemSummary: createWrongQuestionStemSummary(question),
+      questionType: question.type,
+      chapterName: question.chapter,
+      knowledgePointName: question.knowledgePoint,
+      wrongCount: totalWrongCount,
+      continuousWrongCount: question.state.wrongCount,
+      continuousCorrectCount,
+      masteryLevel: question.state.reviewLevel,
+      wrongStatus,
+      reviewPriority: resolveWrongReviewPriority(wrongStatus),
+      nextReviewAt: question.state.nextReviewAt,
+      lastWrongAt,
+      lastCorrectAt,
+      tags: question.tags,
+    };
+  }
+
+  private getAnswerRecordsForQuestion(userId: number, questionId: number): InternalAnswerRecord[] {
+    return this.answerRecords
+      .filter((record) => record.userId === userId && record.questionId === questionId)
+      .sort((leftRecord, rightRecord) => (
+        rightRecord.answeredAt.getTime() - leftRecord.answeredAt.getTime()
+        || rightRecord.id - leftRecord.id
+      ));
   }
 
   private rebuildQuestionStatesFromAnswerHistory(userId: number): void {
@@ -1018,6 +1356,9 @@ class MemoryRepository implements StudyRepository {
 
   private applyQuestionFilters<T extends StudyQuestion>(questions: T[], input: SearchQuestionsInput | CreatePracticeInput): T[] {
     let filteredQuestions = questions;
+    if ('questionId' in input && input.questionId) {
+      filteredQuestions = filteredQuestions.filter((question) => question.id === input.questionId);
+    }
     if (input.chapter) {
       filteredQuestions = filteredQuestions.filter((question) => question.chapter === input.chapter);
     }

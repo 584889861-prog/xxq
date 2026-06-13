@@ -213,7 +213,8 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     }
 
     if (viewName === 'wrong') {
-      await startPractice('wrong', '错题本');
+      setPracticeState(null);
+      openView(viewName);
       return;
     }
 

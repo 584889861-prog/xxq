@@ -1583,6 +1583,116 @@ section {
   margin-bottom: 18px;
 }
 
+.goalOverviewPanel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.goalCountdownCard,
+.goalProgressPanel,
+.goalStagePanel,
+.goalPredictionPanel,
+.goalAdvicePanel,
+.goalAdjustmentPanel {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.goalCountdownCard {
+  grid-row: span 2;
+}
+
+.goalCountdownCard span,
+.goalCountdownCard small,
+.goalProgressStats span,
+.goalStagePanel span,
+.goalStagePanel small,
+.goalPredictionPanel span,
+.goalPredictionPanel li,
+.goalAdviceItem span,
+.goalAdjustmentPanel span,
+.goalAdjustmentPanel small,
+.goalAdjustmentChanges span {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.goalCountdownCard strong {
+  color: #17212b;
+  font-size: 38px;
+  line-height: 1.05;
+}
+
+.goalPanelTitle {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.goalPanelTitle strong,
+.goalAdviceItem strong,
+.goalAdjustmentChanges strong {
+  min-width: 0;
+  color: #17212b;
+  overflow-wrap: anywhere;
+}
+
+.goalProgressStats,
+.goalObjectiveList,
+.goalAdjustmentChanges {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.goalPredictionPanel ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.goalAdviceList {
+  display: grid;
+  gap: 8px;
+}
+
+.goalAdviceItem {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.goalAdviceItem > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.goalAdjustmentPanel.active {
+  border-color: rgba(201, 121, 47, 0.42);
+  background: #fffaf4;
+}
+
+.goalAdjustmentChanges > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(22, 115, 111, 0.06);
+}
+
 .todayTaskHero {
   display: grid;
   grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
@@ -1737,6 +1847,372 @@ section {
   display: grid;
   justify-items: start;
   gap: 6px;
+}
+
+.wrongBookTaskPanel,
+.wrongBookPriorityPanel,
+.wrongBookCategoryPanel {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.wrongBookTaskPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.wrongBookTaskPanel > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.wrongBookTaskPanel span,
+.wrongBookTaskPanel small,
+.wrongQuestionCardMain > span,
+.wrongQuestionCardStats span,
+.wrongBookCategoryMeta span,
+.wrongHistoryItem span,
+.wrongHistoryItem small {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.wrongBookTaskPanel strong {
+  color: #17212b;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.wrongBookPriorityPanel h2 {
+  margin: 0 0 10px;
+  color: #17212b;
+  font-size: 18px;
+}
+
+.wrongBookPriorityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wrongBookCategoryPanel {
+  display: grid;
+  gap: 10px;
+}
+
+.wrongBookCategorySegmented {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.wrongBookCategoryMeta {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wrongBookList .ant-list-item {
+  padding: 0 0 12px;
+  border-block-end: 0;
+}
+
+.wrongQuestionCard {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 0.26fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.wrongQuestionCardMain {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.wrongQuestionCardTitle {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.wrongQuestionCardTitle strong {
+  min-width: 0;
+  color: #17212b;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.wrongQuestionCardTags,
+.wrongQuestionCardActions,
+.wrongReasonOptions,
+.wrongReasonRecords {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wrongQuestionCardStats {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+  font-size: 12px;
+}
+
+.wrongQuestionCardActions {
+  justify-content: flex-end;
+}
+
+.wrongBookDetail {
+  display: grid;
+  gap: 16px;
+}
+
+.wrongBookRecommendation {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 8px;
+  background: #f6f9ff;
+  color: #2563eb;
+}
+
+.wrongReasonPanel,
+.wrongHistoryPanel {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.wrongReasonPanel h3,
+.wrongHistoryPanel h3 {
+  margin: 0;
+  color: #17212b;
+  font-size: 16px;
+}
+
+.reviewTodayTaskPanel,
+.reviewTodayControls,
+.reviewPackGrid,
+.reviewReasonPanel {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.reviewTodayTaskPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.reviewTodayTaskPanel > div:first-child {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.reviewTodayTaskPanel span,
+.reviewTodayTaskPanel small,
+.reviewPackCard small,
+.reviewPackCardStats span,
+.reviewReasonMain span,
+.reviewReasonMain small,
+.reviewReasonMeta span {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.reviewTodayTaskPanel strong {
+  color: #17212b;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.reviewTodayActions {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.reviewTodayControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reviewTodayControls .ant-segmented {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.reviewTodayNotice {
+  margin-bottom: 16px;
+}
+
+.reviewPackGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reviewPackCard {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: space-between;
+  padding: 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.reviewPackCard.critical {
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.reviewPackCard.high {
+  border-color: rgba(201, 121, 47, 0.42);
+}
+
+.reviewPackCardHeader {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.reviewPackCardHeader > span {
+  width: 28px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #eef6f5;
+  color: #16736f;
+}
+
+.reviewPackCardHeader > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.reviewPackCard strong,
+.reviewReasonTitle strong,
+.reviewSectionTitle h2 {
+  color: #17212b;
+}
+
+.reviewPackCard strong {
+  font-size: 16px;
+}
+
+.reviewPackCardStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.reviewReasonPanel {
+  display: grid;
+  gap: 10px;
+}
+
+.reviewSectionTitle {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reviewSectionTitle h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.reviewReasonList .ant-list-item {
+  padding: 0 0 12px;
+  border-block-end: 0;
+}
+
+.reviewReasonItem {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(128px, 0.18fr);
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.reviewReasonMain {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.reviewReasonTitle {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.reviewReasonTitle strong {
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.reviewReasonMeta {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+  font-size: 12px;
+}
+
+.wrongHistoryItem {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.wrongHistoryItem strong {
+  color: #17212b;
 }
 
 .goalWizard {
@@ -3550,9 +4026,20 @@ section {
 .dark .todayTaskCountdown,
 .dark .todayTaskProgress,
 .dark .todayTaskReminder,
-.dark .todayTaskCard {
+.dark .todayTaskCard,
+.dark .goalCountdownCard,
+.dark .goalProgressPanel,
+.dark .goalStagePanel,
+.dark .goalPredictionPanel,
+.dark .goalAdvicePanel,
+.dark .goalAdjustmentPanel {
   background: #17212b;
   border-color: #2d3b48;
+}
+
+.dark .goalAdjustmentPanel.active {
+  background: #241d13;
+  border-color: rgba(201, 121, 47, 0.34);
 }
 
 .dark .todayTaskCard.completed {
@@ -3562,7 +4049,11 @@ section {
 .dark .todayTaskCountdown strong,
 .dark .todayTaskProgress strong,
 .dark .todayTaskReminder strong,
-.dark .todayTaskCardMain strong {
+.dark .todayTaskCardMain strong,
+.dark .goalCountdownCard strong,
+.dark .goalPanelTitle strong,
+.dark .goalAdviceItem strong,
+.dark .goalAdjustmentChanges strong {
   color: #e6edf3;
 }
 
@@ -3572,8 +4063,83 @@ section {
 .dark .todayTaskCardMain span,
 .dark .todayTaskCardMain small,
 .dark .todayTaskCardFooter span,
-.dark .todayTaskReminder span {
+.dark .todayTaskReminder span,
+.dark .goalCountdownCard span,
+.dark .goalCountdownCard small,
+.dark .goalProgressStats span,
+.dark .goalStagePanel span,
+.dark .goalStagePanel small,
+.dark .goalPredictionPanel span,
+.dark .goalPredictionPanel li,
+.dark .goalAdviceItem span,
+.dark .goalAdjustmentPanel span,
+.dark .goalAdjustmentPanel small,
+.dark .goalAdjustmentChanges span {
   color: #9fb1c3;
+}
+
+.dark .goalAdjustmentChanges > div {
+  background: rgba(110, 231, 223, 0.08);
+}
+
+.dark .wrongBookTaskPanel,
+.dark .wrongQuestionCard {
+  border-color: #2d3b48;
+  background: #17212b;
+}
+
+.dark .wrongBookTaskPanel strong,
+.dark .wrongBookPriorityPanel h2,
+.dark .wrongQuestionCardTitle strong,
+.dark .wrongReasonPanel h3,
+.dark .wrongHistoryPanel h3,
+.dark .wrongHistoryItem strong {
+  color: #e6edf3;
+}
+
+.dark .wrongBookTaskPanel span,
+.dark .wrongBookTaskPanel small,
+.dark .wrongQuestionCardMain > span,
+.dark .wrongQuestionCardStats span,
+.dark .wrongBookCategoryMeta span,
+.dark .wrongHistoryItem span,
+.dark .wrongHistoryItem small {
+  color: #9fb1c3;
+}
+
+.dark .wrongBookRecommendation {
+  border-color: rgba(96, 165, 250, 0.22);
+  background: #13233a;
+  color: #93c5fd;
+}
+
+.dark .reviewTodayTaskPanel,
+.dark .reviewPackCard,
+.dark .reviewReasonItem {
+  border-color: #2d3b48;
+  background: #17212b;
+}
+
+.dark .reviewTodayTaskPanel strong,
+.dark .reviewPackCard strong,
+.dark .reviewReasonTitle strong,
+.dark .reviewSectionTitle h2 {
+  color: #e6edf3;
+}
+
+.dark .reviewTodayTaskPanel span,
+.dark .reviewTodayTaskPanel small,
+.dark .reviewPackCard small,
+.dark .reviewPackCardStats span,
+.dark .reviewReasonMain span,
+.dark .reviewReasonMain small,
+.dark .reviewReasonMeta span {
+  color: #9fb1c3;
+}
+
+.dark .reviewPackCardHeader > span {
+  background: #132f30;
+  color: #6ee7df;
 }
 
 .dark .goalWizardHeader strong,
@@ -3912,9 +4478,27 @@ section {
   .goalPreviewStats,
   .generatedPlanGrid,
   .goalPhaseList,
+  .goalOverviewPanel,
+  .reviewPackGrid,
+  .reviewReasonItem,
+  .wrongBookPriorityGrid,
   .planEditor,
   .aiPlanForm {
     grid-template-columns: 1fr;
+  }
+
+  .wrongQuestionCard {
+    grid-template-columns: 1fr;
+  }
+
+  .wrongQuestionCardActions,
+  .wrongBookCategoryMeta,
+  .reviewReasonMeta {
+    justify-content: flex-start;
+  }
+
+  .reviewReasonMeta {
+    justify-items: start;
   }
 
   .goalStepTabs {
@@ -3924,6 +4508,10 @@ section {
 
   .todayTaskProgress {
     grid-template-columns: 1fr;
+  }
+
+  .goalCountdownCard {
+    grid-row: auto;
   }
 
   .questionList {
@@ -3958,6 +4546,37 @@ section {
   .loginVisualPanel {
     padding: 22px;
     gap: 18px;
+  }
+
+  .wrongBookTaskPanel {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .reviewTodayTaskPanel {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .wrongBookTaskPanel .ant-btn,
+  .reviewTodayTaskPanel .ant-btn {
+    width: 100%;
+  }
+
+  .reviewTodayActions {
+    justify-content: stretch;
+  }
+
+  .reviewTodayActions .ant-btn {
+    flex: 1 1 160px;
+  }
+
+  .wrongQuestionCardStats {
+    grid-template-columns: 1fr;
+  }
+
+  .wrongQuestionCardActions .ant-btn {
+    flex: 1 1 120px;
   }
 
   .loginHeroCopy h1 {
@@ -4574,19 +5193,31 @@ section {
   .todayTaskCountdown,
   .todayTaskProgress,
   .todayTaskReminder,
-  .todayTaskCard {
+  .todayTaskCard,
+  .goalCountdownCard,
+  .goalProgressPanel,
+  .goalStagePanel,
+  .goalPredictionPanel,
+  .goalAdvicePanel,
+  .goalAdjustmentPanel {
     padding: 12px;
   }
 
   .todayTaskCardFooter,
-  .todayTaskReminder {
+  .todayTaskReminder,
+  .goalAdviceItem {
     align-items: stretch;
     flex-direction: column;
   }
 
+  .goalAdviceItem {
+    grid-template-columns: 1fr;
+  }
+
   .todayTaskCardFooter .ant-btn,
   .todayTaskProgress .ant-btn,
-  .todayTaskReminder .ant-btn {
+  .todayTaskReminder .ant-btn,
+  .goalAdviceItem .ant-btn {
     width: 100%;
   }
 

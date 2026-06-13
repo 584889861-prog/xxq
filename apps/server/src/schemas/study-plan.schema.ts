@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { STUDY_PLAN_CONSTANTS } from '../constants.js';
+import { REVIEW_STUDY_MODE_VALUES, REVIEW_TASK_INTENSITY_VALUES } from '../db/review-plan.js';
 
 const AI_PLAN_LIMITS = {
   MAX_REMAINING_DAYS: 365,
@@ -34,4 +35,9 @@ export const AI_STUDY_PLAN_SCHEMA = z.object({
   dailyHours: z.number().positive().max(AI_PLAN_LIMITS.MAX_DAILY_HOURS),
   totalQuestions: z.number().int().positive().max(AI_PLAN_LIMITS.MAX_TOTAL_QUESTIONS),
   targetScore: z.number().positive().max(AI_PLAN_LIMITS.MAX_TARGET_SCORE),
+});
+
+export const TODAY_REVIEW_QUERY_SCHEMA = z.object({
+  intensity: z.enum(REVIEW_TASK_INTENSITY_VALUES).default('standard'),
+  mode: z.enum(REVIEW_STUDY_MODE_VALUES).default('answer'),
 });
