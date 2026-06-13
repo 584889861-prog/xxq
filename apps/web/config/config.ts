@@ -2,7 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'umi';
 
-const API_PROXY_TARGET = 'http://127.0.0.1:3001';
+const DEFAULT_API_PROXY_TARGET = 'http://127.0.0.1:3001';
+const API_PROXY_TARGET_ENV_NAME = 'XQQ_STUDY_API_PROXY_TARGET';
+const API_PROXY_TARGET = resolveApiProxyTarget();
 const APP_ROUTE_COMPONENT = '@/pages/AppPage';
 const APP_BOOT_LOADING_STYLE = readBootLoadingStyle();
 const BUILD_VERSION_ENV_NAME = 'XQQ_STUDY_BUILD_VERSION';
@@ -99,6 +101,11 @@ function readPackageVersion(): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+function resolveApiProxyTarget(): string {
+  const configuredProxyTarget = process.env[API_PROXY_TARGET_ENV_NAME]?.trim();
+  return configuredProxyTarget || DEFAULT_API_PROXY_TARGET;
 }
 
 function formatBuildVersion(date: Date): string {

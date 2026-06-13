@@ -104,6 +104,7 @@ const STUDY_PLAN_INTENSITY_VALUES = new Set<StudyPlanIntensity>(['light', 'stand
 const USER_CACHE_TTL_MS = 30_000;
 const DAILY_ANSWER_TREND_DAYS = 14;
 const KNOWLEDGE_MASTERY_LIMIT = 12;
+const WEAK_TRAINING_SOURCE_LIMIT = 8;
 const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
 const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
 const SQL_CRAM_PACK_PRIORITY_ORDER = `
@@ -2239,52 +2240,61 @@ class MySqlRepository implements StudyRepository {
     const [chapterRows, typeRows, knowledgePointRows, wrongReviewRows] = await Promise.all([
       queryRows(
         this.pool,
-        `SELECT c.name AS target,
-                COUNT(*) AS answered_count,
-                COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
-                COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
-                COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
-         FROM answer_records ar
-         JOIN questions q ON q.id = ar.question_id
-         JOIN chapters c ON c.id = q.chapter_id
-         WHERE ar.user_id = ?
-         GROUP BY c.name
-         HAVING wrong_count > 0
-         ORDER BY (wrong_count / answered_count) DESC, wrong_count DESC, answered_count DESC
-         LIMIT 8`,
+        `SELECT target, answered_count, correct_count, wrong_count, wrong_question_count
+         FROM (
+           SELECT c.name AS target,
+                  COUNT(*) AS answered_count,
+                  COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                  COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+                  COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
+           FROM answer_records ar
+           JOIN questions q ON q.id = ar.question_id
+           JOIN chapters c ON c.id = q.chapter_id
+           WHERE ar.user_id = ?
+           GROUP BY c.name
+         ) source_stats
+         WHERE wrong_count > 0
+         ORDER BY (wrong_count / NULLIF(answered_count, 0)) DESC, wrong_count DESC, answered_count DESC
+         LIMIT ${WEAK_TRAINING_SOURCE_LIMIT}`,
         [userId]
       ),
       queryRows(
         this.pool,
-        `SELECT q.type AS target,
-                COUNT(*) AS answered_count,
-                COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
-                COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
-                COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
-         FROM answer_records ar
-         JOIN questions q ON q.id = ar.question_id
-         WHERE ar.user_id = ?
-         GROUP BY q.type
-         HAVING wrong_count > 0
-         ORDER BY (wrong_count / answered_count) DESC, wrong_count DESC, answered_count DESC
-         LIMIT 8`,
+        `SELECT target, answered_count, correct_count, wrong_count, wrong_question_count
+         FROM (
+           SELECT q.type AS target,
+                  COUNT(*) AS answered_count,
+                  COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                  COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+                  COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
+           FROM answer_records ar
+           JOIN questions q ON q.id = ar.question_id
+           WHERE ar.user_id = ?
+           GROUP BY q.type
+         ) source_stats
+         WHERE wrong_count > 0
+         ORDER BY (wrong_count / NULLIF(answered_count, 0)) DESC, wrong_count DESC, answered_count DESC
+         LIMIT ${WEAK_TRAINING_SOURCE_LIMIT}`,
         [userId]
       ),
       queryRows(
         this.pool,
-        `SELECT kp.name AS target,
-                COUNT(*) AS answered_count,
-                COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
-                COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
-                COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
-         FROM answer_records ar
-         JOIN questions q ON q.id = ar.question_id
-         JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
-         WHERE ar.user_id = ?
-         GROUP BY kp.name
-         HAVING wrong_count > 0
-         ORDER BY (wrong_count / answered_count) DESC, wrong_count DESC, answered_count DESC
-         LIMIT 8`,
+        `SELECT target, answered_count, correct_count, wrong_count, wrong_question_count
+         FROM (
+           SELECT kp.name AS target,
+                  COUNT(*) AS answered_count,
+                  COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                  COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
+                  COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
+           FROM answer_records ar
+           JOIN questions q ON q.id = ar.question_id
+           JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+           WHERE ar.user_id = ?
+           GROUP BY kp.name
+         ) source_stats
+         WHERE wrong_count > 0
+         ORDER BY (wrong_count / NULLIF(answered_count, 0)) DESC, wrong_count DESC, answered_count DESC
+         LIMIT ${WEAK_TRAINING_SOURCE_LIMIT}`,
         [userId]
       ),
       queryRows(

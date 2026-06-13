@@ -19,7 +19,6 @@ import {
 } from '../appConstants';
 import { ChapterAccuracyChart } from '../components/ChapterAccuracyChart';
 import { IconButton } from '../components/IconButton';
-import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList, MotionValue } from '../motion';
@@ -47,6 +46,8 @@ const DASHBOARD_NETWORK_EDGE_MIN_WEIGHT = 1.1;
 const DASHBOARD_NETWORK_EDGE_MAX_WEIGHT = 3.2;
 const DASHBOARD_NETWORK_EDGE_WEIGHT_SCALE = 0.026;
 const DASHBOARD_NETWORK_EDGE_COLOR = '#b8c5d2';
+const DASHBOARD_SIGNAL_HIGH_FREQUENCY_PROGRESS_STEP = 10;
+const DASHBOARD_SIGNAL_EXAM_PROGRESS_STEP = 12;
 const DASHBOARD_NETWORK_NODE_POSITIONS: Record<DashboardNetworkNodeId, { x: number; y: number }> = {
   library: { x: 50, y: 50 },
   answered: { x: 24, y: 30 },
@@ -108,6 +109,17 @@ interface DashboardNetworkGraphData {
   edges: DashboardNetworkEdge[];
 }
 
+interface DashboardSignalItem {
+  key: string;
+  label: string;
+  value: string | number;
+  ariaLabel: string;
+  description: string;
+  progressPercent: number;
+  accentColor: string;
+  onClick: () => void;
+}
+
 export function Dashboard({
   stats,
   categories,
@@ -139,78 +151,6 @@ export function Dashboard({
   const unresolvedWrongRate = totalQuestionCount > 0
     ? clampPercent(Math.round((unresolvedWrongCount / totalQuestionCount) * PERCENT_DENOMINATOR))
     : 0;
-  const dashboardMetrics: MetricGridItem[] = [
-    {
-      key: 'totalAnswered',
-      label: '累计答题',
-      value: stats?.totalAnswered ?? 0,
-      ariaLabel: '查看累计答题数据',
-      description: totalQuestionCount > 0 ? `覆盖 ${answeredQuestionCount}/${totalQuestionCount} 题` : '等待题库数据',
-      onClick: onOpenStats,
-      progressPercent: answeredCoveragePercent,
-      accentColor: CHART_COLORS.info,
-    },
-    {
-      key: 'correctRate',
-      label: '正确率',
-      value: `${correctRate}%`,
-      ariaLabel: '查看正确率数据',
-      description: '答题质量指数',
-      onClick: onOpenStats,
-      progressPercent: correctRate,
-      accentColor: CHART_COLORS.success,
-    },
-    {
-      key: 'wrongCount',
-      label: '待攻克错题',
-      value: unresolvedWrongCount,
-      ariaLabel: '进入待攻克错题练习',
-      description: `答对后移出，占题库 ${unresolvedWrongRate}%`,
-      onClick: () => startDashboardPractice('wrong', '待攻克错题'),
-      progressPercent: unresolvedWrongRate,
-      accentColor: CHART_COLORS.danger,
-    },
-    {
-      key: 'highFrequencyWrongCount',
-      label: '高频待攻克',
-      value: stats?.highFrequencyWrongCount ?? 0,
-      ariaLabel: '进入高频待攻克练习',
-      description: '优先强化队列',
-      onClick: () => startDashboardPractice('highFrequencyWrong', '高频待攻克'),
-      progressPercent: clampPercent((stats?.highFrequencyWrongCount ?? 0) * 10),
-      accentColor: CHART_COLORS.warning,
-    },
-    {
-      key: 'todayAnswered',
-      label: '今日完成',
-      value: stats?.todayAnswered ?? 0,
-      ariaLabel: '查看今日完成数据',
-      description: '今日刷题节奏',
-      onClick: onOpenStats,
-      progressPercent: clampPercent((stats?.todayAnswered ?? 0) * 2),
-      accentColor: CHART_COLORS.progress,
-    },
-    {
-      key: 'streakDays',
-      label: '连续学习',
-      value: `${stats?.streakDays ?? 0}天`,
-      ariaLabel: '查看连续学习数据',
-      description: '连续学习天数',
-      onClick: onOpenStats,
-      progressPercent: clampPercent((stats?.streakDays ?? 0) * 8),
-      accentColor: CHART_COLORS.accuracy,
-    },
-    {
-      key: 'progressPercent',
-      label: '学习进度',
-      value: `${progressPercent}%`,
-      ariaLabel: '进入未做题练习',
-      description: '总题库完成率',
-      onClick: () => startDashboardPractice('unattempted', '未做题推进'),
-      progressPercent,
-      accentColor: CHART_COLORS.progress,
-    },
-  ];
   const chapterItems = categories?.chapters ?? [];
   const weakKnowledgePointItems = stats?.weakKnowledgePoints ?? [];
   const sortedDailyTasks = useMemo(
@@ -231,6 +171,70 @@ export function Dashboard({
     : 100;
   const todayTaskEstimatedMinutes = incompleteDailyTasks.reduce((sum, task) => sum + task.estimatedMinutes, 0);
   const firstRecommendedTask = incompleteDailyTasks[0] ?? null;
+  const highFrequencyWrongCount = stats?.highFrequencyWrongCount ?? todayTask?.highFrequencyWrongCount ?? 0;
+  const examCount = stats?.examTrend?.length ?? todayTask?.examCount ?? 0;
+  const dashboardSignals: DashboardSignalItem[] = [
+    {
+      key: 'coverage',
+      label: '题库覆盖',
+      value: totalQuestionCount > 0 ? `${answeredQuestionCount}/${totalQuestionCount}` : answeredQuestionCount,
+      ariaLabel: '查看题库覆盖数据',
+      description: `${answeredCoveragePercent}% 已完成首轮覆盖`,
+      onClick: onOpenStats,
+      progressPercent: answeredCoveragePercent,
+      accentColor: CHART_COLORS.info,
+    },
+    {
+      key: 'correctRate',
+      label: '答题正确率',
+      value: `${correctRate}%`,
+      ariaLabel: '查看答题正确率数据',
+      description: `累计答题 ${stats?.totalAnswered ?? 0} 次`,
+      onClick: onOpenStats,
+      progressPercent: correctRate,
+      accentColor: CHART_COLORS.success,
+    },
+    {
+      key: 'todayExecution',
+      label: '今日执行',
+      value: `${completedTaskCount}/${totalTaskCount}`,
+      ariaLabel: '查看今日执行数据',
+      description: `预计剩余 ${todayTaskEstimatedMinutes} 分钟`,
+      onClick: onOpenStats,
+      progressPercent: todayTaskProgressPercent,
+      accentColor: CHART_COLORS.progress,
+    },
+    {
+      key: 'wrongCount',
+      label: '待攻克错题',
+      value: unresolvedWrongCount,
+      ariaLabel: '进入待攻克错题练习',
+      description: `占题库 ${unresolvedWrongRate}%`,
+      onClick: () => startDashboardPractice('wrong', '待攻克错题'),
+      progressPercent: unresolvedWrongRate,
+      accentColor: CHART_COLORS.danger,
+    },
+    {
+      key: 'highFrequencyWrongCount',
+      label: '高频错题',
+      value: highFrequencyWrongCount,
+      ariaLabel: '进入高频错题练习',
+      description: '优先进入强化队列',
+      onClick: () => startDashboardPractice('highFrequencyWrong', '高频错题'),
+      progressPercent: clampPercent(highFrequencyWrongCount * DASHBOARD_SIGNAL_HIGH_FREQUENCY_PROGRESS_STEP),
+      accentColor: CHART_COLORS.warning,
+    },
+    {
+      key: 'mockExam',
+      label: '模拟考试',
+      value: examCount,
+      ariaLabel: '进入模拟考试',
+      description: `今日安排 ${todayTask?.todayExamCount ?? 0} 套`,
+      onClick: onStartExam,
+      progressPercent: clampPercent(examCount * DASHBOARD_SIGNAL_EXAM_PROGRESS_STEP),
+      accentColor: CHART_COLORS.accuracy,
+    },
+  ];
 
   useEffect(() => {
     void loadTodayTask();
@@ -306,8 +310,12 @@ export function Dashboard({
   }
 
   return (
-    <section>
-      <PageHeader title="今日任务中心" subtitle={todayTask?.summary} action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={refreshDashboardAndTask} />} />
+    <section className="dashboardPage">
+      <PageHeader
+        title="工作台概览"
+        subtitle="按目标、任务、风险和数据闭环安排当天学习"
+        action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={refreshDashboardAndTask} />}
+      />
       <Spin spinning={isTodayTaskLoading}>
         <TodayTaskCenter
           task={todayTask}
@@ -322,9 +330,14 @@ export function Dashboard({
           onStartWeakPoint={startKnowledgePractice}
         />
       </Spin>
-      <MetricGrid items={dashboardMetrics} />
+      <DashboardSectionHeader
+        eyebrow="数据复盘"
+        title="学习质量诊断"
+        description="围绕覆盖、正确率、错题和考试趋势，定位下一轮强化重点。"
+      />
+      <DashboardSignalGrid items={dashboardSignals} />
       <DashboardCharts stats={stats} categories={categories} onChapterPractice={startChapterPractice} />
-      <div className="sectionSplit">
+      <div className="sectionSplit dashboardDrillGrid">
         <div>
           <h2>章节练习</h2>
           <List
@@ -372,6 +385,57 @@ export function Dashboard({
   );
 }
 
+function DashboardSectionHeader({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="dashboardSectionHeader">
+      <div>
+        <span>{eyebrow}</span>
+        <strong>{title}</strong>
+        <small>{description}</small>
+      </div>
+    </div>
+  );
+}
+
+function DashboardSignalGrid({ items }: { items: DashboardSignalItem[] }) {
+  return (
+    <MotionList className="dashboardSignalGrid" type="alpha">
+      {items.map((item) => (
+        <AntdButton
+          key={item.key}
+          type="text"
+          htmlType="button"
+          className="dashboardSignalCard"
+          aria-label={item.ariaLabel}
+          onClick={item.onClick}
+        >
+          <span className="dashboardSignalCardBody">
+            <span className="dashboardSignalLabel">{item.label}</span>
+            <strong className="dashboardSignalValue"><MotionValue value={item.value} /></strong>
+            <small className="dashboardSignalDescription">{item.description}</small>
+            <em className="dashboardSignalTrack">
+              <i
+                style={{
+                  width: `${clampPercent(item.progressPercent)}%`,
+                  background: item.accentColor,
+                }}
+              />
+            </em>
+          </span>
+        </AntdButton>
+      ))}
+    </MotionList>
+  );
+}
+
 function TodayTaskCenter({
   task,
   dailyTasks,
@@ -396,30 +460,110 @@ function TodayTaskCenter({
   onStartWeakPoint: (knowledgePoint: string) => void;
 }) {
   const primaryWeakPoint = weakKnowledgePointItems[0] ?? null;
+  const pendingTaskCount = dailyTasks.filter((dailyTask) => dailyTask.status !== 'completed' && dailyTask.totalCount > dailyTask.completedCount).length;
+  const highPriorityTaskCount = dailyTasks.filter((dailyTask) => dailyTask.priority === 'high' && dailyTask.status !== 'completed').length;
+  const remainingDays = Math.max(task?.remainingDays ?? 0, 0);
+  const reviewTaskCount = getDailyTaskTotalCount(dailyTasks, 'REVIEW', task?.todayDueCount ?? 0);
+  const wrongTaskCount = getDailyTaskTotalCount(dailyTasks, 'WRONG_RETRY', task?.wrongCount ?? 0);
+  const newQuestionCount = getDailyTaskTotalCount(dailyTasks, 'NEW_QUESTION', task?.unattemptedCount ?? 0);
+  const mockExamTaskCount = getDailyTaskTotalCount(dailyTasks, 'MOCK_EXAM', task?.todayExamCount ?? 0);
+  const commandDescription = task
+    ? `复习到期 ${reviewTaskCount} 题，错题 ${wrongTaskCount} 题，新题 ${newQuestionCount} 题，预计 ${estimatedMinutes} 分钟完成。`
+    : '学习计划同步后生成今日执行队列。';
+  const primaryWeakPointTitle = primaryWeakPoint
+    ? `知识点风险：${primaryWeakPoint.knowledgePoint}`
+    : '暂无高风险知识点';
+  const primaryWeakPointDescription = primaryWeakPoint
+    ? `累计错误 ${primaryWeakPoint.wrongCount} 次，建议纳入专项强化。`
+    : '保持当前任务顺序，先完成今日执行队列。';
 
   return (
     <div className="todayTaskCenter">
-      <div className="todayTaskHero">
-        <div className="todayTaskCountdown">
-          <Tag color={task?.isSprintMode ? 'error' : 'processing'} icon={<CalendarOutlined />}>
-            {task?.isSprintMode ? '冲刺期' : '备考中'}
-          </Tag>
-          <span>距离 {task?.examName ?? '考试'} 还有</span>
-          <strong>{task?.remainingDays ?? 0} 天</strong>
-          <small>目标 {task?.targetScore ?? 0} 分</small>
-        </div>
-        <div className="todayTaskProgress">
-          <div>
-            <strong>今日学习任务</strong>
-            <span>完成 {completedTaskCount} / {totalTaskCount}，预计剩余 {estimatedMinutes} 分钟</span>
+      <div className="todayTaskCommandGrid">
+        <div className="todayTaskCommandPanel">
+          <div className="todayTaskCommandHeader">
+            <div className="todayTaskCommandKicker">
+              <Tag color={task?.isSprintMode ? 'error' : 'processing'} icon={<CalendarOutlined />}>
+                {task?.isSprintMode ? '冲刺期' : '备考中'}
+              </Tag>
+              <span>{task?.examName ?? '考试计划'}</span>
+            </div>
+            <strong>今日学习调度</strong>
+            <p>{commandDescription}</p>
           </div>
-          <Progress percent={progressPercent} strokeColor={CHART_COLORS.progress} />
-          <AntdButton type="primary" size="large" icon={<AimOutlined />} onClick={onStartToday}>
-            开始今日任务
+          <div className="todayTaskCommandStats">
+            <span>
+              <b>{remainingDays}</b>
+              <small>距离考试</small>
+            </span>
+            <span>
+              <b>{task?.targetScore ?? 0}</b>
+              <small>目标分</small>
+            </span>
+            <span>
+              <b>{pendingTaskCount}</b>
+              <small>待处理任务</small>
+            </span>
+            <span>
+              <b>{estimatedMinutes}</b>
+              <small>预计分钟</small>
+            </span>
+          </div>
+          <div className="todayTaskCommandProgress">
+            <div>
+              <span>任务进度</span>
+              <strong>{completedTaskCount} / {totalTaskCount}</strong>
+            </div>
+            <Progress percent={progressPercent} strokeColor={CHART_COLORS.progress} />
+            <AntdButton type="primary" size="large" icon={<AimOutlined />} onClick={onStartToday}>
+              执行下一项
+            </AntdButton>
+          </div>
+        </div>
+        <div className="todayTaskRiskPanel">
+          <div className="todayTaskRiskHeader">
+            <Tag color={primaryWeakPoint ? 'warning' : 'success'} icon={<WarningOutlined />}>
+              风险提示
+            </Tag>
+            <strong>{primaryWeakPointTitle}</strong>
+            <span>{primaryWeakPointDescription}</span>
+          </div>
+          <div className="todayTaskRiskRows">
+            <span>
+              <b>{task?.highFrequencyWrongCount ?? 0}</b>
+              <small>高频错题</small>
+            </span>
+            <span>
+              <b>{reviewTaskCount}</b>
+              <small>到期复习</small>
+            </span>
+            <span>
+              <b>{mockExamTaskCount}</b>
+              <small>模拟考试</small>
+            </span>
+          </div>
+          <AntdButton
+            icon={<RightOutlined />}
+            disabled={!primaryWeakPoint}
+            onClick={() => primaryWeakPoint && onStartWeakPoint(primaryWeakPoint.knowledgePoint)}
+          >
+            专项强化
           </AntdButton>
         </div>
       </div>
+      <div className="todayTaskQueueHeader">
+        <div>
+          <span>今日执行队列</span>
+          <strong>按优先级处理任务</strong>
+        </div>
+        <Tag color={highPriorityTaskCount > 0 ? 'error' : 'default'}>
+          {highPriorityTaskCount > 0 ? `${highPriorityTaskCount} 项高优先级` : `${pendingTaskCount} 项待处理`}
+        </Tag>
+      </div>
       <MotionList className="todayTaskGrid" type="alpha">
+        {dailyTasks.length === 0 && (
+          <div className="todayTaskEmpty">暂无今日任务</div>
+        )}
         {dailyTasks.map((dailyTask) => (
           <div key={dailyTask.id} className={`todayTaskCard ${dailyTask.priority} ${dailyTask.status}`}>
             <div className="todayTaskCardHeader">
@@ -430,17 +574,17 @@ function TodayTaskCenter({
               {getTaskIcon(dailyTask)}
               <div>
                 <strong>{dailyTask.title}</strong>
-                <span>{dailyTask.totalCount} 道题 · 预计 {dailyTask.estimatedMinutes} 分钟</span>
+                <span>{dailyTask.totalCount} 题 / {dailyTask.estimatedMinutes} 分钟</span>
                 <small>已完成 {dailyTask.completedCount} / {dailyTask.totalCount}</small>
               </div>
             </div>
             <Progress
-              percent={dailyTask.totalCount > 0 ? clampPercent(Math.round((dailyTask.completedCount / dailyTask.totalCount) * PERCENT_DENOMINATOR)) : 100}
+              percent={getDailyTaskProgressPercent(dailyTask)}
               size="small"
               strokeColor={getTaskProgressColor(dailyTask)}
             />
             <div className="todayTaskCardFooter">
-              <span>{dailyTask.description}</span>
+              <span>{getTaskSystemDescription(dailyTask)}</span>
               <AntdButton
                 type={dailyTask.priority === 'high' && dailyTask.status !== 'completed' ? 'primary' : 'default'}
                 disabled={dailyTask.status === 'completed' || dailyTask.totalCount <= 0}
@@ -452,24 +596,41 @@ function TodayTaskCenter({
           </div>
         ))}
       </MotionList>
-      <div className="todayTaskReminder">
-        <div>
-          <Tag color={primaryWeakPoint ? 'warning' : 'success'} icon={<WarningOutlined />}>
-            薄弱点提醒
-          </Tag>
-          <strong>{primaryWeakPoint ? `${primaryWeakPoint.knowledgePoint} 正在拖慢正确率` : '暂未发现明显薄弱点'}</strong>
-          <span>{primaryWeakPoint ? `累计错 ${primaryWeakPoint.wrongCount} 次，建议先做专项训练。` : '保持当前节奏，先完成今日任务。'}</span>
-        </div>
-        <AntdButton
-          icon={<RightOutlined />}
-          disabled={!primaryWeakPoint}
-          onClick={() => primaryWeakPoint && onStartWeakPoint(primaryWeakPoint.knowledgePoint)}
-        >
-          专项训练
-        </AntdButton>
-      </div>
     </div>
   );
+}
+
+function getDailyTaskTotalCount(dailyTasks: DailyTaskItem[], taskType: DailyTaskItem['taskType'], fallbackCount: number): number {
+  const matchedTaskCount = dailyTasks
+    .filter((dailyTask) => dailyTask.taskType === taskType)
+    .reduce((sum, dailyTask) => sum + dailyTask.totalCount, 0);
+  return matchedTaskCount > 0 ? matchedTaskCount : fallbackCount;
+}
+
+function getDailyTaskProgressPercent(task: DailyTaskItem): number {
+  if (task.totalCount <= 0) {
+    return PERCENT_DENOMINATOR;
+  }
+  return clampPercent(Math.round((task.completedCount / task.totalCount) * PERCENT_DENOMINATOR));
+}
+
+function getTaskSystemDescription(task: DailyTaskItem): string {
+  if (task.taskType === 'REVIEW') {
+    return '处理到期复习，降低遗忘风险。';
+  }
+  if (task.taskType === 'WRONG_RETRY') {
+    return '优先清理未掌握错题。';
+  }
+  if (task.taskType === 'MOCK_EXAM') {
+    return '完成限时测评，校准应试水平。';
+  }
+  if (task.taskType === 'WEAK_POINT') {
+    return '围绕薄弱知识点进行专项强化。';
+  }
+  if (task.taskType === 'FAVORITE') {
+    return '复查收藏题，沉淀高价值题目。';
+  }
+  return '推进未做题覆盖，补齐首轮进度。';
 }
 
 function getTaskIcon(task: DailyTaskItem) {
