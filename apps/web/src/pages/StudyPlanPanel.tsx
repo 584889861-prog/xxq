@@ -483,7 +483,6 @@ export function StudyPlanPanel({
         options={STUDY_PLAN_VIEW_MODE_OPTIONS}
         optionType="button"
         buttonStyle="solid"
-        role="radiogroup"
         aria-label="学习计划视图"
         onChange={(event) => setPlanMode(event.target.value as StudyPlanViewMode)}
       />
