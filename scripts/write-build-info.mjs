@@ -65,9 +65,11 @@ const buildInfo = {
   commitSha: readEnvironmentValue(CI_COMMIT_SHA_ENVIRONMENT_KEY),
   commitTitle: readEnvironmentValue(CI_COMMIT_TITLE_ENVIRONMENT_KEY),
   branch: readEnvironmentValue(CI_COMMIT_REF_NAME_ENVIRONMENT_KEY),
-  pipelineId: readEnvironmentValue(PIPELINE_ID_ENVIRONMENT_KEY) ?? readEnvironmentValue(CI_PIPELINE_ID_ENVIRONMENT_KEY),
+  pipelineId: readEnvironmentValue(PIPELINE_ID_ENVIRONMENT_KEY)
+    ?? readEnvironmentValue(CI_PIPELINE_ID_ENVIRONMENT_KEY),
   pipelineName: readEnvironmentValue(PIPELINE_NAME_ENVIRONMENT_KEY),
-  buildJobId: readEnvironmentValue(BUILD_JOB_ID_ENVIRONMENT_KEY) ?? readEnvironmentValue(CI_JOB_ID_ENVIRONMENT_KEY),
+  buildJobId: readEnvironmentValue(BUILD_JOB_ID_ENVIRONMENT_KEY)
+    ?? readEnvironmentValue(CI_JOB_ID_ENVIRONMENT_KEY),
   builtAt: new Date().toISOString(),
   commits: gitCommits,
   changes: resolveReleaseNotes(gitCommits),
@@ -76,35 +78,35 @@ const buildInfo = {
 writeFileSync(buildInfoFilePath, `${JSON.stringify(buildInfo, null, 2)}\n`);
 process.stdout.write(`Wrote build info to ${buildInfoFilePath}\n`);
 
-function resolveBuildVersion(buildNumber) {
+function resolveBuildVersion(resolvedBuildNumber) {
   return readEnvironmentValue(BUILD_VERSION_ENVIRONMENT_KEY)
-    ?? formatBuildNumberVersion(buildNumber)
+    ?? formatBuildNumberVersion(resolvedBuildNumber)
     ?? formatTimestampBuildVersion(new Date());
 }
 
-function resolveAppVersion(packageVersion, buildNumber) {
+function resolveAppVersion(resolvedPackageVersion, resolvedBuildNumber) {
   return readEnvironmentValue(APP_VERSION_ENVIRONMENT_KEY)
-    ?? formatIncrementalAppVersion(packageVersion, buildNumber)
-    ?? packageVersion
+    ?? formatIncrementalAppVersion(resolvedPackageVersion, resolvedBuildNumber)
+    ?? resolvedPackageVersion
     ?? formatTimestampBuildVersion(new Date());
 }
 
-function formatBuildNumberVersion(buildNumber) {
-  return buildNumber ? `build.${buildNumber}` : undefined;
+function formatBuildNumberVersion(resolvedBuildNumber) {
+  return resolvedBuildNumber ? `build.${resolvedBuildNumber}` : undefined;
 }
 
-function formatIncrementalAppVersion(packageVersion, buildNumber) {
-  if (!buildNumber) {
+function formatIncrementalAppVersion(resolvedPackageVersion, resolvedBuildNumber) {
+  if (!resolvedBuildNumber) {
     return undefined;
   }
 
-  const baseVersion = packageVersion ?? '0.1.0';
+  const baseVersion = resolvedPackageVersion ?? '0.1.0';
   const versionParts = baseVersion.split('.');
   if (versionParts.length >= 2 && versionParts[0] && versionParts[1]) {
-    return `${versionParts[0]}.${versionParts[1]}.${buildNumber}`;
+    return `${versionParts[0]}.${versionParts[1]}.${resolvedBuildNumber}`;
   }
 
-  return `${baseVersion}.${buildNumber}`;
+  return `${baseVersion}.${resolvedBuildNumber}`;
 }
 
 function readEnvironmentValue(environmentKey) {
@@ -114,9 +116,9 @@ function readEnvironmentValue(environmentKey) {
 
 function resolveBuildNumber() {
   for (const environmentKey of BUILD_NUMBER_ENVIRONMENT_KEYS) {
-    const buildNumber = readEnvironmentValue(environmentKey);
-    if (buildNumber) {
-      return buildNumber;
+    const environmentBuildNumber = readEnvironmentValue(environmentKey);
+    if (environmentBuildNumber) {
+      return environmentBuildNumber;
     }
   }
   return undefined;
@@ -131,7 +133,7 @@ function readPackageVersion() {
   }
 }
 
-function resolveReleaseNotes(gitCommits) {
+function resolveReleaseNotes(resolvedGitCommits) {
   const releaseNotesFromEnvironment = parseReleaseNotesText(
     readEnvironmentValue(RELEASE_NOTES_ENVIRONMENT_KEY) ?? '',
   );
@@ -146,7 +148,7 @@ function resolveReleaseNotes(gitCommits) {
     }
   }
 
-  return gitCommits.map((commit) => formatCommitChange(commit));
+  return resolvedGitCommits.map((commit) => formatCommitChange(commit));
 }
 
 function resolveGitCommits() {
@@ -207,7 +209,7 @@ function createGitLogArguments() {
   const argumentsList = [
     'log',
     `--max-count=${gitLogLimit}`,
-    `--pretty=format:%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1e`,
+    '--pretty=format:%H%x1f%h%x1f%s%x1f%an%x1f%cI%x1e',
   ];
   if (gitLogRange) {
     argumentsList.splice(1, 0, gitLogRange);

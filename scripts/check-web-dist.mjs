@@ -20,7 +20,10 @@ if (!indexHtmlPath) {
 }
 
 const indexHtml = readFileSync(indexHtmlPath, 'utf8');
-const stylesheetPaths = Array.from(indexHtml.matchAll(STYLESHEET_LINK_PATTERN), (match) => match[1]);
+const stylesheetPaths = Array.from(
+  indexHtml.matchAll(STYLESHEET_LINK_PATTERN),
+  (match) => match[1],
+);
 
 if (stylesheetPaths.length === 0) {
   fail('Web dist index.html does not reference any stylesheet. Check apps/web/src/app.tsx casing and styles.css import.');
