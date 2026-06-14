@@ -252,7 +252,11 @@ export function FavoritePanel({
               title: '标签',
               dataIndex: 'tags',
               responsive: ['lg'],
-              render: (tags: string[]) => tags.slice(0, 3).map((item) => <Tag key={item}>{item}</Tag>),
+              render: (tags: string[]) => (
+                <div className="favoriteTagList">
+                  {tags.slice(0, 3).map((item) => <Tag className="favoriteTagChip" key={item}>{item}</Tag>)}
+                </div>
+              ),
             },
             {
               title: '操作',

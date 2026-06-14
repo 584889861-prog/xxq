@@ -14,6 +14,9 @@ const QUESTION_META_COLUMN = {
 const QUESTION_ANSWER_COLLAPSE_KEYS = ['answer', 'explanation'];
 const CONNECTION_SOURCE_KEY_PATTERN = /^[A-Z]+$/u;
 const CONNECTION_TARGET_KEY_PATTERN = /^\d+$/u;
+const EMPTY_EXPLANATION_TITLE = '暂无文字解析';
+const EMPTY_EXPLANATION_DESCRIPTION = '题库当前只提供参考答案，尚未提供可复盘的文字解析。';
+const IMAGE_ONLY_EXPLANATION_DESCRIPTION = '题库当前只提供图片参考，尚未提供可复盘的文字解析。';
 
 export function QuestionViewer({
   question,
@@ -108,26 +111,32 @@ export function QuestionAnswerPanel({
   defaultActiveKeys?: string[];
   emptyExplanationAction?: ReactNode;
 }) {
-  const answerImages = question.images.filter((image) => image.field === 'answerHtml' || image.field === 'explanationHtml');
-  const answerDetailHtml = question.explanationHtml || (!question.explanation ? question.answerHtml ?? '' : '');
-  const hasExplanationContent = Boolean(question.explanation?.trim())
-    || hasDisplayableHtml(answerDetailHtml)
-    || answerImages.length > 0;
+  const explanationText = question.explanation?.trim() ?? '';
+  const explanationHtml = question.explanationHtml?.trim() ?? '';
+  const explanationImages = question.images.filter((image) => image.field === 'explanationHtml');
+  const hasTextExplanationContent = Boolean(explanationText) || hasDisplayableHtml(explanationHtml);
+  const hasImageOnlyExplanationContent = !hasTextExplanationContent && explanationImages.length > 0;
   const answerContent = showAnswer
     ? <strong>参考答案：{question.referenceAnswer}</strong>
     : <div className="maskedBlock">答案已遮挡</div>;
   const explanationContent = showExplanation ? (
     <>
-      {hasExplanationContent ? (
+      {hasTextExplanationContent ? (
         <>
-          {question.explanation && <p>{question.explanation}</p>}
-          <HtmlContentWithImages html={answerDetailHtml} images={answerImages} />
+          {explanationText && <p>{explanationText}</p>}
+          <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
         </>
       ) : (
         <div className="answerEmptyState">
-          <strong>暂无人工解析</strong>
-          <span>题库当前只提供参考答案，请结合选项和题干复盘；需要补充说明时可使用下方补救入口。</span>
+          <strong>{EMPTY_EXPLANATION_TITLE}</strong>
+          <span>{hasImageOnlyExplanationContent ? IMAGE_ONLY_EXPLANATION_DESCRIPTION : EMPTY_EXPLANATION_DESCRIPTION}</span>
           {emptyExplanationAction}
+          {hasImageOnlyExplanationContent && (
+            <div className="answerImageReference">
+              <span>原题图片参考</span>
+              <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
+            </div>
+          )}
         </div>
       )}
     </>

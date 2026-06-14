@@ -140,16 +140,19 @@ const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
 const PRACTICE_BATCH_SIZE_PRESETS = [10, 20, 50] as const;
 const WRONG_QUEUE_REFRESH_MODES = new Set<PracticeMode>(['wrong', 'highFrequencyWrong', 'reviewDue', 'reviewSoon']);
 const RESET_PRACTICE_PROGRESS_TITLE = '清空练习进度';
-const RESET_PRACTICE_PROGRESS_DESCRIPTION = '清空所有日常练习进度并刷新当前题组，不删除收藏、错题原因或模拟考试记录。';
+const RESET_PRACTICE_PROGRESS_DESCRIPTION = '此操作会清空所有日常练习进度并刷新当前题组，不能从页面撤销；不删除收藏、错题原因或模拟考试记录。';
 const RESET_PRACTICE_PROGRESS_CONFIRM_TEXT = '清空';
 const RESET_PRACTICE_PROGRESS_SUCCESS_MESSAGE = '练习进度已清空，当前题组已刷新';
 const RESET_PRACTICE_PROGRESS_ERROR_MESSAGE = '清空练习进度失败';
+const PRACTICE_FILTER_SECTION_TITLE = '筛选';
+const PRACTICE_JUMP_SECTION_TITLE = '跳题';
+const PRACTICE_SETTINGS_SECTION_TITLE = '设置';
 const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
 const PRACTICE_RANGE_NOTICE_TITLE = '当前练习范围';
 const PRACTICE_JUMP_RESET_FILTER_LABEL = '清除筛选后跳转';
 const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '创建题号题组';
 const PRACTICE_JUMP_FOCUSED_GROUP_TITLE = '题号专项';
-const PRACTICE_AI_EXPLANATION_ACTION_LABEL = 'AI 补充解析';
+const PRACTICE_AI_EXPLANATION_ACTION_LABEL = '查看 AI 讲解';
 const WRONG_QUEUE_MASTERED_REFRESH_MESSAGE = '已标记掌握，当前错题队列已刷新';
 const WRONG_QUEUE_ANSWER_REFRESH_MESSAGE = '已答对并移出当前错题队列，队列已刷新';
 const PRACTICE_STATUS_FILTER_OPTIONS: Array<{ value: PracticeStatusFilter; label: string }> = [
@@ -1885,7 +1888,7 @@ export function PracticePanel({
         className="mobilePracticeToolsDrawer"
         title="筛选与设置"
         placement="bottom"
-        height="82vh"
+        height="78vh"
         open={isMobilePracticeToolsOpen}
         onClose={() => setIsMobilePracticeToolsOpen(false)}
       >
@@ -1901,64 +1904,74 @@ export function PracticePanel({
             展开答题卡
           </AntdButton>
         </div>
-        <PracticeNavigationPanel
-          activeChapterFilter={activeChapterFilter}
-          activeDifficultyFilter={activeDifficultyFilter}
-          activeStatusFilter={activeStatusFilter}
-          activeTypeFilter={activeTypeFilter}
-          answeredCount={answeredInCurrentGroupCount}
-          answeredProgressPercent={answeredProgressPercent}
-          chapterFilterOptions={chapterFilterOptions}
-          currentIndex={currentIndex}
-          currentDisplayPosition={currentDisplayPosition}
-          currentQuestionNumber={displayQuestion.questionNumber}
-          currentPositionPercent={currentPositionPercent}
-          displayTotalCount={displayTotalCount}
-          difficultyFilterOptions={difficultyFilterOptions}
-          filteredQuestionNavigationItems={filteredQuestionNavigationItems}
-          jumpGroupPosition={jumpGroupPosition}
-          jumpQuestionNumber={jumpQuestionNumber}
-          maxGroupPosition={displayTotalCount}
-          questionSearchKeyword={questionSearchKeyword}
-          typeFilterOptions={typeFilterOptions}
-          onChapterFilterChange={(value) => {
-            setActiveChapterFilter(value);
-            setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
-            setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-            setJumpQuestionNumber(null);
-            setJumpGroupPosition(null);
-          }}
-          onDifficultyFilterChange={setActiveDifficultyFilter}
-          onJumpGroupPosition={jumpToGroupPosition}
-          onJumpGroupPositionChange={setJumpGroupPosition}
-          onJumpQuestionNumberChange={setJumpQuestionNumber}
-          onQuestionSearchKeywordChange={setQuestionSearchKeyword}
-          onQuestionSelect={(index) => {
-            goToQuestion(index);
-            setIsMobilePracticeToolsOpen(false);
-          }}
-          onStatusFilterChange={setActiveStatusFilter}
-          onTypeFilterChange={(value) => {
-            setActiveTypeFilter(value);
-            setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-          }}
-          onJumpQuestionNumber={jumpToQuestionNumber}
-          onOpenQuestionSheet={() => {
-            setIsMobilePracticeToolsOpen(false);
-            setIsQuestionSheetOpen(true);
-          }}
-        />
-        <PracticeSettingsPanel
-          practiceMode={practiceState.session.mode as PracticeMode}
-          practiceRunMode={practiceState.runMode}
-          practiceSettings={practiceSettings}
-          currentRangeCount={displayTotalCount}
-          isResettingPracticeProgress={isResettingPracticeProgress}
-          onStartPractice={onStartPractice}
-          onBatchSizeChange={updatePracticeBatchSize}
-          onSettingChange={updatePracticeSetting}
-          onResetPracticeProgress={resetPracticeProgress}
-        />
+        <div className="mobilePracticeToolsSection">
+          <div className="mobilePracticeToolsSectionHeader">
+            <strong>{PRACTICE_FILTER_SECTION_TITLE} / {PRACTICE_JUMP_SECTION_TITLE}</strong>
+          </div>
+          <PracticeNavigationPanel
+            activeChapterFilter={activeChapterFilter}
+            activeDifficultyFilter={activeDifficultyFilter}
+            activeStatusFilter={activeStatusFilter}
+            activeTypeFilter={activeTypeFilter}
+            answeredCount={answeredInCurrentGroupCount}
+            answeredProgressPercent={answeredProgressPercent}
+            chapterFilterOptions={chapterFilterOptions}
+            currentIndex={currentIndex}
+            currentDisplayPosition={currentDisplayPosition}
+            currentQuestionNumber={displayQuestion.questionNumber}
+            currentPositionPercent={currentPositionPercent}
+            displayTotalCount={displayTotalCount}
+            difficultyFilterOptions={difficultyFilterOptions}
+            filteredQuestionNavigationItems={filteredQuestionNavigationItems}
+            jumpGroupPosition={jumpGroupPosition}
+            jumpQuestionNumber={jumpQuestionNumber}
+            maxGroupPosition={displayTotalCount}
+            questionSearchKeyword={questionSearchKeyword}
+            typeFilterOptions={typeFilterOptions}
+            onChapterFilterChange={(value) => {
+              setActiveChapterFilter(value);
+              setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
+              setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
+              setJumpQuestionNumber(null);
+              setJumpGroupPosition(null);
+            }}
+            onDifficultyFilterChange={setActiveDifficultyFilter}
+            onJumpGroupPosition={jumpToGroupPosition}
+            onJumpGroupPositionChange={setJumpGroupPosition}
+            onJumpQuestionNumberChange={setJumpQuestionNumber}
+            onQuestionSearchKeywordChange={setQuestionSearchKeyword}
+            onQuestionSelect={(index) => {
+              goToQuestion(index);
+              setIsMobilePracticeToolsOpen(false);
+            }}
+            onStatusFilterChange={setActiveStatusFilter}
+            onTypeFilterChange={(value) => {
+              setActiveTypeFilter(value);
+              setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
+            }}
+            onJumpQuestionNumber={jumpToQuestionNumber}
+            onOpenQuestionSheet={() => {
+              setIsMobilePracticeToolsOpen(false);
+              setIsQuestionSheetOpen(true);
+            }}
+          />
+        </div>
+        <div className="mobilePracticeToolsSection">
+          <div className="mobilePracticeToolsSectionHeader">
+            <strong>{PRACTICE_SETTINGS_SECTION_TITLE}</strong>
+          </div>
+          <PracticeSettingsPanel
+            practiceMode={practiceState.session.mode as PracticeMode}
+            practiceRunMode={practiceState.runMode}
+            practiceSettings={practiceSettings}
+            currentRangeCount={displayTotalCount}
+            isResettingPracticeProgress={isResettingPracticeProgress}
+            onStartPractice={onStartPractice}
+            onBatchSizeChange={updatePracticeBatchSize}
+            onSettingChange={updatePracticeSetting}
+            onResetPracticeProgress={resetPracticeProgress}
+          />
+        </div>
       </Drawer>
       <Drawer
         className="mobileAnswerSheet"
@@ -2275,7 +2288,6 @@ function PracticeNavigationPanel({
 }) {
   const currentDesktopQuestionButtonRef = useRef<HTMLButtonElement | null>(null);
   const questionNumberCardRef = useRef<HTMLDivElement | null>(null);
-  const [isChapterFilterOpen, setIsChapterFilterOpen] = useState(false);
 
   useEffect(() => {
     if (!currentDesktopQuestionButtonRef.current || !questionNumberCardRef.current) {
@@ -2299,86 +2311,90 @@ function PracticeNavigationPanel({
           <Progress percent={answeredProgressPercent} showInfo={false} strokeColor="#16a34a" />
         </div>
       </div>
-      <div className="practiceFilterBar">
-        <Select
-          aria-label="章节筛选"
-          className="practiceChapterSelect"
-          open={isChapterFilterOpen}
-          optionFilterProp="label"
-          options={chapterFilterOptions}
-          showSearch
-          value={activeChapterFilter}
-          onClick={() => setIsChapterFilterOpen(true)}
-          onFocus={() => setIsChapterFilterOpen(true)}
-          onMouseDown={() => setIsChapterFilterOpen(true)}
-          onOpenChange={setIsChapterFilterOpen}
-          onChange={(value) => {
-            setIsChapterFilterOpen(false);
-            onChapterFilterChange(value);
-          }}
-        />
-        <Select
-          aria-label="题型筛选"
-          options={typeFilterOptions}
-          value={activeTypeFilter}
-          onChange={onTypeFilterChange}
-        />
-        <Select
-          aria-label="难度筛选"
-          options={difficultyFilterOptions}
-          value={activeDifficultyFilter}
-          onChange={onDifficultyFilterChange}
-        />
-        <Select
-          aria-label="答题状态筛选"
-          options={PRACTICE_STATUS_FILTER_OPTIONS}
-          value={activeStatusFilter}
-          onChange={(value) => onStatusFilterChange(value as PracticeStatusFilter)}
-        />
-        <Input.Search
-          className="practiceQuestionSearch"
-          allowClear
-          aria-label="搜索本组题目"
-          placeholder="搜题号、题干、知识点"
-          value={questionSearchKeyword}
-          onChange={(event) => onQuestionSearchKeywordChange(event.target.value)}
-          onSearch={onQuestionSearchKeywordChange}
-        />
-        <div className="practiceJumpControl">
-          <span className="practiceJumpLabel">本组序号</span>
-          <InputNumber
-            controls={false}
-            inputMode="numeric"
-            min={1}
-            max={Math.max(1, maxGroupPosition)}
-            value={jumpGroupPosition}
-            placeholder="1-N"
-            onChange={(value) => onJumpGroupPositionChange(typeof value === 'number' ? value : null)}
-            onPressEnter={onJumpGroupPosition}
-          />
-          <AntdButton icon={<SearchOutlined />} onClick={onJumpGroupPosition}>
-            按序号
-          </AntdButton>
-          <small className="practiceJumpHint">
-            {maxGroupPosition > 0 ? `当前筛选本组序号：1-${maxGroupPosition}` : '当前筛选没有本组序号'}
-          </small>
+      <div className="practiceNavigatorSection">
+        <div className="practiceNavigatorSectionHeader">
+          <strong>{PRACTICE_FILTER_SECTION_TITLE}</strong>
         </div>
-        <div className="practiceJumpControl">
-          <span className="practiceJumpLabel">题库题号</span>
-          <InputNumber
-            controls={false}
-            inputMode="numeric"
-            min={1}
-            changeOnBlur={false}
-            value={jumpQuestionNumber}
-            placeholder="#题号"
-            onChange={(value) => onJumpQuestionNumberChange(typeof value === 'number' ? value : null)}
-            onPressEnter={onJumpQuestionNumber}
+        <div className="practiceFilterBar">
+          <Select
+            aria-label="章节筛选"
+            className="practiceChapterSelect"
+            optionFilterProp="label"
+            options={chapterFilterOptions}
+            showSearch
+            value={activeChapterFilter}
+            onChange={onChapterFilterChange}
           />
-          <AntdButton icon={<SearchOutlined />} onClick={onJumpQuestionNumber}>
-            按题号
-          </AntdButton>
-          <small className="practiceJumpHint">当前筛选题库题号：{createQuestionNumberRangeText(filteredQuestionNavigationItems)}</small>
+          <Select
+            aria-label="题型筛选"
+            options={typeFilterOptions}
+            value={activeTypeFilter}
+            onChange={onTypeFilterChange}
+          />
+          <Select
+            aria-label="难度筛选"
+            options={difficultyFilterOptions}
+            value={activeDifficultyFilter}
+            onChange={onDifficultyFilterChange}
+          />
+          <Select
+            aria-label="答题状态筛选"
+            options={PRACTICE_STATUS_FILTER_OPTIONS}
+            value={activeStatusFilter}
+            onChange={(value) => onStatusFilterChange(value as PracticeStatusFilter)}
+          />
+          <Input.Search
+            className="practiceQuestionSearch"
+            allowClear
+            aria-label="搜索本组题目"
+            placeholder="搜题号、题干、知识点"
+            value={questionSearchKeyword}
+            onChange={(event) => onQuestionSearchKeywordChange(event.target.value)}
+            onSearch={onQuestionSearchKeywordChange}
+          />
+        </div>
+      </div>
+      <div className="practiceNavigatorSection">
+        <div className="practiceNavigatorSectionHeader">
+          <strong>{PRACTICE_JUMP_SECTION_TITLE}</strong>
+        </div>
+        <div className="practiceJumpGrid">
+          <div className="practiceJumpControl">
+            <span className="practiceJumpLabel">本组序号</span>
+            <InputNumber
+              controls={false}
+              inputMode="numeric"
+              min={1}
+              max={Math.max(1, maxGroupPosition)}
+              value={jumpGroupPosition}
+              placeholder="1-N"
+              onChange={(value) => onJumpGroupPositionChange(typeof value === 'number' ? value : null)}
+              onPressEnter={onJumpGroupPosition}
+            />
+            <AntdButton icon={<SearchOutlined />} onClick={onJumpGroupPosition}>
+              按序号
+            </AntdButton>
+            <small className="practiceJumpHint">
+              {maxGroupPosition > 0 ? `当前筛选本组序号：1-${maxGroupPosition}` : '当前筛选没有本组序号'}
+            </small>
+          </div>
+          <div className="practiceJumpControl">
+            <span className="practiceJumpLabel">题库题号</span>
+            <InputNumber
+              controls={false}
+              inputMode="numeric"
+              min={1}
+              changeOnBlur={false}
+              value={jumpQuestionNumber}
+              placeholder="#题号"
+              onChange={(value) => onJumpQuestionNumberChange(typeof value === 'number' ? value : null)}
+              onPressEnter={onJumpQuestionNumber}
+            />
+            <AntdButton icon={<SearchOutlined />} onClick={onJumpQuestionNumber}>
+              按题号
+            </AntdButton>
+            <small className="practiceJumpHint">当前筛选题库题号：{createQuestionNumberRangeText(filteredQuestionNavigationItems)}</small>
+          </div>
         </div>
       </div>
       <div className="questionNumberCard" ref={questionNumberCardRef} aria-label="题号导航答题卡">
@@ -2549,17 +2565,19 @@ function PracticeSettingsPanel({
           ))}
         </div>
       </div>
-      <Popconfirm
-        title={RESET_PRACTICE_PROGRESS_TITLE}
-        description={RESET_PRACTICE_PROGRESS_DESCRIPTION}
-        okText={RESET_PRACTICE_PROGRESS_CONFIRM_TEXT}
-        cancelText="取消"
-        onConfirm={onResetPracticeProgress}
-      >
-        <AntdButton danger loading={isResettingPracticeProgress} icon={<ClearOutlined />}>
-          {RESET_PRACTICE_PROGRESS_TITLE}
-        </AntdButton>
-      </Popconfirm>
+      <div className="practiceDangerZone">
+        <Popconfirm
+          title={RESET_PRACTICE_PROGRESS_TITLE}
+          description={RESET_PRACTICE_PROGRESS_DESCRIPTION}
+          okText={RESET_PRACTICE_PROGRESS_CONFIRM_TEXT}
+          cancelText="取消"
+          onConfirm={onResetPracticeProgress}
+        >
+          <AntdButton danger type="text" size="small" loading={isResettingPracticeProgress} icon={<ClearOutlined />}>
+            {RESET_PRACTICE_PROGRESS_TITLE}
+          </AntdButton>
+        </Popconfirm>
+      </div>
     </div>
   );
 }

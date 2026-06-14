@@ -101,6 +101,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
   }));
   const weakTrainingRecommendations = stats?.weakTrainingRecommendations ?? [];
   const primaryWeakTrainingRecommendation = weakTrainingRecommendations[0];
+  const alternativeWeakTrainingRecommendations = weakTrainingRecommendations.slice(1);
   const statsDiagnosticItems = createStatsDiagnosticItems(stats, primaryWeakTrainingRecommendation);
   const examRankingSummary = stats?.examRankingSummary;
   const statisticMetrics: MetricGridItem[] = [
@@ -162,7 +163,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
   }
 
   return (
-    <section>
+    <section className="statsPanel">
       <Spin fullscreen spinning={isAiMistakeLoading} tip="AI 错因分析中" />
       <PageHeader
         title="学习数据"
@@ -191,7 +192,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
           loading={launchingRecommendationKey === (primaryWeakTrainingRecommendation?.key ?? 'sequential')}
           onClick={() => void startPrimaryStatsAction()}
         >
-          {primaryWeakTrainingRecommendation ? `开始 ${getWeakTrainingLimit(primaryWeakTrainingRecommendation, weakTrainingPresetMap[primaryWeakTrainingRecommendation.key] ?? 'recommended')} 题` : '开始练习'}
+          {primaryWeakTrainingRecommendation ? `开始主训练 ${getWeakTrainingLimit(primaryWeakTrainingRecommendation, weakTrainingPresetMap[primaryWeakTrainingRecommendation.key] ?? 'recommended')} 题` : '开始练习'}
         </Button>
         <Button icon={<RobotOutlined />} onClick={() => void analyzeMistakes()}>
           AI 错因
@@ -283,16 +284,21 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
         </ProCard>
         <ProCard key="weakTrainingRecommendations" title="薄弱点训练" bordered>
           {weakTrainingRecommendations.length === 0 && <span className="emptyText">{EMPTY_WEAK_TRAINING_TEXT}</span>}
-          {weakTrainingRecommendations.length > 0 && (
+          {weakTrainingRecommendations.length > 0 && alternativeWeakTrainingRecommendations.length === 0 && (
+            <span className="emptyText">主训练已在顶部展示，完成后再生成新的备选训练。</span>
+          )}
+          {alternativeWeakTrainingRecommendations.length > 0 && (
             <div className="weakTrainingGrid">
-              {weakTrainingRecommendations.map((recommendation) => (
+              {alternativeWeakTrainingRecommendations.map((recommendation, recommendationIndex) => (
                 <article className="weakTrainingCard" key={recommendation.key}>
                   <div className="weakTrainingCardContent">
+                    <Tag color="default">备选 {recommendationIndex + 1}</Tag>
                     <Tag color={getWeakTrainingTagColor(recommendation.kind)}>
                       {getWeakTrainingKindLabel(recommendation.kind)}
                     </Tag>
                     <strong>{recommendation.title}</strong>
                     <span>{recommendation.reason}</span>
+                    <small>{createAlternativeWeakTrainingPriorityReason(primaryWeakTrainingRecommendation, recommendation)}</small>
                     <small>{createWeakTrainingCountReason(recommendation, weakTrainingPresetMap[recommendation.key] ?? 'recommended')}</small>
                     <Segmented
                       size="small"
@@ -310,7 +316,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
                     loading={launchingRecommendationKey === recommendation.key}
                     onClick={() => void startWeakTraining(recommendation)}
                   >
-                    开始 {getWeakTrainingLimit(recommendation, weakTrainingPresetMap[recommendation.key] ?? 'recommended')} 题
+                    备选练习 {getWeakTrainingLimit(recommendation, weakTrainingPresetMap[recommendation.key] ?? 'recommended')} 题
                   </Button>
                 </article>
               ))}
@@ -375,6 +381,16 @@ function createWeakTrainingCountReason(recommendation: WeakTrainingRecommendatio
   }
   const presetMinutes = presetKey === '15m' ? 15 : presetKey === '30m' ? 30 : 60;
   return `${presetMinutes} 分钟约 ${selectedLimit} 道：按每题约 ${WEAK_TRAINING_MINUTES_PER_QUESTION} 分钟估算，可按碎片时间缩放。`;
+}
+
+function createAlternativeWeakTrainingPriorityReason(
+  primaryRecommendation: WeakTrainingRecommendation | undefined,
+  recommendation: WeakTrainingRecommendation,
+): string {
+  if (!primaryRecommendation) {
+    return '当前没有更高优先级主训练，可作为补充训练。';
+  }
+  return `备选原因：优先级低于 ${primaryRecommendation.target}，适合完成主训练后补强 ${recommendation.target}。`;
 }
 
 function createStatsDiagnosticItems(

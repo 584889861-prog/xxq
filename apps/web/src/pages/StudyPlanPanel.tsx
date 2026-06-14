@@ -105,6 +105,14 @@ const SPRINT_PLAN_NEW_QUESTION_CAP_RATIO = 0.25;
 const SPRINT_PLAN_REVIEW_RATIO = 0.35;
 const SPRINT_PLAN_WRONG_RATIO = 0.4;
 const MOCK_EXAM_DAILY_TASK_TYPE: DailyTaskItem['taskType'] = 'MOCK_EXAM';
+const DAILY_TASK_TYPE_LABELS: Record<DailyTaskItem['taskType'], string> = {
+  NEW_QUESTION: '新题',
+  REVIEW: '复习',
+  WRONG_RETRY: '错题',
+  MOCK_EXAM: '模考',
+  WEAK_POINT: '薄弱点',
+  FAVORITE: '收藏题',
+};
 const BASE_LEVEL_NEW_QUESTION_MULTIPLIERS: Record<StudyBaseLevel, number> = {
   zero: 1.45,
   basic: 1.15,
@@ -719,7 +727,7 @@ export function StudyPlanPanel({
                     type={(item.priority === 'critical' || item.priority === 'high') && item.count > 0 ? 'primary' : 'default'}
                     onClick={() => void runForgettingReminderItem(item)}
                   >
-                    处理
+                    {createObjectActionLabel('处理', item.title)}
                   </AntdButton>
                 </div>
               </div>
@@ -752,7 +760,7 @@ export function StudyPlanPanel({
                     type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
                     onClick={() => void runSprintItem(item)}
                   >
-                    开始
+                    {createObjectActionLabel('开始', item.title)}
                   </AntdButton>
                 </div>
               </div>
@@ -787,7 +795,7 @@ export function StudyPlanPanel({
                     type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
                     onClick={() => void runCatchUpItem(item.actionMode)}
                   >
-                    开始
+                    {createObjectActionLabel('开始', item.title)}
                   </AntdButton>
                 </div>
               </div>
@@ -920,6 +928,7 @@ function PlanCadencePanel({ task, progressView }: { task: TodayStudyTask; progre
     .map((taskItem) => `${taskItem.title} ${taskItem.totalCount} 题`)
     .join(' · ');
   const todayTaskPressureExplanation = createTodayTaskPressureExplanation(task, dailyNewQuestionGoal, todayQuestionTaskCount);
+  const todayTaskFormulaText = createTodayTaskFormulaText(task, dailyNewQuestionGoal, todayQuestionTaskCount, priorityCompensationTaskCount);
 
   return (
     <div className={`planCadencePanel ${estimatedCompletionDays <= task.remainingDays ? 'steady' : 'warning'}`}>
@@ -937,6 +946,7 @@ function PlanCadencePanel({ task, progressView }: { task: TodayStudyTask; progre
         <span><b>{task.remainingDays}</b><small>考试剩余天数</small></span>
       </div>
       <small>今日任务拆分：{todayTaskBreakdown || '暂无待执行任务'}</small>
+      <div className="planTaskFormula">{todayTaskFormulaText}</div>
       <small>{todayTaskPressureExplanation}</small>
     </div>
   );
@@ -1011,7 +1021,7 @@ function GoalOverviewPanel({
                 disabled={!adviceItem.actionMode && !adviceItem.actionTarget}
                 onClick={() => void onRunAdvice(adviceItem)}
               >
-                开始
+                {createObjectActionLabel('处理', adviceItem.title)}
               </AntdButton>
             </div>
           ))}
@@ -1052,6 +1062,8 @@ function TodayTaskCommandCenter({
   const priorityCompensationTaskCount = calculatePriorityCompensationTaskCount(task);
   const todayTaskPressureExplanation = createTodayTaskPressureExplanation(task, task.dailyQuestionGoal, todayQuestionTaskCount);
   const catchUpDescription = createCatchUpTaskDescription(task, priorityCompensationTaskCount);
+  const actionableDailyTasks = task.dailyTasks.filter((taskItem) => taskItem.totalCount > 0);
+  const zeroCountDailyTasks = task.dailyTasks.filter((taskItem) => taskItem.totalCount <= 0);
 
   return (
     <div className="todayTaskCenter">
@@ -1067,13 +1079,16 @@ function TodayTaskCommandCenter({
             <span>{todayTaskPressureExplanation}</span>
           </div>
           <AntdButton type="primary" icon={<PlayCircleOutlined />} onClick={() => void onStartTodayTask()}>
-            开始今日任务
+            {createTodayRecommendedActionLabel(task.recommendedTodayAction)}
           </AntdButton>
           <Progress percent={task.todayTaskProgressPercent} />
         </div>
       </div>
       <MotionList className="todayTaskGrid" type="bottom">
-        {task.dailyTasks.map((taskItem) => (
+        {actionableDailyTasks.length === 0 && zeroCountDailyTasks.length === 0 && (
+          <div className="todayTaskEmpty">暂无今日任务</div>
+        )}
+        {actionableDailyTasks.map((taskItem) => (
           <div key={taskItem.id} className={`todayTaskCard ${taskItem.priority} ${taskItem.status === 'completed' ? 'completed' : ''}`}>
             <div className="todayTaskCardHeader">
               <Tag color={getDailyTaskPriorityColor(taskItem.priority)}>{getDailyTaskPriorityLabel(taskItem.priority)}</Tag>
@@ -1098,8 +1113,17 @@ function TodayTaskCommandCenter({
                 type={taskItem.priority === 'high' && taskItem.status !== 'completed' ? 'primary' : 'default'}
                 onClick={() => void onRunTask(taskItem)}
               >
-                {taskItem.completedCount > 0 ? '继续' : '开始'}
+                {createDailyTaskActionLabel(taskItem)}
               </AntdButton>
+            </div>
+          </div>
+        ))}
+        {zeroCountDailyTasks.map((taskItem) => (
+          <div key={taskItem.id} className="todayTaskZeroState">
+            <div>
+              <Tag>{DAILY_TASK_TYPE_LABELS[taskItem.taskType]}</Tag>
+              <strong>{taskItem.title}</strong>
+              <span>{createZeroDailyTaskReason(taskItem)}</span>
             </div>
           </div>
         ))}
@@ -1126,13 +1150,29 @@ function calculateTodayQuestionTaskCount(dailyTasks: DailyTaskItem[]): number {
 }
 
 function calculatePriorityCompensationTaskCount(task: TodayStudyTask): number {
-  return Math.max(
-    0,
-    task.todayDueCount
-      + task.highFrequencyWrongCount
-      + task.catchUpPlan.extraPerDay
-      + task.catchUpPlan.weekendCatchUpCount
-  );
+  return getDailyTaskTypeCount(task.dailyTasks, 'REVIEW')
+    + getDailyTaskTypeCount(task.dailyTasks, 'WRONG_RETRY')
+    + getDailyTaskTypeCount(task.dailyTasks, 'WEAK_POINT');
+}
+
+function getDailyTaskTypeCount(dailyTasks: DailyTaskItem[], taskType: DailyTaskItem['taskType']): number {
+  return dailyTasks
+    .filter((taskItem) => taskItem.taskType === taskType)
+    .reduce((totalCount, taskItem) => totalCount + Math.max(0, taskItem.totalCount), 0);
+}
+
+function createTodayTaskFormulaText(
+  task: TodayStudyTask,
+  dailyNewQuestionGoal: number,
+  todayQuestionTaskCount: number,
+  priorityCompensationTaskCount: number,
+): string {
+  const newQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'NEW_QUESTION');
+  const reviewQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'REVIEW');
+  const wrongRetryQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'WRONG_RETRY');
+  const weakPointQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'WEAK_POINT');
+  const favoriteQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'FAVORITE');
+  return `今日总任务 ${todayQuestionTaskCount} = 新题 ${newQuestionCount} + 复习 ${reviewQuestionCount} + 错题 ${wrongRetryQuestionCount} + 薄弱 ${weakPointQuestionCount} + 收藏 ${favoriteQuestionCount}；逾期补偿 ${priorityCompensationTaskCount} = 复习 ${reviewQuestionCount} + 错题 ${wrongRetryQuestionCount} + 薄弱 ${weakPointQuestionCount}，每日新题目标 ${dailyNewQuestionGoal} 只对应“新题”，模拟考试单独安排。`;
 }
 
 function createTodayTaskPressureExplanation(task: TodayStudyTask, dailyNewQuestionGoal: number, todayQuestionTaskCount: number): string {
@@ -1165,6 +1205,35 @@ function createCatchUpTaskDescription(task: TodayStudyTask, priorityCompensation
     return '暂无逾期复习、昨日欠账或高频错题补偿压力。';
   }
   return `${priorityCompensationTaskCount} 题由逾期复习、高频错题或历史欠账构成；系统已优先排入今日任务。${task.catchUpPlan.summary}`;
+}
+
+function createObjectActionLabel(actionVerb: string, actionObject: string): string {
+  return `${actionVerb}${actionObject}`;
+}
+
+function createTodayRecommendedActionLabel(action: TodayStudyTask['recommendedTodayAction']): string {
+  if (action.actionTarget === 'exam') {
+    return '开始模拟考试';
+  }
+  return createObjectActionLabel('开始', action.title);
+}
+
+function createDailyTaskActionLabel(taskItem: DailyTaskItem): string {
+  const actionVerb = taskItem.completedCount > 0 ? '继续' : '开始';
+  return createObjectActionLabel(actionVerb, taskItem.title || DAILY_TASK_TYPE_LABELS[taskItem.taskType]);
+}
+
+function createZeroDailyTaskReason(taskItem: DailyTaskItem): string {
+  if (taskItem.taskType === MOCK_EXAM_DAILY_TASK_TYPE) {
+    return '今日无模考安排，可从模拟考试页手动开始模考。';
+  }
+  if (taskItem.status === 'completed') {
+    return '已完成，本项不再进入今日主行动。';
+  }
+  if (taskItem.status === 'skipped') {
+    return '已跳过，可等待计划重新生成。';
+  }
+  return '当前没有可练题目，题库、错题或复习计划更新后会重新生成。';
 }
 
 function createStudyPlanProgressView(task: TodayStudyTask): StudyPlanProgressView {

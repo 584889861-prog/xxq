@@ -9,7 +9,7 @@ import {
   ReloadOutlined,
   RetweetOutlined,
 } from '@ant-design/icons';
-import { Button, Descriptions, Drawer, Empty, List, Segmented, Spin, Tag, Timeline } from 'antd';
+import { Button, Descriptions, Drawer, Empty, List, Segmented, Select, Spin, Tag, Timeline } from 'antd';
 import {
   apiRequest,
   type WrongBookCategory,
@@ -25,6 +25,7 @@ import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionViewer } from '../components/QuestionViewer';
 import { useAppFeedback } from '../hooks/useAppFeedback';
+import { useIsMobile } from '../responsive';
 import type { PracticeMode, PracticeRunMode } from '../types';
 import { formatDuration } from '../utils/questionHelpers';
 
@@ -68,6 +69,7 @@ interface WrongBookPanelProps {
 
 export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps) {
   const { message, notification } = useAppFeedback();
+  const isMobile = useIsMobile();
   const [summary, setSummary] = useState<WrongBookSummary | null>(null);
   const [wrongQuestions, setWrongQuestions] = useState<WrongQuestionCard[]>([]);
   const [activeCategory, setActiveCategory] = useState<WrongBookCategory>(DEFAULT_WRONG_BOOK_CATEGORY);
@@ -226,12 +228,22 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
         )}
 
         <div className="wrongBookCategoryPanel">
-          <Segmented
-            className="wrongBookCategorySegmented"
-            value={activeCategory}
-            options={categoryOptions}
-            onChange={(value) => setActiveCategory(value as WrongBookCategory)}
-          />
+          {isMobile ? (
+            <Select
+              aria-label="错题分类筛选"
+              className="wrongBookCategorySelect"
+              value={activeCategory}
+              options={categoryOptions}
+              onChange={(value) => setActiveCategory(value as WrongBookCategory)}
+            />
+          ) : (
+            <Segmented
+              className="wrongBookCategorySegmented"
+              value={activeCategory}
+              options={categoryOptions}
+              onChange={(value) => setActiveCategory(value as WrongBookCategory)}
+            />
+          )}
           <div className="wrongBookCategoryMeta">
             <span>{activeCategorySummary?.description}</span>
           </div>

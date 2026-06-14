@@ -1,7 +1,7 @@
 
 import { useState, type ReactNode } from 'react';
 import {
-  AimOutlined,
+  CalendarOutlined,
   CloseCircleOutlined,
   DashboardOutlined,
   FieldTimeOutlined,
@@ -10,6 +10,7 @@ import {
   LineChartOutlined,
   LogoutOutlined,
   MoonOutlined,
+  PlayCircleOutlined,
   SafetyCertificateOutlined,
   SettingOutlined,
   SunOutlined,
@@ -345,7 +346,7 @@ function ProfileSettingsContent({
         <AntdButton icon={<DashboardOutlined />} onClick={() => navigateFromProfile('dashboard')}>
           工作台
         </AntdButton>
-        <AntdButton icon={<SettingOutlined />} onClick={() => navigateFromProfile('practice')}>
+        <AntdButton icon={<PlayCircleOutlined />} onClick={() => navigateFromProfile('practice')}>
           顺序刷题
         </AntdButton>
         <AntdButton icon={<FieldTimeOutlined />} onClick={() => navigateFromProfile('review')}>
@@ -363,7 +364,7 @@ function ProfileSettingsContent({
         <AntdButton icon={<LineChartOutlined />} onClick={() => navigateFromProfile('stats')}>
           学习数据
         </AntdButton>
-        <AntdButton icon={<AimOutlined />} onClick={() => navigateFromProfile('plan')}>
+        <AntdButton icon={<CalendarOutlined />} onClick={() => navigateFromProfile('plan')}>
           学习计划
         </AntdButton>
       </div>
