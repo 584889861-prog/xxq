@@ -865,7 +865,7 @@ class MySqlRepository implements StudyRepository {
     const unattemptedCount = Number(row.unattempted_count ?? 0);
     const cramPackCountRows = await queryRows(
       this.pool,
-      `SELECT COUNT(*) AS count_value
+      `SELECT COUNT(DISTINCT q.id) AS count_value
        FROM questions q
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        LEFT JOIN question_tag_map qtm ON qtm.question_id = q.id
@@ -958,7 +958,7 @@ class MySqlRepository implements StudyRepository {
     const highFrequencyCount = Number(highFrequencyRows[0]?.count_value ?? 0);
     const highFrequencyWrongCount = Number(highFrequencyWrongRows[0]?.count_value ?? 0);
     const highFrequencyWrongStreakCount = Number(highFrequencyWrongStreakRows[0]?.count_value ?? 0);
-    const cramPackCount = Number(cramPackCountRows[0]?.count_value ?? 0);
+    const cramPackCount = Math.min(Number(cramPackCountRows[0]?.count_value ?? 0), plan.totalQuestions);
     const examCount = Number(examCountRows[0]?.count_value ?? 0);
     const todayExamCount = Number(todayExamCountRows[0]?.count_value ?? 0);
     const latestExamRow = latestExamRows[0];
@@ -1066,7 +1066,7 @@ class MySqlRepository implements StudyRepository {
       phases: buildStudyPhases(remainingDays, unattemptedCount, wrongCount, todayDueCount, examCount, sprintPlan, catchUpPlan),
       summary: sprintPlan.isActive
         ? `${sprintPlan.summary}${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
-        : `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
+        : `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，每日新题目标 ${plan.dailyGoal} 题，今日待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
     };
   }
 

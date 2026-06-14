@@ -623,7 +623,7 @@ class MemoryRepository implements StudyRepository {
     const highFrequencyCount = questions.filter((question) => question.tags.includes('高频')).length;
     const highFrequencyWrongCount = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0).length;
     const highFrequencyWrongStreakCount = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount >= 3).length;
-    const cramPackCount = questions.filter(isCramPackQuestion).length;
+    const cramPackCount = Math.min(questions.filter(isCramPackQuestion).length, plan.totalQuestions);
     const examCount = [...this.examSessions.values()]
       .filter((examSession) => examSession.userId === userId && examSession.submittedAt)
       .length;
@@ -744,7 +744,7 @@ class MemoryRepository implements StudyRepository {
       phases: buildStudyPhases(remainingDays, unattemptedCount, wrongCount, todayDueCount, examCount, sprintPlan, catchUpPlan),
       summary: sprintPlan.isActive
         ? `${sprintPlan.summary}${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
-        : `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，今日建议刷 ${plan.dailyGoal} 题，待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
+        : `距离考试 ${remainingDays} 天，目标 ${plan.targetScore} 分，每日新题目标 ${plan.dailyGoal} 题，今日待复习 ${todayDueCount} 题，必背包 ${cramPackCount} 题。${catchUpPlan.missedQuestionCount > 0 ? ` ${catchUpPlan.summary}` : ''}`
     };
   }
 

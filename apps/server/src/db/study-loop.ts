@@ -171,9 +171,9 @@ export function buildStudyLoopSteps(input: StudyLoopInput): StudyLoopStep[] {
     {
       key: 'goal',
       title: '设定目标',
-      description: '确认考试日期、目标分和每日刷题量。',
+      description: '确认考试日期、目标分和每日新题目标。',
       status: 'done',
-      metric: `每日 ${input.dailyQuestionGoal} 题`,
+      metric: `每日新题 ${input.dailyQuestionGoal} 题`,
       actionLabel: '调整目标',
       actionTarget: 'plan',
     },
@@ -234,7 +234,7 @@ export function buildStudyLoopSteps(input: StudyLoopInput): StudyLoopStep[] {
     {
       key: 'adjust',
       title: '调整计划',
-      description: '根据考试趋势和错题压力调整每日目标。',
+      description: '根据考试趋势和错题压力调整每日新题目标。',
       status: input.examCount > 0 ? 'active' : 'upcoming',
       metric: input.examCount > 0 ? '已有考试反馈' : '等待模考反馈',
       actionLabel: '调整计划',

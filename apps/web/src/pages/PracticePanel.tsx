@@ -1262,6 +1262,7 @@ export function PracticePanel({
           practiceMode={practiceState.session.mode as PracticeMode}
           practiceRunMode={practiceState.runMode}
           practiceSettings={practiceSettings}
+          currentRangeCount={displayTotalCount}
           isResettingPracticeProgress={isResettingPracticeProgress}
           onStartPractice={onStartPractice}
           onBatchSizeChange={updatePracticeBatchSize}
@@ -1509,6 +1510,7 @@ export function PracticePanel({
           practiceMode={practiceState.session.mode as PracticeMode}
           practiceRunMode={practiceState.runMode}
           practiceSettings={practiceSettings}
+          currentRangeCount={displayTotalCount}
           isResettingPracticeProgress={isResettingPracticeProgress}
           onStartPractice={onStartPractice}
           onBatchSizeChange={updatePracticeBatchSize}
@@ -1950,6 +1952,7 @@ export function PracticePanel({
           practiceMode={practiceState.session.mode as PracticeMode}
           practiceRunMode={practiceState.runMode}
           practiceSettings={practiceSettings}
+          currentRangeCount={displayTotalCount}
           isResettingPracticeProgress={isResettingPracticeProgress}
           onStartPractice={onStartPractice}
           onBatchSizeChange={updatePracticeBatchSize}
@@ -2449,6 +2452,7 @@ function PracticeSettingsPanel({
   practiceMode,
   practiceRunMode,
   practiceSettings,
+  currentRangeCount,
   isResettingPracticeProgress,
   onStartPractice,
   onBatchSizeChange,
@@ -2458,6 +2462,7 @@ function PracticeSettingsPanel({
   practiceMode: PracticeMode;
   practiceRunMode: PracticeRunMode;
   practiceSettings: PracticeSettings;
+  currentRangeCount: number;
   isResettingPracticeProgress: boolean;
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onBatchSizeChange: (batchSize: number | null) => void;
@@ -2467,6 +2472,7 @@ function PracticeSettingsPanel({
   const practiceLimitExtra = { limit: practiceSettings.batchSize };
   const modeIdentity = getPracticeModeIdentity(practiceMode, practiceRunMode);
   const shouldShowModeSwitch = shouldShowPracticeModeSwitch(practiceMode, practiceRunMode);
+  const practiceBatchSizeHint = createPracticeBatchSizeHint(practiceMode, currentRangeCount, practiceSettings.batchSize);
   return (
     <div className="practiceSettingsPanel">
       {shouldShowModeSwitch ? (
@@ -2529,7 +2535,7 @@ function PracticeSettingsPanel({
         </label>
       </div>
       <div className="practiceBatchSizePanel">
-        <span>下一组按 {practiceSettings.batchSize} 题创建，适用于顺序、乱序、错题和收藏练习。</span>
+        <span>{practiceBatchSizeHint}</span>
         <div>
           {PRACTICE_BATCH_SIZE_PRESETS.map((batchSizePreset) => (
             <AntdButton
@@ -2562,6 +2568,15 @@ function shouldShowPracticeModeSwitch(practiceMode: PracticeMode, practiceRunMod
   return practiceMode === 'sequential'
     || practiceMode === 'random'
     || practiceRunMode === 'memorize';
+}
+
+function createPracticeBatchSizeHint(practiceMode: PracticeMode, currentRangeCount: number, batchSize: number): string {
+  const normalizedCurrentRangeCount = Math.max(0, currentRangeCount);
+  const normalizedBatchSize = Math.max(1, batchSize);
+  if (practiceMode === 'chapter' || practiceMode === 'knowledge') {
+    return `当前范围 ${normalizedCurrentRangeCount} 题，本组题量 ${normalizedBatchSize} 题；完成后可进入下一组。`;
+  }
+  return `当前范围 ${normalizedCurrentRangeCount} 题，下一组按 ${normalizedBatchSize} 题创建；完成后可进入下一组。`;
 }
 
 function getPracticeModeIdentity(

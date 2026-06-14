@@ -104,6 +104,7 @@ const NORMAL_WRONG_RATIO = 0.2;
 const SPRINT_PLAN_NEW_QUESTION_CAP_RATIO = 0.25;
 const SPRINT_PLAN_REVIEW_RATIO = 0.35;
 const SPRINT_PLAN_WRONG_RATIO = 0.4;
+const MOCK_EXAM_DAILY_TASK_TYPE: DailyTaskItem['taskType'] = 'MOCK_EXAM';
 const BASE_LEVEL_NEW_QUESTION_MULTIPLIERS: Record<StudyBaseLevel, number> = {
   zero: 1.45,
   basic: 1.15,
@@ -179,9 +180,10 @@ export function StudyPlanPanel({
     { key: 'prediction', label: '预测分', value: task ? `${task.scorePrediction.lowerScore}-${task.scorePrediction.upperScore}` : '--' },
     { key: 'firstRoundCompletionRate', label: '题库进度', value: `${planProgressView?.firstRoundCompletionRate ?? 0}%` },
     { key: 'wrongMasteryRate', label: '错题掌握', value: `${task?.goalProgress.wrongMasteryRate ?? 0}%` },
-    { key: 'todayTaskProgressPercent', label: '今日任务', value: `${task?.todayTaskProgressPercent ?? 0}%` },
+    { key: 'todayTaskProgressPercent', label: '今日进度', value: `${task?.todayTaskProgressPercent ?? 0}%` },
     { key: 'todayEstimatedMinutes', label: '预计用时', value: `${task?.todayEstimatedMinutes ?? generatedPlanPreview.estimatedMinutes}分` },
-    { key: 'dailyQuestionGoal', label: '每日目标', value: planProgressView?.dailyQuestionGoal ?? generatedDailyGoal },
+    { key: 'todayQuestionTaskCount', label: '今日总任务', value: task ? `${calculateTodayQuestionTaskCount(task.dailyTasks)}题` : `${generatedDailyGoal}题` },
+    { key: 'dailyQuestionGoal', label: '每日新题目标', value: planProgressView?.dailyQuestionGoal ?? generatedDailyGoal },
   ];
 
   async function loadPlan() {
@@ -905,16 +907,19 @@ export function StudyPlanPanel({
 
 function PlanCadencePanel({ task, progressView }: { task: TodayStudyTask; progressView: StudyPlanProgressView | null }) {
   const normalizedProgressView = progressView ?? createStudyPlanProgressView(task);
-  const dailyQuestionGoal = normalizedProgressView.dailyQuestionGoal;
+  const dailyNewQuestionGoal = normalizedProgressView.dailyQuestionGoal;
   const estimatedCompletionDays = normalizedProgressView.estimatedCompletionDays;
+  const todayQuestionTaskCount = calculateTodayQuestionTaskCount(task.dailyTasks);
+  const priorityCompensationTaskCount = calculatePriorityCompensationTaskCount(task);
   const cadenceStatus = estimatedCompletionDays <= task.remainingDays ? '节奏匹配' : '需要调整';
   const cadenceDescription = estimatedCompletionDays <= task.remainingDays
-    ? `按每日 ${dailyQuestionGoal} 题推进，预计 ${estimatedCompletionDays} 天完成剩余 ${normalizedProgressView.remainingQuestionCount} 道未做题。`
-    : `剩余 ${normalizedProgressView.remainingQuestionCount} 题按每日 ${dailyQuestionGoal} 题预计 ${estimatedCompletionDays} 天，已超过剩余 ${task.remainingDays} 天。`;
+    ? `按每日新题目标 ${dailyNewQuestionGoal} 题推进，预计 ${estimatedCompletionDays} 天完成剩余 ${normalizedProgressView.remainingQuestionCount} 道未做题。`
+    : `剩余 ${normalizedProgressView.remainingQuestionCount} 题按每日新题目标 ${dailyNewQuestionGoal} 题预计 ${estimatedCompletionDays} 天，已超过剩余 ${task.remainingDays} 天。`;
   const todayTaskBreakdown = task.dailyTasks
     .filter((taskItem) => taskItem.totalCount > 0)
-    .map((taskItem) => `${taskItem.title} ${taskItem.totalCount}`)
+    .map((taskItem) => `${taskItem.title} ${taskItem.totalCount} 题`)
     .join(' · ');
+  const todayTaskPressureExplanation = createTodayTaskPressureExplanation(task, dailyNewQuestionGoal, todayQuestionTaskCount);
 
   return (
     <div className={`planCadencePanel ${estimatedCompletionDays <= task.remainingDays ? 'steady' : 'warning'}`}>
@@ -925,11 +930,14 @@ function PlanCadencePanel({ task, progressView }: { task: TodayStudyTask; progre
       </div>
       <div className="planCadenceStats">
         <span><b>{normalizedProgressView.remainingQuestionCount}</b><small>剩余未做</small></span>
-        <span><b>{dailyQuestionGoal}</b><small>每日目标</small></span>
+        <span><b>{dailyNewQuestionGoal}</b><small>每日新题目标</small></span>
+        <span><b>{todayQuestionTaskCount}</b><small>今日总任务</small></span>
+        <span><b>{priorityCompensationTaskCount}</b><small>逾期补偿任务</small></span>
         <span><b>{estimatedCompletionDays}</b><small>预计完成天数</small></span>
         <span><b>{task.remainingDays}</b><small>考试剩余天数</small></span>
       </div>
       <small>今日任务拆分：{todayTaskBreakdown || '暂无待执行任务'}</small>
+      <small>{todayTaskPressureExplanation}</small>
     </div>
   );
 }
@@ -949,7 +957,7 @@ function GoalOverviewPanel({
       <div className="goalCountdownCard">
         <span>{task.examName}</span>
         <strong>{task.remainingDays} 天</strong>
-        <small>目标分 {task.targetScore} · 每日目标 {normalizedProgressView.dailyQuestionGoal} 题</small>
+        <small>目标分 {task.targetScore} · 每日新题目标 {normalizedProgressView.dailyQuestionGoal} 题</small>
       </div>
       <div className="goalProgressPanel">
         <div className="goalPanelTitle">
@@ -1040,18 +1048,23 @@ function TodayTaskCommandCenter({
   onStartTodayTask: () => Promise<void>;
   onRunTask: (taskItem: DailyTaskItem) => Promise<void>;
 }) {
+  const todayQuestionTaskCount = calculateTodayQuestionTaskCount(task.dailyTasks);
+  const priorityCompensationTaskCount = calculatePriorityCompensationTaskCount(task);
+  const todayTaskPressureExplanation = createTodayTaskPressureExplanation(task, task.dailyQuestionGoal, todayQuestionTaskCount);
+  const catchUpDescription = createCatchUpTaskDescription(task, priorityCompensationTaskCount);
+
   return (
     <div className="todayTaskCenter">
       <div className="todayTaskHero">
         <div className="todayTaskCountdown">
-          <span>今日任务</span>
-          <strong>{task.todayTaskProgressPercent}%</strong>
-          <small>预计学习 {task.todayEstimatedMinutes} 分钟</small>
+          <span>今日总任务</span>
+          <strong>{todayQuestionTaskCount}</strong>
+          <small>每日新题目标 {task.dailyQuestionGoal} 题 · 预计学习 {task.todayEstimatedMinutes} 分钟</small>
         </div>
         <div className="todayTaskProgress">
           <div>
             <strong>{task.recommendedTodayAction.title}</strong>
-            <span>系统已按优先级安排今日任务，先处理高风险、逾期和到期复习。</span>
+            <span>{todayTaskPressureExplanation}</span>
           </div>
           <AntdButton type="primary" icon={<PlayCircleOutlined />} onClick={() => void onStartTodayTask()}>
             开始今日任务
@@ -1093,15 +1106,65 @@ function TodayTaskCommandCenter({
       </MotionList>
       <div className="todayTaskReminder">
         <div>
-          <strong>任务补偿</strong>
-          <span>{task.catchUpPlan.summary}</span>
+          <strong>逾期补偿任务</strong>
+          <span>{catchUpDescription}</span>
         </div>
-        <AntdButton type="default" icon={<ReloadOutlined />} disabled={task.catchUpPlan.extraPerDay <= 0}>
+        <AntdButton type="default" icon={<ReloadOutlined />} disabled={priorityCompensationTaskCount <= 0}>
           已自动调整
         </AntdButton>
       </div>
     </div>
   );
+}
+
+function calculateTodayQuestionTaskCount(dailyTasks: DailyTaskItem[]): number {
+  return dailyTasks.reduce((totalCount, taskItem) => (
+    taskItem.taskType === MOCK_EXAM_DAILY_TASK_TYPE
+      ? totalCount
+      : totalCount + Math.max(0, taskItem.totalCount)
+  ), 0);
+}
+
+function calculatePriorityCompensationTaskCount(task: TodayStudyTask): number {
+  return Math.max(
+    0,
+    task.todayDueCount
+      + task.highFrequencyWrongCount
+      + task.catchUpPlan.extraPerDay
+      + task.catchUpPlan.weekendCatchUpCount
+  );
+}
+
+function createTodayTaskPressureExplanation(task: TodayStudyTask, dailyNewQuestionGoal: number, todayQuestionTaskCount: number): string {
+  if (todayQuestionTaskCount <= dailyNewQuestionGoal) {
+    return `今日总任务未超过每日新题目标 ${dailyNewQuestionGoal} 题，按当前节奏推进即可。`;
+  }
+
+  const pressureReasons: string[] = [];
+  if (task.todayDueCount > 0) {
+    pressureReasons.push(`${task.todayDueCount} 道到期/逾期复习`);
+  }
+  if (task.highFrequencyWrongCount > 0) {
+    pressureReasons.push(`${task.highFrequencyWrongCount} 道高频错题`);
+  }
+  if (task.catchUpPlan.missedQuestionCount > 0 && task.catchUpPlan.extraPerDay > 0) {
+    pressureReasons.push(`${task.catchUpPlan.extraPerDay} 道昨日欠账拆分`);
+  }
+  if (task.sprintPlan.isActive) {
+    pressureReasons.push('冲刺期高优先级任务');
+  }
+
+  const pressureReasonText = pressureReasons.length > 0
+    ? pressureReasons.join('、')
+    : '复习和错题优先级高于普通新题';
+  return `今日超过 ${dailyNewQuestionGoal}，因为系统先保留 ${pressureReasonText}；${dailyNewQuestionGoal} 只代表每日新题基准，不是今日总任务上限。`;
+}
+
+function createCatchUpTaskDescription(task: TodayStudyTask, priorityCompensationTaskCount: number): string {
+  if (priorityCompensationTaskCount <= 0) {
+    return '暂无逾期复习、昨日欠账或高频错题补偿压力。';
+  }
+  return `${priorityCompensationTaskCount} 题由逾期复习、高频错题或历史欠账构成；系统已优先排入今日任务。${task.catchUpPlan.summary}`;
 }
 
 function createStudyPlanProgressView(task: TodayStudyTask): StudyPlanProgressView {
@@ -1138,7 +1201,7 @@ function normalizeStudyPlanTotalQuestions(value: number): number {
 
 function createSprintPlanSummary(task: TodayStudyTask, progressView: StudyPlanProgressView | null): string {
   const normalizedProgressView = progressView ?? createStudyPlanProgressView(task);
-  return `冲刺任务按总题库 ${normalizedProgressView.totalQuestions} 题校准，必背包最多 ${normalizedProgressView.sprintCramPackGoal} 题；剩余 ${normalizedProgressView.remainingQuestionCount} 题按每日 ${normalizedProgressView.dailyQuestionGoal} 题推进。`;
+  return `冲刺任务按总题库 ${normalizedProgressView.totalQuestions} 题校准，必背包最多 ${normalizedProgressView.sprintCramPackGoal} 题；剩余 ${normalizedProgressView.remainingQuestionCount} 题按每日新题目标 ${normalizedProgressView.dailyQuestionGoal} 题推进。`;
 }
 
 function parseReminderTime(reminderTime: string) {

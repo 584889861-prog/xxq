@@ -49,6 +49,8 @@ const ROUTED_VIEW_LOADING_TIP = '页面加载中';
 const ROUTED_VIEW_LOADING_RETRY_DELAY_MS = 3_000;
 const ROUTED_VIEW_IMPORT_RETRY_DELAY_MS = 800;
 const LOGIN_PATH = '/login';
+const ROOT_PATH = '/';
+const DEFAULT_AUTHENTICATED_VIEW: ViewName = 'dashboard';
 const PAGE_SCROLL_RESET_POSITION = 0;
 const DESKTOP_APP_CONTENT_SELECTOR = '.proAppShell .ant-pro-layout-content';
 const MOBILE_APP_CONTENT_SELECTOR = '.mobileAppContent';
@@ -120,10 +122,14 @@ function RootAppContent() {
       return;
     }
     if (user && normalizedPathname === LOGIN_PATH) {
-      history.replace(activeViewPath);
+      history.replace(getViewPath(DEFAULT_AUTHENTICATED_VIEW));
       return;
     }
-    if (normalizedPathname === '/' || normalizedPathname !== activeViewPath) {
+    if (normalizedPathname === ROOT_PATH) {
+      history.replace(getViewPath(DEFAULT_AUTHENTICATED_VIEW));
+      return;
+    }
+    if (normalizedPathname !== activeViewPath) {
       history.replace(activeViewPath);
     }
   }, [activeView, isLoading, location.pathname, user]);
