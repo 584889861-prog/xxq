@@ -119,7 +119,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
       setAiMistakeContent(content);
       notification.success({
         message: 'AI 错因分析已生成',
-        description: '可在数据统计页查看分析内容。',
+        description: '可在学习数据页查看分析内容。',
       });
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '错因分析失败';
@@ -165,7 +165,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
     <section>
       <Spin fullscreen spinning={isAiMistakeLoading} tip="AI 错因分析中" />
       <PageHeader
-        title="数据统计"
+        title="学习数据"
         action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={onRefresh} />}
       />
       <MetricGrid items={statisticMetrics} />

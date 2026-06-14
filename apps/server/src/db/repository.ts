@@ -260,6 +260,7 @@ export interface CreatePracticeInput {
   mode: PracticeMode;
   limit?: number;
   questionId?: number;
+  questionNumber?: number;
   questionIds?: number[];
   chapter?: string;
   knowledgePoint?: string;

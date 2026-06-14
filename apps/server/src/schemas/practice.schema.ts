@@ -8,6 +8,7 @@ export const CREATE_PRACTICE_SCHEMA = z.object({
   mode: z.enum(PRACTICE_MODE_VALUES),
   limit: z.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
   questionId: z.number().int().positive().optional(),
+  questionNumber: z.number().int().positive().optional(),
   questionIds: z.array(z.number().int().positive()).max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
   chapter: z.string().optional(),
   knowledgePoint: z.string().optional(),

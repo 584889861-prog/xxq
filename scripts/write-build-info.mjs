@@ -27,8 +27,23 @@ const CI_COMMIT_TITLE_ENVIRONMENT_KEY = 'CI_COMMIT_TITLE';
 const PIPELINE_ID_ENVIRONMENT_KEY = 'PIPELINE_ID';
 const PIPELINE_NAME_ENVIRONMENT_KEY = 'PIPELINE_NAME';
 const BUILD_JOB_ID_ENVIRONMENT_KEY = 'BUILD_JOB_ID';
-const LOCAL_BUILD_VERSION = 'local-dev';
-const DEFAULT_GIT_LOG_LIMIT = 20;
+const CI_JOB_ID_ENVIRONMENT_KEY = 'CI_JOB_ID';
+const CI_PIPELINE_IID_ENVIRONMENT_KEY = 'CI_PIPELINE_IID';
+const CI_PIPELINE_ID_ENVIRONMENT_KEY = 'CI_PIPELINE_ID';
+const GITHUB_RUN_NUMBER_ENVIRONMENT_KEY = 'GITHUB_RUN_NUMBER';
+const GITHUB_RUN_ID_ENVIRONMENT_KEY = 'GITHUB_RUN_ID';
+const BUILD_ID_ENVIRONMENT_KEY = 'BUILD_ID';
+const AZURE_BUILD_ID_ENVIRONMENT_KEY = 'BUILD_BUILDID';
+const BUILD_NUMBER_ENVIRONMENT_KEYS = [
+  BUILD_NUMBER_ENVIRONMENT_KEY,
+  CI_PIPELINE_IID_ENVIRONMENT_KEY,
+  CI_PIPELINE_ID_ENVIRONMENT_KEY,
+  GITHUB_RUN_NUMBER_ENVIRONMENT_KEY,
+  GITHUB_RUN_ID_ENVIRONMENT_KEY,
+  BUILD_ID_ENVIRONMENT_KEY,
+  AZURE_BUILD_ID_ENVIRONMENT_KEY,
+];
+const DEFAULT_GIT_LOG_LIMIT = 8;
 const GIT_FIELD_SEPARATOR = '\x1f';
 const GIT_RECORD_SEPARATOR = '\x1e';
 
@@ -39,19 +54,20 @@ const buildInfoFilePath = join(webDistDirectory, BUILD_INFO_FILE_NAME);
 mkdirSync(webDistDirectory, { recursive: true });
 
 const packageVersion = readPackageVersion();
+const buildNumber = resolveBuildNumber();
 const gitCommits = resolveGitCommits();
 const buildInfo = {
-  version: resolveBuildVersion(),
-  appVersion: resolveAppVersion(packageVersion),
+  version: resolveBuildVersion(buildNumber),
+  appVersion: resolveAppVersion(packageVersion, buildNumber),
   baseAppVersion: packageVersion,
-  buildNumber: readEnvironmentValue(BUILD_NUMBER_ENVIRONMENT_KEY),
+  buildNumber,
   commitId: readEnvironmentValue(CI_COMMIT_ID_ENVIRONMENT_KEY),
   commitSha: readEnvironmentValue(CI_COMMIT_SHA_ENVIRONMENT_KEY),
   commitTitle: readEnvironmentValue(CI_COMMIT_TITLE_ENVIRONMENT_KEY),
   branch: readEnvironmentValue(CI_COMMIT_REF_NAME_ENVIRONMENT_KEY),
-  pipelineId: readEnvironmentValue(PIPELINE_ID_ENVIRONMENT_KEY),
+  pipelineId: readEnvironmentValue(PIPELINE_ID_ENVIRONMENT_KEY) ?? readEnvironmentValue(CI_PIPELINE_ID_ENVIRONMENT_KEY),
   pipelineName: readEnvironmentValue(PIPELINE_NAME_ENVIRONMENT_KEY),
-  buildJobId: readEnvironmentValue(BUILD_JOB_ID_ENVIRONMENT_KEY),
+  buildJobId: readEnvironmentValue(BUILD_JOB_ID_ENVIRONMENT_KEY) ?? readEnvironmentValue(CI_JOB_ID_ENVIRONMENT_KEY),
   builtAt: new Date().toISOString(),
   commits: gitCommits,
   changes: resolveReleaseNotes(gitCommits),
@@ -60,17 +76,17 @@ const buildInfo = {
 writeFileSync(buildInfoFilePath, `${JSON.stringify(buildInfo, null, 2)}\n`);
 process.stdout.write(`Wrote build info to ${buildInfoFilePath}\n`);
 
-function resolveBuildVersion() {
+function resolveBuildVersion(buildNumber) {
   return readEnvironmentValue(BUILD_VERSION_ENVIRONMENT_KEY)
-    ?? formatBuildNumberVersion(readEnvironmentValue(BUILD_NUMBER_ENVIRONMENT_KEY))
-    ?? LOCAL_BUILD_VERSION;
+    ?? formatBuildNumberVersion(buildNumber)
+    ?? formatTimestampBuildVersion(new Date());
 }
 
-function resolveAppVersion(packageVersion) {
+function resolveAppVersion(packageVersion, buildNumber) {
   return readEnvironmentValue(APP_VERSION_ENVIRONMENT_KEY)
-    ?? formatIncrementalAppVersion(packageVersion, readEnvironmentValue(BUILD_NUMBER_ENVIRONMENT_KEY))
+    ?? formatIncrementalAppVersion(packageVersion, buildNumber)
     ?? packageVersion
-    ?? LOCAL_BUILD_VERSION;
+    ?? formatTimestampBuildVersion(new Date());
 }
 
 function formatBuildNumberVersion(buildNumber) {
@@ -96,6 +112,16 @@ function readEnvironmentValue(environmentKey) {
   return environmentValue || undefined;
 }
 
+function resolveBuildNumber() {
+  for (const environmentKey of BUILD_NUMBER_ENVIRONMENT_KEYS) {
+    const buildNumber = readEnvironmentValue(environmentKey);
+    if (buildNumber) {
+      return buildNumber;
+    }
+  }
+  return undefined;
+}
+
 function readPackageVersion() {
   try {
     const packageJson = JSON.parse(readFileSync(PACKAGE_JSON_FILE, 'utf8'));
@@ -113,15 +139,14 @@ function resolveReleaseNotes(gitCommits) {
     return releaseNotesFromEnvironment;
   }
 
-  if (gitCommits.length > 0) {
-    return gitCommits.map((commit) => formatCommitChange(commit));
+  if (existsSync(RELEASE_NOTES_FILE)) {
+    const releaseNotesFromFile = parseReleaseNotesText(readFileSync(RELEASE_NOTES_FILE, 'utf8'));
+    if (releaseNotesFromFile.length > 0) {
+      return releaseNotesFromFile;
+    }
   }
 
-  if (!existsSync(RELEASE_NOTES_FILE)) {
-    return [];
-  }
-
-  return parseReleaseNotesText(readFileSync(RELEASE_NOTES_FILE, 'utf8'));
+  return gitCommits.map((commit) => formatCommitChange(commit));
 }
 
 function resolveGitCommits() {
@@ -203,7 +228,7 @@ function resolveGitLogRange() {
     return `${beforeSha}..${currentSha}`;
   }
 
-  return currentSha;
+  return currentSha ? `${currentSha}^!` : undefined;
 }
 
 function resolveGitLogLimit() {
@@ -256,6 +281,20 @@ function shortenCommitSha(sha) {
 
 function isZeroCommitSha(value) {
   return /^0+$/u.test(value);
+}
+
+function formatTimestampBuildVersion(date) {
+  const year = date.getFullYear();
+  const month = padDatePart(date.getMonth() + 1);
+  const day = padDatePart(date.getDate());
+  const hour = padDatePart(date.getHours());
+  const minute = padDatePart(date.getMinutes());
+  const second = padDatePart(date.getSeconds());
+  return `build.${year}${month}${day}-${hour}${minute}${second}`;
+}
+
+function padDatePart(value) {
+  return String(value).padStart(2, '0');
 }
 
 function readNonEmptyText(value) {

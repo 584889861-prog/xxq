@@ -1746,6 +1746,10 @@ class MySqlRepository implements StudyRepository {
       whereClauses.push('q.id = ?');
       params.push(input.questionId);
     }
+    if ('questionNumber' in input && input.questionNumber) {
+      whereClauses.push('q.question_number = ?');
+      params.push(input.questionNumber);
+    }
     if (input.chapter) {
       whereClauses.push('c.name = ?');
       params.push(input.chapter);

@@ -11,11 +11,26 @@ const APP_BOOT_LOADING_STYLE = readBootLoadingStyle();
 const BUILD_VERSION_ENV_NAME = 'XQQ_STUDY_BUILD_VERSION';
 const APP_VERSION_ENV_NAME = 'XQQ_STUDY_APP_VERSION';
 const BUILD_NUMBER_ENV_NAME = 'BUILD_NUMBER';
+const CI_PIPELINE_IID_ENV_NAME = 'CI_PIPELINE_IID';
+const CI_PIPELINE_ID_ENV_NAME = 'CI_PIPELINE_ID';
+const GITHUB_RUN_NUMBER_ENV_NAME = 'GITHUB_RUN_NUMBER';
+const GITHUB_RUN_ID_ENV_NAME = 'GITHUB_RUN_ID';
+const BUILD_ID_ENV_NAME = 'BUILD_ID';
+const AZURE_BUILD_ID_ENV_NAME = 'BUILD_BUILDID';
 const CI_COMMIT_ID_ENV_NAME = 'CI_COMMIT_ID';
 const CI_COMMIT_SHA_ENV_NAME = 'CI_COMMIT_SHA';
 const CI_COMMIT_REF_NAME_ENV_NAME = 'CI_COMMIT_REF_NAME';
 const CI_COMMIT_TITLE_ENV_NAME = 'CI_COMMIT_TITLE';
 const BUILD_METADATA_COMMAND_TIMEOUT_MS = 2_000;
+const BUILD_NUMBER_ENV_NAMES = [
+  BUILD_NUMBER_ENV_NAME,
+  CI_PIPELINE_IID_ENV_NAME,
+  CI_PIPELINE_ID_ENV_NAME,
+  GITHUB_RUN_NUMBER_ENV_NAME,
+  GITHUB_RUN_ID_ENV_NAME,
+  BUILD_ID_ENV_NAME,
+  AZURE_BUILD_ID_ENV_NAME,
+] as const;
 const APP_BUILD_VERSION = resolveAppBuildVersion();
 const APP_VERSION = resolveAppVersion();
 const APP_BUILD_METADATA = resolveAppBuildMetadata();
@@ -62,7 +77,7 @@ function resolveAppBuildVersion(): string {
     return configuredBuildVersion;
   }
 
-  const buildNumber = process.env[BUILD_NUMBER_ENV_NAME]?.trim();
+  const buildNumber = resolveBuildNumber();
   if (buildNumber) {
     return `build.${buildNumber}`;
   }
@@ -77,7 +92,7 @@ function resolveAppVersion(): string {
   }
 
   const packageVersion = readPackageVersion();
-  const buildNumber = process.env[BUILD_NUMBER_ENV_NAME]?.trim();
+  const buildNumber = resolveBuildNumber();
   if (buildNumber) {
     return formatIncrementalAppVersion(packageVersion, buildNumber);
   }
@@ -135,6 +150,16 @@ function readPackageVersion(): string | undefined {
 function readEnvironmentText(environmentKey: string): string | undefined {
   const environmentValue = process.env[environmentKey]?.trim();
   return environmentValue || undefined;
+}
+
+function resolveBuildNumber(): string | undefined {
+  for (const environmentKey of BUILD_NUMBER_ENV_NAMES) {
+    const buildNumber = readEnvironmentText(environmentKey);
+    if (buildNumber) {
+      return buildNumber;
+    }
+  }
+  return undefined;
 }
 
 function readGitText(args: string[]): string | undefined {

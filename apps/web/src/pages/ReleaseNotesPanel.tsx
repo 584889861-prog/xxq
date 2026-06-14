@@ -36,21 +36,26 @@ interface BuildInfo {
 
 const VERSION_FILE_PATH = '/version.json';
 const UNKNOWN_VALUE = '-';
+const LOCAL_BUILD_VERSION = 'local-dev';
 
 export function ReleaseNotesPanel() {
   const [buildInfo, setBuildInfo] = useState<BuildInfo | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const version = buildInfo?.version ?? APP_BUILD_VERSION;
-  const appVersion = buildInfo?.appVersion ?? APP_VERSION;
-  const commits = buildInfo?.commits?.length ? buildInfo.commits : createFallbackBuildCommits();
-  const changes = buildInfo?.changes?.length ? buildInfo.changes : commits.map(formatCommitChange);
+  const publishedBuildInfo = isPublishedBuildInfo(buildInfo) ? buildInfo : null;
+  const version = publishedBuildInfo?.version ?? resolveStaticBuildVersion();
+  const appVersion = publishedBuildInfo?.appVersion ?? APP_VERSION;
+  const commits = publishedBuildInfo?.commits?.length ? publishedBuildInfo.commits : [];
+  const changes = publishedBuildInfo?.changes?.length ? publishedBuildInfo.changes : commits.map(formatCommitChange);
+  const versionWarningMessage = buildInfo && !publishedBuildInfo
+    ? '当前构建信息仍为本地占位版本，请检查流水线构建号写入。'
+    : '';
   const buildMetrics: MetricGridItem[] = useMemo(() => ([
     { key: 'version', label: '构建版本', value: version },
     { key: 'appVersion', label: '应用版本', value: appVersion },
-    { key: 'builtAt', label: '构建时间', value: formatBuildTime(buildInfo?.builtAt ?? APP_STATIC_BUILD_INFO.builtAt) },
-    { key: 'branch', label: '代码分支', value: buildInfo?.branch ?? APP_STATIC_BUILD_INFO.branch ?? UNKNOWN_VALUE },
-  ]), [appVersion, buildInfo, version]);
+    { key: 'builtAt', label: '构建时间', value: formatBuildTime(publishedBuildInfo?.builtAt ?? APP_STATIC_BUILD_INFO.builtAt) },
+    { key: 'branch', label: '代码分支', value: publishedBuildInfo?.branch ?? APP_STATIC_BUILD_INFO.branch ?? UNKNOWN_VALUE },
+  ]), [appVersion, publishedBuildInfo, version]);
 
   useEffect(() => {
     void loadBuildInfo();
@@ -83,6 +88,7 @@ export function ReleaseNotesPanel() {
         action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={() => void loadBuildInfo()} />}
       />
       {errorMessage && <Alert className="releaseAlert" type="warning" showIcon message={errorMessage} />}
+      {versionWarningMessage && <Alert className="releaseAlert" type="warning" showIcon message={versionWarningMessage} />}
       <MetricGrid items={buildMetrics} />
       <MotionList className="releaseNotesGrid">
         <ProCard key="changes" title="本次更新" bordered>
@@ -103,10 +109,10 @@ export function ReleaseNotesPanel() {
         </ProCard>
         <ProCard key="build" title="构建来源" bordered>
           <div className="releaseMetaList">
-            <ReleaseMeta label="流水线" value={formatPipeline(buildInfo)} />
-            <ReleaseMeta label="构建任务" value={buildInfo?.buildJobId} />
-            <ReleaseMeta label="提交标题" value={buildInfo?.commitTitle ?? APP_STATIC_BUILD_INFO.commitTitle} />
-            <ReleaseMeta label="提交标识" value={formatCommit(buildInfo)} />
+            <ReleaseMeta label="流水线" value={formatPipeline(publishedBuildInfo)} />
+            <ReleaseMeta label="构建任务" value={publishedBuildInfo?.buildJobId} />
+            <ReleaseMeta label="提交标题" value={publishedBuildInfo?.commitTitle ?? APP_STATIC_BUILD_INFO.commitTitle} />
+            <ReleaseMeta label="提交标识" value={formatCommit(publishedBuildInfo)} />
           </div>
         </ProCard>
         <ProCard key="commits" title="提交记录" bordered>
@@ -195,6 +201,18 @@ function readString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim().length > 0 ? value : undefined;
 }
 
+function isPublishedBuildInfo(buildInfo: BuildInfo | null): buildInfo is BuildInfo {
+  return Boolean(buildInfo?.version && !isLocalBuildVersion(buildInfo.version));
+}
+
+function isLocalBuildVersion(value?: string): boolean {
+  return value === LOCAL_BUILD_VERSION;
+}
+
+function resolveStaticBuildVersion(): string {
+  return isLocalBuildVersion(APP_BUILD_VERSION) ? UNKNOWN_VALUE : APP_BUILD_VERSION;
+}
+
 function formatBuildTime(value?: string): string {
   if (!value) {
     return UNKNOWN_VALUE;
@@ -227,19 +245,6 @@ function formatCommit(buildInfo: BuildInfo | null): string {
   }
 
   return commitText.length > 12 ? `${commitText.slice(0, 12)}...` : commitText;
-}
-
-function createFallbackBuildCommits(): BuildCommit[] {
-  if (!APP_STATIC_BUILD_INFO.commitTitle && !APP_STATIC_BUILD_INFO.commitId && !APP_STATIC_BUILD_INFO.commitSha) {
-    return [];
-  }
-
-  return [{
-    sha: APP_STATIC_BUILD_INFO.commitSha,
-    shortSha: APP_STATIC_BUILD_INFO.commitId ?? formatShortSha(APP_STATIC_BUILD_INFO.commitSha),
-    title: APP_STATIC_BUILD_INFO.commitTitle,
-    committedAt: APP_STATIC_BUILD_INFO.builtAt,
-  }];
 }
 
 function formatCommitChange(commit: BuildCommit): string {

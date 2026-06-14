@@ -4,6 +4,8 @@ import {
   AimOutlined,
   CloseCircleOutlined,
   DashboardOutlined,
+  FieldTimeOutlined,
+  FileDoneOutlined,
   HeartOutlined,
   LineChartOutlined,
   LogoutOutlined,
@@ -12,7 +14,7 @@ import {
   SettingOutlined,
   SunOutlined,
 } from '@ant-design/icons';
-import { Breadcrumb, Button as AntdButton, Descriptions, Drawer, Dropdown, Space, Tag, type MenuProps } from 'antd';
+import { Breadcrumb, Button as AntdButton, Descriptions, Drawer, Space, Tag } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
 import { Button as MobileButton, Dialog, NavBar, TabBar } from 'antd-mobile';
 import type { User } from '../api/client';
@@ -51,36 +53,12 @@ export function DesktopAppShell({
   onNavigate: (viewName: ViewName) => Promise<void>;
   onToggleDarkMode: () => void;
 }) {
+  const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState(false);
   const activeNavigationLabel = pageTitle ?? getNavigationLabel(activeView);
   const route = {
     path: '/',
     routes: SIDEBAR_NAVIGATION_ITEMS.map(toProLayoutRoute),
   };
-  const desktopProfileMenuItems: MenuProps['items'] = [
-    { key: 'goal', icon: <AimOutlined />, label: '学习目标' },
-    { key: 'preference', icon: <SettingOutlined />, label: '刷题偏好' },
-    { type: 'divider' },
-    { key: 'theme', icon: darkMode ? <SunOutlined /> : <MoonOutlined />, label: darkMode ? '切换日间' : '切换夜间' },
-    { key: 'logout', danger: true, icon: <LogoutOutlined />, label: '退出登录' },
-  ];
-
-  function handleDesktopProfileMenuClick({ key }: { key: string }) {
-    if (key === 'goal') {
-      void onNavigate('plan');
-      return;
-    }
-    if (key === 'preference') {
-      void onNavigate('practice');
-      return;
-    }
-    if (key === 'theme') {
-      onToggleDarkMode();
-      return;
-    }
-    if (key === 'logout') {
-      void onLogout();
-    }
-  }
 
   return (
     <div className={darkMode ? 'proAppShell dark' : 'proAppShell'}>
@@ -92,21 +70,16 @@ export function DesktopAppShell({
         menu={{ type: 'group' }}
         menuFooterRender={() => (
           <div className="desktopSiderUserPanel">
-            <Dropdown
-              trigger={['click']}
-              placement="topLeft"
-              menu={{ items: desktopProfileMenuItems, onClick: handleDesktopProfileMenuClick }}
+            <AntdButton
+              block
+              type="text"
+              icon={<SettingOutlined />}
+              aria-label="打开个人设置面板"
+              onClick={() => setIsProfileDrawerOpen(true)}
             >
-              <AntdButton
-                block
-                type="text"
-                icon={<SettingOutlined />}
-                aria-label="打开个人设置菜单"
-              >
-                <span>{user.username}</span>
-                <small>个人设置</small>
-              </AntdButton>
-            </Dropdown>
+              <span>{user.username}</span>
+              <small>个人/设置</small>
+            </AntdButton>
           </div>
         )}
         menuItemRender={(item: MenuDataItem, dom: ReactNode) => {
@@ -151,6 +124,23 @@ export function DesktopAppShell({
           <BuildVersion className="desktopBuildVersion" />
         </PageContainer>
       </ProLayout>
+      <Drawer
+        className={darkMode ? 'desktopProfileDrawer dark' : 'desktopProfileDrawer'}
+        title="个人/设置"
+        placement="right"
+        width={400}
+        open={isProfileDrawerOpen}
+        onClose={() => setIsProfileDrawerOpen(false)}
+      >
+        <ProfileSettingsContent
+          darkMode={darkMode}
+          user={user}
+          onClose={() => setIsProfileDrawerOpen(false)}
+          onLogoutAction={onLogout}
+          onNavigate={onNavigate}
+          onToggleDarkMode={onToggleDarkMode}
+        />
+      </Drawer>
     </div>
   );
 }
@@ -215,7 +205,7 @@ export function MobileAppShell({
 }) {
   const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState(false);
 
-  async function confirmMobileLogout() {
+  async function confirmMobileLogout(): Promise<boolean> {
     const confirmed = await Dialog.confirm({
       title: '退出登录',
       content: '确认退出当前账号？',
@@ -225,6 +215,7 @@ export function MobileAppShell({
     if (confirmed) {
       await onLogout();
     }
+    return confirmed;
   }
 
   const mobileShellClassName = [
@@ -260,6 +251,17 @@ export function MobileAppShell({
         )}
         right={(
           <div className="mobileShellActions">
+            {hideBottomNavigation && (
+              <MobileButton
+                aria-label="打开快捷菜单"
+                className="mobileShellTextButton"
+                fill="none"
+                onClick={() => setIsProfileDrawerOpen(true)}
+              >
+                <SettingOutlined />
+                <span>菜单</span>
+              </MobileButton>
+            )}
             <MobileButton
               aria-label={darkMode ? '切换日间主题' : '切换夜间主题'}
               className="mobileShellTextButton"
@@ -286,87 +288,102 @@ export function MobileAppShell({
         </TabBar>
       )}
       <Drawer
-        className="mobileProfileDrawer"
+        className={darkMode ? 'mobileProfileDrawer dark' : 'mobileProfileDrawer'}
         title="快捷入口与个人中心"
         placement="bottom"
         height="auto"
         open={isProfileDrawerOpen}
         onClose={() => setIsProfileDrawerOpen(false)}
       >
-        <div className="profileDrawerContent">
-          <div className="mobileQuickEntryGrid" aria-label="移动端快捷入口">
-            <AntdButton
-              icon={<CloseCircleOutlined />}
-              onClick={() => {
-                setIsProfileDrawerOpen(false);
-                void onNavigate('wrong');
-              }}
-            >
-              错题本
-            </AntdButton>
-            <AntdButton
-              icon={<HeartOutlined />}
-              onClick={() => {
-                setIsProfileDrawerOpen(false);
-                void onNavigate('favorite');
-              }}
-            >
-              收藏题
-            </AntdButton>
-            <AntdButton
-              icon={<LineChartOutlined />}
-              onClick={() => {
-                setIsProfileDrawerOpen(false);
-                void onNavigate('stats');
-              }}
-            >
-              数据统计
-            </AntdButton>
-          </div>
-          <Descriptions
-            column={1}
-            size="small"
-            items={[
-              { key: 'username', label: '账号', children: user.username },
-              { key: 'goal', label: '学习目标', children: '学习计划页统一维护考试日期、目标分和每日任务' },
-              { key: 'preference', label: '刷题偏好', children: '刷题页可设置本次题量、自动下一题和答错解析' },
-            ]}
-          />
-          <Space direction="vertical" className="profileDrawerActions">
-            <AntdButton
-              block
-              icon={<AimOutlined />}
-              onClick={() => {
-                setIsProfileDrawerOpen(false);
-                void onNavigate('plan');
-              }}
-            >
-              学习目标
-            </AntdButton>
-            <AntdButton
-              block
-              icon={<SettingOutlined />}
-              onClick={() => {
-                setIsProfileDrawerOpen(false);
-                void onNavigate('practice');
-              }}
-            >
-              刷题偏好
-            </AntdButton>
-            <AntdButton
-              block
-              danger
-              icon={<LogoutOutlined />}
-              onClick={() => {
-                setIsProfileDrawerOpen(false);
-                void confirmMobileLogout();
-              }}
-            >
-              退出登录
-            </AntdButton>
-          </Space>
-        </div>
+        <ProfileSettingsContent
+          darkMode={darkMode}
+          user={user}
+          onClose={() => setIsProfileDrawerOpen(false)}
+          onLogoutAction={confirmMobileLogout}
+          onNavigate={onNavigate}
+          onToggleDarkMode={onToggleDarkMode}
+        />
       </Drawer>
+    </div>
+  );
+}
+
+function ProfileSettingsContent({
+  darkMode,
+  user,
+  onClose,
+  onLogoutAction,
+  onNavigate,
+  onToggleDarkMode,
+}: {
+  darkMode: boolean;
+  user: User;
+  onClose: () => void;
+  onLogoutAction: () => Promise<boolean | void>;
+  onNavigate: (viewName: ViewName) => Promise<void>;
+  onToggleDarkMode: () => void;
+}) {
+  function navigateFromProfile(viewName: ViewName) {
+    onClose();
+    void onNavigate(viewName);
+  }
+
+  function handleThemeToggle() {
+    onToggleDarkMode();
+  }
+
+  async function handleLogout() {
+    const shouldCloseProfile = await onLogoutAction();
+    if (shouldCloseProfile !== false) {
+      onClose();
+    }
+  }
+
+  return (
+    <div className="profileDrawerContent">
+      <div className="mobileQuickEntryGrid" aria-label="快捷入口">
+        <AntdButton icon={<DashboardOutlined />} onClick={() => navigateFromProfile('dashboard')}>
+          工作台
+        </AntdButton>
+        <AntdButton icon={<SettingOutlined />} onClick={() => navigateFromProfile('practice')}>
+          顺序刷题
+        </AntdButton>
+        <AntdButton icon={<FieldTimeOutlined />} onClick={() => navigateFromProfile('review')}>
+          记忆复习
+        </AntdButton>
+        <AntdButton icon={<FileDoneOutlined />} onClick={() => navigateFromProfile('exam')}>
+          模拟考试
+        </AntdButton>
+        <AntdButton icon={<CloseCircleOutlined />} onClick={() => navigateFromProfile('wrong')}>
+          错题本
+        </AntdButton>
+        <AntdButton icon={<HeartOutlined />} onClick={() => navigateFromProfile('favorite')}>
+          收藏题
+        </AntdButton>
+        <AntdButton icon={<LineChartOutlined />} onClick={() => navigateFromProfile('stats')}>
+          学习数据
+        </AntdButton>
+        <AntdButton icon={<AimOutlined />} onClick={() => navigateFromProfile('plan')}>
+          学习计划
+        </AntdButton>
+      </div>
+      <Descriptions
+        column={1}
+        size="small"
+        items={[
+          { key: 'username', label: '账号', children: user.username },
+          { key: 'goal', label: '学习目标', children: '学习计划页统一维护考试日期、目标分和每日任务' },
+          { key: 'preference', label: '刷题偏好', children: '刷题页可设置本次题量、自动下一题和答错解析' },
+        ]}
+      />
+      <Space direction="vertical" className="profileDrawerActions">
+        <AntdButton block icon={darkMode ? <SunOutlined /> : <MoonOutlined />} onClick={handleThemeToggle}>
+          {darkMode ? '切换日间' : '切换夜间'}
+        </AntdButton>
+        <AntdButton block danger icon={<LogoutOutlined />} onClick={() => void handleLogout()}>
+          退出登录
+        </AntdButton>
+      </Space>
     </div>
   );
 }

@@ -260,6 +260,9 @@ class MemoryRepository implements StudyRepository {
       if (input.questionId) {
         selectedQuestions = selectedQuestions.filter((question) => question.id === input.questionId);
       }
+      if (input.questionNumber) {
+        selectedQuestions = selectedQuestions.filter((question) => question.questionNumber === input.questionNumber);
+      }
       if (input.mode === 'chapter' && input.chapter) {
         selectedQuestions = selectedQuestions.filter((question) => question.chapter === input.chapter);
       }
@@ -1358,6 +1361,9 @@ class MemoryRepository implements StudyRepository {
     let filteredQuestions = questions;
     if ('questionId' in input && input.questionId) {
       filteredQuestions = filteredQuestions.filter((question) => question.id === input.questionId);
+    }
+    if ('questionNumber' in input && input.questionNumber) {
+      filteredQuestions = filteredQuestions.filter((question) => question.questionNumber === input.questionNumber);
     }
     if (input.chapter) {
       filteredQuestions = filteredQuestions.filter((question) => question.chapter === input.chapter);
