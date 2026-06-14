@@ -166,6 +166,8 @@ export function StudyPlanPanel({
   const [aiTargetScore, setAiTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [aiPlanContent, setAiPlanContent] = useState('');
   const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
+  const [isPlanLoading, setIsPlanLoading] = useState(true);
+  const [planLoadErrorMessage, setPlanLoadErrorMessage] = useState('');
   const [planMode, setPlanMode] = useState<StudyPlanViewMode>('overview');
   const generatedPlanPreview = buildLocalGeneratedPlanPreview({
     examDate,
@@ -194,51 +196,64 @@ export function StudyPlanPanel({
     { key: 'dailyQuestionGoal', label: '每日新题目标', value: planProgressView?.dailyQuestionGoal ?? generatedDailyGoal },
   ];
 
-  async function loadPlan() {
-    const [planResponse, taskResponse] = await Promise.all([
-      apiRequest<{ plan: StudyPlan | null }>('/api/study-plan'),
-      apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today'),
-    ]);
-    const nextRemainingDays = taskResponse.task.remainingDays || DEFAULT_AI_PLAN_REMAINING_DAYS;
-    const nextTotalQuestions = normalizeStudyPlanTotalQuestions(planResponse.plan?.totalQuestions ?? DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
-    setTask(taskResponse.task);
-    setAiRemainingDays(nextRemainingDays);
-    setAiTotalQuestions(nextTotalQuestions);
-    aiPlanForm.setFieldsValue({
-      remainingDays: nextRemainingDays,
-      dailyHours: aiDailyHours,
-      totalQuestions: nextTotalQuestions,
-      targetScore: aiTargetScore,
-    });
-    if (planResponse.plan) {
-      setExamName(planResponse.plan.examName);
-      setQuestionBankId(planResponse.plan.questionBankId);
-      setExamDate(planResponse.plan.examDate);
-      setTotalQuestions(normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions));
-      setTargetScore(planResponse.plan.targetScore);
-      setDailyMinutesWeekday(planResponse.plan.dailyMinutesWeekday);
-      setDailyMinutesWeekend(planResponse.plan.dailyMinutesWeekend);
-      setBaseLevel(planResponse.plan.baseLevel);
-      setPlanIntensity(planResponse.plan.planIntensity);
-      setSecondRound(planResponse.plan.secondRound);
-      setMockExamEnabled(planResponse.plan.mockExamEnabled);
-      setAiTargetScore(planResponse.plan.targetScore);
-      setReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
-      planForm.setFieldsValue({
-        examName: planResponse.plan.examName,
-        questionBankId: planResponse.plan.questionBankId,
-        examDate: dayjs(planResponse.plan.examDate),
-        totalQuestions: normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions),
-        targetScore: planResponse.plan.targetScore,
-        dailyMinutesWeekday: planResponse.plan.dailyMinutesWeekday,
-        dailyMinutesWeekend: planResponse.plan.dailyMinutesWeekend,
-        baseLevel: planResponse.plan.baseLevel,
-        planIntensity: planResponse.plan.planIntensity,
-        secondRound: planResponse.plan.secondRound,
-        mockExamEnabled: planResponse.plan.mockExamEnabled,
-        reminderTime: parseReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME),
+  async function loadPlan(): Promise<boolean> {
+    setIsPlanLoading(true);
+    setPlanLoadErrorMessage('');
+    try {
+      const [planResponse, taskResponse] = await Promise.all([
+        apiRequest<{ plan: StudyPlan | null }>('/api/study-plan'),
+        apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today'),
+      ]);
+      const nextRemainingDays = taskResponse.task.remainingDays || DEFAULT_AI_PLAN_REMAINING_DAYS;
+      const nextTotalQuestions = normalizeStudyPlanTotalQuestions(planResponse.plan?.totalQuestions ?? DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
+      setTask(taskResponse.task);
+      setAiRemainingDays(nextRemainingDays);
+      setAiTotalQuestions(nextTotalQuestions);
+      aiPlanForm.setFieldsValue({
+        remainingDays: nextRemainingDays,
+        dailyHours: aiDailyHours,
+        totalQuestions: nextTotalQuestions,
+        targetScore: aiTargetScore,
       });
-      aiPlanForm.setFieldValue('targetScore', planResponse.plan.targetScore);
+      if (planResponse.plan) {
+        setExamName(planResponse.plan.examName);
+        setQuestionBankId(planResponse.plan.questionBankId);
+        setExamDate(planResponse.plan.examDate);
+        setTotalQuestions(normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions));
+        setTargetScore(planResponse.plan.targetScore);
+        setDailyMinutesWeekday(planResponse.plan.dailyMinutesWeekday);
+        setDailyMinutesWeekend(planResponse.plan.dailyMinutesWeekend);
+        setBaseLevel(planResponse.plan.baseLevel);
+        setPlanIntensity(planResponse.plan.planIntensity);
+        setSecondRound(planResponse.plan.secondRound);
+        setMockExamEnabled(planResponse.plan.mockExamEnabled);
+        setAiTargetScore(planResponse.plan.targetScore);
+        setReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
+        planForm.setFieldsValue({
+          examName: planResponse.plan.examName,
+          questionBankId: planResponse.plan.questionBankId,
+          examDate: dayjs(planResponse.plan.examDate),
+          totalQuestions: normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions),
+          targetScore: planResponse.plan.targetScore,
+          dailyMinutesWeekday: planResponse.plan.dailyMinutesWeekday,
+          dailyMinutesWeekend: planResponse.plan.dailyMinutesWeekend,
+          baseLevel: planResponse.plan.baseLevel,
+          planIntensity: planResponse.plan.planIntensity,
+          secondRound: planResponse.plan.secondRound,
+          mockExamEnabled: planResponse.plan.mockExamEnabled,
+          reminderTime: parseReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME),
+        });
+        aiPlanForm.setFieldValue('targetScore', planResponse.plan.targetScore);
+      }
+      return true;
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '学习计划加载失败';
+      setPlanLoadErrorMessage(errorMessage);
+      message.error(errorMessage);
+      onError(errorMessage);
+      return false;
+    } finally {
+      setIsPlanLoading(false);
     }
   }
 
@@ -263,7 +278,10 @@ export function StudyPlanPanel({
           reminderTime: nextReminderTime,
         }),
       });
-      await loadPlan();
+      const didReloadPlan = await loadPlan();
+      if (!didReloadPlan) {
+        return;
+      }
       setPlanMode('overview');
       message.success('学习计划已保存');
     } catch (error) {
@@ -475,6 +493,9 @@ export function StudyPlanPanel({
     void loadPlan();
   }, []);
 
+  const shouldShowPlanOverviewLoading = planMode === 'overview' && isPlanLoading && !task;
+  const shouldShowPlanOverviewError = planMode === 'overview' && !isPlanLoading && !task && Boolean(planLoadErrorMessage);
+
   return (
     <section>
       <Spin fullscreen spinning={isAiPlanLoading} tip="AI 复习计划生成中" />
@@ -496,7 +517,23 @@ export function StudyPlanPanel({
         aria-label="学习计划视图"
         onChange={(event) => setPlanMode(event.target.value as StudyPlanViewMode)}
       />
-      {planMode === 'overview' && <MetricGrid items={studyPlanMetrics} />}
+      {shouldShowPlanOverviewLoading && (
+        <div className="planLoadingPanel">
+          <Spin />
+          <strong>正在加载真实计划数据</strong>
+          <span>加载完成前不会展示默认计划口径。</span>
+        </div>
+      )}
+      {shouldShowPlanOverviewError && (
+        <div className="planLoadingPanel error">
+          <strong>学习计划加载失败</strong>
+          <span>{planLoadErrorMessage}</span>
+          <AntdButton icon={<ReloadOutlined />} onClick={() => void loadPlan()}>
+            重新加载计划
+          </AntdButton>
+        </div>
+      )}
+      {planMode === 'overview' && task && <MetricGrid items={studyPlanMetrics} />}
       {planMode === 'overview' && task && (
         <>
           <PlanCadencePanel task={task} progressView={planProgressView} />
@@ -803,7 +840,7 @@ export function StudyPlanPanel({
           </MotionList>
         </div>
       )}
-      {planMode === 'overview' && (
+      {planMode === 'overview' && task && (
         <MotionList className="studyLoopList" type="alpha">
           {(task?.loopSteps ?? []).map((step) => (
             <div key={step.key} className={`studyLoopItem ${step.status}`}>
@@ -886,7 +923,7 @@ export function StudyPlanPanel({
           <AiResult content={aiPlanContent} isLoading={isAiPlanLoading} />
         </div>
       )}
-      {planMode === 'overview' && (
+      {planMode === 'overview' && task && (
         <>
           <MotionList className="actionBand planActionBand" type="alpha">
             <AntdButton key="today-task" icon={<AimOutlined />} onClick={() => void onStartPractice('unattempted', '每日未做题任务', { limit: adjustedNewQuestionGoal })}>未做题筛选</AntdButton>
