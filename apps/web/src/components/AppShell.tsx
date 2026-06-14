@@ -17,7 +17,7 @@ import {
 } from '@ant-design/icons';
 import { Breadcrumb, Button as AntdButton, Descriptions, Drawer, Space, Tag } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
-import { Button as MobileButton, Dialog, NavBar, TabBar } from 'antd-mobile';
+import { Button as MobileButton, Dialog, NavBar, TabBar, Toast } from 'antd-mobile';
 import type { User } from '../api/client';
 import type { ViewName } from '../types';
 import {
@@ -207,16 +207,24 @@ export function MobileAppShell({
   const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState(false);
 
   async function confirmMobileLogout(): Promise<boolean> {
+    setIsProfileDrawerOpen(false);
     const confirmed = await Dialog.confirm({
       title: '退出登录',
       content: '确认退出当前账号？',
       confirmText: '退出',
       cancelText: '取消',
     });
-    if (confirmed) {
-      await onLogout();
+    if (!confirmed) {
+      return false;
     }
-    return confirmed;
+    try {
+      await onLogout();
+      Toast.show({ icon: 'success', content: '已退出登录' });
+      return true;
+    } catch (error) {
+      Toast.show({ icon: 'fail', content: error instanceof Error ? error.message : '退出登录失败' });
+      return false;
+    }
   }
 
   const mobileShellClassName = [

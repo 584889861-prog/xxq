@@ -437,7 +437,7 @@ export function ExamPanel({
         className="mobileExamAnswerSheetDrawer"
         title="考试答题卡"
         placement="bottom"
-        height="62vh"
+        height="82vh"
         open={isMobileAnswerSheetOpen}
         onClose={() => setIsMobileAnswerSheetOpen(false)}
       >

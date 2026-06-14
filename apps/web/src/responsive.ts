@@ -5,5 +5,8 @@ export const MOBILE_BREAKPOINT_PX = 768;
 export function useIsMobile(): boolean {
   const breakpointMatches = Grid.useBreakpoint();
   const hasMatchedBreakpoint = Object.values(breakpointMatches).some(Boolean);
-  return hasMatchedBreakpoint && breakpointMatches.md !== true;
+  if (hasMatchedBreakpoint) {
+    return breakpointMatches.md !== true;
+  }
+  return typeof window !== 'undefined' ? window.innerWidth < MOBILE_BREAKPOINT_PX : false;
 }

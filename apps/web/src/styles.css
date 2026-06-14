@@ -662,12 +662,19 @@ button:not(.ant-btn):not(.adm-button) {
   min-width: 56px;
 }
 
+.mobileRouteTabs .adm-tab-bar-item-title {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 .mobileProfileDrawer .ant-drawer-body {
-  padding: 16px 16px calc(88px + env(safe-area-inset-bottom));
+  padding: 16px 16px calc(124px + env(safe-area-inset-bottom));
 }
 
 .mobileProfileDrawer .profileDrawerActions {
   width: 100%;
+  border-top: 1px solid #e4edf2;
+  padding-top: 14px;
 }
 
 .mobileQuickEntryGrid {
@@ -5987,6 +5994,10 @@ section {
   color: #e6edf3;
 }
 
+.dark .mobileProfileDrawer .profileDrawerActions {
+  border-top-color: #2d3b48;
+}
+
 .dark .questionBankSummaryPanel strong,
 .dark .favoriteModeBar strong,
 .dark .planCadencePanel strong,
@@ -6567,6 +6578,23 @@ section {
     margin-bottom: 0;
   }
 
+  .mobilePracticeToolsDrawer .practiceSwitchGrid {
+    order: 1;
+  }
+
+  .mobilePracticeToolsDrawer .practiceBatchSizePanel {
+    order: 2;
+  }
+
+  .mobilePracticeToolsDrawer .practiceModeSwitch,
+  .mobilePracticeToolsDrawer .practiceModeIdentity {
+    order: 3;
+  }
+
+  .mobilePracticeToolsDrawer .practiceDangerZone {
+    order: 4;
+  }
+
   .mobilePracticeToolsDrawer .practiceNavigatorPanel {
     border: 0;
     padding: 0;
@@ -6984,10 +7012,14 @@ section {
   }
 
   .mobileExamAnswerSheetDrawer .examAnswerSheet {
-    max-height: 168px;
+    max-height: calc(82vh - 132px);
     grid-template-columns: repeat(6, minmax(0, 1fr));
     overflow: auto;
     padding-bottom: 4px;
+  }
+
+  .mobileExamAnswerSheetDrawer .examAnswerSheetButton.ant-btn {
+    height: 40px;
   }
 
   .pager .examSubmitButton {
@@ -7121,7 +7153,7 @@ section {
   }
 
   .practiceQuestionColumn {
-    padding-bottom: 64px;
+    padding-bottom: calc(128px + env(safe-area-inset-bottom));
   }
 
   .primaryQuestionActions {

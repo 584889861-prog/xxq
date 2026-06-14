@@ -127,13 +127,13 @@ const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
   memory: '记忆内容已生成',
 };
 const PRACTICE_SETTINGS_STORAGE_KEY = 'xqq-study.practice-settings';
-const PRACTICE_SETTINGS_VERSION = 2;
+const PRACTICE_SETTINGS_VERSION = 3;
 const PRACTICE_FILTER_ALL_VALUE = 'all';
 const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
 const WRONG_MASTERED_CORRECT_STREAK = 3;
 const WRONG_HIGH_RISK_THRESHOLD = 3;
 const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
-  autoAdvanceOnCorrect: false,
+  autoAdvanceOnCorrect: true,
   revealAnswerOnWrong: true,
   batchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
 };
@@ -1904,6 +1904,22 @@ export function PracticePanel({
             展开答题卡
           </AntdButton>
         </div>
+        <div className="mobilePracticeToolsSection priority">
+          <div className="mobilePracticeToolsSectionHeader">
+            <strong>{PRACTICE_SETTINGS_SECTION_TITLE}</strong>
+          </div>
+          <PracticeSettingsPanel
+            practiceMode={practiceState.session.mode as PracticeMode}
+            practiceRunMode={practiceState.runMode}
+            practiceSettings={practiceSettings}
+            currentRangeCount={displayTotalCount}
+            isResettingPracticeProgress={isResettingPracticeProgress}
+            onStartPractice={onStartPractice}
+            onBatchSizeChange={updatePracticeBatchSize}
+            onSettingChange={updatePracticeSetting}
+            onResetPracticeProgress={resetPracticeProgress}
+          />
+        </div>
         <div className="mobilePracticeToolsSection">
           <div className="mobilePracticeToolsSectionHeader">
             <strong>{PRACTICE_FILTER_SECTION_TITLE} / {PRACTICE_JUMP_SECTION_TITLE}</strong>
@@ -1954,22 +1970,6 @@ export function PracticePanel({
               setIsMobilePracticeToolsOpen(false);
               setIsQuestionSheetOpen(true);
             }}
-          />
-        </div>
-        <div className="mobilePracticeToolsSection">
-          <div className="mobilePracticeToolsSectionHeader">
-            <strong>{PRACTICE_SETTINGS_SECTION_TITLE}</strong>
-          </div>
-          <PracticeSettingsPanel
-            practiceMode={practiceState.session.mode as PracticeMode}
-            practiceRunMode={practiceState.runMode}
-            practiceSettings={practiceSettings}
-            currentRangeCount={displayTotalCount}
-            isResettingPracticeProgress={isResettingPracticeProgress}
-            onStartPractice={onStartPractice}
-            onBatchSizeChange={updatePracticeBatchSize}
-            onSettingChange={updatePracticeSetting}
-            onResetPracticeProgress={resetPracticeProgress}
           />
         </div>
       </Drawer>

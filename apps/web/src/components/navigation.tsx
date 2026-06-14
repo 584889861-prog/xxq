@@ -164,7 +164,7 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
         icon: <CalendarOutlined />,
         viewName: 'plan',
         priority: 'secondary',
-        mobile: { label: '计划', icon: <ScheduleOutlined /> },
+        mobile: { label: '计划', icon: <CalendarOutlined /> },
       },
     ],
   },
