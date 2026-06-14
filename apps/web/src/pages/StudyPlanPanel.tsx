@@ -12,7 +12,7 @@ import {
   RobotOutlined,
   StarOutlined,
 } from '@ant-design/icons';
-import { Button as AntdButton, DatePicker, Form, Input, InputNumber, List, Progress, Segmented, Spin, Switch, Tag, TimePicker, Tooltip } from 'antd';
+import { Button as AntdButton, DatePicker, Form, Input, InputNumber, List, Progress, Radio, Segmented, Spin, Switch, Tag, TimePicker, Tooltip } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
 import { apiRequest, apiStreamText, type DailyTaskItem, type ForgettingReminderItem, type GeneratedStudyPlanPreview, type StudyBaseLevel, type StudyGoalAdviceItem, type StudyLoopStep, type StudyPlan, type StudyPlanIntensity, type StudySprintPlanItem, type TodayStudyTask } from '../api/client';
 import {
@@ -24,13 +24,14 @@ import {
   TIME_FORMAT,
   TIME_PICKER_BASE_DATE,
 } from '../appConstants';
-import { STUDY_PLAN_CONSTANTS } from '../constants';
+import { QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS } from '../constants';
 import { AiResult } from '../components/AiResult';
 import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
+import { getDailyTaskPracticeLaunchTitle, getTodayActionPracticeLaunchTitle } from '../utils/practiceLaunch';
 
 interface StudyPlanFormValues {
   examName: string;
@@ -55,6 +56,16 @@ interface AiStudyPlanFormValues {
 }
 
 type StudyPlanViewMode = 'overview' | 'goal' | 'generate';
+interface StudyPlanProgressView {
+  totalQuestions: number;
+  answeredQuestionCount: number;
+  remainingQuestionCount: number;
+  dailyQuestionGoal: number;
+  estimatedCompletionDays: number;
+  firstRoundCompletionRate: number;
+  masteredQuestionCount: number;
+  sprintCramPackGoal: number;
+}
 
 const STUDY_PLAN_VIEW_MODE_OPTIONS: Array<{ label: string; value: StudyPlanViewMode }> = [
   { label: '计划概览', value: 'overview' },
@@ -161,15 +172,16 @@ export function StudyPlanPanel({
   const adjustedNewQuestionGoal = task?.sprintPlan.isActive
     ? task.sprintPlan.adjustedNewQuestionGoal
     : task?.catchUpPlan.adjustedNewQuestionGoal ?? generatedDailyGoal;
+  const planProgressView = task ? createStudyPlanProgressView(task) : null;
   const studyPlanMetrics: MetricGridItem[] = [
     { key: 'remainingDays', label: '距离考试', value: `${task?.remainingDays ?? generatedPlanPreview.remainingDays}天` },
     { key: 'targetScore', label: '目标分', value: task?.targetScore ?? targetScore },
     { key: 'prediction', label: '预测分', value: task ? `${task.scorePrediction.lowerScore}-${task.scorePrediction.upperScore}` : '--' },
-    { key: 'firstRoundCompletionRate', label: '题库进度', value: `${task?.goalProgress.firstRoundCompletionRate ?? 0}%` },
+    { key: 'firstRoundCompletionRate', label: '题库进度', value: `${planProgressView?.firstRoundCompletionRate ?? 0}%` },
     { key: 'wrongMasteryRate', label: '错题掌握', value: `${task?.goalProgress.wrongMasteryRate ?? 0}%` },
     { key: 'todayTaskProgressPercent', label: '今日任务', value: `${task?.todayTaskProgressPercent ?? 0}%` },
     { key: 'todayEstimatedMinutes', label: '预计用时', value: `${task?.todayEstimatedMinutes ?? generatedPlanPreview.estimatedMinutes}分` },
-    { key: 'dailyQuestionGoal', label: '每日目标', value: task?.dailyQuestionGoal ?? generatedDailyGoal },
+    { key: 'dailyQuestionGoal', label: '每日目标', value: planProgressView?.dailyQuestionGoal ?? generatedDailyGoal },
   ];
 
   async function loadPlan() {
@@ -178,7 +190,7 @@ export function StudyPlanPanel({
       apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today'),
     ]);
     const nextRemainingDays = taskResponse.task.remainingDays || DEFAULT_AI_PLAN_REMAINING_DAYS;
-    const nextTotalQuestions = planResponse.plan?.totalQuestions ?? DEFAULT_AI_PLAN_TOTAL_QUESTIONS;
+    const nextTotalQuestions = normalizeStudyPlanTotalQuestions(planResponse.plan?.totalQuestions ?? DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
     setTask(taskResponse.task);
     setAiRemainingDays(nextRemainingDays);
     setAiTotalQuestions(nextTotalQuestions);
@@ -192,7 +204,7 @@ export function StudyPlanPanel({
       setExamName(planResponse.plan.examName);
       setQuestionBankId(planResponse.plan.questionBankId);
       setExamDate(planResponse.plan.examDate);
-      setTotalQuestions(planResponse.plan.totalQuestions);
+      setTotalQuestions(normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions));
       setTargetScore(planResponse.plan.targetScore);
       setDailyMinutesWeekday(planResponse.plan.dailyMinutesWeekday);
       setDailyMinutesWeekend(planResponse.plan.dailyMinutesWeekend);
@@ -206,7 +218,7 @@ export function StudyPlanPanel({
         examName: planResponse.plan.examName,
         questionBankId: planResponse.plan.questionBankId,
         examDate: dayjs(planResponse.plan.examDate),
-        totalQuestions: planResponse.plan.totalQuestions,
+        totalQuestions: normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions),
         targetScore: planResponse.plan.targetScore,
         dailyMinutesWeekday: planResponse.plan.dailyMinutesWeekday,
         dailyMinutesWeekend: planResponse.plan.dailyMinutesWeekend,
@@ -230,7 +242,7 @@ export function StudyPlanPanel({
           examName: values.examName,
           questionBankId: values.questionBankId,
           examDate: nextExamDate,
-          totalQuestions: values.totalQuestions,
+          totalQuestions: normalizeStudyPlanTotalQuestions(values.totalQuestions),
           targetScore: values.targetScore,
           dailyMinutesWeekday: values.dailyMinutesWeekday,
           dailyMinutesWeekend: values.dailyMinutesWeekend,
@@ -260,7 +272,7 @@ export function StudyPlanPanel({
         body: JSON.stringify({
           remainingDays: values.remainingDays,
           dailyHours: values.dailyHours,
-          totalQuestions: values.totalQuestions,
+          totalQuestions: normalizeStudyPlanTotalQuestions(values.totalQuestions),
           targetScore: values.targetScore,
         }),
       }, setAiPlanContent);
@@ -290,7 +302,7 @@ export function StudyPlanPanel({
       setExamDate(values.examDate.format(DATE_FORMAT));
     }
     if (typeof values.totalQuestions === 'number') {
-      setTotalQuestions(values.totalQuestions);
+      setTotalQuestions(normalizeStudyPlanTotalQuestions(values.totalQuestions));
     }
     if (typeof values.targetScore === 'number') {
       setTargetScore(values.targetScore);
@@ -326,7 +338,7 @@ export function StudyPlanPanel({
       setAiDailyHours(values.dailyHours);
     }
     if (typeof values.totalQuestions === 'number') {
-      setAiTotalQuestions(values.totalQuestions);
+      setAiTotalQuestions(normalizeStudyPlanTotalQuestions(values.totalQuestions));
     }
     if (typeof values.targetScore === 'number') {
       setAiTargetScore(values.targetScore);
@@ -408,7 +420,7 @@ export function StudyPlanPanel({
         return;
       }
       if (action.actionMode) {
-        await onStartPractice(action.actionMode, action.title, action.actionExtra, action.actionRunMode);
+        await onStartPractice(action.actionMode, getTodayActionPracticeLaunchTitle(action), action.actionExtra, action.actionRunMode);
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动今日任务失败';
@@ -424,7 +436,7 @@ export function StudyPlanPanel({
         return;
       }
       if (taskItem.actionMode) {
-        await onStartPractice(taskItem.actionMode, taskItem.title, taskItem.actionExtra);
+        await onStartPractice(taskItem.actionMode, getDailyTaskPracticeLaunchTitle(taskItem), taskItem.actionExtra);
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动任务失败';
@@ -465,18 +477,23 @@ export function StudyPlanPanel({
           </AntdButton>
         )}
       />
-      <Segmented
-        className="studyPlanModeTabs"
+      <Radio.Group
+        className="studyPlanModeTabs studyPlanModeRadioGroup"
         value={planMode}
         options={STUDY_PLAN_VIEW_MODE_OPTIONS}
-        onChange={(value) => setPlanMode(value as StudyPlanViewMode)}
+        optionType="button"
+        buttonStyle="solid"
+        role="radiogroup"
+        aria-label="学习计划视图"
+        onChange={(event) => setPlanMode(event.target.value as StudyPlanViewMode)}
       />
       {planMode === 'overview' && <MetricGrid items={studyPlanMetrics} />}
       {planMode === 'overview' && task && (
         <>
-          <PlanCadencePanel task={task} />
+          <PlanCadencePanel task={task} progressView={planProgressView} />
           <GoalOverviewPanel
             task={task}
+            progressView={planProgressView}
             onRunAdvice={runAdviceItem}
           />
           <TodayTaskCommandCenter
@@ -550,7 +567,7 @@ export function StudyPlanPanel({
                 label="题库总量"
                 rules={[{ required: true, message: '请输入题库题数' }]}
               >
-                <InputNumber min={1} max={STUDY_PLAN_CONSTANTS.MAX_TOTAL_QUESTIONS} />
+                <InputNumber min={1} max={QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS} />
               </Form.Item>
             </div>
           )}
@@ -716,7 +733,7 @@ export function StudyPlanPanel({
               <Tag color="red">考前冲刺</Tag>
               <strong>冲刺模式已开启</strong>
             </div>
-            <span>{task.sprintPlan.summary}</span>
+            <span>{createSprintPlanSummary(task, planProgressView)}</span>
           </div>
           <MotionList className="sprintItemGrid" type="alpha">
             {task.sprintPlan.items.map((item) => (
@@ -727,7 +744,7 @@ export function StudyPlanPanel({
                   <span>{item.description}</span>
                 </div>
                 <div className="sprintItemAction">
-                  <b>{item.count}</b>
+                  <b>{getStudyPlanDisplayCount(item.count, planProgressView?.totalQuestions ?? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS)}</b>
                   <AntdButton
                     size="small"
                     disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
@@ -830,7 +847,7 @@ export function StudyPlanPanel({
               label="剩余天数"
               rules={[{ required: true, message: '请输入剩余天数' }]}
             >
-              <InputNumber min={1} />
+              <InputNumber min={1} max={QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS} />
             </Form.Item>
             <Form.Item
               name="dailyHours"
@@ -887,15 +904,14 @@ export function StudyPlanPanel({
   );
 }
 
-function PlanCadencePanel({ task }: { task: TodayStudyTask }) {
-  const dailyQuestionGoal = Math.max(1, task.dailyQuestionGoal);
-  const estimatedCompletionDays = task.unattemptedCount <= 0
-    ? 0
-    : Math.ceil(task.unattemptedCount / dailyQuestionGoal);
+function PlanCadencePanel({ task, progressView }: { task: TodayStudyTask; progressView: StudyPlanProgressView | null }) {
+  const normalizedProgressView = progressView ?? createStudyPlanProgressView(task);
+  const dailyQuestionGoal = normalizedProgressView.dailyQuestionGoal;
+  const estimatedCompletionDays = normalizedProgressView.estimatedCompletionDays;
   const cadenceStatus = estimatedCompletionDays <= task.remainingDays ? '节奏匹配' : '需要调整';
   const cadenceDescription = estimatedCompletionDays <= task.remainingDays
-    ? `按每日 ${dailyQuestionGoal} 题推进，预计 ${estimatedCompletionDays} 天完成剩余新题。`
-    : `剩余 ${task.unattemptedCount} 题按每日 ${dailyQuestionGoal} 题预计 ${estimatedCompletionDays} 天，已超过剩余 ${task.remainingDays} 天。`;
+    ? `按每日 ${dailyQuestionGoal} 题推进，预计 ${estimatedCompletionDays} 天完成剩余 ${normalizedProgressView.remainingQuestionCount} 道未做题。`
+    : `剩余 ${normalizedProgressView.remainingQuestionCount} 题按每日 ${dailyQuestionGoal} 题预计 ${estimatedCompletionDays} 天，已超过剩余 ${task.remainingDays} 天。`;
   const todayTaskBreakdown = task.dailyTasks
     .filter((taskItem) => taskItem.totalCount > 0)
     .map((taskItem) => `${taskItem.title} ${taskItem.totalCount}`)
@@ -909,7 +925,7 @@ function PlanCadencePanel({ task }: { task: TodayStudyTask }) {
         <span>{cadenceDescription}</span>
       </div>
       <div className="planCadenceStats">
-        <span><b>{task.unattemptedCount}</b><small>剩余未做</small></span>
+        <span><b>{normalizedProgressView.remainingQuestionCount}</b><small>剩余未做</small></span>
         <span><b>{dailyQuestionGoal}</b><small>每日目标</small></span>
         <span><b>{estimatedCompletionDays}</b><small>预计完成天数</small></span>
         <span><b>{task.remainingDays}</b><small>考试剩余天数</small></span>
@@ -921,26 +937,29 @@ function PlanCadencePanel({ task }: { task: TodayStudyTask }) {
 
 function GoalOverviewPanel({
   task,
+  progressView,
   onRunAdvice,
 }: {
   task: TodayStudyTask;
+  progressView: StudyPlanProgressView | null;
   onRunAdvice: (adviceItem: StudyGoalAdviceItem) => Promise<void>;
 }) {
+  const normalizedProgressView = progressView ?? createStudyPlanProgressView(task);
   return (
     <div className="goalOverviewPanel">
       <div className="goalCountdownCard">
         <span>{task.examName}</span>
         <strong>{task.remainingDays} 天</strong>
-        <small>目标分 {task.targetScore} · 每日目标 {task.dailyQuestionGoal} 题</small>
+        <small>目标分 {task.targetScore} · 每日目标 {normalizedProgressView.dailyQuestionGoal} 题</small>
       </div>
       <div className="goalProgressPanel">
         <div className="goalPanelTitle">
           <Tag color="processing">总进度</Tag>
-          <strong>题库进度 {task.goalProgress.answeredQuestionCount} / {task.goalProgress.totalQuestions}</strong>
+          <strong>题库进度 {normalizedProgressView.answeredQuestionCount} / {normalizedProgressView.totalQuestions}</strong>
         </div>
-        <Progress percent={task.goalProgress.firstRoundCompletionRate} />
+        <Progress percent={normalizedProgressView.firstRoundCompletionRate} />
         <div className="goalProgressStats">
-          <span>掌握 {task.goalProgress.masteredQuestionCount} 题</span>
+          <span>掌握 {normalizedProgressView.masteredQuestionCount} 题</span>
           <span>错题掌握率 {task.goalProgress.wrongMasteryRate}%</span>
           <span>复习完成率 {task.goalProgress.reviewCompletionRate}%</span>
           <span>模拟考试 {task.goalProgress.mockExamCount} 次</span>
@@ -952,8 +971,8 @@ function GoalOverviewPanel({
           <strong>{task.currentStage.title}</strong>
         </div>
         <span>{task.currentStage.description}</span>
-        <Progress percent={task.currentStage.progressPercent} size="small" />
-        <small>{task.currentStage.progressText} · 预计还需 {task.currentStage.estimatedDaysToComplete} 天</small>
+        <Progress percent={normalizedProgressView.firstRoundCompletionRate} size="small" />
+        <small>已完成 {normalizedProgressView.answeredQuestionCount} / {normalizedProgressView.totalQuestions} 题 · 预计还需 {normalizedProgressView.estimatedCompletionDays} 天</small>
         <div className="goalObjectiveList">
           {task.currentStage.objectives.map((objective) => <Tag key={objective}>{objective}</Tag>)}
         </div>
@@ -1086,6 +1105,43 @@ function TodayTaskCommandCenter({
   );
 }
 
+function createStudyPlanProgressView(task: TodayStudyTask): StudyPlanProgressView {
+  const totalQuestions = Math.max(1, Math.min(task.goalProgress.totalQuestions || QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
+  const answeredQuestionCount = Math.max(0, Math.min(task.goalProgress.answeredQuestionCount, totalQuestions));
+  const remainingQuestionCount = Math.max(0, Math.min(task.unattemptedCount, totalQuestions - answeredQuestionCount));
+  const dailyQuestionGoal = Math.max(1, Math.min(task.dailyQuestionGoal, totalQuestions));
+  const estimatedCompletionDays = remainingQuestionCount === 0 ? 0 : Math.ceil(remainingQuestionCount / dailyQuestionGoal);
+  const firstRoundCompletionRate = totalQuestions === 0
+    ? 0
+    : Math.round((answeredQuestionCount / totalQuestions) * 100);
+  return {
+    totalQuestions,
+    answeredQuestionCount,
+    remainingQuestionCount,
+    dailyQuestionGoal,
+    estimatedCompletionDays,
+    firstRoundCompletionRate,
+    masteredQuestionCount: Math.max(0, Math.min(task.goalProgress.masteredQuestionCount, totalQuestions)),
+    sprintCramPackGoal: Math.max(0, Math.min(task.sprintPlan.cramPackGoal, totalQuestions)),
+  };
+}
+
+function getStudyPlanDisplayCount(count: number, totalQuestions: number): number {
+  return Math.max(0, Math.min(count, totalQuestions));
+}
+
+function normalizeStudyPlanTotalQuestions(value: number): number {
+  if (!Number.isFinite(value)) {
+    return QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
+  }
+  return Math.max(1, Math.min(Math.trunc(value), QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
+}
+
+function createSprintPlanSummary(task: TodayStudyTask, progressView: StudyPlanProgressView | null): string {
+  const normalizedProgressView = progressView ?? createStudyPlanProgressView(task);
+  return `冲刺任务按总题库 ${normalizedProgressView.totalQuestions} 题校准，必背包最多 ${normalizedProgressView.sprintCramPackGoal} 题；剩余 ${normalizedProgressView.remainingQuestionCount} 题按每日 ${normalizedProgressView.dailyQuestionGoal} 题推进。`;
+}
+
 function parseReminderTime(reminderTime: string) {
   return dayjs(`${TIME_PICKER_BASE_DATE}T${reminderTime}:00`);
 }
@@ -1101,7 +1157,7 @@ function buildLocalGeneratedPlanPreview(input: {
   mockExamEnabled: boolean;
 }): GeneratedStudyPlanPreview {
   const remainingDays = calculateRemainingDays(input.examDate);
-  const totalQuestions = Math.max(1, input.totalQuestions);
+  const totalQuestions = normalizeStudyPlanTotalQuestions(input.totalQuestions);
   const effectiveQuestionTotal = input.secondRound ? totalQuestions * 2 : totalQuestions;
   const averageDailyMinutes = Math.max(
     STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES,
@@ -1234,14 +1290,15 @@ function getCatchUpActionExtra(actionMode: PracticeMode, adjustedNewQuestionGoal
 }
 
 function getSprintActionExtra(item: StudySprintPlanItem, adjustedNewQuestionGoal: number): Record<string, unknown> {
+  const normalizedItemCount = getStudyPlanDisplayCount(item.count, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS);
   if (item.actionMode === 'unattempted') {
-    return { limit: adjustedNewQuestionGoal };
+    return { limit: getStudyPlanDisplayCount(adjustedNewQuestionGoal, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS) };
   }
   if (item.actionMode === 'cramPack') {
-    return { limit: item.count, skipMastered: true };
+    return { limit: normalizedItemCount, skipMastered: true };
   }
   if (item.actionMode === 'wrong' || item.actionMode === 'highFrequency' || item.actionMode === 'highFrequencyWrong' || item.actionMode === 'reviewDue') {
-    return { limit: item.count, skipMastered: true };
+    return { limit: normalizedItemCount, skipMastered: true };
   }
   return {};
 }

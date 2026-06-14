@@ -35,6 +35,7 @@ const DEFAULT_QUESTION_BANK_FILTERS: QuestionBankFilters = {
 const QUESTION_BANK_MOBILE_STEM_PREVIEW_LENGTH = 150;
 const QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH = 42;
 const QUESTION_BANK_MOBILE_TAG_LIMIT = 3;
+const QUESTION_BANK_SELECT_DROPDOWN_WIDTH = 320;
 
 const QUESTION_TABLE_COLUMNS: TableColumnsType<StudyQuestion> = [
   {
@@ -95,8 +96,8 @@ export function QuestionBankPanel({
     ? currentPage * pageSize + 1
     : (currentPage - QUESTION_BANK_FIRST_PAGE) * pageSize + questions.length;
   const activeFilters = { keyword, chapter, type, difficulty, tag };
-  const filteredQuestionCountText = hasNextPage ? `${currentPage * pageSize}+` : String(paginationTotal);
   const practiceLimit = resolveQuestionBankPracticeLimit(activeFilters, categories, questions.length, hasNextPage, currentPage, pageSize);
+  const scopeQuestionCountText = resolveQuestionBankScopeCountText(activeFilters, categories, questions.length, hasNextPage, currentPage, pageSize);
   const chapterOptions = (categories?.chapters ?? []).map((item) => ({ value: item.name, label: item.name }));
   const difficultyOptions = (categories?.difficulties ?? []).map((item) => ({ value: item.difficulty, label: item.difficulty }));
   const tagOptions = QUESTION_TAG_FILTER_OPTIONS
@@ -273,6 +274,11 @@ export function QuestionBankPanel({
         <Form.Item>
           <Select
             value={chapter}
+            showSearch
+            optionFilterProp="label"
+            virtual={false}
+            popupMatchSelectWidth={QUESTION_BANK_SELECT_DROPDOWN_WIDTH}
+            getPopupContainer={getQuestionBankSelectPopupContainer}
             onChange={(value) => updateFilters({ chapter: value })}
             options={[
               { value: '', label: '全部章节' },
@@ -283,6 +289,9 @@ export function QuestionBankPanel({
         <Form.Item>
           <Select
             value={type}
+            optionFilterProp="label"
+            virtual={false}
+            getPopupContainer={getQuestionBankSelectPopupContainer}
             onChange={(value) => updateFilters({ type: value })}
             options={[
               { value: '', label: '全部题型' },
@@ -293,6 +302,9 @@ export function QuestionBankPanel({
         <Form.Item>
           <Select
             value={difficulty}
+            optionFilterProp="label"
+            virtual={false}
+            getPopupContainer={getQuestionBankSelectPopupContainer}
             onChange={(value) => updateFilters({ difficulty: value })}
             options={[
               { value: '', label: '全部难度' },
@@ -301,7 +313,14 @@ export function QuestionBankPanel({
           />
         </Form.Item>
         <Form.Item>
-          <Select value={tag} onChange={(value) => updateFilters({ tag: value })} options={[...QUESTION_TAG_FILTER_OPTIONS]} />
+          <Select
+            value={tag}
+            optionFilterProp="label"
+            virtual={false}
+            getPopupContainer={getQuestionBankSelectPopupContainer}
+            onChange={(value) => updateFilters({ tag: value })}
+            options={[...QUESTION_TAG_FILTER_OPTIONS]}
+          />
         </Form.Item>
         <Form.Item>
           <AntdButton type="primary" htmlType="button" icon={<SearchOutlined />} onClick={() => handleQuestionBankSearch()}>
@@ -314,7 +333,7 @@ export function QuestionBankPanel({
 
   return (
     <section>
-      <PageHeader title="题库浏览" subtitle="按章节、题型、难度筛题，选定范围后直接开始练习" />
+      <PageHeader title="题库/章节练习" subtitle="按章节、题型、难度筛题，确认范围后开始专项练习" />
       <div className="questionBankFilterDesktop">
         {renderQuestionBankFilterForm()}
       </div>
@@ -327,7 +346,7 @@ export function QuestionBankPanel({
       <div className="questionBankSummaryPanel">
         <div>
           <Tag color={chapter ? 'processing' : 'default'}>{chapter || '全部章节'}</Tag>
-          <strong>{filteredQuestionCountText} 道题</strong>
+          <strong>{scopeQuestionCountText} 道题</strong>
           <span>{createQuestionBankFilterSummary(activeFilters)}</span>
         </div>
         <AntdButton type="primary" icon={<PlayCircleOutlined />} disabled={questions.length === 0} onClick={() => void startFilteredPractice()}>
@@ -378,12 +397,12 @@ export function QuestionBankPanel({
           />
         </div>
         <div className="editorPanel">
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择左侧题目后查看详情" />
+          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择题目查看详情，或直接开始当前范围练习" />
         </div>
       </div>
       <Drawer
         className="questionBankFilterDrawer"
-        title="筛选题库"
+        title="筛选题库范围"
         placement="bottom"
         height="72vh"
         open={isFilterDrawerOpen}
@@ -393,7 +412,7 @@ export function QuestionBankPanel({
       </Drawer>
       <Drawer
         className="questionEditorDrawer"
-        title={selectedQuestion ? `编辑题目 #${selectedQuestion.questionNumber}` : '题目编辑'}
+        title={selectedQuestion ? `题目详情 #${selectedQuestion.questionNumber}` : '题目详情'}
         width={820}
         open={isEditorOpen && Boolean(selectedQuestion)}
         mask={false}
@@ -427,6 +446,10 @@ export function QuestionBankPanel({
                 options={chapterOptions}
                 fieldProps={{
                   showSearch: true,
+                  optionFilterProp: 'label',
+                  virtual: false,
+                  popupMatchSelectWidth: QUESTION_BANK_SELECT_DROPDOWN_WIDTH,
+                  getPopupContainer: getQuestionBankSelectPopupContainer,
                   value: editDraft.chapter || undefined,
                   onChange: (value) => setEditDraft((current) => ({ ...current, chapter: String(value ?? '') })),
                 }}
@@ -584,17 +607,43 @@ function createQuestionBankPracticeTitle(filters: QuestionBankFilters): string {
   if (filters.type || filters.difficulty || filters.tag) {
     return '题库筛选练习';
   }
-  return '题库浏览练习';
+  return '题库练习';
 }
 
 function createQuestionBankFilterSummary(filters: QuestionBankFilters): string {
   const filterLabels = [
+    filters.chapter && `章节 ${filters.chapter}`,
     filters.type && `题型 ${filters.type}`,
     filters.difficulty && `难度 ${filters.difficulty}`,
     filters.tag && `标签 ${filters.tag}`,
     filters.keyword.trim() && `关键词 ${filters.keyword.trim()}`,
   ].filter(Boolean);
   return filterLabels.length > 0 ? filterLabels.join(' · ') : '当前范围可直接进入练习';
+}
+
+function resolveQuestionBankScopeCountText(
+  filters: QuestionBankFilters,
+  categories: CategoryResponse | null,
+  visibleQuestionCount: number,
+  hasNextPage: boolean,
+  currentPage: number,
+  pageSize: number,
+): string {
+  const hasCompositeFilter = Boolean(filters.keyword.trim() || filters.type || filters.difficulty || filters.tag);
+  if (!hasCompositeFilter && filters.chapter) {
+    const chapterQuestionCount = categories?.chapters.find((item) => item.name === filters.chapter)?.questionCount;
+    if (typeof chapterQuestionCount === 'number') {
+      return String(Math.min(chapterQuestionCount, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
+    }
+  }
+  if (!hasCompositeFilter && !filters.chapter) {
+    return String(QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS);
+  }
+  return hasNextPage ? `${currentPage * pageSize}+` : String(visibleQuestionCount);
+}
+
+function getQuestionBankSelectPopupContainer(): HTMLElement {
+  return document.body;
 }
 
 function resolveQuestionBankPracticeLimit(

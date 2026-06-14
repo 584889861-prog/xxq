@@ -23,6 +23,7 @@ import { PageHeader } from '../components/PageHeader';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList, MotionValue } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
+import { getDailyTaskPracticeLaunchTitle } from '../utils/practiceLaunch';
 import { clampPercent } from '../utils/questionHelpers';
 
 const PERCENT_DENOMINATOR = 100;
@@ -275,7 +276,7 @@ export function Dashboard({
       if (!task.actionMode) {
         return;
       }
-      await onStartPractice(task.actionMode, task.title, task.actionExtra);
+      await onStartPractice(task.actionMode, getDailyTaskPracticeLaunchTitle(task), task.actionExtra);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动今日任务失败';
       message.error(errorMessage);

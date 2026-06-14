@@ -47,7 +47,7 @@ import {
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
 import { buildStudyGoalInsights } from './study-goal.js';
-import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
+import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan, calculateRemainingDays, createFutureLocalDateKey } from './study-loop.js';
 import {
   buildWeakTrainingRecommendations,
   type WeakTrainingSourceStats,
@@ -612,7 +612,7 @@ class MemoryRepository implements StudyRepository {
   async getTodayStudyTask(userId: number): Promise<TodayStudyTask> {
     const questions = this.getAllQuestionsForUser(userId);
     const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
-    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    const remainingDays = calculateRemainingDays(plan.examDate);
     const todayDueCount = questions.filter((question) => isReviewDue(question.state)).length;
     const soonForgetCount = questions.filter((question) => isReviewSoon(question.state)).length;
     const unattemptedCount = questions.filter((question) => question.state.answeredCount === 0).length;
@@ -748,7 +748,7 @@ class MemoryRepository implements StudyRepository {
   async getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan> {
     const questions = this.getAllQuestionsForUser(input.userId);
     const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
-    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    const remainingDays = calculateRemainingDays(plan.examDate);
     return buildTodayReviewPlan({
       plan,
       remainingDays,
@@ -1658,7 +1658,7 @@ function isStudyQuestion(question: StudyQuestion | null): question is StudyQuest
 }
 
 function createDefaultStudyPlan(totalQuestions: number): StudyPlan {
-  const examDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const examDate = createFutureLocalDateKey(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_DATE_OFFSET_DAYS);
   const generatedPlan = buildGeneratedStudyPlanPreview({
     examDate,
     totalQuestions,

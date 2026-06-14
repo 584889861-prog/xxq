@@ -56,7 +56,7 @@ import {
   resolveReviewStateForManualMastery,
 } from './review-schedule.js';
 import { buildStudyGoalInsights } from './study-goal.js';
-import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan } from './study-loop.js';
+import { buildDailyTaskItems, buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudyLoopSteps, buildStudyPhases, buildStudySprintPlan, calculateRemainingDays, createFutureLocalDateKey } from './study-loop.js';
 import {
   buildWeakTrainingRecommendations,
   type WeakTrainingSourceStats,
@@ -860,7 +860,7 @@ class MySqlRepository implements StudyRepository {
       [userId]
     );
     const row = rows[0] ?? {};
-    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    const remainingDays = calculateRemainingDays(plan.examDate);
     const todayDueCount = Number(row.due_count ?? 0);
     const unattemptedCount = Number(row.unattempted_count ?? 0);
     const cramPackCountRows = await queryRows(
@@ -1073,7 +1073,7 @@ class MySqlRepository implements StudyRepository {
   async getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan> {
     const savedPlan = await this.getStudyPlan(input.userId);
     const plan = savedPlan ?? createDefaultStudyPlan(await this.getTotalQuestionCount());
-    const remainingDays = Math.max(1, Math.ceil((Date.parse(plan.examDate) - Date.now()) / (24 * 60 * 60 * 1000)));
+    const remainingDays = calculateRemainingDays(plan.examDate);
     return buildTodayReviewPlan({
       plan,
       remainingDays,
@@ -2464,7 +2464,7 @@ function createWeakTrainingSourceStat(kind: WeakTrainingSourceStats['kind'], row
 }
 
 function createDefaultStudyPlan(totalQuestions: number): StudyPlan {
-  const examDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const examDate = createFutureLocalDateKey(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_DATE_OFFSET_DAYS);
   const generatedPlan = buildGeneratedStudyPlanPreview({
     examDate,
     totalQuestions,

@@ -113,7 +113,13 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
   }
 
   async function startPrimaryWrongPractice() {
-    await startPractice(primaryPracticeScope.mode, primaryPracticeScope.title, { limit: primaryPracticeScope.sessionCount });
+    const scopedQuestionIds = wrongQuestions
+      .slice(0, primaryPracticeScope.sessionCount)
+      .map((question) => question.questionId);
+    const practiceExtra = scopedQuestionIds.length > 0
+      ? { questionIds: scopedQuestionIds, limit: scopedQuestionIds.length }
+      : { limit: primaryPracticeScope.sessionCount };
+    await startPractice(primaryPracticeScope.mode, primaryPracticeScope.title, practiceExtra);
   }
 
   async function startSingleWrongRetry(card: WrongQuestionCard) {
@@ -337,6 +343,20 @@ function WrongBookDetailDrawer({
               <span>{createWrongRuleProgressText(detail)}</span>
             </div>
           </div>
+          <div className="wrongBookMasteryRuleGrid">
+            <div>
+              <strong>基本掌握</strong>
+              <span>连续答对 {WRONG_BASIC_MASTERED_CORRECT_STREAK} 次后进入基本掌握，下一次复习会降低优先级。</span>
+            </div>
+            <div>
+              <strong>移出待复习</strong>
+              <span>连续答对 {WRONG_MASTERED_CORRECT_STREAK} 次并达到“掌握”后转为已掌握，不再进入待复习主队列。</span>
+            </div>
+            <div>
+              <strong>高风险</strong>
+              <span>连续答错 {WRONG_HIGH_RISK_THRESHOLD} 次会升级为高风险，优先进入今日错题练习。</span>
+            </div>
+          </div>
           <Descriptions
             size="small"
             column={2}
@@ -435,8 +455,8 @@ function createWrongBookPracticeScope(summary: WrongBookSummary | null): WrongBo
   const sessionCount = Math.min(sourceCount, WRONG_BOOK_PAGE_LIMIT);
   const sourceLabel = hasDueReviewQuestions ? '本次范围：待复习错题' : '本次范围：全部未解决错题';
   return {
-    mode: hasDueReviewQuestions ? 'reviewDue' : 'wrong',
-    title: hasDueReviewQuestions ? '待复习错题练习' : '错题本练习',
+    mode: 'wrong',
+    title: hasDueReviewQuestions ? '错题复习：待复习优先' : '错题本练习',
     sourceLabel,
     sessionCount,
     description: `从${hasDueReviewQuestions ? '待复习' : '历史未解决'} ${sourceCount} 道中取前 ${sessionCount} 道；今日错题 ${summary.todayWrongCount} 道是新增统计，不单独开入口。`,

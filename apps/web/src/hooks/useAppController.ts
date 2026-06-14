@@ -155,7 +155,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   async function handleLogout() {
     setMobileMenuOpen(false);
     clearClientJsonRequestCache();
-    clearSessionState();
+    clearSessionState('', null);
     try {
       await apiRequest('/api/auth/logout', { method: 'POST' });
     } catch (error) {
@@ -166,7 +166,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     }
   }
 
-  function clearSessionState(nextErrorMessage = '') {
+  function clearSessionState(nextErrorMessage = '', nextViewName: ViewName | null = 'dashboard') {
     resetBootstrapAppSnapshot();
     setUser(null);
     setPracticeState(null);
@@ -175,12 +175,18 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setCategories(null);
     setMobileMenuOpen(false);
     setErrorMessage(nextErrorMessage);
-    onViewChange?.('dashboard');
+    if (nextViewName) {
+      onViewChange?.(nextViewName);
+    }
   }
 
   function openView(viewName: ViewName) {
     setMobileMenuOpen(false);
     onViewChange?.(viewName);
+  }
+
+  function clearPracticeState() {
+    setPracticeState(null);
   }
 
   async function startPractice(mode: PracticeMode, title: string, extra: Record<string, unknown> = {}, runMode: PracticeRunMode = 'normal') {
@@ -275,6 +281,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     startPractice,
     startExam,
     activateNavigation,
+    clearPracticeState,
     toggleDarkMode: () => setDarkMode((value) => !value),
   };
 }

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
 import { ReloadOutlined } from '@ant-design/icons';
-import { Alert, Button as AntdButton, ConfigProvider, FloatButton, Spin, theme } from 'antd';
+import { Alert, Button as AntdButton, ConfigProvider, FloatButton, Space, Spin, theme } from 'antd';
 import { history, useLocation } from '@@/exports';
 import { PRACTICE_LAUNCH_PROFILES, type PracticeLimitKey, type PublicAppConfig } from '@xqq-study/shared';
 import {
@@ -50,7 +50,12 @@ const ROUTED_VIEW_LOADING_RETRY_DELAY_MS = 3_000;
 const ROUTED_VIEW_IMPORT_RETRY_DELAY_MS = 800;
 const LOGIN_PATH = '/login';
 const PAGE_SCROLL_RESET_POSITION = 0;
+const DESKTOP_APP_CONTENT_SELECTOR = '.proAppShell .ant-pro-layout-content';
 const MOBILE_APP_CONTENT_SELECTOR = '.mobileAppContent';
+const PAGE_SCROLL_CONTAINER_SELECTORS = [
+  DESKTOP_APP_CONTENT_SELECTOR,
+  MOBILE_APP_CONTENT_SELECTOR,
+] as const;
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
   totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -95,6 +100,7 @@ function RootAppContent() {
     errorMessage,
     setExamState,
     setErrorMessage,
+    clearPracticeState,
     refreshDashboard,
     handleLogin,
     handleLogout,
@@ -186,16 +192,7 @@ function RootAppContent() {
     }
 
     const animationFrameId = window.requestAnimationFrame(() => {
-      window.scrollTo({
-        top: PAGE_SCROLL_RESET_POSITION,
-        left: PAGE_SCROLL_RESET_POSITION,
-        behavior: 'auto',
-      });
-      document.querySelector<HTMLElement>(MOBILE_APP_CONTENT_SELECTOR)?.scrollTo({
-        top: PAGE_SCROLL_RESET_POSITION,
-        left: PAGE_SCROLL_RESET_POSITION,
-        behavior: 'auto',
-      });
+      resetRoutedPageScrollPosition();
     });
     return () => window.cancelAnimationFrame(animationFrameId);
   }, [activeView, isLoading, user]);
@@ -241,9 +238,37 @@ function RootAppContent() {
         />
       );
     }
+    if (practiceState && viewName === 'favorite' && practiceState.session.mode === 'favorite') {
+      return (
+        <>
+          <PracticeListReturnBar
+            title="收藏题刷题中"
+            description="返回列表后可筛选、取消收藏或重新选择练习范围。"
+            actionLabel="返回收藏列表管理"
+            onReturn={clearPracticeState}
+          />
+          <PracticePanel practiceState={practiceState} onStartPractice={startPractice} onRefresh={refreshDashboard} onError={setErrorMessage} />
+        </>
+      );
+    }
     return practiceState
       ? <PracticePanel practiceState={practiceState} onStartPractice={startPractice} onRefresh={refreshDashboard} onError={setErrorMessage} />
-      : <EmptyPanel title={getNavigationLabel(viewName)} text="请选择练习入口" />;
+      : (
+        <EmptyPanel
+          title={getNavigationLabel(viewName)}
+          text="当前没有练习队列，可直接开始顺序刷题或切换到乱序刷题。"
+          actions={(
+            <Space wrap>
+              <AntdButton type="primary" onClick={() => void startPractice('sequential', '顺序刷题')}>
+                开始顺序刷题
+              </AntdButton>
+              <AntdButton onClick={() => void startPractice('random', '乱序刷题')}>
+                乱序刷题
+              </AntdButton>
+            </Space>
+          )}
+        />
+      );
   }
 
   function renderWrongBookView() {
@@ -262,12 +287,18 @@ function RootAppContent() {
           examState={examState}
           onExamChange={(state) => setExamState(state)}
           onRefresh={refreshDashboard}
-          onStartNewExam={startExam}
+          onStartNewExam={() => activateNavigation('exam')}
           onStartWrongReview={() => startPractice('wrong', '考试错题回顾')}
           onError={setErrorMessage}
         />
       )
       : <ExamStartPanel publicConfig={publicConfig} onStartExam={startExam} onError={setErrorMessage} />;
+  }
+
+  async function handleLogoutAndRedirectToLogin() {
+    const logoutPromise = handleLogout();
+    history.replace(LOGIN_PATH);
+    await logoutPromise;
   }
 
   if (isLoading) {
@@ -298,7 +329,7 @@ function RootAppContent() {
               darkMode={darkMode}
               hideBottomNavigation={shouldHideMobileBottomNavigation(activeView, practiceState, examState)}
               user={user}
-              onLogout={handleLogout}
+              onLogout={handleLogoutAndRedirectToLogin}
               onNavigate={activateNavigation}
               onToggleDarkMode={toggleDarkMode}
             >
@@ -310,7 +341,7 @@ function RootAppContent() {
               darkMode={darkMode}
               pageTitle={currentPageTitle}
               user={user}
-              onLogout={handleLogout}
+              onLogout={handleLogoutAndRedirectToLogin}
               onMenuAction={handleSidebarMenuAction}
               onNavigate={activateNavigation}
               onToggleDarkMode={toggleDarkMode}
@@ -357,6 +388,18 @@ function shouldHideMobileBottomNavigation(
   return activeView === 'exam' && Boolean(examState);
 }
 
+function resetRoutedPageScrollPosition(): void {
+  const scrollOptions: ScrollToOptions = {
+    top: PAGE_SCROLL_RESET_POSITION,
+    left: PAGE_SCROLL_RESET_POSITION,
+    behavior: 'auto',
+  };
+  window.scrollTo(scrollOptions);
+  for (const selector of PAGE_SCROLL_CONTAINER_SELECTORS) {
+    document.querySelector<HTMLElement>(selector)?.scrollTo(scrollOptions);
+  }
+}
+
 function PracticeRouteLoading({ title }: { title: string }) {
   return (
     <div className="routeLoadingPage compact">
@@ -365,6 +408,28 @@ function PracticeRouteLoading({ title }: { title: string }) {
       </Spin>
       <strong>{title}</strong>
       <span>正在创建练习队列</span>
+    </div>
+  );
+}
+
+function PracticeListReturnBar({
+  title,
+  description,
+  actionLabel,
+  onReturn,
+}: {
+  title: string;
+  description: string;
+  actionLabel: string;
+  onReturn: () => void;
+}) {
+  return (
+    <div className="practiceListReturnBar">
+      <div>
+        <strong>{title}</strong>
+        <span>{description}</span>
+      </div>
+      <AntdButton onClick={onReturn}>{actionLabel}</AntdButton>
     </div>
   );
 }

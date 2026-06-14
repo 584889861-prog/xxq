@@ -150,7 +150,7 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
     label: '题库',
     icon: <DatabaseOutlined />,
     children: [
-      { key: 'bank', label: '题库浏览', icon: <EditOutlined />, viewName: 'bank', priority: 'secondary' },
+      { key: 'bank', label: '题库/章节练习', icon: <EditOutlined />, viewName: 'bank', priority: 'secondary' },
     ],
   },
   {

@@ -2,7 +2,7 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { createMemoryRepository } from '../src/db/memory-repository.js';
-import { buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudySprintPlan } from '../src/db/study-loop.js';
+import { buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudySprintPlan, createFutureLocalDateKey } from '../src/db/study-loop.js';
 import type { Question } from '../src/core/types.js';
 
 const TEST_QUESTIONS: Question[] = [
@@ -44,9 +44,7 @@ const TEST_QUESTIONS: Question[] = [
 ];
 
 function createDateKeyFromToday(daysFromToday: number): string {
-  const date = new Date();
-  date.setDate(date.getDate() + daysFromToday);
-  return date.toISOString().slice(0, 10);
+  return createFutureLocalDateKey(daysFromToday);
 }
 
 describe('api', () => {

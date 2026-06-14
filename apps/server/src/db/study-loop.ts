@@ -621,11 +621,42 @@ export function isSprintMode(remainingDays: number): boolean {
   return remainingDays <= SPRINT_MODE_REMAINING_DAYS;
 }
 
-function calculateRemainingDays(examDate: string, currentDate: Date): number {
-  const [yearText, monthText, dayText] = examDate.split('-');
-  const targetDateUtc = Date.UTC(Number(yearText), Number(monthText) - 1, Number(dayText));
+export function calculateRemainingDays(examDate: string, currentDate = new Date()): number {
+  const targetDateUtc = parseDateKeyToUtcStart(examDate);
+  if (targetDateUtc === null) {
+    return 1;
+  }
   const currentDateUtc = Date.UTC(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
   return Math.max(1, Math.ceil((targetDateUtc - currentDateUtc) / DAY_MILLISECONDS));
+}
+
+export function createFutureLocalDateKey(daysFromToday: number, currentDate = new Date()): string {
+  const futureDate = new Date(currentDate.getTime());
+  futureDate.setHours(0, 0, 0, 0);
+  futureDate.setDate(futureDate.getDate() + daysFromToday);
+  return formatLocalDateKey(futureDate);
+}
+
+function parseDateKeyToUtcStart(dateKey: string): number | null {
+  const dateKeyMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateKey);
+  if (!dateKeyMatch) {
+    return null;
+  }
+
+  const year = Number(dateKeyMatch[1]);
+  const month = Number(dateKeyMatch[2]);
+  const day = Number(dateKeyMatch[3]);
+  if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day)) {
+    return null;
+  }
+  return Date.UTC(year, month - 1, day);
+}
+
+function formatLocalDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 function calculateAverageDailyMinutes(dailyMinutesWeekday: number, dailyMinutesWeekend: number): number {

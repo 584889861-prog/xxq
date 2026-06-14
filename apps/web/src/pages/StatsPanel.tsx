@@ -25,6 +25,7 @@ const EMPTY_WEAK_KNOWLEDGE_TEXT = '暂无高频错误知识点';
 const RANKING_EMPTY_TEXT = '还没有模拟考试排名';
 const EMPTY_WEAK_TRAINING_TEXT = '暂无薄弱训练推荐';
 const WEAK_TRAINING_MINUTES_PER_QUESTION = 1.2;
+const WEAK_TRAINING_DIAGNOSTIC_ACTION_TEXT = '完成后复盘错因和高频考点';
 const LOW_CORRECT_RATE_WARNING_THRESHOLD = 70;
 const MOBILE_CHART_POINT_LIMIT = 6;
 const WEAK_TRAINING_PRESET_OPTIONS = [
@@ -292,7 +293,7 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
                     </Tag>
                     <strong>{recommendation.title}</strong>
                     <span>{recommendation.reason}</span>
-                    <small>推荐 {recommendation.recommendedCount} 道 · 错 {recommendation.wrongCount} 次 · 已答 {recommendation.answeredCount} 次</small>
+                    <small>{createWeakTrainingCountReason(recommendation, weakTrainingPresetMap[recommendation.key] ?? 'recommended')}</small>
                     <Segmented
                       size="small"
                       value={weakTrainingPresetMap[recommendation.key] ?? 'recommended'}
@@ -367,6 +368,15 @@ function getWeakTrainingLimit(recommendation: WeakTrainingRecommendation, preset
   return Math.max(1, recommendation.recommendedCount);
 }
 
+function createWeakTrainingCountReason(recommendation: WeakTrainingRecommendation, presetKey: WeakTrainingPresetKey): string {
+  const selectedLimit = getWeakTrainingLimit(recommendation, presetKey);
+  if (presetKey === 'recommended') {
+    return `推荐 ${selectedLimit} 道：按 ${recommendation.target} 的错题 ${recommendation.wrongCount} 次、已答 ${recommendation.answeredCount} 次和当前正确率 ${recommendation.correctRate}% 生成。`;
+  }
+  const presetMinutes = presetKey === '15m' ? 15 : presetKey === '30m' ? 30 : 60;
+  return `${presetMinutes} 分钟约 ${selectedLimit} 道：按每题约 ${WEAK_TRAINING_MINUTES_PER_QUESTION} 分钟估算，可按碎片时间缩放。`;
+}
+
 function createStatsDiagnosticItems(
   stats: StatsOverview | null,
   primaryRecommendation: WeakTrainingRecommendation | undefined,
@@ -384,7 +394,7 @@ function createStatsDiagnosticItems(
     diagnostics.push({
       key: `weak-${primaryRecommendation.key}`,
       title: `先处理 ${primaryRecommendation.target}`,
-      description: `${primaryRecommendation.reason}，建议本次练 ${primaryRecommendation.recommendedCount} 题。`,
+      description: createWeakTrainingDiagnosticDescription(primaryRecommendation),
     });
   }
   if (stats.unresolvedWrongCount > 0) {
@@ -416,6 +426,10 @@ function createStatsDiagnosticItems(
       title: '节奏稳定',
       description: `今日已刷 ${stats.todayAnswered} 题，连续学习 ${stats.streakDays} 天，按当前计划推进即可。`,
     }];
+}
+
+function createWeakTrainingDiagnosticDescription(recommendation: WeakTrainingRecommendation): string {
+  return `优先围绕 ${recommendation.target} 练 ${recommendation.recommendedCount} 题，${WEAK_TRAINING_DIAGNOSTIC_ACTION_TEXT}。`;
 }
 
 function getWeakTrainingQuestionCountByMinutes(minutes: number, fallbackCount: number): number {

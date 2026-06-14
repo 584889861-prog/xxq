@@ -11,6 +11,7 @@ import {
 import { QUESTION_BANK_CONSTANTS } from '../constants';
 import { PageHeader } from '../components/PageHeader';
 import { useAppFeedback } from '../hooks/useAppFeedback';
+import { useIsMobile } from '../responsive';
 import type { PracticeMode, PracticeRunMode } from '../types';
 
 interface FavoriteFilters {
@@ -64,6 +65,7 @@ export function FavoritePanel({
   onError: (message: string) => void;
 }) {
   const { message } = useAppFeedback();
+  const isMobile = useIsMobile();
   const [keyword, setKeyword] = useState(DEFAULT_FAVORITE_FILTERS.keyword);
   const [chapter, setChapter] = useState(DEFAULT_FAVORITE_FILTERS.chapter);
   const [type, setType] = useState(DEFAULT_FAVORITE_FILTERS.type);
@@ -231,52 +233,133 @@ export function FavoritePanel({
           </AntdButton>
         </Form.Item>
       </Form>
-      <Table<StudyQuestion>
-        rowKey="id"
-        columns={[
-          ...FAVORITE_TABLE_COLUMNS,
-          {
-            title: '标签',
-            dataIndex: 'tags',
-            responsive: ['lg'],
-            render: (tags: string[]) => tags.slice(0, 3).map((item) => <Tag key={item}>{item}</Tag>),
-          },
-          {
-            title: '操作',
-            key: 'actions',
-            width: 116,
-            render: (_, question) => (
-              <AntdButton
-                danger
-                size="small"
-                icon={<DeleteOutlined />}
-                loading={removingQuestionId === question.id}
-                onClick={() => void removeFavorite(question)}
-              >
-                取消收藏
-              </AntdButton>
-            ),
-          },
-        ]}
-        dataSource={questions}
-        loading={isLoading}
-        locale={{ emptyText: <Empty description="暂无收藏题" /> }}
-        pagination={{
-          current: currentPage,
-          pageSize,
-          pageSizeOptions: QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String),
-          total: paginationTotal,
-          showSizeChanger: true,
-          hideOnSinglePage: paginationTotal <= pageSize,
-        }}
-        onChange={(pagination) => {
-          void loadFavorites(
-            pagination.current ?? QUESTION_BANK_FIRST_PAGE,
-            pagination.pageSize ?? pageSize,
-          );
-        }}
-      />
+      {isMobile ? (
+        <FavoriteMobileList
+          questions={questions}
+          currentPage={currentPage}
+          hasNextPage={hasNextPage}
+          isLoading={isLoading}
+          removingQuestionId={removingQuestionId}
+          onLoadPage={(pageNumber) => void loadFavorites(pageNumber, pageSize)}
+          onRemoveFavorite={(question) => void removeFavorite(question)}
+        />
+      ) : (
+        <Table<StudyQuestion>
+          rowKey="id"
+          columns={[
+            ...FAVORITE_TABLE_COLUMNS,
+            {
+              title: '标签',
+              dataIndex: 'tags',
+              responsive: ['lg'],
+              render: (tags: string[]) => tags.slice(0, 3).map((item) => <Tag key={item}>{item}</Tag>),
+            },
+            {
+              title: '操作',
+              key: 'actions',
+              width: 116,
+              render: (_, question) => (
+                <AntdButton
+                  danger
+                  size="small"
+                  icon={<DeleteOutlined />}
+                  loading={removingQuestionId === question.id}
+                  onClick={() => void removeFavorite(question)}
+                >
+                  取消收藏
+                </AntdButton>
+              ),
+            },
+          ]}
+          dataSource={questions}
+          loading={isLoading}
+          locale={{ emptyText: <Empty description="暂无收藏题" /> }}
+          pagination={{
+            current: currentPage,
+            pageSize,
+            pageSizeOptions: QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String),
+            total: paginationTotal,
+            showSizeChanger: true,
+            hideOnSinglePage: paginationTotal <= pageSize,
+          }}
+          onChange={(pagination) => {
+            void loadFavorites(
+              pagination.current ?? QUESTION_BANK_FIRST_PAGE,
+              pagination.pageSize ?? pageSize,
+            );
+          }}
+        />
+      )}
     </section>
+  );
+}
+
+function FavoriteMobileList({
+  questions,
+  currentPage,
+  hasNextPage,
+  isLoading,
+  removingQuestionId,
+  onLoadPage,
+  onRemoveFavorite,
+}: {
+  questions: StudyQuestion[];
+  currentPage: number;
+  hasNextPage: boolean;
+  isLoading: boolean;
+  removingQuestionId: number | null;
+  onLoadPage: (pageNumber: number) => void;
+  onRemoveFavorite: (question: StudyQuestion) => void;
+}) {
+  if (isLoading) {
+    return <div className="favoriteMobileList loading">收藏题加载中</div>;
+  }
+
+  if (questions.length === 0) {
+    return <div className="favoriteMobileList empty"><Empty description="暂无收藏题" /></div>;
+  }
+
+  return (
+    <div className="favoriteMobileList">
+      {questions.map((question) => (
+        <article key={question.id} className="favoriteMobileCard">
+          <div className="favoriteMobileCardHeader">
+            <strong>#{question.questionNumber}</strong>
+            <Tag>{question.type}</Tag>
+            <Tag color="processing">{question.difficulty || '未标注'}</Tag>
+          </div>
+          <p>{question.question || '题干加载中'}</p>
+          <div className="favoriteMobileCardMeta">
+            <span>{question.chapter}</span>
+            <span>{question.knowledgePoint}</span>
+          </div>
+          {question.tags.length > 0 && (
+            <div className="favoriteMobileCardTags">
+              {question.tags.slice(0, 4).map((item) => <Tag key={item}>{item}</Tag>)}
+            </div>
+          )}
+          <div className="favoriteMobileCardActions">
+            <AntdButton
+              danger
+              icon={<DeleteOutlined />}
+              loading={removingQuestionId === question.id}
+              onClick={() => onRemoveFavorite(question)}
+            >
+              取消收藏
+            </AntdButton>
+          </div>
+        </article>
+      ))}
+      <div className="favoriteMobilePager">
+        <AntdButton disabled={currentPage <= QUESTION_BANK_FIRST_PAGE} onClick={() => onLoadPage(currentPage - 1)}>
+          上一页
+        </AntdButton>
+        <span>第 {currentPage} 页</span>
+        <AntdButton disabled={!hasNextPage} onClick={() => onLoadPage(currentPage + 1)}>
+          下一页
+        </AntdButton>
+      </div>
+    </div>
   );
 }
 
