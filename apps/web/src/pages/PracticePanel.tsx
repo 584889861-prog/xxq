@@ -40,8 +40,8 @@ import {
   BACK_TOP_MOBILE_BOTTOM_CSS_VARIABLE,
   BACK_TOP_MOBILE_FLOATING_ACTION_BOTTOM_OFFSET,
   INTERACTION_PREVIEW_LIMIT,
-  NEXT_QUESTION_SHORTCUT_KEY,
-  PREVIOUS_QUESTION_SHORTCUT_KEY,
+  NEXT_QUESTION_SHORTCUT_KEYS,
+  PREVIOUS_QUESTION_SHORTCUT_KEYS,
   SPEED_ANSWER_KEYS,
   SPEED_MODE_NEXT_DELAY_MS,
 } from '../appConstants';
@@ -86,6 +86,9 @@ type PracticeFilterOption = {
 type SubmitAnswerOptions = {
   advanceAfterSubmit?: boolean;
   answers?: string[];
+};
+type GoToQuestionOptions = {
+  keepScheduledAutoAdvance?: boolean;
 };
 type AutoAdvanceReviewEntry = {
   index: number;
@@ -438,8 +441,10 @@ export function PracticePanel({
     }
 
     const normalizedKey = getNormalizedKeyboardKey(event);
-    const isPracticeShortcut = normalizedKey === NEXT_QUESTION_SHORTCUT_KEY
-      || normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY
+    const isNextQuestionShortcut = NEXT_QUESTION_SHORTCUT_KEYS.includes(normalizedKey as (typeof NEXT_QUESTION_SHORTCUT_KEYS)[number]);
+    const isPreviousQuestionShortcut = PREVIOUS_QUESTION_SHORTCUT_KEYS.includes(normalizedKey as (typeof PREVIOUS_QUESTION_SHORTCUT_KEYS)[number]);
+    const isPracticeShortcut = isNextQuestionShortcut
+      || isPreviousQuestionShortcut
       || normalizedKey === ANSWER_SUBMIT_SHORTCUT_KEY
       || SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number]);
 
@@ -447,12 +452,12 @@ export function PracticePanel({
       return;
     }
 
-    if (normalizedKey === NEXT_QUESTION_SHORTCUT_KEY) {
+    if (isNextQuestionShortcut) {
       event.preventDefault();
       void goToAdjacentQuestion(1);
       return;
     }
-    if (normalizedKey === PREVIOUS_QUESTION_SHORTCUT_KEY) {
+    if (isPreviousQuestionShortcut) {
       event.preventDefault();
       void goToAdjacentQuestion(-1);
       return;
@@ -510,8 +515,10 @@ export function PracticePanel({
     setPendingAutoAdvanceQuestionId(null);
   }
 
-  function goToQuestion(targetIndex: number) {
-    clearScheduledAutoAdvance();
+  function goToQuestion(targetIndex: number, options: GoToQuestionOptions = {}) {
+    if (!options.keepScheduledAutoAdvance) {
+      clearScheduledAutoAdvance();
+    }
     const safeTargetIndex = Math.min(Math.max(targetIndex, 0), practiceState.questions.length - 1);
     setCurrentIndex(safeTargetIndex);
     setSelectedAnswers([]);
@@ -560,6 +567,7 @@ export function PracticePanel({
       message.success('答对了，本组练习已完成');
       return;
     }
+    clearScheduledAutoAdvance();
     const reviewEntry: AutoAdvanceReviewEntry = {
       index: currentIndex,
       questionId: answeredQuestionForReview.id,
@@ -571,7 +579,7 @@ export function PracticePanel({
       autoAdvanceTimerIdRef.current = null;
       setPendingAutoAdvanceQuestionId(null);
       setLastAutoAdvanceReviewEntry(reviewEntry);
-      goToQuestion(nextQuestionIndex);
+      goToQuestion(nextQuestionIndex, { keepScheduledAutoAdvance: true });
     }, AUTO_ADVANCE_RESULT_HOLD_MS);
   }
 
@@ -1211,12 +1219,15 @@ export function PracticePanel({
     if (filteredQuestionNavigationItems.some((item) => item.index === currentIndex)) {
       return;
     }
+    if (currentQuestion?.id && pendingAutoAdvanceQuestionId === currentQuestion.id) {
+      return;
+    }
     const firstFilteredQuestion = filteredQuestionNavigationItems[0];
     if (!firstFilteredQuestion) {
       return;
     }
     goToQuestion(firstFilteredQuestion.index);
-  }, [currentIndex, filteredQuestionNavigationItems]);
+  }, [currentIndex, currentQuestion?.id, filteredQuestionNavigationItems, pendingAutoAdvanceQuestionId]);
 
   useEffect(() => {
     setMobileQuestionSheetPageIndex((currentPageIndex) => (
