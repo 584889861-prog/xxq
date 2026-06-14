@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
 import { ReloadOutlined } from '@ant-design/icons';
-import { Alert, Button as AntdButton, ConfigProvider, FloatButton, Space, Spin, theme } from 'antd';
+import { Alert, Button as AntdButton, ConfigProvider, FloatButton, Modal, Space, Spin, theme } from 'antd';
 import { history, useLocation } from '@@/exports';
 import { PRACTICE_LAUNCH_PROFILES, type PracticeLimitKey, type PublicAppConfig } from '@xqq-study/shared';
 import {
@@ -87,11 +87,13 @@ function RootAppContent() {
   const autoStartViewRef = useRef<ViewName | null>(null);
   const previousActiveViewRef = useRef<ViewName | null>(null);
   const [practiceLaunchConfig, setPracticeLaunchConfig] = useState<PracticeLaunchConfig | null>(null);
+  const [pendingExamExitView, setPendingExamExitView] = useState<ViewName | null>(null);
   const {
     user,
     stats,
     categories,
     publicConfig,
+    profileSettings,
     practiceState,
     examState,
     darkMode,
@@ -102,6 +104,7 @@ function RootAppContent() {
     errorMessage,
     setExamState,
     setErrorMessage,
+    setProfileSettings,
     clearPracticeState,
     refreshDashboard,
     handleLogin,
@@ -178,6 +181,15 @@ function RootAppContent() {
   const currentPageTitle = isStartingPractice && pendingPracticeView === activeView && pendingPracticeTitle
     ? pendingPracticeTitle
     : getRuntimePageTitle(activeView, { practiceState });
+  const hasActiveExam = Boolean(examState && !examState.report);
+
+  const guardedActivateNavigation = useCallback(async (viewName: ViewName) => {
+    if (activeView === 'exam' && hasActiveExam && viewName !== 'exam') {
+      setPendingExamExitView(viewName);
+      return;
+    }
+    await activateNavigation(viewName);
+  }, [activateNavigation, activeView, hasActiveExam]);
 
   useEffect(() => {
     if (isLoading) {
@@ -203,6 +215,35 @@ function RootAppContent() {
     return () => window.cancelAnimationFrame(animationFrameId);
   }, [activeView, isLoading, user]);
 
+  useEffect(() => {
+    if (!hasActiveExam) {
+      return;
+    }
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [hasActiveExam]);
+
+  async function saveExamAndLeave() {
+    const targetView = pendingExamExitView;
+    setPendingExamExitView(null);
+    if (targetView) {
+      await activateNavigation(targetView);
+    }
+  }
+
+  async function abandonExamAndLeave() {
+    const targetView = pendingExamExitView;
+    setPendingExamExitView(null);
+    setExamState(null);
+    if (targetView) {
+      await activateNavigation(targetView);
+    }
+  }
+
   function renderRoutedView() {
     return (
       <Suspense fallback={<RoutedViewFallback />}>
@@ -215,7 +256,7 @@ function RootAppContent() {
             onOpenStats={() => history.push(getViewPath('stats'))}
             onRefresh={refreshDashboard}
             onStartPractice={startPractice}
-            onStartExam={() => activateNavigation('exam')}
+            onStartExam={() => guardedActivateNavigation('exam')}
           />
         )}
         {(activeView === 'practice' || activeView === 'favorite') && renderPracticeView(activeView)}
@@ -224,7 +265,7 @@ function RootAppContent() {
         {activeView === 'exam' && renderExamView()}
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} onStartPractice={startPractice} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
-        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onStartExam={() => activateNavigation('exam')} onError={setErrorMessage} />}
+        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onStartExam={() => guardedActivateNavigation('exam')} onError={setErrorMessage} />}
         {activeView === 'updates' && <ReleaseNotesPanel />}
       </Suspense>
     );
@@ -293,12 +334,12 @@ function RootAppContent() {
           examState={examState}
           onExamChange={(state) => setExamState(state)}
           onRefresh={refreshDashboard}
-          onStartNewExam={() => activateNavigation('exam')}
+          onStartNewExam={() => guardedActivateNavigation('exam')}
           onStartWrongReview={() => startPractice('wrong', '考试错题回顾')}
           onError={setErrorMessage}
         />
       )
-      : <ExamStartPanel publicConfig={publicConfig} onStartExam={startExam} onError={setErrorMessage} />;
+      : <ExamStartPanel profileSettings={profileSettings} publicConfig={publicConfig} onStartExam={startExam} onError={setErrorMessage} />;
   }
 
   async function handleLogoutAndRedirectToLogin() {
@@ -336,7 +377,8 @@ function RootAppContent() {
               hideBottomNavigation={shouldHideMobileBottomNavigation(activeView, practiceState, examState)}
               user={user}
               onLogout={handleLogoutAndRedirectToLogin}
-              onNavigate={activateNavigation}
+              onNavigate={guardedActivateNavigation}
+              onProfileSettingsSaved={setProfileSettings}
               onToggleDarkMode={toggleDarkMode}
             >
               {renderRoutedView()}
@@ -346,10 +388,12 @@ function RootAppContent() {
               activeView={activeView}
               darkMode={darkMode}
               pageTitle={currentPageTitle}
+              profileSettings={profileSettings}
               user={user}
               onLogout={handleLogoutAndRedirectToLogin}
               onMenuAction={handleSidebarMenuAction}
-              onNavigate={activateNavigation}
+              onNavigate={guardedActivateNavigation}
+              onProfileSettingsSaved={setProfileSettings}
               onToggleDarkMode={toggleDarkMode}
             >
               {renderRoutedView()}
@@ -375,6 +419,27 @@ function RootAppContent() {
             />
           </Suspense>
         )}
+        <Modal
+          title="正在进行模拟考试"
+          open={Boolean(pendingExamExitView)}
+          footer={(
+            <Space wrap>
+              <AntdButton onClick={() => setPendingExamExitView(null)}>
+                继续考试
+              </AntdButton>
+              <AntdButton type="primary" onClick={() => void saveExamAndLeave()}>
+                保存并离开
+              </AntdButton>
+              <AntdButton danger onClick={() => void abandonExamAndLeave()}>
+                放弃本次考试
+              </AntdButton>
+            </Space>
+          )}
+          onCancel={() => setPendingExamExitView(null)}
+        >
+          <p>当前考试尚未交卷。保存并离开会保留答案、当前位置和剩余时间；放弃会清除本次考试草稿。</p>
+          <p>目标页面：{pendingExamExitView ? getNavigationLabel(pendingExamExitView) : ''}</p>
+        </Modal>
       </>
     </ConfigProvider>
   );

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ClockCircleOutlined, FileSearchOutlined, LeftOutlined, ProfileOutlined, RightOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Collapse, Descriptions, Drawer, InputNumber, Modal, Progress, Result, Select, Spin, Steps, Tag } from 'antd';
-import { apiRequest, type ExamReport, type PublicAppConfig, type StudyQuestion } from '../api/client';
+import { apiRequest, type ExamReport, type PublicAppConfig, type StudyQuestion, type UserProfileSettings } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionViewer } from '../components/QuestionViewer';
@@ -18,20 +18,22 @@ const EXAM_SCOPE_ALL_VALUE = 'all';
 const EXAM_SCOPE_OPTIONS = [{ value: EXAM_SCOPE_ALL_VALUE, label: '全题库随机' }] as const;
 
 export function ExamStartPanel({
+  profileSettings,
   publicConfig,
   onStartExam,
   onError,
 }: {
+  profileSettings: UserProfileSettings | null;
   publicConfig: PublicAppConfig | null;
   onStartExam: (options: Required<Pick<ExamStartOptions, 'questionCount' | 'durationMinutes'>>) => Promise<void>;
   onError: (message: string) => void;
 }) {
   const { message } = useAppFeedback();
   const examConfig = publicConfig?.exam;
-  const defaultQuestionCount = examConfig?.defaultQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT;
+  const defaultQuestionCount = profileSettings?.defaultExamQuestionCount ?? examConfig?.defaultQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT;
   const minQuestionCount = examConfig?.minQuestionCount ?? EXAM_CONSTANTS.MIN_QUESTION_COUNT;
   const maxQuestionCount = examConfig?.maxQuestionCount ?? EXAM_CONSTANTS.MAX_QUESTION_COUNT;
-  const defaultDurationMinutes = examConfig?.defaultDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES;
+  const defaultDurationMinutes = profileSettings?.defaultExamDurationMinutes ?? examConfig?.defaultDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES;
   const maxDurationMinutes = examConfig?.maxDurationMinutes ?? EXAM_CONSTANTS.MAX_DURATION_MINUTES;
   const [questionCount, setQuestionCount] = useState(defaultQuestionCount);
   const [durationMinutes, setDurationMinutes] = useState(defaultDurationMinutes);
@@ -127,10 +129,10 @@ export function ExamPanel({
 }) {
   const { message } = useAppFeedback();
   const isMobile = useIsMobile();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answerMap, setAnswerMap] = useState<Record<number, string[]>>({});
-  const [remainingSeconds, setRemainingSeconds] = useState(examState.exam.durationMinutes * 60);
-  const [questionElapsedSecondsMap, setQuestionElapsedSecondsMap] = useState<Record<number, number>>({});
+  const [currentIndex, setCurrentIndex] = useState(examState.draft?.currentIndex ?? 0);
+  const [answerMap, setAnswerMap] = useState<Record<number, string[]>>(examState.draft?.answerMap ?? {});
+  const [remainingSeconds, setRemainingSeconds] = useState(examState.draft?.remainingSeconds ?? examState.exam.durationMinutes * 60);
+  const [questionElapsedSecondsMap, setQuestionElapsedSecondsMap] = useState<Record<number, number>>(examState.draft?.questionElapsedSecondsMap ?? {});
   const [wrongQuestionMap, setWrongQuestionMap] = useState<Record<number, StudyQuestion>>({});
   const [isWrongReviewLoading, setIsWrongReviewLoading] = useState(false);
   const [isSubmitConfirmOpen, setIsSubmitConfirmOpen] = useState(false);
@@ -140,15 +142,30 @@ export function ExamPanel({
   const reportWrongQuestionKey = examState.report ? examState.report.wrongQuestionIds.join(',') : '';
 
   useEffect(() => {
-    setCurrentIndex(0);
-    setAnswerMap({});
-    setRemainingSeconds(examState.exam.durationMinutes * 60);
-    setQuestionElapsedSecondsMap({});
+    setCurrentIndex(examState.draft?.currentIndex ?? 0);
+    setAnswerMap(examState.draft?.answerMap ?? {});
+    setRemainingSeconds(examState.draft?.remainingSeconds ?? examState.exam.durationMinutes * 60);
+    setQuestionElapsedSecondsMap(examState.draft?.questionElapsedSecondsMap ?? {});
     setWrongQuestionMap({});
     setIsSubmitConfirmOpen(false);
     setIsExamSubmitting(false);
     setIsMobileAnswerSheetOpen(false);
   }, [examState.exam.durationMinutes, examState.exam.id]);
+
+  useEffect(() => {
+    if (examState.report) {
+      return;
+    }
+    onExamChange({
+      ...examState,
+      draft: {
+        answerMap,
+        currentIndex,
+        questionElapsedSecondsMap,
+        remainingSeconds,
+      },
+    });
+  }, [answerMap, currentIndex, examState.exam.id, examState.report, questionElapsedSecondsMap, remainingSeconds]);
 
   useEffect(() => {
     if (examState.report || !currentQuestion || remainingSeconds <= 0) {
@@ -225,7 +242,7 @@ export function ExamPanel({
           })),
         }),
       });
-      onExamChange({ ...examState, report: response.report });
+      onExamChange({ ...examState, report: response.report, draft: undefined });
       await onRefresh();
       setIsSubmitConfirmOpen(false);
       message.success('交卷成功，考试报告已生成');

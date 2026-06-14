@@ -5,6 +5,26 @@ export interface User {
   username: string;
 }
 
+export type UserProfilePracticeMode = Extract<PracticeMode, 'sequential' | 'random' | 'unattempted' | 'cramPack' | 'repeat'>;
+
+export interface UserProfileSettings {
+  displayName: string;
+  bio: string;
+  defaultPracticeMode: UserProfilePracticeMode;
+  defaultPracticeRunMode: PracticeRunMode;
+  defaultBatchSize: number;
+  skipMasteredByDefault: boolean;
+  autoAdvanceOnCorrect: boolean;
+  revealAnswerOnWrong: boolean;
+  dailyStudyMinutes: number;
+  reviewTaskIntensity: ReviewTaskIntensity;
+  reviewStudyMode: ReviewStudyMode;
+  defaultExamQuestionCount: number;
+  defaultExamDurationMinutes: number;
+  enableDailyReminder: boolean;
+  updatedAt: string;
+}
+
 export interface QuestionOption {
   key: string;
   text: string;

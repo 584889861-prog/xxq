@@ -124,6 +124,30 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
     await startPractice(primaryPracticeScope.mode, primaryPracticeScope.title, practiceExtra);
   }
 
+  async function startTodayWrongPractice() {
+    if (!summary || summary.todayWrongCount <= 0) {
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const response = await apiRequest<{ questions: WrongQuestionCard[] }>(`/api/wrong-book/questions?category=today&limit=${WRONG_BOOK_PAGE_LIMIT}`);
+      const scopedQuestionIds = response.questions.map((question) => question.questionId);
+      if (scopedQuestionIds.length === 0) {
+        message.info('今日新增错题已被处理或暂无可练题目');
+        return;
+      }
+      await startPractice('wrong', '今日新增错题', {
+        questionIds: scopedQuestionIds,
+        limit: scopedQuestionIds.length,
+      });
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '创建今日错题练习失败';
+      notification.error({ message: '创建今日错题练习失败', description: errorMessage });
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   async function startSingleWrongRetry(card: WrongQuestionCard) {
     await startPractice('wrong', `重做错题 #${card.questionNumber}`, {
       questionId: card.questionId,
@@ -197,7 +221,10 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
             <Button type="primary" icon={<CalendarOutlined />} disabled={primaryPracticeScope.sessionCount === 0} onClick={() => void startPrimaryWrongPractice()}>
               {WRONG_BOOK_PRIMARY_ACTION_LABEL}
             </Button>
-            <small>{primaryPracticeScope.sessionCount > 0 ? '点击后直接进入本次错题练习范围。' : primaryPracticeScope.description}</small>
+            <Button icon={<FireOutlined />} disabled={!summary || summary.todayWrongCount <= 0} onClick={() => void startTodayWrongPractice()}>
+              练今日新增错题
+            </Button>
+            <small>{primaryPracticeScope.sessionCount > 0 ? '主入口按待复习优先；今日新增错题可单独进入练习。' : primaryPracticeScope.description}</small>
           </div>
         </div>
         <div className="wrongBookRulePanel">
@@ -440,7 +467,7 @@ function createWrongBookSubtitle(summary: WrongBookSummary | null): string {
   if (!summary) {
     return '错题复习任务加载中';
   }
-  return `历史错题 ${summary.totalWrongCount} 道；今日新增 ${summary.todayWrongCount} 道用于统计，主练习优先处理待复习 ${summary.dueReviewCount} 道`;
+  return `历史错题 ${summary.totalWrongCount} 道；今日新增 ${summary.todayWrongCount} 道可单独练习，主练习优先处理待复习 ${summary.dueReviewCount} 道`;
 }
 
 function createWrongBookPracticeScope(summary: WrongBookSummary | null): WrongBookPracticeScope {
@@ -471,7 +498,7 @@ function createWrongBookPracticeScope(summary: WrongBookSummary | null): WrongBo
     title: hasDueReviewQuestions ? '错题复习：待复习优先' : '错题本练习',
     sourceLabel,
     sessionCount,
-    description: `从${hasDueReviewQuestions ? '待复习' : '历史未解决'} ${sourceCount} 道中取前 ${sessionCount} 道；今日错题 ${summary.todayWrongCount} 道是新增统计，不单独开入口。`,
+    description: `从${hasDueReviewQuestions ? '待复习' : '历史未解决'} ${sourceCount} 道中取前 ${sessionCount} 道；今日新增错题 ${summary.todayWrongCount} 道可用独立入口处理。`,
   };
 }
 

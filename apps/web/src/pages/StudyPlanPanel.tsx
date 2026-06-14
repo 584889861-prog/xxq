@@ -12,7 +12,7 @@ import {
   RobotOutlined,
   StarOutlined,
 } from '@ant-design/icons';
-import { Button as AntdButton, DatePicker, Form, Input, InputNumber, List, Progress, Radio, Segmented, Spin, Switch, Tag, TimePicker, Tooltip } from 'antd';
+import { Button as AntdButton, Collapse, DatePicker, Form, Input, InputNumber, List, Progress, Radio, Segmented, Spin, Switch, Tag, TimePicker, Tooltip } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
 import { apiRequest, apiStreamText, type DailyTaskItem, type ForgettingReminderItem, type GeneratedStudyPlanPreview, type StudyBaseLevel, type StudyGoalAdviceItem, type StudyLoopStep, type StudyPlan, type StudyPlanIntensity, type StudySprintPlanItem, type TodayStudyTask } from '../api/client';
 import {
@@ -26,12 +26,19 @@ import {
 } from '../appConstants';
 import { QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS } from '../constants';
 import { AiResult } from '../components/AiResult';
-import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
 import { getDailyTaskPracticeLaunchTitle, getTodayActionPracticeLaunchTitle } from '../utils/practiceLaunch';
+import {
+  createDailyTaskActionExtra,
+  createDailyTaskWorkloadPlan,
+  getDailyTaskRemainingPercent,
+  getDailyTaskStartCount,
+  getDailyTaskWorkloadItem,
+  type DailyTaskWorkloadPlan,
+} from '../utils/todayTaskWorkload';
 
 interface StudyPlanFormValues {
   examName: string;
@@ -184,17 +191,7 @@ export function StudyPlanPanel({
     ? task.sprintPlan.adjustedNewQuestionGoal
     : task?.catchUpPlan.adjustedNewQuestionGoal ?? generatedDailyGoal;
   const planProgressView = task ? createStudyPlanProgressView(task) : null;
-  const studyPlanMetrics: MetricGridItem[] = [
-    { key: 'remainingDays', label: '距离考试', value: `${task?.remainingDays ?? generatedPlanPreview.remainingDays}天` },
-    { key: 'targetScore', label: '目标分', value: task?.targetScore ?? targetScore },
-    { key: 'prediction', label: '预测分', value: task ? `${task.scorePrediction.lowerScore}-${task.scorePrediction.upperScore}` : '--' },
-    { key: 'firstRoundCompletionRate', label: '题库进度', value: `${planProgressView?.firstRoundCompletionRate ?? 0}%` },
-    { key: 'wrongMasteryRate', label: '错题掌握', value: `${task?.goalProgress.wrongMasteryRate ?? 0}%` },
-    { key: 'todayTaskProgressPercent', label: '今日进度', value: `${task?.todayTaskProgressPercent ?? 0}%` },
-    { key: 'todayEstimatedMinutes', label: '预计用时', value: `${task?.todayEstimatedMinutes ?? generatedPlanPreview.estimatedMinutes}分` },
-    { key: 'todayQuestionTaskCount', label: '今日总任务', value: task ? `${calculateTodayQuestionTaskCount(task.dailyTasks)}题` : `${generatedDailyGoal}题` },
-    { key: 'dailyQuestionGoal', label: '每日新题目标', value: planProgressView?.dailyQuestionGoal ?? generatedDailyGoal },
-  ];
+  const dailyTaskWorkloadPlan = task ? createDailyTaskWorkloadPlan(task.dailyTasks) : null;
 
   async function loadPlan(): Promise<boolean> {
     setIsPlanLoading(true);
@@ -448,7 +445,18 @@ export function StudyPlanPanel({
         return;
       }
       if (action.actionMode) {
-        await onStartPractice(action.actionMode, getTodayActionPracticeLaunchTitle(action), action.actionExtra, action.actionRunMode);
+        const matchedTaskItem = task.dailyTasks.find((taskItem) => taskItem.title === action.title && taskItem.actionMode === action.actionMode);
+        const matchedWorkloadItem = matchedTaskItem && dailyTaskWorkloadPlan
+          ? getDailyTaskWorkloadItem(dailyTaskWorkloadPlan, matchedTaskItem)
+          : null;
+        await onStartPractice(
+          action.actionMode,
+          getTodayActionPracticeLaunchTitle(action),
+          matchedTaskItem && matchedWorkloadItem
+            ? createDailyTaskActionExtra(matchedTaskItem, getDailyTaskStartCount(matchedWorkloadItem))
+            : action.actionExtra,
+          action.actionRunMode
+        );
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动今日任务失败';
@@ -457,14 +465,18 @@ export function StudyPlanPanel({
     }
   }
 
-  async function runDailyTask(taskItem: DailyTaskItem) {
+  async function runDailyTask(taskItem: DailyTaskItem, startCount?: number) {
     try {
       if (taskItem.actionTarget === 'exam') {
         await onStartExam();
         return;
       }
       if (taskItem.actionMode) {
-        await onStartPractice(taskItem.actionMode, getDailyTaskPracticeLaunchTitle(taskItem), taskItem.actionExtra);
+        await onStartPractice(
+          taskItem.actionMode,
+          getDailyTaskPracticeLaunchTitle(taskItem),
+          typeof startCount === 'number' ? createDailyTaskActionExtra(taskItem, startCount) : taskItem.actionExtra
+        );
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动任务失败';
@@ -533,19 +545,27 @@ export function StudyPlanPanel({
           </AntdButton>
         </div>
       )}
-      {planMode === 'overview' && task && <MetricGrid items={studyPlanMetrics} />}
       {planMode === 'overview' && task && (
         <>
-          <PlanCadencePanel task={task} progressView={planProgressView} />
-          <GoalOverviewPanel
+          <PlanOverviewFocusPanel
             task={task}
             progressView={planProgressView}
-            onRunAdvice={runAdviceItem}
+            workloadPlan={dailyTaskWorkloadPlan}
+            onStartTodayTask={runRecommendedTodayTask}
           />
-          <TodayTaskCommandCenter
+          <PlanSecondaryOverview
             task={task}
+            progressView={planProgressView}
+            workloadPlan={dailyTaskWorkloadPlan}
+            adjustedNewQuestionGoal={adjustedNewQuestionGoal}
             onStartTodayTask={runRecommendedTodayTask}
             onRunTask={runDailyTask}
+            onRunAdvice={runAdviceItem}
+            onRunForgettingReminderItem={runForgettingReminderItem}
+            onRunSprintItem={runSprintItem}
+            onRunCatchUpItem={runCatchUpItem}
+            onRunStudyLoopStep={runStudyLoopStep}
+            onStartPractice={onStartPractice}
           />
         </>
       )}
@@ -735,137 +755,6 @@ export function StudyPlanPanel({
           </div>
         </Form>
       )}
-      {planMode === 'overview' && task?.forgettingReminderPlan && (
-        <div className={`forgettingPanel ${task.forgettingReminderPlan.urgentCount > 0 ? 'active' : 'steady'}`}>
-          <div className="forgettingHeader">
-            <div>
-              <Tag color={task.forgettingReminderPlan.urgentCount > 0 ? 'error' : 'success'} icon={<ExclamationCircleOutlined />}>
-                {task.forgettingReminderPlan.urgentCount > 0 ? '需要处理' : '节奏稳定'}
-              </Tag>
-              <strong>防遗忘提醒</strong>
-            </div>
-            <span>{task.forgettingReminderPlan.summary}</span>
-          </div>
-          <MotionList className="forgettingItemGrid" type="alpha">
-            {task.forgettingReminderPlan.items.map((item) => (
-              <div key={item.key} className={`forgettingItem ${item.priority}`}>
-                <div>
-                  <Tag color={getForgettingReminderPriorityColor(item.priority)}>
-                    {getForgettingReminderPriorityLabel(item.priority)}
-                  </Tag>
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </div>
-                <div className="forgettingItemAction">
-                  <b>{item.count}</b>
-                  <AntdButton
-                    size="small"
-                    disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
-                    type={(item.priority === 'critical' || item.priority === 'high') && item.count > 0 ? 'primary' : 'default'}
-                    onClick={() => void runForgettingReminderItem(item)}
-                  >
-                    {createObjectActionLabel('处理', item.title)}
-                  </AntdButton>
-                </div>
-              </div>
-            ))}
-          </MotionList>
-        </div>
-      )}
-      {planMode === 'overview' && task?.sprintPlan.isActive && (
-        <div className="sprintPanel">
-          <div className="sprintHeader">
-            <div>
-              <Tag color="red">考前冲刺</Tag>
-              <strong>冲刺模式已开启</strong>
-            </div>
-            <span>{createSprintPlanSummary(task, planProgressView)}</span>
-          </div>
-          <MotionList className="sprintItemGrid" type="alpha">
-            {task.sprintPlan.items.map((item) => (
-              <div key={item.key} className={`sprintItem ${item.priority}`}>
-                <div>
-                  <Tag color={getCatchUpPriorityColor(item.priority)}>{getCatchUpPriorityLabel(item.priority)}</Tag>
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </div>
-                <div className="sprintItemAction">
-                  <b>{getStudyPlanDisplayCount(item.count, planProgressView?.totalQuestions ?? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS)}</b>
-                  <AntdButton
-                    size="small"
-                    disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
-                    type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
-                    onClick={() => void runSprintItem(item)}
-                  >
-                    {createObjectActionLabel('开始', item.title)}
-                  </AntdButton>
-                </div>
-              </div>
-            ))}
-          </MotionList>
-        </div>
-      )}
-      {planMode === 'overview' && task?.catchUpPlan && (
-        <div className={`catchUpPanel ${task.catchUpPlan.missedQuestionCount > 0 ? 'active' : 'steady'}`}>
-          <div className="catchUpHeader">
-            <div>
-              <Tag color={task.catchUpPlan.missedQuestionCount > 0 ? 'warning' : 'success'}>
-                {task.catchUpPlan.missedQuestionCount > 0 ? '需要补任务' : '进度稳定'}
-              </Tag>
-              <strong>智能补任务</strong>
-            </div>
-            <span>{task.catchUpPlan.summary}</span>
-          </div>
-          <MotionList className="catchUpItemGrid" type="alpha">
-            {task.catchUpPlan.items.map((item) => (
-              <div key={item.key} className={`catchUpItem ${item.priority}`}>
-                <div>
-                  <Tag color={getCatchUpPriorityColor(item.priority)}>{getCatchUpPriorityLabel(item.priority)}</Tag>
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </div>
-                <div className="catchUpItemAction">
-                  <b>{item.count}</b>
-                  <AntdButton
-                    size="small"
-                    disabled={!item.actionMode || item.count <= 0}
-                    type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
-                    onClick={() => void runCatchUpItem(item.actionMode)}
-                  >
-                    {createObjectActionLabel('开始', item.title)}
-                  </AntdButton>
-                </div>
-              </div>
-            ))}
-          </MotionList>
-        </div>
-      )}
-      {planMode === 'overview' && task && (
-        <MotionList className="studyLoopList" type="alpha">
-          {(task?.loopSteps ?? []).map((step) => (
-            <div key={step.key} className={`studyLoopItem ${step.status}`}>
-              <div className="studyLoopItemMain">
-                <Tag color={getStudyLoopStatusColor(step.status)} icon={step.status === 'done' ? <CheckCircleOutlined /> : undefined}>
-                  {getStudyLoopStatusLabel(step.status)}
-                </Tag>
-                <strong>{step.title}</strong>
-                <span>{step.description}</span>
-              </div>
-              <div className="studyLoopItemAction">
-                <span>{step.metric}</span>
-                <AntdButton
-                  type={step.status === 'active' ? 'primary' : 'default'}
-                  size="small"
-                  disabled={!step.actionMode && !step.actionTarget}
-                  onClick={() => void runStudyLoopStep(step)}
-                >
-                  {step.actionLabel}
-                </AntdButton>
-              </div>
-            </div>
-          ))}
-        </MotionList>
-      )}
       {planMode === 'generate' && (
         <div className="aiPlanPanel">
           <div className="editorSectionTitle">
@@ -923,31 +812,412 @@ export function StudyPlanPanel({
           <AiResult content={aiPlanContent} isLoading={isAiPlanLoading} />
         </div>
       )}
-      {planMode === 'overview' && task && (
-        <>
-          <MotionList className="actionBand planActionBand" type="alpha">
-            <AntdButton key="today-task" icon={<AimOutlined />} onClick={() => void onStartPractice('unattempted', '每日未做题任务', { limit: adjustedNewQuestionGoal })}>未做题筛选</AntdButton>
-            <AntdButton key="review-due" icon={<CalendarOutlined />} onClick={() => void onStartPractice('reviewDue', '今日待复习')}>待复习筛选</AntdButton>
-            <AntdButton key="repeat" icon={<ReloadOutlined />} onClick={() => void onStartPractice('repeat', '反复练习')}>反复练习筛选</AntdButton>
-            <AntdButton key="high-frequency-wrong" icon={<CloseCircleOutlined />} onClick={() => void onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题筛选</AntdButton>
-            <AntdButton key="high-frequency" icon={<FlagOutlined />} onClick={() => void onStartPractice('highFrequency', '考前冲刺高频题')}>高频题筛选</AntdButton>
-            <AntdButton key="cram-pack" icon={<StarOutlined />} onClick={() => void onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包筛选</AntdButton>
-          </MotionList>
-          <List
-            className="weakList phaseList"
-            dataSource={task?.phases ?? []}
-            locale={{ emptyText: '暂无阶段安排' }}
-            renderItem={(phase, phaseIndex) => (
-              <List.Item className="weakItem phaseItem">
-                <List.Item.Meta title={phase} />
-                <Tag color="processing">阶段 {phaseIndex + 1}</Tag>
-              </List.Item>
-            )}
-          />
-        </>
-      )}
     </section>
   );
+}
+
+function PlanOverviewFocusPanel({
+  task,
+  progressView,
+  workloadPlan,
+  onStartTodayTask,
+}: {
+  task: TodayStudyTask;
+  progressView: StudyPlanProgressView | null;
+  workloadPlan: DailyTaskWorkloadPlan | null;
+  onStartTodayTask: () => Promise<void>;
+}) {
+  const normalizedProgressView = progressView ?? createStudyPlanProgressView(task);
+  const normalizedWorkloadPlan = workloadPlan ?? createDailyTaskWorkloadPlan(task.dailyTasks);
+  const priorityCompensationTaskCount = calculatePriorityCompensationTaskCount(task);
+  const riskSummary = createPlanRiskSummary(task, priorityCompensationTaskCount);
+
+  return (
+    <div className="planOverviewFocusPanel">
+      <div className="planOverviewFocusCard target">
+        <Tag color="processing">目标</Tag>
+        <strong>{task.examName}</strong>
+        <span>目标分 {task.targetScore} · 距离考试 {task.remainingDays} 天</span>
+        <small>题库进度 {normalizedProgressView.answeredQuestionCount}/{normalizedProgressView.totalQuestions}</small>
+      </div>
+      <div className="planOverviewFocusCard today">
+        <Tag color="success">今日必做</Tag>
+        <strong>{normalizedWorkloadPlan.requiredCount} 题</strong>
+        <span>预计 {normalizedWorkloadPlan.requiredMinutes} 分钟 · 总待处理 {normalizedWorkloadPlan.totalRemainingCount} 题</span>
+        <Progress percent={task.todayTaskProgressPercent} size="small" />
+        <div className="planTimeOptionStrip">
+          {normalizedWorkloadPlan.timeOptions.map((option) => (
+            <span key={option.minutes}>{option.minutes} 分钟：{option.count} 题</span>
+          ))}
+        </div>
+      </div>
+      <div className="planOverviewFocusCard action">
+        <Tag color={priorityCompensationTaskCount > 0 ? 'warning' : 'processing'}>下一步</Tag>
+        <strong>{task.recommendedTodayAction.title}</strong>
+        <span>系统推荐优先处理这一项，完成后再查看任务明细。</span>
+        <AntdButton type="primary" icon={<PlayCircleOutlined />} onClick={() => void onStartTodayTask()}>
+          {createTodayRecommendedActionLabel(task.recommendedTodayAction)}
+        </AntdButton>
+      </div>
+      <div className={`planOverviewFocusCard risk ${priorityCompensationTaskCount > 0 ? 'active' : 'steady'}`}>
+        <Tag color={priorityCompensationTaskCount > 0 ? 'warning' : 'success'}>风险摘要</Tag>
+        <strong>{riskSummary.title}</strong>
+        <span>{riskSummary.description}</span>
+        <small>{riskSummary.detail}</small>
+      </div>
+    </div>
+  );
+}
+
+function PlanSecondaryOverview({
+  task,
+  progressView,
+  workloadPlan,
+  adjustedNewQuestionGoal,
+  onStartTodayTask,
+  onRunTask,
+  onRunAdvice,
+  onRunForgettingReminderItem,
+  onRunSprintItem,
+  onRunCatchUpItem,
+  onRunStudyLoopStep,
+  onStartPractice,
+}: {
+  task: TodayStudyTask;
+  progressView: StudyPlanProgressView | null;
+  workloadPlan: DailyTaskWorkloadPlan | null;
+  adjustedNewQuestionGoal: number;
+  onStartTodayTask: () => Promise<void>;
+  onRunTask: (taskItem: DailyTaskItem, startCount?: number) => Promise<void>;
+  onRunAdvice: (adviceItem: StudyGoalAdviceItem) => Promise<void>;
+  onRunForgettingReminderItem: (item: ForgettingReminderItem) => Promise<void>;
+  onRunSprintItem: (item: StudySprintPlanItem) => Promise<void>;
+  onRunCatchUpItem: (actionMode: PracticeMode | undefined) => Promise<void>;
+  onRunStudyLoopStep: (step: StudyLoopStep) => Promise<void>;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
+}) {
+  const collapseItems = [
+    {
+      key: 'todayTasks',
+      label: <PlanSecondaryLabel title="今日任务明细" description="查看每个任务的题量、进度和入口。" />,
+      children: (
+        <TodayTaskCommandCenter
+          task={task}
+          workloadPlan={workloadPlan}
+          onStartTodayTask={onStartTodayTask}
+          onRunTask={onRunTask}
+        />
+      ),
+    },
+    {
+      key: 'goalCadence',
+      label: <PlanSecondaryLabel title="目标与节奏" description="查看题库进度、预测分、阶段目标和计划口径。" />,
+      children: (
+        <>
+          <PlanCadencePanel task={task} progressView={progressView} />
+          <GoalOverviewPanel
+            task={task}
+            progressView={progressView}
+            onRunAdvice={onRunAdvice}
+          />
+        </>
+      ),
+    },
+  ];
+
+  if (task.forgettingReminderPlan) {
+    collapseItems.push({
+      key: 'forgetting',
+      label: <PlanSecondaryLabel title="防遗忘提醒" description={task.forgettingReminderPlan.summary} />,
+      children: (
+        <ForgettingReminderPanel
+          task={task}
+          onRunForgettingReminderItem={onRunForgettingReminderItem}
+        />
+      ),
+    });
+  }
+
+  if (task.sprintPlan.isActive) {
+    collapseItems.push({
+      key: 'sprint',
+      label: <PlanSecondaryLabel title="考前冲刺" description={createSprintPlanSummary(task, progressView)} />,
+      children: (
+        <SprintPlanPanel
+          task={task}
+          progressView={progressView}
+          onRunSprintItem={onRunSprintItem}
+        />
+      ),
+    });
+  }
+
+  if (task.catchUpPlan) {
+    collapseItems.push({
+      key: 'catchUp',
+      label: <PlanSecondaryLabel title="智能补任务" description={task.catchUpPlan.summary} />,
+      children: (
+        <CatchUpPlanPanel
+          task={task}
+          onRunCatchUpItem={onRunCatchUpItem}
+        />
+      ),
+    });
+  }
+
+  collapseItems.push({
+    key: 'loopAndFilters',
+    label: <PlanSecondaryLabel title="阶段流程与筛选入口" description="查看学习闭环、阶段安排和专项筛选入口。" />,
+    children: (
+      <>
+        <StudyLoopPanel task={task} onRunStudyLoopStep={onRunStudyLoopStep} />
+        <PlanActionFilterBand
+          adjustedNewQuestionGoal={adjustedNewQuestionGoal}
+          onStartPractice={onStartPractice}
+        />
+        <List
+          className="weakList phaseList"
+          dataSource={task?.phases ?? []}
+          locale={{ emptyText: '暂无阶段安排' }}
+          renderItem={(phase, phaseIndex) => (
+            <List.Item className="weakItem phaseItem">
+              <List.Item.Meta title={phase} />
+              <Tag color="processing">阶段 {phaseIndex + 1}</Tag>
+            </List.Item>
+          )}
+        />
+      </>
+    ),
+  });
+
+  return <Collapse className="planSecondaryCollapse" bordered={false} items={collapseItems} />;
+}
+
+function PlanSecondaryLabel({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="planSecondaryLabel">
+      <strong>{title}</strong>
+      <span>{description}</span>
+    </div>
+  );
+}
+
+function ForgettingReminderPanel({
+  task,
+  onRunForgettingReminderItem,
+}: {
+  task: TodayStudyTask;
+  onRunForgettingReminderItem: (item: ForgettingReminderItem) => Promise<void>;
+}) {
+  if (!task.forgettingReminderPlan) {
+    return null;
+  }
+
+  return (
+    <div className={`forgettingPanel ${task.forgettingReminderPlan.urgentCount > 0 ? 'active' : 'steady'}`}>
+      <div className="forgettingHeader">
+        <div>
+          <Tag color={task.forgettingReminderPlan.urgentCount > 0 ? 'error' : 'success'} icon={<ExclamationCircleOutlined />}>
+            {task.forgettingReminderPlan.urgentCount > 0 ? '需要处理' : '节奏稳定'}
+          </Tag>
+          <strong>防遗忘提醒</strong>
+        </div>
+        <span>{task.forgettingReminderPlan.summary}</span>
+      </div>
+      <MotionList className="forgettingItemGrid" type="alpha">
+        {task.forgettingReminderPlan.items.map((item) => (
+          <div key={item.key} className={`forgettingItem ${item.priority}`}>
+            <div>
+              <Tag color={getForgettingReminderPriorityColor(item.priority)}>
+                {getForgettingReminderPriorityLabel(item.priority)}
+              </Tag>
+              <strong>{item.title}</strong>
+              <span>{item.description}</span>
+            </div>
+            <div className="forgettingItemAction">
+              <b>{item.count}</b>
+              <AntdButton
+                size="small"
+                disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
+                type={(item.priority === 'critical' || item.priority === 'high') && item.count > 0 ? 'primary' : 'default'}
+                onClick={() => void onRunForgettingReminderItem(item)}
+              >
+                {createObjectActionLabel('处理', item.title)}
+              </AntdButton>
+            </div>
+          </div>
+        ))}
+      </MotionList>
+    </div>
+  );
+}
+
+function SprintPlanPanel({
+  task,
+  progressView,
+  onRunSprintItem,
+}: {
+  task: TodayStudyTask;
+  progressView: StudyPlanProgressView | null;
+  onRunSprintItem: (item: StudySprintPlanItem) => Promise<void>;
+}) {
+  return (
+    <div className="sprintPanel">
+      <div className="sprintHeader">
+        <div>
+          <Tag color="red">考前冲刺</Tag>
+          <strong>冲刺模式已开启</strong>
+        </div>
+        <span>{createSprintPlanSummary(task, progressView)}</span>
+      </div>
+      <MotionList className="sprintItemGrid" type="alpha">
+        {task.sprintPlan.items.map((item) => (
+          <div key={item.key} className={`sprintItem ${item.priority}`}>
+            <div>
+              <Tag color={getCatchUpPriorityColor(item.priority)}>{getCatchUpPriorityLabel(item.priority)}</Tag>
+              <strong>{item.title}</strong>
+              <span>{item.description}</span>
+            </div>
+            <div className="sprintItemAction">
+              <b>{getStudyPlanDisplayCount(item.count, progressView?.totalQuestions ?? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS)}</b>
+              <AntdButton
+                size="small"
+                disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
+                type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
+                onClick={() => void onRunSprintItem(item)}
+              >
+                {createObjectActionLabel('开始', item.title)}
+              </AntdButton>
+            </div>
+          </div>
+        ))}
+      </MotionList>
+    </div>
+  );
+}
+
+function CatchUpPlanPanel({
+  task,
+  onRunCatchUpItem,
+}: {
+  task: TodayStudyTask;
+  onRunCatchUpItem: (actionMode: PracticeMode | undefined) => Promise<void>;
+}) {
+  if (!task.catchUpPlan) {
+    return null;
+  }
+
+  return (
+    <div className={`catchUpPanel ${task.catchUpPlan.missedQuestionCount > 0 ? 'active' : 'steady'}`}>
+      <div className="catchUpHeader">
+        <div>
+          <Tag color={task.catchUpPlan.missedQuestionCount > 0 ? 'warning' : 'success'}>
+            {task.catchUpPlan.missedQuestionCount > 0 ? '需要补任务' : '进度稳定'}
+          </Tag>
+          <strong>智能补任务</strong>
+        </div>
+        <span>{task.catchUpPlan.summary}</span>
+      </div>
+      <MotionList className="catchUpItemGrid" type="alpha">
+        {task.catchUpPlan.items.map((item) => (
+          <div key={item.key} className={`catchUpItem ${item.priority}`}>
+            <div>
+              <Tag color={getCatchUpPriorityColor(item.priority)}>{getCatchUpPriorityLabel(item.priority)}</Tag>
+              <strong>{item.title}</strong>
+              <span>{item.description}</span>
+            </div>
+            <div className="catchUpItemAction">
+              <b>{item.count}</b>
+              <AntdButton
+                size="small"
+                disabled={!item.actionMode || item.count <= 0}
+                type={item.priority === 'high' && item.count > 0 ? 'primary' : 'default'}
+                onClick={() => void onRunCatchUpItem(item.actionMode)}
+              >
+                {createObjectActionLabel('开始', item.title)}
+              </AntdButton>
+            </div>
+          </div>
+        ))}
+      </MotionList>
+    </div>
+  );
+}
+
+function StudyLoopPanel({
+  task,
+  onRunStudyLoopStep,
+}: {
+  task: TodayStudyTask;
+  onRunStudyLoopStep: (step: StudyLoopStep) => Promise<void>;
+}) {
+  return (
+    <MotionList className="studyLoopList" type="alpha">
+      {(task?.loopSteps ?? []).map((step) => (
+        <div key={step.key} className={`studyLoopItem ${step.status}`}>
+          <div className="studyLoopItemMain">
+            <Tag color={getStudyLoopStatusColor(step.status)} icon={step.status === 'done' ? <CheckCircleOutlined /> : undefined}>
+              {getStudyLoopStatusLabel(step.status)}
+            </Tag>
+            <strong>{step.title}</strong>
+            <span>{step.description}</span>
+          </div>
+          <div className="studyLoopItemAction">
+            <span>{step.metric}</span>
+            <AntdButton
+              type={step.status === 'active' ? 'primary' : 'default'}
+              size="small"
+              disabled={!step.actionMode && !step.actionTarget}
+              onClick={() => void onRunStudyLoopStep(step)}
+            >
+              {step.actionLabel}
+            </AntdButton>
+          </div>
+        </div>
+      ))}
+    </MotionList>
+  );
+}
+
+function PlanActionFilterBand({
+  adjustedNewQuestionGoal,
+  onStartPractice,
+}: {
+  adjustedNewQuestionGoal: number;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
+}) {
+  return (
+    <MotionList className="actionBand planActionBand" type="alpha">
+      <AntdButton key="today-task" icon={<AimOutlined />} onClick={() => void onStartPractice('unattempted', '每日未做题任务', { limit: adjustedNewQuestionGoal })}>未做题筛选</AntdButton>
+      <AntdButton key="review-due" icon={<CalendarOutlined />} onClick={() => void onStartPractice('reviewDue', '今日待复习')}>待复习筛选</AntdButton>
+      <AntdButton key="repeat" icon={<ReloadOutlined />} onClick={() => void onStartPractice('repeat', '反复练习')}>反复练习筛选</AntdButton>
+      <AntdButton key="high-frequency-wrong" icon={<CloseCircleOutlined />} onClick={() => void onStartPractice('highFrequencyWrong', '高频错题练习')}>高频错题筛选</AntdButton>
+      <AntdButton key="high-frequency" icon={<FlagOutlined />} onClick={() => void onStartPractice('highFrequency', '考前冲刺高频题')}>高频题筛选</AntdButton>
+      <AntdButton key="cram-pack" icon={<StarOutlined />} onClick={() => void onStartPractice('cramPack', '考前必背题包', { skipMastered: true })}>必背题包筛选</AntdButton>
+    </MotionList>
+  );
+}
+
+function createPlanRiskSummary(task: TodayStudyTask, priorityCompensationTaskCount: number): { title: string; description: string; detail: string } {
+  if (task.catchUpPlan.missedQuestionCount > 0) {
+    return {
+      title: '存在补任务压力',
+      description: task.catchUpPlan.summary,
+      detail: `补偿任务 ${priorityCompensationTaskCount} 题，优先处理复习、错题和薄弱点。`,
+    };
+  }
+  if (task.todayDueCount > 0 || task.highFrequencyWrongCount > 0) {
+    return {
+      title: '复习与错题优先',
+      description: `${task.todayDueCount} 道到期复习，${task.highFrequencyWrongCount} 道高频错题。`,
+      detail: '先清理高风险项目，再推进普通新题。',
+    };
+  }
+  return {
+    title: '今日节奏稳定',
+    description: '暂无明显补任务压力。',
+    detail: '按推荐任务推进即可。',
+  };
 }
 
 function PlanCadencePanel({ task, progressView }: { task: TodayStudyTask; progressView: StudyPlanProgressView | null }) {
@@ -977,7 +1247,7 @@ function PlanCadencePanel({ task, progressView }: { task: TodayStudyTask; progre
       <div className="planCadenceStats">
         <span><b>{normalizedProgressView.remainingQuestionCount}</b><small>剩余未做</small></span>
         <span><b>{dailyNewQuestionGoal}</b><small>每日新题目标</small></span>
-        <span><b>{todayQuestionTaskCount}</b><small>今日总任务</small></span>
+        <span><b>{todayQuestionTaskCount}</b><small>总待处理</small></span>
         <span><b>{priorityCompensationTaskCount}</b><small>逾期补偿任务</small></span>
         <span><b>{estimatedCompletionDays}</b><small>预计完成天数</small></span>
         <span><b>{task.remainingDays}</b><small>考试剩余天数</small></span>
@@ -1088,14 +1358,17 @@ function GoalOverviewPanel({
 
 function TodayTaskCommandCenter({
   task,
+  workloadPlan,
   onStartTodayTask,
   onRunTask,
 }: {
   task: TodayStudyTask;
+  workloadPlan: DailyTaskWorkloadPlan | null;
   onStartTodayTask: () => Promise<void>;
-  onRunTask: (taskItem: DailyTaskItem) => Promise<void>;
+  onRunTask: (taskItem: DailyTaskItem, startCount?: number) => Promise<void>;
 }) {
-  const todayQuestionTaskCount = calculateTodayQuestionTaskCount(task.dailyTasks);
+  const normalizedWorkloadPlan = workloadPlan ?? createDailyTaskWorkloadPlan(task.dailyTasks);
+  const todayQuestionTaskCount = normalizedWorkloadPlan.totalRemainingCount;
   const priorityCompensationTaskCount = calculatePriorityCompensationTaskCount(task);
   const todayTaskPressureExplanation = createTodayTaskPressureExplanation(task, task.dailyQuestionGoal, todayQuestionTaskCount);
   const catchUpDescription = createCatchUpTaskDescription(task, priorityCompensationTaskCount);
@@ -1106,9 +1379,14 @@ function TodayTaskCommandCenter({
     <div className="todayTaskCenter">
       <div className="todayTaskHero">
         <div className="todayTaskCountdown">
-          <span>今日总任务</span>
-          <strong>{todayQuestionTaskCount}</strong>
-          <small>每日新题目标 {task.dailyQuestionGoal} 题 · 预计学习 {task.todayEstimatedMinutes} 分钟</small>
+          <span>今日必做</span>
+          <strong>{normalizedWorkloadPlan.requiredCount}</strong>
+          <small>预计 {normalizedWorkloadPlan.requiredMinutes} 分钟 · 总待处理 {todayQuestionTaskCount} 题</small>
+          <div className="planTimeOptionStrip">
+            {normalizedWorkloadPlan.timeOptions.map((option) => (
+              <span key={option.minutes}>{option.minutes} 分钟：{option.count} 题</span>
+            ))}
+          </div>
         </div>
         <div className="todayTaskProgress">
           <div>
@@ -1125,36 +1403,39 @@ function TodayTaskCommandCenter({
         {actionableDailyTasks.length === 0 && zeroCountDailyTasks.length === 0 && (
           <div className="todayTaskEmpty">暂无今日任务</div>
         )}
-        {actionableDailyTasks.map((taskItem) => (
-          <div key={taskItem.id} className={`todayTaskCard ${taskItem.priority} ${taskItem.status === 'completed' ? 'completed' : ''}`}>
-            <div className="todayTaskCardHeader">
-              <Tag color={getDailyTaskPriorityColor(taskItem.priority)}>{getDailyTaskPriorityLabel(taskItem.priority)}</Tag>
-              <Tag>{getDailyTaskStatusLabel(taskItem.status)}</Tag>
-            </div>
-            <div className="todayTaskCardMain">
-              <span className={`todayTaskIcon ${getDailyTaskIconClass(taskItem.taskType, taskItem.status)}`}>
-                {getDailyTaskIcon(taskItem.taskType, taskItem.status)}
-              </span>
-              <div>
-                <strong>{taskItem.title}</strong>
-                <span>{taskItem.description}</span>
-                <small>{taskItem.totalCount} 道 · 预计 {taskItem.estimatedMinutes} 分钟</small>
+        {actionableDailyTasks.map((taskItem) => {
+          const workloadItem = getDailyTaskWorkloadItem(normalizedWorkloadPlan, taskItem);
+          return (
+            <div key={taskItem.id} className={`todayTaskCard ${taskItem.priority} ${taskItem.status === 'completed' ? 'completed' : ''}`}>
+              <div className="todayTaskCardHeader">
+                <Tag color={getDailyTaskPriorityColor(taskItem.priority)}>{getDailyTaskPriorityLabel(taskItem.priority)}</Tag>
+                <Tag>{getDailyTaskStatusLabel(taskItem.status)}</Tag>
+              </div>
+              <div className="todayTaskCardMain">
+                <span className={`todayTaskIcon ${getDailyTaskIconClass(taskItem.taskType, taskItem.status)}`}>
+                  {getDailyTaskIcon(taskItem.taskType, taskItem.status)}
+                </span>
+                <div>
+                  <strong>{taskItem.title}</strong>
+                  <span>今日必做 {workloadItem.requiredCount} 道 · 总待处理 {workloadItem.remainingCount} 道</span>
+                  <small>可选加练 {workloadItem.optionalCount} 道，自动顺延 {workloadItem.deferredCount} 道</small>
+                </div>
+              </div>
+              <Progress percent={getDailyTaskRemainingPercent(taskItem)} size="small" />
+              <div className="todayTaskCardFooter">
+                <span>已完成 {taskItem.completedCount} / {taskItem.totalCount} · 必做约 {workloadItem.requiredMinutes} 分钟</span>
+                <AntdButton
+                  size="small"
+                  disabled={(!taskItem.actionMode && !taskItem.actionTarget) || workloadItem.remainingCount <= 0}
+                  type={taskItem.priority === 'high' && taskItem.status !== 'completed' ? 'primary' : 'default'}
+                  onClick={() => void onRunTask(taskItem, getDailyTaskStartCount(workloadItem))}
+                >
+                  {createDailyTaskActionLabel(taskItem)}
+                </AntdButton>
               </div>
             </div>
-            <Progress percent={calculateTaskItemPercent(taskItem)} size="small" />
-            <div className="todayTaskCardFooter">
-              <span>已完成 {taskItem.completedCount} / {taskItem.totalCount}</span>
-              <AntdButton
-                size="small"
-                disabled={(!taskItem.actionMode && !taskItem.actionTarget) || taskItem.totalCount <= 0}
-                type={taskItem.priority === 'high' && taskItem.status !== 'completed' ? 'primary' : 'default'}
-                onClick={() => void onRunTask(taskItem)}
-              >
-                {createDailyTaskActionLabel(taskItem)}
-              </AntdButton>
-            </div>
-          </div>
-        ))}
+          );
+        })}
         {zeroCountDailyTasks.map((taskItem) => (
           <div key={taskItem.id} className="todayTaskZeroState">
             <div>
@@ -1168,7 +1449,7 @@ function TodayTaskCommandCenter({
       <div className="todayTaskReminder">
         <div>
           <strong>逾期补偿任务</strong>
-          <span>{catchUpDescription}</span>
+          <span>{catchUpDescription} 今日必做之外，可选加练 {normalizedWorkloadPlan.optionalCount} 题，自动顺延 {normalizedWorkloadPlan.deferredCount} 题。</span>
         </div>
         <AntdButton type="default" icon={<ReloadOutlined />} disabled={priorityCompensationTaskCount <= 0}>
           已自动调整
@@ -1209,12 +1490,12 @@ function createTodayTaskFormulaText(
   const wrongRetryQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'WRONG_RETRY');
   const weakPointQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'WEAK_POINT');
   const favoriteQuestionCount = getDailyTaskTypeCount(task.dailyTasks, 'FAVORITE');
-  return `今日总任务 ${todayQuestionTaskCount} = 新题 ${newQuestionCount} + 复习 ${reviewQuestionCount} + 错题 ${wrongRetryQuestionCount} + 薄弱 ${weakPointQuestionCount} + 收藏 ${favoriteQuestionCount}；逾期补偿 ${priorityCompensationTaskCount} = 复习 ${reviewQuestionCount} + 错题 ${wrongRetryQuestionCount} + 薄弱 ${weakPointQuestionCount}，每日新题目标 ${dailyNewQuestionGoal} 只对应“新题”，模拟考试单独安排。`;
+  return `总待处理 ${todayQuestionTaskCount} = 新题 ${newQuestionCount} + 复习 ${reviewQuestionCount} + 错题 ${wrongRetryQuestionCount} + 薄弱 ${weakPointQuestionCount} + 收藏 ${favoriteQuestionCount}；逾期补偿 ${priorityCompensationTaskCount} = 复习 ${reviewQuestionCount} + 错题 ${wrongRetryQuestionCount} + 薄弱 ${weakPointQuestionCount}，每日新题目标 ${dailyNewQuestionGoal} 只对应“新题”，模拟考试单独安排。`;
 }
 
 function createTodayTaskPressureExplanation(task: TodayStudyTask, dailyNewQuestionGoal: number, todayQuestionTaskCount: number): string {
   if (todayQuestionTaskCount <= dailyNewQuestionGoal) {
-    return `今日总任务未超过每日新题目标 ${dailyNewQuestionGoal} 题，按当前节奏推进即可。`;
+    return `总待处理未超过每日新题目标 ${dailyNewQuestionGoal} 题，按当前节奏推进即可。`;
   }
 
   const pressureReasons: string[] = [];
@@ -1234,7 +1515,7 @@ function createTodayTaskPressureExplanation(task: TodayStudyTask, dailyNewQuesti
   const pressureReasonText = pressureReasons.length > 0
     ? pressureReasons.join('、')
     : '复习和错题优先级高于普通新题';
-  return `今日超过 ${dailyNewQuestionGoal}，因为系统先保留 ${pressureReasonText}；${dailyNewQuestionGoal} 只代表每日新题基准，不是今日总任务上限。`;
+  return `总待处理超过 ${dailyNewQuestionGoal}，因为系统先保留 ${pressureReasonText}；${dailyNewQuestionGoal} 只代表每日新题基准，不是今日必做上限。`;
 }
 
 function createCatchUpTaskDescription(task: TodayStudyTask, priorityCompensationTaskCount: number): string {
@@ -1583,13 +1864,6 @@ function getDailyTaskIcon(taskType: DailyTaskItem['taskType'], status: DailyTask
     return <ExclamationCircleOutlined />;
   }
   return <AimOutlined />;
-}
-
-function calculateTaskItemPercent(taskItem: DailyTaskItem): number {
-  if (taskItem.totalCount <= 0) {
-    return 100;
-  }
-  return Math.max(0, Math.min(100, Math.round((taskItem.completedCount / taskItem.totalCount) * 100)));
 }
 
 function getCatchUpPriorityLabel(priority: 'high' | 'medium' | 'low'): string {

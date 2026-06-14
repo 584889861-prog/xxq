@@ -45,7 +45,7 @@ import {
   SPEED_ANSWER_KEYS,
   SPEED_MODE_NEXT_DELAY_MS,
 } from '../appConstants';
-import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from '../constants';
+import { QUESTION_BANK_CONSTANTS } from '../constants';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { AiResult } from '../components/AiResult';
 import { IconButton } from '../components/IconButton';
@@ -67,15 +67,11 @@ import {
   speakText,
 } from '../utils/questionHelpers';
 import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
+import { DEFAULT_PRACTICE_SETTINGS, loadPracticeSettings, normalizePracticeBatchSize, savePracticeSettings, type PracticeSettings } from '../utils/practiceSettings';
 
 type InteractionType = 'notes' | 'feedback' | 'comments';
 type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
 type PracticeStatusFilter = 'all' | 'unanswered' | 'answered' | 'wrong' | 'favorite';
-type PracticeSettings = {
-  autoAdvanceOnCorrect: boolean;
-  revealAnswerOnWrong: boolean;
-  batchSize: number;
-};
 type PracticeBooleanSettingKey = Exclude<keyof PracticeSettings, 'batchSize'>;
 type QuestionNavigationItem = {
   question: StudyQuestion;
@@ -126,17 +122,10 @@ const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
   summary: '章节总结已生成',
   memory: '记忆内容已生成',
 };
-const PRACTICE_SETTINGS_STORAGE_KEY = 'xqq-study.practice-settings';
-const PRACTICE_SETTINGS_VERSION = 3;
 const PRACTICE_FILTER_ALL_VALUE = 'all';
 const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
 const WRONG_MASTERED_CORRECT_STREAK = 3;
 const WRONG_HIGH_RISK_THRESHOLD = 3;
-const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
-  autoAdvanceOnCorrect: true,
-  revealAnswerOnWrong: true,
-  batchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
-};
 const PRACTICE_BATCH_SIZE_PRESETS = [10, 20, 50] as const;
 const WRONG_QUEUE_REFRESH_MODES = new Set<PracticeMode>(['wrong', 'highFrequencyWrong', 'reviewDue', 'reviewSoon']);
 const RESET_PRACTICE_PROGRESS_TITLE = '清空练习进度';
@@ -149,10 +138,9 @@ const PRACTICE_JUMP_SECTION_TITLE = '跳题';
 const PRACTICE_SETTINGS_SECTION_TITLE = '设置';
 const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
 const PRACTICE_RANGE_NOTICE_TITLE = '当前练习范围';
-const PRACTICE_JUMP_RESET_FILTER_LABEL = '清除筛选后跳转';
-const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '创建题号题组';
+const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '直接跳到';
 const PRACTICE_JUMP_FOCUSED_GROUP_TITLE = '题号专项';
-const PRACTICE_AI_EXPLANATION_ACTION_LABEL = '查看 AI 讲解';
+const PRACTICE_AI_EXPLANATION_ACTION_LABEL = '生成 AI 讲解';
 const WRONG_QUEUE_MASTERED_REFRESH_MESSAGE = '已标记掌握，当前错题队列已刷新';
 const WRONG_QUEUE_ANSWER_REFRESH_MESSAGE = '已答对并移出当前错题队列，队列已刷新';
 const PRACTICE_STATUS_FILTER_OPTIONS: Array<{ value: PracticeStatusFilter; label: string }> = [
@@ -1295,6 +1283,9 @@ export function PracticePanel({
   const isCurrentAnswerDetailLoading = answerDetailLoadingQuestionId === currentQuestion.id;
   const previousQuestionIndex = getAdjacentQuestionIndex(-1);
   const nextQuestionIndex = getAdjacentQuestionIndex(1);
+  const hasNextQuestionInCurrentRange = nextQuestionIndex !== null;
+  const isSingleQuestionRangeFinished = displayTotalCount <= 1 && !hasNextQuestionInCurrentRange;
+  const answerResultFinishActionLabel = isSingleQuestionRangeFinished ? '继续顺序刷题' : '完成本组';
   const isCurrentAutoSubmitQuestion = isSpeedMode && shouldUseSubmitAction && isAutoSubmitQuestion(displayQuestion);
   const shouldShowManualSubmitButton = shouldUseSubmitAction && !isCurrentAutoSubmitQuestion;
   const questionContextPreview = createQuestionContextPreview(displayQuestion);
@@ -1316,6 +1307,14 @@ export function PracticePanel({
       setIsExplanationRevealed(true);
     }
     setIsAnswerDrawerOpen(true);
+  }
+
+  function handleAnswerResultFinishAction() {
+    if (isSingleQuestionRangeFinished) {
+      void onStartPractice('sequential', '顺序刷题');
+      return;
+    }
+    goToNextQuestionOrFinish();
   }
 
   function showPracticeStatusNotice(notice: PracticeStatusNotice): void {
@@ -1395,9 +1394,9 @@ export function PracticePanel({
       showPracticeStatusNotice({
         tone: 'warning',
         title: `题号 #${targetQuestionNumber} 不在当前筛选/当前组`,
-        description: `${createActiveFilterSummary(activeChapterFilter, activeTypeFilter, activeDifficultyFilter, activeStatusFilter, questionSearchKeyword)}；不会自动改跳其他题。当前筛选可用题库题号：${availableQuestionNumberRangeText}。`,
+        description: `${createActiveFilterSummary(activeChapterFilter, activeTypeFilter, activeDifficultyFilter, activeStatusFilter, questionSearchKeyword)}；当前筛选可用题库题号：${availableQuestionNumberRangeText}。将清除当前章节筛选并打开 #${targetQuestionNumber}。`,
         action: 'clearFiltersAndJump',
-        actionLabel: `${PRACTICE_JUMP_RESET_FILTER_LABEL} #${targetQuestionNumber}`,
+        actionLabel: `${PRACTICE_JUMP_START_QUESTION_GROUP_LABEL} #${targetQuestionNumber}`,
         source: 'jump',
         targetQuestionNumber,
       });
@@ -1407,7 +1406,7 @@ export function PracticePanel({
     showPracticeStatusNotice({
       tone: 'warning',
       title: `题号 #${targetQuestionNumber} 不在当前筛选/当前组`,
-      description: `当前题组题库题号：${createQuestionNumberRangeText(questionNavigationItems)}。不会自动改跳其他题，可用全局题号直达重新创建只包含 #${targetQuestionNumber} 的题组。`,
+      description: `当前题组题库题号：${createQuestionNumberRangeText(questionNavigationItems)}。将清除当前章节筛选并打开 #${targetQuestionNumber}。`,
       action: 'startQuestionNumberPractice',
       actionLabel: `${PRACTICE_JUMP_START_QUESTION_GROUP_LABEL} #${targetQuestionNumber}`,
       source: 'jump',
@@ -1629,7 +1628,10 @@ export function PracticePanel({
             <AnswerResultPanel
               isCorrect={currentAnswerResult.isCorrect}
               isAutoAdvancing={pendingAutoAdvanceQuestionId === displayQuestion.id}
+              hasNextQuestion={hasNextQuestionInCurrentRange}
+              finishActionLabel={answerResultFinishActionLabel}
               onContinue={goToNextQuestionOrFinish}
+              onFinish={handleAnswerResultFinishAction}
               onRevealAnswer={openAnswerDrawer}
             />
           )}
@@ -2001,6 +2003,7 @@ export function PracticePanel({
         />
         <QuestionAnswerPanel
           question={displayQuestion}
+          selectedAnswers={selectedAnswers}
           showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
           showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
           emptyExplanationAction={(
@@ -2108,26 +2111,38 @@ function scrollElementIntoContainerView(element: HTMLElement, container: HTMLEle
 function AnswerResultPanel({
   isCorrect,
   isAutoAdvancing,
+  hasNextQuestion,
+  finishActionLabel,
   onContinue,
+  onFinish,
   onRevealAnswer,
 }: {
   isCorrect: boolean;
   isAutoAdvancing: boolean;
+  hasNextQuestion: boolean;
+  finishActionLabel: string;
   onContinue: () => void;
+  onFinish: () => void;
   onRevealAnswer: () => void;
 }) {
+  const resultDescription = isAutoAdvancing
+    ? '短暂停留后自动进入下一题，也可以先看解析。'
+    : hasNextQuestion
+      ? '已保存本题结果，可查看解析或继续下一题。'
+      : '已保存本题结果，可查看解析或结束当前题组。';
+
   return (
     <div className={isCorrect ? 'answerResultPanel correct' : 'answerResultPanel wrong'}>
       <div>
         <strong>{isCorrect ? '答对了' : '答错了'}</strong>
-        <span>{isAutoAdvancing ? '短暂停留后自动进入下一题，也可以先看解析。' : '已保存本题结果，可查看解析或继续下一题。'}</span>
+        <span>{resultDescription}</span>
       </div>
       <div>
         <AntdButton icon={<BookOutlined />} onClick={onRevealAnswer}>
           查看解析
         </AntdButton>
-        <AntdButton type="primary" icon={<RightOutlined />} onClick={onContinue}>
-          继续下一题
+        <AntdButton type="primary" icon={<RightOutlined />} onClick={hasNextQuestion ? onContinue : onFinish}>
+          {hasNextQuestion ? '继续下一题' : finishActionLabel}
         </AntdButton>
       </div>
     </div>
@@ -2864,47 +2879,4 @@ function getQuestionNavigationButtonClassName(item: QuestionNavigationItem, curr
     classNames.push('favorite');
   }
   return classNames.join(' ');
-}
-
-function loadPracticeSettings(): PracticeSettings {
-  if (typeof window === 'undefined') {
-    return DEFAULT_PRACTICE_SETTINGS;
-  }
-  try {
-    const rawSettings = window.localStorage.getItem(PRACTICE_SETTINGS_STORAGE_KEY);
-    if (!rawSettings) {
-      return DEFAULT_PRACTICE_SETTINGS;
-    }
-    const parsedSettings = JSON.parse(rawSettings) as Partial<PracticeSettings> & { version?: number };
-    const shouldUseStoredAutoAdvanceSetting = parsedSettings.version === PRACTICE_SETTINGS_VERSION;
-    return {
-      autoAdvanceOnCorrect: shouldUseStoredAutoAdvanceSetting && typeof parsedSettings.autoAdvanceOnCorrect === 'boolean'
-        ? parsedSettings.autoAdvanceOnCorrect
-        : DEFAULT_PRACTICE_SETTINGS.autoAdvanceOnCorrect,
-      revealAnswerOnWrong: typeof parsedSettings.revealAnswerOnWrong === 'boolean'
-        ? parsedSettings.revealAnswerOnWrong
-        : DEFAULT_PRACTICE_SETTINGS.revealAnswerOnWrong,
-      batchSize: normalizePracticeBatchSize(parsedSettings.batchSize),
-    };
-  } catch {
-    return DEFAULT_PRACTICE_SETTINGS;
-  }
-}
-
-function savePracticeSettings(practiceSettings: PracticeSettings): void {
-  if (typeof window === 'undefined') {
-    return;
-  }
-  window.localStorage.setItem(PRACTICE_SETTINGS_STORAGE_KEY, JSON.stringify({
-    ...practiceSettings,
-    version: PRACTICE_SETTINGS_VERSION,
-  }));
-}
-
-function normalizePracticeBatchSize(value: unknown): number {
-  const numericValue = typeof value === 'number' ? value : Number(value);
-  if (!Number.isFinite(numericValue)) {
-    return DEFAULT_PRACTICE_SETTINGS.batchSize;
-  }
-  return Math.min(QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS, Math.max(1, Math.trunc(numericValue)));
 }

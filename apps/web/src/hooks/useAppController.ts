@@ -12,6 +12,7 @@ import {
   type StatsOverview,
   type StudyQuestion,
   type User,
+  type UserProfileSettings,
 } from '../api/client';
 import { AUTH_EXPIRED_MESSAGE_DURATION_SECONDS, AUTH_EXPIRED_MESSAGE_KEY } from '../appConstants';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS } from '../constants';
@@ -33,6 +34,7 @@ interface DashboardRefreshOptions {
 
 interface BootstrapAppSnapshot {
   publicConfig: PublicAppConfig | null;
+  profileSettings: UserProfileSettings | null;
   user: User | null;
   stats: StatsOverview | null;
   categories: CategoryResponse | null;
@@ -80,6 +82,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
   const [publicConfig, setPublicConfig] = useState<PublicAppConfig | null>(null);
+  const [profileSettings, setProfileSettings] = useState<UserProfileSettings | null>(null);
   const [practiceState, setPracticeState] = useState<PracticeState | null>(null);
   const [examState, setExamState] = useState<ExamState | null>(null);
   const [darkMode, setDarkMode] = useState(false);
@@ -107,6 +110,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         const snapshot = await getBootstrapAppSnapshot();
         if (!isDisposed) {
           setPublicConfig(snapshot.publicConfig);
+          setProfileSettings(snapshot.profileSettings);
           setUser(snapshot.user);
           setStats(snapshot.stats);
           setCategories(snapshot.categories);
@@ -146,6 +150,8 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         body: JSON.stringify({ username, password }),
       });
       setUser(response.user);
+      const profileSettingsResponse = await apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings').catch(() => null);
+      setProfileSettings(profileSettingsResponse?.settings ?? null);
       await refreshDashboard({ force: true });
     } finally {
       setIsLoading(false);
@@ -173,6 +179,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setExamState(null);
     setStats(null);
     setCategories(null);
+    setProfileSettings(null);
     setMobileMenuOpen(false);
     setErrorMessage(nextErrorMessage);
     if (nextViewName) {
@@ -202,7 +209,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setPendingPracticeView(viewName);
     setIsStartingPractice(true);
     onViewChange?.(viewName);
-    const defaultPracticeLimit = getDefaultPracticeLimit(mode, publicConfig);
+    const defaultPracticeLimit = getDefaultPracticeLimit(mode, publicConfig, profileSettings);
     try {
       const response = await apiRequest<{ session: PracticeSession; questions?: StudyQuestion[] }>('/api/practice/sessions', {
         method: 'POST',
@@ -223,8 +230,8 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     const response = await apiRequest<{ exam: ExamSession; questions: StudyQuestion[] }>('/api/exams', {
       method: 'POST',
       body: JSON.stringify({
-        questionCount: options.questionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
-        durationMinutes: options.durationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+        questionCount: options.questionCount ?? profileSettings?.defaultExamQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+        durationMinutes: options.durationMinutes ?? profileSettings?.defaultExamDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
       }),
     });
     setExamState({ exam: response.exam, questions: response.questions, report: null });
@@ -233,7 +240,10 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
 
   async function activateNavigation(viewName: ViewName) {
     if (viewName === 'practice') {
-      await startPractice('sequential', '顺序刷题');
+      const profilePracticeMode = profileSettings?.defaultPracticeMode ?? 'sequential';
+      const profilePracticeRunMode = profileSettings?.defaultPracticeRunMode ?? 'normal';
+      const profilePracticeExtra = profileSettings?.skipMasteredByDefault ? { skipMastered: true } : {};
+      await startPractice(profilePracticeMode, getProfilePracticeTitle(profilePracticeMode), profilePracticeExtra, profilePracticeRunMode);
       return;
     }
 
@@ -250,6 +260,10 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     }
 
     if (viewName === 'exam') {
+      if (examState && !examState.report) {
+        openView(viewName);
+        return;
+      }
       setExamState(null);
       openView(viewName);
       return;
@@ -263,6 +277,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     stats,
     categories,
     publicConfig,
+    profileSettings,
     practiceState,
     examState,
     darkMode,
@@ -275,6 +290,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setExamState,
     setErrorMessage,
     refreshDashboard,
+    setProfileSettings,
     handleLogin,
     handleLogout,
     openView,
@@ -320,14 +336,19 @@ async function fetchBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
   if (!user) {
     return {
       publicConfig,
+      profileSettings: null,
       user: null,
       stats: null,
       categories: null,
     };
   }
-  const dashboardSnapshot = await getDashboardSnapshot({ force: false }).catch(() => null);
+  const [profileSettingsResult, dashboardSnapshot] = await Promise.all([
+    apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings').catch(() => null),
+    getDashboardSnapshot({ force: false }).catch(() => null),
+  ]);
   return {
     publicConfig,
+    profileSettings: profileSettingsResult?.settings ?? null,
     user,
     stats: dashboardSnapshot?.stats ?? null,
     categories: dashboardSnapshot?.categories ?? null,
@@ -409,16 +430,37 @@ function getDashboardCache(): DashboardSnapshotRuntimeCache {
   return window.__xqqStudyDashboardCache__;
 }
 
-function getDefaultPracticeLimit(mode: PracticeMode, publicConfig: PublicAppConfig | null): number {
+function getDefaultPracticeLimit(
+  mode: PracticeMode,
+  publicConfig: PublicAppConfig | null,
+  profileSettings: UserProfileSettings | null,
+): number {
   const practiceConfig = publicConfig?.practice;
+  const profileBatchSize = profileSettings?.defaultBatchSize ?? practiceConfig?.defaultBatchSize ?? PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
   if (mode === 'sequential') {
-    return practiceConfig?.defaultBatchSize ?? PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
+    return profileBatchSize;
   }
   if (mode === 'wrong' || mode === 'favorite') {
     return practiceConfig?.wrongFavoriteMax ?? PRACTICE_LIMITS.WRONG_FAVORITE_MAX;
   }
   if (mode === 'cramPack') {
-    return practiceConfig?.cramPackMax ?? PRACTICE_LIMITS.CRAM_PACK_MAX;
+    return Math.min(profileBatchSize, practiceConfig?.cramPackMax ?? PRACTICE_LIMITS.CRAM_PACK_MAX);
   }
-  return practiceConfig?.defaultBatchSize ?? PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
+  return profileBatchSize;
+}
+
+function getProfilePracticeTitle(mode: PracticeMode): string {
+  if (mode === 'random') {
+    return '随机刷题';
+  }
+  if (mode === 'unattempted') {
+    return '未做题';
+  }
+  if (mode === 'cramPack') {
+    return '必背题包';
+  }
+  if (mode === 'repeat') {
+    return '智能重复';
+  }
+  return '顺序刷题';
 }

@@ -556,7 +556,7 @@ button:not(.ant-btn):not(.adm-button) {
   background: #f4f6f8;
   color: #17212b;
   --adm-color-primary: #16736f;
-  --mobile-bottom-nav-height: 62px;
+  --mobile-bottom-nav-height: 70px;
 }
 
 .mobileAppShell.immersive {
@@ -655,16 +655,44 @@ button:not(.ant-btn):not(.adm-button) {
   z-index: 30;
   background: var(--adm-color-background, #ffffff);
   border-top: 1px solid var(--adm-color-border, #dce4ea);
-  padding-bottom: env(safe-area-inset-bottom);
+  min-height: var(--mobile-bottom-nav-height);
+  padding: 4px 4px env(safe-area-inset-bottom);
 }
 
 .mobileRouteTabs .adm-tab-bar-item {
-  min-width: 56px;
+  min-width: 44px;
+  min-height: 48px;
+  border-radius: 6px;
+}
+
+.mobileRouteTabs .adm-tab-bar-item-icon {
+  height: 22px;
+  color: #617083;
 }
 
 .mobileRouteTabs .adm-tab-bar-item-title {
   font-size: 11px;
+  line-height: 1.2;
   white-space: nowrap;
+}
+
+.mobileRouteTabs .adm-tab-bar-item-active {
+  background: rgba(22, 115, 111, 0.1);
+}
+
+.mobileRouteTabs .adm-tab-bar-item-active .adm-tab-bar-item-icon,
+.mobileRouteTabs .adm-tab-bar-item-active .adm-tab-bar-item-title {
+  color: #16736f;
+  font-weight: 800;
+}
+
+.mobileAppShell.dark .mobileRouteTabs .adm-tab-bar-item-active {
+  background: rgba(110, 231, 223, 0.12);
+}
+
+.mobileAppShell.dark .mobileRouteTabs .adm-tab-bar-item-active .adm-tab-bar-item-icon,
+.mobileAppShell.dark .mobileRouteTabs .adm-tab-bar-item-active .adm-tab-bar-item-title {
+  color: #6ee7df;
 }
 
 .mobileProfileDrawer .ant-drawer-body {
@@ -1865,6 +1893,36 @@ section {
   gap: 0;
 }
 
+.dashboardReviewCollapse {
+  margin-top: 4px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dashboardReviewCollapse.ant-collapse > .ant-collapse-item {
+  border-bottom: 0;
+}
+
+.dashboardReviewCollapse .ant-collapse-header {
+  align-items: center;
+  padding: 12px 14px;
+}
+
+.dashboardReviewCollapse .ant-collapse-content {
+  background: transparent;
+  border-top: 1px solid #edf2f6;
+}
+
+.dashboardReviewCollapse .ant-collapse-content-box {
+  padding: 14px;
+}
+
+.dashboardReviewCollapse .dashboardSectionHeader {
+  width: 100%;
+  margin: 0;
+}
+
 .dashboardSectionHeader {
   min-width: 0;
   display: flex;
@@ -1996,6 +2054,120 @@ section {
   min-width: 3px;
   border-radius: inherit;
   transition: width 420ms ease;
+}
+
+.planOverviewFocusPanel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.planOverviewFocusCard {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding: 16px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.planOverviewFocusCard.action {
+  border-color: rgba(22, 115, 111, 0.32);
+  background: #f3fbfa;
+}
+
+.planOverviewFocusCard.risk.active {
+  border-color: rgba(201, 121, 47, 0.38);
+  background: #fffaf4;
+}
+
+.planOverviewFocusCard strong {
+  min-width: 0;
+  color: #17212b;
+  font-size: 20px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.planOverviewFocusCard span,
+.planOverviewFocusCard small {
+  color: #617083;
+  line-height: 1.45;
+}
+
+.planOverviewFocusCard .ant-btn {
+  width: 100%;
+  min-height: 38px;
+}
+
+.planTimeOptionStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.planTimeOptionStrip span {
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(22, 115, 111, 0.08);
+  color: #365068;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.planSecondaryCollapse {
+  margin-bottom: 16px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.planSecondaryCollapse.ant-collapse > .ant-collapse-item {
+  border-bottom-color: #edf2f6;
+}
+
+.planSecondaryCollapse.ant-collapse > .ant-collapse-item:last-child {
+  border-bottom: 0;
+}
+
+.planSecondaryCollapse .ant-collapse-header {
+  align-items: center;
+  padding: 13px 15px;
+}
+
+.planSecondaryCollapse .ant-collapse-content {
+  background: transparent;
+  border-top-color: #edf2f6;
+}
+
+.planSecondaryCollapse .ant-collapse-content-box {
+  padding: 14px;
+}
+
+.planSecondaryLabel {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.planSecondaryLabel strong {
+  color: #17212b;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.planSecondaryLabel span {
+  color: #617083;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .goalOverviewPanel {
@@ -2217,6 +2389,44 @@ section {
   color: #ffffff;
   font-size: 18px;
   line-height: 1.25;
+}
+
+.dashboardQuickTaskStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dashboardQuickTaskStrip .ant-btn {
+  min-width: 0;
+  height: auto;
+  min-height: 54px;
+  justify-content: flex-start;
+  padding: 8px 10px;
+  border-color: rgba(216, 227, 236, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  white-space: normal;
+}
+
+.dashboardQuickTaskStrip .ant-btn > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.dashboardQuickTaskStrip b {
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.dashboardQuickTaskStrip small {
+  color: #b9c7d4;
+  font-size: 12px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .todayTaskRiskPanel {
@@ -2495,11 +2705,18 @@ section {
 }
 
 .wrongBookPrimaryAction {
+  display: grid;
+  gap: 8px;
   justify-items: end;
 }
 
+.wrongBookPrimaryAction .ant-btn {
+  width: 100%;
+  min-width: 150px;
+}
+
 .wrongBookPrimaryAction small {
-  max-width: 220px;
+  max-width: 260px;
   text-align: right;
 }
 
@@ -3659,6 +3876,74 @@ section {
   color: #617083;
   line-height: 1.45;
   font-weight: 500;
+}
+
+.answerReviewSummary {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.answerReviewSummary span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f8fbfd;
+}
+
+.answerReviewSummary b,
+.answerReviewBlock > span {
+  color: #365068;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.answerReviewGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.answerReviewBlock {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #edf2f6;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.answerReviewBlock ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.answerReviewBlock li,
+.answerReviewBlock p {
+  margin: 0;
+  color: #435366;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.answerAiHint {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.answerAiHint > span {
+  flex: 1 1 220px;
 }
 
 .answerImageReference {
@@ -5267,6 +5552,9 @@ section {
 }
 
 .dark .dashboardSignalCard,
+.dark .dashboardReviewCollapse,
+.dark .planOverviewFocusCard,
+.dark .planSecondaryCollapse,
 .dark .todayTaskRiskPanel,
 .dark .todayTaskCard,
 .dark .todayTaskEmpty,
@@ -5292,6 +5580,23 @@ section {
   border-color: rgba(201, 121, 47, 0.34);
 }
 
+.dark .planOverviewFocusCard.action {
+  background: #11231f;
+  border-color: rgba(110, 231, 223, 0.22);
+}
+
+.dark .planOverviewFocusCard.risk.active {
+  background: #241d13;
+  border-color: rgba(201, 121, 47, 0.34);
+}
+
+.dark .dashboardReviewCollapse .ant-collapse-content,
+.dark .planSecondaryCollapse .ant-collapse-content,
+.dark .dashboardReviewCollapse.ant-collapse > .ant-collapse-item,
+.dark .planSecondaryCollapse.ant-collapse > .ant-collapse-item {
+  border-color: #2d3b48;
+}
+
 .dark .todayTaskCard.completed {
   background: #111820;
 }
@@ -5304,6 +5609,8 @@ section {
 
 .dark .dashboardSectionHeader strong,
 .dark .dashboardSignalValue,
+.dark .planOverviewFocusCard strong,
+.dark .planSecondaryLabel strong,
 .dark .todayTaskQueueHeader strong,
 .dark .todayTaskRiskHeader strong,
 .dark .todayTaskRiskRows b,
@@ -5319,6 +5626,10 @@ section {
 .dark .dashboardSectionHeader small,
 .dark .dashboardSignalLabel,
 .dark .dashboardSignalDescription,
+.dark .planOverviewFocusCard span,
+.dark .planOverviewFocusCard small,
+.dark .planTimeOptionStrip span,
+.dark .planSecondaryLabel span,
 .dark .todayTaskRiskHeader span,
 .dark .todayTaskRiskHint span,
 .dark .todayTaskRiskRows small,
@@ -5338,6 +5649,10 @@ section {
 .dark .goalAdjustmentPanel small,
 .dark .goalAdjustmentChanges span {
   color: #9fb1c3;
+}
+
+.dark .planTimeOptionStrip span {
+  background: rgba(110, 231, 223, 0.08);
 }
 
 .dark .dashboardSignalTrack {
@@ -5473,6 +5788,22 @@ section {
 
 .dark .answerImageReference {
   border-top-color: #2d3b48;
+}
+
+.dark .answerReviewSummary span,
+.dark .answerReviewBlock {
+  background: #17212b;
+  border-color: #2d3b48;
+}
+
+.dark .answerReviewSummary b,
+.dark .answerReviewBlock > span {
+  color: #d8e3ec;
+}
+
+.dark .answerReviewBlock li,
+.dark .answerReviewBlock p {
+  color: #9fb1c3;
 }
 
 .dark .practiceModeIdentity span {
@@ -5790,6 +6121,131 @@ section {
   gap: 14px;
 }
 
+.profileSettingsHeader {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #f8fbfd;
+}
+
+.profileSettingsHeader > span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #e8f2ff;
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.profileSettingsHeader > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.profileSettingsHeader strong {
+  min-width: 0;
+  color: #17212b;
+  font-size: 18px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.profileSettingsHeader small {
+  color: #617083;
+  overflow-wrap: anywhere;
+}
+
+.profileSettingsLoading {
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  place-content: center;
+  gap: 10px;
+  color: #617083;
+}
+
+.profileSettingsForm {
+  display: grid;
+  gap: 14px;
+}
+
+.profileSettingsSection {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.profileSettingsSection h3 {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #17212b;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.profileSettingsSection .ant-form-item {
+  margin-bottom: 0;
+}
+
+.profileSettingsSection .ant-input-number,
+.profileSettingsSection .ant-select {
+  width: 100%;
+}
+
+.profileSettingsGrid {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profileSwitchList {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.profileSwitchList .ant-form-item {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.profileSwitchList .ant-form-item-label {
+  min-width: 0;
+  padding-bottom: 0;
+}
+
+.profileSwitchList .ant-form-item-control {
+  flex: none;
+}
+
+.profileFormActions {
+  width: 100%;
+}
+
+.profileQuickEntryGrid {
+  margin-top: 2px;
+}
+
 .profileDrawerActions {
   width: 100%;
   margin-top: 16px;
@@ -6012,6 +6468,8 @@ section {
 }
 
 .dark .profileDrawerContent,
+.dark .profileSettingsHeader,
+.dark .profileSettingsSection,
 .dark .questionBankSummaryPanel,
 .dark .favoriteModeBar,
 .dark .examStartPanel,
@@ -6024,10 +6482,21 @@ section {
   color: #e6edf3;
 }
 
+.dark .profileSettingsHeader > span {
+  background: #1d3552;
+  color: #93c5fd;
+}
+
+.dark .profileSettingsLoading {
+  color: #9fb1c3;
+}
+
 .dark .mobileProfileDrawer .profileDrawerActions {
   border-top-color: #2d3b48;
 }
 
+.dark .profileSettingsHeader strong,
+.dark .profileSettingsSection h3,
 .dark .questionBankSummaryPanel strong,
 .dark .favoriteModeBar strong,
 .dark .planCadencePanel strong,
@@ -6037,6 +6506,7 @@ section {
   color: #e6edf3;
 }
 
+.dark .profileSettingsHeader small,
 .dark .questionBankSummaryPanel span,
 .dark .favoriteModeBar span,
 .dark .planCadencePanel span,
@@ -6113,6 +6583,13 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .planOverviewFocusPanel,
+  .dashboardQuickTaskStrip,
+  .answerReviewSummary,
+  .answerReviewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .dashboardCockpitGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -6152,7 +6629,9 @@ section {
   .aiPlanForm,
   .questionBankSummaryPanel,
   .favoriteModeBar,
-  .examStartConfig {
+  .examStartConfig,
+  .profileSettingsGrid,
+  .profileSwitchList {
     grid-template-columns: 1fr;
   }
 
@@ -7133,6 +7612,16 @@ section {
 
   .dashboardSignalGrid {
     grid-template-columns: 1fr;
+  }
+
+  .planOverviewFocusPanel,
+  .answerReviewSummary,
+  .answerReviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboardQuickTaskStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .todayTaskCommandStats {

@@ -18,6 +18,7 @@ import { createDocsRouter } from './routes/docs.js';
 import { createExamRouter } from './routes/exam.js';
 import { createHealthRouter } from './routes/health.js';
 import { createPracticeRouter } from './routes/practice.js';
+import { createProfileSettingsRouter } from './routes/profile-settings.js';
 import { createQuestionsRouter } from './routes/questions.js';
 import { createStatsRouter } from './routes/stats.js';
 import { createStudyPlanRouter } from './routes/study-plan.js';
@@ -121,6 +122,7 @@ export function createApp(input: CreateAppInput): express.Express {
   app.use('/api/auth', createAuthRouter(routeDependencies));
   app.use('/api', createQuestionsRouter(routeDependencies));
   app.use('/api', createPracticeRouter(routeDependencies));
+  app.use('/api', createProfileSettingsRouter(routeDependencies));
   app.use('/api', createWrongBookRouter(routeDependencies));
   app.use('/api', createExamRouter(routeDependencies));
   app.use('/api', createStatsRouter(routeDependencies));

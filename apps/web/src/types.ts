@@ -31,6 +31,14 @@ export interface ExamState {
   exam: ExamSession;
   questions: StudyQuestion[];
   report: ExamReport | null;
+  draft?: ExamDraftState;
+}
+
+export interface ExamDraftState {
+  answerMap: Record<number, string[]>;
+  currentIndex: number;
+  questionElapsedSecondsMap: Record<number, number>;
+  remainingSeconds: number;
 }
 
 export interface AiSimilarQuestionDraft {

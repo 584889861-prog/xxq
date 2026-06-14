@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   AimOutlined,
   CalendarOutlined,
@@ -10,7 +10,7 @@ import {
   RightOutlined,
   WarningOutlined,
 } from '@ant-design/icons';
-import { Badge, Button as AntdButton, List, Progress, Spin, Tag } from 'antd';
+import { Badge, Button as AntdButton, Collapse, List, Progress, Spin, Tag } from 'antd';
 import { Line, Liquid, Pie } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
 import { apiRequest, type CategoryResponse, type DailyTaskItem, type StatsOverview, type TodayStudyTask } from '../api/client';
@@ -25,6 +25,15 @@ import { MotionList, MotionValue } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
 import { getDailyTaskPracticeLaunchTitle } from '../utils/practiceLaunch';
 import { clampPercent } from '../utils/questionHelpers';
+import {
+  createDailyTaskActionExtra,
+  createDailyTaskWorkloadPlan,
+  getDailyTaskRemainingPercent,
+  getDailyTaskStartCount,
+  getDailyTaskWorkloadItem,
+  type DailyTaskWorkloadItem,
+  type DailyTaskWorkloadPlan,
+} from '../utils/todayTaskWorkload';
 
 const PERCENT_DENOMINATOR = 100;
 const ANSWER_MIX_TOTAL_LABEL = '题库覆盖';
@@ -120,6 +129,15 @@ interface DashboardSignalItem {
   onClick: () => void;
 }
 
+interface DashboardQuickPracticeAction {
+  key: string;
+  label: string;
+  description: string;
+  icon: ReactNode;
+  mode: PracticeMode;
+  title: string;
+}
+
 export function Dashboard({
   stats,
   categories,
@@ -163,13 +181,14 @@ export function Dashboard({
     }),
     [todayTask?.dailyTasks]
   );
+  const todayTaskWorkloadPlan = useMemo(() => createDailyTaskWorkloadPlan(sortedDailyTasks), [sortedDailyTasks]);
   const incompleteDailyTasks = sortedDailyTasks.filter((task) => task.status !== 'completed' && task.totalCount > task.completedCount);
   const totalTaskCount = sortedDailyTasks.reduce((sum, task) => sum + task.totalCount, 0);
   const completedTaskCount = sortedDailyTasks.reduce((sum, task) => sum + Math.min(task.completedCount, task.totalCount), 0);
   const todayTaskProgressPercent = totalTaskCount > 0
     ? clampPercent(Math.round((completedTaskCount / totalTaskCount) * PERCENT_DENOMINATOR))
     : 100;
-  const todayTaskEstimatedMinutes = incompleteDailyTasks.reduce((sum, task) => sum + task.estimatedMinutes, 0);
+  const todayTaskEstimatedMinutes = todayTaskWorkloadPlan.requiredMinutes;
   const firstRecommendedTask = incompleteDailyTasks[0] ?? null;
   const highFrequencyWrongCount = stats?.highFrequencyWrongCount ?? todayTask?.highFrequencyWrongCount ?? 0;
   const examCount = stats?.examTrend?.length ?? todayTask?.examCount ?? 0;
@@ -276,7 +295,12 @@ export function Dashboard({
       if (!task.actionMode) {
         return;
       }
-      await onStartPractice(task.actionMode, getDailyTaskPracticeLaunchTitle(task), task.actionExtra);
+      const workloadItem = getDailyTaskWorkloadItem(todayTaskWorkloadPlan, task);
+      await onStartPractice(
+        task.actionMode,
+        getDailyTaskPracticeLaunchTitle(task),
+        createDailyTaskActionExtra(task, getDailyTaskStartCount(workloadItem))
+      );
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动今日任务失败';
       message.error(errorMessage);
@@ -307,47 +331,62 @@ export function Dashboard({
           completedTaskCount={completedTaskCount}
           totalTaskCount={totalTaskCount}
           estimatedMinutes={todayTaskEstimatedMinutes}
+          workloadPlan={todayTaskWorkloadPlan}
           weakKnowledgePointItems={weakKnowledgePointItems}
           onStartToday={() => void startFirstRecommendedTask()}
+          onStartPractice={startDashboardPractice}
         />
       </Spin>
-      <DashboardSectionHeader
-        eyebrow="数据复盘"
-        title="学习质量诊断"
-        description="围绕覆盖、正确率、错题和考试趋势，定位下一轮强化重点。"
+      <Collapse
+        className="dashboardReviewCollapse"
+        bordered={false}
+        items={[{
+          key: 'qualityReview',
+          label: (
+            <DashboardSectionHeader
+              eyebrow="数据复盘"
+              title="学习质量诊断"
+              description="围绕覆盖、正确率、错题和考试趋势，定位下一轮强化重点。"
+            />
+          ),
+          children: (
+            <>
+              <DashboardSignalGrid items={dashboardSignals} />
+              <DashboardCharts stats={stats} categories={categories} />
+              <div className="sectionSplit dashboardDrillGrid">
+                <div>
+                  <h2>章节筛选条件</h2>
+                  <List
+                    className="chapterList"
+                    dataSource={chapterItems}
+                    locale={{ emptyText: '暂无章节数据' }}
+                    renderItem={(chapter) => (
+                      <List.Item className="chapterListItem">
+                        <List.Item.Meta title={chapter.name} description={`${chapter.questionCount} 题`} />
+                        <Tag color="processing">{chapter.correctRate}%</Tag>
+                      </List.Item>
+                    )}
+                  />
+                </div>
+                <div>
+                  <h2>薄弱筛选条件</h2>
+                  <List
+                    className="weakList"
+                    dataSource={weakKnowledgePointItems}
+                    locale={{ emptyText: '暂无错题记录' }}
+                    renderItem={(item) => (
+                      <List.Item className="weakItem">
+                        <List.Item.Meta title={item.knowledgePoint} />
+                        <Badge count={`${item.wrongCount}/${item.answered}`} color={CHART_COLORS.accuracy} />
+                      </List.Item>
+                    )}
+                  />
+                </div>
+              </div>
+            </>
+          ),
+        }]}
       />
-      <DashboardSignalGrid items={dashboardSignals} />
-      <DashboardCharts stats={stats} categories={categories} />
-      <div className="sectionSplit dashboardDrillGrid">
-        <div>
-          <h2>章节筛选条件</h2>
-          <List
-            className="chapterList"
-            dataSource={chapterItems}
-            locale={{ emptyText: '暂无章节数据' }}
-            renderItem={(chapter) => (
-              <List.Item className="chapterListItem">
-                <List.Item.Meta title={chapter.name} description={`${chapter.questionCount} 题`} />
-                <Tag color="processing">{chapter.correctRate}%</Tag>
-              </List.Item>
-            )}
-          />
-        </div>
-        <div>
-          <h2>薄弱筛选条件</h2>
-          <List
-            className="weakList"
-            dataSource={weakKnowledgePointItems}
-            locale={{ emptyText: '暂无错题记录' }}
-            renderItem={(item) => (
-              <List.Item className="weakItem">
-                <List.Item.Meta title={item.knowledgePoint} />
-                <Badge count={`${item.wrongCount}/${item.answered}`} color={CHART_COLORS.accuracy} />
-              </List.Item>
-            )}
-          />
-        </div>
-      </div>
     </section>
   );
 }
@@ -410,8 +449,10 @@ function TodayTaskCenter({
   completedTaskCount,
   totalTaskCount,
   estimatedMinutes,
+  workloadPlan,
   weakKnowledgePointItems,
   onStartToday,
+  onStartPractice,
 }: {
   task: TodayStudyTask | null;
   dailyTasks: DailyTaskItem[];
@@ -419,8 +460,10 @@ function TodayTaskCenter({
   completedTaskCount: number;
   totalTaskCount: number;
   estimatedMinutes: number;
+  workloadPlan: DailyTaskWorkloadPlan;
   weakKnowledgePointItems: StatsOverview['weakKnowledgePoints'];
   onStartToday: () => void;
+  onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
 }) {
   const primaryWeakPoint = weakKnowledgePointItems[0] ?? null;
   const pendingTaskCount = dailyTasks.filter((dailyTask) => dailyTask.status !== 'completed' && dailyTask.totalCount > dailyTask.completedCount).length;
@@ -431,8 +474,9 @@ function TodayTaskCenter({
   const remainingDays = Math.max(task?.remainingDays ?? 0, 0);
   const reviewTaskCount = getDailyTaskTotalCount(dailyTasks, 'REVIEW', task?.todayDueCount ?? 0);
   const mockExamTaskCount = getDailyTaskTotalCount(dailyTasks, 'MOCK_EXAM', task?.todayExamCount ?? 0);
-  const primaryActionDescription = createDashboardPrimaryActionDescription(primaryDailyTask, estimatedMinutes);
-  const primaryActionLabel = createDashboardPrimaryActionLabel(primaryDailyTask);
+  const primaryTaskWorkloadItem = primaryDailyTask ? getDailyTaskWorkloadItem(workloadPlan, primaryDailyTask) : null;
+  const primaryActionDescription = createDashboardPrimaryActionDescription(primaryDailyTask, primaryTaskWorkloadItem, estimatedMinutes);
+  const primaryActionLabel = createDashboardPrimaryActionLabel(primaryDailyTask, primaryTaskWorkloadItem);
   const commandDescription = task
     ? primaryActionDescription
     : '学习计划同步后生成今日执行队列。';
@@ -442,6 +486,7 @@ function TodayTaskCenter({
   const primaryWeakPointDescription = primaryWeakPoint
     ? `累计错误 ${primaryWeakPoint.wrongCount} 次，建议纳入专项强化。`
     : '保持当前任务顺序，先完成今日执行队列。';
+  const quickPracticeActions = createDashboardQuickPracticeActions(task, reviewTaskCount);
 
   return (
     <div className="todayTaskCenter">
@@ -468,11 +513,11 @@ function TodayTaskCenter({
             </span>
             <span>
               <b>{pendingTaskCount}</b>
-              <small>待处理任务</small>
+              <small>待处理项目</small>
             </span>
             <span>
               <b>{estimatedMinutes}</b>
-              <small>预计分钟</small>
+              <small>今日必做分钟</small>
             </span>
           </div>
           <div className="todayTaskCommandProgress">
@@ -484,6 +529,20 @@ function TodayTaskCenter({
             <AntdButton type="primary" size="large" icon={<AimOutlined />} onClick={onStartToday}>
               {primaryActionLabel}
             </AntdButton>
+          </div>
+          <div className="dashboardQuickTaskStrip" aria-label="刷题快捷入口">
+            {quickPracticeActions.map((action) => (
+              <AntdButton
+                key={action.key}
+                icon={action.icon}
+                onClick={() => void onStartPractice(action.mode, action.title)}
+              >
+                <span>
+                  <b>{action.label}</b>
+                  <small>{action.description}</small>
+                </span>
+              </AntdButton>
+            ))}
           </div>
         </div>
         <div className="todayTaskRiskPanel">
@@ -527,33 +586,36 @@ function TodayTaskCenter({
         {dailyTasks.length === 0 && (
           <div className="todayTaskEmpty">暂无今日任务</div>
         )}
-        {actionableDailyTasks.map((dailyTask) => (
-          <div key={dailyTask.id} className={`todayTaskCard ${dailyTask.priority} ${dailyTask.status}`}>
-            <div className="todayTaskCardHeader">
-              <Tag color={getTaskPriorityColor(dailyTask.priority)}>{getTaskPriorityLabel(dailyTask.priority)}</Tag>
-              <Tag>{TASK_TYPE_LABELS[dailyTask.taskType]}</Tag>
-            </div>
-            <div className="todayTaskCardMain">
-              {getTaskIcon(dailyTask)}
-              <div>
-                <strong>{dailyTask.title}</strong>
-                <span>{dailyTask.totalCount} 题 / {dailyTask.estimatedMinutes} 分钟</span>
-                <small>已完成 {dailyTask.completedCount} / {dailyTask.totalCount}</small>
+        {actionableDailyTasks.map((dailyTask) => {
+          const workloadItem = getDailyTaskWorkloadItem(workloadPlan, dailyTask);
+          return (
+            <div key={dailyTask.id} className={`todayTaskCard ${dailyTask.priority} ${dailyTask.status}`}>
+              <div className="todayTaskCardHeader">
+                <Tag color={getTaskPriorityColor(dailyTask.priority)}>{getTaskPriorityLabel(dailyTask.priority)}</Tag>
+                <Tag>{TASK_TYPE_LABELS[dailyTask.taskType]}</Tag>
+              </div>
+              <div className="todayTaskCardMain">
+                {getTaskIcon(dailyTask)}
+                <div>
+                  <strong>{dailyTask.title}</strong>
+                  <span>今日必做 {workloadItem.requiredCount} 题 / {workloadItem.requiredMinutes} 分钟</span>
+                  <small>总待处理 {workloadItem.remainingCount} 题，已完成 {dailyTask.completedCount}/{dailyTask.totalCount}</small>
+                </div>
+              </div>
+              <Progress
+                percent={getDailyTaskRemainingPercent(dailyTask)}
+                size="small"
+                strokeColor={getTaskProgressColor(dailyTask)}
+              />
+              <div className="todayTaskCardFooter">
+                <span>{createDashboardWorkloadDescription(dailyTask, workloadItem)}</span>
+                <Tag color={dailyTask.id === primaryDailyTask?.id ? 'processing' : 'default'}>
+                  {dailyTask.id === primaryDailyTask?.id ? '主行动将进入必做批次' : TASK_STATUS_LABELS[dailyTask.status]}
+                </Tag>
               </div>
             </div>
-            <Progress
-              percent={getDailyTaskProgressPercent(dailyTask)}
-              size="small"
-              strokeColor={getTaskProgressColor(dailyTask)}
-            />
-            <div className="todayTaskCardFooter">
-              <span>{getTaskSystemDescription(dailyTask)}</span>
-              <Tag color={dailyTask.id === primaryDailyTask?.id ? 'processing' : 'default'}>
-                {dailyTask.id === primaryDailyTask?.id ? '主行动将进入' : TASK_STATUS_LABELS[dailyTask.status]}
-              </Tag>
-            </div>
-          </div>
-        ))}
+          );
+        })}
         {zeroCountDailyTasks.map((dailyTask) => (
           <div key={dailyTask.id} className="todayTaskZeroState">
             <div>
@@ -568,20 +630,61 @@ function TodayTaskCenter({
   );
 }
 
-function createDashboardPrimaryActionLabel(task: DailyTaskItem | null): string {
+function createDashboardQuickPracticeActions(task: TodayStudyTask | null, reviewTaskCount: number): DashboardQuickPracticeAction[] {
+  const highFrequencyWrongCount = task?.highFrequencyWrongCount ?? 0;
+  return [
+    {
+      key: 'sequential',
+      label: '进入刷题',
+      description: '顺序练习',
+      icon: <AimOutlined />,
+      mode: 'sequential',
+      title: '顺序刷题',
+    },
+    {
+      key: 'new',
+      label: '新题',
+      description: '补齐覆盖',
+      icon: <CheckCircleOutlined />,
+      mode: 'unattempted',
+      title: '未做题练习',
+    },
+    {
+      key: 'wrong',
+      label: '错题',
+      description: highFrequencyWrongCount > 0 ? `${highFrequencyWrongCount} 高频` : '专项重刷',
+      icon: <WarningOutlined />,
+      mode: 'wrong',
+      title: '错题重刷',
+    },
+    {
+      key: 'review',
+      label: '复习',
+      description: reviewTaskCount > 0 ? `${reviewTaskCount} 到期` : '防遗忘',
+      icon: <ClockCircleOutlined />,
+      mode: 'reviewDue',
+      title: '今日待复习',
+    },
+  ];
+}
+
+function createDashboardPrimaryActionLabel(task: DailyTaskItem | null, workloadItem: DailyTaskWorkloadItem | null): string {
   if (!task) {
     return '今日已完成';
   }
-  const remainingQuestionCount = Math.max(0, task.totalCount - task.completedCount);
-  return `${TASK_STATUS_LABELS[task.status]}${TASK_TYPE_LABELS[task.taskType]}：${remainingQuestionCount}题 / ${task.estimatedMinutes}分钟`;
+  const requiredCount = workloadItem?.requiredCount ?? Math.max(0, task.totalCount - task.completedCount);
+  const requiredMinutes = workloadItem?.requiredMinutes ?? task.estimatedMinutes;
+  return `${TASK_STATUS_LABELS[task.status]}${TASK_TYPE_LABELS[task.taskType]}：${requiredCount}题 / ${requiredMinutes}分钟`;
 }
 
-function createDashboardPrimaryActionDescription(task: DailyTaskItem | null, estimatedMinutes: number): string {
+function createDashboardPrimaryActionDescription(task: DailyTaskItem | null, workloadItem: DailyTaskWorkloadItem | null, estimatedMinutes: number): string {
   if (!task) {
     return '今日执行队列已完成，可进入数据复盘查看下一轮建议。';
   }
-  const remainingQuestionCount = Math.max(0, task.totalCount - task.completedCount);
-  return `推荐下一步：${TASK_TYPE_LABELS[task.taskType]} · ${task.title}，将进入 ${remainingQuestionCount} 题，预计 ${task.estimatedMinutes || estimatedMinutes} 分钟。`;
+  const requiredCount = workloadItem?.requiredCount ?? Math.max(0, task.totalCount - task.completedCount);
+  const requiredMinutes = workloadItem?.requiredMinutes ?? estimatedMinutes;
+  const remainingCount = workloadItem?.remainingCount ?? task.totalCount;
+  return `推荐下一步：${TASK_TYPE_LABELS[task.taskType]} · ${task.title}，先进入今日必做 ${requiredCount} 题，预计 ${requiredMinutes} 分钟；总待处理 ${remainingCount} 题。`;
 }
 
 function createZeroTaskReason(task: DailyTaskItem): string {
@@ -601,13 +704,6 @@ function getDailyTaskTotalCount(dailyTasks: DailyTaskItem[], taskType: DailyTask
   return matchedTaskCount > 0 ? matchedTaskCount : fallbackCount;
 }
 
-function getDailyTaskProgressPercent(task: DailyTaskItem): number {
-  if (task.totalCount <= 0) {
-    return PERCENT_DENOMINATOR;
-  }
-  return clampPercent(Math.round((task.completedCount / task.totalCount) * PERCENT_DENOMINATOR));
-}
-
 function getTaskSystemDescription(task: DailyTaskItem): string {
   if (task.taskType === 'REVIEW') {
     return '处理到期复习，降低遗忘风险。';
@@ -625,6 +721,12 @@ function getTaskSystemDescription(task: DailyTaskItem): string {
     return '复查收藏题，沉淀高价值题目。';
   }
   return '推进未做题覆盖，补齐首轮进度。';
+}
+
+function createDashboardWorkloadDescription(task: DailyTaskItem, workloadItem: DailyTaskWorkloadItem): string {
+  const optionalText = workloadItem.optionalCount > 0 ? `可选加练 ${workloadItem.optionalCount} 题` : '无可选加练';
+  const deferredText = workloadItem.deferredCount > 0 ? `自动顺延 ${workloadItem.deferredCount} 题` : '无需顺延';
+  return `${getTaskSystemDescription(task)} ${optionalText}，${deferredText}。`;
 }
 
 function getTaskIcon(task: DailyTaskItem) {

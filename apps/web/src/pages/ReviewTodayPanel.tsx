@@ -87,13 +87,16 @@ export function ReviewTodayPanel({
     const highRiskCount = getPackSelectedCount(plan, 'highRisk');
     const overdueCount = getPackSelectedCount(plan, 'overdue');
     const dueTodayCount = getPackSelectedCount(plan, 'dueToday');
+    const dueTodayTotalCount = getPackTotalCount(plan, 'dueToday');
     const masteredCheckCount = getPackSelectedCount(plan, 'masteredCheck');
     return [
-      { key: 'selectedReviewCount', label: '今日复习', value: plan?.selectedReviewCount ?? 0 },
-      { key: 'estimatedMinutes', label: '预计分钟', value: plan?.estimatedMinutes ?? 0 },
+      { key: 'totalReviewCount', label: '总待复习', value: plan?.totalReviewCount ?? 0 },
+      { key: 'selectedReviewCount', label: '推荐批次', value: plan?.selectedReviewCount ?? 0 },
+      { key: 'estimatedMinutes', label: '本批分钟', value: plan?.estimatedMinutes ?? 0 },
       { key: 'highRisk', label: '高风险', value: highRiskCount },
       { key: 'overdue', label: '逾期', value: overdueCount },
-      { key: 'dueToday', label: '今日到期', value: dueTodayCount },
+      { key: 'dueToday', label: '今日到期总数', value: dueTodayTotalCount },
+      { key: 'dueTodaySelected', label: '本批到期', value: dueTodayCount },
       { key: 'masteredCheck', label: '掌握抽查', value: masteredCheckCount },
     ];
   }, [plan]);
@@ -166,7 +169,7 @@ export function ReviewTodayPanel({
           <div>
             <span>{plan?.summary ?? '正在生成今日复习计划'}</span>
             <strong>{plan?.selectedReviewCount ?? 0} 道</strong>
-            <small>预计 {plan?.estimatedMinutes ?? 0} 分钟</small>
+            <small>推荐批次预计 {plan?.estimatedMinutes ?? 0} 分钟 · 总待复习 {plan?.totalReviewCount ?? 0} 道</small>
           </div>
           <div className="reviewTodayActions">
             <Button
@@ -202,6 +205,14 @@ export function ReviewTodayPanel({
         </div>
         {plan?.compressionNotice && (
           <Alert className="reviewTodayNotice" type="info" showIcon message={plan.compressionNotice} />
+        )}
+        {plan && (
+          <Alert
+            className="reviewTodayNotice"
+            type="success"
+            showIcon
+            message={createReviewScopeNotice(plan)}
+          />
         )}
         {plan ? <ReviewPackGrid packs={plan.packs} onStartPack={startPackReview} /> : null}
         <section className="reviewReasonPanel">
@@ -240,8 +251,8 @@ function ReviewPackGrid({
             </div>
           </div>
           <div className="reviewPackCardStats">
-            <span>{pack.selectedCount} / {pack.totalCount} 道</span>
-            <span>{pack.estimatedMinutes} 分钟</span>
+            <span>本批 {pack.selectedCount} / 总数 {pack.totalCount} 道</span>
+            <span>本批 {pack.estimatedMinutes} 分钟</span>
           </div>
           <Button
             size="small"
@@ -280,6 +291,17 @@ function ReviewReasonItem({ item }: { item: TodayReviewQuestionItem }) {
 
 function getPackSelectedCount(plan: TodayReviewPlan | null, packKey: TodayReviewTaskPack['key']): number {
   return plan?.packs.find((pack) => pack.key === packKey)?.selectedCount ?? 0;
+}
+
+function getPackTotalCount(plan: TodayReviewPlan | null, packKey: TodayReviewTaskPack['key']): number {
+  return plan?.packs.find((pack) => pack.key === packKey)?.totalCount ?? 0;
+}
+
+function createReviewScopeNotice(plan: TodayReviewPlan): string {
+  const dueTodayPack = plan.packs.find((pack) => pack.key === 'dueToday');
+  const dueTodayTotalCount = dueTodayPack?.totalCount ?? 0;
+  const dueTodaySelectedCount = dueTodayPack?.selectedCount ?? 0;
+  return `今日到期 ${dueTodayTotalCount} 道，本批优先处理 ${dueTodaySelectedCount} 道；推荐批次共 ${plan.selectedReviewCount} 道，剩余待复习会按优先级滚动进入后续批次。`;
 }
 
 function getReviewStatusColor(status: TodayReviewQuestionItem['reviewStatus']): string {

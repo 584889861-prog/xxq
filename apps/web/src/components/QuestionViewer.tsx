@@ -14,9 +14,11 @@ const QUESTION_META_COLUMN = {
 const QUESTION_ANSWER_COLLAPSE_KEYS = ['answer', 'explanation'];
 const CONNECTION_SOURCE_KEY_PATTERN = /^[A-Z]+$/u;
 const CONNECTION_TARGET_KEY_PATTERN = /^\d+$/u;
-const EMPTY_EXPLANATION_TITLE = '暂无文字解析';
-const EMPTY_EXPLANATION_DESCRIPTION = '题库当前只提供参考答案，尚未提供可复盘的文字解析。';
-const IMAGE_ONLY_EXPLANATION_DESCRIPTION = '题库当前只提供图片参考，尚未提供可复盘的文字解析。';
+const FALLBACK_EXPLANATION_TITLE = '复盘要点';
+const FALLBACK_EXPLANATION_DESCRIPTION = '题库暂未提供人工文字解析，先按参考答案和本次选择生成可读复盘。';
+const IMAGE_REFERENCE_EXPLANATION_DESCRIPTION = '本题包含图片参考，需要结合图片中的配置、拓扑或题干条件一起核对。';
+const EMPTY_SELECTED_ANSWER_LABEL = '未作答';
+const OPTION_SUMMARY_TEXT_LIMIT = 96;
 
 export function QuestionViewer({
   question,
@@ -88,6 +90,7 @@ export function QuestionViewer({
       {shouldShowAnswerBox && (
         <QuestionAnswerPanel
           question={question}
+          selectedAnswers={selectedAnswers}
           showAnswer={shouldShowAnswerContent}
           showExplanation={shouldShowExplanationContent}
           defaultActiveKeys={answerPanelDefaultActiveKeys}
@@ -100,12 +103,14 @@ export function QuestionViewer({
 
 export function QuestionAnswerPanel({
   question,
+  selectedAnswers = [],
   showAnswer,
   showExplanation,
   defaultActiveKeys = QUESTION_ANSWER_COLLAPSE_KEYS,
   emptyExplanationAction,
 }: {
   question: StudyQuestion;
+  selectedAnswers?: string[];
   showAnswer: boolean;
   showExplanation: boolean;
   defaultActiveKeys?: string[];
@@ -127,17 +132,14 @@ export function QuestionAnswerPanel({
           <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
         </>
       ) : (
-        <div className="answerEmptyState">
-          <strong>{EMPTY_EXPLANATION_TITLE}</strong>
-          <span>{hasImageOnlyExplanationContent ? IMAGE_ONLY_EXPLANATION_DESCRIPTION : EMPTY_EXPLANATION_DESCRIPTION}</span>
-          {emptyExplanationAction}
-          {hasImageOnlyExplanationContent && (
-            <div className="answerImageReference">
-              <span>原题图片参考</span>
-              <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
-            </div>
-          )}
-        </div>
+        <FallbackExplanation
+          question={question}
+          selectedAnswers={selectedAnswers}
+          hasImageReference={hasImageOnlyExplanationContent}
+          emptyExplanationAction={emptyExplanationAction}
+          explanationHtml={explanationHtml}
+          explanationImages={explanationImages}
+        />
       )}
     </>
   ) : (
@@ -154,6 +156,97 @@ export function QuestionAnswerPanel({
         { key: 'explanation', label: '答案解析', children: explanationContent },
       ]}
     />
+  );
+}
+
+function FallbackExplanation({
+  question,
+  selectedAnswers,
+  hasImageReference,
+  emptyExplanationAction,
+  explanationHtml,
+  explanationImages,
+}: {
+  question: StudyQuestion;
+  selectedAnswers: string[];
+  hasImageReference: boolean;
+  emptyExplanationAction?: ReactNode;
+  explanationHtml: string;
+  explanationImages: QuestionImage[];
+}) {
+  const referenceOptionKeys = parseOptionKeysFromAnswer(question, question.referenceAnswer);
+  const selectedOptionKeys = parseSelectedOptionKeys(question, selectedAnswers);
+  const referenceOptionKeySet = new Set(referenceOptionKeys);
+  const selectedOptionKeySet = new Set(selectedOptionKeys);
+  const missedReferenceKeys = referenceOptionKeys.filter((optionKey) => !selectedOptionKeySet.has(optionKey));
+  const extraSelectedKeys = selectedOptionKeys.filter((optionKey) => !referenceOptionKeySet.has(optionKey));
+  const selectedAnswerText = selectedAnswers.length > 0 ? selectedAnswers.join('、') : EMPTY_SELECTED_ANSWER_LABEL;
+  const hasComparableOptions = referenceOptionKeys.length > 0 || selectedOptionKeys.length > 0;
+  const comparisonText = createFallbackComparisonText(missedReferenceKeys, extraSelectedKeys, hasComparableOptions);
+
+  return (
+    <div className="answerEmptyState">
+      <strong>{FALLBACK_EXPLANATION_TITLE}</strong>
+      <span>{FALLBACK_EXPLANATION_DESCRIPTION}</span>
+      <div className="answerReviewSummary">
+        <span><b>参考答案</b>{question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</span>
+        <span><b>本次选择</b>{selectedAnswerText}</span>
+        <span><b>对比结果</b>{comparisonText}</span>
+      </div>
+      <div className="answerReviewGrid">
+        <OptionSummaryBlock title="正确项" options={getOptionsByKeys(question, referenceOptionKeys)} fallback={question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL} />
+        {extraSelectedKeys.length > 0 && (
+          <OptionSummaryBlock title="本次误选" options={getOptionsByKeys(question, extraSelectedKeys)} />
+        )}
+        {missedReferenceKeys.length > 0 && (
+          <OptionSummaryBlock title="本次漏选" options={getOptionsByKeys(question, missedReferenceKeys)} />
+        )}
+      </div>
+      {emptyExplanationAction && (
+        <div className="answerAiHint">
+          {emptyExplanationAction}
+          <span>需要更细的推理时，可生成 AI 讲解；生成中会在助手面板显示等待状态。</span>
+        </div>
+      )}
+      {hasImageReference && (
+        <>
+          <span>{IMAGE_REFERENCE_EXPLANATION_DESCRIPTION}</span>
+          <div className="answerImageReference">
+            <span>原题图片参考</span>
+            <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function OptionSummaryBlock({
+  title,
+  options,
+  fallback,
+}: {
+  title: string;
+  options: StudyQuestion['options'];
+  fallback?: string;
+}) {
+  if (options.length === 0 && !fallback) {
+    return null;
+  }
+
+  return (
+    <div className="answerReviewBlock">
+      <span>{title}</span>
+      {options.length > 0 ? (
+        <ul>
+          {options.map((option) => (
+            <li key={option.key}>{formatOptionSummary(option)}</li>
+          ))}
+        </ul>
+      ) : (
+        <p>{fallback}</p>
+      )}
+    </div>
   );
 }
 
@@ -196,6 +289,109 @@ function hasDisplayableHtml(html: string): boolean {
     .replace(/&nbsp;/giu, ' ')
     .trim()
     .length > 0;
+}
+
+function parseOptionKeysFromAnswer(question: StudyQuestion, answer: string): string[] {
+  const optionKeySet = createOptionKeySet(question);
+  const normalizedAnswer = stripHtmlText(answer).trim();
+  if (!normalizedAnswer) {
+    return [];
+  }
+
+  const matchedTextOption = question.options.find((option) => normalizeAnswerToken(option.text) === normalizeAnswerToken(normalizedAnswer));
+  if (matchedTextOption) {
+    return [matchedTextOption.key];
+  }
+
+  const compactAnswer = normalizedAnswer
+    .replace(/[,\s，、;；|/\\]+/gu, '')
+    .toUpperCase();
+  if (compactAnswer && [...compactAnswer].every((char) => optionKeySet.has(char))) {
+    return uniqueValues([...compactAnswer]);
+  }
+
+  const answerTokens = normalizedAnswer.toUpperCase().match(/[A-Z]+/gu) ?? [];
+  const optionKeys = answerTokens.flatMap((token) => {
+    if (optionKeySet.has(token)) {
+      return [token];
+    }
+    if ([...token].every((char) => optionKeySet.has(char))) {
+      return [...token];
+    }
+    return [];
+  });
+
+  return uniqueValues(optionKeys);
+}
+
+function parseSelectedOptionKeys(question: StudyQuestion, selectedAnswers: string[]): string[] {
+  const optionKeySet = createOptionKeySet(question);
+  const optionKeys = selectedAnswers.flatMap((selectedAnswer) => {
+    const selectedToken = normalizeAnswerToken(selectedAnswer);
+    if (optionKeySet.has(selectedToken)) {
+      return [selectedToken];
+    }
+    const matchedOption = question.options.find((option) => normalizeAnswerToken(option.text) === selectedToken);
+    return matchedOption ? [matchedOption.key] : [];
+  });
+
+  return uniqueValues(optionKeys);
+}
+
+function createOptionKeySet(question: StudyQuestion): Set<string> {
+  return new Set(question.options.map((option) => option.key.trim().toUpperCase()).filter(Boolean));
+}
+
+function getOptionsByKeys(question: StudyQuestion, optionKeys: string[]): StudyQuestion['options'] {
+  const optionKeySet = new Set(optionKeys);
+  return question.options.filter((option) => optionKeySet.has(option.key.trim().toUpperCase()));
+}
+
+function createFallbackComparisonText(missedReferenceKeys: string[], extraSelectedKeys: string[], hasComparableOptions: boolean): string {
+  if (!hasComparableOptions) {
+    return '请按参考答案核对作答步骤。';
+  }
+  if (missedReferenceKeys.length === 0 && extraSelectedKeys.length === 0) {
+    return '本次选择与参考答案一致。';
+  }
+
+  const comparisonParts = [];
+  if (extraSelectedKeys.length > 0) {
+    comparisonParts.push(`误选 ${extraSelectedKeys.join('、')}`);
+  }
+  if (missedReferenceKeys.length > 0) {
+    comparisonParts.push(`漏选 ${missedReferenceKeys.join('、')}`);
+  }
+  return comparisonParts.join('；');
+}
+
+function formatOptionSummary(option: StudyQuestion['options'][number]): string {
+  const optionText = stripHtmlText(option.text);
+  const summaryText = optionText.length > OPTION_SUMMARY_TEXT_LIMIT
+    ? `${optionText.slice(0, OPTION_SUMMARY_TEXT_LIMIT)}...`
+    : optionText;
+  return option.key ? `${option.key}. ${summaryText}` : summaryText;
+}
+
+function stripHtmlText(value: string): string {
+  return value
+    .replace(/<script[\s\S]*?<\/script>/giu, '')
+    .replace(/<style[\s\S]*?<\/style>/giu, '')
+    .replace(/<[^>]+>/gu, '')
+    .replace(/&nbsp;/giu, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
+function normalizeAnswerToken(value: string): string {
+  return stripHtmlText(value)
+    .replace(/[.。:：]/gu, '')
+    .trim()
+    .toUpperCase();
+}
+
+function uniqueValues(values: string[]): string[] {
+  return Array.from(new Set(values));
 }
 
 function AnswerControl({

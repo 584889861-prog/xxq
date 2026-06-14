@@ -4,7 +4,7 @@ import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
-import { PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from '../constants.js';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -15,6 +15,7 @@ import type {
   ListWrongBookQuestionsInput,
   MarkWrongReasonInput,
   MasteryState,
+  PracticeRunMode,
   PracticeSession,
   QuestionInteraction,
   QuestionInteractions,
@@ -24,14 +25,19 @@ import type {
   StudyBaseLevel,
   TodayReviewPlan,
   GetTodayReviewPlanInput,
+  ReviewStudyMode,
+  ReviewTaskIntensity,
   StudyPlanIntensity,
   StudyQuestion,
   StudyPlan,
   StudyRepository,
   StudyStats,
   TodayStudyTask,
+  UpsertUserProfileSettingsInput,
   UpsertStudyPlanInput,
   UpdateQuestionInput,
+  UserProfilePracticeMode,
+  UserProfileSettings,
   WrongAttemptHistory,
   WrongBookQuestionDetail,
   WrongBookSummary,
@@ -103,6 +109,10 @@ const DAILY_ANSWER_TREND_DAYS = 14;
 const KNOWLEDGE_MASTERY_LIMIT = 12;
 const STUDY_BASE_LEVEL_VALUES = new Set<StudyBaseLevel>(['zero', 'basic', 'review']);
 const STUDY_PLAN_INTENSITY_VALUES = new Set<StudyPlanIntensity>(['light', 'standard', 'sprint']);
+const USER_PROFILE_PRACTICE_MODE_VALUES = new Set<UserProfilePracticeMode>(['sequential', 'random', 'unattempted', 'cramPack', 'repeat']);
+const PRACTICE_RUN_MODE_VALUES = new Set<PracticeRunMode>(['normal', 'memorize', 'speed']);
+const REVIEW_TASK_INTENSITY_VALUES = new Set<ReviewTaskIntensity>(['quick', 'standard', 'complete']);
+const REVIEW_STUDY_MODE_VALUES = new Set<ReviewStudyMode>(['answer', 'memorize', 'mixed']);
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
@@ -130,6 +140,7 @@ class MemoryRepository implements StudyRepository {
   private readonly comments: QuestionInteraction[] = [];
   private readonly answerRecords: InternalAnswerRecord[] = [];
   private readonly wrongReasonRecords: InternalWrongReasonRecord[] = [];
+  private profileSettings = createDefaultUserProfileSettings();
   private studyPlan: StudyPlan | null = null;
   private nextPracticeSessionId = 1;
   private nextExamSessionId = 1;
@@ -169,6 +180,18 @@ class MemoryRepository implements StudyRepository {
 
   async getUserById(userId: number): Promise<AppUser | null> {
     return userId === this.user.id ? this.user : null;
+  }
+
+  async getUserProfileSettings(_userId: number): Promise<UserProfileSettings> {
+    return { ...this.profileSettings };
+  }
+
+  async upsertUserProfileSettings(_userId: number, input: UpsertUserProfileSettingsInput): Promise<UserProfileSettings> {
+    this.profileSettings = {
+      ...normalizeUserProfileSettingsInput(input),
+      updatedAt: new Date().toISOString(),
+    };
+    return { ...this.profileSettings };
   }
 
   async getCategories(userId: number) {
@@ -1663,6 +1686,45 @@ function isStudyQuestion(question: StudyQuestion | null): question is StudyQuest
   return question !== null;
 }
 
+function createDefaultUserProfileSettings(): UserProfileSettings {
+  return {
+    displayName: '',
+    bio: '',
+    defaultPracticeMode: 'sequential',
+    defaultPracticeRunMode: 'normal',
+    defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
+    skipMasteredByDefault: false,
+    autoAdvanceOnCorrect: false,
+    revealAnswerOnWrong: true,
+    dailyStudyMinutes: USER_PROFILE_CONSTANTS.DEFAULT_DAILY_STUDY_MINUTES,
+    reviewTaskIntensity: 'standard',
+    reviewStudyMode: 'answer',
+    defaultExamQuestionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+    defaultExamDurationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+    enableDailyReminder: true,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function normalizeUserProfileSettingsInput(input: UpsertUserProfileSettingsInput): UpsertUserProfileSettingsInput {
+  return {
+    displayName: input.displayName.trim().slice(0, USER_PROFILE_CONSTANTS.MAX_DISPLAY_NAME_LENGTH),
+    bio: input.bio.trim().slice(0, USER_PROFILE_CONSTANTS.MAX_BIO_LENGTH),
+    defaultPracticeMode: parseUserProfilePracticeMode(input.defaultPracticeMode),
+    defaultPracticeRunMode: parsePracticeRunMode(input.defaultPracticeRunMode),
+    defaultBatchSize: clampInteger(input.defaultBatchSize, 1, PRACTICE_LIMITS.MAX_ALLOWED, PRACTICE_LIMITS.DEFAULT_BATCH_SIZE),
+    skipMasteredByDefault: input.skipMasteredByDefault,
+    autoAdvanceOnCorrect: input.autoAdvanceOnCorrect,
+    revealAnswerOnWrong: input.revealAnswerOnWrong,
+    dailyStudyMinutes: clampInteger(input.dailyStudyMinutes, USER_PROFILE_CONSTANTS.MIN_DAILY_STUDY_MINUTES, USER_PROFILE_CONSTANTS.MAX_DAILY_STUDY_MINUTES, USER_PROFILE_CONSTANTS.DEFAULT_DAILY_STUDY_MINUTES),
+    reviewTaskIntensity: parseReviewTaskIntensity(input.reviewTaskIntensity),
+    reviewStudyMode: parseReviewStudyMode(input.reviewStudyMode),
+    defaultExamQuestionCount: clampInteger(input.defaultExamQuestionCount, EXAM_CONSTANTS.MIN_QUESTION_COUNT, EXAM_CONSTANTS.MAX_QUESTION_COUNT, EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT),
+    defaultExamDurationMinutes: clampInteger(input.defaultExamDurationMinutes, 1, EXAM_CONSTANTS.MAX_DURATION_MINUTES, EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES),
+    enableDailyReminder: input.enableDailyReminder,
+  };
+}
+
 function createDefaultStudyPlan(totalQuestions: number): StudyPlan {
   const examDate = createFutureLocalDateKey(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_DATE_OFFSET_DAYS);
   const generatedPlan = buildGeneratedStudyPlanPreview({
@@ -1703,6 +1765,38 @@ function parseStudyBaseLevel(value: unknown): StudyBaseLevel {
 function parseStudyPlanIntensity(value: unknown): StudyPlanIntensity {
   const planIntensity = String(value ?? '');
   return STUDY_PLAN_INTENSITY_VALUES.has(planIntensity as StudyPlanIntensity) ? planIntensity as StudyPlanIntensity : 'standard';
+}
+
+function parseUserProfilePracticeMode(value: unknown): UserProfilePracticeMode {
+  const practiceMode = String(value ?? '');
+  return USER_PROFILE_PRACTICE_MODE_VALUES.has(practiceMode as UserProfilePracticeMode)
+    ? practiceMode as UserProfilePracticeMode
+    : 'sequential';
+}
+
+function parsePracticeRunMode(value: unknown): PracticeRunMode {
+  const practiceRunMode = String(value ?? '');
+  return PRACTICE_RUN_MODE_VALUES.has(practiceRunMode as PracticeRunMode) ? practiceRunMode as PracticeRunMode : 'normal';
+}
+
+function parseReviewTaskIntensity(value: unknown): ReviewTaskIntensity {
+  const reviewTaskIntensity = String(value ?? '');
+  return REVIEW_TASK_INTENSITY_VALUES.has(reviewTaskIntensity as ReviewTaskIntensity)
+    ? reviewTaskIntensity as ReviewTaskIntensity
+    : 'standard';
+}
+
+function parseReviewStudyMode(value: unknown): ReviewStudyMode {
+  const reviewStudyMode = String(value ?? '');
+  return REVIEW_STUDY_MODE_VALUES.has(reviewStudyMode as ReviewStudyMode) ? reviewStudyMode as ReviewStudyMode : 'answer';
+}
+
+function clampInteger(value: unknown, minimum: number, maximum: number, fallback: number): number {
+  const numericValue = Number(value);
+  if (!Number.isInteger(numericValue)) {
+    return fallback;
+  }
+  return Math.min(maximum, Math.max(minimum, numericValue));
 }
 
 function getWeakTrainingTarget(

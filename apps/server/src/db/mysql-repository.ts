@@ -4,7 +4,7 @@ import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
-import { PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS } from '../constants.js';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import { createJsonCache } from '../infra/cache.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import {
@@ -27,6 +27,9 @@ import type {
   TodayReviewPlan,
   PracticeSession,
   PracticeMode,
+  PracticeRunMode,
+  ReviewStudyMode,
+  ReviewTaskIntensity,
   QuestionInteraction,
   QuestionInteractions,
   QuestionState,
@@ -38,8 +41,11 @@ import type {
   StudyRepository,
   StudyStats,
   TodayStudyTask,
+  UpsertUserProfileSettingsInput,
   UpsertStudyPlanInput,
   UpdateQuestionInput,
+  UserProfilePracticeMode,
+  UserProfileSettings,
   WrongAttemptHistory,
   WrongBookQuestionDetail,
   WrongBookSummary,
@@ -101,6 +107,10 @@ const ANSWER_SOURCE_PRACTICE = 'practice';
 const ANSWER_SOURCE_EXAM = 'exam';
 const STUDY_BASE_LEVEL_VALUES = new Set<StudyBaseLevel>(['zero', 'basic', 'review']);
 const STUDY_PLAN_INTENSITY_VALUES = new Set<StudyPlanIntensity>(['light', 'standard', 'sprint']);
+const USER_PROFILE_PRACTICE_MODE_VALUES = new Set<UserProfilePracticeMode>(['sequential', 'random', 'unattempted', 'cramPack', 'repeat']);
+const PRACTICE_RUN_MODE_VALUES = new Set<PracticeRunMode>(['normal', 'memorize', 'speed']);
+const REVIEW_TASK_INTENSITY_VALUES = new Set<ReviewTaskIntensity>(['quick', 'standard', 'complete']);
+const REVIEW_STUDY_MODE_VALUES = new Set<ReviewStudyMode>(['answer', 'memorize', 'mixed']);
 const USER_CACHE_TTL_MS = 30_000;
 const DAILY_ANSWER_TREND_DAYS = 14;
 const KNOWLEDGE_MASTERY_LIMIT = 12;
@@ -161,6 +171,95 @@ class MySqlRepository implements StudyRepository {
       id: Number(userRow.id),
       username: String(userRow.username)
     };
+  }
+
+  async getUserProfileSettings(userId: number): Promise<UserProfileSettings> {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT
+         display_name,
+         bio,
+         default_practice_mode,
+         default_practice_run_mode,
+         default_batch_size,
+         skip_mastered_by_default,
+         auto_advance_on_correct,
+         reveal_answer_on_wrong,
+         daily_study_minutes,
+         review_task_intensity,
+         review_study_mode,
+         default_exam_question_count,
+         default_exam_duration_minutes,
+         enable_daily_reminder,
+         updated_at
+       FROM user_preferences
+       WHERE user_id = ?
+       LIMIT 1`,
+      [userId]
+    );
+    const row = rows[0];
+    if (!row) {
+      return createDefaultUserProfileSettings();
+    }
+
+    return mapUserProfileSettings(row);
+  }
+
+  async upsertUserProfileSettings(userId: number, input: UpsertUserProfileSettingsInput): Promise<UserProfileSettings> {
+    const normalizedSettings = normalizeUserProfileSettingsInput(input);
+    await this.pool.execute(
+      `INSERT INTO user_preferences (
+         user_id,
+         display_name,
+         bio,
+         default_practice_mode,
+         default_practice_run_mode,
+         default_batch_size,
+         skip_mastered_by_default,
+         auto_advance_on_correct,
+         reveal_answer_on_wrong,
+         daily_study_minutes,
+         review_task_intensity,
+         review_study_mode,
+         default_exam_question_count,
+         default_exam_duration_minutes,
+         enable_daily_reminder
+       )
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         display_name = VALUES(display_name),
+         bio = VALUES(bio),
+         default_practice_mode = VALUES(default_practice_mode),
+         default_practice_run_mode = VALUES(default_practice_run_mode),
+         default_batch_size = VALUES(default_batch_size),
+         skip_mastered_by_default = VALUES(skip_mastered_by_default),
+         auto_advance_on_correct = VALUES(auto_advance_on_correct),
+         reveal_answer_on_wrong = VALUES(reveal_answer_on_wrong),
+         daily_study_minutes = VALUES(daily_study_minutes),
+         review_task_intensity = VALUES(review_task_intensity),
+         review_study_mode = VALUES(review_study_mode),
+         default_exam_question_count = VALUES(default_exam_question_count),
+         default_exam_duration_minutes = VALUES(default_exam_duration_minutes),
+         enable_daily_reminder = VALUES(enable_daily_reminder)`,
+      [
+        userId,
+        normalizedSettings.displayName,
+        normalizedSettings.bio,
+        normalizedSettings.defaultPracticeMode,
+        normalizedSettings.defaultPracticeRunMode,
+        normalizedSettings.defaultBatchSize,
+        normalizedSettings.skipMasteredByDefault ? 1 : 0,
+        normalizedSettings.autoAdvanceOnCorrect ? 1 : 0,
+        normalizedSettings.revealAnswerOnWrong ? 1 : 0,
+        normalizedSettings.dailyStudyMinutes,
+        normalizedSettings.reviewTaskIntensity,
+        normalizedSettings.reviewStudyMode,
+        normalizedSettings.defaultExamQuestionCount,
+        normalizedSettings.defaultExamDurationMinutes,
+        normalizedSettings.enableDailyReminder ? 1 : 0,
+      ]
+    );
+    return this.getUserProfileSettings(userId);
   }
 
   async getCategories(userId: number) {
@@ -2456,6 +2555,66 @@ class MySqlRepository implements StudyRepository {
 }
 
 
+function createDefaultUserProfileSettings(): UserProfileSettings {
+  return {
+    displayName: '',
+    bio: '',
+    defaultPracticeMode: 'sequential',
+    defaultPracticeRunMode: 'normal',
+    defaultBatchSize: PRACTICE_LIMITS.DEFAULT_BATCH_SIZE,
+    skipMasteredByDefault: false,
+    autoAdvanceOnCorrect: false,
+    revealAnswerOnWrong: true,
+    dailyStudyMinutes: USER_PROFILE_CONSTANTS.DEFAULT_DAILY_STUDY_MINUTES,
+    reviewTaskIntensity: 'standard',
+    reviewStudyMode: 'answer',
+    defaultExamQuestionCount: EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
+    defaultExamDurationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+    enableDailyReminder: true,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function mapUserProfileSettings(row: DbRow): UserProfileSettings {
+  const defaultSettings = createDefaultUserProfileSettings();
+  return {
+    displayName: String(row.display_name ?? defaultSettings.displayName),
+    bio: String(row.bio ?? defaultSettings.bio),
+    defaultPracticeMode: parseUserProfilePracticeMode(row.default_practice_mode),
+    defaultPracticeRunMode: parsePracticeRunMode(row.default_practice_run_mode),
+    defaultBatchSize: clampInteger(row.default_batch_size, 1, PRACTICE_LIMITS.MAX_ALLOWED, defaultSettings.defaultBatchSize),
+    skipMasteredByDefault: toBoolean(row.skip_mastered_by_default),
+    autoAdvanceOnCorrect: toBoolean(row.auto_advance_on_correct),
+    revealAnswerOnWrong: row.reveal_answer_on_wrong === undefined ? defaultSettings.revealAnswerOnWrong : toBoolean(row.reveal_answer_on_wrong),
+    dailyStudyMinutes: clampInteger(row.daily_study_minutes, USER_PROFILE_CONSTANTS.MIN_DAILY_STUDY_MINUTES, USER_PROFILE_CONSTANTS.MAX_DAILY_STUDY_MINUTES, defaultSettings.dailyStudyMinutes),
+    reviewTaskIntensity: parseReviewTaskIntensity(row.review_task_intensity),
+    reviewStudyMode: parseReviewStudyMode(row.review_study_mode),
+    defaultExamQuestionCount: clampInteger(row.default_exam_question_count, EXAM_CONSTANTS.MIN_QUESTION_COUNT, EXAM_CONSTANTS.MAX_QUESTION_COUNT, defaultSettings.defaultExamQuestionCount),
+    defaultExamDurationMinutes: clampInteger(row.default_exam_duration_minutes, 1, EXAM_CONSTANTS.MAX_DURATION_MINUTES, defaultSettings.defaultExamDurationMinutes),
+    enableDailyReminder: row.enable_daily_reminder === undefined ? defaultSettings.enableDailyReminder : toBoolean(row.enable_daily_reminder),
+    updatedAt: dateToIso(row.updated_at ?? new Date()),
+  };
+}
+
+function normalizeUserProfileSettingsInput(input: UpsertUserProfileSettingsInput): UpsertUserProfileSettingsInput {
+  return {
+    displayName: input.displayName.trim().slice(0, USER_PROFILE_CONSTANTS.MAX_DISPLAY_NAME_LENGTH),
+    bio: input.bio.trim().slice(0, USER_PROFILE_CONSTANTS.MAX_BIO_LENGTH),
+    defaultPracticeMode: parseUserProfilePracticeMode(input.defaultPracticeMode),
+    defaultPracticeRunMode: parsePracticeRunMode(input.defaultPracticeRunMode),
+    defaultBatchSize: clampInteger(input.defaultBatchSize, 1, PRACTICE_LIMITS.MAX_ALLOWED, PRACTICE_LIMITS.DEFAULT_BATCH_SIZE),
+    skipMasteredByDefault: input.skipMasteredByDefault,
+    autoAdvanceOnCorrect: input.autoAdvanceOnCorrect,
+    revealAnswerOnWrong: input.revealAnswerOnWrong,
+    dailyStudyMinutes: clampInteger(input.dailyStudyMinutes, USER_PROFILE_CONSTANTS.MIN_DAILY_STUDY_MINUTES, USER_PROFILE_CONSTANTS.MAX_DAILY_STUDY_MINUTES, USER_PROFILE_CONSTANTS.DEFAULT_DAILY_STUDY_MINUTES),
+    reviewTaskIntensity: parseReviewTaskIntensity(input.reviewTaskIntensity),
+    reviewStudyMode: parseReviewStudyMode(input.reviewStudyMode),
+    defaultExamQuestionCount: clampInteger(input.defaultExamQuestionCount, EXAM_CONSTANTS.MIN_QUESTION_COUNT, EXAM_CONSTANTS.MAX_QUESTION_COUNT, EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT),
+    defaultExamDurationMinutes: clampInteger(input.defaultExamDurationMinutes, 1, EXAM_CONSTANTS.MAX_DURATION_MINUTES, EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES),
+    enableDailyReminder: input.enableDailyReminder,
+  };
+}
+
 function createWeakTrainingSourceStat(kind: WeakTrainingSourceStats['kind'], row: DbRow): WeakTrainingSourceStats {
   return {
     kind,
@@ -2507,6 +2666,38 @@ function parseStudyBaseLevel(value: unknown): StudyBaseLevel {
 function parseStudyPlanIntensity(value: unknown): StudyPlanIntensity {
   const planIntensity = String(value ?? '');
   return STUDY_PLAN_INTENSITY_VALUES.has(planIntensity as StudyPlanIntensity) ? planIntensity as StudyPlanIntensity : 'standard';
+}
+
+function parseUserProfilePracticeMode(value: unknown): UserProfilePracticeMode {
+  const practiceMode = String(value ?? '');
+  return USER_PROFILE_PRACTICE_MODE_VALUES.has(practiceMode as UserProfilePracticeMode)
+    ? practiceMode as UserProfilePracticeMode
+    : 'sequential';
+}
+
+function parsePracticeRunMode(value: unknown): PracticeRunMode {
+  const practiceRunMode = String(value ?? '');
+  return PRACTICE_RUN_MODE_VALUES.has(practiceRunMode as PracticeRunMode) ? practiceRunMode as PracticeRunMode : 'normal';
+}
+
+function parseReviewTaskIntensity(value: unknown): ReviewTaskIntensity {
+  const reviewTaskIntensity = String(value ?? '');
+  return REVIEW_TASK_INTENSITY_VALUES.has(reviewTaskIntensity as ReviewTaskIntensity)
+    ? reviewTaskIntensity as ReviewTaskIntensity
+    : 'standard';
+}
+
+function parseReviewStudyMode(value: unknown): ReviewStudyMode {
+  const reviewStudyMode = String(value ?? '');
+  return REVIEW_STUDY_MODE_VALUES.has(reviewStudyMode as ReviewStudyMode) ? reviewStudyMode as ReviewStudyMode : 'answer';
+}
+
+function clampInteger(value: unknown, minimum: number, maximum: number, fallback: number): number {
+  const numericValue = Number(value);
+  if (!Number.isInteger(numericValue)) {
+    return fallback;
+  }
+  return Math.min(maximum, Math.max(minimum, numericValue));
 }
 
 function toBoolean(value: unknown): boolean {

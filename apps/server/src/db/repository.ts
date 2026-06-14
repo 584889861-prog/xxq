@@ -17,6 +17,28 @@ export interface AppUser {
   username: string;
 }
 
+export type UserProfilePracticeMode = Extract<PracticeMode, 'sequential' | 'random' | 'unattempted' | 'cramPack' | 'repeat'>;
+
+export interface UserProfileSettings {
+  displayName: string;
+  bio: string;
+  defaultPracticeMode: UserProfilePracticeMode;
+  defaultPracticeRunMode: PracticeRunMode;
+  defaultBatchSize: number;
+  skipMasteredByDefault: boolean;
+  autoAdvanceOnCorrect: boolean;
+  revealAnswerOnWrong: boolean;
+  dailyStudyMinutes: number;
+  reviewTaskIntensity: ReviewTaskIntensity;
+  reviewStudyMode: ReviewStudyMode;
+  defaultExamQuestionCount: number;
+  defaultExamDurationMinutes: number;
+  enableDailyReminder: boolean;
+  updatedAt: string;
+}
+
+export type UpsertUserProfileSettingsInput = Omit<UserProfileSettings, 'updatedAt'>;
+
 export interface QuestionState {
   questionId: number;
   isFavorite: boolean;
