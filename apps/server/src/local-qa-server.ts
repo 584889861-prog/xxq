@@ -19,18 +19,23 @@ const LOCAL_QA_QUESTION_IMAGES_DIR = path.join(
   LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME,
 );
 
-export async function createLocalQaApp(): Promise<Express> {
+interface LocalQaAppOptions {
+  questionImagesDir?: string;
+}
+
+export async function createLocalQaApp(options: LocalQaAppOptions = {}): Promise<Express> {
   const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
   const repository = await createMemoryRepository({
     username: LOCAL_QA_USERNAME,
     password: LOCAL_QA_PASSWORD,
     questions: questionBank.questions,
   });
+  const questionImagesDir = options.questionImagesDir ?? LOCAL_QA_QUESTION_IMAGES_DIR;
 
   return createApp({
     repository,
     sessionSecret: LOCAL_QA_SESSION_SECRET,
-    questionImagesDir: LOCAL_QA_QUESTION_IMAGES_DIR,
+    questionImagesDir,
     healthCheck: async () => ({
       status: 'ok',
       repository: 'memory',

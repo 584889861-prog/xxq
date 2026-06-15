@@ -1,6 +1,15 @@
 import request from 'supertest';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createLocalQaApp } from '../src/local-qa-server.js';
+
+const TEST_QUESTION_IMAGE_FILE_NAME = 'local-qa-question.png';
+const TEST_QUESTION_IMAGE_CONTENT = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);
 
 describe('local QA server', () => {
   it('serves authenticated workflows without database environment variables', async () => {
@@ -23,11 +32,19 @@ describe('local QA server', () => {
   });
 
   it('serves local question images from the project image directory', async () => {
-    const app = await createLocalQaApp();
+    const temporaryQuestionImagesDir = await mkdtemp(path.join(os.tmpdir(), 'xqq-local-qa-images-'));
 
-    await request(app)
-      .get('/question-images/1677465233-b7975a58c730.png')
-      .expect('Content-Type', /^image\/png/u)
-      .expect(200);
+    await writeFile(path.join(temporaryQuestionImagesDir, TEST_QUESTION_IMAGE_FILE_NAME), TEST_QUESTION_IMAGE_CONTENT);
+
+    const app = await createLocalQaApp({ questionImagesDir: temporaryQuestionImagesDir });
+
+    try {
+      await request(app)
+        .get(`/question-images/${TEST_QUESTION_IMAGE_FILE_NAME}`)
+        .expect('Content-Type', /^image\/png/u)
+        .expect(200);
+    } finally {
+      await rm(temporaryQuestionImagesDir, { force: true, recursive: true });
+    }
   });
 });
