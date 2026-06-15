@@ -11,6 +11,11 @@ reviews:
     - "**/*.log"
     - "**/*.tsbuildinfo"
     - "**/*.tar.gz"
+    - "**/*.tgz"
+    - "build/"
+    - ".umi/"
+    - ".umi-production/"
+    - "deploy/.release-staging/**"
     - "package-lock.json"
     - "data/raw/**"
     - "data/classified/**/*.json"
@@ -20,7 +25,7 @@ reviews:
   # 基础配置
   language: "zh-CN" # 可选值 [zh-CN|en-US]
   problem_level: "CRITICAL" # 可选值 [BLOCKER|CRITICAL|MAJOR|MINOR]
-  review_mode: "DEFAULT" # 可选值 [DEFAULT|BY_COMMIT]
+  review_mode: "BY_COMMIT" # 可选值 [DEFAULT|BY_COMMIT]
   enable_review_commit_message: true # 仅当 review_mode 为 BY_COMMIT 时生效，可选值 [true|false]
 
   # 沙箱配置
@@ -51,6 +56,9 @@ reviews:
         - 所有外部输入是否通过 zod 或等价方式校验，并正确处理边界值、空值和类型转换。
         - 异步错误是否传递到统一错误处理，错误信息是否避免泄露敏感数据。
         - 业务逻辑是否保持仓储接口边界清晰，避免重复查询、全量加载或不必要的同步阻塞影响性能。
+        - AI 对接必须走 OpenAI-compatible Chat Completions；GPT-5 类模型使用 reasoning_effort 和 max_completion_tokens，不要误用 Responses API 字段。
+        - wrongCount 只能表示当前未解决连续错误次数；历史累计错答必须使用 historicalWrongAnswerCount。
+        - 日志不得记录密码、Cookie、密钥、完整上游凭据、内部 AI 上游地址或敏感用户数据。
 
     - path: "apps/server/test/**"
       instructions: |-
@@ -66,6 +74,23 @@ reviews:
         - 用户输入、题目 HTML、解析 HTML 和图片路径是否避免 XSS、未授权访问和不可信内容直出。
         - 组件状态更新是否避免竞态、重复请求、过期响应覆盖和不必要重渲染。
         - UI 变更是否保持移动端和桌面端可用，避免文本溢出、控件重叠和关键操作不可达。
+        - 首屏、loading、空态和预览必须真实，不要用默认 preview、占位数字、旧缓存或参考图片伪装真实数据。
+        - 检查是否复用了 Ant Design、Ant Design Pro、Ant Design Mobile、motion.tsx 和 responsive.ts，避免新增原生表单控件和重复媒体查询。
+        - 练习流改动要关注提交锁、自动下一题、上下方向键切题、答题卡排序和移动端底部操作栏。
+
+    - path: "packages/shared/src/**"
+      instructions: |-
+        评审共享类型时，请重点检查：
+        - 共享字段是否保持前后端契约一致。
+        - 字段语义变化是否同步覆盖服务端返回、OpenAPI 文档和前端展示。
+        - 兼容别名是否保留，避免破坏旧接口调用方。
+
+    - path: "scripts/**"
+      instructions: |-
+        评审脚本时，请重点检查：
+        - 脚本是否跨平台、可重复执行，并在失败时给出明确退出码和错误信息。
+        - 部署、打包和线上验证脚本是否具备清晰失败条件，避免把失败误报为成功。
+        - 不要输出密钥、Cookie、签名 URL、远端私密路径或完整上游凭据。
 
     - path: "deploy/**"
       instructions: |-
@@ -73,6 +98,8 @@ reviews:
         - Nginx、systemd、数据库初始化和升级脚本是否避免暴露敏感路径、凭据或不必要端口。
         - 服务启动、重启、日志、权限、超时和反向代理配置是否可靠且可观测。
         - SQL 变更是否具备幂等性，避免破坏已有数据或导致线上停机时间过长。
+        - 部署脚本应保留备份、回滚、服务健康检查、Nginx 检查和运行时配置隔离。
+        - 不要把 .env、token、密钥或内部上游地址写入仓库。
 
     - path: "package.json"
       instructions: |-
