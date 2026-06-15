@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { createWriteStream, mkdirSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 
 const DEFAULT_LOG_DIRECTORY = 'logs';
@@ -8,6 +8,10 @@ const INVALID_SERVICE_NAME_PATTERN = /[^a-zA-Z0-9._-]+/g;
 const FALLBACK_SERVICE_NAME = 'service';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
+const WINDOWS_NODE_TOOL_CLI_FILES = new Map([
+  ['npm', 'npm-cli.js'],
+  ['npx', 'npx-cli.js'],
+]);
 
 const [, , rawServiceName, command, ...commandArguments] = process.argv;
 
@@ -28,8 +32,8 @@ mkdirSync(logDirectory, { recursive: true });
 
 const stdoutLogStream = createWriteStream(stdoutLogFilePath, { flags: 'a' });
 const stderrLogStream = createWriteStream(stderrLogFilePath, { flags: 'a' });
-const commandFileName = resolveCommandFileName(command);
-const childProcess = spawn(commandFileName, commandArguments, {
+const spawnConfiguration = createSpawnConfiguration(command, commandArguments);
+const childProcess = spawn(spawnConfiguration.commandFileName, spawnConfiguration.commandArguments, {
   env: process.env,
   stdio: ['inherit', 'pipe', 'pipe'],
 });
@@ -85,4 +89,64 @@ function resolveCommandFileName(commandName) {
   }
 
   return commandName;
+}
+
+function createSpawnConfiguration(commandName, commandArgumentsInput) {
+  const windowsNodeToolConfiguration = resolveWindowsNodeToolCommand(
+    commandName,
+    commandArgumentsInput,
+  );
+
+  if (windowsNodeToolConfiguration) {
+    return windowsNodeToolConfiguration;
+  }
+
+  return {
+    commandFileName: resolveCommandFileName(commandName),
+    commandArguments: commandArgumentsInput,
+  };
+}
+
+function resolveWindowsNodeToolCommand(commandName, commandArgumentsInput) {
+  if (process.platform !== 'win32') {
+    return null;
+  }
+
+  const nodeToolName = normalizeWindowsNodeToolName(commandName);
+  const cliFileName = WINDOWS_NODE_TOOL_CLI_FILES.get(nodeToolName);
+
+  if (!cliFileName) {
+    return null;
+  }
+
+  const cliFilePath = path.join(
+    path.dirname(process.execPath),
+    'node_modules',
+    'npm',
+    'bin',
+    cliFileName,
+  );
+
+  if (!existsSync(cliFilePath)) {
+    return null;
+  }
+
+  return {
+    commandFileName: process.execPath,
+    commandArguments: [cliFilePath, ...commandArgumentsInput],
+  };
+}
+
+function normalizeWindowsNodeToolName(commandName) {
+  const commandFileName = path.basename(commandName).toLowerCase();
+
+  if (commandFileName === 'npm' || commandFileName === 'npm.cmd') {
+    return 'npm';
+  }
+
+  if (commandFileName === 'npx' || commandFileName === 'npx.cmd') {
+    return 'npx';
+  }
+
+  return commandFileName;
 }

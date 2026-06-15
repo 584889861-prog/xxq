@@ -174,7 +174,7 @@ function FallbackExplanation({
   explanationHtml: string;
   explanationImages: QuestionImage[];
 }) {
-  const referenceOptionKeys = parseOptionKeysFromAnswer(question, question.referenceAnswer);
+  const referenceOptionKeys = parseOptionKeysFromAnswer(question, question.referenceAnswer ?? '');
   const selectedOptionKeys = parseSelectedOptionKeys(question, selectedAnswers);
   const referenceOptionKeySet = new Set(referenceOptionKeys);
   const selectedOptionKeySet = new Set(selectedOptionKeys);

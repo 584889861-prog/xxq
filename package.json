@@ -14,6 +14,8 @@
     "build:info": "node scripts/write-build-info.mjs",
     "dev:server": "npm run dev -w apps/server",
     "dev:server:log": "node scripts/run-with-log.mjs dev-server npm run dev:server",
+    "dev:server:qa": "npm run dev:qa -w apps/server",
+    "dev:server:qa:log": "node scripts/run-with-log.mjs dev-server-qa npm run dev:server:qa",
     "dev:web": "npm run dev -w apps/web",
     "dev:web:log": "node scripts/run-with-log.mjs dev-web npm run dev:web",
     "classify": "npm run classify -w apps/server",

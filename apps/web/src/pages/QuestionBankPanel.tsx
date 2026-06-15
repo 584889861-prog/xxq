@@ -503,7 +503,8 @@ function QuestionBankMobileList({
   if (isLoading) {
     return (
       <div className="questionBankMobileList loading">
-        <Spin tip="加载题库" />
+        <Spin />
+        <span>加载题库</span>
       </div>
     );
   }

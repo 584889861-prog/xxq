@@ -206,12 +206,14 @@ export function StudyPlanPanel({
       setTask(taskResponse.task);
       setAiRemainingDays(nextRemainingDays);
       setAiTotalQuestions(nextTotalQuestions);
-      aiPlanForm.setFieldsValue({
-        remainingDays: nextRemainingDays,
-        dailyHours: aiDailyHours,
-        totalQuestions: nextTotalQuestions,
-        targetScore: aiTargetScore,
-      });
+      if (planMode === 'generate') {
+        aiPlanForm.setFieldsValue({
+          remainingDays: nextRemainingDays,
+          dailyHours: aiDailyHours,
+          totalQuestions: nextTotalQuestions,
+          targetScore: aiTargetScore,
+        });
+      }
       if (planResponse.plan) {
         setExamName(planResponse.plan.examName);
         setQuestionBankId(planResponse.plan.questionBankId);
@@ -226,21 +228,12 @@ export function StudyPlanPanel({
         setMockExamEnabled(planResponse.plan.mockExamEnabled);
         setAiTargetScore(planResponse.plan.targetScore);
         setReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
-        planForm.setFieldsValue({
-          examName: planResponse.plan.examName,
-          questionBankId: planResponse.plan.questionBankId,
-          examDate: dayjs(planResponse.plan.examDate),
-          totalQuestions: normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions),
-          targetScore: planResponse.plan.targetScore,
-          dailyMinutesWeekday: planResponse.plan.dailyMinutesWeekday,
-          dailyMinutesWeekend: planResponse.plan.dailyMinutesWeekend,
-          baseLevel: planResponse.plan.baseLevel,
-          planIntensity: planResponse.plan.planIntensity,
-          secondRound: planResponse.plan.secondRound,
-          mockExamEnabled: planResponse.plan.mockExamEnabled,
-          reminderTime: parseReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME),
-        });
-        aiPlanForm.setFieldValue('targetScore', planResponse.plan.targetScore);
+        if (planMode === 'goal') {
+          planForm.setFieldsValue(createStudyPlanFormValues(planResponse.plan));
+        }
+        if (planMode === 'generate') {
+          aiPlanForm.setFieldValue('targetScore', planResponse.plan.targetScore);
+        }
       }
       return true;
     } catch (error) {
@@ -504,6 +497,55 @@ export function StudyPlanPanel({
   useEffect(() => {
     void loadPlan();
   }, []);
+
+  useEffect(() => {
+    if (planMode !== 'goal') {
+      return;
+    }
+
+    planForm.setFieldsValue({
+      examName,
+      questionBankId,
+      examDate: dayjs(examDate),
+      totalQuestions,
+      targetScore,
+      dailyMinutesWeekday,
+      dailyMinutesWeekend,
+      baseLevel,
+      planIntensity,
+      secondRound,
+      mockExamEnabled,
+      reminderTime: parseReminderTime(reminderTime),
+    });
+  }, [
+    baseLevel,
+    dailyMinutesWeekday,
+    dailyMinutesWeekend,
+    examDate,
+    examName,
+    mockExamEnabled,
+    planForm,
+    planIntensity,
+    planMode,
+    questionBankId,
+    reminderTime,
+    secondRound,
+    targetScore,
+    totalQuestions,
+  ]);
+
+  useEffect(() => {
+    if (planMode !== 'generate') {
+      return;
+    }
+
+    aiPlanForm.setFieldsValue({
+      remainingDays: aiRemainingDays,
+      dailyHours: aiDailyHours,
+      totalQuestions: aiTotalQuestions,
+      targetScore: aiTargetScore,
+    });
+  }, [aiDailyHours, aiPlanForm, aiRemainingDays, aiTargetScore, aiTotalQuestions, planMode]);
 
   const shouldShowPlanOverviewLoading = planMode === 'overview' && isPlanLoading && !task;
   const shouldShowPlanOverviewError = planMode === 'overview' && !isPlanLoading && !task && Boolean(planLoadErrorMessage);
@@ -1593,6 +1635,23 @@ function createSprintPlanSummary(task: TodayStudyTask, progressView: StudyPlanPr
 
 function parseReminderTime(reminderTime: string) {
   return dayjs(`${TIME_PICKER_BASE_DATE}T${reminderTime}:00`);
+}
+
+function createStudyPlanFormValues(plan: StudyPlan): StudyPlanFormValues {
+  return {
+    examName: plan.examName,
+    questionBankId: plan.questionBankId,
+    examDate: dayjs(plan.examDate),
+    totalQuestions: normalizeStudyPlanTotalQuestions(plan.totalQuestions),
+    targetScore: plan.targetScore,
+    dailyMinutesWeekday: plan.dailyMinutesWeekday,
+    dailyMinutesWeekend: plan.dailyMinutesWeekend,
+    baseLevel: plan.baseLevel,
+    planIntensity: plan.planIntensity,
+    secondRound: plan.secondRound,
+    mockExamEnabled: plan.mockExamEnabled,
+    reminderTime: parseReminderTime(plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME),
+  };
 }
 
 function buildLocalGeneratedPlanPreview(input: {

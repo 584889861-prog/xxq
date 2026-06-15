@@ -34,7 +34,7 @@ export function MetricGrid({ items }: { items: MetricGridItem[] }) {
           <Col key={item.key} {...METRIC_COLUMN_SPAN}>
             <Card
               className={getMetricClassName(item)}
-              bordered
+              variant="outlined"
               role={handleMetricClick ? 'button' : undefined}
               tabIndex={handleMetricClick ? 0 : undefined}
               aria-label={handleMetricClick ? item.ariaLabel ?? `${item.label}${item.value}` : undefined}

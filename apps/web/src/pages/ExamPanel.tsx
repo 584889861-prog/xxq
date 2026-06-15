@@ -323,7 +323,10 @@ export function ExamPanel({
                 <span>{report.wrongQuestionIds.length} 道题已进入错题本</span>
               </div>
               {isWrongReviewLoading ? (
-                <div className="examWrongReviewLoading"><Spin tip="加载错题" /></div>
+                <div className="examWrongReviewLoading">
+                  <Spin />
+                  <span>加载错题</span>
+                </div>
               ) : (
                 <Collapse
                   className="examWrongReviewList"

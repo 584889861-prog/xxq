@@ -37,6 +37,7 @@ interface BuildInfo {
 const VERSION_FILE_PATH = '/version.json';
 const UNKNOWN_VALUE = '-';
 const LOCAL_BUILD_VERSION = 'local-dev';
+const JSON_CONTENT_TYPE = 'application/json';
 
 export function ReleaseNotesPanel() {
   const [buildInfo, setBuildInfo] = useState<BuildInfo | null>(null);
@@ -68,6 +69,10 @@ export function ReleaseNotesPanel() {
       const response = await fetch(VERSION_FILE_PATH, { cache: 'no-store' });
       if (!response.ok) {
         throw new Error(`读取构建信息失败：HTTP ${response.status}`);
+      }
+      if (!isJsonResponse(response)) {
+        setBuildInfo(null);
+        return;
       }
       const responseBody = await response.json() as unknown;
       setBuildInfo(normalizeBuildInfo(responseBody));
@@ -203,6 +208,11 @@ function readString(value: unknown): string | undefined {
 
 function isPublishedBuildInfo(buildInfo: BuildInfo | null): buildInfo is BuildInfo {
   return Boolean(buildInfo?.version && !isLocalBuildVersion(buildInfo.version));
+}
+
+function isJsonResponse(response: Response): boolean {
+  const contentType = response.headers.get('content-type') ?? '';
+  return contentType.toLowerCase().includes(JSON_CONTENT_TYPE);
 }
 
 function isLocalBuildVersion(value?: string): boolean {

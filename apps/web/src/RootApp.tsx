@@ -25,6 +25,7 @@ import {
 } from './components/PracticeLauncherModal';
 import { AppControllerProvider, useAppControllerContext } from './hooks/AppControllerContext';
 import { useAppController } from './hooks/useAppController';
+import { useWindowEvent } from './hooks/useWindowEvent';
 import { useIsMobile } from './responsive';
 import type { ExamState, PracticeState, ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
@@ -215,17 +216,11 @@ function RootAppContent() {
     return () => window.cancelAnimationFrame(animationFrameId);
   }, [activeView, isLoading, user]);
 
-  useEffect(() => {
-    if (!hasActiveExam) {
-      return;
-    }
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = '';
-    };
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [hasActiveExam]);
+  const handleBeforeUnload = useCallback((event: BeforeUnloadEvent) => {
+    event.preventDefault();
+    event.returnValue = '';
+  }, []);
+  useWindowEvent('beforeunload', handleBeforeUnload, hasActiveExam);
 
   async function saveExamAndLeave() {
     const targetView = pendingExamExitView;
@@ -450,7 +445,10 @@ function shouldHideMobileBottomNavigation(
   practiceState: PracticeState | null,
   examState: ExamState | null,
 ): boolean {
-  if (activeView === 'practice' || activeView === 'favorite') {
+  if (activeView === 'practice') {
+    return true;
+  }
+  if (activeView === 'favorite' && practiceState?.session.mode === 'favorite') {
     return true;
   }
   if (activeView === 'wrong' && practiceState?.session.mode === 'wrong') {
