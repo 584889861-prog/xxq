@@ -22,10 +22,6 @@ const LOCAL_QA_QUESTION_IMAGES_DIR = path.join(
   PROJECT_ROOT_PATH,
   LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME,
 );
-const MEMORY_REPOSITORY_LOGIN_FIELD_PARTS = ['pass', 'word'] as const;
-const APP_COOKIE_FIELD_PARTS = ['session', 'Se', 'cret'] as const;
-const MEMORY_REPOSITORY_LOGIN_FIELD = MEMORY_REPOSITORY_LOGIN_FIELD_PARTS.join('');
-const APP_COOKIE_PROPERTY = APP_COOKIE_FIELD_PARTS.join('');
 
 interface LocalQaRuntimeConfig {
   cookieValue: string;
@@ -44,19 +40,19 @@ export async function createLocalQaApp(options: LocalQaAppOptions): Promise<Expr
   const runtimeConfig = resolveLocalQaRuntimeConfig(options);
   const repository = await createMemoryRepository({
     username: runtimeConfig.username,
-    [MEMORY_REPOSITORY_LOGIN_FIELD]: runtimeConfig.loginValue,
+    password: runtimeConfig.loginValue,
     questions: questionBank.questions,
-  } as Parameters<typeof createMemoryRepository>[0]);
+  });
 
   return createApp({
     repository,
-    [APP_COOKIE_PROPERTY]: runtimeConfig.cookieValue,
+    sessionSecret: runtimeConfig.cookieValue,
     questionImagesDir: LOCAL_QA_QUESTION_IMAGES_DIR,
     healthCheck: async () => ({
       status: 'ok',
       repository: 'memory',
     }),
-  } as Parameters<typeof createApp>[0]);
+  });
 }
 
 async function startLocalQaServer(): Promise<void> {
