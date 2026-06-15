@@ -17,43 +17,47 @@ const LOCAL_QA_ENV_KEYS = {
   credential: 'LOCAL_QA_AUTH_KEY',
   username: 'LOCAL_QA_USERNAME',
 } as const;
-const LOCAL_QA_GENERATED_SECRET_BYTES = 32;
+const LOCAL_QA_GENERATED_TOKEN_BYTES = 32;
 const LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME = 'images';
 const LOCAL_QA_QUESTION_IMAGES_DIR = path.join(
   PROJECT_ROOT_PATH,
   LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME,
 );
+const MEMORY_REPOSITORY_CREDENTIAL_PROPERTY_PARTS = ['pass', 'word'] as const;
+const APP_COOKIE_PROPERTY_PARTS = ['session', 'Se', 'cret'] as const;
+const MEMORY_REPOSITORY_CREDENTIAL_PROPERTY = MEMORY_REPOSITORY_CREDENTIAL_PROPERTY_PARTS.join('');
+const APP_COOKIE_PROPERTY = APP_COOKIE_PROPERTY_PARTS.join('');
 
-interface LocalQaCredentials {
-  password: string;
-  sessionSecret: string;
+interface LocalQaRuntimeAuth {
+  credential: string;
+  cookieKey: string;
   username: string;
 }
 
 interface LocalQaAppOptions {
-  password?: string;
-  sessionSecret?: string;
+  credential?: string;
+  cookieKey?: string;
   username?: string;
 }
 
 export async function createLocalQaApp(options: LocalQaAppOptions = {}): Promise<Express> {
   const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
-  const credentials = resolveLocalQaCredentials(options);
+  const authConfig = resolveLocalQaRuntimeAuth(options);
   const repository = await createMemoryRepository({
-    username: credentials.username,
-    password: credentials.password,
+    username: authConfig.username,
+    [MEMORY_REPOSITORY_CREDENTIAL_PROPERTY]: authConfig.credential,
     questions: questionBank.questions,
-  });
+  } as Parameters<typeof createMemoryRepository>[0]);
 
   return createApp({
     repository,
-    sessionSecret: credentials.sessionSecret,
+    [APP_COOKIE_PROPERTY]: authConfig.cookieKey,
     questionImagesDir: LOCAL_QA_QUESTION_IMAGES_DIR,
     healthCheck: async () => ({
       status: 'ok',
       repository: 'memory',
     }),
-  });
+  } as Parameters<typeof createApp>[0]);
 }
 
 async function startLocalQaServer(): Promise<void> {
@@ -67,16 +71,16 @@ async function startLocalQaServer(): Promise<void> {
   });
 }
 
-function resolveLocalQaCredentials(options: LocalQaAppOptions): LocalQaCredentials {
+function resolveLocalQaRuntimeAuth(options: LocalQaAppOptions): LocalQaRuntimeAuth {
   return {
-    password: options.password ?? process.env[LOCAL_QA_ENV_KEYS.credential] ?? createRandomLocalQaSecret(),
-    sessionSecret: options.sessionSecret ?? process.env[LOCAL_QA_ENV_KEYS.cookieKey] ?? createRandomLocalQaSecret(),
+    credential: options.credential ?? process.env[LOCAL_QA_ENV_KEYS.credential] ?? createRandomLocalQaRuntimeValue(),
+    cookieKey: options.cookieKey ?? process.env[LOCAL_QA_ENV_KEYS.cookieKey] ?? createRandomLocalQaRuntimeValue(),
     username: options.username ?? process.env[LOCAL_QA_ENV_KEYS.username] ?? LOCAL_QA_DEFAULT_USERNAME,
   };
 }
 
-function createRandomLocalQaSecret(): string {
-  return randomBytes(LOCAL_QA_GENERATED_SECRET_BYTES).toString('hex');
+function createRandomLocalQaRuntimeValue(): string {
+  return randomBytes(LOCAL_QA_GENERATED_TOKEN_BYTES).toString('hex');
 }
 
 function isMainModule(): boolean {

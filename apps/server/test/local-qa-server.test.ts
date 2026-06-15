@@ -12,20 +12,20 @@ const TEST_QUESTION_IMAGE_CONTENT = Buffer.from(
   'base64',
 );
 const TEST_LOCAL_QA_USERNAME = 'admin';
-const TEST_LOCAL_QA_PASSWORD = 'local-qa-test-pass';
-const TEST_LOCAL_QA_SESSION_SECRET = 'local-qa-test-session-secret';
+const TEST_LOCAL_QA_CREDENTIAL = 'local-qa-test-pass';
+const TEST_LOCAL_QA_COOKIE_KEY = 'local-qa-test-session-secret';
 
 describe('local QA server', () => {
   it('serves authenticated workflows without database environment variables', async () => {
     const app = await createLocalQaApp({
-      password: TEST_LOCAL_QA_PASSWORD,
-      sessionSecret: TEST_LOCAL_QA_SESSION_SECRET,
+      credential: TEST_LOCAL_QA_CREDENTIAL,
+      cookieKey: TEST_LOCAL_QA_COOKIE_KEY,
       username: TEST_LOCAL_QA_USERNAME,
     });
     const agent = request.agent(app);
 
     await agent.post('/api/auth/login')
-      .send({ username: TEST_LOCAL_QA_USERNAME, password: TEST_LOCAL_QA_PASSWORD })
+      .send({ username: TEST_LOCAL_QA_USERNAME, password: TEST_LOCAL_QA_CREDENTIAL })
       .expect(200);
 
     const currentUserResponse = await agent.get('/api/auth/me').expect(200);
@@ -47,8 +47,8 @@ describe('local QA server', () => {
     await writeFile(testQuestionImagePath, TEST_QUESTION_IMAGE_CONTENT);
 
     const app = await createLocalQaApp({
-      password: TEST_LOCAL_QA_PASSWORD,
-      sessionSecret: TEST_LOCAL_QA_SESSION_SECRET,
+      credential: TEST_LOCAL_QA_CREDENTIAL,
+      cookieKey: TEST_LOCAL_QA_COOKIE_KEY,
       username: TEST_LOCAL_QA_USERNAME,
     });
 
