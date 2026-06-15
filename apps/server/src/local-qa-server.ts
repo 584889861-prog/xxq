@@ -82,7 +82,10 @@ function resolveLocalQaServerOptionsFromEnvironment(): LocalQaAppOptions {
   };
 }
 
-function requireLocalQaEnvironmentValue(environmentValue: string | undefined, environmentName: string): string {
+function requireLocalQaEnvironmentValue(
+  environmentValue: string | undefined,
+  environmentName: string,
+): string {
   const trimmedEnvironmentValue = environmentValue?.trim();
   if (!trimmedEnvironmentValue) {
     throw new Error(`Missing required local QA environment variable: ${environmentName}`);
@@ -96,7 +99,7 @@ function isMainModule(): boolean {
 }
 
 if (isMainModule()) {
-  void startLocalQaServer().catch((error: unknown) => {
+  startLocalQaServer().catch((error: unknown) => {
     logger.fatal({ error }, 'xqq-study local QA server failed to start');
     process.exitCode = 1;
   });
