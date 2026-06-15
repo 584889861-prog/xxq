@@ -66,7 +66,10 @@ function resolveLocalQaRuntimeConfig(options: LocalQaAppOptions): LocalQaRuntime
   return {
     cookieValue: options.cookieValue,
     loginValue: options.loginValue,
-    username: options.username ?? requireLocalQaEnvironmentValue(process.env.LOCAL_QA_USERNAME, 'LOCAL_QA_USERNAME'),
+    username: options.username ?? requireLocalQaEnvironmentValue(
+      process.env.LOCAL_QA_USERNAME,
+      'LOCAL_QA_USERNAME',
+    ),
   };
 }
 
@@ -77,7 +80,10 @@ function createRandomLocalQaRuntimeValue(): string {
 function resolveLocalQaServerOptionsFromEnvironment(): LocalQaAppOptions {
   return {
     cookieValue: process.env.LOCAL_QA_COOKIE_VALUE ?? createRandomLocalQaRuntimeValue(),
-    loginValue: requireLocalQaEnvironmentValue(process.env.LOCAL_QA_LOGIN_VALUE, 'LOCAL_QA_LOGIN_VALUE'),
+    loginValue: requireLocalQaEnvironmentValue(
+      process.env.LOCAL_QA_LOGIN_VALUE,
+      'LOCAL_QA_LOGIN_VALUE',
+    ),
     username: requireLocalQaEnvironmentValue(process.env.LOCAL_QA_USERNAME, 'LOCAL_QA_USERNAME'),
   };
 }
