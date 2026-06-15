@@ -1,0 +1,180 @@
+import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import process from 'node:process';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_PROJECT_ROOT = path.resolve(SCRIPT_DIRECTORY, '..', '..');
+const PROJECT_ROOT_ENVIRONMENT_KEY = 'XQQ_STUDY_PROJECT_ROOT';
+const RELEASE_VERSION_ENVIRONMENT_KEY = 'XQQ_STUDY_RELEASE_VERSION';
+const RELEASE_OUTPUT_DIR_ENVIRONMENT_KEY = 'XQQ_STUDY_RELEASE_OUTPUT_DIR';
+const RELEASE_ARCHIVE_ENABLED_ENVIRONMENT_KEY = 'XQQ_STUDY_RELEASE_ARCHIVE_ENABLED';
+const RELEASE_ARCHIVE_NAME_ENVIRONMENT_KEY = 'XQQ_STUDY_RELEASE_ARCHIVE_NAME';
+const RELEASE_STAGING_ROOT_DIRECTORY_NAME = '.release-staging';
+const RELEASE_MANIFEST_FILE_NAME = 'release-manifest.json';
+const DISABLED_FLAG = 'false';
+const REQUIRED_RELEASE_PATHS = [
+  'package.json',
+  'package-lock.json',
+  'apps/server/package.json',
+  'apps/server/dist',
+  'apps/web/package.json',
+  'apps/web/dist',
+  'packages/shared/package.json',
+  'packages/shared/dist',
+  'deploy',
+];
+const IGNORED_DEPLOY_FILE_NAMES = new Set([
+  RELEASE_STAGING_ROOT_DIRECTORY_NAME,
+]);
+const IGNORED_DEPLOY_FILE_EXTENSIONS = [
+  '.tgz',
+  '.tar.gz',
+  '.zip',
+];
+
+try {
+  const projectRoot = resolveProjectRoot();
+  const releaseVersion = resolveReleaseVersion();
+  const releaseOutputDirectory = resolveReleaseOutputDirectory(projectRoot);
+  const archiveEnabled = isArchiveEnabled();
+  const stagingDirectory = path.join(
+    releaseOutputDirectory,
+    RELEASE_STAGING_ROOT_DIRECTORY_NAME,
+    releaseVersion,
+  );
+  const archiveFileName = resolveArchiveFileName(releaseVersion);
+  const archivePath = path.join(releaseOutputDirectory, archiveFileName);
+
+  assertRequiredPaths(projectRoot);
+
+  await rm(stagingDirectory, { force: true, recursive: true });
+  await mkdir(stagingDirectory, { recursive: true });
+  await copyReleasePaths(projectRoot, stagingDirectory);
+
+  const manifest = {
+    releaseVersion,
+    generatedAt: new Date().toISOString(),
+    archiveEnabled,
+    requiredPaths: REQUIRED_RELEASE_PATHS,
+    sourceRoot: projectRoot,
+    stagingDirectory,
+    archivePath: archiveEnabled ? archivePath : undefined,
+  };
+
+  await writeFile(
+    path.join(stagingDirectory, RELEASE_MANIFEST_FILE_NAME),
+    `${JSON.stringify(manifest, null, 2)}\n`,
+  );
+
+  if (archiveEnabled) {
+    createArchive(stagingDirectory, archivePath);
+    process.stdout.write(`Release archive: ${archivePath}\n`);
+  }
+
+  process.stdout.write(`Release staging directory: ${stagingDirectory}\n`);
+} catch (error) {
+  const errorMessage = error instanceof Error ? error.message : String(error);
+  process.stderr.write(`${errorMessage}\n`);
+  process.exitCode = 1;
+}
+
+function resolveProjectRoot() {
+  return path.resolve(readEnvironmentText(PROJECT_ROOT_ENVIRONMENT_KEY) ?? DEFAULT_PROJECT_ROOT);
+}
+
+function resolveReleaseOutputDirectory(projectRoot) {
+  return path.resolve(
+    readEnvironmentText(RELEASE_OUTPUT_DIR_ENVIRONMENT_KEY) ?? path.join(projectRoot, 'deploy'),
+  );
+}
+
+function resolveReleaseVersion() {
+  return readEnvironmentText(RELEASE_VERSION_ENVIRONMENT_KEY) ?? formatTimestampVersion(new Date());
+}
+
+function resolveArchiveFileName(releaseVersion) {
+  return readEnvironmentText(RELEASE_ARCHIVE_NAME_ENVIRONMENT_KEY)
+    ?? `xqq-study-deploy-${releaseVersion}.tgz`;
+}
+
+function isArchiveEnabled() {
+  return readEnvironmentText(RELEASE_ARCHIVE_ENABLED_ENVIRONMENT_KEY) !== DISABLED_FLAG;
+}
+
+function readEnvironmentText(environmentKey) {
+  const environmentValue = process.env[environmentKey]?.trim();
+  return environmentValue || undefined;
+}
+
+function assertRequiredPaths(projectRoot) {
+  const missingPaths = REQUIRED_RELEASE_PATHS.filter((relativePath) => {
+    return !existsSync(path.join(projectRoot, relativePath));
+  });
+
+  if (missingPaths.length > 0) {
+    throw new Error(`release artifact is missing required paths: ${missingPaths.join(', ')}`);
+  }
+}
+
+async function copyReleasePaths(projectRoot, stagingDirectory) {
+  for (const relativePath of REQUIRED_RELEASE_PATHS) {
+    const sourcePath = path.join(projectRoot, relativePath);
+    const destinationPath = path.join(stagingDirectory, relativePath);
+    await mkdir(path.dirname(destinationPath), { recursive: true });
+
+    if (relativePath === 'deploy') {
+      await copyDeployDirectory(sourcePath, destinationPath);
+      continue;
+    }
+
+    await cp(sourcePath, destinationPath, { recursive: true });
+  }
+}
+
+async function copyDeployDirectory(sourceDirectory, destinationDirectory) {
+  await mkdir(destinationDirectory, { recursive: true });
+  const deployEntries = await readdir(sourceDirectory, { withFileTypes: true });
+
+  for (const deployEntry of deployEntries) {
+    if (!shouldCopyDeployEntry(deployEntry.name)) {
+      continue;
+    }
+
+    await cp(
+      path.join(sourceDirectory, deployEntry.name),
+      path.join(destinationDirectory, deployEntry.name),
+      { recursive: deployEntry.isDirectory() },
+    );
+  }
+}
+
+function shouldCopyDeployEntry(entryName) {
+  if (IGNORED_DEPLOY_FILE_NAMES.has(entryName)) {
+    return false;
+  }
+
+  return !IGNORED_DEPLOY_FILE_EXTENSIONS.some((extension) => entryName.endsWith(extension));
+}
+
+function createArchive(stagingDirectory, archivePath) {
+  execFileSync('tar', ['-czf', archivePath, '-C', stagingDirectory, '.'], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+}
+
+function formatTimestampVersion(date) {
+  const year = date.getFullYear();
+  const month = padDatePart(date.getMonth() + 1);
+  const day = padDatePart(date.getDate());
+  const hour = padDatePart(date.getHours());
+  const minute = padDatePart(date.getMinutes());
+  const second = padDatePart(date.getSeconds());
+  return `${year}${month}${day}-${hour}${minute}${second}`;
+}
+
+function padDatePart(value) {
+  return String(value).padStart(2, '0');
+}
