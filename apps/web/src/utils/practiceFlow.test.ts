@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { StudyQuestion } from '../api/client';
 import {
   createQuestionNavigationItems,
+  getCorrectAnswerAutoAdvanceDelayMs,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
   shouldRenderPracticeStatusNotice,
@@ -59,6 +60,10 @@ describe('practice flow helpers', () => {
   it('does not render the range notice as a dismissible status message', () => {
     expect(shouldRenderPracticeStatusNotice('range')).toBe(false);
     expect(shouldRenderPracticeStatusNotice('answer')).toBe(true);
+  });
+
+  it('advances immediately after a correct answer', () => {
+    expect(getCorrectAnswerAutoAdvanceDelayMs()).toBe(0);
   });
 });
 

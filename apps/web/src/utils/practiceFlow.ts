@@ -11,6 +11,8 @@ export type PracticeQuestionNavigationItem = {
   isWrong: boolean;
 };
 
+const CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS = 0;
+
 export function createQuestionNavigationItems(
   questions: StudyQuestion[],
   answeredQuestions: Record<number, StudyQuestion>,
@@ -68,4 +70,8 @@ export function shouldAutoSubmitAnswerSelection(input: {
 
 export function shouldRenderPracticeStatusNotice(source: string | undefined): boolean {
   return source !== 'range';
+}
+
+export function getCorrectAnswerAutoAdvanceDelayMs(): number {
+  return CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS;
 }

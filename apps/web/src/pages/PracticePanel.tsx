@@ -3,7 +3,6 @@ import { type ReactNode, type TouchEvent, useEffect, useMemo, useRef, useState }
 import {
   BookOutlined,
   CheckCircleOutlined,
-  ClockCircleOutlined,
   ClearOutlined,
   FlagOutlined,
   FormOutlined,
@@ -45,7 +44,6 @@ import {
   NEXT_QUESTION_SHORTCUT_KEYS,
   PREVIOUS_QUESTION_SHORTCUT_KEYS,
   SPEED_ANSWER_KEYS,
-  SPEED_MODE_NEXT_DELAY_MS,
 } from '../appConstants';
 import { QUESTION_BANK_CONSTANTS } from '../constants';
 import { EmptyPanel } from '../components/EmptyPanel';
@@ -72,6 +70,7 @@ import {
 import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
 import {
   createQuestionNavigationItems,
+  getCorrectAnswerAutoAdvanceDelayMs,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
   shouldRenderPracticeStatusNotice,
@@ -174,7 +173,6 @@ const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
 const MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX = 72;
 const MOBILE_QUESTION_SHEET_PAGE_SIZE = 120;
 const PRACTICE_QUESTION_COUNTDOWN_SECONDS = 90;
-const AUTO_ADVANCE_RESULT_HOLD_MS = 1_800;
 const QUESTION_NUMBER_INPUT_MAX = QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
 const PRACTICE_VIEWPORT_SCROLL_RESET_POSITION = 0;
 const DESKTOP_PRACTICE_SCROLL_CONTAINER_SELECTOR = '.proAppShell .ant-pro-layout-content';
@@ -587,14 +585,22 @@ export function PracticePanel({
       questionId: answeredQuestionForReview.id,
       questionNumber: answeredQuestionForReview.questionNumber,
     };
+    const autoAdvanceDelayMs = getCorrectAnswerAutoAdvanceDelayMs();
+    if (autoAdvanceDelayMs <= 0) {
+      setPendingAutoAdvanceQuestionId(null);
+      setLastAutoAdvanceReviewEntry(reviewEntry);
+      message.success('答对了');
+      goToQuestion(nextQuestionIndex);
+      return;
+    }
     setPendingAutoAdvanceQuestionId(answeredQuestionForReview.id);
-    message.success('答对了，短暂停留后进入下一题');
+    message.success('答对了');
     autoAdvanceTimerIdRef.current = window.setTimeout(() => {
       autoAdvanceTimerIdRef.current = null;
       setPendingAutoAdvanceQuestionId(null);
       setLastAutoAdvanceReviewEntry(reviewEntry);
       goToQuestion(nextQuestionIndex, { keepScheduledAutoAdvance: true });
-    }, AUTO_ADVANCE_RESULT_HOLD_MS);
+    }, autoAdvanceDelayMs);
   }
 
   function returnToAutoAdvancedQuestion() {
@@ -698,8 +704,12 @@ export function PracticePanel({
       }
       refreshDashboardInBackground();
       if (options.advanceAfterSubmit) {
-        showAnswerResultMessage(response.result.isCorrect, getAdjacentQuestionIndex(1) !== null);
-        window.setTimeout(goToNextQuestionOrFinish, SPEED_MODE_NEXT_DELAY_MS);
+        if (response.result.isCorrect) {
+          message.success('答对了');
+          goToNextQuestionOrFinish();
+          return;
+        }
+        showWrongAnswerExplanation();
         return;
       }
       if (response.result.isCorrect && (isSpeedMode || practiceSettings.autoAdvanceOnCorrect)) {
@@ -707,8 +717,7 @@ export function PracticePanel({
         return;
       }
       if (!response.result.isCorrect && practiceSettings.revealAnswerOnWrong) {
-        message.warning('答错了，先看答案和解析');
-        setIsAnswerDrawerOpen(isMobile);
+        showWrongAnswerExplanation();
         return;
       }
       if (answerMode === 'immediate') {
@@ -726,12 +735,11 @@ export function PracticePanel({
     }
   }
 
-  function showAnswerResultMessage(isCorrect: boolean, willAdvance: boolean): void {
-    if (isCorrect) {
-      message.success(willAdvance ? '答对了，已保存并进入下一题' : '答对了');
-      return;
-    }
-    message.warning(willAdvance ? '答错了，已保存并进入下一题' : '答错了');
+  function showWrongAnswerExplanation(): void {
+    message.warning('答错了，先看答案和解析');
+    setIsAnswerRevealed(true);
+    setIsExplanationRevealed(true);
+    setIsAnswerDrawerOpen(true);
   }
 
   async function refreshCurrentPracticeQueue(
@@ -1501,12 +1509,6 @@ export function PracticePanel({
         subtitle={`题号 #${displayQuestion.questionNumber} · 位置 ${currentDisplayPosition || currentIndex + 1}/${displayTotalCount || practiceState.questions.length}`}
         action={(
           <div className="practiceHeaderActions">
-            <span className={countdownRemainingSeconds > 0 ? 'timer practiceTimerGroup' : 'timer practiceTimerGroup timeout'}>
-              <ClockCircleOutlined />
-              <span className="practiceTimerValue practiceTimerElapsed">{timerLabel}</span>
-              <span className="practiceTimerSeparator" aria-hidden="true">·</span>
-              <span className="practiceTimerValue practiceTimerCountdown">{countdownLabel}</span>
-            </span>
             <ProgressPill value={currentPositionPercent} />
           </div>
         )}
@@ -1637,7 +1639,6 @@ export function PracticePanel({
           {currentAnswerResult && (
             <AnswerResultPanel
               isCorrect={currentAnswerResult.isCorrect}
-              isAutoAdvancing={pendingAutoAdvanceQuestionId === displayQuestion.id}
               hasNextQuestion={hasNextQuestionInCurrentRange}
               finishActionLabel={answerResultFinishActionLabel}
               onContinue={goToNextQuestionOrFinish}
@@ -1990,6 +1991,7 @@ export function PracticePanel({
           countdownLabel={countdownLabel}
           isCountdownExpired={countdownRemainingSeconds === 0}
           compact
+          showTimer={false}
         />
         <QuestionAnswerPanel
           question={displayQuestion}
@@ -2019,6 +2021,7 @@ export function PracticePanel({
           countdownLabel={countdownLabel}
           isCountdownExpired={countdownRemainingSeconds === 0}
           compact
+          showTimer={false}
         />
         {mobileQuestionSheetPageCount > 1 && (
           <div className="mobileQuestionSheetPager" aria-label="移动端题号导航分页">
@@ -2099,7 +2102,6 @@ function scrollElementIntoContainerView(element: HTMLElement, container: HTMLEle
 
 function AnswerResultPanel({
   isCorrect,
-  isAutoAdvancing,
   hasNextQuestion,
   finishActionLabel,
   onContinue,
@@ -2107,18 +2109,15 @@ function AnswerResultPanel({
   onRevealAnswer,
 }: {
   isCorrect: boolean;
-  isAutoAdvancing: boolean;
   hasNextQuestion: boolean;
   finishActionLabel: string;
   onContinue: () => void;
   onFinish: () => void;
   onRevealAnswer: () => void;
 }) {
-  const resultDescription = isAutoAdvancing
-    ? '短暂停留后自动进入下一题，也可以先看解析。'
-    : hasNextQuestion
-      ? '已保存本题结果，可查看解析或继续下一题。'
-      : '已保存本题结果，可查看解析或结束当前题组。';
+  const resultDescription = hasNextQuestion
+    ? '已保存本题结果，可查看解析或继续下一题。'
+    : '已保存本题结果，可查看解析或结束当前题组。';
 
   return (
     <div className={isCorrect ? 'answerResultPanel correct' : 'answerResultPanel wrong'}>
@@ -2425,6 +2424,7 @@ function PracticeNavigationPanel({
 function QuestionContextBar({
   actions,
   compact = false,
+  showTimer = true,
   question,
   currentDisplayPosition,
   displayTotalCount,
@@ -2434,6 +2434,7 @@ function QuestionContextBar({
 }: {
   actions?: ReactNode;
   compact?: boolean;
+  showTimer?: boolean;
   question: StudyQuestion;
   currentDisplayPosition: number;
   displayTotalCount: number;
@@ -2448,8 +2449,12 @@ function QuestionContextBar({
           <strong>#{question.questionNumber}</strong>
           <span>{currentDisplayPosition}/{displayTotalCount}</span>
           <span>{question.type}</span>
-          <span className="questionElapsedTime">{timerLabel}</span>
-          <span className={isCountdownExpired ? 'questionCountdown expired' : 'questionCountdown'}>{countdownLabel}</span>
+          {showTimer && (
+            <>
+              <span className="questionElapsedTime">{timerLabel}</span>
+              <span className={isCountdownExpired ? 'questionCountdown expired' : 'questionCountdown'}>{countdownLabel}</span>
+            </>
+          )}
         </div>
         {actions && <div className="questionContextActions">{actions}</div>}
       </div>
