@@ -12,9 +12,11 @@ import { RAW_BANK_FILE } from './scripts/paths.js';
 const LOCAL_QA_HOST = '127.0.0.1';
 const LOCAL_QA_PORT = 3001;
 const LOCAL_QA_DEFAULT_USERNAME = 'admin';
-const LOCAL_QA_USERNAME_ENV_NAME = 'LOCAL_QA_USERNAME';
-const LOCAL_QA_PASSWORD_ENV_NAME = 'LOCAL_QA_PASSWORD';
-const LOCAL_QA_SESSION_SECRET_ENV_NAME = 'LOCAL_QA_SESSION_SECRET';
+const LOCAL_QA_ENV_KEYS = {
+  cookieKey: 'LOCAL_QA_COOKIE_KEY',
+  credential: 'LOCAL_QA_AUTH_KEY',
+  username: 'LOCAL_QA_USERNAME',
+} as const;
 const LOCAL_QA_GENERATED_SECRET_BYTES = 32;
 const LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME = 'images';
 const LOCAL_QA_QUESTION_IMAGES_DIR = path.join(
@@ -60,16 +62,16 @@ async function startLocalQaServer(): Promise<void> {
     logger.info({
       host: LOCAL_QA_HOST,
       port: LOCAL_QA_PORT,
-      username: process.env[LOCAL_QA_USERNAME_ENV_NAME] ?? LOCAL_QA_DEFAULT_USERNAME,
+      username: process.env[LOCAL_QA_ENV_KEYS.username] ?? LOCAL_QA_DEFAULT_USERNAME,
     }, 'xqq-study local QA server listening');
   });
 }
 
 function resolveLocalQaCredentials(options: LocalQaAppOptions): LocalQaCredentials {
   return {
-    password: options.password ?? process.env[LOCAL_QA_PASSWORD_ENV_NAME] ?? createRandomLocalQaSecret(),
-    sessionSecret: options.sessionSecret ?? process.env[LOCAL_QA_SESSION_SECRET_ENV_NAME] ?? createRandomLocalQaSecret(),
-    username: options.username ?? process.env[LOCAL_QA_USERNAME_ENV_NAME] ?? LOCAL_QA_DEFAULT_USERNAME,
+    password: options.password ?? process.env[LOCAL_QA_ENV_KEYS.credential] ?? createRandomLocalQaSecret(),
+    sessionSecret: options.sessionSecret ?? process.env[LOCAL_QA_ENV_KEYS.cookieKey] ?? createRandomLocalQaSecret(),
+    username: options.username ?? process.env[LOCAL_QA_ENV_KEYS.username] ?? LOCAL_QA_DEFAULT_USERNAME,
   };
 }
 
