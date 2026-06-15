@@ -11,6 +11,7 @@ export const NEXT_QUESTION_SHORTCUT_KEYS = [NEXT_QUESTION_SHORTCUT_KEY, 'ARROWDO
 export const PREVIOUS_QUESTION_SHORTCUT_KEYS = [PREVIOUS_QUESTION_SHORTCUT_KEY, 'ARROWUP'] as const;
 export const ANSWER_SUBMIT_SHORTCUT_KEY = 'ENTER';
 export const KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR = 'input, textarea, select';
+export const ANSWER_CHOICE_GROUP_SELECTOR = '.answerChoiceGroup';
 export const SPEED_MODE_NEXT_DELAY_MS = 180;
 export const REVIEW_INTERVAL_TEXT = '当天 / 1天 / 3天 / 7天 / 15天 / 30天';
 export const OPTION_LABEL_CODE_OFFSET = 'A'.charCodeAt(0);

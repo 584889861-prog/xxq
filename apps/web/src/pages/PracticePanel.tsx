@@ -63,6 +63,7 @@ import {
   getNormalizedKeyboardKey,
   formatDuration,
   hasSelectedAnswer,
+  isKeyboardEventFromAnswerChoiceControl,
   isKeyboardEventFromTextInput,
   speakText,
 } from '../utils/questionHelpers';
@@ -449,6 +450,10 @@ export function PracticePanel({
       || SPEED_ANSWER_KEYS.includes(normalizedKey as (typeof SPEED_ANSWER_KEYS)[number]);
 
     if (!isPracticeShortcut) {
+      return;
+    }
+
+    if ((isNextQuestionShortcut || isPreviousQuestionShortcut) && isKeyboardEventFromAnswerChoiceControl(event)) {
       return;
     }
 

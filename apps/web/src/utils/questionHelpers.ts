@@ -1,6 +1,7 @@
 
 import type { StudyQuestion } from '../api/client';
 import {
+  ANSWER_CHOICE_GROUP_SELECTOR,
   CHART_PERCENT_MAX,
   CHART_PERCENT_MIN,
   KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR,
@@ -12,6 +13,11 @@ import type { AiSimilarQuestionDraft } from '../types';
 export function isKeyboardEventFromTextInput(event: KeyboardEvent): boolean {
   return event.target instanceof HTMLElement
     && Boolean(event.target.closest(KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR));
+}
+
+export function isKeyboardEventFromAnswerChoiceControl(event: KeyboardEvent): boolean {
+  return event.target instanceof HTMLElement
+    && Boolean(event.target.closest(ANSWER_CHOICE_GROUP_SELECTOR));
 }
 
 export function getNormalizedKeyboardKey(event: KeyboardEvent): string {
