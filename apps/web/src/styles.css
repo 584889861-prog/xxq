@@ -3605,6 +3605,22 @@ section {
   color: #047857;
 }
 
+.questionContextBar .questionElapsedTime,
+.questionContextBar .questionCountdown {
+  justify-content: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.questionContextBar .questionElapsedTime {
+  min-width: 78px;
+}
+
+.questionContextBar .questionCountdown {
+  min-width: 98px;
+}
+
 .questionMetaStrip {
   display: flex;
   flex-wrap: wrap;
@@ -3659,6 +3675,32 @@ section {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.practiceTimerGroup {
+  min-width: 232px;
+  justify-content: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.practiceTimerValue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.practiceTimerElapsed {
+  min-width: 70px;
+}
+
+.practiceTimerCountdown {
+  min-width: 92px;
+}
+
+.practiceTimerSeparator {
+  flex: 0 0 auto;
 }
 
 .timer.timeout,

@@ -1501,8 +1501,11 @@ export function PracticePanel({
         subtitle={`题号 #${displayQuestion.questionNumber} · 位置 ${currentDisplayPosition || currentIndex + 1}/${displayTotalCount || practiceState.questions.length}`}
         action={(
           <div className="practiceHeaderActions">
-            <span className={countdownRemainingSeconds > 0 ? 'timer' : 'timer timeout'}>
-              <ClockCircleOutlined /> {timerLabel} · {countdownLabel}
+            <span className={countdownRemainingSeconds > 0 ? 'timer practiceTimerGroup' : 'timer practiceTimerGroup timeout'}>
+              <ClockCircleOutlined />
+              <span className="practiceTimerValue practiceTimerElapsed">{timerLabel}</span>
+              <span className="practiceTimerSeparator" aria-hidden="true">·</span>
+              <span className="practiceTimerValue practiceTimerCountdown">{countdownLabel}</span>
             </span>
             <ProgressPill value={currentPositionPercent} />
           </div>
@@ -2445,7 +2448,7 @@ function QuestionContextBar({
           <strong>#{question.questionNumber}</strong>
           <span>{currentDisplayPosition}/{displayTotalCount}</span>
           <span>{question.type}</span>
-          <span>{timerLabel}</span>
+          <span className="questionElapsedTime">{timerLabel}</span>
           <span className={isCountdownExpired ? 'questionCountdown expired' : 'questionCountdown'}>{countdownLabel}</span>
         </div>
         {actions && <div className="questionContextActions">{actions}</div>}
