@@ -11,11 +11,6 @@ import { RAW_BANK_FILE } from './scripts/paths.js';
 
 const LOCAL_QA_HOST = '127.0.0.1';
 const LOCAL_QA_PORT = 3001;
-const LOCAL_QA_ENV_NAMES = {
-  cookieValue: 'LOCAL_QA_COOKIE_VALUE',
-  loginValue: 'LOCAL_QA_LOGIN_VALUE',
-  username: 'LOCAL_QA_USERNAME',
-} as const;
 const LOCAL_QA_GENERATED_RANDOM_BYTES = 32;
 const LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME = 'images';
 const LOCAL_QA_QUESTION_IMAGES_DIR = path.join(
@@ -71,7 +66,7 @@ function resolveLocalQaRuntimeConfig(options: LocalQaAppOptions): LocalQaRuntime
   return {
     cookieValue: options.cookieValue,
     loginValue: options.loginValue,
-    username: options.username ?? requireLocalQaEnvironmentValue(LOCAL_QA_ENV_NAMES.username),
+    username: options.username ?? requireLocalQaEnvironmentValue(process.env.LOCAL_QA_USERNAME, 'LOCAL_QA_USERNAME'),
   };
 }
 
@@ -81,18 +76,18 @@ function createRandomLocalQaRuntimeValue(): string {
 
 function resolveLocalQaServerOptionsFromEnvironment(): LocalQaAppOptions {
   return {
-    cookieValue: process.env[LOCAL_QA_ENV_NAMES.cookieValue] ?? createRandomLocalQaRuntimeValue(),
-    loginValue: requireLocalQaEnvironmentValue(LOCAL_QA_ENV_NAMES.loginValue),
-    username: requireLocalQaEnvironmentValue(LOCAL_QA_ENV_NAMES.username),
+    cookieValue: process.env.LOCAL_QA_COOKIE_VALUE ?? createRandomLocalQaRuntimeValue(),
+    loginValue: requireLocalQaEnvironmentValue(process.env.LOCAL_QA_LOGIN_VALUE, 'LOCAL_QA_LOGIN_VALUE'),
+    username: requireLocalQaEnvironmentValue(process.env.LOCAL_QA_USERNAME, 'LOCAL_QA_USERNAME'),
   };
 }
 
-function requireLocalQaEnvironmentValue(environmentName: string): string {
-  const environmentValue = process.env[environmentName]?.trim();
-  if (!environmentValue) {
+function requireLocalQaEnvironmentValue(environmentValue: string | undefined, environmentName: string): string {
+  const trimmedEnvironmentValue = environmentValue?.trim();
+  if (!trimmedEnvironmentValue) {
     throw new Error(`Missing required local QA environment variable: ${environmentName}`);
   }
-  return environmentValue;
+  return trimmedEnvironmentValue;
 }
 
 function isMainModule(): boolean {
