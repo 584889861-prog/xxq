@@ -16,13 +16,17 @@ const PRACTICE_SETTINGS_STORAGE_KEY = 'xqq-study.practice-settings';
 const PRACTICE_SETTINGS_VERSION = 3;
 
 export function loadPracticeSettings(): PracticeSettings {
+  return loadSavedPracticeSettings() ?? DEFAULT_PRACTICE_SETTINGS;
+}
+
+export function loadSavedPracticeSettings(): PracticeSettings | null {
   if (typeof window === 'undefined') {
-    return DEFAULT_PRACTICE_SETTINGS;
+    return null;
   }
   try {
     const rawSettings = window.localStorage.getItem(PRACTICE_SETTINGS_STORAGE_KEY);
     if (!rawSettings) {
-      return DEFAULT_PRACTICE_SETTINGS;
+      return null;
     }
     const parsedSettings = JSON.parse(rawSettings) as Partial<PracticeSettings> & { version?: number };
     const shouldUseStoredAutoAdvanceSetting = parsedSettings.version === PRACTICE_SETTINGS_VERSION;
@@ -36,7 +40,7 @@ export function loadPracticeSettings(): PracticeSettings {
       batchSize: normalizePracticeBatchSize(parsedSettings.batchSize),
     };
   } catch {
-    return DEFAULT_PRACTICE_SETTINGS;
+    return null;
   }
 }
 

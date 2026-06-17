@@ -3556,20 +3556,39 @@ section {
   box-shadow: none;
 }
 
-.questionContextBar > div {
+.questionContextHeader {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.questionContextMeta,
+.questionContextActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
-.questionContextBar strong {
+.questionContextActions {
+  justify-content: flex-end;
+}
+
+.questionContextActions .ant-btn {
+  min-height: 30px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.questionContextMeta strong {
   color: #16736f;
   font-size: 17px;
   line-height: 1;
 }
 
-.questionContextBar span {
+.questionContextMeta > span {
   min-height: 24px;
   display: inline-flex;
   align-items: center;
@@ -3586,12 +3605,20 @@ section {
   color: #047857;
 }
 
-.questionContextBar p {
-  margin: 0;
-  color: #17212b;
-  font-size: 14px;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
+.questionContextBar .questionElapsedTime,
+.questionContextBar .questionCountdown {
+  justify-content: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.questionContextBar .questionElapsedTime {
+  min-width: 78px;
+}
+
+.questionContextBar .questionCountdown {
+  min-width: 98px;
 }
 
 .questionMetaStrip {
@@ -3612,9 +3639,23 @@ section {
   font-weight: 700;
 }
 
+.inlineHelpIcon {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  color: #617083;
+  font-size: 13px;
+  cursor: help;
+}
+
+.inlineHelpIcon:focus-visible {
+  outline: 2px solid #16736f;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
 .tagLine em,
-.progressPill,
-.timer {
+.progressPill {
   min-height: 28px;
   display: inline-flex;
   align-items: center;
@@ -3635,7 +3676,6 @@ section {
   gap: 8px;
 }
 
-.timer.timeout,
 .questionContextBar .questionCountdown.expired {
   background: #fff1f2;
   color: #be123c;
@@ -4177,6 +4217,9 @@ section {
 }
 
 .practiceModeIdentity strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #17212b;
   font-size: 16px;
   line-height: 1.2;
@@ -4211,6 +4254,12 @@ section {
   background: #ffffff;
   color: #17212b;
   font-weight: 700;
+}
+
+.practiceSwitchGrid label > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .practiceBatchSizePanel {
@@ -4736,6 +4785,7 @@ section {
   min-height: 28px;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   border-radius: 999px;
   padding: 4px 10px;
   background: #e8eff4;
@@ -5962,7 +6012,6 @@ section {
 .dark .questionMeta .ant-tag,
 .dark .tagLine em,
 .dark .progressPill,
-.dark .timer,
 .dark .memoryStrip span,
 .dark .maskedBlock,
 .dark .reversePrompt,
@@ -6032,7 +6081,7 @@ section {
   color: #e6edf3;
 }
 
-.dark .questionContextBar span {
+.dark .questionContextMeta > span {
   background: #22303d;
   color: #d8e3ec;
 }
@@ -6042,19 +6091,21 @@ section {
   color: #7dd3c7;
 }
 
-.dark .timer.timeout,
 .dark .questionContextBar .questionCountdown.expired {
   background: #431923;
   color: #fda4af;
 }
 
-.dark .questionContextBar p,
 .dark .memorizeMasteryPrompt span,
 .dark .secondaryPanelHeader span {
   color: #e6edf3;
 }
 
 .dark .secondaryPanelHeader small {
+  color: #9fb1c3;
+}
+
+.dark .inlineHelpIcon {
   color: #9fb1c3;
 }
 
@@ -6331,10 +6382,18 @@ section {
 }
 
 .wrongRuleStrip {
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 10px;
   margin-bottom: 0;
   background: #f8fbfd;
+}
+
+.wrongRuleStrip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .wrongBookMasteryRuleGrid {
@@ -7311,16 +7370,12 @@ section {
     padding: 9px 10px;
   }
 
-  .questionContextBar p {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 13px;
+  .questionContextHeader {
+    grid-template-columns: 1fr;
   }
 
-  .practiceQuestionColumn > .questionContextBar p {
-    display: none;
+  .questionContextActions {
+    justify-content: flex-start;
   }
 
   .questionContextBar.compact {

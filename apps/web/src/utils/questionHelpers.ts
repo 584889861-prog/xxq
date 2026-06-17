@@ -10,9 +10,34 @@ import {
 } from '../appConstants';
 import type { AiSimilarQuestionDraft } from '../types';
 
+const NON_TEXT_INPUT_TYPES = new Set([
+  'button',
+  'checkbox',
+  'color',
+  'file',
+  'image',
+  'radio',
+  'range',
+  'reset',
+  'submit',
+]);
+
 export function isKeyboardEventFromTextInput(event: KeyboardEvent): boolean {
-  return event.target instanceof HTMLElement
-    && Boolean(event.target.closest(KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR));
+  if (!(event.target instanceof HTMLElement)) {
+    return false;
+  }
+
+  const ignoredTarget = event.target.closest(KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR);
+  if (!(ignoredTarget instanceof HTMLElement)) {
+    return false;
+  }
+
+  if (ignoredTarget.tagName.toUpperCase() !== 'INPUT') {
+    return true;
+  }
+
+  const inputType = ignoredTarget.getAttribute('type')?.toLowerCase() ?? 'text';
+  return !NON_TEXT_INPUT_TYPES.has(inputType);
 }
 
 export function isKeyboardEventFromAnswerChoiceControl(event: KeyboardEvent): boolean {

@@ -17,6 +17,7 @@ import {
 import { AUTH_EXPIRED_MESSAGE_DURATION_SECONDS, AUTH_EXPIRED_MESSAGE_KEY } from '../appConstants';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS } from '../constants';
 import type { ExamStartOptions, ExamState, PracticeMode, PracticeRunMode, PracticeState, ViewName } from '../types';
+import { loadSavedPracticeSettings } from '../utils/practiceSettings';
 import { useAppFeedback } from './useAppFeedback';
 
 interface UseAppControllerOptions {
@@ -209,7 +210,12 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setPendingPracticeView(viewName);
     setIsStartingPractice(true);
     onViewChange?.(viewName);
-    const defaultPracticeLimit = getDefaultPracticeLimit(mode, publicConfig, profileSettings);
+    const defaultPracticeLimit = getDefaultPracticeLimit(
+      mode,
+      publicConfig,
+      profileSettings,
+      loadSavedPracticeSettings()?.batchSize,
+    );
     try {
       const response = await apiRequest<{ session: PracticeSession; questions?: StudyQuestion[] }>('/api/practice/sessions', {
         method: 'POST',
@@ -434,9 +440,13 @@ function getDefaultPracticeLimit(
   mode: PracticeMode,
   publicConfig: PublicAppConfig | null,
   profileSettings: UserProfileSettings | null,
+  storedPracticeBatchSize: number | undefined,
 ): number {
   const practiceConfig = publicConfig?.practice;
-  const profileBatchSize = profileSettings?.defaultBatchSize ?? practiceConfig?.defaultBatchSize ?? PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
+  const profileBatchSize = storedPracticeBatchSize
+    || profileSettings?.defaultBatchSize
+    || practiceConfig?.defaultBatchSize
+    || PRACTICE_LIMITS.DEFAULT_BATCH_SIZE;
   if (mode === 'sequential') {
     return profileBatchSize;
   }
