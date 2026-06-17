@@ -8,7 +8,7 @@ import { LOGIN_SCHEMA } from '../schemas/auth.schema.js';
 import { CONTENT_SCHEMA } from '../schemas/common.schema.js';
 import { CREATE_EXAM_SCHEMA, SUBMIT_EXAM_SCHEMA } from '../schemas/exam.schema.js';
 import { CREATE_PRACTICE_SCHEMA, SUBMIT_ANSWER_SCHEMA } from '../schemas/practice.schema.js';
-import { SEARCH_QUESTIONS_SCHEMA, UPDATE_QUESTION_SCHEMA, UPDATE_STATE_SCHEMA } from '../schemas/question.schema.js';
+import { GPT_QUESTION_IMAGES_QUERY_SCHEMA, SEARCH_QUESTIONS_SCHEMA, UPDATE_QUESTION_SCHEMA, UPDATE_STATE_SCHEMA } from '../schemas/question.schema.js';
 import { AI_STUDY_PLAN_SCHEMA, STUDY_PLAN_SCHEMA } from '../schemas/study-plan.schema.js';
 
 extendZodWithOpenApi(z);
@@ -28,6 +28,7 @@ const TAGS = {
   stats: 'Stats',
   studyPlan: 'StudyPlan',
   ai: 'AI',
+  gpt: 'GPT',
 } as const;
 
 const SESSION_SECURITY = [{ SessionCookie: [] as string[] }];
@@ -49,6 +50,7 @@ export function createOpenApiDocument(): OpenAPIObject {
   registerExamPaths(registry, schemas);
   registerStatsPaths(registry, schemas);
   registerStudyPlanPaths(registry, schemas);
+  registerGptPaths(registry, schemas);
   registerAiPaths(registry, schemas);
 
   const generator = new OpenApiGeneratorV3(registry.definitions);
@@ -144,6 +146,17 @@ function registerSchemas(registry: OpenAPIRegistry) {
     })),
     loginRequest: registry.register('LoginRequest', LOGIN_SCHEMA),
     okResponse: registry.register('OkResponse', z.object({ ok: z.boolean() })),
+    gptQuestionImagesQuery: registry.register('GptQuestionImagesQuery', GPT_QUESTION_IMAGES_QUERY_SCHEMA),
+    gptQuestionImagesResponse: registry.register('GptQuestionImagesResponse', z.object({
+      questionId: z.number().int().positive().openapi({ description: '题目 ID。' }),
+      questionNumber: z.number().int().positive().openapi({ description: '题号。' }),
+      images: z.array(z.object({
+        field: z.string().openapi({ description: '图片归属字段，例如 questionHtml、answerHtml、explanationHtml 或 option:A。' }),
+        fileName: z.string().openapi({ description: '题图文件名。' }),
+        publicPath: z.string().openapi({ description: '站内公开图片路径。' }),
+        url: z.string().url().openapi({ description: 'GPT 可直接读取的绝对图片 URL。' }),
+      })),
+    })),
     questionListResponse: registry.register('QuestionListResponse', z.object({
       questions: z.array(unknownObjectSchema),
     })),
@@ -503,6 +516,22 @@ function registerStudyPlanPaths(registry: OpenAPIRegistry, schemas: ReturnType<t
     responses: {
       200: jsonResponse('今日任务', schemas.studyPlanTaskResponse),
       401: jsonResponse('未登录', schemas.errorResponse),
+    },
+  });
+}
+
+function registerGptPaths(registry: OpenAPIRegistry, schemas: ReturnType<typeof registerSchemas>): void {
+  registerPublicPath(registry, {
+    method: 'get',
+    path: '/api/gpt/question-images',
+    tags: [TAGS.gpt],
+    summary: '获取题目图片 URL',
+    description: '公开只读接口，按题目 ID 返回该题关联图片的绝对 URL，供 GPT 工具调用。',
+    request: { query: schemas.gptQuestionImagesQuery },
+    responses: {
+      200: jsonResponse('题目图片 URL 列表', schemas.gptQuestionImagesResponse),
+      400: jsonResponse('参数校验失败', schemas.validationErrorResponse),
+      404: jsonResponse('题目不存在', schemas.errorResponse),
     },
   });
 }

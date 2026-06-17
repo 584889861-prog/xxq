@@ -18,6 +18,10 @@ export const SEARCH_QUESTIONS_SCHEMA = z.object({
   offset: z.coerce.number().int().min(0).optional(),
 });
 
+export const GPT_QUESTION_IMAGES_QUERY_SCHEMA = z.object({
+  questionId: z.coerce.number().int().positive(),
+});
+
 export const QUESTION_IMAGE_SCHEMA = z.object({
   field: z.string().regex(/^(questionHtml|answerHtml|explanationHtml|option:[A-Z0-9_-]+)$/u),
   url: z.string().url(),

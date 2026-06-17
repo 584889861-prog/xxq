@@ -21,7 +21,15 @@ const TEST_QUESTIONS: Question[] = [
     explanation: 'IPSec 提供加密隧道能力。',
     explanationHtml: '',
     answerConstraint: null,
-    images: []
+    images: [
+      {
+        field: 'questionHtml',
+        url: 'https://img.xiaoqiqiao.com/tiku/1337/test-question.png',
+        relativePath: 'images/test-question.png',
+        localPath: '',
+        publicPath: '/question-images/test-question.png',
+      }
+    ]
   },
   {
     questionNumber: 2,
@@ -98,6 +106,10 @@ describe('api', () => {
     expect(documentResponse.body.openapi).toBe('3.0.0');
     expect(documentResponse.body.paths['/api/auth/login'].post.requestBody).toBeDefined();
     expect(documentResponse.body.paths['/api/questions/{id}/state'].patch.security).toEqual([{ SessionCookie: [] }]);
+    expect(documentResponse.body.paths['/api/gpt/question-images'].get.security).toEqual([]);
+    expect(documentResponse.body.paths['/api/gpt/question-images'].get.parameters).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'questionId', in: 'query', required: true }),
+    ]));
     expect(documentResponse.body.components.securitySchemes.SessionCookie.in).toBe('cookie');
     expect(documentResponse.body.components.schemas.StatsResponse.properties.unresolvedWrongCount.description).toContain('待解决');
     expect(documentResponse.body.components.schemas.StatsResponse.properties.wrongCount.description).toContain('unresolvedWrongCount');
@@ -128,6 +140,61 @@ describe('api', () => {
     expect(serviceResponse.body.uptime).toBeGreaterThanOrEqual(0);
     expect(dbResponse.body.status).toBe('ok');
     expect(dbResponse.body.pool.free).toBe(1);
+  });
+
+  it('returns public question image URLs for GPT tools without requiring login', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret', trustProxy: true });
+
+    const response = await request(app)
+      .get('/api/gpt/question-images?questionId=1')
+      .set('Host', 'yvzhu.cn')
+      .set('X-Forwarded-Proto', 'https')
+      .expect(200);
+
+    expect(response.body).toEqual({
+      questionId: 1,
+      questionNumber: 1,
+      images: [
+        {
+          field: 'questionHtml',
+          fileName: 'test-question.png',
+          publicPath: '/question-images/test-question.png',
+          url: 'https://yvzhu.cn/question-images/test-question.png',
+        }
+      ],
+    });
+  });
+
+  it('serves a public OpenAPI document for GPT question image tools', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret', trustProxy: true });
+
+    const response = await request(app)
+      .get('/api/gpt/openapi.json')
+      .set('Host', 'yvzhu.cn')
+      .set('X-Forwarded-Proto', 'https')
+      .expect(200);
+
+    expect(response.body.openapi).toBe('3.1.0');
+    expect(response.body.servers).toEqual([{ url: 'https://yvzhu.cn' }]);
+    expect(response.body.paths['/api/gpt/question-images'].get.operationId).toBe('GetQuestionImages');
+    expect(response.body.paths['/api/gpt/question-images'].get.parameters).toEqual([
+      expect.objectContaining({
+        name: 'questionId',
+        in: 'query',
+        required: true,
+        schema: expect.objectContaining({ type: 'integer', minimum: 1 }),
+      }),
+    ]);
+  });
+
+  it('returns 404 when GPT tools request images for a missing question', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+
+    const response = await request(app)
+      .get('/api/gpt/question-images?questionId=999')
+      .expect(404);
+
+    expect(response.body.message).toContain('题目不存在');
   });
 
   it('returns degraded or error status for unhealthy database checks', async () => {

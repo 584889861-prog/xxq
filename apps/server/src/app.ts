@@ -16,6 +16,7 @@ import { createAuthRouter } from './routes/auth.js';
 import { createConfigRouter } from './routes/config.js';
 import { createDocsRouter } from './routes/docs.js';
 import { createExamRouter } from './routes/exam.js';
+import { createGptRouter } from './routes/gpt.js';
 import { createHealthRouter } from './routes/health.js';
 import { createPracticeRouter } from './routes/practice.js';
 import { createProfileSettingsRouter } from './routes/profile-settings.js';
@@ -119,6 +120,7 @@ export function createApp(input: CreateAppInput): express.Express {
     response.setHeader('Cache-Control', PRIVATE_API_CACHE_CONTROL);
     next();
   });
+  app.use('/api/gpt', createGptRouter(routeDependencies));
   app.use('/api/auth', createAuthRouter(routeDependencies));
   app.use('/api', createQuestionsRouter(routeDependencies));
   app.use('/api', createPracticeRouter(routeDependencies));
