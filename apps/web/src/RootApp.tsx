@@ -12,6 +12,7 @@ import {
   CHART_COLORS,
 } from './appConstants';
 import { EmptyPanel } from './components/EmptyPanel';
+import { BootLoading, BOOT_LOADING_PROGRESS } from './components/BootLoading';
 import {
   getNavigationLabel,
   getRuntimePageTitle,
@@ -46,7 +47,6 @@ const ReviewTodayPanel = lazyRoute(() => import('./pages/ReviewTodayPanel'), (mo
 const StatsPanel = lazyRoute(() => import('./pages/StatsPanel'), (module) => ({ default: module.StatsPanel }));
 const StudyPlanPanel = lazyRoute(() => import('./pages/StudyPlanPanel'), (module) => ({ default: module.StudyPlanPanel }));
 const WrongBookPanel = lazyRoute(() => import('./pages/WrongBookPanel'), (module) => ({ default: module.WrongBookPanel }));
-const ROUTED_VIEW_LOADING_TIP = '页面加载中';
 const ROUTED_VIEW_LOADING_RETRY_DELAY_MS = 3_000;
 const ROUTED_VIEW_IMPORT_RETRY_DELAY_MS = 800;
 const LOGIN_PATH = '/login';
@@ -344,18 +344,12 @@ function RootAppContent() {
   }
 
   if (isLoading) {
-    return (
-      <div className="boot">
-        <Spin size="large" tip="加载中">
-          <div className="bootSpinContent" />
-        </Spin>
-      </div>
-    );
+    return <BootLoading progress={BOOT_LOADING_PROGRESS.bootstrapData} />;
   }
 
   if (!user) {
     return (
-      <Suspense fallback={<RoutedViewFallback />}>
+      <Suspense fallback={<BootLoading progress={BOOT_LOADING_PROGRESS.routeAssets} />}>
         <LoginScreen errorMessage={errorMessage} onLogin={handleLogin} onError={setErrorMessage} />
       </Suspense>
     );
@@ -364,7 +358,7 @@ function RootAppContent() {
   return (
     <ConfigProvider theme={{ algorithm: darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm, token: { borderRadius: 6, colorPrimary: CHART_COLORS.progress } }}>
       <>
-        <Suspense fallback={<RoutedViewFallback />}>
+        <Suspense fallback={<BootLoading progress={BOOT_LOADING_PROGRESS.routeAssets} />}>
           {isMobile ? (
             <MobileAppShell
               activeView={activeView}
@@ -513,24 +507,22 @@ function RoutedViewFallback() {
 
   if (showRetryAction) {
     return (
-      <div className="routeLoadingPage">
-        <span className="routeLoadingMark" />
-        <strong>页面资源仍在加载</strong>
-        <span>如果首次进入遇到资源加载失败，可以重新加载后恢复。</span>
-        <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
-          重新加载
-        </AntdButton>
-      </div>
+      <BootLoading
+        progress={BOOT_LOADING_PROGRESS.slowRouteAssets}
+        text="页面资源仍在加载"
+        action={(
+          <Space direction="vertical" align="center">
+            <span>如果首次进入遇到资源加载失败，可以重新加载后恢复。</span>
+            <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
+              重新加载
+            </AntdButton>
+          </Space>
+        )}
+      />
     );
   }
 
-  return (
-    <div className="boot">
-      <Spin size="large" tip={ROUTED_VIEW_LOADING_TIP}>
-        <div className="bootSpinContent" />
-      </Spin>
-    </div>
-  );
+  return <BootLoading progress={BOOT_LOADING_PROGRESS.routeAssets} />;
 }
 
 function lazyRoute<TModule, TComponent extends ComponentType<any>>(
