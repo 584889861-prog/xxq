@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { CheckCircleOutlined, EditOutlined, FilterOutlined, PlayCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Drawer, Empty, Form, Input, Select, Spin, Table, Tag, type TableColumnsType } from 'antd';
+import { Button as AntdButton, Drawer, Empty, Form, Input, Modal, Pagination, Select, Spin, Tag } from 'antd';
 import { ProForm, ProFormSelect, ProFormText, ProFormTextArea } from '@ant-design/pro-components';
 import { apiRequest, type CategoryResponse, type StudyQuestion } from '../api/client';
 import {
@@ -32,41 +32,10 @@ const DEFAULT_QUESTION_BANK_FILTERS: QuestionBankFilters = {
   difficulty: '',
   tag: '',
 };
-const QUESTION_BANK_MOBILE_STEM_PREVIEW_LENGTH = 150;
-const QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH = 42;
-const QUESTION_BANK_MOBILE_TAG_LIMIT = 3;
+const QUESTION_BANK_STEM_PREVIEW_LENGTH = 260;
+const QUESTION_BANK_FIELD_PREVIEW_LENGTH = 96;
+const QUESTION_BANK_TAG_LIMIT = 4;
 const QUESTION_BANK_SELECT_DROPDOWN_WIDTH = 320;
-
-const QUESTION_TABLE_COLUMNS: TableColumnsType<StudyQuestion> = [
-  {
-    title: '编号',
-    dataIndex: 'questionNumber',
-    width: 84,
-    render: (questionNumber: number) => `#${questionNumber}`,
-  },
-  {
-    title: '题型',
-    dataIndex: 'type',
-    width: 96,
-  },
-  {
-    title: '题干',
-    dataIndex: 'question',
-    ellipsis: true,
-  },
-  {
-    title: '章节',
-    dataIndex: 'chapter',
-    ellipsis: true,
-    responsive: ['md'],
-  },
-  {
-    title: '难度',
-    dataIndex: 'difficulty',
-    width: 96,
-    responsive: ['lg'],
-  },
-];
 
 export function QuestionBankPanel({
   categories,
@@ -353,52 +322,25 @@ export function QuestionBankPanel({
           {chapter ? '开始章节练习' : '开始筛选练习'}
         </AntdButton>
       </div>
-      <div className="managerGrid">
-        <div className="questionListPanel">
-          <Table<StudyQuestion>
-            className="questionTable questionBankDesktopTable"
-            rowKey="id"
-            columns={QUESTION_TABLE_COLUMNS}
-            dataSource={questions}
-            loading={isLoading}
-            locale={{ emptyText: '暂无题目' }}
-            size="middle"
-            pagination={{
-              current: currentPage,
-              pageSize,
-              pageSizeOptions: QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String),
-              total: paginationTotal,
-              showSizeChanger: true,
-              hideOnSinglePage: paginationTotal <= pageSize,
+      <div className="questionBankListPanel">
+        <QuestionBankList
+          isLoading={isLoading}
+          questions={questions}
+          onOpenQuestionEditor={openQuestionEditor}
+        />
+        {paginationTotal > pageSize && (
+          <Pagination
+            className="questionBankPagination"
+            current={currentPage}
+            pageSize={pageSize}
+            pageSizeOptions={QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String)}
+            total={paginationTotal}
+            showSizeChanger
+            onChange={(nextPage, nextPageSize) => {
+              void searchQuestions(nextPage, nextPageSize);
             }}
-            rowClassName={(question) => selectedQuestion?.id === question.id ? 'questionTableRow active' : 'questionTableRow'}
-            onChange={(pagination) => {
-              void searchQuestions(
-                pagination.current ?? QUESTION_BANK_FIRST_PAGE,
-                pagination.pageSize ?? pageSize,
-              );
-            }}
-            onRow={(question) => ({
-              onClick: () => openQuestionEditor(question),
-              onKeyDown: (event) => {
-                if (event.key === 'Enter') {
-                  openQuestionEditor(question);
-                }
-              },
-              role: 'button',
-              tabIndex: 0,
-            })}
           />
-          <QuestionBankMobileList
-            isLoading={isLoading}
-            questions={questions}
-            selectedQuestionId={selectedQuestion?.id ?? null}
-            onOpenQuestionEditor={openQuestionEditor}
-          />
-        </div>
-        <div className="editorPanel">
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择题目查看详情，或直接开始当前范围练习" />
-        </div>
+        )}
       </div>
       <Drawer
         className="questionBankFilterDrawer"
@@ -410,13 +352,13 @@ export function QuestionBankPanel({
       >
         {renderQuestionBankFilterForm('filterPanel mobileQuestionBankFilterPanel')}
       </Drawer>
-      <Drawer
-        className="questionEditorDrawer"
+      <Modal
+        className="questionEditorModal"
         title={selectedQuestion ? `题目详情 #${selectedQuestion.questionNumber}` : '题目详情'}
-        width={820}
+        width={960}
         open={isEditorOpen && Boolean(selectedQuestion)}
-        mask={false}
-        onClose={() => setIsEditorOpen(false)}
+        footer={null}
+        onCancel={() => setIsEditorOpen(false)}
       >
         {selectedQuestion && (
           <ProForm submitter={false} layout="vertical" className="questionEditorForm" onFinish={() => void saveQuestion()}>
@@ -484,25 +426,23 @@ export function QuestionBankPanel({
             </div>
           </ProForm>
         )}
-      </Drawer>
+      </Modal>
     </section>
   );
 }
 
-function QuestionBankMobileList({
+function QuestionBankList({
   isLoading,
   questions,
-  selectedQuestionId,
   onOpenQuestionEditor,
 }: {
   isLoading: boolean;
   questions: StudyQuestion[];
-  selectedQuestionId: number | null;
   onOpenQuestionEditor: (question: StudyQuestion) => void;
 }) {
   if (isLoading) {
     return (
-      <div className="questionBankMobileList loading">
+      <div className="questionBankList loading">
         <Spin />
         <span>加载题库</span>
       </div>
@@ -511,47 +451,38 @@ function QuestionBankMobileList({
 
   if (questions.length === 0) {
     return (
-      <div className="questionBankMobileList empty">
+      <div className="questionBankList empty">
         <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无题目" />
       </div>
     );
   }
 
   return (
-    <div className="questionBankMobileList" aria-label="移动端题目列表">
+    <div className="questionBankList" aria-label="题目列表">
       {questions.map((question) => (
         <article
           key={question.id}
-          className={selectedQuestionId === question.id ? 'questionBankMobileCard active' : 'questionBankMobileCard'}
-          role="button"
-          tabIndex={0}
-          onClick={() => onOpenQuestionEditor(question)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              onOpenQuestionEditor(question);
-            }
-          }}
+          className="questionBankListItem"
         >
-          <div className="questionBankMobileCardHeader">
-            <strong>#{question.questionNumber}</strong>
-            <Tag color="processing">{question.type}</Tag>
-            <Tag>{question.difficulty || '未标难度'}</Tag>
+          <div className="questionBankListItemMain">
+            <div className="questionBankListItemHeader">
+              <strong>#{question.questionNumber}</strong>
+              <Tag color="processing">{question.type}</Tag>
+              <Tag>{question.difficulty || '未标难度'}</Tag>
+              {question.tags.slice(0, QUESTION_BANK_TAG_LIMIT).map((item) => <Tag key={item}>{item}</Tag>)}
+            </div>
+            <p>{createQuestionBankTextPreview(question.questionHtml || question.question, QUESTION_BANK_STEM_PREVIEW_LENGTH)}</p>
+            <div className="questionBankListItemMeta">
+              <span>{question.chapter}</span>
+              <span>{question.knowledgePoint || '未标知识点'}</span>
+            </div>
+            <div className="questionBankListItemReference">
+              <span><b>答案</b>{createQuestionBankTextPreview(question.answerText || question.referenceAnswer, QUESTION_BANK_FIELD_PREVIEW_LENGTH)}</span>
+              <span><b>解析</b>{createQuestionBankTextPreview(question.explanationHtml || question.explanation, QUESTION_BANK_FIELD_PREVIEW_LENGTH)}</span>
+            </div>
           </div>
-          <p>{createQuestionBankTextPreview(question.questionHtml || question.question, QUESTION_BANK_MOBILE_STEM_PREVIEW_LENGTH)}</p>
-          <div className="questionBankMobileCardMeta">
-            <span>{question.chapter}</span>
-            <span>{question.knowledgePoint || '未标知识点'}</span>
-          </div>
-          <div className="questionBankMobileCardTags">
-            {question.tags.slice(0, QUESTION_BANK_MOBILE_TAG_LIMIT).map((item) => <Tag key={item}>{item}</Tag>)}
-          </div>
-          <div className="questionBankMobileCardFooter">
-            <span>答案：{createQuestionBankTextPreview(question.answerText || question.referenceAnswer, QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH)}</span>
-            <span>解析：{createQuestionBankTextPreview(question.explanationHtml || question.explanation, QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH)}</span>
-            <AntdButton size="small" icon={<EditOutlined />} onClick={(event) => {
-              event.stopPropagation();
-              onOpenQuestionEditor(question);
-            }}>
+          <div className="questionBankListItemActions">
+            <AntdButton icon={<EditOutlined />} onClick={() => onOpenQuestionEditor(question)}>
               编辑
             </AntdButton>
           </div>

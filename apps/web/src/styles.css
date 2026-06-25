@@ -5186,7 +5186,6 @@ section {
 
 .assistPanel,
 .filterPanel,
-.editorPanel,
 .goalWizard,
 .planEditor,
 .aiPlanPanel {
@@ -5313,96 +5312,8 @@ section {
   padding: 14px;
 }
 
-.managerGrid {
-  display: grid;
-  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-}
-
-.questionListPanel {
-  min-width: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.questionTable {
-  max-height: calc(100vh - 210px);
-  overflow: auto;
-}
-
-.questionBankMobileToolbar,
-.questionBankMobileList {
-  display: none;
-}
-
-.questionTableRow {
-  cursor: pointer;
-}
-
-.questionTableRow.active > td {
-  border-color: #16736f;
-}
-
-.questionTableRow.active > td:first-child {
-  box-shadow: inset 3px 0 0 #16736f;
-}
-
-.questionList {
-  max-height: calc(100vh - 210px);
-  overflow: auto;
-  padding-right: 4px;
-}
-
-.questionList .ant-list-items {
-  display: grid;
-  gap: 8px;
-}
-
-.questionListItem {
-  display: grid;
-  gap: 6px;
-  min-height: 74px;
-  text-align: left;
-  background: #ffffff;
-  border: 1px solid #dce4ea;
-  border-radius: 6px;
-  padding: 10px 12px;
-  color: #17212b;
-}
-
-.questionListItem.ant-list-item {
-  padding: 10px 12px;
-  border-block-end: 1px solid #dce4ea;
-}
-
-.questionListItem.active {
-  border-color: #16736f;
-  box-shadow: inset 3px 0 0 #16736f;
-}
-
-.questionListItem span,
-.questionListItem .ant-list-item-meta-description {
-  color: #617083;
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  line-height: 1.45;
-}
-
-.questionListItem .ant-list-item-meta-title {
-  margin-bottom: 6px;
-  color: inherit;
-  font-weight: 700;
-}
-
-.questionPagination {
-  display: flex;
-  justify-content: center;
-}
-
 .questionBankMobileToolbar {
+  display: none;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 10px;
@@ -5419,38 +5330,50 @@ section {
   white-space: nowrap;
 }
 
-.questionBankMobileList {
+.questionBankListPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.questionBankList {
+  min-width: 0;
+  display: grid;
   gap: 10px;
 }
 
-.questionBankMobileList.loading,
-.questionBankMobileList.empty {
-  min-height: 180px;
+.questionBankList.loading,
+.questionBankList.empty {
+  min-height: 220px;
   place-items: center;
+  place-content: center;
+  gap: 10px;
   border: 1px solid #dce4ea;
   border-radius: 8px;
   background: #ffffff;
+  color: #617083;
 }
 
-.questionBankMobileCard {
+.questionBankListItem {
   min-width: 0;
   display: grid;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
   border: 1px solid #dce4ea;
   border-radius: 8px;
-  padding: 12px;
+  padding: 14px 16px;
   background: #ffffff;
-  cursor: pointer;
+  color: #17212b;
 }
 
-.questionBankMobileCard.active {
-  border-color: #16736f;
-  box-shadow: inset 3px 0 0 #16736f;
+.questionBankListItemMain {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
 }
 
-.questionBankMobileCardHeader,
-.questionBankMobileCardMeta,
-.questionBankMobileCardTags {
+.questionBankListItemHeader,
+.questionBankListItemMeta {
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
@@ -5458,40 +5381,70 @@ section {
   gap: 6px;
 }
 
-.questionBankMobileCardHeader strong {
+.questionBankListItemHeader strong {
   color: #17212b;
   font-size: 16px;
+  line-height: 1.3;
 }
 
-.questionBankMobileCard p {
+.questionBankListItemHeader .ant-tag,
+.questionBankListItemMeta .ant-tag {
+  margin-inline-end: 0;
+}
+
+.questionBankListItem p {
   margin: 0;
   color: #17212b;
-  line-height: 1.55;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
-.questionBankMobileCardMeta span,
-.questionBankMobileCardFooter span {
-  min-width: 0;
+.questionBankListItemMeta span {
   color: #617083;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
-.questionBankMobileCardFooter {
+.questionBankListItemReference {
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.questionBankMobileCardFooter span {
-  grid-column: 1 / -1;
+.questionBankListItemReference span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  border: 1px solid #edf1f5;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fbfcfd;
+  color: #52677b;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.questionBankMobileCardFooter .ant-btn {
-  grid-column: 2;
-  justify-self: end;
+.questionBankListItemReference b {
+  color: #31485e;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.questionBankListItemActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.questionBankListItemActions .ant-btn {
+  min-width: 86px;
+}
+
+.questionBankPagination {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .favoriteMobileList {
@@ -5573,7 +5526,6 @@ section {
   font-weight: 700;
 }
 
-.editorPanel,
 .goalWizard,
 .planEditor,
 .aiPlanPanel {
@@ -5582,7 +5534,6 @@ section {
   padding: 16px;
 }
 
-.editorPanel .ant-form-item-label > label,
 .goalWizard .ant-form-item-label > label,
 .planEditor .ant-form-item-label > label,
 .aiPlanForm .ant-form-item-label > label {
@@ -5595,8 +5546,10 @@ section {
   resize: vertical;
 }
 
-.questionEditorDrawer .ant-drawer-body {
-  padding: 16px;
+.questionEditorModal .ant-modal-body {
+  max-height: min(72vh, 760px);
+  overflow: auto;
+  padding-right: 6px;
 }
 
 .questionEditorForm .ant-form-item,
@@ -5733,11 +5686,12 @@ section {
 .dark .practiceNavigatorAdvanced.ant-collapse,
 .dark .practiceNavigatorSection,
 .dark .filterPanel,
-.dark .editorPanel,
 .dark .goalWizard,
 .dark .planEditor,
 .dark .aiPlanPanel,
-.dark .questionListItem {
+.dark .questionBankListItem,
+.dark .questionBankList.loading,
+.dark .questionBankList.empty {
   background: #17212b;
   border-color: #2d3b48;
   color: #e6edf3;
@@ -5754,12 +5708,23 @@ section {
 .dark .dashboardRingCenter span,
 .dark .shortcutHint,
 .dark .tagLine > span,
-.dark .questionListItem span,
-.dark .editorPanel label,
+.dark .questionBankListItemMeta span,
 .dark .goalWizard label,
 .dark .planEditor label,
 .dark .aiPlanForm label,
 .dark .assistPanelHeader small {
+  color: #9fb1c3;
+}
+
+.dark .questionBankListItemHeader strong,
+.dark .questionBankListItem p,
+.dark .questionBankListItemReference b {
+  color: #e6edf3;
+}
+
+.dark .questionBankListItemReference span {
+  background: #111820;
+  border-color: #2d3b48;
   color: #9fb1c3;
 }
 
@@ -6561,9 +6526,9 @@ section {
 .dark .mobilePracticeSummaryBar,
 .dark .mobileExamFocusBar,
 .dark .mobileChartSummary span,
-.dark .questionBankMobileCard,
-.dark .questionBankMobileList.loading,
-.dark .questionBankMobileList.empty,
+.dark .questionBankListItem,
+.dark .questionBankList.loading,
+.dark .questionBankList.empty,
 .dark .favoriteMobileCard,
 .dark .favoriteMobileList.loading,
 .dark .favoriteMobileList.empty {
@@ -6576,8 +6541,8 @@ section {
 .dark .mobilePracticeToolsSectionHeader strong,
 .dark .mobileExamFocusBar strong,
 .dark .mobileChartSummary strong,
-.dark .questionBankMobileCardHeader strong,
-.dark .questionBankMobileCard p,
+.dark .questionBankListItemHeader strong,
+.dark .questionBankListItem p,
 .dark .favoriteMobileCardHeader strong,
 .dark .favoriteMobileCard p {
   color: #e6edf3;
@@ -6588,8 +6553,7 @@ section {
 .dark .mobileExamFocusBar span,
 .dark .mobileChartSummary small,
 .dark .questionBankMobileToolbar span,
-.dark .questionBankMobileCardMeta span,
-.dark .questionBankMobileCardFooter span,
+.dark .questionBankListItemMeta span,
 .dark .favoriteMobileCardMeta span,
 .dark .favoriteMobilePager span {
   color: #9fb1c3;
@@ -7097,7 +7061,6 @@ section {
 
 @media (max-width: 900px) {
   .sectionSplit,
-  .managerGrid,
   .todayTaskCommandGrid,
   .todayTaskHero,
   .todayTaskGrid,
@@ -7163,10 +7126,6 @@ section {
 
   .goalCountdownCard {
     grid-row: auto;
-  }
-
-  .questionList {
-    max-height: 360px;
   }
 
   .interactionEditor {
@@ -7355,9 +7314,7 @@ section {
     width: 100%;
   }
 
-  .questionBankFilterDesktop,
-  .questionBankDesktopTable,
-  .questionListPanel + .editorPanel {
+  .questionBankFilterDesktop {
     display: none;
   }
 
@@ -7365,8 +7322,26 @@ section {
     display: grid;
   }
 
-  .questionBankMobileList {
-    display: grid;
+  .questionBankListItem {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .questionBankListItemReference {
+    grid-template-columns: 1fr;
+  }
+
+  .questionBankListItemActions {
+    justify-content: stretch;
+  }
+
+  .questionBankListItemActions .ant-btn {
+    width: 100%;
+  }
+
+  .questionBankPagination {
+    justify-content: center;
   }
 
   .questionBankSummaryPanel {
