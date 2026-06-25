@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
-import { CheckCircleOutlined, EditOutlined, FilterOutlined, PlayCircleOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Drawer, Empty, Form, Input, Select, Spin, Table, Tag, type TableColumnsType } from 'antd';
+import { CheckCircleOutlined, EditOutlined, FilterOutlined, SearchOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Drawer, Empty, Form, Input, Modal, Pagination, Select, Spin, Tag } from 'antd';
 import { ProForm, ProFormSelect, ProFormText, ProFormTextArea } from '@ant-design/pro-components';
 import { apiRequest, type CategoryResponse, type StudyQuestion } from '../api/client';
 import {
@@ -15,7 +15,6 @@ import { PageHeader } from '../components/PageHeader';
 import { QuestionImageEditor } from '../components/QuestionImageEditor';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import type { PracticeMode, PracticeRunMode } from '../types';
-import { QUESTION_BANK_CONSTANTS } from '../constants';
 
 interface QuestionBankFilters {
   keyword: string;
@@ -32,41 +31,10 @@ const DEFAULT_QUESTION_BANK_FILTERS: QuestionBankFilters = {
   difficulty: '',
   tag: '',
 };
-const QUESTION_BANK_MOBILE_STEM_PREVIEW_LENGTH = 150;
-const QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH = 42;
-const QUESTION_BANK_MOBILE_TAG_LIMIT = 3;
+const QUESTION_BANK_STEM_PREVIEW_LENGTH = 260;
+const QUESTION_BANK_FIELD_PREVIEW_LENGTH = 96;
+const QUESTION_BANK_TAG_LIMIT = 4;
 const QUESTION_BANK_SELECT_DROPDOWN_WIDTH = 320;
-
-const QUESTION_TABLE_COLUMNS: TableColumnsType<StudyQuestion> = [
-  {
-    title: '编号',
-    dataIndex: 'questionNumber',
-    width: 84,
-    render: (questionNumber: number) => `#${questionNumber}`,
-  },
-  {
-    title: '题型',
-    dataIndex: 'type',
-    width: 96,
-  },
-  {
-    title: '题干',
-    dataIndex: 'question',
-    ellipsis: true,
-  },
-  {
-    title: '章节',
-    dataIndex: 'chapter',
-    ellipsis: true,
-    responsive: ['md'],
-  },
-  {
-    title: '难度',
-    dataIndex: 'difficulty',
-    width: 96,
-    responsive: ['lg'],
-  },
-];
 
 export function QuestionBankPanel({
   categories,
@@ -96,8 +64,6 @@ export function QuestionBankPanel({
     ? currentPage * pageSize + 1
     : (currentPage - QUESTION_BANK_FIRST_PAGE) * pageSize + questions.length;
   const activeFilters = { keyword, chapter, type, difficulty, tag };
-  const practiceLimit = resolveQuestionBankPracticeLimit(activeFilters, categories, questions.length, hasNextPage, currentPage, pageSize);
-  const scopeQuestionCountText = resolveQuestionBankScopeCountText(activeFilters, categories, questions.length, hasNextPage, currentPage, pageSize);
   const chapterOptions = (categories?.chapters ?? []).map((item) => ({ value: item.name, label: item.name }));
   const difficultyOptions = (categories?.difficulties ?? []).map((item) => ({ value: item.difficulty, label: item.difficulty }));
   const tagOptions = QUESTION_TAG_FILTER_OPTIONS
@@ -160,25 +126,6 @@ export function QuestionBankPanel({
     setDifficulty(nextFilters.difficulty);
     setTag(nextFilters.tag);
     void searchQuestions(QUESTION_BANK_FIRST_PAGE, pageSize, nextFilters);
-  }
-
-  async function startFilteredPractice() {
-    const practiceExtra = createQuestionBankPracticeExtra(activeFilters);
-    const practiceMode: PracticeMode = activeFilters.chapter ? 'chapter' : 'random';
-    try {
-      await onStartPractice(
-        practiceMode,
-        createQuestionBankPracticeTitle(activeFilters),
-        {
-          ...practiceExtra,
-          limit: practiceLimit,
-        },
-      );
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : '创建章节练习失败';
-      message.error(errorMessage);
-      onError(errorMessage);
-    }
   }
 
   function selectQuestion(question: StudyQuestion) {
@@ -343,62 +290,25 @@ export function QuestionBankPanel({
         </AntdButton>
         <span>{createQuestionBankFilterSummary(activeFilters)}</span>
       </div>
-      <div className="questionBankSummaryPanel">
-        <div>
-          <Tag color={chapter ? 'processing' : 'default'}>{chapter || '全部章节'}</Tag>
-          <strong>{scopeQuestionCountText} 道题</strong>
-          <span>{createQuestionBankFilterSummary(activeFilters)}</span>
-        </div>
-        <AntdButton type="primary" icon={<PlayCircleOutlined />} disabled={questions.length === 0} onClick={() => void startFilteredPractice()}>
-          {chapter ? '开始章节练习' : '开始筛选练习'}
-        </AntdButton>
-      </div>
-      <div className="managerGrid">
-        <div className="questionListPanel">
-          <Table<StudyQuestion>
-            className="questionTable questionBankDesktopTable"
-            rowKey="id"
-            columns={QUESTION_TABLE_COLUMNS}
-            dataSource={questions}
-            loading={isLoading}
-            locale={{ emptyText: '暂无题目' }}
-            size="middle"
-            pagination={{
-              current: currentPage,
-              pageSize,
-              pageSizeOptions: QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String),
-              total: paginationTotal,
-              showSizeChanger: true,
-              hideOnSinglePage: paginationTotal <= pageSize,
+      <div className="questionBankListPanel">
+        <QuestionBankList
+          isLoading={isLoading}
+          questions={questions}
+          onOpenQuestionEditor={openQuestionEditor}
+        />
+        {paginationTotal > pageSize && (
+          <Pagination
+            className="questionBankPagination"
+            current={currentPage}
+            pageSize={pageSize}
+            pageSizeOptions={QUESTION_BANK_PAGE_SIZE_OPTIONS.map(String)}
+            total={paginationTotal}
+            showSizeChanger
+            onChange={(nextPage, nextPageSize) => {
+              void searchQuestions(nextPage, nextPageSize);
             }}
-            rowClassName={(question) => selectedQuestion?.id === question.id ? 'questionTableRow active' : 'questionTableRow'}
-            onChange={(pagination) => {
-              void searchQuestions(
-                pagination.current ?? QUESTION_BANK_FIRST_PAGE,
-                pagination.pageSize ?? pageSize,
-              );
-            }}
-            onRow={(question) => ({
-              onClick: () => openQuestionEditor(question),
-              onKeyDown: (event) => {
-                if (event.key === 'Enter') {
-                  openQuestionEditor(question);
-                }
-              },
-              role: 'button',
-              tabIndex: 0,
-            })}
           />
-          <QuestionBankMobileList
-            isLoading={isLoading}
-            questions={questions}
-            selectedQuestionId={selectedQuestion?.id ?? null}
-            onOpenQuestionEditor={openQuestionEditor}
-          />
-        </div>
-        <div className="editorPanel">
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择题目查看详情，或直接开始当前范围练习" />
-        </div>
+        )}
       </div>
       <Drawer
         className="questionBankFilterDrawer"
@@ -410,13 +320,13 @@ export function QuestionBankPanel({
       >
         {renderQuestionBankFilterForm('filterPanel mobileQuestionBankFilterPanel')}
       </Drawer>
-      <Drawer
-        className="questionEditorDrawer"
+      <Modal
+        className="questionEditorModal"
         title={selectedQuestion ? `题目详情 #${selectedQuestion.questionNumber}` : '题目详情'}
-        width={820}
+        width={960}
         open={isEditorOpen && Boolean(selectedQuestion)}
-        mask={false}
-        onClose={() => setIsEditorOpen(false)}
+        footer={null}
+        onCancel={() => setIsEditorOpen(false)}
       >
         {selectedQuestion && (
           <ProForm submitter={false} layout="vertical" className="questionEditorForm" onFinish={() => void saveQuestion()}>
@@ -484,25 +394,23 @@ export function QuestionBankPanel({
             </div>
           </ProForm>
         )}
-      </Drawer>
+      </Modal>
     </section>
   );
 }
 
-function QuestionBankMobileList({
+function QuestionBankList({
   isLoading,
   questions,
-  selectedQuestionId,
   onOpenQuestionEditor,
 }: {
   isLoading: boolean;
   questions: StudyQuestion[];
-  selectedQuestionId: number | null;
   onOpenQuestionEditor: (question: StudyQuestion) => void;
 }) {
   if (isLoading) {
     return (
-      <div className="questionBankMobileList loading">
+      <div className="questionBankList loading">
         <Spin />
         <span>加载题库</span>
       </div>
@@ -511,47 +419,38 @@ function QuestionBankMobileList({
 
   if (questions.length === 0) {
     return (
-      <div className="questionBankMobileList empty">
+      <div className="questionBankList empty">
         <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无题目" />
       </div>
     );
   }
 
   return (
-    <div className="questionBankMobileList" aria-label="移动端题目列表">
+    <div className="questionBankList" aria-label="题目列表">
       {questions.map((question) => (
         <article
           key={question.id}
-          className={selectedQuestionId === question.id ? 'questionBankMobileCard active' : 'questionBankMobileCard'}
-          role="button"
-          tabIndex={0}
-          onClick={() => onOpenQuestionEditor(question)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              onOpenQuestionEditor(question);
-            }
-          }}
+          className="questionBankListItem"
         >
-          <div className="questionBankMobileCardHeader">
-            <strong>#{question.questionNumber}</strong>
-            <Tag color="processing">{question.type}</Tag>
-            <Tag>{question.difficulty || '未标难度'}</Tag>
+          <div className="questionBankListItemMain">
+            <div className="questionBankListItemHeader">
+              <strong>#{question.questionNumber}</strong>
+              <Tag color="processing">{question.type}</Tag>
+              <Tag>{question.difficulty || '未标难度'}</Tag>
+              {question.tags.slice(0, QUESTION_BANK_TAG_LIMIT).map((item) => <Tag key={item}>{item}</Tag>)}
+            </div>
+            <p>{createQuestionBankTextPreview(question.questionHtml || question.question, QUESTION_BANK_STEM_PREVIEW_LENGTH)}</p>
+            <div className="questionBankListItemMeta">
+              <span>{question.chapter}</span>
+              <span>{question.knowledgePoint || '未标知识点'}</span>
+            </div>
+            <div className="questionBankListItemReference">
+              <span><b>答案</b>{createQuestionBankTextPreview(question.answerText || question.referenceAnswer, QUESTION_BANK_FIELD_PREVIEW_LENGTH)}</span>
+              <span><b>解析</b>{createQuestionBankTextPreview(question.explanationHtml || question.explanation, QUESTION_BANK_FIELD_PREVIEW_LENGTH)}</span>
+            </div>
           </div>
-          <p>{createQuestionBankTextPreview(question.questionHtml || question.question, QUESTION_BANK_MOBILE_STEM_PREVIEW_LENGTH)}</p>
-          <div className="questionBankMobileCardMeta">
-            <span>{question.chapter}</span>
-            <span>{question.knowledgePoint || '未标知识点'}</span>
-          </div>
-          <div className="questionBankMobileCardTags">
-            {question.tags.slice(0, QUESTION_BANK_MOBILE_TAG_LIMIT).map((item) => <Tag key={item}>{item}</Tag>)}
-          </div>
-          <div className="questionBankMobileCardFooter">
-            <span>答案：{createQuestionBankTextPreview(question.answerText || question.referenceAnswer, QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH)}</span>
-            <span>解析：{createQuestionBankTextPreview(question.explanationHtml || question.explanation, QUESTION_BANK_MOBILE_FIELD_PREVIEW_LENGTH)}</span>
-            <AntdButton size="small" icon={<EditOutlined />} onClick={(event) => {
-              event.stopPropagation();
-              onOpenQuestionEditor(question);
-            }}>
+          <div className="questionBankListItemActions">
+            <AntdButton icon={<EditOutlined />} onClick={() => onOpenQuestionEditor(question)}>
               编辑
             </AntdButton>
           </div>
@@ -586,31 +485,6 @@ function stripQuestionBankHtml(html: string): string {
     .trim();
 }
 
-function createQuestionBankPracticeExtra(filters: QuestionBankFilters): Record<string, string> {
-  return Object.fromEntries(
-    Object.entries({
-      chapter: filters.chapter,
-      type: filters.type,
-      difficulty: filters.difficulty,
-      tag: filters.tag,
-      keyword: filters.keyword.trim(),
-    }).filter(([, value]) => value)
-  );
-}
-
-function createQuestionBankPracticeTitle(filters: QuestionBankFilters): string {
-  if (filters.chapter) {
-    return `${filters.chapter}章节练习`;
-  }
-  if (filters.keyword.trim()) {
-    return `题库搜索：${filters.keyword.trim()}`;
-  }
-  if (filters.type || filters.difficulty || filters.tag) {
-    return '题库筛选练习';
-  }
-  return '题库练习';
-}
-
 function createQuestionBankFilterSummary(filters: QuestionBankFilters): string {
   const filterLabels = [
     filters.chapter && `章节 ${filters.chapter}`,
@@ -619,52 +493,9 @@ function createQuestionBankFilterSummary(filters: QuestionBankFilters): string {
     filters.tag && `标签 ${filters.tag}`,
     filters.keyword.trim() && `关键词 ${filters.keyword.trim()}`,
   ].filter(Boolean);
-  return filterLabels.length > 0 ? filterLabels.join(' · ') : '当前范围可直接进入练习';
-}
-
-function resolveQuestionBankScopeCountText(
-  filters: QuestionBankFilters,
-  categories: CategoryResponse | null,
-  visibleQuestionCount: number,
-  hasNextPage: boolean,
-  currentPage: number,
-  pageSize: number,
-): string {
-  const hasCompositeFilter = Boolean(filters.keyword.trim() || filters.type || filters.difficulty || filters.tag);
-  if (!hasCompositeFilter && filters.chapter) {
-    const chapterQuestionCount = categories?.chapters.find((item) => item.name === filters.chapter)?.questionCount;
-    if (typeof chapterQuestionCount === 'number') {
-      return String(Math.min(chapterQuestionCount, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
-    }
-  }
-  if (!hasCompositeFilter && !filters.chapter) {
-    return String(QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS);
-  }
-  return hasNextPage ? `${currentPage * pageSize}+` : String(visibleQuestionCount);
+  return filterLabels.length > 0 ? filterLabels.join(' · ') : '全部题目';
 }
 
 function getQuestionBankSelectPopupContainer(): HTMLElement {
   return document.body;
-}
-
-function resolveQuestionBankPracticeLimit(
-  filters: QuestionBankFilters,
-  categories: CategoryResponse | null,
-  visibleQuestionCount: number,
-  hasNextPage: boolean,
-  currentPage: number,
-  pageSize: number,
-): number {
-  const hasCompositeFilter = Boolean(filters.keyword.trim() || filters.type || filters.difficulty || filters.tag);
-  if (!hasCompositeFilter && filters.chapter) {
-    const chapterQuestionCount = categories?.chapters.find((item) => item.name === filters.chapter)?.questionCount;
-    if (chapterQuestionCount) {
-      return Math.min(chapterQuestionCount, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS);
-    }
-  }
-  if (!hasCompositeFilter && !filters.chapter) {
-    return QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
-  }
-  const knownQuestionCount = hasNextPage ? currentPage * pageSize : visibleQuestionCount;
-  return Math.max(1, Math.min(knownQuestionCount, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
 }
