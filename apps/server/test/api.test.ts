@@ -410,6 +410,39 @@ describe('api', () => {
     }));
   });
 
+  it('creates simulated exams with question type filters and weighted type scores', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const examResponse = await agent.post('/api/exams').send({
+      questionCount: 2,
+      durationMinutes: 90,
+      questionTypes: ['单选', '多选'],
+      questionTypePoints: {
+        单选: 1,
+        多选: 4,
+      },
+    }).expect(200);
+    const examId = examResponse.body.exam.id;
+
+    expect(examResponse.body.questions.map((question: { type: string }) => question.type).sort()).toEqual(['单选', '多选']);
+    expect(examResponse.body.exam.questionTypePoints).toEqual({
+      单选: 1,
+      多选: 4,
+    });
+
+    const submitResponse = await agent.post(`/api/exams/${examId}/submit`).send({
+      answers: [
+        { questionId: 1, answers: ['B'], elapsedSeconds: 10 },
+        { questionId: 2, answers: ['C'], elapsedSeconds: 12 }
+      ]
+    }).expect(200);
+
+    expect(submitResponse.body.report.correctCount).toBe(1);
+    expect(submitResponse.body.report.score).toBe(20);
+  });
+
   it('clears practice progress while preserving exam answer history', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);

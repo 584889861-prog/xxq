@@ -5,6 +5,11 @@ import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
+import {
+  calculateWeightedExamScore,
+  normalizeExamQuestionTypePoints,
+  normalizeExamQuestionTypes,
+} from './exam-settings.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -459,14 +464,30 @@ class MemoryRepository implements StudyRepository {
     return state;
   }
 
-  async createExam(input: { userId: number; questionCount: number; durationMinutes: number }): Promise<ExamSession> {
-    const questionIds = shuffleQuestions(this.getAllQuestionsForUser(input.userId))
+  async createExam(input: {
+    userId: number;
+    questionCount: number;
+    durationMinutes: number;
+    questionTypes?: string[];
+    questionTypePoints?: Record<string, number>;
+  }): Promise<ExamSession> {
+    const questionTypes = normalizeExamQuestionTypes(input.questionTypes);
+    const questionTypePoints = normalizeExamQuestionTypePoints(input.questionTypePoints);
+    const questionTypeSet = new Set(questionTypes);
+    const selectableQuestions = this.getAllQuestionsForUser(input.userId)
+      .filter((question) => questionTypes.length === 0 || questionTypeSet.has(question.type));
+    if (selectableQuestions.length === 0) {
+      throw new BadRequestError('当前题型范围没有可用题目');
+    }
+    const questionIds = shuffleQuestions(selectableQuestions)
       .slice(0, input.questionCount)
       .map((question) => question.id);
     const examSession: InternalExamSession = {
       id: this.nextExamSessionId,
       userId: input.userId,
       questionIds,
+      questionTypes,
+      questionTypePoints,
       durationMinutes: input.durationMinutes,
       startedAt: new Date().toISOString(),
       submittedAt: null,
@@ -498,11 +519,16 @@ class MemoryRepository implements StudyRepository {
     let correctCount = 0;
     let elapsedSeconds = 0;
     const wrongQuestionIds: number[] = [];
+    const answerScoreItems: Array<{ questionType: string; isCorrect: boolean }> = [];
 
     for (const questionId of examSession.questionIds) {
       const answer = input.answers.find((item) => item.questionId === questionId);
       const answerResult = await this.recordAnswer(input.userId, questionId, answer?.answers ?? [], answer?.elapsedSeconds ?? 0, ANSWER_SOURCE_EXAM);
       elapsedSeconds += answer?.elapsedSeconds ?? 0;
+      answerScoreItems.push({
+        questionType: answerResult.question.type,
+        isCorrect: answerResult.result.isCorrect,
+      });
       if (answerResult.result.isCorrect) {
         correctCount += 1;
       } else {
@@ -515,7 +541,7 @@ class MemoryRepository implements StudyRepository {
       examId: examSession.id,
       totalQuestions: examSession.questionIds.length,
       correctCount,
-      score: toRate(correctCount, examSession.questionIds.length),
+      score: calculateWeightedExamScore(answerScoreItems, examSession.questionTypePoints),
       elapsedSeconds,
       wrongQuestionIds
     };

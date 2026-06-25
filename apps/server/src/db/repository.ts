@@ -176,6 +176,8 @@ export interface ExamSession {
   durationMinutes: number;
   startedAt: string;
   submittedAt: string | null;
+  questionTypes: string[];
+  questionTypePoints: Record<string, number>;
 }
 
 export interface ExamAnswerInput {

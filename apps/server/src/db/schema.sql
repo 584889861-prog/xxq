@@ -164,6 +164,8 @@ CREATE TABLE IF NOT EXISTS exam_sessions (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id BIGINT UNSIGNED NOT NULL,
   question_ids LONGTEXT NOT NULL,
+  question_types LONGTEXT NULL,
+  question_type_points LONGTEXT NULL,
   duration_minutes INT NOT NULL,
   started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   submitted_at DATETIME NULL,

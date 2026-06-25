@@ -149,24 +149,23 @@ export function QuestionAnswerPanel({
   const hasTextExplanationContent = Boolean(explanationText) || hasDisplayableHtml(explanationHtml);
   const hasImageOnlyExplanationContent = !hasTextExplanationContent && explanationImages.length > 0;
   const referenceAnswer = resolveQuestionReferenceAnswer(question);
-  const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
   const answerKeyPointItems = createQuestionAnswerKeyPointItems(question);
   const answerContent = showAnswer
     ? (
         <div className="answerReferenceBlock">
-          <strong>参考答案：{referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</strong>
-          <ReferenceAnswerOptionList summaries={referenceAnswerOptionSummaries} />
+          <span>参考答案</span>
+          <strong>{referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</strong>
         </div>
       )
     : <div className="maskedBlock">答案已遮挡</div>;
   const explanationContent = showExplanation ? (
     <>
       {hasTextExplanationContent ? (
-        <>
-          {explanationText && <p>{explanationText}</p>}
+        <div className="answerExplanationContent">
           <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
+          {explanationText && <p className="answerExplanationText">{explanationText}</p>}
           <AnswerKeyPointList items={answerKeyPointItems} />
-        </>
+        </div>
       ) : (
         <FallbackExplanation
           question={question}

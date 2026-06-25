@@ -118,6 +118,13 @@ function RootAppContent() {
   } = useAppControllerContext();
 
   useEffect(() => {
+    document.body.dataset.xqqTheme = darkMode ? 'dark' : 'light';
+    return () => {
+      delete document.body.dataset.xqqTheme;
+    };
+  }, [darkMode]);
+
+  useEffect(() => {
     if (!errorMessage) {
       return undefined;
     }

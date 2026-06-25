@@ -238,6 +238,8 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
       body: JSON.stringify({
         questionCount: options.questionCount ?? profileSettings?.defaultExamQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT,
         durationMinutes: options.durationMinutes ?? profileSettings?.defaultExamDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
+        questionTypes: options.questionTypes,
+        questionTypePoints: options.questionTypePoints,
       }),
     });
     setExamState({ exam: response.exam, questions: response.questions, report: null });

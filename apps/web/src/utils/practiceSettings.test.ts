@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_PRACTICE_SETTINGS, loadSavedPracticeSettings, savePracticeSettings } from './practiceSettings';
+import {
+  createPracticeSettingsSummaryItems,
+  DEFAULT_PRACTICE_SETTINGS,
+  loadSavedPracticeSettings,
+  savePracticeSettings,
+} from './practiceSettings';
 
 describe('practice settings persistence', () => {
   afterEach(() => {
@@ -51,6 +56,33 @@ describe('practice settings persistence', () => {
       speechVolume: 0.6,
       speechVoiceURI: 'Microsoft Xiaoxiao Online',
     });
+  });
+
+  it('creates compact summary items for the collapsed practice controls', () => {
+    expect(createPracticeSettingsSummaryItems({
+      ...DEFAULT_PRACTICE_SETTINGS,
+      autoAdvanceOnCorrect: true,
+      revealAnswerOnWrong: true,
+      batchSize: 30,
+      autoReadQuestion: true,
+      autoReadExplanationOnWrong: true,
+    }, true)).toEqual([
+      '每组 30 题',
+      '答对自动下一题',
+      '答错显示解析',
+      '自动读题、错题读解析',
+    ]);
+    expect(createPracticeSettingsSummaryItems({
+      ...DEFAULT_PRACTICE_SETTINGS,
+      autoAdvanceOnCorrect: false,
+      revealAnswerOnWrong: false,
+      batchSize: 20,
+      autoReadQuestion: true,
+      autoReadExplanationOnWrong: true,
+    }, false)).toEqual([
+      '每组 20 题',
+      '语音不可用',
+    ]);
   });
 });
 

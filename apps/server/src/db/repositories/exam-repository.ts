@@ -5,6 +5,8 @@ export interface ExamRepository {
     userId: number;
     questionCount: number;
     durationMinutes: number;
+    questionTypes?: string[];
+    questionTypePoints?: Record<string, number>;
   }): Promise<ExamSession>;
   getExamQuestions(userId: number, examId: number): Promise<StudyQuestion[]>;
   submitExam(input: {

@@ -89,7 +89,13 @@ import {
   type PracticeGroupAnswerItem,
   type PracticeQuestionNavigationItem,
 } from '../utils/practiceFlow';
-import { loadPracticeSettings, normalizePracticeBatchSize, savePracticeSettings, type PracticeSettings } from '../utils/practiceSettings';
+import {
+  createPracticeSettingsSummaryItems,
+  loadPracticeSettings,
+  normalizePracticeBatchSize,
+  savePracticeSettings,
+  type PracticeSettings,
+} from '../utils/practiceSettings';
 
 type InteractionType = 'notes' | 'feedback' | 'comments';
 type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
@@ -224,6 +230,8 @@ const GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS: ScrollIntoViewOptions = {
 };
 const AUTO_READ_QUESTION_DELAY_MS = 180;
 const DEFAULT_SPEECH_VOICE_VALUE = '';
+const PRACTICE_SETTINGS_MODAL_WIDTH = 680;
+const SPEECH_SETTINGS_MODAL_WIDTH = 560;
 const SPEECH_RATE_MIN = 0.5;
 const SPEECH_RATE_MAX = 2;
 const SPEECH_RATE_STEP = 0.05;
@@ -2902,12 +2910,14 @@ function PracticeSettingsPanel({
   onSpeechVoiceChange: (voiceURI: string) => void;
   onResetPracticeProgress: () => Promise<void>;
 }) {
+  const [isPracticeSettingsModalOpen, setIsPracticeSettingsModalOpen] = useState(false);
   const [isSpeechSettingsModalOpen, setIsSpeechSettingsModalOpen] = useState(false);
   const practiceLimitExtra = { limit: practiceSettings.batchSize };
   const modeIdentity = getPracticeModeIdentity(practiceMode, practiceRunMode);
   const shouldShowModeSwitch = shouldShowPracticeModeSwitch(practiceMode, practiceRunMode);
   const practiceBatchSizeHint = createPracticeBatchSizeHint(practiceMode, currentRangeCount, practiceSettings.batchSize);
   const speechSupportHint = isSpeechSupported ? '自动读题、答错读解析和语音方式' : UNSUPPORTED_SPEECH_MESSAGE;
+  const practiceSettingsSummaryItems = createPracticeSettingsSummaryItems(practiceSettings, isSpeechSupported);
   return (
     <div className="practiceSettingsPanel">
       {shouldShowModeSwitch ? (
@@ -2940,149 +2950,179 @@ function PracticeSettingsPanel({
           <strong>{modeIdentity.title}<InlineHelp title={modeIdentity.description} /></strong>
         </div>
       )}
-      <div className="practiceSwitchGrid">
-        <label>
-          <span>每组题量<InlineHelp title={practiceBatchSizeHint} /></span>
-          <InputNumber
-            controls={false}
-            inputMode="numeric"
-            min={1}
-            max={QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS}
-            precision={0}
-            value={practiceSettings.batchSize}
-            onChange={onBatchSizeChange}
-          />
-        </label>
-        <label>
-          <span>答对自动下一题</span>
-          <Switch
-            checked={practiceSettings.autoAdvanceOnCorrect}
-            onChange={(checked) => onSettingChange('autoAdvanceOnCorrect', checked)}
-          />
-        </label>
-        <label>
-          <span>答错显示答案解析</span>
-          <Switch
-            checked={practiceSettings.revealAnswerOnWrong}
-            onChange={(checked) => onSettingChange('revealAnswerOnWrong', checked)}
-          />
-        </label>
+      <div className="practiceSettingsSummary" aria-label="练习设置摘要">
+        {practiceSettingsSummaryItems.map((summaryItem) => <span key={summaryItem}>{summaryItem}</span>)}
       </div>
-      <div className="speechSettingsPanel">
-        <div className="speechSettingsHeader">
-          <div>
-            <span>语音朗读</span>
-            <small>{speechSupportHint}</small>
-          </div>
-          <AntdButton
-            size="small"
-            icon={<SettingOutlined />}
-            disabled={!isSpeechSupported}
-            onClick={() => setIsSpeechSettingsModalOpen(true)}
-          >
-            语音设置
-          </AntdButton>
-        </div>
-        <div className="practiceSwitchGrid speechSwitchGrid">
-          <label>
-            <span>自动读题和选项</span>
-            <Switch
-              checked={isSpeechSupported && practiceSettings.autoReadQuestion}
-              disabled={!isSpeechSupported}
-              onChange={(checked) => onSettingChange('autoReadQuestion', checked)}
-            />
-          </label>
-          <label>
-            <span>答错后读解析</span>
-            <Switch
-              checked={isSpeechSupported && practiceSettings.revealAnswerOnWrong && practiceSettings.autoReadExplanationOnWrong}
-              disabled={!isSpeechSupported || !practiceSettings.revealAnswerOnWrong}
-              onChange={(checked) => onSettingChange('autoReadExplanationOnWrong', checked)}
-            />
-          </label>
-        </div>
-        <Modal
-          title="语音设置"
-          open={isSpeechSettingsModalOpen}
-          footer={null}
-          width={560}
-          destroyOnHidden
-          onCancel={() => setIsSpeechSettingsModalOpen(false)}
-        >
-          <div className="speechControlGrid">
-            <label>
-              <span>语速 {practiceSettings.speechRate.toFixed(2)}</span>
-              <Slider
-                min={SPEECH_RATE_MIN}
-                max={SPEECH_RATE_MAX}
-                step={SPEECH_RATE_STEP}
-                value={practiceSettings.speechRate}
+      <AntdButton
+        className="practiceSettingsTrigger"
+        icon={<SettingOutlined />}
+        onClick={() => setIsPracticeSettingsModalOpen(true)}
+      >
+        练习设置
+      </AntdButton>
+      <Modal
+        title="练习设置"
+        open={isPracticeSettingsModalOpen}
+        footer={null}
+        width={PRACTICE_SETTINGS_MODAL_WIDTH}
+        destroyOnHidden
+        onCancel={() => {
+          setIsPracticeSettingsModalOpen(false);
+          setIsSpeechSettingsModalOpen(false);
+        }}
+      >
+        <div className="practiceSettingsModalContent">
+          <section className="practiceSettingsModalSection">
+            <div className="practiceSettingsSectionHeader">
+              <strong>刷题节奏</strong>
+              <span>控制本组题量、自动推进和答错后的解析展示。</span>
+            </div>
+            <div className="practiceSwitchGrid practiceSettingsControlGrid">
+              <label>
+                <span>每组题量<InlineHelp title={practiceBatchSizeHint} /></span>
+                <InputNumber
+                  controls={false}
+                  inputMode="numeric"
+                  min={1}
+                  max={QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS}
+                  precision={0}
+                  value={practiceSettings.batchSize}
+                  onChange={onBatchSizeChange}
+                />
+              </label>
+              <label>
+                <span>答对自动下一题</span>
+                <Switch
+                  checked={practiceSettings.autoAdvanceOnCorrect}
+                  onChange={(checked) => onSettingChange('autoAdvanceOnCorrect', checked)}
+                />
+              </label>
+              <label>
+                <span>答错显示答案解析</span>
+                <Switch
+                  checked={practiceSettings.revealAnswerOnWrong}
+                  onChange={(checked) => onSettingChange('revealAnswerOnWrong', checked)}
+                />
+              </label>
+            </div>
+            <div className="practiceBatchSizePanel">
+              <span>常用题量</span>
+              <div>
+                {PRACTICE_BATCH_SIZE_PRESETS.map((batchSizePreset) => (
+                  <AntdButton
+                    key={batchSizePreset}
+                    size="small"
+                    type={practiceSettings.batchSize === batchSizePreset ? 'primary' : 'default'}
+                    onClick={() => onBatchSizeChange(batchSizePreset)}
+                  >
+                    {batchSizePreset} 题
+                  </AntdButton>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="speechSettingsPanel">
+            <div className="speechSettingsHeader">
+              <div>
+                <span>语音朗读</span>
+                <small>{speechSupportHint}</small>
+              </div>
+              <AntdButton
+                size="small"
+                icon={<SettingOutlined />}
                 disabled={!isSpeechSupported}
-                onChange={(value) => onSpeechNumberChange('speechRate', value)}
-              />
-            </label>
-            <label>
-              <span>音调 {practiceSettings.speechPitch.toFixed(2)}</span>
-              <Slider
-                min={SPEECH_PITCH_MIN}
-                max={SPEECH_PITCH_MAX}
-                step={SPEECH_PITCH_STEP}
-                value={practiceSettings.speechPitch}
-                disabled={!isSpeechSupported}
-                onChange={(value) => onSpeechNumberChange('speechPitch', value)}
-              />
-            </label>
-            <label>
-              <span>音量 {Math.round(practiceSettings.speechVolume * SPEECH_SLIDER_PERCENT_MULTIPLIER)}%</span>
-              <Slider
-                min={SPEECH_VOLUME_MIN}
-                max={SPEECH_VOLUME_MAX}
-                step={SPEECH_VOLUME_STEP}
-                value={practiceSettings.speechVolume}
-                disabled={!isSpeechSupported}
-                onChange={(value) => onSpeechNumberChange('speechVolume', value)}
-              />
-            </label>
-            <label>
-              <span>音色</span>
-              <Select
-                value={practiceSettings.speechVoiceURI ?? DEFAULT_SPEECH_VOICE_VALUE}
-                options={speechVoiceOptions}
-                disabled={!isSpeechSupported}
-                onChange={onSpeechVoiceChange}
-              />
-            </label>
-          </div>
-        </Modal>
-      </div>
-      <div className="practiceBatchSizePanel">
-        <span>常用题量</span>
-        <div>
-          {PRACTICE_BATCH_SIZE_PRESETS.map((batchSizePreset) => (
-            <AntdButton
-              key={batchSizePreset}
-              size="small"
-              type={practiceSettings.batchSize === batchSizePreset ? 'primary' : 'default'}
-              onClick={() => onBatchSizeChange(batchSizePreset)}
+                onClick={() => setIsSpeechSettingsModalOpen(true)}
+              >
+                语音设置
+              </AntdButton>
+            </div>
+            <div className="practiceSwitchGrid speechSwitchGrid">
+              <label>
+                <span>自动读题和选项</span>
+                <Switch
+                  checked={isSpeechSupported && practiceSettings.autoReadQuestion}
+                  disabled={!isSpeechSupported}
+                  onChange={(checked) => onSettingChange('autoReadQuestion', checked)}
+                />
+              </label>
+              <label>
+                <span>答错后读解析</span>
+                <Switch
+                  checked={isSpeechSupported && practiceSettings.revealAnswerOnWrong && practiceSettings.autoReadExplanationOnWrong}
+                  disabled={!isSpeechSupported || !practiceSettings.revealAnswerOnWrong}
+                  onChange={(checked) => onSettingChange('autoReadExplanationOnWrong', checked)}
+                />
+              </label>
+            </div>
+          </section>
+          <div className="practiceDangerZone">
+            <Popconfirm
+              title={RESET_PRACTICE_PROGRESS_TITLE}
+              description={RESET_PRACTICE_PROGRESS_DESCRIPTION}
+              okText={RESET_PRACTICE_PROGRESS_CONFIRM_TEXT}
+              cancelText="取消"
+              onConfirm={onResetPracticeProgress}
             >
-              {batchSizePreset} 题
-            </AntdButton>
-          ))}
+              <AntdButton danger type="text" size="small" loading={isResettingPracticeProgress} icon={<ClearOutlined />}>
+                {RESET_PRACTICE_PROGRESS_TITLE}
+              </AntdButton>
+            </Popconfirm>
+          </div>
         </div>
-      </div>
-      <div className="practiceDangerZone">
-        <Popconfirm
-          title={RESET_PRACTICE_PROGRESS_TITLE}
-          description={RESET_PRACTICE_PROGRESS_DESCRIPTION}
-          okText={RESET_PRACTICE_PROGRESS_CONFIRM_TEXT}
-          cancelText="取消"
-          onConfirm={onResetPracticeProgress}
-        >
-          <AntdButton danger type="text" size="small" loading={isResettingPracticeProgress} icon={<ClearOutlined />}>
-            {RESET_PRACTICE_PROGRESS_TITLE}
-          </AntdButton>
-        </Popconfirm>
-      </div>
+      </Modal>
+      <Modal
+        title="语音设置"
+        open={isSpeechSettingsModalOpen}
+        footer={null}
+        width={SPEECH_SETTINGS_MODAL_WIDTH}
+        destroyOnHidden
+        onCancel={() => setIsSpeechSettingsModalOpen(false)}
+      >
+        <div className="speechControlGrid">
+          <label>
+            <span>语速 {practiceSettings.speechRate.toFixed(2)}</span>
+            <Slider
+              min={SPEECH_RATE_MIN}
+              max={SPEECH_RATE_MAX}
+              step={SPEECH_RATE_STEP}
+              value={practiceSettings.speechRate}
+              disabled={!isSpeechSupported}
+              onChange={(value) => onSpeechNumberChange('speechRate', value)}
+            />
+          </label>
+          <label>
+            <span>音调 {practiceSettings.speechPitch.toFixed(2)}</span>
+            <Slider
+              min={SPEECH_PITCH_MIN}
+              max={SPEECH_PITCH_MAX}
+              step={SPEECH_PITCH_STEP}
+              value={practiceSettings.speechPitch}
+              disabled={!isSpeechSupported}
+              onChange={(value) => onSpeechNumberChange('speechPitch', value)}
+            />
+          </label>
+          <label>
+            <span>音量 {Math.round(practiceSettings.speechVolume * SPEECH_SLIDER_PERCENT_MULTIPLIER)}%</span>
+            <Slider
+              min={SPEECH_VOLUME_MIN}
+              max={SPEECH_VOLUME_MAX}
+              step={SPEECH_VOLUME_STEP}
+              value={practiceSettings.speechVolume}
+              disabled={!isSpeechSupported}
+              onChange={(value) => onSpeechNumberChange('speechVolume', value)}
+            />
+          </label>
+          <label>
+            <span>音色</span>
+            <Select
+              value={practiceSettings.speechVoiceURI ?? DEFAULT_SPEECH_VOICE_VALUE}
+              options={speechVoiceOptions}
+              disabled={!isSpeechSupported}
+              onChange={onSpeechVoiceChange}
+            />
+          </label>
+        </div>
+      </Modal>
     </div>
   );
 }

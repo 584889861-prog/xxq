@@ -20,6 +20,22 @@ export const QUESTION_TYPE_COUNTS = {
   '连线': 14,
 } as const;
 
+export const QUESTION_TYPE_VALUES = ['判断', '单选', '多选', '填空', '拖拽', '连线'] as const;
+
+export const DEFAULT_EXAM_QUESTION_TYPE_POINTS = {
+  '判断': 1,
+  '单选': 1,
+  '多选': 1,
+  '填空': 1,
+  '拖拽': 1,
+  '连线': 1,
+} as const;
+
+export const EXAM_QUESTION_TYPE_POINT_LIMITS = {
+  MIN: 1,
+  MAX: 20,
+} as const;
+
 /**
  * 练习模式限制
  */

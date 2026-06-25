@@ -60,3 +60,17 @@
   font-size: 13px;
   text-align: center;
 }
+
+:where(.proAppShell.dark, .mobileAppShell.dark) .appBootLoading {
+  background: #111820;
+  color: #e6edf3;
+}
+
+:where(.proAppShell.dark, .mobileAppShell.dark) .appBootLoadingBar {
+  background: #2d3b48;
+}
+
+:where(.proAppShell.dark, .mobileAppShell.dark) .appBootLoadingProgress,
+:where(.proAppShell.dark, .mobileAppShell.dark) .appBootLoadingAction {
+  color: #9fb1c3;
+}

@@ -234,14 +234,7 @@ export function createReferenceAnswerOptionSummaries(question: StudyQuestion): R
 }
 
 export function createQuestionAnswerKeyPointItems(question: StudyQuestion): string[] {
-  const referenceAnswer = resolveQuestionReferenceAnswer(question);
-  const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
-  const correctAnswerPoint = referenceAnswerOptionSummaries.length > 0
-    ? `正确项：${referenceAnswerOptionSummaries.map((summary) => summary.label).join('；')}`
-    : referenceAnswer ? `正确答案：${referenceAnswer}` : '';
-
   return [
-    correctAnswerPoint,
     question.knowledgePoint ? `考点：${question.knowledgePoint}` : '',
     question.chapter ? `章节：${question.chapter}` : '',
     question.tags.length > 0 ? `标签：${question.tags.join('、')}` : '',

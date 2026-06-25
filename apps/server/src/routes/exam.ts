@@ -16,6 +16,8 @@ export function createExamRouter(input: RouteDependencies) {
       userId: request.user.id,
       questionCount: body.questionCount,
       durationMinutes: body.durationMinutes,
+      questionTypes: body.questionTypes,
+      questionTypePoints: body.questionTypePoints,
     });
     const questions = await input.repository.getExamQuestions(request.user.id, exam.id);
     response.json({ exam, questions: questions.map((question) => serializeQuestion(question, false)) });

@@ -98,7 +98,7 @@ describe('question helpers', () => {
     expect(createReferenceAnswerOptionSummaries(question).map((item) => item.label)).toEqual(['B. 错']);
   });
 
-  it('creates concise answer key points from the reference answer and question metadata', () => {
+  it('creates concise answer key points without repeating the reference answer', () => {
     const question = createStudyQuestion({
       referenceAnswer: 'A，C',
       chapter: '防火墙双机热备',
@@ -112,7 +112,6 @@ describe('question helpers', () => {
     });
 
     expect(createQuestionAnswerKeyPointItems(question)).toEqual([
-      '正确项：A. 使用虚拟地址建隧道；C. 联动链路故障检测',
       '考点：VRRP 场景辨析',
       '章节：防火墙双机热备',
       '标签：高频、重点',

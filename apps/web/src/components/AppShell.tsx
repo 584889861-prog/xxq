@@ -18,7 +18,7 @@ import {
   SunOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { Alert, Breadcrumb, Button as AntdButton, Drawer, Form, Input, InputNumber, Select, Space, Spin, Switch, Tag, message } from 'antd';
+import { Alert, Breadcrumb, Button as AntdButton, Drawer, Form, Input, InputNumber, Select, Space, Spin, Switch, Tag, Tooltip, message } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
 import { Button as MobileButton, Dialog, NavBar, TabBar, Toast } from 'antd-mobile';
 import {
@@ -44,6 +44,10 @@ import {
   type SidebarNavigationItem,
 } from './navigation';
 import { BuildVersion } from './BuildVersion';
+
+const DESKTOP_SIDER_WIDTH = 236;
+const DESKTOP_MENU_TOOLTIP_DELAY_SECONDS = 0.25;
+const PROFILE_SETTINGS_LABEL = '个人设置';
 
 export function DesktopAppShell({
   activeView,
@@ -71,43 +75,58 @@ export function DesktopAppShell({
   onToggleDarkMode: () => void;
 }) {
   const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState(false);
+  const [isSiderCollapsed, setIsSiderCollapsed] = useState(false);
   const activeNavigationLabel = pageTitle ?? getNavigationLabel(activeView);
+  const desktopShellClassName = [
+    'proAppShell',
+    darkMode ? 'dark' : '',
+    isSiderCollapsed ? 'collapsed' : '',
+  ].filter(Boolean).join(' ');
   const route = {
     path: '/',
     routes: SIDEBAR_NAVIGATION_ITEMS.map(toProLayoutRoute),
   };
 
   return (
-    <div className={darkMode ? 'proAppShell dark' : 'proAppShell'}>
+    <div className={desktopShellClassName}>
       <ProLayout
         title="HCIP 安全刷题"
         logo={<SafetyCertificateOutlined style={{ fontSize: 24 }} />}
         route={route}
         location={{ pathname: getViewPath(activeView) }}
-        collapsed={false}
-        siderWidth={236}
+        collapsed={isSiderCollapsed}
+        siderWidth={DESKTOP_SIDER_WIDTH}
+        onCollapse={setIsSiderCollapsed}
         menu={{ type: 'group' }}
         menuFooterRender={() => (
           <div className="desktopSiderUserPanel">
-            <AntdButton
-              block
-              type="text"
-              icon={<SettingOutlined />}
-              aria-label="打开个人设置面板"
-              onClick={() => setIsProfileDrawerOpen(true)}
-            >
-              <span>个人设置</span>
-              <small>{profileSettings?.displayName || user.username}</small>
-            </AntdButton>
+            {renderCollapsedDesktopTooltip(
+              <AntdButton
+                block
+                type="text"
+                icon={<SettingOutlined />}
+                aria-label="打开个人设置面板"
+                title={isSiderCollapsed ? PROFILE_SETTINGS_LABEL : undefined}
+                onClick={() => setIsProfileDrawerOpen(true)}
+              >
+                <span>{PROFILE_SETTINGS_LABEL}</span>
+                <small>{profileSettings?.displayName || user.username}</small>
+              </AntdButton>,
+              PROFILE_SETTINGS_LABEL,
+              isSiderCollapsed,
+            )}
           </div>
         )}
         menuItemRender={(item: MenuDataItem, dom: ReactNode) => {
           const menuKey = String(item.key ?? '');
           const menuPath = typeof item.path === 'string' ? item.path : '';
-          return (
+          const menuLabel = getDesktopMenuLabel(item);
+          const menuItemNode = (
             <span
               className="proMenuItem"
               role="button"
+              aria-label={menuLabel}
+              title={isSiderCollapsed ? menuLabel : undefined}
               tabIndex={0}
               onClick={(event) => {
                 event.preventDefault();
@@ -124,6 +143,23 @@ export function DesktopAppShell({
             >
               {dom}
             </span>
+          );
+          return renderCollapsedDesktopTooltip(menuItemNode, menuLabel, isSiderCollapsed);
+        }}
+        subMenuItemRender={(item: MenuDataItem, dom: ReactNode) => {
+          const menuLabel = getDesktopMenuLabel(item);
+          return renderCollapsedDesktopTooltip(
+            (
+              <span
+                className="proSubMenuItem"
+                aria-label={menuLabel}
+                title={isSiderCollapsed ? menuLabel : undefined}
+              >
+                {dom}
+              </span>
+            ),
+            menuLabel,
+            isSiderCollapsed,
           );
         }}
       >
@@ -165,6 +201,28 @@ export function DesktopAppShell({
         />
       </Drawer>
     </div>
+  );
+}
+
+function getDesktopMenuLabel(item: MenuDataItem): string {
+  if (typeof item.name === 'string' && item.name.trim()) {
+    return item.name;
+  }
+  if (typeof item.key === 'string' && item.key.trim()) {
+    return item.key;
+  }
+  return '菜单';
+}
+
+function renderCollapsedDesktopTooltip(node: ReactNode, label: string, isSiderCollapsed: boolean): ReactNode {
+  if (!isSiderCollapsed) {
+    return node;
+  }
+
+  return (
+    <Tooltip title={label} placement="right" mouseEnterDelay={DESKTOP_MENU_TOOLTIP_DELAY_SECONDS}>
+      <span className="desktopSiderTooltipAnchor" data-tooltip={label}>{node}</span>
+    </Tooltip>
   );
 }
 

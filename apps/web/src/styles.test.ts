@@ -1,0 +1,76 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+
+const stylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles.css');
+const bootLoadingStylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles/boot-loading.css');
+
+describe('global styles', () => {
+  it('keeps stats focus primary button text white', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.statsFocusPanel \.ant-btn-primary:not\(:disabled\):not\(\.ant-btn-disabled\),\s*\.statsFocusPanel \.ant-btn-primary:not\(:disabled\):not\(\.ant-btn-disabled\) > span\s*\{\s*color:\s*#ffffff;\s*\}/u,
+    );
+  });
+
+  it('uses dark scrollbars inside the desktop sider in dark mode', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.proAppShell\.dark :where\(\.ant-pro-sider, \.ant-pro-sider \*\)\s*\{\s*scrollbar-color:\s*#3a4d5f #0b1118;\s*\}/u,
+    );
+    expect(styles).toMatch(/\.proAppShell\.dark \.ant-pro-sider::-webkit-scrollbar-track/u);
+    expect(styles).toMatch(/\.proAppShell\.dark \.ant-pro-sider::-webkit-scrollbar-thumb/u);
+    expect(styles).toMatch(/\.proAppShell\.dark \.ant-pro-sider::-webkit-scrollbar-button/u);
+  });
+
+  it('uses dark boot loading colors when rendered inside a dark app shell', () => {
+    const bootLoadingStyles = readFileSync(bootLoadingStylesPath, 'utf8');
+
+    expect(bootLoadingStyles).toMatch(
+      /:where\(\.proAppShell\.dark, \.mobileAppShell\.dark\) \.appBootLoading\s*\{\s*background:\s*#111820;\s*color:\s*#e6edf3;\s*\}/u,
+    );
+    expect(bootLoadingStyles).toMatch(
+      /:where\(\.proAppShell\.dark, \.mobileAppShell\.dark\) \.appBootLoadingBar\s*\{\s*background:\s*#2d3b48;\s*\}/u,
+    );
+    expect(bootLoadingStyles).toMatch(
+      /:where\(\.proAppShell\.dark, \.mobileAppShell\.dark\) \.appBootLoadingProgress,\s*:where\(\.proAppShell\.dark, \.mobileAppShell\.dark\) \.appBootLoadingAction\s*\{\s*color:\s*#9fb1c3;\s*\}/u,
+    );
+  });
+
+  it('uses dark colors for global Ant Design feedback portals', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /body\[data-xqq-theme='dark'\] \.ant-notification-notice,\s*body\[data-xqq-theme='dark'\] \.ant-message-notice-content\s*\{/u,
+    );
+    expect(styles).toMatch(/background:\s*#17212b;/u);
+    expect(styles).toMatch(/border:\s*1px solid #2d3b48;/u);
+    expect(styles).toMatch(/body\[data-xqq-theme='dark'\] \.ant-notification-notice-message/u);
+    expect(styles).toMatch(/body\[data-xqq-theme='dark'\] \.ant-notification-notice-description/u);
+  });
+
+  it('keeps collapsed desktop sider menus icon-only and centered', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.proAppShell\.collapsed \.ant-pro-sider \.ant-pro-base-menu-vertical-item-text\s*\{\s*display:\s*none;\s*\}/u,
+    );
+    expect(styles).toMatch(
+      /\.proAppShell\.collapsed \.ant-pro-sider \.ant-menu-title-content,\s*\.proAppShell\.collapsed \.ant-pro-sider \.desktopSiderTooltipAnchor,\s*\.proAppShell\.collapsed \.ant-pro-sider \.proMenuItem,\s*\.proAppShell\.collapsed \.ant-pro-sider \.proSubMenuItem,\s*\.proAppShell\.collapsed \.ant-pro-sider \.ant-pro-base-menu-vertical-item-title\s*\{/u,
+    );
+    expect(styles).toMatch(
+      /\.proAppShell\.collapsed \.ant-pro-sider \.ant-menu-root > \.ant-menu-item,\s*\.proAppShell\.collapsed \.ant-pro-sider \.ant-menu-root > \.ant-menu-submenu > \.ant-menu-submenu-title,\s*\.proAppShell\.collapsed \.ant-pro-sider \.ant-menu-sub \.ant-menu-item,\s*\.proAppShell\.collapsed \.ant-pro-sider \.ant-menu-item-group-list \.ant-menu-item\s*\{/u,
+    );
+    expect(styles).toMatch(
+      /\.proAppShell\.collapsed \.ant-pro-sider \.desktopSiderTooltipAnchor::after\s*\{[\s\S]*content:\s*attr\(data-tooltip\);/u,
+    );
+    expect(styles).toMatch(
+      /\.proAppShell\.collapsed \.ant-pro-sider \.desktopSiderTooltipAnchor:hover::after,\s*\.proAppShell\.collapsed \.ant-pro-sider \.desktopSiderTooltipAnchor:focus-within::after\s*\{/u,
+    );
+    expect(styles).toMatch(/justify-content:\s*center;/u);
+    expect(styles).toMatch(/width:\s*44px;/u);
+  });
+});

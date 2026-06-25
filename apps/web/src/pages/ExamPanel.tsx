@@ -1,15 +1,16 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ClockCircleOutlined, FileSearchOutlined, LeftOutlined, ProfileOutlined, RightOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Collapse, Descriptions, Drawer, InputNumber, Modal, Progress, Result, Select, Spin, Steps, Tag } from 'antd';
+import { Button as AntdButton, Checkbox, Collapse, Descriptions, Drawer, InputNumber, Modal, Progress, Result, Select, Spin, Steps, Tag } from 'antd';
 import { apiRequest, type ExamReport, type PublicAppConfig, type StudyQuestion, type UserProfileSettings } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
 import { QuestionViewer } from '../components/QuestionViewer';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { useIsMobile } from '../responsive';
-import { EXAM_CONSTANTS } from '../constants';
+import { DEFAULT_EXAM_QUESTION_TYPE_POINTS, EXAM_CONSTANTS, EXAM_QUESTION_TYPE_POINT_LIMITS, QUESTION_TYPE_VALUES } from '../constants';
 import type { ExamStartOptions, ExamState } from '../types';
+import { createExamStartOptions, type NormalizedExamStartOptions } from '../utils/examSettings';
 import { formatDuration } from '../utils/questionHelpers';
 
 const EXAM_STEP_REVIEW_INDEX = 1;
@@ -25,34 +26,72 @@ export function ExamStartPanel({
 }: {
   profileSettings: UserProfileSettings | null;
   publicConfig: PublicAppConfig | null;
-  onStartExam: (options: Required<Pick<ExamStartOptions, 'questionCount' | 'durationMinutes'>>) => Promise<void>;
+  onStartExam: (options: NormalizedExamStartOptions) => Promise<void>;
   onError: (message: string) => void;
 }) {
   const { message } = useAppFeedback();
   const examConfig = publicConfig?.exam;
+  const availableQuestionTypes = useMemo(() => [...(examConfig?.questionTypes ?? QUESTION_TYPE_VALUES)], [examConfig?.questionTypes]);
+  const defaultQuestionTypePoints = useMemo<Record<string, number>>(
+    () => ({ ...DEFAULT_EXAM_QUESTION_TYPE_POINTS, ...(examConfig?.defaultQuestionTypePoints ?? {}) }),
+    [examConfig?.defaultQuestionTypePoints],
+  );
   const defaultQuestionCount = profileSettings?.defaultExamQuestionCount ?? examConfig?.defaultQuestionCount ?? EXAM_CONSTANTS.DEFAULT_QUESTION_COUNT;
   const minQuestionCount = examConfig?.minQuestionCount ?? EXAM_CONSTANTS.MIN_QUESTION_COUNT;
   const maxQuestionCount = examConfig?.maxQuestionCount ?? EXAM_CONSTANTS.MAX_QUESTION_COUNT;
   const defaultDurationMinutes = profileSettings?.defaultExamDurationMinutes ?? examConfig?.defaultDurationMinutes ?? EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES;
   const maxDurationMinutes = examConfig?.maxDurationMinutes ?? EXAM_CONSTANTS.MAX_DURATION_MINUTES;
+  const minQuestionTypePoint = examConfig?.minQuestionTypePoint ?? EXAM_QUESTION_TYPE_POINT_LIMITS.MIN;
+  const maxQuestionTypePoint = examConfig?.maxQuestionTypePoint ?? EXAM_QUESTION_TYPE_POINT_LIMITS.MAX;
   const [questionCount, setQuestionCount] = useState(defaultQuestionCount);
   const [durationMinutes, setDurationMinutes] = useState(defaultDurationMinutes);
+  const [selectedQuestionTypes, setSelectedQuestionTypes] = useState<string[]>(availableQuestionTypes);
+  const [questionTypePoints, setQuestionTypePoints] = useState<Record<string, number>>(defaultQuestionTypePoints);
   const [isStarting, setIsStarting] = useState(false);
+  const normalizedQuestionCount = clampExamNumber(questionCount, minQuestionCount, maxQuestionCount);
+  const normalizedDurationMinutes = clampExamNumber(durationMinutes, 1, maxDurationMinutes);
+  const questionTypeSummary = selectedQuestionTypes.length > 0 ? selectedQuestionTypes.join('、') : '未选择';
+  const questionTypePointSummary = selectedQuestionTypes.length > 0
+    ? selectedQuestionTypes
+      .map((questionType) => `${questionType}${clampExamNumber(
+        questionTypePoints[questionType] ?? defaultQuestionTypePoints[questionType] ?? minQuestionTypePoint,
+        minQuestionTypePoint,
+        maxQuestionTypePoint,
+      )}分`)
+      .join(' / ')
+    : '未配置';
 
   useEffect(() => {
     setQuestionCount(defaultQuestionCount);
     setDurationMinutes(defaultDurationMinutes);
   }, [defaultDurationMinutes, defaultQuestionCount]);
 
+  useEffect(() => {
+    setSelectedQuestionTypes(availableQuestionTypes);
+    setQuestionTypePoints(defaultQuestionTypePoints);
+  }, [availableQuestionTypes, defaultQuestionTypePoints]);
+
   async function startConfiguredExam() {
-    const normalizedQuestionCount = clampExamNumber(questionCount, minQuestionCount, maxQuestionCount);
-    const normalizedDurationMinutes = clampExamNumber(durationMinutes, 1, maxDurationMinutes);
+    const normalizedOptions = createExamStartOptions({
+      questionCount,
+      durationMinutes,
+      selectedQuestionTypes,
+      questionTypePoints,
+      defaultQuestionTypePoints,
+      minQuestionCount,
+      maxQuestionCount,
+      maxDurationMinutes,
+      minQuestionTypePoint,
+      maxQuestionTypePoint,
+    });
+    if (!normalizedOptions) {
+      message.warning('请至少选择一种题型');
+      return;
+    }
+
     setIsStarting(true);
     try {
-      await onStartExam({
-        questionCount: normalizedQuestionCount,
-        durationMinutes: normalizedDurationMinutes,
-      });
+      await onStartExam(normalizedOptions);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '创建考试失败';
       message.error(errorMessage);
@@ -92,13 +131,65 @@ export function ExamStartPanel({
             />
           </label>
         </div>
+        <Collapse
+          className="examStartAdvanced"
+          defaultActiveKey={['rules']}
+          size="small"
+          items={[{
+            key: 'rules',
+            label: '题型与分值配置',
+            children: (
+              <div className="examStartRulePanel">
+                <div className="examStartTypeGroup">
+                  <span>题型配置</span>
+                  <Checkbox.Group
+                    options={availableQuestionTypes.map((questionType) => ({ label: questionType, value: questionType }))}
+                    value={selectedQuestionTypes}
+                    onChange={(checkedValues) => setSelectedQuestionTypes(checkedValues.map(String))}
+                  />
+                </div>
+                <div className="examStartScorePanel">
+                  <div>
+                    <span>分值配置</span>
+                    <small>只对已选题型生效，最终成绩按题型分值折算百分制</small>
+                  </div>
+                  <div className="examStartScoreGrid">
+                    {availableQuestionTypes.map((questionType) => {
+                      const isQuestionTypeSelected = selectedQuestionTypes.includes(questionType);
+                      return (
+                        <label className={!isQuestionTypeSelected ? 'disabled' : undefined} key={questionType}>
+                          <span>{questionType}</span>
+                          <InputNumber
+                            min={minQuestionTypePoint}
+                            max={maxQuestionTypePoint}
+                            precision={0}
+                            addonAfter="分"
+                            disabled={!isQuestionTypeSelected}
+                            value={questionTypePoints[questionType] ?? defaultQuestionTypePoints[questionType] ?? minQuestionTypePoint}
+                            onChange={(value) => setQuestionTypePoints((current) => ({
+                              ...current,
+                              [questionType]: typeof value === 'number'
+                                ? value
+                                : defaultQuestionTypePoints[questionType] ?? minQuestionTypePoint,
+                            }))}
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            ),
+          }]}
+        />
         <Descriptions
           bordered
           column={{ xs: 1, sm: 2, md: 4 }}
           items={[
-            { key: 'count', label: '本次题量', children: `${clampExamNumber(questionCount, minQuestionCount, maxQuestionCount)} 题` },
-            { key: 'duration', label: '倒计时', children: `${clampExamNumber(durationMinutes, 1, maxDurationMinutes)} 分钟` },
-            { key: 'score', label: '计分规则', children: '按正确率生成百分制报告' },
+            { key: 'count', label: '本次题量', children: `${normalizedQuestionCount} 题` },
+            { key: 'duration', label: '倒计时', children: `${normalizedDurationMinutes} 分钟` },
+            { key: 'types', label: '题型范围', children: questionTypeSummary },
+            { key: 'score', label: '分值规则', children: questionTypePointSummary },
             { key: 'history', label: '历史记录', children: '交卷后计入模拟考试历史' },
           ]}
         />

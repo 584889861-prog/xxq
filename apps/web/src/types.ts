@@ -11,6 +11,8 @@ export type MemorizeDisplayMode = 'questionFirst' | 'answerFirst' | 'optionsMask
 export interface ExamStartOptions {
   questionCount?: number;
   durationMinutes?: number;
+  questionTypes?: string[];
+  questionTypePoints?: Record<string, number>;
 }
 
 export interface NavigationItem {

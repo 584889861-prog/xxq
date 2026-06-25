@@ -13,6 +13,11 @@ import {
   withTransaction,
   executeStatement,
 } from './sql-utils.js';
+import {
+  calculateWeightedExamScore,
+  normalizeExamQuestionTypePoints,
+  normalizeExamQuestionTypes,
+} from './exam-settings.js';
 import type {
   AnswerRecordResult,
   AppUser,
@@ -575,22 +580,48 @@ class MySqlRepository implements StudyRepository {
     return this.getQuestionState(input.userId, input.questionId);
   }
 
-  async createExam(input: { userId: number; questionCount: number; durationMinutes: number }): Promise<ExamSession> {
-    const rows = await queryRows(
-      this.pool,
-      'SELECT id FROM questions ORDER BY id ASC'
-    );
+  async createExam(input: {
+    userId: number;
+    questionCount: number;
+    durationMinutes: number;
+    questionTypes?: string[];
+    questionTypePoints?: Record<string, number>;
+  }): Promise<ExamSession> {
+    const questionTypes = normalizeExamQuestionTypes(input.questionTypes);
+    const questionTypePoints = normalizeExamQuestionTypePoints(input.questionTypePoints);
+    const rows = questionTypes.length > 0
+      ? await queryRows(
+        this.pool,
+        `SELECT id FROM questions WHERE type IN (${questionTypes.map(() => '?').join(',')}) ORDER BY id ASC`,
+        questionTypes
+      )
+      : await queryRows(
+        this.pool,
+        'SELECT id FROM questions ORDER BY id ASC'
+      );
+    if (rows.length === 0) {
+      throw new BadRequestError('当前题型范围没有可用题目');
+    }
     const questionIds = shuffleNumbers(rows.map((row) => Number(row.id))).slice(0, input.questionCount);
     await this.ensureQuestionStates(input.userId, questionIds);
 
     const [result] = await this.pool.execute<ResultSetHeader>(
-      'INSERT INTO exam_sessions (user_id, question_ids, duration_minutes, total_questions) VALUES (?, ?, ?, ?)',
-      [input.userId, JSON.stringify(questionIds), input.durationMinutes, questionIds.length]
+      'INSERT INTO exam_sessions (user_id, question_ids, question_types, question_type_points, duration_minutes, total_questions) VALUES (?, ?, ?, ?, ?, ?)',
+      [
+        input.userId,
+        JSON.stringify(questionIds),
+        JSON.stringify(questionTypes),
+        JSON.stringify(questionTypePoints),
+        input.durationMinutes,
+        questionIds.length,
+      ]
     );
 
     return {
       id: Number(result.insertId),
       questionIds,
+      questionTypes,
+      questionTypePoints,
       durationMinutes: input.durationMinutes,
       startedAt: new Date().toISOString(),
       submittedAt: null
@@ -616,7 +647,7 @@ class MySqlRepository implements StudyRepository {
   async submitExam(input: { userId: number; examId: number; answers: ExamAnswerInput[] }): Promise<ExamReport> {
     const rows = await queryRows(
       this.pool,
-      'SELECT id, question_ids, submitted_at FROM exam_sessions WHERE id = ? AND user_id = ? LIMIT 1',
+      'SELECT id, question_ids, question_type_points, submitted_at FROM exam_sessions WHERE id = ? AND user_id = ? LIMIT 1',
       [input.examId, input.userId]
     );
     const examRow = rows[0];
@@ -628,6 +659,7 @@ class MySqlRepository implements StudyRepository {
     }
 
     const questionIds = parseJsonNumberArray(examRow.question_ids);
+    const questionTypePoints = parseJsonNumberMap(examRow.question_type_points);
     const questionMap = await this.getQuestionsByIdsForUser(input.userId, questionIds);
     const answersByQuestion = new Map(input.answers.map((answer) => [answer.questionId, answer]));
     const answerJudgements = questionIds.map<ExamAnswerJudgement>((questionId) => {
@@ -656,7 +688,10 @@ class MySqlRepository implements StudyRepository {
       examId: input.examId,
       totalQuestions: questionIds.length,
       correctCount,
-      score: toRate(correctCount, questionIds.length),
+      score: calculateWeightedExamScore(answerJudgements.map((answerJudgement) => ({
+        questionType: answerJudgement.questionType,
+        isCorrect: answerJudgement.result.isCorrect,
+      })), questionTypePoints),
       elapsedSeconds,
       wrongQuestionIds,
     };
@@ -2796,6 +2831,21 @@ function parseJsonStringArray(value: unknown): string[] {
     return [];
   }
   return parsedValue.map((item) => String(item)).filter((item) => item.length > 0);
+}
+
+function parseJsonNumberMap(value: unknown): Record<string, number> {
+  if (typeof value !== 'string') {
+    return {};
+  }
+  const parsedValue = safeJsonParse(value) as unknown;
+  if (!parsedValue || typeof parsedValue !== 'object' || Array.isArray(parsedValue)) {
+    return {};
+  }
+  return Object.fromEntries(
+    Object.entries(parsedValue)
+      .map(([key, item]) => [key, Number(item)] as const)
+      .filter(([key, item]) => key && Number.isFinite(item) && item > 0)
+  );
 }
 
 function createDefaultState(questionId: number): QuestionState {

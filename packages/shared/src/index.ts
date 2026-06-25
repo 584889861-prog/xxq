@@ -36,6 +36,23 @@ export type PracticeRunMode = 'normal' | 'memorize' | 'speed';
 export type QuestionScope = (typeof QUESTION_SCOPE_VALUES)[number];
 export type PracticeLimitKey = 'defaultBatchSize' | 'wrongFavoriteMax' | 'cramPackMax' | 'maxBatchSize' | 'totalQuestions';
 
+export const QUESTION_TYPE_VALUES = ['判断', '单选', '多选', '填空', '拖拽', '连线'] as const;
+export type QuestionType = (typeof QUESTION_TYPE_VALUES)[number];
+
+export const DEFAULT_EXAM_QUESTION_TYPE_POINTS: Record<QuestionType, number> = {
+  判断: 1,
+  单选: 1,
+  多选: 1,
+  填空: 1,
+  拖拽: 1,
+  连线: 1,
+};
+
+export const EXAM_QUESTION_TYPE_POINT_LIMITS = {
+  MIN: 1,
+  MAX: 20,
+} as const;
+
 export interface PracticeLaunchProfile {
   key: string;
   title: string;
@@ -171,6 +188,10 @@ export interface PublicAppConfig {
     maxQuestionCount: number;
     defaultDurationMinutes: number;
     maxDurationMinutes: number;
+    questionTypes: readonly QuestionType[];
+    defaultQuestionTypePoints: Record<QuestionType, number>;
+    minQuestionTypePoint: number;
+    maxQuestionTypePoint: number;
   };
   studyPlan: {
     defaultDailyGoal: number;

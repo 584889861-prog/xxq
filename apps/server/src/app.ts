@@ -5,8 +5,20 @@ import express from 'express';
 import helmet from 'helmet';
 import session from 'express-session';
 import path from 'node:path';
-import { MEMORY_AID_KINDS, PRACTICE_LAUNCH_PROFILES, type PublicAppConfig } from '@xqq-study/shared';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS } from './constants.js';
+import {
+  MEMORY_AID_KINDS,
+  PRACTICE_LAUNCH_PROFILES,
+  type PublicAppConfig,
+} from '@xqq-study/shared';
+import {
+  DEFAULT_EXAM_QUESTION_TYPE_POINTS,
+  EXAM_CONSTANTS,
+  EXAM_QUESTION_TYPE_POINT_LIMITS,
+  PRACTICE_LIMITS,
+  QUESTION_BANK_CONSTANTS,
+  QUESTION_TYPE_VALUES,
+  STUDY_PLAN_CONSTANTS,
+} from './constants.js';
 import { handleError } from './middleware/error-handler.js';
 import { requestLogger } from './middleware/request-logger.js';
 import { globalRateLimiter } from './middleware/rate-limiters.js';
@@ -46,6 +58,10 @@ const PUBLIC_APP_CONFIG: PublicAppConfig = {
     maxQuestionCount: EXAM_CONSTANTS.MAX_QUESTION_COUNT,
     defaultDurationMinutes: EXAM_CONSTANTS.DEFAULT_DURATION_MINUTES,
     maxDurationMinutes: EXAM_CONSTANTS.MAX_DURATION_MINUTES,
+    questionTypes: QUESTION_TYPE_VALUES,
+    defaultQuestionTypePoints: DEFAULT_EXAM_QUESTION_TYPE_POINTS,
+    minQuestionTypePoint: EXAM_QUESTION_TYPE_POINT_LIMITS.MIN,
+    maxQuestionTypePoint: EXAM_QUESTION_TYPE_POINT_LIMITS.MAX,
   },
   studyPlan: {
     defaultDailyGoal: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_GOAL,
