@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CodeOutlined, ReloadOutlined } from '@ant-design/icons';
 import { Alert, List, Spin, Typography } from 'antd';
 import { ProCard } from '@ant-design/pro-components';
 import { APP_BUILD_VERSION, APP_STATIC_BUILD_INFO, APP_VERSION } from '../buildInfo';
 import { CHART_COLORS } from '../appConstants';
 import { IconButton } from '../components/IconButton';
-import { MetricGrid, type MetricGridItem } from '../components/MetricGrid';
 import { PageHeader } from '../components/PageHeader';
 import { MotionList } from '../motion';
 
@@ -51,12 +50,12 @@ export function ReleaseNotesPanel() {
   const versionWarningMessage = buildInfo && !publishedBuildInfo
     ? '当前构建信息仍为本地占位版本，请检查流水线构建号写入。'
     : '';
-  const buildMetrics: MetricGridItem[] = useMemo(() => ([
+  const buildSummaryItems = [
     { key: 'version', label: '构建版本', value: version },
     { key: 'appVersion', label: '应用版本', value: appVersion },
     { key: 'builtAt', label: '构建时间', value: formatBuildTime(publishedBuildInfo?.builtAt ?? APP_STATIC_BUILD_INFO.builtAt) },
     { key: 'branch', label: '代码分支', value: publishedBuildInfo?.branch ?? APP_STATIC_BUILD_INFO.branch ?? UNKNOWN_VALUE },
-  ]), [appVersion, publishedBuildInfo, version]);
+  ];
 
   useEffect(() => {
     void loadBuildInfo();
@@ -94,7 +93,17 @@ export function ReleaseNotesPanel() {
       />
       {errorMessage && <Alert className="releaseAlert" type="warning" showIcon message={errorMessage} />}
       {versionWarningMessage && <Alert className="releaseAlert" type="warning" showIcon message={versionWarningMessage} />}
-      <MetricGrid items={buildMetrics} />
+      <div className="releaseBuildSummary" aria-label="构建信息">
+        {buildSummaryItems.map((summaryItem) => (
+          <div
+            key={summaryItem.key}
+            className={summaryItem.key === 'version' ? 'releaseBuildSummaryItem primary' : 'releaseBuildSummaryItem'}
+          >
+            <span>{summaryItem.label}</span>
+            <strong title={String(summaryItem.value)}>{summaryItem.value}</strong>
+          </div>
+        ))}
+      </div>
       <MotionList className="releaseNotesGrid">
         <ProCard key="changes" title="本次更新" bordered>
           {changes.length === 0 ? (

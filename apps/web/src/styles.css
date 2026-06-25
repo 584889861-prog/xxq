@@ -373,6 +373,20 @@ button:not(.ant-btn):not(.adm-button) {
   padding: 10px 12px;
 }
 
+.appGlobalError.ant-alert {
+  width: min(100%, var(--desktop-content-max-width, 1440px));
+  margin: 0 auto 14px;
+  border-radius: 8px;
+}
+
+.appGlobalError .ant-alert-message {
+  font-weight: 800;
+}
+
+.appGlobalError .ant-alert-description {
+  overflow-wrap: anywhere;
+}
+
 .proAppShell {
   --desktop-content-max-width: 1440px;
   --desktop-page-inline-padding: clamp(16px, 2vw, 28px);
@@ -428,21 +442,17 @@ button:not(.ant-btn):not(.adm-button) {
 }
 
 .proAppShell .ant-pro-sider .ant-menu {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(22, 115, 111, 0.32) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .proAppShell .ant-pro-sider .ant-menu-root {
-  padding-block: 8px 6px;
+  padding: 8px 6px 6px 0;
 }
 
 .proAppShell .ant-pro-sider .ant-menu::-webkit-scrollbar {
-  width: 6px;
-}
-
-.proAppShell .ant-pro-sider .ant-menu::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(22, 115, 111, 0.24);
+  width: 0;
+  height: 0;
 }
 
 .proAppShell .ant-pro-sider .ant-menu-root > .ant-menu-item {
@@ -1672,9 +1682,50 @@ section {
   margin-bottom: 14px;
 }
 
+.releaseBuildSummary {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.35fr) repeat(3, minmax(150px, 0.85fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.releaseBuildSummaryItem {
+  min-width: 0;
+  min-height: 86px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.releaseBuildSummaryItem span {
+  color: #617083;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.releaseBuildSummaryItem strong {
+  min-width: 0;
+  color: #17212b;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.releaseBuildSummaryItem.primary strong {
+  font-size: 18px;
+}
+
 .releaseNotesGrid {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  align-items: start;
   gap: 14px;
   margin-top: 14px;
 }
@@ -1683,8 +1734,13 @@ section {
   min-width: 0;
 }
 
+.releaseNotesGrid .ant-pro-card-body {
+  min-width: 0;
+}
+
 .releaseChangeList .ant-list-item {
   align-items: flex-start;
+  justify-content: flex-start;
   gap: 10px;
   padding: 10px 0;
 }
@@ -1693,6 +1749,14 @@ section {
   display: grid;
   gap: 4px;
   padding: 10px 0;
+}
+
+.releaseChangeList .ant-typography,
+.releaseCommitList .ant-typography {
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .releaseCommitMeta {
@@ -1756,6 +1820,19 @@ section {
 .releaseStatusPanel div {
   display: grid;
   gap: 6px;
+}
+
+.dark .releaseBuildSummaryItem {
+  border-color: #2d3b48;
+  background: #17222d;
+}
+
+.dark .releaseBuildSummaryItem span {
+  color: #9fb1c3;
+}
+
+.dark .releaseBuildSummaryItem strong {
+  color: #e6edf3;
 }
 
 .catchUpPanel,
@@ -7123,6 +7200,10 @@ section {
     grid-template-columns: 1fr;
   }
 
+  .releaseBuildSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .planCadenceStats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -7403,6 +7484,21 @@ section {
 
   .weakTrainingCard .ant-btn {
     width: 100%;
+  }
+
+  .releaseBuildSummary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .releaseBuildSummaryItem {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .releaseBuildSummaryItem strong,
+  .releaseBuildSummaryItem.primary strong {
+    font-size: 17px;
   }
 
   .releaseNotesGrid {

@@ -589,6 +589,9 @@ const AUTH_EXPIRED_MESSAGE = '登录已过期，请重新登录';
 const REQUEST_ABORTED_MESSAGE = '请求已取消';
 const DEFAULT_REQUEST_FAILURE_MESSAGE = '请求失败';
 const STREAM_REQUEST_FAILURE_MESSAGE = '流式请求失败';
+const NETWORK_REQUEST_FAILURE_STATUS = 0;
+const JSON_CONTENT_TYPE_KEYWORD = 'application/json';
+const ERROR_TEXT_PREVIEW_MAX_LENGTH = 180;
 const AUTH_STATUS_SILENT_PATHS = new Set(['/api/auth/login', '/api/auth/logout', '/api/auth/me']);
 const CLIENT_CACHEABLE_PATHS = new Set(['/api/config']);
 const CLIENT_JSON_CACHE_TTL_MS: Readonly<Record<string, number>> = {
@@ -637,10 +640,11 @@ async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> 
   const response = await fetchWithApiError(path, init, DEFAULT_REQUEST_FAILURE_MESSAGE);
 
   if (!response.ok) {
-    const errorBody = await response.json().catch(() => ({ message: DEFAULT_REQUEST_FAILURE_MESSAGE }));
-    const errorMessage = getErrorMessage(errorBody);
+    const errorBody = await readResponseErrorBody(response, DEFAULT_REQUEST_FAILURE_MESSAGE);
+    const responseErrorMessage = getErrorMessage(errorBody, DEFAULT_REQUEST_FAILURE_MESSAGE);
+    const errorMessage = createResponseErrorMessage(path, init, DEFAULT_REQUEST_FAILURE_MESSAGE, response.status, errorBody);
     if (response.status === AUTH_EXPIRED_STATUS && !AUTH_STATUS_SILENT_PATHS.has(path)) {
-      notifyAuthExpired(errorMessage || AUTH_EXPIRED_MESSAGE);
+      notifyAuthExpired(getAuthExpiredNotificationMessage(responseErrorMessage, DEFAULT_REQUEST_FAILURE_MESSAGE));
     }
     throw new ApiRequestError(errorMessage, response.status, errorBody);
   }
@@ -664,10 +668,11 @@ export async function apiStreamText(
   }, STREAM_REQUEST_FAILURE_MESSAGE);
 
   if (!response.ok) {
-    const errorBody = await response.json().catch(() => ({ message: STREAM_REQUEST_FAILURE_MESSAGE }));
-    const errorMessage = getErrorMessage(errorBody);
+    const errorBody = await readResponseErrorBody(response, STREAM_REQUEST_FAILURE_MESSAGE);
+    const responseErrorMessage = getErrorMessage(errorBody, STREAM_REQUEST_FAILURE_MESSAGE);
+    const errorMessage = createResponseErrorMessage(path, init, STREAM_REQUEST_FAILURE_MESSAGE, response.status, errorBody);
     if (response.status === AUTH_EXPIRED_STATUS && !AUTH_STATUS_SILENT_PATHS.has(path)) {
-      notifyAuthExpired(errorMessage || AUTH_EXPIRED_MESSAGE);
+      notifyAuthExpired(getAuthExpiredNotificationMessage(responseErrorMessage, STREAM_REQUEST_FAILURE_MESSAGE));
     }
     throw new ApiRequestError(errorMessage, response.status, errorBody);
   }
@@ -736,7 +741,12 @@ async function fetchWithApiError(path: string, init: RequestInit, fallbackMessag
     if (isAbortError(error)) {
       throw new ApiRequestError(REQUEST_ABORTED_MESSAGE, REQUEST_ABORTED_STATUS, null, { cause: error });
     }
-    throw new ApiRequestError(fallbackMessage, 0, null, { cause: error });
+    throw new ApiRequestError(
+      createNetworkErrorMessage(path, init, fallbackMessage, error),
+      NETWORK_REQUEST_FAILURE_STATUS,
+      null,
+      { cause: error },
+    );
   }
 }
 
@@ -795,12 +805,58 @@ function getClientJsonRequestCache(): ClientJsonRequestCache {
   return window.__xqqStudyJsonRequestCache__;
 }
 
-function getErrorMessage(errorBody: unknown): string {
+async function readResponseErrorBody(response: Response, fallbackMessage: string): Promise<unknown> {
+  const contentType = response.headers.get('content-type') ?? '';
+  if (contentType.toLowerCase().includes(JSON_CONTENT_TYPE_KEYWORD)) {
+    return response.json().catch(() => ({ message: fallbackMessage }));
+  }
+
+  const responseText = await response.text().catch(() => '');
+  const normalizedText = normalizeResponseErrorText(responseText);
+  return { message: normalizedText || fallbackMessage };
+}
+
+function normalizeResponseErrorText(responseText: string): string {
+  const trimmedResponseText = responseText.trim();
+  if (!trimmedResponseText || trimmedResponseText.startsWith('<')) {
+    return '';
+  }
+
+  return trimmedResponseText.slice(0, ERROR_TEXT_PREVIEW_MAX_LENGTH);
+}
+
+function getErrorMessage(errorBody: unknown, fallbackMessage = DEFAULT_REQUEST_FAILURE_MESSAGE): string {
   if (isErrorBody(errorBody) && errorBody.message.trim().length > 0) {
     return errorBody.message;
   }
 
-  return DEFAULT_REQUEST_FAILURE_MESSAGE;
+  return fallbackMessage;
+}
+
+function createResponseErrorMessage(
+  path: string,
+  init: RequestInit,
+  fallbackMessage: string,
+  status: number,
+  errorBody: unknown,
+): string {
+  const responseErrorMessage = getErrorMessage(errorBody, fallbackMessage);
+  const requestContext = `${getRequestMethod(init)} ${path}，HTTP ${status}`;
+  return `${responseErrorMessage}（${requestContext}）`;
+}
+
+function createNetworkErrorMessage(path: string, init: RequestInit, fallbackMessage: string, error: unknown): string {
+  const requestContext = `${getRequestMethod(init)} ${path}`;
+  const causeMessage = error instanceof Error ? error.message.trim() : '';
+  if (!causeMessage) {
+    return `${fallbackMessage}（${requestContext}，网络异常）`;
+  }
+
+  return `${fallbackMessage}（${requestContext}，网络异常：${causeMessage}）`;
+}
+
+function getAuthExpiredNotificationMessage(responseErrorMessage: string, fallbackMessage: string): string {
+  return responseErrorMessage === fallbackMessage ? AUTH_EXPIRED_MESSAGE : responseErrorMessage;
 }
 
 function consumeServerSentEvent(rawEvent: string, onChunk: (chunk: string) => void): boolean {
@@ -815,7 +871,7 @@ function consumeServerSentEvent(rawEvent: string, onChunk: (chunk: string) => vo
 
   if (event.eventName === 'error') {
     const errorBody = parseEventData(event.data);
-    throw new ApiRequestError(getErrorMessage(errorBody), 500, errorBody);
+    throw new ApiRequestError(getErrorMessage(errorBody, STREAM_REQUEST_FAILURE_MESSAGE), 500, errorBody);
   }
 
   if (event.eventName === 'chunk') {

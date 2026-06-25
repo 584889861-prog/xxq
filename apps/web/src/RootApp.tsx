@@ -59,6 +59,7 @@ const PAGE_SCROLL_CONTAINER_SELECTORS = [
   DESKTOP_APP_CONTENT_SELECTOR,
   MOBILE_APP_CONTENT_SELECTOR,
 ] as const;
+const GLOBAL_ERROR_AUTO_CLEAR_DELAY_MS = 8_000;
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
   totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -115,6 +116,17 @@ function RootAppContent() {
     activateNavigation,
     toggleDarkMode,
   } = useAppControllerContext();
+
+  useEffect(() => {
+    if (!errorMessage) {
+      return undefined;
+    }
+
+    const timerId = window.setTimeout(() => {
+      setErrorMessage('');
+    }, GLOBAL_ERROR_AUTO_CLEAR_DELAY_MS);
+    return () => window.clearTimeout(timerId);
+  }, [errorMessage, setErrorMessage]);
 
   useEffect(() => {
     const normalizedPathname = location.pathname.replace(/\/+$/u, '') || '/';
@@ -242,7 +254,17 @@ function RootAppContent() {
   function renderRoutedView() {
     return (
       <Suspense fallback={<RoutedViewFallback />}>
-        {errorMessage && <Alert className="error" type="error" message={errorMessage} showIcon />}
+        {errorMessage && (
+          <Alert
+            className="appGlobalError"
+            type="error"
+            message="操作失败"
+            description={errorMessage}
+            showIcon
+            closable
+            onClose={() => setErrorMessage('')}
+          />
+        )}
         {activeView === 'dashboard' && (
           <Dashboard
             stats={stats}

@@ -144,6 +144,8 @@ const RESET_PRACTICE_PROGRESS_DESCRIPTION = '此操作会清空所有日常练�
 const RESET_PRACTICE_PROGRESS_CONFIRM_TEXT = '清空';
 const RESET_PRACTICE_PROGRESS_SUCCESS_MESSAGE = '练习进度已清空，当前题组已刷新';
 const RESET_PRACTICE_PROGRESS_ERROR_MESSAGE = '清空练习进度失败';
+const BACKGROUND_STATS_REFRESH_FAILURE_MESSAGE_KEY = 'practice-background-stats-refresh-failed';
+const BACKGROUND_STATS_REFRESH_FAILURE_MESSAGE_DURATION_SECONDS = 5;
 const PRACTICE_FILTER_SECTION_TITLE = '筛选';
 const PRACTICE_JUMP_SECTION_TITLE = '跳题';
 const PRACTICE_SETTINGS_SECTION_TITLE = '设置';
@@ -790,7 +792,12 @@ export function PracticePanel({
 
   function refreshDashboardInBackground() {
     void onRefresh({ force: false }).catch((error: unknown) => {
-      onError(error instanceof Error ? error.message : '刷新统计失败');
+      const errorMessage = error instanceof Error ? error.message : '刷新统计失败';
+      message.warning({
+        key: BACKGROUND_STATS_REFRESH_FAILURE_MESSAGE_KEY,
+        content: `本题结果已保存，统计刷新失败：${errorMessage}`,
+        duration: BACKGROUND_STATS_REFRESH_FAILURE_MESSAGE_DURATION_SECONDS,
+      });
     });
   }
 
