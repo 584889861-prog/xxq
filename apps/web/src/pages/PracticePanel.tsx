@@ -65,13 +65,16 @@ import {
   hasSelectedAnswer,
   isKeyboardEventFromAnswerChoiceControl,
   isKeyboardEventFromTextInput,
+  resolveQuestionReferenceAnswer,
   speakText,
 } from '../utils/questionHelpers';
 import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
 import {
+  createMemorizeDefaultSelectedAnswers,
   createPracticeGroupAnswerItems,
   createQuestionNavigationItems,
   getCorrectAnswerAutoAdvanceDelayMs,
+  resolvePracticeAnswerPresentation,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
   shouldRevealCurrentPracticeAnswer,
@@ -1363,19 +1366,39 @@ export function PracticePanel({
     questions: practiceState.questions,
   });
   const masteryLevel = getMasteryLevel(displayQuestion);
-  const shouldShowViewerAnswer = shouldShowAnswer || isMemorizeMode || hasRevealedCurrentAnswer;
-  const shouldRevealAnswer = shouldShowAnswer || isAnswerRevealed || memorizeDisplayMode === 'answerFirst';
-  const shouldRevealExplanation = shouldShowAnswer || isExplanationRevealed;
+  const isMemorizeAnswerDetailPending = isMemorizeMode && !hasQuestionAnswerDetail(displayQuestion);
+  const shouldShowViewerAnswer = shouldShowAnswer
+    || (isMemorizeMode && !isMemorizeAnswerDetailPending)
+    || hasRevealedCurrentAnswer;
+  const {
+    shouldRevealAnswer,
+    shouldRevealExplanation,
+  } = resolvePracticeAnswerPresentation({
+    isAnswerRevealed,
+    isExplanationRevealed,
+    isMemorizeMode,
+    memorizeDisplayMode,
+    shouldShowAnswer,
+  });
+  const displaySelectedAnswers = isMemorizeMode && selectedAnswers.length === 0
+    ? createMemorizeDefaultSelectedAnswers(displayQuestion)
+    : selectedAnswers;
+  const hasVisibleAnswerReview = hasRevealedCurrentAnswer
+    || (isMemorizeMode && !isMemorizeAnswerDetailPending && (shouldRevealAnswer || shouldRevealExplanation));
+  const hasHiddenMemorizeReviewContent = isMemorizeMode && (!shouldRevealAnswer || !shouldRevealExplanation);
   const shouldRevealOptions = shouldRevealPracticeOptions({
     areOptionsRevealed,
     displayMode: memorizeDisplayMode,
-    hasRevealedAnswer: hasRevealedCurrentAnswer,
+    hasRevealedAnswer: hasVisibleAnswerReview,
     isMemorizeMode,
   });
   const shouldDisableAnswerControl = hasSubmittedAnswer || shouldRevealAnswer || isExplanationRevealed;
   const shouldUseSubmitAction = !isMemorizeMode && !hasSubmittedAnswer && !hasRevealedCurrentAnswer;
   const canSubmitAnswer = shouldUseSubmitAction && hasSelectedAnswer(displayQuestion, selectedAnswers);
-  const canShowAnswerDrawer = isMemorizeMode || hasSubmittedAnswer || showBatchAnswers || hasRevealedCurrentAnswer;
+  const canShowAnswerDrawer = (isMemorizeMode && !isMemorizeAnswerDetailPending)
+    || hasSubmittedAnswer
+    || showBatchAnswers
+    || hasRevealedCurrentAnswer;
   const isCurrentAnswerDetailLoading = answerDetailLoadingQuestionId === currentQuestion.id;
   const previousQuestionIndex = getAdjacentQuestionIndex(-1);
   const nextQuestionIndex = getAdjacentQuestionIndex(1);
@@ -1706,7 +1729,7 @@ export function PracticePanel({
           )}
           <QuestionViewer
             question={displayQuestion}
-            selectedAnswers={selectedAnswers}
+            selectedAnswers={displaySelectedAnswers}
             answered={shouldDisableAnswerControl}
             showMeta={false}
             showAnswerPanel={shouldShowViewerAnswer}
@@ -1722,6 +1745,12 @@ export function PracticePanel({
             )}
             onSelectedAnswersChange={handleSelectedAnswersChange}
           />
+          {isMemorizeAnswerDetailPending && (
+            <div className="memorizeAnswerLoading">
+              <Spin size="small" />
+              <span>正在加载答案和复盘要点</span>
+            </div>
+          )}
           {currentAnswerResult && (
             <AnswerResultPanel
               isCorrect={currentAnswerResult.isCorrect}
@@ -1772,14 +1801,14 @@ export function PracticePanel({
                 {GROUP_ANSWER_OVERVIEW_BUTTON_LABEL}
               </AntdButton>
             )}
-            {isMemorizeMode && (
+            {hasHiddenMemorizeReviewContent && (
               <AntdButton
                 className="primaryRevealButton"
                 icon={<BookOutlined />}
                 loading={isCurrentAnswerDetailLoading}
                 onClick={() => void revealCurrentAnswer()}
               >
-                查看答案
+                显示完整解析
               </AntdButton>
             )}
             <AntdButton
@@ -1807,11 +1836,11 @@ export function PracticePanel({
           )}
           {isMemorizeMode && (
             <div className="memorizeMasteryPrompt">
-              <span>{hasRevealedCurrentAnswer ? '你对这题的掌握程度？' : '先思考，再查看答案后标记掌握程度'}</span>
+              <span>{hasVisibleAnswerReview ? '你对这题的掌握程度？' : '先思考，再查看答案后标记掌握程度'}</span>
               <div>
-                <AntdButton disabled={!hasRevealedCurrentAnswer} onClick={() => markMastery('不会')}>不会</AntdButton>
-                <AntdButton disabled={!hasRevealedCurrentAnswer} onClick={() => markMastery('模糊')}>模糊</AntdButton>
-                <AntdButton type="primary" disabled={!hasRevealedCurrentAnswer} onClick={() => markMastery('掌握')}>会了</AntdButton>
+                <AntdButton disabled={!hasVisibleAnswerReview} onClick={() => markMastery('不会')}>不会</AntdButton>
+                <AntdButton disabled={!hasVisibleAnswerReview} onClick={() => markMastery('模糊')}>模糊</AntdButton>
+                <AntdButton type="primary" disabled={!hasVisibleAnswerReview} onClick={() => markMastery('掌握')}>会了</AntdButton>
               </div>
             </div>
           )}
@@ -2103,7 +2132,7 @@ export function PracticePanel({
         />
         <QuestionAnswerPanel
           question={displayQuestion}
-          selectedAnswers={selectedAnswers}
+          selectedAnswers={displaySelectedAnswers}
           showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
           showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
           emptyExplanationAction={(
@@ -2968,7 +2997,7 @@ function createActiveFilterSummary(
 }
 
 function hasQuestionAnswerDetail(question: StudyQuestion | undefined): question is StudyQuestion {
-  return Boolean(question?.referenceAnswer);
+  return Boolean(question && resolveQuestionReferenceAnswer(question));
 }
 
 function isQuestionVisibleByPracticeFilters(

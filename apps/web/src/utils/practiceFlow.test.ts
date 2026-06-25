@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { StudyQuestion } from '../api/client';
 import {
+  createMemorizeDefaultSelectedAnswers,
   createPracticeGroupAnswerItems,
   createQuestionNavigationItems,
   getCorrectAnswerAutoAdvanceDelayMs,
+  resolvePracticeAnswerPresentation,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
   shouldRevealCurrentPracticeAnswer,
@@ -90,6 +92,92 @@ describe('practice flow helpers', () => {
     })).toBe(true);
   });
 
+  it('selects the reference answer by default in memorize mode', () => {
+    expect(createMemorizeDefaultSelectedAnswers(createStudyQuestion({
+      id: 3,
+      questionNumber: 30,
+      referenceAnswer: 'A，C',
+      type: '多选',
+      options: [
+        createQuestionOption('A', '允许业务流量'),
+        createQuestionOption('B', '阻断业务流量'),
+        createQuestionOption('C', '记录命中日志'),
+      ],
+    }))).toEqual(['A', 'C']);
+    expect(createMemorizeDefaultSelectedAnswers(createStudyQuestion({
+      id: 4,
+      questionNumber: 40,
+      referenceAnswer: '正确',
+      type: '判断',
+      options: [
+        createQuestionOption('A', '正确'),
+        createQuestionOption('B', '错误'),
+      ],
+    }))).toEqual(['正确']);
+    expect(createMemorizeDefaultSelectedAnswers(createStudyQuestion({
+      id: 5,
+      questionNumber: 50,
+      answerText: '回答错误，参考答案：错\n\n防火墙之间是路由器组网，不需要运行 VRRP。',
+      type: '判断',
+      options: [
+        createQuestionOption('A', '对'),
+        createQuestionOption('B', '错'),
+      ],
+    }))).toEqual(['错']);
+    expect(createMemorizeDefaultSelectedAnswers(createStudyQuestion({
+      id: 6,
+      questionNumber: 60,
+      referenceAnswer: 'A-2，B-1',
+      type: '拖拽',
+    }))).toEqual(['A-2', 'B-1']);
+  });
+
+  it('reveals both answer and explanation by default in memorize mode', () => {
+    expect(resolvePracticeAnswerPresentation({
+      isAnswerRevealed: false,
+      isExplanationRevealed: false,
+      isMemorizeMode: true,
+      memorizeDisplayMode: 'questionFirst',
+      shouldShowAnswer: false,
+    })).toEqual({
+      shouldRevealAnswer: true,
+      shouldRevealExplanation: true,
+    });
+    expect(resolvePracticeAnswerPresentation({
+      isAnswerRevealed: false,
+      isExplanationRevealed: false,
+      isMemorizeMode: false,
+      memorizeDisplayMode: 'questionFirst',
+      shouldShowAnswer: false,
+    })).toEqual({
+      shouldRevealAnswer: false,
+      shouldRevealExplanation: false,
+    });
+  });
+
+  it('keeps explicit memorize masks effective after the default reveal', () => {
+    expect(resolvePracticeAnswerPresentation({
+      isAnswerRevealed: false,
+      isExplanationRevealed: false,
+      isMemorizeMode: true,
+      memorizeDisplayMode: 'answerMasked',
+      shouldShowAnswer: false,
+    })).toEqual({
+      shouldRevealAnswer: false,
+      shouldRevealExplanation: true,
+    });
+    expect(resolvePracticeAnswerPresentation({
+      isAnswerRevealed: false,
+      isExplanationRevealed: false,
+      isMemorizeMode: true,
+      memorizeDisplayMode: 'explanationMasked',
+      shouldShowAnswer: false,
+    })).toEqual({
+      shouldRevealAnswer: true,
+      shouldRevealExplanation: false,
+    });
+  });
+
   it('reveals the current answer when the group answer overview is opened before submission', () => {
     expect(shouldRevealCurrentPracticeAnswer({
       answerMode: 'batch',
@@ -131,14 +219,21 @@ describe('practice flow helpers', () => {
   });
 });
 
-function createStudyQuestion(input: { id: number; questionNumber: number; referenceAnswer?: string }): StudyQuestion {
+function createStudyQuestion(input: {
+  answerText?: string;
+  id: number;
+  questionNumber: number;
+  referenceAnswer?: string;
+  type?: string;
+  options?: StudyQuestion['options'];
+}): StudyQuestion {
   return {
     id: input.id,
     questionNumber: input.questionNumber,
-    type: '单选',
+    type: input.type ?? '单选',
     question: `question ${input.questionNumber}`,
     questionHtml: '',
-    options: [],
+    options: input.options ?? [],
     answerConstraint: null,
     images: [],
     chapter: 'chapter',
@@ -146,6 +241,7 @@ function createStudyQuestion(input: { id: number; questionNumber: number; refere
     difficulty: '中',
     source: '',
     tags: [],
+    answerText: input.answerText,
     referenceAnswer: input.referenceAnswer,
     state: {
       questionId: input.id,
@@ -159,5 +255,15 @@ function createStudyQuestion(input: { id: number; questionNumber: number; refere
       answeredCount: 0,
       lastAnsweredAt: null,
     },
+  };
+}
+
+function createQuestionOption(key: string, text: string): StudyQuestion['options'][number] {
+  return {
+    key,
+    text,
+    html: text,
+    isReference: false,
+    images: [],
   };
 }

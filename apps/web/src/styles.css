@@ -4125,6 +4125,33 @@ section {
   overflow-wrap: anywhere;
 }
 
+.answerKeyPoints {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #edf2f6;
+  border-radius: 6px;
+  background: #f8fbfd;
+}
+
+.answerKeyPoints strong {
+  color: #17212b;
+}
+
+.answerKeyPoints ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.answerKeyPoints li {
+  color: #435366;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
 .answerAiHint {
   width: 100%;
   display: flex;
@@ -4676,6 +4703,19 @@ section {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.memorizeAnswerLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d9e5ec;
+  border-radius: 8px;
+  background: #f8fbfd;
+  color: #365068;
+  font-weight: 800;
 }
 
 .primaryNextButton.ant-btn {
@@ -6266,7 +6306,8 @@ section {
 
 .dark .answerReferenceOptions,
 .dark .answerReviewSummary span,
-.dark .answerReviewBlock {
+.dark .answerReviewBlock,
+.dark .answerKeyPoints {
   background: #17212b;
   border-color: #2d3b48;
 }
@@ -6276,12 +6317,14 @@ section {
 }
 
 .dark .answerReviewSummary b,
-.dark .answerReviewBlock > span {
+.dark .answerReviewBlock > span,
+.dark .answerKeyPoints strong {
   color: #d8e3ec;
 }
 
 .dark .answerReviewBlock li,
-.dark .answerReviewBlock p {
+.dark .answerReviewBlock p,
+.dark .answerKeyPoints li {
   color: #9fb1c3;
 }
 
@@ -6500,6 +6543,7 @@ section {
 
 .dark .questionContextBar,
 .dark .questionMetaStrip span,
+.dark .memorizeAnswerLoading,
 .dark .memorizeMasteryPrompt,
 .dark .questionSecondaryPanel.ant-collapse,
 .dark .primaryRevealButton.ant-btn,

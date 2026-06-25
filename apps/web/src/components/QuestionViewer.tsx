@@ -6,11 +6,13 @@ import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
 import type { MemorizeDisplayMode } from '../types';
 import {
+  createQuestionAnswerKeyPointItems,
   createReferenceAnswerOptionSummaries,
   formatOptionSummary,
   getOptionsByKeys,
   parseOptionKeysFromAnswer,
   parseSelectedOptionKeys,
+  resolveQuestionReferenceAnswer,
 } from '../utils/questionHelpers';
 
 const QUESTION_META_COLUMN = {
@@ -56,6 +58,7 @@ export function QuestionViewer({
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
   const shouldShowAnswerContent = revealAnswer ?? answered;
   const shouldShowExplanationContent = revealExplanation ?? answered;
+  const referenceAnswer = resolveQuestionReferenceAnswer(question);
   const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
   const shouldShowAnswerBox = (showAnswerPanel ?? answered) && (
     shouldShowAnswerContent
@@ -82,7 +85,7 @@ export function QuestionViewer({
       ) : (
         <div className="reversePrompt">
           <span>参考答案</span>
-          <strong>{question.referenceAnswer}</strong>
+          <strong>{referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</strong>
           <ReferenceAnswerOptionList summaries={referenceAnswerOptionSummaries} />
         </div>
       )}
@@ -129,11 +132,13 @@ export function QuestionAnswerPanel({
   const explanationImages = question.images.filter((image) => image.field === 'explanationHtml');
   const hasTextExplanationContent = Boolean(explanationText) || hasDisplayableHtml(explanationHtml);
   const hasImageOnlyExplanationContent = !hasTextExplanationContent && explanationImages.length > 0;
+  const referenceAnswer = resolveQuestionReferenceAnswer(question);
   const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
+  const answerKeyPointItems = createQuestionAnswerKeyPointItems(question);
   const answerContent = showAnswer
     ? (
         <div className="answerReferenceBlock">
-          <strong>参考答案：{question.referenceAnswer}</strong>
+          <strong>参考答案：{referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</strong>
           <ReferenceAnswerOptionList summaries={referenceAnswerOptionSummaries} />
         </div>
       )
@@ -144,6 +149,7 @@ export function QuestionAnswerPanel({
         <>
           {explanationText && <p>{explanationText}</p>}
           <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
+          <AnswerKeyPointList items={answerKeyPointItems} />
         </>
       ) : (
         <FallbackExplanation
@@ -170,6 +176,21 @@ export function QuestionAnswerPanel({
         { key: 'explanation', label: '答案解析', children: explanationContent },
       ]}
     />
+  );
+}
+
+function AnswerKeyPointList({ items }: { items: string[] }) {
+  if (items.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="answerKeyPoints">
+      <strong>复盘要点</strong>
+      <ul>
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </div>
   );
 }
 
@@ -202,7 +223,8 @@ function FallbackExplanation({
   explanationHtml: string;
   explanationImages: QuestionImage[];
 }) {
-  const referenceOptionKeys = parseOptionKeysFromAnswer(question, question.referenceAnswer ?? '');
+  const referenceAnswer = resolveQuestionReferenceAnswer(question);
+  const referenceOptionKeys = parseOptionKeysFromAnswer(question, referenceAnswer);
   const selectedOptionKeys = parseSelectedOptionKeys(question, selectedAnswers);
   const referenceOptionKeySet = new Set(referenceOptionKeys);
   const selectedOptionKeySet = new Set(selectedOptionKeys);
@@ -217,12 +239,12 @@ function FallbackExplanation({
       <strong>{FALLBACK_EXPLANATION_TITLE}</strong>
       <span>{FALLBACK_EXPLANATION_DESCRIPTION}</span>
       <div className="answerReviewSummary">
-        <span><b>参考答案</b>{question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</span>
+        <span><b>参考答案</b>{referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</span>
         <span><b>本次选择</b>{selectedAnswerText}</span>
         <span><b>对比结果</b>{comparisonText}</span>
       </div>
       <div className="answerReviewGrid">
-        <OptionSummaryBlock title="正确项" options={getOptionsByKeys(question, referenceOptionKeys)} fallback={question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL} />
+        <OptionSummaryBlock title="正确项" options={getOptionsByKeys(question, referenceOptionKeys)} fallback={referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL} />
         {extraSelectedKeys.length > 0 && (
           <OptionSummaryBlock title="本次误选" options={getOptionsByKeys(question, extraSelectedKeys)} />
         )}

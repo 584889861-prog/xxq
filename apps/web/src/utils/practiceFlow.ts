@@ -1,5 +1,6 @@
 import type { StudyQuestion } from '../api/client';
 import type { MemorizeDisplayMode } from '../types';
+import { getOptionsByKeys, parseOptionKeysFromAnswer, resolveQuestionReferenceAnswer } from './questionHelpers';
 
 export type PracticeQuestionAnswerResult = {
   isCorrect: boolean;
@@ -22,6 +23,7 @@ export type PracticeGroupAnswerItem = {
 };
 
 const CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS = 0;
+const MAPPING_ANSWER_PAIR_PATTERN = /[A-Z]+-\d+/giu;
 
 export function createQuestionNavigationItems(
   questions: StudyQuestion[],
@@ -112,7 +114,7 @@ export function createPracticeGroupAnswerItems(input: {
     return {
       questionId: question.id,
       questionNumber: question.questionNumber,
-      referenceAnswer: detailedQuestion.referenceAnswer ?? '',
+      referenceAnswer: resolveQuestionReferenceAnswer(detailedQuestion),
       isAnswered: Boolean(input.answeredQuestions[question.id] ?? answerResult),
       isCurrent: question.id === input.currentQuestionId,
       isWrong: answerResult?.isCorrect === false,
@@ -130,4 +132,63 @@ export function shouldRevealPracticeOptions(input: {
     || input.displayMode !== 'optionsMasked'
     || input.areOptionsRevealed
     || input.hasRevealedAnswer;
+}
+
+export function createMemorizeDefaultSelectedAnswers(question: StudyQuestion): string[] {
+  const referenceAnswer = resolveQuestionReferenceAnswer(question);
+  if (!referenceAnswer) {
+    return [];
+  }
+
+  if (question.type === '连线' || question.type === '拖拽') {
+    const mappingAnswers = parseMappingAnswers(referenceAnswer);
+    if (mappingAnswers.length > 0) {
+      return mappingAnswers;
+    }
+  }
+
+  const referenceOptionKeys = parseOptionKeysFromAnswer(question, referenceAnswer);
+  if (referenceOptionKeys.length === 0) {
+    return [referenceAnswer];
+  }
+
+  if (question.type === '判断') {
+    return getOptionsByKeys(question, referenceOptionKeys).map((option) => option.text);
+  }
+
+  return referenceOptionKeys;
+}
+
+export function resolvePracticeAnswerPresentation(input: {
+  isAnswerRevealed: boolean;
+  isExplanationRevealed: boolean;
+  isMemorizeMode: boolean;
+  memorizeDisplayMode: MemorizeDisplayMode;
+  shouldShowAnswer: boolean;
+}): {
+  shouldRevealAnswer: boolean;
+  shouldRevealExplanation: boolean;
+} {
+  if (input.isMemorizeMode) {
+    return {
+      shouldRevealAnswer: input.shouldShowAnswer
+        || input.isAnswerRevealed
+        || input.memorizeDisplayMode !== 'answerMasked',
+      shouldRevealExplanation: input.shouldShowAnswer
+        || input.isExplanationRevealed
+        || input.memorizeDisplayMode !== 'explanationMasked',
+    };
+  }
+
+  return {
+    shouldRevealAnswer: input.shouldShowAnswer || input.isAnswerRevealed || input.memorizeDisplayMode === 'answerFirst',
+    shouldRevealExplanation: input.shouldShowAnswer || input.isExplanationRevealed,
+  };
+}
+
+function parseMappingAnswers(referenceAnswer: string): string[] {
+  return Array.from(new Set(
+    (referenceAnswer.match(MAPPING_ANSWER_PAIR_PATTERN) ?? [])
+      .map((mappingAnswer) => mappingAnswer.toUpperCase()),
+  ));
 }
