@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { loadSavedPracticeSettings, savePracticeSettings } from './practiceSettings';
+import { DEFAULT_PRACTICE_SETTINGS, loadSavedPracticeSettings, savePracticeSettings } from './practiceSettings';
 
 describe('practice settings persistence', () => {
   afterEach(() => {
@@ -17,12 +17,40 @@ describe('practice settings persistence', () => {
     vi.stubGlobal('window', { localStorage: localStorageStub });
 
     savePracticeSettings({
+      ...DEFAULT_PRACTICE_SETTINGS,
       autoAdvanceOnCorrect: true,
       revealAnswerOnWrong: true,
       batchSize: 50,
     });
 
     expect(loadSavedPracticeSettings()?.batchSize).toBe(50);
+  });
+
+  it('loads saved speech playback settings as user habits', () => {
+    const localStorageStub = createLocalStorageStub();
+    vi.stubGlobal('window', { localStorage: localStorageStub });
+
+    savePracticeSettings({
+      ...DEFAULT_PRACTICE_SETTINGS,
+      autoAdvanceOnCorrect: true,
+      revealAnswerOnWrong: true,
+      batchSize: 20,
+      autoReadQuestion: true,
+      autoReadExplanationOnWrong: true,
+      speechRate: 1.25,
+      speechPitch: 0.85,
+      speechVolume: 0.6,
+      speechVoiceURI: 'Microsoft Xiaoxiao Online',
+    });
+
+    expect(loadSavedPracticeSettings()).toMatchObject({
+      autoReadQuestion: true,
+      autoReadExplanationOnWrong: true,
+      speechRate: 1.25,
+      speechPitch: 0.85,
+      speechVolume: 0.6,
+      speechVoiceURI: 'Microsoft Xiaoxiao Online',
+    });
   });
 });
 

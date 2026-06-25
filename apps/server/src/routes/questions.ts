@@ -17,11 +17,12 @@ export function createQuestionsRouter(input: RouteDependencies) {
   });
 
   router.get('/questions', auth, validateQuery(SEARCH_QUESTIONS_SCHEMA), async (request, response) => {
+    const { includeAnswer, ...searchQuery } = response.locals.query;
     const questions = await input.repository.searchQuestions({
       userId: request.user.id,
-      ...response.locals.query,
+      ...searchQuery,
     });
-    response.json({ questions: questions.map((question) => serializeQuestion(question, false)) });
+    response.json({ questions: questions.map((question) => serializeQuestion(question, includeAnswer === 'true')) });
   });
 
   router.get('/questions/:id', auth, validateParams(ID_PARAM_SCHEMA), async (request, response) => {

@@ -84,6 +84,7 @@ export function QuestionBankPanel({
       if (nextFilters.type) query.set('type', nextFilters.type);
       if (nextFilters.difficulty) query.set('difficulty', nextFilters.difficulty);
       if (nextFilters.tag) query.set('tag', nextFilters.tag);
+      query.set('includeAnswer', 'true');
       query.set('limit', String(nextPageSize + 1));
       query.set('offset', String((pageNumber - QUESTION_BANK_FIRST_PAGE) * nextPageSize));
       const response = await apiRequest<{ questions: StudyQuestion[] }>(`/api/questions?${query.toString()}`);
@@ -446,7 +447,7 @@ function QuestionBankList({
             </div>
             <div className="questionBankListItemReference">
               <span><b>答案</b>{createQuestionBankTextPreview(question.answerText || question.referenceAnswer, QUESTION_BANK_FIELD_PREVIEW_LENGTH)}</span>
-              <span><b>解析</b>{createQuestionBankTextPreview(question.explanationHtml || question.explanation, QUESTION_BANK_FIELD_PREVIEW_LENGTH)}</span>
+              <span><b>解析</b>{createQuestionBankTextPreview(question.explanation || question.explanationHtml, QUESTION_BANK_FIELD_PREVIEW_LENGTH)}</span>
             </div>
           </div>
           <div className="questionBankListItemActions">

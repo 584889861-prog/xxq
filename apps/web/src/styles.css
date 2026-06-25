@@ -4664,6 +4664,74 @@ section {
   gap: 6px;
 }
 
+.speechSettingsPanel {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  border: 1px solid #dce8f2;
+  border-radius: 6px;
+  padding: 10px;
+  background: #ffffff;
+}
+
+.speechSettingsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.speechSettingsHeader > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.speechSettingsHeader span {
+  color: #17212b;
+  font-weight: 800;
+}
+
+.speechSettingsHeader small {
+  color: #617083;
+}
+
+.speechSwitchGrid {
+  gap: 8px;
+}
+
+.speechControlGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.speechControlGrid label {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  border: 1px solid #e1e8ee;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #f8fbfd;
+  color: #17212b;
+  font-weight: 700;
+}
+
+.speechControlGrid label > span {
+  font-size: 12px;
+  color: #4d5d6f;
+}
+
+.speechControlGrid .ant-slider {
+  margin: 4px 6px;
+}
+
+.speechControlGrid .ant-select {
+  width: 100%;
+}
+
 .practiceBatchSizePanel {
   grid-column: 1 / -1;
   display: flex;
@@ -5840,6 +5908,7 @@ section {
 .dark .studyModePanel,
 .dark .assistPanel,
 .dark .practiceSettingsPanel,
+.dark .speechSettingsPanel,
 .dark .practiceNavigatorPanel,
 .dark .practiceNavigatorQuestionCard,
 .dark .practiceNavigatorAdvanced.ant-collapse,
@@ -5995,6 +6064,21 @@ section {
   background: #111820;
   border-color: #2d3b48;
   color: #e6edf3;
+}
+
+.dark .speechSettingsHeader span,
+.dark .speechControlGrid label {
+  color: #e6edf3;
+}
+
+.dark .speechSettingsHeader small,
+.dark .speechControlGrid label > span {
+  color: #9fb1c3;
+}
+
+.dark .speechControlGrid label {
+  background: #111820;
+  border-color: #2d3b48;
 }
 
 .dark .practiceBatchSizePanel {
@@ -7676,6 +7760,10 @@ section {
     padding: 10px;
   }
 
+  .speechControlGrid {
+    grid-template-columns: 1fr;
+  }
+
   .mobilePracticeSummaryBar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -7757,17 +7845,21 @@ section {
     order: 1;
   }
 
-  .mobilePracticeToolsDrawer .practiceBatchSizePanel {
+  .mobilePracticeToolsDrawer .speechSettingsPanel {
     order: 2;
+  }
+
+  .mobilePracticeToolsDrawer .practiceBatchSizePanel {
+    order: 3;
   }
 
   .mobilePracticeToolsDrawer .practiceModeSwitch,
   .mobilePracticeToolsDrawer .practiceModeIdentity {
-    order: 3;
+    order: 4;
   }
 
   .mobilePracticeToolsDrawer .practiceDangerZone {
-    order: 4;
+    order: 5;
   }
 
   .mobilePracticeToolsDrawer .practiceNavigatorPanel {

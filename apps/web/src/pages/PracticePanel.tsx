@@ -24,9 +24,11 @@ import {
   Input,
   InputNumber,
   List,
+  Modal,
   Popconfirm,
   Progress,
   Select,
+  Slider,
   Spin,
   Switch,
   Tabs,
@@ -62,6 +64,10 @@ import {
   getMasteryLevel,
   getNormalizedKeyboardKey,
   formatDuration,
+  cancelSpeech,
+  createMemorizeQuestionSpeechText,
+  createQuestionExplanationSpeechText,
+  createQuestionSpeechText,
   hasSelectedAnswer,
   isKeyboardEventFromAnswerChoiceControl,
   isKeyboardEventFromTextInput,
@@ -88,9 +94,16 @@ import { loadPracticeSettings, normalizePracticeBatchSize, savePracticeSettings,
 type InteractionType = 'notes' | 'feedback' | 'comments';
 type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
 type PracticeStatusFilter = 'all' | 'unanswered' | 'answered' | 'wrong' | 'favorite';
-type PracticeBooleanSettingKey = Exclude<keyof PracticeSettings, 'batchSize'>;
+type PracticeBooleanSettingKey = {
+  [SettingKey in keyof PracticeSettings]: PracticeSettings[SettingKey] extends boolean ? SettingKey : never;
+}[keyof PracticeSettings];
+type PracticeSpeechNumberSettingKey = 'speechRate' | 'speechPitch' | 'speechVolume';
 type QuestionNavigationItem = PracticeQuestionNavigationItem;
 type PracticeFilterOption = {
+  value: string;
+  label: string;
+};
+type SpeechVoiceOption = {
   value: string;
   label: string;
 };
@@ -209,6 +222,19 @@ const GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS: ScrollIntoViewOptions = {
   inline: 'nearest',
   behavior: 'smooth',
 };
+const AUTO_READ_QUESTION_DELAY_MS = 180;
+const DEFAULT_SPEECH_VOICE_VALUE = '';
+const SPEECH_RATE_MIN = 0.5;
+const SPEECH_RATE_MAX = 2;
+const SPEECH_RATE_STEP = 0.05;
+const SPEECH_PITCH_MIN = 0;
+const SPEECH_PITCH_MAX = 2;
+const SPEECH_PITCH_STEP = 0.05;
+const SPEECH_VOLUME_MIN = 0;
+const SPEECH_VOLUME_MAX = 1;
+const SPEECH_VOLUME_STEP = 0.05;
+const SPEECH_SLIDER_PERCENT_MULTIPLIER = 100;
+const UNSUPPORTED_SPEECH_MESSAGE = '当前浏览器不支持语音朗读';
 
 export function PracticePanel({
   practiceState,
@@ -256,6 +282,8 @@ export function PracticePanel({
   const [lastAutoAdvanceReviewEntry, setLastAutoAdvanceReviewEntry] = useState<AutoAdvanceReviewEntry | null>(null);
   const [practiceStatusNotice, setPracticeStatusNotice] = useState<PracticeStatusNotice | null>(null);
   const [practiceSettings, setPracticeSettings] = useState<PracticeSettings>(loadPracticeSettings);
+  const [isSpeechSupported, setIsSpeechSupported] = useState(() => isBrowserSpeechSupported());
+  const [speechVoices, setSpeechVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [isAnswerSubmitting, setIsAnswerSubmitting] = useState(false);
   const [isResettingPracticeProgress, setIsResettingPracticeProgress] = useState(false);
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
@@ -285,6 +313,18 @@ export function PracticePanel({
   const hasSubmittedAnswer = Boolean(answeredQuestion);
   const hasRevealedCurrentAnswer = isAnswerRevealed || isExplanationRevealed;
   const isQuestionTimerActive = Boolean(currentQuestion && !hasSubmittedAnswer && !hasRevealedCurrentAnswer && !isAnswerSubmitting);
+  const speechPlaybackOptions = useMemo(() => ({
+    rate: practiceSettings.speechRate,
+    pitch: practiceSettings.speechPitch,
+    volume: practiceSettings.speechVolume,
+    voiceURI: practiceSettings.speechVoiceURI,
+  }), [
+    practiceSettings.speechPitch,
+    practiceSettings.speechRate,
+    practiceSettings.speechVoiceURI,
+    practiceSettings.speechVolume,
+  ]);
+  const speechPlaybackOptionsRef = useRef(speechPlaybackOptions);
 
   useEffect(() => {
     setCurrentIndex(0);
@@ -325,6 +365,47 @@ export function PracticePanel({
   useEffect(() => {
     savePracticeSettings(practiceSettings);
   }, [practiceSettings]);
+
+  useEffect(() => {
+    speechPlaybackOptionsRef.current = speechPlaybackOptions;
+  }, [speechPlaybackOptions]);
+
+  useEffect(() => {
+    if (!isBrowserSpeechSupported()) {
+      setIsSpeechSupported(false);
+      return;
+    }
+
+    setIsSpeechSupported(true);
+    const speechSynthesis = window.speechSynthesis;
+    const updateSpeechVoices = () => {
+      setSpeechVoices(speechSynthesis.getVoices());
+    };
+    updateSpeechVoices();
+    const previousVoicesChangedHandler = speechSynthesis.onvoiceschanged;
+    speechSynthesis.onvoiceschanged = updateSpeechVoices;
+    return () => {
+      if (speechSynthesis.onvoiceschanged === updateSpeechVoices) {
+        speechSynthesis.onvoiceschanged = previousVoicesChangedHandler;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!currentQuestion || !practiceSettings.autoReadQuestion || !isSpeechSupported) {
+      return;
+    }
+
+    const autoReadTimerId = window.setTimeout(() => {
+      readQuestionAloud(currentQuestion, { notifyUnsupported: false });
+    }, AUTO_READ_QUESTION_DELAY_MS);
+    return () => {
+      window.clearTimeout(autoReadTimerId);
+      cancelSpeech();
+    };
+  }, [currentQuestion?.id, isMemorizeMode, isSpeechSupported, practiceSettings.autoReadQuestion, practiceState.session.id]);
+
+  useEffect(() => () => cancelSpeech(), []);
 
   useEffect(() => {
     setCurrentQuestionElapsedSeconds(0);
@@ -562,6 +643,7 @@ export function PracticePanel({
     if (!options.keepScheduledAutoAdvance) {
       clearScheduledAutoAdvance();
     }
+    cancelSpeech();
     const safeTargetIndex = Math.min(Math.max(targetIndex, 0), practiceState.questions.length - 1);
     setCurrentIndex(safeTargetIndex);
     setSelectedAnswers([]);
@@ -660,6 +742,38 @@ export function PracticePanel({
     }));
   }
 
+  function updateSpeechNumberSetting(settingKey: PracticeSpeechNumberSettingKey, value: number) {
+    setPracticeSettings((currentSettings) => ({
+      ...currentSettings,
+      [settingKey]: value,
+    }));
+  }
+
+  function updateSpeechVoice(voiceURI: string) {
+    setPracticeSettings((currentSettings) => ({
+      ...currentSettings,
+      speechVoiceURI: voiceURI || null,
+    }));
+  }
+
+  function readQuestionAloud(question: StudyQuestion, options: { notifyUnsupported?: boolean } = {}) {
+    playSpeech(isMemorizeMode ? createMemorizeQuestionSpeechText(question) : createQuestionSpeechText(question), options);
+  }
+
+  function readWrongAnswerExplanation(question: StudyQuestion) {
+    if (!practiceSettings.autoReadExplanationOnWrong || !practiceSettings.revealAnswerOnWrong) {
+      return;
+    }
+    playSpeech(createQuestionExplanationSpeechText(question), { notifyUnsupported: false });
+  }
+
+  function playSpeech(text: string, options: { notifyUnsupported?: boolean } = {}) {
+    const didStartPlayback = speakText(text, speechPlaybackOptionsRef.current);
+    if (!didStartPlayback && options.notifyUnsupported !== false) {
+      message.warning(UNSUPPORTED_SPEECH_MESSAGE);
+    }
+  }
+
   function canSubmitCurrentQuestionBeforeNavigation(): boolean {
     return Boolean(
       currentQuestion
@@ -741,6 +855,7 @@ export function PracticePanel({
           return;
         }
         showWrongAnswerExplanation();
+        readWrongAnswerExplanation(response.question);
         return;
       }
       if (response.result.isCorrect && (isSpeedMode || practiceSettings.autoAdvanceOnCorrect)) {
@@ -749,6 +864,7 @@ export function PracticePanel({
       }
       if (!response.result.isCorrect && practiceSettings.revealAnswerOnWrong) {
         showWrongAnswerExplanation();
+        readWrongAnswerExplanation(response.question);
         return;
       }
       if (answerMode === 'immediate') {
@@ -1200,6 +1316,7 @@ export function PracticePanel({
     ),
     [activeChapterFilter, activeTypeFilter, questionNavigationItems],
   );
+  const speechVoiceOptions = useMemo(() => createSpeechVoiceOptions(speechVoices), [speechVoices]);
   const filteredQuestionNavigationItems = useMemo(() => (
     questionNavigationItems.filter((item) => (
       isQuestionVisibleByPracticeFilters(
@@ -1349,9 +1466,13 @@ export function PracticePanel({
           practiceSettings={practiceSettings}
           currentRangeCount={displayTotalCount}
           isResettingPracticeProgress={isResettingPracticeProgress}
+          isSpeechSupported={isSpeechSupported}
+          speechVoiceOptions={speechVoiceOptions}
           onStartPractice={onStartPractice}
           onBatchSizeChange={updatePracticeBatchSize}
           onSettingChange={updatePracticeSetting}
+          onSpeechNumberChange={updateSpeechNumberSetting}
+          onSpeechVoiceChange={updateSpeechVoice}
           onResetPracticeProgress={resetPracticeProgress}
         />
         <EmptyPanel title={practiceState.title} text="当前模式暂无可练习题目" />
@@ -1636,9 +1757,13 @@ export function PracticePanel({
           practiceSettings={practiceSettings}
           currentRangeCount={displayTotalCount}
           isResettingPracticeProgress={isResettingPracticeProgress}
+          isSpeechSupported={isSpeechSupported}
+          speechVoiceOptions={speechVoiceOptions}
           onStartPractice={onStartPractice}
           onBatchSizeChange={updatePracticeBatchSize}
           onSettingChange={updatePracticeSetting}
+          onSpeechNumberChange={updateSpeechNumberSetting}
+          onSpeechVoiceChange={updateSpeechVoice}
           onResetPracticeProgress={resetPracticeProgress}
         />
       )}
@@ -1712,11 +1837,14 @@ export function PracticePanel({
             isCountdownExpired={countdownRemainingSeconds === 0}
             compact={isMobile}
             actions={(
-              <QuestionInlineActions
-                question={displayQuestion}
-                onToggleFavorite={toggleFavoriteState}
-                onToggleImportant={toggleImportantState}
-              />
+              <>
+                <IconButton label="读题" icon={<MessageOutlined />} onClick={() => readQuestionAloud(displayQuestion)} />
+                <QuestionInlineActions
+                  question={displayQuestion}
+                  onToggleFavorite={toggleFavoriteState}
+                  onToggleImportant={toggleImportantState}
+                />
+              </>
             )}
           />
           {lastAutoAdvanceReviewEntry && (
@@ -1957,7 +2085,6 @@ export function PracticePanel({
                       <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
                       <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
                       <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
-                      <IconButton label="语音读题" icon={<MessageOutlined />} onClick={() => speakText(displayQuestion.question)} />
                     </div>
                     <div className="assistQuickGrid">
                       {displayQuestion.options.map((option) => (
@@ -2053,9 +2180,13 @@ export function PracticePanel({
             practiceSettings={practiceSettings}
             currentRangeCount={displayTotalCount}
             isResettingPracticeProgress={isResettingPracticeProgress}
+            isSpeechSupported={isSpeechSupported}
+            speechVoiceOptions={speechVoiceOptions}
             onStartPractice={onStartPractice}
             onBatchSizeChange={updatePracticeBatchSize}
             onSettingChange={updatePracticeSetting}
+            onSpeechNumberChange={updateSpeechNumberSetting}
+            onSpeechVoiceChange={updateSpeechVoice}
             onResetPracticeProgress={resetPracticeProgress}
           />
         </div>
@@ -2748,9 +2879,13 @@ function PracticeSettingsPanel({
   practiceSettings,
   currentRangeCount,
   isResettingPracticeProgress,
+  isSpeechSupported,
+  speechVoiceOptions,
   onStartPractice,
   onBatchSizeChange,
   onSettingChange,
+  onSpeechNumberChange,
+  onSpeechVoiceChange,
   onResetPracticeProgress,
 }: {
   practiceMode: PracticeMode;
@@ -2758,15 +2893,21 @@ function PracticeSettingsPanel({
   practiceSettings: PracticeSettings;
   currentRangeCount: number;
   isResettingPracticeProgress: boolean;
+  isSpeechSupported: boolean;
+  speechVoiceOptions: SpeechVoiceOption[];
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onBatchSizeChange: (batchSize: number | null) => void;
   onSettingChange: (settingKey: PracticeBooleanSettingKey, value: boolean) => void;
+  onSpeechNumberChange: (settingKey: PracticeSpeechNumberSettingKey, value: number) => void;
+  onSpeechVoiceChange: (voiceURI: string) => void;
   onResetPracticeProgress: () => Promise<void>;
 }) {
+  const [isSpeechSettingsModalOpen, setIsSpeechSettingsModalOpen] = useState(false);
   const practiceLimitExtra = { limit: practiceSettings.batchSize };
   const modeIdentity = getPracticeModeIdentity(practiceMode, practiceRunMode);
   const shouldShowModeSwitch = shouldShowPracticeModeSwitch(practiceMode, practiceRunMode);
   const practiceBatchSizeHint = createPracticeBatchSizeHint(practiceMode, currentRangeCount, practiceSettings.batchSize);
+  const speechSupportHint = isSpeechSupported ? '自动读题、答错读解析和语音方式' : UNSUPPORTED_SPEECH_MESSAGE;
   return (
     <div className="practiceSettingsPanel">
       {shouldShowModeSwitch ? (
@@ -2827,6 +2968,93 @@ function PracticeSettingsPanel({
           />
         </label>
       </div>
+      <div className="speechSettingsPanel">
+        <div className="speechSettingsHeader">
+          <div>
+            <span>语音朗读</span>
+            <small>{speechSupportHint}</small>
+          </div>
+          <AntdButton
+            size="small"
+            icon={<SettingOutlined />}
+            disabled={!isSpeechSupported}
+            onClick={() => setIsSpeechSettingsModalOpen(true)}
+          >
+            语音设置
+          </AntdButton>
+        </div>
+        <div className="practiceSwitchGrid speechSwitchGrid">
+          <label>
+            <span>自动读题和选项</span>
+            <Switch
+              checked={isSpeechSupported && practiceSettings.autoReadQuestion}
+              disabled={!isSpeechSupported}
+              onChange={(checked) => onSettingChange('autoReadQuestion', checked)}
+            />
+          </label>
+          <label>
+            <span>答错后读解析</span>
+            <Switch
+              checked={isSpeechSupported && practiceSettings.revealAnswerOnWrong && practiceSettings.autoReadExplanationOnWrong}
+              disabled={!isSpeechSupported || !practiceSettings.revealAnswerOnWrong}
+              onChange={(checked) => onSettingChange('autoReadExplanationOnWrong', checked)}
+            />
+          </label>
+        </div>
+        <Modal
+          title="语音设置"
+          open={isSpeechSettingsModalOpen}
+          footer={null}
+          width={560}
+          destroyOnHidden
+          onCancel={() => setIsSpeechSettingsModalOpen(false)}
+        >
+          <div className="speechControlGrid">
+            <label>
+              <span>语速 {practiceSettings.speechRate.toFixed(2)}</span>
+              <Slider
+                min={SPEECH_RATE_MIN}
+                max={SPEECH_RATE_MAX}
+                step={SPEECH_RATE_STEP}
+                value={practiceSettings.speechRate}
+                disabled={!isSpeechSupported}
+                onChange={(value) => onSpeechNumberChange('speechRate', value)}
+              />
+            </label>
+            <label>
+              <span>音调 {practiceSettings.speechPitch.toFixed(2)}</span>
+              <Slider
+                min={SPEECH_PITCH_MIN}
+                max={SPEECH_PITCH_MAX}
+                step={SPEECH_PITCH_STEP}
+                value={practiceSettings.speechPitch}
+                disabled={!isSpeechSupported}
+                onChange={(value) => onSpeechNumberChange('speechPitch', value)}
+              />
+            </label>
+            <label>
+              <span>音量 {Math.round(practiceSettings.speechVolume * SPEECH_SLIDER_PERCENT_MULTIPLIER)}%</span>
+              <Slider
+                min={SPEECH_VOLUME_MIN}
+                max={SPEECH_VOLUME_MAX}
+                step={SPEECH_VOLUME_STEP}
+                value={practiceSettings.speechVolume}
+                disabled={!isSpeechSupported}
+                onChange={(value) => onSpeechNumberChange('speechVolume', value)}
+              />
+            </label>
+            <label>
+              <span>音色</span>
+              <Select
+                value={practiceSettings.speechVoiceURI ?? DEFAULT_SPEECH_VOICE_VALUE}
+                options={speechVoiceOptions}
+                disabled={!isSpeechSupported}
+                onChange={onSpeechVoiceChange}
+              />
+            </label>
+          </div>
+        </Modal>
+      </div>
       <div className="practiceBatchSizePanel">
         <span>常用题量</span>
         <div>
@@ -2872,6 +3100,33 @@ function createPracticeBatchSizeHint(practiceMode: PracticeMode, currentRangeCou
     return `当前范围 ${normalizedCurrentRangeCount} 题，本组题量 ${normalizedBatchSize} 题；完成后可进入下一组。`;
   }
   return `当前范围 ${normalizedCurrentRangeCount} 题，下一组按 ${normalizedBatchSize} 题创建；完成后可进入下一组。`;
+}
+
+function isBrowserSpeechSupported(): boolean {
+  return typeof window !== 'undefined'
+    && 'speechSynthesis' in window
+    && typeof SpeechSynthesisUtterance !== 'undefined';
+}
+
+function createSpeechVoiceOptions(voices: SpeechSynthesisVoice[]): SpeechVoiceOption[] {
+  const chineseVoices = voices.filter(isChineseSpeechVoice);
+  const displayVoices = chineseVoices.length > 0 ? chineseVoices : voices;
+  return [
+    { value: DEFAULT_SPEECH_VOICE_VALUE, label: '浏览器默认' },
+    ...displayVoices.map((voice) => ({
+      value: voice.voiceURI,
+      label: createSpeechVoiceLabel(voice),
+    })),
+  ];
+}
+
+function isChineseSpeechVoice(voice: SpeechSynthesisVoice): boolean {
+  return voice.lang.toLocaleLowerCase().startsWith('zh');
+}
+
+function createSpeechVoiceLabel(voice: SpeechSynthesisVoice): string {
+  const localLabel = voice.localService ? '本机' : '在线';
+  return `${voice.name} · ${voice.lang} · ${localLabel}`;
 }
 
 function createMasteryHelpText(masteryLabel: string): string {

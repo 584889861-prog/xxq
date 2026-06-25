@@ -523,6 +523,23 @@ describe('api', () => {
     expect(searchResponse.body.questions).toHaveLength(1);
     expect(searchResponse.body.questions[0].difficulty).toBe('困难');
     expect(searchResponse.body.questions[0].source).toBe('真题');
+    expect(searchResponse.body.questions[0].referenceAnswer).toBeUndefined();
+    expect(searchResponse.body.questions[0].explanation).toBeUndefined();
+
+    const searchWithAnswerResponse = await agent
+      .get('/api/questions')
+      .query({
+        keyword: '真题',
+        tag: '高频',
+        source: '真题',
+        knowledgePoint: 'IPSec 真题编辑知识点',
+        includeAnswer: 'true',
+      })
+      .expect(200);
+
+    expect(searchWithAnswerResponse.body.questions).toHaveLength(1);
+    expect(searchWithAnswerResponse.body.questions[0].referenceAnswer).toBe('B');
+    expect(searchWithAnswerResponse.body.questions[0].explanation).toBe('更新后的解析');
   });
 
   it('edits question image metadata and returns deployable image paths', async () => {

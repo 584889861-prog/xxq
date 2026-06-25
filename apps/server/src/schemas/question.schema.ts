@@ -14,6 +14,7 @@ export const SEARCH_QUESTIONS_SCHEMA = z.object({
   source: z.string().optional(),
   tag: z.string().optional(),
   scope: z.enum(QUESTION_SCOPE_VALUES).optional(),
+  includeAnswer: z.enum(['true', 'false']).optional(),
   limit: z.coerce.number().int().positive().max(PRACTICE_LIMITS.MAX_ALLOWED).optional(),
   offset: z.coerce.number().int().min(0).optional(),
 });

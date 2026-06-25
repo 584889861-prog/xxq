@@ -12,6 +12,22 @@ import type { AiSimilarQuestionDraft } from '../types';
 
 const OPTION_SUMMARY_TEXT_LIMIT = 96;
 const REFERENCE_ANSWER_TEXT_PATTERN = /参考答案[：:]\s*([^<\r\n]+)/u;
+const SPEECH_SENTENCE_END_PATTERN = /[。！？!?；;：:]$/u;
+const QUESTION_IMAGE_SPEECH_HINT = '本题包含图片，请查看图示。';
+const EMPTY_EXPLANATION_SPEECH_TEXT = '本题暂无文字解析，请查看答案或图片参考。';
+const QUESTION_TYPE_SPEECH_LABEL_PATTERN = /(?:单选|多选|判断|填空|拖拽|连线)\s*题?/u;
+const QUESTION_TYPE_SPEECH_PREFIX_PATTERN = new RegExp(
+  `^(?:[（(【\\[]\\s*)?${QUESTION_TYPE_SPEECH_LABEL_PATTERN.source}(?:\\s*[）)】\\]])?\\s*[.．。:：,，、;；\\s]+`,
+  'u',
+);
+const QUESTION_TYPE_SPEECH_SUFFIX_PATTERN = new RegExp(
+  `[（(【\\[]\\s*${QUESTION_TYPE_SPEECH_LABEL_PATTERN.source}\\s*[）)】\\]]\\s*$`,
+  'u',
+);
+const QUESTION_STEM_CLEANUP_MAX_ATTEMPTS = 3;
+const QUESTION_NUMBER_PREFIX_TRAILING_DOT_PATTERN = '[.．。]';
+const QUESTION_NUMBER_PREFIX_TRAILING_SEPARATOR_PATTERN = '[、,，:：;；)）\\-]';
+const OPTION_KEY_PREFIX_SEPARATOR_PATTERN = '[.．。、,，:：;；)）\\-]';
 
 const NON_TEXT_INPUT_TYPES = new Set([
   'button',
@@ -81,14 +97,80 @@ export function hasSelectedAnswer(question: StudyQuestion, selectedAnswers: stri
   return selectedAnswers.length > 0;
 }
 
-export function speakText(text: string) {
-  if (!('speechSynthesis' in window)) {
-    return;
+export interface SpeechPlaybackOptions {
+  rate?: number;
+  pitch?: number;
+  volume?: number;
+  voiceURI?: string | null;
+}
+
+export function speakText(text: string, options: SpeechPlaybackOptions = {}): boolean {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    return false;
   }
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
+  const speechText = text.trim();
+  if (!speechText) {
+    return false;
+  }
+  const speechSynthesis = window.speechSynthesis;
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(speechText);
   utterance.lang = 'zh-CN';
-  window.speechSynthesis.speak(utterance);
+  utterance.rate = options.rate ?? 1;
+  utterance.pitch = options.pitch ?? 1;
+  utterance.volume = options.volume ?? 1;
+  const selectedVoice = options.voiceURI
+    ? speechSynthesis.getVoices().find((voice) => voice.voiceURI === options.voiceURI)
+    : null;
+  if (selectedVoice) {
+    utterance.voice = selectedVoice;
+    utterance.lang = selectedVoice.lang || utterance.lang;
+  }
+  speechSynthesis.speak(utterance);
+  return true;
+}
+
+export function cancelSpeech(): void {
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+export function createQuestionSpeechText(question: StudyQuestion): string {
+  const questionTextParts = [
+    `第 ${question.questionNumber} 题。`,
+    ensureSpeechSentence(createQuestionStemSpeechText(question)),
+    hasQuestionImage(question) ? QUESTION_IMAGE_SPEECH_HINT : '',
+    ...question.options.map(createOptionSpeechText),
+  ].filter(Boolean);
+  return normalizeSpeechText(questionTextParts.join(''));
+}
+
+export function createMemorizeQuestionSpeechText(question: StudyQuestion): string {
+  const referenceAnswer = resolveQuestionReferenceAnswer(question);
+  const referenceOptionKeys = parseOptionKeysFromAnswer(question, referenceAnswer);
+  const referenceOptions = getOptionsByKeys(question, referenceOptionKeys);
+  const answerSpeechParts = referenceOptions.length > 0
+    ? referenceOptions.map(createCorrectOptionSpeechText)
+    : [createReferenceAnswerSpeechText(referenceAnswer)];
+  const speechTextParts = [
+    `第 ${question.questionNumber} 题。`,
+    ensureSpeechSentence(createQuestionStemSpeechText(question)),
+    hasQuestionImage(question) ? QUESTION_IMAGE_SPEECH_HINT : '',
+    ...answerSpeechParts,
+    '解析。',
+    ensureSpeechSentence(createQuestionExplanationSpeechText(question)),
+  ].filter(Boolean);
+
+  return normalizeSpeechText(speechTextParts.join(''));
+}
+
+export function createQuestionExplanationSpeechText(question: StudyQuestion): string {
+  const explanationText = [
+    stripHtmlText(question.explanation ?? ''),
+    stripHtmlText(question.explanationHtml ?? ''),
+  ].filter(Boolean).join(' ');
+  return normalizeSpeechText(explanationText || EMPTY_EXPLANATION_SPEECH_TEXT);
 }
 
 export function formatDuration(totalSeconds: number): string {
@@ -249,6 +331,88 @@ export function stripHtmlText(value: string): string {
     .trim();
 }
 
+function createOptionSpeechText(option: StudyQuestion['options'][number]): string {
+  const optionText = removeOptionKeySpeechPrefix(stripHtmlText(option.html || option.text), option.key);
+  if (!optionText) {
+    return '';
+  }
+  return option.key ? `选项 ${option.key}，${optionText}。` : `${optionText}。`;
+}
+
+function createCorrectOptionSpeechText(option: StudyQuestion['options'][number]): string {
+  const optionText = removeOptionKeySpeechPrefix(stripHtmlText(option.html || option.text), option.key);
+  if (!optionText) {
+    return '';
+  }
+  return option.key ? `正确选项 ${option.key}，${optionText}。` : `${optionText}。`;
+}
+
+function createReferenceAnswerSpeechText(referenceAnswer: string): string {
+  const referenceAnswerText = stripHtmlText(referenceAnswer);
+  return referenceAnswerText ? ensureSpeechSentence(`正确答案，${referenceAnswerText}`) : '';
+}
+
+function createQuestionStemSpeechText(question: StudyQuestion): string {
+  let speechText = stripHtmlText(question.questionHtml || question.question);
+  for (let cleanupAttempt = 0; cleanupAttempt < QUESTION_STEM_CLEANUP_MAX_ATTEMPTS; cleanupAttempt += 1) {
+    const previousSpeechText = speechText;
+    speechText = removeQuestionNumberSpeechPrefix(speechText, question.questionNumber);
+    speechText = removeQuestionTypeSpeechLabels(speechText);
+    if (speechText === previousSpeechText) {
+      break;
+    }
+  }
+  return speechText;
+}
+
+function removeQuestionNumberSpeechPrefix(value: string, questionNumber: number): string {
+  const escapedQuestionNumber = escapeRegExp(String(questionNumber));
+  const questionNumberPrefixPattern = new RegExp(
+    `^(?:第\\s*${escapedQuestionNumber}\\s*题\\s*(?:[.．。:：,，、;；\\-]\\s*)?|[（(]\\s*${escapedQuestionNumber}\\s*[）)]\\s*(?:[.．。:：,，、;；\\-]\\s*)?|${escapedQuestionNumber}\\s*${QUESTION_NUMBER_PREFIX_TRAILING_SEPARATOR_PATTERN}\\s*|${escapedQuestionNumber}\\s*${QUESTION_NUMBER_PREFIX_TRAILING_DOT_PATTERN}\\s*(?![0-9A-Za-z]))`,
+    'u',
+  );
+  return normalizeSpeechText(value.replace(questionNumberPrefixPattern, ''));
+}
+
+function removeQuestionTypeSpeechLabels(value: string): string {
+  return normalizeSpeechText(
+    value
+      .replace(QUESTION_TYPE_SPEECH_PREFIX_PATTERN, '')
+      .replace(QUESTION_TYPE_SPEECH_SUFFIX_PATTERN, ''),
+  );
+}
+
+function removeOptionKeySpeechPrefix(value: string, optionKey: string): string {
+  const normalizedOptionText = normalizeSpeechText(value);
+  const trimmedOptionKey = optionKey.trim();
+  if (!trimmedOptionKey) {
+    return normalizedOptionText;
+  }
+
+  const escapedOptionKey = escapeRegExp(trimmedOptionKey);
+  const optionKeyPrefixPattern = new RegExp(
+    `^(?:[（(]\\s*${escapedOptionKey}\\s*[）)]\\s*|${escapedOptionKey}\\s*${OPTION_KEY_PREFIX_SEPARATOR_PATTERN}\\s*)`,
+    'iu',
+  );
+  return normalizeSpeechText(normalizedOptionText.replace(optionKeyPrefixPattern, ''));
+}
+
+function hasQuestionImage(question: StudyQuestion): boolean {
+  return question.images.some((image) => image.field === 'questionHtml');
+}
+
+function normalizeSpeechText(value: string): string {
+  return value.replace(/\s+/gu, ' ').trim();
+}
+
+function ensureSpeechSentence(value: string): string {
+  const normalizedValue = normalizeSpeechText(value);
+  if (!normalizedValue || SPEECH_SENTENCE_END_PATTERN.test(normalizedValue)) {
+    return normalizedValue;
+  }
+  return `${normalizedValue}。`;
+}
+
 function createOptionKeySet(question: StudyQuestion): Set<string> {
   return new Set(question.options.map((option) => option.key.trim().toUpperCase()).filter(Boolean));
 }
@@ -264,6 +428,10 @@ function extractReferenceAnswerFromText(value: string | undefined): string {
   const answerMatch = value?.match(REFERENCE_ANSWER_TEXT_PATTERN);
   const extractedAnswer = stripHtmlText(answerMatch?.[1] ?? '');
   return extractedAnswer.replace(/[。；;]\s*$/u, '').trim();
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 }
 
 function uniqueValues(values: string[]): string[] {

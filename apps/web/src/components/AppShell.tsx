@@ -31,7 +31,7 @@ import {
 } from '../api/client';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants';
 import type { ViewName } from '../types';
-import { savePracticeSettings } from '../utils/practiceSettings';
+import { loadPracticeSettings, savePracticeSettings } from '../utils/practiceSettings';
 import {
   findViewNameByPathname,
   getNavigationLabel,
@@ -434,6 +434,7 @@ function ProfileSettingsContent({
       setProfileSettings(response.settings);
       onProfileSettingsSaved(response.settings);
       savePracticeSettings({
+        ...loadPracticeSettings(),
         autoAdvanceOnCorrect: response.settings.autoAdvanceOnCorrect,
         revealAnswerOnWrong: response.settings.revealAnswerOnWrong,
         batchSize: response.settings.defaultBatchSize,
