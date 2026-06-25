@@ -2,10 +2,8 @@
 import { useState } from 'react';
 import { PlayCircleOutlined, ReloadOutlined, RobotOutlined } from '@ant-design/icons';
 import { Button, Segmented, Spin, Tag } from 'antd';
-import { Line } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
 import { apiStreamText, type CategoryResponse, type StatsOverview, type WeakTrainingRecommendation } from '../api/client';
-import { CHART_COLORS } from '../appConstants';
 import { AiResult } from '../components/AiResult';
 import { ChapterAccuracyChart } from '../components/ChapterAccuracyChart';
 import { IconButton } from '../components/IconButton';
@@ -78,6 +76,21 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
     ? pickEvenlyDistributedItems(dailyAnswerTrendData, MOBILE_CHART_POINT_LIMIT)
     : dailyAnswerTrendData;
   const displayedExamTrendData = isMobile ? examTrendData.slice(-MOBILE_CHART_POINT_LIMIT) : examTrendData;
+  const maxDisplayedDailyAnswerCount = Math.max(...displayedDailyAnswerTrendData.map((item) => item.answered), 0);
+  const dailyAnswerTrendRailData = displayedDailyAnswerTrendData.map((item) => ({
+    key: item.date,
+    label: item.date,
+    percent: maxDisplayedDailyAnswerCount > 0 ? clampPercent(Math.round((item.answered / maxDisplayedDailyAnswerCount) * 100)) : 0,
+    meta: `${item.answered} 题 · 正确率 ${item.correctRate}%`,
+    ariaLabel: `${item.date}刷题${item.answered}题，正确率${item.correctRate}%`,
+  }));
+  const examTrendRailData = displayedExamTrendData.map((item) => ({
+    key: item.exam,
+    label: item.exam,
+    percent: item.score,
+    meta: `${item.score} 分 · ${item.submittedAt}`,
+    ariaLabel: `${item.exam}模拟考试${item.score}分`,
+  }));
   const latestDailyAnswerTrend = dailyAnswerTrendData[dailyAnswerTrendData.length - 1];
   const dailyAnswerTotal = dailyAnswerTrendData.reduce((total, item) => total + item.answered, 0);
   const averageDailyCorrectRate = dailyAnswerTrendData.length === 0
@@ -211,24 +224,10 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
                   <span><strong>{averageDailyCorrectRate}%</strong><small>平均正确率</small></span>
                 </div>
               )}
-              <Line
-                data={displayedDailyAnswerTrendData}
-                xField="date"
-                yField="answered"
-                height={isMobile ? 220 : 260}
-                shapeField="smooth"
-                style={{ stroke: CHART_COLORS.progress, lineWidth: isMobile ? 3 : 2 }}
-                point={{ sizeField: isMobile ? 5 : 4 }}
-                axis={{
-                  x: { labelAutoHide: true, labelAutoRotate: false },
-                  y: { labelAutoHide: true },
-                }}
-                tooltip={{
-                  items: [
-                    { field: 'answered', name: '刷题数' },
-                    { field: 'correctRate', name: '正确率' },
-                  ],
-                }}
+              <ProgressRailList
+                ariaLabel="每日刷题量趋势"
+                data={dailyAnswerTrendRailData}
+                emptyText={EMPTY_DAILY_TREND_TEXT}
               />
             </>
           )}
@@ -244,27 +243,10 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
                   <span><strong>{latestExamTrend?.rank ? `第${latestExamTrend.rank}` : '-'}</strong><small>最近排名</small></span>
                 </div>
               )}
-              <Line
-                data={displayedExamTrendData}
-                xField="exam"
-                yField="score"
-                height={isMobile ? 220 : 260}
-                shapeField="smooth"
-                style={{ stroke: CHART_COLORS.trend, lineWidth: isMobile ? 3 : 2 }}
-                point={{ sizeField: isMobile ? 5 : 4 }}
-                axis={{
-                  x: { labelAutoHide: true, labelAutoRotate: false },
-                  y: { labelAutoHide: true },
-                }}
-                tooltip={{
-                  items: [
-                    { field: 'score', name: '分数' },
-                    { field: 'rank', name: '历史排名' },
-                    { field: 'percentile', name: '历史领先' },
-                    { field: 'elapsedSeconds', name: '用时' },
-                    { field: 'submittedAt', name: '交卷日期' },
-                  ],
-                }}
+              <ProgressRailList
+                ariaLabel="模拟考试成绩趋势"
+                data={examTrendRailData}
+                emptyText={EMPTY_EXAM_TREND_TEXT}
               />
             </>
           )}

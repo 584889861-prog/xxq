@@ -22,7 +22,6 @@ const REQUIRED_APP_IMPORTS = [
   '@@/exports',
   '@ant-design/pro-components',
   'antd-mobile',
-  '@ant-design/charts',
   './motion',
   './responsive',
 ];
@@ -32,7 +31,7 @@ const REQUIRED_APP_PATTERNS = [
   { name: 'PC 端 PageContainer', pattern: /\bPageContainer\b/u },
   { name: '移动端 NavBar', pattern: /\bNavBar\b/u },
   { name: '移动端 TabBar', pattern: /\bTabBar\b/u },
-  { name: 'Ant Design Charts 图表', pattern: /\b(Column|Gauge|Line)\b/u },
+  { name: '轻量趋势/进度可视化', pattern: /\b(ProgressRailList|Progress)\b/u },
   { name: 'CSS 页面动效', pattern: /\bMotionPage\b/u },
   { name: 'CSS 列表动效', pattern: /\bMotionList\b/u },
 ];
@@ -80,7 +79,7 @@ const FORBIDDEN_STYLE_PATTERNS = [
 const REQUIRED_SPEC_PATTERNS = [
   { name: 'Ant Design Pro 约束', pattern: /Ant Design Pro/u },
   { name: 'Ant Design Mobile 约束', pattern: /Ant Design Mobile/u },
-  { name: 'Ant Design Charts 约束', pattern: /Ant Design Charts/u },
+  { name: '轻量可视化约束', pattern: /轻量可视化|Ant Design Charts/u },
   { name: 'Umi 脚手架约束', pattern: /Umi\.js|Umi/u },
   { name: 'Ant Design 5 约束', pattern: /Ant Design 5/u },
   { name: '设计原则', pattern: /亲密性|直截了当|足不出户|简化交互/u },

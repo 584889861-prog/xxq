@@ -1829,8 +1829,7 @@ class MySqlRepository implements StudyRepository {
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        ${filters.whereSql}
-       ORDER BY CASE WHEN COALESCE(uqs.answered_count, 0) = 0 THEN 0 ELSE 1 END ASC,
-                q.question_number ASC
+       ORDER BY q.question_number ASC
        LIMIT ?`,
       [input.userId, ...filters.params, normalizedLimit]
     );

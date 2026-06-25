@@ -128,19 +128,22 @@ export function DesktopAppShell({
         }}
       >
         <PageContainer
+          className="desktopPageContainer"
           title={activeNavigationLabel}
           subTitle={activeView === 'dashboard' ? '按练习、考试、复习节奏统一调度' : undefined}
           extra={activeView === 'dashboard' ? <Tag color="success">Pro 工作台</Tag> : undefined}
         >
-          <Breadcrumb
-            className="appBreadcrumb"
-            items={[
-              { title: '首页' },
-              { title: activeNavigationLabel },
-            ]}
-          />
-          <main className="proAppContent">{children}</main>
-          <BuildVersion className="desktopBuildVersion" />
+          <main className="proAppContent">
+            <Breadcrumb
+              className="appBreadcrumb"
+              items={[
+                { title: '首页' },
+                { title: activeNavigationLabel },
+              ]}
+            />
+            {children}
+            <BuildVersion className="desktopBuildVersion" />
+          </main>
         </PageContainer>
       </ProLayout>
       <Drawer

@@ -332,15 +332,8 @@ class MemoryRepository implements StudyRepository {
         selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
       }
       if (input.mode === 'sequential') {
-        const practiceAnsweredQuestionIds = new Set(
-          this.answerRecords
-            .filter((record) => record.userId === input.userId && record.source === ANSWER_SOURCE_PRACTICE)
-            .map((record) => record.questionId)
-        );
         selectedQuestions = [...selectedQuestions].sort((leftQuestion, rightQuestion) => {
-          const leftQuestionWasAnswered = practiceAnsweredQuestionIds.has(leftQuestion.id) ? 1 : 0;
-          const rightQuestionWasAnswered = practiceAnsweredQuestionIds.has(rightQuestion.id) ? 1 : 0;
-          return leftQuestionWasAnswered - rightQuestionWasAnswered || leftQuestion.id - rightQuestion.id;
+          return leftQuestion.questionNumber - rightQuestion.questionNumber;
         });
       }
       if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue' || input.mode === 'reviewSoon') {

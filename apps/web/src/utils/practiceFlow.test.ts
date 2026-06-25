@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { StudyQuestion } from '../api/client';
 import {
+  createPracticeGroupAnswerItems,
   createQuestionNavigationItems,
   getCorrectAnswerAutoAdvanceDelayMs,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
+  shouldRevealCurrentPracticeAnswer,
+  shouldRevealPracticeOptions,
   shouldRenderPracticeStatusNotice,
 } from './practiceFlow';
 
@@ -65,9 +68,70 @@ describe('practice flow helpers', () => {
   it('advances immediately after a correct answer', () => {
     expect(getCorrectAnswerAutoAdvanceDelayMs()).toBe(0);
   });
+
+  it('reveals masked memorize options after the answer is shown', () => {
+    expect(shouldRevealPracticeOptions({
+      areOptionsRevealed: false,
+      displayMode: 'optionsMasked',
+      hasRevealedAnswer: false,
+      isMemorizeMode: true,
+    })).toBe(false);
+    expect(shouldRevealPracticeOptions({
+      areOptionsRevealed: false,
+      displayMode: 'optionsMasked',
+      hasRevealedAnswer: true,
+      isMemorizeMode: true,
+    })).toBe(true);
+    expect(shouldRevealPracticeOptions({
+      areOptionsRevealed: false,
+      displayMode: 'questionFirst',
+      hasRevealedAnswer: false,
+      isMemorizeMode: true,
+    })).toBe(true);
+  });
+
+  it('reveals the current answer when the group answer overview is opened before submission', () => {
+    expect(shouldRevealCurrentPracticeAnswer({
+      answerMode: 'batch',
+      hasSubmittedAnswer: false,
+      isGroupAnswerOverviewOpen: true,
+      shouldRevealWrongAnswer: false,
+    })).toBe(true);
+  });
+
+  it('creates group answer overview items in session order', () => {
+    const questions = [
+      createStudyQuestion({ id: 2, questionNumber: 300, referenceAnswer: '错' }),
+      createStudyQuestion({ id: 1, questionNumber: 10, referenceAnswer: 'A' }),
+    ];
+
+    const answerItems = createPracticeGroupAnswerItems({
+      answeredQuestions: { 1: questions[1]! },
+      answerResults: { 1: { isCorrect: true } },
+      currentQuestionId: 2,
+      questionDetailCache: {},
+      questions,
+    });
+
+    expect(answerItems).toEqual([
+      expect.objectContaining({
+        isAnswered: false,
+        isCurrent: true,
+        questionNumber: 300,
+        referenceAnswer: '错',
+      }),
+      expect.objectContaining({
+        isAnswered: true,
+        isCurrent: false,
+        isWrong: false,
+        questionNumber: 10,
+        referenceAnswer: 'A',
+      }),
+    ]);
+  });
 });
 
-function createStudyQuestion(input: { id: number; questionNumber: number }): StudyQuestion {
+function createStudyQuestion(input: { id: number; questionNumber: number; referenceAnswer?: string }): StudyQuestion {
   return {
     id: input.id,
     questionNumber: input.questionNumber,
@@ -82,6 +146,7 @@ function createStudyQuestion(input: { id: number; questionNumber: number }): Stu
     difficulty: '中',
     source: '',
     tags: [],
+    referenceAnswer: input.referenceAnswer,
     state: {
       questionId: input.id,
       isFavorite: false,

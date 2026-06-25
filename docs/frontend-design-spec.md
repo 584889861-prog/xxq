@@ -5,7 +5,7 @@
 - 脚手架与路由：Umi.js / `umi`
 - PC 端：Ant Design Pro / `@ant-design/pro-components`
 - 移动端：Ant Design Mobile / `antd-mobile`
-- 图表：Ant Design Charts / `@ant-design/charts`
+- 轻量可视化：优先使用 Ant Design `Progress` 和本地 `ProgressRailList`；复杂交互图表才引入图表库
 - 动效：`apps/web/src/motion.tsx` 封装的 CSS transition
 - 响应式：Ant Design Grid / `Grid.useBreakpoint`
 
@@ -39,7 +39,7 @@
 
 1. PC 外壳必须使用 `ProLayout` 和 `PageContainer`，页面内容使用 `ProCard`、`StatisticCard`、`ProForm` 系列组件组织。
 2. 移动端外壳必须使用 `NavBar` 和 `TabBar`，移动登录与移动表单使用 `antd-mobile` 的 `Card`、`Form`、`Input`、`Button`。
-3. 图表必须使用 `@ant-design/charts`，禁止继续使用手写 SVG/CSS 柱状图、折线图、仪表盘。
+3. 普通进度、正确率、趋势和章节对比优先使用 Ant Design `Progress` 或本地 `ProgressRailList`，避免为小型刷题页面加载重图表运行时；复杂交互图表才允许按页面懒加载图表库。
 4. 表单输入、选择器、按钮、分段控制、反馈提示必须使用 Ant Design 或 Ant Design Mobile 组件。
 5. 禁止在 `apps/web/src/RootApp.tsx` 和页面组件中新增原生 `<button>`、`<input>`、`<select>`、`<textarea>`。
 6. 禁止恢复旧的自研 `shell`、`sidebar`、`main`、`brand`、`mobileMorePanel` 导航壳层。
@@ -52,11 +52,11 @@
 
 ## 页面模式
 
-1. 工作台：指标用 `StatisticCard`，进度和正确率用 `Gauge`，章节与考试趋势用 `Column` / `Line`。
+1. 工作台：指标用 `StatisticCard`，进度、正确率、章节与考试趋势使用轻量可视化组件，避免首屏加载重图表库。
 2. 练习与考试：题面区域保持聚焦，提交、翻页、收藏、掌握度、解析查看分别归组；移动端关键操作固定在底部。
 3. 题库管理：筛选区使用 `Input` / `Select` / `Button`，编辑区使用 `ProFormText` / `ProFormTextArea`，图片行使用组件库输入控件。
 4. 学习计划：计划编辑和 AI 计划参数使用 `ProForm`，生成结果使用统一反馈区。
-5. 统计页：分析入口与刷新入口放在标题操作区，图表只使用 Ant Design Charts。
+5. 统计页：分析入口与刷新入口放在标题操作区，趋势和掌握度优先使用轻量可视化组件；确需复杂图表时按页面懒加载。
 
 ## 动效模式
 

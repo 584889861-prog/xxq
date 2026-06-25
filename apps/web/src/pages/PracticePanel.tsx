@@ -1,5 +1,5 @@
 
-import { type ReactNode, type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, type RefObject, type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOutlined,
   CheckCircleOutlined,
@@ -69,11 +69,15 @@ import {
 } from '../utils/questionHelpers';
 import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
 import {
+  createPracticeGroupAnswerItems,
   createQuestionNavigationItems,
   getCorrectAnswerAutoAdvanceDelayMs,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
+  shouldRevealCurrentPracticeAnswer,
+  shouldRevealPracticeOptions,
   shouldRenderPracticeStatusNotice,
+  type PracticeGroupAnswerItem,
   type PracticeQuestionNavigationItem,
 } from '../utils/practiceFlow';
 import { loadPracticeSettings, normalizePracticeBatchSize, savePracticeSettings, type PracticeSettings } from '../utils/practiceSettings';
@@ -143,12 +147,24 @@ const RESET_PRACTICE_PROGRESS_ERROR_MESSAGE = '清空练习进度失败';
 const PRACTICE_FILTER_SECTION_TITLE = '筛选';
 const PRACTICE_JUMP_SECTION_TITLE = '跳题';
 const PRACTICE_SETTINGS_SECTION_TITLE = '设置';
+const ASSIST_PANEL_KEY = 'assist';
+const NAVIGATOR_ADVANCED_PANEL_KEY = 'navigatorAdvanced';
+const PRACTICE_QUESTION_CARD_TITLE = '答题卡';
+const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选与跳题';
+const DEFAULT_MEMORIZE_DISPLAY_MODE: MemorizeDisplayMode = 'questionFirst';
 const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
 const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '直接跳到';
 const PRACTICE_JUMP_FOCUSED_GROUP_TITLE = '题号专项';
 const PRACTICE_AI_EXPLANATION_ACTION_LABEL = '生成 AI 讲解';
 const WRONG_QUEUE_MASTERED_REFRESH_MESSAGE = '已标记掌握，当前错题队列已刷新';
 const WRONG_QUEUE_ANSWER_REFRESH_MESSAGE = '已答对并移出当前错题队列，队列已刷新';
+const GROUP_ANSWER_OVERVIEW_TITLE = '本组答案速览';
+const GROUP_ANSWER_OVERVIEW_BUTTON_LABEL = '本组答案速览';
+const GROUP_ANSWER_LOADING_LABEL = '加载中';
+const GROUP_ANSWER_UNANSWERED_LABEL = '未答';
+const GROUP_ANSWER_CORRECT_LABEL = '已答对';
+const GROUP_ANSWER_WRONG_LABEL = '已答错';
+const GROUP_ANSWER_DETAIL_LOAD_ERROR_MESSAGE = '加载整组答案失败';
 const PRACTICE_STATUS_FILTER_OPTIONS: Array<{ value: PracticeStatusFilter; label: string }> = [
   { value: 'all', label: '全部状态' },
   { value: 'unanswered', label: '未答' },
@@ -183,6 +199,11 @@ const PRACTICE_SCROLL_CONTAINER_SELECTORS = [
 ] as const;
 const QUESTION_NAVIGATION_SCROLL_CENTER_DIVISOR = 2;
 const PRACTICE_KEYBOARD_EVENT_OPTIONS: AddEventListenerOptions = { capture: true };
+const GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS: ScrollIntoViewOptions = {
+  block: 'start',
+  inline: 'nearest',
+  behavior: 'smooth',
+};
 
 export function PracticePanel({
   practiceState,
@@ -210,7 +231,7 @@ export function PracticePanel({
   const [questionStateOverrides, setQuestionStateOverrides] = useState<Record<number, StudyQuestion['state']>>({});
   const [answerMode, setAnswerMode] = useState<'immediate' | 'batch'>('immediate');
   const [showBatchAnswers, setShowBatchAnswers] = useState(false);
-  const [memorizeDisplayMode, setMemorizeDisplayMode] = useState<MemorizeDisplayMode>('optionsMasked');
+  const [memorizeDisplayMode, setMemorizeDisplayMode] = useState<MemorizeDisplayMode>(DEFAULT_MEMORIZE_DISPLAY_MODE);
   const [isAnswerRevealed, setIsAnswerRevealed] = useState(false);
   const [isExplanationRevealed, setIsExplanationRevealed] = useState(false);
   const [areOptionsRevealed, setAreOptionsRevealed] = useState(false);
@@ -221,6 +242,7 @@ export function PracticePanel({
   const [questionDetailCache, setQuestionDetailCache] = useState<Record<number, StudyQuestion>>({});
   const [aiContent, setAiContent] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
+  const [isAssistPanelOpen, setIsAssistPanelOpen] = useState(false);
   const [isAnswerDrawerOpen, setIsAnswerDrawerOpen] = useState(false);
   const [isQuestionSheetOpen, setIsQuestionSheetOpen] = useState(false);
   const [isMobilePracticeToolsOpen, setIsMobilePracticeToolsOpen] = useState(false);
@@ -232,6 +254,7 @@ export function PracticePanel({
   const [isAnswerSubmitting, setIsAnswerSubmitting] = useState(false);
   const [isResettingPracticeProgress, setIsResettingPracticeProgress] = useState(false);
   const [isRefreshingPracticeQueue, setIsRefreshingPracticeQueue] = useState(false);
+  const [isGroupAnswerOverviewLoading, setIsGroupAnswerOverviewLoading] = useState(false);
   const [answerDetailLoadingQuestionId, setAnswerDetailLoadingQuestionId] = useState<number | null>(null);
   const [shouldShowMobileQuestionBar, setShouldShowMobileQuestionBar] = useState(false);
   const [mobileQuestionSheetPageIndex, setMobileQuestionSheetPageIndex] = useState(0);
@@ -247,6 +270,8 @@ export function PracticePanel({
   const currentQuestionNumberButtonRef = useRef<HTMLButtonElement | null>(null);
   const primaryQuestionActionsRef = useRef<HTMLDivElement | null>(null);
   const practiceQuestionColumnRef = useRef<HTMLDivElement | null>(null);
+  const groupAnswerOverviewRef = useRef<HTMLDivElement | null>(null);
+  const assistPanelRef = useRef<HTMLDivElement | null>(null);
   const scheduleMobileQuestionBarVisibilityUpdateRef = useRef<(() => void) | null>(null);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
@@ -274,6 +299,7 @@ export function PracticePanel({
     setInteractionCache({});
     setQuestionDetailCache({});
     setShowBatchAnswers(false);
+    setIsGroupAnswerOverviewLoading(false);
     setIsAnswerDrawerOpen(false);
     setIsMobilePracticeToolsOpen(false);
     setAnswerDetailLoadingQuestionId(null);
@@ -281,7 +307,7 @@ export function PracticePanel({
     initialQuestionPositionedSessionIdRef.current = null;
     activeFilterSignatureRef.current = '';
     setPracticeStatusNotice(null);
-    setMemorizeDisplayMode(practiceState.runMode === 'memorize' ? 'optionsMasked' : 'questionFirst');
+    setMemorizeDisplayMode(DEFAULT_MEMORIZE_DISPLAY_MODE);
     resetStudyModeRevealState();
     clearScheduledAutoAdvance();
   }, [practiceState.runMode, practiceState.session.id]);
@@ -992,6 +1018,32 @@ export function PracticePanel({
     }
   }
 
+  async function openGroupAnswerOverview() {
+    if (!currentQuestion) {
+      return;
+    }
+
+    clearScheduledAutoAdvance();
+    setShowBatchAnswers(true);
+    setIsGroupAnswerOverviewLoading(true);
+    try {
+      await Promise.all(
+        practiceState.questions
+          .filter((question) => !hasQuestionAnswerDetail(questionDetailCache[question.id] ?? answeredQuestions[question.id]))
+          .map((question) => ensureQuestionDetail(question)),
+      );
+      window.requestAnimationFrame(() => {
+        groupAnswerOverviewRef.current?.scrollIntoView(GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS);
+      });
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : GROUP_ANSWER_DETAIL_LOAD_ERROR_MESSAGE;
+      message.error(errorMessage);
+      onError(errorMessage);
+    } finally {
+      setIsGroupAnswerOverviewLoading(false);
+    }
+  }
+
   async function addInteraction() {
     if (!currentQuestion) {
       return;
@@ -1027,6 +1079,7 @@ export function PracticePanel({
     if (!currentQuestion) {
       return;
     }
+    openAssistPanel();
     setIsAiLoading(true);
     setAiContent('');
     try {
@@ -1080,13 +1133,34 @@ export function PracticePanel({
   function showAiSuccessNotification(tool: AiToolType) {
     notification.success({
       message: AI_TOOL_NOTIFICATION_TITLES[tool],
-      description: '可在 AI 辅助面板查看结果。',
+      description: 'AI 辅助面板已展开。',
     });
+  }
+
+  function openAssistPanel() {
+    setIsAssistPanelOpen(true);
+    window.requestAnimationFrame(() => {
+      assistPanelRef.current?.scrollIntoView({
+        block: 'start',
+        inline: 'nearest',
+        behavior: 'smooth',
+      });
+    });
+  }
+
+  function handleAssistPanelChange(activeKeys: string | string[]) {
+    const normalizedActiveKeys = Array.isArray(activeKeys) ? activeKeys : [activeKeys];
+    setIsAssistPanelOpen(normalizedActiveKeys.includes(ASSIST_PANEL_KEY));
   }
 
   const currentAnswerResult = currentQuestion ? answerResults[currentQuestion.id] : undefined;
   const shouldRevealWrongAnswer = currentAnswerResult?.isCorrect === false && practiceSettings.revealAnswerOnWrong;
-  const shouldShowAnswer = hasSubmittedAnswer && (answerMode === 'immediate' || showBatchAnswers || shouldRevealWrongAnswer);
+  const shouldShowAnswer = shouldRevealCurrentPracticeAnswer({
+    answerMode,
+    hasSubmittedAnswer,
+    isGroupAnswerOverviewOpen: showBatchAnswers,
+    shouldRevealWrongAnswer,
+  });
   const questionNavigationItems = useMemo<QuestionNavigationItem[]>(
     () => createQuestionNavigationItems(practiceState.questions, answeredQuestions, questionStateOverrides, answerResults),
     [answerResults, answeredQuestions, practiceState.questions, questionStateOverrides],
@@ -1281,12 +1355,24 @@ export function PracticePanel({
     ...(currentQuestionDetail ?? {}),
     state: questionStateOverrides[currentQuestion.id] ?? currentQuestion.state,
   };
+  const groupAnswerItems = createPracticeGroupAnswerItems({
+    answeredQuestions,
+    answerResults,
+    currentQuestionId: currentQuestion.id,
+    questionDetailCache,
+    questions: practiceState.questions,
+  });
   const masteryLevel = getMasteryLevel(displayQuestion);
   const shouldShowViewerAnswer = shouldShowAnswer || isMemorizeMode || hasRevealedCurrentAnswer;
   const shouldRevealAnswer = shouldShowAnswer || isAnswerRevealed || memorizeDisplayMode === 'answerFirst';
   const shouldRevealExplanation = shouldShowAnswer || isExplanationRevealed;
-  const shouldRevealOptions = !isMemorizeMode || memorizeDisplayMode !== 'optionsMasked' || areOptionsRevealed;
-  const shouldDisableAnswerControl = hasSubmittedAnswer || isMemorizeMode || hasRevealedCurrentAnswer;
+  const shouldRevealOptions = shouldRevealPracticeOptions({
+    areOptionsRevealed,
+    displayMode: memorizeDisplayMode,
+    hasRevealedAnswer: hasRevealedCurrentAnswer,
+    isMemorizeMode,
+  });
+  const shouldDisableAnswerControl = hasSubmittedAnswer || shouldRevealAnswer || isExplanationRevealed;
   const shouldUseSubmitAction = !isMemorizeMode && !hasSubmittedAnswer && !hasRevealedCurrentAnswer;
   const canSubmitAnswer = shouldUseSubmitAction && hasSelectedAnswer(displayQuestion, selectedAnswers);
   const canShowAnswerDrawer = isMemorizeMode || hasSubmittedAnswer || showBatchAnswers || hasRevealedCurrentAnswer;
@@ -1677,8 +1763,13 @@ export function PracticePanel({
               </AntdButton>
             )}
             {!isMemorizeMode && answerMode === 'batch' && (
-              <AntdButton className="primaryRevealButton" icon={<BookOutlined />} onClick={() => setShowBatchAnswers(true)}>
-                看整组答案
+              <AntdButton
+                className="primaryRevealButton"
+                icon={<UnorderedListOutlined />}
+                loading={isGroupAnswerOverviewLoading}
+                onClick={() => void openGroupAnswerOverview()}
+              >
+                {GROUP_ANSWER_OVERVIEW_BUTTON_LABEL}
               </AntdButton>
             )}
             {isMemorizeMode && (
@@ -1701,6 +1792,19 @@ export function PracticePanel({
               下一题 <RightOutlined />
             </AntdButton>
           </div>
+          {showBatchAnswers && (
+            <GroupAnswerOverview
+              refElement={groupAnswerOverviewRef}
+              items={groupAnswerItems}
+              isLoading={isGroupAnswerOverviewLoading}
+              onSelectQuestion={(questionId) => {
+                const targetIndex = practiceState.questions.findIndex((question) => question.id === questionId);
+                if (targetIndex >= 0) {
+                  goToQuestion(targetIndex);
+                }
+              }}
+            />
+          )}
           {isMemorizeMode && (
             <div className="memorizeMasteryPrompt">
               <span>{hasRevealedCurrentAnswer ? '你对这题的掌握程度？' : '先思考，再查看答案后标记掌握程度'}</span>
@@ -1797,66 +1901,70 @@ export function PracticePanel({
               ),
             }]}
           />
-          <Collapse
-            className="assistPanel"
-            items={[{
-              key: 'assist',
-              label: (
-                <div className="assistPanelHeader">
-                  <span>AI 辅助与笔记</span>
-                  <small>{aiContent ? '已生成内容' : '讲题、类似题、口诀、笔记'}</small>
-                </div>
-              ),
-              children: (
-                <>
-                  <div className="assistActions">
-                    <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
-                    <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
-                    <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
-                    <IconButton label="语音读题" icon={<MessageOutlined />} onClick={() => speakText(displayQuestion.question)} />
+          <div ref={assistPanelRef}>
+            <Collapse
+              className="assistPanel"
+              activeKey={isAssistPanelOpen ? [ASSIST_PANEL_KEY] : []}
+              onChange={handleAssistPanelChange}
+              items={[{
+                key: ASSIST_PANEL_KEY,
+                label: (
+                  <div className="assistPanelHeader">
+                    <span>AI 辅助与笔记</span>
+                    <small>{aiContent ? '已生成内容' : '讲题、类似题、口诀、笔记'}</small>
                   </div>
-                  <div className="assistQuickGrid">
-                    {displayQuestion.options.map((option) => (
-                      <AntdButton key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
-                        {option.key} 对错
-                      </AntdButton>
-                    ))}
-                    {AI_EXPLAIN_QUICK_PROMPTS.map((item) => (
-                      <AntdButton key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</AntdButton>
-                    ))}
-                    {AI_MEMORY_ACTIONS.map((item) => (
-                      <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
-                    ))}
-                  </div>
-                  <AiResult content={aiContent} isLoading={isAiLoading} />
-                  <Tabs
-                    className="interactionTabs"
-                    activeKey={interactionType}
-                    items={INTERACTION_TAB_ITEMS}
-                    onChange={(value) => setInteractionType(value as InteractionType)}
-                  />
-                  <div className="interactionEditor">
-                    <Input.TextArea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
-                    <AntdButton type="primary" icon={<FormOutlined />} onClick={addInteraction}>
-                      保存{INTERACTION_TYPE_LABELS[interactionType]}
-                    </AntdButton>
-                  </div>
-                  {interactions && (
-                    <List
-                      className="interactionList"
-                      dataSource={[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, INTERACTION_PREVIEW_LIMIT)}
-                      locale={{ emptyText: '暂无互动记录' }}
-                      renderItem={(item) => (
-                        <List.Item key={`${item.id}-${item.createdAt}`}>
-                          {item.content}
-                        </List.Item>
-                      )}
+                ),
+                children: (
+                  <>
+                    <div className="assistActions">
+                      <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
+                      <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
+                      <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
+                      <IconButton label="语音读题" icon={<MessageOutlined />} onClick={() => speakText(displayQuestion.question)} />
+                    </div>
+                    <div className="assistQuickGrid">
+                      {displayQuestion.options.map((option) => (
+                        <AntdButton key={option.key} onClick={() => runAiTool('explain', { prompt: `请说明选项 ${option.key} 为什么对或错，尤其指出它和正确答案的区别。` })}>
+                          {option.key} 对错
+                        </AntdButton>
+                      ))}
+                      {AI_EXPLAIN_QUICK_PROMPTS.map((item) => (
+                        <AntdButton key={item.label} onClick={() => runAiTool('explain', { prompt: item.prompt })}>{item.label}</AntdButton>
+                      ))}
+                      {AI_MEMORY_ACTIONS.map((item) => (
+                        <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
+                      ))}
+                    </div>
+                    <AiResult content={aiContent} isLoading={isAiLoading} />
+                    <Tabs
+                      className="interactionTabs"
+                      activeKey={interactionType}
+                      items={INTERACTION_TAB_ITEMS}
+                      onChange={(value) => setInteractionType(value as InteractionType)}
                     />
-                  )}
-                </>
-              ),
-            }]}
-          />
+                    <div className="interactionEditor">
+                      <Input.TextArea value={interactionText} onChange={(event) => setInteractionText(event.target.value)} placeholder="记录笔记、纠错反馈或评论" />
+                      <AntdButton type="primary" icon={<FormOutlined />} onClick={addInteraction}>
+                        保存{INTERACTION_TYPE_LABELS[interactionType]}
+                      </AntdButton>
+                    </div>
+                    {interactions && (
+                      <List
+                        className="interactionList"
+                        dataSource={[...interactions.notes, ...interactions.feedback, ...interactions.comments].slice(0, INTERACTION_PREVIEW_LIMIT)}
+                        locale={{ emptyText: '暂无互动记录' }}
+                        renderItem={(item) => (
+                          <List.Item key={`${item.id}-${item.createdAt}`}>
+                            {item.content}
+                          </List.Item>
+                        )}
+                      />
+                    )}
+                  </>
+                ),
+              }]}
+            />
+          </div>
         </div>
       </div>
       {isMobile && shouldShowMobileQuestionBar && (
@@ -2137,6 +2245,55 @@ function AnswerResultPanel({
   );
 }
 
+function GroupAnswerOverview({
+  refElement,
+  items,
+  isLoading,
+  onSelectQuestion,
+}: {
+  refElement: RefObject<HTMLDivElement | null>;
+  items: PracticeGroupAnswerItem[];
+  isLoading: boolean;
+  onSelectQuestion: (questionId: number) => void;
+}) {
+  return (
+    <div className="groupAnswerOverview" ref={refElement}>
+      <div className="groupAnswerOverviewHeader">
+        <strong>{GROUP_ANSWER_OVERVIEW_TITLE}</strong>
+        {isLoading && <span>{GROUP_ANSWER_LOADING_LABEL}</span>}
+      </div>
+      <div className="groupAnswerGrid">
+        {items.map((item) => (
+          <div
+            key={item.questionId}
+            className={[
+              'groupAnswerItem',
+              item.isCurrent ? 'current' : '',
+              item.isWrong ? 'wrong' : item.isAnswered ? 'answered' : '',
+            ].filter(Boolean).join(' ')}
+          >
+            <div>
+              <strong>#{item.questionNumber}</strong>
+              <span>{item.referenceAnswer || GROUP_ANSWER_LOADING_LABEL}</span>
+            </div>
+            <em>{getGroupAnswerStatusLabel(item)}</em>
+            <AntdButton size="small" type={item.isCurrent ? 'primary' : 'default'} onClick={() => onSelectQuestion(item.questionId)}>
+              定位
+            </AntdButton>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function getGroupAnswerStatusLabel(item: PracticeGroupAnswerItem): string {
+  if (!item.isAnswered) {
+    return GROUP_ANSWER_UNANSWERED_LABEL;
+  }
+  return item.isWrong ? GROUP_ANSWER_WRONG_LABEL : GROUP_ANSWER_CORRECT_LABEL;
+}
+
 function PracticeStatusNoticePanel({
   notice,
   onAction,
@@ -2291,6 +2448,13 @@ function PracticeNavigationPanel({
 }) {
   const currentDesktopQuestionButtonRef = useRef<HTMLButtonElement | null>(null);
   const questionNumberCardRef = useRef<HTMLDivElement | null>(null);
+  const activeFilterSummary = createActiveFilterSummary(
+    activeChapterFilter,
+    activeTypeFilter,
+    activeDifficultyFilter,
+    activeStatusFilter,
+    questionSearchKeyword,
+  );
 
   useEffect(() => {
     if (!currentDesktopQuestionButtonRef.current || !questionNumberCardRef.current) {
@@ -2314,109 +2478,132 @@ function PracticeNavigationPanel({
           <Progress percent={answeredProgressPercent} showInfo={false} strokeColor="#16a34a" />
         </div>
       </div>
-      <div className="practiceNavigatorSection">
+      <div className="practiceNavigatorQuestionCard">
         <div className="practiceNavigatorSectionHeader">
-          <strong>{PRACTICE_FILTER_SECTION_TITLE}</strong>
+          <strong>{PRACTICE_QUESTION_CARD_TITLE}</strong>
+          <small>{filteredQuestionNavigationItems.length} 题</small>
         </div>
-        <div className="practiceFilterBar">
-          <Select
-            aria-label="章节筛选"
-            className="practiceChapterSelect"
-            optionFilterProp="label"
-            options={chapterFilterOptions}
-            showSearch
-            value={activeChapterFilter}
-            onChange={onChapterFilterChange}
-          />
-          <Select
-            aria-label="题型筛选"
-            options={typeFilterOptions}
-            value={activeTypeFilter}
-            onChange={onTypeFilterChange}
-          />
-          <Select
-            aria-label="难度筛选"
-            options={difficultyFilterOptions}
-            value={activeDifficultyFilter}
-            onChange={onDifficultyFilterChange}
-          />
-          <Select
-            aria-label="答题状态筛选"
-            options={PRACTICE_STATUS_FILTER_OPTIONS}
-            value={activeStatusFilter}
-            onChange={(value) => onStatusFilterChange(value as PracticeStatusFilter)}
-          />
-          <Input.Search
-            className="practiceQuestionSearch"
-            allowClear
-            aria-label="搜索本组题目"
-            placeholder="搜题号、题干、知识点"
-            value={questionSearchKeyword}
-            onChange={(event) => onQuestionSearchKeywordChange(event.target.value)}
-            onSearch={onQuestionSearchKeywordChange}
-          />
-        </div>
-      </div>
-      <div className="practiceNavigatorSection">
-        <div className="practiceNavigatorSectionHeader">
-          <strong>{PRACTICE_JUMP_SECTION_TITLE}</strong>
-        </div>
-        <div className="practiceJumpGrid">
-          <div className="practiceJumpControl">
-            <span className="practiceJumpLabel">本组序号</span>
-            <InputNumber
-              controls={false}
-              inputMode="numeric"
-              min={1}
-              max={Math.max(1, maxGroupPosition)}
-              value={jumpGroupPosition}
-              placeholder="1-N"
-              onChange={(value) => onJumpGroupPositionChange(typeof value === 'number' ? value : null)}
-              onPressEnter={onJumpGroupPosition}
-            />
-            <AntdButton icon={<SearchOutlined />} onClick={onJumpGroupPosition}>
-              按序号
+        <div className="questionNumberCard" ref={questionNumberCardRef} aria-label="题号导航答题卡">
+          {filteredQuestionNavigationItems.length === 0 && <span className="emptyText">当前筛选没有题目</span>}
+          {filteredQuestionNavigationItems.map((item, itemPosition) => (
+            <AntdButton
+              key={item.question.id}
+              ref={item.index === currentIndex ? currentDesktopQuestionButtonRef : undefined}
+              className={getQuestionNavigationButtonClassName(item, currentIndex)}
+              title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
+              onClick={() => onQuestionSelect(item.index)}
+            >
+              {itemPosition + 1}
             </AntdButton>
-            <small className="practiceJumpHint">
-              {maxGroupPosition > 0 ? `当前筛选本组序号：1-${maxGroupPosition}` : '当前筛选没有本组序号'}
-            </small>
-          </div>
-          <div className="practiceJumpControl">
-            <span className="practiceJumpLabel">题库题号</span>
-            <InputNumber
-              controls={false}
-              inputMode="numeric"
-              min={1}
-              changeOnBlur={false}
-              value={jumpQuestionNumber}
-              placeholder="#题号"
-              onChange={(value) => onJumpQuestionNumberChange(typeof value === 'number' ? value : null)}
-              onPressEnter={onJumpQuestionNumber}
-            />
-            <AntdButton icon={<SearchOutlined />} onClick={onJumpQuestionNumber}>
-              按题号
-            </AntdButton>
-            <small className="practiceJumpHint">当前筛选题库题号：{createQuestionNumberRangeText(filteredQuestionNavigationItems)}</small>
-          </div>
+          ))}
         </div>
+        <AntdButton className="mobileQuestionSheetButton" icon={<UnorderedListOutlined />} onClick={onOpenQuestionSheet}>
+          展开答题卡
+        </AntdButton>
       </div>
-      <div className="questionNumberCard" ref={questionNumberCardRef} aria-label="题号导航答题卡">
-        {filteredQuestionNavigationItems.length === 0 && <span className="emptyText">当前筛选没有题目</span>}
-        {filteredQuestionNavigationItems.map((item, itemPosition) => (
-          <AntdButton
-            key={item.question.id}
-            ref={item.index === currentIndex ? currentDesktopQuestionButtonRef : undefined}
-            className={getQuestionNavigationButtonClassName(item, currentIndex)}
-            title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
-            onClick={() => onQuestionSelect(item.index)}
-          >
-            {itemPosition + 1}
-          </AntdButton>
-        ))}
-      </div>
-      <AntdButton className="mobileQuestionSheetButton" icon={<UnorderedListOutlined />} onClick={onOpenQuestionSheet}>
-        展开答题卡
-      </AntdButton>
+      <Collapse
+        className="practiceNavigatorAdvanced"
+        bordered={false}
+        items={[{
+          key: NAVIGATOR_ADVANCED_PANEL_KEY,
+          label: (
+            <div className="practiceNavigatorAdvancedHeader">
+              <span>{PRACTICE_NAVIGATOR_ADVANCED_TITLE}</span>
+              <small>{activeFilterSummary}</small>
+            </div>
+          ),
+          children: (
+            <>
+              <div className="practiceNavigatorSection">
+                <div className="practiceNavigatorSectionHeader">
+                  <strong>{PRACTICE_FILTER_SECTION_TITLE}</strong>
+                </div>
+                <div className="practiceFilterBar">
+                  <Select
+                    aria-label="章节筛选"
+                    className="practiceChapterSelect"
+                    optionFilterProp="label"
+                    options={chapterFilterOptions}
+                    showSearch
+                    value={activeChapterFilter}
+                    onChange={onChapterFilterChange}
+                  />
+                  <Select
+                    aria-label="题型筛选"
+                    options={typeFilterOptions}
+                    value={activeTypeFilter}
+                    onChange={onTypeFilterChange}
+                  />
+                  <Select
+                    aria-label="难度筛选"
+                    options={difficultyFilterOptions}
+                    value={activeDifficultyFilter}
+                    onChange={onDifficultyFilterChange}
+                  />
+                  <Select
+                    aria-label="答题状态筛选"
+                    options={PRACTICE_STATUS_FILTER_OPTIONS}
+                    value={activeStatusFilter}
+                    onChange={(value) => onStatusFilterChange(value as PracticeStatusFilter)}
+                  />
+                  <Input.Search
+                    className="practiceQuestionSearch"
+                    allowClear
+                    aria-label="搜索本组题目"
+                    placeholder="搜题号、题干、知识点"
+                    value={questionSearchKeyword}
+                    onChange={(event) => onQuestionSearchKeywordChange(event.target.value)}
+                    onSearch={onQuestionSearchKeywordChange}
+                  />
+                </div>
+              </div>
+              <div className="practiceNavigatorSection">
+                <div className="practiceNavigatorSectionHeader">
+                  <strong>{PRACTICE_JUMP_SECTION_TITLE}</strong>
+                </div>
+                <div className="practiceJumpGrid">
+                  <div className="practiceJumpControl">
+                    <span className="practiceJumpLabel">本组序号</span>
+                    <InputNumber
+                      controls={false}
+                      inputMode="numeric"
+                      min={1}
+                      max={Math.max(1, maxGroupPosition)}
+                      value={jumpGroupPosition}
+                      placeholder="1-N"
+                      onChange={(value) => onJumpGroupPositionChange(typeof value === 'number' ? value : null)}
+                      onPressEnter={onJumpGroupPosition}
+                    />
+                    <AntdButton icon={<SearchOutlined />} onClick={onJumpGroupPosition}>
+                      按序号
+                    </AntdButton>
+                    <small className="practiceJumpHint">
+                      {maxGroupPosition > 0 ? `当前筛选本组序号：1-${maxGroupPosition}` : '当前筛选没有本组序号'}
+                    </small>
+                  </div>
+                  <div className="practiceJumpControl">
+                    <span className="practiceJumpLabel">题库题号</span>
+                    <InputNumber
+                      controls={false}
+                      inputMode="numeric"
+                      min={1}
+                      changeOnBlur={false}
+                      value={jumpQuestionNumber}
+                      placeholder="#题号"
+                      onChange={(value) => onJumpQuestionNumberChange(typeof value === 'number' ? value : null)}
+                      onPressEnter={onJumpQuestionNumber}
+                    />
+                    <AntdButton icon={<SearchOutlined />} onClick={onJumpQuestionNumber}>
+                      按题号
+                    </AntdButton>
+                    <small className="practiceJumpHint">当前筛选题库题号：{createQuestionNumberRangeText(filteredQuestionNavigationItems)}</small>
+                  </div>
+                </div>
+              </div>
+            </>
+          ),
+        }]}
+      />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 import {
   AimOutlined,
   CalendarOutlined,
@@ -11,7 +11,6 @@ import {
   WarningOutlined,
 } from '@ant-design/icons';
 import { Badge, Button as AntdButton, Collapse, List, Progress, Spin, Tag } from 'antd';
-import { Line, Liquid, Pie } from '@ant-design/charts';
 import { ProCard } from '@ant-design/pro-components';
 import { apiRequest, type CategoryResponse, type DailyTaskItem, type StatsOverview, type TodayStudyTask } from '../api/client';
 import {
@@ -20,9 +19,15 @@ import {
 import { ChapterAccuracyChart } from '../components/ChapterAccuracyChart';
 import { IconButton } from '../components/IconButton';
 import { PageHeader } from '../components/PageHeader';
+import { ProgressRailList } from '../components/ProgressRailList';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList, MotionValue } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
+import {
+  createDashboardChapterPracticeAction,
+  createDashboardDailyTaskActionView,
+  createDashboardWeakPointPracticeAction,
+} from '../utils/dashboardTaskActions';
 import { getDailyTaskPracticeLaunchTitle } from '../utils/practiceLaunch';
 import { clampPercent } from '../utils/questionHelpers';
 import {
@@ -40,12 +45,9 @@ const ANSWER_MIX_TOTAL_LABEL = '题库覆盖';
 const ANSWER_MIX_CORRECT_LABEL = '历史答对';
 const ANSWER_MIX_WRONG_LABEL = '历史错答';
 const ANSWER_MIX_PENDING_LABEL = '未做题';
-const ANSWER_MIX_EMPTY_LABEL = '暂无记录';
-const DASHBOARD_CHAPTER_CHART_LIMIT = 8;
+const DASHBOARD_CHAPTER_CHART_LIMIT = 6;
 const DASHBOARD_EXAM_TREND_LIMIT = 8;
-const DASHBOARD_LIQUID_HEIGHT = 188;
-const DASHBOARD_RING_HEIGHT = 188;
-const DASHBOARD_LINE_HEIGHT = 248;
+const DASHBOARD_PROGRESS_RING_SIZE = 154;
 const DASHBOARD_NETWORK_HEIGHT = 258;
 const DASHBOARD_NETWORK_LABEL_WIDTH = 104;
 const DASHBOARD_NETWORK_CORE_SIZE = 54;
@@ -58,6 +60,7 @@ const DASHBOARD_NETWORK_EDGE_WEIGHT_SCALE = 0.026;
 const DASHBOARD_NETWORK_EDGE_COLOR = '#b8c5d2';
 const DASHBOARD_SIGNAL_HIGH_FREQUENCY_PROGRESS_STEP = 10;
 const DASHBOARD_SIGNAL_EXAM_PROGRESS_STEP = 12;
+const DASHBOARD_DRILL_ACTIVATE_KEYS = new Set(['Enter', ' ']);
 const DASHBOARD_NETWORK_NODE_POSITIONS: Record<DashboardNetworkNodeId, { x: number; y: number }> = {
   library: { x: 50, y: 50 },
   answered: { x: 24, y: 30 },
@@ -79,19 +82,6 @@ const TASK_TYPE_LABELS: Record<DailyTaskItem['taskType'], string> = {
   MOCK_EXAM: '模考',
   WEAK_POINT: '薄弱点',
   FAVORITE: '收藏',
-};
-const TASK_STATUS_LABELS: Record<DailyTaskItem['status'], string> = {
-  pending: '开始',
-  in_progress: '继续',
-  completed: '已完成',
-  expired: '已过期',
-  skipped: '已跳过',
-};
-const ANSWER_MIX_COLOR_MAP: Record<string, string> = {
-  [ANSWER_MIX_CORRECT_LABEL]: CHART_COLORS.success,
-  [ANSWER_MIX_WRONG_LABEL]: CHART_COLORS.danger,
-  [ANSWER_MIX_PENDING_LABEL]: CHART_COLORS.stable,
-  [ANSWER_MIX_EMPTY_LABEL]: CHART_COLORS.stable,
 };
 
 type DashboardNetworkNodeId = 'library' | 'answered' | 'pending' | 'accuracy' | 'wrong' | 'highFrequency' | 'exam';
@@ -293,6 +283,7 @@ export function Dashboard({
         return;
       }
       if (!task.actionMode) {
+        message.warning('这个任务暂无可进入的练习');
         return;
       }
       const workloadItem = getDailyTaskWorkloadItem(todayTaskWorkloadPlan, task);
@@ -335,6 +326,7 @@ export function Dashboard({
           weakKnowledgePointItems={weakKnowledgePointItems}
           onStartToday={() => void startFirstRecommendedTask()}
           onStartPractice={startDashboardPractice}
+          onRunTask={(dailyTask) => void startDailyTask(dailyTask)}
         />
       </Spin>
       <Collapse
@@ -355,31 +347,77 @@ export function Dashboard({
               <DashboardCharts stats={stats} categories={categories} />
               <div className="sectionSplit dashboardDrillGrid">
                 <div>
-                  <h2>章节筛选条件</h2>
+                  <h2>按章节练习</h2>
                   <List
                     className="chapterList"
                     dataSource={chapterItems}
                     locale={{ emptyText: '暂无章节数据' }}
-                    renderItem={(chapter) => (
-                      <List.Item className="chapterListItem">
-                        <List.Item.Meta title={chapter.name} description={`${chapter.questionCount} 题`} />
-                        <Tag color="processing">{chapter.correctRate}%</Tag>
-                      </List.Item>
-                    )}
+                    renderItem={(chapter) => {
+                      const action = createDashboardChapterPracticeAction(chapter);
+                      const startChapterPractice = () => void startDashboardPractice(action.mode, action.title, action.extra);
+                      return (
+                        <List.Item
+                          className="chapterListItem dashboardDrillItem"
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`练习${chapter.name}`}
+                          onClick={startChapterPractice}
+                          onKeyDown={(event) => handleDashboardDrillItemKeyDown(event, startChapterPractice)}
+                        >
+                          <List.Item.Meta title={chapter.name} description={`${chapter.questionCount} 题`} />
+                          <div className="dashboardDrillAction">
+                            <Tag color="processing">{chapter.correctRate}%</Tag>
+                            <AntdButton
+                              size="small"
+                              icon={<RightOutlined />}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                startChapterPractice();
+                              }}
+                            >
+                              练习
+                            </AntdButton>
+                          </div>
+                        </List.Item>
+                      );
+                    }}
                   />
                 </div>
                 <div>
-                  <h2>薄弱筛选条件</h2>
+                  <h2>薄弱点练习</h2>
                   <List
                     className="weakList"
                     dataSource={weakKnowledgePointItems}
                     locale={{ emptyText: '暂无错题记录' }}
-                    renderItem={(item) => (
-                      <List.Item className="weakItem">
-                        <List.Item.Meta title={item.knowledgePoint} />
-                        <Badge count={`${item.wrongCount}/${item.answered}`} color={CHART_COLORS.accuracy} />
-                      </List.Item>
-                    )}
+                    renderItem={(item) => {
+                      const action = createDashboardWeakPointPracticeAction(item);
+                      const startWeakPointPractice = () => void startDashboardPractice(action.mode, action.title, action.extra);
+                      return (
+                        <List.Item
+                          className="weakItem dashboardDrillItem"
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`练习${item.knowledgePoint}`}
+                          onClick={startWeakPointPractice}
+                          onKeyDown={(event) => handleDashboardDrillItemKeyDown(event, startWeakPointPractice)}
+                        >
+                          <List.Item.Meta title={item.knowledgePoint} />
+                          <div className="dashboardDrillAction">
+                            <Badge count={`${item.wrongCount}/${item.answered}`} color={CHART_COLORS.accuracy} />
+                            <AntdButton
+                              size="small"
+                              icon={<RightOutlined />}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                startWeakPointPractice();
+                              }}
+                            >
+                              练习
+                            </AntdButton>
+                          </div>
+                        </List.Item>
+                      );
+                    }}
                   />
                 </div>
               </div>
@@ -389,6 +427,18 @@ export function Dashboard({
       />
     </section>
   );
+}
+
+function handleDashboardDrillItemKeyDown(
+  event: KeyboardEvent<HTMLElement>,
+  onActivate: () => void,
+): void {
+  if (!DASHBOARD_DRILL_ACTIVATE_KEYS.has(event.key)) {
+    return;
+  }
+
+  event.preventDefault();
+  onActivate();
 }
 
 function DashboardSectionHeader({
@@ -453,6 +503,7 @@ function TodayTaskCenter({
   weakKnowledgePointItems,
   onStartToday,
   onStartPractice,
+  onRunTask,
 }: {
   task: TodayStudyTask | null;
   dailyTasks: DailyTaskItem[];
@@ -464,6 +515,7 @@ function TodayTaskCenter({
   weakKnowledgePointItems: StatsOverview['weakKnowledgePoints'];
   onStartToday: () => void;
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>) => Promise<void>;
+  onRunTask: (task: DailyTaskItem) => void;
 }) {
   const primaryWeakPoint = weakKnowledgePointItems[0] ?? null;
   const pendingTaskCount = dailyTasks.filter((dailyTask) => dailyTask.status !== 'completed' && dailyTask.totalCount > dailyTask.completedCount).length;
@@ -588,6 +640,8 @@ function TodayTaskCenter({
         )}
         {actionableDailyTasks.map((dailyTask) => {
           const workloadItem = getDailyTaskWorkloadItem(workloadPlan, dailyTask);
+          const actionView = createDashboardDailyTaskActionView(dailyTask);
+          const isTaskActionDisabled = actionView.disabled || workloadItem.remainingCount <= 0;
           return (
             <div key={dailyTask.id} className={`todayTaskCard ${dailyTask.priority} ${dailyTask.status}`}>
               <div className="todayTaskCardHeader">
@@ -609,9 +663,14 @@ function TodayTaskCenter({
               />
               <div className="todayTaskCardFooter">
                 <span>{createDashboardWorkloadDescription(dailyTask, workloadItem)}</span>
-                <Tag color={dailyTask.id === primaryDailyTask?.id ? 'processing' : 'default'}>
-                  {dailyTask.id === primaryDailyTask?.id ? '主行动将进入必做批次' : TASK_STATUS_LABELS[dailyTask.status]}
-                </Tag>
+                <AntdButton
+                  size="small"
+                  disabled={isTaskActionDisabled}
+                  type={dailyTask.id === primaryDailyTask?.id && !isTaskActionDisabled ? 'primary' : 'default'}
+                  onClick={() => onRunTask(dailyTask)}
+                >
+                  {actionView.label}
+                </AntdButton>
               </div>
             </div>
           );
@@ -674,7 +733,8 @@ function createDashboardPrimaryActionLabel(task: DailyTaskItem | null, workloadI
   }
   const requiredCount = workloadItem?.requiredCount ?? Math.max(0, task.totalCount - task.completedCount);
   const requiredMinutes = workloadItem?.requiredMinutes ?? task.estimatedMinutes;
-  return `${TASK_STATUS_LABELS[task.status]}${TASK_TYPE_LABELS[task.taskType]}：${requiredCount}题 / ${requiredMinutes}分钟`;
+  const actionVerb = task.completedCount > 0 || task.status === 'in_progress' ? '继续' : '开始';
+  return `${actionVerb}${task.title || TASK_TYPE_LABELS[task.taskType]}（${requiredCount}题 / ${requiredMinutes}分钟）`;
 }
 
 function createDashboardPrimaryActionDescription(task: DailyTaskItem | null, workloadItem: DailyTaskWorkloadItem | null, estimatedMinutes: number): string {
@@ -800,11 +860,6 @@ function DashboardCharts({
     highFrequencyWrongCount: stats?.highFrequencyWrongCount ?? 0,
     examCount: stats?.examTrend?.length ?? 0,
   });
-  const answerAttemptMixData = [
-    { type: ANSWER_MIX_CORRECT_LABEL, value: correctAnswerCount },
-    { type: ANSWER_MIX_WRONG_LABEL, value: historicalWrongAnswerCount },
-    { type: ANSWER_MIX_PENDING_LABEL, value: pendingCount },
-  ].filter((item) => item.value > 0);
   const chapterChartData = (categories?.chapters ?? [])
     .slice(0, DASHBOARD_CHAPTER_CHART_LIMIT)
     .map((chapter) => ({
@@ -821,25 +876,31 @@ function DashboardCharts({
       score: clampPercent(exam.score),
       submittedAt: exam.submittedAt.slice(0, 10),
     }));
+  const examTrendRailData = examChartData.map((exam) => ({
+    key: exam.exam,
+    label: exam.exam,
+    percent: exam.score,
+    meta: `${exam.score} 分 · ${exam.submittedAt}`,
+    ariaLabel: `${exam.exam}考试得分${exam.score}分`,
+  }));
   const completedText = stats
     ? `覆盖 ${answeredQuestionCount} 题，今日 ${stats.todayAnswered} 次`
     : '暂无答题数据';
   const accuracyText = stats
     ? `待攻克 ${unresolvedWrongCount} 道，历史错答 ${historicalWrongAnswerCount} 次`
     : '暂无正确率数据';
-  const progressRatio = progressPercent / PERCENT_DENOMINATOR;
-  const answerAttemptMixColors = answerAttemptMixData.length > 0
-    ? answerAttemptMixData.map((item) => ANSWER_MIX_COLOR_MAP[item.type] ?? CHART_COLORS.stable)
-    : [CHART_COLORS.stable];
 
   return (
     <MotionList className="dashboardCockpitGrid">
       <ProCard key="progress" className="dashboardCockpitCard dashboardLiquidCard" title="学习进度" bordered>
         <div className="dashboardLiquidLayout">
-          <Liquid
-            percent={progressRatio}
-            height={DASHBOARD_LIQUID_HEIGHT}
-            style={{ fill: CHART_COLORS.progress }}
+          <Progress
+            type="circle"
+            percent={progressPercent}
+            size={DASHBOARD_PROGRESS_RING_SIZE}
+            strokeColor={CHART_COLORS.progress}
+            trailColor="#e8eef3"
+            format={() => ''}
           />
           <div className="dashboardChartCopy">
             <span>{ANSWER_MIX_TOTAL_LABEL}</span>
@@ -850,17 +911,13 @@ function DashboardCharts({
       </ProCard>
       <ProCard key="accuracy" className="dashboardCockpitCard dashboardRingCard" title="答题正确率" bordered>
         <div className="dashboardRingWrap">
-          <Pie
-            data={answerAttemptMixData.length > 0 ? answerAttemptMixData : [{ type: ANSWER_MIX_EMPTY_LABEL, value: 1 }]}
-            angleField="value"
-            colorField="type"
-            innerRadius={0.72}
-            radius={0.9}
-            height={DASHBOARD_RING_HEIGHT}
-            legend={false}
-            label={false}
-            scale={{ color: { range: answerAttemptMixColors } }}
-            tooltip={{ items: [{ field: 'value', name: '次数' }] }}
+          <Progress
+            type="circle"
+            percent={correctRate}
+            size={DASHBOARD_PROGRESS_RING_SIZE}
+            strokeColor={CHART_COLORS.success}
+            trailColor="#e8eef3"
+            format={() => ''}
           />
           <div className="dashboardRingCenter">
             <strong><MotionValue value={`${correctRate}%`} /></strong>
@@ -896,21 +953,11 @@ function DashboardCharts({
           </div>
         )}
         {examChartData.length > 0 && (
-          <Line
-            data={examChartData}
-            xField="exam"
-            yField="score"
-            height={DASHBOARD_LINE_HEIGHT}
-            shapeField="smooth"
-            scale={{ y: { domain: [0, PERCENT_DENOMINATOR] } }}
-            style={{ stroke: CHART_COLORS.info, lineWidth: 3 }}
-            point={{ sizeField: 5 }}
-            tooltip={{
-              items: [
-                { field: 'score', name: '分数' },
-                { field: 'submittedAt', name: '交卷日期' },
-              ],
-            }}
+          <ProgressRailList
+            ariaLabel="考试趋势"
+            className="dashboardExamTrendList"
+            data={examTrendRailData}
+            emptyText="暂无考试记录"
           />
         )}
       </ProCard>

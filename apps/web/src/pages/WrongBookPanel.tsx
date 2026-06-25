@@ -28,10 +28,12 @@ import { useAppFeedback } from '../hooks/useAppFeedback';
 import { useIsMobile } from '../responsive';
 import type { PracticeMode, PracticeRunMode } from '../types';
 import { formatDuration } from '../utils/questionHelpers';
+import { createWrongBookPracticeScope, createWrongBookSubtitle } from '../utils/wrongBookFlow';
 
 const DEFAULT_WRONG_BOOK_CATEGORY: WrongBookCategory = 'all';
 const WRONG_BOOK_PAGE_LIMIT = 50;
-const WRONG_BOOK_PRIMARY_ACTION_LABEL = '开始错题本练习';
+const WRONG_BOOK_PRIMARY_ACTION_LABEL = '开始错题练习';
+const WRONG_BOOK_TODAY_ACTION_LABEL = '练今日新增';
 const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
 const WRONG_MASTERED_CORRECT_STREAK = 3;
 const WRONG_HIGH_RISK_THRESHOLD = 3;
@@ -53,14 +55,6 @@ const WRONG_STATUS_META: Record<WrongStatus, { label: string; color: string }> =
   mastered: { label: '已掌握', color: 'success' },
   high_risk: { label: '高风险', color: 'error' },
 };
-
-interface WrongBookPracticeScope {
-  mode: PracticeMode;
-  title: string;
-  sourceLabel: string;
-  sessionCount: number;
-  description: string;
-}
 
 interface WrongBookPanelProps {
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
@@ -222,19 +216,8 @@ export function WrongBookPanel({ onStartPractice, onError }: WrongBookPanelProps
               {WRONG_BOOK_PRIMARY_ACTION_LABEL}
             </Button>
             <Button icon={<FireOutlined />} disabled={!summary || summary.todayWrongCount <= 0} onClick={() => void startTodayWrongPractice()}>
-              练今日新增错题
+              {WRONG_BOOK_TODAY_ACTION_LABEL}
             </Button>
-            <small>{primaryPracticeScope.sessionCount > 0 ? '主入口按待复习优先；今日新增错题可单独进入练习。' : primaryPracticeScope.description}</small>
-          </div>
-        </div>
-        <div className="wrongBookRulePanel">
-          <div>
-            <strong>移出待复习规则</strong>
-            <span>答对后连续错题压力清零；连续答对 {WRONG_BASIC_MASTERED_CORRECT_STREAK} 次进入基本掌握，连续答对 {WRONG_MASTERED_CORRECT_STREAK} 次且手动/系统掌握为“掌握”时进入已掌握。</span>
-          </div>
-          <div>
-            <strong>风险升级规则</strong>
-            <span>累计或连续错题达到 {WRONG_HIGH_RISK_THRESHOLD} 次会进入高风险；反复错题、到期复习和高频错题会优先进入今日复习队列。</span>
           </div>
         </div>
 
@@ -461,45 +444,6 @@ function createWrongRuleProgressText(detail: WrongBookQuestionDetail): string {
     return `已连续答错 ${detail.continuousWrongCount} 次，属于高风险题；下一次答对会先清零连续答错压力。`;
   }
   return `当前连续答对 ${detail.continuousCorrectCount} 次，连续答对 ${WRONG_BASIC_MASTERED_CORRECT_STREAK} 次进入基本掌握，${WRONG_MASTERED_CORRECT_STREAK} 次进入已掌握。`;
-}
-
-function createWrongBookSubtitle(summary: WrongBookSummary | null): string {
-  if (!summary) {
-    return '错题复习任务加载中';
-  }
-  return `历史错题 ${summary.totalWrongCount} 道；今日新增 ${summary.todayWrongCount} 道可单独练习，主练习优先处理待复习 ${summary.dueReviewCount} 道`;
-}
-
-function createWrongBookPracticeScope(summary: WrongBookSummary | null): WrongBookPracticeScope {
-  const availableWrongCount = summary
-    ? Math.max(
-      summary.totalWrongCount,
-      summary.dueReviewCount,
-      summary.repeatedWrongCount,
-      summary.highFrequencyWrongCount,
-    )
-    : 0;
-  if (!summary || availableWrongCount <= 0) {
-    return {
-      mode: 'wrong',
-      title: '错题本练习',
-      sourceLabel: '暂无可练错题',
-      sessionCount: 0,
-      description: '当前没有错题进入练习范围；答错题目或复习计划更新后会自动生成。',
-    };
-  }
-
-  const hasDueReviewQuestions = summary.dueReviewCount > 0;
-  const sourceCount = hasDueReviewQuestions ? summary.dueReviewCount : availableWrongCount;
-  const sessionCount = Math.min(sourceCount, WRONG_BOOK_PAGE_LIMIT);
-  const sourceLabel = hasDueReviewQuestions ? '本次范围：待复习错题' : '本次范围：全部未解决错题';
-  return {
-    mode: 'wrong',
-    title: hasDueReviewQuestions ? '错题复习：待复习优先' : '错题本练习',
-    sourceLabel,
-    sessionCount,
-    description: `从${hasDueReviewQuestions ? '待复习' : '历史未解决'} ${sourceCount} 道中取前 ${sessionCount} 道；今日新增错题 ${summary.todayWrongCount} 道可用独立入口处理。`,
-  };
 }
 
 function getWrongReasonLabel(reasonType: WrongReasonType): string {

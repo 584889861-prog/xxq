@@ -10,6 +10,8 @@ import {
 } from '../appConstants';
 import type { AiSimilarQuestionDraft } from '../types';
 
+const OPTION_SUMMARY_TEXT_LIMIT = 96;
+
 const NON_TEXT_INPUT_TYPES = new Set([
   'button',
   'checkbox',
@@ -104,4 +106,104 @@ export function formatSimilarQuestionDraft(draft: AiSimilarQuestionDraft): strin
     `参考答案：${draft.referenceAnswer}`,
     `解析：${draft.explanation}`,
   ].filter(Boolean).join('\n');
+}
+
+export type ReferenceAnswerOptionSummary = {
+  key: string;
+  text: string;
+  label: string;
+};
+
+export function createReferenceAnswerOptionSummaries(question: StudyQuestion): ReferenceAnswerOptionSummary[] {
+  return getOptionsByKeys(question, parseOptionKeysFromAnswer(question, question.referenceAnswer ?? ''))
+    .map((option) => ({
+      key: option.key,
+      text: stripHtmlText(option.text),
+      label: formatOptionSummary(option),
+    }));
+}
+
+export function parseOptionKeysFromAnswer(question: StudyQuestion, answer: string): string[] {
+  const optionKeySet = createOptionKeySet(question);
+  const normalizedAnswer = stripHtmlText(answer).trim();
+  if (!normalizedAnswer) {
+    return [];
+  }
+
+  const matchedTextOption = question.options.find((option) => normalizeAnswerToken(option.text) === normalizeAnswerToken(normalizedAnswer));
+  if (matchedTextOption) {
+    return [matchedTextOption.key];
+  }
+
+  const compactAnswer = normalizedAnswer
+    .replace(/[,\s，、;；|/\\]+/gu, '')
+    .toUpperCase();
+  if (compactAnswer && [...compactAnswer].every((char) => optionKeySet.has(char))) {
+    return uniqueValues([...compactAnswer]);
+  }
+
+  const answerTokens = normalizedAnswer.toUpperCase().match(/[A-Z]+/gu) ?? [];
+  const optionKeys = answerTokens.flatMap((token) => {
+    if (optionKeySet.has(token)) {
+      return [token];
+    }
+    if ([...token].every((char) => optionKeySet.has(char))) {
+      return [...token];
+    }
+    return [];
+  });
+
+  return uniqueValues(optionKeys);
+}
+
+export function parseSelectedOptionKeys(question: StudyQuestion, selectedAnswers: string[]): string[] {
+  const optionKeySet = createOptionKeySet(question);
+  const optionKeys = selectedAnswers.flatMap((selectedAnswer) => {
+    const selectedToken = normalizeAnswerToken(selectedAnswer);
+    if (optionKeySet.has(selectedToken)) {
+      return [selectedToken];
+    }
+    const matchedOption = question.options.find((option) => normalizeAnswerToken(option.text) === selectedToken);
+    return matchedOption ? [matchedOption.key] : [];
+  });
+
+  return uniqueValues(optionKeys);
+}
+
+export function getOptionsByKeys(question: StudyQuestion, optionKeys: string[]): StudyQuestion['options'] {
+  const optionKeySet = new Set(optionKeys);
+  return question.options.filter((option) => optionKeySet.has(option.key.trim().toUpperCase()));
+}
+
+export function formatOptionSummary(option: StudyQuestion['options'][number]): string {
+  const optionText = stripHtmlText(option.text);
+  const summaryText = optionText.length > OPTION_SUMMARY_TEXT_LIMIT
+    ? `${optionText.slice(0, OPTION_SUMMARY_TEXT_LIMIT)}...`
+    : optionText;
+  return option.key ? `${option.key}. ${summaryText}` : summaryText;
+}
+
+export function stripHtmlText(value: string): string {
+  return value
+    .replace(/<script[\s\S]*?<\/script>/giu, '')
+    .replace(/<style[\s\S]*?<\/style>/giu, '')
+    .replace(/<[^>]+>/gu, '')
+    .replace(/&nbsp;/giu, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
+function createOptionKeySet(question: StudyQuestion): Set<string> {
+  return new Set(question.options.map((option) => option.key.trim().toUpperCase()).filter(Boolean));
+}
+
+function normalizeAnswerToken(value: string): string {
+  return stripHtmlText(value)
+    .replace(/[.。:：]/gu, '')
+    .trim()
+    .toUpperCase();
+}
+
+function uniqueValues(values: string[]): string[] {
+  return Array.from(new Set(values));
 }

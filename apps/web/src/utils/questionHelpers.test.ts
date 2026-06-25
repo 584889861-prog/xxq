@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { StudyQuestion } from '../api/client';
 import { ANSWER_CHOICE_GROUP_SELECTOR, KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR } from '../appConstants';
-import { isKeyboardEventFromAnswerChoiceControl, isKeyboardEventFromTextInput } from './questionHelpers';
+import {
+  createReferenceAnswerOptionSummaries,
+  isKeyboardEventFromAnswerChoiceControl,
+  isKeyboardEventFromTextInput,
+} from './questionHelpers';
 
 class TestHTMLElement {
   constructor(
@@ -54,3 +59,67 @@ describe('isKeyboardEventFromAnswerChoiceControl', () => {
     expect(isKeyboardEventFromTextInput(event)).toBe(false);
   });
 });
+
+describe('question helpers', () => {
+  it('expands choice reference answer keys to readable option summaries', () => {
+    const question = createStudyQuestion({
+      referenceAnswer: 'A，C',
+      options: [
+        createQuestionOption('A', '控制内网 P2P 应用滥用公网流量'),
+        createQuestionOption('B', '针对扫描攻击进行主动防御'),
+        createQuestionOption('C', '<strong>针对漏洞进行主动防御</strong>'),
+      ],
+    });
+
+    expect(createReferenceAnswerOptionSummaries(question).map((item) => item.label)).toEqual([
+      'A. 控制内网 P2P 应用滥用公网流量',
+      'C. 针对漏洞进行主动防御',
+    ]);
+  });
+});
+
+function createStudyQuestion(input: {
+  referenceAnswer: string;
+  options: StudyQuestion['options'];
+}): StudyQuestion {
+  return {
+    id: 1,
+    questionNumber: 61,
+    type: '多选',
+    question: 'question',
+    questionHtml: '',
+    options: input.options,
+    answerConstraint: null,
+    images: [],
+    referenceAnswer: input.referenceAnswer,
+    explanation: '',
+    explanationHtml: '',
+    chapter: 'chapter',
+    knowledgePoint: 'knowledge',
+    difficulty: '中',
+    source: '',
+    tags: [],
+    state: {
+      questionId: 1,
+      isFavorite: false,
+      isImportant: false,
+      mastery: null,
+      reviewLevel: 0,
+      nextReviewAt: null,
+      wrongCount: 0,
+      correctCount: 0,
+      answeredCount: 0,
+      lastAnsweredAt: null,
+    },
+  };
+}
+
+function createQuestionOption(key: string, text: string): StudyQuestion['options'][number] {
+  return {
+    key,
+    text,
+    html: text,
+    isReference: false,
+    images: [],
+  };
+}

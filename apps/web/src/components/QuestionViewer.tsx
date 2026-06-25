@@ -5,6 +5,13 @@ import type { QuestionImage, StudyQuestion } from '../api/client';
 import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
 import type { MemorizeDisplayMode } from '../types';
+import {
+  createReferenceAnswerOptionSummaries,
+  formatOptionSummary,
+  getOptionsByKeys,
+  parseOptionKeysFromAnswer,
+  parseSelectedOptionKeys,
+} from '../utils/questionHelpers';
 
 const QUESTION_META_COLUMN = {
   xs: 1,
@@ -18,7 +25,6 @@ const FALLBACK_EXPLANATION_TITLE = '复盘要点';
 const FALLBACK_EXPLANATION_DESCRIPTION = '题库暂未提供人工文字解析，先按参考答案和本次选择生成可读复盘。';
 const IMAGE_REFERENCE_EXPLANATION_DESCRIPTION = '本题包含图片参考，需要结合图片中的配置、拓扑或题干条件一起核对。';
 const EMPTY_SELECTED_ANSWER_LABEL = '未作答';
-const OPTION_SUMMARY_TEXT_LIMIT = 96;
 
 export function QuestionViewer({
   question,
@@ -50,6 +56,7 @@ export function QuestionViewer({
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
   const shouldShowAnswerContent = revealAnswer ?? answered;
   const shouldShowExplanationContent = revealExplanation ?? answered;
+  const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
   const shouldShowAnswerBox = (showAnswerPanel ?? answered) && (
     shouldShowAnswerContent
     || shouldShowExplanationContent
@@ -76,6 +83,7 @@ export function QuestionViewer({
         <div className="reversePrompt">
           <span>参考答案</span>
           <strong>{question.referenceAnswer}</strong>
+          <ReferenceAnswerOptionList summaries={referenceAnswerOptionSummaries} />
         </div>
       )}
       {revealOptions ? (
@@ -121,8 +129,14 @@ export function QuestionAnswerPanel({
   const explanationImages = question.images.filter((image) => image.field === 'explanationHtml');
   const hasTextExplanationContent = Boolean(explanationText) || hasDisplayableHtml(explanationHtml);
   const hasImageOnlyExplanationContent = !hasTextExplanationContent && explanationImages.length > 0;
+  const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
   const answerContent = showAnswer
-    ? <strong>参考答案：{question.referenceAnswer}</strong>
+    ? (
+        <div className="answerReferenceBlock">
+          <strong>参考答案：{question.referenceAnswer}</strong>
+          <ReferenceAnswerOptionList summaries={referenceAnswerOptionSummaries} />
+        </div>
+      )
     : <div className="maskedBlock">答案已遮挡</div>;
   const explanationContent = showExplanation ? (
     <>
@@ -156,6 +170,20 @@ export function QuestionAnswerPanel({
         { key: 'explanation', label: '答案解析', children: explanationContent },
       ]}
     />
+  );
+}
+
+function ReferenceAnswerOptionList({ summaries }: { summaries: ReturnType<typeof createReferenceAnswerOptionSummaries> }) {
+  if (summaries.length === 0) {
+    return null;
+  }
+
+  return (
+    <ul className="answerReferenceOptions">
+      {summaries.map((summary) => (
+        <li key={summary.key}>{summary.label}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -291,62 +319,6 @@ function hasDisplayableHtml(html: string): boolean {
     .length > 0;
 }
 
-function parseOptionKeysFromAnswer(question: StudyQuestion, answer: string): string[] {
-  const optionKeySet = createOptionKeySet(question);
-  const normalizedAnswer = stripHtmlText(answer).trim();
-  if (!normalizedAnswer) {
-    return [];
-  }
-
-  const matchedTextOption = question.options.find((option) => normalizeAnswerToken(option.text) === normalizeAnswerToken(normalizedAnswer));
-  if (matchedTextOption) {
-    return [matchedTextOption.key];
-  }
-
-  const compactAnswer = normalizedAnswer
-    .replace(/[,\s，、;；|/\\]+/gu, '')
-    .toUpperCase();
-  if (compactAnswer && [...compactAnswer].every((char) => optionKeySet.has(char))) {
-    return uniqueValues([...compactAnswer]);
-  }
-
-  const answerTokens = normalizedAnswer.toUpperCase().match(/[A-Z]+/gu) ?? [];
-  const optionKeys = answerTokens.flatMap((token) => {
-    if (optionKeySet.has(token)) {
-      return [token];
-    }
-    if ([...token].every((char) => optionKeySet.has(char))) {
-      return [...token];
-    }
-    return [];
-  });
-
-  return uniqueValues(optionKeys);
-}
-
-function parseSelectedOptionKeys(question: StudyQuestion, selectedAnswers: string[]): string[] {
-  const optionKeySet = createOptionKeySet(question);
-  const optionKeys = selectedAnswers.flatMap((selectedAnswer) => {
-    const selectedToken = normalizeAnswerToken(selectedAnswer);
-    if (optionKeySet.has(selectedToken)) {
-      return [selectedToken];
-    }
-    const matchedOption = question.options.find((option) => normalizeAnswerToken(option.text) === selectedToken);
-    return matchedOption ? [matchedOption.key] : [];
-  });
-
-  return uniqueValues(optionKeys);
-}
-
-function createOptionKeySet(question: StudyQuestion): Set<string> {
-  return new Set(question.options.map((option) => option.key.trim().toUpperCase()).filter(Boolean));
-}
-
-function getOptionsByKeys(question: StudyQuestion, optionKeys: string[]): StudyQuestion['options'] {
-  const optionKeySet = new Set(optionKeys);
-  return question.options.filter((option) => optionKeySet.has(option.key.trim().toUpperCase()));
-}
-
 function createFallbackComparisonText(missedReferenceKeys: string[], extraSelectedKeys: string[], hasComparableOptions: boolean): string {
   if (!hasComparableOptions) {
     return '请按参考答案核对作答步骤。';
@@ -363,35 +335,6 @@ function createFallbackComparisonText(missedReferenceKeys: string[], extraSelect
     comparisonParts.push(`漏选 ${missedReferenceKeys.join('、')}`);
   }
   return comparisonParts.join('；');
-}
-
-function formatOptionSummary(option: StudyQuestion['options'][number]): string {
-  const optionText = stripHtmlText(option.text);
-  const summaryText = optionText.length > OPTION_SUMMARY_TEXT_LIMIT
-    ? `${optionText.slice(0, OPTION_SUMMARY_TEXT_LIMIT)}...`
-    : optionText;
-  return option.key ? `${option.key}. ${summaryText}` : summaryText;
-}
-
-function stripHtmlText(value: string): string {
-  return value
-    .replace(/<script[\s\S]*?<\/script>/giu, '')
-    .replace(/<style[\s\S]*?<\/style>/giu, '')
-    .replace(/<[^>]+>/gu, '')
-    .replace(/&nbsp;/giu, ' ')
-    .replace(/\s+/gu, ' ')
-    .trim();
-}
-
-function normalizeAnswerToken(value: string): string {
-  return stripHtmlText(value)
-    .replace(/[.。:：]/gu, '')
-    .trim()
-    .toUpperCase();
-}
-
-function uniqueValues(values: string[]): string[] {
-  return Array.from(new Set(values));
 }
 
 function AnswerControl({

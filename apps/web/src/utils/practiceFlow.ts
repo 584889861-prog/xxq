@@ -1,4 +1,5 @@
 import type { StudyQuestion } from '../api/client';
+import type { MemorizeDisplayMode } from '../types';
 
 export type PracticeQuestionAnswerResult = {
   isCorrect: boolean;
@@ -8,6 +9,15 @@ export type PracticeQuestionNavigationItem = {
   question: StudyQuestion;
   index: number;
   isAnswered: boolean;
+  isWrong: boolean;
+};
+export type PracticeAnswerMode = 'immediate' | 'batch';
+export type PracticeGroupAnswerItem = {
+  questionId: number;
+  questionNumber: number;
+  referenceAnswer: string;
+  isAnswered: boolean;
+  isCurrent: boolean;
   isWrong: boolean;
 };
 
@@ -74,4 +84,50 @@ export function shouldRenderPracticeStatusNotice(source: string | undefined): bo
 
 export function getCorrectAnswerAutoAdvanceDelayMs(): number {
   return CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS;
+}
+
+export function shouldRevealCurrentPracticeAnswer(input: {
+  answerMode: PracticeAnswerMode;
+  hasSubmittedAnswer: boolean;
+  isGroupAnswerOverviewOpen: boolean;
+  shouldRevealWrongAnswer: boolean;
+}): boolean {
+  return input.isGroupAnswerOverviewOpen
+    || Boolean(input.hasSubmittedAnswer && (
+      input.answerMode === 'immediate'
+      || input.shouldRevealWrongAnswer
+    ));
+}
+
+export function createPracticeGroupAnswerItems(input: {
+  answeredQuestions: Record<number, StudyQuestion>;
+  answerResults: Record<number, PracticeQuestionAnswerResult>;
+  currentQuestionId: number | null;
+  questionDetailCache: Record<number, StudyQuestion>;
+  questions: StudyQuestion[];
+}): PracticeGroupAnswerItem[] {
+  return input.questions.map((question) => {
+    const detailedQuestion = input.questionDetailCache[question.id] ?? input.answeredQuestions[question.id] ?? question;
+    const answerResult = input.answerResults[question.id];
+    return {
+      questionId: question.id,
+      questionNumber: question.questionNumber,
+      referenceAnswer: detailedQuestion.referenceAnswer ?? '',
+      isAnswered: Boolean(input.answeredQuestions[question.id] ?? answerResult),
+      isCurrent: question.id === input.currentQuestionId,
+      isWrong: answerResult?.isCorrect === false,
+    };
+  });
+}
+
+export function shouldRevealPracticeOptions(input: {
+  areOptionsRevealed: boolean;
+  displayMode: MemorizeDisplayMode;
+  hasRevealedAnswer: boolean;
+  isMemorizeMode: boolean;
+}): boolean {
+  return !input.isMemorizeMode
+    || input.displayMode !== 'optionsMasked'
+    || input.areOptionsRevealed
+    || input.hasRevealedAnswer;
 }

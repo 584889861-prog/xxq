@@ -298,6 +298,24 @@ describe('api', () => {
     expect(singleWrongSessionResponse.body.session.questionIds).toEqual([firstQuestionId]);
   });
 
+  it('keeps sequential practice ordered by question number after earlier questions were answered', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const firstSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 1 }).expect(200);
+    const firstQuestionId = firstSessionResponse.body.session.questionIds[0];
+    await agent
+      .post(`/api/practice/sessions/${firstSessionResponse.body.session.id}/answers`)
+      .send({ questionId: firstQuestionId, answers: ['B'], elapsedSeconds: 5 })
+      .expect(200);
+
+    const nextSequentialSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 2 }).expect(200);
+    const questionsResponse = await agent.get(`/api/practice/sessions/${nextSequentialSessionResponse.body.session.id}/questions`).expect(200);
+
+    expect(questionsResponse.body.questions.map((question: { questionNumber: number }) => question.questionNumber)).toEqual([1, 2]);
+  });
+
   it('keeps historical wrong answers while removing resolved questions from wrong practice', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
