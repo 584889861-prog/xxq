@@ -513,7 +513,7 @@ button:not(.ant-btn):not(.adm-button) {
 .proAppShell .ant-pro-sider .ant-menu-sub .ant-menu-item,
 .proAppShell .ant-pro-sider .ant-menu-item-group-list .ant-menu-item {
   min-height: 36px;
-  height: 36px;
+  height: auto;
   margin: 2px 0 2px 8px;
   border-left: 0;
   border-radius: 6px;
@@ -531,6 +531,10 @@ button:not(.ant-btn):not(.adm-button) {
 .proAppShell .ant-pro-sider .ant-menu-sub .ant-menu-item .ant-menu-title-content,
 .proAppShell .ant-pro-sider .ant-menu-item-group-list .ant-menu-item .ant-menu-title-content {
   margin-inline-start: 10px;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .proAppShell .ant-pro-sider .ant-menu-root > .ant-menu-item-selected,
