@@ -3964,6 +3964,44 @@ section {
   background: #e9f5f3;
 }
 
+.optionList label.answerOptionCorrect {
+  border-color: rgba(22, 163, 74, 0.5);
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.optionList label.answerOptionWrong {
+  border-color: rgba(225, 29, 72, 0.42);
+  background: #fff1f2;
+  color: #9f1239;
+}
+
+.optionList label.answerOptionCorrect.ant-checkbox-wrapper-disabled > span,
+.optionList label.answerOptionCorrect.ant-radio-wrapper-disabled > span,
+.optionList label.answerOptionWrong.ant-checkbox-wrapper-disabled > span,
+.optionList label.answerOptionWrong.ant-radio-wrapper-disabled > span {
+  color: inherit;
+}
+
+.optionList label.answerOptionCorrect .ant-checkbox-inner,
+.optionList label.answerOptionCorrect .ant-radio-inner {
+  border-color: #16a34a;
+}
+
+.optionList label.answerOptionCorrect .ant-checkbox-checked .ant-checkbox-inner {
+  background: #16a34a;
+}
+
+.optionList label.answerOptionCorrect .ant-radio-checked .ant-radio-inner::after {
+  background: #16a34a;
+}
+
+.optionList label.answerOptionWrong .ant-checkbox-inner,
+.optionList label.answerOptionWrong .ant-radio-inner {
+  border-color: #e11d48;
+  background: #fff7f8;
+}
+
 .connectionAnswerBoard {
   position: relative;
   display: grid;
@@ -4202,6 +4240,33 @@ section {
   margin: 0;
   color: #435366;
   font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.answerKeyPoints {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #edf2f6;
+  border-radius: 6px;
+  background: #f8fbfd;
+}
+
+.answerKeyPoints strong {
+  color: #17212b;
+}
+
+.answerKeyPoints ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.answerKeyPoints li {
+  color: #435366;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -4757,6 +4822,19 @@ section {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.memorizeAnswerLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d9e5ec;
+  border-radius: 8px;
+  background: #f8fbfd;
+  color: #365068;
+  font-weight: 800;
 }
 
 .primaryNextButton.ant-btn {
@@ -6312,7 +6390,8 @@ section {
 
 .dark .answerReferenceOptions,
 .dark .answerReviewSummary span,
-.dark .answerReviewBlock {
+.dark .answerReviewBlock,
+.dark .answerKeyPoints {
   background: #17212b;
   border-color: #2d3b48;
 }
@@ -6322,12 +6401,14 @@ section {
 }
 
 .dark .answerReviewSummary b,
-.dark .answerReviewBlock > span {
+.dark .answerReviewBlock > span,
+.dark .answerKeyPoints strong {
   color: #d8e3ec;
 }
 
 .dark .answerReviewBlock li,
-.dark .answerReviewBlock p {
+.dark .answerReviewBlock p,
+.dark .answerKeyPoints li {
   color: #9fb1c3;
 }
 
@@ -6516,6 +6597,34 @@ section {
   border-color: #2aa198;
 }
 
+.dark .optionList label.answerOptionCorrect {
+  background: #102219;
+  border-color: rgba(74, 222, 128, 0.55);
+  color: #86efac;
+}
+
+.dark .optionList label.answerOptionWrong {
+  background: #2a1418;
+  border-color: rgba(251, 113, 133, 0.55);
+  color: #fda4af;
+}
+
+.dark .optionList label.answerOptionCorrect .ant-checkbox-inner,
+.dark .optionList label.answerOptionCorrect .ant-radio-inner {
+  border-color: #4ade80;
+}
+
+.dark .optionList label.answerOptionCorrect .ant-checkbox-checked .ant-checkbox-inner,
+.dark .optionList label.answerOptionCorrect .ant-radio-checked .ant-radio-inner::after {
+  background: #4ade80;
+}
+
+.dark .optionList label.answerOptionWrong .ant-checkbox-inner,
+.dark .optionList label.answerOptionWrong .ant-radio-inner {
+  border-color: #fb7185;
+  background: #3b1820;
+}
+
 .dark .connectionSourceItem,
 .dark .connectionTargetItem {
   background: #111820;
@@ -6546,6 +6655,7 @@ section {
 
 .dark .questionContextBar,
 .dark .questionMetaStrip span,
+.dark .memorizeAnswerLoading,
 .dark .memorizeMasteryPrompt,
 .dark .questionSecondaryPanel.ant-collapse,
 .dark .primaryRevealButton.ant-btn,

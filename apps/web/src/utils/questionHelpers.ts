@@ -11,6 +11,7 @@ import {
 import type { AiSimilarQuestionDraft } from '../types';
 
 const OPTION_SUMMARY_TEXT_LIMIT = 96;
+const REFERENCE_ANSWER_TEXT_PATTERN = /参考答案[：:]\s*([^<\r\n]+)/u;
 
 const NON_TEXT_INPUT_TYPES = new Set([
   'button',
@@ -113,14 +114,69 @@ export type ReferenceAnswerOptionSummary = {
   text: string;
   label: string;
 };
+export type AnswerOptionReview = {
+  correctOptionKeys: string[];
+  wrongOptionKeys: string[];
+};
+
+export function resolveQuestionReferenceAnswer(question: StudyQuestion): string {
+  const directReferenceAnswer = question.referenceAnswer?.trim();
+  if (directReferenceAnswer) {
+    return directReferenceAnswer;
+  }
+
+  const extractedAnswer = extractReferenceAnswerFromText(question.answerHtml)
+    || extractReferenceAnswerFromText(question.answerText);
+  if (extractedAnswer) {
+    return extractedAnswer;
+  }
+
+  const referenceOptions = question.options.filter((option) => option.isReference);
+  if (referenceOptions.length === 0) {
+    return '';
+  }
+
+  return referenceOptions
+    .map((option) => question.type === '判断' ? stripHtmlText(option.text) : option.key || stripHtmlText(option.text))
+    .filter(Boolean)
+    .join('，');
+}
 
 export function createReferenceAnswerOptionSummaries(question: StudyQuestion): ReferenceAnswerOptionSummary[] {
-  return getOptionsByKeys(question, parseOptionKeysFromAnswer(question, question.referenceAnswer ?? ''))
+  return getOptionsByKeys(question, parseOptionKeysFromAnswer(question, resolveQuestionReferenceAnswer(question)))
     .map((option) => ({
       key: option.key,
       text: stripHtmlText(option.text),
       label: formatOptionSummary(option),
     }));
+}
+
+export function createQuestionAnswerKeyPointItems(question: StudyQuestion): string[] {
+  const referenceAnswer = resolveQuestionReferenceAnswer(question);
+  const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
+  const correctAnswerPoint = referenceAnswerOptionSummaries.length > 0
+    ? `正确项：${referenceAnswerOptionSummaries.map((summary) => summary.label).join('；')}`
+    : referenceAnswer ? `正确答案：${referenceAnswer}` : '';
+
+  return [
+    correctAnswerPoint,
+    question.knowledgePoint ? `考点：${question.knowledgePoint}` : '',
+    question.chapter ? `章节：${question.chapter}` : '',
+    question.tags.length > 0 ? `标签：${question.tags.join('、')}` : '',
+  ].filter(Boolean);
+}
+
+export function createAnswerOptionReview(question: StudyQuestion): AnswerOptionReview {
+  const correctOptionKeys = parseOptionKeysFromAnswer(question, resolveQuestionReferenceAnswer(question));
+  const correctOptionKeySet = new Set(correctOptionKeys);
+  const wrongOptionKeys = question.options
+    .map((option) => option.key.trim().toUpperCase())
+    .filter((optionKey) => optionKey && !correctOptionKeySet.has(optionKey));
+
+  return {
+    correctOptionKeys,
+    wrongOptionKeys,
+  };
 }
 
 export function parseOptionKeysFromAnswer(question: StudyQuestion, answer: string): string[] {
@@ -202,6 +258,12 @@ function normalizeAnswerToken(value: string): string {
     .replace(/[.。:：]/gu, '')
     .trim()
     .toUpperCase();
+}
+
+function extractReferenceAnswerFromText(value: string | undefined): string {
+  const answerMatch = value?.match(REFERENCE_ANSWER_TEXT_PATTERN);
+  const extractedAnswer = stripHtmlText(answerMatch?.[1] ?? '');
+  return extractedAnswer.replace(/[。；;]\s*$/u, '').trim();
 }
 
 function uniqueValues(values: string[]): string[] {

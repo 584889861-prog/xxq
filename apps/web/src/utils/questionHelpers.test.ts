@@ -2,9 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { StudyQuestion } from '../api/client';
 import { ANSWER_CHOICE_GROUP_SELECTOR, KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR } from '../appConstants';
 import {
+  createAnswerOptionReview,
+  createQuestionAnswerKeyPointItems,
   createReferenceAnswerOptionSummaries,
   isKeyboardEventFromAnswerChoiceControl,
   isKeyboardEventFromTextInput,
+  resolveQuestionReferenceAnswer,
 } from './questionHelpers';
 
 class TestHTMLElement {
@@ -76,29 +79,88 @@ describe('question helpers', () => {
       'C. 针对漏洞进行主动防御',
     ]);
   });
+
+  it('resolves reference answer from answer text when the direct field is absent', () => {
+    const question = createStudyQuestion({
+      referenceAnswer: '',
+      answerText: '回答错误，参考答案：错\n\n防火墙之间是路由器组网，不需要运行 VRRP。',
+      type: '判断',
+      options: [
+        createQuestionOption('A', '对'),
+        createQuestionOption('B', '错'),
+      ],
+    });
+
+    expect(resolveQuestionReferenceAnswer(question)).toBe('错');
+    expect(createReferenceAnswerOptionSummaries(question).map((item) => item.label)).toEqual(['B. 错']);
+  });
+
+  it('creates concise answer key points from the reference answer and question metadata', () => {
+    const question = createStudyQuestion({
+      referenceAnswer: 'A，C',
+      chapter: '防火墙双机热备',
+      knowledgePoint: 'VRRP 场景辨析',
+      tags: ['高频', '重点'],
+      options: [
+        createQuestionOption('A', '使用虚拟地址建隧道'),
+        createQuestionOption('B', '直接使用物理地址建隧道'),
+        createQuestionOption('C', '联动链路故障检测'),
+      ],
+    });
+
+    expect(createQuestionAnswerKeyPointItems(question)).toEqual([
+      '正确项：A. 使用虚拟地址建隧道；C. 联动链路故障检测',
+      '考点：VRRP 场景辨析',
+      '章节：防火墙双机热备',
+      '标签：高频、重点',
+    ]);
+  });
+
+  it('marks reference options as correct and other options as wrong for answer review', () => {
+    const question = createStudyQuestion({
+      referenceAnswer: 'A，C',
+      options: [
+        createQuestionOption('A', '允许业务流量'),
+        createQuestionOption('B', '阻断业务流量'),
+        createQuestionOption('C', '记录命中日志'),
+        createQuestionOption('D', '关闭安全策略'),
+      ],
+    });
+
+    expect(createAnswerOptionReview(question)).toEqual({
+      correctOptionKeys: ['A', 'C'],
+      wrongOptionKeys: ['B', 'D'],
+    });
+  });
 });
 
 function createStudyQuestion(input: {
+  answerText?: string;
+  chapter?: string;
+  knowledgePoint?: string;
   referenceAnswer: string;
+  tags?: string[];
+  type?: string;
   options: StudyQuestion['options'];
 }): StudyQuestion {
   return {
     id: 1,
     questionNumber: 61,
-    type: '多选',
+    type: input.type ?? '多选',
     question: 'question',
     questionHtml: '',
     options: input.options,
     answerConstraint: null,
     images: [],
     referenceAnswer: input.referenceAnswer,
+    answerText: input.answerText,
     explanation: '',
     explanationHtml: '',
-    chapter: 'chapter',
-    knowledgePoint: 'knowledge',
+    chapter: input.chapter ?? 'chapter',
+    knowledgePoint: input.knowledgePoint ?? 'knowledge',
     difficulty: '中',
     source: '',
-    tags: [],
+    tags: input.tags ?? [],
     state: {
       questionId: 1,
       isFavorite: false,
