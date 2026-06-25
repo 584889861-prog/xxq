@@ -30,4 +30,12 @@ describe('scoring', () => {
     expect(judgeAnswer('拖拽', referenceAnswer, ['B-3', 'A-4', 'B-1', 'A-2']).isCorrect).toBe(true);
     expect(judgeAnswer('拖拽', referenceAnswer, ['A-2', 'B-4']).isCorrect).toBe(false);
   });
+
+  it('judges fill answers after compacting spacing and common term variants', () => {
+    const referenceAnswer = normalizeReferenceAnswer('模板', '填空');
+
+    expect(judgeAnswer('填空', referenceAnswer, [' 模板 ']).isCorrect).toBe(true);
+    expect(judgeAnswer('填空', referenceAnswer, ['模 板']).isCorrect).toBe(true);
+    expect(judgeAnswer('填空', referenceAnswer, ['模版']).isCorrect).toBe(true);
+  });
 });

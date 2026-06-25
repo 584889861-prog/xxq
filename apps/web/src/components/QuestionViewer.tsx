@@ -22,7 +22,7 @@ const QUESTION_ANSWER_COLLAPSE_KEYS = ['answer', 'explanation'];
 const CONNECTION_SOURCE_KEY_PATTERN = /^[A-Z]+$/u;
 const CONNECTION_TARGET_KEY_PATTERN = /^\d+$/u;
 const FALLBACK_EXPLANATION_TITLE = '复盘要点';
-const FALLBACK_EXPLANATION_DESCRIPTION = '题库暂未提供人工文字解析，先按参考答案和本次选择生成可读复盘。';
+const FALLBACK_EXPLANATION_DESCRIPTION = '题库暂未提供人工文字解析，先给出本次作答的简要核对提示。';
 const IMAGE_REFERENCE_EXPLANATION_DESCRIPTION = '本题包含图片参考，需要结合图片中的配置、拓扑或题干条件一起核对。';
 const EMPTY_SELECTED_ANSWER_LABEL = '未作答';
 
@@ -211,25 +211,30 @@ function FallbackExplanation({
   const selectedAnswerText = selectedAnswers.length > 0 ? selectedAnswers.join('、') : EMPTY_SELECTED_ANSWER_LABEL;
   const hasComparableOptions = referenceOptionKeys.length > 0 || selectedOptionKeys.length > 0;
   const comparisonText = createFallbackComparisonText(missedReferenceKeys, extraSelectedKeys, hasComparableOptions);
+  const shouldRenderOptionComparisonBlocks = hasComparableOptions;
 
   return (
     <div className="answerEmptyState">
       <strong>{FALLBACK_EXPLANATION_TITLE}</strong>
       <span>{FALLBACK_EXPLANATION_DESCRIPTION}</span>
       <div className="answerReviewSummary">
-        <span><b>参考答案</b>{question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</span>
-        <span><b>本次选择</b>{selectedAnswerText}</span>
+        {hasComparableOptions && (
+          <span><b>参考答案</b>{question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</span>
+        )}
+        <span><b>{hasComparableOptions ? '本次选择' : '本次作答'}</b>{selectedAnswerText}</span>
         <span><b>对比结果</b>{comparisonText}</span>
       </div>
-      <div className="answerReviewGrid">
-        <OptionSummaryBlock title="正确项" options={getOptionsByKeys(question, referenceOptionKeys)} fallback={question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL} />
-        {extraSelectedKeys.length > 0 && (
-          <OptionSummaryBlock title="本次误选" options={getOptionsByKeys(question, extraSelectedKeys)} />
-        )}
-        {missedReferenceKeys.length > 0 && (
-          <OptionSummaryBlock title="本次漏选" options={getOptionsByKeys(question, missedReferenceKeys)} />
-        )}
-      </div>
+      {shouldRenderOptionComparisonBlocks && (
+        <div className="answerReviewGrid">
+          <OptionSummaryBlock title="正确项" options={getOptionsByKeys(question, referenceOptionKeys)} fallback={question.referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL} />
+          {extraSelectedKeys.length > 0 && (
+            <OptionSummaryBlock title="本次误选" options={getOptionsByKeys(question, extraSelectedKeys)} />
+          )}
+          {missedReferenceKeys.length > 0 && (
+            <OptionSummaryBlock title="本次漏选" options={getOptionsByKeys(question, missedReferenceKeys)} />
+          )}
+        </div>
+      )}
       {emptyExplanationAction && (
         <div className="answerAiHint">
           {emptyExplanationAction}
@@ -321,7 +326,7 @@ function hasDisplayableHtml(html: string): boolean {
 
 function createFallbackComparisonText(missedReferenceKeys: string[], extraSelectedKeys: string[], hasComparableOptions: boolean): string {
   if (!hasComparableOptions) {
-    return '请按参考答案核对作答步骤。';
+    return '对照上方参考答案检查术语、大小写和符号。';
   }
   if (missedReferenceKeys.length === 0 && extraSelectedKeys.length === 0) {
     return '本次选择与参考答案一致。';

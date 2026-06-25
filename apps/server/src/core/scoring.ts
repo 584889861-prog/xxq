@@ -1,6 +1,9 @@
 import type { JudgementResult, NormalizedAnswer, QuestionType } from './types.js';
 
 const MAPPING_ANSWER_PATTERN = /^[A-Z]+-\d+$/i;
+const FILL_ANSWER_EQUIVALENT_TEXTS: ReadonlyArray<readonly [string, string]> = [
+  ['模版', '模板'],
+];
 
 export function normalizeReferenceAnswer(rawAnswer: string, questionType: QuestionType): NormalizedAnswer {
   return {
@@ -27,10 +30,14 @@ export function judgeAnswer(
 }
 
 export function normalizeAnswerValues(questionType: QuestionType, answerValues: string[]): string[] {
-  const flattenedAnswers = answerValues
-    .flatMap((answerValue) => splitAnswerValue(answerValue))
-    .map((answerValue) => normalizeSingleValue(questionType, answerValue))
-    .filter((answerValue) => answerValue.length > 0);
+  const flattenedAnswers = questionType === '填空'
+    ? answerValues
+      .map((answerValue) => normalizeSingleValue(questionType, answerValue))
+      .filter((answerValue) => answerValue.length > 0)
+    : answerValues
+      .flatMap((answerValue) => splitAnswerValue(answerValue))
+      .map((answerValue) => normalizeSingleValue(questionType, answerValue))
+      .filter((answerValue) => answerValue.length > 0);
 
   if (questionType === '多选' || questionType === '拖拽' || questionType === '连线') {
     return [...new Set(flattenedAnswers)];
@@ -90,5 +97,12 @@ function answersEqual(questionType: QuestionType, referenceValues: string[], sub
 }
 
 function normalizeFillValue(answerValue: string): string {
-  return answerValue.trim().replace(/\s+/gu, '').normalize('NFKC').toLocaleLowerCase();
+  return normalizeEquivalentFillText(answerValue.trim().replace(/\s+/gu, '').normalize('NFKC').toLocaleLowerCase());
+}
+
+function normalizeEquivalentFillText(answerValue: string): string {
+  return FILL_ANSWER_EQUIVALENT_TEXTS.reduce(
+    (normalizedAnswerValue, [searchText, replaceText]) => normalizedAnswerValue.split(searchText).join(replaceText),
+    answerValue,
+  );
 }
