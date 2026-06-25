@@ -910,7 +910,7 @@ body[data-xqq-theme='dark'] .ant-notification-notice-close:hover {
 
 .mobileAppContent {
   min-width: 0;
-  padding: 10px 12px calc(var(--mobile-bottom-nav-height) + 18px + env(safe-area-inset-bottom));
+  padding: 10px 12px calc(var(--mobile-bottom-nav-height) + 42px + env(safe-area-inset-bottom));
 }
 
 .mobileAppContent section {
@@ -1706,8 +1706,8 @@ section {
 .statsFocusPanel {
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 760px) auto auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   justify-content: start;
   gap: 12px;
   margin-bottom: 14px;
@@ -1739,6 +1739,18 @@ section {
 .statsFocusPanel .ant-btn-primary:not(:disabled):not(.ant-btn-disabled),
 .statsFocusPanel .ant-btn-primary:not(:disabled):not(.ant-btn-disabled) > span {
   color: #ffffff;
+}
+
+.statsFocusActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.statsFocusActions .ant-btn {
+  min-height: 38px;
+  border-radius: 6px;
+  font-weight: 800;
 }
 
 .statsDiagnosisList {
@@ -1887,7 +1899,7 @@ section {
 
 .releaseBuildSummary {
   display: grid;
-  grid-template-columns: minmax(260px, 1.35fr) repeat(3, minmax(150px, 0.85fr));
+  grid-template-columns: minmax(260px, 1.25fr) repeat(2, minmax(150px, 0.85fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -4113,10 +4125,28 @@ section {
   border-radius: 6px;
 }
 
+.questionText img {
+  display: block;
+  width: min(100%, 820px);
+  max-height: min(58vh, 520px);
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.inlineImagePreviewController {
+  display: none;
+}
+
 .imageGallery {
   display: grid;
   gap: 10px;
   margin-top: 10px;
+}
+
+.imageGalleryHint {
+  color: #617083;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .imageGallery .ant-image {
@@ -7402,6 +7432,65 @@ section {
   gap: 16px;
 }
 
+.examStartPreset {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #b8ddd8;
+  border-radius: 8px;
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(22, 115, 111, 0.1), rgba(37, 99, 235, 0.05)), #ffffff;
+}
+
+.examStartPreset > div:first-child {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.examStartPreset strong {
+  color: #17212b;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.examStartPreset span {
+  color: #617083;
+  line-height: 1.5;
+}
+
+.examStartPresetStats {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.examStartPresetStats span {
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.examStartPresetStats b {
+  color: #17212b;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.examStartPresetStats small {
+  color: #617083;
+  font-size: 12px;
+}
+
 .examStartConfig {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7417,6 +7506,19 @@ section {
 .examStartConfig .ant-input-number,
 .examStartConfig .ant-select {
   width: 100%;
+}
+
+.examStartScopeValue {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+  padding: 4px 11px;
+  background: #f8fbfd;
+  color: #17212b;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .examStartAdvanced.ant-collapse {
@@ -7587,14 +7689,19 @@ section {
 }
 
 .dark .examStartAdvanced.ant-collapse,
-.dark .examStartScoreGrid label {
+.dark .examStartScoreGrid label,
+.dark .examStartPresetStats span,
+.dark .examStartScopeValue {
   background: #111820;
   border-color: #2d3b48;
 }
 
 .dark .examStartAdvanced .ant-collapse-header,
 .dark .examStartTypeGroup > span,
-.dark .examStartScorePanel > div:first-child span {
+.dark .examStartScorePanel > div:first-child span,
+.dark .examStartPreset strong,
+.dark .examStartPresetStats b,
+.dark .examStartScopeValue {
   color: #e6edf3;
 }
 
@@ -7602,8 +7709,15 @@ section {
   border-top-color: #2d3b48;
 }
 
-.dark .examStartScorePanel small {
+.dark .examStartScorePanel small,
+.dark .examStartPreset span,
+.dark .examStartPresetStats small {
   color: #9fb1c3;
+}
+
+.dark .examStartPreset {
+  border-color: #28645f;
+  background: linear-gradient(135deg, rgba(22, 115, 111, 0.18), rgba(37, 99, 235, 0.1)), #17212b;
 }
 
 .dark .profileDrawerContent,
@@ -8000,6 +8114,21 @@ section {
     width: 100%;
   }
 
+  .examStartPreset {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .examStartPresetStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .examStartPreset .ant-btn {
+    width: 100%;
+  }
+
   .questionBankFilterDesktop {
     display: none;
   }
@@ -8310,7 +8439,7 @@ section {
   .practiceQuestionColumn {
     display: grid;
     gap: 10px;
-    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    padding-bottom: calc(156px + env(safe-area-inset-bottom));
   }
 
   .practiceWorkspace .practiceNavigatorPanel {
@@ -8319,7 +8448,7 @@ section {
     max-height: none;
     overflow: visible;
     margin-bottom: 12px;
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    padding-bottom: calc(118px + env(safe-area-inset-bottom));
   }
 
   .practiceNavigatorPanel {
@@ -8879,7 +9008,7 @@ section {
   }
 
   .practiceQuestionColumn {
-    padding-bottom: calc(128px + env(safe-area-inset-bottom));
+    padding-bottom: calc(188px + env(safe-area-inset-bottom));
   }
 
   .primaryQuestionActions {

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
-import { CodeOutlined, ReloadOutlined } from '@ant-design/icons';
+import { ReloadOutlined } from '@ant-design/icons';
 import { Alert, List, Spin, Typography } from 'antd';
 import { ProCard } from '@ant-design/pro-components';
 import { APP_BUILD_VERSION, APP_STATIC_BUILD_INFO, APP_VERSION } from '../buildInfo';
-import { CHART_COLORS } from '../appConstants';
 import { IconButton } from '../components/IconButton';
 import { PageHeader } from '../components/PageHeader';
 import { MotionList } from '../motion';
@@ -37,6 +36,13 @@ const VERSION_FILE_PATH = '/version.json';
 const UNKNOWN_VALUE = '-';
 const LOCAL_BUILD_VERSION = 'local-dev';
 const JSON_CONTENT_TYPE = 'application/json';
+const HTTP_NOT_FOUND_STATUS = 404;
+const USER_FACING_TEXT_PATTERN = /[\u4e00-\u9fa5]/u;
+const DEFAULT_USER_FACING_CHANGES = [
+  '优化刷题、复习和模拟考试页面的进入效率。',
+  '整理移动端布局，让关键按钮和内容更容易触达。',
+  '改进夜间模式、加载态和页面反馈的一致性。',
+];
 
 export function ReleaseNotesPanel() {
   const [buildInfo, setBuildInfo] = useState<BuildInfo | null>(null);
@@ -46,15 +52,14 @@ export function ReleaseNotesPanel() {
   const version = publishedBuildInfo?.version ?? resolveStaticBuildVersion();
   const appVersion = publishedBuildInfo?.appVersion ?? APP_VERSION;
   const commits = publishedBuildInfo?.commits?.length ? publishedBuildInfo.commits : [];
-  const changes = publishedBuildInfo?.changes?.length ? publishedBuildInfo.changes : commits.map(formatCommitChange);
+  const changes = createUserFacingChanges(publishedBuildInfo, commits);
   const versionWarningMessage = buildInfo && !publishedBuildInfo
     ? '当前构建信息仍为本地占位版本，请检查流水线构建号写入。'
     : '';
   const buildSummaryItems = [
-    { key: 'version', label: '构建版本', value: version },
+    { key: 'version', label: '当前版本', value: version },
     { key: 'appVersion', label: '应用版本', value: appVersion },
-    { key: 'builtAt', label: '构建时间', value: formatBuildTime(publishedBuildInfo?.builtAt ?? APP_STATIC_BUILD_INFO.builtAt) },
-    { key: 'branch', label: '代码分支', value: publishedBuildInfo?.branch ?? APP_STATIC_BUILD_INFO.branch ?? UNKNOWN_VALUE },
+    { key: 'builtAt', label: '更新时间', value: formatBuildTime(publishedBuildInfo?.builtAt ?? APP_STATIC_BUILD_INFO.builtAt) },
   ];
 
   useEffect(() => {
@@ -67,6 +72,10 @@ export function ReleaseNotesPanel() {
     try {
       const response = await fetch(VERSION_FILE_PATH, { cache: 'no-store' });
       if (!response.ok) {
+        if (response.status === HTTP_NOT_FOUND_STATUS) {
+          setBuildInfo(null);
+          return;
+        }
         throw new Error(`读取构建信息失败：HTTP ${response.status}`);
       }
       if (!isJsonResponse(response)) {
@@ -88,12 +97,12 @@ export function ReleaseNotesPanel() {
       <Spin fullscreen spinning={isLoading} tip="读取更新日志" />
       <PageHeader
         title="更新日志"
-        subtitle={`当前构建 ${version}`}
+        subtitle={`当前版本 ${version}`}
         action={<IconButton label="刷新" icon={<ReloadOutlined />} onClick={() => void loadBuildInfo()} />}
       />
       {errorMessage && <Alert className="releaseAlert" type="warning" showIcon message={errorMessage} />}
       {versionWarningMessage && <Alert className="releaseAlert" type="warning" showIcon message={versionWarningMessage} />}
-      <div className="releaseBuildSummary" aria-label="构建信息">
+      <div className="releaseBuildSummary" aria-label="版本信息">
         {buildSummaryItems.map((summaryItem) => (
           <div
             key={summaryItem.key}
@@ -106,65 +115,27 @@ export function ReleaseNotesPanel() {
       </div>
       <MotionList className="releaseNotesGrid">
         <ProCard key="changes" title="本次更新" bordered>
-          {changes.length === 0 ? (
-            <span className="emptyText">本次构建未填写更新说明</span>
-          ) : (
-            <List
-              className="releaseChangeList"
-              dataSource={changes}
-              renderItem={(changeItem) => (
-                <List.Item>
-                  <span className="releaseChangeBullet" />
-                  <Typography.Text>{changeItem}</Typography.Text>
-                </List.Item>
-              )}
-            />
-          )}
+          <List
+            className="releaseChangeList"
+            dataSource={changes}
+            renderItem={(changeItem) => (
+              <List.Item>
+                <span className="releaseChangeBullet" />
+                <Typography.Text>{changeItem}</Typography.Text>
+              </List.Item>
+            )}
+          />
         </ProCard>
-        <ProCard key="build" title="构建来源" bordered>
-          <div className="releaseMetaList">
-            <ReleaseMeta label="流水线" value={formatPipeline(publishedBuildInfo)} />
-            <ReleaseMeta label="构建任务" value={publishedBuildInfo?.buildJobId} />
-            <ReleaseMeta label="提交标题" value={publishedBuildInfo?.commitTitle ?? APP_STATIC_BUILD_INFO.commitTitle} />
-            <ReleaseMeta label="提交标识" value={formatCommit(publishedBuildInfo)} />
-          </div>
-        </ProCard>
-        <ProCard key="commits" title="提交记录" bordered>
-          {commits.length === 0 ? (
-            <span className="emptyText">本次构建未读取到提交记录</span>
-          ) : (
-            <List
-              className="releaseCommitList"
-              dataSource={commits}
-              renderItem={(commit) => (
-                <List.Item>
-                  <Typography.Text strong>{commit.title || UNKNOWN_VALUE}</Typography.Text>
-                  <span className="releaseCommitMeta">{formatCommitMeta(commit)}</span>
-                </List.Item>
-              )}
-            />
-          )}
-        </ProCard>
-        <ProCard key="status" title="定位信息" bordered>
+        <ProCard key="status" title="版本状态" bordered>
           <div className="releaseStatusPanel">
-            <CodeOutlined style={{ color: CHART_COLORS.info }} />
             <div>
-              <strong>{VERSION_FILE_PATH}</strong>
-              <span>页面展示内容来自当前服务器静态构建信息。</span>
+              <strong>已读取当前应用版本信息</strong>
+              <span>遇到页面缓存或功能异常时，可刷新后核对当前版本与更新时间。</span>
             </div>
           </div>
         </ProCard>
       </MotionList>
     </section>
-  );
-}
-
-function ReleaseMeta({ label, value }: { label: string; value?: string }) {
-  return (
-    <div className="releaseMetaItem">
-      <span>{label}</span>
-      <strong>{value || UNKNOWN_VALUE}</strong>
-    </div>
   );
 }
 
@@ -245,45 +216,28 @@ function formatBuildTime(value?: string): string {
   return date.toLocaleString('zh-CN', { hour12: false });
 }
 
-function formatPipeline(buildInfo: BuildInfo | null): string {
-  if (!buildInfo?.pipelineId && !buildInfo?.pipelineName && !buildInfo?.buildNumber) {
-    return UNKNOWN_VALUE;
+function createUserFacingChanges(buildInfo: BuildInfo | null, commits: BuildCommit[]): string[] {
+  const declaredChanges = buildInfo?.changes?.map(toUserFacingChange).filter(Boolean) ?? [];
+  if (declaredChanges.length > 0) {
+    return declaredChanges;
   }
 
-  const pipelineLabel = buildInfo.pipelineName ?? buildInfo.pipelineId ?? UNKNOWN_VALUE;
-  return buildInfo.buildNumber ? `${pipelineLabel} #${buildInfo.buildNumber}` : pipelineLabel;
+  const commitChanges = commits.map((commit) => toUserFacingChange(commit.title)).filter(Boolean);
+  return commitChanges.length > 0 ? commitChanges : DEFAULT_USER_FACING_CHANGES;
 }
 
-function formatCommit(buildInfo: BuildInfo | null): string {
-  const commitText = buildInfo?.commitId
-    ?? buildInfo?.commitSha
-    ?? APP_STATIC_BUILD_INFO.commitId
-    ?? APP_STATIC_BUILD_INFO.commitSha;
-  if (!commitText) {
-    return UNKNOWN_VALUE;
+function toUserFacingChange(value?: string): string {
+  const normalizedValue = value?.trim() ?? '';
+  if (!normalizedValue || isEngineeringChangeText(normalizedValue)) {
+    return '';
   }
 
-  return commitText.length > 12 ? `${commitText.slice(0, 12)}...` : commitText;
+  const cleanedValue = normalizedValue
+    .replace(/^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\([^)]+\))?:\s*/iu, '')
+    .trim();
+  return USER_FACING_TEXT_PATTERN.test(cleanedValue) ? cleanedValue : '';
 }
 
-function formatCommitChange(commit: BuildCommit): string {
-  return [commit.shortSha, commit.title].filter(Boolean).join(' ');
-}
-
-function formatCommitMeta(commit: BuildCommit): string {
-  const metaParts = [
-    commit.shortSha ?? formatShortSha(commit.sha),
-    commit.author,
-    formatBuildTime(commit.committedAt),
-  ].filter((item) => item && item !== UNKNOWN_VALUE);
-
-  return metaParts.length > 0 ? metaParts.join(' / ') : UNKNOWN_VALUE;
-}
-
-function formatShortSha(value?: string): string | undefined {
-  if (!value) {
-    return undefined;
-  }
-
-  return value.length > 12 ? value.slice(0, 12) : value;
+function isEngineeringChangeText(value: string): boolean {
+  return /^(Merge branch|Merge pull request|Revert)|commit|hash|pipeline|流水线|构建任务|提交标识|version\.json/iu.test(value);
 }

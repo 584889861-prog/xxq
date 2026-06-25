@@ -18,7 +18,7 @@ import {
   SunOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { Alert, Breadcrumb, Button as AntdButton, Drawer, Form, Input, InputNumber, Select, Space, Spin, Switch, Tag, Tooltip, message } from 'antd';
+import { Alert, Button as AntdButton, Drawer, Form, Input, InputNumber, Select, Space, Spin, Switch, Tooltip, message } from 'antd';
 import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-components';
 import { Button as MobileButton, Dialog, NavBar, TabBar, Toast } from 'antd-mobile';
 import {
@@ -52,7 +52,6 @@ const PROFILE_SETTINGS_LABEL = '个人设置';
 export function DesktopAppShell({
   activeView,
   darkMode,
-  pageTitle,
   profileSettings,
   user,
   children,
@@ -64,7 +63,6 @@ export function DesktopAppShell({
 }: {
   activeView: ViewName;
   darkMode: boolean;
-  pageTitle?: string;
   profileSettings: UserProfileSettings | null;
   user: User;
   children: ReactNode;
@@ -76,7 +74,6 @@ export function DesktopAppShell({
 }) {
   const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState(false);
   const [isSiderCollapsed, setIsSiderCollapsed] = useState(false);
-  const activeNavigationLabel = pageTitle ?? getNavigationLabel(activeView);
   const desktopShellClassName = [
     'proAppShell',
     darkMode ? 'dark' : '',
@@ -165,18 +162,9 @@ export function DesktopAppShell({
       >
         <PageContainer
           className="desktopPageContainer"
-          title={activeNavigationLabel}
-          subTitle={activeView === 'dashboard' ? '按练习、考试、复习节奏统一调度' : undefined}
-          extra={activeView === 'dashboard' ? <Tag color="success">Pro 工作台</Tag> : undefined}
+          title={false}
         >
           <main className="proAppContent">
-            <Breadcrumb
-              className="appBreadcrumb"
-              items={[
-                { title: '首页' },
-                { title: activeNavigationLabel },
-              ]}
-            />
             {children}
             <BuildVersion className="desktopBuildVersion" />
           </main>

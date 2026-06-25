@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { ClockCircleOutlined, FileSearchOutlined, LeftOutlined, ProfileOutlined, RightOutlined, UnorderedListOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Checkbox, Collapse, Descriptions, Drawer, InputNumber, Modal, Progress, Result, Select, Spin, Steps, Tag } from 'antd';
+import { Button as AntdButton, Checkbox, Collapse, Descriptions, Drawer, InputNumber, Modal, Progress, Result, Spin, Steps, Tag } from 'antd';
 import { apiRequest, type ExamReport, type PublicAppConfig, type StudyQuestion, type UserProfileSettings } from '../api/client';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { PageHeader } from '../components/PageHeader';
@@ -15,8 +15,8 @@ import { formatDuration } from '../utils/questionHelpers';
 
 const EXAM_STEP_REVIEW_INDEX = 1;
 const EXAM_STEP_REPORT_INDEX = 2;
-const EXAM_SCOPE_ALL_VALUE = 'all';
-const EXAM_SCOPE_OPTIONS = [{ value: EXAM_SCOPE_ALL_VALUE, label: '全题库随机' }] as const;
+const EXAM_SCOPE_ALL_LABEL = '全题库随机';
+const EXAM_PASSING_SCORE = 60;
 
 export function ExamStartPanel({
   profileSettings,
@@ -105,10 +105,25 @@ export function ExamStartPanel({
     <section>
       <PageHeader title="模拟考试" subtitle="确认题量、时长和计分规则后再开始计时" />
       <div className="examStartPanel">
+        <div className="examStartPreset">
+          <div>
+            <Tag color="processing">标准模拟</Tag>
+            <strong>按当前题库生成一场完整模拟考试</strong>
+            <span>默认使用全题库随机、当前题型范围和推荐计分；需要精细调整时再展开高级配置。</span>
+          </div>
+          <div className="examStartPresetStats" aria-label="本次模拟考试摘要">
+            <span><b>{normalizedQuestionCount}</b><small>题</small></span>
+            <span><b>{normalizedDurationMinutes}</b><small>分钟</small></span>
+            <span><b>{EXAM_PASSING_SCORE}</b><small>及格参考</small></span>
+          </div>
+          <AntdButton type="primary" size="large" icon={<ProfileOutlined />} loading={isStarting} onClick={() => void startConfiguredExam()}>
+            开始标准模考
+          </AntdButton>
+        </div>
         <div className="examStartConfig">
           <label>
             <span>考试范围</span>
-            <Select value={EXAM_SCOPE_ALL_VALUE} options={[...EXAM_SCOPE_OPTIONS]} disabled />
+            <strong className="examStartScopeValue">{EXAM_SCOPE_ALL_LABEL}</strong>
           </label>
           <label>
             <span>题量</span>
@@ -133,11 +148,10 @@ export function ExamStartPanel({
         </div>
         <Collapse
           className="examStartAdvanced"
-          defaultActiveKey={['rules']}
           size="small"
           items={[{
             key: 'rules',
-            label: '题型与分值配置',
+            label: '高级题型与分值配置',
             children: (
               <div className="examStartRulePanel">
                 <div className="examStartTypeGroup">
@@ -183,6 +197,7 @@ export function ExamStartPanel({
           }]}
         />
         <Descriptions
+          className="examStartSummary"
           bordered
           column={{ xs: 1, sm: 2, md: 4 }}
           items={[

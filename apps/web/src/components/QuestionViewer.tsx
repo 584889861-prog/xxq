@@ -1,6 +1,6 @@
 
 import { Button, Checkbox, Collapse, Descriptions, Image, Input, Radio, Tag } from 'antd';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import type { QuestionImage, StudyQuestion } from '../api/client';
 import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
@@ -29,6 +29,7 @@ const FALLBACK_EXPLANATION_TITLE = '复盘要点';
 const FALLBACK_EXPLANATION_DESCRIPTION = '题库暂未提供人工文字解析，先给出本次作答的简要核对提示。';
 const IMAGE_REFERENCE_EXPLANATION_DESCRIPTION = '本题包含图片参考，需要结合图片中的配置、拓扑或题干条件一起核对。';
 const EMPTY_SELECTED_ANSWER_LABEL = '未作答';
+const EMPTY_INLINE_IMAGE_PREVIEW_SRC = '';
 
 export function QuestionViewer({
   question,
@@ -321,12 +322,40 @@ function OptionSummaryBlock({
 }
 
 function HtmlContentWithImages({ className, html, images }: { className?: string; html: string; images: QuestionImage[] }) {
+  const [previewImageSrc, setPreviewImageSrc] = useState(EMPTY_INLINE_IMAGE_PREVIEW_SRC);
   const missingImages = images.filter((image) => !htmlContainsImage(html, image));
 
+  function openInlineImagePreview(event: MouseEvent<HTMLDivElement>) {
+    const target = event.target;
+    if (!(target instanceof HTMLImageElement)) {
+      return;
+    }
+
+    const imageSrc = target.currentSrc || target.src;
+    if (imageSrc) {
+      setPreviewImageSrc(imageSrc);
+    }
+  }
+
   return (
-    <div className={className}>
+    <div className={className} onClick={openInlineImagePreview}>
       {html && <div dangerouslySetInnerHTML={{ __html: html }} />}
       <ImageGallery images={missingImages} />
+      {previewImageSrc && (
+        <Image
+          className="inlineImagePreviewController"
+          src={previewImageSrc}
+          preview={{
+            visible: Boolean(previewImageSrc),
+            src: previewImageSrc,
+            onVisibleChange: (visible) => {
+              if (!visible) {
+                setPreviewImageSrc(EMPTY_INLINE_IMAGE_PREVIEW_SRC);
+              }
+            },
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -339,6 +368,7 @@ function ImageGallery({ images }: { images: QuestionImage[] }) {
   return (
     <Image.PreviewGroup>
       <div className="imageGallery">
+        <span className="imageGalleryHint">点击图片放大查看</span>
         {images.map((image) => (
           <Image key={`${image.field}:${image.relativePath}`} src={image.publicPath} alt="题目图片" />
         ))}

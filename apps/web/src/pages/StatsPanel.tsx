@@ -199,17 +199,19 @@ export function StatsPanel({ stats, categories, onRefresh, onStartPractice }: St
             ))}
           </div>
         </div>
-        <Button
-          type="primary"
-          icon={<PlayCircleOutlined />}
-          loading={launchingRecommendationKey === (primaryWeakTrainingRecommendation?.key ?? 'sequential')}
-          onClick={() => void startPrimaryStatsAction()}
-        >
-          {primaryWeakTrainingRecommendation ? `开始主训练 ${getWeakTrainingLimit(primaryWeakTrainingRecommendation, weakTrainingPresetMap[primaryWeakTrainingRecommendation.key] ?? 'recommended')} 题` : '开始练习'}
-        </Button>
-        <Button icon={<RobotOutlined />} onClick={() => void analyzeMistakes()}>
-          AI 错因
-        </Button>
+        <div className="statsFocusActions">
+          <Button
+            type="primary"
+            icon={<PlayCircleOutlined />}
+            loading={launchingRecommendationKey === (primaryWeakTrainingRecommendation?.key ?? 'sequential')}
+            onClick={() => void startPrimaryStatsAction()}
+          >
+            {primaryWeakTrainingRecommendation ? `开始主训练 ${getWeakTrainingLimit(primaryWeakTrainingRecommendation, weakTrainingPresetMap[primaryWeakTrainingRecommendation.key] ?? 'recommended')} 题` : '开始练习'}
+          </Button>
+          <Button icon={<RobotOutlined />} onClick={() => void analyzeMistakes()}>
+            AI 错因
+          </Button>
+        </div>
       </div>
       <AiResult content={aiMistakeContent} isLoading={isAiMistakeLoading} />
       <MotionList className="statsChartGrid">

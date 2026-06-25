@@ -73,4 +73,29 @@ describe('global styles', () => {
     expect(styles).toMatch(/justify-content:\s*center;/u);
     expect(styles).toMatch(/width:\s*44px;/u);
   });
+
+  it('reserves enough mobile space for fixed navigation and question actions', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.mobileAppContent\s*\{\s*min-width:\s*0;\s*padding:\s*10px 12px calc\(var\(--mobile-bottom-nav-height\) \+ 42px \+ env\(safe-area-inset-bottom\)\);/u,
+    );
+    expect(styles).toMatch(/padding-bottom:\s*calc\(188px \+ env\(safe-area-inset-bottom\)\);/u);
+  });
+
+  it('keeps image-heavy questions readable and previewable', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.questionText img\s*\{[\s\S]*width:\s*min\(100%, 820px\);[\s\S]*cursor:\s*zoom-in;/u,
+    );
+    expect(styles).toMatch(/\.imageGalleryHint/u);
+  });
+
+  it('keeps exam presets and stats actions close to their explanations', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(/\.examStartPreset\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto auto;/u);
+    expect(styles).toMatch(/\.statsFocusActions\s*\{[\s\S]*display:\s*flex;/u);
+  });
 });

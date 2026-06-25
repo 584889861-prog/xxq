@@ -18,4 +18,12 @@ describe('DesktopAppShell source contracts', () => {
     expect(source).toMatch(/<Tooltip[\s\S]*title=\{label\}[\s\S]*placement="right"/u);
     expect(source).toMatch(/data-tooltip=\{label\}/u);
   });
+
+  it('keeps desktop content from rendering duplicate page headers', () => {
+    const source = readFileSync(appShellPath, 'utf8');
+
+    expect(source).toMatch(/<PageContainer[\s\S]*title=\{false\}/u);
+    expect(source).not.toMatch(/className="appBreadcrumb"/u);
+    expect(source).not.toMatch(/Pro 工作台/u);
+  });
 });

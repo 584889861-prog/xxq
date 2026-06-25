@@ -405,7 +405,6 @@ function RootAppContent() {
             <DesktopAppShell
               activeView={activeView}
               darkMode={darkMode}
-              pageTitle={currentPageTitle}
               profileSettings={profileSettings}
               user={user}
               onLogout={handleLogoutAndRedirectToLogin}
