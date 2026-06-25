@@ -6,6 +6,7 @@ import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
 import type { MemorizeDisplayMode } from '../types';
 import {
+  createAnswerOptionReview,
   createQuestionAnswerKeyPointItems,
   createReferenceAnswerOptionSummaries,
   formatOptionSummary,
@@ -13,6 +14,7 @@ import {
   parseOptionKeysFromAnswer,
   parseSelectedOptionKeys,
   resolveQuestionReferenceAnswer,
+  type AnswerOptionReview,
 } from '../utils/questionHelpers';
 
 const QUESTION_META_COLUMN = {
@@ -40,6 +42,7 @@ export function QuestionViewer({
   showAnswerPanel,
   answerPanelDefaultActiveKeys,
   emptyExplanationAction,
+  answerPresentation = 'referencePanel',
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
@@ -53,11 +56,15 @@ export function QuestionViewer({
   showAnswerPanel?: boolean;
   answerPanelDefaultActiveKeys?: string[];
   emptyExplanationAction?: ReactNode;
+  answerPresentation?: 'referencePanel' | 'optionHighlight';
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
   const shouldShowAnswerContent = revealAnswer ?? answered;
   const shouldShowExplanationContent = revealExplanation ?? answered;
+  const answerOptionReview = answerPresentation === 'optionHighlight' && shouldShowAnswerContent
+    ? createAnswerOptionReview(question)
+    : null;
   const referenceAnswer = resolveQuestionReferenceAnswer(question);
   const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
   const shouldShowAnswerBox = (showAnswerPanel ?? answered) && (
@@ -90,7 +97,13 @@ export function QuestionViewer({
         </div>
       )}
       {revealOptions ? (
-        <AnswerControl question={question} selectedAnswers={selectedAnswers} disabled={answered} onChange={onSelectedAnswersChange} />
+        <AnswerControl
+          question={question}
+          selectedAnswers={selectedAnswers}
+          disabled={answered}
+          answerOptionReview={answerOptionReview}
+          onChange={onSelectedAnswersChange}
+        />
       ) : (
         <div className="maskedBlock">选项已遮挡</div>
       )}
@@ -106,6 +119,7 @@ export function QuestionViewer({
           showExplanation={shouldShowExplanationContent}
           defaultActiveKeys={answerPanelDefaultActiveKeys}
           emptyExplanationAction={emptyExplanationAction}
+          hideAnswerSection={Boolean(answerOptionReview)}
         />
       )}
     </article>
@@ -119,6 +133,7 @@ export function QuestionAnswerPanel({
   showExplanation,
   defaultActiveKeys = QUESTION_ANSWER_COLLAPSE_KEYS,
   emptyExplanationAction,
+  hideAnswerSection = false,
 }: {
   question: StudyQuestion;
   selectedAnswers?: string[];
@@ -126,6 +141,7 @@ export function QuestionAnswerPanel({
   showExplanation: boolean;
   defaultActiveKeys?: string[];
   emptyExplanationAction?: ReactNode;
+  hideAnswerSection?: boolean;
 }) {
   const explanationText = question.explanation?.trim() ?? '';
   const explanationHtml = question.explanationHtml?.trim() ?? '';
@@ -172,9 +188,9 @@ export function QuestionAnswerPanel({
       bordered={false}
       defaultActiveKey={defaultActiveKeys}
       items={[
-        { key: 'answer', label: '参考答案', children: answerContent },
+        hideAnswerSection ? null : { key: 'answer', label: '参考答案', children: answerContent },
         { key: 'explanation', label: '答案解析', children: explanationContent },
-      ]}
+      ].filter((item): item is NonNullable<typeof item> => Boolean(item))}
     />
   );
 }
@@ -363,11 +379,13 @@ function AnswerControl({
   question,
   selectedAnswers,
   disabled,
+  answerOptionReview,
   onChange
 }: {
   question: StudyQuestion;
   selectedAnswers: string[];
   disabled: boolean;
+  answerOptionReview?: AnswerOptionReview | null;
   onChange: (answers: string[]) => void;
 }) {
   if (question.type === '填空') {
@@ -409,7 +427,11 @@ function AnswerControl({
           {question.options.map((option) => {
             const checked = selectedAnswers.includes(option.key);
             return (
-              <Checkbox key={option.key} className={checked ? 'selected' : ''} value={option.key}>
+              <Checkbox
+                key={option.key}
+                className={getAnswerOptionClassName(checked, option.key, answerOptionReview)}
+                value={option.key}
+              >
                 <span>
                   {option.key ? `${option.key}. ` : ''}{option.text}
                 </span>
@@ -435,7 +457,11 @@ function AnswerControl({
           const optionValue = question.type === '判断' ? option.text : option.key;
           const checked = selectedRadioValue === optionValue;
           return (
-            <Radio key={option.key} className={checked ? 'selected' : ''} value={optionValue}>
+            <Radio
+              key={option.key}
+              className={getAnswerOptionClassName(checked, option.key, answerOptionReview)}
+              value={optionValue}
+            >
               <span>
                 {option.key && question.type !== '判断' ? `${option.key}. ` : ''}{option.text}
               </span>
@@ -446,6 +472,24 @@ function AnswerControl({
       </MotionList>
     </Radio.Group>
   );
+}
+
+function getAnswerOptionClassName(
+  checked: boolean,
+  optionKey: string,
+  answerOptionReview: AnswerOptionReview | null | undefined,
+): string {
+  const normalizedOptionKey = optionKey.trim().toUpperCase();
+  const reviewClassName = answerOptionReview?.correctOptionKeys.includes(normalizedOptionKey)
+    ? 'answerOptionCorrect'
+    : answerOptionReview?.wrongOptionKeys.includes(normalizedOptionKey)
+      ? 'answerOptionWrong'
+      : '';
+
+  return [
+    checked ? 'selected' : '',
+    reviewClassName,
+  ].filter(Boolean).join(' ');
 }
 
 function ConnectionAnswerControl({

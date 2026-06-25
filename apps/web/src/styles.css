@@ -3883,6 +3883,44 @@ section {
   background: #e9f5f3;
 }
 
+.optionList label.answerOptionCorrect {
+  border-color: rgba(22, 163, 74, 0.5);
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.optionList label.answerOptionWrong {
+  border-color: rgba(225, 29, 72, 0.42);
+  background: #fff1f2;
+  color: #9f1239;
+}
+
+.optionList label.answerOptionCorrect.ant-checkbox-wrapper-disabled > span,
+.optionList label.answerOptionCorrect.ant-radio-wrapper-disabled > span,
+.optionList label.answerOptionWrong.ant-checkbox-wrapper-disabled > span,
+.optionList label.answerOptionWrong.ant-radio-wrapper-disabled > span {
+  color: inherit;
+}
+
+.optionList label.answerOptionCorrect .ant-checkbox-inner,
+.optionList label.answerOptionCorrect .ant-radio-inner {
+  border-color: #16a34a;
+}
+
+.optionList label.answerOptionCorrect .ant-checkbox-checked .ant-checkbox-inner {
+  background: #16a34a;
+}
+
+.optionList label.answerOptionCorrect .ant-radio-checked .ant-radio-inner::after {
+  background: #16a34a;
+}
+
+.optionList label.answerOptionWrong .ant-checkbox-inner,
+.optionList label.answerOptionWrong .ant-radio-inner {
+  border-color: #e11d48;
+  background: #fff7f8;
+}
+
 .connectionAnswerBoard {
   position: relative;
   display: grid;
@@ -6511,6 +6549,34 @@ section {
 .dark .optionList label.selected {
   background: #153c39;
   border-color: #2aa198;
+}
+
+.dark .optionList label.answerOptionCorrect {
+  background: #102219;
+  border-color: rgba(74, 222, 128, 0.55);
+  color: #86efac;
+}
+
+.dark .optionList label.answerOptionWrong {
+  background: #2a1418;
+  border-color: rgba(251, 113, 133, 0.55);
+  color: #fda4af;
+}
+
+.dark .optionList label.answerOptionCorrect .ant-checkbox-inner,
+.dark .optionList label.answerOptionCorrect .ant-radio-inner {
+  border-color: #4ade80;
+}
+
+.dark .optionList label.answerOptionCorrect .ant-checkbox-checked .ant-checkbox-inner,
+.dark .optionList label.answerOptionCorrect .ant-radio-checked .ant-radio-inner::after {
+  background: #4ade80;
+}
+
+.dark .optionList label.answerOptionWrong .ant-checkbox-inner,
+.dark .optionList label.answerOptionWrong .ant-radio-inner {
+  border-color: #fb7185;
+  background: #3b1820;
 }
 
 .dark .connectionSourceItem,

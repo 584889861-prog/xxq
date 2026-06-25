@@ -114,6 +114,10 @@ export type ReferenceAnswerOptionSummary = {
   text: string;
   label: string;
 };
+export type AnswerOptionReview = {
+  correctOptionKeys: string[];
+  wrongOptionKeys: string[];
+};
 
 export function resolveQuestionReferenceAnswer(question: StudyQuestion): string {
   const directReferenceAnswer = question.referenceAnswer?.trim();
@@ -160,6 +164,19 @@ export function createQuestionAnswerKeyPointItems(question: StudyQuestion): stri
     question.chapter ? `章节：${question.chapter}` : '',
     question.tags.length > 0 ? `标签：${question.tags.join('、')}` : '',
   ].filter(Boolean);
+}
+
+export function createAnswerOptionReview(question: StudyQuestion): AnswerOptionReview {
+  const correctOptionKeys = parseOptionKeysFromAnswer(question, resolveQuestionReferenceAnswer(question));
+  const correctOptionKeySet = new Set(correctOptionKeys);
+  const wrongOptionKeys = question.options
+    .map((option) => option.key.trim().toUpperCase())
+    .filter((optionKey) => optionKey && !correctOptionKeySet.has(optionKey));
+
+  return {
+    correctOptionKeys,
+    wrongOptionKeys,
+  };
 }
 
 export function parseOptionKeysFromAnswer(question: StudyQuestion, answer: string): string[] {

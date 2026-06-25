@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { StudyQuestion } from '../api/client';
 import { ANSWER_CHOICE_GROUP_SELECTOR, KEYBOARD_SHORTCUT_IGNORED_TARGET_SELECTOR } from '../appConstants';
 import {
+  createAnswerOptionReview,
   createQuestionAnswerKeyPointItems,
   createReferenceAnswerOptionSummaries,
   isKeyboardEventFromAnswerChoiceControl,
@@ -113,6 +114,23 @@ describe('question helpers', () => {
       '章节：防火墙双机热备',
       '标签：高频、重点',
     ]);
+  });
+
+  it('marks reference options as correct and other options as wrong for answer review', () => {
+    const question = createStudyQuestion({
+      referenceAnswer: 'A，C',
+      options: [
+        createQuestionOption('A', '允许业务流量'),
+        createQuestionOption('B', '阻断业务流量'),
+        createQuestionOption('C', '记录命中日志'),
+        createQuestionOption('D', '关闭安全策略'),
+      ],
+    });
+
+    expect(createAnswerOptionReview(question)).toEqual({
+      correctOptionKeys: ['A', 'C'],
+      wrongOptionKeys: ['B', 'D'],
+    });
   });
 });
 

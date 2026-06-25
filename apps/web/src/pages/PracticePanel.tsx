@@ -1738,6 +1738,7 @@ export function PracticePanel({
             revealExplanation={shouldRevealExplanation}
             revealOptions={shouldRevealOptions}
             answerPanelDefaultActiveKeys={shouldRevealExplanation ? ['answer', 'explanation'] : currentAnswerResult?.isCorrect ? ['answer'] : ['answer', 'explanation']}
+            answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
             emptyExplanationAction={(
               <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
                 {PRACTICE_AI_EXPLANATION_ACTION_LABEL}
