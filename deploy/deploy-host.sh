@@ -12,6 +12,8 @@ NODE_MODULES_OLD="${APP_DIR}/node_modules.old"
 WEB_DIST_CURRENT="${APP_DIR}/apps/web/dist"
 WEB_DIST_NEW="${APP_DIR}/apps/web/dist.new"
 CONNECTION_QUESTION_FIX_SCRIPT="${APP_DIR}/apps/server/dist/scripts/fix-connection-question-options.js"
+QUESTION_EXPLANATION_UPDATE_SCRIPT="${APP_DIR}/apps/server/dist/scripts/apply-question-explanations.js"
+QUESTION_EXPLANATION_UPDATE_FILE="${APP_DIR}/deploy/question-explanation-updates.json"
 BACKUP_DIR=""
 SWAP_STARTED="false"
 REUSE_CURRENT_NODE_MODULES="false"
@@ -133,6 +135,15 @@ apply_connection_question_fix() {
   node "${CONNECTION_QUESTION_FIX_SCRIPT}"
 }
 
+apply_question_explanation_updates() {
+  test -f "${QUESTION_EXPLANATION_UPDATE_SCRIPT}" || fail "missing question explanation update script: ${QUESTION_EXPLANATION_UPDATE_SCRIPT}"
+  test -f "${QUESTION_EXPLANATION_UPDATE_FILE}" || fail "missing question explanation update file: ${QUESTION_EXPLANATION_UPDATE_FILE}"
+
+  log "apply question explanations"
+  cd "${APP_DIR}"
+  QUESTION_EXPLANATION_UPDATE_FILE="${QUESTION_EXPLANATION_UPDATE_FILE}" node "${QUESTION_EXPLANATION_UPDATE_SCRIPT}"
+}
+
 on_error() {
   local exit_code="$?"
   rollback
@@ -227,6 +238,7 @@ if [ -d "${STAGING_DIR}/deploy" ]; then
 fi
 
 apply_connection_question_fix
+apply_question_explanation_updates
 
 log "restart service"
 systemctl start "${SERVICE_NAME}"

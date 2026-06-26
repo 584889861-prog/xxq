@@ -4500,7 +4500,52 @@ section {
 }
 
 .answerExplanationText {
+  display: grid;
+  gap: 10px;
+}
+
+.answerExplanationTextPlain {
   margin: 0;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.answerExplanationSection {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid #cfe9e4;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.answerExplanationSectionTitle {
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dff5ef;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.answerExplanationLines {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.answerExplanationLine {
+  color: #233244;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+
+.answerExplanationLine b {
+  color: #101820;
+  font-weight: 800;
 }
 
 .answerKeyPoints {
@@ -6270,6 +6315,24 @@ section {
   background: #111820;
   border-color: #2d3b48;
   color: #9fb1c3;
+}
+
+.dark .answerExplanationSection {
+  background: rgba(17, 24, 32, 0.74);
+  border-color: #2d3b48;
+}
+
+.dark .answerExplanationSectionTitle {
+  background: rgba(20, 184, 166, 0.16);
+  color: #7dd3c7;
+}
+
+.dark .answerExplanationLine {
+  color: #d7e1ea;
+}
+
+.dark .answerExplanationLine b {
+  color: #f3f7fb;
 }
 
 .dark .releaseMetaItem {
