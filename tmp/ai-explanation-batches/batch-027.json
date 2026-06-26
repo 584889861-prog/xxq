@@ -1,0 +1,231 @@
+{
+  "batch": 27,
+  "questions": [
+    {
+      "questionNumber": 805,
+      "type": "多选",
+      "question": "如图所示是虚拟系统访问根系统的流程，那么以下关于路由配置的描述，正确的是哪些项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "根系统无需配置回程路由。"
+        },
+        {
+          "key": "B",
+          "text": "虚拟系统到根系统的回程路由可以是动态路由， 也可以是静态路由。"
+        },
+        {
+          "key": "C",
+          "text": "虚拟系统到根系统的去程路由只能是静态路由。"
+        },
+        {
+          "key": "D",
+          "text": "根系统到虚拟系统的去程路由可以是动态路由， 也可以是静态路由。"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，C，D",
+      "answerText": "参考答案：B，C，D"
+    },
+    {
+      "questionNumber": 806,
+      "type": "单选",
+      "question": "以下哪一项参数无法在防火墙的带宽通道中进行配置?（单选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "每IP最大带宽"
+        },
+        {
+          "key": "B",
+          "text": "整体最大带宽"
+        },
+        {
+          "key": "C",
+          "text": "整体最大并发连接数限制"
+        },
+        {
+          "key": "D",
+          "text": "源目安全区域"
+        }
+      ],
+      "referenceAnswer": "参考答案：D",
+      "answerText": "参考答案：D"
+    },
+    {
+      "questionNumber": 807,
+      "type": "多选",
+      "question": "IPSec可以通过以下哪些机制进行智能选路?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "带宽利用率"
+        },
+        {
+          "key": "B",
+          "text": "链路优先级"
+        },
+        {
+          "key": "C",
+          "text": "链路质量探测"
+        },
+        {
+          "key": "D",
+          "text": "路由状态"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C",
+      "answerText": "参考答案：A，B，C"
+    },
+    {
+      "questionNumber": 808,
+      "type": "单选",
+      "question": "在渗透测试过程中，以下哪一项工具常被用于端口扫描?（单选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wireshark"
+        },
+        {
+          "key": "B",
+          "text": "Nmap"
+        },
+        {
+          "key": "C",
+          "text": "Aircrack"
+        },
+        {
+          "key": "D",
+          "text": "Tracert"
+        }
+      ],
+      "referenceAnswer": "参考答案：B",
+      "answerText": "参考答案：B"
+    },
+    {
+      "questionNumber": 809,
+      "type": "填空",
+      "question": "使用iMaster NCE-Campus作为Portal 服务器时，在WAC上的Portal 服务器模板中， 设备向Portal服务器主动发送报文时使用的目的端口号应配置___[阿拉伯数字]。（填空题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：50100",
+      "answerText": "参考答案：50100"
+    },
+    {
+      "questionNumber": 810,
+      "type": "填空",
+      "question": "URL 的动作模式分别是严格模式和__模式[标准术语]。（填空题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：松散",
+      "answerText": "参考答案：松散"
+    },
+    {
+      "questionNumber": 811,
+      "type": "单选",
+      "question": "如图所示，某企业通过部署IP-Link来检测链路故障，以下关于该场景的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "防火墙B会从Backup切换到master。"
+        },
+        {
+          "key": "B",
+          "text": "链路故障恢复后，IP-Link 的状态并不会立即变为 UP。"
+        },
+        {
+          "key": "C",
+          "text": "IP-Link 可以检测到非直连链路的故障，所以当图 中链路发生故障，防火墙可以感知。"
+        },
+        {
+          "key": "D",
+          "text": "防火墙发送探测报文后，在2个探测周期(默认为 10s)内未收到响应报文，则认为当前链路发生故障。"
+        }
+      ],
+      "referenceAnswer": "参考答案：D",
+      "answerText": "参考答案：D"
+    },
+    {
+      "questionNumber": 812,
+      "type": "单选",
+      "question": "如图所示，某企业管理员需要配置源端为10.3.0.0/24的部门员工访问外部网络，因为报 文要经过根系统发送到Internet,所以需要配置相关去程的静态路由。那么以下配置中，正确的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "[FW-VSYS_A]ip route-static 0.0.0.00.0.0.0 public"
+        },
+        {
+          "key": "B",
+          "text": "[FW-VSYS_A]ip route-static 0.0.0.00.0.0.0 1.1.1.254"
+        },
+        {
+          "key": "C",
+          "text": "[FW-VSYS_A]ip route-static 0.0.0.00.0.0.0 vpn-instance public"
+        },
+        {
+          "key": "D",
+          "text": "[FW-VSYS_A]ip route-static 0.0.0.00.0.0.0 Virtual-ifi"
+        }
+      ],
+      "referenceAnswer": "参考答案：A",
+      "answerText": "参考答案：A"
+    },
+    {
+      "questionNumber": 813,
+      "type": "单选",
+      "question": "某WLAN 网络的802.1x认证场景中，认证设备上的授权静态ACL配置如下所示，那么以下哪一个网段能够被通过认证的客户访问?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10.1.3.0/24"
+        },
+        {
+          "key": "B",
+          "text": "10.1.2.0/24"
+        },
+        {
+          "key": "C",
+          "text": "10.1.1.0/24"
+        },
+        {
+          "key": "D",
+          "text": "10.1.4.0/24"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 814,
+      "type": "单选",
+      "question": "单包攻击的类型多种多样，以下哪一项攻击属于畸形报文攻击?（单选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tracert攻击"
+        },
+        {
+          "key": "B",
+          "text": "ICMP 重定向攻击"
+        },
+        {
+          "key": "C",
+          "text": "Ping of Death攻击"
+        },
+        {
+          "key": "D",
+          "text": "IP地址扫描攻"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    }
+  ]
+}

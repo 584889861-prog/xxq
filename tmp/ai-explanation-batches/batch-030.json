@@ -1,0 +1,255 @@
+{
+  "batch": 30,
+  "questions": [
+    {
+      "questionNumber": 837,
+      "type": "单选",
+      "question": "以下关于AH和ESP协议的描述，正确的是哪一项?（单选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "都支持加密"
+        },
+        {
+          "key": "B",
+          "text": "都支持NAT 穿越"
+        },
+        {
+          "key": "C",
+          "text": "都验证IP 头部"
+        },
+        {
+          "key": "D",
+          "text": "都支持数据源验证"
+        }
+      ],
+      "referenceAnswer": "参考答案：D",
+      "answerText": "参考答案：D"
+    },
+    {
+      "questionNumber": 838,
+      "type": "多选",
+      "question": "如图所示，某企业在部署AntiDDos时采用BGP 进行引流，以下关于该场景的描述，正确的是哪些项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "Router1 的GE1/0/1接口与清洗设备的GE2/0/1 接 口之间需要建立引流通道，GE2/0/1 为清洗口，GE2/0/2为回注口"
+        },
+        {
+          "key": "B",
+          "text": "清洗设备的清洗口GE2/0/1 与Router1 的接口"
+        },
+        {
+          "key": "C",
+          "text": "GE1/0/1建立BGPPeer,Router1 把生成的UNR 路由通过BGP 发布给清洗设备"
+        },
+        {
+          "key": "D",
+          "text": "Router1上会生成一条32位主机UNR路由当到达防护对象IP地址1.1.1.1/32的流量发生异常时，管理中心自动下发一条引流任务到清洗设备"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C，D",
+      "answerText": "参考答案：A，B，C，D"
+    },
+    {
+      "questionNumber": 839,
+      "type": "多选",
+      "question": "某管理员日常运维查看Eth-Trunk接口配置信息如下，以下关于该配置信息的描述，正确的是哪些项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "该Eth-Trunk接口处于UP状态，能够正常转发流量"
+        },
+        {
+          "key": "B",
+          "text": "该Eth-Trunk接口中处于Up状态的成员接口数为1"
+        },
+        {
+          "key": "C",
+          "text": "该接口根据流进行负载分担"
+        },
+        {
+          "key": "D",
+          "text": "该接口模式是LACP模式"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C",
+      "answerText": "参考答案：A，B，C"
+    },
+    {
+      "questionNumber": 840,
+      "type": "多选",
+      "question": "如图所示，某企业管理员为提高网络可靠性，将企业分支通过两条链路与企业总部建立 IPSec 连接形成两条主备链路。以下关于该场景的描述，正确的是哪些项? （多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正常情况下主备链路同时建立IPSec 隧道，以供切换"
+        },
+        {
+          "key": "B",
+          "text": "防火墙B的两个物理接口上需要应用不同的IPSec安全策略"
+        },
+        {
+          "key": "C",
+          "text": "防火墙A上只需要创建一个IPSec安全策略，并应用在物理接口上"
+        },
+        {
+          "key": "D",
+          "text": "防火墙A上需要创建两个Tunnel接口，并借用同一个物理接口的IP地址"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，D",
+      "answerText": "参考答案：B，D"
+    },
+    {
+      "questionNumber": 841,
+      "type": "多选",
+      "question": "IPSec 安全传输数据的前提是在IPSec对等体之间成功建立安全联盟，以下关于通过 IKE方式建立IPSec SA的描述，正确的是哪些项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "SPI 取值需要手工配置"
+        },
+        {
+          "key": "B",
+          "text": "安全系数没有手工方式高"
+        },
+        {
+          "key": "C",
+          "text": "密钥通过DH 算法生成、动态刷新"
+        },
+        {
+          "key": "D",
+          "text": "生存周期由双方的生存周期参数控制"
+        }
+      ],
+      "referenceAnswer": "参考答案：C，D",
+      "answerText": "参考答案：C，D"
+    },
+    {
+      "questionNumber": 842,
+      "type": "多选",
+      "question": "带宽资源分为入方向带宽、出方向带宽和整体带宽三类，作为管理员必须需要分清这三 种带宽资源的区别，防止部署策略时弄错流量方向，那么以下关于带宽资源的描述，正确的是哪些项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "整体流量：虚拟系统的全部流量=入方向流量+出方向流量"
+        },
+        {
+          "key": "B",
+          "text": "入方向流量：从公网接口流向私网接口的流量，受入方向带宽的限制"
+        },
+        {
+          "key": "C",
+          "text": "整体流量：私网接口到私网接口的流量+公网接口到公网接口的流量"
+        },
+        {
+          "key": "D",
+          "text": "出方向流量：从私网接口流向公网接口的流量，受出方向带宽的限制"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，D",
+      "answerText": "参考答案：A，B，D"
+    },
+    {
+      "questionNumber": 843,
+      "type": "多选",
+      "question": "802.1x 认证是一种基于端口的网络接入控制协议，以下关于该协议的描述，正确的是哪一项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "基用户可以主动下线，也可以被管理员强制下线"
+        },
+        {
+          "key": "B",
+          "text": "802.1x协议的认证报文和数据报文通过逻辑接口分离"
+        },
+        {
+          "key": "C",
+          "text": "802.1x协议只能适用于有线用户接入858"
+        },
+        {
+          "key": "D",
+          "text": "网络接入设备通常为支持802.1X 协议的网络设备，它为客户端提供接入局域网的端口，该端口只能是物理端口"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B",
+      "answerText": "参考答案：A，B"
+    },
+    {
+      "questionNumber": 844,
+      "type": "多选",
+      "question": "防火墙双机热备支持主备备份和负载分担两种工作模式，以下关于这两种工作模式的原 理描述，正确的是哪些项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "主备备份组网下，配置命令由主用设备备份到备用设备"
+        },
+        {
+          "key": "B",
+          "text": "负载分担组网下，配置命令是两台设备之间相互备份"
+        },
+        {
+          "key": "C",
+          "text": "主备备份组网下，会话信息由备用设备备份到主用设备"
+        },
+        {
+          "key": "D",
+          "text": "负载分担组网下，会话信息是两台设备之间相互备份"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，D",
+      "answerText": "参考答案：A，D"
+    },
+    {
+      "questionNumber": 845,
+      "type": "多选",
+      "question": "以下关于GRE over IPSec的描述，正确的是哪些项?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "GRE over IPSec仅支持传输模式"
+        },
+        {
+          "key": "B",
+          "text": "GRE over IPSec可以封装广播报文"
+        },
+        {
+          "key": "C",
+          "text": "当网关之间采用GRE over IPSec连接时，先进行 GRE 封装，再进行IPSec 封装"
+        },
+        {
+          "key": "D",
+          "text": "GRE over IPSec可以对收到数据的源进行认证"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，C，D",
+      "answerText": "参考答案：B，C，D"
+    },
+    {
+      "questionNumber": 846,
+      "type": "多选",
+      "question": "管理员可以在AntiDDos 防御设备上部署过滤器实现静态过滤，当协议匹配到定义的特征 时便会执行相关动作，那么管理员可以配置以下哪些动作对匹配的报文进行处理?（多选题）",
+      "options": [
+        {
+          "key": "A",
+          "text": "黑名单"
+        },
+        {
+          "key": "B",
+          "text": "源探测"
+        },
+        {
+          "key": "C",
+          "text": "源限速"
+        },
+        {
+          "key": "D",
+          "text": "丢弃"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C，D",
+      "answerText": "参考答案：A，B，C，D"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "batch": 5,
+  "questions": [
+    {
+      "questionNumber": 545,
+      "type": "多选",
+      "question": "在如图所示的组网中，Web服务器未配置访问外网的缺省网关，为保证外网用户通过NAT Server正常访问Web服务器，以下关于防火墙的配置规划，正确的有哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "需要在防火墙上配置Untrust到DWZ方向的源IAT，将外网用户访问Web服务器的数据包的源地址转换为192.168.1.1"
+        },
+        {
+          "key": "B",
+          "text": "需要在防火墙上为外网用户配置destination-nat，将访问web服务器的公网地址转换成内网地址"
+        },
+        {
+          "key": "C",
+          "text": "需要在防火墙配置DW2到Untrust方向的源IAT，让7e6服务器可以访问外网，这样Web服务器回应报文才能返回到外网用户"
+        },
+        {
+          "key": "D",
+          "text": "需要在防火墙上配置NAT Server，保证外网用户能够通过访间202.20.1.5访间Web服务器"
+        }
+      ],
+      "referenceAnswer": "参考答案：C，D",
+      "answerText": "参考答案：C，D"
+    },
+    {
+      "questionNumber": 546,
+      "type": "单选",
+      "question": "某企业在数据中心部署VXLAN实现大二层网络，VTEP作为VXLAN的隧道端点，用于VLAN报文的封装和解封装。以下关于VTEP的描述，正确的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "VTEP作为VXLAN的隧道端点，实现报文的封装和解封装，每一个NVE交换机有且只有一个VTEP"
+        },
+        {
+          "key": "B",
+          "text": "VTEP IP地址封装在VNI中，用于VXLAN报文的封装和解封装"
+        },
+        {
+          "key": "C",
+          "text": "VTEP与物理网络相连，分配有物理网络的IP地址，该地址与虚拟网络无关"
+        },
+        {
+          "key": "D",
+          "text": "两个VTEP可以确定一条VXLAN隧道，两个NVE间的每个VNI都会在VTEP间创建一条VXLAN隧道"
+        }
+      ],
+      "referenceAnswer": "参考答案：A",
+      "answerText": "参考答案：A"
+    },
+    {
+      "questionNumber": 547,
+      "type": "单选",
+      "question": "以下关于VXLAN报文格式的描述，正确的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "VXLAN通过24比特的VMI字段可以支持多达16M的海量租户"
+        },
+        {
+          "key": "B",
+          "text": "VXLAN报文内层的目的IP地址为远端VTEP的IP地址"
+        },
+        {
+          "key": "C",
+          "text": "VXLAN报文外层的目的IP地址为远端虚拟机的IP地址"
+        },
+        {
+          "key": "D",
+          "text": "VXLAN中的UDP目的端口号是通过哈希算法计算出来的"
+        }
+      ],
+      "referenceAnswer": "参考答案：A",
+      "answerText": "参考答案：A"
+    },
+    {
+      "questionNumber": 548,
+      "type": "多选",
+      "question": "某租户为保障云上Web应用的持续可用，决定采购云WAF对云端网站进行安全防护。基于网站部署位置和架构的不同，可以将网站接入WAF的模式分为多种，以下哪些网站接入模式是华为云WAF可支持的?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ELB模式"
+        },
+        {
+          "key": "B",
+          "text": "独享模式"
+        },
+        {
+          "key": "C",
+          "text": "混杂模式"
+        },
+        {
+          "key": "D",
+          "text": "云模式"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，D",
+      "answerText": "参考答案：B，D"
+    },
+    {
+      "questionNumber": 549,
+      "type": "多选",
+      "question": "某企业在数据中心已有的underlay网络上部署VXLAN,构建虚拟的大二层网络。其中NVE作为虚拟边缘节点实现报文的封装及解封装，以下关于NVE部署模式的描述，正确的有哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "软件模式下，所有的NVE都部署在vSwitch上，所有VLAN报文的封装与解封装都在vSwitch上进行"
+        },
+        {
+          "key": "B",
+          "text": "混合模式下，在vSwitch和硬件设备上都有可能会进行VXLAN报文的封装与解封装，具体需要根据部署的节点位置来确定"
+        },
+        {
+          "key": "C",
+          "text": "混合模式下，可以根据NVE节点的负载利用率，实现NVE在硬件设备和vSwitch上自动切换"
+        },
+        {
+          "key": "D",
+          "text": "硬件模式下，所有的NVE都部署在支持NVE的硬件设备上，所有VXLAN报文的封装与解封装都在硬件设备上进行"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，D",
+      "answerText": "参考答案：A，B，D"
+    },
+    {
+      "questionNumber": 550,
+      "type": "多选",
+      "question": "以下关于HiSec Insight与IPS联动的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "当流量到达HiSec Insight系统后，流探针可以对流量进行应用层协议解析"
+        },
+        {
+          "key": "B",
+          "text": "IPS会实时向Hisec Insight发送日志，反馈IPS阻断恶意流量的统计信息，以便HiSec Insight在安全事件统计界面展现IPS对恶意流量的阻断情况"
+        },
+        {
+          "key": "C",
+          "text": "业务流量通过交换机镜像给HiSecInsight系统"
+        },
+        {
+          "key": "D",
+          "text": "当HiSec Insight检测模块检测到恶意会话威胁事件时，会根据威胁事件的类型去匹配联动策略"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C，D",
+      "answerText": "参考答案：A，B，C，D"
+    },
+    {
+      "questionNumber": 551,
+      "type": "多选",
+      "question": "某企业在网络中部署诱捕系统，系统中由诱捕探针感知可疑行为，并将可疑流量诱骗到诱捕器进行深度交互，从而了解黑客的真实意图，保护业务网络。其中诱捕探针除了能够实现可疑流量引流外，还具备以下哪些功能?",
+      "options": [
+        {
+          "key": "A",
+          "text": "诱捕器完成攻击行为确认后，诱捕探针支持完成可疑流量清洗"
+        },
+        {
+          "key": "B",
+          "text": "感知内网扫描行为，并进行记录和分析"
+        },
+        {
+          "key": "C",
+          "text": "主动探测子网内业务IP在线情况，防止未在线IP被黑客利用"
+        },
+        {
+          "key": "D",
+          "text": "诱捕探针确认攻击行为后，主动构造应答报文，做出网络层诱骗"
+        }
+      ],
+      "referenceAnswer": "参考答案：C，D",
+      "answerText": "参考答案：C，D"
+    },
+    {
+      "questionNumber": 552,
+      "type": "单选",
+      "question": "某企业租用云计算服务提供商的云主机部署Web服务，企业网站在对外提供服务的过程中，以下哪一项不属于敏感信息?",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户的账号余额和交易记录"
+        },
+        {
+          "key": "B",
+          "text": "Web访问页面中显示的用户登录名"
+        },
+        {
+          "key": "C",
+          "text": "服务器配置文件包含的端口号"
+        },
+        {
+          "key": "D",
+          "text": "报错页面中的具体文件路径"
+        }
+      ],
+      "referenceAnswer": "参考答案：B",
+      "answerText": "参考答案：B"
+    },
+    {
+      "questionNumber": 553,
+      "type": "单选",
+      "question": "某企业的信息系统经常遭受黑客攻击，公司通过购买专业的安全公司相关服务对自己的系统进行安全评估和针对性安全加固，经分析评估得知，该企业运行的业务服务器上存在Rootkit进程。以下关于Rootkit的描述，正确的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rootkit是多个恶意软件的集合"
+        },
+        {
+          "key": "B",
+          "text": "Rootkit是一种攻击载荷"
+        },
+        {
+          "key": "C",
+          "text": "Rootkit会破坏系统的完整性"
+        },
+        {
+          "key": "D",
+          "text": "Rootkit主要用来实现持久化目的"
+        }
+      ],
+      "referenceAnswer": "参考答案：D",
+      "answerText": "参考答案：D"
+    },
+    {
+      "questionNumber": 554,
+      "type": "单选",
+      "question": "当企业管理员发现网络受到攻击，可以根据用户的IP地址和邮箱等条件查找到对应的用户信息进行溯源，以便快速定位攻击源。以下关于HiSec Insight用户导入方式的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "同步用户是系统立即或周期性地自动从SFTP服务器同步用户信息"
+        },
+        {
+          "key": "B",
+          "text": "为了方便用户的管理，一个用户只能添加到指定的用户组"
+        },
+        {
+          "key": "C",
+          "text": "手工导入用户是管理员将用户信息填入到用户文件中，然后将用户文件导入到系统中"
+        },
+        {
+          "key": "D",
+          "text": "创建的用户为管理员直接在系统中手工创建的每一个用户"
+        }
+      ],
+      "referenceAnswer": "参考答案：B",
+      "answerText": "参考答案：B"
+    }
+  ]
+}

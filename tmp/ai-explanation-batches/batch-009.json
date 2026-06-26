@@ -1,0 +1,195 @@
+{
+  "batch": 9,
+  "questions": [
+    {
+      "questionNumber": 585,
+      "type": "单选",
+      "question": "如图所示，某企业通过部署BFD来检测设备间故障，以下关于该场景的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BFD报文的目的端口号是3784"
+        },
+        {
+          "key": "B",
+          "text": "安全设备如果不放行UDP报文，则无法使用BFD检测"
+        },
+        {
+          "key": "C",
+          "text": "BDF比普通协议能够更快速感知链路故障，并在出现故障时通知上层协议"
+        },
+        {
+          "key": "D",
+          "text": "如果路由器不支持BFD功能，则无法使用BFD来检测链路"
+        }
+      ],
+      "referenceAnswer": "参考答案：D",
+      "answerText": "参考答案：D"
+    },
+    {
+      "questionNumber": 586,
+      "type": "判断",
+      "question": "管理员在创建防火墙的虚拟系统时，需要合理分配资源，避免因某个虚拟系统占用过多的资源，导致其他虚拟系统无法获取资源或业务无法正常运行，但是某些特殊资源是所有虚拟系统共享，不支持用户手动分配。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 587,
+      "type": "判断",
+      "question": "防火墙上存在根系统和虚拟系统两种类型的虚拟系统，其中根系统需要由管理员手工创建和配置，用于管理其他虚拟系统，并为虚拟系统间的通信提供服务。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：错",
+      "answerText": "参考答案：错"
+    },
+    {
+      "questionNumber": 588,
+      "type": "判断",
+      "question": "防火墙启用虚拟系统后，设备上已有的管理员将成为根系统的管理员，但是为了保障系统安全，根系统管理员的管理权限和认证方式在首次登录时需要进行重新设置。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：错",
+      "answerText": "参考答案：错"
+    },
+    {
+      "questionNumber": 589,
+      "type": "单选",
+      "question": "以下关于防火墙中父子策略配置带宽通道限制的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "子策略的最大带宽不能大于父策略"
+        },
+        {
+          "key": "B",
+          "text": "同一组父子策略中，限流方式只能同时为“分别设置上下行带宽”或者“设置总带宽”，二者不能共同存在"
+        },
+        {
+          "key": "C",
+          "text": "子策略的连接数限制不能小于父策略"
+        },
+        {
+          "key": "D",
+          "text": "同一组父子策略中，不能引用同一个带宽通道"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 590,
+      "type": "填空",
+      "question": "带宽通道被带宽策略引用后，整体最大带宽、整体保证带宽和整体最大连接数就会在带宽策略中起作用，其工作方式包括两种:策略___和策略共享。(中文术语)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：独占",
+      "answerText": "参考答案：独占"
+    },
+    {
+      "questionNumber": 591,
+      "type": "判断",
+      "question": "某企业为防止员工使用P2P、在线视频等应用占用企业带宽资源，可以通过配额控制策略来限定员工的上网流量和时间。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 592,
+      "type": "判断",
+      "question": "丢包率、时延和抖动是防火墙衡量链路质量的重要参数，但是如果多条链路的丢包率、时延、抖动各不相同，则防火墙无法判断哪条链路质量最高。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：错",
+      "answerText": "参考答案：错"
+    },
+    {
+      "questionNumber": 593,
+      "type": "判断",
+      "question": "防火墙ISP选路是基于ISP路由的选路方式，通过批量生成到运营商网络的ISP路由实现访问特定ISP网络的报文都从相应的出接口转发。由于需要绑定特定ISP链路，该功能无法结合其他智能选路功能一起使用。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：错",
+      "answerText": "参考答案：错"
+    },
+    {
+      "questionNumber": 594,
+      "type": "单选",
+      "question": "某公司想要部署IPSec在公司总部和分支之间传输视频会议等组播业务，可以通过以下哪一项模式进行封装?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GRE over IPsec"
+        },
+        {
+          "key": "B",
+          "text": "IPsec over GRE"
+        },
+        {
+          "key": "C",
+          "text": "L2TP over IPsec"
+        },
+        {
+          "key": "D",
+          "text": "DHCP over IPSec"
+        }
+      ],
+      "referenceAnswer": "参考答案：A",
+      "answerText": "参考答案：A"
+    }
+  ]
+}

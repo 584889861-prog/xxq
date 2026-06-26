@@ -1,0 +1,1530 @@
+{
+  "batch": 10,
+  "questions": [
+    {
+      "questionNumber": 586,
+      "type": "判断",
+      "question": "管理员在创建防火墙的虚拟系统时，需要合理分配资源，避免因某个虚拟系统占用过多的资源，导致其他虚拟系统无法获取资源或业务无法正常运行，但是某些特殊资源是所有虚拟系统共享，不支持用户手动分配。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 587,
+      "type": "判断",
+      "question": "防火墙上存在根系统和虚拟系统两种类型的虚拟系统，其中根系统需要由管理员手工创建和配置，用于管理其他虚拟系统，并为虚拟系统间的通信提供服务。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 588,
+      "type": "判断",
+      "question": "防火墙启用虚拟系统后，设备上已有的管理员将成为根系统的管理员，但是为了保障系统安全，根系统管理员的管理权限和认证方式在首次登录时需要进行重新设置。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 589,
+      "type": "单选",
+      "question": "以下关于防火墙中父子策略配置带宽通道限制的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "子策略的最大带宽不能大于父策略",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "同一组父子策略中，限流方式只能同时为“分别设置上下行带宽”或者“设置总带宽”，二者不能共同存在",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "子策略的连接数限制不能小于父策略",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "同一组父子策略中，不能引用同一个带宽通道",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：C",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 590,
+      "type": "填空",
+      "question": "带宽通道被带宽策略引用后，整体最大带宽、整体保证带宽和整体最大连接数就会在带宽策略中起作用，其工作方式包括两种:策略___和策略共享。(中文术语)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：独占",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 591,
+      "type": "判断",
+      "question": "某企业为防止员工使用P2P、在线视频等应用占用企业带宽资源，可以通过配额控制策略来限定员工的上网流量和时间。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 592,
+      "type": "判断",
+      "question": "丢包率、时延和抖动是防火墙衡量链路质量的重要参数，但是如果多条链路的丢包率、时延、抖动各不相同，则防火墙无法判断哪条链路质量最高。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 593,
+      "type": "判断",
+      "question": "防火墙ISP选路是基于ISP路由的选路方式，通过批量生成到运营商网络的ISP路由实现访问特定ISP网络的报文都从相应的出接口转发。由于需要绑定特定ISP链路，该功能无法结合其他智能选路功能一起使用。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 594,
+      "type": "单选",
+      "question": "某公司想要部署IPSec在公司总部和分支之间传输视频会议等组播业务，可以通过以下哪一项模式进行封装?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GRE over IPsec",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "IPsec over GRE",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "L2TP over IPsec",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "DHCP over IPSec",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：A",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 595,
+      "type": "判断",
+      "question": "某企业有多个分支，总部采用了点到多点IPSecVPN与多个分支建立连接。如果各个分支之间需要通信，必须经由总部节点转发。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 596,
+      "type": "判断",
+      "question": "IPSec VPN在NAT穿越场景中，AH和ESP都支持NAT穿越，但是都需要用额外端口来支持NAT转换。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 597,
+      "type": "单选",
+      "question": "NAT穿越会话保活机制是NAT内侧设备会定期发送NAT Keepalive报文，保证中间NAT设备上的源NAT会话不老化，默认情况下NAT Keepalive报文时间间隔为多少秒?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "5",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "20",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 598,
+      "type": "判断",
+      "question": "IPSec可以通过Tunnel接口实现多条链路的冗余备份，而且与主备链路冗余备份相比，配置更简单，流量切换速度更快。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对 A（通过Tunnel接口进行链路冗余备份可以实现多条链路的冗余备份，而且与主备链路冗余备份相比，配置更简单，流量切换速度更快。）",
+      "explanation": "A（通过Tunnel接口进行链路冗余备份可以实现多条链路的冗余备份，而且与主备链路冗余备份相比，配置更简单，流量切换速度更快。）"
+    },
+    {
+      "questionNumber": 599,
+      "type": "单选",
+      "question": "SSL VPN的核心功能就是Web代理，以便出差员工可以访问内网Web服务器资源。以下关于该功能的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "如果使用Web改写模式，则需要依赖IE控件使用",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "如果使用Web Link模式，防火墙会直接转发相应的报文，不做任何修改",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "Web Link模式比Web改写模式效率高，因为Web Link少了加密和适配的环节",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "如果使用Web改写模式，可以隐藏内网服务器的真实地址",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：A",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 600,
+      "type": "判断",
+      "question": "IPSec VPN相较于SSL VPN能够更好的支持支持手机、PAD等多样化终端接入，适用于出差场景。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 601,
+      "type": "判断",
+      "question": "某企业部署AntiDDoS组网，为了使检测中心正常检测流量，只能通过流量镜像的方式将流量复制到检测中心，否则无法正常保障企业流量安全。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错 B（还有分光方式）",
+      "explanation": "B（还有分光方式）"
+    },
+    {
+      "questionNumber": 602,
+      "type": "单选",
+      "question": "以下哪一项攻击是特殊报文攻击?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IP分片报文攻击",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "Smurf攻击",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "TCP报文标志位攻击",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "ICMP不可达报文",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 603,
+      "type": "单选",
+      "question": "当企业管理员配置了安全策略且配置了DNS过滤配置文件时，流量命中安全策略后，DNS过滤会首先进行以下哪一项处理?",
+      "options": [
+        {
+          "key": "A",
+          "text": "匹配黑名单",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "匹配重定向",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "匹配预定义分类",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "匹配自定义分类",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：A",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 604,
+      "type": "单选",
+      "question": "某企业内部员工收到的邮件中携带了伪装成excel文件的exe可执行程序附件，导致电脑系统被感染，为防止此类情况再次发生，可以部署以下哪一项内容安全过滤技术?",
+      "options": [
+        {
+          "key": "A",
+          "text": "文件过滤",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "内容过滤",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "应用行为",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "邮件过滤",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：A 文件过滤是一种根据文件类型对文件进行过滤的安全机制。防火墙通过识别自身传输的文件类型，可以实现对特定类型的文件进行阻断或告警。 文件过滤通过阻断特定类型的文件传输，可以降低内部网络执行恶意代码和感染病毒的风险，还可以防止员工将公司机密文件泄漏到互联网。",
+      "explanation": "文件过滤是一种根据文件类型对文件进行过滤的安全机制。防火墙通过识别自身传输的文件类型，可以实现对特定类型的文件进行阻断或告警。 文件过滤通过阻断特定类型的文件传输，可以降低内部网络执行恶意代码和感染病毒的风险，还可以防止员工将公司机密文件泄漏到互联网。"
+    },
+    {
+      "questionNumber": 605,
+      "type": "判断",
+      "question": "防火墙内容过滤的关键字检测是内容过滤时设备需要识别的内容，需要管理员定义的需要识别的关键字比如:身份证号、银行卡号、信用卡号等，但是仅支持管理员以文本文档逐个手工敲入，工作量大且容易出错，不便于管理。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 606,
+      "type": "判断",
+      "question": "URL是互联网上网络资源的标识符，具有唯一性，以便可以快速定位或者标识这些资源。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 607,
+      "type": "判断",
+      "question": "某企业想要提高员工工作效率，不允许员工在工作时间段访问某些网页资源，管理员可以通过防火墙URL过滤功能来实现该需求。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 608,
+      "type": "判断",
+      "question": "为了降低员工无意间下载恶意文件，导致感染病毒的风险，可以通过设置文件过滤功能进行识别，但是该功能不支持识别员工上传的文件类型，因此仍然存在安全隐患。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 609,
+      "type": "判断",
+      "question": "如果某企业采用POP3作为邮件传输协议，那么在使用POP3时，客户端软件会将所有未阅读邮件下载到计算机，并且邮件服务器会删除该邮件。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 610,
+      "type": "单选",
+      "question": "以下关于渗透测试的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "某些特殊行业的系统上线前一般需要经过渗透测试，以便及时发现系统内部和外部潜在的安全风险",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "渗透测试目的是防御，安全专家针对漏洞产生的原因进行分析，提出修复建议，以防御恶意攻击者的攻击",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "工程师可以未经授权进行测试，通过这种突击手段可以更好的检测系统的脆弱性和漏洞，但仅限工程师针对所属企业",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "渗透测试是实施安全评估的具体手段，不同的行业、不同的评估对象使用的渗透测试方法区别较大",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：C",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 611,
+      "type": "填空",
+      "question": "某企业购买了IPS设备，但是想仅用于安全事件审计和攻击行为分析，不做任何阻断攻击，工程师根据需求推荐按照___方式进行检测部署。(中文标准术语)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：二层旁路检测部署",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 612,
+      "type": "判断",
+      "question": "工程师在日常运维过程中可以通过netstat命令查看操作系统的网络连接状况，比如可以显示当前系统上正在监听的端口，这对于监视系统上运行的网络服务和应用程序非常有用，可以帮助管理员及时发现并解决端口冲突或者异常监听的问题。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 613,
+      "type": "单选",
+      "question": "如图所示是802.1X认证系统，关于该系统的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "客户端必须支持局域网上的可扩展认证协议EAPoL",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "认证服务器用于实现对用户进行认证、授权和计费，通常为RADIUS服务器",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "802.1X系统为典型的B/S架构，可以通过浏览器进行认证",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "接入设备通常为支持802.1X协议的网络设备，它为客户端提供接入局域网的端口，该端口可以是物理端口，也可以是逻辑端口",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：C",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 614,
+      "type": "单选",
+      "question": "某小型创业型公司想部署身份认证从而保障内网安全，但是资金有限。那么管理员可以部署以下哪一种认证来满足该小型企业的需求?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AD",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "本地认证",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "HWACACS",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "RADIUS",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：B",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 615,
+      "type": "判断",
+      "question": "某企业想采用LDAP进行认证，但是企业内部部分设备不支持直接与LDAP服务器进行交换，华为工程师建议可以通过部署iMaster NCE-Campus作为客户端同步LDAP服务器上的用户信息，进行用户认证。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 616,
+      "type": "判断",
+      "question": "HWTACACS是一种集中式的信息交互协议，因此提供的认证、授权和计费服务只能在同一个服务器上集中部署。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 617,
+      "type": "判断",
+      "question": "LDAP认证中，LDAP客户端是通过明文方式发送用户的密码到LDAP服务器，存在安全风险。为此，可将Kerberos协议集成到LDAP认证过程中，利用Kerberos协议的对称密钥体制来提高密码传输的安全性。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 618,
+      "type": "单选",
+      "question": "802.1X认证支持EAP终结和EAP中继两种认证方式，以下关于这两种认证方式的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "EAP终结方式下对接入设备的要求较高，接入设备需通过标准的RADIUS协议对客户端认证信息进行封装",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "EAP中继方式下认证服务器必须支持EAP",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "EAP终结方式与EAP中继方式的认证流程相比，不同之处在于EAP认证方法的协商",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "EAP终结和EAP中继两种方式下，均支持EAP-TLS、EAP-TTLS、EAP-PEAP、MD5-Challenge等认证方式",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 619,
+      "type": "判断",
+      "question": "IP-Link可以检测到非直连链路的故障，其中ARP探测模式既可以探测二层网络的连通性，也可以探测三层网络的连通性，大大提高了网络的可靠性。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 620,
+      "type": "单选",
+      "question": "以下哪一种带宽引用方式能满足所有引用带宽通道的带宽策略都共同受到该带宽通道的约束，并共享最大带宽资源?",
+      "options": [
+        {
+          "key": "A",
+          "text": "动态均分",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "策略共享",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "策略独占",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "带宽复用",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：B",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 621,
+      "type": "单选",
+      "question": "以下关于智能选路的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "智能选路不支持IPv6流量",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "智能选路中的智能DNS功能受License控制",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "智能选路可以解决出站问题，不支持入站智能选路",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "智能选路可以解决某些带宽大的链路空闲、某些带宽小的链路拥塞的情况",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：C",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 622,
+      "type": "单选",
+      "question": "防火墙全局选路策略有多重负载分担模式，以下哪一种不是全局选路策略能支持的模式?",
+      "options": [
+        {
+          "key": "A",
+          "text": "根据链路权重负载分担",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "根据链路质量负载分担",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "根据链路带宽负载分担",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "根据报文优先级负载分担",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 623,
+      "type": "判断",
+      "question": "在IPSec VPN建立过程中，第一阶段先建立IPSec SA，IPSec SA阶段产生的密钥是为了保护IKE SA的建立，IKE SA阶段产生的密钥是为了保护业务数据流。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 624,
+      "type": "单选",
+      "question": "某企业分支网关之间需要建立IPSec隧道，发现两台网关中间存在NAT设备，那么报文的端口号应该转换成以下哪一项以便支持NAT转换?",
+      "options": [
+        {
+          "key": "A",
+          "text": "800",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "4600",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "5120",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "4500",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 625,
+      "type": "单选",
+      "question": "ESP协议的IP协议号是以下哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "50",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "49",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "51",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "57",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：A",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 626,
+      "type": "单选",
+      "question": "IPSec是基于定义的感兴趣流触发对特定数据的保护，以下关于路由方式匹配感兴趣流的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IPSec虚拟隧道接口是一种三层逻辑接口",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "通过路由将需要IPSec保护的数据流引到虚拟隧道接口，不需使用ACL定义待加/解密的流量特征",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "该方式不支持动态路由协议",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "所有路由到IPSec虚拟隧道接口的报文都进行IPSec保护",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：C",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 627,
+      "type": "判断",
+      "question": "SSL VPN只能支持基于TCP的流量传输，无法支持基于UDP的业务。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 628,
+      "type": "单选",
+      "question": "在部署SSL VPN时，企业内部无法通过端口转发方式提供以下哪一项应用服务?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Email",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "FTP",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "Telnet",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "TFTP",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 629,
+      "type": "单选",
+      "question": "虚拟网关是移动办公用户通过SSLVPN访问企业内网资源的统一入口，以下关于虚拟网关的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "一台防火墙设备可以创建多个虚拟网关，虚拟网关之间相互独立，互不影响",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "在部署独占性虚拟网关时，如果不同虚拟系统下独占域名，可以通过各自域名来访问SSL VPN登录界面",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "用户通过IE内核浏览器登录虚拟网关使用SSL VPN业务时，需要下载并安装ActiveX控件",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "在部署共享型虚拟网关时，由于使用相同的IP和端口，所以不需要使用不同的访问路径来区分不同的内网资源",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 630,
+      "type": "判断",
+      "question": "某企业的服务器遭受了大量DDoS攻击，可以通过部署CDN缓存技术来保障服务的安全性，从而防止信息泄露。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 631,
+      "type": "判断",
+      "question": "AntiDDoS是华为自主研发并用于保障企业安全的检测机制，其中清洗中心负责对流量进行检测，并将告警信息及时上报管理中心进行处理。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 632,
+      "type": "单选",
+      "question": "管理员想要使用正则表达去匹配URL:www.example.com/sport/cn/index.php?，那么以下哪一项书写能匹配该URL?",
+      "options": [
+        {
+          "key": "A",
+          "text": "*sport/cn*",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "*html",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "*index.asp",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "www.example.com.cn*",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：A",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 633,
+      "type": "判断",
+      "question": "垃圾邮件一般只会占满用户存储空间，没有其他实质性危害，因此企业如果没有配置邮件过滤也不会影响内网安全。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 634,
+      "type": "单选",
+      "question": "某企业管理员在防火墙上配置了内容过滤功能，想要阻断包含特定关键字的内容在安全区域间的传输。但是内网用户在使用时发现不包含关键字的内容也无法正常传输。那么以下哪一项不是造成此类情况的可能原因?",
+      "options": [
+        {
+          "key": "A",
+          "text": "内容过滤配置文件配置错误",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "内容过滤规则的“动作”为“告警”",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "流量没有匹配正确的安全策略",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "流量被其他内容安全功能阻断",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：B",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 635,
+      "type": "判断",
+      "question": "某企业管理员误将业务流量牵引到WAF设备上，由于WAF只能处理HTTP协议，所以会导致业务不通。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 636,
+      "type": "单选",
+      "question": "“网络攻击链”将网络攻击的生命周期分为了七个阶段，为了使目标达成，攻击者首先会从以下哪一步开始?",
+      "options": [
+        {
+          "key": "A",
+          "text": "研究目标，获取目标信息",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "制作针对网络漏洞的武器，即载荷",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "在目标主机中安装木马等工具，获得访问权限",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "攻击者连接并操纵目标主机，获得持续控制权限",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：A",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 637,
+      "type": "单选",
+      "question": "防火墙设备部分日志输出时受安全策略控制，以下哪一项日志信息会受到安全策略的控制?",
+      "options": [
+        {
+          "key": "A",
+          "text": "丢包日志",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "会话日志",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "Dataflow格式的业务日志",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "系统日志",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：B B（安全策略中可以设置是否开启“记录会话日志”）",
+      "explanation": "B（安全策略中可以设置是否开启“记录会话日志”）"
+    },
+    {
+      "questionNumber": 638,
+      "type": "判断",
+      "question": "某企业交换机遭受黑客攻击，导致业务无法正常运行，运维工程师可以通过系统日志来进行攻击溯源，从而帮助工程师后续进行防范整改和优化。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 639,
+      "type": "单选",
+      "question": "AAA作为网络安全的一种管理机制不包含以下哪一项访问控制?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accounting(计费)",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "Authentication(认证)",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "Audit(审计)",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "Authorization(授权)",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：C",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 640,
+      "type": "判断",
+      "question": "某小型企业想要降低公司成本，故采用了本地认证授权，但是存储信息容易受设备硬件条件限制。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 641,
+      "type": "单选",
+      "question": "以下关于LDAP协议的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "LDAP认证支持网络设备直接与LDAP服务器进行交互",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "将Kerberos协议集成到AD认证过程中就是LDAP认证",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "LDAP认证架构中可以采用iMasterNCE-Campus认证服务器作为客户端同步LDAP服务器上的用户信息",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "LDAP服务器负责对来自应用服务器的请求进行认证，同时还指定用户访问的资源范围",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：B",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 642,
+      "type": "判断",
+      "question": "RADIUS支持使用PAP和CHAP方式对用户的身份信息进行验证，一般推荐使用PAP认证方式，因为此种认证方式下，密码会以密文的形式进行传输。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 643,
+      "type": "判断",
+      "question": "LDAP是轻量级目录访问协议，基于B/C架构可以定义多种操作来实现LDAP的各种功能，甚至可以利用LDAP的绑定和查询操作来实现用户的认证和授权功能。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：错 LDAP(Lightweight Directory Access Protocol)是轻量级目录访问协议的简称，LDAP基于C/S架构。 LDAP服务器负责对来自应用服务器的请求进行认证，同时还指定用户访问的资源范围等。 LDAP定义了多种操作来实现LDAP的各种功能，其中可以利用LDAP的绑定和查询操作来实现用户的认证和授权功能",
+      "explanation": "LDAP(Lightweight Directory Access Protocol)是轻量级目录访问协议的简称，LDAP基于C/S架构。 LDAP服务器负责对来自应用服务器的请求进行认证，同时还指定用户访问的资源范围等。 LDAP定义了多种操作来实现LDAP的各种功能，其中可以利用LDAP的绑定和查询操作来实现用户的认证和授权功能"
+    },
+    {
+      "questionNumber": 644,
+      "type": "单选",
+      "question": "终端进行MAC认证时使用的用户名和密码需要在接入设备上预先配置，缺省情况下终端进行MAC认证时使用的用户名和密码是以下哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户名为终端MAC，密码是指定密码",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "用户名和密码均为终端的MAC地址",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "用户名和密码均需要手工创建",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "用户名为指定用户名，密码是MAC地址",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：B",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 645,
+      "type": "单选",
+      "question": "RADIUS报文类型非常丰富，不同的功能使用各自的报文。以下哪一项报文不属于认证报文?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Access-Request",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "Access-Challenge",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "Access-Accept",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "Access-Response",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 646,
+      "type": "单选",
+      "question": "以下关于IP-Link探测技术的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IP-Link可以检测到非直连链路的故障",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "ARP探测模式适用于探测三层网络的连通性",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "如果检测到链路发生故障，IP-Link的状态会变为DOWN",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "ICMP探测模式适用于探测二层网络的连通性",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：B",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 647,
+      "type": "单选",
+      "question": "防火墙在创建虚拟系统时需要合理分配资源，但不是所有资源都需要手工分配，那么以下哪一项资源是系统定额分配的资源?",
+      "options": [
+        {
+          "key": "A",
+          "text": "带宽",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "公网IP",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "VLAN",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "安全区域",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：D",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 648,
+      "type": "单选",
+      "question": "管理员在防火墙上创建虚拟系统时，默认会生成几个安全区域?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "3",
+          "isReference": false
+        },
+        {
+          "key": "C",
+          "text": "4",
+          "isReference": false
+        },
+        {
+          "key": "D",
+          "text": "2",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：C",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 649,
+      "type": "判断",
+      "question": "虚拟接口是创建虚拟系统时系统自动为其创建的一个逻辑接口，一旦虚拟系统创建完毕，该系统下的虚拟接口的链路层和协议层始终处于UP状态。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    },
+    {
+      "questionNumber": 650,
+      "type": "判断",
+      "question": "某企业不同项目组的流量如果匹配到了同一个带宽策略，多条流量之间可以实现带宽复用。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对",
+          "isReference": false
+        },
+        {
+          "key": "B",
+          "text": "错",
+          "isReference": false
+        }
+      ],
+      "answerText": "参考答案：对",
+      "explanation": ""
+    }
+  ]
+}

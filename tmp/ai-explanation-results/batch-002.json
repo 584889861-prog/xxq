@@ -1,0 +1,12 @@
+[
+  {"questionNumber":200,"explanation":"题目说法正确。Portal认证依赖终端浏览器完成页面跳转、信息提交和认证交互，部分手机浏览器兼容性异常时，认证流程可能无法正常闭环。考点是Portal对浏览器环境有依赖；常见误区是认为只要网络可达就一定能完成认证。"},
+  {"questionNumber":203,"explanation":"题目说法正确。有线802.1X认证中，准入设备需要直接处理终端发出的EAP相关认证报文，因此网络准入设备与终端之间要求处于二层网络。考点是802.1X的链路层准入特性；误区是把它当成普通三层业务访问来理解。"},
+  {"questionNumber":205,"explanation":"题目说法错误。无线终端采用Portal认证且华为无线控制器作为接入设备时，安全策略不能简单按Open认证方式理解，还需要与Portal认证场景匹配。关键考点是Open只表示开放接入方式，不等同于Portal认证策略；常见干扰是把开放无线和Portal准入混为一谈。"},
+  {"questionNumber":206,"explanation":"题目说法正确。802.1X采用基于端口的认证模式时，端口状态由第一个认证成功用户触发开放，后续同端口用户可直接访问网络资源。第一个用户下线后端口会重新受控，其他用户也会被拒绝；记忆点是端口模式管端口，不是逐用户独立管控。"},
+  {"questionNumber":210,"explanation":"正确答案为B、C。BFD与双机热备联动配置的关键在于两端peer-ip、local与remote discriminator要相互对应，并且HRP跟踪的BFD会话编号要匹配。A、D属于会话参数或跟踪对象不一致的干扰项；记忆时抓住两端判别符交叉对应这一点。"},
+  {"questionNumber":245,"explanation":"正确答案为B。Portal页面推送策略可围绕用户IP地址、SSID、浏览器类型等接入或终端访问特征进行匹配，但题目给出的操作系统版本号不属于支持的匹配条件。考点是页面推送策略的可匹配维度；误区是把终端识别信息都默认当成策略条件。"},
+  {"questionNumber":274,"explanation":"正确答案为B、C、D。MAC优先的Portal认证可让访客掉线后在一定时间内免重复输入账号密码，802.1X跨接入交换机时中间设备需要透传EAP报文，Portal场景下iMaster NCE-Campus可同时承担RADIUS和Portal服务器角色。A错误在于MAC认证通常需要掌握或维护哑终端MAC信息。"},
+  {"questionNumber":318,"explanation":"题目说法正确。无线Portal认证在WAC上配置后，用户完成Portal认证时可依据授权下发的VLAN进行流量转发，题干强调无需额外配置即可按授权VLAN处理。考点是无线Portal认证与授权VLAN联动；误区是认为Portal只负责认证，不影响后续转发策略。"},
+  {"questionNumber":328,"explanation":"正确答案为EAP-PEAP。题干已区分MD5场景可配置EAP或CHAP，而当802.1X客户端采用PEAP认证方式时，设备端用户认证方式应对应配置为EAP-PEAP。关键考点是客户端认证方式与设备端认证方式要匹配；常见误区是仍沿用MD5场景下的CHAP。"},
+  {"questionNumber":334,"explanation":"正确答案为Portal。无线访客采用Portal认证且认证点在华为无线控制器上时，控制器对应security-profile模板中的安全策略应配置为Portal。考点是无线控制器承载Portal认证点时的安全策略选择；误区是把访客开放接入误记为Open策略。"}
+]

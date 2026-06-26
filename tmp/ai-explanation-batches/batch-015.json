@@ -1,0 +1,215 @@
+{
+  "batch": 15,
+  "questions": [
+    {
+      "questionNumber": 654,
+      "type": "单选",
+      "question": "以下关于IPSec通过ACL方式匹配感兴趣流的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "若不同的数据流的安全要求相同，则可以在一条ACL中配置多条rule来保护不同的数据流"
+        },
+        {
+          "key": "B",
+          "text": "在IPSec的应用中，未匹配任何permit规则或与deny规则匹配的报文将不被保护，即报文不被做任何处理而直接转发"
+        },
+        {
+          "key": "C",
+          "text": "一个IPSec安全策略中可以引用多个ACL"
+        },
+        {
+          "key": "D",
+          "text": "在IPSec的应用中，ACL规则中的permit关键字表示与之匹配的流量需要被IPSec保护"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 655,
+      "type": "判断",
+      "question": "企业分支之间采用GRE over IPSec连接时，先进行IPSec封装，再进行GRE封装，且封装的模式可以是隧道模式也可以是传输模式。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：错",
+      "answerText": "参考答案：错"
+    },
+    {
+      "questionNumber": 656,
+      "type": "判断",
+      "question": "如果华为防火墙同时配置了SSL VPN网络扩展功能和AD单点登录功能，SSL VPN用户登录后启用网络扩展，然后通过网络扩展使用另一账号远程登录AD服务器，此时在防火墙上将会生成两个在线用户表项，一项是SSLVPN用户，一项是AD单点登录用户，两者IP地址相同，均为网络扩展下发的虚拟IP地址，这将会导致先上线的SSLVPN在线用户掉线。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 657,
+      "type": "单选",
+      "question": "以下关于SSL VPN中文件共享业务的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "防火墙需要放行对应区域的报文才可使出差员工正常使用该功能"
+        },
+        {
+          "key": "B",
+          "text": "企业内网文件服务器可以是基于SMB协议的Windows系统"
+        },
+        {
+          "key": "C",
+          "text": "文件共享业务是通过将文件共享协议(SMB、NFS)转换成基于SSL的超文本传输协议(HTTPS)，实现对内网文件服务器的Web方式访问"
+        },
+        {
+          "key": "D",
+          "text": "文件共享业务仅提供上传/下载业务，出差员工无法进行文件删除操作"
+        }
+      ],
+      "referenceAnswer": "参考答案：D",
+      "answerText": "参考答案：D"
+    },
+    {
+      "questionNumber": 658,
+      "type": "判断",
+      "question": "某企业实际AntiDDoS组网中，核心交换机与防护对象之间只有二层转发设备，为了对用户的流量进行正常引流和回注，可以通过划分VLAN来解决此类现象。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 659,
+      "type": "单选",
+      "question": "以下关于Anti-DDoS设备部署模式的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "旁路部署可以不影响原有组网架构"
+        },
+        {
+          "key": "B",
+          "text": "旁路部署必须使用检测和清洗设备联动部署"
+        },
+        {
+          "key": "C",
+          "text": "直路部署时仅部署清洗设备即可"
+        },
+        {
+          "key": "D",
+          "text": "直路部署组网简单，不需要额外增加接口"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 660,
+      "type": "单选",
+      "question": "为了对用户的浏览网页行为进行控制，如禁止访问某些网页，可以对HTTP以下哪一项报文进行检测?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HTTP Connect"
+        },
+        {
+          "key": "B",
+          "text": "HTTP Options"
+        },
+        {
+          "key": "C",
+          "text": "HTTP Get"
+        },
+        {
+          "key": "D",
+          "text": "HTTP Delete"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 662,
+      "type": "单选",
+      "question": "渗透测试中有很多类型工具供工程师模拟黑客进行攻击或使用，某工程师在渗透测试想破解密码，可以使用以下哪一项工具进行使用?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Snort"
+        },
+        {
+          "key": "B",
+          "text": "Nessus"
+        },
+        {
+          "key": "C",
+          "text": "Aircrack"
+        },
+        {
+          "key": "D",
+          "text": "Wireshark"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 663,
+      "type": "判断",
+      "question": "在渗透测试中，工程师可以模拟黑客对目标系统进行全方面探测，以此来发现系统漏洞进行修补。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 664,
+      "type": "判断",
+      "question": "在Linux系统中，用户执行过的命令均会保存在该用户home目录下的“.bash_history”文件中，可以通过查看该文件，检查是否有非法用户执行过异常命令。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    }
+  ]
+}

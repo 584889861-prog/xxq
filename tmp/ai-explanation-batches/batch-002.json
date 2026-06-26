@@ -1,0 +1,191 @@
+{
+  "batch": 2,
+  "questions": [
+    {
+      "questionNumber": 200,
+      "type": "判断",
+      "question": "对于Portal认证，由于部分手机浏览器存在兼容问题，因此对于使用这些浏览器的Portal认证用户，将无法完成认证。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 203,
+      "type": "判断",
+      "question": "如图所示,若采用有线802.1X认证，则网络准入设备与终端之间必须为二层网络。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 205,
+      "type": "判断",
+      "question": "某客户现场部署无线网络，无线终端接入采用Portal认证方式，当华为无线控制器作为接入设备时，设备上配置的安全策略采用Open认证方式即可。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：错",
+      "answerText": "参考答案：错"
+    },
+    {
+      "questionNumber": 206,
+      "type": "判断",
+      "question": "当802.1X认证模式采用基于端口方式时，只要该端口下的第一个用户认证成功后，其他接入用户无须认证就可使用网络资源，但是当第一个用户下线后，其他用户也会被拒绝使用网络资源。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 210,
+      "type": "多选",
+      "question": "如图所示为BFD与双机热备联动场景，以下关于该场景的配置，正确的是哪些项? 答案A [Fw_B]bfd [FW_B] bfd 1 bind peer-ip 10.1.1.1 [FW_B-bfd-session-1] discriminator local 10 [FW_B-bfd-session-1] discriminator remote 20 [FW_B-bfd-session-1] commit [Router_B] bfd [Router_B] bfd 1 bind peer-ip 10.100.40.2 [Router_B-bfd-session-1] discriminator local 20 [Router_B-bfd-sesslon-1] discriminator remote 10 [Router_B-bfd-session-1] comemit [FW_B] hrp track bfd-session 20 答案B [Fw_A]bfd [FW_A] bfd 1 bind peer-ip 1.1.1.2 [FW_A-bfd-session-1] discriminator local 10 [FW_A-bfd-session-1] discriminator remote 20 [FW_A-bfd-session-1] commit [Router_A] bfd [Router_A] bfd 1 bind peer-ip 10.100.30.2 [Router_A-bfd-session-1] discriminator local 20 [Router_A-bfd-sesslon-1] discriminator remote 10 [Router_B-bfd-session-1] comemit [FW_A] hrp track bfd-session 10 答案C [Fw_B] bfd [FW_B] bfd 1 bind peer-ip 2.2.2.2 [FW_B-bfd-session-1] discriminator local 10 ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "见题干答案A"
+        },
+        {
+          "key": "B",
+          "text": "见题干答案B"
+        },
+        {
+          "key": "C",
+          "text": "见题干答案C"
+        },
+        {
+          "key": "D",
+          "text": "见题干答案D"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，C",
+      "answerText": "参考答案：B，C"
+    },
+    {
+      "questionNumber": 245,
+      "type": "单选",
+      "question": "在iMaster NCE-Campus配置Portal页面推送策略时，不支持使用以下哪一项作为匹配条件?",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户IP地址"
+        },
+        {
+          "key": "B",
+          "text": "操作系统版本号"
+        },
+        {
+          "key": "C",
+          "text": "SSID"
+        },
+        {
+          "key": "D",
+          "text": "浏览器类型"
+        }
+      ],
+      "referenceAnswer": "参考答案：B",
+      "answerText": "参考答案：B"
+    },
+    {
+      "questionNumber": 274,
+      "type": "多选",
+      "question": "某园区组网如图所示，其中SW1是认证点设备。以下关于该网络准入控制的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "若部署MAC地址认证，不需要提前收集所有哑终端的MAC地址"
+        },
+        {
+          "key": "B",
+          "text": "若部署MAC优先的Portal认证，访客掉线后，在一定时间内可不输入用户名密码直接访问网络"
+        },
+        {
+          "key": "C",
+          "text": "若部署802.1X认证，在SW2和SW3上需要做EAP报文透传配置"
+        },
+        {
+          "key": "D",
+          "text": "若部署Portal认证，可让iMaster NCE-Campus同时担任RADIUS服务器和Portal服务器"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，C，D",
+      "answerText": "参考答案：B，C，D"
+    },
+    {
+      "questionNumber": 318,
+      "type": "判断",
+      "question": "无线网络中，在WAC上配置无线Portal认证时，无需额外的配置即可实现授权下发VLAN，无线用户完成 Portal认证之后，WAC将会按照授权下发的VLAN对无线用户的流量进行转发。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：对",
+      "answerText": "参考答案：对"
+    },
+    {
+      "questionNumber": 328,
+      "type": "填空",
+      "question": "如果802.1X客户端采用MD5加密方式，则设备端用户的认证方式可配置为EAP或CHAP方式，如果802.1X客 户端采用PEAP认证方式。则设备端用户的认证方式可配置为 _____ 。（英文缩写，全大写)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：EAP-PEAP",
+      "answerText": "参考答案：EAP-PEAP"
+    },
+    {
+      "questionNumber": 334,
+      "type": "填空",
+      "question": "无线网络中，针对访客采用Portal认证方式接入网络。当认证点在华为无线控制器上时，无线控制器上对应 的socurlty-profilte模板内配置的安全策略为 _____ 。(全英文,首字母大写)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：Portal",
+      "answerText": "参考答案：Portal"
+    }
+  ]
+}

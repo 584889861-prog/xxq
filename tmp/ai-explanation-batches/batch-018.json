@@ -1,0 +1,255 @@
+{
+  "batch": 18,
+  "questions": [
+    {
+      "questionNumber": 691,
+      "type": "单选",
+      "question": "以下关于IPSec中AH协议的描述，错误的是哪一项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AH协议不支持NAT穿越"
+        },
+        {
+          "key": "B",
+          "text": "AH在每一个数据包的标准IP报头后面添加一个AH报文头"
+        },
+        {
+          "key": "C",
+          "text": "AH协议的完整性验证中不验证IP头"
+        },
+        {
+          "key": "D",
+          "text": "AH仅支持认证"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 692,
+      "type": "多选",
+      "question": "管理员在部署IPSec时需要知道一些注意事项，否则可能导致部署失败。以下关于IPSec使用限制的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IKE动态协商的SA和手工方式生成的SA都支持抗重放"
+        },
+        {
+          "key": "B",
+          "text": "对端设备发送到本端设备的IPSec加密报文经过分片重组后的最大长度没有限制"
+        },
+        {
+          "key": "C",
+          "text": "IPSec策略引用ACL规则时，要求ACL视图下必须配置rule，否则将导致IPSec引用ACL失败"
+        },
+        {
+          "key": "D",
+          "text": "IPSec隧道中间存在NAT设备时，必须开启NAT穿越，且安全协议只能采用ESP 答案：ACD"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，C，D",
+      "answerText": "参考答案：A，C，D"
+    },
+    {
+      "questionNumber": 694,
+      "type": "多选",
+      "question": "某出差员工想通过登录SSLVPN网关时访问内部资源，但是在输入用户名和密码时提示“认证失败”，那么以下哪些原因可能造成此类情况发生?",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户连接超时"
+        },
+        {
+          "key": "B",
+          "text": "用户的虚拟网卡上没有获取到虚拟IP地址"
+        },
+        {
+          "key": "C",
+          "text": "员工多次输错密码，账户被锁定"
+        },
+        {
+          "key": "D",
+          "text": "认证服务器配置错误"
+        }
+      ],
+      "referenceAnswer": "参考答案：C，D",
+      "answerText": "参考答案：C，D"
+    },
+    {
+      "questionNumber": 697,
+      "type": "多选",
+      "question": "以下关于SYN Flood攻击与防御的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "网络中存在会丢弃源探测报文的设备，则不能使用源探测功能"
+        },
+        {
+          "key": "B",
+          "text": "ICP源认证对客户端的源只做一次验证通过后，就加入白名单，后续就不会每次都对这个源的SYN报文做验证，这样大大提高了TCP源认证 的防御效率和防御性能"
+        },
+        {
+          "key": "C",
+          "text": "TCP代理过程中，防火墙只会对收到的第一个SYN报文进行代理和回应，以此判断是否遭受攻击"
+        },
+        {
+          "key": "D",
+          "text": "SYNFlood是基于ICP协议栈发起的攻击"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，D",
+      "answerText": "参考答案：A，B，D"
+    },
+    {
+      "questionNumber": 700,
+      "type": "多选",
+      "question": "华为入侵防御系统可以抵御以下哪些攻击?",
+      "options": [
+        {
+          "key": "A",
+          "text": "广告软件"
+        },
+        {
+          "key": "B",
+          "text": "木马"
+        },
+        {
+          "key": "C",
+          "text": "间谍软件"
+        },
+        {
+          "key": "D",
+          "text": "目录遍历"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C，D",
+      "answerText": "参考答案：A，B，C，D"
+    },
+    {
+      "questionNumber": 701,
+      "type": "多选",
+      "question": "公司管理员想要加固Windows操作系统，防止被黑客攻击。那么管理员可以从以下哪些方面进行加固?",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统安全配置"
+        },
+        {
+          "key": "B",
+          "text": "用户权限设置"
+        },
+        {
+          "key": "C",
+          "text": "账户安全设置"
+        },
+        {
+          "key": "D",
+          "text": "安全中心设置"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C，D",
+      "answerText": "参考答案：A，B，C，D"
+    },
+    {
+      "questionNumber": 703,
+      "type": "多选",
+      "question": "802.1X认证根据接入设备对802.1X客户端发送的EAPoL报文处理机制的不同，认证方式也有所区别。以下关于EAP中继认证方式的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "接入设备会将802.1X客户端发来的EAPoL报文封装到RADIUS报文中"
+        },
+        {
+          "key": "B",
+          "text": "如果采用EAP-TLS，则需要在客户端和服务器上加载证书"
+        },
+        {
+          "key": "C",
+          "text": "认证服务器必须支持EAP"
+        },
+        {
+          "key": "D",
+          "text": "对认证服务器的要求较低，可以节约成本"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C",
+      "answerText": "参考答案：A，B，C"
+    },
+    {
+      "questionNumber": 704,
+      "type": "多选",
+      "question": "某新建商场准备使用Portal认证作为用户的接入协议，以便用户快速接入到网络中。以下关于该协议使用的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "如果管理员设置了重定向认证，即使用户输入的访问地址不是Portal认证网站地址，被接入设备也会强制访问Portal认证网站"
+        },
+        {
+          "key": "B",
+          "text": "在认证之前客户端与接入设备之间无需建立起预连接"
+        },
+        {
+          "key": "C",
+          "text": "Portal认证不支持free-rule"
+        },
+        {
+          "key": "D",
+          "text": "用户可以通过浏览器主动访问Portal认证网站"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，D",
+      "answerText": "参考答案：A，D"
+    },
+    {
+      "questionNumber": 705,
+      "type": "多选",
+      "question": "防火墙双机热备功能可以保证网络中主用设备出现故障时，备用设备能够平滑地接替主用设备的工作，从而实现业务的不间断运行。以下关于该技术的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "双机热备功能不需要License"
+        },
+        {
+          "key": "B",
+          "text": "心跳接口可以使用网线或者光纤直连"
+        },
+        {
+          "key": "C",
+          "text": "两台防火墙的心跳接口必须加入相同的安全区域"
+        },
+        {
+          "key": "D",
+          "text": "组成双机热备的两台防火墙的系统软件版本可以不一致，高版本可以兼容低版本"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C",
+      "answerText": "参考答案：A，B，C"
+    },
+    {
+      "questionNumber": 706,
+      "type": "多选",
+      "question": "以下关于防火墙虚拟系统特点的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "虚拟系统之间的流量默认可以相互访问"
+        },
+        {
+          "key": "B",
+          "text": "可以为每个虚拟系统分配固定的系统资源，保证不会因为一个虚拟系统的业务繁忙而影响其他虚拟系统"
+        },
+        {
+          "key": "C",
+          "text": "每个虚拟系统拥有独立的路由表项"
+        },
+        {
+          "key": "D",
+          "text": "每个虚拟系统都可以拥有自己独立的管理员进行管理"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，C，D",
+      "answerText": "参考答案：B，C，D"
+    }
+  ]
+}

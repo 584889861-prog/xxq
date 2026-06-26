@@ -1,0 +1,42 @@
+[
+  {
+    "questionNumber": 734,
+    "explanation": "正确答案：A、C、D。回显中的 Role: active, peer: standby 表示本端为 active、对端为 standby；Running priority: 45000 表示本端 VGMP 组优先级为 45000。状态变化记录里对端优先级低于本端，通常说明对端故障导致优先级降低后触发主备变化。常见误区是把 active 误认为从 Load-balance 切换而来，题干并没有显示负载分担状态。"
+  },
+  {
+    "questionNumber": 735,
+    "explanation": "正确答案：Bypass。硬件 Bypass 是故障旁路能力，防火墙工作失效时让流量绕过安全处理直接转发，以保证链路可用。记忆点：Bypass 解决的是故障时不中断，不代表还能继续做安全检测或过滤。"
+  },
+  {
+    "questionNumber": 739,
+    "explanation": "正确答案：A、B、D。智能选路依赖等价路由出接口成员关系，健康检查还必须保证探测报文和回应报文路由可达，并确认对端放行对应协议和端口。常见误区是只配置策略而忽略健康检查的双向可达性，导致链路状态判断失效。"
+  },
+  {
+    "questionNumber": 740,
+    "explanation": "正确答案：B、C、D。AH 序列号从 1 开始单向递增，用于防重放；SPI 用来唯一标识 IPSec 安全联盟；认证数据中包含完整性校验值 ICV，供接收方校验。常见误区在 A：隧道模式下 AH 后面封装的是内层 IP 报文，不是直接标识 TCP 或 UDP。"
+  },
+  {
+    "questionNumber": 742,
+    "explanation": "正确答案：A、C、D。AH 和 ESP 都可以提供数据源验证、数据完整性校验以及防报文重放攻击能力。记忆点：数据加密是 ESP 的典型能力，AH 不提供加密，所以看到加密不要选 AH 与 ESP 都支持。"
+  },
+  {
+    "questionNumber": 743,
+    "explanation": "正确答案：A、D。移动办公用户发起 SSL VPN 时，加密报文从 Untrust 区域进入，并终结在防火墙本机的 Local 区域。常见误区是把访问文件服务器的内网转发路径也算成加密报文路径，实际去往 trust 或 DMZ 的流量通常是在解密之后。"
+  },
+  {
+    "questionNumber": 745,
+    "explanation": "正确答案：B。IP 地址扫描攻击防范对应命令是 firewall defend ip-sweep enable，其中 ip-sweep 表示地址扫描。记忆点：port-scan 是端口扫描，ip-fragment 是分片攻击防范，ip-spoofing 是源地址欺骗防范。"
+  },
+  {
+    "questionNumber": 746,
+    "explanation": "正确答案：A、B、C、D。文件过滤识别的是承载文件传输的应用协议，SMTP、IMAP 可承载邮件附件，HTTP 可承载网页下载或上传，FTP 是典型文件传输协议。常见误区是只想到 FTP 和 HTTP，而漏掉邮件协议中的附件传输。"
+  },
+  {
+    "questionNumber": 748,
+    "explanation": "正确答案：A、D。关闭不必要服务可以减少暴露面，使用 iptables 设置访问规则可以限制服务访问范围，属于围绕服务启停和访问面的加固。常见误区是把口令策略、禁止 root 远程登录也归到服务启动管理；它们更偏账号认证和远程登录安全。"
+  },
+  {
+    "questionNumber": 749,
+    "explanation": "正确答案：A、B、C、D。应急响应排查需要从文件、系统信息、日志和进程多个证据源交叉定位异常。记忆点：日志分析只是其中一类技术，文件落地、进程存活和系统状态同样是确认入侵痕迹的重要依据。"
+  }
+]

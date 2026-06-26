@@ -1,0 +1,187 @@
+{
+  "batch": 23,
+  "questions": [
+    {
+      "questionNumber": 761,
+      "type": "多选",
+      "question": "某企业管理员想禁止员工访问某些网站，规范上网行为。他在设置的时候发现URL过滤和DNS过滤都能达到目的，那么关于这两类过滤区别的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DNS过滤可以控制到目录和文件级别"
+        },
+        {
+          "key": "B",
+          "text": "DNS过滤在发起HTTP/HTTPS的URL请求阶段进行控制"
+        },
+        {
+          "key": "C",
+          "text": "URL过滤相比于DNS过滤可以进行更精细控制用户对网络资源的访问"
+        },
+        {
+          "key": "D",
+          "text": "URL过滤仅控制HTTP/HTTPS访问"
+        }
+      ],
+      "referenceAnswer": "参考答案：C，D",
+      "answerText": "参考答案：C，D"
+    },
+    {
+      "questionNumber": 763,
+      "type": "单选",
+      "question": "华为防火墙提供了三个缺省的URL过滤级别，定义了各个URL分类的处理动作。以下哪一项不是华为防火墙的缺省级别?",
+      "options": [
+        {
+          "key": "A",
+          "text": "低"
+        },
+        {
+          "key": "B",
+          "text": "高"
+        },
+        {
+          "key": "C",
+          "text": "危"
+        },
+        {
+          "key": "D",
+          "text": "中"
+        }
+      ],
+      "referenceAnswer": "参考答案：C",
+      "answerText": "参考答案：C"
+    },
+    {
+      "questionNumber": 765,
+      "type": "单选",
+      "question": "出差员工在通过SSL VPN访问企业内网资源时需要经过一系列流程才可正常访问，以下关于该流程的排序，正确的是哪一项? 1.用户登录 2.角色授权 3.资源访问 4.用户认证",
+      "options": [
+        {
+          "key": "A",
+          "text": "1423"
+        },
+        {
+          "key": "B",
+          "text": "4231"
+        },
+        {
+          "key": "C",
+          "text": "1243"
+        },
+        {
+          "key": "D",
+          "text": "2413"
+        }
+      ],
+      "referenceAnswer": "参考答案：A",
+      "answerText": "参考答案：A"
+    },
+    {
+      "questionNumber": 766,
+      "type": "多选",
+      "question": "某企业管理员部署完SSL VPN后被出差员工反馈无法通过端口转发访问内网资源，那么管理员可以针对以下哪些设置进行检查，以便排除故障?",
+      "options": [
+        {
+          "key": "A",
+          "text": "检查网关和内部服务器之间是否连通"
+        },
+        {
+          "key": "B",
+          "text": "检查服务器端口是否开启"
+        },
+        {
+          "key": "C",
+          "text": "检查端口转发是否启用"
+        },
+        {
+          "key": "D",
+          "text": "检查SSL VPN端口号是否被更改"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C",
+      "answerText": "参考答案：A，B，C"
+    },
+    {
+      "questionNumber": 767,
+      "type": "拖拽",
+      "question": "SSL VPN和IPSec VPN都是企业中常见的VPN，它们都有各自的优点和缺点，请将以下描述和对应的VPN进行匹配。(Token可重复使用)",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSL VPN IPSec VPN 支持的终端类型丰富 免客户端安装或者自动安装 支持的认证种类少，与原有身份认证系统较难集成 支持各种IP应用"
+        }
+      ],
+      "referenceAnswer": "参考答案：A-1，A-2，A-4，B-3",
+      "answerText": "参考答案：A-1，A-2，A-4，B-3"
+    },
+    {
+      "questionNumber": 768,
+      "type": "填空",
+      "question": "丢包率、时延和时延______是防火墙衡量链路质量的三个参数，管理员可以根据这三个参数来判断链路质量。(中文，标准术语)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：抖动",
+      "answerText": "参考答案：抖动"
+    },
+    {
+      "questionNumber": 769,
+      "type": "填空",
+      "question": "在IPSec中，由于IKE协议自身未提供对等体状态监测机制，当其中一端对等体不可达时，另一端无法感知，导致转发至对端的数据流量被丢弃。为此，可通过DPD或______检测机制,让本端定时地向对端发送报文来告知对端自己处于活动状态。(英文全称，首字母大写)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：Heartbeat",
+      "answerText": "参考答案：Heartbeat"
+    },
+    {
+      "questionNumber": 770,
+      "type": "填空",
+      "question": "Web代理是SSL VPN的功能之一，其实现原理是将Internet用户访问Web Server的过程分成了两个阶段: 1.Internet用户与防火墙的虚拟网关之间建立______会话; 2.防火墙的虚拟网关再与Web Server建立HTTP会话。 (英文缩写，全大写)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：HTTPS",
+      "answerText": "参考答案：HTTPS"
+    },
+    {
+      "questionNumber": 771,
+      "type": "填空",
+      "question": "某公司受到黑客攻击后业务直接中断，管理员立马根据应急响应流程进行诊断并恢复了业务，最后在______阶段，管理员应当从已发生的安全事件出发，吸取安全事件响应过程中的经验教训，以便后续进行改进。(中文标准术语)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：总结",
+      "answerText": "参考答案：总结"
+    },
+    {
+      "questionNumber": 772,
+      "type": "判断",
+      "question": "在双机热备中，VGMP协议主要用于实现防火墙双机之间关键配置命令和状态化信息的备份。",
+      "options": [
+        {
+          "key": "A",
+          "text": "对"
+        },
+        {
+          "key": "B",
+          "text": "错"
+        }
+      ],
+      "referenceAnswer": "参考答案：错",
+      "answerText": "参考答案：错"
+    }
+  ]
+}

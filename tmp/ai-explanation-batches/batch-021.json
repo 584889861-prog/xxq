@@ -1,0 +1,243 @@
+{
+  "batch": 21,
+  "questions": [
+    {
+      "questionNumber": 734,
+      "type": "多选",
+      "question": "某管理员使用display hrp state命令查看设备的VGMP组优先级和状态如下: HRP M display hrp state Role: active, peer:standby Running priority:45000,peer:44998 Backup channel usage:0.00% Stable time:0 days,2 hours, 15 minutes Last state change information: HRP core state changed, old state = normal, new state = abnormal(active), local priority =45000，peer priority=44998. 那么关于该回显的说明，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "对端设备状态为standby"
+        },
+        {
+          "key": "B",
+          "text": "本端VGMP组状态由Load-balance变成了active"
+        },
+        {
+          "key": "C",
+          "text": "本端VGMP组优先级为45000"
+        },
+        {
+          "key": "D",
+          "text": "VGMP组状态发生变化是因为对端设备发生了故障，VGMP组优先级降低"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，C，D",
+      "answerText": "参考答案：A，C，D"
+    },
+    {
+      "questionNumber": 735,
+      "type": "填空",
+      "question": "当防火墙工作失效时，会导致网络中断，而硬件_____则能让防火墙在工作失效后，对流量不作任何处理，直接转发。(英文全称，首字母大写)",
+      "options": [
+        {
+          "key": "A",
+          "text": "填空1"
+        }
+      ],
+      "referenceAnswer": "参考答案：Bypass",
+      "answerText": "参考答案：Bypass"
+    },
+    {
+      "questionNumber": 739,
+      "type": "多选",
+      "question": "管理员想要通过部署防火墙智能选路功能来帮助企业更好的利用带宽资源，但是在使用的过程中又诸多注意事项，否则可能导致功能失效。 那么以下关于智能选路的往意事项，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "全局选路策略需要对等价路由的所有出接口进行检查，如有等价路由的出接口没有配置为智能选路成员，则全局选路策略将会该接口排除掉"
+        },
+        {
+          "key": "B",
+          "text": "配置健康检查后，需要保证探测报文和回应报文的路由可达"
+        },
+        {
+          "key": "C",
+          "text": "策略路由智能选路不能和URPF功能一起使用，否则可能导致防火墙丢弃报文"
+        },
+        {
+          "key": "D",
+          "text": "配置健康检查的协议和端口时，要确认对端是否放开了相应的协议和端口"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，D",
+      "answerText": "参考答案：A，B，D"
+    },
+    {
+      "questionNumber": 740,
+      "type": "多选",
+      "question": "如图所示是AH报头结构，以下关于该结构的描述，正确的是哪些项?",
+      "options": [
+        {
+          "key": "A",
+          "text": "下一头部标识AH报文头后面的负载类型，如果采用隧道模式，该字段则是上层协议TCP或者UDP"
+        },
+        {
+          "key": "B",
+          "text": "序列号是一个从1开始的单项递增的计数器，唯一地标识每一个数据包，用于防止重放攻击"
+        },
+        {
+          "key": "C",
+          "text": "SPI是IPSec安全参数索引，用于唯一标识IPSec安全联盟"
+        },
+        {
+          "key": "D",
+          "text": "认证数据包含数据完整性校验值ICV，用于接收方进行完整性校验"
+        }
+      ],
+      "referenceAnswer": "参考答案：B，C，D",
+      "answerText": "参考答案：B，C，D"
+    },
+    {
+      "questionNumber": 742,
+      "type": "多选",
+      "question": "AH和ESP是IPSec中提供安全服务的重要协议，以下哪些安全特性这两个协议都能够支持?",
+      "options": [
+        {
+          "key": "A",
+          "text": "数据源验证"
+        },
+        {
+          "key": "B",
+          "text": "数据加密"
+        },
+        {
+          "key": "C",
+          "text": "数据完整性校验"
+        },
+        {
+          "key": "D",
+          "text": "防报文重放攻击"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，C，D",
+      "answerText": "参考答案：A，C，D"
+    },
+    {
+      "questionNumber": 743,
+      "type": "多选",
+      "question": "移动办公用户通过SSL VPN访问企业文件服务器时，加密报文会经过防火墙的哪些区域?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Local"
+        },
+        {
+          "key": "B",
+          "text": "DMZ"
+        },
+        {
+          "key": "C",
+          "text": "trust"
+        },
+        {
+          "key": "D",
+          "text": "Untrust"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，D",
+      "answerText": "参考答案：A，D"
+    },
+    {
+      "questionNumber": 745,
+      "type": "单选",
+      "question": "某管理员想要在防火墙上开启IP地址扫描攻击防范功能，那么他应该执行以下哪一项命令进行配置?",
+      "options": [
+        {
+          "key": "A",
+          "text": "firewall defend port-scan enable"
+        },
+        {
+          "key": "B",
+          "text": "firewall defend ip-sweep enable"
+        },
+        {
+          "key": "C",
+          "text": "firewall defend ip-fragment enable"
+        },
+        {
+          "key": "D",
+          "text": "firewall defend ip-spoofing enable"
+        }
+      ],
+      "referenceAnswer": "参考答案：B",
+      "answerText": "参考答案：B"
+    },
+    {
+      "questionNumber": 746,
+      "type": "多选",
+      "question": "文件一般是承载在应用协议上进行传输，防火墙如果开启了文件过滤功能，那么可以识别以下哪些文件承载协议?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SMTP"
+        },
+        {
+          "key": "B",
+          "text": "IMAP"
+        },
+        {
+          "key": "C",
+          "text": "HTTP"
+        },
+        {
+          "key": "D",
+          "text": "FTP"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C，D",
+      "answerText": "参考答案：A，B，C，D"
+    },
+    {
+      "questionNumber": 748,
+      "type": "多选",
+      "question": "某企业管理员想要给本公司Linux系统加固，从而降低被攻击的风险。以下哪些操作属于针对Linux服务启动管理方面的安全加固?",
+      "options": [
+        {
+          "key": "A",
+          "text": "关闭不必要的服务"
+        },
+        {
+          "key": "B",
+          "text": "设置口令策略，如密码复杂度"
+        },
+        {
+          "key": "C",
+          "text": "禁止root用户远程登录"
+        },
+        {
+          "key": "D",
+          "text": "使用iptables设置访问规则"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，D",
+      "answerText": "参考答案：A，D"
+    },
+    {
+      "questionNumber": 749,
+      "type": "多选",
+      "question": "应急响应技术是在应对网络攻击事件过程中使用的技术和方法，也是企业管理员需要掌握的实操技能，以便在发生网络安全事件时进行排查。以下哪些技术属于应急响应技术?",
+      "options": [
+        {
+          "key": "A",
+          "text": "文件排查"
+        },
+        {
+          "key": "B",
+          "text": "系统信息排查"
+        },
+        {
+          "key": "C",
+          "text": "日志分析"
+        },
+        {
+          "key": "D",
+          "text": "进程排查"
+        }
+      ],
+      "referenceAnswer": "参考答案：A，B，C，D",
+      "answerText": "参考答案：A，B，C，D"
+    }
+  ]
+}

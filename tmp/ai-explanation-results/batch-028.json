@@ -1,0 +1,42 @@
+[
+  {
+    "questionNumber": 815,
+    "explanation": "正确答案：C。按带宽比例初始分担为200:100:100，即340M流量对应170M、85M、85M；但ISP1的过载保护阈值是80%，最多只能承载160M，剩余10M由ISP2和ISP3各补5M，最终为160M、90M、90M。常见误区是只按链路带宽比例选D，忽略了过载阈值上限。"
+  },
+  {
+    "questionNumber": 816,
+    "explanation": "正确答案：A。虚拟系统vsys1对应管理员用户名采用admin@@虚拟系统名的格式，即admin@@vsys1。记忆点是双@连接管理员名和虚拟系统名，不是单@、#号，也不要把vsys1误写成相近字符。"
+  },
+  {
+    "questionNumber": 817,
+    "explanation": "正确答案：C。用户授权用于认证后下发或控制用户可用资源，VLAN、IP地址、用户组可作为授权相关参数；ACL本身是访问控制规则，不属于本题口径下的授权参数。常见误区是把“用ACL控制访问”直接等同于“ACL是授权参数”。"
+  },
+  {
+    "questionNumber": 818,
+    "explanation": "正确答案：A。永恒之蓝利用的是Windows SMB相关漏洞，攻击者通常扫描TCP 445端口判断目标是否可能受影响。记忆点是SMB文件共享对应445端口，其他选项中的463、499、472不是该漏洞的典型扫描端口。"
+  },
+  {
+    "questionNumber": 819,
+    "explanation": "正确答案：C。Emergency是系统日志中的最高级别告警，表示设备可能处于不可用或接近不可用状态，设备内存占用率达到极限符合这一严重程度。温度低温线、内存检测错误或用户密码错误通常不会归为Emergency级别。"
+  },
+  {
+    "questionNumber": 820,
+    "explanation": "正确答案：A。双机热备的心跳接口用于状态检测、配置和表项同步，不能简单用管理口替代心跳接口；心跳报文会定期检测对端，两端心跳接口应加入相同安全区域，连线可直连或经网络设备连接。常见误区是把管理口当作接口不足时的通用替代口。"
+  },
+  {
+    "questionNumber": 821,
+    "explanation": "正确答案：A。无线信号不稳定导致用户频繁掉线时，MAC优先的Portal认证可以在用户重新接入时优先依据MAC快速认证，减少反复打开Web页面输入账号密码。纯Portal仍容易反复网页登录，802.1X和单纯MAC认证不符合题目强调的Portal体验优化。"
+  },
+  {
+    "questionNumber": 822,
+    "explanation": "正确答案：C。配额控制策略可以围绕用户的上网流量、时长、带宽等资源做限制，并能够对上网时长进行统计控制，因此“无法实时检测上网时长”是错误描述。记忆点是配额不只管流量，也涉及时长和带宽控制。"
+  },
+  {
+    "questionNumber": 823,
+    "explanation": "正确答案：C。GRE over IPSec主要是在IPSec保护下承载GRE隧道，本身面向隧道互联，不支持用户认证功能；L2TP、L2TP over IPSec以及部分IPSec远程接入场景可以配合用户认证。常见误区是只看到IPSec就认为所有IPSec组合都支持用户认证。"
+  },
+  {
+    "questionNumber": 824,
+    "explanation": "正确答案：A。display access-user用于查看NAC接入用户信息，常见可见字段包括User ID、User name和User authentication type；Dynamic Accounting ID不是该命令用于展示的典型用户信息字段。记忆点是接入用户命令看用户身份和认证状态，不把动态计费标识当成常规展示项。"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "questionNumber": 890,
+    "explanation": "正确答案是 Keepalive。IPSec NAT穿越隧道空闲时，NAT设备上的会话表项可能因老化被删除，内网侧IKE SA会周期性发送NAT Keepalive报文来刷新映射、维持会话。常见误区是把它和DPD或普通IKE保活混淆；本题强调的是防止NAT表项老化。"
+  },
+  {
+    "questionNumber": 891,
+    "explanation": "正确答案是 DNS。智能DNS会根据用户所属ISP等条件，修改DNS回应中的解析地址，让用户获得同运营商网络内更合适的访问地址。记忆点是它处理的是域名解析结果，不是NAT地址转换或DHCP地址分配。"
+  },
+  {
+    "questionNumber": 901,
+    "explanation": "正确答案是 EAP。802.1X是基于端口的网络接入控制，客户端、接入设备和认证服务器之间通过EAP承载和交换认证信息。常见误区是只记住用户名密码认证方式；本题问的是802.1X认证信息交换所用的协议框架。"
+  },
+  {
+    "questionNumber": 903,
+    "explanation": "正确答案是 A，Smurf攻击。Smurf攻击通常伪造源地址发送ICMP Echo Request，借助广播或大量主机回应把流量反射到受害服务器。不要和Ping of death混淆，后者重点是异常超大ICMP报文；Teardrop则与IP分片重组异常有关。"
+  },
+  {
+    "questionNumber": 904,
+    "explanation": "正确答案是 A、D。特殊控制报文可被用于探测网络结构，因此A说其不具备探测能力是错误的；特殊报文攻击也不只限于ICMP构造，D过于绝对。记忆点是看到“只有”“只能”这类绝对表述要特别警惕。"
+  },
+  {
+    "questionNumber": 910,
+    "explanation": "正确答案是 D。IPSec中用于保护数据流的加密通常采用对称加密算法，密钥可手工配置，也可通过IKE自动协商生成；加密机制的目标是保证机密性。常见误区是把IKE协商中的非对称算法用途误认为数据报文本身也用非对称加密。"
+  }
+]

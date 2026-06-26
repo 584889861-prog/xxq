@@ -1,0 +1,42 @@
+[
+  {
+    "questionNumber": 750,
+    "explanation": "正确答案：A、C。MAC优先的Portal认证会在用户首次认证时由接入设备将客户端MAC地址提交给RADIUS服务器，并且需要设备侧配置MAC和Portal混合认证、服务器侧开启MAC优先Portal功能。MAC地址通常有有效期，不是永久；它也不是先MAC再Portal的双重认证，常见误区是把“优先尝试MAC认证”理解成“两次认证都必须通过”。"
+  },
+  {
+    "questionNumber": 751,
+    "explanation": "正确答案：C、D。HWTACACS和RADIUS都采用客户端/服务器模式，并通过共享密钥保护传输中的认证相关信息。二者差异在于HWTACACS支持更细粒度的命令授权，且认证、授权、计费可分离；RADIUS通常将认证和授权结合处理。记忆点：相同看架构和密钥，差异看授权粒度和分离能力。"
+  },
+  {
+    "questionNumber": 752,
+    "explanation": "正确答案：A、B、C、D。系统漏洞可能被用于病毒入侵、拒绝服务、溢出攻击，也可能配合弱口令或认证缺陷进行口令破解。常见误区是只把漏洞攻击理解为溢出，实际漏洞利用既可能破坏可用性，也可能获取权限或植入恶意代码。"
+  },
+  {
+    "questionNumber": 753,
+    "explanation": "正确答案：B、C、D。URL通常包含协议、主机Host、端口Port、路径Path等组成部分。IP地址可以作为Host的一种取值形式，但不是URL结构中独立的组成参数。记忆点：URL定位资源靠Host加Port加Path，IP只是主机名位置的一种写法。"
+  },
+  {
+    "questionNumber": 754,
+    "explanation": "正确答案：错。双机热备负载分担模式下，为实现故障时业务快速切换，两台防火墙需要互相备份的是会话等运行状态和业务状态信息，而不是“命令”。常见误区是把配置同步、状态备份和命令备份混为一谈。"
+  },
+  {
+    "questionNumber": 755,
+    "explanation": "正确答案：C、D。RADIUS支持认证、授权、计费中的计费功能，且适用于拨号、VPN、无线、Portal等多种接入方式，扩展性较好。它通常基于UDP并采用客户端/服务器模式，不是基于TCP，也不是B/S架构。记忆点：RADIUS常考“UDP、C/S、支持计费、接入方式多”。"
+  },
+  {
+    "questionNumber": 756,
+    "explanation": "正确答案：A、B、D。IPS以二层直路方式部署时，通常通过固定二层接口透明接入链路，上行设备一般无需调整配置，并且因为流量经过IPS，可对攻击流量进行实时阻断。下行设备通常也不需要因透明接入而专门调整配置，误区是把二层直路部署理解成三层路由改造。"
+  },
+  {
+    "questionNumber": 757,
+    "explanation": "正确答案：C。Linux中授权、认证、登录和权限机制相关日志通常记录在auth.log中，对应题目中的/var/log/auth.log。/var/log/messages偏系统通用消息，faillog偏登录失败记录。注意选项里“1og”应按日志路径语义识别为log，核心记忆点是授权认证看auth.log。"
+  },
+  {
+    "questionNumber": 759,
+    "explanation": "正确答案：A、C、D。Windows的netstat -ano可显示协议、本地地址、外部地址、连接状态以及进程ID，其中-o用于显示PID，-a显示所有连接和监听端口，-n以数字形式显示地址和端口。它不显示MAC地址，排查MAC需用arp等命令。"
+  },
+  {
+    "questionNumber": 760,
+    "explanation": "正确答案：A、C、D。关键字组可对关键字设置权重，并让防火墙对命中特定关键字的流量执行阻断或告警等响应；预定义关键字是系统默认提供的检测关键字。自定义关键字不应理解为只支持正则表达式，常见误区是把自定义方式限定得过窄。"
+  }
+]

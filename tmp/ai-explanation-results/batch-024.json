@@ -1,0 +1,42 @@
+[
+  {
+    "questionNumber": 774,
+    "explanation": "正确答案是B。WAF主要面向Web应用层流量，重点处理HTTP/HTTPS协议下的访问控制、攻击检测与审计，不用于处理其他UDP协议。常见误区是把WAF和通用防火墙、IPS混淆；记忆点是WAF的核心对象是Web应用流量。"
+  },
+  {
+    "questionNumber": 775,
+    "explanation": "正确答案是B。已知目标网站源码、逻辑架构等内部信息后进行测试，属于白盒测试。黑盒是不掌握内部信息，灰盒只掌握部分信息，红盒通常强调对抗式综合演练。记忆点是源码和架构透明对应白盒。"
+  },
+  {
+    "questionNumber": 776,
+    "explanation": "正确答案是对。虚拟系统与根系统互访时，去程和回程报文都需要匹配会话，业务流量较大时会占用更多会话资源，可能造成整机资源紧张。常见误区是只考虑单向报文，忽略回程同样需要会话匹配。"
+  },
+  {
+    "questionNumber": 777,
+    "explanation": "正确答案是B。display ike sa显示当前IKE SA数量为0，说明IKE阶段未建立；路由不可达、网关地址不匹配、加密算法不一致都可能导致IKE协商失败。两端ACL没有交集主要影响IPSec保护流量匹配，不是IKE SA为0的典型原因。记忆点是先看IKE，再看IPSec ACL。"
+  },
+  {
+    "questionNumber": 778,
+    "explanation": "正确答案是C。策略路由通常可按源安全区域、源IP地址、DSCP优先级等条件匹配，但源端口号不是该题所指策略路由匹配条件。常见误区是把安全策略或五元组访问控制的匹配项直接套到策略路由上。"
+  },
+  {
+    "questionNumber": 779,
+    "explanation": "正确答案是C。display ipsec sa用于查看IPSec SA协商结果以及IPSec策略相关配置信息。display ike sa侧重IKE SA，display ipsec statistics看统计信息，display ike peer看IKE对等体配置。记忆点是IPSec SA结果看display ipsec sa。"
+  },
+  {
+    "questionNumber": 780,
+    "explanation": "正确答案是对。通过防火墙策略和交换机ACL封禁特定目的端口流量，是为了限制病毒继续扩散，属于应急响应中的抑制阶段。常见误区是把抑制和根除混为一谈；抑制先控制影响范围，根除才是清除原因。"
+  },
+  {
+    "questionNumber": 781,
+    "explanation": "正确答案是A、B、C、D。/var/log/lastlog记录用户最近登录信息，/var/log/faillog记录登录失败信息，/var/log/secure常包含认证与安全相关日志，/var/log/wtmp记录登录、注销等历史信息。记忆点是登录成功、失败、认证安全和历史会话都要一起看。"
+  },
+  {
+    "questionNumber": 782,
+    "explanation": "正确答案是A、B、C、D。Portal用户下线可以由认证服务器强制触发，也可以由Portal服务器强制触发，还可以由接入设备控制或由用户主动发起下线请求。常见误区是只记用户主动下线；实际运维中服务器侧和接入设备侧都可能感知并处理下线。"
+  },
+  {
+    "questionNumber": 783,
+    "explanation": "正确答案是B。出站智能选路关注内网访问外网时如何选择出口链路，常见方式包括全局选路策略、ISP选路和策略路由。智能DNS主要用于入站访问调度，帮助外部用户解析到合适入口，不属于出站智能选路。记忆点是出站看出口，智能DNS多用于入口解析。"
+  }
+]
