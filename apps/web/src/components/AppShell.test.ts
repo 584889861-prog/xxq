@@ -17,6 +17,8 @@ describe('DesktopAppShell source contracts', () => {
     expect(source).toMatch(/subMenuItemRender=\{\(item: MenuDataItem, dom: ReactNode\) =>/u);
     expect(source).toMatch(/<Tooltip[\s\S]*title=\{label\}[\s\S]*placement="right"/u);
     expect(source).toMatch(/data-tooltip=\{label\}/u);
+    expect(source).toMatch(/className="desktopSiderUserText"/u);
+    expect(source).toMatch(/className="desktopSiderUserName"/u);
   });
 
   it('keeps desktop content from rendering duplicate page headers', () => {

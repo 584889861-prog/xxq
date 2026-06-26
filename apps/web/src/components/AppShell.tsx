@@ -106,8 +106,10 @@ export function DesktopAppShell({
                 title={isSiderCollapsed ? PROFILE_SETTINGS_LABEL : undefined}
                 onClick={() => setIsProfileDrawerOpen(true)}
               >
-                <span>{PROFILE_SETTINGS_LABEL}</span>
-                <small>{profileSettings?.displayName || user.username}</small>
+                <span className="desktopSiderUserText">
+                  <span>{PROFILE_SETTINGS_LABEL}</span>
+                  <small className="desktopSiderUserName">{profileSettings?.displayName || user.username}</small>
+                </span>
               </AntdButton>,
               PROFILE_SETTINGS_LABEL,
               isSiderCollapsed,

@@ -70,6 +70,12 @@ describe('global styles', () => {
     expect(styles).toMatch(
       /\.proAppShell\.collapsed \.ant-pro-sider \.desktopSiderTooltipAnchor:hover::after,\s*\.proAppShell\.collapsed \.ant-pro-sider \.desktopSiderTooltipAnchor:focus-within::after\s*\{/u,
     );
+    expect(styles).toMatch(
+      /\.desktopSiderUserText\s*\{\s*min-width:\s*0;\s*display:\s*grid;/u,
+    );
+    expect(styles).toMatch(
+      /\.proAppShell\.collapsed \.desktopSiderUserText\s*\{\s*display:\s*none;\s*\}/u,
+    );
     expect(styles).toMatch(/justify-content:\s*center;/u);
     expect(styles).toMatch(/width:\s*44px;/u);
   });
