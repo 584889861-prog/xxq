@@ -208,11 +208,6 @@ export function ExamStartPanel({
             { key: 'history', label: '历史记录', children: '交卷后计入模拟考试历史' },
           ]}
         />
-        <div className="examStartActions">
-          <AntdButton type="primary" size="large" icon={<ProfileOutlined />} loading={isStarting} onClick={() => void startConfiguredExam()}>
-            开始考试
-          </AntdButton>
-        </div>
       </div>
     </section>
   );
