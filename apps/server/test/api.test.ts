@@ -94,6 +94,63 @@ describe('api', () => {
     expect(JSON.stringify(response.body)).not.toContain('secret');
   });
 
+  it('returns a courseware-backed learning center for targeted memorization', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent
+      .post('/api/practice/sessions')
+      .send({ mode: 'knowledge', knowledgePoint: 'IPSec核心概念', limit: 1 })
+      .expect(200);
+    await agent
+      .post('/api/practice/sessions/1/answers')
+      .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
+      .expect(200);
+    await agent
+      .patch('/api/questions/2/state')
+      .send({ mastery: '掌握' })
+      .expect(200);
+
+    const response = await agent.get('/api/learning-center').expect(200);
+
+    expect(response.body.overview).toEqual(expect.objectContaining({
+      totalQuestionCount: 2,
+      totalKnowledgePointCount: 2,
+      weakKnowledgePointCount: 1,
+      masteredKnowledgePointCount: 1,
+    }));
+    expect(response.body.sourceSummary).toEqual(expect.objectContaining({
+      coursewareDocumentCount: expect.any(Number),
+      coursewareUnitCount: expect.any(Number),
+      versionSourceName: 'HCIP-Security V4.0 版本说明.pdf',
+    }));
+    expect(response.body.topics).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        topicName: 'IPSec VPN 技术与应用',
+        examWeightPercent: 13,
+      }),
+    ]));
+    expect(response.body.knowledgePoints[0]).toEqual(expect.objectContaining({
+      knowledgePoint: 'IPSec核心概念',
+      chapter: 'VPN 与密码学隧道',
+      examWeightPercent: 13,
+      questionCount: 1,
+      weakQuestionCount: 1,
+      action: {
+        mode: 'knowledge',
+        runMode: 'memorize',
+        extra: { knowledgePoint: 'IPSec核心概念', skipMastered: true, limit: 20 },
+      },
+    }));
+    expect(response.body.knowledgePoints[0].coursewareEvidence[0]).toEqual(expect.objectContaining({
+      documentName: expect.any(String),
+      unitType: expect.stringMatching(/slide|page/),
+      snippet: expect.any(String),
+    }));
+    expect(JSON.stringify(response.body)).not.toContain('D:\\');
+  });
+
   it('serves OpenAPI JSON and Swagger UI', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
 

@@ -6,6 +6,10 @@ import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import {
+  buildLearningCenterResponse,
+  createLearningQuestionSnapshot,
+} from '../learning-center/learning-center.js';
+import {
   calculateWeightedExamScore,
   normalizeExamQuestionTypePoints,
   normalizeExamQuestionTypes,
@@ -225,6 +229,11 @@ class MemoryRepository implements StudyRepository {
       questionTypes: [...typeMap.entries()].map(([type, questionCount]) => ({ type, questionCount })),
       difficulties: [...difficultyMap.entries()].map(([difficulty, questionCount]) => ({ difficulty, questionCount }))
     };
+  }
+
+  async getLearningCenter(userId: number) {
+    const questionSnapshots = this.getAllQuestionsForUser(userId).map(createLearningQuestionSnapshot);
+    return buildLearningCenterResponse(questionSnapshots);
   }
 
   async searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]> {

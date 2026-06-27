@@ -30,6 +30,8 @@ const FALLBACK_EXPLANATION_DESCRIPTION = '题库暂未提供人工文字解析�
 const IMAGE_REFERENCE_EXPLANATION_DESCRIPTION = '本题包含图片参考，需要结合图片中的配置、拓扑或题干条件一起核对。';
 const EMPTY_SELECTED_ANSWER_LABEL = '未作答';
 const EMPTY_INLINE_IMAGE_PREVIEW_SRC = '';
+const EXPLANATION_SECTION_TITLE_PATTERN = /^(考点|选项区别|为什么这样选|记忆方法|易错点)：\s*(.*)$/u;
+const EXPLANATION_LINE_LEAD_PATTERN = /^([^：]{1,14})：(.*)$/u;
 
 export function QuestionViewer({
   question,
@@ -164,7 +166,7 @@ export function QuestionAnswerPanel({
       {hasTextExplanationContent ? (
         <div className="answerExplanationContent">
           <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
-          {explanationText && <p className="answerExplanationText">{explanationText}</p>}
+          {explanationText && <StructuredExplanationText text={explanationText} />}
           <AnswerKeyPointList items={answerKeyPointItems} />
         </div>
       ) : (
@@ -192,6 +194,89 @@ export function QuestionAnswerPanel({
         { key: 'explanation', label: '答案解析', children: explanationContent },
       ].filter((item): item is NonNullable<typeof item> => Boolean(item))}
     />
+  );
+}
+
+function StructuredExplanationText({ text }: { text: string }) {
+  const sections = createStructuredExplanationSections(text);
+
+  if (sections.length === 0) {
+    return <p className="answerExplanationTextPlain">{text}</p>;
+  }
+
+  return (
+    <div className="answerExplanationText">
+      {sections.map((section) => (
+        <section className="answerExplanationSection" key={section.title}>
+          <strong className="answerExplanationSectionTitle">{section.title}</strong>
+          <ul className="answerExplanationLines">
+            {section.lines.map((line, index) => (
+              <li className="answerExplanationLine" key={`${section.title}-${index}`}>
+                {renderExplanationLine(line)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function createStructuredExplanationSections(text: string): Array<{ title: string; lines: string[] }> {
+  const sections: Array<{ title: string; lines: string[] }> = [];
+  let currentSection: { title: string; lines: string[] } | undefined;
+
+  for (const rawLine of text.split(/\r?\n/u)) {
+    const line = rawLine.trim();
+    if (!line) {
+      continue;
+    }
+
+    const titleMatch = line.match(EXPLANATION_SECTION_TITLE_PATTERN);
+    if (titleMatch) {
+      const sectionTitle = titleMatch[1];
+      if (!sectionTitle) {
+        return [];
+      }
+
+      const nextSection: { title: string; lines: string[] } = {
+        title: sectionTitle,
+        lines: [],
+      };
+      currentSection = nextSection;
+      sections.push(nextSection);
+      const inlineContent = (titleMatch[2] ?? '').trim();
+      if (inlineContent) {
+        nextSection.lines.push(cleanExplanationLine(inlineContent));
+      }
+      continue;
+    }
+
+    if (!currentSection) {
+      return [];
+    }
+
+    currentSection.lines.push(cleanExplanationLine(line));
+  }
+
+  return sections.filter((section) => section.lines.length > 0);
+}
+
+function cleanExplanationLine(line: string): string {
+  return line.replace(/^[-•]\s*/u, '').trim();
+}
+
+function renderExplanationLine(line: string): ReactNode {
+  const leadMatch = line.match(EXPLANATION_LINE_LEAD_PATTERN);
+  if (!leadMatch) {
+    return line;
+  }
+
+  return (
+    <>
+      <b>{leadMatch[1]}</b>
+      <span>：{leadMatch[2]}</span>
+    </>
   );
 }
 

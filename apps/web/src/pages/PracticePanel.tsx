@@ -1308,11 +1308,15 @@ export function PracticePanel({
       activeChapterFilter === PRACTICE_FILTER_ALL_VALUE || item.question.chapter === activeChapterFilter
     ))
   ), [activeChapterFilter, questionNavigationItems]);
-  const typeFilterOptions = useMemo(
+  const availableTypeFilterOptions = useMemo(
     () => createPracticeFilterOptions(chapterFilteredQuestionNavigationItems.map((item) => item.question.type), '全部题型'),
     [chapterFilteredQuestionNavigationItems],
   );
-  const difficultyFilterOptions = useMemo(
+  const typeFilterOptions = useMemo(
+    () => createRetainedPracticeFilterOptions(availableTypeFilterOptions, activeTypeFilter),
+    [activeTypeFilter, availableTypeFilterOptions],
+  );
+  const availableDifficultyFilterOptions = useMemo(
     () => createPracticeFilterOptions(
       questionNavigationItems
         .filter((item) => (
@@ -1323,6 +1327,10 @@ export function PracticePanel({
       '全部难度'
     ),
     [activeChapterFilter, activeTypeFilter, questionNavigationItems],
+  );
+  const difficultyFilterOptions = useMemo(
+    () => createRetainedPracticeFilterOptions(availableDifficultyFilterOptions, activeDifficultyFilter),
+    [activeDifficultyFilter, availableDifficultyFilterOptions],
   );
   const speechVoiceOptions = useMemo(() => createSpeechVoiceOptions(speechVoices), [speechVoices]);
   const filteredQuestionNavigationItems = useMemo(() => (
@@ -1363,26 +1371,6 @@ export function PracticePanel({
     mobileQuestionSheetPageStart,
     mobileQuestionSheetPageEnd,
   );
-
-  useEffect(() => {
-    if (activeTypeFilter === PRACTICE_FILTER_ALL_VALUE) {
-      return;
-    }
-    if (typeFilterOptions.some((option) => option.value === activeTypeFilter)) {
-      return;
-    }
-    setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
-  }, [activeTypeFilter, typeFilterOptions]);
-
-  useEffect(() => {
-    if (activeDifficultyFilter === PRACTICE_FILTER_ALL_VALUE) {
-      return;
-    }
-    if (difficultyFilterOptions.some((option) => option.value === activeDifficultyFilter)) {
-      return;
-    }
-    setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-  }, [activeDifficultyFilter, difficultyFilterOptions]);
 
   useEffect(() => {
     if (initialQuestionPositionedSessionIdRef.current === practiceState.session.id) {
@@ -1576,6 +1564,18 @@ export function PracticePanel({
     if (isMobile) {
       setIsMobilePracticeToolsOpen(false);
     }
+  }
+
+  function handleChapterFilterChange(value: string) {
+    setActiveChapterFilter(value);
+    setJumpQuestionNumber(null);
+    setJumpGroupPosition(null);
+  }
+
+  function handleTypeFilterChange(value: string) {
+    setActiveTypeFilter(value);
+    setJumpQuestionNumber(null);
+    setJumpGroupPosition(null);
   }
 
   function jumpToGroupPosition() {
@@ -1808,13 +1808,7 @@ export function PracticePanel({
             maxGroupPosition={displayTotalCount}
             questionSearchKeyword={questionSearchKeyword}
             typeFilterOptions={typeFilterOptions}
-            onChapterFilterChange={(value) => {
-              setActiveChapterFilter(value);
-              setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
-              setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-              setJumpQuestionNumber(null);
-              setJumpGroupPosition(null);
-            }}
+            onChapterFilterChange={handleChapterFilterChange}
             onDifficultyFilterChange={setActiveDifficultyFilter}
             onJumpGroupPosition={jumpToGroupPosition}
             onJumpGroupPositionChange={setJumpGroupPosition}
@@ -1822,10 +1816,7 @@ export function PracticePanel({
             onQuestionSearchKeywordChange={setQuestionSearchKeyword}
             onQuestionSelect={goToQuestion}
             onStatusFilterChange={setActiveStatusFilter}
-            onTypeFilterChange={(value) => {
-              setActiveTypeFilter(value);
-              setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-            }}
+            onTypeFilterChange={handleTypeFilterChange}
             onJumpQuestionNumber={jumpToQuestionNumber}
             onOpenQuestionSheet={() => setIsQuestionSheetOpen(true)}
           />
@@ -2222,13 +2213,7 @@ export function PracticePanel({
             maxGroupPosition={displayTotalCount}
             questionSearchKeyword={questionSearchKeyword}
             typeFilterOptions={typeFilterOptions}
-            onChapterFilterChange={(value) => {
-              setActiveChapterFilter(value);
-              setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
-              setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-              setJumpQuestionNumber(null);
-              setJumpGroupPosition(null);
-            }}
+            onChapterFilterChange={handleChapterFilterChange}
             onDifficultyFilterChange={setActiveDifficultyFilter}
             onJumpGroupPosition={jumpToGroupPosition}
             onJumpGroupPositionChange={setJumpGroupPosition}
@@ -2239,10 +2224,7 @@ export function PracticePanel({
               setIsMobilePracticeToolsOpen(false);
             }}
             onStatusFilterChange={setActiveStatusFilter}
-            onTypeFilterChange={(value) => {
-              setActiveTypeFilter(value);
-              setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-            }}
+            onTypeFilterChange={handleTypeFilterChange}
             onJumpQuestionNumber={jumpToQuestionNumber}
             onOpenQuestionSheet={() => {
               setIsMobilePracticeToolsOpen(false);
@@ -3262,6 +3244,19 @@ function createPracticeFilterOptions(values: string[], allLabel: string): Practi
       value,
       label: `${value} (${count})`,
     })),
+  ];
+}
+
+function createRetainedPracticeFilterOptions(options: PracticeFilterOption[], activeValue: string): PracticeFilterOption[] {
+  if (activeValue === PRACTICE_FILTER_ALL_VALUE || options.some((option) => option.value === activeValue)) {
+    return options;
+  }
+  return [
+    ...options,
+    {
+      value: activeValue,
+      label: `${activeValue} (0)`,
+    },
   ];
 }
 

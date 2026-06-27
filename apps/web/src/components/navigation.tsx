@@ -55,6 +55,7 @@ interface NavigationTreeItem {
 
 const VIEW_PATHS: Record<ViewName, string> = {
   dashboard: '/dashboard',
+  learning: '/learning',
   practice: '/practice',
   review: '/review',
   wrong: '/wrong',
@@ -77,9 +78,17 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
   },
   {
     key: 'practiceGroup',
-    label: '练习中心',
+    label: '学习与练习',
     icon: <ReadOutlined />,
     children: [
+      {
+        key: 'learning',
+        label: '学习中心',
+        icon: <ReadOutlined />,
+        viewName: 'learning',
+        priority: 'primary',
+        mobile: { label: '学习', icon: <ReadOutlined /> },
+      },
       {
         key: 'practice',
         label: '顺序刷题',

@@ -1,4 +1,4 @@
-import type { PracticeMode, PracticeRunMode, QuestionScope } from '@xqq-study/shared';
+import type { LearningCenterResponse, PracticeMode, PracticeRunMode, QuestionScope } from '@xqq-study/shared';
 import type { JudgementResult, Question, QuestionClassification, QuestionImage } from '../core/types.js';
 import type { ExamRepository } from './repositories/exam-repository.js';
 import type { InteractionRepository } from './repositories/interaction-repository.js';
@@ -689,6 +689,7 @@ export interface StudyRepository extends
   getWrongBookQuestionDetail(userId: number, questionId: number): Promise<WrongBookQuestionDetail | null>;
   markWrongReason(input: MarkWrongReasonInput): Promise<WrongReasonRecord>;
   getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan>;
+  getLearningCenter(userId: number): Promise<LearningCenterResponse>;
 }
 
 export interface RepositorySeedQuestion {

@@ -6,6 +6,10 @@ import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import { createJsonCache } from '../infra/cache.js';
+import {
+  buildLearningCenterResponse,
+  type LearningQuestionSnapshot,
+} from '../learning-center/learning-center.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import {
   queryRows,
@@ -321,6 +325,37 @@ class MySqlRepository implements StudyRepository {
     };
     this.categoriesCache.set(cacheKey, categories);
     return categories;
+  }
+
+  async getLearningCenter(userId: number) {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT c.name AS chapter_name,
+              kp.name AS knowledge_point_name,
+              q.question_number,
+              COALESCE(uqs.answered_count, 0) AS answered_count,
+              COALESCE(uqs.correct_count, 0) AS correct_count,
+              uqs.mastery,
+              COALESCE(uqs.wrong_count, 0) AS wrong_count
+       FROM questions q
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       ORDER BY q.question_number ASC`,
+      [userId]
+    );
+
+    const questionSnapshots = rows.map<LearningQuestionSnapshot>((row) => ({
+      chapter: String(row.chapter_name),
+      knowledgePoint: String(row.knowledge_point_name),
+      questionNumber: Number(row.question_number),
+      answeredCount: Number(row.answered_count),
+      correctCount: Number(row.correct_count),
+      mastery: parseMasteryState(row.mastery),
+      wrongCount: Number(row.wrong_count),
+    }));
+
+    return buildLearningCenterResponse(questionSnapshots);
   }
 
   async searchQuestions(input: SearchQuestionsInput): Promise<StudyQuestion[]> {
@@ -2868,6 +2903,13 @@ function toRate(correctCount: number, totalCount: number): number {
     return 0;
   }
   return Math.round((correctCount / totalCount) * 100);
+}
+
+function parseMasteryState(value: unknown): MasteryState | null {
+  if (value === '掌握' || value === '模糊' || value === '不会') {
+    return value;
+  }
+  return null;
 }
 
 function createDefaultExamRanking(): Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> {

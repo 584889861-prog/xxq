@@ -37,6 +37,7 @@ const DesktopAppShell = lazyRoute(() => import('./components/AppShell'), (module
 const ExamPanel = lazyRoute(() => import('./pages/ExamPanel'), (module) => ({ default: module.ExamPanel }));
 const ExamStartPanel = lazyRoute(() => import('./pages/ExamPanel'), (module) => ({ default: module.ExamStartPanel }));
 const FavoritePanel = lazyRoute(() => import('./pages/FavoritePanel'), (module) => ({ default: module.FavoritePanel }));
+const LearningCenterPanel = lazyRoute(() => import('./pages/LearningCenterPanel'), (module) => ({ default: module.LearningCenterPanel }));
 const LoginScreen = lazyRoute(() => import('./components/LoginScreen'), (module) => ({ default: module.LoginScreen }));
 const MobileAppShell = lazyRoute(() => import('./components/AppShell'), (module) => ({ default: module.MobileAppShell }));
 const PracticePanel = lazyRoute(() => import('./pages/PracticePanel'), (module) => ({ default: module.PracticePanel }));
@@ -283,6 +284,7 @@ function RootAppContent() {
             onStartExam={() => guardedActivateNavigation('exam')}
           />
         )}
+        {activeView === 'learning' && <LearningCenterPanel onStartPractice={startPractice} onError={setErrorMessage} />}
         {(activeView === 'practice' || activeView === 'favorite') && renderPracticeView(activeView)}
         {activeView === 'review' && <ReviewTodayPanel onStartPractice={startPractice} onError={setErrorMessage} />}
         {activeView === 'wrong' && renderWrongBookView()}
