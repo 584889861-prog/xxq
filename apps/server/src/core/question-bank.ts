@@ -274,7 +274,7 @@ function rewriteImageReferences(html: string, images: QuestionImage[]): string {
 
   for (const image of images) {
     if (!processedReferences.has(image.relativePath)) {
-      rewrittenHtml = rewrittenHtml.split(image.relativePath).join(image.publicPath);
+      rewrittenHtml = replaceRelativeImageReference(rewrittenHtml, image.relativePath, image.publicPath);
       processedReferences.add(image.relativePath);
     }
     if (!processedReferences.has(image.url)) {
@@ -284,6 +284,15 @@ function rewriteImageReferences(html: string, images: QuestionImage[]): string {
   }
 
   return rewrittenHtml;
+}
+
+function replaceRelativeImageReference(html: string, relativePath: string, publicPath: string): string {
+  const relativePathPattern = new RegExp(`(?<!/question-)${escapeRegExp(relativePath)}`, 'gu');
+  return html.replace(relativePathPattern, publicPath);
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 }
 
 function appendMissingImageTags(html: string, images: QuestionImage[]): string {

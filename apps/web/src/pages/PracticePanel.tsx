@@ -78,6 +78,7 @@ import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
 import {
   createMemorizeDefaultSelectedAnswers,
   createPracticeGroupAnswerItems,
+  createPracticeProgressResetRestartExtra,
   createQuestionNavigationItems,
   getCorrectAnswerAutoAdvanceDelayMs,
   resolvePracticeAnswerPresentation,
@@ -932,9 +933,10 @@ export function PracticePanel({
     setIsResettingPracticeProgress(true);
     try {
       const currentQuestionIds = practiceState.questions.map((question) => question.id);
-      const restartExtra = currentQuestionIds.length > 0
-        ? { questionIds: currentQuestionIds, limit: currentQuestionIds.length }
-        : undefined;
+      const restartExtra = createPracticeProgressResetRestartExtra({
+        currentQuestionIds,
+        mode: practiceState.session.mode as PracticeMode,
+      });
       await apiRequest('/api/practice/progress', { method: 'DELETE' });
       await onStartPractice(
         practiceState.session.mode as PracticeMode,
@@ -2905,14 +2907,14 @@ function PracticeSettingsPanel({
       {shouldShowModeSwitch ? (
         <div className="practiceModeSwitch">
           <AntdButton
-            type={practiceMode === 'sequential' ? 'primary' : 'default'}
+            type={practiceMode === 'sequential' && practiceRunMode !== 'memorize' ? 'primary' : 'default'}
             icon={<CheckCircleOutlined />}
             onClick={() => onStartPractice('sequential', '顺序刷题', practiceLimitExtra)}
           >
             顺序刷题
           </AntdButton>
           <AntdButton
-            type={practiceMode === 'random' ? 'primary' : 'default'}
+            type={practiceMode === 'random' && practiceRunMode !== 'memorize' ? 'primary' : 'default'}
             icon={<ReloadOutlined />}
             onClick={() => onStartPractice('random', '乱序刷题', practiceLimitExtra)}
           >
@@ -2921,7 +2923,7 @@ function PracticeSettingsPanel({
           <AntdButton
             type={practiceRunMode === 'memorize' ? 'primary' : 'default'}
             icon={<BookOutlined />}
-            onClick={() => onStartPractice('cramPack', '背题模式', { ...practiceLimitExtra, skipMastered: true }, 'memorize')}
+            onClick={() => onStartPractice('sequential', '背题模式', practiceLimitExtra, 'memorize')}
           >
             背题模式
           </AntdButton>
