@@ -23,6 +23,7 @@ const TAGS = {
   auth: 'Auth',
   config: 'Config',
   questions: 'Questions',
+  learningCenter: 'LearningCenter',
   practice: 'Practice',
   exams: 'Exams',
   stats: 'Stats',
@@ -46,6 +47,7 @@ export function createOpenApiDocument(): OpenAPIObject {
   registerSystemPaths(registry, schemas);
   registerAuthPaths(registry, schemas);
   registerQuestionPaths(registry, schemas);
+  registerLearningCenterPaths(registry, schemas);
   registerPracticePaths(registry, schemas);
   registerExamPaths(registry, schemas);
   registerStatsPaths(registry, schemas);
@@ -145,6 +147,12 @@ function registerSchemas(registry: OpenAPIRegistry) {
       comments: z.array(unknownObjectSchema),
     })),
     loginRequest: registry.register('LoginRequest', LOGIN_SCHEMA),
+    learningCenterResponse: registry.register('LearningCenterResponse', z.object({
+      overview: unknownObjectSchema,
+      topics: z.array(unknownObjectSchema),
+      knowledgePoints: z.array(unknownObjectSchema),
+      sourceSummary: unknownObjectSchema,
+    })),
     okResponse: registry.register('OkResponse', z.object({ ok: z.boolean() })),
     gptQuestionImagesQuery: registry.register('GptQuestionImagesQuery', GPT_QUESTION_IMAGES_QUERY_SCHEMA),
     gptQuestionImagesResponse: registry.register('GptQuestionImagesResponse', z.object({
@@ -381,6 +389,19 @@ function registerQuestionPaths(registry: OpenAPIRegistry, schemas: ReturnType<ty
     request: { params: idParamsSchema() },
     responses: {
       200: jsonResponse('交互记录', schemas.interactionsResponse),
+      401: jsonResponse('未登录', schemas.errorResponse),
+    },
+  });
+}
+
+function registerLearningCenterPaths(registry: OpenAPIRegistry, schemas: ReturnType<typeof registerSchemas>): void {
+  registerProtectedPath(registry, {
+    method: 'get',
+    path: '/api/learning-center',
+    tags: [TAGS.learningCenter],
+    summary: '获取课件知识点学习中心',
+    responses: {
+      200: jsonResponse('学习中心知识点、占比和训练入口', schemas.learningCenterResponse),
       401: jsonResponse('未登录', schemas.errorResponse),
     },
   });

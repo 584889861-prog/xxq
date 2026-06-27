@@ -173,6 +173,80 @@ export const PRACTICE_LAUNCH_PROFILES = [
 
 export type PracticeLaunchProfileKey = (typeof PRACTICE_LAUNCH_PROFILES)[number]['key'];
 
+export type LearningKnowledgePointStatus = 'notStarted' | 'learning' | 'weak' | 'mastered';
+
+export interface LearningPracticeAction {
+  mode: PracticeMode;
+  runMode: PracticeRunMode;
+  extra: {
+    knowledgePoint: string;
+    skipMastered: boolean;
+    limit: number;
+  };
+}
+
+export interface LearningCoursewareEvidence {
+  documentName: string;
+  sourceType: 'pptx' | 'pdf';
+  unitType: 'slide' | 'page';
+  unitNumber: number;
+  snippet: string;
+}
+
+export interface LearningCenterOverview {
+  totalQuestionCount: number;
+  totalKnowledgePointCount: number;
+  masteredKnowledgePointCount: number;
+  weakKnowledgePointCount: number;
+  averageMasteryRate: number;
+  recommendedKnowledgePointCount: number;
+}
+
+export interface LearningCenterTopic {
+  topicKey: string;
+  topicName: string;
+  examWeightPercent: number;
+  questionCount: number;
+  masteryRate: number;
+  weakQuestionCount: number;
+}
+
+export interface LearningCenterKnowledgePoint {
+  key: string;
+  chapter: string;
+  knowledgePoint: string;
+  topicKey: string;
+  topicName: string;
+  examWeightPercent: number;
+  estimatedExamSharePercent: number;
+  questionCount: number;
+  answeredQuestionCount: number;
+  answeredCount: number;
+  correctRate: number;
+  masteryRate: number;
+  masteredQuestionCount: number;
+  weakQuestionCount: number;
+  priorityScore: number;
+  status: LearningKnowledgePointStatus;
+  sampleQuestionNumbers: number[];
+  coursewareEvidence: LearningCoursewareEvidence[];
+  action: LearningPracticeAction;
+}
+
+export interface LearningCenterSourceSummary {
+  generatedAt: string;
+  versionSourceName: string;
+  coursewareDocumentCount: number;
+  coursewareUnitCount: number;
+}
+
+export interface LearningCenterResponse {
+  overview: LearningCenterOverview;
+  topics: LearningCenterTopic[];
+  knowledgePoints: LearningCenterKnowledgePoint[];
+  sourceSummary: LearningCenterSourceSummary;
+}
+
 export interface PublicAppConfig {
   practice: {
     totalQuestions: number;

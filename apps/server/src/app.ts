@@ -30,6 +30,7 @@ import { createDocsRouter } from './routes/docs.js';
 import { createExamRouter } from './routes/exam.js';
 import { createGptRouter } from './routes/gpt.js';
 import { createHealthRouter } from './routes/health.js';
+import { createLearningCenterRouter } from './routes/learning-center.js';
 import { createPracticeRouter } from './routes/practice.js';
 import { createProfileSettingsRouter } from './routes/profile-settings.js';
 import { createQuestionsRouter } from './routes/questions.js';
@@ -139,6 +140,7 @@ export function createApp(input: CreateAppInput): express.Express {
   app.use('/api/gpt', createGptRouter(routeDependencies));
   app.use('/api/auth', createAuthRouter(routeDependencies));
   app.use('/api', createQuestionsRouter(routeDependencies));
+  app.use('/api', createLearningCenterRouter(routeDependencies));
   app.use('/api', createPracticeRouter(routeDependencies));
   app.use('/api', createProfileSettingsRouter(routeDependencies));
   app.use('/api', createWrongBookRouter(routeDependencies));
