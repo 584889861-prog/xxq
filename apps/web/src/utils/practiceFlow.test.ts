@@ -3,6 +3,7 @@ import type { StudyQuestion } from '../api/client';
 import {
   createMemorizeDefaultSelectedAnswers,
   createPracticeGroupAnswerItems,
+  createPracticeProgressResetRestartExtra,
   createQuestionNavigationItems,
   getCorrectAnswerAutoAdvanceDelayMs,
   resolvePracticeAnswerPresentation,
@@ -14,6 +15,28 @@ import {
 } from './practiceFlow';
 
 describe('practice flow helpers', () => {
+  it('does not carry stale wrong queue question ids after resetting progress', () => {
+    expect(createPracticeProgressResetRestartExtra({
+      currentQuestionIds: [1, 2, 3],
+      mode: 'wrong',
+    })).toEqual({ limit: 3 });
+    expect(createPracticeProgressResetRestartExtra({
+      currentQuestionIds: [1, 2, 3],
+      mode: 'highFrequencyWrong',
+    })).toEqual({ limit: 3 });
+    expect(createPracticeProgressResetRestartExtra({
+      currentQuestionIds: [1, 2, 3],
+      mode: 'reviewDue',
+    })).toEqual({ limit: 3 });
+  });
+
+  it('keeps explicit question ids for non-progress reset sensitive practice ranges', () => {
+    expect(createPracticeProgressResetRestartExtra({
+      currentQuestionIds: [1, 2, 3],
+      mode: 'chapter',
+    })).toEqual({ questionIds: [1, 2, 3], limit: 3 });
+  });
+
   it('keeps question navigation in the current session order', () => {
     const questions = [
       createStudyQuestion({ id: 2, questionNumber: 300 }),
@@ -24,6 +47,36 @@ describe('practice flow helpers', () => {
 
     expect(navigationItems.map((item) => item.question.questionNumber)).toEqual([300, 10]);
     expect(navigationItems.map((item) => item.index)).toEqual([0, 1]);
+  });
+
+  it('uses persisted answer state when local answer results are not available', () => {
+    const answeredQuestion = createStudyQuestion({
+      id: 1,
+      questionNumber: 10,
+      referenceAnswer: 'A',
+      state: {
+        answeredCount: 1,
+        lastAnsweredAt: '2026-06-27T08:00:00.000Z',
+      },
+    });
+    const unansweredQuestion = createStudyQuestion({
+      id: 2,
+      questionNumber: 20,
+      referenceAnswer: 'B',
+    });
+    const questions = [answeredQuestion, unansweredQuestion];
+
+    const navigationItems = createQuestionNavigationItems(questions, {}, {}, {});
+    const answerItems = createPracticeGroupAnswerItems({
+      answeredQuestions: {},
+      answerResults: {},
+      currentQuestionId: answeredQuestion.id,
+      questionDetailCache: {},
+      questions,
+    });
+
+    expect(navigationItems.map((item) => item.isAnswered)).toEqual([true, false]);
+    expect(answerItems.map((item) => item.isAnswered)).toEqual([true, false]);
   });
 
   it('allows arrow navigation from an answer choice after the user has selected an answer', () => {
@@ -224,6 +277,7 @@ function createStudyQuestion(input: {
   id: number;
   questionNumber: number;
   referenceAnswer?: string;
+  state?: Partial<StudyQuestion['state']>;
   type?: string;
   options?: StudyQuestion['options'];
 }): StudyQuestion {
@@ -254,6 +308,7 @@ function createStudyQuestion(input: {
       correctCount: 0,
       answeredCount: 0,
       lastAnsweredAt: null,
+      ...input.state,
     },
   };
 }

@@ -14,6 +14,16 @@ const EXAM_ID = 1337;
 const GENERATED_BY = 'scripts/rewrite-question-explanations.mjs';
 const QUESTION_IMAGE_PUBLIC_PATH_PREFIX = '/question-images/';
 const REQUIRED_HEADINGS = ['考点：', '选项区别：', '为什么这样选：', '记忆方法：', '易错点：'];
+const BANNED_EMPTY_PHRASES = [
+  '符合题干限定范围',
+  '超出范围或条件不完整',
+  '对象、动作和场景',
+  '对象、条件或动作少了一环',
+  '最贴合题干限定',
+  '范围或条件不满足',
+  '表述可成立，用来排除',
+  '题干整句成立才选',
+];
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const OPTION_PREVIEW_LENGTH = 58;
 const EXISTING_EXPLANATION_PREVIEW_LENGTH = 180;
@@ -687,6 +697,12 @@ function validateExplanation(questionNumber, explanation) {
 
   if (/参考答案|回答正确|回答错误/u.test(explanation)) {
     throw new Error(`Question ${questionNumber} explanation repeats answer labels`);
+  }
+
+  for (const phrase of BANNED_EMPTY_PHRASES) {
+    if (explanation.includes(phrase)) {
+      throw new Error(`Question ${questionNumber} explanation contains empty phrase: ${phrase}`);
+    }
   }
 
   if (explanation.length < 160) {

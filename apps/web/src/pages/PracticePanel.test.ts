@@ -18,4 +18,11 @@ describe('PracticePanel source contracts', () => {
     expect(source).not.toMatch(/setActiveTypeFilter\(PRACTICE_FILTER_ALL_VALUE\);\s*\n\s*\}, \[activeTypeFilter, typeFilterOptions\]\);/u);
     expect(source).not.toMatch(/setActiveDifficultyFilter\(PRACTICE_FILTER_ALL_VALUE\);\s*\n\s*\}, \[activeDifficultyFilter, difficultyFilterOptions\]\);/u);
   });
+
+  it('keeps memorize mode as a full-bank run mode instead of a cram-pack filter', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source).not.toContain("onStartPractice('cramPack', '背题模式'");
+    expect(source).not.toContain('skipMastered: true }, \'memorize\'');
+  });
 });

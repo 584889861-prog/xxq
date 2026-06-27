@@ -1,5 +1,5 @@
 import type { StudyQuestion } from '../api/client';
-import type { MemorizeDisplayMode } from '../types';
+import type { MemorizeDisplayMode, PracticeMode } from '../types';
 import { getOptionsByKeys, parseOptionKeysFromAnswer, resolveQuestionReferenceAnswer } from './questionHelpers';
 
 export type PracticeQuestionAnswerResult = {
@@ -23,7 +23,34 @@ export type PracticeGroupAnswerItem = {
 };
 
 const CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS = 0;
+const MIN_PERSISTED_ANSWER_COUNT = 1;
 const MAPPING_ANSWER_PAIR_PATTERN = /[A-Z]+-\d+/giu;
+const PROGRESS_RESET_FILTERED_PRACTICE_MODES = new Set<PracticeMode>([
+  'wrong',
+  'highFrequencyWrong',
+  'reviewDue',
+  'reviewSoon',
+  'cramPack',
+]);
+
+export function createPracticeProgressResetRestartExtra(input: {
+  currentQuestionIds: number[];
+  mode: PracticeMode;
+}): Record<string, unknown> | undefined {
+  const currentPracticeQuestionLimit = input.currentQuestionIds.length;
+  if (currentPracticeQuestionLimit === 0) {
+    return undefined;
+  }
+
+  if (PROGRESS_RESET_FILTERED_PRACTICE_MODES.has(input.mode)) {
+    return { limit: currentPracticeQuestionLimit };
+  }
+
+  return {
+    questionIds: input.currentQuestionIds,
+    limit: currentPracticeQuestionLimit,
+  };
+}
 
 export function createQuestionNavigationItems(
   questions: StudyQuestion[],
@@ -40,7 +67,7 @@ export function createQuestionNavigationItems(
         state: questionState,
       },
       index,
-      isAnswered: Boolean(answerResult),
+      isAnswered: Boolean(answerResult) || hasPersistedAnswerState(questionState),
       isWrong: answerResult?.isCorrect === false || questionState.wrongCount > 0,
     };
   });
@@ -111,15 +138,20 @@ export function createPracticeGroupAnswerItems(input: {
   return input.questions.map((question) => {
     const detailedQuestion = input.questionDetailCache[question.id] ?? input.answeredQuestions[question.id] ?? question;
     const answerResult = input.answerResults[question.id];
+    const questionState = input.answeredQuestions[question.id]?.state ?? input.questionDetailCache[question.id]?.state ?? question.state;
     return {
       questionId: question.id,
       questionNumber: question.questionNumber,
       referenceAnswer: resolveQuestionReferenceAnswer(detailedQuestion),
-      isAnswered: Boolean(input.answeredQuestions[question.id] ?? answerResult),
+      isAnswered: Boolean(input.answeredQuestions[question.id] ?? answerResult) || hasPersistedAnswerState(questionState),
       isCurrent: question.id === input.currentQuestionId,
       isWrong: answerResult?.isCorrect === false,
     };
   });
+}
+
+function hasPersistedAnswerState(questionState: StudyQuestion['state']): boolean {
+  return questionState.answeredCount >= MIN_PERSISTED_ANSWER_COUNT || Boolean(questionState.lastAnsweredAt);
 }
 
 export function shouldRevealPracticeOptions(input: {

@@ -88,6 +88,12 @@ describe('api', () => {
     expect(response.body.practice.totalQuestions).toBe(910);
     expect(response.body.practice.maxBatchSize).toBe(910);
     expect(response.body.practice.modes.map((mode: { mode: string }) => mode.mode)).toContain('cramPack');
+    expect(response.body.practice.modes.find((mode: { key: string }) => mode.key === 'recite-memory')).toEqual(expect.objectContaining({
+      mode: 'sequential',
+      maxLimitKey: 'totalQuestions',
+      defaultSkipMastered: false,
+      runMode: 'memorize',
+    }));
     expect(response.body.exam.maxDurationMinutes).toBe(600);
     expect(response.body.studyPlan.defaultDailyGoal).toBe(60);
     expect(response.body.ai.memoryAidKinds).toEqual(expect.arrayContaining(['mnemonic', 'cheatSheet']));
