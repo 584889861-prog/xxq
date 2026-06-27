@@ -12,6 +12,8 @@ describe('ExamPanel source contracts', () => {
     expect(source).toContain('examStartPreset');
     expect(source).toContain('开始标准模考');
     expect(source).toContain('高级题型与分值配置');
+    expect([...source.matchAll(/onClick=\{\(\) => void startConfiguredExam\(\)\}/gu)]).toHaveLength(1);
+    expect(source).not.toContain('examStartActions');
     expect(source).not.toContain("defaultActiveKey={['rules']}");
   });
 });
