@@ -280,6 +280,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 ## 资产生成流水线
 
 - [x] 初版衣物系统：已按用户提示词接入 `street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`、`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`、`summer-swim`、`hoodie-backpack`、`white-lolita`。
+- [x] 初版 idle 资源标准化：10 个套装 PNG 已统一为 1024 x 1024 透明背景，单文件压缩体积不超过 1,200,000 bytes。
 - [ ] 子代理生成：将 10 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。
 - [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配。
 - [ ] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。

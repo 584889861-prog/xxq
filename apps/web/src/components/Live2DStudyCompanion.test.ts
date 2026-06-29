@@ -26,6 +26,11 @@ const NEW_COMPANION_OUTFIT_IDS = [
 ];
 const GENERATED_OUTFIT_IMAGE_FILENAME = 'q-companion-idle.png';
 const MINIMUM_COMPANION_IMAGE_BYTES = 100_000;
+const MAXIMUM_COMPANION_IMAGE_BYTES = 1_200_000;
+const COMPANION_ASSET_CANVAS_SIZE = 1024;
+const PNG_COLOR_TYPE_TRUECOLOR_ALPHA = 6;
+const PNG_COLOR_TYPE_GRAYSCALE_ALPHA = 4;
+const PNG_SIGNATURE_HEX = '89504e470d0a1a0a';
 const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
   'street-sailor-pink': '白色堆堆袜',
   'yellow-vest-uniform': '黑色及膝袜',
@@ -234,11 +239,21 @@ describe('Live2DStudyCompanion source contracts', () => {
   it('keeps each generated outfit image available for static rendering', () => {
     for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
       const assetPath = resolve(publicOutfitRoot, outfitId, GENERATED_OUTFIT_IMAGE_FILENAME);
+      const pngMetadata = readPngMetadata(assetPath);
 
       expect(existsSync(assetPath), `${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}`).toBe(true);
       expect(statSync(assetPath).size, `${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}`).toBeGreaterThan(
         MINIMUM_COMPANION_IMAGE_BYTES,
       );
+      expect(statSync(assetPath).size, `${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}`).toBeLessThanOrEqual(
+        MAXIMUM_COMPANION_IMAGE_BYTES,
+      );
+      expect(pngMetadata.width, `${outfitId}: width`).toBe(COMPANION_ASSET_CANVAS_SIZE);
+      expect(pngMetadata.height, `${outfitId}: height`).toBe(COMPANION_ASSET_CANVAS_SIZE);
+      expect(
+        [PNG_COLOR_TYPE_TRUECOLOR_ALPHA, PNG_COLOR_TYPE_GRAYSCALE_ALPHA],
+        `${outfitId}: transparent PNG color type`,
+      ).toContain(pngMetadata.colorType);
     }
   });
 
@@ -253,3 +268,15 @@ describe('Live2DStudyCompanion source contracts', () => {
     }
   });
 });
+
+function readPngMetadata(assetPath: string): { width: number; height: number; colorType: number } {
+  const pngFile = readFileSync(assetPath);
+
+  expect(pngFile.subarray(0, 8).toString('hex'), `${assetPath}: PNG signature`).toBe(PNG_SIGNATURE_HEX);
+
+  return {
+    width: pngFile.readUInt32BE(16),
+    height: pngFile.readUInt32BE(20),
+    colorType: pngFile[25] ?? 0,
+  };
+}
