@@ -16,6 +16,7 @@ type CompanionOutfit = {
   id: string;
   label: string;
   pathPrefix: string;
+  singleImagePath?: string;
   type: 'static' | 'live2d';
 };
 
@@ -86,60 +87,70 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'street-sailor-pink',
     label: '粉白水手',
     pathPrefix: '/live2d/study-companion/outfits/street-sailor-pink/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'yellow-vest-uniform',
     label: '黄背心制服',
     pathPrefix: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'plaid-jacket-uniform',
     label: '格纹制服',
     pathPrefix: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'retro-garden-dress',
     label: '复古游园',
     pathPrefix: '/live2d/study-companion/outfits/retro-garden-dress/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'rabbit-sleepwear',
     label: '兔耳睡衣',
     pathPrefix: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'retro-gym-sport',
     label: '复古运动',
     pathPrefix: '/live2d/study-companion/outfits/retro-gym-sport/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'cat-chef',
     label: '猫厨甜点',
     pathPrefix: '/live2d/study-companion/outfits/cat-chef/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/cat-chef/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'summer-swim',
     label: '夏日泳池',
     pathPrefix: '/live2d/study-companion/outfits/summer-swim/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/summer-swim/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'hoodie-backpack',
     label: '连帽外出',
     pathPrefix: '/live2d/study-companion/outfits/hoodie-backpack/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/hoodie-backpack/q-companion-idle.png',
     type: 'static',
   },
   {
     id: 'white-lolita',
     label: '白色洛丽塔',
     pathPrefix: '/live2d/study-companion/outfits/white-lolita/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/white-lolita/q-companion-idle.png',
     type: 'static',
   },
   {
@@ -182,8 +193,8 @@ export function Live2DStudyCompanion({
   }), [answeredCount, correctStreak, isActive, lastFeedback]);
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionImagePath = selectedOutfit.type === 'static'
-    ? createCompanionImagePath(selectedOutfit.pathPrefix, companionPose)
-    : createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
+    ? createCompanionImagePath(selectedOutfit, companionPose)
+    : createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionMessage = transientDialog?.text ?? createCompanionMessage(dialogContext);
   const shouldLoadLive2D = enabled
     && isVisible
@@ -326,7 +337,7 @@ export function Live2DStudyCompanion({
             src={companionImagePath}
             alt={COMPANION_IMAGE_ALT}
             onError={(event) => {
-              const fallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
+              const fallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
               if (event.currentTarget.src.endsWith(fallbackImagePath)) {
                 return;
               }
@@ -374,9 +385,13 @@ function resolveCompanionPose(isActive: boolean, lastFeedback: CompanionFeedback
   return 'idle';
 }
 
-function createCompanionImagePath(pathPrefix: string, pose: CompanionPose): string {
-  const directoryPath = pathPrefix.includes('/')
-    ? pathPrefix.slice(0, pathPrefix.lastIndexOf('/') + 1)
+function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
+  if (outfit.singleImagePath) {
+    return outfit.singleImagePath;
+  }
+
+  const directoryPath = outfit.pathPrefix.includes('/')
+    ? outfit.pathPrefix.slice(0, outfit.pathPrefix.lastIndexOf('/') + 1)
     : '';
   return `${directoryPath}${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
 }

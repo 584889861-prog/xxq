@@ -1,9 +1,26 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-const companionPath = resolve(dirname(fileURLToPath(import.meta.url)), 'Live2DStudyCompanion.tsx');
+const componentDirectory = dirname(fileURLToPath(import.meta.url));
+const companionPath = resolve(componentDirectory, 'Live2DStudyCompanion.tsx');
+const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
+
+const NEW_COMPANION_OUTFIT_IDS = [
+  'street-sailor-pink',
+  'yellow-vest-uniform',
+  'plaid-jacket-uniform',
+  'retro-garden-dress',
+  'rabbit-sleepwear',
+  'retro-gym-sport',
+  'cat-chef',
+  'summer-swim',
+  'hoodie-backpack',
+  'white-lolita',
+];
+const GENERATED_OUTFIT_IMAGE_FILENAME = 'q-companion-idle.png';
+const MINIMUM_COMPANION_IMAGE_BYTES = 100_000;
 
 describe('Live2DStudyCompanion source contracts', () => {
   it('uses the self-hosted GPL Live2D model with a generated static fallback', () => {
@@ -32,5 +49,28 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('answeredCount');
     expect(source).toContain('correctStreak');
     expect(source).toContain('lastFeedback');
+  });
+
+  it('registers the generated outfit pack in the companion selector', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+      expect(source).toContain(`id: '${outfitId}'`);
+      expect(source).toContain(`/live2d/study-companion/outfits/${outfitId}/q-companion`);
+      expect(source).toContain(
+        `singleImagePath: '/live2d/study-companion/outfits/${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}'`,
+      );
+    }
+  });
+
+  it('keeps each generated outfit image available for static rendering', () => {
+    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+      const assetPath = resolve(publicOutfitRoot, outfitId, GENERATED_OUTFIT_IMAGE_FILENAME);
+
+      expect(existsSync(assetPath), `${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}`).toBe(true);
+      expect(statSync(assetPath).size, `${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}`).toBeGreaterThan(
+        MINIMUM_COMPANION_IMAGE_BYTES,
+      );
+    }
   });
 });
