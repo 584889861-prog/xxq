@@ -6063,11 +6063,30 @@ section {
 .live2dStudyCompanionWardrobePresets .ant-btn {
   min-width: 0;
   min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border-radius: 6px;
   padding-inline: 7px;
   color: #315067;
   font-size: 11px;
   font-weight: 800;
+}
+
+.live2dStudyCompanionWardrobePresets .ant-btn[disabled] {
+  opacity: 0.62;
+}
+
+.live2dStudyCompanionWardrobeUnlockBadge {
+  min-width: 26px;
+  border: 1px solid rgba(207, 230, 225, 0.9);
+  border-radius: 999px;
+  padding: 1px 4px;
+  background: rgba(255, 248, 232, 0.88);
+  color: #9a5a16;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.1;
 }
 
 .live2dStudyCompanionWardrobeFitNote {
@@ -7737,6 +7756,12 @@ section {
   border-color: #2d3b48;
   background: #17212b;
   color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionWardrobeUnlockBadge {
+  border-color: rgba(125, 211, 199, 0.28);
+  background: rgba(201, 121, 47, 0.16);
+  color: #f4cf94;
 }
 
 .dark .live2dStudyCompanionWardrobeFitLabel {

@@ -35,6 +35,8 @@ type CompanionWardrobePreset = {
   description: string;
   styleLabel: string;
   legwearHint: string;
+  unlockLevel: number;
+  unlockHint: string;
   selection: CompanionWardrobeSelection;
 };
 type CompanionOutfit = {
@@ -90,6 +92,11 @@ const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
 const COMPANION_FEEDBACK_MOTION_DURATION_MS = 3_200;
 const WARDROBE_PRESET_MESSAGE_PREFIX = '换好了，今天穿';
 const WARDROBE_PRESET_MESSAGE_SUFFIX = '陪你刷题。';
+const WARDROBE_UNLOCK_LEVEL_OPEN = 0;
+const WARDROBE_UNLOCK_LEVEL_COZY = 1;
+const WARDROBE_UNLOCK_LEVEL_THEMED = 2;
+const WARDROBE_UNLOCK_LEVEL_ROMANTIC = 3;
+const WARDROBE_UNLOCK_LEVEL_DATE = 4;
 const DEFAULT_COMPANION_SETTINGS: CompanionSettings = {
   dialog: true,
   randomPrompt: true,
@@ -430,6 +437,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '粉色短裙配白色堆堆袜，保持轻快明亮。',
     styleLabel: '清爽粉白',
     legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '默认套装，随时可以换上。',
     selection: {
       hair: 'pink-bob',
       top: 'pink-sailor',
@@ -445,6 +454,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '制服线条配黑色及膝袜，学院感更稳。',
     styleLabel: '学院制服',
     legwearHint: '黄背心和灰裙颜色稳，黑色及膝袜能压住制服线条。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '默认制服套装，随时可以换上。',
     selection: {
       hair: 'side-bow',
       top: 'yellow-vest',
@@ -460,6 +471,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '深格纹外套配黑色长袜，颜色压得住。',
     styleLabel: '深格制服',
     legwearHint: '格纹外套偏深，黑色长袜能保持统一的学院感。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '默认学院套装，随时可以换上。',
     selection: {
       hair: 'side-bow',
       top: 'plaid-jacket',
@@ -475,6 +488,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '深蓝裙装配白短袜和圆帽，干净不沉闷。',
     styleLabel: '复古园游',
     legwearHint: '深蓝裙装用白短袜提亮，保留园游会的清爽感。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '默认主题套装，随时可以换上。',
     selection: {
       hair: 'pink-bob',
       top: 'retro-garden',
@@ -490,6 +505,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '睡衣用光腿和拖鞋，保留柔软居家感。',
     styleLabel: '柔软睡衣',
     legwearHint: '睡衣走居家光腿和拖鞋，黑袜会破坏软绒感。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_COZY,
+    unlockHint: '羁绊 Lv.1 解锁睡前陪伴套装。',
     selection: {
       hair: 'rabbit-hood',
       top: 'rabbit-sleepwear',
@@ -505,6 +522,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '运动服配白运动袜和室内鞋，像课后陪练。',
     styleLabel: '课后运动',
     legwearHint: '运动服配白运动袜和室内鞋，比深色袜装更像课后陪练。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_COZY,
+    unlockHint: '羁绊 Lv.1 解锁课后陪练套装。',
     selection: {
       hair: 'pink-bob',
       top: 'retro-gym-sport',
@@ -520,6 +539,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '白裙黄围裙配黄白错落袜，偏活泼 COS。',
     styleLabel: '活泼 COS',
     legwearHint: '厨娘装用黄白错落袜呼应围裙，保持轻快 COS 感。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_THEMED,
+    unlockHint: '羁绊 Lv.2 解锁主题 COS 奖励。',
     selection: {
       hair: 'chef-cat',
       top: 'cat-chef',
@@ -535,6 +556,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '泳装保持泳池光腿和赤足，不加多余袜装。',
     styleLabel: '夏日泳池',
     legwearHint: '泳装就保持泳池光腿和赤足，不额外叠袜装。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_ROMANTIC,
+    unlockHint: '羁绊 Lv.3 解锁夏日泳池套装。',
     selection: {
       hair: 'pink-bob',
       top: 'summer-swim',
@@ -550,6 +573,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '卫衣书包配红袜短靴，日常感更自然。',
     styleLabel: '日常出门',
     legwearHint: '卫衣书包配红袜短靴，像出门学习的日常搭配。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_COZY,
+    unlockHint: '羁绊 Lv.1 解锁日常外出套装。',
     selection: {
       hair: 'side-bow',
       top: 'hoodie-backpack',
@@ -565,6 +590,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '白裙配白色连裤袜和黑圆头鞋，整体更完整。',
     styleLabel: '白色洛丽塔',
     legwearHint: '白裙用白色连裤袜延续干净感，黑圆头鞋只做收边。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_ROMANTIC,
+    unlockHint: '羁绊 Lv.3 解锁精致主题套装。',
     selection: {
       hair: 'side-bow',
       top: 'white-lolita',
@@ -580,6 +607,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     description: '酒红开衫配荷叶边裙和小花发饰，像晚自习后去散步。',
     styleLabel: '晚间约会',
     legwearHint: '酒红开衫用白色连裤袜提亮，避免深色袜装抢走温柔感。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_DATE,
+    unlockHint: '羁绊 Lv.4 解锁晚自习约会套装。',
     selection: {
       hair: 'side-bow',
       top: 'date-cardigan',
@@ -936,6 +965,10 @@ export function Live2DStudyCompanion({
     if (!wardrobePreset) {
       return;
     }
+    if (!isCompanionWardrobePresetUnlocked(wardrobePreset, companionBondState.affectionLevel)) {
+      showCompanionDialogText(createCompanionWardrobePresetUnlockMessage(wardrobePreset));
+      return;
+    }
 
     setSelectedWardrobe({ ...wardrobePreset.selection });
     showCompanionDialogText(`${WARDROBE_PRESET_MESSAGE_PREFIX}${wardrobePreset.label}${WARDROBE_PRESET_MESSAGE_SUFFIX}`);
@@ -1068,17 +1101,26 @@ export function Live2DStudyCompanion({
       {shouldRenderLayeredAvatar && (
         <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
           <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
-            {COMPANION_WARDROBE_PRESETS.map((preset) => (
-              <AntdButton
-                key={preset.id}
-                size="small"
-                title={preset.description}
-                aria-label={`套用看板娘${preset.label}套装`}
-                onClick={() => handleWardrobePresetChange(preset.id)}
-              >
-                {preset.label}
-              </AntdButton>
-            ))}
+            {COMPANION_WARDROBE_PRESETS.map((preset) => {
+              const isPresetUnlocked = isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel);
+              return (
+                <AntdButton
+                  key={preset.id}
+                  size="small"
+                  title={isPresetUnlocked ? preset.description : preset.unlockHint}
+                  aria-label={isPresetUnlocked
+                    ? `套用看板娘${preset.label}套装`
+                    : `${preset.label}套装需要羁绊Lv.${preset.unlockLevel}解锁`}
+                  disabled={!isPresetUnlocked}
+                  onClick={() => handleWardrobePresetChange(preset.id)}
+                >
+                  <span>{preset.label}</span>
+                  {preset.unlockLevel > WARDROBE_UNLOCK_LEVEL_OPEN && (
+                    <span className="live2dStudyCompanionWardrobeUnlockBadge">Lv.{preset.unlockLevel}</span>
+                  )}
+                </AntdButton>
+              );
+            })}
           </div>
           <div className="live2dStudyCompanionWardrobeFitNote" aria-label="当前套装搭配说明">
             <strong>{selectedWardrobePreset.styleLabel}</strong>
@@ -1229,8 +1271,18 @@ function createCustomWardrobePreset(selection: CompanionWardrobeSelection): Comp
     description: '当前是手动组合的衣物搭配。',
     styleLabel: '自由搭配',
     legwearHint,
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '自由搭配不受套装解锁限制。',
     selection,
   };
+}
+
+function isCompanionWardrobePresetUnlocked(preset: CompanionWardrobePreset, affectionLevel: number): boolean {
+  return affectionLevel >= preset.unlockLevel;
+}
+
+function createCompanionWardrobePresetUnlockMessage(preset: CompanionWardrobePreset): string {
+  return `${preset.label}要到羁绊 Lv.${preset.unlockLevel} 解锁。${preset.unlockHint}`;
 }
 
 function isSameCompanionWardrobeSelection(

@@ -177,6 +177,10 @@ describe('global styles', () => {
     expect(styles).toMatch(
       /\.live2dStudyCompanionWardrobeFitLabel\s*\{[\s\S]*width:\s*fit-content;[\s\S]*font-weight:\s*900;/u,
     );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionWardrobeUnlockBadge\s*\{[\s\S]*border-radius:\s*999px;[\s\S]*font-size:\s*10px;/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionWardrobePresets \.ant-btn\[disabled\]/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='celebrate'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredAvatar/u);
