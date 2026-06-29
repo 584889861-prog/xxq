@@ -241,6 +241,13 @@ describe('Live2DStudyCompanion source contracts', () => {
     );
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwear: 'pool-bare-legs'/u);
+    expect(source).toContain('selectedWardrobeRecommendedLegwear.label');
+    expect(source).toContain('resolveCompanionRecommendedLegwearOption(selectedWardrobe)');
+    expect(source).toContain('live2dStudyCompanionWardrobeFitLabel');
+    expect(source).toContain('推荐腿部：');
+    expect(source).toMatch(/createCustomWardrobePreset\(selection[\s\S]*resolveCompanionWardrobeTopOption\(selection\.top\)/u);
+    expect(source).toMatch(/currentLegwearOption\.id === recommendedLegwearOption\.id/u);
+    expect(source).toMatch(/更推荐\$\{recommendedLegwearOption\.label\}/u);
     expect(source).toContain('handleWardrobePresetChange');
     expect(source).toContain('aria-label="一键套装"');
     expect(source).toContain('aria-label="当前套装搭配说明"');

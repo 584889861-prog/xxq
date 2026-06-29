@@ -267,16 +267,17 @@ const COMPANION_WARDROBE_HAIR_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'rabbit-hood', label: '兔耳兜帽', className: 'hairRabbitHood' },
   { id: 'chef-cat', label: '猫厨帽', className: 'hairChefCat' },
 ];
+const DEFAULT_COMPANION_WARDROBE_TOP_OPTION: CompanionWardrobeTopOption = {
+  id: 'pink-sailor',
+  label: '粉白水手',
+  className: 'topPinkSailor',
+  defaultBottomId: 'pink-skirt',
+  defaultLegwearId: 'white-loose-socks',
+  defaultShoesId: 'pink-sneakers',
+  defaultAccessoryId: 'red-ribbon',
+};
 const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
-  {
-    id: 'pink-sailor',
-    label: '粉白水手',
-    className: 'topPinkSailor',
-    defaultBottomId: 'pink-skirt',
-    defaultLegwearId: 'white-loose-socks',
-    defaultShoesId: 'pink-sneakers',
-    defaultAccessoryId: 'red-ribbon',
-  },
+  DEFAULT_COMPANION_WARDROBE_TOP_OPTION,
   {
     id: 'yellow-vest',
     label: '黄背心制服',
@@ -629,6 +630,10 @@ export function Live2DStudyCompanion({
       COMPANION_WARDROBE_PRESETS.find((preset) =>
         isSameCompanionWardrobeSelection(preset.selection, selectedWardrobe),
       ) ?? createCustomWardrobePreset(selectedWardrobe),
+    [selectedWardrobe],
+  );
+  const selectedWardrobeRecommendedLegwear = useMemo(
+    () => resolveCompanionRecommendedLegwearOption(selectedWardrobe),
     [selectedWardrobe],
   );
   const dialogContext = useMemo<CompanionDialogContext>(() => ({
@@ -1077,6 +1082,9 @@ export function Live2DStudyCompanion({
           </div>
           <div className="live2dStudyCompanionWardrobeFitNote" aria-label="当前套装搭配说明">
             <strong>{selectedWardrobePreset.styleLabel}</strong>
+            <span className="live2dStudyCompanionWardrobeFitLabel">
+              推荐腿部：{selectedWardrobeRecommendedLegwear.label}
+            </span>
             <span>{selectedWardrobePreset.legwearHint}</span>
           </div>
           {COMPANION_WARDROBE_SLOTS.map((slot) => (
@@ -1209,13 +1217,18 @@ function createCompanionWardrobeOption(option: CompanionWardrobeOption): { value
 }
 
 function createCustomWardrobePreset(selection: CompanionWardrobeSelection): CompanionWardrobePreset {
-  const legwearOption = resolveCompanionWardrobeOption('legwear', selection.legwear);
+  const topOption = resolveCompanionWardrobeTopOption(selection.top);
+  const currentLegwearOption = resolveCompanionWardrobeOption('legwear', selection.legwear);
+  const recommendedLegwearOption = resolveCompanionRecommendedLegwearOption(selection);
+  const legwearHint = currentLegwearOption.id === recommendedLegwearOption.id
+    ? `${topOption.label}已经搭配${recommendedLegwearOption.label}，整体颜色是顺的。`
+    : `${topOption.label}更推荐${recommendedLegwearOption.label}；当前是${currentLegwearOption.label}，保留也可以，但会更偏个性搭配。`;
   return {
     id: 'custom',
     label: '自由搭配',
     description: '当前是手动组合的衣物搭配。',
     styleLabel: '自由搭配',
-    legwearHint: `当前腿部是${legwearOption.label}，可以按衣物颜色继续微调。`,
+    legwearHint,
     selection,
   };
 }
@@ -1243,10 +1256,7 @@ function createNextWardrobeSelection(
     };
   }
 
-  const topOption = COMPANION_WARDROBE_TOP_OPTIONS.find((option) => option.id === optionId);
-  if (!topOption) {
-    return currentSelection;
-  }
+  const topOption = resolveCompanionWardrobeTopOption(optionId);
 
   return {
     ...currentSelection,
@@ -1256,6 +1266,16 @@ function createNextWardrobeSelection(
     shoes: topOption.defaultShoesId,
     accessory: topOption.defaultAccessoryId,
   };
+}
+
+function resolveCompanionWardrobeTopOption(optionId: string): CompanionWardrobeTopOption {
+  return COMPANION_WARDROBE_TOP_OPTIONS.find((option) => option.id === optionId)
+    ?? DEFAULT_COMPANION_WARDROBE_TOP_OPTION;
+}
+
+function resolveCompanionRecommendedLegwearOption(selection: CompanionWardrobeSelection): CompanionWardrobeOption {
+  const topOption = resolveCompanionWardrobeTopOption(selection.top);
+  return resolveCompanionWardrobeOption('legwear', topOption.defaultLegwearId);
 }
 
 function resolveCompanionWardrobeOption(slotId: CompanionWardrobeSlotId, optionId: string): CompanionWardrobeOption {
