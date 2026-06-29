@@ -5187,6 +5187,7 @@ section {
 }
 
 .live2dStudyCompanionCanvas {
+  position: relative;
   width: 184px;
   height: auto;
   min-height: 172px;
@@ -5235,6 +5236,61 @@ section {
 .live2dStudyCompanionCanvas[data-companion-action='sleep'] img {
   opacity: 0.86;
   transform: translateY(3px) rotate(-1deg);
+}
+
+.live2dStudyCompanionActionBadge {
+  position: absolute;
+  right: 6px;
+  top: 18px;
+  z-index: 24;
+  min-width: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #8f2f55;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  animation: live2dCompanionActionBadge 920ms ease-in-out infinite;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionActionBadge {
+  right: 2px;
+  top: 82px;
+  background: #fff5df;
+  color: #9a5a16;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='pet'] .live2dStudyCompanionActionBadge {
+  left: 8px;
+  right: auto;
+  top: 26px;
+  background: #ffeaf1;
+  color: #9b3159;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] .live2dStudyCompanionActionBadge {
+  right: 8px;
+  top: 34px;
+  background: #e9f2ff;
+  color: #34527c;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='coax'] .live2dStudyCompanionActionBadge {
+  right: 0;
+  top: 58px;
+  background: #fff0f6;
+  color: #a12c63;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='encourage'] .live2dStudyCompanionActionBadge {
+  right: 0;
+  top: 12px;
+  background: #e5f7f4;
+  color: #16736f;
 }
 
 .live2dStudyCompanionCanvas[data-companion-motion='celebrate'] img,
@@ -6310,6 +6366,19 @@ section {
 
   50% {
     transform: rotate(-42deg) translateY(-4px);
+  }
+}
+
+@keyframes live2dCompanionActionBadge {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
   }
 }
 
@@ -10774,6 +10843,10 @@ section {
   .live2dStudyCompanionCanvas[data-companion-motion] img,
   .live2dStudyCompanionCanvas[data-companion-motion] .live2dStudyCompanionLayeredAvatar {
     transform: none;
+    animation: none;
+  }
+
+  .live2dStudyCompanionActionBadge {
     animation: none;
   }
 

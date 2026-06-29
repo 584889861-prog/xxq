@@ -208,6 +208,15 @@ describe('global styles', () => {
       /\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] img\s*\{[\s\S]*opacity:\s*0\.86;/u,
     );
     expect(styles).toMatch(
+      /\.live2dStudyCompanionActionBadge\s*\{[\s\S]*position:\s*absolute;[\s\S]*animation:\s*live2dCompanionActionBadge/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='pet'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='coax'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='encourage'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionActionBadge/u);
+    expect(styles).toMatch(
       /\.live2dStudyCompanionToggle\s*\{[\s\S]*pointer-events:\s*auto;/u,
     );
     expect(styles).toMatch(
@@ -233,6 +242,9 @@ describe('global styles', () => {
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-motion\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionActionBadge\s*\{[\s\S]*animation:\s*none;/u,
     );
   });
 

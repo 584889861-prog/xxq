@@ -26,6 +26,7 @@ import {
 
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
 type CompanionMotionStateId = 'idle' | 'feed' | 'pet' | 'sleep' | 'coax' | 'encourage' | 'celebrate' | 'comfort';
+type CompanionActionVisualStateId = CompanionActionId | 'idle';
 type CompanionSettingId = 'dialog' | 'randomPrompt' | 'motion';
 type CompanionSettings = Record<CompanionSettingId, boolean>;
 type CompanionOutfitType = 'static' | 'live2d' | 'layered';
@@ -117,6 +118,13 @@ const COMPANION_SETTING_OPTIONS: readonly CompanionSettingOption[] = [
   { id: 'randomPrompt', label: '陪伴提醒', description: '学习中定时发一句鼓励' },
   { id: 'motion', label: '动效', description: '播放呼吸、摆手和答题反馈动画' },
 ];
+const COMPANION_ACTION_VISUAL_LABELS: Record<CompanionActionId, string> = {
+  feed: '点心',
+  pet: '摸头',
+  sleep: '休息',
+  coax: '撒娇',
+  encourage: '加油',
+};
 const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
   hair: 'pink-bob',
   top: 'pink-sailor',
@@ -859,9 +867,12 @@ export function Live2DStudyCompanion({
   const companionMotionState = companionSettings.motion
     ? resolveCompanionMotionState(companionActionState.activeActionId, feedbackMotionState)
     : 'idle';
-  const companionActionVisualState = companionSettings.motion
+  const companionActionVisualState: CompanionActionVisualStateId = companionSettings.motion
     ? companionActionState.activeActionId ?? 'idle'
     : 'idle';
+  const companionActionVisualLabel = companionActionVisualState === 'idle'
+    ? ''
+    : COMPANION_ACTION_VISUAL_LABELS[companionActionVisualState];
   const companionFallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
@@ -1225,6 +1236,11 @@ export function Live2DStudyCompanion({
         data-companion-motion-enabled={companionSettings.motion}
         onClick={() => showCompanionDialog('tap')}
       >
+        {companionActionVisualState !== 'idle' && (
+          <span className="live2dStudyCompanionActionBadge" aria-hidden="true">
+            {companionActionVisualLabel}
+          </span>
+        )}
         {shouldRenderLayeredAvatar ? (
           <CompanionLayeredAvatar
             fallbackImagePath={companionFallbackImagePath}

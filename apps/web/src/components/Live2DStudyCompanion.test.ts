@@ -131,6 +131,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('triggerCompanionAction');
     expect(source).toContain('live2dStudyCompanionActions');
     expect(source).toContain('companionActionVisualState');
+    expect(source).toContain('COMPANION_ACTION_VISUAL_LABELS');
+    expect(source).toContain('companionActionVisualLabel');
+    expect(source).toContain('live2dStudyCompanionActionBadge');
+    expect(source).toMatch(/companionActionVisualState !== 'idle'[\s\S]*live2dStudyCompanionActionBadge/u);
     expect(source).toContain('data-companion-action={companionActionVisualState}');
     expect(source).toContain('type CompanionMotionStateId');
     expect(source).toContain('resolveCompanionMotionState');
