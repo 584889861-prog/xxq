@@ -56,6 +56,20 @@ const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
 };
 const COMPANION_OUTFITS_WITH_BLACK_LEGWEAR = new Set(['yellow-vest-uniform', 'plaid-jacket-uniform']);
 const BLACK_LEGWEAR_PATTERN = /黑丝|黑色(?:及膝袜|长袜)|black-(?:knee|long)-socks/u;
+const LEGACY_SEASONAL_STATIC_OUTFIT_PATHS = [
+  '/live2d/study-companion/outfits/spring/q-companion',
+  '/live2d/study-companion/outfits/summer/q-companion',
+  '/live2d/study-companion/outfits/autumn/q-companion',
+  '/live2d/study-companion/outfits/winter/q-companion',
+  '/live2d/study-companion/outfits/casual/q-companion',
+];
+const SEMANTIC_LAYERED_OUTFIT_EXPECTATIONS: Record<string, { presetId: string; legwear: string }> = {
+  spring: { presetId: 'spring-daily', legwear: 'white-short-socks' },
+  summer: { presetId: 'summer-daily', legwear: 'white-short-socks' },
+  autumn: { presetId: 'autumn-daily', legwear: 'red-socks' },
+  winter: { presetId: 'winter-daily', legwear: 'cream-warm-socks' },
+  casual: { presetId: 'casual-daily', legwear: 'white-loose-socks' },
+};
 const COMPANION_PLAN_REQUIRED_PHRASES = [
   'Companion Positive Feedback And Asset Pipeline Plan',
   '台词与陪伴核心',
@@ -280,6 +294,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/id: 'retro-gym-sport',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?defaultLegwearId: 'yellow-mismatched-socks'/u);
     expect(source).toMatch(/id: 'hoodie-backpack',[\s\S]*?defaultLegwearId: 'red-socks'/u);
+    expect(source).toMatch(/id: 'spring-cardigan',[\s\S]*?defaultLegwearId: 'white-short-socks'/u);
+    expect(source).toMatch(/id: 'summer-blouse',[\s\S]*?defaultLegwearId: 'white-short-socks'/u);
+    expect(source).toMatch(/id: 'autumn-cardigan',[\s\S]*?defaultLegwearId: 'red-socks'/u);
+    expect(source).toMatch(/id: 'winter-coat',[\s\S]*?defaultLegwearId: 'cream-warm-socks'/u);
     expect(source).toMatch(/id: 'date-cardigan',[\s\S]*?defaultBottomId: 'frilled-skirt'[\s\S]*?defaultLegwearId: 'white-pantyhose'[\s\S]*?defaultShoesId: 'black-mary-janes'[\s\S]*?defaultAccessoryId: 'hair-flower'/u);
     for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?selection:`, 'u'));
@@ -295,6 +313,11 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_THEMED/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_ROMANTIC/u);
     expect(source).toMatch(/id: 'date-outing',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_DATE/u);
+    expect(source).toMatch(/id: 'spring-daily',[\s\S]*?label: '春季常服'[\s\S]*?legwear: 'white-short-socks'/u);
+    expect(source).toMatch(/id: 'summer-daily',[\s\S]*?label: '夏季常服'[\s\S]*?legwear: 'white-short-socks'/u);
+    expect(source).toMatch(/id: 'autumn-daily',[\s\S]*?label: '秋季常服'[\s\S]*?legwear: 'red-socks'/u);
+    expect(source).toMatch(/id: 'winter-daily',[\s\S]*?label: '冬季常服'[\s\S]*?legwear: 'cream-warm-socks'/u);
+    expect(source).toMatch(/id: 'casual-daily',[\s\S]*?label: '日常服'[\s\S]*?legwear: 'white-loose-socks'/u);
     expect(source).toMatch(
       /id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白',[\s\S]*?legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。'/u,
     );
@@ -327,6 +350,32 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('live2dStudyCompanionWardrobeUnlockBadge');
     expect(source).toContain('Lv.{preset.unlockLevel}');
     expect(source).toContain('aria-label={isPresetUnlocked');
+  });
+
+  it('routes seasonal and daily outfit entries to semantic layered wardrobe presets', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    for (const legacyPath of LEGACY_SEASONAL_STATIC_OUTFIT_PATHS) {
+      expect(source).not.toContain(legacyPath);
+    }
+    for (const [outfitId, expectation] of Object.entries(SEMANTIC_LAYERED_OUTFIT_EXPECTATIONS)) {
+      expect(source).toMatch(new RegExp(
+        `id: '${outfitId}',[\\s\\S]*?wardrobePresetId: '${expectation.presetId}',[\\s\\S]*?type: 'layered'`,
+        'u',
+      ));
+      expect(source).toMatch(new RegExp(`id: '${expectation.presetId}',[\\s\\S]*?legwear: '${expectation.legwear}'`, 'u'));
+
+      const presetDefinition = source.match(new RegExp(
+        `id: '${expectation.presetId}',[\\s\\S]*?(?=\\n  \\{\\n    id:|\\n\\];)`,
+        'u',
+      ));
+      expect(presetDefinition?.[0]).toBeTruthy();
+      expect(presetDefinition?.[0]).not.toMatch(BLACK_LEGWEAR_PATTERN);
+    }
+    expect(source).toContain('wardrobePresetId?: string;');
+    expect(source).toContain('handleCompanionOutfitChange');
+    expect(source).toContain('resolveCompanionOutfitWardrobePreset(selectedOutfit)');
+    expect(source).toContain('setSelectedWardrobe({ ...outfitWardrobePreset.selection })');
   });
 
   it('keeps each generated outfit image available for static rendering', () => {

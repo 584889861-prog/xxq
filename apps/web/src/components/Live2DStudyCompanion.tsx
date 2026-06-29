@@ -47,6 +47,7 @@ type CompanionOutfit = {
   legwearLabel: string;
   pathPrefix: string;
   singleImagePath?: string;
+  wardrobePresetId?: string;
   availablePoses: readonly CompanionPose[];
   type: CompanionOutfitType;
 };
@@ -145,42 +146,47 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'spring',
     label: '春季常服',
-    legwearLabel: '浅色短袜',
-    pathPrefix: '/live2d/study-companion/outfits/spring/q-companion',
+    legwearLabel: '白色短袜',
+    pathPrefix: '',
+    wardrobePresetId: 'spring-daily',
     availablePoses: COMPANION_ALL_POSES,
-    type: 'static',
+    type: 'layered',
   },
   {
     id: 'summer',
     label: '夏季常服',
-    legwearLabel: '轻便短袜',
-    pathPrefix: '/live2d/study-companion/outfits/summer/q-companion',
+    legwearLabel: '白色短袜',
+    pathPrefix: '',
+    wardrobePresetId: 'summer-daily',
     availablePoses: COMPANION_ALL_POSES,
-    type: 'static',
+    type: 'layered',
   },
   {
     id: 'autumn',
     label: '秋季常服',
-    legwearLabel: '深色裤袜',
-    pathPrefix: '/live2d/study-companion/outfits/autumn/q-companion',
+    legwearLabel: '红袜短靴',
+    pathPrefix: '',
+    wardrobePresetId: 'autumn-daily',
     availablePoses: COMPANION_ALL_POSES,
-    type: 'static',
+    type: 'layered',
   },
   {
     id: 'winter',
     label: '冬季常服',
-    legwearLabel: '厚袜长靴',
-    pathPrefix: '/live2d/study-companion/outfits/winter/q-companion',
+    legwearLabel: '米白厚袜',
+    pathPrefix: '',
+    wardrobePresetId: 'winter-daily',
     availablePoses: COMPANION_ALL_POSES,
-    type: 'static',
+    type: 'layered',
   },
   {
     id: 'casual',
     label: '日常服',
-    legwearLabel: '休闲短袜',
-    pathPrefix: '/live2d/study-companion/outfits/casual/q-companion',
+    legwearLabel: '白色堆堆袜',
+    pathPrefix: '',
+    wardrobePresetId: 'casual-daily',
     availablePoses: COMPANION_ALL_POSES,
-    type: 'static',
+    type: 'layered',
   },
   {
     id: 'pajamas',
@@ -315,6 +321,24 @@ const DEFAULT_COMPANION_WARDROBE_TOP_OPTION: CompanionWardrobeTopOption = {
 const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
   DEFAULT_COMPANION_WARDROBE_TOP_OPTION,
   {
+    id: 'spring-cardigan',
+    label: '春日开衫',
+    className: 'topSpringCardigan',
+    defaultBottomId: 'floral-skirt',
+    defaultLegwearId: 'white-short-socks',
+    defaultShoesId: 'loafers',
+    defaultAccessoryId: 'hair-flower',
+  },
+  {
+    id: 'summer-blouse',
+    label: '夏季短袖',
+    className: 'topSummerBlouse',
+    defaultBottomId: 'navy-pleated-skirt',
+    defaultLegwearId: 'white-short-socks',
+    defaultShoesId: 'loafers',
+    defaultAccessoryId: 'red-ribbon',
+  },
+  {
     id: 'yellow-vest',
     label: '黄背心制服',
     className: 'topYellowVest',
@@ -387,6 +411,24 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     defaultAccessoryId: 'school-bag',
   },
   {
+    id: 'autumn-cardigan',
+    label: '秋日开衫',
+    className: 'topAutumnCardigan',
+    defaultBottomId: 'plaid-skirt',
+    defaultLegwearId: 'red-socks',
+    defaultShoesId: 'brown-boots',
+    defaultAccessoryId: 'school-bag',
+  },
+  {
+    id: 'winter-coat',
+    label: '冬日外套',
+    className: 'topWinterCoat',
+    defaultBottomId: 'plaid-skirt',
+    defaultLegwearId: 'cream-warm-socks',
+    defaultShoesId: 'brown-boots',
+    defaultAccessoryId: 'soft-choker',
+  },
+  {
     id: 'white-lolita',
     label: '白色洛丽塔',
     className: 'topWhiteLolita',
@@ -407,7 +449,9 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
 ];
 const COMPANION_WARDROBE_BOTTOM_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'pink-skirt', label: '粉色短裙', className: 'bottomPinkSkirt' },
+  { id: 'floral-skirt', label: '浅花短裙', className: 'bottomFloralSkirt' },
   { id: 'grey-pleated-skirt', label: '灰百褶裙', className: 'bottomGreyPleated' },
+  { id: 'navy-pleated-skirt', label: '藏蓝百褶裙', className: 'bottomNavyPleated' },
   { id: 'plaid-skirt', label: '格纹短裙', className: 'bottomPlaidSkirt' },
   { id: 'navy-dress', label: '深蓝连衣裙', className: 'bottomNavyDress' },
   { id: 'rabbit-shorts', label: '粉色睡裤', className: 'bottomRabbitShorts' },
@@ -426,6 +470,7 @@ const COMPANION_WARDROBE_LEGWEAR_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'white-sport-socks', label: '白色运动袜', className: 'legwearWhiteSport' },
   { id: 'yellow-mismatched-socks', label: '黄白错落袜', className: 'legwearYellowMismatched' },
   { id: 'red-socks', label: '红色短袜', className: 'legwearRedSocks' },
+  { id: 'cream-warm-socks', label: '米白厚袜', className: 'legwearCreamWarm' },
   { id: 'white-pantyhose', label: '白色连裤袜', className: 'legwearWhitePantyhose' },
 ];
 const COMPANION_WARDROBE_SHOE_OPTIONS: readonly CompanionWardrobeOption[] = [
@@ -472,6 +517,91 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       hair: 'pink-bob',
       top: 'pink-sailor',
       bottom: 'pink-skirt',
+      legwear: 'white-loose-socks',
+      shoes: 'pink-sneakers',
+      accessory: 'red-ribbon',
+    },
+  },
+  {
+    id: 'spring-daily',
+    label: '春季常服',
+    description: '浅色开衫配花裙和白短袜，春天感更清爽。',
+    styleLabel: '春日清新',
+    legwearHint: '春日浅色开衫用白色短袜提亮，不叠深色袜装。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '春季常服，随时可以换上。',
+    selection: {
+      hair: 'pink-bob',
+      top: 'spring-cardigan',
+      bottom: 'floral-skirt',
+      legwear: 'white-short-socks',
+      shoes: 'loafers',
+      accessory: 'hair-flower',
+    },
+  },
+  {
+    id: 'summer-daily',
+    label: '夏季常服',
+    description: '白短袖配藏蓝百褶裙和白短袜，轻便不闷。',
+    styleLabel: '夏日常服',
+    legwearHint: '夏季短袖适合白色短袜，清爽感比深色袜装更自然。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '夏季常服，随时可以换上。',
+    selection: {
+      hair: 'pink-bob',
+      top: 'summer-blouse',
+      bottom: 'navy-pleated-skirt',
+      legwear: 'white-short-socks',
+      shoes: 'loafers',
+      accessory: 'red-ribbon',
+    },
+  },
+  {
+    id: 'autumn-daily',
+    label: '秋季常服',
+    description: '暖色开衫配格纹裙、红袜和短靴，保留季节感。',
+    styleLabel: '秋日暖色',
+    legwearHint: '秋季开衫用红袜短靴呼应暖色外套，不让黑袜压住粉发和浅色上衣。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '秋季常服，随时可以换上。',
+    selection: {
+      hair: 'side-bow',
+      top: 'autumn-cardigan',
+      bottom: 'plaid-skirt',
+      legwear: 'red-socks',
+      shoes: 'brown-boots',
+      accessory: 'school-bag',
+    },
+  },
+  {
+    id: 'winter-daily',
+    label: '冬季常服',
+    description: '冬日外套配格纹裙、米白厚袜和短靴，暖但不沉。',
+    styleLabel: '冬日保暖',
+    legwearHint: '冬装用米白厚袜和短靴保暖，避免整条腿变成沉重黑块。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '冬季常服，随时可以换上。',
+    selection: {
+      hair: 'side-bow',
+      top: 'winter-coat',
+      bottom: 'plaid-skirt',
+      legwear: 'cream-warm-socks',
+      shoes: 'brown-boots',
+      accessory: 'soft-choker',
+    },
+  },
+  {
+    id: 'casual-daily',
+    label: '日常服',
+    description: '日常短裙配白色堆堆袜和粉色球鞋，轻松明亮。',
+    styleLabel: '轻松日常',
+    legwearHint: '日常粉白系就用白色堆堆袜，颜色干净也更可爱。',
+    unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
+    unlockHint: '日常服，随时可以换上。',
+    selection: {
+      hair: 'pink-bob',
+      top: 'pink-sailor',
+      bottom: 'floral-skirt',
       legwear: 'white-loose-socks',
       shoes: 'pink-sneakers',
       accessory: 'red-ribbon',
@@ -676,7 +806,7 @@ export function Live2DStudyCompanion({
     lastFeedback,
   });
   const selectedOutfit = useMemo<CompanionOutfit>(
-    () => COMPANION_OUTFITS.find((outfit) => outfit.id === selectedOutfitId) ?? DEFAULT_COMPANION_OUTFIT,
+    () => resolveCompanionOutfit(selectedOutfitId),
     [selectedOutfitId],
   );
   const companionBondSummary = useMemo(
@@ -759,6 +889,19 @@ export function Live2DStudyCompanion({
     writeTextStorage(COMPANION_OUTFIT_STORAGE_KEY, selectedOutfit.id);
     setImageFallbackKey((currentKey) => currentKey + 1);
   }, [selectedOutfit.id]);
+
+  useEffect(() => {
+    const outfitWardrobePreset = resolveCompanionOutfitWardrobePreset(selectedOutfit);
+    if (!outfitWardrobePreset) {
+      return;
+    }
+
+    setSelectedWardrobe((currentSelection) => (
+      isSameCompanionWardrobeSelection(currentSelection, outfitWardrobePreset.selection)
+        ? currentSelection
+        : { ...outfitWardrobePreset.selection }
+    ));
+  }, [selectedOutfit]);
 
   useEffect(() => {
     writeTextStorage(COMPANION_WARDROBE_STORAGE_KEY, JSON.stringify(selectedWardrobe));
@@ -1010,6 +1153,15 @@ export function Live2DStudyCompanion({
     showCompanionDialog(interactionResult.definition?.dialogSource ?? 'encourage');
   }
 
+  function handleCompanionOutfitChange(outfitId: string): void {
+    const nextOutfit = resolveCompanionOutfit(outfitId);
+    const outfitWardrobePreset = resolveCompanionOutfitWardrobePreset(nextOutfit);
+    setSelectedOutfitId(nextOutfit.id);
+    if (outfitWardrobePreset) {
+      setSelectedWardrobe({ ...outfitWardrobePreset.selection });
+    }
+  }
+
   function handleWardrobeSlotChange(slotId: CompanionWardrobeSlotId, optionId: string): void {
     setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
   }
@@ -1151,7 +1303,7 @@ export function Live2DStudyCompanion({
           size="small"
           value={selectedOutfit.id}
           options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}
-          onChange={setSelectedOutfitId}
+          onChange={handleCompanionOutfitChange}
         />
         <AntdButton
           className="live2dStudyCompanionToggle"
@@ -1307,6 +1459,17 @@ function resolveCompanionMotionState(
     return activeActionId;
   }
   return feedbackMotionState;
+}
+
+function resolveCompanionOutfit(outfitId: string): CompanionOutfit {
+  return COMPANION_OUTFITS.find((outfit) => outfit.id === outfitId) ?? DEFAULT_COMPANION_OUTFIT;
+}
+
+function resolveCompanionOutfitWardrobePreset(outfit: CompanionOutfit): CompanionWardrobePreset | undefined {
+  if (!outfit.wardrobePresetId) {
+    return undefined;
+  }
+  return COMPANION_WARDROBE_PRESETS.find((preset) => preset.id === outfit.wardrobePresetId);
 }
 
 function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
