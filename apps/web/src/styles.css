@@ -5237,6 +5237,16 @@ section {
   transform: translateY(3px) rotate(-1deg);
 }
 
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] img,
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayeredAvatar {
+  animation: live2dCompanionCelebrate 760ms cubic-bezier(0.2, 0.9, 0.2, 1) 1;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] img,
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayeredAvatar {
+  animation: live2dCompanionComfort 980ms ease-in-out 1;
+}
+
 .live2dStudyCompanionLayeredAvatar {
   position: relative;
   width: min(184px, 42vw);
@@ -5765,6 +5775,16 @@ section {
   transform: translateY(3px) rotate(-1deg);
 }
 
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayerArm.right {
+  animation: live2dCompanionWave 560ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayerMouth {
+  width: 10px;
+  height: 2px;
+  border-bottom-width: 2px;
+}
+
 .live2dStudyCompanionLiveStatus {
   border: 1px solid #cfe6e1;
   border-radius: 999px;
@@ -5873,6 +5893,36 @@ section {
 
   50% {
     transform: rotate(-42deg) translateY(-4px);
+  }
+}
+
+@keyframes live2dCompanionCelebrate {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+
+  42% {
+    transform: translateY(-10px) scale(1.06) rotate(-1.5deg);
+  }
+
+  70% {
+    transform: translateY(-4px) scale(1.02) rotate(1deg);
+  }
+}
+
+@keyframes live2dCompanionComfort {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  34% {
+    transform: translateY(4px) rotate(-1.1deg);
+  }
+
+  68% {
+    transform: translateY(1px) rotate(1.1deg);
   }
 }
 
@@ -10208,6 +10258,12 @@ section {
   .live2dStudyCompanionCanvas.ant-btn:focus-visible .live2dStudyCompanionLayeredAvatar,
   .live2dStudyCompanionCanvas[data-companion-action] .live2dStudyCompanionLayeredAvatar {
     transform: none;
+  }
+
+  .live2dStudyCompanionCanvas[data-companion-motion] img,
+  .live2dStudyCompanionCanvas[data-companion-motion] .live2dStudyCompanionLayeredAvatar {
+    transform: none;
+    animation: none;
   }
 
   .practiceCelebrationPiece {

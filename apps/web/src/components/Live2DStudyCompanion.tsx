@@ -22,6 +22,7 @@ import {
 } from './live2dStudyCompanionDialog';
 
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
+type CompanionMotionStateId = 'idle' | 'feed' | 'pet' | 'sleep' | 'coax' | 'encourage' | 'celebrate' | 'comfort';
 type CompanionOutfitType = 'static' | 'live2d' | 'layered';
 type CompanionWardrobeSlotId = 'hair' | 'top' | 'bottom' | 'legwear' | 'shoes' | 'accessory';
 type CompanionWardrobeSelection = Record<CompanionWardrobeSlotId, string>;
@@ -65,9 +66,11 @@ const COMPANION_WARDROBE_STORAGE_KEY = 'xqq-study.live2d-companion-wardrobe';
 const COMPANION_BOND_STORAGE_KEY = 'xqq-study.live2d-companion-bond';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
-const DEFAULT_COMPANION_OUTFIT_ID = 'school-q';
+const FALLBACK_COMPANION_OUTFIT_ID = 'school-q';
+const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
 const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
+const COMPANION_FEEDBACK_MOTION_DURATION_MS = 3_200;
 const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
   hair: 'pink-bob',
   top: 'pink-sailor',
@@ -83,9 +86,9 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
   thinking: 'q-companion-thinking.png',
 };
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
-  id: DEFAULT_COMPANION_OUTFIT_ID,
+  id: FALLBACK_COMPANION_OUTFIT_ID,
   label: '校园 Q 版',
-  legwearLabel: '黑丝叠白袜',
+  legwearLabel: '深色裤袜叠白袜',
   pathPrefix: '/live2d/study-companion/q-companion',
   type: 'static',
 };
@@ -350,6 +353,7 @@ export function Live2DStudyCompanion({
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
   const [transientDialog, setTransientDialog] = useState<{ id: number; text: string } | null>(null);
   const [companionActionState, setCompanionActionState] = useState(() => createInitialCompanionActionState());
+  const [feedbackMotionState, setFeedbackMotionState] = useState<CompanionMotionStateId>('idle');
   const dialogSeedRef = useRef(0);
   const dialogContextRef = useRef<CompanionDialogContext>({
     answeredCount,
@@ -379,6 +383,10 @@ export function Live2DStudyCompanion({
     lastFeedback,
   ]);
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
+  const companionMotionState = resolveCompanionMotionState(
+    companionActionState.activeActionId,
+    feedbackMotionState,
+  );
   const companionFallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
@@ -415,6 +423,32 @@ export function Live2DStudyCompanion({
       setTransientDialog(null);
     }
   }, [correctStreak, lastFeedback]);
+
+  useEffect(() => {
+    const nextFeedbackMotionState = resolveFeedbackMotionState(lastFeedback);
+    if (nextFeedbackMotionState === 'idle' || typeof window === 'undefined') {
+      setFeedbackMotionState(nextFeedbackMotionState);
+      return undefined;
+    }
+
+    setFeedbackMotionState('idle');
+    const animationFrameId = window.requestAnimationFrame(() => {
+      setFeedbackMotionState(nextFeedbackMotionState);
+    });
+    return () => window.cancelAnimationFrame(animationFrameId);
+  }, [answeredCount, lastFeedback]);
+
+  useEffect(() => {
+    if (feedbackMotionState === 'idle' || typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setFeedbackMotionState('idle');
+    }, COMPANION_FEEDBACK_MOTION_DURATION_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [feedbackMotionState]);
 
   useEffect(() => {
     if (!isActive || typeof window === 'undefined') {
@@ -623,6 +657,7 @@ export function Live2DStudyCompanion({
         type="text"
         aria-label="和看板娘说话"
         data-companion-action={companionActionState.activeActionId ?? 'idle'}
+        data-companion-motion={companionMotionState}
         onClick={() => showCompanionDialog('tap')}
       >
         {shouldRenderLayeredAvatar ? (
@@ -762,6 +797,26 @@ function resolveCompanionPose(isActive: boolean, lastFeedback: CompanionFeedback
     return 'cheer';
   }
   return 'idle';
+}
+
+function resolveFeedbackMotionState(lastFeedback: CompanionFeedback): CompanionMotionStateId {
+  if (lastFeedback === 'correct') {
+    return 'celebrate';
+  }
+  if (lastFeedback === 'wrong') {
+    return 'comfort';
+  }
+  return 'idle';
+}
+
+function resolveCompanionMotionState(
+  activeActionId: CompanionActionId | null,
+  feedbackMotionState: CompanionMotionStateId,
+): CompanionMotionStateId {
+  if (activeActionId) {
+    return activeActionId;
+  }
+  return feedbackMotionState;
 }
 
 function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {

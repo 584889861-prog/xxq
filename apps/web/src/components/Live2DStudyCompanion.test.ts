@@ -74,6 +74,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('triggerCompanionAction');
     expect(source).toContain('live2dStudyCompanionActions');
     expect(source).toContain("data-companion-action={companionActionState.activeActionId ?? 'idle'}");
+    expect(source).toContain('type CompanionMotionStateId');
+    expect(source).toContain('resolveCompanionMotionState');
+    expect(source).toContain('COMPANION_FEEDBACK_MOTION_DURATION_MS');
+    expect(source).toContain("data-companion-motion={companionMotionState}");
     expect(source).toContain('autoInsertSpace={false}');
     expect(source).toContain('formatCompanionActionCooldownMessage');
     expect(source).toContain('showCompanionDialogText(actionResult.story.message)');
@@ -86,6 +90,16 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(dialogSource).toContain("id: 'sleep'");
     expect(dialogSource).toContain("id: 'coax'");
     expect(dialogSource).toContain("id: 'encourage'");
+  });
+
+  it('maps feedback and interactions into companion motion states', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain("type CompanionMotionStateId = 'idle' | 'feed' | 'pet' | 'sleep' | 'coax' | 'encourage' | 'celebrate' | 'comfort'");
+    expect(source).toMatch(/lastFeedback === 'correct'[\s\S]*return 'celebrate'/u);
+    expect(source).toMatch(/lastFeedback === 'wrong'[\s\S]*return 'comfort'/u);
+    expect(source).toMatch(/activeActionId[\s\S]*return activeActionId/u);
+    expect(source).toMatch(/window\.setTimeout\(\(\) => \{[\s\S]*setFeedbackMotionState\('idle'\)/u);
   });
 
   it('persists affection progress and unlocks story dialog from study and interactions', () => {
@@ -117,6 +131,8 @@ describe('Live2DStudyCompanion source contracts', () => {
   it('keeps generated outfit legwear matched to each clothing style', () => {
     const source = readFileSync(companionPath, 'utf8');
 
+    expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';");
+    expect(source).not.toContain('黑丝');
     for (const [outfitId, expectedLegwearLabel] of Object.entries(COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS)) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?legwearLabel: '${expectedLegwearLabel}'`, 'u'));
     }
