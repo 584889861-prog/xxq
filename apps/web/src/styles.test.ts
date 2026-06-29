@@ -219,8 +219,18 @@ describe('global styles', () => {
     expect(styles).toMatch(/\.live2dStudyCompanionWardrobePresets \.ant-btn\[disabled\]/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='celebrate'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayeredAvatar/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionLayerArm\.left/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionLayerTop/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\[data-companion-action='pet'\] :where\(\.live2dStudyCompanionLayerHead, \.live2dStudyCompanionLayerHair, \.live2dStudyCompanionLayerFace\)/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] \.live2dStudyCompanionLayerEye/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayerFace/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredSkeleton/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionOffer/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionNod/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionTinyBounce/u);
     expect(styles).toMatch(/@keyframes live2dCompanionCelebrate/u);
     expect(styles).toMatch(/@keyframes live2dCompanionComfort/u);
     expect(styles).toMatch(/@keyframes live2dCompanionWave/u);
@@ -262,6 +272,9 @@ describe('global styles', () => {
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-motion\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] :where\(\.live2dStudyCompanionLayerHead, \.live2dStudyCompanionLayerHair, \.live2dStudyCompanionLayerFace, \.live2dStudyCompanionLayerTop, \.live2dStudyCompanionLayerArm, \.live2dStudyCompanionLayerEye\)\s*\{[\s\S]*animation:\s*none;/u,
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionActionBadge\s*\{[\s\S]*animation:\s*none;/u,

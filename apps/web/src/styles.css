@@ -5992,6 +5992,18 @@ section {
   transform: translateY(-4px) scale(1.02);
 }
 
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionLayerArm.left {
+  animation: live2dCompanionOffer 760ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionLayerTop {
+  animation: live2dCompanionTinyBounce 760ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='pet'] :where(.live2dStudyCompanionLayerHead, .live2dStudyCompanionLayerHair, .live2dStudyCompanionLayerFace) {
+  animation: live2dCompanionNod 620ms ease-in-out 2;
+}
+
 .live2dStudyCompanionCanvas[data-companion-action='encourage'] .live2dStudyCompanionLayerArm.right,
 .live2dStudyCompanionCanvas[data-companion-action='coax'] .live2dStudyCompanionLayerArm.right {
   animation: live2dCompanionWave 760ms ease-in-out 2;
@@ -6002,14 +6014,31 @@ section {
   transform: translateY(3px) rotate(-1deg);
 }
 
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] .live2dStudyCompanionLayerEye {
+  animation: live2dCompanionSleepEyes 2600ms ease-in-out infinite;
+  transform: scaleY(0.12);
+}
+
 .live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayerArm.right {
   animation: live2dCompanionWave 560ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayerArm.left {
+  animation: live2dCompanionOffer 560ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayerTop {
+  animation: live2dCompanionTinyBounce 560ms ease-in-out 2;
 }
 
 .live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayerMouth {
   width: 10px;
   height: 2px;
   border-bottom-width: 2px;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayerFace {
+  animation: live2dCompanionSoftDrop 980ms ease-in-out 1;
 }
 
 .live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionLayeredAvatar,
@@ -6490,6 +6519,61 @@ section {
 
   50% {
     transform: rotate(-42deg) translateY(-4px);
+  }
+}
+
+@keyframes live2dCompanionOffer {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+
+  48% {
+    transform: rotate(52deg) translateY(-9px);
+  }
+}
+
+@keyframes live2dCompanionNod {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  46% {
+    transform: translateY(3px) rotate(1.2deg);
+  }
+}
+
+@keyframes live2dCompanionTinyBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  48% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes live2dCompanionSleepEyes {
+  0%,
+  100% {
+    transform: scaleY(0.12);
+  }
+
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes live2dCompanionSoftDrop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  42% {
+    transform: translateY(2px);
   }
 }
 
@@ -11029,6 +11113,14 @@ section {
   .live2dStudyCompanionCanvas[data-companion-motion] img,
   .live2dStudyCompanionCanvas[data-companion-motion] .live2dStudyCompanionLayeredAvatar {
     transform: none;
+    animation: none;
+  }
+
+  .live2dStudyCompanionCanvas[data-companion-action] :where(.live2dStudyCompanionLayerHead, .live2dStudyCompanionLayerHair, .live2dStudyCompanionLayerFace, .live2dStudyCompanionLayerTop, .live2dStudyCompanionLayerArm, .live2dStudyCompanionLayerEye) {
+    animation: none;
+  }
+
+  .live2dStudyCompanionCanvas[data-companion-motion] :where(.live2dStudyCompanionLayerHead, .live2dStudyCompanionLayerHair, .live2dStudyCompanionLayerFace, .live2dStudyCompanionLayerTop, .live2dStudyCompanionLayerArm, .live2dStudyCompanionLayerEye) {
     animation: none;
   }
 
