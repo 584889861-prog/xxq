@@ -10,6 +10,7 @@ import {
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
+  createCompanionStoryArchive,
   createCompanionStudyRecap,
   formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
@@ -682,6 +683,10 @@ export function Live2DStudyCompanion({
     () => createCompanionBondSummary(companionBondState),
     [companionBondState],
   );
+  const companionStoryArchive = useMemo(
+    () => createCompanionStoryArchive(companionBondState),
+    [companionBondState],
+  );
   const companionWardrobeRewardSummary = useMemo(
     () => createCompanionWardrobeRewardSummary(companionBondState.affectionLevel),
     [companionBondState.affectionLevel],
@@ -1125,6 +1130,20 @@ export function Live2DStudyCompanion({
         <small className="live2dStudyCompanionBondRewardHint">
           {companionWardrobeRewardSummary.nextHint}
         </small>
+        <div className="live2dStudyCompanionStoryArchive" aria-label="看板娘剧情回忆">
+          <strong>剧情回忆</strong>
+          {companionStoryArchive.map((story) => (
+            <span
+              key={story.id}
+              className="live2dStudyCompanionStoryArchiveItem"
+              data-story-unlocked={story.unlocked}
+              title={story.unlocked ? story.summary : story.lockedHint}
+            >
+              <b>{story.title}</b>
+              <small>{story.unlocked ? story.summary : story.lockedHint}</small>
+            </span>
+          ))}
+        </div>
       </div>
       <div className="live2dStudyCompanionControls">
         <Select

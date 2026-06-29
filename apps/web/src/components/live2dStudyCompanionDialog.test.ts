@@ -8,6 +8,7 @@ import {
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
+  createCompanionStoryArchive,
   createCompanionStudyRecap,
   formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
@@ -249,5 +250,29 @@ describe('live2d study companion dialog', () => {
     expect(progressSummary.nextLevelPointsRemaining).toBe(2);
     expect(progressSummary.unlockedStoryCount).toBe(2);
     expect(progressSummary.nextHint).toContain('再获得 2 点好感');
+  });
+
+  it('creates a safe story archive that keeps unlocked relationship memories visible', () => {
+    const storyArchive = createCompanionStoryArchive({
+      ...createInitialCompanionBondState(),
+      unlockedStoryIds: ['first-feed', 'summer-swim-study-date', 'unknown-story-id'],
+    });
+
+    expect(storyArchive).toHaveLength(COMPANION_STORY_TOTAL_COUNT);
+    expect(storyArchive.map((story) => story.id)).toContain('first-feed');
+    expect(storyArchive.map((story) => story.id)).toContain('summer-swim-study-date');
+    expect(storyArchive.every((story) => story.title && story.summary && story.lockedHint)).toBe(true);
+
+    const feedStory = storyArchive.find((story) => story.id === 'first-feed');
+    const swimStory = storyArchive.find((story) => story.id === 'summer-swim-study-date');
+    const petStory = storyArchive.find((story) => story.id === 'first-pet');
+
+    expect(feedStory?.unlocked).toBe(true);
+    expect(feedStory?.summary).toContain('小点心');
+    expect(swimStory?.unlocked).toBe(true);
+    expect(swimStory?.title).toContain('夏日');
+    expect(petStory?.unlocked).toBe(false);
+    expect(petStory?.lockedHint).toContain('摸头');
+    expect(JSON.stringify(storyArchive)).not.toMatch(/未成年|色情|露骨/u);
   });
 });

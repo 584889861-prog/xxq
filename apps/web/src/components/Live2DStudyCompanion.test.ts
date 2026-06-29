@@ -182,8 +182,13 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/updateCompanionBondForAction\(companionBondState, actionId\)/u);
     expect(source).toContain('createCompanionBondSummary(companionBondState)');
     expect(source).toContain('createCompanionStudyRecap(dialogContext)');
+    expect(source).toContain('createCompanionStoryArchive(companionBondState)');
     expect(source).toContain('companionStudyRecap.elapsedLabel');
     expect(source).toContain('companionStudyRecap.nextHint');
+    expect(source).toContain('companionStoryArchive.map((story)');
+    expect(source).toContain('aria-label="看板娘剧情回忆"');
+    expect(source).toContain('live2dStudyCompanionStoryArchive');
+    expect(source).toContain('data-story-unlocked={story.unlocked}');
     expect(source).toContain('aria-label="看板娘学习回顾"');
     expect(source).toContain('live2dStudyCompanionStudyRecap');
     expect(source).toContain('companionBondSummary');

@@ -62,6 +62,14 @@ export type CompanionStoryUnlock = {
   message: string;
 };
 
+export type CompanionStoryArchiveItem = {
+  id: string;
+  title: string;
+  summary: string;
+  lockedHint: string;
+  unlocked: boolean;
+};
+
 type CompanionDialogGroup =
   | 'idle'
   | 'firstStep'
@@ -110,7 +118,69 @@ export const COMPANION_DEFAULT_ACTION_COOLDOWN_MS = 60_000;
 export const COMPANION_DIALOG_SAFE_TONE = '成年原创角色、轻恋爱、轻暧昧、非露骨';
 export const COMPANION_AFFECTION_POINTS_PER_LEVEL = 5;
 export const COMPANION_MAX_AFFECTION_LEVEL = 5;
-export const COMPANION_STORY_TOTAL_COUNT = 10;
+const COMPANION_STORY_ARCHIVE = [
+  {
+    id: 'first-study-seat',
+    title: '并肩自习',
+    summary: '她开始把你认真学习的样子记在心里。',
+    lockedHint: '提升好感后解锁第一段并肩学习剧情。',
+  },
+  {
+    id: 'steady-study-pace',
+    title: '稳定节奏',
+    summary: '一段持续学习后，她会提醒你稳定比爆发更可靠。',
+    lockedHint: '累计学习 15 分钟后解锁。',
+  },
+  {
+    id: 'streak-trust',
+    title: '连对信任',
+    summary: '连续答对让她更相信你的判断。',
+    lockedHint: '达到连对目标后解锁。',
+  },
+  {
+    id: 'summer-swim-study-date',
+    title: '夏日约定',
+    summary: '换上夏日泳池套装后，把清爽的约定留在学习间隙。',
+    lockedHint: '穿夏日泳池套装并持续学习后解锁。',
+  },
+  {
+    id: 'late-study-close',
+    title: '夜间靠近',
+    summary: '长时间学习后，她会记得你今晚的坚持。',
+    lockedHint: '累计学习 45 分钟后解锁。',
+  },
+  {
+    id: 'first-feed',
+    title: '小点心',
+    summary: '第一次投喂的小点心，会变成继续刷题的默契。',
+    lockedHint: '投喂一次后解锁。',
+  },
+  {
+    id: 'first-pet',
+    title: '温柔摸头',
+    summary: '一次温柔摸头，让她更认真地陪在旁边。',
+    lockedHint: '摸头一次后解锁。',
+  },
+  {
+    id: 'sleep-rest-promise',
+    title: '短休约定',
+    summary: '她把灯调暗一点，陪你短暂停十秒再继续。',
+    lockedHint: '触发睡觉互动后解锁。',
+  },
+  {
+    id: 'coax-soft-promise',
+    title: '撒娇五秒',
+    summary: '可以被哄一下，但下一题还是要认真交给她看。',
+    lockedHint: '触发撒娇互动后解锁。',
+  },
+  {
+    id: 'encourage-stand-by',
+    title: '站在你这边',
+    summary: '她会把加油拆成一个很小的动作：先读完题干。',
+    lockedHint: '触发鼓励互动后解锁。',
+  },
+] as const;
+export const COMPANION_STORY_TOTAL_COUNT = COMPANION_STORY_ARCHIVE.length;
 const COMPANION_STUDY_ANSWER_REWARD_STEP = 5;
 const COMPANION_STUDY_MINUTE_REWARD_STEP = 10;
 const COMPANION_STREAK_REWARD_STEP = 3;
@@ -363,6 +433,17 @@ export function createCompanionBondSummary(state: CompanionBondState): Companion
     totalStoryCount: COMPANION_STORY_TOTAL_COUNT,
     nextHint,
   };
+}
+
+export function createCompanionStoryArchive(state: CompanionBondState): CompanionStoryArchiveItem[] {
+  const unlockedStoryIds = new Set(normalizeCompanionBondState(state).unlockedStoryIds);
+  return COMPANION_STORY_ARCHIVE.map((story) => ({
+    id: story.id,
+    title: story.title,
+    summary: story.summary,
+    lockedHint: story.lockedHint,
+    unlocked: unlockedStoryIds.has(story.id),
+  }));
 }
 
 export function createCompanionStudyRecap(context: CompanionDialogContext): CompanionStudyRecap {

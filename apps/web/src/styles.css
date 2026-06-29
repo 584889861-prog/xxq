@@ -6034,6 +6034,54 @@ section {
   color: #9a5a16;
 }
 
+.live2dStudyCompanionStoryArchive {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 5px;
+  max-height: 154px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(207, 230, 225, 0.7);
+  padding-top: 6px;
+  scrollbar-width: thin;
+}
+
+.live2dStudyCompanionStoryArchive > strong {
+  color: #315067;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.live2dStudyCompanionStoryArchiveItem {
+  display: grid;
+  gap: 2px;
+  border: 1px solid rgba(22, 115, 111, 0.16);
+  border-radius: 7px;
+  padding: 5px 6px;
+  background: rgba(22, 115, 111, 0.07);
+  white-space: normal;
+}
+
+.live2dStudyCompanionStoryArchiveItem[data-story-unlocked='false'] {
+  border-color: rgba(97, 112, 131, 0.16);
+  background: rgba(97, 112, 131, 0.07);
+  opacity: 0.78;
+}
+
+.live2dStudyCompanionStoryArchiveItem b {
+  color: #16736f;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.live2dStudyCompanionStoryArchiveItem small {
+  grid-column: auto;
+  color: #617083;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
 .live2dStudyCompanionSettings {
   width: min(248px, 100%);
   display: grid;
@@ -7811,6 +7859,32 @@ section {
 .dark .live2dStudyCompanionBondRewardHint {
   border-top-color: #2d3b48;
   color: #f4cf94;
+}
+
+.dark .live2dStudyCompanionStoryArchive {
+  border-top-color: #2d3b48;
+}
+
+.dark .live2dStudyCompanionStoryArchive > strong {
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem {
+  border-color: rgba(125, 211, 199, 0.24);
+  background: rgba(125, 211, 199, 0.1);
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem[data-story-unlocked='false'] {
+  border-color: rgba(159, 177, 195, 0.18);
+  background: rgba(159, 177, 195, 0.08);
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem b {
+  color: #7dd3c7;
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem small {
+  color: #9fb1c3;
 }
 
 .dark .live2dStudyCompanionWardrobePresets .ant-btn {
