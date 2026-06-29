@@ -226,9 +226,11 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/id: 'retro-gym-sport',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?defaultLegwearId: 'yellow-mismatched-socks'/u);
     expect(source).toMatch(/id: 'hoodie-backpack',[\s\S]*?defaultLegwearId: 'red-socks'/u);
+    expect(source).toMatch(/id: 'date-cardigan',[\s\S]*?defaultBottomId: 'frilled-skirt'[\s\S]*?defaultLegwearId: 'white-pantyhose'[\s\S]*?defaultShoesId: 'black-mary-janes'[\s\S]*?defaultAccessoryId: 'hair-flower'/u);
     for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?selection:`, 'u'));
     }
+    expect(source).toMatch(/id: 'date-outing',[\s\S]*?label: '晚自习约会'[\s\S]*?top: 'date-cardigan'[\s\S]*?legwear: 'white-pantyhose'/u);
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwear: 'pool-bare-legs'/u);
     expect(source).toContain('handleWardrobePresetChange');

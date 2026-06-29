@@ -356,6 +356,15 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     defaultShoesId: 'black-mary-janes',
     defaultAccessoryId: 'frilled-headband',
   },
+  {
+    id: 'date-cardigan',
+    label: '晚自习开衫',
+    className: 'topDateCardigan',
+    defaultBottomId: 'frilled-skirt',
+    defaultLegwearId: 'white-pantyhose',
+    defaultShoesId: 'black-mary-janes',
+    defaultAccessoryId: 'hair-flower',
+  },
 ];
 const COMPANION_WARDROBE_BOTTOM_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'pink-skirt', label: '粉色短裙', className: 'bottomPinkSkirt' },
@@ -400,6 +409,7 @@ const COMPANION_WARDROBE_ACCESSORY_OPTIONS: readonly CompanionWardrobeOption[] =
   { id: 'visor-cap', label: '遮阳帽', className: 'accessoryVisorCap' },
   { id: 'swim-ring', label: '泳圈', className: 'accessorySwimRing' },
   { id: 'frilled-headband', label: '荷叶边发箍', className: 'accessoryFrilledHeadband' },
+  { id: 'hair-flower', label: '小花发饰', className: 'accessoryHairFlower' },
   { id: 'none', label: '无配饰', className: 'accessoryNone' },
 ];
 const COMPANION_WARDROBE_SLOTS: readonly CompanionWardrobeSlot[] = [
@@ -539,6 +549,19 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       legwear: 'white-pantyhose',
       shoes: 'black-mary-janes',
       accessory: 'frilled-headband',
+    },
+  },
+  {
+    id: 'date-outing',
+    label: '晚自习约会',
+    description: '酒红开衫配荷叶边裙和小花发饰，像晚自习后去散步。',
+    selection: {
+      hair: 'side-bow',
+      top: 'date-cardigan',
+      bottom: 'frilled-skirt',
+      legwear: 'white-pantyhose',
+      shoes: 'black-mary-janes',
+      accessory: 'hair-flower',
     },
   },
 ];

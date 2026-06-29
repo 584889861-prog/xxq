@@ -162,9 +162,11 @@ describe('global styles', () => {
     expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topRetroGymSport/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topCatChef/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topHoodieBackpack/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topDateCardigan/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearBlackKnee/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearRedSocks/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearYellowMismatched/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerAccessoryFront\.accessoryHairFlower::before/u);
     expect(styles).toMatch(/\.live2dStudyCompanionWardrobe\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/u);
     expect(styles).toMatch(
       /\.live2dStudyCompanionWardrobePresets\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*flex-wrap:\s*wrap;/u,

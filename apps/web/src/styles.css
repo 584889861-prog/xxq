@@ -5513,6 +5513,13 @@ section {
   background: #fff8fb;
 }
 
+.live2dStudyCompanionLayerTop.topDateCardigan {
+  border: 2px solid rgba(143, 47, 85, 0.34);
+  background:
+    linear-gradient(90deg, transparent 0 46%, rgba(255, 248, 251, 0.9) 46% 54%, transparent 54% 100%),
+    linear-gradient(180deg, #8f2f55 0 58%, #b7466f 58% 100%);
+}
+
 .live2dStudyCompanionLayerArm {
   top: 96px;
   width: 17px;
@@ -5744,7 +5751,8 @@ section {
 .live2dStudyCompanionLayerAccessoryFront.accessoryYellowCloche::before,
 .live2dStudyCompanionLayerAccessoryFront.accessoryOvenMitt::before,
 .live2dStudyCompanionLayerAccessoryFront.accessoryVisorCap::before,
-.live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before {
+.live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryHairFlower::before {
   content: '';
   position: absolute;
   border-radius: 999px;
@@ -5812,6 +5820,20 @@ section {
   border: 2px solid #f3d8e2;
   background: #fff8fb;
   z-index: 25;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessoryHairFlower::before {
+  right: 52px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  background: #f8d067;
+  box-shadow:
+    0 -7px 0 1px #f7a8bd,
+    7px 0 0 1px #f7a8bd,
+    0 7px 0 1px #f7a8bd,
+    -7px 0 0 1px #f7a8bd;
+  z-index: 26;
 }
 
 .live2dStudyCompanionLayerAccessoryBack.accessorySchoolBag::before,
