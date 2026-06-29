@@ -1,0 +1,327 @@
+import { useEffect, useMemo, useState } from 'react';
+import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
+import { Button as AntdButton, Select } from 'antd';
+import type { Widget } from 'l2d-widget';
+
+type CompanionFeedback = 'correct' | 'wrong' | 'idle';
+type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
+type CompanionOutfit = {
+  id: string;
+  label: string;
+  pathPrefix: string;
+  type: 'static' | 'live2d';
+};
+
+export type Live2DStudyCompanionProps = {
+  enabled: boolean;
+  isActive: boolean;
+  answeredCount: number;
+  correctStreak: number;
+  lastFeedback: CompanionFeedback;
+};
+
+const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
+const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
+const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
+const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
+const DEFAULT_COMPANION_OUTFIT_ID = 'school-q';
+const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
+  idle: 'q-companion-idle.png',
+  cheer: 'q-companion-cheer.png',
+  correct: 'q-companion-correct.png',
+  thinking: 'q-companion-thinking.png',
+};
+const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
+  id: DEFAULT_COMPANION_OUTFIT_ID,
+  label: '校园 Q 版',
+  pathPrefix: '/live2d/study-companion/q-companion',
+  type: 'static',
+};
+const COMPANION_OUTFITS: CompanionOutfit[] = [
+  DEFAULT_COMPANION_OUTFIT,
+  {
+    id: 'spring',
+    label: '春季常服',
+    pathPrefix: '/live2d/study-companion/outfits/spring/q-companion',
+    type: 'static',
+  },
+  {
+    id: 'summer',
+    label: '夏季常服',
+    pathPrefix: '/live2d/study-companion/outfits/summer/q-companion',
+    type: 'static',
+  },
+  {
+    id: 'autumn',
+    label: '秋季常服',
+    pathPrefix: '/live2d/study-companion/outfits/autumn/q-companion',
+    type: 'static',
+  },
+  {
+    id: 'winter',
+    label: '冬季常服',
+    pathPrefix: '/live2d/study-companion/outfits/winter/q-companion',
+    type: 'static',
+  },
+  {
+    id: 'casual',
+    label: '日常服',
+    pathPrefix: '/live2d/study-companion/outfits/casual/q-companion',
+    type: 'static',
+  },
+  {
+    id: 'pajamas',
+    label: '睡衣',
+    pathPrefix: '/live2d/study-companion/outfits/pajamas/q-companion',
+    type: 'static',
+  },
+  {
+    id: LIVE2D_COMPANION_OUTFIT_ID,
+    label: 'Live2D 模型',
+    pathPrefix: '',
+    type: 'live2d',
+  },
+];
+const COMPANION_IMAGE_ALT = '原创 Q 版学习看板娘';
+
+export function Live2DStudyCompanion({
+  enabled,
+  isActive,
+  answeredCount,
+  correctStreak,
+  lastFeedback,
+}: Live2DStudyCompanionProps) {
+  const [isVisible, setIsVisible] = useState(() => readBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, true));
+  const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
+  const [isLive2DReady, setIsLive2DReady] = useState(false);
+  const [imageFallbackKey, setImageFallbackKey] = useState(0);
+  const selectedOutfit = useMemo<CompanionOutfit>(
+    () => COMPANION_OUTFITS.find((outfit) => outfit.id === selectedOutfitId) ?? DEFAULT_COMPANION_OUTFIT,
+    [selectedOutfitId],
+  );
+  const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
+  const companionImagePath = selectedOutfit.type === 'static'
+    ? createCompanionImagePath(selectedOutfit.pathPrefix, companionPose)
+    : createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
+  const companionMessage = createCompanionMessage({
+    answeredCount,
+    correctStreak,
+    isActive,
+    lastFeedback,
+  });
+  const shouldLoadLive2D = enabled
+    && isVisible
+    && selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID;
+
+  useEffect(() => {
+    writeBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, isVisible);
+  }, [isVisible]);
+
+  useEffect(() => {
+    writeTextStorage(COMPANION_OUTFIT_STORAGE_KEY, selectedOutfit.id);
+    setImageFallbackKey((currentKey) => currentKey + 1);
+  }, [selectedOutfit.id]);
+
+  useEffect(() => {
+    if (!shouldLoadLive2D || typeof window === 'undefined') {
+      setIsLive2DReady(false);
+      return undefined;
+    }
+
+    let isDisposed = false;
+    let widget: Widget | null = null;
+    void (async () => {
+      try {
+        const { createWidget } = await import('l2d-widget');
+        if (isDisposed) {
+          return;
+        }
+        widget = createWidget({
+          model: {
+            path: LIVE2D_MODEL_PATH,
+            scale: 0.72,
+            volume: 0,
+            logLevel: 'error',
+            tips: {
+              welcomeMessage: ['今天也一起稳稳推进。'],
+              messages: ['你已经坐下开始了，这件事本身就很厉害。', '先做一题，状态会慢慢热起来。'],
+              duration: 2600,
+              interval: 7000,
+            },
+          },
+          position: 'bottom-right',
+          size: { width: 180, height: 240 },
+          primaryColor: 'rgba(22, 115, 111, 0.92)',
+          transitionDuration: 700,
+          transitionType: 'fade',
+          menus: { items: [] },
+        });
+        setIsLive2DReady(true);
+      } catch {
+        setIsLive2DReady(false);
+      }
+    })();
+
+    return () => {
+      isDisposed = true;
+      setIsLive2DReady(false);
+      if (widget) {
+        void widget.destroy();
+      }
+    };
+  }, [shouldLoadLive2D]);
+
+  if (!enabled) {
+    return null;
+  }
+
+  if (!isVisible) {
+    return (
+      <div className="live2dStudyCompanionHost collapsed">
+        <AntdButton
+          className="live2dStudyCompanionToggle"
+          size="small"
+          type="primary"
+          icon={<SkinOutlined />}
+          onClick={() => setIsVisible(true)}
+        >
+          看板娘
+        </AntdButton>
+      </div>
+    );
+  }
+
+  return (
+    <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
+      <div className="live2dStudyCompanionTip">{companionMessage}</div>
+      <div className="live2dStudyCompanionCanvas">
+        {selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
+          <img
+            key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
+            src={companionImagePath}
+            alt={COMPANION_IMAGE_ALT}
+            onError={(event) => {
+              const fallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
+              if (event.currentTarget.src.endsWith(fallbackImagePath)) {
+                return;
+              }
+              event.currentTarget.src = fallbackImagePath;
+            }}
+          />
+        ) : (
+          <div className="live2dStudyCompanionLiveStatus">Live2D</div>
+        )}
+      </div>
+      <div className="live2dStudyCompanionControls">
+        <Select
+          aria-label="切换看板娘服装"
+          size="small"
+          value={selectedOutfit.id}
+          options={COMPANION_OUTFITS.map((outfit) => ({ value: outfit.id, label: outfit.label }))}
+          onChange={setSelectedOutfitId}
+        />
+        <AntdButton
+          className="live2dStudyCompanionToggle"
+          size="small"
+          icon={<EyeInvisibleOutlined />}
+          onClick={() => setIsVisible(false)}
+        >
+          隐藏
+        </AntdButton>
+      </div>
+    </aside>
+  );
+}
+
+function createCompanionMessage({
+  answeredCount,
+  correctStreak,
+  isActive,
+  lastFeedback,
+}: {
+  answeredCount: number;
+  correctStreak: number;
+  isActive: boolean;
+  lastFeedback: CompanionFeedback;
+}): string {
+  if (!isActive) {
+    return '选一组题，我们轻轻开始。';
+  }
+  if (lastFeedback === 'correct' && correctStreak >= 3) {
+    return `连续答对 ${correctStreak} 题，手感已经起来了。`;
+  }
+  if (lastFeedback === 'correct') {
+    return '答对了，给自己一点正反馈。';
+  }
+  if (lastFeedback === 'wrong') {
+    return '错题只是定位器，看完解析就赚到了。';
+  }
+  if (answeredCount > 0) {
+    return `已经完成 ${answeredCount} 题，节奏不错。`;
+  }
+  return '先做一题就好，我在旁边陪你。';
+}
+
+function resolveCompanionPose(isActive: boolean, lastFeedback: CompanionFeedback, correctStreak: number): CompanionPose {
+  if (!isActive) {
+    return 'idle';
+  }
+  if (lastFeedback === 'correct') {
+    return 'correct';
+  }
+  if (lastFeedback === 'wrong') {
+    return 'thinking';
+  }
+  if (correctStreak >= 2) {
+    return 'cheer';
+  }
+  return 'idle';
+}
+
+function createCompanionImagePath(pathPrefix: string, pose: CompanionPose): string {
+  const directoryPath = pathPrefix.includes('/')
+    ? pathPrefix.slice(0, pathPrefix.lastIndexOf('/') + 1)
+    : '';
+  return `${directoryPath}${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
+}
+
+function readBooleanStorage(key: string, fallbackValue: boolean): boolean {
+  if (typeof window === 'undefined') {
+    return fallbackValue;
+  }
+  try {
+    const storedValue = window.localStorage.getItem(key);
+    return storedValue === null ? fallbackValue : storedValue === 'true';
+  } catch {
+    return fallbackValue;
+  }
+}
+
+function readOutfitStorage(): string {
+  if (typeof window === 'undefined') {
+    return DEFAULT_COMPANION_OUTFIT_ID;
+  }
+  try {
+    const storedValue = window.localStorage.getItem(COMPANION_OUTFIT_STORAGE_KEY);
+    return storedValue && COMPANION_OUTFITS.some((outfit) => outfit.id === storedValue)
+      ? storedValue
+      : DEFAULT_COMPANION_OUTFIT_ID;
+  } catch {
+    return DEFAULT_COMPANION_OUTFIT_ID;
+  }
+}
+
+function writeBooleanStorage(key: string, value: boolean): void {
+  writeTextStorage(key, String(value));
+}
+
+function writeTextStorage(key: string, value: string): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Browser privacy modes may reject writes; the companion should keep working without persistence.
+  }
+}

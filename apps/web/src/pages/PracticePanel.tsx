@@ -1,5 +1,5 @@
 
-import { type ReactNode, type RefObject, type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, type RefObject, type TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOutlined,
   CheckCircleOutlined,
@@ -51,6 +51,7 @@ import { QUESTION_BANK_CONSTANTS } from '../constants';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { AiResult } from '../components/AiResult';
 import { IconButton } from '../components/IconButton';
+import { Live2DStudyCompanion } from '../components/Live2DStudyCompanion';
 import { PageHeader } from '../components/PageHeader';
 import { ProgressPill } from '../components/ProgressPill';
 import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewer';
@@ -139,6 +140,7 @@ type PracticeStatusNotice = {
   source?: PracticeStatusNoticeSource;
   targetQuestionNumber?: number;
 };
+type Live2DPracticeFeedback = 'correct' | 'wrong' | 'idle';
 
 const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
   notes: '笔记',
@@ -213,7 +215,6 @@ const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
 const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
 const MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX = 72;
 const MOBILE_QUESTION_SHEET_PAGE_SIZE = 120;
-const PRACTICE_QUESTION_COUNTDOWN_SECONDS = 90;
 const QUESTION_NUMBER_INPUT_MAX = QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
 const PRACTICE_VIEWPORT_SCROLL_RESET_POSITION = 0;
 const DESKTOP_PRACTICE_SCROLL_CONTAINER_SELECTOR = '.proAppShell .ant-pro-layout-content';
@@ -244,6 +245,11 @@ const SPEECH_VOLUME_MAX = 1;
 const SPEECH_VOLUME_STEP = 0.05;
 const SPEECH_SLIDER_PERCENT_MULTIPLIER = 100;
 const UNSUPPORTED_SPEECH_MESSAGE = '当前浏览器不支持语音朗读';
+const PRACTICE_VICTORY_SOUND_FREQUENCIES = [523.25, 659.25, 783.99] as const;
+const PRACTICE_VICTORY_SOUND_NOTE_DURATION_SECONDS = 0.08;
+const PRACTICE_VICTORY_SOUND_NOTE_GAP_SECONDS = 0.075;
+const PRACTICE_VICTORY_SOUND_VOLUME = 0.08;
+const PRACTICE_CELEBRATION_PIECE_COUNT = 24;
 
 export function PracticePanel({
   practiceState,
@@ -301,6 +307,9 @@ export function PracticePanel({
   const [shouldShowMobileQuestionBar, setShouldShowMobileQuestionBar] = useState(false);
   const [mobileQuestionSheetPageIndex, setMobileQuestionSheetPageIndex] = useState(0);
   const [currentQuestionElapsedSeconds, setCurrentQuestionElapsedSeconds] = useState(0);
+  const [correctAnswerStreak, setCorrectAnswerStreak] = useState(0);
+  const [live2dPracticeFeedback, setLive2dPracticeFeedback] = useState<Live2DPracticeFeedback>('idle');
+  const [practiceCelebrationKey, setPracticeCelebrationKey] = useState(0);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
   const answerSubmitLockRef = useRef(false);
@@ -358,6 +367,9 @@ export function PracticePanel({
     setIsMobilePracticeToolsOpen(false);
     setAnswerDetailLoadingQuestionId(null);
     setCurrentQuestionElapsedSeconds(0);
+    setCorrectAnswerStreak(0);
+    setLive2dPracticeFeedback('idle');
+    setPracticeCelebrationKey(0);
     initialQuestionPositionedSessionIdRef.current = null;
     activeFilterSignatureRef.current = '';
     setPracticeStatusNotice(null);
@@ -850,6 +862,18 @@ export function PracticePanel({
         questionId: response.question.id,
         source: 'answer',
       });
+      setLive2dPracticeFeedback(response.result.isCorrect ? 'correct' : 'wrong');
+      if (response.result.isCorrect) {
+        setCorrectAnswerStreak((currentStreak) => currentStreak + 1);
+        if (practiceSettings.celebrationEffectsEnabled) {
+          setPracticeCelebrationKey((currentKey) => currentKey + 1);
+        }
+        if (practiceSettings.successSoundEnabled) {
+          playPracticeVictorySound();
+        }
+      } else {
+        setCorrectAnswerStreak(0);
+      }
       if (response.result.isCorrect && WRONG_QUEUE_REFRESH_MODES.has(practiceState.session.mode as PracticeMode)) {
         await refreshCurrentPracticeQueue(WRONG_QUEUE_ANSWER_REFRESH_MESSAGE, {
           excludeQuestionId: currentQuestion.id,
@@ -1533,11 +1557,12 @@ export function PracticePanel({
   const answerResultFinishActionLabel = isSingleQuestionRangeFinished ? '继续顺序刷题' : '完成本组';
   const isCurrentAutoSubmitQuestion = isSpeedMode && shouldUseSubmitAction && isAutoSubmitQuestion(displayQuestion);
   const shouldShowManualSubmitButton = shouldUseSubmitAction && !isCurrentAutoSubmitQuestion;
-  const countdownRemainingSeconds = Math.max(PRACTICE_QUESTION_COUNTDOWN_SECONDS - currentQuestionElapsedSeconds, 0);
   const timerLabel = `${isMemorizeMode ? '思考' : '用时'} ${formatDuration(currentQuestionElapsedSeconds)}`;
-  const countdownLabel = countdownRemainingSeconds > 0
-    ? `倒计时 ${formatDuration(countdownRemainingSeconds)}`
-    : '已超时';
+  const positivePracticeProgressLabel = createPositivePracticeProgressLabel({
+    answeredCount: answeredInCurrentGroupCount,
+    elapsedSeconds: currentQuestionElapsedSeconds,
+    totalCount: displayTotalCount,
+  });
 
   function openAnswerDrawer() {
     clearScheduledAutoAdvance();
@@ -1751,6 +1776,14 @@ export function PracticePanel({
     <section>
       <Spin fullscreen spinning={isAiLoading} tip="AI 生成中" />
       <Spin fullscreen spinning={isRefreshingPracticeQueue} tip="正在刷新练习队列" />
+      <PracticeCelebrationEffect celebrationKey={practiceCelebrationKey} />
+      <Live2DStudyCompanion
+        enabled={practiceSettings.live2dCompanionEnabled}
+        isActive={Boolean(currentQuestion)}
+        answeredCount={answeredInCurrentGroupCount}
+        correctStreak={correctAnswerStreak}
+        lastFeedback={live2dPracticeFeedback}
+      />
       <PageHeader
         title={practiceState.title}
         subtitle={`题号 #${displayQuestion.questionNumber} · 位置 ${currentDisplayPosition || currentIndex + 1}/${displayTotalCount || practiceState.questions.length}`}
@@ -1834,8 +1867,7 @@ export function PracticePanel({
             currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
             displayTotalCount={displayTotalCount || practiceState.questions.length}
             timerLabel={timerLabel}
-            countdownLabel={countdownLabel}
-            isCountdownExpired={countdownRemainingSeconds === 0}
+            progressLabel={positivePracticeProgressLabel}
             compact={isMobile}
             actions={(
               <>
@@ -2256,8 +2288,7 @@ export function PracticePanel({
           currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
           displayTotalCount={displayTotalCount || practiceState.questions.length}
           timerLabel={timerLabel}
-          countdownLabel={countdownLabel}
-          isCountdownExpired={countdownRemainingSeconds === 0}
+          progressLabel={positivePracticeProgressLabel}
           compact
           showTimer={false}
         />
@@ -2286,8 +2317,7 @@ export function PracticePanel({
           currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
           displayTotalCount={displayTotalCount || practiceState.questions.length}
           timerLabel={timerLabel}
-          countdownLabel={countdownLabel}
-          isCountdownExpired={countdownRemainingSeconds === 0}
+          progressLabel={positivePracticeProgressLabel}
           compact
           showTimer={false}
         />
@@ -2776,8 +2806,7 @@ function QuestionContextBar({
   currentDisplayPosition,
   displayTotalCount,
   timerLabel,
-  countdownLabel,
-  isCountdownExpired,
+  progressLabel,
 }: {
   actions?: ReactNode;
   compact?: boolean;
@@ -2786,8 +2815,7 @@ function QuestionContextBar({
   currentDisplayPosition: number;
   displayTotalCount: number;
   timerLabel: string;
-  countdownLabel: string;
-  isCountdownExpired: boolean;
+  progressLabel: string;
 }) {
   return (
     <div className={compact ? 'questionContextBar compact' : 'questionContextBar'}>
@@ -2799,7 +2827,7 @@ function QuestionContextBar({
           {showTimer && (
             <>
               <span className="questionElapsedTime">{timerLabel}</span>
-              <span className={isCountdownExpired ? 'questionCountdown expired' : 'questionCountdown'}>{countdownLabel}</span>
+              <span className="positivePracticeProgress">{progressLabel}</span>
             </>
           )}
         </div>
@@ -2849,6 +2877,26 @@ function InlineHelp({ title }: { title: string }) {
     <Tooltip title={title}>
       <QuestionCircleOutlined className="inlineHelpIcon" aria-label={title} tabIndex={0} />
     </Tooltip>
+  );
+}
+
+function PracticeCelebrationEffect({ celebrationKey }: { celebrationKey: number }) {
+  if (celebrationKey <= 0) {
+    return null;
+  }
+  return (
+    <div key={celebrationKey} className="practiceCelebrationLayer" aria-hidden="true">
+      {Array.from({ length: PRACTICE_CELEBRATION_PIECE_COUNT }, (_, index) => (
+        <span
+          key={index}
+          className="practiceCelebrationPiece"
+          style={{
+            '--celebration-piece-index': index,
+            '--celebration-piece-angle': `${Math.round((360 / PRACTICE_CELEBRATION_PIECE_COUNT) * index)}deg`,
+          } as CSSProperties}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -3005,6 +3053,35 @@ function PracticeSettingsPanel({
               </div>
             </div>
           </section>
+          <section className="practiceSettingsModalSection">
+            <div className="practiceSettingsSectionHeader">
+              <strong>正向反馈</strong>
+              <span>让答题过程更轻一点，保留陪伴、庆祝和提示音。</span>
+            </div>
+            <div className="practiceSwitchGrid practiceRewardSwitchGrid">
+              <label>
+                <span>看板娘鼓励</span>
+                <Switch
+                  checked={practiceSettings.live2dCompanionEnabled}
+                  onChange={(checked) => onSettingChange('live2dCompanionEnabled', checked)}
+                />
+              </label>
+              <label>
+                <span>答对烟花</span>
+                <Switch
+                  checked={practiceSettings.celebrationEffectsEnabled}
+                  onChange={(checked) => onSettingChange('celebrationEffectsEnabled', checked)}
+                />
+              </label>
+              <label>
+                <span>胜利提示音</span>
+                <Switch
+                  checked={practiceSettings.successSoundEnabled}
+                  onChange={(checked) => onSettingChange('successSoundEnabled', checked)}
+                />
+              </label>
+            </div>
+          </section>
           <section className="speechSettingsPanel">
             <div className="speechSettingsHeader">
               <div>
@@ -3124,6 +3201,64 @@ function createPracticeBatchSizeHint(practiceMode: PracticeMode, currentRangeCou
     return `当前范围 ${normalizedCurrentRangeCount} 题，本组题量 ${normalizedBatchSize} 题；完成后可进入下一组。`;
   }
   return `当前范围 ${normalizedCurrentRangeCount} 题，下一组按 ${normalizedBatchSize} 题创建；完成后可进入下一组。`;
+}
+
+function createPositivePracticeProgressLabel({
+  answeredCount,
+  elapsedSeconds,
+  totalCount,
+}: {
+  answeredCount: number;
+  elapsedSeconds: number;
+  totalCount: number;
+}): string {
+  const elapsedText = formatDuration(Math.max(0, elapsedSeconds));
+  if (answeredCount <= 0) {
+    return `已学习 ${elapsedText}，先完成第一题`;
+  }
+  if (totalCount > 0) {
+    return `已完成 ${answeredCount}/${totalCount} 题，继续保持`;
+  }
+  return `已完成 ${answeredCount} 题，太棒了`;
+}
+
+function playPracticeVictorySound(): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  const audioWindow = window as Window & typeof globalThis & { webkitAudioContext?: typeof AudioContext };
+  const AudioContextConstructor = audioWindow.AudioContext ?? audioWindow.webkitAudioContext;
+  if (!AudioContextConstructor) {
+    return;
+  }
+
+  try {
+    const audioContext = new AudioContextConstructor();
+    const startTime = audioContext.currentTime;
+    PRACTICE_VICTORY_SOUND_FREQUENCIES.forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      const noteStartTime = startTime + index * PRACTICE_VICTORY_SOUND_NOTE_GAP_SECONDS;
+      const noteEndTime = noteStartTime + PRACTICE_VICTORY_SOUND_NOTE_DURATION_SECONDS;
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, noteStartTime);
+      gainNode.gain.setValueAtTime(PRACTICE_VICTORY_SOUND_VOLUME, noteStartTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, noteEndTime);
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      oscillator.start(noteStartTime);
+      oscillator.stop(noteEndTime);
+    });
+    const closeDelayMs = Math.ceil(
+      (PRACTICE_VICTORY_SOUND_NOTE_GAP_SECONDS * PRACTICE_VICTORY_SOUND_FREQUENCIES.length
+        + PRACTICE_VICTORY_SOUND_NOTE_DURATION_SECONDS) * 1000,
+    );
+    window.setTimeout(() => {
+      void audioContext.close();
+    }, closeDelayMs);
+  } catch {
+    // Audio feedback is optional; browser autoplay or device restrictions should not interrupt practice.
+  }
 }
 
 function isBrowserSpeechSupported(): boolean {
