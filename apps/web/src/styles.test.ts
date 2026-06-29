@@ -145,6 +145,13 @@ describe('global styles', () => {
     );
     expect(styles).toMatch(/\.live2dStudyCompanionSettingItem\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u);
     expect(styles).toMatch(
+      /\.live2dStudyCompanionBondPanel\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionBondTrack\s*\{[\s\S]*height:\s*6px;/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionBondTrack span\s*\{[\s\S]*width:\s*var\(--companion-bond-progress\);/u,
+    );
+    expect(styles).toMatch(
       /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
     );
     expect(styles).toMatch(

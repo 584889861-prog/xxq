@@ -133,6 +133,13 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/window\.setInterval\(\(\) => \{[\s\S]*setElapsedStudyMinutes/u);
     expect(source).toMatch(/updateCompanionBondForStudyProgress\(currentState,[\s\S]*elapsedStudyMinutes/u);
     expect(source).toMatch(/updateCompanionBondForAction\(companionBondState, actionId\)/u);
+    expect(source).toContain('createCompanionBondSummary(companionBondState)');
+    expect(source).toContain('companionBondSummary');
+    expect(source).toContain('aria-label="看板娘羁绊进度"');
+    expect(source).toContain('live2dStudyCompanionBondPanel');
+    expect(source).toContain('live2dStudyCompanionBondTrack');
+    expect(source).toMatch(/剧情\s*\{companionBondSummary\.unlockedStoryCount\}\/\{companionBondSummary\.totalStoryCount\}/u);
+    expect(source).toContain('companionBondSummary.nextHint');
     expect(source).toMatch(/affectionLevel: companionBondState\.affectionLevel/u);
     expect(source).toMatch(/elapsedStudyMinutes,/u);
   });

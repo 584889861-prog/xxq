@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select, Switch } from 'antd';
 import type { Widget } from 'l2d-widget';
@@ -6,6 +6,7 @@ import {
   COMPANION_ACTIONS,
   COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
   COMPANION_TRANSIENT_MESSAGE_DURATION_MS,
+  createCompanionBondSummary,
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
@@ -572,6 +573,10 @@ export function Live2DStudyCompanion({
     () => COMPANION_OUTFITS.find((outfit) => outfit.id === selectedOutfitId) ?? DEFAULT_COMPANION_OUTFIT,
     [selectedOutfitId],
   );
+  const companionBondSummary = useMemo(
+    () => createCompanionBondSummary(companionBondState),
+    [companionBondState],
+  );
   const dialogContext = useMemo<CompanionDialogContext>(() => ({
     answeredCount,
     affectionLevel: companionBondState.affectionLevel,
@@ -955,6 +960,18 @@ export function Live2DStudyCompanion({
             {action.label}
           </AntdButton>
         ))}
+      </div>
+      <div
+        className="live2dStudyCompanionBondPanel"
+        aria-label="看板娘羁绊进度"
+        style={{ '--companion-bond-progress': `${companionBondSummary.levelProgressPercent}%` } as CSSProperties}
+      >
+        <strong>羁绊 Lv.{companionBondSummary.affectionLevel}</strong>
+        <span>剧情 {companionBondSummary.unlockedStoryCount}/{companionBondSummary.totalStoryCount}</span>
+        <div className="live2dStudyCompanionBondTrack" aria-hidden="true">
+          <span />
+        </div>
+        <small>{companionBondSummary.nextHint}</small>
       </div>
       <div className="live2dStudyCompanionControls">
         <Select

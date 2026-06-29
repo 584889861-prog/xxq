@@ -3,6 +3,8 @@ import {
   COMPANION_ACTIONS,
   COMPANION_DIALOG_LIBRARY,
   COMPANION_DIALOG_SAFE_TONE,
+  COMPANION_STORY_TOTAL_COUNT,
+  createCompanionBondSummary,
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
@@ -134,5 +136,29 @@ describe('live2d study companion dialog', () => {
     expect(petResult.state.affectionPoints).toBe(9);
     expect(petResult.state.unlockedStoryIds).toContain('first-pet');
     expect(petResult.story?.message).toContain('摸头');
+  });
+
+  it('summarizes bond progress for a visible companion story panel', () => {
+    const initialSummary = createCompanionBondSummary(createInitialCompanionBondState());
+
+    expect(COMPANION_STORY_TOTAL_COUNT).toBeGreaterThanOrEqual(5);
+    expect(initialSummary.affectionLevel).toBe(0);
+    expect(initialSummary.levelProgressPercent).toBe(0);
+    expect(initialSummary.nextLevelPointsRemaining).toBe(5);
+    expect(initialSummary.unlockedStoryCount).toBe(0);
+    expect(initialSummary.totalStoryCount).toBe(COMPANION_STORY_TOTAL_COUNT);
+    expect(initialSummary.nextHint).toContain('再获得 5 点好感');
+
+    const progressSummary = createCompanionBondSummary({
+      ...createInitialCompanionBondState(),
+      affectionPoints: 13,
+      unlockedStoryIds: ['first-study-seat', 'first-feed'],
+    });
+
+    expect(progressSummary.affectionLevel).toBe(2);
+    expect(progressSummary.levelProgressPercent).toBe(60);
+    expect(progressSummary.nextLevelPointsRemaining).toBe(2);
+    expect(progressSummary.unlockedStoryCount).toBe(2);
+    expect(progressSummary.nextHint).toContain('再获得 2 点好感');
   });
 });

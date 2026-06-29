@@ -39,6 +39,16 @@ export type CompanionBondState = {
   unlockedStoryIds: string[];
 };
 
+export type CompanionBondSummary = {
+  affectionPoints: number;
+  affectionLevel: number;
+  levelProgressPercent: number;
+  nextLevelPointsRemaining: number;
+  unlockedStoryCount: number;
+  totalStoryCount: number;
+  nextHint: string;
+};
+
 export type CompanionStoryUnlock = {
   id: string;
   message: string;
@@ -92,6 +102,7 @@ export const COMPANION_DEFAULT_ACTION_COOLDOWN_MS = 60_000;
 export const COMPANION_DIALOG_SAFE_TONE = '成年原创角色、轻恋爱、轻暧昧、非露骨';
 export const COMPANION_AFFECTION_POINTS_PER_LEVEL = 5;
 export const COMPANION_MAX_AFFECTION_LEVEL = 5;
+export const COMPANION_STORY_TOTAL_COUNT = 5;
 const COMPANION_STUDY_ANSWER_REWARD_STEP = 5;
 const COMPANION_STUDY_MINUTE_REWARD_STEP = 10;
 const COMPANION_STREAK_REWARD_STEP = 3;
@@ -307,6 +318,37 @@ export function updateCompanionBondForAction(
     affectionLevel: nextState.affectionLevel,
     elapsedStudyMinutes: nextState.elapsedStudyMinutes,
   }, actionId);
+}
+
+export function createCompanionBondSummary(state: CompanionBondState): CompanionBondSummary {
+  const normalizedState = normalizeCompanionBondState(state);
+  const isMaxLevel = normalizedState.affectionLevel >= COMPANION_MAX_AFFECTION_LEVEL;
+  const currentLevelPoints = isMaxLevel
+    ? COMPANION_AFFECTION_POINTS_PER_LEVEL
+    : normalizedState.affectionPoints % COMPANION_AFFECTION_POINTS_PER_LEVEL;
+  const nextLevelPointsRemaining = isMaxLevel
+    ? 0
+    : COMPANION_AFFECTION_POINTS_PER_LEVEL - currentLevelPoints;
+  const levelProgressPercent = isMaxLevel
+    ? 100
+    : Math.floor((currentLevelPoints / COMPANION_AFFECTION_POINTS_PER_LEVEL) * 100);
+  const unlockedStoryCount = Math.min(
+    COMPANION_STORY_TOTAL_COUNT,
+    new Set(normalizedState.unlockedStoryIds).size,
+  );
+  const nextHint = isMaxLevel
+    ? '好感已满，新的剧情会在后续更新里继续开放。'
+    : `再获得 ${nextLevelPointsRemaining} 点好感，解锁下一段关系进度。`;
+
+  return {
+    affectionPoints: normalizedState.affectionPoints,
+    affectionLevel: normalizedState.affectionLevel,
+    levelProgressPercent,
+    nextLevelPointsRemaining,
+    unlockedStoryCount,
+    totalStoryCount: COMPANION_STORY_TOTAL_COUNT,
+    nextHint,
+  };
 }
 
 export function createInitialCompanionActionState(): CompanionActionState {
