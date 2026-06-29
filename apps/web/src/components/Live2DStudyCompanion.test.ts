@@ -6,6 +6,10 @@ import { describe, expect, it } from 'vitest';
 const componentDirectory = dirname(fileURLToPath(import.meta.url));
 const companionPath = resolve(componentDirectory, 'Live2DStudyCompanion.tsx');
 const companionDialogPath = resolve(componentDirectory, 'live2dStudyCompanionDialog.ts');
+const companionPlanningDocumentPath = resolve(
+  componentDirectory,
+  '../../../../docs/superpowers/plans/2026-06-27-question-explanation-image-evidence.md',
+);
 const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
 
 const NEW_COMPANION_OUTFIT_IDS = [
@@ -36,6 +40,23 @@ const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
 };
 const COMPANION_OUTFITS_WITH_BLACK_LEGWEAR = new Set(['yellow-vest-uniform', 'plaid-jacket-uniform']);
 const BLACK_LEGWEAR_PATTERN = /黑丝|黑色(?:及膝袜|长袜)|black-(?:knee|long)-socks/u;
+const COMPANION_PLAN_REQUIRED_PHRASES = [
+  'Companion Positive Feedback And Asset Pipeline Plan',
+  '台词与陪伴核心',
+  '互动动作',
+  '换装系统',
+  '简单骨骼动画',
+  '恋爱陪伴剧情',
+  '成人角色魅力与泳装',
+  '资产生成流水线',
+  'Web 分层立绘',
+  'Cubism/Live2D',
+  '子代理',
+  '透明背景',
+  '压缩体积',
+  '人工审核',
+  '成年原创角色、轻恋爱、轻暧昧、非露骨',
+];
 
 describe('Live2DStudyCompanion source contracts', () => {
   it('uses the self-hosted GPL Live2D model with a generated static fallback', () => {
@@ -218,6 +239,17 @@ describe('Live2DStudyCompanion source contracts', () => {
       expect(statSync(assetPath).size, `${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}`).toBeGreaterThan(
         MINIMUM_COMPANION_IMAGE_BYTES,
       );
+    }
+  });
+
+  it('documents the companion product plan and asset generation gates', () => {
+    const plan = readFileSync(companionPlanningDocumentPath, 'utf8');
+
+    for (const requiredPhrase of COMPANION_PLAN_REQUIRED_PHRASES) {
+      expect(plan).toContain(requiredPhrase);
+    }
+    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+      expect(plan).toContain(outfitId);
     }
   });
 });

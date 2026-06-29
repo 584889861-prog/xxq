@@ -216,3 +216,73 @@ If a question needs Huawei manual search or generated image, leave it as `blocke
 - [ ] **Step 3: Do not run Maven**
 
 This task does not require Maven. Use only targeted Node/Python validation and file existence checks unless explicitly requested otherwise.
+
+---
+
+# Companion Positive Feedback And Asset Pipeline Plan
+
+> This companion section is kept in the existing planning document so the current MR remains within the 100-file 云效 AI review limit while still preserving a concrete implementation plan.
+
+**Goal:** 完成刷题页正向反馈产品闭环，让学习过程从“倒计时压力”转为“有人陪、做题有反馈、互动有回响、换装有奖励”的轻量陪伴系统。
+
+**Boundary:** 角色保持成年原创角色、轻恋爱、轻暧昧、非露骨；可以做成人角色魅力、泳装、约会装、睡衣、COS 等氛围，但不做露骨内容、不复制受版权保护角色身份、不使用未成年叙事。
+
+## 台词与陪伴核心
+
+- [x] 台词库：`live2dStudyCompanionDialog.ts` 维护 `COMPANION_DIALOG_LIBRARY`，覆盖点击、学习提醒、答对、答错、投喂、摸头、睡觉、撒娇、鼓励、庆祝、安慰和剧情。
+- [x] 点击对话：点击看板娘触发 `tap` 台词，使用当前答题数、连对数、学习时长和好感等级格式化文本。
+- [x] 随机学习陪伴消息：`COMPANION_RANDOM_MESSAGE_INTERVAL_MS` 定时触发 `studyPrompt`，避免压力型倒计时。
+- [x] 答题状态触发台词：答对走 `correct` / `celebrate`，答错走 `wrong` / `comfort`，连对走 `streak`。
+- [x] 冷却时间：互动动作使用 `cooldownUntilByActionId`，重复点击显示剩余秒数。
+- [x] 开关设置：台词、陪伴提醒、动效分别由设置开关控制并持久化。
+
+## 互动动作
+
+- [x] 投喂：动作 id `feed`，有状态反馈、台词、冷却和好感奖励。
+- [x] 摸头：动作 id `pet`，有状态反馈、台词、冷却和好感奖励。
+- [x] 睡觉：动作 id `sleep`，有较长 active 时间和睡眠台词。
+- [x] 撒娇：动作 id `coax`，走轻暧昧但非露骨台词。
+- [x] 鼓励：动作 id `encourage`，用于疲劳时给正向学习提示。
+- [x] 答对庆祝：答对时进入 `celebrate` 动作状态，搭配烟花和胜利提示音。
+- [x] 答错安慰：答错时进入 `comfort` 动作状态，强调错题是定位器。
+
+## 换装系统
+
+- [x] 先做 Web 分层立绘：`CompanionLayeredAvatar` 将发型、上衣、下装、袜子、鞋、配饰分层组合。
+- [x] 一键套装：`COMPANION_WARDROBE_PRESETS` 提供初版衣物系统，每套上衣带默认下装、腿部、鞋和配饰。
+- [x] 腿部搭配规则：粉色、泳装、睡衣、运动、厨娘、卫衣、白色洛丽塔都按衣物风格搭配；黑色袜装只用于学院风制服，不作为默认模板。
+- [ ] 后续 Cubism/Live2D：Web 分层稳定后，再评估真正 Cubism/Live2D 的分层切片、物理、表情和动作成本。
+
+## 简单骨骼动画
+
+- [x] 分层节点：当前身体、头发、脸、上衣、手臂、下装、腿部、袜子、鞋和配饰都是独立节点。
+- [x] 呼吸：通过 CSS motion 做轻微 scale / translate。
+- [x] 眨眼：眼睛节点使用动画间隔压缩高度。
+- [x] 摆手：手臂节点跟随 `feed`、`pet`、`encourage` 等状态变化。
+- [x] 身体轻晃：`data-companion-motion` 控制整体轻晃、庆祝和安慰状态。
+- [x] 动作状态机：`resolveCompanionMotionState` 合并互动动作和答题反馈动作。
+
+## 恋爱陪伴剧情
+
+- [x] 学习时长：每 10 分钟给好感奖励，推动剧情解锁。
+- [x] 连续答题：连对达到阈值给额外好感，解锁信任感台词。
+- [x] 投喂 / 摸头互动：首次投喂和首次摸头分别解锁剧情。
+- [x] 羁绊面板：展示好感等级、剧情解锁数量和下一阶段提示。
+- [ ] 后续剧情扩展：补足睡觉、撒娇、鼓励、泳装约会和长时间学习的轻恋爱剧情分支。
+
+## 成人角色魅力与泳装
+
+- [x] 夏日泳装：`summer-swim` 采用泳池光腿、赤足、泳圈、遮阳帽，不套黑袜。
+- [x] 睡衣：`rabbit-sleepwear` 采用居家光腿和拖鞋。
+- [x] COS：`cat-chef` 采用猫耳厨娘、黄白错落袜和黄围裙。
+- [x] 约会/日常方向：`hoodie-backpack`、`white-lolita`、`retro-garden-dress` 可继续扩展成约会装、日常服和主题装。
+
+## 资产生成流水线
+
+- [x] 初版衣物系统：已按用户提示词接入 `street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`、`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`、`summer-swim`、`hoodie-backpack`、`white-lolita`。
+- [ ] 子代理生成：将 10 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。
+- [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配。
+- [ ] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。
+- [ ] 姿态扩展：每个套装补齐 `idle`、`correct`、`cheer`、`thinking` 四个姿态。
+- [ ] 代码接入：只把审核通过的资源放入 `apps/web/public/live2d/study-companion/outfits/<outfit-id>/q-companion-<pose>.png`。
+- [ ] 验证门禁：运行 `npx vitest run apps/web/src/components/Live2DStudyCompanion.test.ts apps/web/src/styles.test.ts`、`npm run design:check -w apps/web` 和必要的前端构建。
