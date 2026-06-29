@@ -209,6 +209,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';");
     expect(source).toMatch(/id: COMPANION_LAYERED_OUTFIT_ID,[\s\S]*?type: 'layered'/u);
     expect(source).toContain('type CompanionWardrobePreset = {');
+    expect(source).toContain('styleLabel: string;');
+    expect(source).toContain('legwearHint: string;');
     expect(source).toContain('const COMPANION_WARDROBE_PRESETS');
     expect(source).toContain('COMPANION_WARDROBE_SLOTS');
     expect(source).toContain("{ id: 'hair', label: '发型'");
@@ -231,10 +233,19 @@ describe('Live2DStudyCompanion source contracts', () => {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?selection:`, 'u'));
     }
     expect(source).toMatch(/id: 'date-outing',[\s\S]*?label: '晚自习约会'[\s\S]*?top: 'date-cardigan'[\s\S]*?legwear: 'white-pantyhose'/u);
+    expect(source).toMatch(
+      /id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白',[\s\S]*?legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。'/u,
+    );
+    expect(source).toMatch(
+      /id: 'date-outing',[\s\S]*?styleLabel: '晚间约会',[\s\S]*?legwearHint: '酒红开衫用白色连裤袜提亮，避免深色袜装抢走温柔感。'/u,
+    );
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwear: 'pool-bare-legs'/u);
     expect(source).toContain('handleWardrobePresetChange');
     expect(source).toContain('aria-label="一键套装"');
+    expect(source).toContain('aria-label="当前套装搭配说明"');
+    expect(source).toContain('selectedWardrobePreset.styleLabel');
+    expect(source).toContain('selectedWardrobePreset.legwearHint');
     expect(source).toContain('aria-label={`套用看板娘${preset.label}套装`}');
   });
 

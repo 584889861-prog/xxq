@@ -33,6 +33,8 @@ type CompanionWardrobePreset = {
   id: string;
   label: string;
   description: string;
+  styleLabel: string;
+  legwearHint: string;
   selection: CompanionWardrobeSelection;
 };
 type CompanionOutfit = {
@@ -425,6 +427,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'street-sailor-pink',
     label: '粉白水手',
     description: '粉色短裙配白色堆堆袜，保持轻快明亮。',
+    styleLabel: '清爽粉白',
+    legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。',
     selection: {
       hair: 'pink-bob',
       top: 'pink-sailor',
@@ -438,6 +442,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'yellow-vest-uniform',
     label: '黄背心制服',
     description: '制服线条配黑色及膝袜，学院感更稳。',
+    styleLabel: '学院制服',
+    legwearHint: '黄背心和灰裙颜色稳，黑色及膝袜能压住制服线条。',
     selection: {
       hair: 'side-bow',
       top: 'yellow-vest',
@@ -451,6 +457,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'plaid-jacket-uniform',
     label: '格纹外套',
     description: '深格纹外套配黑色长袜，颜色压得住。',
+    styleLabel: '深格制服',
+    legwearHint: '格纹外套偏深，黑色长袜能保持统一的学院感。',
     selection: {
       hair: 'side-bow',
       top: 'plaid-jacket',
@@ -464,6 +472,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'retro-garden-dress',
     label: '复古园游会',
     description: '深蓝裙装配白短袜和圆帽，干净不沉闷。',
+    styleLabel: '复古园游',
+    legwearHint: '深蓝裙装用白短袜提亮，保留园游会的清爽感。',
     selection: {
       hair: 'pink-bob',
       top: 'retro-garden',
@@ -477,6 +487,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'rabbit-sleepwear',
     label: '兔耳睡衣',
     description: '睡衣用光腿和拖鞋，保留柔软居家感。',
+    styleLabel: '柔软睡衣',
+    legwearHint: '睡衣走居家光腿和拖鞋，黑袜会破坏软绒感。',
     selection: {
       hair: 'rabbit-hood',
       top: 'rabbit-sleepwear',
@@ -490,6 +502,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'retro-gym-sport',
     label: '复古运动',
     description: '运动服配白运动袜和室内鞋，像课后陪练。',
+    styleLabel: '课后运动',
+    legwearHint: '运动服配白运动袜和室内鞋，比深色袜装更像课后陪练。',
     selection: {
       hair: 'pink-bob',
       top: 'retro-gym-sport',
@@ -503,6 +517,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'cat-chef',
     label: '猫耳厨娘',
     description: '白裙黄围裙配黄白错落袜，偏活泼 COS。',
+    styleLabel: '活泼 COS',
+    legwearHint: '厨娘装用黄白错落袜呼应围裙，保持轻快 COS 感。',
     selection: {
       hair: 'chef-cat',
       top: 'cat-chef',
@@ -516,6 +532,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'summer-swim',
     label: '夏日泳装',
     description: '泳装保持泳池光腿和赤足，不加多余袜装。',
+    styleLabel: '夏日泳池',
+    legwearHint: '泳装就保持泳池光腿和赤足，不额外叠袜装。',
     selection: {
       hair: 'pink-bob',
       top: 'summer-swim',
@@ -529,6 +547,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'hoodie-backpack',
     label: '卫衣书包',
     description: '卫衣书包配红袜短靴，日常感更自然。',
+    styleLabel: '日常出门',
+    legwearHint: '卫衣书包配红袜短靴，像出门学习的日常搭配。',
     selection: {
       hair: 'side-bow',
       top: 'hoodie-backpack',
@@ -542,6 +562,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'white-lolita',
     label: '白色洛丽塔',
     description: '白裙配白色连裤袜和黑圆头鞋，整体更完整。',
+    styleLabel: '白色洛丽塔',
+    legwearHint: '白裙用白色连裤袜延续干净感，黑圆头鞋只做收边。',
     selection: {
       hair: 'side-bow',
       top: 'white-lolita',
@@ -555,6 +577,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     id: 'date-outing',
     label: '晚自习约会',
     description: '酒红开衫配荷叶边裙和小花发饰，像晚自习后去散步。',
+    styleLabel: '晚间约会',
+    legwearHint: '酒红开衫用白色连裤袜提亮，避免深色袜装抢走温柔感。',
     selection: {
       hair: 'side-bow',
       top: 'date-cardigan',
@@ -599,6 +623,13 @@ export function Live2DStudyCompanion({
   const companionBondSummary = useMemo(
     () => createCompanionBondSummary(companionBondState),
     [companionBondState],
+  );
+  const selectedWardrobePreset = useMemo(
+    () =>
+      COMPANION_WARDROBE_PRESETS.find((preset) =>
+        isSameCompanionWardrobeSelection(preset.selection, selectedWardrobe),
+      ) ?? createCustomWardrobePreset(selectedWardrobe),
+    [selectedWardrobe],
   );
   const dialogContext = useMemo<CompanionDialogContext>(() => ({
     answeredCount,
@@ -1044,6 +1075,10 @@ export function Live2DStudyCompanion({
               </AntdButton>
             ))}
           </div>
+          <div className="live2dStudyCompanionWardrobeFitNote" aria-label="当前套装搭配说明">
+            <strong>{selectedWardrobePreset.styleLabel}</strong>
+            <span>{selectedWardrobePreset.legwearHint}</span>
+          </div>
           {COMPANION_WARDROBE_SLOTS.map((slot) => (
             <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
               <span>{slot.label}</span>
@@ -1171,6 +1206,25 @@ function createCompanionWardrobeOption(option: CompanionWardrobeOption): { value
     value: option.id,
     label: option.label,
   };
+}
+
+function createCustomWardrobePreset(selection: CompanionWardrobeSelection): CompanionWardrobePreset {
+  const legwearOption = resolveCompanionWardrobeOption('legwear', selection.legwear);
+  return {
+    id: 'custom',
+    label: '自由搭配',
+    description: '当前是手动组合的衣物搭配。',
+    styleLabel: '自由搭配',
+    legwearHint: `当前腿部是${legwearOption.label}，可以按衣物颜色继续微调。`,
+    selection,
+  };
+}
+
+function isSameCompanionWardrobeSelection(
+  leftSelection: CompanionWardrobeSelection,
+  rightSelection: CompanionWardrobeSelection,
+): boolean {
+  return COMPANION_WARDROBE_SLOTS.every((slot) => leftSelection[slot.id] === rightSelection[slot.id]);
 }
 
 function createNextWardrobeSelection(

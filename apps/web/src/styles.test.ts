@@ -171,6 +171,9 @@ describe('global styles', () => {
     expect(styles).toMatch(
       /\.live2dStudyCompanionWardrobePresets\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*flex-wrap:\s*wrap;/u,
     );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionWardrobeFitNote\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*background:\s*rgba\(255, 255, 255, 0\.82\);/u,
+    );
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='celebrate'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredAvatar/u);

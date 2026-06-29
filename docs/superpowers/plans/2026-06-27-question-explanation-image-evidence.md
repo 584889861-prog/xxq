@@ -251,7 +251,8 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] 先做 Web 分层立绘：`CompanionLayeredAvatar` 将发型、上衣、下装、袜子、鞋、配饰分层组合。
 - [x] 一键套装：`COMPANION_WARDROBE_PRESETS` 提供初版衣物系统，每套上衣带默认下装、腿部、鞋和配饰。
 - [x] 腿部搭配规则：粉色、泳装、睡衣、运动、厨娘、卫衣、白色洛丽塔都按衣物风格搭配；黑色袜装只用于学院风制服，不作为默认模板。
-- [x] 约会装搭配：`date-outing` 使用酒红开衫、荷叶边裙、白色连裤袜和小花发饰，避免粉色系硬套黑丝。
+- [x] 约会装搭配：`date-outing` 使用酒红开衫、荷叶边裙、白色连裤袜和小花发饰，避免粉色系硬套深色袜装。
+- [x] 搭配说明：分层衣柜显示当前套装风格和腿部搭配理由，手动组合时显示“自由搭配”提示。
 - [ ] 后续 Cubism/Live2D：Web 分层稳定后，再评估真正 Cubism/Live2D 的分层切片、物理、表情和动作成本。
 
 ## 简单骨骼动画
