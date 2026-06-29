@@ -34,6 +34,8 @@ const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
   'hoodie-backpack': '红袜短靴',
   'white-lolita': '白色连裤袜',
 };
+const COMPANION_OUTFITS_WITH_BLACK_LEGWEAR = new Set(['yellow-vest-uniform', 'plaid-jacket-uniform']);
+const BLACK_LEGWEAR_PATTERN = /黑丝|黑色(?:及膝袜|长袜)|black-(?:knee|long)-socks/u;
 
 describe('Live2DStudyCompanion source contracts', () => {
   it('uses the self-hosted GPL Live2D model with a generated static fallback', () => {
@@ -163,6 +165,12 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).not.toContain('黑丝');
     for (const [outfitId, expectedLegwearLabel] of Object.entries(COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS)) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?legwearLabel: '${expectedLegwearLabel}'`, 'u'));
+
+      const outfitDefinition = source.match(new RegExp(`id: '${outfitId}',[\\s\\S]*?(?=\\n  \\{\\n    id:|\\n  \\{\\n    id: COMPANION_LAYERED_OUTFIT_ID)`, 'u'));
+      expect(outfitDefinition?.[0]).toBeTruthy();
+      if (!COMPANION_OUTFITS_WITH_BLACK_LEGWEAR.has(outfitId)) {
+        expect(outfitDefinition?.[0]).not.toMatch(BLACK_LEGWEAR_PATTERN);
+      }
     }
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwearLabel: '白色堆堆袜'/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwearLabel: '泳池光腿'/u);
