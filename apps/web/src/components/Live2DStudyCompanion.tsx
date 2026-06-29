@@ -709,6 +709,9 @@ export function Live2DStudyCompanion({
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
     : companionFallbackImagePath;
+  const companionImageFallbackPaths = selectedOutfit.type === 'static'
+    ? createCompanionImageFallbackPaths(selectedOutfit, companionPose)
+    : createCompanionImageFallbackPaths(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionMessage = companionSettings.dialog
     ? transientDialog?.text ?? createCompanionMessage(dialogContext)
     : '';
@@ -1055,8 +1058,8 @@ export function Live2DStudyCompanion({
             src={companionImagePath}
             alt={COMPANION_IMAGE_ALT}
             onError={(event) => {
-              const fallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
-              if (event.currentTarget.src.endsWith(fallbackImagePath)) {
+              const fallbackImagePath = resolveNextCompanionImageFallback(event.currentTarget.src, companionImageFallbackPaths);
+              if (!fallbackImagePath) {
                 return;
               }
               event.currentTarget.src = fallbackImagePath;
@@ -1266,14 +1269,30 @@ function resolveCompanionMotionState(
 }
 
 function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
-  if (outfit.singleImagePath) {
+  if (pose === 'idle' && outfit.singleImagePath) {
     return outfit.singleImagePath;
   }
 
+  return createCompanionOutfitPoseImagePath(outfit, pose);
+}
+
+function createCompanionOutfitPoseImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
   const directoryPath = outfit.pathPrefix.includes('/')
     ? outfit.pathPrefix.slice(0, outfit.pathPrefix.lastIndexOf('/') + 1)
     : '';
   return `${directoryPath}${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
+}
+
+function createCompanionImageFallbackPaths(outfit: CompanionOutfit, pose: CompanionPose): string[] {
+  return [
+    outfit.singleImagePath ?? createCompanionOutfitPoseImagePath(outfit, 'idle'),
+    createCompanionOutfitPoseImagePath(DEFAULT_COMPANION_OUTFIT, pose),
+    createCompanionOutfitPoseImagePath(DEFAULT_COMPANION_OUTFIT, 'idle'),
+  ].filter((imagePath, index, imagePaths) => imagePath && imagePaths.indexOf(imagePath) === index);
+}
+
+function resolveNextCompanionImageFallback(currentImageSource: string, fallbackImagePaths: string[]): string | undefined {
+  return fallbackImagePaths.find((fallbackImagePath) => !currentImageSource.endsWith(fallbackImagePath));
 }
 
 function createCompanionOutfitOption(outfit: CompanionOutfit): { value: string; label: string; title: string } {

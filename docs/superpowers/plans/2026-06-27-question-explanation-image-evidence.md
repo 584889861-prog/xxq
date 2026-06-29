@@ -290,5 +290,6 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配。
 - [ ] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。
 - [ ] 姿态扩展：每个套装补齐 `idle`、`correct`、`cheer`、`thinking` 四个姿态。
+- [x] 姿态缺失回退：静态套装优先加载当前姿态图，缺图时依次回退到同套 `idle`、默认套装当前姿态和默认 `idle`。
 - [ ] 代码接入：只把审核通过的资源放入 `apps/web/public/live2d/study-companion/outfits/<outfit-id>/q-companion-<pose>.png`。
 - [ ] 验证门禁：运行 `npx vitest run apps/web/src/components/Live2DStudyCompanion.test.ts apps/web/src/styles.test.ts`、`npm run design:check -w apps/web` 和必要的前端构建。

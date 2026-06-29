@@ -61,6 +61,7 @@ const COMPANION_PLAN_REQUIRED_PHRASES = [
   '压缩体积',
   '人工审核',
   '成年原创角色、轻恋爱、轻暧昧、非露骨',
+  '姿态缺失回退',
 ];
 
 describe('Live2DStudyCompanion source contracts', () => {
@@ -116,6 +117,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('CompanionLayeredAvatar');
     expect(source).toContain('handleWardrobeSlotChange');
     expect(source).toContain('legwearLabel');
+    expect(source).toContain('createCompanionOutfitPoseImagePath(outfit, pose)');
+    expect(source).toContain('createCompanionImageFallbackPaths(selectedOutfit, companionPose)');
+    expect(source).toContain('resolveNextCompanionImageFallback(event.currentTarget.src, companionImageFallbackPaths)');
+    expect(source).toMatch(/if \(pose === 'idle' && outfit\.singleImagePath\)[\s\S]*return outfit\.singleImagePath/u);
     expect(dialogSource).toContain("id: 'feed'");
     expect(dialogSource).toContain("id: 'pet'");
     expect(dialogSource).toContain("id: 'sleep'");
