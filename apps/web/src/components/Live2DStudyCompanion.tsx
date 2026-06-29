@@ -585,6 +585,7 @@ export function Live2DStudyCompanion({
     isActive,
     lastFeedback,
     lastActionId: companionActionState.activeActionId ?? undefined,
+    selectedOutfitId: selectedOutfit.id,
   }), [
     answeredCount,
     companionActionState.activeActionId,
@@ -593,6 +594,7 @@ export function Live2DStudyCompanion({
     elapsedStudyMinutes,
     isActive,
     lastFeedback,
+    selectedOutfit.id,
   ]);
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionMotionState = companionSettings.motion
@@ -707,6 +709,7 @@ export function Live2DStudyCompanion({
         elapsedStudyMinutes,
         isActive,
         lastFeedback,
+        selectedOutfitId: selectedOutfit.id,
       });
       storyMessage = progressResult.story?.message;
       return progressResult.state;
@@ -714,7 +717,7 @@ export function Live2DStudyCompanion({
     if (storyMessage) {
       showCompanionDialogText(storyMessage);
     }
-  }, [answeredCount, correctStreak, elapsedStudyMinutes, enabled, isActive, lastFeedback]);
+  }, [answeredCount, correctStreak, elapsedStudyMinutes, enabled, isActive, lastFeedback, selectedOutfit.id]);
 
   useEffect(() => {
     if (!transientDialog || typeof window === 'undefined') {

@@ -138,10 +138,69 @@ describe('live2d study companion dialog', () => {
     expect(petResult.story?.message).toContain('摸头');
   });
 
+  it('continues unlocking distinct study, action, and outfit stories after the first story', () => {
+    const firstStudyResult = updateCompanionBondForStudyProgress(createInitialCompanionBondState(), {
+      answeredCount: 10,
+      correctStreak: 3,
+      elapsedStudyMinutes: 20,
+      isActive: true,
+      lastFeedback: 'correct',
+    });
+    const steadyStudyResult = updateCompanionBondForStudyProgress(firstStudyResult.state, {
+      answeredCount: 15,
+      correctStreak: 3,
+      elapsedStudyMinutes: 30,
+      isActive: true,
+      lastFeedback: 'correct',
+    });
+    const streakTrustResult = updateCompanionBondForStudyProgress(steadyStudyResult.state, {
+      answeredCount: 15,
+      correctStreak: 5,
+      elapsedStudyMinutes: 30,
+      isActive: true,
+      lastFeedback: 'correct',
+    });
+    const summerStoryResult = updateCompanionBondForStudyProgress(streakTrustResult.state, {
+      answeredCount: 20,
+      correctStreak: 5,
+      elapsedStudyMinutes: 35,
+      isActive: true,
+      lastFeedback: 'correct',
+      selectedOutfitId: 'summer-swim',
+    });
+    const longStudyResult = updateCompanionBondForStudyProgress(summerStoryResult.state, {
+      answeredCount: 25,
+      correctStreak: 5,
+      elapsedStudyMinutes: 45,
+      isActive: true,
+      lastFeedback: 'correct',
+    });
+
+    expect(steadyStudyResult.story?.id).toBe('steady-study-pace');
+    expect(steadyStudyResult.story?.message).toContain('学习 30 分钟');
+    expect(streakTrustResult.story?.id).toBe('streak-trust');
+    expect(streakTrustResult.story?.message).toContain('5 连对');
+    expect(summerStoryResult.story?.id).toBe('summer-swim-study-date');
+    expect(summerStoryResult.story?.message).toContain('夏日泳池');
+    expect(longStudyResult.story?.id).toBe('late-study-close');
+    expect(longStudyResult.story?.message).toContain('45 分钟');
+
+    const sleepResult = updateCompanionBondForAction(longStudyResult.state, 'sleep');
+    const coaxResult = updateCompanionBondForAction(sleepResult.state, 'coax');
+    const encourageResult = updateCompanionBondForAction(coaxResult.state, 'encourage');
+
+    expect(sleepResult.story?.id).toBe('sleep-rest-promise');
+    expect(sleepResult.story?.message).toContain('短休');
+    expect(coaxResult.story?.id).toBe('coax-soft-promise');
+    expect(coaxResult.story?.message).toContain('撒娇');
+    expect(encourageResult.story?.id).toBe('encourage-stand-by');
+    expect(encourageResult.story?.message).toContain('站在你这边');
+  });
+
   it('summarizes bond progress for a visible companion story panel', () => {
     const initialSummary = createCompanionBondSummary(createInitialCompanionBondState());
 
-    expect(COMPANION_STORY_TOTAL_COUNT).toBeGreaterThanOrEqual(5);
+    expect(COMPANION_STORY_TOTAL_COUNT).toBeGreaterThanOrEqual(10);
     expect(initialSummary.affectionLevel).toBe(0);
     expect(initialSummary.levelProgressPercent).toBe(0);
     expect(initialSummary.nextLevelPointsRemaining).toBe(5);

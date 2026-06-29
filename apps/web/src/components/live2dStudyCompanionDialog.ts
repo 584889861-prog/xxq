@@ -21,6 +21,7 @@ export type CompanionDialogContext = {
   affectionLevel?: number;
   elapsedStudyMinutes?: number;
   lastActionId?: CompanionActionId;
+  selectedOutfitId?: string;
 };
 
 export type CompanionActionState = {
@@ -102,10 +103,12 @@ export const COMPANION_DEFAULT_ACTION_COOLDOWN_MS = 60_000;
 export const COMPANION_DIALOG_SAFE_TONE = '成年原创角色、轻恋爱、轻暧昧、非露骨';
 export const COMPANION_AFFECTION_POINTS_PER_LEVEL = 5;
 export const COMPANION_MAX_AFFECTION_LEVEL = 5;
-export const COMPANION_STORY_TOTAL_COUNT = 5;
+export const COMPANION_STORY_TOTAL_COUNT = 10;
 const COMPANION_STUDY_ANSWER_REWARD_STEP = 5;
 const COMPANION_STUDY_MINUTE_REWARD_STEP = 10;
 const COMPANION_STREAK_REWARD_STEP = 3;
+const COMPANION_SWIM_STORY_MINUTES = 30;
+const COMPANION_LONG_STUDY_STORY_MINUTES = 45;
 
 export const COMPANION_ACTIONS: readonly CompanionActionDefinition[] = [
   {
@@ -283,6 +286,9 @@ export function updateCompanionBondForStudyProgress(
     && context.correctStreak > state.rewardedCorrectStreak
     ? 1
     : 0;
+  const hasNewStudyProgress = context.answeredCount > state.rewardedAnsweredCount
+    || elapsedStudyMinutes > state.rewardedStudyMinutes
+    || context.correctStreak > state.rewardedCorrectStreak;
   const nextState = normalizeCompanionBondState({
     ...state,
     affectionPoints: state.affectionPoints + answerRewardPoints + minuteRewardPoints + streakRewardPoints,
@@ -292,7 +298,7 @@ export function updateCompanionBondForStudyProgress(
     rewardedCorrectStreak: Math.max(state.rewardedCorrectStreak, context.correctStreak),
   });
 
-  return unlockCompanionStory(nextState, context, 'study');
+  return hasNewStudyProgress ? unlockCompanionStory(nextState, context, 'study') : { state: nextState };
 }
 
 export function updateCompanionBondForAction(
@@ -488,8 +494,9 @@ function unlockCompanionStory(
   context: CompanionDialogContext,
   trigger: 'study' | CompanionActionId,
 ): CompanionBondUpdateResult {
-  const story = resolveCompanionStoryUnlock(state, context, trigger);
-  if (!story || state.unlockedStoryIds.includes(story.id)) {
+  const story = resolveCompanionStoryUnlocks(state, context, trigger)
+    .find((candidateStory) => !state.unlockedStoryIds.includes(candidateStory.id));
+  if (!story) {
     return { state };
   }
 
@@ -502,40 +509,75 @@ function unlockCompanionStory(
   };
 }
 
-function resolveCompanionStoryUnlock(
+function resolveCompanionStoryUnlocks(
   state: CompanionBondState,
   context: CompanionDialogContext,
   trigger: 'study' | CompanionActionId,
-): CompanionStoryUnlock | undefined {
+): CompanionStoryUnlock[] {
+  const storyUnlocks: CompanionStoryUnlock[] = [];
   if (trigger === 'study' && state.affectionLevel >= 1) {
-    return {
+    storyUnlocks.push({
       id: 'first-study-seat',
       message: `好感 ${state.affectionLevel} 级解锁：今天也想坐在你旁边学习。`,
-    };
+    });
   }
   if (trigger === 'study' && state.elapsedStudyMinutes >= 15) {
-    return {
+    storyUnlocks.push({
       id: 'steady-study-pace',
       message: `学习 ${state.elapsedStudyMinutes} 分钟后，我发现你认真起来很可靠。`,
-    };
+    });
   }
   if (trigger === 'study' && context.correctStreak >= COMPANION_STREAK_REWARD_STEP) {
-    return {
+    storyUnlocks.push({
       id: 'streak-trust',
       message: `${context.correctStreak} 连对解锁：稳定比爆发更迷人。`,
-    };
+    });
+  }
+  if (
+    trigger === 'study'
+    && context.selectedOutfitId === 'summer-swim'
+    && state.elapsedStudyMinutes >= COMPANION_SWIM_STORY_MINUTES
+  ) {
+    storyUnlocks.push({
+      id: 'summer-swim-study-date',
+      message: '夏日泳池剧情解锁：换上清爽的约定，也要把这一组题稳稳做完。',
+    });
+  }
+  if (trigger === 'study' && state.elapsedStudyMinutes >= COMPANION_LONG_STUDY_STORY_MINUTES) {
+    storyUnlocks.push({
+      id: 'late-study-close',
+      message: `学习 ${state.elapsedStudyMinutes} 分钟解锁：今晚的坚持我都记得，靠近一点点休息也可以。`,
+    });
   }
   if (trigger === 'feed') {
-    return {
+    storyUnlocks.push({
       id: 'first-feed',
       message: '投喂剧情解锁：这份小点心我收下啦，下一题我陪你一起看。',
-    };
+    });
   }
   if (trigger === 'pet') {
-    return {
+    storyUnlocks.push({
       id: 'first-pet',
       message: '摸头剧情解锁：这一下很温柔，我会更认真陪你。',
-    };
+    });
   }
-  return undefined;
+  if (trigger === 'sleep') {
+    storyUnlocks.push({
+      id: 'sleep-rest-promise',
+      message: '短休剧情解锁：我陪你把灯调暗一点，十秒后我们再继续。',
+    });
+  }
+  if (trigger === 'coax') {
+    storyUnlocks.push({
+      id: 'coax-soft-promise',
+      message: '撒娇剧情解锁：可以被哄一下，但下一题要认真交给我看。',
+    });
+  }
+  if (trigger === 'encourage') {
+    storyUnlocks.push({
+      id: 'encourage-stand-by',
+      message: '鼓励剧情解锁：我一直站在你这边，先把题干读完就算赢一小步。',
+    });
+  }
+  return storyUnlocks;
 }
