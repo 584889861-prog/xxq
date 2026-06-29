@@ -50,6 +50,13 @@ export type CompanionBondSummary = {
   nextHint: string;
 };
 
+export type CompanionStudyRecap = {
+  elapsedLabel: string;
+  answeredLabel: string;
+  streakLabel: string;
+  nextHint: string;
+};
+
 export type CompanionStoryUnlock = {
   id: string;
   message: string;
@@ -107,6 +114,7 @@ export const COMPANION_STORY_TOTAL_COUNT = 10;
 const COMPANION_STUDY_ANSWER_REWARD_STEP = 5;
 const COMPANION_STUDY_MINUTE_REWARD_STEP = 10;
 const COMPANION_STREAK_REWARD_STEP = 3;
+const COMPANION_FIRST_TINY_GOAL_ANSWER_COUNT = 1;
 const COMPANION_SWIM_STORY_MINUTES = 30;
 const COMPANION_LONG_STUDY_STORY_MINUTES = 45;
 
@@ -357,6 +365,28 @@ export function createCompanionBondSummary(state: CompanionBondState): Companion
   };
 }
 
+export function createCompanionStudyRecap(context: CompanionDialogContext): CompanionStudyRecap {
+  const answeredCount = readNonNegativeIntegerValue(context.answeredCount);
+  const correctStreak = readNonNegativeIntegerValue(context.correctStreak);
+  const elapsedStudyMinutes = readNonNegativeIntegerValue(context.elapsedStudyMinutes ?? 0);
+  const remainingAnswerCount = answeredCount === 0
+    ? COMPANION_FIRST_TINY_GOAL_ANSWER_COUNT
+    : COMPANION_STUDY_ANSWER_REWARD_STEP - (answeredCount % COMPANION_STUDY_ANSWER_REWARD_STEP || 0);
+
+  return {
+    elapsedLabel: elapsedStudyMinutes > 0
+      ? `已学习 ${elapsedStudyMinutes} 分钟，太棒了`
+      : '已学习 0 分钟',
+    answeredLabel: `已完成 ${answeredCount} 题`,
+    streakLabel: correctStreak >= COMPANION_STREAK_REWARD_STEP
+      ? `连对 ${correctStreak} 题，手感在线`
+      : `连对 ${correctStreak} 题`,
+    nextHint: answeredCount === 0
+      ? '下一小目标：先完成 1 题，我会在旁边陪你。'
+      : `下一小目标：再做 ${remainingAnswerCount} 题，拿一份好感奖励。`,
+  };
+}
+
 export function createInitialCompanionActionState(): CompanionActionState {
   return {
     activeActionId: null,
@@ -473,6 +503,10 @@ function calculateStepRewardPoints(previousValue: number, nextValue: number, ste
   const previousStepCount = Math.floor(Math.max(0, previousValue) / step);
   const nextStepCount = Math.floor(Math.max(0, nextValue) / step);
   return Math.max(0, nextStepCount - previousStepCount);
+}
+
+function readNonNegativeIntegerValue(value: number): number {
+  return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
 }
 
 function normalizeCompanionBondState(state: CompanionBondState): CompanionBondState {

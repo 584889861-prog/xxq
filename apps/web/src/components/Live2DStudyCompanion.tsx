@@ -10,6 +10,7 @@ import {
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
+  createCompanionStudyRecap,
   formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
   triggerCompanionAction,
@@ -693,6 +694,10 @@ export function Live2DStudyCompanion({
     lastFeedback,
     selectedOutfit.id,
   ]);
+  const companionStudyRecap = useMemo(
+    () => createCompanionStudyRecap(dialogContext),
+    [dialogContext],
+  );
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionMotionState = companionSettings.motion
     ? resolveCompanionMotionState(companionActionState.activeActionId, feedbackMotionState)
@@ -1074,6 +1079,12 @@ export function Live2DStudyCompanion({
             {action.label}
           </AntdButton>
         ))}
+      </div>
+      <div className="live2dStudyCompanionStudyRecap" aria-label="看板娘学习回顾">
+        <span>{companionStudyRecap.elapsedLabel}</span>
+        <span>{companionStudyRecap.answeredLabel}</span>
+        <span>{companionStudyRecap.streakLabel}</span>
+        <strong className="live2dStudyCompanionStudyRecapHint">{companionStudyRecap.nextHint}</strong>
       </div>
       <div
         className="live2dStudyCompanionBondPanel"

@@ -155,6 +155,12 @@ describe('global styles', () => {
       /\.live2dStudyCompanionBondRewardHint\s*\{[\s\S]*border-top:\s*1px solid rgba\(207, 230, 225, 0\.7\);[\s\S]*color:\s*#9a5a16;/u,
     );
     expect(styles).toMatch(
+      /\.live2dStudyCompanionStudyRecap\s*\{[\s\S]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionStudyRecapHint\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*color:\s*#9a5a16;/u,
+    );
+    expect(styles).toMatch(
       /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
     );
     expect(styles).toMatch(

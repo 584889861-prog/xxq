@@ -235,6 +235,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] 答题状态触发台词：答对走 `correct` / `celebrate`，答错走 `wrong` / `comfort`，连对走 `streak`。
 - [x] 冷却时间：互动动作使用 `cooldownUntilByActionId`，重复点击显示剩余秒数。
 - [x] 开关设置：台词、陪伴提醒、动效分别由设置开关控制并持久化。
+- [x] 学习回顾：看板娘常驻显示已学习分钟、已完成题数、连对状态和“下一小目标”，使用正向提示替代压力倒计时。
 
 ## 互动动作
 

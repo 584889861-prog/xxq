@@ -163,6 +163,11 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/updateCompanionBondForStudyProgress\(currentState,[\s\S]*elapsedStudyMinutes/u);
     expect(source).toMatch(/updateCompanionBondForAction\(companionBondState, actionId\)/u);
     expect(source).toContain('createCompanionBondSummary(companionBondState)');
+    expect(source).toContain('createCompanionStudyRecap(dialogContext)');
+    expect(source).toContain('companionStudyRecap.elapsedLabel');
+    expect(source).toContain('companionStudyRecap.nextHint');
+    expect(source).toContain('aria-label="看板娘学习回顾"');
+    expect(source).toContain('live2dStudyCompanionStudyRecap');
     expect(source).toContain('companionBondSummary');
     expect(source).toContain('createCompanionWardrobeRewardSummary(companionBondState.affectionLevel)');
     expect(source).toContain('companionWardrobeRewardSummary.nextHint');

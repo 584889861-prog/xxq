@@ -8,6 +8,7 @@ import {
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
+  createCompanionStudyRecap,
   formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
   triggerCompanionAction,
@@ -50,6 +51,35 @@ describe('live2d study companion dialog', () => {
       isActive: true,
       lastFeedback: 'correct',
     })).toBe('连续答对 3 题，手感已经起来了。');
+  });
+
+  it('creates pressure-free study recap text with a tiny next goal', () => {
+    const initialRecap = createCompanionStudyRecap({
+      answeredCount: 0,
+      correctStreak: 0,
+      elapsedStudyMinutes: 0,
+      isActive: true,
+      lastFeedback: 'idle',
+    });
+
+    expect(initialRecap.elapsedLabel).toBe('已学习 0 分钟');
+    expect(initialRecap.answeredLabel).toBe('已完成 0 题');
+    expect(initialRecap.streakLabel).toBe('连对 0 题');
+    expect(initialRecap.nextHint).toBe('下一小目标：先完成 1 题，我会在旁边陪你。');
+    expect(Object.values(initialRecap).join(' ')).not.toMatch(/倒计时|限时|必须|截止/u);
+
+    const progressRecap = createCompanionStudyRecap({
+      answeredCount: 7,
+      correctStreak: 3,
+      elapsedStudyMinutes: 18,
+      isActive: true,
+      lastFeedback: 'correct',
+    });
+
+    expect(progressRecap.elapsedLabel).toBe('已学习 18 分钟，太棒了');
+    expect(progressRecap.answeredLabel).toBe('已完成 7 题');
+    expect(progressRecap.streakLabel).toBe('连对 3 题，手感在线');
+    expect(progressRecap.nextHint).toBe('下一小目标：再做 3 题，拿一份好感奖励。');
   });
 
   it('selects deterministic tap and study prompt lines from context', () => {

@@ -5941,6 +5941,40 @@ section {
   min-width: 52px;
 }
 
+.live2dStudyCompanionStudyRecap {
+  width: min(248px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  border: 1px solid rgba(207, 230, 225, 0.9);
+  border-radius: 8px;
+  padding: 7px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionStudyRecap span,
+.live2dStudyCompanionStudyRecapHint {
+  min-width: 0;
+  border-radius: 6px;
+  padding: 5px 6px;
+  background: rgba(22, 115, 111, 0.08);
+  color: #315067;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.live2dStudyCompanionStudyRecapHint {
+  grid-column: 1 / -1;
+  background: rgba(201, 121, 47, 0.12);
+  color: #9a5a16;
+  text-align: left;
+}
+
 .live2dStudyCompanionBondPanel {
   width: min(248px, 100%);
   display: grid;
@@ -7748,6 +7782,22 @@ section {
   border-color: #2d3b48;
   background: rgba(23, 33, 43, 0.9);
   color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionStudyRecap {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.88);
+}
+
+.dark .live2dStudyCompanionStudyRecap span,
+.dark .live2dStudyCompanionStudyRecapHint {
+  background: rgba(125, 211, 199, 0.12);
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionStudyRecapHint {
+  background: rgba(201, 121, 47, 0.18);
+  color: #f4cf94;
 }
 
 .dark .live2dStudyCompanionBondPanel span {
