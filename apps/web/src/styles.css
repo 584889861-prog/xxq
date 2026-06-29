@@ -4021,13 +4021,13 @@ section {
   font-weight: 700;
 }
 
-.questionContextBar .questionCountdown {
-  background: #ecfdf5;
+.questionContextBar .positivePracticeProgress {
+  background: #ecfdf3;
   color: #047857;
 }
 
 .questionContextBar .questionElapsedTime,
-.questionContextBar .questionCountdown {
+.questionContextBar .positivePracticeProgress {
   justify-content: center;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -4038,8 +4038,8 @@ section {
   min-width: 78px;
 }
 
-.questionContextBar .questionCountdown {
-  min-width: 98px;
+.questionContextBar .positivePracticeProgress {
+  min-width: 150px;
 }
 
 .questionMetaStrip {
@@ -4095,11 +4095,6 @@ section {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-}
-
-.questionContextBar .questionCountdown.expired {
-  background: #fff1f2;
-  color: #be123c;
 }
 
 .progressPill .ant-tag {
@@ -5026,6 +5021,119 @@ section {
 
 .practiceSettingsControlGrid label {
   flex: 1 1 180px;
+}
+
+.practiceRewardSwitchGrid label {
+  flex: 1 1 150px;
+}
+
+.live2dStudyCompanionHost {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1002;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  width: min(260px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.live2dStudyCompanionHost.collapsed {
+  width: auto;
+}
+
+.live2dStudyCompanionTip {
+  max-width: 240px;
+  border: 1px solid rgba(207, 230, 225, 0.92);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #244155;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.15);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionCanvas {
+  width: 184px;
+  min-height: 172px;
+  display: grid;
+  place-items: end center;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionCanvas img {
+  width: min(184px, 42vw);
+  max-height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.22));
+  user-select: none;
+}
+
+.live2dStudyCompanionLiveStatus {
+  border: 1px solid #cfe6e1;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #16736f;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.live2dStudyCompanionControls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionControls .ant-select {
+  width: 126px;
+}
+
+.live2dStudyCompanionToggle {
+  pointer-events: auto;
+}
+
+.practiceCelebrationLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.practiceCelebrationPiece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: hsl(calc(8 + var(--celebration-piece-index) * 14) 82% 58%);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.48);
+  animation: practiceCelebrationPop 860ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform: rotate(var(--celebration-piece-angle)) translateY(0) scale(1);
+}
+
+@keyframes practiceCelebrationPop {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--celebration-piece-angle)) translateY(0) scale(0.4);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--celebration-piece-angle)) translateY(-150px) scale(1.1);
+  }
 }
 
 .speechSettingsPanel {
@@ -6460,6 +6568,14 @@ section {
   color: #e6edf3;
 }
 
+.dark .live2dStudyCompanionTip,
+.dark .live2dStudyCompanionLiveStatus {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.94);
+  color: #d8e3ec;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+}
+
 .dark .speechSettingsHeader span,
 .dark .speechControlGrid label {
   color: #e6edf3;
@@ -7159,14 +7275,9 @@ section {
   color: #d8e3ec;
 }
 
-.dark .questionContextBar .questionCountdown {
+.dark .questionContextBar .positivePracticeProgress {
   background: #153c39;
   color: #7dd3c7;
-}
-
-.dark .questionContextBar .questionCountdown.expired {
-  background: #431923;
-  color: #fda4af;
 }
 
 .dark .memorizeMasteryPrompt span,
@@ -9150,5 +9261,39 @@ section {
 
   .editorRow {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .live2dStudyCompanionHost {
+    right: 10px;
+    bottom: calc(168px + env(safe-area-inset-bottom));
+    width: min(220px, calc(100vw - 20px));
+  }
+
+  .live2dStudyCompanionTip {
+    max-width: 196px;
+    font-size: 12px;
+  }
+
+  .live2dStudyCompanionCanvas {
+    width: 132px;
+    min-height: 128px;
+  }
+
+  .live2dStudyCompanionCanvas img {
+    width: min(132px, 36vw);
+    max-height: 156px;
+  }
+
+  .live2dStudyCompanionControls {
+    max-width: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practiceCelebrationPiece {
+    animation: none;
+    opacity: 0;
   }
 }
