@@ -152,6 +152,9 @@ describe('global styles', () => {
       /\.live2dStudyCompanionBondTrack span\s*\{[\s\S]*width:\s*var\(--companion-bond-progress\);/u,
     );
     expect(styles).toMatch(
+      /\.live2dStudyCompanionBondRewardHint\s*\{[\s\S]*border-top:\s*1px solid rgba\(207, 230, 225, 0\.7\);[\s\S]*color:\s*#9a5a16;/u,
+    );
+    expect(styles).toMatch(
       /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
     );
     expect(styles).toMatch(

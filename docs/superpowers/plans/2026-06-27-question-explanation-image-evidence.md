@@ -254,6 +254,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] 约会装搭配：`date-outing` 使用酒红开衫、荷叶边裙、白色连裤袜和小花发饰，避免粉色系硬套深色袜装。
 - [x] 搭配说明：分层衣柜显示当前套装风格、推荐腿部和搭配理由；手动组合时也按当前上衣推荐合适袜装或光腿。
 - [x] 羁绊解锁：睡衣、日常外出、主题 COS、泳装和约会装按羁绊等级逐步开放，换装成为学习陪伴奖励。
+- [x] 解锁反馈：羁绊升级时看板娘会提示新解锁套装，羁绊面板常驻显示下一套装奖励。
 - [ ] 后续 Cubism/Live2D：Web 分层稳定后，再评估真正 Cubism/Live2D 的分层切片、物理、表情和动作成本。
 
 ## 简单骨骼动画

@@ -68,6 +68,11 @@ type CompanionSettingOption = {
   label: string;
   description: string;
 };
+type CompanionWardrobeRewardSummary = {
+  nextHint: string;
+  unlockedRewardCount: number;
+  totalRewardCount: number;
+};
 
 export type Live2DStudyCompanionProps = {
   enabled: boolean;
@@ -654,6 +659,10 @@ export function Live2DStudyCompanion({
     () => createCompanionBondSummary(companionBondState),
     [companionBondState],
   );
+  const companionWardrobeRewardSummary = useMemo(
+    () => createCompanionWardrobeRewardSummary(companionBondState.affectionLevel),
+    [companionBondState.affectionLevel],
+  );
   const selectedWardrobePreset = useMemo(
     () =>
       COMPANION_WARDROBE_PRESETS.find((preset) =>
@@ -789,6 +798,7 @@ export function Live2DStudyCompanion({
     }
 
     let storyMessage: string | undefined;
+    let outfitUnlockMessage: string | undefined;
     setCompanionBondState((currentState) => {
       const progressResult = updateCompanionBondForStudyProgress(currentState, {
         answeredCount,
@@ -800,10 +810,14 @@ export function Live2DStudyCompanion({
         selectedOutfitId: selectedOutfit.id,
       });
       storyMessage = progressResult.story?.message;
+      outfitUnlockMessage = createCompanionWardrobeLevelUpMessage(currentState.affectionLevel, progressResult.state.affectionLevel);
       return progressResult.state;
     });
-    if (storyMessage) {
-      showCompanionDialogText(storyMessage);
+    const progressDialogMessage = storyMessage && outfitUnlockMessage
+      ? `${storyMessage} ${outfitUnlockMessage}`
+      : storyMessage ?? outfitUnlockMessage;
+    if (progressDialogMessage) {
+      showCompanionDialogText(progressDialogMessage);
     }
   }, [answeredCount, correctStreak, elapsedStudyMinutes, enabled, isActive, lastFeedback, selectedOutfit.id]);
 
@@ -949,8 +963,13 @@ export function Live2DStudyCompanion({
 
     const actionResult = updateCompanionBondForAction(companionBondState, actionId);
     setCompanionBondState(actionResult.state);
-    if (actionResult.story) {
-      showCompanionDialogText(actionResult.story.message);
+    const outfitUnlockMessage = createCompanionWardrobeLevelUpMessage(companionBondState.affectionLevel, actionResult.state.affectionLevel);
+    if (actionResult.story || outfitUnlockMessage) {
+      showCompanionDialogText(
+        actionResult.story && outfitUnlockMessage
+          ? `${actionResult.story.message} ${outfitUnlockMessage}`
+          : actionResult.story?.message ?? outfitUnlockMessage ?? '',
+      );
       return;
     }
     showCompanionDialog(interactionResult.definition?.dialogSource ?? 'encourage');
@@ -1067,6 +1086,9 @@ export function Live2DStudyCompanion({
           <span />
         </div>
         <small>{companionBondSummary.nextHint}</small>
+        <small className="live2dStudyCompanionBondRewardHint">
+          {companionWardrobeRewardSummary.nextHint}
+        </small>
       </div>
       <div className="live2dStudyCompanionControls">
         <Select
@@ -1283,6 +1305,50 @@ function isCompanionWardrobePresetUnlocked(preset: CompanionWardrobePreset, affe
 
 function createCompanionWardrobePresetUnlockMessage(preset: CompanionWardrobePreset): string {
   return `${preset.label}要到羁绊 Lv.${preset.unlockLevel} 解锁。${preset.unlockHint}`;
+}
+
+function createCompanionWardrobeRewardSummary(affectionLevel: number): CompanionWardrobeRewardSummary {
+  const rewardPresets = COMPANION_WARDROBE_PRESETS.filter((preset) => preset.unlockLevel > WARDROBE_UNLOCK_LEVEL_OPEN);
+  const unlockedRewardCount = rewardPresets.filter((preset) =>
+    isCompanionWardrobePresetUnlocked(preset, affectionLevel),
+  ).length;
+  const nextLockedPreset = rewardPresets.find((preset) => preset.unlockLevel > affectionLevel);
+  return {
+    nextHint: nextLockedPreset
+      ? `下一套装奖励：Lv.${nextLockedPreset.unlockLevel} ${nextLockedPreset.label}`
+      : '套装奖励已全部解锁。',
+    unlockedRewardCount,
+    totalRewardCount: rewardPresets.length,
+  };
+}
+
+function createCompanionWardrobeLevelUpMessage(
+  previousAffectionLevel: number,
+  nextAffectionLevel: number,
+): string | undefined {
+  const unlockedPresets = selectCompanionWardrobePresetsUnlockedBetween(
+    previousAffectionLevel,
+    nextAffectionLevel,
+  );
+  if (unlockedPresets.length === 0) {
+    return undefined;
+  }
+
+  return `套装解锁：${unlockedPresets.map((preset) => preset.label).join('、')}。`;
+}
+
+function selectCompanionWardrobePresetsUnlockedBetween(
+  previousAffectionLevel: number,
+  nextAffectionLevel: number,
+): CompanionWardrobePreset[] {
+  if (nextAffectionLevel <= previousAffectionLevel) {
+    return [];
+  }
+
+  return COMPANION_WARDROBE_PRESETS.filter((preset) =>
+    preset.unlockLevel > Math.max(previousAffectionLevel, WARDROBE_UNLOCK_LEVEL_OPEN)
+    && preset.unlockLevel <= nextAffectionLevel,
+  );
 }
 
 function isSameCompanionWardrobeSelection(

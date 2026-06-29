@@ -110,7 +110,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("data-companion-motion={companionMotionState}");
     expect(source).toContain('autoInsertSpace={false}');
     expect(source).toContain('formatCompanionActionCooldownMessage');
-    expect(source).toContain('showCompanionDialogText(actionResult.story.message)');
+    expect(source).toContain('actionResult.story && outfitUnlockMessage');
+    expect(source).toContain('actionResult.story?.message ?? outfitUnlockMessage');
     expect(source).toContain('createCompanionOutfitOption');
     expect(source).toContain('CompanionLayeredAvatar');
     expect(source).toContain('handleWardrobeSlotChange');
@@ -163,8 +164,11 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/updateCompanionBondForAction\(companionBondState, actionId\)/u);
     expect(source).toContain('createCompanionBondSummary(companionBondState)');
     expect(source).toContain('companionBondSummary');
+    expect(source).toContain('createCompanionWardrobeRewardSummary(companionBondState.affectionLevel)');
+    expect(source).toContain('companionWardrobeRewardSummary.nextHint');
     expect(source).toContain('aria-label="看板娘羁绊进度"');
     expect(source).toContain('live2dStudyCompanionBondPanel');
+    expect(source).toContain('live2dStudyCompanionBondRewardHint');
     expect(source).toContain('live2dStudyCompanionBondTrack');
     expect(source).toMatch(/剧情\s*\{companionBondSummary\.unlockedStoryCount\}\/\{companionBondSummary\.totalStoryCount\}/u);
     expect(source).toContain('companionBondSummary.nextHint');
@@ -267,6 +271,12 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('selectedWardrobePreset.legwearHint');
     expect(source).toContain('isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel)');
     expect(source).toContain('createCompanionWardrobePresetUnlockMessage(wardrobePreset)');
+    expect(source).toContain('createCompanionWardrobeLevelUpMessage(currentState.affectionLevel, progressResult.state.affectionLevel)');
+    expect(source).toContain('createCompanionWardrobeLevelUpMessage(companionBondState.affectionLevel, actionResult.state.affectionLevel)');
+    expect(source).toContain('selectCompanionWardrobePresetsUnlockedBetween');
+    expect(source).toContain('套装解锁：');
+    expect(source).toContain('下一套装奖励：');
+    expect(source).toContain('套装奖励已全部解锁。');
     expect(source).toContain('disabled={!isPresetUnlocked}');
     expect(source).toContain('live2dStudyCompanionWardrobeUnlockBadge');
     expect(source).toContain('Lv.{preset.unlockLevel}');
