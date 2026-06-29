@@ -48,6 +48,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("await import('l2d-widget')");
     expect(source).toContain("xqq-study.live2d-companion-visible");
     expect(source).toContain("xqq-study.live2d-companion-outfit");
+    expect(source).toContain("xqq-study.live2d-companion-wardrobe");
     expect(source).toContain('widget.destroy()');
   });
 
@@ -70,6 +71,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('autoInsertSpace={false}');
     expect(source).toContain('formatCompanionActionCooldownMessage');
     expect(source).toContain('createCompanionOutfitOption');
+    expect(source).toContain('CompanionLayeredAvatar');
+    expect(source).toContain('handleWardrobeSlotChange');
     expect(source).toContain('legwearLabel');
     expect(dialogSource).toContain("id: 'feed'");
     expect(dialogSource).toContain("id: 'pet'");
@@ -99,6 +102,25 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwearLabel: '白色堆堆袜'/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwearLabel: '泳池光腿'/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?legwearLabel: '粉白拖鞋'/u);
+  });
+
+  it('defines a layered wardrobe with compatible clothing presets', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain("const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';");
+    expect(source).toMatch(/id: COMPANION_LAYERED_OUTFIT_ID,[\s\S]*?type: 'layered'/u);
+    expect(source).toContain('COMPANION_WARDROBE_SLOTS');
+    expect(source).toContain("{ id: 'hair', label: '发型'");
+    expect(source).toContain("{ id: 'top', label: '上衣'");
+    expect(source).toContain("{ id: 'bottom', label: '下装'");
+    expect(source).toContain("{ id: 'legwear', label: '腿部'");
+    expect(source).toContain("{ id: 'shoes', label: '鞋'");
+    expect(source).toContain("{ id: 'accessory', label: '配饰'");
+    expect(source).toMatch(/id: 'pink-sailor',[\s\S]*?defaultLegwearId: 'white-loose-socks'/u);
+    expect(source).toMatch(/id: 'yellow-vest',[\s\S]*?defaultLegwearId: 'black-knee-socks'/u);
+    expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?defaultLegwearId: 'bare-legs'/u);
+    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?defaultLegwearId: 'pool-bare-legs'/u);
+    expect(source).toMatch(/if \(slotId !== 'top'\)[\s\S]*topOption.defaultLegwearId/u);
   });
 
   it('keeps each generated outfit image available for static rendering', () => {

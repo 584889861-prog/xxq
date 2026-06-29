@@ -18,13 +18,32 @@ import {
 } from './live2dStudyCompanionDialog';
 
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
+type CompanionOutfitType = 'static' | 'live2d' | 'layered';
+type CompanionWardrobeSlotId = 'hair' | 'top' | 'bottom' | 'legwear' | 'shoes' | 'accessory';
+type CompanionWardrobeSelection = Record<CompanionWardrobeSlotId, string>;
 type CompanionOutfit = {
   id: string;
   label: string;
   legwearLabel: string;
   pathPrefix: string;
   singleImagePath?: string;
-  type: 'static' | 'live2d';
+  type: CompanionOutfitType;
+};
+type CompanionWardrobeOption = {
+  id: string;
+  label: string;
+  className: string;
+};
+type CompanionWardrobeTopOption = CompanionWardrobeOption & {
+  defaultBottomId: string;
+  defaultLegwearId: string;
+  defaultShoesId: string;
+  defaultAccessoryId: string;
+};
+type CompanionWardrobeSlot = {
+  id: CompanionWardrobeSlotId;
+  label: string;
+  options: readonly CompanionWardrobeOption[];
 };
 
 export type Live2DStudyCompanionProps = {
@@ -38,8 +57,18 @@ export type Live2DStudyCompanionProps = {
 const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
 const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
+const COMPANION_WARDROBE_STORAGE_KEY = 'xqq-study.live2d-companion-wardrobe';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
+const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
 const DEFAULT_COMPANION_OUTFIT_ID = 'school-q';
+const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
+  hair: 'pink-bob',
+  top: 'pink-sailor',
+  bottom: 'pink-skirt',
+  legwear: 'white-loose-socks',
+  shoes: 'pink-sneakers',
+  accessory: 'red-ribbon',
+};
 const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
   idle: 'q-companion-idle.png',
   cheer: 'q-companion-cheer.png',
@@ -178,12 +207,123 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     type: 'static',
   },
   {
+    id: COMPANION_LAYERED_OUTFIT_ID,
+    label: '分层搭配',
+    legwearLabel: '按衣物自动推荐',
+    pathPrefix: '',
+    type: 'layered',
+  },
+  {
     id: LIVE2D_COMPANION_OUTFIT_ID,
     label: 'Live2D 模型',
     legwearLabel: '模型原生',
     pathPrefix: '',
     type: 'live2d',
   },
+];
+const COMPANION_WARDROBE_HAIR_OPTIONS: readonly CompanionWardrobeOption[] = [
+  { id: 'pink-bob', label: '粉短发', className: 'hairPinkBob' },
+  { id: 'side-bow', label: '侧边蝴蝶结', className: 'hairSideBow' },
+  { id: 'rabbit-hood', label: '兔耳兜帽', className: 'hairRabbitHood' },
+  { id: 'chef-cat', label: '猫厨帽', className: 'hairChefCat' },
+];
+const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
+  {
+    id: 'pink-sailor',
+    label: '粉白水手',
+    className: 'topPinkSailor',
+    defaultBottomId: 'pink-skirt',
+    defaultLegwearId: 'white-loose-socks',
+    defaultShoesId: 'pink-sneakers',
+    defaultAccessoryId: 'red-ribbon',
+  },
+  {
+    id: 'yellow-vest',
+    label: '黄背心制服',
+    className: 'topYellowVest',
+    defaultBottomId: 'grey-pleated-skirt',
+    defaultLegwearId: 'black-knee-socks',
+    defaultShoesId: 'loafers',
+    defaultAccessoryId: 'red-tie',
+  },
+  {
+    id: 'plaid-jacket',
+    label: '格纹外套',
+    className: 'topPlaidJacket',
+    defaultBottomId: 'plaid-skirt',
+    defaultLegwearId: 'black-long-socks',
+    defaultShoesId: 'loafers',
+    defaultAccessoryId: 'school-bag',
+  },
+  {
+    id: 'rabbit-sleepwear',
+    label: '兔耳睡衣',
+    className: 'topRabbitSleepwear',
+    defaultBottomId: 'rabbit-shorts',
+    defaultLegwearId: 'bare-legs',
+    defaultShoesId: 'pink-slippers',
+    defaultAccessoryId: 'soft-choker',
+  },
+  {
+    id: 'summer-swim',
+    label: '夏日泳装',
+    className: 'topSummerSwim',
+    defaultBottomId: 'swim-shorts',
+    defaultLegwearId: 'pool-bare-legs',
+    defaultShoesId: 'barefoot',
+    defaultAccessoryId: 'swim-ring',
+  },
+  {
+    id: 'white-lolita',
+    label: '白色洛丽塔',
+    className: 'topWhiteLolita',
+    defaultBottomId: 'frilled-skirt',
+    defaultLegwearId: 'white-pantyhose',
+    defaultShoesId: 'black-mary-janes',
+    defaultAccessoryId: 'frilled-headband',
+  },
+];
+const COMPANION_WARDROBE_BOTTOM_OPTIONS: readonly CompanionWardrobeOption[] = [
+  { id: 'pink-skirt', label: '粉色短裙', className: 'bottomPinkSkirt' },
+  { id: 'grey-pleated-skirt', label: '灰百褶裙', className: 'bottomGreyPleated' },
+  { id: 'plaid-skirt', label: '格纹短裙', className: 'bottomPlaidSkirt' },
+  { id: 'rabbit-shorts', label: '粉色睡裤', className: 'bottomRabbitShorts' },
+  { id: 'swim-shorts', label: '泳装短裤', className: 'bottomSwimShorts' },
+  { id: 'frilled-skirt', label: '荷叶边裙', className: 'bottomFrilledSkirt' },
+];
+const COMPANION_WARDROBE_LEGWEAR_OPTIONS: readonly CompanionWardrobeOption[] = [
+  { id: 'white-loose-socks', label: '白色堆堆袜', className: 'legwearWhiteLoose' },
+  { id: 'black-knee-socks', label: '黑色及膝袜', className: 'legwearBlackKnee' },
+  { id: 'black-long-socks', label: '黑色长袜', className: 'legwearBlackLong' },
+  { id: 'bare-legs', label: '居家光腿', className: 'legwearBare' },
+  { id: 'pool-bare-legs', label: '泳池光腿', className: 'legwearPoolBare' },
+  { id: 'white-sport-socks', label: '白色运动袜', className: 'legwearWhiteSport' },
+  { id: 'white-pantyhose', label: '白色连裤袜', className: 'legwearWhitePantyhose' },
+];
+const COMPANION_WARDROBE_SHOE_OPTIONS: readonly CompanionWardrobeOption[] = [
+  { id: 'pink-sneakers', label: '粉色球鞋', className: 'shoesPinkSneakers' },
+  { id: 'loafers', label: '棕色乐福鞋', className: 'shoesLoafers' },
+  { id: 'pink-slippers', label: '粉白拖鞋', className: 'shoesPinkSlippers' },
+  { id: 'barefoot', label: '泳池赤足', className: 'shoesBarefoot' },
+  { id: 'brown-boots', label: '棕色短靴', className: 'shoesBrownBoots' },
+  { id: 'black-mary-janes', label: '黑色圆头鞋', className: 'shoesBlackMaryJanes' },
+];
+const COMPANION_WARDROBE_ACCESSORY_OPTIONS: readonly CompanionWardrobeOption[] = [
+  { id: 'red-ribbon', label: '红色发饰', className: 'accessoryRedRibbon' },
+  { id: 'red-tie', label: '红色领结', className: 'accessoryRedTie' },
+  { id: 'school-bag', label: '书包', className: 'accessorySchoolBag' },
+  { id: 'soft-choker', label: '软绒颈饰', className: 'accessorySoftChoker' },
+  { id: 'swim-ring', label: '泳圈', className: 'accessorySwimRing' },
+  { id: 'frilled-headband', label: '荷叶边发箍', className: 'accessoryFrilledHeadband' },
+  { id: 'none', label: '无配饰', className: 'accessoryNone' },
+];
+const COMPANION_WARDROBE_SLOTS: readonly CompanionWardrobeSlot[] = [
+  { id: 'hair', label: '发型', options: COMPANION_WARDROBE_HAIR_OPTIONS },
+  { id: 'top', label: '上衣', options: COMPANION_WARDROBE_TOP_OPTIONS },
+  { id: 'bottom', label: '下装', options: COMPANION_WARDROBE_BOTTOM_OPTIONS },
+  { id: 'legwear', label: '腿部', options: COMPANION_WARDROBE_LEGWEAR_OPTIONS },
+  { id: 'shoes', label: '鞋', options: COMPANION_WARDROBE_SHOE_OPTIONS },
+  { id: 'accessory', label: '配饰', options: COMPANION_WARDROBE_ACCESSORY_OPTIONS },
 ];
 const COMPANION_IMAGE_ALT = '原创 Q 版学习看板娘';
 
@@ -196,6 +336,7 @@ export function Live2DStudyCompanion({
 }: Live2DStudyCompanionProps) {
   const [isVisible, setIsVisible] = useState(() => readBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, true));
   const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
+  const [selectedWardrobe, setSelectedWardrobe] = useState(() => readWardrobeStorage());
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
   const [transientDialog, setTransientDialog] = useState<{ id: number; text: string } | null>(null);
@@ -219,13 +360,15 @@ export function Live2DStudyCompanion({
     lastActionId: companionActionState.activeActionId ?? undefined,
   }), [answeredCount, companionActionState.activeActionId, correctStreak, isActive, lastFeedback]);
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
+  const companionFallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
-    : createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
+    : companionFallbackImagePath;
   const companionMessage = transientDialog?.text ?? createCompanionMessage(dialogContext);
   const shouldLoadLive2D = enabled
     && isVisible
     && selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID;
+  const shouldRenderLayeredAvatar = selectedOutfit.type === 'layered';
 
   useEffect(() => {
     dialogContextRef.current = dialogContext;
@@ -239,6 +382,10 @@ export function Live2DStudyCompanion({
     writeTextStorage(COMPANION_OUTFIT_STORAGE_KEY, selectedOutfit.id);
     setImageFallbackKey((currentKey) => currentKey + 1);
   }, [selectedOutfit.id]);
+
+  useEffect(() => {
+    writeTextStorage(COMPANION_WARDROBE_STORAGE_KEY, JSON.stringify(selectedWardrobe));
+  }, [selectedWardrobe]);
 
   useEffect(() => {
     if (lastFeedback !== 'idle') {
@@ -373,6 +520,10 @@ export function Live2DStudyCompanion({
     showCompanionDialog(actionResult.definition?.dialogSource ?? 'encourage');
   }
 
+  function handleWardrobeSlotChange(slotId: CompanionWardrobeSlotId, optionId: string): void {
+    setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
+  }
+
   if (!enabled) {
     return null;
   }
@@ -403,7 +554,13 @@ export function Live2DStudyCompanion({
         data-companion-action={companionActionState.activeActionId ?? 'idle'}
         onClick={() => showCompanionDialog('tap')}
       >
-        {selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
+        {shouldRenderLayeredAvatar ? (
+          <CompanionLayeredAvatar
+            fallbackImagePath={companionFallbackImagePath}
+            pose={companionPose}
+            selection={selectedWardrobe}
+          />
+        ) : selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
           <img
             key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
             src={companionImagePath}
@@ -451,7 +608,72 @@ export function Live2DStudyCompanion({
           隐藏
         </AntdButton>
       </div>
+      {shouldRenderLayeredAvatar && (
+        <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
+          {COMPANION_WARDROBE_SLOTS.map((slot) => (
+            <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
+              <span>{slot.label}</span>
+              <Select
+                aria-label={`切换看板娘${slot.label}`}
+                size="small"
+                value={selectedWardrobe[slot.id]}
+                options={slot.options.map(createCompanionWardrobeOption)}
+                onChange={(optionId) => handleWardrobeSlotChange(slot.id, optionId)}
+              />
+            </label>
+          ))}
+        </div>
+      )}
     </aside>
+  );
+}
+
+function CompanionLayeredAvatar({
+  fallbackImagePath,
+  pose,
+  selection,
+}: {
+  fallbackImagePath: string;
+  pose: CompanionPose;
+  selection: CompanionWardrobeSelection;
+}) {
+  const hairOption = resolveCompanionWardrobeOption('hair', selection.hair);
+  const topOption = resolveCompanionWardrobeOption('top', selection.top);
+  const bottomOption = resolveCompanionWardrobeOption('bottom', selection.bottom);
+  const legwearOption = resolveCompanionWardrobeOption('legwear', selection.legwear);
+  const shoesOption = resolveCompanionWardrobeOption('shoes', selection.shoes);
+  const accessoryOption = resolveCompanionWardrobeOption('accessory', selection.accessory);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="live2dStudyCompanionLayeredAvatar"
+      data-companion-pose={pose}
+      data-fallback-image-path={fallbackImagePath}
+    >
+      <img className="live2dStudyCompanionLayeredFallback" src={fallbackImagePath} alt="" />
+      <div className="live2dStudyCompanionLayeredSkeleton">
+        <span className={`live2dStudyCompanionLayer live2dStudyCompanionLayerAccessoryBack ${accessoryOption.className}`} />
+        <span className={`live2dStudyCompanionLayer live2dStudyCompanionLayerHair ${hairOption.className}`} />
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerHead" />
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerFace">
+          <span className="live2dStudyCompanionLayerEye left" />
+          <span className="live2dStudyCompanionLayerEye right" />
+          <span className="live2dStudyCompanionLayerMouth" />
+        </span>
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerNeck" />
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerBody" />
+        <span className={`live2dStudyCompanionLayer live2dStudyCompanionLayerTop ${topOption.className}`} />
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerArm left" />
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerArm right" />
+        <span className={`live2dStudyCompanionLayer live2dStudyCompanionLayerBottom ${bottomOption.className}`} />
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerLeg left" />
+        <span className="live2dStudyCompanionLayer live2dStudyCompanionLayerLeg right" />
+        <span className={`live2dStudyCompanionLayer live2dStudyCompanionLayerLegwear ${legwearOption.className}`} />
+        <span className={`live2dStudyCompanionLayer live2dStudyCompanionLayerShoes ${shoesOption.className}`} />
+        <span className={`live2dStudyCompanionLayer live2dStudyCompanionLayerAccessoryFront ${accessoryOption.className}`} />
+      </div>
+    </div>
   );
 }
 
@@ -490,6 +712,73 @@ function createCompanionOutfitOption(outfit: CompanionOutfit): { value: string; 
   };
 }
 
+function createCompanionWardrobeOption(option: CompanionWardrobeOption): { value: string; label: string } {
+  return {
+    value: option.id,
+    label: option.label,
+  };
+}
+
+function createNextWardrobeSelection(
+  currentSelection: CompanionWardrobeSelection,
+  slotId: CompanionWardrobeSlotId,
+  optionId: string,
+): CompanionWardrobeSelection {
+  if (!hasCompanionWardrobeOption(slotId, optionId)) {
+    return currentSelection;
+  }
+
+  if (slotId !== 'top') {
+    return {
+      ...currentSelection,
+      [slotId]: optionId,
+    };
+  }
+
+  const topOption = COMPANION_WARDROBE_TOP_OPTIONS.find((option) => option.id === optionId);
+  if (!topOption) {
+    return currentSelection;
+  }
+
+  return {
+    ...currentSelection,
+    top: topOption.id,
+    bottom: topOption.defaultBottomId,
+    legwear: topOption.defaultLegwearId,
+    shoes: topOption.defaultShoesId,
+    accessory: topOption.defaultAccessoryId,
+  };
+}
+
+function resolveCompanionWardrobeOption(slotId: CompanionWardrobeSlotId, optionId: string): CompanionWardrobeOption {
+  const slot = COMPANION_WARDROBE_SLOTS.find((candidateSlot) => candidateSlot.id === slotId);
+  const fallbackOption = slot?.options[0] ?? { id: 'missing', label: '默认', className: 'wardrobeMissing' };
+  return slot?.options.find((option) => option.id === optionId) ?? fallbackOption;
+}
+
+function hasCompanionWardrobeOption(slotId: CompanionWardrobeSlotId, optionId: string): boolean {
+  const slot = COMPANION_WARDROBE_SLOTS.find((candidateSlot) => candidateSlot.id === slotId);
+  return Boolean(slot?.options.some((option) => option.id === optionId));
+}
+
+function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeSelection {
+  if (!value || typeof value !== 'object') {
+    return DEFAULT_COMPANION_WARDROBE_SELECTION;
+  }
+
+  const storedSelection = value as Partial<Record<CompanionWardrobeSlotId, unknown>>;
+  return COMPANION_WARDROBE_SLOTS.reduce<CompanionWardrobeSelection>((selection, slot) => {
+    const optionId = storedSelection[slot.id];
+    if (typeof optionId === 'string' && hasCompanionWardrobeOption(slot.id, optionId)) {
+      return {
+        ...selection,
+        [slot.id]: optionId,
+      };
+    }
+    return selection;
+  }, DEFAULT_COMPANION_WARDROBE_SELECTION);
+}
+
 function readBooleanStorage(key: string, fallbackValue: boolean): boolean {
   if (typeof window === 'undefined') {
     return fallbackValue;
@@ -513,6 +802,18 @@ function readOutfitStorage(): string {
       : DEFAULT_COMPANION_OUTFIT_ID;
   } catch {
     return DEFAULT_COMPANION_OUTFIT_ID;
+  }
+}
+
+function readWardrobeStorage(): CompanionWardrobeSelection {
+  if (typeof window === 'undefined') {
+    return DEFAULT_COMPANION_WARDROBE_SELECTION;
+  }
+  try {
+    const storedValue = window.localStorage.getItem(COMPANION_WARDROBE_STORAGE_KEY);
+    return storedValue ? normalizeCompanionWardrobeSelection(JSON.parse(storedValue)) : DEFAULT_COMPANION_WARDROBE_SELECTION;
+  } catch {
+    return DEFAULT_COMPANION_WARDROBE_SELECTION;
   }
 }
 

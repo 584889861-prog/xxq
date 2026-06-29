@@ -141,6 +141,17 @@ describe('global styles', () => {
       /\.live2dStudyCompanionActions\s*\{[\s\S]*display:\s*flex;[\s\S]*flex-wrap:\s*wrap;[\s\S]*pointer-events:\s*auto;/u,
     );
     expect(styles).toMatch(
+      /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionLayeredSkeleton\s*\{[\s\S]*animation:\s*live2dCompanionBodySway/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerEye\s*\{[\s\S]*animation:\s*live2dCompanionBlink/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topPinkSailor/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearBlackKnee/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionWardrobe\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionWave/u);
+    expect(styles).toMatch(
       /\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] img\s*\{[\s\S]*opacity:\s*0\.86;/u,
     );
     expect(styles).toMatch(
@@ -162,10 +173,10 @@ describe('global styles', () => {
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*none;/u,
     );
     expect(styles).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:hover img,[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] img\s*\{[\s\S]*transform:\s*none;/u,
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:hover img,[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
     );
     expect(styles).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] img\s*\{[\s\S]*transform:\s*none;/u,
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
     );
   });
 
