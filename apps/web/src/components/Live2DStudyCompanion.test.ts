@@ -37,6 +37,15 @@ const COMPANION_OUTFIT_GENERATION_BATCHES = [
   ['rabbit-sleepwear', 'retro-gym-sport', 'cat-chef'],
   ['summer-swim', 'hoodie-backpack', 'white-lolita'],
 ];
+const COMPANION_FIRST_POSE_BATCH_OUTFIT_IDS = [
+  'street-sailor-pink',
+  'yellow-vest-uniform',
+  'plaid-jacket-uniform',
+  'retro-garden-dress',
+];
+const COMPANION_REMAINING_IDLE_ONLY_OUTFIT_IDS = NEW_COMPANION_OUTFIT_IDS.filter(
+  (outfitId) => !COMPANION_FIRST_POSE_BATCH_OUTFIT_IDS.includes(outfitId),
+);
 const MINIMUM_COMPANION_IMAGE_BYTES = 100_000;
 const MAXIMUM_COMPANION_IMAGE_BYTES = 1_200_000;
 const COMPANION_ASSET_CANVAS_SIZE = 1024;
@@ -269,7 +278,10 @@ describe('Live2DStudyCompanion source contracts', () => {
       /title: `\$\{outfit\.label\}：\$\{outfit\.legwearLabel\}，\$\{createCompanionOutfitPoseCoverageLabel\(outfit\)\}`/u,
     );
     expect(source).toMatch(/id: FALLBACK_COMPANION_OUTFIT_ID,[\s\S]*?availablePoses: COMPANION_ALL_POSES/u);
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    for (const outfitId of COMPANION_FIRST_POSE_BATCH_OUTFIT_IDS) {
+      expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?availablePoses: COMPANION_ALL_POSES`, 'u'));
+    }
+    for (const outfitId of COMPANION_REMAINING_IDLE_ONLY_OUTFIT_IDS) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?availablePoses: COMPANION_IDLE_ONLY_POSES`, 'u'));
     }
   });
@@ -474,6 +486,41 @@ describe('Live2DStudyCompanion source contracts', () => {
       expect(pngMetadata.visibleAlphaPixels, `${outfitId}: visible subject area`).toBeGreaterThanOrEqual(
         MINIMUM_VISIBLE_ASSET_ALPHA_PIXELS,
       );
+    }
+  });
+
+  it('connects the first audited pose batch to full static outfit rendering', () => {
+    const source = readFileSync(companionPath, 'utf8');
+    const plan = readFileSync(companionPlanningDocumentPath, 'utf8');
+
+    expect(plan).toContain('A 组姿态资源接入');
+    for (const outfitId of COMPANION_FIRST_POSE_BATCH_OUTFIT_IDS) {
+      expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?availablePoses: COMPANION_ALL_POSES`, 'u'));
+      for (const poseImageFilename of REQUIRED_COMPANION_POSE_IMAGE_FILENAMES) {
+        const assetPath = resolve(publicOutfitRoot, outfitId, poseImageFilename);
+        const pngMetadata = readPngMetadata(assetPath);
+
+        expect(existsSync(assetPath), `${outfitId}/${poseImageFilename}`).toBe(true);
+        expect(statSync(assetPath).size, `${outfitId}/${poseImageFilename}`).toBeGreaterThan(
+          MINIMUM_COMPANION_IMAGE_BYTES,
+        );
+        expect(statSync(assetPath).size, `${outfitId}/${poseImageFilename}`).toBeLessThanOrEqual(
+          MAXIMUM_COMPANION_IMAGE_BYTES,
+        );
+        expect(pngMetadata.width, `${outfitId}/${poseImageFilename}: width`).toBe(COMPANION_ASSET_CANVAS_SIZE);
+        expect(pngMetadata.height, `${outfitId}/${poseImageFilename}: height`).toBe(COMPANION_ASSET_CANVAS_SIZE);
+        expect(
+          [PNG_COLOR_TYPE_TRUECOLOR_ALPHA, PNG_COLOR_TYPE_GRAYSCALE_ALPHA],
+          `${outfitId}/${poseImageFilename}: transparent PNG color type`,
+        ).toContain(pngMetadata.colorType);
+        expect(
+          pngMetadata.transparentCornerAlphaPixels,
+          `${outfitId}/${poseImageFilename}: transparent canvas corners`,
+        ).toBeGreaterThanOrEqual(MINIMUM_TRANSPARENT_CORNER_ALPHA_PIXELS);
+        expect(pngMetadata.visibleAlphaPixels, `${outfitId}/${poseImageFilename}: visible subject area`).toBeGreaterThanOrEqual(
+          MINIMUM_VISIBLE_ASSET_ALPHA_PIXELS,
+        );
+      }
     }
   });
 

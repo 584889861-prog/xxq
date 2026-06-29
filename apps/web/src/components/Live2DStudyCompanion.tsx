@@ -267,7 +267,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '粉色短裙配白色堆堆袜，颜色更干净，不让深色袜装抢视觉。',
     pathPrefix: '/live2d/study-companion/outfits/street-sailor-pink/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -278,7 +278,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '黄背心和灰裙颜色稳，黑色及膝袜只用于这种制服线条。',
     pathPrefix: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -289,7 +289,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '格纹外套偏深，黑色长袜能保持统一的学院感。',
     pathPrefix: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -300,7 +300,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '深蓝裙装用白短袜提亮，保留园游会的清爽感。',
     pathPrefix: '/live2d/study-companion/outfits/retro-garden-dress/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {

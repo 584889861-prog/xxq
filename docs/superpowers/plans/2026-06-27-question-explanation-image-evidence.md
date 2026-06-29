@@ -290,6 +290,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] 初版 idle 资源标准化：10 个套装 PNG 已统一为 1024 x 1024 透明背景，单文件压缩体积不超过 1,200,000 bytes。
 - [ ] 子代理生成：将 10 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。A 组：`street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`；B 组：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`；C 组：`summer-swim`、`hoodie-backpack`、`white-lolita`。
 - [x] 姿态生成队列：产品内展示当前静态套装姿态覆盖度、A/B/C 子代理批次和待补 correct / cheer / thinking；后续补图继续按衣物语义搭配腿部，不把黑色袜装当统一模板。
+- [x] A 组姿态资源接入：`street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持粉白白袜、学院深袜和复古白短袜的语义搭配。
 - [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，黑色袜装只用于学院风制服，不把袜装当默认模板，粉白衣物优先白袜或光腿。
 - [x] 透明边缘抽样门禁：测试读取 PNG alpha 通道，要求四角保持透明且主体有足够可见像素，避免把有底色、裁切过紧或空白资源接入。
 - [ ] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。
