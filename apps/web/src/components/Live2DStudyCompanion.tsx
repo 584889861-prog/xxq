@@ -311,7 +311,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '睡衣用光腿和拖鞋，袜装越少越像柔软居家状态。',
     pathPrefix: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -322,7 +322,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '运动服配白运动袜和室内鞋，比深色袜装更像课后陪练。',
     pathPrefix: '/live2d/study-companion/outfits/retro-gym-sport/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -333,7 +333,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '厨娘装用黄白错落袜呼应围裙，保持轻快 COS 感。',
     pathPrefix: '/live2d/study-companion/outfits/cat-chef/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/cat-chef/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -344,7 +344,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '泳装保持光腿和赤足，泳池场景不额外叠袜装。',
     pathPrefix: '/live2d/study-companion/outfits/summer-swim/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/summer-swim/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -355,7 +355,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '卫衣书包配红袜短靴，像出门学习的日常搭配。',
     pathPrefix: '/live2d/study-companion/outfits/hoodie-backpack/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/hoodie-backpack/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -366,7 +366,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '白裙用白色连裤袜延续干净感，黑圆头鞋只做收边。',
     pathPrefix: '/live2d/study-companion/outfits/white-lolita/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/white-lolita/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
