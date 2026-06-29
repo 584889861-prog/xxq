@@ -10,6 +10,9 @@ export interface PracticeSettings {
   speechPitch: number;
   speechVolume: number;
   speechVoiceURI: string | null;
+  live2dCompanionEnabled: boolean;
+  celebrationEffectsEnabled: boolean;
+  successSoundEnabled: boolean;
 }
 
 export const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
@@ -22,10 +25,13 @@ export const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
   speechPitch: 1,
   speechVolume: 1,
   speechVoiceURI: null,
+  live2dCompanionEnabled: true,
+  celebrationEffectsEnabled: true,
+  successSoundEnabled: true,
 };
 
 const PRACTICE_SETTINGS_STORAGE_KEY = 'xqq-study.practice-settings';
-const PRACTICE_SETTINGS_VERSION = 4;
+const PRACTICE_SETTINGS_VERSION = 5;
 const AUTO_ADVANCE_SETTING_MIN_VERSION = 3;
 const MIN_SPEECH_RATE = 0.5;
 const MAX_SPEECH_RATE = 2;
@@ -70,6 +76,15 @@ export function loadSavedPracticeSettings(): PracticeSettings | null {
       speechVoiceURI: typeof parsedSettings.speechVoiceURI === 'string' && parsedSettings.speechVoiceURI.trim()
         ? parsedSettings.speechVoiceURI
         : DEFAULT_PRACTICE_SETTINGS.speechVoiceURI,
+      live2dCompanionEnabled: typeof parsedSettings.live2dCompanionEnabled === 'boolean'
+        ? parsedSettings.live2dCompanionEnabled
+        : DEFAULT_PRACTICE_SETTINGS.live2dCompanionEnabled,
+      celebrationEffectsEnabled: typeof parsedSettings.celebrationEffectsEnabled === 'boolean'
+        ? parsedSettings.celebrationEffectsEnabled
+        : DEFAULT_PRACTICE_SETTINGS.celebrationEffectsEnabled,
+      successSoundEnabled: typeof parsedSettings.successSoundEnabled === 'boolean'
+        ? parsedSettings.successSoundEnabled
+        : DEFAULT_PRACTICE_SETTINGS.successSoundEnabled,
     };
   } catch {
     return null;
@@ -93,6 +108,15 @@ export function createPracticeSettingsSummaryItems(practiceSettings: PracticeSet
   }
   if (practiceSettings.revealAnswerOnWrong) {
     summaryItems.push('答错显示解析');
+  }
+  if (practiceSettings.live2dCompanionEnabled) {
+    summaryItems.push('看板娘鼓励');
+  }
+  if (practiceSettings.celebrationEffectsEnabled) {
+    summaryItems.push('答对烟花');
+  }
+  if (practiceSettings.successSoundEnabled) {
+    summaryItems.push('胜利提示音');
   }
   if (!isSpeechSupported) {
     summaryItems.push('语音不可用');

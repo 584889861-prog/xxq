@@ -98,4 +98,36 @@ describe('global styles', () => {
     expect(styles).toMatch(/\.examStartPreset\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto auto;/u);
     expect(styles).toMatch(/\.statsFocusActions\s*\{[\s\S]*display:\s*flex;/u);
   });
+
+  it('keeps the Live2D study companion visible without blocking practice controls', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionHost\s*\{[\s\S]*position:\s*fixed;[\s\S]*right:\s*18px;[\s\S]*bottom:\s*18px;[\s\S]*pointer-events:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\s*\{[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionTip\s*\{[\s\S]*max-width:\s*240px;[\s\S]*background:\s*rgba\(255, 255, 255, 0\.94\);/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionToggle\s*\{[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(max-width:\s*768px\)\s*\{[\s\S]*\.live2dStudyCompanionHost\s*\{[\s\S]*bottom:\s*calc\(168px \+ env\(safe-area-inset-bottom\)\);/u,
+    );
+    expect(styles).toMatch(
+      /\.positivePracticeProgress\s*\{[\s\S]*background:\s*#ecfdf3;/u,
+    );
+    expect(styles).toMatch(
+      /\.practiceCelebrationLayer\s*\{[\s\S]*position:\s*fixed;[\s\S]*pointer-events:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*practiceCelebrationPop/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*none;/u,
+    );
+  });
 });

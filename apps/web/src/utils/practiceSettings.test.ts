@@ -58,6 +58,24 @@ describe('practice settings persistence', () => {
     });
   });
 
+  it('loads positive reward settings as user habits', () => {
+    const localStorageStub = createLocalStorageStub();
+    vi.stubGlobal('window', { localStorage: localStorageStub });
+
+    savePracticeSettings({
+      ...DEFAULT_PRACTICE_SETTINGS,
+      live2dCompanionEnabled: false,
+      celebrationEffectsEnabled: false,
+      successSoundEnabled: false,
+    });
+
+    expect(loadSavedPracticeSettings()).toMatchObject({
+      live2dCompanionEnabled: false,
+      celebrationEffectsEnabled: false,
+      successSoundEnabled: false,
+    });
+  });
+
   it('creates compact summary items for the collapsed practice controls', () => {
     expect(createPracticeSettingsSummaryItems({
       ...DEFAULT_PRACTICE_SETTINGS,
@@ -70,6 +88,9 @@ describe('practice settings persistence', () => {
       '每组 30 题',
       '答对自动下一题',
       '答错显示解析',
+      '看板娘鼓励',
+      '答对烟花',
+      '胜利提示音',
       '自动读题、错题读解析',
     ]);
     expect(createPracticeSettingsSummaryItems({
@@ -81,6 +102,9 @@ describe('practice settings persistence', () => {
       autoReadExplanationOnWrong: true,
     }, false)).toEqual([
       '每组 20 题',
+      '看板娘鼓励',
+      '答对烟花',
+      '胜利提示音',
       '语音不可用',
     ]);
   });
