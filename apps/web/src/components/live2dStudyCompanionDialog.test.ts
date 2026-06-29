@@ -3,11 +3,14 @@ import {
   COMPANION_ACTIONS,
   COMPANION_DIALOG_LIBRARY,
   COMPANION_DIALOG_SAFE_TONE,
+  createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
   formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
   triggerCompanionAction,
+  updateCompanionBondForAction,
+  updateCompanionBondForStudyProgress,
 } from './live2dStudyCompanionDialog';
 
 describe('live2d study companion dialog', () => {
@@ -93,5 +96,43 @@ describe('live2d study companion dialog', () => {
     expect(formatCompanionActionCooldownMessage(secondResult.cooldownRemainingMs)).toBe(
       '刚刚互动过啦，58 秒后再来一次。',
     );
+  });
+
+  it('rewards study progress and interactions with story unlocks once', () => {
+    const progressResult = updateCompanionBondForStudyProgress(createInitialCompanionBondState(), {
+      answeredCount: 10,
+      correctStreak: 3,
+      elapsedStudyMinutes: 20,
+      isActive: true,
+      lastFeedback: 'correct',
+    });
+
+    expect(progressResult.state.affectionPoints).toBe(5);
+    expect(progressResult.state.affectionLevel).toBe(1);
+    expect(progressResult.state.rewardedAnsweredCount).toBe(10);
+    expect(progressResult.state.rewardedStudyMinutes).toBe(20);
+    expect(progressResult.state.rewardedCorrectStreak).toBe(3);
+    expect(progressResult.state.unlockedStoryIds).toContain('first-study-seat');
+    expect(progressResult.story?.message).toContain('好感 1 级');
+
+    const duplicateProgressResult = updateCompanionBondForStudyProgress(progressResult.state, {
+      answeredCount: 10,
+      correctStreak: 3,
+      elapsedStudyMinutes: 20,
+      isActive: true,
+      lastFeedback: 'correct',
+    });
+    expect(duplicateProgressResult.state.affectionPoints).toBe(5);
+    expect(duplicateProgressResult.story).toBeUndefined();
+
+    const feedResult = updateCompanionBondForAction(progressResult.state, 'feed');
+    expect(feedResult.state.affectionPoints).toBe(7);
+    expect(feedResult.state.unlockedStoryIds).toContain('first-feed');
+    expect(feedResult.story?.message).toContain('投喂');
+
+    const petResult = updateCompanionBondForAction(feedResult.state, 'pet');
+    expect(petResult.state.affectionPoints).toBe(9);
+    expect(petResult.state.unlockedStoryIds).toContain('first-pet');
+    expect(petResult.story?.message).toContain('摸头');
   });
 });

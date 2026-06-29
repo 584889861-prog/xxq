@@ -49,6 +49,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("xqq-study.live2d-companion-visible");
     expect(source).toContain("xqq-study.live2d-companion-outfit");
     expect(source).toContain("xqq-study.live2d-companion-wardrobe");
+    expect(source).toContain("xqq-study.live2d-companion-bond");
     expect(source).toContain('widget.destroy()');
   });
 
@@ -57,12 +58,17 @@ describe('Live2DStudyCompanion source contracts', () => {
     const dialogSource = readFileSync(companionDialogPath, 'utf8');
 
     expect(source).toContain('createCompanionMessage');
+    expect(source).toContain('createInitialCompanionBondState');
     expect(source).toContain('selectCompanionDialogLine');
+    expect(source).toContain('updateCompanionBondForAction');
+    expect(source).toContain('updateCompanionBondForStudyProgress');
     expect(source).toContain("showCompanionDialog('studyPrompt')");
     expect(source).toContain("showCompanionDialog('tap')");
     expect(source).toContain('aria-label="和看板娘说话"');
     expect(source).toContain('answeredCount');
     expect(source).toContain('correctStreak');
+    expect(source).toContain('elapsedStudyMinutes');
+    expect(source).toContain('affectionLevel');
     expect(source).toContain('lastFeedback');
     expect(source).toContain('COMPANION_ACTIONS');
     expect(source).toContain('triggerCompanionAction');
@@ -70,6 +76,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("data-companion-action={companionActionState.activeActionId ?? 'idle'}");
     expect(source).toContain('autoInsertSpace={false}');
     expect(source).toContain('formatCompanionActionCooldownMessage');
+    expect(source).toContain('showCompanionDialogText(actionResult.story.message)');
     expect(source).toContain('createCompanionOutfitOption');
     expect(source).toContain('CompanionLayeredAvatar');
     expect(source).toContain('handleWardrobeSlotChange');
@@ -79,6 +86,20 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(dialogSource).toContain("id: 'sleep'");
     expect(dialogSource).toContain("id: 'coax'");
     expect(dialogSource).toContain("id: 'encourage'");
+  });
+
+  it('persists affection progress and unlocks story dialog from study and interactions', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain('companionBondState');
+    expect(source).toContain('readBondStorage()');
+    expect(source).toContain('writeTextStorage(COMPANION_BOND_STORAGE_KEY, JSON.stringify(companionBondState))');
+    expect(source).toContain('setElapsedStudyMinutes');
+    expect(source).toMatch(/window\.setInterval\(\(\) => \{[\s\S]*setElapsedStudyMinutes/u);
+    expect(source).toMatch(/updateCompanionBondForStudyProgress\(currentState,[\s\S]*elapsedStudyMinutes/u);
+    expect(source).toMatch(/updateCompanionBondForAction\(companionBondState, actionId\)/u);
+    expect(source).toMatch(/affectionLevel: companionBondState\.affectionLevel/u);
+    expect(source).toMatch(/elapsedStudyMinutes,/u);
   });
 
   it('registers the generated outfit pack in the companion selector', () => {

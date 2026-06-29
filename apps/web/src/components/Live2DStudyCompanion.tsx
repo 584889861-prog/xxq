@@ -6,12 +6,16 @@ import {
   COMPANION_ACTIONS,
   COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
   COMPANION_TRANSIENT_MESSAGE_DURATION_MS,
+  createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
   formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
   triggerCompanionAction,
+  updateCompanionBondForAction,
+  updateCompanionBondForStudyProgress,
   type CompanionActionId,
+  type CompanionBondState,
   type CompanionDialogContext,
   type CompanionDialogSource,
   type CompanionFeedback,
@@ -58,9 +62,12 @@ const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
 const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
 const COMPANION_WARDROBE_STORAGE_KEY = 'xqq-study.live2d-companion-wardrobe';
+const COMPANION_BOND_STORAGE_KEY = 'xqq-study.live2d-companion-bond';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
 const DEFAULT_COMPANION_OUTFIT_ID = 'school-q';
+const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
+const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
 const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
   hair: 'pink-bob',
   top: 'pink-sailor',
@@ -337,6 +344,8 @@ export function Live2DStudyCompanion({
   const [isVisible, setIsVisible] = useState(() => readBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, true));
   const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
   const [selectedWardrobe, setSelectedWardrobe] = useState(() => readWardrobeStorage());
+  const [companionBondState, setCompanionBondState] = useState(() => readBondStorage());
+  const [elapsedStudyMinutes, setElapsedStudyMinutes] = useState(0);
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
   const [transientDialog, setTransientDialog] = useState<{ id: number; text: string } | null>(null);
@@ -354,11 +363,21 @@ export function Live2DStudyCompanion({
   );
   const dialogContext = useMemo<CompanionDialogContext>(() => ({
     answeredCount,
+    affectionLevel: companionBondState.affectionLevel,
     correctStreak,
+    elapsedStudyMinutes,
     isActive,
     lastFeedback,
     lastActionId: companionActionState.activeActionId ?? undefined,
-  }), [answeredCount, companionActionState.activeActionId, correctStreak, isActive, lastFeedback]);
+  }), [
+    answeredCount,
+    companionActionState.activeActionId,
+    companionBondState.affectionLevel,
+    correctStreak,
+    elapsedStudyMinutes,
+    isActive,
+    lastFeedback,
+  ]);
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionFallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionImagePath = selectedOutfit.type === 'static'
@@ -388,10 +407,55 @@ export function Live2DStudyCompanion({
   }, [selectedWardrobe]);
 
   useEffect(() => {
+    writeTextStorage(COMPANION_BOND_STORAGE_KEY, JSON.stringify(companionBondState));
+  }, [companionBondState]);
+
+  useEffect(() => {
     if (lastFeedback !== 'idle') {
       setTransientDialog(null);
     }
   }, [correctStreak, lastFeedback]);
+
+  useEffect(() => {
+    if (!isActive || typeof window === 'undefined') {
+      setElapsedStudyMinutes(companionBondState.elapsedStudyMinutes);
+      return undefined;
+    }
+
+    const studyStartedAt = Date.now() - companionBondState.elapsedStudyMinutes * COMPANION_MILLISECONDS_PER_MINUTE;
+    setElapsedStudyMinutes(companionBondState.elapsedStudyMinutes);
+    const intervalId = window.setInterval(() => {
+      setElapsedStudyMinutes(Math.max(
+        companionBondState.elapsedStudyMinutes,
+        Math.floor((Date.now() - studyStartedAt) / COMPANION_MILLISECONDS_PER_MINUTE),
+      ));
+    }, COMPANION_STUDY_ELAPSED_UPDATE_MS);
+
+    return () => window.clearInterval(intervalId);
+  }, [companionBondState.elapsedStudyMinutes, isActive]);
+
+  useEffect(() => {
+    if (!enabled) {
+      return;
+    }
+
+    let storyMessage: string | undefined;
+    setCompanionBondState((currentState) => {
+      const progressResult = updateCompanionBondForStudyProgress(currentState, {
+        answeredCount,
+        affectionLevel: currentState.affectionLevel,
+        correctStreak,
+        elapsedStudyMinutes,
+        isActive,
+        lastFeedback,
+      });
+      storyMessage = progressResult.story?.message;
+      return progressResult.state;
+    });
+    if (storyMessage) {
+      showCompanionDialogText(storyMessage);
+    }
+  }, [answeredCount, correctStreak, elapsedStudyMinutes, enabled, isActive, lastFeedback]);
 
   useEffect(() => {
     if (!transientDialog || typeof window === 'undefined') {
@@ -511,13 +575,20 @@ export function Live2DStudyCompanion({
   }
 
   function handleCompanionAction(actionId: CompanionActionId): void {
-    const actionResult = triggerCompanionAction(companionActionState, actionId, Date.now());
-    setCompanionActionState(actionResult.state);
-    if (!actionResult.accepted) {
-      showCompanionDialogText(formatCompanionActionCooldownMessage(actionResult.cooldownRemainingMs));
+    const interactionResult = triggerCompanionAction(companionActionState, actionId, Date.now());
+    setCompanionActionState(interactionResult.state);
+    if (!interactionResult.accepted) {
+      showCompanionDialogText(formatCompanionActionCooldownMessage(interactionResult.cooldownRemainingMs));
       return;
     }
-    showCompanionDialog(actionResult.definition?.dialogSource ?? 'encourage');
+
+    const actionResult = updateCompanionBondForAction(companionBondState, actionId);
+    setCompanionBondState(actionResult.state);
+    if (actionResult.story) {
+      showCompanionDialogText(actionResult.story.message);
+      return;
+    }
+    showCompanionDialog(interactionResult.definition?.dialogSource ?? 'encourage');
   }
 
   function handleWardrobeSlotChange(slotId: CompanionWardrobeSlotId, optionId: string): void {
@@ -815,6 +886,49 @@ function readWardrobeStorage(): CompanionWardrobeSelection {
   } catch {
     return DEFAULT_COMPANION_WARDROBE_SELECTION;
   }
+}
+
+function readBondStorage(): CompanionBondState {
+  const fallbackState = createInitialCompanionBondState();
+  if (typeof window === 'undefined') {
+    return fallbackState;
+  }
+  try {
+    const storedValue = window.localStorage.getItem(COMPANION_BOND_STORAGE_KEY);
+    if (!storedValue) {
+      return fallbackState;
+    }
+
+    const parsedValue = JSON.parse(storedValue) as Partial<CompanionBondState>;
+    return {
+      affectionPoints: readNonNegativeInteger(parsedValue.affectionPoints, fallbackState.affectionPoints),
+      affectionLevel: readNonNegativeInteger(parsedValue.affectionLevel, fallbackState.affectionLevel),
+      elapsedStudyMinutes: readNonNegativeInteger(parsedValue.elapsedStudyMinutes, fallbackState.elapsedStudyMinutes),
+      rewardedAnsweredCount: readNonNegativeInteger(
+        parsedValue.rewardedAnsweredCount,
+        fallbackState.rewardedAnsweredCount,
+      ),
+      rewardedStudyMinutes: readNonNegativeInteger(
+        parsedValue.rewardedStudyMinutes,
+        fallbackState.rewardedStudyMinutes,
+      ),
+      rewardedCorrectStreak: readNonNegativeInteger(
+        parsedValue.rewardedCorrectStreak,
+        fallbackState.rewardedCorrectStreak,
+      ),
+      unlockedStoryIds: Array.isArray(parsedValue.unlockedStoryIds)
+        ? parsedValue.unlockedStoryIds.filter((storyId): storyId is string => typeof storyId === 'string')
+        : fallbackState.unlockedStoryIds,
+    };
+  } catch {
+    return fallbackState;
+  }
+}
+
+function readNonNegativeInteger(value: unknown, fallbackValue: number): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(0, Math.floor(value))
+    : fallbackValue;
 }
 
 function writeBooleanStorage(key: string, value: boolean): void {

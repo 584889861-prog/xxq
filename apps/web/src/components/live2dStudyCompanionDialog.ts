@@ -29,6 +29,21 @@ export type CompanionActionState = {
   cooldownUntilByActionId: Partial<Record<CompanionActionId, number>>;
 };
 
+export type CompanionBondState = {
+  affectionPoints: number;
+  affectionLevel: number;
+  elapsedStudyMinutes: number;
+  rewardedAnsweredCount: number;
+  rewardedStudyMinutes: number;
+  rewardedCorrectStreak: number;
+  unlockedStoryIds: string[];
+};
+
+export type CompanionStoryUnlock = {
+  id: string;
+  message: string;
+};
+
 type CompanionDialogGroup =
   | 'idle'
   | 'firstStep'
@@ -64,12 +79,22 @@ type CompanionActionResult = {
   state: CompanionActionState;
 };
 
+type CompanionBondUpdateResult = {
+  state: CompanionBondState;
+  story?: CompanionStoryUnlock;
+};
+
 export const COMPANION_RANDOM_MESSAGE_INTERVAL_MS = 90_000;
 export const COMPANION_TRANSIENT_MESSAGE_DURATION_MS = 8_500;
 export const COMPANION_ACTION_MESSAGE_DURATION_MS = 5_500;
 export const COMPANION_ACTION_ACTIVE_MS = 5_500;
 export const COMPANION_DEFAULT_ACTION_COOLDOWN_MS = 60_000;
 export const COMPANION_DIALOG_SAFE_TONE = '成年原创角色、轻恋爱、轻暧昧、非露骨';
+export const COMPANION_AFFECTION_POINTS_PER_LEVEL = 5;
+export const COMPANION_MAX_AFFECTION_LEVEL = 5;
+const COMPANION_STUDY_ANSWER_REWARD_STEP = 5;
+const COMPANION_STUDY_MINUTE_REWARD_STEP = 10;
+const COMPANION_STREAK_REWARD_STEP = 3;
 
 export const COMPANION_ACTIONS: readonly CompanionActionDefinition[] = [
   {
@@ -216,6 +241,74 @@ export const COMPANION_DIALOG_LIBRARY: Record<CompanionDialogGroup, readonly str
   ],
 };
 
+export function createInitialCompanionBondState(): CompanionBondState {
+  return {
+    affectionPoints: 0,
+    affectionLevel: 0,
+    elapsedStudyMinutes: 0,
+    rewardedAnsweredCount: 0,
+    rewardedStudyMinutes: 0,
+    rewardedCorrectStreak: 0,
+    unlockedStoryIds: [],
+  };
+}
+
+export function updateCompanionBondForStudyProgress(
+  state: CompanionBondState,
+  context: CompanionDialogContext,
+): CompanionBondUpdateResult {
+  const elapsedStudyMinutes = Math.max(state.elapsedStudyMinutes, context.elapsedStudyMinutes ?? 0);
+  const answerRewardPoints = calculateStepRewardPoints(
+    state.rewardedAnsweredCount,
+    context.answeredCount,
+    COMPANION_STUDY_ANSWER_REWARD_STEP,
+  );
+  const minuteRewardPoints = calculateStepRewardPoints(
+    state.rewardedStudyMinutes,
+    elapsedStudyMinutes,
+    COMPANION_STUDY_MINUTE_REWARD_STEP,
+  );
+  const streakRewardPoints = context.correctStreak >= COMPANION_STREAK_REWARD_STEP
+    && context.correctStreak > state.rewardedCorrectStreak
+    ? 1
+    : 0;
+  const nextState = normalizeCompanionBondState({
+    ...state,
+    affectionPoints: state.affectionPoints + answerRewardPoints + minuteRewardPoints + streakRewardPoints,
+    elapsedStudyMinutes,
+    rewardedAnsweredCount: Math.max(state.rewardedAnsweredCount, context.answeredCount),
+    rewardedStudyMinutes: Math.max(state.rewardedStudyMinutes, elapsedStudyMinutes),
+    rewardedCorrectStreak: Math.max(state.rewardedCorrectStreak, context.correctStreak),
+  });
+
+  return unlockCompanionStory(nextState, context, 'study');
+}
+
+export function updateCompanionBondForAction(
+  state: CompanionBondState,
+  actionId: CompanionActionId,
+): CompanionBondUpdateResult {
+  const actionDefinition = COMPANION_ACTIONS.find((action) => action.id === actionId);
+  if (!actionDefinition) {
+    return { state };
+  }
+
+  const nextState = normalizeCompanionBondState({
+    ...state,
+    affectionPoints: state.affectionPoints + actionDefinition.affectionReward,
+  });
+
+  return unlockCompanionStory(nextState, {
+    answeredCount: 0,
+    correctStreak: 0,
+    isActive: true,
+    lastActionId: actionId,
+    lastFeedback: 'idle',
+    affectionLevel: nextState.affectionLevel,
+    elapsedStudyMinutes: nextState.elapsedStudyMinutes,
+  }, actionId);
+}
+
 export function createInitialCompanionActionState(): CompanionActionState {
   return {
     activeActionId: null,
@@ -326,4 +419,81 @@ function formatCompanionDialogLine(line: string, context: CompanionDialogContext
     .replace(/\{correctStreak\}/gu, String(context.correctStreak))
     .replace(/\{elapsedStudyMinutes\}/gu, String(context.elapsedStudyMinutes ?? 0))
     .replace(/\{affectionLevel\}/gu, String(context.affectionLevel ?? 0));
+}
+
+function calculateStepRewardPoints(previousValue: number, nextValue: number, step: number): number {
+  const previousStepCount = Math.floor(Math.max(0, previousValue) / step);
+  const nextStepCount = Math.floor(Math.max(0, nextValue) / step);
+  return Math.max(0, nextStepCount - previousStepCount);
+}
+
+function normalizeCompanionBondState(state: CompanionBondState): CompanionBondState {
+  const affectionPoints = Math.max(0, Math.floor(state.affectionPoints));
+  return {
+    ...state,
+    affectionPoints,
+    affectionLevel: Math.min(COMPANION_MAX_AFFECTION_LEVEL, Math.floor(affectionPoints / COMPANION_AFFECTION_POINTS_PER_LEVEL)),
+    elapsedStudyMinutes: Math.max(0, Math.floor(state.elapsedStudyMinutes)),
+    rewardedAnsweredCount: Math.max(0, Math.floor(state.rewardedAnsweredCount)),
+    rewardedStudyMinutes: Math.max(0, Math.floor(state.rewardedStudyMinutes)),
+    rewardedCorrectStreak: Math.max(0, Math.floor(state.rewardedCorrectStreak)),
+    unlockedStoryIds: [...new Set(state.unlockedStoryIds)],
+  };
+}
+
+function unlockCompanionStory(
+  state: CompanionBondState,
+  context: CompanionDialogContext,
+  trigger: 'study' | CompanionActionId,
+): CompanionBondUpdateResult {
+  const story = resolveCompanionStoryUnlock(state, context, trigger);
+  if (!story || state.unlockedStoryIds.includes(story.id)) {
+    return { state };
+  }
+
+  return {
+    state: {
+      ...state,
+      unlockedStoryIds: [...state.unlockedStoryIds, story.id],
+    },
+    story,
+  };
+}
+
+function resolveCompanionStoryUnlock(
+  state: CompanionBondState,
+  context: CompanionDialogContext,
+  trigger: 'study' | CompanionActionId,
+): CompanionStoryUnlock | undefined {
+  if (trigger === 'study' && state.affectionLevel >= 1) {
+    return {
+      id: 'first-study-seat',
+      message: `好感 ${state.affectionLevel} 级解锁：今天也想坐在你旁边学习。`,
+    };
+  }
+  if (trigger === 'study' && state.elapsedStudyMinutes >= 15) {
+    return {
+      id: 'steady-study-pace',
+      message: `学习 ${state.elapsedStudyMinutes} 分钟后，我发现你认真起来很可靠。`,
+    };
+  }
+  if (trigger === 'study' && context.correctStreak >= COMPANION_STREAK_REWARD_STEP) {
+    return {
+      id: 'streak-trust',
+      message: `${context.correctStreak} 连对解锁：稳定比爆发更迷人。`,
+    };
+  }
+  if (trigger === 'feed') {
+    return {
+      id: 'first-feed',
+      message: '投喂剧情解锁：这份小点心我收下啦，下一题我陪你一起看。',
+    };
+  }
+  if (trigger === 'pet') {
+    return {
+      id: 'first-pet',
+      message: '摸头剧情解锁：这一下很温柔，我会更认真陪你。',
+    };
+  }
+  return undefined;
 }
