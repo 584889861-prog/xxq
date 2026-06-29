@@ -25,6 +25,17 @@ const NEW_COMPANION_OUTFIT_IDS = [
   'white-lolita',
 ];
 const GENERATED_OUTFIT_IMAGE_FILENAME = 'q-companion-idle.png';
+const REQUIRED_COMPANION_POSE_IMAGE_FILENAMES = [
+  'q-companion-idle.png',
+  'q-companion-correct.png',
+  'q-companion-cheer.png',
+  'q-companion-thinking.png',
+];
+const COMPANION_OUTFIT_GENERATION_BATCHES = [
+  ['street-sailor-pink', 'yellow-vest-uniform', 'plaid-jacket-uniform', 'retro-garden-dress'],
+  ['rabbit-sleepwear', 'retro-gym-sport', 'cat-chef'],
+  ['summer-swim', 'hoodie-backpack', 'white-lolita'],
+];
 const MINIMUM_COMPANION_IMAGE_BYTES = 100_000;
 const MAXIMUM_COMPANION_IMAGE_BYTES = 1_200_000;
 const COMPANION_ASSET_CANVAS_SIZE = 1024;
@@ -62,6 +73,8 @@ const COMPANION_PLAN_REQUIRED_PHRASES = [
   '人工审核',
   '成年原创角色、轻恋爱、轻暧昧、非露骨',
   '姿态缺失回退',
+  '姿态覆盖标记',
+  '服装语义搭配',
 ];
 
 describe('Live2DStudyCompanion source contracts', () => {
@@ -198,6 +211,24 @@ describe('Live2DStudyCompanion source contracts', () => {
     }
   });
 
+  it('labels companion outfit pose coverage in selector metadata', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain("const COMPANION_ALL_POSES: readonly CompanionPose[] = ['idle', 'correct', 'cheer', 'thinking'];");
+    expect(source).toContain("const COMPANION_IDLE_ONLY_POSES: readonly CompanionPose[] = ['idle'];");
+    expect(source).toContain('availablePoses: readonly CompanionPose[];');
+    expect(source).toContain('createCompanionOutfitPoseCoverageLabel(outfit)');
+    expect(source).toContain('姿态 ${outfit.availablePoses.length}/${COMPANION_ALL_POSES.length}');
+    expect(source).toContain('缺图自动回退');
+    expect(source).toMatch(
+      /title: `\$\{outfit\.label\}：\$\{outfit\.legwearLabel\}，\$\{createCompanionOutfitPoseCoverageLabel\(outfit\)\}`/u,
+    );
+    expect(source).toMatch(/id: FALLBACK_COMPANION_OUTFIT_ID,[\s\S]*?availablePoses: COMPANION_ALL_POSES/u);
+    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+      expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?availablePoses: COMPANION_IDLE_ONLY_POSES`, 'u'));
+    }
+  });
+
   it('keeps generated outfit legwear matched to each clothing style', () => {
     const source = readFileSync(companionPath, 'utf8');
 
@@ -316,9 +347,18 @@ describe('Live2DStudyCompanion source contracts', () => {
 
   it('documents the companion product plan and asset generation gates', () => {
     const plan = readFileSync(companionPlanningDocumentPath, 'utf8');
+    const batchedOutfitIds = COMPANION_OUTFIT_GENERATION_BATCHES.flat();
 
     for (const requiredPhrase of COMPANION_PLAN_REQUIRED_PHRASES) {
       expect(plan).toContain(requiredPhrase);
+    }
+    expect(new Set(batchedOutfitIds).size).toBe(NEW_COMPANION_OUTFIT_IDS.length);
+    expect([...batchedOutfitIds].sort()).toEqual([...NEW_COMPANION_OUTFIT_IDS].sort());
+    for (const requiredBatchLabel of ['A 组：', 'B 组：', 'C 组：']) {
+      expect(plan).toContain(requiredBatchLabel);
+    }
+    for (const requiredPoseImageFilename of REQUIRED_COMPANION_POSE_IMAGE_FILENAMES) {
+      expect(plan).toContain(requiredPoseImageFilename);
     }
     for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
       expect(plan).toContain(outfitId);

@@ -46,6 +46,7 @@ type CompanionOutfit = {
   legwearLabel: string;
   pathPrefix: string;
   singleImagePath?: string;
+  availablePoses: readonly CompanionPose[];
   type: CompanionOutfitType;
 };
 type CompanionWardrobeOption = {
@@ -128,11 +129,14 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
   correct: 'q-companion-correct.png',
   thinking: 'q-companion-thinking.png',
 };
+const COMPANION_ALL_POSES: readonly CompanionPose[] = ['idle', 'correct', 'cheer', 'thinking'];
+const COMPANION_IDLE_ONLY_POSES: readonly CompanionPose[] = ['idle'];
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: FALLBACK_COMPANION_OUTFIT_ID,
   label: '校园 Q 版',
   legwearLabel: '深色裤袜叠白袜',
   pathPrefix: '/live2d/study-companion/q-companion',
+  availablePoses: COMPANION_ALL_POSES,
   type: 'static',
 };
 const COMPANION_OUTFITS: CompanionOutfit[] = [
@@ -142,6 +146,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '春季常服',
     legwearLabel: '浅色短袜',
     pathPrefix: '/live2d/study-companion/outfits/spring/q-companion',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -149,6 +154,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '夏季常服',
     legwearLabel: '轻便短袜',
     pathPrefix: '/live2d/study-companion/outfits/summer/q-companion',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -156,6 +162,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '秋季常服',
     legwearLabel: '深色裤袜',
     pathPrefix: '/live2d/study-companion/outfits/autumn/q-companion',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -163,6 +170,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '冬季常服',
     legwearLabel: '厚袜长靴',
     pathPrefix: '/live2d/study-companion/outfits/winter/q-companion',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -170,6 +178,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '日常服',
     legwearLabel: '休闲短袜',
     pathPrefix: '/live2d/study-companion/outfits/casual/q-companion',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -177,6 +186,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '睡衣',
     legwearLabel: '居家光腿',
     pathPrefix: '/live2d/study-companion/outfits/pajamas/q-companion',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {
@@ -185,6 +195,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '白色堆堆袜',
     pathPrefix: '/live2d/study-companion/outfits/street-sailor-pink/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -193,6 +204,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '黑色及膝袜',
     pathPrefix: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -201,6 +213,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '黑色长袜',
     pathPrefix: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -209,6 +222,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '白色短袜',
     pathPrefix: '/live2d/study-companion/outfits/retro-garden-dress/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -217,6 +231,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '粉白拖鞋',
     pathPrefix: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -225,6 +240,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '白色运动长袜',
     pathPrefix: '/live2d/study-companion/outfits/retro-gym-sport/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -233,6 +249,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '黄白不对称长袜',
     pathPrefix: '/live2d/study-companion/outfits/cat-chef/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/cat-chef/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -241,6 +258,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '泳池光腿',
     pathPrefix: '/live2d/study-companion/outfits/summer-swim/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/summer-swim/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -249,6 +267,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '红袜短靴',
     pathPrefix: '/live2d/study-companion/outfits/hoodie-backpack/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/hoodie-backpack/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -257,6 +276,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearLabel: '白色连裤袜',
     pathPrefix: '/live2d/study-companion/outfits/white-lolita/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/white-lolita/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -264,6 +284,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '分层搭配',
     legwearLabel: '按衣物自动推荐',
     pathPrefix: '',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'layered',
   },
   {
@@ -271,6 +292,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: 'Live2D 模型',
     legwearLabel: '模型原生',
     pathPrefix: '',
+    availablePoses: COMPANION_ALL_POSES,
     type: 'live2d',
   },
 ];
@@ -1299,8 +1321,15 @@ function createCompanionOutfitOption(outfit: CompanionOutfit): { value: string; 
   return {
     value: outfit.id,
     label: outfit.label,
-    title: `${outfit.label}：${outfit.legwearLabel}`,
+    title: `${outfit.label}：${outfit.legwearLabel}，${createCompanionOutfitPoseCoverageLabel(outfit)}`,
   };
+}
+
+function createCompanionOutfitPoseCoverageLabel(outfit: CompanionOutfit): string {
+  const poseCoverageLabel = `姿态 ${outfit.availablePoses.length}/${COMPANION_ALL_POSES.length}`;
+  return outfit.availablePoses.length === COMPANION_ALL_POSES.length
+    ? poseCoverageLabel
+    : `${poseCoverageLabel}，缺图自动回退`;
 }
 
 function createCompanionWardrobeOption(option: CompanionWardrobeOption): { value: string; label: string } {

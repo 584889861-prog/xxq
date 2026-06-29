@@ -286,10 +286,11 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 
 - [x] 初版衣物系统：已按用户提示词接入 `street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`、`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`、`summer-swim`、`hoodie-backpack`、`white-lolita`。
 - [x] 初版 idle 资源标准化：10 个套装 PNG 已统一为 1024 x 1024 透明背景，单文件压缩体积不超过 1,200,000 bytes。
-- [ ] 子代理生成：将 10 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。
-- [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配。
+- [ ] 子代理生成：将 10 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。A 组：`street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`；B 组：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`；C 组：`summer-swim`、`hoodie-backpack`、`white-lolita`。
+- [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，黑色袜装只用于学院风制服，不把丝袜当默认模板。
 - [ ] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。
-- [ ] 姿态扩展：每个套装补齐 `idle`、`correct`、`cheer`、`thinking` 四个姿态。
+- [ ] 姿态扩展：每个套装补齐 `q-companion-idle.png`、`q-companion-correct.png`、`q-companion-cheer.png`、`q-companion-thinking.png` 四个姿态。
+- [x] 姿态覆盖标记：服装选择器标题显示每套资源的姿态覆盖度，idle-only 套装明确走缺图自动回退。
 - [x] 姿态缺失回退：静态套装优先加载当前姿态图，缺图时依次回退到同套 `idle`、默认套装当前姿态和默认 `idle`。
 - [ ] 代码接入：只把审核通过的资源放入 `apps/web/public/live2d/study-companion/outfits/<outfit-id>/q-companion-<pose>.png`。
 - [ ] 验证门禁：运行 `npx vitest run apps/web/src/components/Live2DStudyCompanion.test.ts apps/web/src/styles.test.ts`、`npm run design:check -w apps/web` 和必要的前端构建。
