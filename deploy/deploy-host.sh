@@ -12,6 +12,7 @@ NODE_MODULES_OLD="${APP_DIR}/node_modules.old"
 WEB_DIST_CURRENT="${APP_DIR}/apps/web/dist"
 WEB_DIST_NEW="${APP_DIR}/apps/web/dist.new"
 CONNECTION_QUESTION_FIX_SCRIPT="${APP_DIR}/apps/server/dist/scripts/fix-connection-question-options.js"
+QUESTION_CLASSIFICATION_UPDATE_SCRIPT="${APP_DIR}/apps/server/dist/scripts/apply-question-classification.js"
 QUESTION_EXPLANATION_UPDATE_SCRIPT="${APP_DIR}/apps/server/dist/scripts/apply-question-explanations.js"
 QUESTION_EXPLANATION_UPDATE_FILE="${APP_DIR}/deploy/question-explanation-updates.json"
 BACKUP_DIR=""
@@ -50,6 +51,7 @@ restore_path() {
 
   if [ -e "${backup_path}" ]; then
     rm -rf "${target_path}"
+    mkdir -p "$(dirname "${target_path}")"
     cp -a "${backup_path}" "${target_path}"
   fi
 }
@@ -67,6 +69,7 @@ rollback() {
   restore_path "${BACKUP_DIR}/server-package.json" "${APP_DIR}/apps/server/package.json"
   restore_path "${BACKUP_DIR}/web-package.json" "${APP_DIR}/apps/web/package.json"
   restore_path "${BACKUP_DIR}/shared-package.json" "${APP_DIR}/packages/shared/package.json"
+  restore_path "${BACKUP_DIR}/question-classification.json" "${APP_DIR}/data/classified/question-classification.json"
   restore_path "${BACKUP_DIR}/server-dist" "${APP_DIR}/apps/server/dist"
   restore_path "${BACKUP_DIR}/web-dist" "${APP_DIR}/apps/web/dist"
   restore_path "${BACKUP_DIR}/shared-dist" "${APP_DIR}/packages/shared/dist"
@@ -135,6 +138,14 @@ apply_connection_question_fix() {
   node "${CONNECTION_QUESTION_FIX_SCRIPT}"
 }
 
+apply_question_classification_updates() {
+  test -f "${QUESTION_CLASSIFICATION_UPDATE_SCRIPT}" || fail "missing question classification update script: ${QUESTION_CLASSIFICATION_UPDATE_SCRIPT}"
+
+  log "apply question classification"
+  cd "${APP_DIR}"
+  node "${QUESTION_CLASSIFICATION_UPDATE_SCRIPT}"
+}
+
 apply_question_explanation_updates() {
   test -f "${QUESTION_EXPLANATION_UPDATE_SCRIPT}" || fail "missing question explanation update script: ${QUESTION_EXPLANATION_UPDATE_SCRIPT}"
   test -f "${QUESTION_EXPLANATION_UPDATE_FILE}" || fail "missing question explanation update file: ${QUESTION_EXPLANATION_UPDATE_FILE}"
@@ -172,6 +183,7 @@ for path_to_check in \
   apps/server/dist \
   apps/web/package.json \
   apps/web/dist \
+  data/classified/question-classification.json \
   packages/shared/package.json \
   packages/shared/dist
 do
@@ -185,6 +197,7 @@ log "prepare release"
 mkdir -p \
   "${APP_DIR}/apps/server" \
   "${APP_DIR}/apps/web" \
+  "${APP_DIR}/data/classified" \
   "${APP_DIR}/packages/shared" \
   "${BACKUP_ROOT}"
 
@@ -196,6 +209,7 @@ backup_path "${APP_DIR}/package-lock.json" "package-lock.json"
 backup_path "${APP_DIR}/apps/server/package.json" "server-package.json"
 backup_path "${APP_DIR}/apps/web/package.json" "web-package.json"
 backup_path "${APP_DIR}/packages/shared/package.json" "shared-package.json"
+backup_path "${APP_DIR}/data/classified/question-classification.json" "question-classification.json"
 backup_path "${APP_DIR}/apps/server/dist" "server-dist"
 backup_path "${APP_DIR}/apps/web/dist" "web-dist"
 backup_path "${APP_DIR}/packages/shared/dist" "shared-dist"
@@ -226,6 +240,7 @@ cp -a "${STAGING_DIR}/package-lock.json" "${APP_DIR}/package-lock.json"
 cp -a "${STAGING_DIR}/apps/server/package.json" "${APP_DIR}/apps/server/package.json"
 cp -a "${STAGING_DIR}/apps/web/package.json" "${APP_DIR}/apps/web/package.json"
 cp -a "${STAGING_DIR}/packages/shared/package.json" "${APP_DIR}/packages/shared/package.json"
+cp -a "${STAGING_DIR}/data/classified/question-classification.json" "${APP_DIR}/data/classified/question-classification.json"
 
 rm -rf "${APP_DIR}/apps/server/dist" "${APP_DIR}/packages/shared/dist"
 mv "${APP_DIR}/apps/server/dist.new" "${APP_DIR}/apps/server/dist"
@@ -238,6 +253,7 @@ if [ -d "${STAGING_DIR}/deploy" ]; then
 fi
 
 apply_connection_question_fix
+apply_question_classification_updates
 apply_question_explanation_updates
 
 log "restart service"

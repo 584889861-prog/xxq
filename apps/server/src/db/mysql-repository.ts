@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { COURSEWARE_CHAPTERS } from '@xqq-study/shared';
 import { type Pool, type PoolConnection, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
@@ -120,6 +121,7 @@ const USER_CACHE_TTL_MS = 30_000;
 const DAILY_ANSWER_TREND_DAYS = 14;
 const KNOWLEDGE_MASTERY_LIMIT = 12;
 const WEAK_TRAINING_SOURCE_LIMIT = 8;
+const COURSEWARE_CHAPTER_ORDER_PLACEHOLDERS = COURSEWARE_CHAPTERS.map(() => '?').join(', ');
 const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
 const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
 const SQL_CRAM_PACK_PRIORITY_ORDER = `
@@ -284,8 +286,8 @@ class MySqlRepository implements StudyRepository {
          JOIN chapters c ON c.id = q.chapter_id
          LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
          GROUP BY c.id, c.name
-         ORDER BY c.name ASC`,
-        [userId]
+         ORDER BY COALESCE(NULLIF(FIELD(c.name, ${COURSEWARE_CHAPTER_ORDER_PLACEHOLDERS}), 0), 999999), c.name ASC`,
+        [userId, ...COURSEWARE_CHAPTERS]
       ),
       queryRows(
         this.pool,

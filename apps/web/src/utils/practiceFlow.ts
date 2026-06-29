@@ -1,3 +1,4 @@
+import { compareCoursewareChapterNames } from '@xqq-study/shared';
 import type { StudyQuestion } from '../api/client';
 import type { MemorizeDisplayMode, PracticeMode } from '../types';
 import { getOptionsByKeys, parseOptionKeysFromAnswer, resolveQuestionReferenceAnswer } from './questionHelpers';
@@ -25,6 +26,10 @@ export type WrongAnswerAutoRevealState = {
   shouldRevealAnswer: boolean;
   shouldRevealExplanation: boolean;
   shouldOpenAnswerDrawer: boolean;
+};
+export type PracticeFilterOption = {
+  value: string;
+  label: string;
 };
 
 const ANSWER_PANEL_KEY = 'answer';
@@ -144,6 +149,31 @@ export function createPracticeTypeFilterSummary(activeTypeFilters: string[]): st
   return activeTypeFilters.length > 0
     ? `题型 ${activeTypeFilters.join(PRACTICE_TYPE_FILTER_SUMMARY_SEPARATOR)}`
     : null;
+}
+
+export function createPracticeFilterOptions(values: string[], allLabel: string): PracticeFilterOption[] {
+  const valueCounts = values.reduce<Map<string, number>>((counts, value) => {
+    if (!value) {
+      return counts;
+    }
+    counts.set(value, (counts.get(value) ?? 0) + 1);
+    return counts;
+  }, new Map<string, number>());
+
+  return [
+    { value: PRACTICE_FILTER_ALL_VALUE, label: allLabel },
+    ...Array.from(valueCounts.entries())
+      .sort(([leftValue], [rightValue]) => compareCoursewareChapterNames(leftValue, rightValue))
+      .map(([value, count]) => ({
+        value,
+        label: `${value} (${count})`,
+      })),
+  ];
+}
+
+export function createSpecificPracticeFilterOptions(values: string[]): PracticeFilterOption[] {
+  return createPracticeFilterOptions(values, '')
+    .filter((option) => option.value !== PRACTICE_FILTER_ALL_VALUE);
 }
 
 export function shouldRenderPracticeStatusNotice(source: string | undefined): boolean {

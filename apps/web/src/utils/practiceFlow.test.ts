@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { StudyQuestion } from '../api/client';
 import {
   createMemorizeDefaultSelectedAnswers,
+  createPracticeFilterOptions,
   createPracticeGroupAnswerItems,
   createPracticeProgressResetRestartExtra,
   createQuestionNavigationItems,
@@ -52,6 +53,24 @@ describe('practice flow helpers', () => {
 
     expect(navigationItems.map((item) => item.question.questionNumber)).toEqual([300, 10]);
     expect(navigationItems.map((item) => item.index)).toEqual([0, 1]);
+  });
+
+  it('sorts chapter filter options in courseware order', () => {
+    const chapterFilterOptions = createPracticeFilterOptions([
+      '网络接入控制',
+      'IPSec VPN 技术与应用',
+      '防火墙高可靠性技术',
+      '网络接入控制',
+      '未知章节',
+    ], '全部章节');
+
+    expect(chapterFilterOptions.map((option) => option.label)).toEqual([
+      '全部章节',
+      '防火墙高可靠性技术 (1)',
+      'IPSec VPN 技术与应用 (1)',
+      '网络接入控制 (2)',
+      '未知章节 (1)',
+    ]);
   });
 
   it('uses persisted answer state when local answer results are not available', () => {

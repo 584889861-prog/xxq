@@ -1,19 +1,7 @@
+import { COURSEWARE_CHAPTERS } from '@xqq-study/shared';
 import type { DifficultyLevel, Question, QuestionClassification } from './types.js';
 
-export const CHAPTERS = [
-  '防火墙高可靠性技术',
-  '防火墙流量管理',
-  '防火墙虚拟系统',
-  '防火墙智能选路',
-  'IPSec VPN 技术与应用',
-  'SSL VPN 技术与应用',
-  '网络攻击与防范',
-  '漏洞防御与渗透测试',
-  '内容安全过滤技术',
-  '应急响应',
-  '网络接入控制',
-  '企业网络安全综合案例',
-] as const;
+export const CHAPTERS = COURSEWARE_CHAPTERS;
 
 type ChapterName = (typeof CHAPTERS)[number];
 type ChapterKeyword = string | {

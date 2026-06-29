@@ -4,6 +4,37 @@ export const MEMORY_AID_KINDS = AI_MEMORY_KINDS;
 export type AiMemoryKind = (typeof AI_MEMORY_KINDS)[number];
 export type MemoryAidKind = AiMemoryKind;
 
+export const COURSEWARE_CHAPTERS = [
+  '防火墙高可靠性技术',
+  '防火墙流量管理',
+  '防火墙虚拟系统',
+  '防火墙智能选路',
+  'IPSec VPN 技术与应用',
+  'SSL VPN 技术与应用',
+  '网络攻击与防范',
+  '漏洞防御与渗透测试',
+  '内容安全过滤技术',
+  '应急响应',
+  '网络接入控制',
+  '企业网络安全综合案例',
+] as const;
+
+export type CoursewareChapter = (typeof COURSEWARE_CHAPTERS)[number];
+
+const UNKNOWN_COURSEWARE_CHAPTER_ORDER = Number.MAX_SAFE_INTEGER;
+const COURSEWARE_CHAPTER_ORDER = new Map<string, number>(
+  COURSEWARE_CHAPTERS.map((chapterName, chapterIndex) => [chapterName, chapterIndex]),
+);
+
+export function getCoursewareChapterOrder(chapterName: string): number {
+  return COURSEWARE_CHAPTER_ORDER.get(chapterName) ?? UNKNOWN_COURSEWARE_CHAPTER_ORDER;
+}
+
+export function compareCoursewareChapterNames(leftChapterName: string, rightChapterName: string): number {
+  const orderDifference = getCoursewareChapterOrder(leftChapterName) - getCoursewareChapterOrder(rightChapterName);
+  return orderDifference !== 0 ? orderDifference : leftChapterName.localeCompare(rightChapterName, 'zh-Hans-CN');
+}
+
 export const PRACTICE_MODE_VALUES = [
   'sequential',
   'random',

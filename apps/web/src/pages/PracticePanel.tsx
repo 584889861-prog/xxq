@@ -77,11 +77,13 @@ import {
 import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
 import {
   createMemorizeDefaultSelectedAnswers,
+  createPracticeFilterOptions,
   createPracticeTypeFilterSummary,
   createPracticeGroupAnswerItems,
   createPracticeProgressResetRestartExtra,
   createQuestionNavigationItems,
   createQuestionAnswerPanelDefaultActiveKeys,
+  createSpecificPracticeFilterOptions,
   createWrongAnswerAutoRevealState,
   getCorrectAnswerAutoAdvanceDelayMs,
   isQuestionTypeVisibleByPracticeTypeFilters,
@@ -93,6 +95,7 @@ import {
   shouldRevealCurrentPracticeAnswer,
   shouldRevealPracticeOptions,
   shouldRenderPracticeStatusNotice,
+  type PracticeFilterOption,
   type PracticeGroupAnswerItem,
   type PracticeQuestionNavigationItem,
 } from '../utils/practiceFlow';
@@ -112,10 +115,6 @@ type PracticeBooleanSettingKey = {
 }[keyof PracticeSettings];
 type PracticeSpeechNumberSettingKey = 'speechRate' | 'speechPitch' | 'speechVolume';
 type QuestionNavigationItem = PracticeQuestionNavigationItem;
-type PracticeFilterOption = {
-  value: string;
-  label: string;
-};
 type SpeechVoiceOption = {
   value: string;
   label: string;
@@ -3244,29 +3243,6 @@ function getPracticeModeIdentity(
     title: '综合复习',
     description: '当前队列按复习、错题、高频和掌握状态综合生成。',
   };
-}
-
-function createPracticeFilterOptions(values: string[], allLabel: string): PracticeFilterOption[] {
-  const valueCounts = values.reduce<Map<string, number>>((counts, value) => {
-    if (!value) {
-      return counts;
-    }
-    counts.set(value, (counts.get(value) ?? 0) + 1);
-    return counts;
-  }, new Map<string, number>());
-
-  return [
-    { value: PRACTICE_FILTER_ALL_VALUE, label: allLabel },
-    ...Array.from(valueCounts.entries()).map(([value, count]) => ({
-      value,
-      label: `${value} (${count})`,
-    })),
-  ];
-}
-
-function createSpecificPracticeFilterOptions(values: string[]): PracticeFilterOption[] {
-  return createPracticeFilterOptions(values, '')
-    .filter((option) => option.value !== PRACTICE_FILTER_ALL_VALUE);
 }
 
 function createRetainedPracticeFilterOptions(options: PracticeFilterOption[], activeValue: string): PracticeFilterOption[] {
