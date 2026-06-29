@@ -279,6 +279,11 @@ describe('Live2DStudyCompanion source contracts', () => {
 
     expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';");
     expect(source).not.toContain('黑丝');
+    expect(source).toMatch(/type CompanionOutfit = \{[\s\S]*?styleLabel: string;[\s\S]*?legwearHint: string;/u);
+    expect(source).toContain('live2dStudyCompanionOutfitFitNote');
+    expect(source).toContain('aria-label="当前静态服装搭配说明"');
+    expect(source).toContain('腿部搭配：{selectedOutfit.legwearLabel}');
+    expect(source).toContain('selectedOutfit.legwearHint');
     for (const [outfitId, expectedLegwearLabel] of Object.entries(COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS)) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?legwearLabel: '${expectedLegwearLabel}'`, 'u'));
 
@@ -289,8 +294,11 @@ describe('Live2DStudyCompanion source contracts', () => {
       }
     }
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwearLabel: '白色堆堆袜'/u);
+    expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白'[\s\S]*?legwearHint: '粉色短裙配白色堆堆袜/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwearLabel: '泳池光腿'/u);
+    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?styleLabel: '夏日泳池'[\s\S]*?legwearHint: '泳装保持光腿和赤足/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?legwearLabel: '粉白拖鞋'/u);
+    expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?styleLabel: '柔软睡衣'[\s\S]*?legwearHint: '睡衣用光腿和拖鞋/u);
   });
 
   it('defines a layered wardrobe with compatible clothing presets', () => {

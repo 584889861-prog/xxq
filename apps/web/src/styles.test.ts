@@ -145,6 +145,10 @@ describe('global styles', () => {
     );
     expect(styles).toMatch(/\.live2dStudyCompanionSettingItem\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u);
     expect(styles).toMatch(
+      /\.live2dStudyCompanionOutfitFitNote\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionOutfitFitNote strong/u);
+    expect(styles).toMatch(
       /\.live2dStudyCompanionBondPanel\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u,
     );
     expect(styles).toMatch(/\.live2dStudyCompanionBondTrack\s*\{[\s\S]*height:\s*6px;/u);

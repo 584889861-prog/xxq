@@ -255,6 +255,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] 季节/日常入口：`spring`、`summer`、`autumn`、`winter`、`casual` 改为分层衣柜套装入口，不再加载旧的粉色衣物叠深色袜装静态图。
 - [x] 约会装搭配：`date-outing` 使用酒红开衫、荷叶边裙、白色连裤袜和小花发饰，避免粉色系硬套深色袜装。
 - [x] 搭配说明：分层衣柜显示当前套装风格、推荐腿部和搭配理由；手动组合时也按当前上衣推荐合适袜装或光腿。
+- [x] 静态套装搭配说明：生成图套装也显示风格标签、腿部搭配和搭配原因，粉白、睡衣、泳装、运动、COS、日常外出分别按衣物语义处理，不把袜装当统一模板。
 - [x] 羁绊解锁：睡衣、日常外出、主题 COS、泳装和约会装按羁绊等级逐步开放，换装成为学习陪伴奖励。
 - [x] 解锁反馈：羁绊升级时看板娘会提示新解锁套装，羁绊面板常驻显示下一套装奖励。
 - [ ] 后续 Cubism/Live2D：Web 分层稳定后，再评估真正 Cubism/Live2D 的分层切片、物理、表情和动作成本。
@@ -288,7 +289,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] 初版衣物系统：已按用户提示词接入 `street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`、`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`、`summer-swim`、`hoodie-backpack`、`white-lolita`。
 - [x] 初版 idle 资源标准化：10 个套装 PNG 已统一为 1024 x 1024 透明背景，单文件压缩体积不超过 1,200,000 bytes。
 - [ ] 子代理生成：将 10 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。A 组：`street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`；B 组：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`；C 组：`summer-swim`、`hoodie-backpack`、`white-lolita`。
-- [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，黑色袜装只用于学院风制服，不把丝袜当默认模板。
+- [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，黑色袜装只用于学院风制服，不把袜装当默认模板，粉白衣物优先白袜或光腿。
 - [x] 透明边缘抽样门禁：测试读取 PNG alpha 通道，要求四角保持透明且主体有足够可见像素，避免把有底色、裁切过紧或空白资源接入。
 - [ ] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。
 - [ ] 姿态扩展：每个套装补齐 `q-companion-idle.png`、`q-companion-correct.png`、`q-companion-cheer.png`、`q-companion-thinking.png` 四个姿态。

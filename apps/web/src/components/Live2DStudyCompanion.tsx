@@ -46,6 +46,8 @@ type CompanionOutfit = {
   id: string;
   label: string;
   legwearLabel: string;
+  styleLabel: string;
+  legwearHint: string;
   pathPrefix: string;
   singleImagePath?: string;
   wardrobePresetId?: string;
@@ -145,6 +147,8 @@ const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: FALLBACK_COMPANION_OUTFIT_ID,
   label: '校园 Q 版',
   legwearLabel: '深色裤袜叠白袜',
+  styleLabel: '经典校园',
+  legwearHint: '这张作为备用校园图保留深色裤袜；默认会优先使用更清爽的粉白水手套装。',
   pathPrefix: '/live2d/study-companion/q-companion',
   availablePoses: COMPANION_ALL_POSES,
   type: 'static',
@@ -155,6 +159,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'spring',
     label: '春季常服',
     legwearLabel: '白色短袜',
+    styleLabel: '春日清新',
+    legwearHint: '春日浅色开衫用白色短袜提亮，不叠深色袜装。',
     pathPrefix: '',
     wardrobePresetId: 'spring-daily',
     availablePoses: COMPANION_ALL_POSES,
@@ -164,6 +170,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'summer',
     label: '夏季常服',
     legwearLabel: '白色短袜',
+    styleLabel: '夏日常服',
+    legwearHint: '夏季短袖适合白色短袜，清爽感比深色袜装更自然。',
     pathPrefix: '',
     wardrobePresetId: 'summer-daily',
     availablePoses: COMPANION_ALL_POSES,
@@ -173,6 +181,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'autumn',
     label: '秋季常服',
     legwearLabel: '红袜短靴',
+    styleLabel: '秋日暖色',
+    legwearHint: '秋季开衫用红袜短靴呼应暖色外套，不让深色袜装压住粉发和浅色上衣。',
     pathPrefix: '',
     wardrobePresetId: 'autumn-daily',
     availablePoses: COMPANION_ALL_POSES,
@@ -182,6 +192,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'winter',
     label: '冬季常服',
     legwearLabel: '米白厚袜',
+    styleLabel: '冬日保暖',
+    legwearHint: '冬装用米白厚袜和短靴保暖，避免整条腿变成沉重色块。',
     pathPrefix: '',
     wardrobePresetId: 'winter-daily',
     availablePoses: COMPANION_ALL_POSES,
@@ -191,6 +203,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'casual',
     label: '日常服',
     legwearLabel: '白色堆堆袜',
+    styleLabel: '轻松日常',
+    legwearHint: '日常粉白系就用白色堆堆袜，颜色干净也更可爱。',
     pathPrefix: '',
     wardrobePresetId: 'casual-daily',
     availablePoses: COMPANION_ALL_POSES,
@@ -200,6 +214,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'pajamas',
     label: '睡衣',
     legwearLabel: '居家光腿',
+    styleLabel: '柔软睡衣',
+    legwearHint: '睡衣用光腿和拖鞋保留软绒居家感，不加正式袜装。',
     pathPrefix: '/live2d/study-companion/outfits/pajamas/q-companion',
     availablePoses: COMPANION_ALL_POSES,
     type: 'static',
@@ -208,6 +224,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'street-sailor-pink',
     label: '粉白水手',
     legwearLabel: '白色堆堆袜',
+    styleLabel: '清爽粉白',
+    legwearHint: '粉色短裙配白色堆堆袜，颜色更干净，不让深色袜装抢视觉。',
     pathPrefix: '/live2d/study-companion/outfits/street-sailor-pink/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -217,6 +235,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'yellow-vest-uniform',
     label: '黄背心制服',
     legwearLabel: '黑色及膝袜',
+    styleLabel: '学院制服',
+    legwearHint: '黄背心和灰裙颜色稳，黑色及膝袜只用于这种制服线条。',
     pathPrefix: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -226,6 +246,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'plaid-jacket-uniform',
     label: '格纹制服',
     legwearLabel: '黑色长袜',
+    styleLabel: '深格制服',
+    legwearHint: '格纹外套偏深，黑色长袜能保持统一的学院感。',
     pathPrefix: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -235,6 +257,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'retro-garden-dress',
     label: '复古游园',
     legwearLabel: '白色短袜',
+    styleLabel: '复古园游',
+    legwearHint: '深蓝裙装用白短袜提亮，保留园游会的清爽感。',
     pathPrefix: '/live2d/study-companion/outfits/retro-garden-dress/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -244,6 +268,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'rabbit-sleepwear',
     label: '兔耳睡衣',
     legwearLabel: '粉白拖鞋',
+    styleLabel: '柔软睡衣',
+    legwearHint: '睡衣用光腿和拖鞋，袜装越少越像柔软居家状态。',
     pathPrefix: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -253,6 +279,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'retro-gym-sport',
     label: '复古运动',
     legwearLabel: '白色运动长袜',
+    styleLabel: '课后运动',
+    legwearHint: '运动服配白运动袜和室内鞋，比深色袜装更像课后陪练。',
     pathPrefix: '/live2d/study-companion/outfits/retro-gym-sport/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -262,6 +290,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'cat-chef',
     label: '猫厨甜点',
     legwearLabel: '黄白不对称长袜',
+    styleLabel: '活泼 COS',
+    legwearHint: '厨娘装用黄白错落袜呼应围裙，保持轻快 COS 感。',
     pathPrefix: '/live2d/study-companion/outfits/cat-chef/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/cat-chef/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -271,6 +301,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'summer-swim',
     label: '夏日泳池',
     legwearLabel: '泳池光腿',
+    styleLabel: '夏日泳池',
+    legwearHint: '泳装保持光腿和赤足，泳池场景不额外叠袜装。',
     pathPrefix: '/live2d/study-companion/outfits/summer-swim/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/summer-swim/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -280,6 +312,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'hoodie-backpack',
     label: '连帽外出',
     legwearLabel: '红袜短靴',
+    styleLabel: '日常出门',
+    legwearHint: '卫衣书包配红袜短靴，像出门学习的日常搭配。',
     pathPrefix: '/live2d/study-companion/outfits/hoodie-backpack/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/hoodie-backpack/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -289,6 +323,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: 'white-lolita',
     label: '白色洛丽塔',
     legwearLabel: '白色连裤袜',
+    styleLabel: '白色洛丽塔',
+    legwearHint: '白裙用白色连裤袜延续干净感，黑圆头鞋只做收边。',
     pathPrefix: '/live2d/study-companion/outfits/white-lolita/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/white-lolita/q-companion-idle.png',
     availablePoses: COMPANION_IDLE_ONLY_POSES,
@@ -298,6 +334,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: COMPANION_LAYERED_OUTFIT_ID,
     label: '分层搭配',
     legwearLabel: '按衣物自动推荐',
+    styleLabel: '自由搭配',
+    legwearHint: '切换上衣时会自动带出推荐腿部、鞋和配饰，手动调整也会提示是否顺色。',
     pathPrefix: '',
     availablePoses: COMPANION_ALL_POSES,
     type: 'layered',
@@ -306,6 +344,8 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     id: LIVE2D_COMPANION_OUTFIT_ID,
     label: 'Live2D 模型',
     legwearLabel: '模型原生',
+    styleLabel: '原生模型',
+    legwearHint: 'GPL Live2D 模型保持原生材质；原创分层套装负责后续换装搭配。',
     pathPrefix: '',
     availablePoses: COMPANION_ALL_POSES,
     type: 'live2d',
@@ -1343,6 +1383,15 @@ export function Live2DStudyCompanion({
           </label>
         ))}
       </div>
+      {selectedOutfit.type === 'static' && (
+        <div className="live2dStudyCompanionOutfitFitNote" aria-label="当前静态服装搭配说明">
+          <strong>{selectedOutfit.styleLabel}</strong>
+          <span className="live2dStudyCompanionWardrobeFitLabel">
+            腿部搭配：{selectedOutfit.legwearLabel}
+          </span>
+          <span>{selectedOutfit.legwearHint}</span>
+        </div>
+      )}
       {shouldRenderLayeredAvatar && (
         <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
           <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">

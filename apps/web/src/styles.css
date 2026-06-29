@@ -6230,6 +6230,26 @@ section {
   pointer-events: auto;
 }
 
+.live2dStudyCompanionOutfitFitNote {
+  width: min(248px, 100%);
+  display: grid;
+  gap: 2px;
+  border: 1px solid rgba(207, 230, 225, 0.9);
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #4b6676;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionOutfitFitNote strong {
+  color: #16736f;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
 .live2dStudyCompanionWardrobe {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8012,6 +8032,16 @@ section {
   border-color: rgba(125, 211, 199, 0.28);
   background: rgba(201, 121, 47, 0.16);
   color: #f4cf94;
+}
+
+.dark .live2dStudyCompanionOutfitFitNote {
+  border-color: rgba(125, 211, 199, 0.24);
+  background: rgba(23, 33, 43, 0.86);
+  color: #c4d2df;
+}
+
+.dark .live2dStudyCompanionOutfitFitNote strong {
+  color: #7dd3c7;
 }
 
 .dark .live2dStudyCompanionWardrobeFitLabel {
@@ -10814,6 +10844,10 @@ section {
   .live2dStudyCompanionSettings {
     width: min(210px, calc(100vw - 20px));
     grid-template-columns: 1fr;
+  }
+
+  .live2dStudyCompanionOutfitFitNote {
+    width: min(210px, calc(100vw - 20px));
   }
 
   .live2dStudyCompanionWardrobe {
