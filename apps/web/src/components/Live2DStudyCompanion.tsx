@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
-import { Button as AntdButton, Select } from 'antd';
+import { Button as AntdButton, Select, Switch } from 'antd';
 import type { Widget } from 'l2d-widget';
 import {
   COMPANION_ACTIONS,
@@ -23,6 +23,8 @@ import {
 
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
 type CompanionMotionStateId = 'idle' | 'feed' | 'pet' | 'sleep' | 'coax' | 'encourage' | 'celebrate' | 'comfort';
+type CompanionSettingId = 'dialog' | 'randomPrompt' | 'motion';
+type CompanionSettings = Record<CompanionSettingId, boolean>;
 type CompanionOutfitType = 'static' | 'live2d' | 'layered';
 type CompanionWardrobeSlotId = 'hair' | 'top' | 'bottom' | 'legwear' | 'shoes' | 'accessory';
 type CompanionWardrobeSelection = Record<CompanionWardrobeSlotId, string>;
@@ -50,6 +52,11 @@ type CompanionWardrobeSlot = {
   label: string;
   options: readonly CompanionWardrobeOption[];
 };
+type CompanionSettingOption = {
+  id: CompanionSettingId;
+  label: string;
+  description: string;
+};
 
 export type Live2DStudyCompanionProps = {
   enabled: boolean;
@@ -64,6 +71,7 @@ const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
 const COMPANION_WARDROBE_STORAGE_KEY = 'xqq-study.live2d-companion-wardrobe';
 const COMPANION_BOND_STORAGE_KEY = 'xqq-study.live2d-companion-bond';
+const COMPANION_SETTINGS_STORAGE_KEY = 'xqq-study.live2d-companion-settings';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
 const FALLBACK_COMPANION_OUTFIT_ID = 'school-q';
@@ -71,6 +79,17 @@ const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
 const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
 const COMPANION_FEEDBACK_MOTION_DURATION_MS = 3_200;
+const DEFAULT_COMPANION_SETTINGS: CompanionSettings = {
+  dialog: true,
+  randomPrompt: true,
+  motion: true,
+};
+const COMPANION_SETTING_IDS: readonly CompanionSettingId[] = ['dialog', 'randomPrompt', 'motion'];
+const COMPANION_SETTING_OPTIONS: readonly CompanionSettingOption[] = [
+  { id: 'dialog', label: '台词', description: '点击、答题和互动时显示台词' },
+  { id: 'randomPrompt', label: '陪伴提醒', description: '学习中定时发一句鼓励' },
+  { id: 'motion', label: '动效', description: '播放呼吸、摆手和答题反馈动画' },
+];
 const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
   hair: 'pink-bob',
   top: 'pink-sailor',
@@ -348,6 +367,7 @@ export function Live2DStudyCompanion({
   const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
   const [selectedWardrobe, setSelectedWardrobe] = useState(() => readWardrobeStorage());
   const [companionBondState, setCompanionBondState] = useState(() => readBondStorage());
+  const [companionSettings, setCompanionSettings] = useState(() => readCompanionSettings());
   const [elapsedStudyMinutes, setElapsedStudyMinutes] = useState(0);
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
@@ -383,15 +403,19 @@ export function Live2DStudyCompanion({
     lastFeedback,
   ]);
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
-  const companionMotionState = resolveCompanionMotionState(
-    companionActionState.activeActionId,
-    feedbackMotionState,
-  );
+  const companionMotionState = companionSettings.motion
+    ? resolveCompanionMotionState(companionActionState.activeActionId, feedbackMotionState)
+    : 'idle';
+  const companionActionVisualState = companionSettings.motion
+    ? companionActionState.activeActionId ?? 'idle'
+    : 'idle';
   const companionFallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
     : companionFallbackImagePath;
-  const companionMessage = transientDialog?.text ?? createCompanionMessage(dialogContext);
+  const companionMessage = companionSettings.dialog
+    ? transientDialog?.text ?? createCompanionMessage(dialogContext)
+    : '';
   const shouldLoadLive2D = enabled
     && isVisible
     && selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID;
@@ -419,12 +443,21 @@ export function Live2DStudyCompanion({
   }, [companionBondState]);
 
   useEffect(() => {
+    writeTextStorage(COMPANION_SETTINGS_STORAGE_KEY, JSON.stringify(companionSettings));
+  }, [companionSettings]);
+
+  useEffect(() => {
     if (lastFeedback !== 'idle') {
       setTransientDialog(null);
     }
   }, [correctStreak, lastFeedback]);
 
   useEffect(() => {
+    if (!companionSettings.motion) {
+      setFeedbackMotionState('idle');
+      return undefined;
+    }
+
     const nextFeedbackMotionState = resolveFeedbackMotionState(lastFeedback);
     if (nextFeedbackMotionState === 'idle' || typeof window === 'undefined') {
       setFeedbackMotionState(nextFeedbackMotionState);
@@ -436,7 +469,7 @@ export function Live2DStudyCompanion({
       setFeedbackMotionState(nextFeedbackMotionState);
     });
     return () => window.cancelAnimationFrame(animationFrameId);
-  }, [answeredCount, lastFeedback]);
+  }, [answeredCount, companionSettings.motion, lastFeedback]);
 
   useEffect(() => {
     if (feedbackMotionState === 'idle' || typeof window === 'undefined') {
@@ -506,7 +539,14 @@ export function Live2DStudyCompanion({
   }, [transientDialog]);
 
   useEffect(() => {
-    if (!enabled || !isVisible || !isActive || typeof window === 'undefined') {
+    if (
+      !enabled
+      || !isVisible
+      || !isActive
+      || !companionSettings.dialog
+      || !companionSettings.randomPrompt
+      || typeof window === 'undefined'
+    ) {
       return undefined;
     }
 
@@ -515,7 +555,7 @@ export function Live2DStudyCompanion({
     }, COMPANION_RANDOM_MESSAGE_INTERVAL_MS);
 
     return () => window.clearInterval(intervalId);
-  }, [enabled, isActive, isVisible]);
+  }, [companionSettings.dialog, companionSettings.randomPrompt, enabled, isActive, isVisible]);
 
   useEffect(() => {
     if (!companionActionState.activeActionId || typeof window === 'undefined') {
@@ -593,6 +633,10 @@ export function Live2DStudyCompanion({
   }, [shouldLoadLive2D]);
 
   function showCompanionDialog(source: CompanionDialogSource): void {
+    if (!companionSettings.dialog) {
+      return;
+    }
+
     dialogSeedRef.current += 1;
     setTransientDialog({
       id: dialogSeedRef.current,
@@ -601,6 +645,10 @@ export function Live2DStudyCompanion({
   }
 
   function showCompanionDialogText(text: string): void {
+    if (!companionSettings.dialog) {
+      return;
+    }
+
     dialogSeedRef.current += 1;
     setTransientDialog({
       id: dialogSeedRef.current,
@@ -629,6 +677,19 @@ export function Live2DStudyCompanion({
     setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
   }
 
+  function handleCompanionSettingChange(settingId: CompanionSettingId, checked: boolean): void {
+    setCompanionSettings((currentSettings) => ({
+      ...currentSettings,
+      [settingId]: checked,
+    }));
+    if (settingId === 'dialog' && !checked) {
+      setTransientDialog(null);
+    }
+    if (settingId === 'motion' && !checked) {
+      setFeedbackMotionState('idle');
+    }
+  }
+
   if (!enabled) {
     return null;
   }
@@ -651,13 +712,14 @@ export function Live2DStudyCompanion({
 
   return (
     <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
-      <div className="live2dStudyCompanionTip">{companionMessage}</div>
+      {companionSettings.dialog && <div className="live2dStudyCompanionTip">{companionMessage}</div>}
       <AntdButton
         className="live2dStudyCompanionCanvas"
         type="text"
         aria-label="和看板娘说话"
-        data-companion-action={companionActionState.activeActionId ?? 'idle'}
+        data-companion-action={companionActionVisualState}
         data-companion-motion={companionMotionState}
+        data-companion-motion-enabled={companionSettings.motion}
         onClick={() => showCompanionDialog('tap')}
       >
         {shouldRenderLayeredAvatar ? (
@@ -713,6 +775,19 @@ export function Live2DStudyCompanion({
         >
           隐藏
         </AntdButton>
+      </div>
+      <div className="live2dStudyCompanionSettings" aria-label="看板娘设置">
+        {COMPANION_SETTING_OPTIONS.map((setting) => (
+          <label className="live2dStudyCompanionSettingItem" key={setting.id} title={setting.description}>
+            <span>{setting.label}</span>
+            <Switch
+              aria-label={`切换看板娘${setting.label}`}
+              size="small"
+              checked={companionSettings[setting.id]}
+              onChange={(checked) => handleCompanionSettingChange(setting.id, checked)}
+            />
+          </label>
+        ))}
       </div>
       {shouldRenderLayeredAvatar && (
         <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
@@ -905,6 +980,24 @@ function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeS
   }, DEFAULT_COMPANION_WARDROBE_SELECTION);
 }
 
+function normalizeCompanionSettings(value: unknown): CompanionSettings {
+  if (!value || typeof value !== 'object') {
+    return DEFAULT_COMPANION_SETTINGS;
+  }
+
+  const storedSettings = value as Partial<Record<CompanionSettingId, unknown>>;
+  return COMPANION_SETTING_IDS.reduce<CompanionSettings>((settings, settingId) => {
+    const storedSettingValue = storedSettings[settingId];
+    if (typeof storedSettingValue !== 'boolean') {
+      return settings;
+    }
+    return {
+      ...settings,
+      [settingId]: storedSettingValue,
+    };
+  }, DEFAULT_COMPANION_SETTINGS);
+}
+
 function readBooleanStorage(key: string, fallbackValue: boolean): boolean {
   if (typeof window === 'undefined') {
     return fallbackValue;
@@ -940,6 +1033,18 @@ function readWardrobeStorage(): CompanionWardrobeSelection {
     return storedValue ? normalizeCompanionWardrobeSelection(JSON.parse(storedValue)) : DEFAULT_COMPANION_WARDROBE_SELECTION;
   } catch {
     return DEFAULT_COMPANION_WARDROBE_SELECTION;
+  }
+}
+
+function readCompanionSettings(): CompanionSettings {
+  if (typeof window === 'undefined') {
+    return DEFAULT_COMPANION_SETTINGS;
+  }
+  try {
+    const storedValue = window.localStorage.getItem(COMPANION_SETTINGS_STORAGE_KEY);
+    return storedValue ? normalizeCompanionSettings(JSON.parse(storedValue)) : DEFAULT_COMPANION_SETTINGS;
+  } catch {
+    return DEFAULT_COMPANION_SETTINGS;
   }
 }
 

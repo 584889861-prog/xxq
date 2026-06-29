@@ -5247,6 +5247,12 @@ section {
   animation: live2dCompanionComfort 980ms ease-in-out 1;
 }
 
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] img {
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
 .live2dStudyCompanionLayeredAvatar {
   position: relative;
   width: min(184px, 42vw);
@@ -5785,6 +5791,14 @@ section {
   border-bottom-width: 2px;
 }
 
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionLayeredAvatar,
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionLayeredSkeleton,
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionLayerEye {
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
 .live2dStudyCompanionLiveStatus {
   border: 1px solid #cfe6e1;
   border-radius: 999px;
@@ -5806,6 +5820,36 @@ section {
 
 .live2dStudyCompanionActions .ant-btn {
   min-width: 52px;
+}
+
+.live2dStudyCompanionSettings {
+  width: min(248px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionSettingItem {
+  min-width: 0;
+  min-height: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(207, 230, 225, 0.88);
+  border-radius: 8px;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #435366;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.live2dStudyCompanionSettingItem span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .live2dStudyCompanionControls {
@@ -7447,6 +7491,12 @@ section {
   background: rgba(23, 33, 43, 0.94);
   color: #d8e3ec;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+}
+
+.dark .live2dStudyCompanionSettingItem {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.88);
+  color: #d8e3ec;
 }
 
 .dark .speechSettingsHeader span,
@@ -10234,6 +10284,11 @@ section {
 
   .live2dStudyCompanionActions {
     max-width: 210px;
+  }
+
+  .live2dStudyCompanionSettings {
+    width: min(210px, calc(100vw - 20px));
+    grid-template-columns: 1fr;
   }
 
   .live2dStudyCompanionWardrobe {

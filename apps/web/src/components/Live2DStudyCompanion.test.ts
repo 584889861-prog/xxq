@@ -50,6 +50,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("xqq-study.live2d-companion-outfit");
     expect(source).toContain("xqq-study.live2d-companion-wardrobe");
     expect(source).toContain("xqq-study.live2d-companion-bond");
+    expect(source).toContain("xqq-study.live2d-companion-settings");
     expect(source).toContain('widget.destroy()');
   });
 
@@ -73,7 +74,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('COMPANION_ACTIONS');
     expect(source).toContain('triggerCompanionAction');
     expect(source).toContain('live2dStudyCompanionActions');
-    expect(source).toContain("data-companion-action={companionActionState.activeActionId ?? 'idle'}");
+    expect(source).toContain('companionActionVisualState');
+    expect(source).toContain('data-companion-action={companionActionVisualState}');
     expect(source).toContain('type CompanionMotionStateId');
     expect(source).toContain('resolveCompanionMotionState');
     expect(source).toContain('COMPANION_FEEDBACK_MOTION_DURATION_MS');
@@ -100,6 +102,25 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/lastFeedback === 'wrong'[\s\S]*return 'comfort'/u);
     expect(source).toMatch(/activeActionId[\s\S]*return activeActionId/u);
     expect(source).toMatch(/window\.setTimeout\(\(\) => \{[\s\S]*setFeedbackMotionState\('idle'\)/u);
+  });
+
+  it('persists companion settings and gates dialog, reminders, and motion', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain("type CompanionSettingId = 'dialog' | 'randomPrompt' | 'motion'");
+    expect(source).toContain('type CompanionSettings = Record<CompanionSettingId, boolean>');
+    expect(source).toContain('const DEFAULT_COMPANION_SETTINGS: CompanionSettings');
+    expect(source).toContain('const COMPANION_SETTING_OPTIONS');
+    expect(source).toContain('readCompanionSettings()');
+    expect(source).toContain('writeTextStorage(COMPANION_SETTINGS_STORAGE_KEY, JSON.stringify(companionSettings))');
+    expect(source).toContain('handleCompanionSettingChange');
+    expect(source).toContain('aria-label="看板娘设置"');
+    expect(source).toContain('className="live2dStudyCompanionSettings"');
+    expect(source).toContain("aria-label={`切换看板娘${setting.label}`}");
+    expect(source).toContain('data-companion-motion-enabled={companionSettings.motion}');
+    expect(source).toMatch(/if \(!companionSettings\.dialog\)[\s\S]*return;/u);
+    expect(source).toMatch(/!companionSettings\.randomPrompt/u);
+    expect(source).toMatch(/companionSettings\.motion[\s\S]*resolveCompanionMotionState/u);
   });
 
   it('persists affection progress and unlocks story dialog from study and interactions', () => {
