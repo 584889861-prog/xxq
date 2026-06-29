@@ -80,6 +80,12 @@ type CompanionCubismEvaluationItem = {
   label: string;
   status: string;
 };
+type CompanionPoseGenerationBatch = {
+  id: string;
+  label: string;
+  outfitIds: readonly string[];
+  focus: string;
+};
 type CompanionWardrobeRewardSummary = {
   nextHint: string;
   unlockedRewardCount: number;
@@ -155,6 +161,27 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
 };
 const COMPANION_ALL_POSES: readonly CompanionPose[] = ['idle', 'correct', 'cheer', 'thinking'];
 const COMPANION_IDLE_ONLY_POSES: readonly CompanionPose[] = ['idle'];
+const COMPANION_POSE_GENERATION_MISSING_POSES: readonly CompanionPose[] = ['correct', 'cheer', 'thinking'];
+const COMPANION_POSE_GENERATION_BATCHES: readonly CompanionPoseGenerationBatch[] = [
+  {
+    id: 'batch-a',
+    label: 'A 组',
+    outfitIds: ['street-sailor-pink', 'yellow-vest-uniform', 'plaid-jacket-uniform', 'retro-garden-dress'],
+    focus: '校服与复古套装，粉白优先白袜，学院风再使用深色袜装。',
+  },
+  {
+    id: 'batch-b',
+    label: 'B 组',
+    outfitIds: ['rabbit-sleepwear', 'retro-gym-sport', 'cat-chef'],
+    focus: '睡衣、运动和 COS 按场景生成腿部搭配，不套统一袜装模板。',
+  },
+  {
+    id: 'batch-c',
+    label: 'C 组',
+    outfitIds: ['summer-swim', 'hoodie-backpack', 'white-lolita'],
+    focus: '泳装、日常外出和白裙先守住服装语义，泳池保持光腿。',
+  },
+];
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: FALLBACK_COMPANION_OUTFIT_ID,
   label: '校园 Q 版',
@@ -892,6 +919,14 @@ export function Live2DStudyCompanion({
     () => resolveCompanionRecommendedLegwearOption(selectedWardrobe),
     [selectedWardrobe],
   );
+  const selectedPoseGenerationBatch = useMemo(
+    () => resolveCompanionPoseGenerationBatch(selectedOutfit.id),
+    [selectedOutfit.id],
+  );
+  const selectedPoseGenerationStatus = useMemo(
+    () => createCompanionPoseGenerationStatus(selectedOutfit),
+    [selectedOutfit],
+  );
   const dialogContext = useMemo<CompanionDialogContext>(() => ({
     answeredCount,
     affectionLevel: companionBondState.affectionLevel,
@@ -1416,6 +1451,22 @@ export function Live2DStudyCompanion({
           <span>{selectedOutfit.legwearHint}</span>
         </div>
       )}
+      {selectedOutfit.type === 'static' && selectedOutfit.availablePoses.length < COMPANION_ALL_POSES.length && (
+        <div className="live2dStudyCompanionPoseQueue" aria-label="看板娘姿态资源队列">
+          <strong>姿态资源队列</strong>
+          <span>{selectedPoseGenerationStatus}</span>
+          {selectedPoseGenerationBatch && (
+            <small>
+              {selectedPoseGenerationBatch.label}：{selectedPoseGenerationBatch.focus}
+            </small>
+          )}
+          <div className="live2dStudyCompanionPoseQueueList" aria-hidden="true">
+            {COMPANION_POSE_GENERATION_MISSING_POSES.map((pose) => (
+              <b className="live2dStudyCompanionPoseQueueLabel" key={pose}>{pose}</b>
+            ))}
+          </div>
+        </div>
+      )}
       {shouldRenderLayeredAvatar && (
         <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
           <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
@@ -1601,6 +1652,19 @@ function createCompanionOutfitPoseCoverageLabel(outfit: CompanionOutfit): string
   return outfit.availablePoses.length === COMPANION_ALL_POSES.length
     ? poseCoverageLabel
     : `${poseCoverageLabel}，缺图自动回退`;
+}
+
+function resolveCompanionPoseGenerationBatch(outfitId: string): CompanionPoseGenerationBatch | undefined {
+  return COMPANION_POSE_GENERATION_BATCHES.find((batch) => batch.outfitIds.includes(outfitId));
+}
+
+function createCompanionPoseGenerationStatus(outfit: CompanionOutfit): string {
+  if (outfit.availablePoses.length >= COMPANION_ALL_POSES.length) {
+    return `姿态资源 ${outfit.availablePoses.length}/${COMPANION_ALL_POSES.length}，已接入四姿态。`;
+  }
+
+  const missingPoseLabels = COMPANION_ALL_POSES.filter((pose) => !outfit.availablePoses.includes(pose)).join(' / ');
+  return `姿态资源 ${outfit.availablePoses.length}/${COMPANION_ALL_POSES.length}，待补 ${missingPoseLabels}。`;
 }
 
 function createCompanionWardrobeOption(option: CompanionWardrobeOption): { value: string; label: string } {

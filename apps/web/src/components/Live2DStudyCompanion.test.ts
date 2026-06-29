@@ -274,6 +274,28 @@ describe('Live2DStudyCompanion source contracts', () => {
     }
   });
 
+  it('tracks pose generation batches for idle-only outfit resources', () => {
+    const source = readFileSync(companionPath, 'utf8');
+    const plan = readFileSync(companionPlanningDocumentPath, 'utf8');
+
+    expect(source).toContain('type CompanionPoseGenerationBatch = {');
+    expect(source).toContain('const COMPANION_POSE_GENERATION_MISSING_POSES');
+    expect(source).toContain('const COMPANION_POSE_GENERATION_BATCHES');
+    expect(source).toContain('resolveCompanionPoseGenerationBatch(selectedOutfit.id)');
+    expect(source).toContain('createCompanionPoseGenerationStatus(selectedOutfit)');
+    expect(source).toContain('live2dStudyCompanionPoseQueue');
+    expect(source).toContain('aria-label="看板娘姿态资源队列"');
+    for (const requiredBatchLabel of ['A 组', 'B 组', 'C 组']) {
+      expect(source).toContain(requiredBatchLabel);
+      expect(plan).toContain(requiredBatchLabel);
+    }
+    for (const requiredPose of ['correct', 'cheer', 'thinking']) {
+      expect(source).toContain(requiredPose);
+    }
+    expect(plan).toContain('姿态生成队列');
+    expect(plan).toContain('待补 correct / cheer / thinking');
+  });
+
   it('keeps generated outfit legwear matched to each clothing style', () => {
     const source = readFileSync(companionPath, 'utf8');
 

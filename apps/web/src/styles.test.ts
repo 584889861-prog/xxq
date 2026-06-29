@@ -158,6 +158,13 @@ describe('global styles', () => {
       /\.live2dStudyCompanionCubismPanel li\s*\{[\s\S]*grid-template-columns:\s*auto minmax\(0, 1fr\);/u,
     );
     expect(styles).toMatch(
+      /\.live2dStudyCompanionPoseQueue\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionPoseQueueList\s*\{[\s\S]*display:\s*flex;[\s\S]*flex-wrap:\s*wrap;/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionPoseQueueLabel\s*\{[\s\S]*border-radius:\s*999px;/u);
+    expect(styles).toMatch(
       /\.live2dStudyCompanionBondPanel\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u,
     );
     expect(styles).toMatch(/\.live2dStudyCompanionBondTrack\s*\{[\s\S]*height:\s*6px;/u);
