@@ -69,6 +69,12 @@ export type CompanionStoryArchiveItem = {
   lockedHint: string;
   unlocked: boolean;
 };
+export type CompanionConversationReplyId = 'encourage' | 'comfort' | 'celebrate' | 'next-goal' | 'story';
+export type CompanionConversationReply = {
+  id: CompanionConversationReplyId;
+  label: string;
+  dialogSource: CompanionDialogSource;
+};
 
 type CompanionDialogGroup =
   | 'idle'
@@ -468,6 +474,22 @@ export function createCompanionStudyRecap(context: CompanionDialogContext): Comp
   };
 }
 
+export function createCompanionConversationReplies(context: CompanionDialogContext): CompanionConversationReply[] {
+  return [
+    createCompanionPrimaryConversationReply(context),
+    {
+      id: 'next-goal',
+      label: '看看下一小目标',
+      dialogSource: 'studyPrompt',
+    },
+    {
+      id: 'story',
+      label: '讲一句小剧情',
+      dialogSource: 'story',
+    },
+  ];
+}
+
 export function createInitialCompanionActionState(): CompanionActionState {
   return {
     activeActionId: null,
@@ -548,6 +570,28 @@ export function selectCompanionDialogLine(
   const dialogLines = COMPANION_DIALOG_LIBRARY[dialogGroup];
   const selectedLine = dialogLines[Math.abs(seed) % dialogLines.length] ?? createCompanionMessage(context);
   return formatCompanionDialogLine(selectedLine, context);
+}
+
+function createCompanionPrimaryConversationReply(context: CompanionDialogContext): CompanionConversationReply {
+  if (context.lastFeedback === 'wrong') {
+    return {
+      id: 'comfort',
+      label: '陪我拆错题',
+      dialogSource: 'comfort',
+    };
+  }
+  if (context.lastFeedback === 'correct' || context.correctStreak >= COMPANION_STREAK_REWARD_STEP) {
+    return {
+      id: 'celebrate',
+      label: '夸我一下',
+      dialogSource: 'celebrate',
+    };
+  }
+  return {
+    id: 'encourage',
+    label: '再鼓励我',
+    dialogSource: 'encourage',
+  };
 }
 
 function resolveCompanionDialogGroup(

@@ -230,7 +230,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 ## 台词与陪伴核心
 
 - [x] 台词库：`live2dStudyCompanionDialog.ts` 维护 `COMPANION_DIALOG_LIBRARY`，覆盖点击、学习提醒、答对、答错、投喂、摸头、睡觉、撒娇、鼓励、庆祝、安慰和剧情。
-- [x] 点击对话：点击看板娘触发 `tap` 台词，使用当前答题数、连对数、学习时长和好感等级格式化文本。
+- [x] 点击对话：点击看板娘触发 `tap` 台词，使用当前答题数、连对数、学习时长和好感等级格式化文本；同时显示三枚本地接话按钮，按答题状态切换“陪我拆错题 / 夸我一下 / 再鼓励我”、下一小目标和小剧情。
 - [x] 随机学习陪伴消息：`COMPANION_RANDOM_MESSAGE_INTERVAL_MS` 定时触发 `studyPrompt`，避免压力型倒计时。
 - [x] 答题状态触发台词：答对走 `correct` / `celebrate`，答错走 `wrong` / `comfort`，连对走 `streak`。
 - [x] 冷却时间：互动动作使用 `cooldownUntilByActionId`，重复点击显示剩余秒数。

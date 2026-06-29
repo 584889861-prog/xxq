@@ -141,6 +141,12 @@ describe('global styles', () => {
       /\.live2dStudyCompanionActions\s*\{[\s\S]*display:\s*flex;[\s\S]*flex-wrap:\s*wrap;[\s\S]*pointer-events:\s*auto;/u,
     );
     expect(styles).toMatch(
+      /\.live2dStudyCompanionConversation\s*\{[\s\S]*display:\s*grid;[\s\S]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionConversation \.ant-btn\s*\{[\s\S]*min-width:\s*0;[\s\S]*white-space:\s*normal;/u,
+    );
+    expect(styles).toMatch(
       /\.live2dStudyCompanionSettings\s*\{[\s\S]*display:\s*grid;[\s\S]*pointer-events:\s*auto;/u,
     );
     expect(styles).toMatch(/\.live2dStudyCompanionSettingItem\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u);

@@ -7,6 +7,7 @@ import {
   COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
   COMPANION_TRANSIENT_MESSAGE_DURATION_MS,
   createCompanionBondSummary,
+  createCompanionConversationReplies,
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
@@ -950,6 +951,10 @@ export function Live2DStudyCompanion({
     () => createCompanionStudyRecap(dialogContext),
     [dialogContext],
   );
+  const companionConversationReplies = useMemo(
+    () => createCompanionConversationReplies(dialogContext),
+    [dialogContext],
+  );
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionMotionState = companionSettings.motion
     ? resolveCompanionMotionState(companionActionState.activeActionId, feedbackMotionState)
@@ -1251,6 +1256,10 @@ export function Live2DStudyCompanion({
     showCompanionDialog(interactionResult.definition?.dialogSource ?? 'encourage');
   }
 
+  function handleCompanionConversationReply(dialogSource: CompanionDialogSource): void {
+    showCompanionDialog(dialogSource);
+  }
+
   function handleCompanionOutfitChange(outfitId: string): void {
     const nextOutfit = resolveCompanionOutfit(outfitId);
     const outfitWardrobePreset = resolveCompanionOutfitWardrobePreset(nextOutfit);
@@ -1365,6 +1374,21 @@ export function Live2DStudyCompanion({
           </AntdButton>
         ))}
       </div>
+      {companionSettings.dialog && (
+        <div className="live2dStudyCompanionConversation" aria-label="看板娘对话选项">
+          {companionConversationReplies.map((reply) => (
+            <AntdButton
+              key={reply.id}
+              size="small"
+              autoInsertSpace={false}
+              aria-label={`对看板娘说：${reply.label}`}
+              onClick={() => handleCompanionConversationReply(reply.dialogSource)}
+            >
+              {reply.label}
+            </AntdButton>
+          ))}
+        </div>
+      )}
       <div className="live2dStudyCompanionStudyRecap" aria-label="看板娘学习回顾">
         <span>{companionStudyRecap.elapsedLabel}</span>
         <span>{companionStudyRecap.answeredLabel}</span>

@@ -184,12 +184,17 @@ describe('Live2DStudyCompanion source contracts', () => {
 
     expect(source).toContain('createCompanionMessage');
     expect(source).toContain('createInitialCompanionBondState');
+    expect(source).toContain('createCompanionConversationReplies');
     expect(source).toContain('selectCompanionDialogLine');
     expect(source).toContain('updateCompanionBondForAction');
     expect(source).toContain('updateCompanionBondForStudyProgress');
     expect(source).toContain("showCompanionDialog('studyPrompt')");
     expect(source).toContain("showCompanionDialog('tap')");
     expect(source).toContain('aria-label="和看板娘说话"');
+    expect(source).toContain('companionConversationReplies.map((reply)');
+    expect(source).toContain('aria-label="看板娘对话选项"');
+    expect(source).toContain('aria-label={`对看板娘说：${reply.label}`}');
+    expect(source).toContain('onClick={() => handleCompanionConversationReply(reply.dialogSource)}');
     expect(source).toContain('answeredCount');
     expect(source).toContain('correctStreak');
     expect(source).toContain('elapsedStudyMinutes');

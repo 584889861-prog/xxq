@@ -5,6 +5,7 @@ import {
   COMPANION_DIALOG_SAFE_TONE,
   COMPANION_STORY_TOTAL_COUNT,
   createCompanionBondSummary,
+  createCompanionConversationReplies,
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
@@ -93,6 +94,47 @@ describe('live2d study companion dialog', () => {
 
     expect(selectCompanionDialogLine('tap', context, 0)).toBe('我在呢。要不要再做一题给我看看？');
     expect(selectCompanionDialogLine('studyPrompt', context, 1)).toBe('你已经推进 6 题了，这不是一点点进度。');
+  });
+
+  it('creates safe click conversation replies from the current study context', () => {
+    const steadyReplies = createCompanionConversationReplies({
+      answeredCount: 6,
+      correctStreak: 1,
+      elapsedStudyMinutes: 12,
+      affectionLevel: 2,
+      isActive: true,
+      lastFeedback: 'idle',
+    });
+
+    expect(steadyReplies).toHaveLength(3);
+    expect(steadyReplies.map((reply) => reply.id)).toEqual(['encourage', 'next-goal', 'story']);
+    expect(steadyReplies[0]).toMatchObject({
+      label: '再鼓励我',
+      dialogSource: 'encourage',
+    });
+    expect(steadyReplies[1]).toMatchObject({
+      label: '看看下一小目标',
+      dialogSource: 'studyPrompt',
+    });
+    expect(steadyReplies[2]).toMatchObject({
+      label: '讲一句小剧情',
+      dialogSource: 'story',
+    });
+
+    const wrongReplies = createCompanionConversationReplies({
+      answeredCount: 8,
+      correctStreak: 0,
+      elapsedStudyMinutes: 16,
+      affectionLevel: 2,
+      isActive: true,
+      lastFeedback: 'wrong',
+    });
+    expect(wrongReplies[0]).toMatchObject({
+      id: 'comfort',
+      label: '陪我拆错题',
+      dialogSource: 'comfort',
+    });
+    expect(JSON.stringify([...steadyReplies, ...wrongReplies])).not.toMatch(/未成年|色情|露骨|倒计时|必须/u);
   });
 
   it('selects deterministic action and story lines', () => {

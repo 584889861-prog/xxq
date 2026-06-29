@@ -6072,6 +6072,28 @@ section {
   min-width: 52px;
 }
 
+.live2dStudyCompanionConversation {
+  width: min(248px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionConversation .ant-btn {
+  min-width: 0;
+  min-height: 34px;
+  height: auto;
+  padding: 4px 6px;
+  color: #16736f;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(207, 230, 225, 0.94);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: normal;
+}
+
 .live2dStudyCompanionStudyRecap {
   width: min(248px, 100%);
   display: grid;
@@ -8208,6 +8230,12 @@ section {
 
 .dark .live2dStudyCompanionStoryArchiveItem small {
   color: #9fb1c3;
+}
+
+.dark .live2dStudyCompanionConversation .ant-btn {
+  color: #7dd3c7;
+  background: rgba(17, 24, 32, 0.9);
+  border-color: rgba(125, 211, 199, 0.28);
 }
 
 .dark .live2dStudyCompanionWardrobePresets .ant-btn {
