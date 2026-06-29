@@ -6250,6 +6250,64 @@ section {
   line-height: 1.25;
 }
 
+.live2dStudyCompanionCubismPanel {
+  width: min(248px, 100%);
+  display: grid;
+  gap: 5px;
+  border: 1px solid rgba(207, 230, 225, 0.9);
+  border-radius: 6px;
+  padding: 7px 8px;
+  background: rgba(248, 251, 253, 0.9);
+  color: #4b6676;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionCubismPanel strong {
+  color: #16736f;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.live2dStudyCompanionCubismPanel > span {
+  color: #617083;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.live2dStudyCompanionCubismPanel ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live2dStudyCompanionCubismPanel li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+}
+
+.live2dStudyCompanionCubismPanel b {
+  color: #17212b;
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.live2dStudyCompanionCubismPanel small {
+  min-width: 0;
+  color: #617083;
+  font-size: 10px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
 .live2dStudyCompanionWardrobe {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8042,6 +8100,25 @@ section {
 
 .dark .live2dStudyCompanionOutfitFitNote strong {
   color: #7dd3c7;
+}
+
+.dark .live2dStudyCompanionCubismPanel {
+  border-color: rgba(125, 211, 199, 0.24);
+  background: rgba(17, 24, 32, 0.9);
+  color: #c4d2df;
+}
+
+.dark .live2dStudyCompanionCubismPanel strong {
+  color: #7dd3c7;
+}
+
+.dark .live2dStudyCompanionCubismPanel > span,
+.dark .live2dStudyCompanionCubismPanel small {
+  color: #9fb1c3;
+}
+
+.dark .live2dStudyCompanionCubismPanel b {
+  color: #e6edf3;
 }
 
 .dark .live2dStudyCompanionWardrobeFitLabel {
@@ -10847,6 +10924,10 @@ section {
   }
 
   .live2dStudyCompanionOutfitFitNote {
+    width: min(210px, calc(100vw - 20px));
+  }
+
+  .live2dStudyCompanionCubismPanel {
     width: min(210px, calc(100vw - 20px));
   }
 

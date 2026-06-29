@@ -386,6 +386,22 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('aria-label={isPresetUnlocked');
   });
 
+  it('shows a concrete Cubism production evaluation before full model work', () => {
+    const source = readFileSync(companionPath, 'utf8');
+    const plan = readFileSync(companionPlanningDocumentPath, 'utf8');
+
+    expect(source).toContain('type CompanionCubismEvaluationItem = {');
+    expect(source).toContain('const COMPANION_CUBISM_EVALUATION_ITEMS');
+    expect(source).toContain('live2dStudyCompanionCubismPanel');
+    expect(source).toContain('aria-label="Live2D 制作评估"');
+    for (const requiredEvaluationLabel of ['分层切片', '物理摆动', '表情动作', '口型同步', '阶段门槛']) {
+      expect(source).toContain(requiredEvaluationLabel);
+      expect(plan).toContain(requiredEvaluationLabel);
+    }
+    expect(plan).toContain('Cubism/Live2D 制作评估');
+    expect(plan).toContain('Web 分层稳定后再进入模型制作');
+  });
+
   it('routes seasonal and daily outfit entries to semantic layered wardrobe presets', () => {
     const source = readFileSync(companionPath, 'utf8');
 

@@ -75,6 +75,11 @@ type CompanionSettingOption = {
   label: string;
   description: string;
 };
+type CompanionCubismEvaluationItem = {
+  id: string;
+  label: string;
+  status: string;
+};
 type CompanionWardrobeRewardSummary = {
   nextHint: string;
   unlockedRewardCount: number;
@@ -127,6 +132,13 @@ const COMPANION_ACTION_VISUAL_LABELS: Record<CompanionActionId, string> = {
   coax: '撒娇',
   encourage: '加油',
 };
+const COMPANION_CUBISM_EVALUATION_ITEMS: readonly CompanionCubismEvaluationItem[] = [
+  { id: 'layer-slicing', label: '分层切片', status: '头发、表情、衣物、腿部和配饰需要独立源图' },
+  { id: 'physics', label: '物理摆动', status: '头发、袖口、裙摆和挂件需要 Cubism 参数' },
+  { id: 'expressions', label: '表情动作', status: '答对、思考、撒娇、睡觉要拆表情和动作组' },
+  { id: 'lip-sync', label: '口型同步', status: '先保留文字台词，接语音后再启用口型' },
+  { id: 'stage-gate', label: '阶段门槛', status: '四姿态资源、透明边缘和换装语义稳定后再制模' },
+];
 const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
   hair: 'pink-bob',
   top: 'pink-sailor',
@@ -1382,6 +1394,18 @@ export function Live2DStudyCompanion({
             />
           </label>
         ))}
+      </div>
+      <div className="live2dStudyCompanionCubismPanel" aria-label="Live2D 制作评估">
+        <strong>Live2D 制作评估</strong>
+        <span>Web 分层稳定后再进入模型制作。</span>
+        <ul>
+          {COMPANION_CUBISM_EVALUATION_ITEMS.map((item) => (
+            <li key={item.id}>
+              <b>{item.label}</b>
+              <small>{item.status}</small>
+            </li>
+          ))}
+        </ul>
       </div>
       {selectedOutfit.type === 'static' && (
         <div className="live2dStudyCompanionOutfitFitNote" aria-label="当前静态服装搭配说明">
