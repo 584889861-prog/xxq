@@ -1,9 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select } from 'antd';
 import type { Widget } from 'l2d-widget';
+import {
+  COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
+  COMPANION_TRANSIENT_MESSAGE_DURATION_MS,
+  createCompanionMessage,
+  selectCompanionDialogLine,
+  type CompanionDialogContext,
+  type CompanionFeedback,
+} from './live2dStudyCompanionDialog';
 
-type CompanionFeedback = 'correct' | 'wrong' | 'idle';
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
 type CompanionOutfit = {
   id: string;
@@ -95,23 +102,36 @@ export function Live2DStudyCompanion({
   const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
-  const selectedOutfit = useMemo<CompanionOutfit>(
-    () => COMPANION_OUTFITS.find((outfit) => outfit.id === selectedOutfitId) ?? DEFAULT_COMPANION_OUTFIT,
-    [selectedOutfitId],
-  );
-  const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
-  const companionImagePath = selectedOutfit.type === 'static'
-    ? createCompanionImagePath(selectedOutfit.pathPrefix, companionPose)
-    : createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
-  const companionMessage = createCompanionMessage({
+  const [transientDialog, setTransientDialog] = useState<{ id: number; text: string } | null>(null);
+  const dialogSeedRef = useRef(0);
+  const dialogContextRef = useRef<CompanionDialogContext>({
     answeredCount,
     correctStreak,
     isActive,
     lastFeedback,
   });
+  const selectedOutfit = useMemo<CompanionOutfit>(
+    () => COMPANION_OUTFITS.find((outfit) => outfit.id === selectedOutfitId) ?? DEFAULT_COMPANION_OUTFIT,
+    [selectedOutfitId],
+  );
+  const dialogContext = useMemo<CompanionDialogContext>(() => ({
+    answeredCount,
+    correctStreak,
+    isActive,
+    lastFeedback,
+  }), [answeredCount, correctStreak, isActive, lastFeedback]);
+  const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
+  const companionImagePath = selectedOutfit.type === 'static'
+    ? createCompanionImagePath(selectedOutfit.pathPrefix, companionPose)
+    : createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
+  const companionMessage = transientDialog?.text ?? createCompanionMessage(dialogContext);
   const shouldLoadLive2D = enabled
     && isVisible
     && selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID;
+
+  useEffect(() => {
+    dialogContextRef.current = dialogContext;
+  }, [dialogContext]);
 
   useEffect(() => {
     writeBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, isVisible);
@@ -121,6 +141,38 @@ export function Live2DStudyCompanion({
     writeTextStorage(COMPANION_OUTFIT_STORAGE_KEY, selectedOutfit.id);
     setImageFallbackKey((currentKey) => currentKey + 1);
   }, [selectedOutfit.id]);
+
+  useEffect(() => {
+    if (lastFeedback !== 'idle') {
+      setTransientDialog(null);
+    }
+  }, [correctStreak, lastFeedback]);
+
+  useEffect(() => {
+    if (!transientDialog || typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setTransientDialog((currentDialog) => (
+        currentDialog?.id === transientDialog.id ? null : currentDialog
+      ));
+    }, COMPANION_TRANSIENT_MESSAGE_DURATION_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [transientDialog]);
+
+  useEffect(() => {
+    if (!enabled || !isVisible || !isActive || typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      showCompanionDialog('studyPrompt');
+    }, COMPANION_RANDOM_MESSAGE_INTERVAL_MS);
+
+    return () => window.clearInterval(intervalId);
+  }, [enabled, isActive, isVisible]);
 
   useEffect(() => {
     if (!shouldLoadLive2D || typeof window === 'undefined') {
@@ -171,6 +223,14 @@ export function Live2DStudyCompanion({
     };
   }, [shouldLoadLive2D]);
 
+  function showCompanionDialog(source: 'tap' | 'studyPrompt'): void {
+    dialogSeedRef.current += 1;
+    setTransientDialog({
+      id: dialogSeedRef.current,
+      text: selectCompanionDialogLine(source, dialogContextRef.current, Date.now() + dialogSeedRef.current),
+    });
+  }
+
   if (!enabled) {
     return null;
   }
@@ -194,7 +254,12 @@ export function Live2DStudyCompanion({
   return (
     <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
       <div className="live2dStudyCompanionTip">{companionMessage}</div>
-      <div className="live2dStudyCompanionCanvas">
+      <AntdButton
+        className="live2dStudyCompanionCanvas"
+        type="text"
+        aria-label="和看板娘说话"
+        onClick={() => showCompanionDialog('tap')}
+      >
         {selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
           <img
             key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
@@ -211,7 +276,7 @@ export function Live2DStudyCompanion({
         ) : (
           <div className="live2dStudyCompanionLiveStatus">Live2D</div>
         )}
-      </div>
+      </AntdButton>
       <div className="live2dStudyCompanionControls">
         <Select
           aria-label="切换看板娘服装"
@@ -231,35 +296,6 @@ export function Live2DStudyCompanion({
       </div>
     </aside>
   );
-}
-
-function createCompanionMessage({
-  answeredCount,
-  correctStreak,
-  isActive,
-  lastFeedback,
-}: {
-  answeredCount: number;
-  correctStreak: number;
-  isActive: boolean;
-  lastFeedback: CompanionFeedback;
-}): string {
-  if (!isActive) {
-    return '选一组题，我们轻轻开始。';
-  }
-  if (lastFeedback === 'correct' && correctStreak >= 3) {
-    return `连续答对 ${correctStreak} 题，手感已经起来了。`;
-  }
-  if (lastFeedback === 'correct') {
-    return '答对了，给自己一点正反馈。';
-  }
-  if (lastFeedback === 'wrong') {
-    return '错题只是定位器，看完解析就赚到了。';
-  }
-  if (answeredCount > 0) {
-    return `已经完成 ${answeredCount} 题，节奏不错。`;
-  }
-  return '先做一题就好，我在旁边陪你。';
 }
 
 function resolveCompanionPose(isActive: boolean, lastFeedback: CompanionFeedback, correctStreak: number): CompanionPose {

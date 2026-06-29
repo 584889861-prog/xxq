@@ -5188,10 +5188,26 @@ section {
 
 .live2dStudyCompanionCanvas {
   width: 184px;
+  height: auto;
   min-height: 172px;
   display: grid;
   place-items: end center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  white-space: normal;
   pointer-events: auto;
+}
+
+.live2dStudyCompanionCanvas.ant-btn:hover,
+.live2dStudyCompanionCanvas.ant-btn:focus-visible {
+  background: transparent;
+}
+
+.live2dStudyCompanionCanvas.ant-btn:focus-visible {
+  outline: 2px solid rgba(22, 115, 111, 0.42);
+  outline-offset: 4px;
 }
 
 .live2dStudyCompanionCanvas img {
@@ -5200,6 +5216,13 @@ section {
   object-fit: contain;
   filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.22));
   user-select: none;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.live2dStudyCompanionCanvas.ant-btn:hover img,
+.live2dStudyCompanionCanvas.ant-btn:focus-visible img {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.28));
 }
 
 .live2dStudyCompanionLiveStatus {
@@ -9526,6 +9549,15 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .live2dStudyCompanionCanvas img {
+    transition: none;
+  }
+
+  .live2dStudyCompanionCanvas.ant-btn:hover img,
+  .live2dStudyCompanionCanvas.ant-btn:focus-visible img {
+    transform: none;
+  }
+
   .practiceCelebrationPiece {
     animation: none;
     opacity: 0;

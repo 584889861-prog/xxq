@@ -11,6 +11,8 @@ describe('Live2DStudyCompanion source contracts', () => {
 
     expect(source).toContain("const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';");
     expect(source).toContain('const COMPANION_OUTFITS');
+    expect(source).toContain('COMPANION_RANDOM_MESSAGE_INTERVAL_MS');
+    expect(source).toContain('COMPANION_TRANSIENT_MESSAGE_DURATION_MS');
     expect(source).toContain("q-companion-idle.png");
     expect(source).toContain("q-companion-correct.png");
     expect(source).toContain("await import('l2d-widget')");
@@ -19,14 +21,16 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('widget.destroy()');
   });
 
-  it('builds encouragement messages from practice events', () => {
+  it('connects practice events, random prompts, and click dialog', () => {
     const source = readFileSync(companionPath, 'utf8');
 
     expect(source).toContain('createCompanionMessage');
+    expect(source).toContain('selectCompanionDialogLine');
+    expect(source).toContain("showCompanionDialog('studyPrompt')");
+    expect(source).toContain("showCompanionDialog('tap')");
+    expect(source).toContain('aria-label="和看板娘说话"');
     expect(source).toContain('answeredCount');
     expect(source).toContain('correctStreak');
-    expect(source).toContain('lastFeedback === \'correct\'');
-    expect(source).toContain('lastFeedback === \'wrong\'');
-    expect(source).toContain('已经完成');
+    expect(source).toContain('lastFeedback');
   });
 });
