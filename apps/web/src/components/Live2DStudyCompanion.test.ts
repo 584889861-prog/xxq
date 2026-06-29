@@ -167,6 +167,8 @@ describe('Live2DStudyCompanion source contracts', () => {
 
     expect(source).toContain("const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';");
     expect(source).toMatch(/id: COMPANION_LAYERED_OUTFIT_ID,[\s\S]*?type: 'layered'/u);
+    expect(source).toContain('type CompanionWardrobePreset = {');
+    expect(source).toContain('const COMPANION_WARDROBE_PRESETS');
     expect(source).toContain('COMPANION_WARDROBE_SLOTS');
     expect(source).toContain("{ id: 'hair', label: '发型'");
     expect(source).toContain("{ id: 'top', label: '上衣'");
@@ -179,6 +181,18 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?defaultLegwearId: 'bare-legs'/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?defaultLegwearId: 'pool-bare-legs'/u);
     expect(source).toMatch(/if \(slotId !== 'top'\)[\s\S]*topOption.defaultLegwearId/u);
+    expect(source).toMatch(/id: 'retro-garden',[\s\S]*?defaultLegwearId: 'white-short-socks'/u);
+    expect(source).toMatch(/id: 'retro-gym-sport',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
+    expect(source).toMatch(/id: 'cat-chef',[\s\S]*?defaultLegwearId: 'yellow-mismatched-socks'/u);
+    expect(source).toMatch(/id: 'hoodie-backpack',[\s\S]*?defaultLegwearId: 'red-socks'/u);
+    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+      expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?selection:`, 'u'));
+    }
+    expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
+    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwear: 'pool-bare-legs'/u);
+    expect(source).toContain('handleWardrobePresetChange');
+    expect(source).toContain('aria-label="一键套装"');
+    expect(source).toContain('aria-label={`套用看板娘${preset.label}套装`}');
   });
 
   it('keeps each generated outfit image available for static rendering', () => {

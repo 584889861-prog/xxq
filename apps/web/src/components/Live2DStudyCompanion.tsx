@@ -28,6 +28,12 @@ type CompanionSettings = Record<CompanionSettingId, boolean>;
 type CompanionOutfitType = 'static' | 'live2d' | 'layered';
 type CompanionWardrobeSlotId = 'hair' | 'top' | 'bottom' | 'legwear' | 'shoes' | 'accessory';
 type CompanionWardrobeSelection = Record<CompanionWardrobeSlotId, string>;
+type CompanionWardrobePreset = {
+  id: string;
+  label: string;
+  description: string;
+  selection: CompanionWardrobeSelection;
+};
 type CompanionOutfit = {
   id: string;
   label: string;
@@ -79,6 +85,8 @@ const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
 const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
 const COMPANION_FEEDBACK_MOTION_DURATION_MS = 3_200;
+const WARDROBE_PRESET_MESSAGE_PREFIX = '换好了，今天穿';
+const WARDROBE_PRESET_MESSAGE_SUFFIX = '陪你刷题。';
 const DEFAULT_COMPANION_SETTINGS: CompanionSettings = {
   dialog: true,
   randomPrompt: true,
@@ -285,6 +293,15 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     defaultAccessoryId: 'school-bag',
   },
   {
+    id: 'retro-garden',
+    label: '复古园游会',
+    className: 'topRetroGarden',
+    defaultBottomId: 'navy-dress',
+    defaultLegwearId: 'white-short-socks',
+    defaultShoesId: 'loafers',
+    defaultAccessoryId: 'yellow-cloche',
+  },
+  {
     id: 'rabbit-sleepwear',
     label: '兔耳睡衣',
     className: 'topRabbitSleepwear',
@@ -294,6 +311,24 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     defaultAccessoryId: 'soft-choker',
   },
   {
+    id: 'retro-gym-sport',
+    label: '复古运动服',
+    className: 'topRetroGymSport',
+    defaultBottomId: 'sport-buruma',
+    defaultLegwearId: 'white-sport-socks',
+    defaultShoesId: 'uwabaki',
+    defaultAccessoryId: 'none',
+  },
+  {
+    id: 'cat-chef',
+    label: '猫耳厨娘',
+    className: 'topCatChef',
+    defaultBottomId: 'chef-apron-skirt',
+    defaultLegwearId: 'yellow-mismatched-socks',
+    defaultShoesId: 'yellow-flats',
+    defaultAccessoryId: 'oven-mitt',
+  },
+  {
     id: 'summer-swim',
     label: '夏日泳装',
     className: 'topSummerSwim',
@@ -301,6 +336,15 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     defaultLegwearId: 'pool-bare-legs',
     defaultShoesId: 'barefoot',
     defaultAccessoryId: 'swim-ring',
+  },
+  {
+    id: 'hoodie-backpack',
+    label: '卫衣书包',
+    className: 'topHoodieBackpack',
+    defaultBottomId: 'plaid-skirt',
+    defaultLegwearId: 'red-socks',
+    defaultShoesId: 'brown-boots',
+    defaultAccessoryId: 'school-bag',
   },
   {
     id: 'white-lolita',
@@ -316,7 +360,10 @@ const COMPANION_WARDROBE_BOTTOM_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'pink-skirt', label: '粉色短裙', className: 'bottomPinkSkirt' },
   { id: 'grey-pleated-skirt', label: '灰百褶裙', className: 'bottomGreyPleated' },
   { id: 'plaid-skirt', label: '格纹短裙', className: 'bottomPlaidSkirt' },
+  { id: 'navy-dress', label: '深蓝连衣裙', className: 'bottomNavyDress' },
   { id: 'rabbit-shorts', label: '粉色睡裤', className: 'bottomRabbitShorts' },
+  { id: 'sport-buruma', label: '复古运动短裤', className: 'bottomSportBuruma' },
+  { id: 'chef-apron-skirt', label: '厨娘围裙裙', className: 'bottomChefApronSkirt' },
   { id: 'swim-shorts', label: '泳装短裤', className: 'bottomSwimShorts' },
   { id: 'frilled-skirt', label: '荷叶边裙', className: 'bottomFrilledSkirt' },
 ];
@@ -324,24 +371,32 @@ const COMPANION_WARDROBE_LEGWEAR_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'white-loose-socks', label: '白色堆堆袜', className: 'legwearWhiteLoose' },
   { id: 'black-knee-socks', label: '黑色及膝袜', className: 'legwearBlackKnee' },
   { id: 'black-long-socks', label: '黑色长袜', className: 'legwearBlackLong' },
+  { id: 'white-short-socks', label: '白色短袜', className: 'legwearWhiteShort' },
   { id: 'bare-legs', label: '居家光腿', className: 'legwearBare' },
   { id: 'pool-bare-legs', label: '泳池光腿', className: 'legwearPoolBare' },
   { id: 'white-sport-socks', label: '白色运动袜', className: 'legwearWhiteSport' },
+  { id: 'yellow-mismatched-socks', label: '黄白错落袜', className: 'legwearYellowMismatched' },
+  { id: 'red-socks', label: '红色短袜', className: 'legwearRedSocks' },
   { id: 'white-pantyhose', label: '白色连裤袜', className: 'legwearWhitePantyhose' },
 ];
 const COMPANION_WARDROBE_SHOE_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'pink-sneakers', label: '粉色球鞋', className: 'shoesPinkSneakers' },
   { id: 'loafers', label: '棕色乐福鞋', className: 'shoesLoafers' },
   { id: 'pink-slippers', label: '粉白拖鞋', className: 'shoesPinkSlippers' },
+  { id: 'uwabaki', label: '白色室内鞋', className: 'shoesUwabaki' },
   { id: 'barefoot', label: '泳池赤足', className: 'shoesBarefoot' },
   { id: 'brown-boots', label: '棕色短靴', className: 'shoesBrownBoots' },
+  { id: 'yellow-flats', label: '黄色圆头鞋', className: 'shoesYellowFlats' },
   { id: 'black-mary-janes', label: '黑色圆头鞋', className: 'shoesBlackMaryJanes' },
 ];
 const COMPANION_WARDROBE_ACCESSORY_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'red-ribbon', label: '红色发饰', className: 'accessoryRedRibbon' },
   { id: 'red-tie', label: '红色领结', className: 'accessoryRedTie' },
   { id: 'school-bag', label: '书包', className: 'accessorySchoolBag' },
+  { id: 'yellow-cloche', label: '黄色圆帽', className: 'accessoryYellowCloche' },
   { id: 'soft-choker', label: '软绒颈饰', className: 'accessorySoftChoker' },
+  { id: 'oven-mitt', label: '隔热手套', className: 'accessoryOvenMitt' },
+  { id: 'visor-cap', label: '遮阳帽', className: 'accessoryVisorCap' },
   { id: 'swim-ring', label: '泳圈', className: 'accessorySwimRing' },
   { id: 'frilled-headband', label: '荷叶边发箍', className: 'accessoryFrilledHeadband' },
   { id: 'none', label: '无配饰', className: 'accessoryNone' },
@@ -353,6 +408,138 @@ const COMPANION_WARDROBE_SLOTS: readonly CompanionWardrobeSlot[] = [
   { id: 'legwear', label: '腿部', options: COMPANION_WARDROBE_LEGWEAR_OPTIONS },
   { id: 'shoes', label: '鞋', options: COMPANION_WARDROBE_SHOE_OPTIONS },
   { id: 'accessory', label: '配饰', options: COMPANION_WARDROBE_ACCESSORY_OPTIONS },
+];
+const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
+  {
+    id: 'street-sailor-pink',
+    label: '粉白水手',
+    description: '粉色短裙配白色堆堆袜，保持轻快明亮。',
+    selection: {
+      hair: 'pink-bob',
+      top: 'pink-sailor',
+      bottom: 'pink-skirt',
+      legwear: 'white-loose-socks',
+      shoes: 'pink-sneakers',
+      accessory: 'red-ribbon',
+    },
+  },
+  {
+    id: 'yellow-vest-uniform',
+    label: '黄背心制服',
+    description: '制服线条配黑色及膝袜，学院感更稳。',
+    selection: {
+      hair: 'side-bow',
+      top: 'yellow-vest',
+      bottom: 'grey-pleated-skirt',
+      legwear: 'black-knee-socks',
+      shoes: 'loafers',
+      accessory: 'red-tie',
+    },
+  },
+  {
+    id: 'plaid-jacket-uniform',
+    label: '格纹外套',
+    description: '深格纹外套配黑色长袜，颜色压得住。',
+    selection: {
+      hair: 'side-bow',
+      top: 'plaid-jacket',
+      bottom: 'plaid-skirt',
+      legwear: 'black-long-socks',
+      shoes: 'loafers',
+      accessory: 'school-bag',
+    },
+  },
+  {
+    id: 'retro-garden-dress',
+    label: '复古园游会',
+    description: '深蓝裙装配白短袜和圆帽，干净不沉闷。',
+    selection: {
+      hair: 'pink-bob',
+      top: 'retro-garden',
+      bottom: 'navy-dress',
+      legwear: 'white-short-socks',
+      shoes: 'loafers',
+      accessory: 'yellow-cloche',
+    },
+  },
+  {
+    id: 'rabbit-sleepwear',
+    label: '兔耳睡衣',
+    description: '睡衣用光腿和拖鞋，保留柔软居家感。',
+    selection: {
+      hair: 'rabbit-hood',
+      top: 'rabbit-sleepwear',
+      bottom: 'rabbit-shorts',
+      legwear: 'bare-legs',
+      shoes: 'pink-slippers',
+      accessory: 'soft-choker',
+    },
+  },
+  {
+    id: 'retro-gym-sport',
+    label: '复古运动',
+    description: '运动服配白运动袜和室内鞋，像课后陪练。',
+    selection: {
+      hair: 'pink-bob',
+      top: 'retro-gym-sport',
+      bottom: 'sport-buruma',
+      legwear: 'white-sport-socks',
+      shoes: 'uwabaki',
+      accessory: 'none',
+    },
+  },
+  {
+    id: 'cat-chef',
+    label: '猫耳厨娘',
+    description: '白裙黄围裙配黄白错落袜，偏活泼 COS。',
+    selection: {
+      hair: 'chef-cat',
+      top: 'cat-chef',
+      bottom: 'chef-apron-skirt',
+      legwear: 'yellow-mismatched-socks',
+      shoes: 'yellow-flats',
+      accessory: 'oven-mitt',
+    },
+  },
+  {
+    id: 'summer-swim',
+    label: '夏日泳装',
+    description: '泳装保持泳池光腿和赤足，不加多余袜装。',
+    selection: {
+      hair: 'pink-bob',
+      top: 'summer-swim',
+      bottom: 'swim-shorts',
+      legwear: 'pool-bare-legs',
+      shoes: 'barefoot',
+      accessory: 'swim-ring',
+    },
+  },
+  {
+    id: 'hoodie-backpack',
+    label: '卫衣书包',
+    description: '卫衣书包配红袜短靴，日常感更自然。',
+    selection: {
+      hair: 'side-bow',
+      top: 'hoodie-backpack',
+      bottom: 'plaid-skirt',
+      legwear: 'red-socks',
+      shoes: 'brown-boots',
+      accessory: 'school-bag',
+    },
+  },
+  {
+    id: 'white-lolita',
+    label: '白色洛丽塔',
+    description: '白裙配白色连裤袜和黑圆头鞋，整体更完整。',
+    selection: {
+      hair: 'side-bow',
+      top: 'white-lolita',
+      bottom: 'frilled-skirt',
+      legwear: 'white-pantyhose',
+      shoes: 'black-mary-janes',
+      accessory: 'frilled-headband',
+    },
+  },
 ];
 const COMPANION_IMAGE_ALT = '原创 Q 版学习看板娘';
 
@@ -677,6 +864,16 @@ export function Live2DStudyCompanion({
     setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
   }
 
+  function handleWardrobePresetChange(presetId: string): void {
+    const wardrobePreset = COMPANION_WARDROBE_PRESETS.find((preset) => preset.id === presetId);
+    if (!wardrobePreset) {
+      return;
+    }
+
+    setSelectedWardrobe({ ...wardrobePreset.selection });
+    showCompanionDialogText(`${WARDROBE_PRESET_MESSAGE_PREFIX}${wardrobePreset.label}${WARDROBE_PRESET_MESSAGE_SUFFIX}`);
+  }
+
   function handleCompanionSettingChange(settingId: CompanionSettingId, checked: boolean): void {
     setCompanionSettings((currentSettings) => ({
       ...currentSettings,
@@ -791,6 +988,19 @@ export function Live2DStudyCompanion({
       </div>
       {shouldRenderLayeredAvatar && (
         <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
+          <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
+            {COMPANION_WARDROBE_PRESETS.map((preset) => (
+              <AntdButton
+                key={preset.id}
+                size="small"
+                title={preset.description}
+                aria-label={`套用看板娘${preset.label}套装`}
+                onClick={() => handleWardrobePresetChange(preset.id)}
+              >
+                {preset.label}
+              </AntdButton>
+            ))}
+          </div>
           {COMPANION_WARDROBE_SLOTS.map((slot) => (
             <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
               <span>{slot.label}</span>

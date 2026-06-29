@@ -5481,12 +5481,31 @@ section {
     repeating-linear-gradient(90deg, #65313d 0 10px, #a14a5a 10px 16px);
 }
 
+.live2dStudyCompanionLayerTop.topRetroGarden {
+  background: linear-gradient(180deg, #263a65 0 62%, #fff4d1 62% 100%);
+}
+
 .live2dStudyCompanionLayerTop.topRabbitSleepwear {
   background: #ffdce8;
 }
 
+.live2dStudyCompanionLayerTop.topRetroGymSport {
+  background:
+    repeating-linear-gradient(90deg, #f9fbff 0 10px, #dfe8f7 10px 14px),
+    #ffffff;
+}
+
+.live2dStudyCompanionLayerTop.topCatChef {
+  border: 2px solid #fff8e8;
+  background: linear-gradient(180deg, #ffffff 0 50%, #ffd85d 50% 100%);
+}
+
 .live2dStudyCompanionLayerTop.topSummerSwim {
   background: linear-gradient(180deg, #ff9dbc 0 26%, #2d2f46 26% 72%, #ffcedc 72% 100%);
+}
+
+.live2dStudyCompanionLayerTop.topHoodieBackpack {
+  background: linear-gradient(180deg, #d9c5aa 0 58%, #7d4d38 58% 100%);
 }
 
 .live2dStudyCompanionLayerTop.topWhiteLolita {
@@ -5534,10 +5553,26 @@ section {
     #87404f;
 }
 
+.live2dStudyCompanionLayerBottom.bottomNavyDress {
+  border-radius: 8px 8px 24px 24px;
+  background: #25375f;
+}
+
 .live2dStudyCompanionLayerBottom.bottomRabbitShorts {
   height: 32px;
   border-radius: 14px 14px 16px 16px;
   background: #ffc8dc;
+}
+
+.live2dStudyCompanionLayerBottom.bottomSportBuruma {
+  height: 30px;
+  border-radius: 12px 12px 16px 16px;
+  background: #24395d;
+}
+
+.live2dStudyCompanionLayerBottom.bottomChefApronSkirt {
+  border: 2px solid #fff8e8;
+  background: linear-gradient(90deg, #ffffff 0 35%, #ffd85d 35% 65%, #ffffff 65% 100%);
 }
 
 .live2dStudyCompanionLayerBottom.bottomSwimShorts {
@@ -5608,6 +5643,12 @@ section {
   transform: translateY(-8px);
 }
 
+.live2dStudyCompanionLayerLegwear.legwearWhiteShort::before,
+.live2dStudyCompanionLayerLegwear.legwearWhiteShort::after {
+  height: 14px;
+  transform: translateY(10px);
+}
+
 .live2dStudyCompanionLayerLegwear.legwearBare::before,
 .live2dStudyCompanionLayerLegwear.legwearBare::after,
 .live2dStudyCompanionLayerLegwear.legwearPoolBare::before,
@@ -5620,6 +5661,21 @@ section {
 .live2dStudyCompanionLayerLegwear.legwearWhitePantyhose::before,
 .live2dStudyCompanionLayerLegwear.legwearWhitePantyhose::after {
   background: #fff7fb;
+}
+
+.live2dStudyCompanionLayerLegwear.legwearYellowMismatched::before {
+  background: #ffd85d;
+}
+
+.live2dStudyCompanionLayerLegwear.legwearYellowMismatched::after {
+  background: #fff8e8;
+}
+
+.live2dStudyCompanionLayerLegwear.legwearRedSocks::before,
+.live2dStudyCompanionLayerLegwear.legwearRedSocks::after {
+  height: 15px;
+  background: #d9434f;
+  transform: translateY(9px);
 }
 
 .live2dStudyCompanionLayerShoes {
@@ -5661,9 +5717,20 @@ section {
   background: #ffd6e3;
 }
 
+.live2dStudyCompanionLayerShoes.shoesUwabaki::before,
+.live2dStudyCompanionLayerShoes.shoesUwabaki::after {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
 .live2dStudyCompanionLayerShoes.shoesBarefoot::before,
 .live2dStudyCompanionLayerShoes.shoesBarefoot::after {
   background: #ffd0c5;
+}
+
+.live2dStudyCompanionLayerShoes.shoesYellowFlats::before,
+.live2dStudyCompanionLayerShoes.shoesYellowFlats::after {
+  background: #ffd85d;
 }
 
 .live2dStudyCompanionLayerShoes.shoesBlackMaryJanes::before,
@@ -5674,6 +5741,9 @@ section {
 .live2dStudyCompanionLayerAccessoryFront.accessoryRedRibbon::before,
 .live2dStudyCompanionLayerAccessoryFront.accessoryRedTie::before,
 .live2dStudyCompanionLayerAccessoryFront.accessorySoftChoker::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryYellowCloche::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryOvenMitt::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryVisorCap::before,
 .live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before {
   content: '';
   position: absolute;
@@ -5705,6 +5775,33 @@ section {
   height: 6px;
   background: #f0aac1;
   z-index: 25;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessoryYellowCloche::before {
+  left: 36px;
+  top: 12px;
+  width: 64px;
+  height: 20px;
+  background: #ffd85d;
+  z-index: 26;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessoryOvenMitt::before {
+  left: 86px;
+  top: 118px;
+  width: 18px;
+  height: 24px;
+  background: #fff5db;
+  z-index: 26;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessoryVisorCap::before {
+  left: 41px;
+  top: 18px;
+  width: 54px;
+  height: 16px;
+  background: #ff9db8;
+  z-index: 26;
 }
 
 .live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before {
@@ -5879,6 +5976,23 @@ section {
   background: rgba(255, 255, 255, 0.94);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
   pointer-events: auto;
+}
+
+.live2dStudyCompanionWardrobePresets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.live2dStudyCompanionWardrobePresets .ant-btn {
+  min-width: 0;
+  min-height: 24px;
+  border-radius: 6px;
+  padding-inline: 7px;
+  color: #315067;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .live2dStudyCompanionWardrobeField {
@@ -7496,6 +7610,12 @@ section {
 .dark .live2dStudyCompanionSettingItem {
   border-color: #2d3b48;
   background: rgba(23, 33, 43, 0.88);
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionWardrobePresets .ant-btn {
+  border-color: #2d3b48;
+  background: #17212b;
   color: #d8e3ec;
 }
 
