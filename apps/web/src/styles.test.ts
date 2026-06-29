@@ -96,6 +96,20 @@ describe('global styles', () => {
       /\.questionText img\s*\{[\s\S]*width:\s*min\(100%, 820px\);[\s\S]*cursor:\s*zoom-in;/u,
     );
     expect(styles).toMatch(/\.imageGalleryHint/u);
+    expect(styles).toMatch(
+      /\.questionImagePreview \.ant-image-preview-mask\s*\{\s*background:\s*rgba\(15, 23, 32, 0\.94\);/u,
+    );
+    expect(styles).toMatch(
+      /\.questionImagePreviewWheelBoundary\s*\{[\s\S]*overscroll-behavior:\s*contain;/u,
+    );
+  });
+
+  it('preserves explicit line breaks in question stems', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.questionText > div\s*\{[\s\S]*white-space:\s*pre-wrap;/u,
+    );
   });
 
   it('keeps exam presets and stats actions close to their explanations', () => {
@@ -134,6 +148,21 @@ describe('global styles', () => {
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*none;/u,
+    );
+  });
+
+  it('keeps practice question type colors as subtle corner badges', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.questionNumberButton::before\s*\{[\s\S]*top:\s*0;[\s\S]*right:\s*0;[\s\S]*border-width:\s*0 9px 9px 0;[\s\S]*opacity:\s*0\.48;/u,
+    );
+    expect(styles).not.toMatch(/\.questionNumberButton::before\s*\{[\s\S]*inset:\s*0 auto 0 0;[\s\S]*width:\s*4px;/u);
+    expect(styles).toMatch(
+      /\.questionNumberButton\.answered:not\(\.current\)\s*\{[\s\S]*background:\s*#e4f7ea;[\s\S]*border-color:\s*#86d39a;/u,
+    );
+    expect(styles).toMatch(
+      /\.questionNumberButton\.wrong:not\(\.current\)\s*\{[\s\S]*background:\s*#fff0e8;[\s\S]*border-color:\s*#f09a69;/u,
     );
   });
 });

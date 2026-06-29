@@ -4,8 +4,14 @@ import {
   createMemorizeDefaultSelectedAnswers,
   createPracticeGroupAnswerItems,
   createPracticeProgressResetRestartExtra,
+  createPracticeTypeFilterSummary,
+  createQuestionAnswerPanelDefaultActiveKeys,
   createQuestionNavigationItems,
+  createWrongAnswerAutoRevealState,
   getCorrectAnswerAutoAdvanceDelayMs,
+  getPracticeQuestionTypeAccentClassName,
+  isQuestionTypeVisibleByPracticeTypeFilters,
+  normalizePracticeTypeFilterValues,
   resolvePracticeAnswerPresentation,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
@@ -113,6 +119,32 @@ describe('practice flow helpers', () => {
       isSpeedMode: false,
       questionType: '多选',
     })).toBe(false);
+  });
+
+  it('normalizes multiple question type filters for practice navigation', () => {
+    expect(normalizePracticeTypeFilterValues(['单选', '多选', '单选', 'all', ' '])).toEqual(['单选', '多选']);
+    expect(normalizePracticeTypeFilterValues('all')).toEqual([]);
+  });
+
+  it('matches question types when multiple practice type filters are selected', () => {
+    expect(isQuestionTypeVisibleByPracticeTypeFilters('判断', [])).toBe(true);
+    expect(isQuestionTypeVisibleByPracticeTypeFilters('单选', ['单选', '多选'])).toBe(true);
+    expect(isQuestionTypeVisibleByPracticeTypeFilters('判断', ['单选', '多选'])).toBe(false);
+  });
+
+  it('maps question types to stable answer card accent classes', () => {
+    expect(getPracticeQuestionTypeAccentClassName('单选')).toBe('typeSingleChoice');
+    expect(getPracticeQuestionTypeAccentClassName('多选')).toBe('typeMultipleChoice');
+    expect(getPracticeQuestionTypeAccentClassName('填空')).toBe('typeFillBlank');
+    expect(getPracticeQuestionTypeAccentClassName('判断')).toBe('typeTrueFalse');
+    expect(getPracticeQuestionTypeAccentClassName('拖拽')).toBe('typeDrag');
+    expect(getPracticeQuestionTypeAccentClassName('连线')).toBe('typeConnect');
+    expect(getPracticeQuestionTypeAccentClassName('未知题型')).toBe('typeOther');
+  });
+
+  it('creates a compact summary for multiple practice type filters', () => {
+    expect(createPracticeTypeFilterSummary([])).toBeNull();
+    expect(createPracticeTypeFilterSummary(['单选', '多选'])).toBe('题型 单选、多选');
   });
 
   it('does not render the range notice as a dismissible status message', () => {
@@ -238,6 +270,22 @@ describe('practice flow helpers', () => {
       isGroupAnswerOverviewOpen: true,
       shouldRevealWrongAnswer: false,
     })).toBe(true);
+  });
+
+  it('reveals answer and explanation after a wrong answer auto reveal', () => {
+    expect(createWrongAnswerAutoRevealState()).toEqual({
+      shouldRevealAnswer: true,
+      shouldRevealExplanation: true,
+      shouldOpenAnswerDrawer: false,
+    });
+  });
+
+  it('opens only the answer panel when the answer is revealed without explanation', () => {
+    expect(createQuestionAnswerPanelDefaultActiveKeys({
+      isAnswerCorrect: false,
+      shouldRevealAnswer: true,
+      shouldRevealExplanation: false,
+    })).toEqual(['answer']);
   });
 
   it('creates group answer overview items in session order', () => {

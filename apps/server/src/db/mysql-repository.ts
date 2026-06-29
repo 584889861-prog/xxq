@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { COURSEWARE_CHAPTERS, PRACTICE_QUESTION_TYPE_ORDER } from '@xqq-study/shared';
 import { type Pool, type PoolConnection, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
@@ -125,6 +126,7 @@ const DAILY_ANSWER_TREND_DAYS = 14;
 const KNOWLEDGE_MASTERY_LIMIT = 12;
 const WEAK_TRAINING_SOURCE_LIMIT = 8;
 const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
+const SQL_SEQUENTIAL_PRACTICE_QUESTION_ORDER = createSequentialPracticeQuestionOrderSql('q.type', 'q.question_number');
 const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
 const SQL_CRAM_PACK_PRIORITY_ORDER = `
   (
@@ -136,6 +138,17 @@ const SQL_CRAM_PACK_PRIORITY_ORDER = `
     + CASE WHEN uqs.mastery = '模糊' THEN 15 ELSE 0 END
   ) DESC,
   q.question_number ASC`;
+
+function createSequentialPracticeQuestionOrderSql(typeColumnName: string, questionNumberColumnName: string): string {
+  const typeOrderCases = PRACTICE_QUESTION_TYPE_ORDER.map((questionType, questionTypeIndex) => (
+    `WHEN ${quoteSqlStringLiteral(questionType)} THEN ${questionTypeIndex + 1}`
+  )).join(' ');
+  return `CASE ${typeColumnName} ${typeOrderCases} ELSE ${PRACTICE_QUESTION_TYPE_ORDER.length + 1} END ASC, ${questionNumberColumnName} ASC`;
+}
+
+function quoteSqlStringLiteral(value: string): string {
+  return `'${value.replace(/'/gu, "''")}'`;
+}
 
 export function createMySqlRepository(pool: Pool): StudyRepository {
   return new MySqlRepository(pool);
@@ -1899,7 +1912,7 @@ class MySqlRepository implements StudyRepository {
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        ${filters.whereSql}
-       ORDER BY q.question_number ASC
+       ORDER BY ${SQL_SEQUENTIAL_PRACTICE_QUESTION_ORDER}
        LIMIT ?`,
       [input.userId, ...filters.params, normalizedLimit]
     );

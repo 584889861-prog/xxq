@@ -78,16 +78,26 @@ import {
 import { scheduleQuestionImagePrefetch } from '../utils/imagePreloader';
 import {
   createMemorizeDefaultSelectedAnswers,
+  createPracticeFilterOptions,
   createPracticeGroupAnswerItems,
   createPracticeProgressResetRestartExtra,
+  createPracticeTypeFilterSummary,
+  createQuestionAnswerPanelDefaultActiveKeys,
   createQuestionNavigationItems,
+  createSpecificPracticeFilterOptions,
+  createWrongAnswerAutoRevealState,
   getCorrectAnswerAutoAdvanceDelayMs,
+  getPracticeQuestionTypeAccentClassName,
+  isQuestionTypeVisibleByPracticeTypeFilters,
+  normalizePracticeTypeFilterValues,
+  PRACTICE_FILTER_ALL_VALUE,
   resolvePracticeAnswerPresentation,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
   shouldRevealCurrentPracticeAnswer,
   shouldRevealPracticeOptions,
   shouldRenderPracticeStatusNotice,
+  type PracticeFilterOption,
   type PracticeGroupAnswerItem,
   type PracticeQuestionNavigationItem,
 } from '../utils/practiceFlow';
@@ -107,10 +117,6 @@ type PracticeBooleanSettingKey = {
 }[keyof PracticeSettings];
 type PracticeSpeechNumberSettingKey = 'speechRate' | 'speechPitch' | 'speechVolume';
 type QuestionNavigationItem = PracticeQuestionNavigationItem;
-type PracticeFilterOption = {
-  value: string;
-  label: string;
-};
 type SpeechVoiceOption = {
   value: string;
   label: string;
@@ -158,7 +164,6 @@ const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
   summary: '章节总结已生成',
   memory: '记忆内容已生成',
 };
-const PRACTICE_FILTER_ALL_VALUE = 'all';
 const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
 const WRONG_MASTERED_CORRECT_STREAK = 3;
 const WRONG_HIGH_RISK_THRESHOLD = 3;
@@ -217,6 +222,7 @@ const MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX = 72;
 const MOBILE_QUESTION_SHEET_PAGE_SIZE = 120;
 const QUESTION_NUMBER_INPUT_MAX = QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
 const PRACTICE_VIEWPORT_SCROLL_RESET_POSITION = 0;
+const PRACTICE_TYPE_FILTER_SIGNATURE_SEPARATOR = ',';
 const DESKTOP_PRACTICE_SCROLL_CONTAINER_SELECTOR = '.proAppShell .ant-pro-layout-content';
 const MOBILE_PRACTICE_SCROLL_CONTAINER_SELECTOR = '.mobileAppContent';
 const PRACTICE_SCROLL_CONTAINER_SELECTORS = [
@@ -230,6 +236,8 @@ const GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS: ScrollIntoViewOptions = {
   inline: 'nearest',
   behavior: 'smooth',
 };
+const AUTO_ADVANCE_REVIEW_NOTICE_DISMISS_DELAY_MS = 5000;
+const ANSWER_STATUS_NOTICE_DISMISS_DELAY_MS = 5000;
 const AUTO_READ_QUESTION_DELAY_MS = 180;
 const DEFAULT_SPEECH_VOICE_VALUE = '';
 const PRACTICE_SETTINGS_MODAL_WIDTH = 680;
@@ -266,7 +274,7 @@ export function PracticePanel({
   const isMobile = useIsMobile();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeChapterFilter, setActiveChapterFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
-  const [activeTypeFilter, setActiveTypeFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
+  const [activeTypeFilters, setActiveTypeFilters] = useState<string[]>([]);
   const [activeDifficultyFilter, setActiveDifficultyFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
   const [activeStatusFilter, setActiveStatusFilter] = useState<PracticeStatusFilter>('all');
   const [questionSearchKeyword, setQuestionSearchKeyword] = useState('');
@@ -347,7 +355,7 @@ export function PracticePanel({
   useEffect(() => {
     setCurrentIndex(0);
     setActiveChapterFilter(PRACTICE_FILTER_ALL_VALUE);
-    setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
+    setActiveTypeFilters([]);
     setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
     setActiveStatusFilter('all');
     setQuestionSearchKeyword('');
@@ -441,6 +449,40 @@ export function PracticePanel({
     }, 1000);
     return () => window.clearInterval(timerId);
   }, [isQuestionTimerActive, currentQuestion?.id]);
+
+  useEffect(() => {
+    if (!lastAutoAdvanceReviewEntry) {
+      return;
+    }
+
+    const noticeQuestionId = lastAutoAdvanceReviewEntry.questionId;
+    const autoAdvanceReviewNoticeTimerId = window.setTimeout(() => {
+      setLastAutoAdvanceReviewEntry((currentEntry) => (
+        currentEntry?.questionId === noticeQuestionId ? null : currentEntry
+      ));
+    }, AUTO_ADVANCE_REVIEW_NOTICE_DISMISS_DELAY_MS);
+
+    return () => {
+      window.clearTimeout(autoAdvanceReviewNoticeTimerId);
+    };
+  }, [lastAutoAdvanceReviewEntry?.questionId]);
+
+  useEffect(() => {
+    if (!practiceStatusNotice || practiceStatusNotice.source !== 'answer') {
+      return;
+    }
+
+    const noticeQuestionId = practiceStatusNotice.questionId;
+    const answerStatusNoticeTimerId = window.setTimeout(() => {
+      setPracticeStatusNotice((currentNotice) => (
+        currentNotice?.source === 'answer' && currentNotice.questionId === noticeQuestionId ? null : currentNotice
+      ));
+    }, ANSWER_STATUS_NOTICE_DISMISS_DELAY_MS);
+
+    return () => {
+      window.clearTimeout(answerStatusNoticeTimerId);
+    };
+  }, [practiceStatusNotice?.questionId, practiceStatusNotice?.source]);
 
   useEffect(() => {
     if (!isMobile) {
@@ -916,10 +958,11 @@ export function PracticePanel({
   }
 
   function showWrongAnswerExplanation(): void {
-    message.warning('答错了，先看答案和解析');
-    setIsAnswerRevealed(true);
-    setIsExplanationRevealed(true);
-    setIsAnswerDrawerOpen(true);
+    const wrongAnswerAutoRevealState = createWrongAnswerAutoRevealState();
+    message.warning('答错了，已展开参考答案和解析');
+    setIsAnswerRevealed(wrongAnswerAutoRevealState.shouldRevealAnswer);
+    setIsExplanationRevealed(wrongAnswerAutoRevealState.shouldRevealExplanation);
+    setIsAnswerDrawerOpen(wrongAnswerAutoRevealState.shouldOpenAnswerDrawer);
   }
 
   async function refreshCurrentPracticeQueue(
@@ -1335,24 +1378,24 @@ export function PracticePanel({
     ))
   ), [activeChapterFilter, questionNavigationItems]);
   const availableTypeFilterOptions = useMemo(
-    () => createPracticeFilterOptions(chapterFilteredQuestionNavigationItems.map((item) => item.question.type), '全部题型'),
+    () => createSpecificPracticeFilterOptions(chapterFilteredQuestionNavigationItems.map((item) => item.question.type)),
     [chapterFilteredQuestionNavigationItems],
   );
   const typeFilterOptions = useMemo(
-    () => createRetainedPracticeFilterOptions(availableTypeFilterOptions, activeTypeFilter),
-    [activeTypeFilter, availableTypeFilterOptions],
+    () => createRetainedPracticeTypeFilterOptions(availableTypeFilterOptions, activeTypeFilters),
+    [activeTypeFilters, availableTypeFilterOptions],
   );
   const availableDifficultyFilterOptions = useMemo(
     () => createPracticeFilterOptions(
       questionNavigationItems
         .filter((item) => (
           (activeChapterFilter === PRACTICE_FILTER_ALL_VALUE || item.question.chapter === activeChapterFilter)
-          && (activeTypeFilter === PRACTICE_FILTER_ALL_VALUE || item.question.type === activeTypeFilter)
+          && isQuestionTypeVisibleByPracticeTypeFilters(item.question.type, activeTypeFilters)
         ))
         .map((item) => item.question.difficulty),
       '全部难度'
     ),
-    [activeChapterFilter, activeTypeFilter, questionNavigationItems],
+    [activeChapterFilter, activeTypeFilters, questionNavigationItems],
   );
   const difficultyFilterOptions = useMemo(
     () => createRetainedPracticeFilterOptions(availableDifficultyFilterOptions, activeDifficultyFilter),
@@ -1364,18 +1407,18 @@ export function PracticePanel({
       isQuestionVisibleByPracticeFilters(
         item,
         activeChapterFilter,
-        activeTypeFilter,
+        activeTypeFilters,
         activeDifficultyFilter,
         activeStatusFilter,
         questionSearchKeyword,
       )
     ))
-  ), [activeChapterFilter, activeDifficultyFilter, activeStatusFilter, activeTypeFilter, questionNavigationItems, questionSearchKeyword]);
+  ), [activeChapterFilter, activeDifficultyFilter, activeStatusFilter, activeTypeFilters, questionNavigationItems, questionSearchKeyword]);
   const displayTotalCount = filteredQuestionNavigationItems.length;
   const activeFilterSignature = [
     practiceState.session.id,
     activeChapterFilter,
-    activeTypeFilter,
+    activeTypeFilters.join(PRACTICE_TYPE_FILTER_SIGNATURE_SEPARATOR),
     activeDifficultyFilter,
     activeStatusFilter,
     questionSearchKeyword.trim(),
@@ -1599,8 +1642,8 @@ export function PracticePanel({
     setJumpGroupPosition(null);
   }
 
-  function handleTypeFilterChange(value: string) {
-    setActiveTypeFilter(value);
+  function handleTypeFilterChange(value: string[]) {
+    setActiveTypeFilters(normalizePracticeTypeFilterValues(value));
     setJumpQuestionNumber(null);
     setJumpGroupPosition(null);
   }
@@ -1675,7 +1718,7 @@ export function PracticePanel({
       showPracticeStatusNotice({
         tone: 'warning',
         title: `题号 #${targetQuestionNumber} 不在当前筛选/当前组`,
-        description: `${createActiveFilterSummary(activeChapterFilter, activeTypeFilter, activeDifficultyFilter, activeStatusFilter, questionSearchKeyword)}；当前筛选可用题库题号：${availableQuestionNumberRangeText}。将清除当前章节筛选并打开 #${targetQuestionNumber}。`,
+        description: `${createActiveFilterSummary(activeChapterFilter, activeTypeFilters, activeDifficultyFilter, activeStatusFilter, questionSearchKeyword)}；当前筛选可用题库题号：${availableQuestionNumberRangeText}。将清除当前筛选并打开 #${targetQuestionNumber}。`,
         action: 'clearFiltersAndJump',
         actionLabel: `${PRACTICE_JUMP_START_QUESTION_GROUP_LABEL} #${targetQuestionNumber}`,
         source: 'jump',
@@ -1708,7 +1751,7 @@ export function PracticePanel({
     }
 
     setActiveChapterFilter(PRACTICE_FILTER_ALL_VALUE);
-    setActiveTypeFilter(PRACTICE_FILTER_ALL_VALUE);
+    setActiveTypeFilters([]);
     setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
     setActiveStatusFilter('all');
     setQuestionSearchKeyword('');
@@ -1827,7 +1870,7 @@ export function PracticePanel({
             activeChapterFilter={activeChapterFilter}
             activeDifficultyFilter={activeDifficultyFilter}
             activeStatusFilter={activeStatusFilter}
-            activeTypeFilter={activeTypeFilter}
+            activeTypeFilters={activeTypeFilters}
             answeredCount={answeredInCurrentGroupCount}
             answeredProgressPercent={answeredProgressPercent}
             chapterFilterOptions={chapterFilterOptions}
@@ -1905,7 +1948,11 @@ export function PracticePanel({
             revealAnswer={shouldRevealAnswer}
             revealExplanation={shouldRevealExplanation}
             revealOptions={shouldRevealOptions}
-            answerPanelDefaultActiveKeys={shouldRevealExplanation ? ['answer', 'explanation'] : currentAnswerResult?.isCorrect ? ['answer'] : ['answer', 'explanation']}
+            answerPanelDefaultActiveKeys={createQuestionAnswerPanelDefaultActiveKeys({
+              isAnswerCorrect: currentAnswerResult?.isCorrect,
+              shouldRevealAnswer,
+              shouldRevealExplanation,
+            })}
             answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
             emptyExplanationAction={(
               <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
@@ -2231,7 +2278,7 @@ export function PracticePanel({
             activeChapterFilter={activeChapterFilter}
             activeDifficultyFilter={activeDifficultyFilter}
             activeStatusFilter={activeStatusFilter}
-            activeTypeFilter={activeTypeFilter}
+            activeTypeFilters={activeTypeFilters}
             answeredCount={answeredInCurrentGroupCount}
             answeredProgressPercent={answeredProgressPercent}
             chapterFilterOptions={chapterFilterOptions}
@@ -2347,7 +2394,7 @@ export function PracticePanel({
                 key={item.question.id}
                 ref={item.index === currentIndex ? currentQuestionNumberButtonRef : undefined}
                 className={getQuestionNavigationButtonClassName(item, currentIndex)}
-                title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
+                title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}，题型 ${item.question.type}`}
                 onClick={() => {
                   goToQuestion(item.index);
                   setIsQuestionSheetOpen(false);
@@ -2577,7 +2624,7 @@ function PracticeNavigationPanel({
   activeChapterFilter,
   activeDifficultyFilter,
   activeStatusFilter,
-  activeTypeFilter,
+  activeTypeFilters,
   answeredCount,
   answeredProgressPercent,
   chapterFilterOptions,
@@ -2608,7 +2655,7 @@ function PracticeNavigationPanel({
   activeChapterFilter: string;
   activeDifficultyFilter: string;
   activeStatusFilter: PracticeStatusFilter;
-  activeTypeFilter: string;
+  activeTypeFilters: string[];
   answeredCount: number;
   answeredProgressPercent: number;
   chapterFilterOptions: PracticeFilterOption[];
@@ -2633,14 +2680,14 @@ function PracticeNavigationPanel({
   onQuestionSearchKeywordChange: (value: string) => void;
   onQuestionSelect: (index: number) => void;
   onStatusFilterChange: (value: PracticeStatusFilter) => void;
-  onTypeFilterChange: (value: string) => void;
+  onTypeFilterChange: (value: string[]) => void;
   onOpenQuestionSheet: () => void;
 }) {
   const currentDesktopQuestionButtonRef = useRef<HTMLButtonElement | null>(null);
   const questionNumberCardRef = useRef<HTMLDivElement | null>(null);
   const activeFilterSummary = createActiveFilterSummary(
     activeChapterFilter,
-    activeTypeFilter,
+    activeTypeFilters,
     activeDifficultyFilter,
     activeStatusFilter,
     questionSearchKeyword,
@@ -2680,7 +2727,7 @@ function PracticeNavigationPanel({
               key={item.question.id}
               ref={item.index === currentIndex ? currentDesktopQuestionButtonRef : undefined}
               className={getQuestionNavigationButtonClassName(item, currentIndex)}
-              title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}`}
+              title={`本组第 ${itemPosition + 1} 题，题库题号 #${item.question.questionNumber}，题型 ${item.question.type}`}
               onClick={() => onQuestionSelect(item.index)}
             >
               {itemPosition + 1}
@@ -2720,8 +2767,12 @@ function PracticeNavigationPanel({
                   />
                   <Select
                     aria-label="题型筛选"
+                    allowClear
+                    maxTagCount="responsive"
+                    mode="multiple"
                     options={typeFilterOptions}
-                    value={activeTypeFilter}
+                    placeholder="全部题型"
+                    value={activeTypeFilters}
                     onChange={onTypeFilterChange}
                   />
                   <Select
@@ -3366,24 +3417,6 @@ function getPracticeModeIdentity(
   };
 }
 
-function createPracticeFilterOptions(values: string[], allLabel: string): PracticeFilterOption[] {
-  const valueCounts = values.reduce<Map<string, number>>((counts, value) => {
-    if (!value) {
-      return counts;
-    }
-    counts.set(value, (counts.get(value) ?? 0) + 1);
-    return counts;
-  }, new Map<string, number>());
-
-  return [
-    { value: PRACTICE_FILTER_ALL_VALUE, label: allLabel },
-    ...Array.from(valueCounts.entries()).map(([value, count]) => ({
-      value,
-      label: `${value} (${count})`,
-    })),
-  ];
-}
-
 function createRetainedPracticeFilterOptions(options: PracticeFilterOption[], activeValue: string): PracticeFilterOption[] {
   if (activeValue === PRACTICE_FILTER_ALL_VALUE || options.some((option) => option.value === activeValue)) {
     return options;
@@ -3395,6 +3428,26 @@ function createRetainedPracticeFilterOptions(options: PracticeFilterOption[], ac
       label: `${activeValue} (0)`,
     },
   ];
+}
+
+function createRetainedPracticeTypeFilterOptions(
+  options: PracticeFilterOption[],
+  activeValues: string[],
+): PracticeFilterOption[] {
+  const retainedOptions = [...options];
+  const existingValues = new Set(options.map((option) => option.value));
+
+  for (const activeValue of activeValues) {
+    if (existingValues.has(activeValue)) {
+      continue;
+    }
+    retainedOptions.push({
+      value: activeValue,
+      label: `${activeValue} (0)`,
+    });
+  }
+
+  return retainedOptions;
 }
 
 function createQuestionNumberRangeText(items: QuestionNavigationItem[]): string {
@@ -3416,14 +3469,14 @@ function createFocusedQuestionPracticeTitle(questionNumber: number): string {
 
 function createActiveFilterSummary(
   activeChapterFilter: string,
-  activeTypeFilter: string,
+  activeTypeFilters: string[],
   activeDifficultyFilter: string,
   activeStatusFilter: PracticeStatusFilter,
   questionSearchKeyword: string,
 ): string {
   const filterTexts = [
     activeChapterFilter === PRACTICE_FILTER_ALL_VALUE ? null : `章节 ${activeChapterFilter}`,
-    activeTypeFilter === PRACTICE_FILTER_ALL_VALUE ? null : `题型 ${activeTypeFilter}`,
+    createPracticeTypeFilterSummary(activeTypeFilters),
     activeDifficultyFilter === PRACTICE_FILTER_ALL_VALUE ? null : `难度 ${activeDifficultyFilter}`,
     activeStatusFilter === 'all' ? null : `状态 ${PRACTICE_STATUS_FILTER_LABELS[activeStatusFilter]}`,
     questionSearchKeyword.trim() ? `搜索 "${questionSearchKeyword.trim()}"` : null,
@@ -3438,7 +3491,7 @@ function hasQuestionAnswerDetail(question: StudyQuestion | undefined): question 
 function isQuestionVisibleByPracticeFilters(
   item: QuestionNavigationItem,
   activeChapterFilter: string,
-  activeTypeFilter: string,
+  activeTypeFilters: string[],
   activeDifficultyFilter: string,
   activeStatusFilter: PracticeStatusFilter,
   questionSearchKeyword: string,
@@ -3446,7 +3499,7 @@ function isQuestionVisibleByPracticeFilters(
   if (activeChapterFilter !== PRACTICE_FILTER_ALL_VALUE && item.question.chapter !== activeChapterFilter) {
     return false;
   }
-  if (activeTypeFilter !== PRACTICE_FILTER_ALL_VALUE && item.question.type !== activeTypeFilter) {
+  if (!isQuestionTypeVisibleByPracticeTypeFilters(item.question.type, activeTypeFilters)) {
     return false;
   }
   if (activeDifficultyFilter !== PRACTICE_FILTER_ALL_VALUE && item.question.difficulty !== activeDifficultyFilter) {
@@ -3526,7 +3579,7 @@ function isTouchFromInteractiveElement(target: EventTarget): boolean {
 }
 
 function getQuestionNavigationButtonClassName(item: QuestionNavigationItem, currentIndex: number) {
-  const classNames = ['questionNumberButton'];
+  const classNames = ['questionNumberButton', getPracticeQuestionTypeAccentClassName(item.question.type)];
   if (item.index === currentIndex) {
     classNames.push('current');
   }

@@ -4224,6 +4224,10 @@ section {
   overflow-wrap: anywhere;
 }
 
+.questionText > div {
+  white-space: pre-wrap;
+}
+
 .questionText img,
 .answerBox img,
 .imageGallery img {
@@ -4242,6 +4246,18 @@ section {
 
 .inlineImagePreviewController {
   display: none;
+}
+
+.questionImagePreview .ant-image-preview-mask {
+  background: rgba(15, 23, 32, 0.94);
+}
+
+.questionImagePreviewWheelBoundary {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overscroll-behavior: contain;
 }
 
 .imageGallery {
@@ -5824,6 +5840,9 @@ section {
 }
 
 .questionNumberButton {
+  --question-type-accent: #64748b;
+  position: relative;
+  overflow: hidden;
   min-width: 0;
   height: 34px;
   border: 1px solid #dce4ea;
@@ -5833,6 +5852,48 @@ section {
   font-size: 12px;
   font-weight: 800;
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.questionNumberButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 9px 9px 0;
+  border-color: transparent var(--question-type-accent) transparent transparent;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.questionNumberButton.typeSingleChoice {
+  --question-type-accent: #2563eb;
+}
+
+.questionNumberButton.typeMultipleChoice {
+  --question-type-accent: #f97316;
+}
+
+.questionNumberButton.typeFillBlank {
+  --question-type-accent: #7c3aed;
+}
+
+.questionNumberButton.typeTrueFalse {
+  --question-type-accent: #0891b2;
+}
+
+.questionNumberButton.typeDrag {
+  --question-type-accent: #ca8a04;
+}
+
+.questionNumberButton.typeConnect {
+  --question-type-accent: #db2777;
+}
+
+.questionNumberButton.typeOther {
+  --question-type-accent: #64748b;
 }
 
 .questionNumberButton:hover {
@@ -5848,15 +5909,17 @@ section {
 }
 
 .questionNumberButton.answered:not(.current) {
-  color: #166534;
-  background: #edf8f0;
-  border-color: #b9e3c2;
+  color: #116329;
+  background: #e4f7ea;
+  border-color: #86d39a;
+  box-shadow: 0 0 0 1px rgba(22, 101, 52, 0.06);
 }
 
 .questionNumberButton.wrong:not(.current) {
   color: #9a3412;
-  background: #fff3ed;
-  border-color: #f4c7ad;
+  background: #fff0e8;
+  border-color: #f09a69;
+  box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.08);
 }
 
 .questionNumberButton.favorite:not(.current) {
@@ -7056,6 +7119,10 @@ section {
   color: #d8e3ec;
 }
 
+.dark .questionNumberButton::before {
+  opacity: 0.56;
+}
+
 .dark .practiceProgressDashboard strong,
 .dark .practiceModeIdentity strong,
 .dark .answerEmptyState strong,
@@ -7210,14 +7277,16 @@ section {
 
 .dark .questionNumberButton.answered:not(.current) {
   color: #86efac;
-  background: #12351f;
-  border-color: #2f6f42;
+  background: #0f2e1b;
+  border-color: #3f8b51;
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.08);
 }
 
 .dark .questionNumberButton.wrong:not(.current) {
-  color: #fdba74;
-  background: #3a1d10;
-  border-color: #7c3a17;
+  color: #fed7aa;
+  background: #3b1a10;
+  border-color: #b45309;
+  box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.12);
 }
 
 .dark .launcherDescription {

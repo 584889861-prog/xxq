@@ -1,0 +1,65 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import type { StudyQuestion } from '../api/client';
+import { stripQuestionStemTrailingMetadata } from './QuestionViewer';
+
+const questionViewerPath = resolve(dirname(fileURLToPath(import.meta.url)), 'QuestionViewer.tsx');
+
+describe('QuestionViewer source contracts', () => {
+  it('uses one controlled image preview configuration for inline and gallery images', () => {
+    const source = readFileSync(questionViewerPath, 'utf8');
+
+    expect(source).toContain("const QUESTION_IMAGE_PREVIEW_ROOT_CLASS_NAME = 'questionImagePreview';");
+    expect(source).toContain("const QUESTION_IMAGE_PREVIEW_WHEEL_BOUNDARY_CLASS_NAME = 'questionImagePreviewWheelBoundary';");
+    expect(source).toContain('function stopQuestionImagePreviewWheel(event: WheelEvent<HTMLDivElement>)');
+    expect(source).toContain('event.preventDefault();');
+    expect(source).toContain('event.stopPropagation();');
+    expect(source).toContain('function renderQuestionImagePreviewNode(originalNode: ReactElement): ReactElement');
+    expect(source).toContain('onWheel={stopQuestionImagePreviewWheel}');
+    expect(source).toContain('rootClassName: QUESTION_IMAGE_PREVIEW_ROOT_CLASS_NAME');
+    expect(source).toContain('imageRender: renderQuestionImagePreviewNode');
+    expect(source).toMatch(/<Image\.PreviewGroup\s+preview=\{\{\s*rootClassName: QUESTION_IMAGE_PREVIEW_ROOT_CLASS_NAME,\s*imageRender: renderQuestionImagePreviewNode,\s*\}\}\s*>/u);
+  });
+
+  it('strips question type and metadata suffixes from rendered stems', () => {
+    const question = createQuestionViewerTestQuestion();
+
+    expect(stripQuestionStemTrailingMetadata('388.华为防火墙通过 HRP 协议可以备份哪些内容?多选', question)).toBe(
+      '388.华为防火墙通过 HRP 协议可以备份哪些内容?'
+    );
+    expect(stripQuestionStemTrailingMetadata('题干内容？ 多选 双机热备核心概念 易错 重点 高频', question)).toBe('题干内容？');
+    expect(stripQuestionStemTrailingMetadata('<p>题干内容？ 多选 双机热备核心概念 易错 重点 高频</p>', question)).toBe('<p>题干内容？</p>');
+  });
+});
+
+function createQuestionViewerTestQuestion(): StudyQuestion {
+  return {
+    id: 388,
+    questionNumber: 388,
+    type: '多选',
+    question: '题干内容',
+    questionHtml: '',
+    options: [],
+    answerConstraint: null,
+    images: [],
+    chapter: '防火墙高可靠性技术',
+    knowledgePoint: '双机热备核心概念',
+    difficulty: '中',
+    source: '章节题',
+    tags: ['易错', '重点', '高频'],
+    state: {
+      questionId: 388,
+      isFavorite: false,
+      isImportant: false,
+      mastery: null,
+      reviewLevel: 0,
+      nextReviewAt: null,
+      wrongCount: 0,
+      correctCount: 0,
+      answeredCount: 0,
+      lastAnsweredAt: null,
+    },
+  };
+}

@@ -51,6 +51,29 @@ const TEST_QUESTIONS: Question[] = [
   }
 ];
 
+function createTestQuestion(input: {
+  questionNumber: number;
+  type: Question['type'];
+}): Question {
+  return {
+    questionNumber: input.questionNumber,
+    type: input.type,
+    question: `测试题 ${input.questionNumber}`,
+    questionHtml: `测试题 ${input.questionNumber}`,
+    options: [
+      { key: 'A', text: '正确选项', html: '正确选项', isReference: true, images: [] },
+      { key: 'B', text: '错误选项', html: '错误选项', isReference: false, images: [] },
+    ],
+    referenceAnswer: 'A',
+    answerText: '参考答案：A',
+    answerHtml: '',
+    explanation: '测试解析',
+    explanationHtml: '',
+    answerConstraint: null,
+    images: [],
+  };
+}
+
 function createDateKeyFromToday(daysFromToday: number): string {
   return createFutureLocalDateKey(daysFromToday);
 }
@@ -377,6 +400,36 @@ describe('api', () => {
     const questionsResponse = await agent.get(`/api/practice/sessions/${nextSequentialSessionResponse.body.session.id}/questions`).expect(200);
 
     expect(questionsResponse.body.questions.map((question: { questionNumber: number }) => question.questionNumber)).toEqual([1, 2]);
+  });
+
+  it('groups sequential practice by question type before question number', async () => {
+    const unsortedQuestionTypeRepository = await createMemoryRepository({
+      username: 'admin',
+      password: 'secret-pass',
+      questions: [
+        createTestQuestion({ questionNumber: 60, type: '连线' }),
+        createTestQuestion({ questionNumber: 10, type: '判断' }),
+        createTestQuestion({ questionNumber: 50, type: '拖拽' }),
+        createTestQuestion({ questionNumber: 20, type: '单选' }),
+        createTestQuestion({ questionNumber: 40, type: '填空' }),
+        createTestQuestion({ questionNumber: 30, type: '多选' }),
+      ],
+    });
+    const app = createApp({ repository: unsortedQuestionTypeRepository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const sessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'sequential', limit: 6 }).expect(200);
+    const questionsResponse = await agent.get(`/api/practice/sessions/${sessionResponse.body.session.id}/questions`).expect(200);
+
+    expect(questionsResponse.body.questions.map((question: { type: string; questionNumber: number }) => `${question.type}#${question.questionNumber}`)).toEqual([
+      '单选#20',
+      '多选#30',
+      '填空#40',
+      '判断#10',
+      '拖拽#50',
+      '连线#60',
+    ]);
   });
 
   it('keeps historical wrong answers while removing resolved questions from wrong practice', async () => {

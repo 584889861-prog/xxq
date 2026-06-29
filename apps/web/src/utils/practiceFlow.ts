@@ -1,3 +1,4 @@
+import { compareCoursewareChapterNames } from '@xqq-study/shared';
 import type { StudyQuestion } from '../api/client';
 import type { MemorizeDisplayMode, PracticeMode } from '../types';
 import { getOptionsByKeys, parseOptionKeysFromAnswer, resolveQuestionReferenceAnswer } from './questionHelpers';
@@ -21,10 +22,30 @@ export type PracticeGroupAnswerItem = {
   isCurrent: boolean;
   isWrong: boolean;
 };
+export type WrongAnswerAutoRevealState = {
+  shouldRevealAnswer: boolean;
+  shouldRevealExplanation: boolean;
+  shouldOpenAnswerDrawer: boolean;
+};
+export type PracticeFilterOption = {
+  value: string;
+  label: string;
+};
 
+const ANSWER_PANEL_KEY = 'answer';
+const EXPLANATION_PANEL_KEY = 'explanation';
+const QUESTION_ANSWER_PANEL_KEYS = [ANSWER_PANEL_KEY, EXPLANATION_PANEL_KEY];
+const QUESTION_ANSWER_ONLY_PANEL_KEYS = [ANSWER_PANEL_KEY];
+export const PRACTICE_FILTER_ALL_VALUE = 'all';
+const WRONG_ANSWER_AUTO_REVEAL_STATE: WrongAnswerAutoRevealState = {
+  shouldRevealAnswer: true,
+  shouldRevealExplanation: true,
+  shouldOpenAnswerDrawer: false,
+};
 const CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS = 0;
 const MIN_PERSISTED_ANSWER_COUNT = 1;
 const MAPPING_ANSWER_PAIR_PATTERN = /[A-Z]+-\d+/giu;
+const PRACTICE_TYPE_FILTER_SUMMARY_SEPARATOR = '、';
 const PROGRESS_RESET_FILTERED_PRACTICE_MODES = new Set<PracticeMode>([
   'wrong',
   'highFrequencyWrong',
@@ -32,6 +53,15 @@ const PROGRESS_RESET_FILTERED_PRACTICE_MODES = new Set<PracticeMode>([
   'reviewSoon',
   'cramPack',
 ]);
+const PRACTICE_QUESTION_TYPE_ACCENT_CLASS_NAMES = new Map<string, string>([
+  ['单选', 'typeSingleChoice'],
+  ['多选', 'typeMultipleChoice'],
+  ['填空', 'typeFillBlank'],
+  ['判断', 'typeTrueFalse'],
+  ['拖拽', 'typeDrag'],
+  ['连线', 'typeConnect'],
+]);
+const PRACTICE_QUESTION_TYPE_FALLBACK_ACCENT_CLASS_NAME = 'typeOther';
 
 export function createPracticeProgressResetRestartExtra(input: {
   currentQuestionIds: number[];
@@ -107,12 +137,82 @@ export function shouldAutoSubmitAnswerSelection(input: {
   );
 }
 
+export function normalizePracticeTypeFilterValues(value: unknown): string[] {
+  const rawTypeFilterValues = Array.isArray(value)
+    ? value
+    : typeof value === 'string'
+      ? [value]
+      : [];
+
+  return Array.from(new Set(rawTypeFilterValues
+    .filter((rawTypeFilterValue): rawTypeFilterValue is string => typeof rawTypeFilterValue === 'string')
+    .map((rawTypeFilterValue) => rawTypeFilterValue.trim())
+    .filter((typeFilterValue) => typeFilterValue && typeFilterValue !== PRACTICE_FILTER_ALL_VALUE)));
+}
+
+export function isQuestionTypeVisibleByPracticeTypeFilters(questionType: string, activeTypeFilters: string[]): boolean {
+  return activeTypeFilters.length === 0 || activeTypeFilters.includes(questionType);
+}
+
+export function getPracticeQuestionTypeAccentClassName(questionType: string): string {
+  return PRACTICE_QUESTION_TYPE_ACCENT_CLASS_NAMES.get(questionType) ?? PRACTICE_QUESTION_TYPE_FALLBACK_ACCENT_CLASS_NAME;
+}
+
+export function createPracticeTypeFilterSummary(activeTypeFilters: string[]): string | null {
+  return activeTypeFilters.length > 0
+    ? `题型 ${activeTypeFilters.join(PRACTICE_TYPE_FILTER_SUMMARY_SEPARATOR)}`
+    : null;
+}
+
+export function createPracticeFilterOptions(values: string[], allLabel: string): PracticeFilterOption[] {
+  const valueCounts = values.reduce<Map<string, number>>((counts, value) => {
+    if (!value) {
+      return counts;
+    }
+    counts.set(value, (counts.get(value) ?? 0) + 1);
+    return counts;
+  }, new Map<string, number>());
+
+  return [
+    { value: PRACTICE_FILTER_ALL_VALUE, label: allLabel },
+    ...Array.from(valueCounts.entries())
+      .sort(([leftValue], [rightValue]) => compareCoursewareChapterNames(leftValue, rightValue))
+      .map(([value, count]) => ({
+        value,
+        label: `${value} (${count})`,
+      })),
+  ];
+}
+
+export function createSpecificPracticeFilterOptions(values: string[]): PracticeFilterOption[] {
+  return createPracticeFilterOptions(values, '')
+    .filter((option) => option.value !== PRACTICE_FILTER_ALL_VALUE);
+}
+
 export function shouldRenderPracticeStatusNotice(source: string | undefined): boolean {
   return source !== 'range';
 }
 
 export function getCorrectAnswerAutoAdvanceDelayMs(): number {
   return CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS;
+}
+
+export function createWrongAnswerAutoRevealState(): WrongAnswerAutoRevealState {
+  return { ...WRONG_ANSWER_AUTO_REVEAL_STATE };
+}
+
+export function createQuestionAnswerPanelDefaultActiveKeys(input: {
+  isAnswerCorrect: boolean | undefined;
+  shouldRevealAnswer: boolean;
+  shouldRevealExplanation: boolean;
+}): string[] {
+  if (input.shouldRevealExplanation) {
+    return [...QUESTION_ANSWER_PANEL_KEYS];
+  }
+  if (input.shouldRevealAnswer || input.isAnswerCorrect) {
+    return [...QUESTION_ANSWER_ONLY_PANEL_KEYS];
+  }
+  return [...QUESTION_ANSWER_PANEL_KEYS];
 }
 
 export function shouldRevealCurrentPracticeAnswer(input: {

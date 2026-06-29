@@ -17,11 +17,27 @@ describe('scoring', () => {
     expect(judgeAnswer('多选', referenceAnswer, ['B', 'C']).isCorrect).toBe(false);
   });
 
+  it('judges compact multiple choice reference answers as option sets', () => {
+    const referenceAnswer = normalizeReferenceAnswer('ABCD', '多选');
+
+    expect(referenceAnswer.values).toEqual(['A', 'B', 'C', 'D']);
+    expect(judgeAnswer('多选', referenceAnswer, ['A', 'B', 'C', 'D']).isCorrect).toBe(true);
+  });
+
   it('judges true false answers by text rather than hardcoded option keys', () => {
     const referenceAnswer = normalizeReferenceAnswer('错', '判断');
 
     expect(judgeAnswer('判断', referenceAnswer, ['错']).isCorrect).toBe(true);
     expect(judgeAnswer('判断', referenceAnswer, ['A']).isCorrect).toBe(false);
+  });
+
+  it('judges imported true false answers when the reference answer uses option keys', () => {
+    const positiveReferenceAnswer = normalizeReferenceAnswer('A', '判断');
+    const negativeReferenceAnswer = normalizeReferenceAnswer('B', '判断');
+
+    expect(judgeAnswer('判断', positiveReferenceAnswer, ['对']).isCorrect).toBe(true);
+    expect(judgeAnswer('判断', negativeReferenceAnswer, ['错']).isCorrect).toBe(true);
+    expect(judgeAnswer('判断', positiveReferenceAnswer, ['错']).isCorrect).toBe(false);
   });
 
   it('judges drag and connection answers as normalized mappings', () => {
