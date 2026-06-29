@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  COMPANION_ACTIONS,
   COMPANION_DIALOG_LIBRARY,
   COMPANION_DIALOG_SAFE_TONE,
+  createInitialCompanionActionState,
   createCompanionMessage,
+  formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
+  triggerCompanionAction,
 } from './live2dStudyCompanionDialog';
 
 describe('live2d study companion dialog', () => {
@@ -71,5 +75,23 @@ describe('live2d study companion dialog', () => {
     expect(selectCompanionDialogLine('coax', context, 0)).toContain('撒娇');
     expect(selectCompanionDialogLine('encourage', context, 0)).toContain('加油');
     expect(selectCompanionDialogLine('story', context, 0)).toContain('好感 3 级');
+  });
+
+  it('defines companion actions with cooldown feedback', () => {
+    expect(COMPANION_ACTIONS.map((action) => action.id)).toEqual(['feed', 'pet', 'sleep', 'coax', 'encourage']);
+
+    const firstResult = triggerCompanionAction(createInitialCompanionActionState(), 'feed', 10_000);
+    expect(firstResult.accepted).toBe(true);
+    expect(firstResult.definition?.dialogSource).toBe('feed');
+    expect(firstResult.state.activeActionId).toBe('feed');
+    expect(firstResult.state.activeUntil).toBe(15_500);
+    expect(firstResult.state.cooldownUntilByActionId.feed).toBe(70_000);
+
+    const secondResult = triggerCompanionAction(firstResult.state, 'feed', 12_000);
+    expect(secondResult.accepted).toBe(false);
+    expect(secondResult.cooldownRemainingMs).toBe(58_000);
+    expect(formatCompanionActionCooldownMessage(secondResult.cooldownRemainingMs)).toBe(
+      '刚刚互动过啦，58 秒后再来一次。',
+    );
   });
 });

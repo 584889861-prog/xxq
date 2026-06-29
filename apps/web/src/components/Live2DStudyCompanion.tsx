@@ -3,26 +3,25 @@ import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select } from 'antd';
 import type { Widget } from 'l2d-widget';
 import {
+  COMPANION_ACTIONS,
   COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
   COMPANION_TRANSIENT_MESSAGE_DURATION_MS,
+  createInitialCompanionActionState,
   createCompanionMessage,
+  formatCompanionActionCooldownMessage,
   selectCompanionDialogLine,
+  triggerCompanionAction,
   type CompanionActionId,
   type CompanionDialogContext,
   type CompanionDialogSource,
   type CompanionFeedback,
 } from './live2dStudyCompanionDialog';
-import {
-  COMPANION_ACTIONS,
-  createInitialCompanionActionState,
-  formatCompanionActionCooldownMessage,
-  triggerCompanionAction,
-} from './studyCompanion/companionInteraction';
 
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
 type CompanionOutfit = {
   id: string;
   label: string;
+  legwearLabel: string;
   pathPrefix: string;
   singleImagePath?: string;
   type: 'static' | 'live2d';
@@ -50,6 +49,7 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: DEFAULT_COMPANION_OUTFIT_ID,
   label: '校园 Q 版',
+  legwearLabel: '黑丝叠白袜',
   pathPrefix: '/live2d/study-companion/q-companion',
   type: 'static',
 };
@@ -58,42 +58,49 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'spring',
     label: '春季常服',
+    legwearLabel: '浅色短袜',
     pathPrefix: '/live2d/study-companion/outfits/spring/q-companion',
     type: 'static',
   },
   {
     id: 'summer',
     label: '夏季常服',
+    legwearLabel: '轻便短袜',
     pathPrefix: '/live2d/study-companion/outfits/summer/q-companion',
     type: 'static',
   },
   {
     id: 'autumn',
     label: '秋季常服',
+    legwearLabel: '深色裤袜',
     pathPrefix: '/live2d/study-companion/outfits/autumn/q-companion',
     type: 'static',
   },
   {
     id: 'winter',
     label: '冬季常服',
+    legwearLabel: '厚袜长靴',
     pathPrefix: '/live2d/study-companion/outfits/winter/q-companion',
     type: 'static',
   },
   {
     id: 'casual',
     label: '日常服',
+    legwearLabel: '休闲短袜',
     pathPrefix: '/live2d/study-companion/outfits/casual/q-companion',
     type: 'static',
   },
   {
     id: 'pajamas',
     label: '睡衣',
+    legwearLabel: '居家光腿',
     pathPrefix: '/live2d/study-companion/outfits/pajamas/q-companion',
     type: 'static',
   },
   {
     id: 'street-sailor-pink',
     label: '粉白水手',
+    legwearLabel: '白色堆堆袜',
     pathPrefix: '/live2d/study-companion/outfits/street-sailor-pink/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png',
     type: 'static',
@@ -101,6 +108,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'yellow-vest-uniform',
     label: '黄背心制服',
+    legwearLabel: '黑色及膝袜',
     pathPrefix: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-idle.png',
     type: 'static',
@@ -108,6 +116,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'plaid-jacket-uniform',
     label: '格纹制服',
+    legwearLabel: '黑色长袜',
     pathPrefix: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-idle.png',
     type: 'static',
@@ -115,6 +124,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'retro-garden-dress',
     label: '复古游园',
+    legwearLabel: '白色短袜',
     pathPrefix: '/live2d/study-companion/outfits/retro-garden-dress/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png',
     type: 'static',
@@ -122,6 +132,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'rabbit-sleepwear',
     label: '兔耳睡衣',
+    legwearLabel: '粉白拖鞋',
     pathPrefix: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
     type: 'static',
@@ -129,6 +140,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'retro-gym-sport',
     label: '复古运动',
+    legwearLabel: '白色运动长袜',
     pathPrefix: '/live2d/study-companion/outfits/retro-gym-sport/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png',
     type: 'static',
@@ -136,6 +148,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'cat-chef',
     label: '猫厨甜点',
+    legwearLabel: '黄白不对称长袜',
     pathPrefix: '/live2d/study-companion/outfits/cat-chef/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/cat-chef/q-companion-idle.png',
     type: 'static',
@@ -143,6 +156,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'summer-swim',
     label: '夏日泳池',
+    legwearLabel: '泳池光腿',
     pathPrefix: '/live2d/study-companion/outfits/summer-swim/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/summer-swim/q-companion-idle.png',
     type: 'static',
@@ -150,6 +164,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'hoodie-backpack',
     label: '连帽外出',
+    legwearLabel: '红袜短靴',
     pathPrefix: '/live2d/study-companion/outfits/hoodie-backpack/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/hoodie-backpack/q-companion-idle.png',
     type: 'static',
@@ -157,6 +172,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: 'white-lolita',
     label: '白色洛丽塔',
+    legwearLabel: '白色连裤袜',
     pathPrefix: '/live2d/study-companion/outfits/white-lolita/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/white-lolita/q-companion-idle.png',
     type: 'static',
@@ -164,6 +180,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   {
     id: LIVE2D_COMPANION_OUTFIT_ID,
     label: 'Live2D 模型',
+    legwearLabel: '模型原生',
     pathPrefix: '',
     type: 'live2d',
   },
@@ -422,7 +439,7 @@ export function Live2DStudyCompanion({
           aria-label="切换看板娘服装"
           size="small"
           value={selectedOutfit.id}
-          options={COMPANION_OUTFITS.map((outfit) => ({ value: outfit.id, label: outfit.label }))}
+          options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}
           onChange={setSelectedOutfitId}
         />
         <AntdButton
@@ -463,6 +480,14 @@ function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose):
     ? outfit.pathPrefix.slice(0, outfit.pathPrefix.lastIndexOf('/') + 1)
     : '';
   return `${directoryPath}${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
+}
+
+function createCompanionOutfitOption(outfit: CompanionOutfit): { value: string; label: string; title: string } {
+  return {
+    value: outfit.id,
+    label: outfit.label,
+    title: `${outfit.label}：${outfit.legwearLabel}`,
+  };
 }
 
 function readBooleanStorage(key: string, fallbackValue: boolean): boolean {

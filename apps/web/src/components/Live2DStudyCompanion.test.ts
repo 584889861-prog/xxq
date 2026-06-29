@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 const componentDirectory = dirname(fileURLToPath(import.meta.url));
 const companionPath = resolve(componentDirectory, 'Live2DStudyCompanion.tsx');
-const companionInteractionPath = resolve(componentDirectory, 'studyCompanion/companionInteraction.ts');
+const companionDialogPath = resolve(componentDirectory, 'live2dStudyCompanionDialog.ts');
 const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
 
 const NEW_COMPANION_OUTFIT_IDS = [
@@ -22,6 +22,18 @@ const NEW_COMPANION_OUTFIT_IDS = [
 ];
 const GENERATED_OUTFIT_IMAGE_FILENAME = 'q-companion-idle.png';
 const MINIMUM_COMPANION_IMAGE_BYTES = 100_000;
+const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
+  'street-sailor-pink': '白色堆堆袜',
+  'yellow-vest-uniform': '黑色及膝袜',
+  'plaid-jacket-uniform': '黑色长袜',
+  'retro-garden-dress': '白色短袜',
+  'rabbit-sleepwear': '粉白拖鞋',
+  'retro-gym-sport': '白色运动长袜',
+  'cat-chef': '黄白不对称长袜',
+  'summer-swim': '泳池光腿',
+  'hoodie-backpack': '红袜短靴',
+  'white-lolita': '白色连裤袜',
+};
 
 describe('Live2DStudyCompanion source contracts', () => {
   it('uses the self-hosted GPL Live2D model with a generated static fallback', () => {
@@ -41,7 +53,7 @@ describe('Live2DStudyCompanion source contracts', () => {
 
   it('connects practice events, random prompts, and click dialog', () => {
     const source = readFileSync(companionPath, 'utf8');
-    const interactionSource = readFileSync(companionInteractionPath, 'utf8');
+    const dialogSource = readFileSync(companionDialogPath, 'utf8');
 
     expect(source).toContain('createCompanionMessage');
     expect(source).toContain('selectCompanionDialogLine');
@@ -57,11 +69,13 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("data-companion-action={companionActionState.activeActionId ?? 'idle'}");
     expect(source).toContain('autoInsertSpace={false}');
     expect(source).toContain('formatCompanionActionCooldownMessage');
-    expect(interactionSource).toContain("id: 'feed'");
-    expect(interactionSource).toContain("id: 'pet'");
-    expect(interactionSource).toContain("id: 'sleep'");
-    expect(interactionSource).toContain("id: 'coax'");
-    expect(interactionSource).toContain("id: 'encourage'");
+    expect(source).toContain('createCompanionOutfitOption');
+    expect(source).toContain('legwearLabel');
+    expect(dialogSource).toContain("id: 'feed'");
+    expect(dialogSource).toContain("id: 'pet'");
+    expect(dialogSource).toContain("id: 'sleep'");
+    expect(dialogSource).toContain("id: 'coax'");
+    expect(dialogSource).toContain("id: 'encourage'");
   });
 
   it('registers the generated outfit pack in the companion selector', () => {
@@ -74,6 +88,17 @@ describe('Live2DStudyCompanion source contracts', () => {
         `singleImagePath: '/live2d/study-companion/outfits/${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}'`,
       );
     }
+  });
+
+  it('keeps generated outfit legwear matched to each clothing style', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    for (const [outfitId, expectedLegwearLabel] of Object.entries(COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS)) {
+      expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?legwearLabel: '${expectedLegwearLabel}'`, 'u'));
+    }
+    expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwearLabel: '白色堆堆袜'/u);
+    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwearLabel: '泳池光腿'/u);
+    expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?legwearLabel: '粉白拖鞋'/u);
   });
 
   it('keeps each generated outfit image available for static rendering', () => {
