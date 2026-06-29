@@ -11,6 +11,10 @@ const companionPlanningDocumentPath = resolve(
   componentDirectory,
   '../../../../docs/superpowers/plans/2026-06-27-question-explanation-image-evidence.md',
 );
+const companionAssetAuditPath = resolve(
+  componentDirectory,
+  '../../../../docs/superpowers/audits/2026-06-30-companion-asset-audit.json',
+);
 const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
 
 const NEW_COMPANION_OUTFIT_IDS = [
@@ -112,6 +116,48 @@ const COMPANION_PLAN_REQUIRED_PHRASES = [
   '姿态覆盖标记',
   '服装语义搭配',
 ];
+type CompanionAssetAuditManifest = {
+  version: number;
+  status: 'pass' | 'fail';
+  safetyTone: string;
+  scope: {
+    outfitIds: string[];
+    poseImageFilenames: string[];
+  };
+  summary: {
+    outfitCount: number;
+    assetCount: number;
+    passedAssetCount: number;
+    failedAssetCount: number;
+  };
+  manualReview: {
+    completed: boolean;
+    reviewer: string;
+    reviewMethod: string;
+  };
+  outfits: Array<{
+    outfitId: string;
+    legwearLabel: string;
+    status: 'pass' | 'fail';
+    visualReview: {
+      styleConsistent: boolean;
+      adultOriginalBoundary: 'pass' | 'fail';
+      nonExplicitTone: 'pass' | 'fail';
+      legwearSemantics: 'pass' | 'fail';
+    };
+    assets: Array<{
+      poseImageFilename: string;
+      path: string;
+      status: 'pass' | 'fail';
+      byteSize: number;
+      width: number;
+      height: number;
+      colorType: number;
+      transparentCornerAlphaPixels: number;
+      visibleAlphaPixels: number;
+    }>;
+  }>;
+};
 
 describe('Live2DStudyCompanion source contracts', () => {
   it('uses the self-hosted GPL Live2D model with a generated static fallback', () => {
@@ -513,6 +559,72 @@ describe('Live2DStudyCompanion source contracts', () => {
         );
       }
     }
+  });
+
+  it('keeps a full mainline review manifest for generated companion assets', () => {
+    const audit = JSON.parse(readFileSync(companionAssetAuditPath, 'utf8')) as CompanionAssetAuditManifest;
+    const plan = readFileSync(companionPlanningDocumentPath, 'utf8');
+
+    expect(audit.version).toBe(1);
+    expect(audit.status).toBe('pass');
+    expect(audit.safetyTone).toBe('成年原创角色、轻恋爱、轻暧昧、非露骨');
+    expect(audit.scope.outfitIds.sort()).toEqual([...NEW_COMPANION_OUTFIT_IDS].sort());
+    expect(audit.scope.poseImageFilenames).toEqual(REQUIRED_COMPANION_POSE_IMAGE_FILENAMES);
+    expect(audit.summary.outfitCount).toBe(NEW_COMPANION_OUTFIT_IDS.length);
+    expect(audit.summary.assetCount).toBe(NEW_COMPANION_OUTFIT_IDS.length * REQUIRED_COMPANION_POSE_IMAGE_FILENAMES.length);
+    expect(audit.summary.passedAssetCount).toBe(audit.summary.assetCount);
+    expect(audit.summary.failedAssetCount).toBe(0);
+    expect(audit.manualReview).toEqual({
+      completed: true,
+      reviewer: 'codex-mainline',
+      reviewMethod: 'full-grid visual pass plus PNG metadata audit',
+    });
+    expect(audit.outfits).toHaveLength(NEW_COMPANION_OUTFIT_IDS.length);
+    expect(plan).toContain('全量人工审核清单');
+    const auditedBlackLegwearOutfitIds = audit.outfits
+      .filter((outfit) => BLACK_LEGWEAR_PATTERN.test(outfit.legwearLabel))
+      .map((outfit) => outfit.outfitId)
+      .sort();
+    expect(auditedBlackLegwearOutfitIds).toEqual([...COMPANION_OUTFITS_WITH_BLACK_LEGWEAR].sort());
+    expect(new Set(audit.outfits.map((outfit) => outfit.legwearLabel)).size).toBeGreaterThanOrEqual(7);
+
+    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+      const outfitAudit = audit.outfits.find((outfit) => outfit.outfitId === outfitId);
+      expect(outfitAudit, outfitId).toBeTruthy();
+      expect(outfitAudit?.status).toBe('pass');
+      expect(outfitAudit?.legwearLabel).toBe(COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS[outfitId]);
+      expect(outfitAudit?.visualReview).toEqual({
+        styleConsistent: true,
+        adultOriginalBoundary: 'pass',
+        nonExplicitTone: 'pass',
+        legwearSemantics: 'pass',
+      });
+      expect(outfitAudit?.assets).toHaveLength(REQUIRED_COMPANION_POSE_IMAGE_FILENAMES.length);
+
+      for (const poseImageFilename of REQUIRED_COMPANION_POSE_IMAGE_FILENAMES) {
+        const assetAudit = outfitAudit?.assets.find((asset) => asset.poseImageFilename === poseImageFilename);
+        const assetPath = resolve(publicOutfitRoot, outfitId, poseImageFilename);
+        const pngMetadata = readPngMetadata(assetPath);
+
+        expect(assetAudit, `${outfitId}/${poseImageFilename}`).toBeTruthy();
+        expect(assetAudit?.status, `${outfitId}/${poseImageFilename}`).toBe('pass');
+        expect(assetAudit?.path, `${outfitId}/${poseImageFilename}`).toBe(
+          `apps/web/public/live2d/study-companion/outfits/${outfitId}/${poseImageFilename}`,
+        );
+        expect(assetAudit?.byteSize, `${outfitId}/${poseImageFilename}: byteSize`).toBe(statSync(assetPath).size);
+        expect(assetAudit?.width, `${outfitId}/${poseImageFilename}: width`).toBe(pngMetadata.width);
+        expect(assetAudit?.height, `${outfitId}/${poseImageFilename}: height`).toBe(pngMetadata.height);
+        expect(assetAudit?.colorType, `${outfitId}/${poseImageFilename}: colorType`).toBe(pngMetadata.colorType);
+        expect(
+          assetAudit?.transparentCornerAlphaPixels,
+          `${outfitId}/${poseImageFilename}: transparentCornerAlphaPixels`,
+        ).toBe(pngMetadata.transparentCornerAlphaPixels);
+        expect(assetAudit?.visibleAlphaPixels, `${outfitId}/${poseImageFilename}: visibleAlphaPixels`).toBe(
+          pngMetadata.visibleAlphaPixels,
+        );
+      }
+    }
+    expect(JSON.stringify(audit)).not.toMatch(/未成年|色情|黑丝默认|统一黑袜/u);
   });
 
   it('documents the companion product plan and asset generation gates', () => {

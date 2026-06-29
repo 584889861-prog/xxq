@@ -294,7 +294,7 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] B 组姿态资源接入：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持睡衣居家光腿、运动白袜和厨娘黄白错落袜。
 - [x] C 组姿态资源接入：`summer-swim`、`hoodie-backpack`、`white-lolita` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持泳池光腿、红袜短靴和白色连裤袜。
 - [x] 全量姿态资源接入：10 个生成套装均已接入四姿态静态资源，服装选择器不再把生成套装标为 idle-only。
-- [ ] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，黑色袜装只用于学院风制服，不把袜装当默认模板，粉白衣物优先白袜或光腿。
+- [x] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，黑色袜装只用于学院风制服，不把袜装当默认模板，粉白衣物优先白袜或光腿。全量人工审核清单见 `docs/superpowers/audits/2026-06-30-companion-asset-audit.json`。
 - [x] 透明边缘抽样门禁：测试读取 PNG alpha 通道，要求四角保持透明且主体有足够可见像素，避免把有底色、裁切过紧或空白资源接入。
 - [x] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。
 - [x] 姿态扩展：每个套装补齐 `q-companion-idle.png`、`q-companion-correct.png`、`q-companion-cheer.png`、`q-companion-thinking.png` 四个姿态。
