@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 
 const componentDirectory = dirname(fileURLToPath(import.meta.url));
@@ -42,6 +43,26 @@ const COMPANION_ASSET_CANVAS_SIZE = 1024;
 const PNG_COLOR_TYPE_TRUECOLOR_ALPHA = 6;
 const PNG_COLOR_TYPE_GRAYSCALE_ALPHA = 4;
 const PNG_SIGNATURE_HEX = '89504e470d0a1a0a';
+const PNG_IHDR_CHUNK_TYPE = 'IHDR';
+const PNG_IDAT_CHUNK_TYPE = 'IDAT';
+const PNG_IEND_CHUNK_TYPE = 'IEND';
+const PNG_CHUNK_LENGTH_BYTES = 4;
+const PNG_CHUNK_TYPE_BYTES = 4;
+const PNG_CHUNK_CRC_BYTES = 4;
+const PNG_CHUNK_HEADER_BYTES = PNG_CHUNK_LENGTH_BYTES + PNG_CHUNK_TYPE_BYTES;
+const PNG_SCANLINE_FILTER_BYTE_COUNT = 1;
+const PNG_RGBA_BYTES_PER_PIXEL = 4;
+const PNG_GRAYSCALE_ALPHA_BYTES_PER_PIXEL = 2;
+const PNG_FILTER_NONE = 0;
+const PNG_FILTER_SUB = 1;
+const PNG_FILTER_UP = 2;
+const PNG_FILTER_AVERAGE = 3;
+const PNG_FILTER_PAETH = 4;
+const COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE = 48;
+const MINIMUM_TRANSPARENT_CORNER_ALPHA_PIXELS = COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE
+  * COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE
+  * 4;
+const MINIMUM_VISIBLE_ASSET_ALPHA_PIXELS = 90_000;
 const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
   'street-sailor-pink': '白色堆堆袜',
   'yellow-vest-uniform': '黑色及膝袜',
@@ -86,6 +107,7 @@ const COMPANION_PLAN_REQUIRED_PHRASES = [
   '压缩体积',
   '人工审核',
   '成年原创角色、轻恋爱、轻暧昧、非露骨',
+  '透明边缘抽样门禁',
   '姿态缺失回退',
   '姿态覆盖标记',
   '服装语义搭配',
@@ -400,6 +422,12 @@ describe('Live2DStudyCompanion source contracts', () => {
         [PNG_COLOR_TYPE_TRUECOLOR_ALPHA, PNG_COLOR_TYPE_GRAYSCALE_ALPHA],
         `${outfitId}: transparent PNG color type`,
       ).toContain(pngMetadata.colorType);
+      expect(pngMetadata.transparentCornerAlphaPixels, `${outfitId}: transparent canvas corners`).toBeGreaterThanOrEqual(
+        MINIMUM_TRANSPARENT_CORNER_ALPHA_PIXELS,
+      );
+      expect(pngMetadata.visibleAlphaPixels, `${outfitId}: visible subject area`).toBeGreaterThanOrEqual(
+        MINIMUM_VISIBLE_ASSET_ALPHA_PIXELS,
+      );
     }
   });
 
@@ -424,14 +452,161 @@ describe('Live2DStudyCompanion source contracts', () => {
   });
 });
 
-function readPngMetadata(assetPath: string): { width: number; height: number; colorType: number } {
+function readPngMetadata(assetPath: string): {
+  width: number;
+  height: number;
+  colorType: number;
+  transparentCornerAlphaPixels: number;
+  visibleAlphaPixels: number;
+} {
   const pngFile = readFileSync(assetPath);
 
   expect(pngFile.subarray(0, 8).toString('hex'), `${assetPath}: PNG signature`).toBe(PNG_SIGNATURE_HEX);
+  const width = pngFile.readUInt32BE(16);
+  const height = pngFile.readUInt32BE(20);
+  const colorType = pngFile[25] ?? 0;
+  const alphaAudit = readPngAlphaAudit(pngFile, width, height, colorType);
 
   return {
-    width: pngFile.readUInt32BE(16),
-    height: pngFile.readUInt32BE(20),
-    colorType: pngFile[25] ?? 0,
+    width,
+    height,
+    colorType,
+    transparentCornerAlphaPixels: alphaAudit.transparentCornerAlphaPixels,
+    visibleAlphaPixels: alphaAudit.visibleAlphaPixels,
   };
+}
+
+function readPngAlphaAudit(
+  pngFile: Buffer,
+  width: number,
+  height: number,
+  colorType: number,
+): { transparentCornerAlphaPixels: number; visibleAlphaPixels: number } {
+  const bytesPerPixel = colorType === PNG_COLOR_TYPE_TRUECOLOR_ALPHA
+    ? PNG_RGBA_BYTES_PER_PIXEL
+    : PNG_GRAYSCALE_ALPHA_BYTES_PER_PIXEL;
+  const rawImageData = readPngRawImageData(pngFile, width, height, bytesPerPixel);
+  const rawScanlineByteLength = width * bytesPerPixel;
+  let transparentCornerAlphaPixels = 0;
+  let visibleAlphaPixels = 0;
+
+  for (let y = 0; y < height; y += 1) {
+    const scanlineOffset = y * rawScanlineByteLength;
+    for (let x = 0; x < width; x += 1) {
+      const pixelOffset = scanlineOffset + x * bytesPerPixel;
+      const alpha = rawImageData[pixelOffset + bytesPerPixel - 1] ?? 0;
+      if (alpha > 0) {
+        visibleAlphaPixels += 1;
+      }
+      if (
+        alpha === 0
+        && (
+          (x < COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE && y < COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE)
+          || (x >= width - COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE && y < COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE)
+          || (x < COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE && y >= height - COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE)
+          || (x >= width - COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE && y >= height - COMPANION_TRANSPARENT_CORNER_SAMPLE_SIZE)
+        )
+      ) {
+        transparentCornerAlphaPixels += 1;
+      }
+    }
+  }
+
+  return { transparentCornerAlphaPixels, visibleAlphaPixels };
+}
+
+function readPngRawImageData(pngFile: Buffer, width: number, height: number, bytesPerPixel: number): Buffer {
+  const inflatedImageData = inflateSync(Buffer.concat(readPngIdatChunks(pngFile)));
+  const rawScanlineByteLength = width * bytesPerPixel;
+  const filteredScanlineByteLength = PNG_SCANLINE_FILTER_BYTE_COUNT + rawScanlineByteLength;
+  const rawImageData = Buffer.alloc(rawScanlineByteLength * height);
+
+  for (let y = 0; y < height; y += 1) {
+    const filteredScanlineOffset = y * filteredScanlineByteLength;
+    const rawScanlineOffset = y * rawScanlineByteLength;
+    const previousRawScanlineOffset = y > 0 ? rawScanlineOffset - rawScanlineByteLength : -1;
+    const filterType = inflatedImageData[filteredScanlineOffset] ?? PNG_FILTER_NONE;
+    for (let byteIndex = 0; byteIndex < rawScanlineByteLength; byteIndex += 1) {
+      const filteredValue = inflatedImageData[filteredScanlineOffset + PNG_SCANLINE_FILTER_BYTE_COUNT + byteIndex] ?? 0;
+      const leftValue = byteIndex >= bytesPerPixel
+        ? rawImageData[rawScanlineOffset + byteIndex - bytesPerPixel] ?? 0
+        : 0;
+      const upperValue = previousRawScanlineOffset >= 0
+        ? rawImageData[previousRawScanlineOffset + byteIndex] ?? 0
+        : 0;
+      const upperLeftValue = previousRawScanlineOffset >= 0 && byteIndex >= bytesPerPixel
+        ? rawImageData[previousRawScanlineOffset + byteIndex - bytesPerPixel] ?? 0
+        : 0;
+      rawImageData[rawScanlineOffset + byteIndex] = restorePngFilteredByte(
+        filterType,
+        filteredValue,
+        leftValue,
+        upperValue,
+        upperLeftValue,
+      );
+    }
+  }
+
+  return rawImageData;
+}
+
+function restorePngFilteredByte(
+  filterType: number,
+  filteredValue: number,
+  leftValue: number,
+  upperValue: number,
+  upperLeftValue: number,
+): number {
+  if (filterType === PNG_FILTER_NONE) {
+    return filteredValue;
+  }
+  if (filterType === PNG_FILTER_SUB) {
+    return (filteredValue + leftValue) & 0xff;
+  }
+  if (filterType === PNG_FILTER_UP) {
+    return (filteredValue + upperValue) & 0xff;
+  }
+  if (filterType === PNG_FILTER_AVERAGE) {
+    return (filteredValue + Math.floor((leftValue + upperValue) / 2)) & 0xff;
+  }
+  if (filterType === PNG_FILTER_PAETH) {
+    return (filteredValue + predictPngPaethValue(leftValue, upperValue, upperLeftValue)) & 0xff;
+  }
+  throw new Error(`Unsupported PNG filter type: ${filterType}`);
+}
+
+function predictPngPaethValue(leftValue: number, upperValue: number, upperLeftValue: number): number {
+  const estimatedValue = leftValue + upperValue - upperLeftValue;
+  const leftDistance = Math.abs(estimatedValue - leftValue);
+  const upperDistance = Math.abs(estimatedValue - upperValue);
+  const upperLeftDistance = Math.abs(estimatedValue - upperLeftValue);
+
+  if (leftDistance <= upperDistance && leftDistance <= upperLeftDistance) {
+    return leftValue;
+  }
+  if (upperDistance <= upperLeftDistance) {
+    return upperValue;
+  }
+  return upperLeftValue;
+}
+
+function readPngIdatChunks(pngFile: Buffer): Buffer[] {
+  const chunks: Buffer[] = [];
+  let chunkOffset = 8;
+
+  while (chunkOffset < pngFile.length) {
+    const chunkLength = pngFile.readUInt32BE(chunkOffset);
+    const chunkTypeOffset = chunkOffset + PNG_CHUNK_LENGTH_BYTES;
+    const chunkType = pngFile.subarray(chunkTypeOffset, chunkTypeOffset + PNG_CHUNK_TYPE_BYTES).toString('ascii');
+    const chunkDataOffset = chunkOffset + PNG_CHUNK_HEADER_BYTES;
+    if (chunkType === PNG_IDAT_CHUNK_TYPE) {
+      chunks.push(pngFile.subarray(chunkDataOffset, chunkDataOffset + chunkLength));
+    }
+    if (chunkType === PNG_IEND_CHUNK_TYPE) {
+      break;
+    }
+    chunkOffset = chunkDataOffset + chunkLength + PNG_CHUNK_CRC_BYTES;
+  }
+
+  return chunks;
 }
