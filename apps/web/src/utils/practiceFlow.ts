@@ -21,10 +21,26 @@ export type PracticeGroupAnswerItem = {
   isCurrent: boolean;
   isWrong: boolean;
 };
+export type WrongAnswerAutoRevealState = {
+  shouldRevealAnswer: boolean;
+  shouldRevealExplanation: boolean;
+  shouldOpenAnswerDrawer: boolean;
+};
 
+const ANSWER_PANEL_KEY = 'answer';
+const EXPLANATION_PANEL_KEY = 'explanation';
+const QUESTION_ANSWER_PANEL_KEYS = [ANSWER_PANEL_KEY, EXPLANATION_PANEL_KEY];
+const QUESTION_ANSWER_ONLY_PANEL_KEYS = [ANSWER_PANEL_KEY];
+export const PRACTICE_FILTER_ALL_VALUE = 'all';
+const WRONG_ANSWER_AUTO_REVEAL_STATE: WrongAnswerAutoRevealState = {
+  shouldRevealAnswer: true,
+  shouldRevealExplanation: false,
+  shouldOpenAnswerDrawer: false,
+};
 const CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS = 0;
 const MIN_PERSISTED_ANSWER_COUNT = 1;
 const MAPPING_ANSWER_PAIR_PATTERN = /[A-Z]+-\d+/giu;
+const PRACTICE_TYPE_FILTER_SUMMARY_SEPARATOR = '、';
 const PROGRESS_RESET_FILTERED_PRACTICE_MODES = new Set<PracticeMode>([
   'wrong',
   'highFrequencyWrong',
@@ -107,12 +123,53 @@ export function shouldAutoSubmitAnswerSelection(input: {
   );
 }
 
+export function normalizePracticeTypeFilterValues(value: unknown): string[] {
+  const rawTypeFilterValues = Array.isArray(value)
+    ? value
+    : typeof value === 'string'
+      ? [value]
+      : [];
+
+  return Array.from(new Set(rawTypeFilterValues
+    .filter((rawTypeFilterValue): rawTypeFilterValue is string => typeof rawTypeFilterValue === 'string')
+    .map((rawTypeFilterValue) => rawTypeFilterValue.trim())
+    .filter((typeFilterValue) => typeFilterValue && typeFilterValue !== PRACTICE_FILTER_ALL_VALUE)));
+}
+
+export function isQuestionTypeVisibleByPracticeTypeFilters(questionType: string, activeTypeFilters: string[]): boolean {
+  return activeTypeFilters.length === 0 || activeTypeFilters.includes(questionType);
+}
+
+export function createPracticeTypeFilterSummary(activeTypeFilters: string[]): string | null {
+  return activeTypeFilters.length > 0
+    ? `题型 ${activeTypeFilters.join(PRACTICE_TYPE_FILTER_SUMMARY_SEPARATOR)}`
+    : null;
+}
+
 export function shouldRenderPracticeStatusNotice(source: string | undefined): boolean {
   return source !== 'range';
 }
 
 export function getCorrectAnswerAutoAdvanceDelayMs(): number {
   return CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS;
+}
+
+export function createWrongAnswerAutoRevealState(): WrongAnswerAutoRevealState {
+  return { ...WRONG_ANSWER_AUTO_REVEAL_STATE };
+}
+
+export function createQuestionAnswerPanelDefaultActiveKeys(input: {
+  isAnswerCorrect: boolean | undefined;
+  shouldRevealAnswer: boolean;
+  shouldRevealExplanation: boolean;
+}): string[] {
+  if (input.shouldRevealExplanation) {
+    return [...QUESTION_ANSWER_PANEL_KEYS];
+  }
+  if (input.shouldRevealAnswer || input.isAnswerCorrect) {
+    return [...QUESTION_ANSWER_ONLY_PANEL_KEYS];
+  }
+  return [...QUESTION_ANSWER_PANEL_KEYS];
 }
 
 export function shouldRevealCurrentPracticeAnswer(input: {
@@ -214,7 +271,7 @@ export function resolvePracticeAnswerPresentation(input: {
 
   return {
     shouldRevealAnswer: input.shouldShowAnswer || input.isAnswerRevealed || input.memorizeDisplayMode === 'answerFirst',
-    shouldRevealExplanation: input.shouldShowAnswer || input.isExplanationRevealed,
+    shouldRevealExplanation: input.isExplanationRevealed,
   };
 }
 

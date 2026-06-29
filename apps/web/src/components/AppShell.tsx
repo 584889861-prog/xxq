@@ -582,7 +582,7 @@ function ProfileSettingsContent({
                 <Form.Item name="autoAdvanceOnCorrect" valuePropName="checked" label="答对自动下一题">
                   <Switch />
                 </Form.Item>
-                <Form.Item name="revealAnswerOnWrong" valuePropName="checked" label="答错显示解析">
+                <Form.Item name="revealAnswerOnWrong" valuePropName="checked" label="答错展开参考答案">
                   <Switch />
                 </Form.Item>
               </div>

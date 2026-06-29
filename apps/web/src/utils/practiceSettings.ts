@@ -92,7 +92,7 @@ export function createPracticeSettingsSummaryItems(practiceSettings: PracticeSet
     summaryItems.push('答对自动下一题');
   }
   if (practiceSettings.revealAnswerOnWrong) {
-    summaryItems.push('答错显示解析');
+    summaryItems.push('答错展开参考答案');
   }
   if (!isSpeechSupported) {
     summaryItems.push('语音不可用');
