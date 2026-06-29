@@ -5225,6 +5225,18 @@ section {
   filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.28));
 }
 
+.live2dStudyCompanionCanvas[data-companion-action='feed'] img,
+.live2dStudyCompanionCanvas[data-companion-action='pet'] img,
+.live2dStudyCompanionCanvas[data-companion-action='coax'] img,
+.live2dStudyCompanionCanvas[data-companion-action='encourage'] img {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] img {
+  opacity: 0.86;
+  transform: translateY(3px) rotate(-1deg);
+}
+
 .live2dStudyCompanionLiveStatus {
   border: 1px solid #cfe6e1;
   border-radius: 999px;
@@ -5233,6 +5245,19 @@ section {
   color: #16736f;
   font-size: 12px;
   font-weight: 900;
+}
+
+.live2dStudyCompanionActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 248px;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionActions .ant-btn {
+  min-width: 52px;
 }
 
 .live2dStudyCompanionControls {
@@ -9546,6 +9571,10 @@ section {
   .live2dStudyCompanionControls {
     max-width: 210px;
   }
+
+  .live2dStudyCompanionActions {
+    max-width: 210px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -9554,7 +9583,8 @@ section {
   }
 
   .live2dStudyCompanionCanvas.ant-btn:hover img,
-  .live2dStudyCompanionCanvas.ant-btn:focus-visible img {
+  .live2dStudyCompanionCanvas.ant-btn:focus-visible img,
+  .live2dStudyCompanionCanvas[data-companion-action] img {
     transform: none;
   }
 

@@ -7,9 +7,17 @@ import {
   COMPANION_TRANSIENT_MESSAGE_DURATION_MS,
   createCompanionMessage,
   selectCompanionDialogLine,
+  type CompanionActionId,
   type CompanionDialogContext,
+  type CompanionDialogSource,
   type CompanionFeedback,
 } from './live2dStudyCompanionDialog';
+import {
+  COMPANION_ACTIONS,
+  createInitialCompanionActionState,
+  formatCompanionActionCooldownMessage,
+  triggerCompanionAction,
+} from './studyCompanion/companionInteraction';
 
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
 type CompanionOutfit = {
@@ -174,6 +182,7 @@ export function Live2DStudyCompanion({
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
   const [transientDialog, setTransientDialog] = useState<{ id: number; text: string } | null>(null);
+  const [companionActionState, setCompanionActionState] = useState(() => createInitialCompanionActionState());
   const dialogSeedRef = useRef(0);
   const dialogContextRef = useRef<CompanionDialogContext>({
     answeredCount,
@@ -190,7 +199,8 @@ export function Live2DStudyCompanion({
     correctStreak,
     isActive,
     lastFeedback,
-  }), [answeredCount, correctStreak, isActive, lastFeedback]);
+    lastActionId: companionActionState.activeActionId ?? undefined,
+  }), [answeredCount, companionActionState.activeActionId, correctStreak, isActive, lastFeedback]);
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
@@ -246,6 +256,32 @@ export function Live2DStudyCompanion({
   }, [enabled, isActive, isVisible]);
 
   useEffect(() => {
+    if (!companionActionState.activeActionId || typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const remainingActiveMs = companionActionState.activeUntil - Date.now();
+    if (remainingActiveMs <= 0) {
+      setCompanionActionState((currentState) => ({
+        ...currentState,
+        activeActionId: null,
+        activeUntil: 0,
+      }));
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setCompanionActionState((currentState) => (
+        currentState.activeUntil === companionActionState.activeUntil
+          ? { ...currentState, activeActionId: null, activeUntil: 0 }
+          : currentState
+      ));
+    }, remainingActiveMs);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [companionActionState.activeActionId, companionActionState.activeUntil]);
+
+  useEffect(() => {
     if (!shouldLoadLive2D || typeof window === 'undefined') {
       setIsLive2DReady(false);
       return undefined;
@@ -294,12 +330,30 @@ export function Live2DStudyCompanion({
     };
   }, [shouldLoadLive2D]);
 
-  function showCompanionDialog(source: 'tap' | 'studyPrompt'): void {
+  function showCompanionDialog(source: CompanionDialogSource): void {
     dialogSeedRef.current += 1;
     setTransientDialog({
       id: dialogSeedRef.current,
       text: selectCompanionDialogLine(source, dialogContextRef.current, Date.now() + dialogSeedRef.current),
     });
+  }
+
+  function showCompanionDialogText(text: string): void {
+    dialogSeedRef.current += 1;
+    setTransientDialog({
+      id: dialogSeedRef.current,
+      text,
+    });
+  }
+
+  function handleCompanionAction(actionId: CompanionActionId): void {
+    const actionResult = triggerCompanionAction(companionActionState, actionId, Date.now());
+    setCompanionActionState(actionResult.state);
+    if (!actionResult.accepted) {
+      showCompanionDialogText(formatCompanionActionCooldownMessage(actionResult.cooldownRemainingMs));
+      return;
+    }
+    showCompanionDialog(actionResult.definition?.dialogSource ?? 'encourage');
   }
 
   if (!enabled) {
@@ -329,6 +383,7 @@ export function Live2DStudyCompanion({
         className="live2dStudyCompanionCanvas"
         type="text"
         aria-label="和看板娘说话"
+        data-companion-action={companionActionState.activeActionId ?? 'idle'}
         onClick={() => showCompanionDialog('tap')}
       >
         {selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
@@ -348,6 +403,20 @@ export function Live2DStudyCompanion({
           <div className="live2dStudyCompanionLiveStatus">Live2D</div>
         )}
       </AntdButton>
+      <div className="live2dStudyCompanionActions" aria-label="看板娘互动">
+        {COMPANION_ACTIONS.map((action) => (
+          <AntdButton
+            key={action.id}
+            size="small"
+            type={companionActionState.activeActionId === action.id ? 'primary' : 'default'}
+            autoInsertSpace={false}
+            aria-label={`看板娘${action.label}`}
+            onClick={() => handleCompanionAction(action.id)}
+          >
+            {action.label}
+          </AntdButton>
+        ))}
+      </div>
       <div className="live2dStudyCompanionControls">
         <Select
           aria-label="切换看板娘服装"

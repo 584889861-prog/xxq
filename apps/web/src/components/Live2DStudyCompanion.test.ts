@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 const componentDirectory = dirname(fileURLToPath(import.meta.url));
 const companionPath = resolve(componentDirectory, 'Live2DStudyCompanion.tsx');
+const companionInteractionPath = resolve(componentDirectory, 'studyCompanion/companionInteraction.ts');
 const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
 
 const NEW_COMPANION_OUTFIT_IDS = [
@@ -40,6 +41,7 @@ describe('Live2DStudyCompanion source contracts', () => {
 
   it('connects practice events, random prompts, and click dialog', () => {
     const source = readFileSync(companionPath, 'utf8');
+    const interactionSource = readFileSync(companionInteractionPath, 'utf8');
 
     expect(source).toContain('createCompanionMessage');
     expect(source).toContain('selectCompanionDialogLine');
@@ -49,6 +51,17 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('answeredCount');
     expect(source).toContain('correctStreak');
     expect(source).toContain('lastFeedback');
+    expect(source).toContain('COMPANION_ACTIONS');
+    expect(source).toContain('triggerCompanionAction');
+    expect(source).toContain('live2dStudyCompanionActions');
+    expect(source).toContain("data-companion-action={companionActionState.activeActionId ?? 'idle'}");
+    expect(source).toContain('autoInsertSpace={false}');
+    expect(source).toContain('formatCompanionActionCooldownMessage');
+    expect(interactionSource).toContain("id: 'feed'");
+    expect(interactionSource).toContain("id: 'pet'");
+    expect(interactionSource).toContain("id: 'sleep'");
+    expect(interactionSource).toContain("id: 'coax'");
+    expect(interactionSource).toContain("id: 'encourage'");
   });
 
   it('registers the generated outfit pack in the companion selector', () => {

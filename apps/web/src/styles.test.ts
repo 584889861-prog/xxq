@@ -138,6 +138,12 @@ describe('global styles', () => {
       /\.live2dStudyCompanionTip\s*\{[\s\S]*max-width:\s*240px;[\s\S]*background:\s*rgba\(255, 255, 255, 0\.94\);/u,
     );
     expect(styles).toMatch(
+      /\.live2dStudyCompanionActions\s*\{[\s\S]*display:\s*flex;[\s\S]*flex-wrap:\s*wrap;[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] img\s*\{[\s\S]*opacity:\s*0\.86;/u,
+    );
+    expect(styles).toMatch(
       /\.live2dStudyCompanionToggle\s*\{[\s\S]*pointer-events:\s*auto;/u,
     );
     expect(styles).toMatch(
@@ -156,7 +162,10 @@ describe('global styles', () => {
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*none;/u,
     );
     expect(styles).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:hover img,[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible img\s*\{[\s\S]*transform:\s*none;/u,
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:hover img,[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] img\s*\{[\s\S]*transform:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] img\s*\{[\s\S]*transform:\s*none;/u,
     );
   });
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   COMPANION_DIALOG_LIBRARY,
+  COMPANION_DIALOG_SAFE_TONE,
   createCompanionMessage,
   selectCompanionDialogLine,
 } from './live2dStudyCompanionDialog';
@@ -9,8 +10,16 @@ describe('live2d study companion dialog', () => {
   it('keeps a reusable line library for practice companionship', () => {
     expect(COMPANION_DIALOG_LIBRARY.tap.length).toBeGreaterThanOrEqual(5);
     expect(COMPANION_DIALOG_LIBRARY.studyPrompt.length).toBeGreaterThanOrEqual(5);
+    expect(COMPANION_DIALOG_LIBRARY.feed.length).toBeGreaterThanOrEqual(4);
+    expect(COMPANION_DIALOG_LIBRARY.pet.length).toBeGreaterThanOrEqual(4);
+    expect(COMPANION_DIALOG_LIBRARY.sleep.length).toBeGreaterThanOrEqual(4);
+    expect(COMPANION_DIALOG_LIBRARY.coax.length).toBeGreaterThanOrEqual(4);
+    expect(COMPANION_DIALOG_LIBRARY.encourage.length).toBeGreaterThanOrEqual(4);
+    expect(COMPANION_DIALOG_LIBRARY.story.length).toBeGreaterThanOrEqual(5);
     expect(COMPANION_DIALOG_LIBRARY.correct[0]).toContain('答对');
     expect(COMPANION_DIALOG_LIBRARY.wrong[0]).toContain('错题');
+    expect(COMPANION_DIALOG_SAFE_TONE).toBe('成年原创角色、轻恋爱、轻暧昧、非露骨');
+    expect(JSON.stringify(COMPANION_DIALOG_LIBRARY)).not.toMatch(/未成年|色情|露骨/u);
   });
 
   it('creates status messages from practice progress and feedback', () => {
@@ -44,5 +53,23 @@ describe('live2d study companion dialog', () => {
 
     expect(selectCompanionDialogLine('tap', context, 0)).toBe('我在呢。要不要再做一题给我看看？');
     expect(selectCompanionDialogLine('studyPrompt', context, 1)).toBe('你已经推进 6 题了，这不是一点点进度。');
+  });
+
+  it('selects deterministic action and story lines', () => {
+    const context = {
+      answeredCount: 12,
+      correctStreak: 2,
+      elapsedStudyMinutes: 18,
+      affectionLevel: 3,
+      isActive: true,
+      lastFeedback: 'idle' as const,
+    };
+
+    expect(selectCompanionDialogLine('feed', context, 0)).toContain('投喂');
+    expect(selectCompanionDialogLine('pet', context, 0)).toContain('摸头');
+    expect(selectCompanionDialogLine('sleep', context, 0)).toContain('眯一小会儿');
+    expect(selectCompanionDialogLine('coax', context, 0)).toContain('撒娇');
+    expect(selectCompanionDialogLine('encourage', context, 0)).toContain('加油');
+    expect(selectCompanionDialogLine('story', context, 0)).toContain('好感 3 级');
   });
 });
