@@ -138,31 +138,39 @@ describe('global styles', () => {
       /\.live2dStudyCompanionTip\s*\{[\s\S]*max-width:\s*240px;[\s\S]*background:\s*rgba\(255, 255, 255, 0\.94\);/u,
     );
     expect(styles).toMatch(
-      /\.live2dStudyCompanionActions\s*\{[\s\S]*display:\s*flex;[\s\S]*flex-wrap:\s*wrap;[\s\S]*pointer-events:\s*auto;/u,
+      /\.live2dStudyCompanionStage\s*\{[\s\S]*position:\s*relative;[\s\S]*display:\s*grid;/u,
     );
     expect(styles).toMatch(
-      /\.live2dStudyCompanionConversation\s*\{[\s\S]*display:\s*grid;[\s\S]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);[\s\S]*pointer-events:\s*auto;/u,
+      /\.live2dStudyCompanionHitZones\s*\{[\s\S]*position:\s*absolute;[\s\S]*pointer-events:\s*none;/u,
     );
     expect(styles).toMatch(
-      /\.live2dStudyCompanionConversation \.ant-btn\s*\{[\s\S]*min-width:\s*0;[\s\S]*white-space:\s*normal;/u,
+      /\.live2dStudyCompanionHitZone\s*\{[\s\S]*position:\s*absolute;[\s\S]*background:\s*transparent;[\s\S]*pointer-events:\s*auto;/u,
     );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionHitZone\.head\s*\{[\s\S]*left:\s*33%;[\s\S]*top:\s*8%;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionPanelDock\s*\{[\s\S]*display:\s*grid;[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCharacterRow\s*\{[\s\S]*display:\s*flex;[\s\S]*align-items:\s*center;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionPanel\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).not.toContain('.live2dStudyCompanionActions');
+    expect(styles).not.toContain('.live2dStudyCompanionConversation');
+    expect(styles).not.toContain('.live2dStudyCompanionOutfitFitNote');
+    expect(styles).not.toContain('.live2dStudyCompanionCubismPanel');
+    expect(styles).not.toContain('.live2dStudyCompanionWardrobeFitNote');
+    expect(styles).not.toContain('.live2dStudyCompanionWardrobeFitLabel');
     expect(styles).toMatch(
       /\.live2dStudyCompanionSettings\s*\{[\s\S]*display:\s*grid;[\s\S]*pointer-events:\s*auto;/u,
     );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionWardrobeControls\s*\{[\s\S]*display:\s*grid;[\s\S]*gap:\s*6px;/u,
+    );
     expect(styles).toMatch(/\.live2dStudyCompanionSettingItem\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u);
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionOutfitFitNote\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
-    );
-    expect(styles).toMatch(/\.live2dStudyCompanionOutfitFitNote strong/u);
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionCubismPanel\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
-    );
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionCubismPanel ul\s*\{[\s\S]*list-style:\s*none;/u,
-    );
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionCubismPanel li\s*\{[\s\S]*grid-template-columns:\s*auto minmax\(0, 1fr\);/u,
-    );
     expect(styles).toMatch(
       /\.live2dStudyCompanionPoseQueue\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
     );
@@ -212,12 +220,6 @@ describe('global styles', () => {
     expect(styles).toMatch(/\.live2dStudyCompanionWardrobe\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/u);
     expect(styles).toMatch(
       /\.live2dStudyCompanionWardrobePresets\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*flex-wrap:\s*wrap;/u,
-    );
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionWardrobeFitNote\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*background:\s*rgba\(255, 255, 255, 0\.82\);/u,
-    );
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionWardrobeFitLabel\s*\{[\s\S]*width:\s*fit-content;[\s\S]*font-weight:\s*900;/u,
     );
     expect(styles).toMatch(
       /\.live2dStudyCompanionWardrobeUnlockBadge\s*\{[\s\S]*border-radius:\s*999px;[\s\S]*font-size:\s*10px;/u,

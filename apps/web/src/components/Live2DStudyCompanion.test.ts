@@ -184,17 +184,30 @@ describe('Live2DStudyCompanion source contracts', () => {
 
     expect(source).toContain('createCompanionMessage');
     expect(source).toContain('createInitialCompanionBondState');
-    expect(source).toContain('createCompanionConversationReplies');
+    expect(source).not.toContain('createCompanionConversationReplies');
     expect(source).toContain('selectCompanionDialogLine');
     expect(source).toContain('updateCompanionBondForAction');
     expect(source).toContain('updateCompanionBondForStudyProgress');
     expect(source).toContain("showCompanionDialog('studyPrompt')");
     expect(source).toContain("showCompanionDialog('tap')");
     expect(source).toContain('aria-label="和看板娘说话"');
-    expect(source).toContain('companionConversationReplies.map((reply)');
-    expect(source).toContain('aria-label="看板娘对话选项"');
-    expect(source).toContain('aria-label={`对看板娘说：${reply.label}`}');
-    expect(source).toContain('onClick={() => handleCompanionConversationReply(reply.dialogSource)}');
+    expect(source).toContain('live2dStudyCompanionStage');
+    expect(source).toContain('live2dStudyCompanionHitZones');
+    expect(source).toContain('aria-label="摸头互动热区"');
+    expect(source).toContain('aria-label="投喂互动热区"');
+    expect(source).toContain('aria-label="睡觉互动热区"');
+    expect(source).toContain('aria-label="鼓励互动热区"');
+    expect(source).toContain('aria-label="剧情互动热区"');
+    expect(source).toContain('aria-label="撒娇互动热区"');
+    expect(source).toContain("onClick={() => handleCompanionAction('pet')}");
+    expect(source).toContain("onClick={() => handleCompanionAction('feed')}");
+    expect(source).toContain("onClick={() => handleCompanionAction('sleep')}");
+    expect(source).toContain("onClick={() => handleCompanionAction('encourage')}");
+    expect(source).toContain("onClick={() => showCompanionDialog('story')}");
+    expect(source).toContain("onClick={() => handleCompanionAction('coax')}");
+    expect(source).not.toContain('companionConversationReplies.map((reply)');
+    expect(source).not.toContain('aria-label="看板娘对话选项"');
+    expect(source).not.toContain('handleCompanionConversationReply');
     expect(source).toContain('answeredCount');
     expect(source).toContain('correctStreak');
     expect(source).toContain('elapsedStudyMinutes');
@@ -202,7 +215,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('lastFeedback');
     expect(source).toContain('COMPANION_ACTIONS');
     expect(source).toContain('triggerCompanionAction');
-    expect(source).toContain('live2dStudyCompanionActions');
+    expect(source).not.toContain('live2dStudyCompanionActions');
     expect(source).toContain('companionActionVisualState');
     expect(source).toContain('COMPANION_ACTION_VISUAL_LABELS');
     expect(source).toContain('companionActionVisualLabel');
@@ -254,6 +267,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('handleCompanionSettingChange');
     expect(source).toContain('aria-label="看板娘设置"');
     expect(source).toContain('className="live2dStudyCompanionSettings"');
+    expect(source).toMatch(/expandedPanelId === 'task'[\s\S]*aria-label="看板娘设置"/u);
     expect(source).toContain("aria-label={`切换看板娘${setting.label}`}");
     expect(source).toContain('data-companion-motion-enabled={companionSettings.motion}');
     expect(source).toMatch(/if \(!companionSettings\.dialog\)[\s\S]*return;/u);
@@ -282,17 +296,35 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('data-story-unlocked={story.unlocked}');
     expect(source).toContain('aria-label="看板娘学习回顾"');
     expect(source).toContain('live2dStudyCompanionStudyRecap');
+    expect(source).toMatch(/expandedPanelId === 'task'[\s\S]*aria-label="看板娘学习回顾"/u);
     expect(source).toContain('companionBondSummary');
     expect(source).toContain('createCompanionWardrobeRewardSummary(companionBondState.affectionLevel)');
     expect(source).toContain('companionWardrobeRewardSummary.nextHint');
     expect(source).toContain('aria-label="看板娘羁绊进度"');
     expect(source).toContain('live2dStudyCompanionBondPanel');
+    expect(source).toMatch(/expandedPanelId === 'bond'[\s\S]*aria-label="看板娘羁绊进度"/u);
     expect(source).toContain('live2dStudyCompanionBondRewardHint');
     expect(source).toContain('live2dStudyCompanionBondTrack');
     expect(source).toMatch(/剧情\s*\{companionBondSummary\.unlockedStoryCount\}\/\{companionBondSummary\.totalStoryCount\}/u);
     expect(source).toContain('companionBondSummary.nextHint');
     expect(source).toMatch(/affectionLevel: companionBondState\.affectionLevel/u);
     expect(source).toMatch(/elapsedStudyMinutes,/u);
+  });
+
+  it('keeps companion task, bond, and wardrobe panels collapsed behind icon buttons', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain("type CompanionPanelId = 'task' | 'bond' | 'wardrobe';");
+    expect(source).toContain('const [expandedPanelId, setExpandedPanelId] = useState<CompanionPanelId | null>(null);');
+    expect(source).toContain('function handleCompanionPanelToggle(panelId: CompanionPanelId): void');
+    expect(source).toContain('className="live2dStudyCompanionPanelDock"');
+    expect(source).toContain('aria-label="看板娘快捷面板"');
+    expect(source).toContain('aria-label="展开看板娘目标"');
+    expect(source).toContain('aria-label="展开看板娘羁绊"');
+    expect(source).toContain('aria-label="展开看板娘衣柜"');
+    expect(source).toContain("expandedPanelId === 'task'");
+    expect(source).toContain("expandedPanelId === 'bond'");
+    expect(source).toContain("expandedPanelId === 'wardrobe'");
   });
 
   it('registers the generated outfit pack in the companion selector', () => {
@@ -353,10 +385,9 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';");
     expect(source).not.toContain('黑丝');
     expect(source).toMatch(/type CompanionOutfit = \{[\s\S]*?styleLabel: string;[\s\S]*?legwearHint: string;/u);
-    expect(source).toContain('live2dStudyCompanionOutfitFitNote');
-    expect(source).toContain('aria-label="当前静态服装搭配说明"');
-    expect(source).toContain('腿部搭配：{selectedOutfit.legwearLabel}');
-    expect(source).toContain('selectedOutfit.legwearHint');
+    expect(source).not.toContain('live2dStudyCompanionOutfitFitNote');
+    expect(source).not.toContain('aria-label="当前静态服装搭配说明"');
+    expect(source).not.toContain('腿部搭配：{selectedOutfit.legwearLabel}');
     for (const [outfitId, expectedLegwearLabel] of Object.entries(COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS)) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?legwearLabel: '${expectedLegwearLabel}'`, 'u'));
 
@@ -433,18 +464,14 @@ describe('Live2DStudyCompanion source contracts', () => {
     );
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
     expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwear: 'pool-bare-legs'/u);
-    expect(source).toContain('selectedWardrobeRecommendedLegwear.label');
-    expect(source).toContain('resolveCompanionRecommendedLegwearOption(selectedWardrobe)');
-    expect(source).toContain('live2dStudyCompanionWardrobeFitLabel');
-    expect(source).toContain('推荐腿部：');
     expect(source).toMatch(/createCustomWardrobePreset\(selection[\s\S]*resolveCompanionWardrobeTopOption\(selection\.top\)/u);
     expect(source).toMatch(/currentLegwearOption\.id === recommendedLegwearOption\.id/u);
     expect(source).toMatch(/更推荐\$\{recommendedLegwearOption\.label\}/u);
     expect(source).toContain('handleWardrobePresetChange');
     expect(source).toContain('aria-label="一键套装"');
-    expect(source).toContain('aria-label="当前套装搭配说明"');
-    expect(source).toContain('selectedWardrobePreset.styleLabel');
-    expect(source).toContain('selectedWardrobePreset.legwearHint');
+    expect(source).not.toContain('aria-label="当前套装搭配说明"');
+    expect(source).not.toContain('live2dStudyCompanionWardrobeFitNote');
+    expect(source).not.toContain('live2dStudyCompanionWardrobeFitLabel');
     expect(source).toContain('isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel)');
     expect(source).toContain('createCompanionWardrobePresetUnlockMessage(wardrobePreset)');
     expect(source).toContain('createCompanionWardrobeLevelUpMessage(currentState.affectionLevel, progressResult.state.affectionLevel)');
@@ -465,8 +492,8 @@ describe('Live2DStudyCompanion source contracts', () => {
 
     expect(source).toContain('type CompanionCubismEvaluationItem = {');
     expect(source).toContain('const COMPANION_CUBISM_EVALUATION_ITEMS');
-    expect(source).toContain('live2dStudyCompanionCubismPanel');
-    expect(source).toContain('aria-label="Live2D 制作评估"');
+    expect(source).not.toContain('live2dStudyCompanionCubismPanel');
+    expect(source).not.toContain('aria-label="Live2D 制作评估"');
     for (const requiredEvaluationLabel of ['分层切片', '物理摆动', '表情动作', '口型同步', '阶段门槛']) {
       expect(source).toContain(requiredEvaluationLabel);
       expect(plan).toContain(requiredEvaluationLabel);

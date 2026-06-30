@@ -6059,39 +6059,121 @@ section {
   font-weight: 900;
 }
 
-.live2dStudyCompanionActions {
+.live2dStudyCompanionCharacterRow {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
-  gap: 6px;
-  max-width: 248px;
+  gap: 8px;
+  width: 100%;
+}
+
+.live2dStudyCompanionStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 184px;
+}
+
+.live2dStudyCompanionHitZones {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.live2dStudyCompanionHitZone {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
   pointer-events: auto;
 }
 
-.live2dStudyCompanionActions .ant-btn {
-  min-width: 52px;
+.live2dStudyCompanionHitZone.ant-btn:hover,
+.live2dStudyCompanionHitZone.ant-btn:focus-visible {
+  background: rgba(125, 211, 199, 0.12);
+  opacity: 1;
 }
 
-.live2dStudyCompanionConversation {
+.live2dStudyCompanionHitZone.ant-btn:focus-visible {
+  outline: 2px solid rgba(22, 115, 111, 0.45);
+  outline-offset: 2px;
+}
+
+.live2dStudyCompanionHitZone.head {
+  left: 33%;
+  top: 8%;
+  width: 34%;
+  height: 19%;
+}
+
+.live2dStudyCompanionHitZone.eyes {
+  left: 39%;
+  top: 22%;
+  width: 22%;
+  height: 9%;
+}
+
+.live2dStudyCompanionHitZone.cheek {
+  left: 39%;
+  top: 30%;
+  width: 24%;
+  height: 13%;
+}
+
+.live2dStudyCompanionHitZone.story {
+  left: 44%;
+  top: 43%;
+  width: 15%;
+  height: 12%;
+}
+
+.live2dStudyCompanionHitZone.body {
+  left: 36%;
+  top: 40%;
+  width: 29%;
+  height: 24%;
+}
+
+.live2dStudyCompanionHitZone.hand {
+  left: 25%;
+  top: 46%;
+  width: 23%;
+  height: 22%;
+}
+
+.live2dStudyCompanionPanelDock {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionPanelDockButton.ant-btn {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  padding: 0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.live2dStudyCompanionPanel {
   width: min(248px, 100%);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 7px;
   pointer-events: auto;
 }
 
-.live2dStudyCompanionConversation .ant-btn {
-  min-width: 0;
-  min-height: 34px;
-  height: auto;
-  padding: 4px 6px;
-  color: #16736f;
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(207, 230, 225, 0.94);
-  font-size: 11px;
-  font-weight: 900;
-  line-height: 1.2;
-  white-space: normal;
+.live2dStudyCompanionTaskPanel,
+.live2dStudyCompanionWardrobePanel {
+  justify-items: stretch;
 }
 
 .live2dStudyCompanionStudyRecap {
@@ -6265,98 +6347,17 @@ section {
   white-space: nowrap;
 }
 
-.live2dStudyCompanionControls {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  pointer-events: auto;
-}
-
-.live2dStudyCompanionControls .ant-select {
-  width: 126px;
-}
-
 .live2dStudyCompanionToggle {
   pointer-events: auto;
 }
 
-.live2dStudyCompanionOutfitFitNote {
-  width: min(248px, 100%);
+.live2dStudyCompanionWardrobeControls {
   display: grid;
-  gap: 2px;
-  border: 1px solid rgba(207, 230, 225, 0.9);
-  border-radius: 6px;
-  padding: 6px 8px;
-  background: rgba(255, 255, 255, 0.84);
-  color: #4b6676;
-  font-size: 11px;
-  line-height: 1.35;
-  pointer-events: auto;
-}
-
-.live2dStudyCompanionOutfitFitNote strong {
-  color: #16736f;
-  font-size: 11px;
-  line-height: 1.25;
-}
-
-.live2dStudyCompanionCubismPanel {
-  width: min(248px, 100%);
-  display: grid;
-  gap: 5px;
-  border: 1px solid rgba(207, 230, 225, 0.9);
-  border-radius: 6px;
-  padding: 7px 8px;
-  background: rgba(248, 251, 253, 0.9);
-  color: #4b6676;
-  font-size: 11px;
-  line-height: 1.35;
-  pointer-events: auto;
-}
-
-.live2dStudyCompanionCubismPanel strong {
-  color: #16736f;
-  font-size: 11px;
-  line-height: 1.25;
-}
-
-.live2dStudyCompanionCubismPanel > span {
-  color: #617083;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-
-.live2dStudyCompanionCubismPanel ul {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.live2dStudyCompanionCubismPanel li {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
   gap: 6px;
 }
 
-.live2dStudyCompanionCubismPanel b {
-  color: #17212b;
-  font-size: 10px;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-
-.live2dStudyCompanionCubismPanel small {
-  min-width: 0;
-  color: #617083;
-  font-size: 10px;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+.live2dStudyCompanionWardrobeControls .ant-select {
+  width: 100%;
 }
 
 .live2dStudyCompanionPoseQueue {
@@ -6452,37 +6453,6 @@ section {
   font-size: 10px;
   font-weight: 900;
   line-height: 1.1;
-}
-
-.live2dStudyCompanionWardrobeFitNote {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: 2px;
-  border: 1px solid rgba(207, 230, 225, 0.9);
-  border-radius: 6px;
-  padding: 6px 8px;
-  background: rgba(255, 255, 255, 0.82);
-  color: #4b6676;
-  font-size: 11px;
-  line-height: 1.35;
-}
-
-.live2dStudyCompanionWardrobeFitNote strong {
-  color: #16736f;
-  font-size: 11px;
-  line-height: 1.25;
-}
-
-.live2dStudyCompanionWardrobeFitLabel {
-  width: fit-content;
-  border: 1px solid rgba(125, 211, 199, 0.45);
-  border-radius: 999px;
-  padding: 2px 6px;
-  background: rgba(236, 253, 243, 0.78);
-  color: #16736f;
-  font-size: 10px;
-  font-weight: 900;
-  line-height: 1.2;
 }
 
 .live2dStudyCompanionWardrobeField {
@@ -8232,12 +8202,6 @@ section {
   color: #9fb1c3;
 }
 
-.dark .live2dStudyCompanionConversation .ant-btn {
-  color: #7dd3c7;
-  background: rgba(17, 24, 32, 0.9);
-  border-color: rgba(125, 211, 199, 0.28);
-}
-
 .dark .live2dStudyCompanionWardrobePresets .ant-btn {
   border-color: #2d3b48;
   background: #17212b;
@@ -8248,35 +8212,6 @@ section {
   border-color: rgba(125, 211, 199, 0.28);
   background: rgba(201, 121, 47, 0.16);
   color: #f4cf94;
-}
-
-.dark .live2dStudyCompanionOutfitFitNote {
-  border-color: rgba(125, 211, 199, 0.24);
-  background: rgba(23, 33, 43, 0.86);
-  color: #c4d2df;
-}
-
-.dark .live2dStudyCompanionOutfitFitNote strong {
-  color: #7dd3c7;
-}
-
-.dark .live2dStudyCompanionCubismPanel {
-  border-color: rgba(125, 211, 199, 0.24);
-  background: rgba(17, 24, 32, 0.9);
-  color: #c4d2df;
-}
-
-.dark .live2dStudyCompanionCubismPanel strong {
-  color: #7dd3c7;
-}
-
-.dark .live2dStudyCompanionCubismPanel > span,
-.dark .live2dStudyCompanionCubismPanel small {
-  color: #9fb1c3;
-}
-
-.dark .live2dStudyCompanionCubismPanel b {
-  color: #e6edf3;
 }
 
 .dark .live2dStudyCompanionPoseQueue {
@@ -8300,10 +8235,15 @@ section {
   background: rgba(255, 255, 255, 0.08);
 }
 
-.dark .live2dStudyCompanionWardrobeFitLabel {
-  border-color: rgba(125, 211, 199, 0.34);
-  background: rgba(22, 115, 111, 0.18);
-  color: #7dd3c7;
+.dark .live2dStudyCompanionHitZone.ant-btn:hover,
+.dark .live2dStudyCompanionHitZone.ant-btn:focus-visible {
+  background: rgba(125, 211, 199, 0.16);
+}
+
+.dark .live2dStudyCompanionPanelDockButton.ant-btn {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.92);
+  color: #d8e3ec;
 }
 
 .dark .speechSettingsHeader span,
@@ -11070,6 +11010,14 @@ section {
     min-height: 128px;
   }
 
+  .live2dStudyCompanionCharacterRow {
+    gap: 6px;
+  }
+
+  .live2dStudyCompanionStage {
+    width: 132px;
+  }
+
   .live2dStudyCompanionCanvas img {
     width: min(132px, 36vw);
     max-height: 156px;
@@ -11085,12 +11033,8 @@ section {
     transform: translateX(-50%) scale(0.74);
   }
 
-  .live2dStudyCompanionControls {
-    max-width: 210px;
-  }
-
-  .live2dStudyCompanionActions {
-    max-width: 210px;
+  .live2dStudyCompanionPanel {
+    width: min(210px, calc(100vw - 20px));
   }
 
   .live2dStudyCompanionBondPanel {
@@ -11100,14 +11044,6 @@ section {
   .live2dStudyCompanionSettings {
     width: min(210px, calc(100vw - 20px));
     grid-template-columns: 1fr;
-  }
-
-  .live2dStudyCompanionOutfitFitNote {
-    width: min(210px, calc(100vw - 20px));
-  }
-
-  .live2dStudyCompanionCubismPanel {
-    width: min(210px, calc(100vw - 20px));
   }
 
   .live2dStudyCompanionPoseQueue {

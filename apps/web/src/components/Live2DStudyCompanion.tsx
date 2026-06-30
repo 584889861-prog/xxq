@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
-import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
+import { EyeInvisibleOutlined, HeartOutlined, ProfileOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select, Switch } from 'antd';
 import type { Widget } from 'l2d-widget';
 import {
@@ -7,7 +7,6 @@ import {
   COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
   COMPANION_TRANSIENT_MESSAGE_DURATION_MS,
   createCompanionBondSummary,
-  createCompanionConversationReplies,
   createInitialCompanionBondState,
   createInitialCompanionActionState,
   createCompanionMessage,
@@ -31,6 +30,7 @@ type CompanionActionVisualStateId = CompanionActionId | 'idle';
 type CompanionSettingId = 'dialog' | 'randomPrompt' | 'motion';
 type CompanionSettings = Record<CompanionSettingId, boolean>;
 type CompanionOutfitType = 'static' | 'live2d' | 'layered';
+type CompanionPanelId = 'task' | 'bond' | 'wardrobe';
 type CompanionWardrobeSlotId = 'hair' | 'top' | 'bottom' | 'legwear' | 'shoes' | 'accessory';
 type CompanionWardrobeSelection = Record<CompanionWardrobeSlotId, string>;
 type CompanionWardrobePreset = {
@@ -880,6 +880,7 @@ export function Live2DStudyCompanion({
   const [selectedWardrobe, setSelectedWardrobe] = useState(() => readWardrobeStorage());
   const [companionBondState, setCompanionBondState] = useState(() => readBondStorage());
   const [companionSettings, setCompanionSettings] = useState(() => readCompanionSettings());
+  const [expandedPanelId, setExpandedPanelId] = useState<CompanionPanelId | null>(null);
   const [elapsedStudyMinutes, setElapsedStudyMinutes] = useState(0);
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
@@ -908,17 +909,6 @@ export function Live2DStudyCompanion({
   const companionWardrobeRewardSummary = useMemo(
     () => createCompanionWardrobeRewardSummary(companionBondState.affectionLevel),
     [companionBondState.affectionLevel],
-  );
-  const selectedWardrobePreset = useMemo(
-    () =>
-      COMPANION_WARDROBE_PRESETS.find((preset) =>
-        isSameCompanionWardrobeSelection(preset.selection, selectedWardrobe),
-      ) ?? createCustomWardrobePreset(selectedWardrobe),
-    [selectedWardrobe],
-  );
-  const selectedWardrobeRecommendedLegwear = useMemo(
-    () => resolveCompanionRecommendedLegwearOption(selectedWardrobe),
-    [selectedWardrobe],
   );
   const selectedPoseGenerationBatch = useMemo(
     () => resolveCompanionPoseGenerationBatch(selectedOutfit.id),
@@ -949,10 +939,6 @@ export function Live2DStudyCompanion({
   ]);
   const companionStudyRecap = useMemo(
     () => createCompanionStudyRecap(dialogContext),
-    [dialogContext],
-  );
-  const companionConversationReplies = useMemo(
-    () => createCompanionConversationReplies(dialogContext),
     [dialogContext],
   );
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
@@ -1256,10 +1242,6 @@ export function Live2DStudyCompanion({
     showCompanionDialog(interactionResult.definition?.dialogSource ?? 'encourage');
   }
 
-  function handleCompanionConversationReply(dialogSource: CompanionDialogSource): void {
-    showCompanionDialog(dialogSource);
-  }
-
   function handleCompanionOutfitChange(outfitId: string): void {
     const nextOutfit = resolveCompanionOutfit(outfitId);
     const outfitWardrobePreset = resolveCompanionOutfitWardrobePreset(nextOutfit);
@@ -1285,6 +1267,12 @@ export function Live2DStudyCompanion({
 
     setSelectedWardrobe({ ...wardrobePreset.selection });
     showCompanionDialogText(`${WARDROBE_PRESET_MESSAGE_PREFIX}${wardrobePreset.label}${WARDROBE_PRESET_MESSAGE_SUFFIX}`);
+  }
+
+  function handleCompanionPanelToggle(panelId: CompanionPanelId): void {
+    setExpandedPanelId((currentPanelId) => (
+      currentPanelId === panelId ? null : panelId
+    ));
   }
 
   function handleCompanionSettingChange(settingId: CompanionSettingId, checked: boolean): void {
@@ -1323,217 +1311,258 @@ export function Live2DStudyCompanion({
   return (
     <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
       {companionSettings.dialog && <div className="live2dStudyCompanionTip">{companionMessage}</div>}
-      <AntdButton
-        className="live2dStudyCompanionCanvas"
-        type="text"
-        aria-label="和看板娘说话"
-        data-companion-action={companionActionVisualState}
-        data-companion-motion={companionMotionState}
-        data-companion-motion-enabled={companionSettings.motion}
-        onClick={() => showCompanionDialog('tap')}
-      >
-        {companionActionVisualState !== 'idle' && (
-          <span className="live2dStudyCompanionActionBadge" aria-hidden="true">
-            {companionActionVisualLabel}
-          </span>
-        )}
-        {shouldRenderLayeredAvatar ? (
-          <CompanionLayeredAvatar
-            fallbackImagePath={companionFallbackImagePath}
-            pose={companionPose}
-            selection={selectedWardrobe}
-          />
-        ) : selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
-          <img
-            key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
-            src={companionImagePath}
-            alt={COMPANION_IMAGE_ALT}
-            onError={(event) => {
-              const fallbackImagePath = resolveNextCompanionImageFallback(event.currentTarget.src, companionImageFallbackPaths);
-              if (!fallbackImagePath) {
-                return;
-              }
-              event.currentTarget.src = fallbackImagePath;
-            }}
-          />
-        ) : (
-          <div className="live2dStudyCompanionLiveStatus">Live2D</div>
-        )}
-      </AntdButton>
-      <div className="live2dStudyCompanionActions" aria-label="看板娘互动">
-        {COMPANION_ACTIONS.map((action) => (
+      <div className="live2dStudyCompanionCharacterRow">
+        <div className="live2dStudyCompanionStage">
           <AntdButton
-            key={action.id}
-            size="small"
-            type={companionActionState.activeActionId === action.id ? 'primary' : 'default'}
-            autoInsertSpace={false}
-            aria-label={`看板娘${action.label}`}
-            onClick={() => handleCompanionAction(action.id)}
+            className="live2dStudyCompanionCanvas"
+            type="text"
+            aria-label="和看板娘说话"
+            data-companion-action={companionActionVisualState}
+            data-companion-motion={companionMotionState}
+            data-companion-motion-enabled={companionSettings.motion}
+            onClick={() => showCompanionDialog('tap')}
           >
-            {action.label}
+            {companionActionVisualState !== 'idle' && (
+              <span className="live2dStudyCompanionActionBadge" aria-hidden="true">
+                {companionActionVisualLabel}
+              </span>
+            )}
+            {shouldRenderLayeredAvatar ? (
+              <CompanionLayeredAvatar
+                fallbackImagePath={companionFallbackImagePath}
+                pose={companionPose}
+                selection={selectedWardrobe}
+              />
+            ) : selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
+              <img
+                key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
+                src={companionImagePath}
+                alt={COMPANION_IMAGE_ALT}
+                onError={(event) => {
+                  const fallbackImagePath = resolveNextCompanionImageFallback(event.currentTarget.src, companionImageFallbackPaths);
+                  if (!fallbackImagePath) {
+                    return;
+                  }
+                  event.currentTarget.src = fallbackImagePath;
+                }}
+              />
+            ) : (
+              <div className="live2dStudyCompanionLiveStatus">Live2D</div>
+            )}
           </AntdButton>
-        ))}
-      </div>
-      {companionSettings.dialog && (
-        <div className="live2dStudyCompanionConversation" aria-label="看板娘对话选项">
-          {companionConversationReplies.map((reply) => (
+          <div className="live2dStudyCompanionHitZones" aria-label="看板娘触摸互动">
             <AntdButton
-              key={reply.id}
-              size="small"
-              autoInsertSpace={false}
-              aria-label={`对看板娘说：${reply.label}`}
-              onClick={() => handleCompanionConversationReply(reply.dialogSource)}
-            >
-              {reply.label}
-            </AntdButton>
-          ))}
-        </div>
-      )}
-      <div className="live2dStudyCompanionStudyRecap" aria-label="看板娘学习回顾">
-        <span>{companionStudyRecap.elapsedLabel}</span>
-        <span>{companionStudyRecap.answeredLabel}</span>
-        <span>{companionStudyRecap.streakLabel}</span>
-        <strong className="live2dStudyCompanionStudyRecapHint">{companionStudyRecap.nextHint}</strong>
-      </div>
-      <div
-        className="live2dStudyCompanionBondPanel"
-        aria-label="看板娘羁绊进度"
-        style={{ '--companion-bond-progress': `${companionBondSummary.levelProgressPercent}%` } as CSSProperties}
-      >
-        <strong>羁绊 Lv.{companionBondSummary.affectionLevel}</strong>
-        <span>剧情 {companionBondSummary.unlockedStoryCount}/{companionBondSummary.totalStoryCount}</span>
-        <div className="live2dStudyCompanionBondTrack" aria-hidden="true">
-          <span />
-        </div>
-        <small>{companionBondSummary.nextHint}</small>
-        <small className="live2dStudyCompanionBondRewardHint">
-          {companionWardrobeRewardSummary.nextHint}
-        </small>
-        <div className="live2dStudyCompanionStoryArchive" aria-label="看板娘剧情回忆">
-          <strong>剧情回忆</strong>
-          {companionStoryArchive.map((story) => (
-            <span
-              key={story.id}
-              className="live2dStudyCompanionStoryArchiveItem"
-              data-story-unlocked={story.unlocked}
-              title={story.unlocked ? story.summary : story.lockedHint}
-            >
-              <b>{story.title}</b>
-              <small>{story.unlocked ? story.summary : story.lockedHint}</small>
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="live2dStudyCompanionControls">
-        <Select
-          aria-label="切换看板娘服装"
-          size="small"
-          value={selectedOutfit.id}
-          options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}
-          onChange={handleCompanionOutfitChange}
-        />
-        <AntdButton
-          className="live2dStudyCompanionToggle"
-          size="small"
-          icon={<EyeInvisibleOutlined />}
-          onClick={() => setIsVisible(false)}
-        >
-          隐藏
-        </AntdButton>
-      </div>
-      <div className="live2dStudyCompanionSettings" aria-label="看板娘设置">
-        {COMPANION_SETTING_OPTIONS.map((setting) => (
-          <label className="live2dStudyCompanionSettingItem" key={setting.id} title={setting.description}>
-            <span>{setting.label}</span>
-            <Switch
-              aria-label={`切换看板娘${setting.label}`}
-              size="small"
-              checked={companionSettings[setting.id]}
-              onChange={(checked) => handleCompanionSettingChange(setting.id, checked)}
+              className="live2dStudyCompanionHitZone head"
+              type="text"
+              aria-label="摸头互动热区"
+              title="摸头"
+              onClick={() => handleCompanionAction('pet')}
             />
-          </label>
-        ))}
-      </div>
-      <div className="live2dStudyCompanionCubismPanel" aria-label="Live2D 制作评估">
-        <strong>Live2D 制作评估</strong>
-        <span>Web 分层稳定后再进入模型制作。</span>
-        <ul>
-          {COMPANION_CUBISM_EVALUATION_ITEMS.map((item) => (
-            <li key={item.id}>
-              <b>{item.label}</b>
-              <small>{item.status}</small>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {selectedOutfit.type === 'static' && (
-        <div className="live2dStudyCompanionOutfitFitNote" aria-label="当前静态服装搭配说明">
-          <strong>{selectedOutfit.styleLabel}</strong>
-          <span className="live2dStudyCompanionWardrobeFitLabel">
-            腿部搭配：{selectedOutfit.legwearLabel}
-          </span>
-          <span>{selectedOutfit.legwearHint}</span>
+            <AntdButton
+              className="live2dStudyCompanionHitZone hand"
+              type="text"
+              aria-label="投喂互动热区"
+              title="投喂"
+              onClick={() => handleCompanionAction('feed')}
+            />
+            <AntdButton
+              className="live2dStudyCompanionHitZone eyes"
+              type="text"
+              aria-label="睡觉互动热区"
+              title="睡觉"
+              onClick={() => handleCompanionAction('sleep')}
+            />
+            <AntdButton
+              className="live2dStudyCompanionHitZone body"
+              type="text"
+              aria-label="鼓励互动热区"
+              title="鼓励"
+              onClick={() => handleCompanionAction('encourage')}
+            />
+            <AntdButton
+              className="live2dStudyCompanionHitZone story"
+              type="text"
+              aria-label="剧情互动热区"
+              title="剧情"
+              onClick={() => showCompanionDialog('story')}
+            />
+            <AntdButton
+              className="live2dStudyCompanionHitZone cheek"
+              type="text"
+              aria-label="撒娇互动热区"
+              title="撒娇"
+              onClick={() => handleCompanionAction('coax')}
+            />
+          </div>
         </div>
-      )}
-      {selectedOutfit.type === 'static' && selectedOutfit.availablePoses.length < COMPANION_ALL_POSES.length && (
-        <div className="live2dStudyCompanionPoseQueue" aria-label="看板娘姿态资源队列">
-          <strong>姿态资源队列</strong>
-          <span>{selectedPoseGenerationStatus}</span>
-          {selectedPoseGenerationBatch && (
-            <small>
-              {selectedPoseGenerationBatch.label}：{selectedPoseGenerationBatch.focus}
-            </small>
-          )}
-          <div className="live2dStudyCompanionPoseQueueList" aria-hidden="true">
-            {COMPANION_POSE_GENERATION_MISSING_POSES.map((pose) => (
-              <b className="live2dStudyCompanionPoseQueueLabel" key={pose}>{pose}</b>
+        <div className="live2dStudyCompanionPanelDock" aria-label="看板娘快捷面板">
+          <AntdButton
+            className="live2dStudyCompanionPanelDockButton"
+            size="small"
+            shape="circle"
+            type={expandedPanelId === 'task' ? 'primary' : 'default'}
+            icon={<ProfileOutlined />}
+            aria-label="展开看板娘目标"
+            aria-pressed={expandedPanelId === 'task'}
+            title="目标"
+            autoInsertSpace={false}
+            onClick={() => handleCompanionPanelToggle('task')}
+          />
+          <AntdButton
+            className="live2dStudyCompanionPanelDockButton"
+            size="small"
+            shape="circle"
+            type={expandedPanelId === 'bond' ? 'primary' : 'default'}
+            icon={<HeartOutlined />}
+            aria-label="展开看板娘羁绊"
+            aria-pressed={expandedPanelId === 'bond'}
+            title="羁绊"
+            autoInsertSpace={false}
+            onClick={() => handleCompanionPanelToggle('bond')}
+          />
+          <AntdButton
+            className="live2dStudyCompanionPanelDockButton"
+            size="small"
+            shape="circle"
+            type={expandedPanelId === 'wardrobe' ? 'primary' : 'default'}
+            icon={<SkinOutlined />}
+            aria-label="展开看板娘衣柜"
+            aria-pressed={expandedPanelId === 'wardrobe'}
+            title="衣柜"
+            autoInsertSpace={false}
+            onClick={() => handleCompanionPanelToggle('wardrobe')}
+          />
+          <AntdButton
+            className="live2dStudyCompanionPanelDockButton live2dStudyCompanionToggle"
+            size="small"
+            shape="circle"
+            icon={<EyeInvisibleOutlined />}
+            aria-label="隐藏看板娘"
+            title="隐藏"
+            autoInsertSpace={false}
+            onClick={() => setIsVisible(false)}
+          />
+        </div>
+      </div>
+      {expandedPanelId === 'task' && (
+        <div className="live2dStudyCompanionPanel live2dStudyCompanionTaskPanel" aria-label="看板娘目标面板">
+          <div className="live2dStudyCompanionStudyRecap" aria-label="看板娘学习回顾">
+            <span>{companionStudyRecap.elapsedLabel}</span>
+            <span>{companionStudyRecap.answeredLabel}</span>
+            <span>{companionStudyRecap.streakLabel}</span>
+            <strong className="live2dStudyCompanionStudyRecapHint">{companionStudyRecap.nextHint}</strong>
+          </div>
+          <div className="live2dStudyCompanionSettings" aria-label="看板娘设置">
+            {COMPANION_SETTING_OPTIONS.map((setting) => (
+              <label className="live2dStudyCompanionSettingItem" key={setting.id} title={setting.description}>
+                <span>{setting.label}</span>
+                <Switch
+                  aria-label={`切换看板娘${setting.label}`}
+                  size="small"
+                  checked={companionSettings[setting.id]}
+                  onChange={(checked) => handleCompanionSettingChange(setting.id, checked)}
+                />
+              </label>
             ))}
           </div>
         </div>
       )}
-      {shouldRenderLayeredAvatar && (
-        <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
-          <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
-            {COMPANION_WARDROBE_PRESETS.map((preset) => {
-              const isPresetUnlocked = isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel);
-              return (
-                <AntdButton
-                  key={preset.id}
-                  size="small"
-                  title={isPresetUnlocked ? preset.description : preset.unlockHint}
-                  aria-label={isPresetUnlocked
-                    ? `套用看板娘${preset.label}套装`
-                    : `${preset.label}套装需要羁绊Lv.${preset.unlockLevel}解锁`}
-                  disabled={!isPresetUnlocked}
-                  onClick={() => handleWardrobePresetChange(preset.id)}
-                >
-                  <span>{preset.label}</span>
-                  {preset.unlockLevel > WARDROBE_UNLOCK_LEVEL_OPEN && (
-                    <span className="live2dStudyCompanionWardrobeUnlockBadge">Lv.{preset.unlockLevel}</span>
-                  )}
-                </AntdButton>
-              );
-            })}
+      {expandedPanelId === 'bond' && (
+        <div
+          className="live2dStudyCompanionPanel live2dStudyCompanionBondPanel"
+          aria-label="看板娘羁绊进度"
+          style={{ '--companion-bond-progress': `${companionBondSummary.levelProgressPercent}%` } as CSSProperties}
+        >
+          <strong>羁绊 Lv.{companionBondSummary.affectionLevel}</strong>
+          <span>剧情 {companionBondSummary.unlockedStoryCount}/{companionBondSummary.totalStoryCount}</span>
+          <div className="live2dStudyCompanionBondTrack" aria-hidden="true">
+            <span />
           </div>
-          <div className="live2dStudyCompanionWardrobeFitNote" aria-label="当前套装搭配说明">
-            <strong>{selectedWardrobePreset.styleLabel}</strong>
-            <span className="live2dStudyCompanionWardrobeFitLabel">
-              推荐腿部：{selectedWardrobeRecommendedLegwear.label}
-            </span>
-            <span>{selectedWardrobePreset.legwearHint}</span>
+          <small>{companionBondSummary.nextHint}</small>
+          <small className="live2dStudyCompanionBondRewardHint">
+            {companionWardrobeRewardSummary.nextHint}
+          </small>
+          <div className="live2dStudyCompanionStoryArchive" aria-label="看板娘剧情回忆">
+            <strong>剧情回忆</strong>
+            {companionStoryArchive.map((story) => (
+              <span
+                key={story.id}
+                className="live2dStudyCompanionStoryArchiveItem"
+                data-story-unlocked={story.unlocked}
+                title={story.unlocked ? story.summary : story.lockedHint}
+              >
+                <b>{story.title}</b>
+                <small>{story.unlocked ? story.summary : story.lockedHint}</small>
+              </span>
+            ))}
           </div>
-          {COMPANION_WARDROBE_SLOTS.map((slot) => (
-            <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
-              <span>{slot.label}</span>
-              <Select
-                aria-label={`切换看板娘${slot.label}`}
-                size="small"
-                value={selectedWardrobe[slot.id]}
-                options={slot.options.map(createCompanionWardrobeOption)}
-                onChange={(optionId) => handleWardrobeSlotChange(slot.id, optionId)}
-              />
-            </label>
-          ))}
+        </div>
+      )}
+      {expandedPanelId === 'wardrobe' && (
+        <div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel" aria-label="看板娘衣柜面板">
+          <div className="live2dStudyCompanionWardrobeControls">
+            <Select
+              aria-label="切换看板娘服装"
+              size="small"
+              value={selectedOutfit.id}
+              options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}
+              onChange={handleCompanionOutfitChange}
+            />
+          </div>
+          {selectedOutfit.type === 'static' && selectedOutfit.availablePoses.length < COMPANION_ALL_POSES.length && (
+            <div className="live2dStudyCompanionPoseQueue" aria-label="看板娘姿态资源队列">
+              <strong>姿态资源队列</strong>
+              <span>{selectedPoseGenerationStatus}</span>
+              {selectedPoseGenerationBatch && (
+                <small>
+                  {selectedPoseGenerationBatch.label}：{selectedPoseGenerationBatch.focus}
+                </small>
+              )}
+              <div className="live2dStudyCompanionPoseQueueList" aria-hidden="true">
+                {COMPANION_POSE_GENERATION_MISSING_POSES.map((pose) => (
+                  <b className="live2dStudyCompanionPoseQueueLabel" key={pose}>{pose}</b>
+                ))}
+              </div>
+            </div>
+          )}
+          {shouldRenderLayeredAvatar && (
+            <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
+              <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
+                {COMPANION_WARDROBE_PRESETS.map((preset) => {
+                  const isPresetUnlocked = isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel);
+                  return (
+                    <AntdButton
+                      key={preset.id}
+                      size="small"
+                      title={isPresetUnlocked ? preset.description : preset.unlockHint}
+                      aria-label={isPresetUnlocked
+                        ? `套用看板娘${preset.label}套装`
+                        : `${preset.label}套装需要羁绊Lv.${preset.unlockLevel}解锁`}
+                      disabled={!isPresetUnlocked}
+                      onClick={() => handleWardrobePresetChange(preset.id)}
+                    >
+                      <span>{preset.label}</span>
+                      {preset.unlockLevel > WARDROBE_UNLOCK_LEVEL_OPEN && (
+                        <span className="live2dStudyCompanionWardrobeUnlockBadge">Lv.{preset.unlockLevel}</span>
+                      )}
+                    </AntdButton>
+                  );
+                })}
+              </div>
+              {COMPANION_WARDROBE_SLOTS.map((slot) => (
+                <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
+                  <span>{slot.label}</span>
+                  <Select
+                    aria-label={`切换看板娘${slot.label}`}
+                    size="small"
+                    value={selectedWardrobe[slot.id]}
+                    options={slot.options.map(createCompanionWardrobeOption)}
+                    onChange={(optionId) => handleWardrobeSlotChange(slot.id, optionId)}
+                  />
+                </label>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </aside>
