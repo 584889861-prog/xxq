@@ -12,7 +12,6 @@ import {
   ReloadOutlined,
   RightOutlined,
   RobotOutlined,
-  SearchOutlined,
   SettingOutlined,
   StarOutlined,
   UnorderedListOutlined,
@@ -134,17 +133,13 @@ type AutoAdvanceReviewEntry = {
   questionNumber: number;
 };
 type PracticeStatusNoticeTone = 'info' | 'success' | 'warning';
-type PracticeStatusNoticeAction = 'clearFiltersAndJump' | 'startQuestionNumberPractice';
-type PracticeStatusNoticeSource = 'range' | 'jump' | 'answer' | 'state';
+type PracticeStatusNoticeSource = 'range' | 'answer' | 'state';
 type PracticeStatusNotice = {
   tone: PracticeStatusNoticeTone;
   title: string;
   description: string;
-  action?: PracticeStatusNoticeAction;
-  actionLabel?: string;
   questionId?: number;
   source?: PracticeStatusNoticeSource;
-  targetQuestionNumber?: number;
 };
 type Live2DPracticeFeedback = 'correct' | 'wrong' | 'idle';
 
@@ -177,16 +172,13 @@ const RESET_PRACTICE_PROGRESS_ERROR_MESSAGE = '清空练习进度失败';
 const BACKGROUND_STATS_REFRESH_FAILURE_MESSAGE_KEY = 'practice-background-stats-refresh-failed';
 const BACKGROUND_STATS_REFRESH_FAILURE_MESSAGE_DURATION_SECONDS = 5;
 const PRACTICE_FILTER_SECTION_TITLE = '筛选';
-const PRACTICE_JUMP_SECTION_TITLE = '跳题';
 const PRACTICE_SETTINGS_SECTION_TITLE = '设置';
 const ASSIST_PANEL_KEY = 'assist';
 const NAVIGATOR_ADVANCED_PANEL_KEY = 'navigatorAdvanced';
 const PRACTICE_QUESTION_CARD_TITLE = '答题卡';
-const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选与跳题';
+const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选';
 const DEFAULT_MEMORIZE_DISPLAY_MODE: MemorizeDisplayMode = 'questionFirst';
 const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
-const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '直接跳到';
-const PRACTICE_JUMP_FOCUSED_GROUP_TITLE = '题号专项';
 const PRACTICE_AI_EXPLANATION_ACTION_LABEL = '生成 AI 讲解';
 const WRONG_QUEUE_MASTERED_REFRESH_MESSAGE = '已标记掌握，当前错题队列已刷新';
 const WRONG_QUEUE_ANSWER_REFRESH_MESSAGE = '已答对并移出当前错题队列，队列已刷新';
@@ -278,8 +270,6 @@ export function PracticePanel({
   const [activeDifficultyFilter, setActiveDifficultyFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
   const [activeStatusFilter, setActiveStatusFilter] = useState<PracticeStatusFilter>('all');
   const [questionSearchKeyword, setQuestionSearchKeyword] = useState('');
-  const [jumpQuestionNumber, setJumpQuestionNumber] = useState<number | null>(null);
-  const [jumpGroupPosition, setJumpGroupPosition] = useState<number | null>(null);
   const [selectedAnswers, setSelectedAnswers] = useState<string[]>([]);
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<number, StudyQuestion>>({});
   const [questionStateOverrides, setQuestionStateOverrides] = useState<Record<number, StudyQuestion['state']>>({});
@@ -359,8 +349,6 @@ export function PracticePanel({
     setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
     setActiveStatusFilter('all');
     setQuestionSearchKeyword('');
-    setJumpQuestionNumber(null);
-    setJumpGroupPosition(null);
     setSelectedAnswers([]);
     setAnsweredQuestions({});
     setAnswerResults({});
@@ -1463,19 +1451,9 @@ export function PracticePanel({
       if (currentNotice?.source === 'answer' && currentNotice.questionId === currentQuestion?.id && !didActiveFilterChange) {
         return currentNotice;
       }
-      if (
-        currentNotice?.source === 'jump'
-        && !didActiveFilterChange
-        && (
-          currentNotice.targetQuestionNumber === undefined
-          || currentNotice.targetQuestionNumber === currentQuestion?.questionNumber
-        )
-      ) {
-        return currentNotice;
-      }
       return null;
     });
-  }, [activeFilterSignature, currentQuestion?.id, currentQuestion?.questionNumber]);
+  }, [activeFilterSignature, currentQuestion?.id]);
 
   useEffect(() => {
     if (filteredQuestionNavigationItems.length === 0) {
@@ -1638,144 +1616,10 @@ export function PracticePanel({
 
   function handleChapterFilterChange(value: string) {
     setActiveChapterFilter(value);
-    setJumpQuestionNumber(null);
-    setJumpGroupPosition(null);
   }
 
   function handleTypeFilterChange(value: string[]) {
     setActiveTypeFilters(normalizePracticeTypeFilterValues(value));
-    setJumpQuestionNumber(null);
-    setJumpGroupPosition(null);
-  }
-
-  function jumpToGroupPosition() {
-    if (!jumpGroupPosition) {
-      return;
-    }
-    const targetGroupPosition = Math.trunc(jumpGroupPosition);
-    if (filteredQuestionNavigationItems.length === 0) {
-      showPracticeStatusNotice({
-        tone: 'warning',
-        title: '当前筛选没有可跳转题目',
-        description: '请先清除或放宽章节、题型、难度、状态筛选后再按本组序号跳转。',
-        source: 'jump',
-      });
-      return;
-    }
-    if (targetGroupPosition < 1 || targetGroupPosition > filteredQuestionNavigationItems.length) {
-      showPracticeStatusNotice({
-        tone: 'warning',
-        title: `本组序号 ${targetGroupPosition} 不可用`,
-        description: `当前筛选只有 1-${filteredQuestionNavigationItems.length} 的本组序号；如果想按题库原始编号跳转，请使用“题库题号”。`,
-        source: 'jump',
-      });
-      return;
-    }
-
-    const matchedQuestionItem = filteredQuestionNavigationItems[targetGroupPosition - 1];
-    if (!matchedQuestionItem) {
-      return;
-    }
-    goToQuestion(matchedQuestionItem.index);
-    showPracticeStatusNotice({
-      tone: 'success',
-      title: `已跳转到本组序号 ${targetGroupPosition}`,
-      description: `对应题库题号 #${matchedQuestionItem.question.questionNumber}，当前筛选共 ${filteredQuestionNavigationItems.length} 题。`,
-      source: 'jump',
-    });
-  }
-
-  function jumpToQuestionNumber() {
-    if (!jumpQuestionNumber) {
-      return;
-    }
-    const targetQuestionNumber = Math.trunc(jumpQuestionNumber);
-    if (targetQuestionNumber < 1 || targetQuestionNumber > QUESTION_NUMBER_INPUT_MAX) {
-      showPracticeStatusNotice({
-        tone: 'warning',
-        title: `题库中没有题号 #${targetQuestionNumber}`,
-        description: `题库题号范围是 #1-#${QUESTION_NUMBER_INPUT_MAX}，请换一个题号后再跳转。`,
-        source: 'jump',
-      });
-      return;
-    }
-
-    const matchedQuestionItem = filteredQuestionNavigationItems.find((item) => item.question.questionNumber === targetQuestionNumber);
-    if (matchedQuestionItem) {
-      goToQuestion(matchedQuestionItem.index);
-      showPracticeStatusNotice({
-        tone: 'success',
-        title: `已跳转到题号 #${matchedQuestionItem.question.questionNumber}`,
-        description: `当前筛选内序列第 ${filteredQuestionNavigationItems.indexOf(matchedQuestionItem) + 1} 题，共 ${filteredQuestionNavigationItems.length} 题。`,
-        source: 'jump',
-      });
-      return;
-    }
-
-    const unfilteredQuestionItem = questionNavigationItems.find((item) => item.question.questionNumber === targetQuestionNumber);
-    const availableQuestionNumberRangeText = createQuestionNumberRangeText(filteredQuestionNavigationItems);
-    if (unfilteredQuestionItem) {
-      showPracticeStatusNotice({
-        tone: 'warning',
-        title: `题号 #${targetQuestionNumber} 不在当前筛选/当前组`,
-        description: `${createActiveFilterSummary(activeChapterFilter, activeTypeFilters, activeDifficultyFilter, activeStatusFilter, questionSearchKeyword)}；当前筛选可用题库题号：${availableQuestionNumberRangeText}。将清除当前筛选并打开 #${targetQuestionNumber}。`,
-        action: 'clearFiltersAndJump',
-        actionLabel: `${PRACTICE_JUMP_START_QUESTION_GROUP_LABEL} #${targetQuestionNumber}`,
-        source: 'jump',
-        targetQuestionNumber,
-      });
-      return;
-    }
-
-    showPracticeStatusNotice({
-      tone: 'warning',
-      title: `题号 #${targetQuestionNumber} 不在当前筛选/当前组`,
-      description: `当前题组题库题号：${createQuestionNumberRangeText(questionNavigationItems)}。将清除当前章节筛选并打开 #${targetQuestionNumber}。`,
-      action: 'startQuestionNumberPractice',
-      actionLabel: `${PRACTICE_JUMP_START_QUESTION_GROUP_LABEL} #${targetQuestionNumber}`,
-      source: 'jump',
-      targetQuestionNumber,
-    });
-  }
-
-  function clearFiltersAndJumpToQuestion(targetQuestionNumber: number) {
-    const matchedQuestionItem = questionNavigationItems.find((item) => item.question.questionNumber === targetQuestionNumber);
-    if (!matchedQuestionItem) {
-      showPracticeStatusNotice({
-        tone: 'warning',
-        title: `题库中没有题号 #${targetQuestionNumber}`,
-        description: `当前练习题号范围：${createQuestionNumberRangeText(questionNavigationItems)}。`,
-        source: 'jump',
-      });
-      return;
-    }
-
-    setActiveChapterFilter(PRACTICE_FILTER_ALL_VALUE);
-    setActiveTypeFilters([]);
-    setActiveDifficultyFilter(PRACTICE_FILTER_ALL_VALUE);
-    setActiveStatusFilter('all');
-    setQuestionSearchKeyword('');
-    goToQuestion(matchedQuestionItem.index);
-    showPracticeStatusNotice({
-      tone: 'success',
-      title: `已清除筛选并跳转到 #${targetQuestionNumber}`,
-      description: `题号 #${targetQuestionNumber} 已打开；当前范围恢复为本组全部 ${questionNavigationItems.length} 题。`,
-      source: 'jump',
-    });
-  }
-
-  function handlePracticeStatusAction(notice: PracticeStatusNotice) {
-    if (notice.action === 'clearFiltersAndJump' && notice.targetQuestionNumber) {
-      clearFiltersAndJumpToQuestion(notice.targetQuestionNumber);
-      return;
-    }
-    if (notice.action === 'startQuestionNumberPractice' && notice.targetQuestionNumber) {
-      void onStartPractice(
-        'sequential',
-        createFocusedQuestionPracticeTitle(notice.targetQuestionNumber),
-        { questionNumber: notice.targetQuestionNumber, limit: 1 },
-      );
-    }
   }
 
   function handleQuestionTouchStart(event: TouchEvent<HTMLDivElement>) {
@@ -1881,21 +1725,14 @@ export function PracticePanel({
             displayTotalCount={displayTotalCount}
             difficultyFilterOptions={difficultyFilterOptions}
             filteredQuestionNavigationItems={filteredQuestionNavigationItems}
-            jumpGroupPosition={jumpGroupPosition}
-            jumpQuestionNumber={jumpQuestionNumber}
-            maxGroupPosition={displayTotalCount}
             questionSearchKeyword={questionSearchKeyword}
             typeFilterOptions={typeFilterOptions}
             onChapterFilterChange={handleChapterFilterChange}
             onDifficultyFilterChange={setActiveDifficultyFilter}
-            onJumpGroupPosition={jumpToGroupPosition}
-            onJumpGroupPositionChange={setJumpGroupPosition}
-            onJumpQuestionNumberChange={setJumpQuestionNumber}
             onQuestionSearchKeywordChange={setQuestionSearchKeyword}
             onQuestionSelect={goToQuestion}
             onStatusFilterChange={setActiveStatusFilter}
             onTypeFilterChange={handleTypeFilterChange}
-            onJumpQuestionNumber={jumpToQuestionNumber}
             onOpenQuestionSheet={() => setIsQuestionSheetOpen(true)}
           />
         )}
@@ -1934,7 +1771,6 @@ export function PracticePanel({
           {practiceStatusNotice && shouldRenderPracticeStatusNotice(practiceStatusNotice.source) && (
             <PracticeStatusNoticePanel
               notice={practiceStatusNotice}
-              onAction={handlePracticeStatusAction}
               onClose={() => setPracticeStatusNotice(null)}
             />
           )}
@@ -2272,7 +2108,7 @@ export function PracticePanel({
         </div>
         <div className="mobilePracticeToolsSection">
           <div className="mobilePracticeToolsSectionHeader">
-            <strong>{PRACTICE_FILTER_SECTION_TITLE} / {PRACTICE_JUMP_SECTION_TITLE}</strong>
+            <strong>{PRACTICE_FILTER_SECTION_TITLE}</strong>
           </div>
           <PracticeNavigationPanel
             activeChapterFilter={activeChapterFilter}
@@ -2289,16 +2125,10 @@ export function PracticePanel({
             displayTotalCount={displayTotalCount}
             difficultyFilterOptions={difficultyFilterOptions}
             filteredQuestionNavigationItems={filteredQuestionNavigationItems}
-            jumpGroupPosition={jumpGroupPosition}
-            jumpQuestionNumber={jumpQuestionNumber}
-            maxGroupPosition={displayTotalCount}
             questionSearchKeyword={questionSearchKeyword}
             typeFilterOptions={typeFilterOptions}
             onChapterFilterChange={handleChapterFilterChange}
             onDifficultyFilterChange={setActiveDifficultyFilter}
-            onJumpGroupPosition={jumpToGroupPosition}
-            onJumpGroupPositionChange={setJumpGroupPosition}
-            onJumpQuestionNumberChange={setJumpQuestionNumber}
             onQuestionSearchKeywordChange={setQuestionSearchKeyword}
             onQuestionSelect={(index) => {
               goToQuestion(index);
@@ -2306,7 +2136,6 @@ export function PracticePanel({
             }}
             onStatusFilterChange={setActiveStatusFilter}
             onTypeFilterChange={handleTypeFilterChange}
-            onJumpQuestionNumber={jumpToQuestionNumber}
             onOpenQuestionSheet={() => {
               setIsMobilePracticeToolsOpen(false);
               setIsQuestionSheetOpen(true);
@@ -2533,11 +2362,9 @@ function getGroupAnswerStatusLabel(item: PracticeGroupAnswerItem): string {
 
 function PracticeStatusNoticePanel({
   notice,
-  onAction,
   onClose,
 }: {
   notice: PracticeStatusNotice;
-  onAction: (notice: PracticeStatusNotice) => void;
   onClose: () => void;
 }) {
   return (
@@ -2547,11 +2374,6 @@ function PracticeStatusNoticePanel({
         <span>{notice.description}</span>
       </div>
       <div>
-        {notice.action && notice.actionLabel && (
-          <AntdButton size="small" type="primary" onClick={() => onAction(notice)}>
-            {notice.actionLabel}
-          </AntdButton>
-        )}
         <AntdButton size="small" onClick={onClose}>
           我知道了
         </AntdButton>
@@ -2635,17 +2457,10 @@ function PracticeNavigationPanel({
   displayTotalCount,
   difficultyFilterOptions,
   filteredQuestionNavigationItems,
-  jumpGroupPosition,
-  jumpQuestionNumber,
-  maxGroupPosition,
   questionSearchKeyword,
   typeFilterOptions,
   onChapterFilterChange,
   onDifficultyFilterChange,
-  onJumpGroupPosition,
-  onJumpGroupPositionChange,
-  onJumpQuestionNumber,
-  onJumpQuestionNumberChange,
   onQuestionSearchKeywordChange,
   onQuestionSelect,
   onStatusFilterChange,
@@ -2666,17 +2481,10 @@ function PracticeNavigationPanel({
   displayTotalCount: number;
   difficultyFilterOptions: PracticeFilterOption[];
   filteredQuestionNavigationItems: QuestionNavigationItem[];
-  jumpGroupPosition: number | null;
-  jumpQuestionNumber: number | null;
-  maxGroupPosition: number;
   questionSearchKeyword: string;
   typeFilterOptions: PracticeFilterOption[];
   onChapterFilterChange: (value: string) => void;
   onDifficultyFilterChange: (value: string) => void;
-  onJumpGroupPosition: () => void;
-  onJumpGroupPositionChange: (value: number | null) => void;
-  onJumpQuestionNumber: () => void;
-  onJumpQuestionNumberChange: (value: number | null) => void;
   onQuestionSearchKeywordChange: (value: string) => void;
   onQuestionSelect: (index: number) => void;
   onStatusFilterChange: (value: PracticeStatusFilter) => void;
@@ -2750,98 +2558,53 @@ function PracticeNavigationPanel({
             </div>
           ),
           children: (
-            <>
-              <div className="practiceNavigatorSection">
-                <div className="practiceNavigatorSectionHeader">
-                  <strong>{PRACTICE_FILTER_SECTION_TITLE}</strong>
-                </div>
-                <div className="practiceFilterBar">
-                  <Select
-                    aria-label="章节筛选"
-                    className="practiceChapterSelect"
-                    optionFilterProp="label"
-                    options={chapterFilterOptions}
-                    showSearch
-                    value={activeChapterFilter}
-                    onChange={onChapterFilterChange}
-                  />
-                  <Select
-                    aria-label="题型筛选"
-                    allowClear
-                    maxTagCount="responsive"
-                    mode="multiple"
-                    options={typeFilterOptions}
-                    placeholder="全部题型"
-                    value={activeTypeFilters}
-                    onChange={onTypeFilterChange}
-                  />
-                  <Select
-                    aria-label="难度筛选"
-                    options={difficultyFilterOptions}
-                    value={activeDifficultyFilter}
-                    onChange={onDifficultyFilterChange}
-                  />
-                  <Select
-                    aria-label="答题状态筛选"
-                    options={PRACTICE_STATUS_FILTER_OPTIONS}
-                    value={activeStatusFilter}
-                    onChange={(value) => onStatusFilterChange(value as PracticeStatusFilter)}
-                  />
-                  <Input.Search
-                    className="practiceQuestionSearch"
-                    allowClear
-                    aria-label="搜索本组题目"
-                    placeholder="搜题号、题干、知识点"
-                    value={questionSearchKeyword}
-                    onChange={(event) => onQuestionSearchKeywordChange(event.target.value)}
-                    onSearch={onQuestionSearchKeywordChange}
-                  />
-                </div>
+            <div className="practiceNavigatorSection">
+              <div className="practiceNavigatorSectionHeader">
+                <strong>{PRACTICE_FILTER_SECTION_TITLE}</strong>
               </div>
-              <div className="practiceNavigatorSection">
-                <div className="practiceNavigatorSectionHeader">
-                  <strong>{PRACTICE_JUMP_SECTION_TITLE}</strong>
-                </div>
-                <div className="practiceJumpGrid">
-                  <div className="practiceJumpControl">
-                    <span className="practiceJumpLabel">本组序号</span>
-                    <InputNumber
-                      controls={false}
-                      inputMode="numeric"
-                      min={1}
-                      max={Math.max(1, maxGroupPosition)}
-                      value={jumpGroupPosition}
-                      placeholder="1-N"
-                      onChange={(value) => onJumpGroupPositionChange(typeof value === 'number' ? value : null)}
-                      onPressEnter={onJumpGroupPosition}
-                    />
-                    <AntdButton icon={<SearchOutlined />} onClick={onJumpGroupPosition}>
-                      按序号
-                    </AntdButton>
-                    <small className="practiceJumpHint">
-                      {maxGroupPosition > 0 ? `当前筛选本组序号：1-${maxGroupPosition}` : '当前筛选没有本组序号'}
-                    </small>
-                  </div>
-                  <div className="practiceJumpControl">
-                    <span className="practiceJumpLabel">题库题号</span>
-                    <InputNumber
-                      controls={false}
-                      inputMode="numeric"
-                      min={1}
-                      changeOnBlur={false}
-                      value={jumpQuestionNumber}
-                      placeholder="#题号"
-                      onChange={(value) => onJumpQuestionNumberChange(typeof value === 'number' ? value : null)}
-                      onPressEnter={onJumpQuestionNumber}
-                    />
-                    <AntdButton icon={<SearchOutlined />} onClick={onJumpQuestionNumber}>
-                      按题号
-                    </AntdButton>
-                    <small className="practiceJumpHint">当前筛选题库题号：{createQuestionNumberRangeText(filteredQuestionNavigationItems)}</small>
-                  </div>
-                </div>
+              <div className="practiceFilterBar">
+                <Select
+                  aria-label="章节筛选"
+                  className="practiceChapterSelect"
+                  optionFilterProp="label"
+                  options={chapterFilterOptions}
+                  showSearch
+                  value={activeChapterFilter}
+                  onChange={onChapterFilterChange}
+                />
+                <Select
+                  aria-label="题型筛选"
+                  allowClear
+                  maxTagCount="responsive"
+                  mode="multiple"
+                  options={typeFilterOptions}
+                  placeholder="全部题型"
+                  value={activeTypeFilters}
+                  onChange={onTypeFilterChange}
+                />
+                <Select
+                  aria-label="难度筛选"
+                  options={difficultyFilterOptions}
+                  value={activeDifficultyFilter}
+                  onChange={onDifficultyFilterChange}
+                />
+                <Select
+                  aria-label="答题状态筛选"
+                  options={PRACTICE_STATUS_FILTER_OPTIONS}
+                  value={activeStatusFilter}
+                  onChange={(value) => onStatusFilterChange(value as PracticeStatusFilter)}
+                />
+                <Input.Search
+                  className="practiceQuestionSearch"
+                  allowClear
+                  aria-label="搜索本组题目"
+                  placeholder="搜题号、题干、知识点"
+                  value={questionSearchKeyword}
+                  onChange={(event) => onQuestionSearchKeywordChange(event.target.value)}
+                  onSearch={onQuestionSearchKeywordChange}
+                />
               </div>
-            </>
+            </div>
           ),
         }]}
       />
@@ -3448,23 +3211,6 @@ function createRetainedPracticeTypeFilterOptions(
   }
 
   return retainedOptions;
-}
-
-function createQuestionNumberRangeText(items: QuestionNavigationItem[]): string {
-  if (items.length === 0) {
-    return '无可用题号';
-  }
-  const questionNumbers = items.map((item) => item.question.questionNumber);
-  const minQuestionNumber = Math.min(...questionNumbers);
-  const maxQuestionNumber = Math.max(...questionNumbers);
-  if (minQuestionNumber === maxQuestionNumber) {
-    return `#${minQuestionNumber}，共 1 题`;
-  }
-  return `#${minQuestionNumber}-#${maxQuestionNumber}，共 ${items.length} 题`;
-}
-
-function createFocusedQuestionPracticeTitle(questionNumber: number): string {
-  return `${PRACTICE_JUMP_FOCUSED_GROUP_TITLE} #${questionNumber}`;
 }
 
 function createActiveFilterSummary(

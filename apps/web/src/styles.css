@@ -6971,13 +6971,8 @@ section {
 }
 
 .practiceWorkspace .practiceFilterBar .ant-select:first-child,
-.practiceWorkspace .practiceQuestionSearch,
-.practiceWorkspace .practiceJumpControl {
+.practiceWorkspace .practiceQuestionSearch {
   grid-column: 1 / -1;
-}
-
-.practiceWorkspace .practiceJumpGrid {
-  grid-template-columns: 1fr;
 }
 
 .practiceWorkspace .questionNumberCard {
@@ -7148,39 +7143,12 @@ section {
   white-space: nowrap;
 }
 
-.practiceJumpGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.practiceJumpControl {
-  display: grid;
-  grid-template-columns: auto minmax(90px, 1fr) auto;
-  gap: 8px;
-  align-items: center;
-}
-
-.practiceJumpLabel {
-  color: #365068;
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.practiceFilterBar .ant-select,
-.practiceJumpControl .ant-input-number {
+.practiceFilterBar .ant-select {
   width: 100%;
 }
 
 .practiceChapterSelect .ant-select-selector {
   cursor: pointer;
-}
-
-.practiceJumpHint {
-  grid-column: 1 / -1;
-  color: #617083;
-  line-height: 1.35;
 }
 
 .studyPlanModeTabs {
@@ -8639,9 +8607,7 @@ section {
 .dark .autoAdvanceReviewNotice span,
 .dark .practiceStatusNotice span,
 .dark .routeLoadingPage span,
-.dark .statsFocusPanel span,
-.dark .practiceJumpLabel,
-.dark .practiceJumpHint {
+.dark .statsFocusPanel span {
   color: #9fb1c3;
 }
 
@@ -10355,19 +10321,6 @@ section {
   .practiceProgressDashboard,
   .practiceFilterBar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .practiceJumpGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .practiceJumpControl {
-    grid-column: 1 / -1;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .practiceJumpControl .ant-input-number-handler-wrap {
-    display: none;
   }
 
   .questionNumberCard {

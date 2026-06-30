@@ -303,4 +303,13 @@ describe('global styles', () => {
       /\.questionNumberButton\.wrong:not\(\.current\)\s*\{[\s\S]*background:\s*#fff0e8;[\s\S]*border-color:\s*#f09a69;/u,
     );
   });
+
+  it('keeps filtered practice navigation free of redundant jump controls', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).not.toContain('practiceJumpGrid');
+    expect(styles).not.toContain('practiceJumpControl');
+    expect(styles).not.toContain('practiceJumpLabel');
+    expect(styles).not.toContain('practiceJumpHint');
+  });
 });
