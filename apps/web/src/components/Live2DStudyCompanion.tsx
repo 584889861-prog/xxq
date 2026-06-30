@@ -32,6 +32,8 @@ export type Live2DStudyCompanionProps = {
 const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
 const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
+const COMPANION_OUTFIT_STORAGE_VERSION_KEY = 'xqq-study.live2d-companion-outfit-version';
+const COMPANION_OUTFIT_STORAGE_VERSION = 'layered-default-v1';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const DEFAULT_COMPANION_OUTFIT_ID = 'layered-study-companion';
 const POINTER_EVENTS_NONE = 'none';
@@ -181,6 +183,7 @@ export function Live2DStudyCompanion({
 
   useEffect(() => {
     writeTextStorage(COMPANION_OUTFIT_STORAGE_KEY, selectedOutfit.id);
+    writeTextStorage(COMPANION_OUTFIT_STORAGE_VERSION_KEY, COMPANION_OUTFIT_STORAGE_VERSION);
     setImageFallbackKey((currentKey) => currentKey + 1);
   }, [selectedOutfit.id]);
 
@@ -506,6 +509,10 @@ function readOutfitStorage(): string {
   }
   try {
     const storedValue = window.localStorage.getItem(COMPANION_OUTFIT_STORAGE_KEY);
+    const storedVersion = window.localStorage.getItem(COMPANION_OUTFIT_STORAGE_VERSION_KEY);
+    if (storedVersion !== COMPANION_OUTFIT_STORAGE_VERSION && storedValue === STATIC_COMPANION_OUTFIT.id) {
+      return DEFAULT_COMPANION_OUTFIT_ID;
+    }
     return storedValue && COMPANION_OUTFITS.some((outfit) => outfit.id === storedValue)
       ? storedValue
       : DEFAULT_COMPANION_OUTFIT_ID;
