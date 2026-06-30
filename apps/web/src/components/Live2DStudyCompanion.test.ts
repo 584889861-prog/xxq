@@ -406,7 +406,7 @@ describe('Live2DStudyCompanion source contracts', () => {
   it('keeps generated outfit legwear matched to each clothing style', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';");
+    expect(source).toContain('const DEFAULT_COMPANION_OUTFIT_ID = COMPANION_LAYERED_OUTFIT_ID;');
     expect(source).not.toContain('黑丝');
     expect(source).toMatch(/type CompanionOutfit = \{[\s\S]*?styleLabel: string;[\s\S]*?legwearHint: string;/u);
     expect(source).not.toContain('live2dStudyCompanionOutfitFitNote');
@@ -447,6 +447,12 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('unlockHint: string;');
     expect(source).toContain('const COMPANION_WARDROBE_PRESETS');
     expect(source).toContain('COMPANION_WARDROBE_SLOTS');
+    expect(source).toContain('const selectedWardrobePresetId = useMemo');
+    expect(source).toContain('resolveCompanionWardrobePresetId(selectedWardrobe)');
+    expect(source).toContain('aria-label="套用看板娘拆件套装"');
+    expect(source).toContain('options={COMPANION_WARDROBE_PRESET_OPTIONS}');
+    expect(source).toContain('createCompanionWardrobePresetOption');
+    expect(source).not.toContain('options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}');
     expect(source).toContain("{ id: 'hair', label: '发型'");
     expect(source).toContain("{ id: 'top', label: '上衣'");
     expect(source).toContain("{ id: 'bottom', label: '下装'");
@@ -508,6 +514,9 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/currentLegwearOption\.id === recommendedLegwearOption\.id/u);
     expect(source).toMatch(/更推荐\$\{recommendedLegwearOption\.label\}/u);
     expect(source).toContain('handleWardrobePresetChange');
+    expect(source).toMatch(/function handleWardrobePresetChange[\s\S]*?setSelectedOutfitId\(COMPANION_LAYERED_OUTFIT_ID\)/u);
+    expect(source).toMatch(/function handleWardrobeSlotChange[\s\S]*?setSelectedOutfitId\(COMPANION_LAYERED_OUTFIT_ID\)/u);
+    expect(source).toMatch(/function handleWardrobeColorChange[\s\S]*?setSelectedOutfitId\(COMPANION_LAYERED_OUTFIT_ID\)/u);
     expect(source).toContain('aria-label="一键套装"');
     expect(source).not.toContain('aria-label="当前套装搭配说明"');
     expect(source).not.toContain('live2dStudyCompanionWardrobeFitNote');
@@ -563,6 +572,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('handleCompanionOutfitChange');
     expect(source).toContain('resolveCompanionOutfitWardrobePreset(selectedOutfit)');
     expect(source).toContain('setSelectedWardrobe({ ...outfitWardrobePreset.selection })');
+    expect(source).toContain('return storedOutfit?.type === \'live2d\' ? storedOutfit.id : DEFAULT_COMPANION_OUTFIT_ID;');
   });
 
   it('keeps each generated outfit image available for static rendering', () => {

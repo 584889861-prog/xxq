@@ -137,7 +137,8 @@ const COMPANION_BOND_STORAGE_KEY = 'xqq-study.live2d-companion-bond';
 const COMPANION_SETTINGS_STORAGE_KEY = 'xqq-study.live2d-companion-settings';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
-const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';
+const DEFAULT_COMPANION_OUTFIT_ID = COMPANION_LAYERED_OUTFIT_ID;
+const CUSTOM_COMPANION_WARDROBE_PRESET_ID = 'custom';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
@@ -704,6 +705,10 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     },
   },
 ];
+const COMPANION_WARDROBE_PRESET_OPTIONS = [
+  { value: CUSTOM_COMPANION_WARDROBE_PRESET_ID, label: '自由搭配', title: '保留当前手动拆件搭配' },
+  ...COMPANION_WARDROBE_PRESETS.map(createCompanionWardrobePresetOption),
+];
 const COMPANION_IMAGE_ALT = '原创 Q 版学习看板娘';
 
 export function Live2DStudyCompanion({
@@ -775,6 +780,10 @@ export function Live2DStudyCompanion({
   const companionWardrobeColorStyle = useMemo(
     () => createCompanionWardrobeColorStyle(selectedWardrobeColors),
     [selectedWardrobeColors],
+  );
+  const selectedWardrobePresetId = useMemo(
+    () => resolveCompanionWardrobePresetId(selectedWardrobe),
+    [selectedWardrobe],
   );
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionMotionState = companionSettings.motion
@@ -1086,17 +1095,19 @@ export function Live2DStudyCompanion({
   function handleCompanionOutfitChange(outfitId: string): void {
     const nextOutfit = resolveCompanionOutfit(outfitId);
     const outfitWardrobePreset = resolveCompanionOutfitWardrobePreset(nextOutfit);
-    setSelectedOutfitId(nextOutfit.id);
+    setSelectedOutfitId(outfitWardrobePreset ? COMPANION_LAYERED_OUTFIT_ID : nextOutfit.id);
     if (outfitWardrobePreset) {
       setSelectedWardrobe({ ...outfitWardrobePreset.selection });
     }
   }
 
   function handleWardrobeSlotChange(slotId: CompanionWardrobeSlotId, optionId: string): void {
+    setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
     setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
   }
 
   function handleWardrobeColorChange(slotId: CompanionWardrobeColorSlotId, colorValue: string): void {
+    setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
     setSelectedWardrobeColors((currentColors) => ({
       ...currentColors,
       [slotId]: normalizeCompanionWardrobeColor(colorValue, currentColors[slotId]),
@@ -1104,6 +1115,11 @@ export function Live2DStudyCompanion({
   }
 
   function handleWardrobePresetChange(presetId: string): void {
+    if (presetId === CUSTOM_COMPANION_WARDROBE_PRESET_ID) {
+      setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
+      return;
+    }
+
     const wardrobePreset = COMPANION_WARDROBE_PRESETS.find((preset) => preset.id === presetId);
     if (!wardrobePreset) {
       return;
@@ -1113,6 +1129,7 @@ export function Live2DStudyCompanion({
       return;
     }
 
+    setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
     setSelectedWardrobe({ ...wardrobePreset.selection });
     showCompanionDialogText(`${WARDROBE_PRESET_MESSAGE_PREFIX}${wardrobePreset.label}${WARDROBE_PRESET_MESSAGE_SUFFIX}`);
   }
@@ -1351,13 +1368,16 @@ export function Live2DStudyCompanion({
       {expandedPanelId === 'wardrobe' && (
         <div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel" aria-label="看板娘衣柜面板">
           <div className="live2dStudyCompanionWardrobeControls">
-            <Select
-              aria-label="切换看板娘服装"
-              size="small"
-              value={selectedOutfit.id}
-              options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}
-              onChange={handleCompanionOutfitChange}
-            />
+            <label className="live2dStudyCompanionWardrobeField">
+              <span>套装模板</span>
+              <Select
+                aria-label="套用看板娘拆件套装"
+                size="small"
+                value={selectedWardrobePresetId}
+                options={COMPANION_WARDROBE_PRESET_OPTIONS}
+                onChange={handleWardrobePresetChange}
+              />
+            </label>
           </div>
           {shouldRenderLayeredAvatar && (
             <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
@@ -1584,6 +1604,16 @@ function createCompanionOutfitPoseCoverageLabel(outfit: CompanionOutfit): string
     : `${poseCoverageLabel}，缺图自动回退`;
 }
 
+function createCompanionWardrobePresetOption(
+  preset: CompanionWardrobePreset,
+): { value: string; label: string; title: string } {
+  return {
+    value: preset.id,
+    label: preset.label,
+    title: preset.description,
+  };
+}
+
 function createCompanionWardrobeOption(option: CompanionWardrobeOption): { value: string; label: string } {
   return {
     value: option.id,
@@ -1606,7 +1636,7 @@ function createCustomWardrobePreset(selection: CompanionWardrobeSelection): Comp
     ? `${topOption.label}已经搭配${recommendedLegwearOption.label}，整体颜色是顺的。`
     : `${topOption.label}更推荐${recommendedLegwearOption.label}；当前是${currentLegwearOption.label}，保留也可以，但会更偏个性搭配。`;
   return {
-    id: 'custom',
+    id: CUSTOM_COMPANION_WARDROBE_PRESET_ID,
     label: '自由搭配',
     description: '当前是手动组合的衣物搭配。',
     styleLabel: '自由搭配',
@@ -1615,6 +1645,13 @@ function createCustomWardrobePreset(selection: CompanionWardrobeSelection): Comp
     unlockHint: '自由搭配不受套装解锁限制。',
     selection,
   };
+}
+
+function resolveCompanionWardrobePresetId(selection: CompanionWardrobeSelection): string {
+  const matchingPreset = COMPANION_WARDROBE_PRESETS.find((preset) =>
+    isSameCompanionWardrobeSelection(selection, preset.selection),
+  );
+  return matchingPreset?.id ?? CUSTOM_COMPANION_WARDROBE_PRESET_ID;
 }
 
 function isCompanionWardrobePresetUnlocked(preset: CompanionWardrobePreset, affectionLevel: number): boolean {
@@ -1807,9 +1844,10 @@ function readOutfitStorage(): string {
   }
   try {
     const storedValue = window.localStorage.getItem(COMPANION_OUTFIT_STORAGE_KEY);
-    return storedValue && COMPANION_OUTFITS.some((outfit) => outfit.id === storedValue)
-      ? storedValue
-      : DEFAULT_COMPANION_OUTFIT_ID;
+    const storedOutfit = storedValue
+      ? COMPANION_OUTFITS.find((outfit) => outfit.id === storedValue)
+      : undefined;
+    return storedOutfit?.type === 'live2d' ? storedOutfit.id : DEFAULT_COMPANION_OUTFIT_ID;
   } catch {
     return DEFAULT_COMPANION_OUTFIT_ID;
   }
