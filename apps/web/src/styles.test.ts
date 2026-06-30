@@ -171,13 +171,7 @@ describe('global styles', () => {
       /\.live2dStudyCompanionWardrobeControls\s*\{[\s\S]*display:\s*grid;[\s\S]*gap:\s*6px;/u,
     );
     expect(styles).toMatch(/\.live2dStudyCompanionSettingItem\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u);
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionPoseQueue\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
-    );
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionPoseQueueList\s*\{[\s\S]*display:\s*flex;[\s\S]*flex-wrap:\s*wrap;/u,
-    );
-    expect(styles).toMatch(/\.live2dStudyCompanionPoseQueueLabel\s*\{[\s\S]*border-radius:\s*999px;/u);
+    expect(styles).not.toContain('live2dStudyCompanionPoseQueue');
     expect(styles).toMatch(
       /\.live2dStudyCompanionBondPanel\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u,
     );
@@ -197,27 +191,38 @@ describe('global styles', () => {
     expect(styles).toMatch(
       /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
     );
+    expect(styles).toMatch(/\.live2dStudyCompanionLayeredBase\s*\{[\s\S]*object-fit:\s*contain;/u);
     expect(styles).toMatch(
       /\.live2dStudyCompanionLayeredSkeleton\s*\{[\s\S]*animation:\s*live2dCompanionBodySway/u,
     );
     expect(styles).toMatch(/\.live2dStudyCompanionLayerEye\s*\{[\s\S]*animation:\s*live2dCompanionBlink/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topPinkSailor/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topSpringCardigan/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topSummerBlouse/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topSchoolQ/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topRetroGymSport/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topAutumnCardigan/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topWinterCoat/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topCatChef/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topHoodieBackpack/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topDateCardigan/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerBottom\.bottomFloralSkirt/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topWhiteLolita/u);
+    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topSpringCardigan/u);
+    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topSummerBlouse/u);
+    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topDateCardigan/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerBottom\.bottomNavyPleated/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearBlackKnee/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearDarkTightsWhiteSocks/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearNone/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearRedSocks/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearCreamWarm/u);
     expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearYellowMismatched/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerAccessoryFront\.accessoryHairFlower::before/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerShoes\.shoesNone/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerHeadwear\.headwearRabbitHood/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerHairAccessory\.hairAccessoryRedSideBow/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerGlasses\.glassesRoundRed/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerNecklace\.necklaceBlackChoker/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerJewelry\.jewelryTinyBracelet/u);
+    expect(styles).toContain('--companion-wardrobe-top-color');
+    expect(styles).toContain('--companion-wardrobe-bottom-color');
+    expect(styles).toContain('--companion-wardrobe-legwear-color');
+    expect(styles).toContain('--companion-wardrobe-shoes-color');
+    expect(styles).toContain('--companion-wardrobe-accent-color');
     expect(styles).toMatch(/\.live2dStudyCompanionWardrobe\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionWardrobeColorGrid\s*\{[\s\S]*grid-column:\s*1 \/ -1;/u);
     expect(styles).toMatch(
       /\.live2dStudyCompanionWardrobePresets\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*flex-wrap:\s*wrap;/u,
     );

@@ -1,18 +1,16 @@
 {
   "version": 1,
-  "generatedAt": "2026-06-30T05:20:00+08:00",
+  "generatedAt": "2026-06-30T10:05:56+08:00",
   "status": "pass",
   "safetyTone": "成年原创角色、轻恋爱、轻暧昧、非露骨",
   "scope": {
     "outfitIds": [
+      "school-q",
       "street-sailor-pink",
-      "yellow-vest-uniform",
-      "plaid-jacket-uniform",
       "retro-garden-dress",
       "rabbit-sleepwear",
       "retro-gym-sport",
       "cat-chef",
-      "summer-swim",
       "hoodie-backpack",
       "white-lolita"
     ],
@@ -21,12 +19,18 @@
       "q-companion-correct.png",
       "q-companion-cheer.png",
       "q-companion-thinking.png"
+    ],
+    "baseImageFilenames": [
+      "q-companion-base-idle.png",
+      "q-companion-base-correct.png",
+      "q-companion-base-cheer.png",
+      "q-companion-base-thinking.png"
     ]
   },
   "summary": {
-    "outfitCount": 10,
-    "assetCount": 40,
-    "passedAssetCount": 40,
+    "outfitCount": 8,
+    "assetCount": 36,
+    "passedAssetCount": 36,
     "failedAssetCount": 0
   },
   "manualReview": {
@@ -34,12 +38,70 @@
     "reviewer": "codex-mainline",
     "reviewMethod": "full-grid visual pass plus PNG metadata audit"
   },
-  "outfitReviewPolicy": "按衣物语义搭配腿部；黑色袜装只保留在黄背心校服和格纹校服，不作为粉色、睡衣、泳装、运动、厨娘、卫衣或白色洛丽塔的默认模板。",
+  "outfitReviewPolicy": "按衣物语义搭配腿部；深色袜装只保留在校园 Q 版，其余粉白、睡衣、运动、厨娘、卫衣和白色洛丽塔按服装语义选择白袜、短袜、拖鞋、运动袜、错落袜、短靴或连裤袜。",
   "outfits": [
+    {
+      "outfitId": "school-q",
+      "legwearLabel": "深色裤袜叠白袜",
+      "styleNote": "校园 Q 版保留深色裤袜叠白袜，作为用户确认过的经典形象。",
+      "status": "pass",
+      "visualReview": {
+        "styleConsistent": true,
+        "adultOriginalBoundary": "pass",
+        "nonExplicitTone": "pass",
+        "legwearSemantics": "pass"
+      },
+      "assets": [
+        {
+          "poseImageFilename": "q-companion-idle.png",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+          "status": "pass",
+          "byteSize": 950675,
+          "width": 1024,
+          "height": 1024,
+          "colorType": 6,
+          "transparentCornerAlphaPixels": 9216,
+          "visibleAlphaPixels": 586731
+        },
+        {
+          "poseImageFilename": "q-companion-correct.png",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+          "status": "pass",
+          "byteSize": 920084,
+          "width": 1024,
+          "height": 1024,
+          "colorType": 6,
+          "transparentCornerAlphaPixels": 9216,
+          "visibleAlphaPixels": 535954
+        },
+        {
+          "poseImageFilename": "q-companion-cheer.png",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+          "status": "pass",
+          "byteSize": 934828,
+          "width": 1024,
+          "height": 1024,
+          "colorType": 6,
+          "transparentCornerAlphaPixels": 9216,
+          "visibleAlphaPixels": 538101
+        },
+        {
+          "poseImageFilename": "q-companion-thinking.png",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+          "status": "pass",
+          "byteSize": 905630,
+          "width": 1024,
+          "height": 1024,
+          "colorType": 6,
+          "transparentCornerAlphaPixels": 9216,
+          "visibleAlphaPixels": 559428
+        }
+      ]
+    },
     {
       "outfitId": "street-sailor-pink",
       "legwearLabel": "白色堆堆袜",
-      "styleNote": "粉色露肩水手系搭配白色堆堆袜，保留轻快感，不叠黑色袜装。",
+      "styleNote": "粉白水手服用白色堆堆袜提亮，不用深色袜装压住粉色系。",
       "status": "pass",
       "visualReview": {
         "styleConsistent": true,
@@ -95,125 +157,9 @@
       ]
     },
     {
-      "outfitId": "yellow-vest-uniform",
-      "legwearLabel": "黑色及膝袜",
-      "styleNote": "黄背心校服适合黑色及膝袜，学院感明确。",
-      "status": "pass",
-      "visualReview": {
-        "styleConsistent": true,
-        "adultOriginalBoundary": "pass",
-        "nonExplicitTone": "pass",
-        "legwearSemantics": "pass"
-      },
-      "assets": [
-        {
-          "poseImageFilename": "q-companion-idle.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-idle.png",
-          "status": "pass",
-          "byteSize": 499547,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 251347
-        },
-        {
-          "poseImageFilename": "q-companion-correct.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-correct.png",
-          "status": "pass",
-          "byteSize": 602277,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 261831
-        },
-        {
-          "poseImageFilename": "q-companion-cheer.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-cheer.png",
-          "status": "pass",
-          "byteSize": 609694,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 264393
-        },
-        {
-          "poseImageFilename": "q-companion-thinking.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/yellow-vest-uniform/q-companion-thinking.png",
-          "status": "pass",
-          "byteSize": 592870,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 260103
-        }
-      ]
-    },
-    {
-      "outfitId": "plaid-jacket-uniform",
-      "legwearLabel": "黑色长袜",
-      "styleNote": "格纹外套校服适合黑色长袜，和外套、乐福鞋风格一致。",
-      "status": "pass",
-      "visualReview": {
-        "styleConsistent": true,
-        "adultOriginalBoundary": "pass",
-        "nonExplicitTone": "pass",
-        "legwearSemantics": "pass"
-      },
-      "assets": [
-        {
-          "poseImageFilename": "q-companion-idle.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-idle.png",
-          "status": "pass",
-          "byteSize": 527134,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 230398
-        },
-        {
-          "poseImageFilename": "q-companion-correct.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-correct.png",
-          "status": "pass",
-          "byteSize": 635051,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 240619
-        },
-        {
-          "poseImageFilename": "q-companion-cheer.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-cheer.png",
-          "status": "pass",
-          "byteSize": 642234,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 242533
-        },
-        {
-          "poseImageFilename": "q-companion-thinking.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion-thinking.png",
-          "status": "pass",
-          "byteSize": 623708,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 239373
-        }
-      ]
-    },
-    {
       "outfitId": "retro-garden-dress",
       "legwearLabel": "白色短袜",
-      "styleNote": "复古园游会连衣裙搭配白短袜，弱化厚重腿部元素。",
+      "styleNote": "复古游园裙装搭配白短袜，保持清爽园游会氛围。",
       "status": "pass",
       "visualReview": {
         "styleConsistent": true,
@@ -271,7 +217,7 @@
     {
       "outfitId": "rabbit-sleepwear",
       "legwearLabel": "粉白拖鞋",
-      "styleNote": "兔耳睡衣采用居家光腿与粉白拖鞋，不使用丝袜。",
+      "styleNote": "睡衣偏居家放松，腿部保持轻量，重点放在粉白拖鞋和兔耳兜帽。",
       "status": "pass",
       "visualReview": {
         "styleConsistent": true,
@@ -329,7 +275,7 @@
     {
       "outfitId": "retro-gym-sport",
       "legwearLabel": "白色运动长袜",
-      "styleNote": "复古运动服搭配白色运动长袜，保持运动语义。",
+      "styleNote": "复古运动服使用白色运动长袜和室内鞋，贴合课后运动语义。",
       "status": "pass",
       "visualReview": {
         "styleConsistent": true,
@@ -387,7 +333,7 @@
     {
       "outfitId": "cat-chef",
       "legwearLabel": "黄白不对称长袜",
-      "styleNote": "猫耳厨娘用黄白不对称长袜呼应围裙和厨娘主题。",
+      "styleNote": "猫厨甜点装用黄白不对称袜呼应围裙和厨娘帽。",
       "status": "pass",
       "visualReview": {
         "styleConsistent": true,
@@ -443,67 +389,9 @@
       ]
     },
     {
-      "outfitId": "summer-swim",
-      "legwearLabel": "泳池光腿",
-      "styleNote": "泳装、泳圈和短裤采用泳池光腿，更符合夏日水边场景。",
-      "status": "pass",
-      "visualReview": {
-        "styleConsistent": true,
-        "adultOriginalBoundary": "pass",
-        "nonExplicitTone": "pass",
-        "legwearSemantics": "pass"
-      },
-      "assets": [
-        {
-          "poseImageFilename": "q-companion-idle.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/summer-swim/q-companion-idle.png",
-          "status": "pass",
-          "byteSize": 623295,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 298461
-        },
-        {
-          "poseImageFilename": "q-companion-correct.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/summer-swim/q-companion-correct.png",
-          "status": "pass",
-          "byteSize": 799568,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 331935
-        },
-        {
-          "poseImageFilename": "q-companion-cheer.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/summer-swim/q-companion-cheer.png",
-          "status": "pass",
-          "byteSize": 837282,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 333970
-        },
-        {
-          "poseImageFilename": "q-companion-thinking.png",
-          "path": "apps/web/public/live2d/study-companion/outfits/summer-swim/q-companion-thinking.png",
-          "status": "pass",
-          "byteSize": 767540,
-          "width": 1024,
-          "height": 1024,
-          "colorType": 6,
-          "transparentCornerAlphaPixels": 9216,
-          "visibleAlphaPixels": 314299
-        }
-      ]
-    },
-    {
       "outfitId": "hoodie-backpack",
       "legwearLabel": "红袜短靴",
-      "styleNote": "卫衣背包日常外出搭配红袜短靴，避免学院袜装模板。",
+      "styleNote": "连帽外出装用红袜短靴呼应日常出门和书包配色。",
       "status": "pass",
       "visualReview": {
         "styleConsistent": true,
@@ -561,7 +449,7 @@
     {
       "outfitId": "white-lolita",
       "legwearLabel": "白色连裤袜",
-      "styleNote": "白色洛丽塔搭配白色连裤袜，保持同色系完整感。",
+      "styleNote": "白色洛丽塔用白色连裤袜延续整体干净感。",
       "status": "pass",
       "visualReview": {
         "styleConsistent": true,

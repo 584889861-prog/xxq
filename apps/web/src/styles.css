@@ -5310,6 +5310,11 @@ section {
 }
 
 .live2dStudyCompanionLayeredAvatar {
+  --companion-wardrobe-top-color: #ff9db8;
+  --companion-wardrobe-bottom-color: #2f3f68;
+  --companion-wardrobe-legwear-color: #fff7fb;
+  --companion-wardrobe-shoes-color: #7a4a32;
+  --companion-wardrobe-accent-color: #d33148;
   position: relative;
   width: min(184px, 42vw);
   height: 220px;
@@ -5320,13 +5325,23 @@ section {
   transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease;
 }
 
+.live2dStudyCompanionLayeredBase {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  pointer-events: none;
+}
+
 .live2dStudyCompanionLayeredFallback {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0.06;
+  opacity: 0.025;
   pointer-events: none;
 }
 
@@ -5524,83 +5539,43 @@ section {
 }
 
 .live2dStudyCompanionLayerTop.topPinkSailor {
-  background: linear-gradient(180deg, #ff9eb7 0 52%, #ffeaf1 52% 100%);
-}
-
-.live2dStudyCompanionLayerTop.topSpringCardigan {
-  border: 2px solid rgba(133, 171, 129, 0.36);
   background:
-    linear-gradient(90deg, transparent 0 44%, rgba(255, 255, 255, 0.9) 44% 56%, transparent 56% 100%),
-    linear-gradient(180deg, #dfead1 0 58%, #fff7fb 58% 100%);
+    linear-gradient(180deg, var(--companion-wardrobe-top-color) 0 52%, #ffeaf1 52% 100%),
+    var(--companion-wardrobe-top-color);
 }
 
-.live2dStudyCompanionLayerTop.topSummerBlouse {
+.live2dStudyCompanionLayerTop.topSchoolQ {
   background:
-    linear-gradient(90deg, transparent 0 45%, rgba(38, 54, 92, 0.24) 45% 55%, transparent 55% 100%),
-    linear-gradient(180deg, #ffffff 0 64%, #eaf1ff 64% 100%);
-}
-
-.live2dStudyCompanionLayerTop.topYellowVest {
-  background: linear-gradient(180deg, #f7d765 0 58%, #ffffff 58% 100%);
-}
-
-.live2dStudyCompanionLayerTop.topPlaidJacket {
-  background:
-    linear-gradient(90deg, transparent 0 42%, rgba(57, 25, 32, 0.44) 42% 48%, transparent 48%),
-    repeating-linear-gradient(90deg, #65313d 0 10px, #a14a5a 10px 16px);
+    linear-gradient(90deg, transparent 0 42%, rgba(255, 255, 255, 0.52) 42% 48%, transparent 48%),
+    linear-gradient(180deg, #ffffff 0 42%, var(--companion-wardrobe-top-color) 42% 100%);
 }
 
 .live2dStudyCompanionLayerTop.topRetroGarden {
-  background: linear-gradient(180deg, #263a65 0 62%, #fff4d1 62% 100%);
+  background: linear-gradient(180deg, var(--companion-wardrobe-top-color) 0 62%, #fff4d1 62% 100%);
 }
 
 .live2dStudyCompanionLayerTop.topRabbitSleepwear {
-  background: #ffdce8;
+  background: var(--companion-wardrobe-top-color);
 }
 
 .live2dStudyCompanionLayerTop.topRetroGymSport {
   background:
-    repeating-linear-gradient(90deg, #f9fbff 0 10px, #dfe8f7 10px 14px),
+    repeating-linear-gradient(90deg, #f9fbff 0 10px, var(--companion-wardrobe-top-color) 10px 14px),
     #ffffff;
 }
 
 .live2dStudyCompanionLayerTop.topCatChef {
   border: 2px solid #fff8e8;
-  background: linear-gradient(180deg, #ffffff 0 50%, #ffd85d 50% 100%);
-}
-
-.live2dStudyCompanionLayerTop.topSummerSwim {
-  background: linear-gradient(180deg, #ff9dbc 0 26%, #2d2f46 26% 72%, #ffcedc 72% 100%);
+  background: linear-gradient(180deg, #ffffff 0 50%, var(--companion-wardrobe-top-color) 50% 100%);
 }
 
 .live2dStudyCompanionLayerTop.topHoodieBackpack {
-  background: linear-gradient(180deg, #d9c5aa 0 58%, #7d4d38 58% 100%);
-}
-
-.live2dStudyCompanionLayerTop.topAutumnCardigan {
-  border: 2px solid rgba(175, 84, 70, 0.34);
-  background:
-    linear-gradient(90deg, transparent 0 43%, rgba(255, 241, 224, 0.9) 43% 57%, transparent 57% 100%),
-    linear-gradient(180deg, #c85c61 0 58%, #f0b079 58% 100%);
-}
-
-.live2dStudyCompanionLayerTop.topWinterCoat {
-  border: 2px solid rgba(112, 60, 48, 0.38);
-  background:
-    linear-gradient(90deg, transparent 0 45%, rgba(255, 247, 232, 0.86) 45% 55%, transparent 55% 100%),
-    linear-gradient(180deg, #8d3f35 0 68%, #a85143 68% 100%);
+  background: linear-gradient(180deg, #d9c5aa 0 58%, var(--companion-wardrobe-top-color) 58% 100%);
 }
 
 .live2dStudyCompanionLayerTop.topWhiteLolita {
   border: 2px solid #f5dce5;
-  background: #fff8fb;
-}
-
-.live2dStudyCompanionLayerTop.topDateCardigan {
-  border: 2px solid rgba(143, 47, 85, 0.34);
-  background:
-    linear-gradient(90deg, transparent 0 46%, rgba(255, 248, 251, 0.9) 46% 54%, transparent 54% 100%),
-    linear-gradient(180deg, #8f2f55 0 58%, #b7466f 58% 100%);
+  background: color-mix(in srgb, var(--companion-wardrobe-top-color) 18%, #fff8fb);
 }
 
 .live2dStudyCompanionLayerArm {
@@ -5629,62 +5604,53 @@ section {
   width: 72px;
   height: 42px;
   border-radius: 6px 6px 22px 22px;
-  background: #ff789a;
+  background: var(--companion-wardrobe-bottom-color);
   z-index: 13;
 }
 
-.live2dStudyCompanionLayerBottom.bottomGreyPleated {
-  background: repeating-linear-gradient(90deg, #b8bac2 0 10px, #8d909a 10px 14px);
-}
-
-.live2dStudyCompanionLayerBottom.bottomFloralSkirt {
-  background:
-    radial-gradient(circle at 18% 42%, rgba(255, 255, 255, 0.94) 0 3px, transparent 4px),
-    radial-gradient(circle at 62% 58%, rgba(255, 255, 255, 0.9) 0 3px, transparent 4px),
-    repeating-linear-gradient(90deg, #d8dcef 0 10px, #bfc5df 10px 14px);
+.live2dStudyCompanionLayerBottom.bottomPinkSkirt {
+  background: color-mix(in srgb, var(--companion-wardrobe-bottom-color) 72%, #ffbfd0);
 }
 
 .live2dStudyCompanionLayerBottom.bottomNavyPleated {
-  background: repeating-linear-gradient(90deg, #24365d 0 10px, #162647 10px 14px);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--companion-wardrobe-bottom-color) 0 10px,
+    color-mix(in srgb, var(--companion-wardrobe-bottom-color) 72%, #101826) 10px 14px
+  );
 }
 
 .live2dStudyCompanionLayerBottom.bottomPlaidSkirt {
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 4px, transparent 4px 14px),
-    #87404f;
+    var(--companion-wardrobe-bottom-color);
 }
 
 .live2dStudyCompanionLayerBottom.bottomNavyDress {
   border-radius: 8px 8px 24px 24px;
-  background: #25375f;
+  background: var(--companion-wardrobe-bottom-color);
 }
 
 .live2dStudyCompanionLayerBottom.bottomRabbitShorts {
   height: 32px;
   border-radius: 14px 14px 16px 16px;
-  background: #ffc8dc;
+  background: color-mix(in srgb, var(--companion-wardrobe-bottom-color) 62%, #ffd9e7);
 }
 
 .live2dStudyCompanionLayerBottom.bottomSportBuruma {
   height: 30px;
   border-radius: 12px 12px 16px 16px;
-  background: #24395d;
+  background: var(--companion-wardrobe-bottom-color);
 }
 
 .live2dStudyCompanionLayerBottom.bottomChefApronSkirt {
   border: 2px solid #fff8e8;
-  background: linear-gradient(90deg, #ffffff 0 35%, #ffd85d 35% 65%, #ffffff 65% 100%);
-}
-
-.live2dStudyCompanionLayerBottom.bottomSwimShorts {
-  height: 30px;
-  border-radius: 12px 12px 16px 16px;
-  background: #272a40;
+  background: linear-gradient(90deg, #ffffff 0 35%, var(--companion-wardrobe-bottom-color) 35% 65%, #ffffff 65% 100%);
 }
 
 .live2dStudyCompanionLayerBottom.bottomFrilledSkirt {
   border: 2px solid #f0d5df;
-  background: repeating-linear-gradient(90deg, #fff8fb 0 9px, #f2dce4 9px 12px);
+  background: repeating-linear-gradient(90deg, #fff8fb 0 9px, var(--companion-wardrobe-bottom-color) 9px 12px);
 }
 
 .live2dStudyCompanionLayerLeg {
@@ -5720,7 +5686,7 @@ section {
   width: 16px;
   height: 26px;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--companion-wardrobe-legwear-color);
 }
 
 .live2dStudyCompanionLayerLegwear::before {
@@ -5731,16 +5697,11 @@ section {
   right: 0;
 }
 
-.live2dStudyCompanionLayerLegwear.legwearBlackKnee::before,
-.live2dStudyCompanionLayerLegwear.legwearBlackKnee::after,
-.live2dStudyCompanionLayerLegwear.legwearBlackLong::before,
-.live2dStudyCompanionLayerLegwear.legwearBlackLong::after {
-  background: #23242d;
-}
-
-.live2dStudyCompanionLayerLegwear.legwearBlackLong::before,
-.live2dStudyCompanionLayerLegwear.legwearBlackLong::after {
+.live2dStudyCompanionLayerLegwear.legwearDarkTightsWhiteSocks::before,
+.live2dStudyCompanionLayerLegwear.legwearDarkTightsWhiteSocks::after {
   height: 34px;
+  background:
+    linear-gradient(180deg, #23242d 0 70%, var(--companion-wardrobe-legwear-color) 70% 100%);
   transform: translateY(-8px);
 }
 
@@ -5750,10 +5711,10 @@ section {
   transform: translateY(10px);
 }
 
+.live2dStudyCompanionLayerLegwear.legwearNone::before,
+.live2dStudyCompanionLayerLegwear.legwearNone::after,
 .live2dStudyCompanionLayerLegwear.legwearBare::before,
-.live2dStudyCompanionLayerLegwear.legwearBare::after,
-.live2dStudyCompanionLayerLegwear.legwearPoolBare::before,
-.live2dStudyCompanionLayerLegwear.legwearPoolBare::after {
+.live2dStudyCompanionLayerLegwear.legwearBare::after {
   background: transparent;
 }
 
@@ -5761,30 +5722,22 @@ section {
 .live2dStudyCompanionLayerLegwear.legwearWhiteSport::after,
 .live2dStudyCompanionLayerLegwear.legwearWhitePantyhose::before,
 .live2dStudyCompanionLayerLegwear.legwearWhitePantyhose::after {
-  background: #fff7fb;
+  background: var(--companion-wardrobe-legwear-color);
 }
 
 .live2dStudyCompanionLayerLegwear.legwearYellowMismatched::before {
-  background: #ffd85d;
+  background: var(--companion-wardrobe-accent-color);
 }
 
 .live2dStudyCompanionLayerLegwear.legwearYellowMismatched::after {
-  background: #fff8e8;
+  background: var(--companion-wardrobe-legwear-color);
 }
 
 .live2dStudyCompanionLayerLegwear.legwearRedSocks::before,
 .live2dStudyCompanionLayerLegwear.legwearRedSocks::after {
   height: 15px;
-  background: #d9434f;
+  background: var(--companion-wardrobe-legwear-color);
   transform: translateY(9px);
-}
-
-.live2dStudyCompanionLayerLegwear.legwearCreamWarm::before,
-.live2dStudyCompanionLayerLegwear.legwearCreamWarm::after {
-  height: 20px;
-  background: #fff0d7;
-  box-shadow: inset 0 -3px 0 rgba(187, 118, 74, 0.18);
-  transform: translateY(4px);
 }
 
 .live2dStudyCompanionLayerShoes {
@@ -5803,7 +5756,7 @@ section {
   width: 22px;
   height: 10px;
   border-radius: 10px 10px 6px 6px;
-  background: #ff7fa0;
+  background: var(--companion-wardrobe-shoes-color);
 }
 
 .live2dStudyCompanionLayerShoes::before {
@@ -5818,46 +5771,160 @@ section {
 .live2dStudyCompanionLayerShoes.shoesLoafers::after,
 .live2dStudyCompanionLayerShoes.shoesBrownBoots::before,
 .live2dStudyCompanionLayerShoes.shoesBrownBoots::after {
-  background: #7a4a32;
+  background: var(--companion-wardrobe-shoes-color);
 }
 
 .live2dStudyCompanionLayerShoes.shoesPinkSlippers::before,
 .live2dStudyCompanionLayerShoes.shoesPinkSlippers::after {
-  background: #ffd6e3;
+  background: color-mix(in srgb, var(--companion-wardrobe-shoes-color) 36%, #ffd6e3);
 }
 
 .live2dStudyCompanionLayerShoes.shoesUwabaki::before,
 .live2dStudyCompanionLayerShoes.shoesUwabaki::after {
   border: 1px solid #cbd5e1;
-  background: #ffffff;
-}
-
-.live2dStudyCompanionLayerShoes.shoesBarefoot::before,
-.live2dStudyCompanionLayerShoes.shoesBarefoot::after {
-  background: #ffd0c5;
+  background: color-mix(in srgb, var(--companion-wardrobe-shoes-color) 18%, #ffffff);
 }
 
 .live2dStudyCompanionLayerShoes.shoesYellowFlats::before,
 .live2dStudyCompanionLayerShoes.shoesYellowFlats::after {
-  background: #ffd85d;
+  background: var(--companion-wardrobe-shoes-color);
 }
 
 .live2dStudyCompanionLayerShoes.shoesBlackMaryJanes::before,
 .live2dStudyCompanionLayerShoes.shoesBlackMaryJanes::after {
-  background: #2d2f38;
+  background: var(--companion-wardrobe-shoes-color);
 }
 
+.live2dStudyCompanionLayerShoes.shoesNone::before,
+.live2dStudyCompanionLayerShoes.shoesNone::after {
+  background: transparent;
+}
+
+.live2dStudyCompanionLayerHeadwear,
+.live2dStudyCompanionLayerHairAccessory,
+.live2dStudyCompanionLayerGlasses,
+.live2dStudyCompanionLayerEarrings,
+.live2dStudyCompanionLayerNecklace,
+.live2dStudyCompanionLayerJewelry {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 31;
+}
+
+.live2dStudyCompanionLayerHeadwear::before,
+.live2dStudyCompanionLayerHairAccessory::before,
+.live2dStudyCompanionLayerGlasses::before,
+.live2dStudyCompanionLayerEarrings::before,
+.live2dStudyCompanionLayerNecklace::before,
+.live2dStudyCompanionLayerJewelry::before,
 .live2dStudyCompanionLayerAccessoryFront.accessoryRedRibbon::before,
-.live2dStudyCompanionLayerAccessoryFront.accessoryRedTie::before,
 .live2dStudyCompanionLayerAccessoryFront.accessorySoftChoker::before,
 .live2dStudyCompanionLayerAccessoryFront.accessoryYellowCloche::before,
 .live2dStudyCompanionLayerAccessoryFront.accessoryOvenMitt::before,
-.live2dStudyCompanionLayerAccessoryFront.accessoryVisorCap::before,
-.live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before,
-.live2dStudyCompanionLayerAccessoryFront.accessoryHairFlower::before {
+.live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before {
   content: '';
   position: absolute;
   border-radius: 999px;
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearYellowCloche::before {
+  left: 35px;
+  top: 12px;
+  width: 66px;
+  height: 20px;
+  background: var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearRabbitHood::before {
+  left: 38px;
+  top: -18px;
+  width: 60px;
+  height: 58px;
+  border: 3px solid color-mix(in srgb, var(--companion-wardrobe-accent-color) 28%, #ffc8dc);
+  border-radius: 999px 999px 24px 24px;
+  background: color-mix(in srgb, var(--companion-wardrobe-top-color) 16%, #fff0f5);
+  box-shadow:
+    -14px -16px 0 -8px #fff0f5,
+    14px -16px 0 -8px #fff0f5;
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearChefHat::before {
+  left: 42px;
+  top: 4px;
+  width: 52px;
+  height: 24px;
+  border: 2px solid #fff1c7;
+  background: #fffdf5;
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearFrilledHeadband::before {
+  left: 38px;
+  top: 13px;
+  width: 60px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--companion-wardrobe-accent-color) 24%, #f3d8e2);
+  background: #fff8fb;
+}
+
+.live2dStudyCompanionLayerHairAccessory.hairAccessoryRedSideBow::before {
+  left: 82px;
+  top: 26px;
+  width: 18px;
+  height: 13px;
+  background: var(--companion-wardrobe-accent-color);
+  box-shadow:
+    -6px 2px 0 -2px var(--companion-wardrobe-accent-color),
+    6px 2px 0 -2px var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerHairAccessory.hairAccessoryScrunchie::before,
+.live2dStudyCompanionLayerHairAccessory.hairAccessoryFlower::before {
+  right: 44px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  background: var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerGlasses.glassesRoundRed::before {
+  left: 41px;
+  top: 44px;
+  width: 54px;
+  height: 16px;
+  border: 2px solid var(--companion-wardrobe-accent-color);
+  border-left-width: 3px;
+  border-right-width: 3px;
+  background: transparent;
+  box-shadow: inset 23px 0 0 -21px var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerNecklace.necklaceBlackChoker::before,
+.live2dStudyCompanionLayerNecklace.necklaceSoftChoker::before,
+.live2dStudyCompanionLayerNecklace.necklaceFrilledChoker::before {
+  left: 51px;
+  top: 80px;
+  width: 34px;
+  height: 6px;
+  background: var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerEarrings.earringsPearlDrops::before {
+  left: 33px;
+  top: 58px;
+  width: 7px;
+  height: 7px;
+  background: #fff7fb;
+  box-shadow: 60px 0 0 #fff7fb;
+}
+
+.live2dStudyCompanionLayerJewelry.jewelryTinyBracelet::before {
+  right: 30px;
+  top: 144px;
+  width: 18px;
+  height: 5px;
+  border: 1px solid var(--companion-wardrobe-accent-color);
+  background: transparent;
 }
 
 .live2dStudyCompanionLayerAccessoryFront.accessoryRedRibbon::before {
@@ -5865,16 +5932,7 @@ section {
   top: 28px;
   width: 18px;
   height: 12px;
-  background: #d33148;
-  z-index: 24;
-}
-
-.live2dStudyCompanionLayerAccessoryFront.accessoryRedTie::before {
-  left: 58px;
-  top: 94px;
-  width: 20px;
-  height: 16px;
-  background: #c9363f;
+  background: var(--companion-wardrobe-accent-color);
   z-index: 25;
 }
 
@@ -5883,7 +5941,7 @@ section {
   top: 80px;
   width: 34px;
   height: 6px;
-  background: #f0aac1;
+  background: var(--companion-wardrobe-accent-color);
   z-index: 25;
 }
 
@@ -5892,7 +5950,7 @@ section {
   top: 12px;
   width: 64px;
   height: 20px;
-  background: #ffd85d;
+  background: var(--companion-wardrobe-accent-color);
   z-index: 26;
 }
 
@@ -5901,16 +5959,7 @@ section {
   top: 118px;
   width: 18px;
   height: 24px;
-  background: #fff5db;
-  z-index: 26;
-}
-
-.live2dStudyCompanionLayerAccessoryFront.accessoryVisorCap::before {
-  left: 41px;
-  top: 18px;
-  width: 54px;
-  height: 16px;
-  background: #ff9db8;
+  background: color-mix(in srgb, var(--companion-wardrobe-accent-color) 24%, #fff5db);
   z-index: 26;
 }
 
@@ -5919,27 +5968,12 @@ section {
   top: 14px;
   width: 58px;
   height: 14px;
-  border: 2px solid #f3d8e2;
+  border: 2px solid color-mix(in srgb, var(--companion-wardrobe-accent-color) 22%, #f3d8e2);
   background: #fff8fb;
   z-index: 25;
 }
 
-.live2dStudyCompanionLayerAccessoryFront.accessoryHairFlower::before {
-  right: 52px;
-  top: 20px;
-  width: 12px;
-  height: 12px;
-  background: #f8d067;
-  box-shadow:
-    0 -7px 0 1px #f7a8bd,
-    7px 0 0 1px #f7a8bd,
-    0 7px 0 1px #f7a8bd,
-    -7px 0 0 1px #f7a8bd;
-  z-index: 26;
-}
-
-.live2dStudyCompanionLayerAccessoryBack.accessorySchoolBag::before,
-.live2dStudyCompanionLayerAccessoryBack.accessorySwimRing::before {
+.live2dStudyCompanionLayerAccessoryBack.accessorySchoolBag::before {
   content: '';
   position: absolute;
   z-index: 4;
@@ -5966,17 +6000,7 @@ section {
   width: 30px;
   height: 46px;
   border-radius: 12px;
-  background: #8a4b37;
-}
-
-.live2dStudyCompanionLayerAccessoryBack.accessorySwimRing::before {
-  left: 13px;
-  top: 108px;
-  width: 48px;
-  height: 48px;
-  border: 8px solid #ff9db8;
-  border-radius: 999px;
-  background: transparent;
+  background: color-mix(in srgb, var(--companion-wardrobe-accent-color) 48%, #8a4b37);
 }
 
 .live2dStudyCompanionCanvas.ant-btn:hover .live2dStudyCompanionLayeredAvatar,
@@ -6360,52 +6384,6 @@ section {
   width: 100%;
 }
 
-.live2dStudyCompanionPoseQueue {
-  width: min(248px, 100%);
-  display: grid;
-  gap: 5px;
-  border: 1px solid rgba(201, 121, 47, 0.22);
-  border-radius: 6px;
-  padding: 7px 8px;
-  background: rgba(255, 248, 232, 0.88);
-  color: #5f4a2a;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.11);
-  font-size: 11px;
-  line-height: 1.35;
-  pointer-events: auto;
-}
-
-.live2dStudyCompanionPoseQueue strong {
-  color: #9a5a16;
-  font-size: 11px;
-  line-height: 1.25;
-}
-
-.live2dStudyCompanionPoseQueue span,
-.live2dStudyCompanionPoseQueue small {
-  color: #6f5a36;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.live2dStudyCompanionPoseQueueList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.live2dStudyCompanionPoseQueueLabel {
-  border: 1px solid rgba(201, 121, 47, 0.28);
-  border-radius: 999px;
-  padding: 1px 6px;
-  background: rgba(255, 255, 255, 0.68);
-  color: #9a5a16;
-  font-size: 10px;
-  line-height: 1.25;
-}
-
 .live2dStudyCompanionWardrobe {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6466,6 +6444,40 @@ section {
 
 .live2dStudyCompanionWardrobeField .ant-select {
   width: 100%;
+}
+
+.live2dStudyCompanionWardrobeColorGrid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  border-top: 1px solid rgba(207, 230, 225, 0.78);
+  padding-top: 7px;
+}
+
+.live2dStudyCompanionWardrobeColorField {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: #345466;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.live2dStudyCompanionWardrobeColorField span {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live2dStudyCompanionWardrobeColorField .ant-color-picker-trigger {
+  width: 30px;
+  min-width: 30px;
+  height: 26px;
+  border-radius: 6px;
 }
 
 @keyframes live2dCompanionBreath {
@@ -8180,27 +8192,6 @@ section {
   border-color: rgba(125, 211, 199, 0.28);
   background: rgba(201, 121, 47, 0.16);
   color: #f4cf94;
-}
-
-.dark .live2dStudyCompanionPoseQueue {
-  border-color: rgba(244, 207, 148, 0.24);
-  background: rgba(54, 42, 29, 0.9);
-  color: #e6d4b8;
-}
-
-.dark .live2dStudyCompanionPoseQueue strong,
-.dark .live2dStudyCompanionPoseQueueLabel {
-  color: #f4cf94;
-}
-
-.dark .live2dStudyCompanionPoseQueue span,
-.dark .live2dStudyCompanionPoseQueue small {
-  color: #d8c3a4;
-}
-
-.dark .live2dStudyCompanionPoseQueueLabel {
-  border-color: rgba(244, 207, 148, 0.26);
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .dark .live2dStudyCompanionHitZone.ant-btn:hover,
@@ -10997,10 +10988,6 @@ section {
   .live2dStudyCompanionSettings {
     width: min(210px, calc(100vw - 20px));
     grid-template-columns: 1fr;
-  }
-
-  .live2dStudyCompanionPoseQueue {
-    width: min(210px, calc(100vw - 20px));
   }
 
   .live2dStudyCompanionWardrobe {

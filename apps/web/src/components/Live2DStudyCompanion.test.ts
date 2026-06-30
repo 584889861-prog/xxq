@@ -16,18 +16,29 @@ const companionAssetAuditPath = resolve(
   '../../../../docs/superpowers/audits/2026-06-30-companion-asset-audit.json',
 );
 const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
+const publicBaseLayerRoot = resolve(componentDirectory, '../../public/live2d/study-companion/base');
 
-const NEW_COMPANION_OUTFIT_IDS = [
+const TARGET_COMPANION_OUTFIT_IDS = [
+  'school-q',
   'street-sailor-pink',
-  'yellow-vest-uniform',
-  'plaid-jacket-uniform',
   'retro-garden-dress',
   'rabbit-sleepwear',
   'retro-gym-sport',
   'cat-chef',
-  'summer-swim',
   'hoodie-backpack',
   'white-lolita',
+];
+const REMOVED_COMPANION_OUTFIT_IDS = [
+  'spring',
+  'summer',
+  'autumn',
+  'winter',
+  'casual',
+  'pajamas',
+  'yellow-vest-uniform',
+  'plaid-jacket-uniform',
+  'summer-swim',
+  'date-outing',
 ];
 const GENERATED_OUTFIT_IMAGE_FILENAME = 'q-companion-idle.png';
 const REQUIRED_COMPANION_POSE_IMAGE_FILENAMES = [
@@ -36,10 +47,16 @@ const REQUIRED_COMPANION_POSE_IMAGE_FILENAMES = [
   'q-companion-cheer.png',
   'q-companion-thinking.png',
 ];
+const REQUIRED_COMPANION_BASE_IMAGE_FILENAMES = [
+  'q-companion-base-idle.png',
+  'q-companion-base-correct.png',
+  'q-companion-base-cheer.png',
+  'q-companion-base-thinking.png',
+];
 const COMPANION_OUTFIT_GENERATION_BATCHES = [
-  ['street-sailor-pink', 'yellow-vest-uniform', 'plaid-jacket-uniform', 'retro-garden-dress'],
+  ['school-q', 'street-sailor-pink', 'retro-garden-dress'],
   ['rabbit-sleepwear', 'retro-gym-sport', 'cat-chef'],
-  ['summer-swim', 'hoodie-backpack', 'white-lolita'],
+  ['hoodie-backpack', 'white-lolita'],
 ];
 const MINIMUM_COMPANION_IMAGE_BYTES = 100_000;
 const MAXIMUM_COMPANION_IMAGE_BYTES = 1_200_000;
@@ -68,33 +85,28 @@ const MINIMUM_TRANSPARENT_CORNER_ALPHA_PIXELS = COMPANION_TRANSPARENT_CORNER_SAM
   * 4;
 const MINIMUM_VISIBLE_ASSET_ALPHA_PIXELS = 90_000;
 const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
+  'school-q': '深色裤袜叠白袜',
   'street-sailor-pink': '白色堆堆袜',
-  'yellow-vest-uniform': '黑色及膝袜',
-  'plaid-jacket-uniform': '黑色长袜',
   'retro-garden-dress': '白色短袜',
   'rabbit-sleepwear': '粉白拖鞋',
   'retro-gym-sport': '白色运动长袜',
   'cat-chef': '黄白不对称长袜',
-  'summer-swim': '泳池光腿',
   'hoodie-backpack': '红袜短靴',
   'white-lolita': '白色连裤袜',
 };
-const COMPANION_OUTFITS_WITH_BLACK_LEGWEAR = new Set(['yellow-vest-uniform', 'plaid-jacket-uniform']);
-const BLACK_LEGWEAR_PATTERN = /黑丝|黑色(?:及膝袜|长袜)|black-(?:knee|long)-socks/u;
-const LEGACY_SEASONAL_STATIC_OUTFIT_PATHS = [
+const COMPANION_OUTFITS_WITH_BLACK_LEGWEAR = new Set(['school-q']);
+const BLACK_LEGWEAR_PATTERN = /黑丝|黑色(?:及膝袜|长袜)|深色裤袜|black-(?:knee|long)-socks/u;
+const REMOVED_COMPANION_STATIC_OUTFIT_PATHS = [
   '/live2d/study-companion/outfits/spring/q-companion',
   '/live2d/study-companion/outfits/summer/q-companion',
   '/live2d/study-companion/outfits/autumn/q-companion',
   '/live2d/study-companion/outfits/winter/q-companion',
   '/live2d/study-companion/outfits/casual/q-companion',
+  '/live2d/study-companion/outfits/pajamas/q-companion',
+  '/live2d/study-companion/outfits/yellow-vest-uniform/q-companion',
+  '/live2d/study-companion/outfits/plaid-jacket-uniform/q-companion',
+  '/live2d/study-companion/outfits/summer-swim/q-companion',
 ];
-const SEMANTIC_LAYERED_OUTFIT_EXPECTATIONS: Record<string, { presetId: string; legwear: string }> = {
-  spring: { presetId: 'spring-daily', legwear: 'white-short-socks' },
-  summer: { presetId: 'summer-daily', legwear: 'white-short-socks' },
-  autumn: { presetId: 'autumn-daily', legwear: 'red-socks' },
-  winter: { presetId: 'winter-daily', legwear: 'cream-warm-socks' },
-  casual: { presetId: 'casual-daily', legwear: 'white-loose-socks' },
-};
 const COMPANION_PLAN_REQUIRED_PHRASES = [
   'Companion Positive Feedback And Asset Pipeline Plan',
   '台词与陪伴核心',
@@ -102,7 +114,7 @@ const COMPANION_PLAN_REQUIRED_PHRASES = [
   '换装系统',
   '简单骨骼动画',
   '恋爱陪伴剧情',
-  '成人角色魅力与泳装',
+  '四姿态基础底模',
   '资产生成流水线',
   'Web 分层立绘',
   'Cubism/Live2D',
@@ -123,6 +135,7 @@ type CompanionAssetAuditManifest = {
   scope: {
     outfitIds: string[];
     poseImageFilenames: string[];
+    baseImageFilenames: string[];
   };
   summary: {
     outfitCount: number;
@@ -330,12 +343,15 @@ describe('Live2DStudyCompanion source contracts', () => {
   it('registers the generated outfit pack in the companion selector', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       expect(source).toContain(`id: '${outfitId}'`);
       expect(source).toContain(`/live2d/study-companion/outfits/${outfitId}/q-companion`);
       expect(source).toContain(
         `singleImagePath: '/live2d/study-companion/outfits/${outfitId}/${GENERATED_OUTFIT_IMAGE_FILENAME}'`,
       );
+    }
+    for (const outfitId of REMOVED_COMPANION_OUTFIT_IDS) {
+      expect(source).not.toContain(`id: '${outfitId}'`);
     }
   });
 
@@ -351,32 +367,38 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(
       /title: `\$\{outfit\.label\}：\$\{outfit\.legwearLabel\}，\$\{createCompanionOutfitPoseCoverageLabel\(outfit\)\}`/u,
     );
-    expect(source).toMatch(/id: FALLBACK_COMPANION_OUTFIT_ID,[\s\S]*?availablePoses: COMPANION_ALL_POSES/u);
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?availablePoses: COMPANION_ALL_POSES`, 'u'));
     }
   });
 
-  it('tracks pose generation batches for idle-only outfit resources', () => {
+  it('uses generated base pose layers for paper-doll wardrobe rendering', () => {
     const source = readFileSync(companionPath, 'utf8');
-    const plan = readFileSync(companionPlanningDocumentPath, 'utf8');
 
-    expect(source).toContain('type CompanionPoseGenerationBatch = {');
-    expect(source).toContain('const COMPANION_POSE_GENERATION_MISSING_POSES');
-    expect(source).toContain('const COMPANION_POSE_GENERATION_BATCHES');
-    expect(source).toContain('resolveCompanionPoseGenerationBatch(selectedOutfit.id)');
-    expect(source).toContain('createCompanionPoseGenerationStatus(selectedOutfit)');
-    expect(source).toContain('live2dStudyCompanionPoseQueue');
-    expect(source).toContain('aria-label="看板娘姿态资源队列"');
-    for (const requiredBatchLabel of ['A 组', 'B 组', 'C 组']) {
-      expect(source).toContain(requiredBatchLabel);
-      expect(plan).toContain(requiredBatchLabel);
+    expect(source).toContain("const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';");
+    expect(source).toContain('createCompanionBaseLayerImagePath(companionPose)');
+    expect(source).toContain('baseImagePath={companionBaseLayerImagePath}');
+    expect(source).toContain('className="live2dStudyCompanionLayeredBase"');
+    expect(source).not.toContain('live2dStudyCompanionPoseQueue');
+    for (const baseImageFilename of REQUIRED_COMPANION_BASE_IMAGE_FILENAMES) {
+      const assetPath = resolve(publicBaseLayerRoot, baseImageFilename);
+      const pngMetadata = readPngMetadata(assetPath);
+
+      expect(existsSync(assetPath), baseImageFilename).toBe(true);
+      expect(statSync(assetPath).size, baseImageFilename).toBeGreaterThan(MINIMUM_COMPANION_IMAGE_BYTES);
+      expect(statSync(assetPath).size, baseImageFilename).toBeLessThanOrEqual(MAXIMUM_COMPANION_IMAGE_BYTES);
+      expect(pngMetadata.width, `${baseImageFilename}: width`).toBe(COMPANION_ASSET_CANVAS_SIZE);
+      expect(pngMetadata.height, `${baseImageFilename}: height`).toBe(COMPANION_ASSET_CANVAS_SIZE);
+      expect([PNG_COLOR_TYPE_TRUECOLOR_ALPHA, PNG_COLOR_TYPE_GRAYSCALE_ALPHA], `${baseImageFilename}: alpha`).toContain(
+        pngMetadata.colorType,
+      );
+      expect(pngMetadata.transparentCornerAlphaPixels, `${baseImageFilename}: transparent corners`).toBeGreaterThanOrEqual(
+        MINIMUM_TRANSPARENT_CORNER_ALPHA_PIXELS,
+      );
+      expect(pngMetadata.visibleAlphaPixels, `${baseImageFilename}: visible area`).toBeGreaterThanOrEqual(
+        MINIMUM_VISIBLE_ASSET_ALPHA_PIXELS,
+      );
     }
-    for (const requiredPose of ['correct', 'cheer', 'thinking']) {
-      expect(source).toContain(requiredPose);
-    }
-    expect(plan).toContain('姿态生成队列');
-    expect(plan).toContain('待补 correct / cheer / thinking');
   });
 
   it('keeps generated outfit legwear matched to each clothing style', () => {
@@ -399,10 +421,11 @@ describe('Live2DStudyCompanion source contracts', () => {
     }
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwearLabel: '白色堆堆袜'/u);
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白'[\s\S]*?legwearHint: '粉色短裙配白色堆堆袜/u);
-    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwearLabel: '泳池光腿'/u);
-    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?styleLabel: '夏日泳池'[\s\S]*?legwearHint: '泳装保持光腿和赤足/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?legwearLabel: '粉白拖鞋'/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?styleLabel: '柔软睡衣'[\s\S]*?legwearHint: '睡衣用光腿和拖鞋/u);
+    expect(source).not.toContain("id: 'summer-swim'");
+    expect(source).not.toContain("id: 'yellow-vest-uniform'");
+    expect(source).not.toContain("id: 'plaid-jacket-uniform'");
   });
 
   it('defines a layered wardrobe with compatible clothing presets', () => {
@@ -423,47 +446,57 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("{ id: 'legwear', label: '腿部'");
     expect(source).toContain("{ id: 'shoes', label: '鞋'");
     expect(source).toContain("{ id: 'accessory', label: '配饰'");
+    expect(source).toContain("{ id: 'headwear', label: '头饰'");
+    expect(source).toContain("{ id: 'hairAccessory', label: '发饰'");
+    expect(source).toContain("{ id: 'hairColor', label: '发色'");
+    expect(source).toContain("{ id: 'glasses', label: '眼镜'");
+    expect(source).toContain("{ id: 'expression', label: '表情'");
+    expect(source).toContain("{ id: 'necklace', label: '项链'");
+    expect(source).toContain("{ id: 'earrings', label: '耳饰'");
+    expect(source).toContain("{ id: 'jewelry', label: '首饰'");
+    expect(source).toContain("{ id: 'no-legwear', label: '不穿裤袜'");
+    expect(source).toContain("{ id: 'no-shoes', label: '不穿鞋靴'");
+    expect(source).toContain('type CompanionWardrobeColorSlotId');
+    expect(source).toContain("const COMPANION_WARDROBE_COLOR_STORAGE_KEY = 'xqq-study.live2d-companion-wardrobe-colors';");
+    expect(source).toContain('const COMPANION_WARDROBE_COLOR_CONTROLS');
+    expect(source).toContain('ColorPicker');
+    expect(source).toContain('handleWardrobeColorChange');
+    expect(source).toContain('aria-label="自定义衣物配色"');
+    expect(source).toContain('style={companionWardrobeColorStyle}');
+    expect(source).toContain('--companion-wardrobe-top-color');
+    expect(source).toContain('--companion-wardrobe-bottom-color');
+    expect(source).toContain('--companion-wardrobe-legwear-color');
+    expect(source).toContain('--companion-wardrobe-shoes-color');
+    expect(source).toContain('--companion-wardrobe-accent-color');
     expect(source).toMatch(/id: 'pink-sailor',[\s\S]*?defaultLegwearId: 'white-loose-socks'/u);
-    expect(source).toMatch(/id: 'yellow-vest',[\s\S]*?defaultLegwearId: 'black-knee-socks'/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?defaultLegwearId: 'bare-legs'/u);
-    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?defaultLegwearId: 'pool-bare-legs'/u);
-    expect(source).toMatch(/if \(slotId !== 'top'\)[\s\S]*topOption.defaultLegwearId/u);
+    expect(source).toMatch(/if \(slotId !== 'top'\)[\s\S]*return \{[\s\S]*\[slotId\]: optionId/u);
+    expect(source).toMatch(/return \{[\s\S]*\.\.\.currentSelection,[\s\S]*top: topOption\.id/u);
+    expect(source).not.toMatch(/topOption\.defaultBottomId[\s\S]*topOption\.defaultLegwearId[\s\S]*topOption\.defaultShoesId/u);
     expect(source).toMatch(/id: 'retro-garden',[\s\S]*?defaultLegwearId: 'white-short-socks'/u);
     expect(source).toMatch(/id: 'retro-gym-sport',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?defaultLegwearId: 'yellow-mismatched-socks'/u);
     expect(source).toMatch(/id: 'hoodie-backpack',[\s\S]*?defaultLegwearId: 'red-socks'/u);
-    expect(source).toMatch(/id: 'spring-cardigan',[\s\S]*?defaultLegwearId: 'white-short-socks'/u);
-    expect(source).toMatch(/id: 'summer-blouse',[\s\S]*?defaultLegwearId: 'white-short-socks'/u);
-    expect(source).toMatch(/id: 'autumn-cardigan',[\s\S]*?defaultLegwearId: 'red-socks'/u);
-    expect(source).toMatch(/id: 'winter-coat',[\s\S]*?defaultLegwearId: 'cream-warm-socks'/u);
-    expect(source).toMatch(/id: 'date-cardigan',[\s\S]*?defaultBottomId: 'frilled-skirt'[\s\S]*?defaultLegwearId: 'white-pantyhose'[\s\S]*?defaultShoesId: 'black-mary-janes'[\s\S]*?defaultAccessoryId: 'hair-flower'/u);
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    expect(source).toMatch(/id: 'school-q',[\s\S]*?defaultLegwearId: 'dark-tights-white-socks'/u);
+    for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?selection:`, 'u'));
     }
-    expect(source).toMatch(/id: 'date-outing',[\s\S]*?label: '晚自习约会'[\s\S]*?top: 'date-cardigan'[\s\S]*?legwear: 'white-pantyhose'/u);
+    for (const outfitId of REMOVED_COMPANION_OUTFIT_IDS) {
+      expect(source).not.toContain(`id: '${outfitId}'`);
+    }
     expect(source).toContain('const WARDROBE_UNLOCK_LEVEL_OPEN = 0;');
     expect(source).toContain('const WARDROBE_UNLOCK_LEVEL_COZY = 1;');
     expect(source).toContain('const WARDROBE_UNLOCK_LEVEL_THEMED = 2;');
     expect(source).toContain('const WARDROBE_UNLOCK_LEVEL_ROMANTIC = 3;');
-    expect(source).toContain('const WARDROBE_UNLOCK_LEVEL_DATE = 4;');
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_COZY/u);
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_THEMED/u);
-    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_ROMANTIC/u);
-    expect(source).toMatch(/id: 'date-outing',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_DATE/u);
-    expect(source).toMatch(/id: 'spring-daily',[\s\S]*?label: '春季常服'[\s\S]*?legwear: 'white-short-socks'/u);
-    expect(source).toMatch(/id: 'summer-daily',[\s\S]*?label: '夏季常服'[\s\S]*?legwear: 'white-short-socks'/u);
-    expect(source).toMatch(/id: 'autumn-daily',[\s\S]*?label: '秋季常服'[\s\S]*?legwear: 'red-socks'/u);
-    expect(source).toMatch(/id: 'winter-daily',[\s\S]*?label: '冬季常服'[\s\S]*?legwear: 'cream-warm-socks'/u);
-    expect(source).toMatch(/id: 'casual-daily',[\s\S]*?label: '日常服'[\s\S]*?legwear: 'white-loose-socks'/u);
+    expect(source).toMatch(/id: 'white-lolita',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_ROMANTIC/u);
     expect(source).toMatch(
       /id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白',[\s\S]*?legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。'/u,
     );
-    expect(source).toMatch(
-      /id: 'date-outing',[\s\S]*?styleLabel: '晚间约会',[\s\S]*?legwearHint: '酒红开衫用白色连裤袜提亮，避免深色袜装抢走温柔感。'/u,
-    );
     expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
-    expect(source).toMatch(/id: 'summer-swim',[\s\S]*?legwear: 'pool-bare-legs'/u);
+    expect(source).toMatch(/id: 'school-q',[\s\S]*?legwear: 'dark-tights-white-socks'/u);
     expect(source).toMatch(/createCustomWardrobePreset\(selection[\s\S]*resolveCompanionWardrobeTopOption\(selection\.top\)/u);
     expect(source).toMatch(/currentLegwearOption\.id === recommendedLegwearOption\.id/u);
     expect(source).toMatch(/更推荐\$\{recommendedLegwearOption\.label\}/u);
@@ -502,26 +535,23 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(plan).toContain('Web 分层稳定后再进入模型制作');
   });
 
-  it('routes seasonal and daily outfit entries to semantic layered wardrobe presets', () => {
+  it('removes unrequested seasonal, swim, and duplicate school outfit entries', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    for (const legacyPath of LEGACY_SEASONAL_STATIC_OUTFIT_PATHS) {
+    for (const legacyPath of REMOVED_COMPANION_STATIC_OUTFIT_PATHS) {
       expect(source).not.toContain(legacyPath);
     }
-    for (const [outfitId, expectation] of Object.entries(SEMANTIC_LAYERED_OUTFIT_EXPECTATIONS)) {
-      expect(source).toMatch(new RegExp(
-        `id: '${outfitId}',[\\s\\S]*?wardrobePresetId: '${expectation.presetId}',[\\s\\S]*?type: 'layered'`,
-        'u',
-      ));
-      expect(source).toMatch(new RegExp(`id: '${expectation.presetId}',[\\s\\S]*?legwear: '${expectation.legwear}'`, 'u'));
-
-      const presetDefinition = source.match(new RegExp(
-        `id: '${expectation.presetId}',[\\s\\S]*?(?=\\n  \\{\\n    id:|\\n\\];)`,
-        'u',
-      ));
-      expect(presetDefinition?.[0]).toBeTruthy();
-      expect(presetDefinition?.[0]).not.toMatch(BLACK_LEGWEAR_PATTERN);
+    for (const outfitId of REMOVED_COMPANION_OUTFIT_IDS) {
+      expect(source).not.toContain(`id: '${outfitId}'`);
+      expect(source).not.toContain(`wardrobePresetId: '${outfitId}'`);
     }
+    expect(source).not.toContain('spring-daily');
+    expect(source).not.toContain('summer-daily');
+    expect(source).not.toContain('autumn-daily');
+    expect(source).not.toContain('winter-daily');
+    expect(source).not.toContain('casual-daily');
+    expect(source).not.toContain('pool-bare-legs');
+    expect(source).not.toContain('swim-ring');
     expect(source).toContain('wardrobePresetId?: string;');
     expect(source).toContain('handleCompanionOutfitChange');
     expect(source).toContain('resolveCompanionOutfitWardrobePreset(selectedOutfit)');
@@ -529,7 +559,7 @@ describe('Live2DStudyCompanion source contracts', () => {
   });
 
   it('keeps each generated outfit image available for static rendering', () => {
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       const assetPath = resolve(publicOutfitRoot, outfitId, GENERATED_OUTFIT_IMAGE_FILENAME);
       const pngMetadata = readPngMetadata(assetPath);
 
@@ -563,7 +593,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(plan).toContain('B 组姿态资源接入');
     expect(plan).toContain('C 组姿态资源接入');
     expect(plan).toContain('全量姿态资源接入');
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?availablePoses: COMPANION_ALL_POSES`, 'u'));
       for (const poseImageFilename of REQUIRED_COMPANION_POSE_IMAGE_FILENAMES) {
         const assetPath = resolve(publicOutfitRoot, outfitId, poseImageFilename);
@@ -600,10 +630,14 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(audit.version).toBe(1);
     expect(audit.status).toBe('pass');
     expect(audit.safetyTone).toBe('成年原创角色、轻恋爱、轻暧昧、非露骨');
-    expect(audit.scope.outfitIds.sort()).toEqual([...NEW_COMPANION_OUTFIT_IDS].sort());
+    expect(audit.scope.outfitIds.sort()).toEqual([...TARGET_COMPANION_OUTFIT_IDS].sort());
     expect(audit.scope.poseImageFilenames).toEqual(REQUIRED_COMPANION_POSE_IMAGE_FILENAMES);
-    expect(audit.summary.outfitCount).toBe(NEW_COMPANION_OUTFIT_IDS.length);
-    expect(audit.summary.assetCount).toBe(NEW_COMPANION_OUTFIT_IDS.length * REQUIRED_COMPANION_POSE_IMAGE_FILENAMES.length);
+    expect(audit.scope.baseImageFilenames).toEqual(REQUIRED_COMPANION_BASE_IMAGE_FILENAMES);
+    expect(audit.summary.outfitCount).toBe(TARGET_COMPANION_OUTFIT_IDS.length);
+    expect(audit.summary.assetCount).toBe(
+      TARGET_COMPANION_OUTFIT_IDS.length * REQUIRED_COMPANION_POSE_IMAGE_FILENAMES.length
+        + REQUIRED_COMPANION_BASE_IMAGE_FILENAMES.length,
+    );
     expect(audit.summary.passedAssetCount).toBe(audit.summary.assetCount);
     expect(audit.summary.failedAssetCount).toBe(0);
     expect(audit.manualReview).toEqual({
@@ -611,7 +645,7 @@ describe('Live2DStudyCompanion source contracts', () => {
       reviewer: 'codex-mainline',
       reviewMethod: 'full-grid visual pass plus PNG metadata audit',
     });
-    expect(audit.outfits).toHaveLength(NEW_COMPANION_OUTFIT_IDS.length);
+    expect(audit.outfits).toHaveLength(TARGET_COMPANION_OUTFIT_IDS.length);
     expect(plan).toContain('全量人工审核清单');
     const auditedBlackLegwearOutfitIds = audit.outfits
       .filter((outfit) => BLACK_LEGWEAR_PATTERN.test(outfit.legwearLabel))
@@ -620,7 +654,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(auditedBlackLegwearOutfitIds).toEqual([...COMPANION_OUTFITS_WITH_BLACK_LEGWEAR].sort());
     expect(new Set(audit.outfits.map((outfit) => outfit.legwearLabel)).size).toBeGreaterThanOrEqual(7);
 
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       const outfitAudit = audit.outfits.find((outfit) => outfit.outfitId === outfitId);
       expect(outfitAudit, outfitId).toBeTruthy();
       expect(outfitAudit?.status).toBe('pass');
@@ -666,16 +700,19 @@ describe('Live2DStudyCompanion source contracts', () => {
     for (const requiredPhrase of COMPANION_PLAN_REQUIRED_PHRASES) {
       expect(plan).toContain(requiredPhrase);
     }
-    expect(new Set(batchedOutfitIds).size).toBe(NEW_COMPANION_OUTFIT_IDS.length);
-    expect([...batchedOutfitIds].sort()).toEqual([...NEW_COMPANION_OUTFIT_IDS].sort());
+    expect(new Set(batchedOutfitIds).size).toBe(TARGET_COMPANION_OUTFIT_IDS.length);
+    expect([...batchedOutfitIds].sort()).toEqual([...TARGET_COMPANION_OUTFIT_IDS].sort());
     for (const requiredBatchLabel of ['A 组：', 'B 组：', 'C 组：']) {
       expect(plan).toContain(requiredBatchLabel);
     }
     for (const requiredPoseImageFilename of REQUIRED_COMPANION_POSE_IMAGE_FILENAMES) {
       expect(plan).toContain(requiredPoseImageFilename);
     }
-    for (const outfitId of NEW_COMPANION_OUTFIT_IDS) {
+    for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       expect(plan).toContain(outfitId);
+    }
+    for (const removedOutfitId of REMOVED_COMPANION_OUTFIT_IDS) {
+      expect(plan).not.toContain(`\`${removedOutfitId}\``);
     }
   });
 });

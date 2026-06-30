@@ -249,16 +249,17 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 
 ## 换装系统
 
-- [x] 先做 Web 分层立绘：`CompanionLayeredAvatar` 将发型、上衣、下装、袜子、鞋、配饰分层组合。
-- [x] 一键套装：`COMPANION_WARDROBE_PRESETS` 提供初版衣物系统，每套上衣带默认下装、腿部、鞋和配饰。
-- [x] 腿部搭配规则：粉色、泳装、睡衣、运动、厨娘、卫衣、白色洛丽塔都按衣物风格搭配；黑色袜装只用于学院风制服，不作为默认模板。
-- [x] 季节/日常入口：`spring`、`summer`、`autumn`、`winter`、`casual` 改为分层衣柜套装入口，不再加载旧的粉色衣物叠深色袜装静态图。
-- [x] 约会装搭配：`date-outing` 使用酒红开衫、荷叶边裙、白色连裤袜和小花发饰，避免粉色系硬套深色袜装。
-- [x] 搭配说明：分层衣柜显示当前套装风格、推荐腿部和搭配理由；手动组合时也按当前上衣推荐合适袜装或光腿。
-- [x] 静态套装搭配说明：生成图套装也显示风格标签、腿部搭配和搭配原因，粉白、睡衣、泳装、运动、COS、日常外出分别按衣物语义处理，不把袜装当统一模板。
-- [x] 羁绊解锁：睡衣、日常外出、主题 COS、泳装和约会装按羁绊等级逐步开放，换装成为学习陪伴奖励。
+- [x] Web 分层立绘：`CompanionLayeredAvatar` 使用四姿态基础底模，再叠加头饰、发饰、发色、眼镜、表情、项链、耳饰、上衣、下衣、首饰、裤袜、鞋靴和配饰。
+- [x] 一键套装：`COMPANION_WARDROBE_PRESETS` 只负责快速填入推荐组合；之后每个槽位都可以独立调整，不因为换上衣自动覆盖裤袜或鞋靴。
+- [x] 自由混穿：支持只穿鞋靴不穿裤袜、只穿裤袜不穿鞋靴、上下衣物混穿、头饰与发饰单独切换。
+- [x] 自定义配色：上衣、下装、裤袜、鞋靴和点缀色通过 ColorPicker 写入 CSS 变量，允许同一衣物按用户偏好换色。
+- [x] 腿部搭配规则：服装语义搭配优先；校园 Q 版保留深色裤袜叠白袜，粉白水手、睡衣、运动、厨娘、连帽外出和白色洛丽塔分别按衣物语义选择白袜、拖鞋、运动袜、错落袜、短靴或连裤袜。
+- [x] 正式套装范围：只保留 `school-q`、`street-sailor-pink`、`retro-garden-dress`、`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`、`hoodie-backpack`、`white-lolita` 八套。
+- [x] 展开入口：角色衣物切换、羁绊和目标默认收起，只通过衣柜、爱心和任务 icon 展开。
+- [x] 去展示化说明：制作评估和衣物介绍不在产品界面常驻显示，只保留在计划与审计文档中。
+- [x] 羁绊解锁：睡衣、日常外出、主题 COS 和精致风格按羁绊等级逐步开放，换装成为学习陪伴奖励。
 - [x] 解锁反馈：羁绊升级时看板娘会提示新解锁套装，羁绊面板常驻显示下一套装奖励。
-- [x] Cubism/Live2D 制作评估：产品内展示分层切片、物理摆动、表情动作、口型同步和阶段门槛；Web 分层稳定后再进入模型制作。
+- [x] Cubism/Live2D 制作评估：只在内部计划保留分层切片、物理摆动、表情动作、口型同步和阶段门槛；Web 分层稳定后再进入模型制作，产品界面不常驻显示。
 
 ## 简单骨骼动画
 
@@ -275,26 +276,26 @@ This task does not require Maven. Use only targeted Node/Python validation and f
 - [x] 连续答题：连对达到阈值给额外好感，解锁信任感台词。
 - [x] 投喂 / 摸头互动：首次投喂和首次摸头分别解锁剧情。
 - [x] 羁绊面板：展示好感等级、剧情解锁数量和下一阶段提示。
-- [x] 后续剧情扩展：补足睡觉、撒娇、鼓励、泳装约会和长时间学习的轻恋爱剧情分支。
+- [x] 后续剧情扩展：补足睡觉、撒娇、鼓励和长时间学习的轻恋爱剧情分支。
 
-## 成人角色魅力与泳装
+## 成人角色魅力
 
-- [x] 夏日泳装：`summer-swim` 采用泳池光腿、赤足、泳圈、遮阳帽，不套黑袜。
 - [x] 睡衣：`rabbit-sleepwear` 采用居家光腿和拖鞋。
 - [x] COS：`cat-chef` 采用猫耳厨娘、黄白错落袜和黄围裙。
-- [x] 约会/日常方向：`date-outing`、`hoodie-backpack`、`white-lolita`、`retro-garden-dress` 覆盖约会装、日常服和主题装。
+- [x] 日常与精致方向：`hoodie-backpack`、`white-lolita`、`retro-garden-dress` 覆盖日常服、精致服和主题装。
 
 ## 资产生成流水线
 
-- [x] 初版衣物系统：已按用户提示词接入 `street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`、`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`、`summer-swim`、`hoodie-backpack`、`white-lolita`。
-- [x] 初版 idle 资源标准化：10 个套装 PNG 已统一为 1024 x 1024 透明背景，单文件压缩体积不超过 1,200,000 bytes。
-- [x] 子代理生成：将 10 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。A 组：`street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress`；B 组：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`；C 组：`summer-swim`、`hoodie-backpack`、`white-lolita`。
-- [x] 姿态生成队列：产品内展示当前静态套装姿态覆盖度、A/B/C 子代理批次和待补 correct / cheer / thinking；后续补图继续按衣物语义搭配腿部，不把黑色袜装当统一模板。
-- [x] A 组姿态资源接入：`street-sailor-pink`、`yellow-vest-uniform`、`plaid-jacket-uniform`、`retro-garden-dress` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持粉白白袜、学院深袜和复古白短袜的语义搭配。
-- [x] B 组姿态资源接入：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持睡衣居家光腿、运动白袜和厨娘黄白错落袜。
-- [x] C 组姿态资源接入：`summer-swim`、`hoodie-backpack`、`white-lolita` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持泳池光腿、红袜短靴和白色连裤袜。
-- [x] 全量姿态资源接入：10 个生成套装均已接入四姿态静态资源，服装选择器不再把生成套装标为 idle-only。
-- [x] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，黑色袜装只用于学院风制服，不把袜装当默认模板，粉白衣物优先白袜或光腿。全量人工审核清单见 `docs/superpowers/audits/2026-06-30-companion-asset-audit.json`。
+- [x] 初版衣物系统：已按用户选定范围接入 `school-q`、`street-sailor-pink`、`retro-garden-dress`、`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`、`hoodie-backpack`、`white-lolita`。
+- [x] 四姿态基础底模：`q-companion-base-idle.png`、`q-companion-base-correct.png`、`q-companion-base-cheer.png`、`q-companion-base-thinking.png` 作为分层换装底层，避免直立站桩。
+- [x] 初版资源标准化：8 个套装 PNG 和 4 个底模 PNG 已统一为 1024 x 1024 透明背景，单文件压缩体积不超过 1,200,000 bytes。
+- [x] 子代理生成：将 8 个套装分为 3 组，子代理只负责生成或清理图片，不负责合并代码。A 组：`school-q`、`street-sailor-pink`、`retro-garden-dress`；B 组：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef`；C 组：`hoodie-backpack`、`white-lolita`。
+- [x] 姿态生成队列：产品内不展示队列；计划保留 A/B/C 子代理批次和 correct / cheer / thinking / idle 覆盖要求，后续补图继续按衣物语义搭配腿部。
+- [x] A 组姿态资源接入：`school-q`、`street-sailor-pink`、`retro-garden-dress` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持校园深袜叠白袜、粉白白袜和复古白短袜的语义搭配。
+- [x] B 组姿态资源接入：`rabbit-sleepwear`、`retro-gym-sport`、`cat-chef` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持睡衣居家拖鞋、运动白袜和厨娘黄白错落袜。
+- [x] C 组姿态资源接入：`hoodie-backpack`、`white-lolita` 已补齐 `idle`、`correct`、`cheer`、`thinking` 四姿态，保持红袜短靴和白色连裤袜。
+- [x] 全量姿态资源接入：8 个生成套装均已接入四姿态静态资源，服装选择器不再把生成套装标为 idle-only。
+- [x] 人工审核：主线逐张检查风格一致、成年原创边界、透明背景、压缩体积、构图完整和腿部搭配；服装语义搭配必须优先，不把袜装当默认模板，粉白衣物优先白袜或光腿。全量人工审核清单见 `docs/superpowers/audits/2026-06-30-companion-asset-audit.json`。
 - [x] 透明边缘抽样门禁：测试读取 PNG alpha 通道，要求四角保持透明且主体有足够可见像素，避免把有底色、裁切过紧或空白资源接入。
 - [x] 资源规格：每张静态图使用 1024 x 1024 PNG 源图，透明背景，生产 PNG 压缩体积不超过 1,200,000 bytes。
 - [x] 姿态扩展：每个套装补齐 `q-companion-idle.png`、`q-companion-correct.png`、`q-companion-cheer.png`、`q-companion-thinking.png` 四个姿态。
