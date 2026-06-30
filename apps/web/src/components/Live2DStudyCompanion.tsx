@@ -11,6 +11,11 @@ type CompanionOutfit = {
   pathPrefix: string;
   type: 'static' | 'live2d';
 };
+type Live2DWidgetWithCanvas = Widget & {
+  l2d: {
+    getCanvas?: () => HTMLCanvasElement | null;
+  };
+};
 
 export type Live2DStudyCompanionProps = {
   enabled: boolean;
@@ -25,6 +30,7 @@ const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const DEFAULT_COMPANION_OUTFIT_ID = 'school-q';
+const POINTER_EVENTS_NONE = 'none';
 const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
   idle: 'q-companion-idle.png',
   cheer: 'q-companion-cheer.png',
@@ -156,6 +162,7 @@ export function Live2DStudyCompanion({
           transitionType: 'fade',
           menus: { items: [] },
         });
+        disableLive2DWidgetPointerEvents(widget);
         setIsLive2DReady(true);
       } catch {
         setIsLive2DReady(false);
@@ -283,6 +290,17 @@ function createCompanionImagePath(pathPrefix: string, pose: CompanionPose): stri
     ? pathPrefix.slice(0, pathPrefix.lastIndexOf('/') + 1)
     : '';
   return `${directoryPath}${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
+}
+
+function disableLive2DWidgetPointerEvents(widget: Widget): void {
+  try {
+    const live2DCanvas = (widget as Live2DWidgetWithCanvas).l2d.getCanvas?.();
+    if (live2DCanvas) {
+      live2DCanvas.style.pointerEvents = POINTER_EVENTS_NONE;
+    }
+  } catch {
+    // The companion remains optional UI; unsafe widget internals should not block practice controls.
+  }
 }
 
 function readBooleanStorage(key: string, fallbackValue: boolean): boolean {

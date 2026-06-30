@@ -14,6 +14,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("q-companion-idle.png");
     expect(source).toContain("q-companion-correct.png");
     expect(source).toContain("await import('l2d-widget')");
+    expect(source).toContain('disableLive2DWidgetPointerEvents(widget);');
+    expect(source).toContain('live2DCanvas.style.pointerEvents = POINTER_EVENTS_NONE;');
     expect(source).toContain("xqq-study.live2d-companion-visible");
     expect(source).toContain("xqq-study.live2d-companion-outfit");
     expect(source).toContain('widget.destroy()');

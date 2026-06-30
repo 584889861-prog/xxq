@@ -6,6 +6,12 @@ import { describe, expect, it } from 'vitest';
 const stylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles.css');
 const bootLoadingStylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles/boot-loading.css');
 
+function readCssRule(styles: string, selector: string): string {
+  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+  const ruleMatch = styles.match(new RegExp(`${escapedSelector}\\s*\\{([^}]*)\\}`, 'u'));
+  return ruleMatch?.[1] ?? '';
+}
+
 describe('global styles', () => {
   it('keeps stats focus primary button text white', () => {
     const styles = readFileSync(stylesPath, 'utf8');
@@ -121,16 +127,20 @@ describe('global styles', () => {
 
   it('keeps the Live2D study companion visible without blocking practice controls', () => {
     const styles = readFileSync(stylesPath, 'utf8');
+    const hostRule = readCssRule(styles, '.live2dStudyCompanionHost');
+    const tipRule = readCssRule(styles, '.live2dStudyCompanionTip');
+    const canvasRule = readCssRule(styles, '.live2dStudyCompanionCanvas');
+    const canvasImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img');
 
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionHost\s*\{[\s\S]*position:\s*fixed;[\s\S]*right:\s*18px;[\s\S]*bottom:\s*18px;[\s\S]*pointer-events:\s*none;/u,
-    );
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionCanvas\s*\{[\s\S]*pointer-events:\s*auto;/u,
-    );
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionTip\s*\{[\s\S]*max-width:\s*240px;[\s\S]*background:\s*rgba\(255, 255, 255, 0\.94\);/u,
-    );
+    expect(hostRule).toContain('position: fixed;');
+    expect(hostRule).toContain('right: 18px;');
+    expect(hostRule).toContain('bottom: 18px;');
+    expect(hostRule).toContain('pointer-events: none;');
+    expect(tipRule).toContain('max-width: 240px;');
+    expect(tipRule).toContain('background: rgba(255, 255, 255, 0.94);');
+    expect(tipRule).toContain('pointer-events: none;');
+    expect(canvasRule).toContain('pointer-events: none;');
+    expect(canvasImageRule).toContain('pointer-events: none;');
     expect(styles).toMatch(
       /\.live2dStudyCompanionToggle\s*\{[\s\S]*pointer-events:\s*auto;/u,
     );
