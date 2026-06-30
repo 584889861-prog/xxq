@@ -21,6 +21,49 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('widget.destroy()');
   });
 
+  it('defaults to a layered role with Live2D-like parameters instead of a static PNG', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'layered-study-companion';");
+    expect(source).toContain("type: 'layered'");
+    expect(source).toContain('function LayeredStudyCompanion');
+    expect(source).toContain('const COMPANION_PARAMETER_CSS_VARIABLES');
+    expect(source).toContain('eyeOpen');
+    expect(source).toContain('mouthForm');
+    expect(source).toContain('mouthOpen');
+    expect(source).toContain('headAngleX');
+    expect(source).toContain('headAngleZ');
+    expect(source).toContain('bodyAngleZ');
+    expect(source).toContain('browForm');
+    expect(source).toContain('live2dStudyCompanionEyelid');
+    expect(source).toContain('live2dStudyCompanionMouth');
+  });
+
+  it('maps companion actions to the complete expression set', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain('COMPANION_ACTION_EXPRESSION_MAP');
+    expect(source).toContain('resolveCompanionAction');
+    expect(source).toContain('resolveCompanionExpression');
+    expect(source).toContain('CompanionExpression');
+    expect(source).toContain("'normal'");
+    expect(source).toContain("'smile'");
+    expect(source).toContain("'happy'");
+    expect(source).toContain("'shy'");
+    expect(source).toContain("'thinking'");
+    expect(source).toContain("'wronged'");
+    expect(source).toContain("'sleepy'");
+    expect(source).toContain("'closed'");
+    expect(source).toContain("'naturalBlink'");
+    expect(source).toContain("'breathing'");
+    expect(source).toContain("'nod'");
+    expect(source).toContain("'shakeHead'");
+    expect(source).toContain("'patShrink'");
+    expect(source).toContain("'correctHappy'");
+    expect(source).toContain("'wrongComfort'");
+    expect(source).toContain("'sleepClosed'");
+  });
+
   it('builds encouragement messages from practice events', () => {
     const source = readFileSync(companionPath, 'utf8');
 

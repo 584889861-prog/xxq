@@ -131,6 +131,7 @@ describe('global styles', () => {
     const tipRule = readCssRule(styles, '.live2dStudyCompanionTip');
     const canvasRule = readCssRule(styles, '.live2dStudyCompanionCanvas');
     const canvasImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img');
+    const layeredRoleRule = readCssRule(styles, '.live2dStudyCompanionLayeredRole');
 
     expect(hostRule).toContain('position: fixed;');
     expect(hostRule).toContain('right: 18px;');
@@ -141,6 +142,13 @@ describe('global styles', () => {
     expect(tipRule).toContain('pointer-events: none;');
     expect(canvasRule).toContain('pointer-events: none;');
     expect(canvasImageRule).toContain('pointer-events: none;');
+    expect(layeredRoleRule).toContain('animation: live2dStudyCompanionBreath');
+    expect(styles).toContain('.live2dStudyCompanionEyelid');
+    expect(styles).toContain('@keyframes live2dStudyCompanionBlink');
+    expect(styles).toContain('@keyframes live2dStudyCompanionBreath');
+    expect(styles).toContain('@keyframes live2dStudyCompanionNod');
+    expect(styles).toContain('@keyframes live2dStudyCompanionShakeHead');
+    expect(styles).toContain('@keyframes live2dStudyCompanionPatShrink');
     expect(styles).toMatch(
       /\.live2dStudyCompanionToggle\s*\{[\s\S]*pointer-events:\s*auto;/u,
     );
@@ -158,6 +166,9 @@ describe('global styles', () => {
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*:where\(\.live2dStudyCompanionLayeredRole,[\s\S]*\.live2dStudyCompanionBrow\)\s*\{[\s\S]*animation:\s*none;[\s\S]*transition:\s*none;[\s\S]*transform:\s*none;/u,
     );
   });
 

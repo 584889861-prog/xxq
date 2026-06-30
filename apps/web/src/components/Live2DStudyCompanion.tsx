@@ -1,15 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select } from 'antd';
 import type { Widget } from 'l2d-widget';
 
 type CompanionFeedback = 'correct' | 'wrong' | 'idle';
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
+type CompanionExpression = 'normal' | 'smile' | 'happy' | 'shy' | 'thinking' | 'wronged' | 'sleepy' | 'closed';
+type CompanionAction = 'naturalBlink' | 'breathing' | 'nod' | 'shakeHead' | 'patShrink' | 'correctHappy' | 'wrongComfort' | 'sleepClosed';
+type CompanionParameterKey = 'eyeOpen' | 'mouthForm' | 'mouthOpen' | 'headAngleX' | 'headAngleZ' | 'bodyAngleZ' | 'browForm';
+type CompanionLive2DParameters = Record<CompanionParameterKey, number>;
 type CompanionOutfit = {
   id: string;
   label: string;
   pathPrefix: string;
-  type: 'static' | 'live2d';
+  type: 'layered' | 'static' | 'live2d';
 };
 type Live2DWidgetWithCanvas = Widget & {
   l2d: {
@@ -29,8 +33,17 @@ const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
 const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
-const DEFAULT_COMPANION_OUTFIT_ID = 'school-q';
+const DEFAULT_COMPANION_OUTFIT_ID = 'layered-study-companion';
 const POINTER_EVENTS_NONE = 'none';
+const COMPANION_PARAMETER_CSS_VARIABLES: Record<CompanionParameterKey, string> = {
+  eyeOpen: '--companion-eye-open',
+  mouthForm: '--companion-mouth-form',
+  mouthOpen: '--companion-mouth-open',
+  headAngleX: '--companion-head-angle-x',
+  headAngleZ: '--companion-head-angle-z',
+  bodyAngleZ: '--companion-body-angle-z',
+  browForm: '--companion-brow-form',
+};
 const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
   idle: 'q-companion-idle.png',
   cheer: 'q-companion-cheer.png',
@@ -39,12 +52,19 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
 };
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: DEFAULT_COMPANION_OUTFIT_ID,
+  label: '分层角色',
+  pathPrefix: '',
+  type: 'layered',
+};
+const STATIC_COMPANION_OUTFIT: CompanionOutfit = {
+  id: 'school-q',
   label: '校园 Q 版',
   pathPrefix: '/live2d/study-companion/q-companion',
   type: 'static',
 };
 const COMPANION_OUTFITS: CompanionOutfit[] = [
   DEFAULT_COMPANION_OUTFIT,
+  STATIC_COMPANION_OUTFIT,
   {
     id: 'spring',
     label: '春季常服',
@@ -89,6 +109,34 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
   },
 ];
 const COMPANION_IMAGE_ALT = '原创 Q 版学习看板娘';
+const COMPANION_EXPRESSION_PARAMETERS: Record<CompanionExpression, CompanionLive2DParameters> = {
+  normal: { eyeOpen: 1, mouthForm: 0.5, mouthOpen: 0, headAngleX: 0, headAngleZ: 0, bodyAngleZ: 0, browForm: 0 },
+  smile: { eyeOpen: 0.96, mouthForm: 0.68, mouthOpen: 3, headAngleX: 0, headAngleZ: -1, bodyAngleZ: 0, browForm: -4 },
+  happy: { eyeOpen: 0.9, mouthForm: 0.82, mouthOpen: 7, headAngleX: 1, headAngleZ: -3, bodyAngleZ: 2, browForm: -8 },
+  shy: { eyeOpen: 0.78, mouthForm: 0.64, mouthOpen: 2, headAngleX: -1, headAngleZ: 4, bodyAngleZ: -2, browForm: 5 },
+  thinking: { eyeOpen: 0.86, mouthForm: 0.44, mouthOpen: 1, headAngleX: -3, headAngleZ: -5, bodyAngleZ: 1, browForm: 10 },
+  wronged: { eyeOpen: 0.62, mouthForm: 0.32, mouthOpen: 1, headAngleX: 0, headAngleZ: 5, bodyAngleZ: -2, browForm: 14 },
+  sleepy: { eyeOpen: 0.34, mouthForm: 0.46, mouthOpen: 1, headAngleX: 0, headAngleZ: 2, bodyAngleZ: 0, browForm: 4 },
+  closed: { eyeOpen: 0.06, mouthForm: 0.48, mouthOpen: 0, headAngleX: 0, headAngleZ: 0, bodyAngleZ: 0, browForm: 0 },
+};
+const COMPANION_ACTION_EXPRESSION_MAP: Record<CompanionAction, CompanionExpression> = {
+  naturalBlink: 'normal',
+  breathing: 'smile',
+  nod: 'smile',
+  shakeHead: 'thinking',
+  patShrink: 'shy',
+  correctHappy: 'happy',
+  wrongComfort: 'wronged',
+  sleepClosed: 'closed',
+};
+const COMPANION_ACTION_PARAMETER_OVERRIDES: Partial<Record<CompanionAction, Partial<CompanionLive2DParameters>>> = {
+  nod: { headAngleZ: -2, bodyAngleZ: 1 },
+  shakeHead: { headAngleX: -3, headAngleZ: 4 },
+  patShrink: { eyeOpen: 0.72, headAngleZ: 6, bodyAngleZ: -3 },
+  correctHappy: { mouthOpen: 8, headAngleZ: -4, bodyAngleZ: 3 },
+  wrongComfort: { eyeOpen: 0.68, headAngleX: -1, headAngleZ: 4 },
+  sleepClosed: { eyeOpen: 0.04, mouthOpen: 0, bodyAngleZ: 0 },
+};
 
 export function Live2DStudyCompanion({
   enabled,
@@ -108,7 +156,15 @@ export function Live2DStudyCompanion({
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit.pathPrefix, companionPose)
-    : createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
+    : createCompanionImagePath(STATIC_COMPANION_OUTFIT.pathPrefix, companionPose);
+  const companionAction = resolveCompanionAction({
+    answeredCount,
+    correctStreak,
+    isActive,
+    lastFeedback,
+  });
+  const companionExpression = resolveCompanionExpression(companionAction);
+  const companionParameters = createCompanionParameters(companionExpression, companionAction);
   const companionMessage = createCompanionMessage({
     answeredCount,
     correctStreak,
@@ -202,13 +258,19 @@ export function Live2DStudyCompanion({
     <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
       <div className="live2dStudyCompanionTip">{companionMessage}</div>
       <div className="live2dStudyCompanionCanvas">
-        {selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
+        {selectedOutfit.type === 'layered' || (selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID && !isLive2DReady) ? (
+          <LayeredStudyCompanion
+            action={companionAction}
+            expression={companionExpression}
+            parameters={companionParameters}
+          />
+        ) : selectedOutfit.type === 'static' ? (
           <img
             key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
             src={companionImagePath}
             alt={COMPANION_IMAGE_ALT}
             onError={(event) => {
-              const fallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT.pathPrefix, companionPose);
+              const fallbackImagePath = createCompanionImagePath(STATIC_COMPANION_OUTFIT.pathPrefix, companionPose);
               if (event.currentTarget.src.endsWith(fallbackImagePath)) {
                 return;
               }
@@ -237,6 +299,57 @@ export function Live2DStudyCompanion({
         </AntdButton>
       </div>
     </aside>
+  );
+}
+
+function LayeredStudyCompanion({
+  action,
+  expression,
+  parameters,
+}: {
+  action: CompanionAction;
+  expression: CompanionExpression;
+  parameters: CompanionLive2DParameters;
+}) {
+  return (
+    <div
+      className="live2dStudyCompanionLayeredRole"
+      data-companion-action={action}
+      data-companion-expression={expression}
+      style={createCompanionParameterStyle(parameters)}
+      aria-hidden="true"
+    >
+      <div className="live2dStudyCompanionBody">
+        <span className="live2dStudyCompanionNeck" />
+        <span className="live2dStudyCompanionUniform" />
+        <span className="live2dStudyCompanionRibbon" />
+        <span className="live2dStudyCompanionArm left" />
+        <span className="live2dStudyCompanionArm right" />
+      </div>
+      <div className="live2dStudyCompanionHead">
+        <span className="live2dStudyCompanionHairBack" />
+        <span className="live2dStudyCompanionTwinTail left" />
+        <span className="live2dStudyCompanionTwinTail right" />
+        <div className="live2dStudyCompanionFace">
+          <span className="live2dStudyCompanionBang left" />
+          <span className="live2dStudyCompanionBang center" />
+          <span className="live2dStudyCompanionBang right" />
+          <span className="live2dStudyCompanionBrow left" />
+          <span className="live2dStudyCompanionBrow right" />
+          <span className="live2dStudyCompanionEye left">
+            <span className="live2dStudyCompanionEyeHighlight" />
+            <span className="live2dStudyCompanionEyelid" />
+          </span>
+          <span className="live2dStudyCompanionEye right">
+            <span className="live2dStudyCompanionEyeHighlight" />
+            <span className="live2dStudyCompanionEyelid" />
+          </span>
+          <span className="live2dStudyCompanionBlush left" />
+          <span className="live2dStudyCompanionBlush right" />
+          <span className="live2dStudyCompanionMouth" />
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -269,6 +382,49 @@ function createCompanionMessage({
   return '先做一题就好，我在旁边陪你。';
 }
 
+function resolveCompanionAction({
+  answeredCount,
+  correctStreak,
+  isActive,
+  lastFeedback,
+}: {
+  answeredCount: number;
+  correctStreak: number;
+  isActive: boolean;
+  lastFeedback: CompanionFeedback;
+}): CompanionAction {
+  if (!isActive) {
+    return 'sleepClosed';
+  }
+  if (lastFeedback === 'correct' && correctStreak >= 3) {
+    return 'correctHappy';
+  }
+  if (lastFeedback === 'correct') {
+    return 'nod';
+  }
+  if (lastFeedback === 'wrong') {
+    return 'wrongComfort';
+  }
+  if (correctStreak >= 2 || answeredCount > 0) {
+    return 'breathing';
+  }
+  return 'naturalBlink';
+}
+
+function resolveCompanionExpression(action: CompanionAction): CompanionExpression {
+  return COMPANION_ACTION_EXPRESSION_MAP[action];
+}
+
+function createCompanionParameters(
+  expression: CompanionExpression,
+  action: CompanionAction,
+): CompanionLive2DParameters {
+  return {
+    ...COMPANION_EXPRESSION_PARAMETERS[expression],
+    ...COMPANION_ACTION_PARAMETER_OVERRIDES[action],
+  };
+}
+
 function resolveCompanionPose(isActive: boolean, lastFeedback: CompanionFeedback, correctStreak: number): CompanionPose {
   if (!isActive) {
     return 'idle';
@@ -290,6 +446,35 @@ function createCompanionImagePath(pathPrefix: string, pose: CompanionPose): stri
     ? pathPrefix.slice(0, pathPrefix.lastIndexOf('/') + 1)
     : '';
   return `${directoryPath}${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
+}
+
+function createCompanionParameterStyle(parameters: CompanionLive2DParameters): CSSProperties {
+  return Object.entries(COMPANION_PARAMETER_CSS_VARIABLES).reduce<CSSProperties>(
+    (style, [parameterKey, cssVariableName]) => {
+      const parameterValue = parameters[parameterKey as CompanionParameterKey];
+      return {
+        ...style,
+        [cssVariableName]: formatCompanionParameterValue(parameterKey as CompanionParameterKey, parameterValue),
+      };
+    },
+    {},
+  );
+}
+
+function formatCompanionParameterValue(parameterKey: CompanionParameterKey, value: number): string {
+  if (parameterKey === 'headAngleX') {
+    return `${value}px`;
+  }
+  if (parameterKey === 'headAngleZ' || parameterKey === 'bodyAngleZ' || parameterKey === 'browForm') {
+    return `${value}deg`;
+  }
+  if (parameterKey === 'mouthOpen') {
+    return `${value}px`;
+  }
+  if (parameterKey === 'mouthForm') {
+    return `${Math.round(42 + value * 44)}%`;
+  }
+  return String(value);
 }
 
 function disableLive2DWidgetPointerEvents(widget: Widget): void {
