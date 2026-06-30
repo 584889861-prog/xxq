@@ -137,7 +137,7 @@ const COMPANION_BOND_STORAGE_KEY = 'xqq-study.live2d-companion-bond';
 const COMPANION_SETTINGS_STORAGE_KEY = 'xqq-study.live2d-companion-settings';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
-const DEFAULT_COMPANION_OUTFIT_ID = COMPANION_LAYERED_OUTFIT_ID;
+const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';
 const CUSTOM_COMPANION_WARDROBE_PRESET_ID = 'custom';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';
@@ -810,6 +810,7 @@ export function Live2DStudyCompanion({
     && isVisible
     && selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID;
   const shouldRenderLayeredAvatar = selectedOutfit.type === 'layered';
+  const shouldRenderWardrobeControls = selectedOutfit.type !== 'live2d';
 
   useEffect(() => {
     dialogContextRef.current = dialogContext;
@@ -1095,19 +1096,17 @@ export function Live2DStudyCompanion({
   function handleCompanionOutfitChange(outfitId: string): void {
     const nextOutfit = resolveCompanionOutfit(outfitId);
     const outfitWardrobePreset = resolveCompanionOutfitWardrobePreset(nextOutfit);
-    setSelectedOutfitId(outfitWardrobePreset ? COMPANION_LAYERED_OUTFIT_ID : nextOutfit.id);
+    setSelectedOutfitId(nextOutfit.id);
     if (outfitWardrobePreset) {
       setSelectedWardrobe({ ...outfitWardrobePreset.selection });
     }
   }
 
   function handleWardrobeSlotChange(slotId: CompanionWardrobeSlotId, optionId: string): void {
-    setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
     setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
   }
 
   function handleWardrobeColorChange(slotId: CompanionWardrobeColorSlotId, colorValue: string): void {
-    setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
     setSelectedWardrobeColors((currentColors) => ({
       ...currentColors,
       [slotId]: normalizeCompanionWardrobeColor(colorValue, currentColors[slotId]),
@@ -1116,7 +1115,6 @@ export function Live2DStudyCompanion({
 
   function handleWardrobePresetChange(presetId: string): void {
     if (presetId === CUSTOM_COMPANION_WARDROBE_PRESET_ID) {
-      setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
       return;
     }
 
@@ -1129,7 +1127,7 @@ export function Live2DStudyCompanion({
       return;
     }
 
-    setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
+    setSelectedOutfitId(resolveCompanionWardrobePresetOutfitId(wardrobePreset));
     setSelectedWardrobe({ ...wardrobePreset.selection });
     showCompanionDialogText(`${WARDROBE_PRESET_MESSAGE_PREFIX}${wardrobePreset.label}${WARDROBE_PRESET_MESSAGE_SUFFIX}`);
   }
@@ -1379,7 +1377,7 @@ export function Live2DStudyCompanion({
               />
             </label>
           </div>
-          {shouldRenderLayeredAvatar && (
+          {shouldRenderWardrobeControls && (
             <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
               <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
                 {COMPANION_WARDROBE_PRESETS.map((preset) => {
@@ -1545,6 +1543,15 @@ function resolveCompanionOutfitWardrobePreset(outfit: CompanionOutfit): Companio
     return undefined;
   }
   return COMPANION_WARDROBE_PRESETS.find((preset) => preset.id === outfit.wardrobePresetId);
+}
+
+function resolveCompanionWardrobePresetOutfitId(preset: CompanionWardrobePreset): string {
+  const presetOutfit = COMPANION_OUTFITS.find((outfit) => outfit.id === preset.id && outfit.type === 'static');
+  return presetOutfit?.id ?? DEFAULT_COMPANION_OUTFIT_ID;
+}
+
+function isCompanionVisualOutfit(outfit: CompanionOutfit | undefined): outfit is CompanionOutfit {
+  return outfit?.type === 'static' || outfit?.type === 'live2d';
 }
 
 function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
@@ -1847,7 +1854,27 @@ function readOutfitStorage(): string {
     const storedOutfit = storedValue
       ? COMPANION_OUTFITS.find((outfit) => outfit.id === storedValue)
       : undefined;
-    return storedOutfit?.type === 'live2d' ? storedOutfit.id : DEFAULT_COMPANION_OUTFIT_ID;
+    return isCompanionVisualOutfit(storedOutfit) ? storedOutfit.id : readWardrobeOutfitStorageFallback();
+  } catch {
+    return DEFAULT_COMPANION_OUTFIT_ID;
+  }
+}
+
+function readWardrobeOutfitStorageFallback(): string {
+  if (typeof window === 'undefined') {
+    return DEFAULT_COMPANION_OUTFIT_ID;
+  }
+  try {
+    const storedValue = window.localStorage.getItem(COMPANION_WARDROBE_STORAGE_KEY);
+    const storedSelection = storedValue
+      ? normalizeCompanionWardrobeSelection(JSON.parse(storedValue))
+      : DEFAULT_COMPANION_WARDROBE_SELECTION;
+    const wardrobePreset = COMPANION_WARDROBE_PRESETS.find((preset) =>
+      isSameCompanionWardrobeSelection(storedSelection, preset.selection),
+    );
+    return wardrobePreset
+      ? resolveCompanionWardrobePresetOutfitId(wardrobePreset)
+      : DEFAULT_COMPANION_OUTFIT_ID;
   } catch {
     return DEFAULT_COMPANION_OUTFIT_ID;
   }
