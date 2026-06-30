@@ -6,12 +6,6 @@ import { describe, expect, it } from 'vitest';
 const stylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles.css');
 const bootLoadingStylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles/boot-loading.css');
 
-function readCssRule(styles: string, selector: string): string {
-  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
-  const ruleMatch = styles.match(new RegExp(`${escapedSelector}\\s*\\{([^}]*)\\}`, 'u'));
-  return ruleMatch?.[1] ?? '';
-}
-
 describe('global styles', () => {
   it('keeps stats focus primary button text white', () => {
     const styles = readFileSync(stylesPath, 'utf8');
@@ -127,28 +121,144 @@ describe('global styles', () => {
 
   it('keeps the Live2D study companion visible without blocking practice controls', () => {
     const styles = readFileSync(stylesPath, 'utf8');
-    const hostRule = readCssRule(styles, '.live2dStudyCompanionHost');
-    const tipRule = readCssRule(styles, '.live2dStudyCompanionTip');
-    const canvasRule = readCssRule(styles, '.live2dStudyCompanionCanvas');
-    const canvasImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img');
-    const layeredRoleRule = readCssRule(styles, '.live2dStudyCompanionLayeredRole');
 
-    expect(hostRule).toContain('position: fixed;');
-    expect(hostRule).toContain('right: 18px;');
-    expect(hostRule).toContain('bottom: 18px;');
-    expect(hostRule).toContain('pointer-events: none;');
-    expect(tipRule).toContain('max-width: 240px;');
-    expect(tipRule).toContain('background: rgba(255, 255, 255, 0.94);');
-    expect(tipRule).toContain('pointer-events: none;');
-    expect(canvasRule).toContain('pointer-events: none;');
-    expect(canvasImageRule).toContain('pointer-events: none;');
-    expect(layeredRoleRule).toContain('animation: live2dStudyCompanionBreath');
-    expect(styles).toContain('.live2dStudyCompanionEyelid');
-    expect(styles).toContain('@keyframes live2dStudyCompanionBlink');
-    expect(styles).toContain('@keyframes live2dStudyCompanionBreath');
-    expect(styles).toContain('@keyframes live2dStudyCompanionNod');
-    expect(styles).toContain('@keyframes live2dStudyCompanionShakeHead');
-    expect(styles).toContain('@keyframes live2dStudyCompanionPatShrink');
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionHost\s*\{[\s\S]*position:\s*fixed;[\s\S]*right:\s*18px;[\s\S]*bottom:\s*18px;[\s\S]*pointer-events:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\s*\{[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\s*\{[\s\S]*border:\s*0;[\s\S]*background:\s*transparent;[\s\S]*white-space:\s*normal;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\.ant-btn:hover,\s*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible\s*\{[\s\S]*background:\s*transparent;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionTip\s*\{[\s\S]*max-width:\s*240px;[\s\S]*background:\s*rgba\(255, 255, 255, 0\.94\);/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionStage\s*\{[\s\S]*position:\s*relative;[\s\S]*display:\s*grid;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionHitZones\s*\{[\s\S]*position:\s*absolute;[\s\S]*pointer-events:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionHitZone\s*\{[\s\S]*position:\s*absolute;[\s\S]*background:\s*transparent;[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionHitZone\.head\s*\{[\s\S]*left:\s*33%;[\s\S]*top:\s*8%;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionPanelDock\s*\{[\s\S]*display:\s*grid;[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCharacterRow\s*\{[\s\S]*display:\s*flex;[\s\S]*align-items:\s*center;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionPanel\s*\{[\s\S]*width:\s*min\(248px, 100%\);[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).not.toContain('.live2dStudyCompanionActions');
+    expect(styles).not.toContain('.live2dStudyCompanionConversation');
+    expect(styles).not.toContain('.live2dStudyCompanionOutfitFitNote');
+    expect(styles).not.toContain('.live2dStudyCompanionCubismPanel');
+    expect(styles).not.toContain('.live2dStudyCompanionWardrobeFitNote');
+    expect(styles).not.toContain('.live2dStudyCompanionWardrobeFitLabel');
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionSettings\s*\{[\s\S]*display:\s*grid;[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionWardrobeControls\s*\{[\s\S]*display:\s*grid;[\s\S]*gap:\s*6px;/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionSettingItem\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u);
+    expect(styles).not.toContain('live2dStudyCompanionPoseQueue');
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionBondPanel\s*\{[\s\S]*grid-template-columns:\s*minmax\(0, 1fr\) auto;/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionBondTrack\s*\{[\s\S]*height:\s*6px;/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionBondTrack span\s*\{[\s\S]*width:\s*var\(--companion-bond-progress\);/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionBondRewardHint\s*\{[\s\S]*border-top:\s*1px solid rgba\(207, 230, 225, 0\.7\);[\s\S]*color:\s*#9a5a16;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionStudyRecap\s*\{[\s\S]*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\);[\s\S]*pointer-events:\s*auto;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionStudyRecapHint\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*color:\s*#9a5a16;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionLayeredBase\s*\{[\s\S]*object-fit:\s*contain;/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionLayeredSkeleton\s*\{[\s\S]*animation:\s*live2dCompanionBodySway/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerEye\s*\{[\s\S]*animation:\s*live2dCompanionBlink/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topPinkSailor/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topSchoolQ/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topRetroGymSport/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topCatChef/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topHoodieBackpack/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topWhiteLolita/u);
+    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topSpringCardigan/u);
+    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topSummerBlouse/u);
+    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topDateCardigan/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerBottom\.bottomNavyPleated/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearDarkTightsWhiteSocks/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearNone/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearRedSocks/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearYellowMismatched/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerShoes\.shoesNone/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerHeadwear\.headwearRabbitHood/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerHairAccessory\.hairAccessoryRedSideBow/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerGlasses\.glassesRoundRed/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerNecklace\.necklaceBlackChoker/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionLayerJewelry\.jewelryTinyBracelet/u);
+    expect(styles).toContain('--companion-wardrobe-top-color');
+    expect(styles).toContain('--companion-wardrobe-bottom-color');
+    expect(styles).toContain('--companion-wardrobe-legwear-color');
+    expect(styles).toContain('--companion-wardrobe-shoes-color');
+    expect(styles).toContain('--companion-wardrobe-accent-color');
+    expect(styles).toMatch(/\.live2dStudyCompanionWardrobe\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionWardrobeColorGrid\s*\{[\s\S]*grid-column:\s*1 \/ -1;/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionWardrobePresets\s*\{[\s\S]*grid-column:\s*1 \/ -1;[\s\S]*flex-wrap:\s*wrap;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionWardrobeUnlockBadge\s*\{[\s\S]*border-radius:\s*999px;[\s\S]*font-size:\s*10px;/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionWardrobePresets \.ant-btn\[disabled\]/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='celebrate'\] \.live2dStudyCompanionLayeredAvatar/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayeredAvatar/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionLayerArm\.left/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionLayerTop/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\[data-companion-action='pet'\] :where\(\.live2dStudyCompanionLayerHead, \.live2dStudyCompanionLayerHair, \.live2dStudyCompanionLayerFace\)/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] \.live2dStudyCompanionLayerEye/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayerFace/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredAvatar/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredSkeleton/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionOffer/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionNod/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionTinyBounce/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionCelebrate/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionComfort/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionWave/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] img\s*\{[\s\S]*opacity:\s*0\.86;/u,
+    );
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionActionBadge\s*\{[\s\S]*position:\s*absolute;[\s\S]*animation:\s*live2dCompanionActionBadge/u,
+    );
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='pet'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='coax'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='encourage'\] \.live2dStudyCompanionActionBadge/u);
+    expect(styles).toMatch(/@keyframes live2dCompanionActionBadge/u);
     expect(styles).toMatch(
       /\.live2dStudyCompanionToggle\s*\{[\s\S]*pointer-events:\s*auto;/u,
     );
@@ -168,7 +278,19 @@ describe('global styles', () => {
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*none;/u,
     );
     expect(styles).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*:where\(\.live2dStudyCompanionLayeredRole,[\s\S]*\.live2dStudyCompanionBrow\)\s*\{[\s\S]*animation:\s*none;[\s\S]*transition:\s*none;[\s\S]*transform:\s*none;/u,
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:hover img,[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-motion\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] :where\(\.live2dStudyCompanionLayerHead, \.live2dStudyCompanionLayerHair, \.live2dStudyCompanionLayerFace, \.live2dStudyCompanionLayerTop, \.live2dStudyCompanionLayerArm, \.live2dStudyCompanionLayerEye\)\s*\{[\s\S]*animation:\s*none;/u,
+    );
+    expect(styles).toMatch(
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionActionBadge\s*\{[\s\S]*animation:\s*none;/u,
     );
   });
 
@@ -185,5 +307,14 @@ describe('global styles', () => {
     expect(styles).toMatch(
       /\.questionNumberButton\.wrong:not\(\.current\)\s*\{[\s\S]*background:\s*#fff0e8;[\s\S]*border-color:\s*#f09a69;/u,
     );
+  });
+
+  it('keeps filtered practice navigation free of redundant jump controls', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).not.toContain('practiceJumpGrid');
+    expect(styles).not.toContain('practiceJumpControl');
+    expect(styles).not.toContain('practiceJumpLabel');
+    expect(styles).not.toContain('practiceJumpHint');
   });
 });

@@ -5183,15 +5183,32 @@ section {
   font-weight: 800;
   line-height: 1.45;
   overflow-wrap: anywhere;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .live2dStudyCompanionCanvas {
+  position: relative;
   width: 184px;
+  height: auto;
   min-height: 172px;
   display: grid;
   place-items: end center;
-  pointer-events: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  white-space: normal;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionCanvas.ant-btn:hover,
+.live2dStudyCompanionCanvas.ant-btn:focus-visible {
+  background: transparent;
+}
+
+.live2dStudyCompanionCanvas.ant-btn:focus-visible {
+  outline: 2px solid rgba(22, 115, 111, 0.42);
+  outline-offset: 4px;
 }
 
 .live2dStudyCompanionCanvas img {
@@ -5200,305 +5217,859 @@ section {
   object-fit: contain;
   filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.22));
   user-select: none;
-  pointer-events: none;
+  transition: transform 180ms ease, filter 180ms ease;
 }
 
-.live2dStudyCompanionLayeredRole {
-  --companion-eye-open: 1;
-  --companion-mouth-form: 64%;
-  --companion-mouth-open: 0px;
-  --companion-head-angle-x: 0px;
-  --companion-head-angle-z: 0deg;
-  --companion-body-angle-z: 0deg;
-  --companion-brow-form: 0deg;
+.live2dStudyCompanionCanvas.ant-btn:hover img,
+.live2dStudyCompanionCanvas.ant-btn:focus-visible img {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.28));
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='feed'] img,
+.live2dStudyCompanionCanvas[data-companion-action='pet'] img,
+.live2dStudyCompanionCanvas[data-companion-action='coax'] img,
+.live2dStudyCompanionCanvas[data-companion-action='encourage'] img {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] img {
+  opacity: 0.86;
+  transform: translateY(3px) rotate(-1deg);
+}
+
+.live2dStudyCompanionActionBadge {
+  position: absolute;
+  right: 6px;
+  top: 18px;
+  z-index: 24;
+  min-width: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #8f2f55;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  animation: live2dCompanionActionBadge 920ms ease-in-out infinite;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionActionBadge {
+  right: 2px;
+  top: 82px;
+  background: #fff5df;
+  color: #9a5a16;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='pet'] .live2dStudyCompanionActionBadge {
+  left: 8px;
+  right: auto;
+  top: 26px;
+  background: #ffeaf1;
+  color: #9b3159;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] .live2dStudyCompanionActionBadge {
+  right: 8px;
+  top: 34px;
+  background: #e9f2ff;
+  color: #34527c;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='coax'] .live2dStudyCompanionActionBadge {
+  right: 0;
+  top: 58px;
+  background: #fff0f6;
+  color: #a12c63;
+}
+
+.live2dStudyCompanionCanvas[data-companion-action='encourage'] .live2dStudyCompanionActionBadge {
+  right: 0;
+  top: 12px;
+  background: #e5f7f4;
+  color: #16736f;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] img,
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayeredAvatar {
+  animation: live2dCompanionCelebrate 760ms cubic-bezier(0.2, 0.9, 0.2, 1) 1;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] img,
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayeredAvatar {
+  animation: live2dCompanionComfort 980ms ease-in-out 1;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] img {
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
+.live2dStudyCompanionLayeredAvatar {
+  --companion-wardrobe-top-color: #ff9db8;
+  --companion-wardrobe-bottom-color: #2f3f68;
+  --companion-wardrobe-legwear-color: #fff7fb;
+  --companion-wardrobe-shoes-color: #7a4a32;
+  --companion-wardrobe-accent-color: #d33148;
   position: relative;
   width: min(184px, 42vw);
   height: 220px;
-  transform-origin: 50% 92%;
   filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.22));
-  pointer-events: none;
   user-select: none;
-  animation: live2dStudyCompanionBreath 4.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  animation: live2dCompanionBreath 4200ms ease-in-out infinite;
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease;
 }
 
-.live2dStudyCompanionBody,
-.live2dStudyCompanionHead,
-.live2dStudyCompanionFace,
-.live2dStudyCompanionHairBack,
-.live2dStudyCompanionTwinTail,
-.live2dStudyCompanionBang,
-.live2dStudyCompanionBrow,
-.live2dStudyCompanionEye,
-.live2dStudyCompanionEyelid,
-.live2dStudyCompanionMouth,
-.live2dStudyCompanionBlush,
-.live2dStudyCompanionNeck,
-.live2dStudyCompanionUniform,
-.live2dStudyCompanionRibbon,
-.live2dStudyCompanionArm {
+.live2dStudyCompanionLayeredBase {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.live2dStudyCompanionLayeredFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+.live2dStudyCompanionLayeredSkeleton {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 136px;
+  height: 208px;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: live2dCompanionBodySway 5200ms ease-in-out infinite;
+}
+
+.live2dStudyCompanionLayer {
   position: absolute;
   display: block;
   pointer-events: none;
 }
 
-.live2dStudyCompanionBody {
+.live2dStudyCompanionLayerHead {
+  left: 34px;
+  top: 18px;
+  width: 68px;
+  height: 64px;
+  border: 2px solid rgba(154, 79, 88, 0.18);
+  border-radius: 44% 46% 48% 45%;
+  background: #ffd7cd;
+  z-index: 20;
+}
+
+.live2dStudyCompanionLayerHair {
+  left: 27px;
+  top: 8px;
+  width: 82px;
+  height: 78px;
+  border-radius: 48% 50% 42% 44%;
+  background: #ff9aae;
+  z-index: 19;
+}
+
+.live2dStudyCompanionLayerHair::before,
+.live2dStudyCompanionLayerHair::after {
+  content: '';
+  position: absolute;
+  top: 38px;
+  width: 22px;
+  height: 40px;
+  border-radius: 999px;
+  background: inherit;
+}
+
+.live2dStudyCompanionLayerHair::before {
+  left: -2px;
+  transform: rotate(10deg);
+}
+
+.live2dStudyCompanionLayerHair::after {
+  right: -4px;
+  transform: rotate(-10deg);
+}
+
+.live2dStudyCompanionLayerHair.hairSideBow {
+  background: #ff8fa8;
+}
+
+.live2dStudyCompanionLayerHair.hairRabbitHood {
+  top: 6px;
+  border: 3px solid #ffc5d5;
+  background: #fff0f5;
+}
+
+.live2dStudyCompanionLayerHair.hairRabbitHood::before,
+.live2dStudyCompanionLayerHair.hairRabbitHood::after {
+  top: -26px;
+  width: 18px;
+  height: 42px;
+  border: 2px solid #ffb7cc;
+  border-radius: 999px 999px 50% 50%;
+  background: #fff0f5;
+}
+
+.live2dStudyCompanionLayerHair.hairChefCat {
+  background: #ffa0b7;
+}
+
+.live2dStudyCompanionLayerHair.hairChefCat::before,
+.live2dStudyCompanionLayerHair.hairChefCat::after {
+  top: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px 16px 4px;
+  background: #f7f7f2;
+}
+
+.live2dStudyCompanionLayerFace {
   left: 44px;
-  right: 44px;
-  bottom: 3px;
-  height: 82px;
-  border-radius: 34px 34px 14px 14px;
-  background: linear-gradient(180deg, #f7fafc 0%, #e9eef5 46%, #d8e2ec 100%);
-  border: 2px solid rgba(164, 124, 105, 0.32);
-  transform: rotate(var(--companion-body-angle-z));
-  transform-origin: 50% 88%;
+  top: 42px;
+  width: 48px;
+  height: 26px;
+  z-index: 22;
 }
 
-.live2dStudyCompanionNeck {
-  left: 50%;
-  top: -15px;
-  width: 25px;
-  height: 24px;
-  border-radius: 0 0 12px 12px;
-  background: #ffd3bd;
-  transform: translateX(-50%);
+.live2dStudyCompanionLayerEye {
+  position: absolute;
+  top: 0;
+  width: 13px;
+  height: 16px;
+  border: 2px solid #8e3f47;
+  border-radius: 999px;
+  background: #7c1f31;
+  animation: live2dCompanionBlink 5200ms ease-in-out infinite;
 }
 
-.live2dStudyCompanionUniform {
-  left: 10px;
-  right: 10px;
-  top: 15px;
-  height: 56px;
-  border-radius: 14px 14px 10px 10px;
-  background:
-    linear-gradient(135deg, transparent 0 42%, rgba(167, 55, 52, 0.18) 43% 56%, transparent 57%),
-    linear-gradient(225deg, transparent 0 42%, rgba(167, 55, 52, 0.18) 43% 56%, transparent 57%),
-    #f9fbfd;
-}
-
-.live2dStudyCompanionRibbon {
-  left: 50%;
-  top: 21px;
-  width: 36px;
-  height: 24px;
-  border-radius: 8px 8px 14px 14px;
-  background: linear-gradient(135deg, #b83d49, #7f1d2d);
-  transform: translateX(-50%) rotate(-2deg);
-}
-
-.live2dStudyCompanionRibbon::before,
-.live2dStudyCompanionRibbon::after {
+.live2dStudyCompanionLayerEye::after {
+  content: '';
   position: absolute;
   top: 2px;
-  width: 22px;
-  height: 18px;
-  border-radius: 14px 4px 14px 4px;
-  background: #9f2637;
-  content: "";
-}
-
-.live2dStudyCompanionRibbon::before {
-  left: -18px;
-  transform: rotate(16deg);
-}
-
-.live2dStudyCompanionRibbon::after {
-  right: -18px;
-  transform: scaleX(-1) rotate(16deg);
-}
-
-.live2dStudyCompanionArm {
-  bottom: 15px;
-  width: 52px;
-  height: 15px;
-  border-radius: 999px;
-  background: #ffd0b8;
-}
-
-.live2dStudyCompanionArm.left {
-  left: -25px;
-  transform: rotate(-17deg);
-}
-
-.live2dStudyCompanionArm.right {
-  right: -25px;
-  transform: rotate(17deg);
-}
-
-.live2dStudyCompanionHead {
-  left: 34px;
-  top: 11px;
-  width: 116px;
-  height: 126px;
-  transform: translateX(var(--companion-head-angle-x)) rotate(var(--companion-head-angle-z));
-  transform-origin: 50% 78%;
-}
-
-.live2dStudyCompanionHairBack {
-  inset: 2px 6px 0;
-  border-radius: 56px 56px 46px 46px;
-  background: linear-gradient(160deg, #f7aa74 0%, #df7d55 54%, #b95d48 100%);
-}
-
-.live2dStudyCompanionTwinTail {
-  top: 38px;
-  width: 34px;
-  height: 92px;
-  border-radius: 24px 24px 18px 18px;
-  background: linear-gradient(180deg, #f4a36f, #d97054 70%, #aa4e43);
-  transform-origin: 50% 0;
-}
-
-.live2dStudyCompanionTwinTail.left {
-  left: -11px;
-  transform: rotate(13deg);
-}
-
-.live2dStudyCompanionTwinTail.right {
-  right: -11px;
-  transform: rotate(-13deg);
-}
-
-.live2dStudyCompanionFace {
-  left: 15px;
-  top: 22px;
-  width: 86px;
-  height: 91px;
-  border-radius: 42px 42px 38px 38px;
-  background: radial-gradient(circle at 50% 64%, #ffd8c5 0 58%, #ffc7b2 100%);
-  box-shadow: inset 0 -6px 14px rgba(188, 103, 82, 0.15);
-}
-
-.live2dStudyCompanionBang {
-  top: -12px;
-  width: 32px;
-  height: 44px;
-  border-radius: 20px 20px 22px 22px;
-  background: linear-gradient(180deg, #ffb780, #df7754);
-}
-
-.live2dStudyCompanionBang.left {
-  left: 6px;
-  transform: rotate(22deg);
-}
-
-.live2dStudyCompanionBang.center {
-  left: 28px;
-  width: 34px;
-  transform: rotate(2deg);
-}
-
-.live2dStudyCompanionBang.right {
-  right: 6px;
-  transform: rotate(-22deg);
-}
-
-.live2dStudyCompanionBrow {
-  top: 31px;
-  width: 19px;
+  left: 3px;
+  width: 4px;
   height: 4px;
   border-radius: 999px;
-  background: #9d5a4a;
-  transform: rotate(var(--companion-brow-form));
+  background: #ffffff;
 }
 
-.live2dStudyCompanionBrow.left {
+.live2dStudyCompanionLayerEye.left {
+  left: 2px;
+}
+
+.live2dStudyCompanionLayerEye.right {
+  right: 2px;
+}
+
+.live2dStudyCompanionLayerMouth {
+  position: absolute;
   left: 20px;
+  bottom: 0;
+  width: 10px;
+  height: 5px;
+  border-bottom: 2px solid #b34e5c;
+  border-radius: 0 0 999px 999px;
 }
 
-.live2dStudyCompanionBrow.right {
-  right: 20px;
+.live2dStudyCompanionLayeredAvatar[data-companion-pose='correct'] .live2dStudyCompanionLayerMouth,
+.live2dStudyCompanionLayeredAvatar[data-companion-pose='cheer'] .live2dStudyCompanionLayerMouth {
+  height: 7px;
+  border-bottom-width: 3px;
 }
 
-.live2dStudyCompanionEye {
-  top: 41px;
+.live2dStudyCompanionLayeredAvatar[data-companion-pose='thinking'] .live2dStudyCompanionLayerMouth {
+  width: 8px;
+  height: 2px;
+  border-radius: 999px;
+}
+
+.live2dStudyCompanionLayerNeck {
+  left: 58px;
+  top: 78px;
+  width: 20px;
+  height: 16px;
+  border-radius: 8px;
+  background: #ffd0c5;
+  z-index: 9;
+}
+
+.live2dStudyCompanionLayerBody {
+  left: 39px;
+  top: 88px;
+  width: 58px;
+  height: 68px;
+  border-radius: 24px 24px 20px 20px;
+  background: #ffd2c9;
+  z-index: 6;
+}
+
+.live2dStudyCompanionLayerTop {
+  left: 35px;
+  top: 86px;
+  width: 66px;
+  height: 66px;
+  border-radius: 20px 20px 18px 18px;
+  background: #ff8fb2;
+  z-index: 12;
+}
+
+.live2dStudyCompanionLayerTop::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 0;
+  width: 28px;
+  height: 20px;
+  border-radius: 0 0 14px 14px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.live2dStudyCompanionLayerTop.topPinkSailor {
+  background:
+    linear-gradient(180deg, var(--companion-wardrobe-top-color) 0 52%, #ffeaf1 52% 100%),
+    var(--companion-wardrobe-top-color);
+}
+
+.live2dStudyCompanionLayerTop.topSchoolQ {
+  background:
+    linear-gradient(90deg, transparent 0 42%, rgba(255, 255, 255, 0.52) 42% 48%, transparent 48%),
+    linear-gradient(180deg, #ffffff 0 42%, var(--companion-wardrobe-top-color) 42% 100%);
+}
+
+.live2dStudyCompanionLayerTop.topRetroGarden {
+  background: linear-gradient(180deg, var(--companion-wardrobe-top-color) 0 62%, #fff4d1 62% 100%);
+}
+
+.live2dStudyCompanionLayerTop.topRabbitSleepwear {
+  background: var(--companion-wardrobe-top-color);
+}
+
+.live2dStudyCompanionLayerTop.topRetroGymSport {
+  background:
+    repeating-linear-gradient(90deg, #f9fbff 0 10px, var(--companion-wardrobe-top-color) 10px 14px),
+    #ffffff;
+}
+
+.live2dStudyCompanionLayerTop.topCatChef {
+  border: 2px solid #fff8e8;
+  background: linear-gradient(180deg, #ffffff 0 50%, var(--companion-wardrobe-top-color) 50% 100%);
+}
+
+.live2dStudyCompanionLayerTop.topHoodieBackpack {
+  background: linear-gradient(180deg, #d9c5aa 0 58%, var(--companion-wardrobe-top-color) 58% 100%);
+}
+
+.live2dStudyCompanionLayerTop.topWhiteLolita {
+  border: 2px solid #f5dce5;
+  background: color-mix(in srgb, var(--companion-wardrobe-top-color) 18%, #fff8fb);
+}
+
+.live2dStudyCompanionLayerArm {
+  top: 96px;
+  width: 17px;
+  height: 58px;
+  border-radius: 999px;
+  background: #ffd0c5;
+  z-index: 8;
+  transform-origin: 50% 8px;
+}
+
+.live2dStudyCompanionLayerArm.left {
+  left: 23px;
+  transform: rotate(14deg);
+}
+
+.live2dStudyCompanionLayerArm.right {
+  right: 23px;
+  transform: rotate(-14deg);
+}
+
+.live2dStudyCompanionLayerBottom {
+  left: 32px;
+  top: 139px;
+  width: 72px;
+  height: 42px;
+  border-radius: 6px 6px 22px 22px;
+  background: var(--companion-wardrobe-bottom-color);
+  z-index: 13;
+}
+
+.live2dStudyCompanionLayerBottom.bottomPinkSkirt {
+  background: color-mix(in srgb, var(--companion-wardrobe-bottom-color) 72%, #ffbfd0);
+}
+
+.live2dStudyCompanionLayerBottom.bottomNavyPleated {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--companion-wardrobe-bottom-color) 0 10px,
+    color-mix(in srgb, var(--companion-wardrobe-bottom-color) 72%, #101826) 10px 14px
+  );
+}
+
+.live2dStudyCompanionLayerBottom.bottomPlaidSkirt {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 4px, transparent 4px 14px),
+    var(--companion-wardrobe-bottom-color);
+}
+
+.live2dStudyCompanionLayerBottom.bottomNavyDress {
+  border-radius: 8px 8px 24px 24px;
+  background: var(--companion-wardrobe-bottom-color);
+}
+
+.live2dStudyCompanionLayerBottom.bottomRabbitShorts {
+  height: 32px;
+  border-radius: 14px 14px 16px 16px;
+  background: color-mix(in srgb, var(--companion-wardrobe-bottom-color) 62%, #ffd9e7);
+}
+
+.live2dStudyCompanionLayerBottom.bottomSportBuruma {
+  height: 30px;
+  border-radius: 12px 12px 16px 16px;
+  background: var(--companion-wardrobe-bottom-color);
+}
+
+.live2dStudyCompanionLayerBottom.bottomChefApronSkirt {
+  border: 2px solid #fff8e8;
+  background: linear-gradient(90deg, #ffffff 0 35%, var(--companion-wardrobe-bottom-color) 35% 65%, #ffffff 65% 100%);
+}
+
+.live2dStudyCompanionLayerBottom.bottomFrilledSkirt {
+  border: 2px solid #f0d5df;
+  background: repeating-linear-gradient(90deg, #fff8fb 0 9px, var(--companion-wardrobe-bottom-color) 9px 12px);
+}
+
+.live2dStudyCompanionLayerLeg {
+  top: 176px;
+  width: 15px;
+  height: 28px;
+  border-radius: 999px;
+  background: #ffd0c5;
+  z-index: 5;
+}
+
+.live2dStudyCompanionLayerLeg.left {
+  left: 48px;
+}
+
+.live2dStudyCompanionLayerLeg.right {
+  right: 48px;
+}
+
+.live2dStudyCompanionLayerLegwear {
+  left: 45px;
+  top: 182px;
+  width: 46px;
+  height: 28px;
+  z-index: 14;
+}
+
+.live2dStudyCompanionLayerLegwear::before,
+.live2dStudyCompanionLayerLegwear::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--companion-wardrobe-legwear-color);
+}
+
+.live2dStudyCompanionLayerLegwear::before {
+  left: 0;
+}
+
+.live2dStudyCompanionLayerLegwear::after {
+  right: 0;
+}
+
+.live2dStudyCompanionLayerLegwear.legwearDarkTightsWhiteSocks::before,
+.live2dStudyCompanionLayerLegwear.legwearDarkTightsWhiteSocks::after {
+  height: 34px;
+  background:
+    linear-gradient(180deg, #23242d 0 70%, var(--companion-wardrobe-legwear-color) 70% 100%);
+  transform: translateY(-8px);
+}
+
+.live2dStudyCompanionLayerLegwear.legwearWhiteShort::before,
+.live2dStudyCompanionLayerLegwear.legwearWhiteShort::after {
+  height: 14px;
+  transform: translateY(10px);
+}
+
+.live2dStudyCompanionLayerLegwear.legwearNone::before,
+.live2dStudyCompanionLayerLegwear.legwearNone::after,
+.live2dStudyCompanionLayerLegwear.legwearBare::before,
+.live2dStudyCompanionLayerLegwear.legwearBare::after {
+  background: transparent;
+}
+
+.live2dStudyCompanionLayerLegwear.legwearWhiteSport::before,
+.live2dStudyCompanionLayerLegwear.legwearWhiteSport::after,
+.live2dStudyCompanionLayerLegwear.legwearWhitePantyhose::before,
+.live2dStudyCompanionLayerLegwear.legwearWhitePantyhose::after {
+  background: var(--companion-wardrobe-legwear-color);
+}
+
+.live2dStudyCompanionLayerLegwear.legwearYellowMismatched::before {
+  background: var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerLegwear.legwearYellowMismatched::after {
+  background: var(--companion-wardrobe-legwear-color);
+}
+
+.live2dStudyCompanionLayerLegwear.legwearRedSocks::before,
+.live2dStudyCompanionLayerLegwear.legwearRedSocks::after {
+  height: 15px;
+  background: var(--companion-wardrobe-legwear-color);
+  transform: translateY(9px);
+}
+
+.live2dStudyCompanionLayerShoes {
+  left: 42px;
+  top: 203px;
+  width: 52px;
+  height: 14px;
+  z-index: 16;
+}
+
+.live2dStudyCompanionLayerShoes::before,
+.live2dStudyCompanionLayerShoes::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 10px;
+  border-radius: 10px 10px 6px 6px;
+  background: var(--companion-wardrobe-shoes-color);
+}
+
+.live2dStudyCompanionLayerShoes::before {
+  left: 0;
+}
+
+.live2dStudyCompanionLayerShoes::after {
+  right: 0;
+}
+
+.live2dStudyCompanionLayerShoes.shoesLoafers::before,
+.live2dStudyCompanionLayerShoes.shoesLoafers::after,
+.live2dStudyCompanionLayerShoes.shoesBrownBoots::before,
+.live2dStudyCompanionLayerShoes.shoesBrownBoots::after {
+  background: var(--companion-wardrobe-shoes-color);
+}
+
+.live2dStudyCompanionLayerShoes.shoesPinkSlippers::before,
+.live2dStudyCompanionLayerShoes.shoesPinkSlippers::after {
+  background: color-mix(in srgb, var(--companion-wardrobe-shoes-color) 36%, #ffd6e3);
+}
+
+.live2dStudyCompanionLayerShoes.shoesUwabaki::before,
+.live2dStudyCompanionLayerShoes.shoesUwabaki::after {
+  border: 1px solid #cbd5e1;
+  background: color-mix(in srgb, var(--companion-wardrobe-shoes-color) 18%, #ffffff);
+}
+
+.live2dStudyCompanionLayerShoes.shoesYellowFlats::before,
+.live2dStudyCompanionLayerShoes.shoesYellowFlats::after {
+  background: var(--companion-wardrobe-shoes-color);
+}
+
+.live2dStudyCompanionLayerShoes.shoesBlackMaryJanes::before,
+.live2dStudyCompanionLayerShoes.shoesBlackMaryJanes::after {
+  background: var(--companion-wardrobe-shoes-color);
+}
+
+.live2dStudyCompanionLayerShoes.shoesNone::before,
+.live2dStudyCompanionLayerShoes.shoesNone::after {
+  background: transparent;
+}
+
+.live2dStudyCompanionLayerHeadwear,
+.live2dStudyCompanionLayerHairAccessory,
+.live2dStudyCompanionLayerGlasses,
+.live2dStudyCompanionLayerEarrings,
+.live2dStudyCompanionLayerNecklace,
+.live2dStudyCompanionLayerJewelry {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 31;
+}
+
+.live2dStudyCompanionLayerHeadwear::before,
+.live2dStudyCompanionLayerHairAccessory::before,
+.live2dStudyCompanionLayerGlasses::before,
+.live2dStudyCompanionLayerEarrings::before,
+.live2dStudyCompanionLayerNecklace::before,
+.live2dStudyCompanionLayerJewelry::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryRedRibbon::before,
+.live2dStudyCompanionLayerAccessoryFront.accessorySoftChoker::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryYellowCloche::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryOvenMitt::before,
+.live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearYellowCloche::before {
+  left: 35px;
+  top: 12px;
+  width: 66px;
+  height: 20px;
+  background: var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearRabbitHood::before {
+  left: 38px;
+  top: -18px;
+  width: 60px;
+  height: 58px;
+  border: 3px solid color-mix(in srgb, var(--companion-wardrobe-accent-color) 28%, #ffc8dc);
+  border-radius: 999px 999px 24px 24px;
+  background: color-mix(in srgb, var(--companion-wardrobe-top-color) 16%, #fff0f5);
+  box-shadow:
+    -14px -16px 0 -8px #fff0f5,
+    14px -16px 0 -8px #fff0f5;
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearChefHat::before {
+  left: 42px;
+  top: 4px;
+  width: 52px;
+  height: 24px;
+  border: 2px solid #fff1c7;
+  background: #fffdf5;
+}
+
+.live2dStudyCompanionLayerHeadwear.headwearFrilledHeadband::before {
+  left: 38px;
+  top: 13px;
+  width: 60px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--companion-wardrobe-accent-color) 24%, #f3d8e2);
+  background: #fff8fb;
+}
+
+.live2dStudyCompanionLayerHairAccessory.hairAccessoryRedSideBow::before {
+  left: 82px;
+  top: 26px;
+  width: 18px;
+  height: 13px;
+  background: var(--companion-wardrobe-accent-color);
+  box-shadow:
+    -6px 2px 0 -2px var(--companion-wardrobe-accent-color),
+    6px 2px 0 -2px var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerHairAccessory.hairAccessoryScrunchie::before,
+.live2dStudyCompanionLayerHairAccessory.hairAccessoryFlower::before {
+  right: 44px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  background: var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerGlasses.glassesRoundRed::before {
+  left: 41px;
+  top: 44px;
+  width: 54px;
+  height: 16px;
+  border: 2px solid var(--companion-wardrobe-accent-color);
+  border-left-width: 3px;
+  border-right-width: 3px;
+  background: transparent;
+  box-shadow: inset 23px 0 0 -21px var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerNecklace.necklaceBlackChoker::before,
+.live2dStudyCompanionLayerNecklace.necklaceSoftChoker::before,
+.live2dStudyCompanionLayerNecklace.necklaceFrilledChoker::before {
+  left: 51px;
+  top: 80px;
+  width: 34px;
+  height: 6px;
+  background: var(--companion-wardrobe-accent-color);
+}
+
+.live2dStudyCompanionLayerEarrings.earringsPearlDrops::before {
+  left: 33px;
+  top: 58px;
+  width: 7px;
+  height: 7px;
+  background: #fff7fb;
+  box-shadow: 60px 0 0 #fff7fb;
+}
+
+.live2dStudyCompanionLayerJewelry.jewelryTinyBracelet::before {
+  right: 30px;
+  top: 144px;
+  width: 18px;
+  height: 5px;
+  border: 1px solid var(--companion-wardrobe-accent-color);
+  background: transparent;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessoryRedRibbon::before {
+  left: 82px;
+  top: 28px;
+  width: 18px;
+  height: 12px;
+  background: var(--companion-wardrobe-accent-color);
+  z-index: 25;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessorySoftChoker::before {
+  left: 51px;
+  top: 80px;
+  width: 34px;
+  height: 6px;
+  background: var(--companion-wardrobe-accent-color);
+  z-index: 25;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessoryYellowCloche::before {
+  left: 36px;
+  top: 12px;
+  width: 64px;
+  height: 20px;
+  background: var(--companion-wardrobe-accent-color);
+  z-index: 26;
+}
+
+.live2dStudyCompanionLayerAccessoryFront.accessoryOvenMitt::before {
+  left: 86px;
+  top: 118px;
   width: 18px;
   height: 24px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: radial-gradient(circle at 52% 58%, #6d5aa9 0 18%, #3d357c 42%, #1f2452 80%);
-  transform: scaleY(var(--companion-eye-open));
-  transform-origin: 50% 50%;
-  animation: live2dStudyCompanionBlink 5.8s ease-in-out infinite;
+  background: color-mix(in srgb, var(--companion-wardrobe-accent-color) 24%, #fff5db);
+  z-index: 26;
 }
 
-.live2dStudyCompanionEye.left {
-  left: 20px;
+.live2dStudyCompanionLayerAccessoryFront.accessoryFrilledHeadband::before {
+  left: 39px;
+  top: 14px;
+  width: 58px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--companion-wardrobe-accent-color) 22%, #f3d8e2);
+  background: #fff8fb;
+  z-index: 25;
 }
 
-.live2dStudyCompanionEye.right {
-  right: 20px;
+.live2dStudyCompanionLayerAccessoryBack.accessorySchoolBag::before {
+  content: '';
+  position: absolute;
+  z-index: 4;
 }
 
-.live2dStudyCompanionEyeHighlight {
-  left: 5px;
-  top: 4px;
-  width: 6px;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
+.live2dStudyCompanionLayerAccessoryBack,
+.live2dStudyCompanionLayerAccessoryFront {
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.live2dStudyCompanionEyelid {
-  inset: -1px;
-  border-radius: 999px;
-  background: #ffcdb9;
-  opacity: calc(1 - var(--companion-eye-open));
-  transform: translateY(-7px);
-  transform-origin: 50% 0;
+.live2dStudyCompanionLayerAccessoryBack {
+  z-index: 3;
 }
 
-.live2dStudyCompanionMouth {
-  left: 50%;
-  top: 70px;
-  width: 25px;
-  height: calc(4px + var(--companion-mouth-open));
-  border-bottom: 3px solid #9d3446;
-  border-radius: 0 0 var(--companion-mouth-form) var(--companion-mouth-form);
-  transform: translateX(-50%);
+.live2dStudyCompanionLayerAccessoryFront {
+  z-index: 30;
 }
 
-.live2dStudyCompanionBlush {
-  top: 61px;
-  width: 18px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(244, 112, 132, 0.28);
-  opacity: 0;
+.live2dStudyCompanionLayerAccessoryBack.accessorySchoolBag::before {
+  left: 84px;
+  top: 106px;
+  width: 30px;
+  height: 46px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--companion-wardrobe-accent-color) 48%, #8a4b37);
 }
 
-.live2dStudyCompanionBlush.left {
-  left: 10px;
+.live2dStudyCompanionCanvas.ant-btn:hover .live2dStudyCompanionLayeredAvatar,
+.live2dStudyCompanionCanvas.ant-btn:focus-visible .live2dStudyCompanionLayeredAvatar {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.28));
 }
 
-.live2dStudyCompanionBlush.right {
-  right: 10px;
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionLayeredAvatar,
+.live2dStudyCompanionCanvas[data-companion-action='pet'] .live2dStudyCompanionLayeredAvatar,
+.live2dStudyCompanionCanvas[data-companion-action='coax'] .live2dStudyCompanionLayeredAvatar,
+.live2dStudyCompanionCanvas[data-companion-action='encourage'] .live2dStudyCompanionLayeredAvatar {
+  transform: translateY(-4px) scale(1.02);
 }
 
-.live2dStudyCompanionLayeredRole[data-companion-expression="shy"] .live2dStudyCompanionBlush,
-.live2dStudyCompanionLayeredRole[data-companion-expression="happy"] .live2dStudyCompanionBlush {
-  opacity: 1;
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionLayerArm.left {
+  animation: live2dCompanionOffer 760ms ease-in-out 2;
 }
 
-.live2dStudyCompanionLayeredRole[data-companion-expression="closed"] .live2dStudyCompanionEye,
-.live2dStudyCompanionLayeredRole[data-companion-expression="sleepy"] .live2dStudyCompanionEye {
-  animation-duration: 8.4s;
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionLayerTop {
+  animation: live2dCompanionTinyBounce 760ms ease-in-out 2;
 }
 
-.live2dStudyCompanionLayeredRole[data-companion-action="nod"] .live2dStudyCompanionHead,
-.live2dStudyCompanionLayeredRole[data-companion-action="correctHappy"] .live2dStudyCompanionHead {
-  animation: live2dStudyCompanionNod 900ms ease-in-out 1;
+.live2dStudyCompanionCanvas[data-companion-action='pet'] :where(.live2dStudyCompanionLayerHead, .live2dStudyCompanionLayerHair, .live2dStudyCompanionLayerFace) {
+  animation: live2dCompanionNod 620ms ease-in-out 2;
 }
 
-.live2dStudyCompanionLayeredRole[data-companion-action="shakeHead"] .live2dStudyCompanionHead,
-.live2dStudyCompanionLayeredRole[data-companion-action="wrongComfort"] .live2dStudyCompanionHead {
-  animation: live2dStudyCompanionShakeHead 1100ms ease-in-out 1;
+.live2dStudyCompanionCanvas[data-companion-action='encourage'] .live2dStudyCompanionLayerArm.right,
+.live2dStudyCompanionCanvas[data-companion-action='coax'] .live2dStudyCompanionLayerArm.right {
+  animation: live2dCompanionWave 760ms ease-in-out 2;
 }
 
-.live2dStudyCompanionLayeredRole[data-companion-action="patShrink"] .live2dStudyCompanionHead {
-  animation: live2dStudyCompanionPatShrink 760ms ease-in-out 1;
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] .live2dStudyCompanionLayeredAvatar {
+  opacity: 0.86;
+  transform: translateY(3px) rotate(-1deg);
 }
 
-.live2dStudyCompanionLayeredRole[data-companion-action="sleepClosed"] .live2dStudyCompanionEye {
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] .live2dStudyCompanionLayerEye {
+  animation: live2dCompanionSleepEyes 2600ms ease-in-out infinite;
+  transform: scaleY(0.12);
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayerArm.right {
+  animation: live2dCompanionWave 560ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayerArm.left {
+  animation: live2dCompanionOffer 560ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayerTop {
+  animation: live2dCompanionTinyBounce 560ms ease-in-out 2;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayerMouth {
+  width: 10px;
+  height: 2px;
+  border-bottom-width: 2px;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayerFace {
+  animation: live2dCompanionSoftDrop 980ms ease-in-out 1;
+}
+
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionLayeredAvatar,
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionLayeredSkeleton,
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionLayerEye {
+  transform: none;
+  transition: none;
   animation: none;
 }
 
@@ -5510,23 +6081,547 @@ section {
   color: #16736f;
   font-size: 12px;
   font-weight: 900;
-  pointer-events: none;
 }
 
-.live2dStudyCompanionControls {
+.live2dStudyCompanionCharacterRow {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.live2dStudyCompanionStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 184px;
+}
+
+.live2dStudyCompanionHitZones {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.live2dStudyCompanionHitZone {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionHitZone.ant-btn:hover,
+.live2dStudyCompanionHitZone.ant-btn:focus-visible {
+  background: rgba(125, 211, 199, 0.12);
+  opacity: 1;
+}
+
+.live2dStudyCompanionHitZone.ant-btn:focus-visible {
+  outline: 2px solid rgba(22, 115, 111, 0.45);
+  outline-offset: 2px;
+}
+
+.live2dStudyCompanionHitZone.head {
+  left: 33%;
+  top: 8%;
+  width: 34%;
+  height: 19%;
+}
+
+.live2dStudyCompanionHitZone.eyes {
+  left: 39%;
+  top: 22%;
+  width: 22%;
+  height: 9%;
+}
+
+.live2dStudyCompanionHitZone.cheek {
+  left: 39%;
+  top: 30%;
+  width: 24%;
+  height: 13%;
+}
+
+.live2dStudyCompanionHitZone.story {
+  left: 44%;
+  top: 43%;
+  width: 15%;
+  height: 12%;
+}
+
+.live2dStudyCompanionHitZone.body {
+  left: 36%;
+  top: 40%;
+  width: 29%;
+  height: 24%;
+}
+
+.live2dStudyCompanionHitZone.hand {
+  left: 25%;
+  top: 46%;
+  width: 23%;
+  height: 22%;
+}
+
+.live2dStudyCompanionPanelDock {
+  display: grid;
+  align-content: center;
   gap: 6px;
   pointer-events: auto;
 }
 
-.live2dStudyCompanionControls .ant-select {
-  width: 126px;
+.live2dStudyCompanionPanelDockButton.ant-btn {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  padding: 0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.live2dStudyCompanionPanel {
+  width: min(248px, 100%);
+  display: grid;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionTaskPanel,
+.live2dStudyCompanionWardrobePanel {
+  justify-items: stretch;
+}
+
+.live2dStudyCompanionStudyRecap {
+  width: min(248px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  border: 1px solid rgba(207, 230, 225, 0.9);
+  border-radius: 8px;
+  padding: 7px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionStudyRecap span,
+.live2dStudyCompanionStudyRecapHint {
+  min-width: 0;
+  border-radius: 6px;
+  padding: 5px 6px;
+  background: rgba(22, 115, 111, 0.08);
+  color: #315067;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.live2dStudyCompanionStudyRecapHint {
+  grid-column: 1 / -1;
+  background: rgba(201, 121, 47, 0.12);
+  color: #9a5a16;
+  text-align: left;
+}
+
+.live2dStudyCompanionBondPanel {
+  width: min(248px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  border: 1px solid rgba(207, 230, 225, 0.9);
+  border-radius: 8px;
+  padding: 7px 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #315067;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionBondPanel strong,
+.live2dStudyCompanionBondPanel span {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.live2dStudyCompanionBondPanel span {
+  color: #16736f;
+  white-space: nowrap;
+}
+
+.live2dStudyCompanionBondPanel small {
+  grid-column: 1 / -1;
+  color: #617083;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.live2dStudyCompanionBondTrack {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(22, 115, 111, 0.12);
+}
+
+.live2dStudyCompanionBondTrack span {
+  width: var(--companion-bond-progress);
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7dd3c7, #ff9db8);
+  transition: width 220ms ease;
+}
+
+.live2dStudyCompanionBondRewardHint {
+  border-top: 1px solid rgba(207, 230, 225, 0.7);
+  padding-top: 5px;
+  color: #9a5a16;
+}
+
+.live2dStudyCompanionStoryArchive {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 5px;
+  max-height: 154px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(207, 230, 225, 0.7);
+  padding-top: 6px;
+  scrollbar-width: thin;
+}
+
+.live2dStudyCompanionStoryArchive > strong {
+  color: #315067;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.live2dStudyCompanionStoryArchiveItem {
+  display: grid;
+  gap: 2px;
+  border: 1px solid rgba(22, 115, 111, 0.16);
+  border-radius: 7px;
+  padding: 5px 6px;
+  background: rgba(22, 115, 111, 0.07);
+  white-space: normal;
+}
+
+.live2dStudyCompanionStoryArchiveItem[data-story-unlocked='false'] {
+  border-color: rgba(97, 112, 131, 0.16);
+  background: rgba(97, 112, 131, 0.07);
+  opacity: 0.78;
+}
+
+.live2dStudyCompanionStoryArchiveItem b {
+  color: #16736f;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.live2dStudyCompanionStoryArchiveItem small {
+  grid-column: auto;
+  color: #617083;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.live2dStudyCompanionSettings {
+  width: min(248px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionSettingItem {
+  min-width: 0;
+  min-height: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(207, 230, 225, 0.88);
+  border-radius: 8px;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #435366;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.live2dStudyCompanionSettingItem span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .live2dStudyCompanionToggle {
   pointer-events: auto;
+}
+
+.live2dStudyCompanionWardrobeControls {
+  display: grid;
+  gap: 6px;
+}
+
+.live2dStudyCompanionWardrobeControls .ant-select {
+  width: 100%;
+}
+
+.live2dStudyCompanionWardrobe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: min(260px, calc(100vw - 24px));
+  border: 1px solid rgba(207, 230, 225, 0.92);
+  border-radius: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  pointer-events: auto;
+}
+
+.live2dStudyCompanionWardrobePresets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.live2dStudyCompanionWardrobePresets .ant-btn {
+  min-width: 0;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  padding-inline: 7px;
+  color: #315067;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.live2dStudyCompanionWardrobePresets .ant-btn[disabled] {
+  opacity: 0.62;
+}
+
+.live2dStudyCompanionWardrobeUnlockBadge {
+  min-width: 26px;
+  border: 1px solid rgba(207, 230, 225, 0.9);
+  border-radius: 999px;
+  padding: 1px 4px;
+  background: rgba(255, 248, 232, 0.88);
+  color: #9a5a16;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.live2dStudyCompanionWardrobeField {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  color: #345466;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.live2dStudyCompanionWardrobeField .ant-select {
+  width: 100%;
+}
+
+.live2dStudyCompanionWardrobeColorGrid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  border-top: 1px solid rgba(207, 230, 225, 0.78);
+  padding-top: 7px;
+}
+
+.live2dStudyCompanionWardrobeColorField {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: #345466;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.live2dStudyCompanionWardrobeColorField span {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live2dStudyCompanionWardrobeColorField .ant-color-picker-trigger {
+  width: 30px;
+  min-width: 30px;
+  height: 26px;
+  border-radius: 6px;
+}
+
+@keyframes live2dCompanionBreath {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+
+@keyframes live2dCompanionBodySway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateX(-50%) rotate(1deg);
+  }
+}
+
+@keyframes live2dCompanionBlink {
+  0%,
+  46%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  49% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes live2dCompanionWave {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+
+  50% {
+    transform: rotate(-42deg) translateY(-4px);
+  }
+}
+
+@keyframes live2dCompanionOffer {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+
+  48% {
+    transform: rotate(52deg) translateY(-9px);
+  }
+}
+
+@keyframes live2dCompanionNod {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  46% {
+    transform: translateY(3px) rotate(1.2deg);
+  }
+}
+
+@keyframes live2dCompanionTinyBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  48% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes live2dCompanionSleepEyes {
+  0%,
+  100% {
+    transform: scaleY(0.12);
+  }
+
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes live2dCompanionSoftDrop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  42% {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes live2dCompanionActionBadge {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes live2dCompanionCelebrate {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+
+  42% {
+    transform: translateY(-10px) scale(1.06) rotate(-1.5deg);
+  }
+
+  70% {
+    transform: translateY(-4px) scale(1.02) rotate(1deg);
+  }
+}
+
+@keyframes live2dCompanionComfort {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  34% {
+    transform: translateY(4px) rotate(-1.1deg);
+  }
+
+  68% {
+    transform: translateY(1px) rotate(1.1deg);
+  }
 }
 
 .practiceCelebrationLayer {
@@ -5562,66 +6657,6 @@ section {
   100% {
     opacity: 0;
     transform: rotate(var(--celebration-piece-angle)) translateY(-150px) scale(1.1);
-  }
-}
-
-@keyframes live2dStudyCompanionBreath {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-
-  50% {
-    transform: translateY(2px) scale(1.015);
-  }
-}
-
-@keyframes live2dStudyCompanionBlink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(var(--companion-eye-open));
-  }
-
-  95% {
-    transform: scaleY(0.06);
-  }
-}
-
-@keyframes live2dStudyCompanionNod {
-  0%,
-  100% {
-    transform: translateX(var(--companion-head-angle-x)) rotate(var(--companion-head-angle-z));
-  }
-
-  45% {
-    transform: translateX(var(--companion-head-angle-x)) translateY(5px) rotate(2deg);
-  }
-}
-
-@keyframes live2dStudyCompanionShakeHead {
-  0%,
-  100% {
-    transform: translateX(var(--companion-head-angle-x)) rotate(var(--companion-head-angle-z));
-  }
-
-  30% {
-    transform: translateX(calc(var(--companion-head-angle-x) - 5px)) rotate(-5deg);
-  }
-
-  68% {
-    transform: translateX(calc(var(--companion-head-angle-x) + 5px)) rotate(5deg);
-  }
-}
-
-@keyframes live2dStudyCompanionPatShrink {
-  0%,
-  100% {
-    transform: translateX(var(--companion-head-angle-x)) rotate(var(--companion-head-angle-z)) scale(1);
-  }
-
-  52% {
-    transform: translateX(var(--companion-head-angle-x)) translateY(6px) rotate(var(--companion-head-angle-z)) scale(0.94);
   }
 }
 
@@ -5948,13 +6983,8 @@ section {
 }
 
 .practiceWorkspace .practiceFilterBar .ant-select:first-child,
-.practiceWorkspace .practiceQuestionSearch,
-.practiceWorkspace .practiceJumpControl {
+.practiceWorkspace .practiceQuestionSearch {
   grid-column: 1 / -1;
-}
-
-.practiceWorkspace .practiceJumpGrid {
-  grid-template-columns: 1fr;
 }
 
 .practiceWorkspace .questionNumberCard {
@@ -6125,39 +7155,12 @@ section {
   white-space: nowrap;
 }
 
-.practiceJumpGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.practiceJumpControl {
-  display: grid;
-  grid-template-columns: auto minmax(90px, 1fr) auto;
-  gap: 8px;
-  align-items: center;
-}
-
-.practiceJumpLabel {
-  color: #365068;
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.practiceFilterBar .ant-select,
-.practiceJumpControl .ant-input-number {
+.practiceFilterBar .ant-select {
   width: 100%;
 }
 
 .practiceChapterSelect .ant-select-selector {
   cursor: pointer;
-}
-
-.practiceJumpHint {
-  grid-column: 1 / -1;
-  color: #617083;
-  line-height: 1.35;
 }
 
 .studyPlanModeTabs {
@@ -7112,6 +8115,96 @@ section {
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
 }
 
+.dark .live2dStudyCompanionSettingItem {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.88);
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionBondPanel {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.9);
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionStudyRecap {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.88);
+}
+
+.dark .live2dStudyCompanionStudyRecap span,
+.dark .live2dStudyCompanionStudyRecapHint {
+  background: rgba(125, 211, 199, 0.12);
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionStudyRecapHint {
+  background: rgba(201, 121, 47, 0.18);
+  color: #f4cf94;
+}
+
+.dark .live2dStudyCompanionBondPanel span {
+  color: #7dd3c7;
+}
+
+.dark .live2dStudyCompanionBondPanel small {
+  color: #9fb1c3;
+}
+
+.dark .live2dStudyCompanionBondRewardHint {
+  border-top-color: #2d3b48;
+  color: #f4cf94;
+}
+
+.dark .live2dStudyCompanionStoryArchive {
+  border-top-color: #2d3b48;
+}
+
+.dark .live2dStudyCompanionStoryArchive > strong {
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem {
+  border-color: rgba(125, 211, 199, 0.24);
+  background: rgba(125, 211, 199, 0.1);
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem[data-story-unlocked='false'] {
+  border-color: rgba(159, 177, 195, 0.18);
+  background: rgba(159, 177, 195, 0.08);
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem b {
+  color: #7dd3c7;
+}
+
+.dark .live2dStudyCompanionStoryArchiveItem small {
+  color: #9fb1c3;
+}
+
+.dark .live2dStudyCompanionWardrobePresets .ant-btn {
+  border-color: #2d3b48;
+  background: #17212b;
+  color: #d8e3ec;
+}
+
+.dark .live2dStudyCompanionWardrobeUnlockBadge {
+  border-color: rgba(125, 211, 199, 0.28);
+  background: rgba(201, 121, 47, 0.16);
+  color: #f4cf94;
+}
+
+.dark .live2dStudyCompanionHitZone.ant-btn:hover,
+.dark .live2dStudyCompanionHitZone.ant-btn:focus-visible {
+  background: rgba(125, 211, 199, 0.16);
+}
+
+.dark .live2dStudyCompanionPanelDockButton.ant-btn {
+  border-color: #2d3b48;
+  background: rgba(23, 33, 43, 0.92);
+  color: #d8e3ec;
+}
+
 .dark .speechSettingsHeader span,
 .dark .speechControlGrid label {
   color: #e6edf3;
@@ -7505,9 +8598,7 @@ section {
 .dark .autoAdvanceReviewNotice span,
 .dark .practiceStatusNotice span,
 .dark .routeLoadingPage span,
-.dark .statsFocusPanel span,
-.dark .practiceJumpLabel,
-.dark .practiceJumpHint {
+.dark .statsFocusPanel span {
   color: #9fb1c3;
 }
 
@@ -9223,19 +10314,6 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .practiceJumpGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .practiceJumpControl {
-    grid-column: 1 / -1;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .practiceJumpControl .ant-input-number-handler-wrap {
-    display: none;
-  }
-
   .questionNumberCard {
     display: none;
   }
@@ -9876,27 +10954,82 @@ section {
     min-height: 128px;
   }
 
+  .live2dStudyCompanionCharacterRow {
+    gap: 6px;
+  }
+
+  .live2dStudyCompanionStage {
+    width: 132px;
+  }
+
   .live2dStudyCompanionCanvas img {
     width: min(132px, 36vw);
     max-height: 156px;
   }
 
-  .live2dStudyCompanionControls {
-    max-width: 210px;
+  .live2dStudyCompanionLayeredAvatar {
+    width: min(132px, 36vw);
+    height: 158px;
+  }
+
+  .live2dStudyCompanionLayeredSkeleton {
+    bottom: -44px;
+    transform: translateX(-50%) scale(0.74);
+  }
+
+  .live2dStudyCompanionPanel {
+    width: min(210px, calc(100vw - 20px));
+  }
+
+  .live2dStudyCompanionBondPanel {
+    width: min(210px, calc(100vw - 20px));
+  }
+
+  .live2dStudyCompanionSettings {
+    width: min(210px, calc(100vw - 20px));
+    grid-template-columns: 1fr;
+  }
+
+  .live2dStudyCompanionWardrobe {
+    width: min(220px, calc(100vw - 20px));
+    grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.live2dStudyCompanionLayeredRole,
-  .live2dStudyCompanionBody,
-  .live2dStudyCompanionHead,
-  .live2dStudyCompanionEye,
-  .live2dStudyCompanionEyelid,
-  .live2dStudyCompanionMouth,
-  .live2dStudyCompanionBrow) {
-    animation: none;
+  .live2dStudyCompanionCanvas img,
+  .live2dStudyCompanionLayeredAvatar,
+  .live2dStudyCompanionLayeredSkeleton,
+  .live2dStudyCompanionLayerEye {
     transition: none;
+    animation: none;
+  }
+
+  .live2dStudyCompanionCanvas.ant-btn:hover img,
+  .live2dStudyCompanionCanvas.ant-btn:focus-visible img,
+  .live2dStudyCompanionCanvas[data-companion-action] img,
+  .live2dStudyCompanionCanvas.ant-btn:hover .live2dStudyCompanionLayeredAvatar,
+  .live2dStudyCompanionCanvas.ant-btn:focus-visible .live2dStudyCompanionLayeredAvatar,
+  .live2dStudyCompanionCanvas[data-companion-action] .live2dStudyCompanionLayeredAvatar {
     transform: none;
+  }
+
+  .live2dStudyCompanionCanvas[data-companion-motion] img,
+  .live2dStudyCompanionCanvas[data-companion-motion] .live2dStudyCompanionLayeredAvatar {
+    transform: none;
+    animation: none;
+  }
+
+  .live2dStudyCompanionCanvas[data-companion-action] :where(.live2dStudyCompanionLayerHead, .live2dStudyCompanionLayerHair, .live2dStudyCompanionLayerFace, .live2dStudyCompanionLayerTop, .live2dStudyCompanionLayerArm, .live2dStudyCompanionLayerEye) {
+    animation: none;
+  }
+
+  .live2dStudyCompanionCanvas[data-companion-motion] :where(.live2dStudyCompanionLayerHead, .live2dStudyCompanionLayerHair, .live2dStudyCompanionLayerFace, .live2dStudyCompanionLayerTop, .live2dStudyCompanionLayerArm, .live2dStudyCompanionLayerEye) {
+    animation: none;
+  }
+
+  .live2dStudyCompanionActionBadge {
+    animation: none;
   }
 
   .practiceCelebrationPiece {
