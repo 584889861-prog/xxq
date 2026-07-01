@@ -17,7 +17,7 @@ const companionAssetAuditPath = resolve(
 );
 const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
 const publicBaseLayerRoot = resolve(componentDirectory, '../../public/live2d/study-companion/base');
-const publicWardrobeLayerRoot = resolve(componentDirectory, '../../public/live2d/study-companion/layers');
+const publicWardrobeLayerRoot = resolve(componentDirectory, '../../public/live2d/study-companion/layers-canonical');
 
 const TARGET_COMPANION_OUTFIT_IDS = [
   'school-q',
@@ -541,7 +541,7 @@ describe('Live2DStudyCompanion source contracts', () => {
   it('renders layered wardrobe from transparent PNG clothing and accessory assets', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    expect(source).toContain("const COMPANION_WARDROBE_LAYER_ASSET_ROOT = '/live2d/study-companion/layers';");
+    expect(source).toContain("const COMPANION_WARDROBE_LAYER_ASSET_ROOT = '/live2d/study-companion/layers-canonical';");
     expect(source).toContain('type CompanionWardrobeLayerSlotId');
     expect(source).toContain('const COMPANION_WARDROBE_LAYER_ASSETS');
     expect(source).toContain('const COMPANION_WARDROBE_LAYER_SEQUENCE');
