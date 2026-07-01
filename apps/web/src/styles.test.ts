@@ -192,35 +192,18 @@ describe('global styles', () => {
       /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
     );
     expect(styles).toMatch(/\.live2dStudyCompanionLayeredBase\s*\{[\s\S]*object-fit:\s*contain;/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionWardrobeLayer\s*\{[\s\S]*object-fit:\s*contain;/u);
     expect(styles).toMatch(
-      /\.live2dStudyCompanionLayeredSkeleton\s*\{[\s\S]*animation:\s*live2dCompanionBodySway/u,
+      /\.live2dStudyCompanionWardrobeLayer\s*\{[\s\S]*pointer-events:\s*none;/u,
     );
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerEye\s*\{[\s\S]*animation:\s*live2dCompanionBlink/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topPinkSailor/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topSchoolQ/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topRetroGymSport/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topCatChef/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topHoodieBackpack/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerTop\.topWhiteLolita/u);
-    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topSpringCardigan/u);
-    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topSummerBlouse/u);
-    expect(styles).not.toMatch(/\.live2dStudyCompanionLayerTop\.topDateCardigan/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerBottom\.bottomNavyPleated/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearDarkTightsWhiteSocks/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearNone/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearRedSocks/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerLegwear\.legwearYellowMismatched/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerShoes\.shoesNone/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerHeadwear\.headwearRabbitHood/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerHairAccessory\.hairAccessoryRedSideBow/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerGlasses\.glassesRoundRed/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerNecklace\.necklaceBlackChoker/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionLayerJewelry\.jewelryTinyBracelet/u);
-    expect(styles).toContain('--companion-wardrobe-top-color');
-    expect(styles).toContain('--companion-wardrobe-bottom-color');
-    expect(styles).toContain('--companion-wardrobe-legwear-color');
-    expect(styles).toContain('--companion-wardrobe-shoes-color');
-    expect(styles).toContain('--companion-wardrobe-accent-color');
+    expect(styles).not.toContain('live2dStudyCompanionLayeredSkeleton');
+    expect(styles).not.toContain('live2dStudyCompanionLayerTop');
+    expect(styles).not.toContain('live2dStudyCompanionLayerEye');
+    expect(styles).not.toContain('--companion-wardrobe-top-color');
+    expect(styles).not.toContain('--companion-wardrobe-bottom-color');
+    expect(styles).not.toContain('--companion-wardrobe-legwear-color');
+    expect(styles).not.toContain('--companion-wardrobe-shoes-color');
+    expect(styles).not.toContain('--companion-wardrobe-accent-color');
     expect(styles).toMatch(/\.live2dStudyCompanionWardrobe\s*\{[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\);/u);
     expect(styles).toMatch(/\.live2dStudyCompanionWardrobeColorGrid\s*\{[\s\S]*grid-column:\s*1 \/ -1;/u);
     expect(styles).toMatch(
@@ -232,15 +215,10 @@ describe('global styles', () => {
     expect(styles).toMatch(/\.live2dStudyCompanionWardrobePresets \.ant-btn\[disabled\]/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='celebrate'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayeredAvatar/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionLayerArm\.left/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionLayerTop/u);
-    expect(styles).toMatch(
-      /\.live2dStudyCompanionCanvas\[data-companion-action='pet'\] :where\(\.live2dStudyCompanionLayerHead, \.live2dStudyCompanionLayerHair, \.live2dStudyCompanionLayerFace\)/u,
-    );
-    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] \.live2dStudyCompanionLayerEye/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion='comfort'\] \.live2dStudyCompanionLayerFace/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='feed'\] \.live2dStudyCompanionLayeredAvatar/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='pet'\] \.live2dStudyCompanionLayeredAvatar/u);
+    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] \.live2dStudyCompanionLayeredAvatar/u);
     expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredAvatar/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionCanvas\[data-companion-motion-enabled='false'\] \.live2dStudyCompanionLayeredSkeleton/u);
     expect(styles).toMatch(/@keyframes live2dCompanionOffer/u);
     expect(styles).toMatch(/@keyframes live2dCompanionNod/u);
     expect(styles).toMatch(/@keyframes live2dCompanionTinyBounce/u);
@@ -285,9 +263,6 @@ describe('global styles', () => {
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-motion\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
-    );
-    expect(styles).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] :where\(\.live2dStudyCompanionLayerHead, \.live2dStudyCompanionLayerHair, \.live2dStudyCompanionLayerFace, \.live2dStudyCompanionLayerTop, \.live2dStudyCompanionLayerArm, \.live2dStudyCompanionLayerEye\)\s*\{[\s\S]*animation:\s*none;/u,
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionActionBadge\s*\{[\s\S]*animation:\s*none;/u,
