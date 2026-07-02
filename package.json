@@ -15,6 +15,8 @@
     "ci:package": "node scripts/ci/package-release.mjs",
     "ci:verify:production": "node scripts/ci/verify-production.mjs",
     "test:ci-scripts": "node --test scripts/ci/*.test.mjs",
+    "test:companion-wardrobe-assets": "node --test scripts/companion-wardrobe/validate-companion-wardrobe-assets.test.mjs",
+    "test:companion-wardrobe-imagegen": "python scripts/companion-wardrobe/validate-imagegen-wardrobe-layers.py",
     "dev:server": "npm run dev -w apps/server",
     "dev:server:log": "node scripts/run-with-log.mjs dev-server npm run dev:server",
     "dev:server:qa": "npm run dev:qa -w apps/server",

@@ -27,6 +27,24 @@ describe('PracticePanel source contracts', () => {
     expect(source).not.toContain('skipMastered: true }, \'memorize\'');
   });
 
+  it('keeps filtered practice navigation focused on filters and the answer card', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source).toContain("const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选';");
+    expect(source).toContain('aria-label="题号导航答题卡"');
+    expect(source).toContain('aria-label="移动端题号导航答题卡"');
+    expect(source).not.toContain("const PRACTICE_JUMP_SECTION_TITLE = '跳题';");
+    expect(source).not.toContain('practiceJumpGrid');
+    expect(source).not.toContain('practiceJumpControl');
+    expect(source).not.toContain('jumpGroupPosition');
+    expect(source).not.toContain('jumpQuestionNumber');
+    expect(source).not.toContain('onJumpGroupPosition');
+    expect(source).not.toContain('onJumpQuestionNumber');
+    expect(source).not.toContain('按序号');
+    expect(source).not.toContain('按题号');
+    expect(source).not.toContain('筛选与跳题');
+  });
+
   it('auto-dismisses transient answer notices and auto-advance review notices', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
