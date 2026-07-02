@@ -132,6 +132,8 @@ describe('global styles', () => {
     const canvasRule = readCssRule(styles, '.live2dStudyCompanionCanvas');
     const canvasImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img');
     const aiBeautyImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img.aiBeauty');
+    const aiRigRoleRule = readCssRule(styles, '.live2dStudyCompanionAiRigRole');
+    const aiRigBoneRule = readCssRule(styles, '.live2dStudyCompanionAiRigBone');
     const layeredRoleRule = readCssRule(styles, '.live2dStudyCompanionLayeredRole');
     const skeletonRoleRule = readCssRule(styles, '.live2dStudyCompanionSkeletonRole');
     const skeletonSlotRule = readCssRule(styles, '.live2dStudyCompanionSkeletonSlot');
@@ -148,6 +150,13 @@ describe('global styles', () => {
     expect(canvasImageRule).toContain('pointer-events: none;');
     expect(aiBeautyImageRule).toContain('height: min(300px, 46vh);');
     expect(aiBeautyImageRule).toContain('animation: live2dStudyCompanionBreath');
+    expect(aiRigRoleRule).toContain('perspective: 620px;');
+    expect(aiRigRoleRule).toContain('transform-style: preserve-3d;');
+    expect(aiRigRoleRule).toContain('animation: live2dStudyCompanionAiRigBreath');
+    expect(aiRigBoneRule).toContain('transform-style: preserve-3d;');
+    expect(styles).toContain('--ai-rig-asset-head: url("/live2d/study-companion/ai-beauty-rig/head.png");');
+    expect(styles).toContain('--ai-rig-asset-torso: url("/live2d/study-companion/ai-beauty-rig/torso.png");');
+    expect(styles).toContain('@keyframes live2dStudyCompanionAiRigBreath');
     expect(layeredRoleRule).toContain('animation: live2dStudyCompanionBreath');
     expect(skeletonRoleRule).toContain('pointer-events: none;');
     expect(skeletonRoleRule).toContain('width: min(184px, 42vw);');

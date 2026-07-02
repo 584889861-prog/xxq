@@ -4,13 +4,24 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const companionPath = resolve(dirname(fileURLToPath(import.meta.url)), 'Live2DStudyCompanion.tsx');
+const aiRiggedCompanionPath = resolve(dirname(fileURLToPath(import.meta.url)), 'AiRiggedStudyCompanion.tsx');
 const webRootPath = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const aiCompanionAssetDirectoryPath = resolve(webRootPath, 'public', 'live2d', 'study-companion', 'ai-beauty');
+const aiRiggedAssetDirectoryPath = resolve(webRootPath, 'public', 'live2d', 'study-companion', 'ai-beauty-rig');
 const aiCompanionAssetFilenames = [
   'q-companion-idle.png',
   'q-companion-cheer.png',
   'q-companion-correct.png',
   'q-companion-thinking.png',
+];
+const aiRiggedAssetFilenames = [
+  'head.png',
+  'torso.png',
+  'left-arm.png',
+  'right-arm.png',
+  'skirt.png',
+  'left-leg.png',
+  'right-leg.png',
 ];
 
 describe('Live2DStudyCompanion source contracts', () => {
@@ -29,16 +40,20 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('widget.destroy()');
   });
 
-  it('defaults to a generated AI beauty sprite while retaining Live2D-like parameters', () => {
+  it('defaults to a generated AI beauty rig while retaining Live2D-like parameters', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    expect(source).toContain("const AI_COMPANION_OUTFIT_ID = 'ai-beauty-study-companion';");
+    expect(source).toContain("import { AiRiggedStudyCompanion } from './AiRiggedStudyCompanion';");
+    expect(source).toContain("const AI_COMPANION_OUTFIT_ID = 'ai-beauty-rig-study-companion';");
     expect(source).toContain('const DEFAULT_COMPANION_OUTFIT_ID = AI_COMPANION_OUTFIT_ID;');
-    expect(source).toContain("label: 'AI 美少女立绘'");
-    expect(source).toContain("pathPrefix: '/live2d/study-companion/ai-beauty/q-companion'");
-    expect(source).toContain("className={selectedOutfit.id === AI_COMPANION_OUTFIT_ID ? 'aiBeauty' : undefined}");
+    expect(source).toContain("label: 'AI 美少女骨骼'");
+    expect(source).toContain("type: 'aiRig'");
+    expect(source).toContain('<AiRiggedStudyCompanion');
     for (const assetFilename of aiCompanionAssetFilenames) {
       expect(existsSync(resolve(aiCompanionAssetDirectoryPath, assetFilename))).toBe(true);
+    }
+    for (const assetFilename of aiRiggedAssetFilenames) {
+      expect(existsSync(resolve(aiRiggedAssetDirectoryPath, assetFilename))).toBe(true);
     }
     expect(source).toContain("type: 'layered'");
     expect(source).toContain('function LayeredStudyCompanion');
@@ -52,6 +67,24 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('browForm');
     expect(source).toContain('live2dStudyCompanionEyelid');
     expect(source).toContain('live2dStudyCompanionMouth');
+  });
+
+  it('keeps the generated AI beauty rig split into explicit pseudo-3D bones', () => {
+    expect(existsSync(aiRiggedCompanionPath)).toBe(true);
+
+    const source = readFileSync(aiRiggedCompanionPath, 'utf8');
+
+    expect(source).toContain('export function AiRiggedStudyCompanion');
+    expect(source).toContain('AI_RIGGED_COMPANION_ASSET_BASE_PATH');
+    expect(source).toContain('AI_RIGGED_COMPANION_BONES');
+    expect(source).toContain('createAiRiggedCompanionStyle');
+    expect(source).toContain('live2dStudyCompanionAiRigBone head');
+    expect(source).toContain('live2dStudyCompanionAiRigBone torso');
+    expect(source).toContain('live2dStudyCompanionAiRigBone leftArm');
+    expect(source).toContain('live2dStudyCompanionAiRigBone rightArm');
+    expect(source).toContain('live2dStudyCompanionAiRigBone skirt');
+    expect(source).toContain('live2dStudyCompanionAiRigBone leftLeg');
+    expect(source).toContain('live2dStudyCompanionAiRigBone rightLeg');
   });
 
   it('offers an open-source skeletal wardrobe path without Spine or Pixi dependencies', () => {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select } from 'antd';
 import type { Widget } from 'l2d-widget';
+import { AiRiggedStudyCompanion } from './AiRiggedStudyCompanion';
 import { SkeletalStudyCompanion } from './SkeletalStudyCompanion';
 
 type CompanionFeedback = 'correct' | 'wrong' | 'idle';
@@ -14,7 +15,7 @@ type CompanionOutfit = {
   id: string;
   label: string;
   pathPrefix: string;
-  type: 'skeleton' | 'layered' | 'static' | 'live2d';
+  type: 'aiRig' | 'skeleton' | 'layered' | 'static' | 'live2d';
 };
 type Live2DWidgetWithCanvas = Widget & {
   l2d: {
@@ -34,12 +35,13 @@ const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
 const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
 const COMPANION_OUTFIT_STORAGE_VERSION_KEY = 'xqq-study.live2d-companion-outfit-version';
-const COMPANION_OUTFIT_STORAGE_VERSION = 'ai-beauty-default-v1';
-const AI_COMPANION_OUTFIT_ID = 'ai-beauty-study-companion';
+const COMPANION_OUTFIT_STORAGE_VERSION = 'ai-beauty-rig-default-v1';
+const AI_COMPANION_OUTFIT_ID = 'ai-beauty-rig-study-companion';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const SKELETAL_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';
 const DEFAULT_COMPANION_OUTFIT_ID = AI_COMPANION_OUTFIT_ID;
 const LAYERED_COMPANION_OUTFIT_ID = 'layered-study-companion';
+const AI_STATIC_COMPANION_OUTFIT_ID = 'ai-beauty-static-study-companion';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_PARAMETER_CSS_VARIABLES: Record<CompanionParameterKey, string> = {
   eyeOpen: '--companion-eye-open',
@@ -58,9 +60,9 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
 };
 const AI_COMPANION_OUTFIT: CompanionOutfit = {
   id: AI_COMPANION_OUTFIT_ID,
-  label: 'AI 美少女立绘',
-  pathPrefix: '/live2d/study-companion/ai-beauty/q-companion',
-  type: 'static',
+  label: 'AI 美少女骨骼',
+  pathPrefix: '',
+  type: 'aiRig',
 };
 const DEFAULT_COMPANION_OUTFIT = AI_COMPANION_OUTFIT;
 const SKELETAL_COMPANION_OUTFIT: CompanionOutfit = {
@@ -81,10 +83,17 @@ const STATIC_COMPANION_OUTFIT: CompanionOutfit = {
   pathPrefix: '/live2d/study-companion/q-companion',
   type: 'static',
 };
+const AI_STATIC_COMPANION_OUTFIT: CompanionOutfit = {
+  id: AI_STATIC_COMPANION_OUTFIT_ID,
+  label: 'AI 美少女立绘',
+  pathPrefix: '/live2d/study-companion/ai-beauty/q-companion',
+  type: 'static',
+};
 const COMPANION_OUTFITS: CompanionOutfit[] = [
   DEFAULT_COMPANION_OUTFIT,
   SKELETAL_COMPANION_OUTFIT,
   LAYERED_COMPANION_OUTFIT,
+  AI_STATIC_COMPANION_OUTFIT,
   STATIC_COMPANION_OUTFIT,
   {
     id: 'spring',
@@ -280,7 +289,14 @@ export function Live2DStudyCompanion({
     <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
       <div className="live2dStudyCompanionTip">{companionMessage}</div>
       <div className="live2dStudyCompanionCanvas">
-        {selectedOutfit.type === 'skeleton' ? (
+        {selectedOutfit.type === 'aiRig' ? (
+          <AiRiggedStudyCompanion
+            action={companionAction}
+            expression={companionExpression}
+            parameters={companionParameters}
+            pose={companionPose}
+          />
+        ) : selectedOutfit.type === 'skeleton' ? (
           <SkeletalStudyCompanion
             action={companionAction}
             expression={companionExpression}
@@ -295,7 +311,7 @@ export function Live2DStudyCompanion({
           />
         ) : selectedOutfit.type === 'static' ? (
           <img
-            className={selectedOutfit.id === AI_COMPANION_OUTFIT_ID ? 'aiBeauty' : undefined}
+            className={selectedOutfit.id === AI_STATIC_COMPANION_OUTFIT_ID ? 'aiBeauty' : undefined}
             key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
             src={companionImagePath}
             alt={COMPANION_IMAGE_ALT}
