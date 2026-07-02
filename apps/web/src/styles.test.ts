@@ -132,6 +132,8 @@ describe('global styles', () => {
     const canvasRule = readCssRule(styles, '.live2dStudyCompanionCanvas');
     const canvasImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img');
     const layeredRoleRule = readCssRule(styles, '.live2dStudyCompanionLayeredRole');
+    const spineCanvasRule = readCssRule(styles, '.live2dStudyCompanionSpineCanvas');
+    const spineFallbackRule = readCssRule(styles, '.live2dStudyCompanionSpineFallback');
 
     expect(hostRule).toContain('position: fixed;');
     expect(hostRule).toContain('right: 18px;');
@@ -143,6 +145,9 @@ describe('global styles', () => {
     expect(canvasRule).toContain('pointer-events: none;');
     expect(canvasImageRule).toContain('pointer-events: none;');
     expect(layeredRoleRule).toContain('animation: live2dStudyCompanionBreath');
+    expect(spineCanvasRule).toContain('pointer-events: none;');
+    expect(spineCanvasRule).toContain('width: min(184px, 42vw);');
+    expect(spineFallbackRule).toContain('pointer-events: none;');
     expect(styles).toContain('.live2dStudyCompanionEyelid');
     expect(styles).toContain('@keyframes live2dStudyCompanionBlink');
     expect(styles).toContain('@keyframes live2dStudyCompanionBreath');

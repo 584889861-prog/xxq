@@ -5221,6 +5221,29 @@ section {
   animation: live2dStudyCompanionBreath 4.8s ease-in-out infinite;
 }
 
+.live2dStudyCompanionSpineLayer {
+  position: relative;
+  width: min(184px, 42vw);
+  height: 220px;
+  pointer-events: none;
+}
+
+.live2dStudyCompanionSpineCanvas {
+  position: absolute;
+  inset: 0;
+  width: min(184px, 42vw);
+  height: 220px;
+  pointer-events: none;
+}
+
+.live2dStudyCompanionSpineFallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
 .live2dStudyCompanionBody,
 .live2dStudyCompanionHead,
 .live2dStudyCompanionFace,

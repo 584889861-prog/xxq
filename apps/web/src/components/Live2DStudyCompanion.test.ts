@@ -39,6 +39,19 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('live2dStudyCompanionMouth');
   });
 
+  it('offers a Spine/Pixi skeletal wardrobe path with a safe layered fallback', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain("import { SpineStudyCompanion } from './SpineStudyCompanion';");
+    expect(source).toContain("const SPINE_COMPANION_OUTFIT_ID = 'spine-study-companion';");
+    expect(source).toContain("label: 'Spine 骨骼换装'");
+    expect(source).toContain("type: 'spine'");
+    expect(source).toContain('selectedOutfit.type === \'spine\'');
+    expect(source).toContain('<SpineStudyCompanion');
+    expect(source).toContain('onFallback={() => setIsSpineReady(false)}');
+    expect(source).toContain('!isSpineReady');
+  });
+
   it('maps companion actions to the complete expression set', () => {
     const source = readFileSync(companionPath, 'utf8');
 
