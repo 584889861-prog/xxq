@@ -10,7 +10,9 @@ type SkeletalCompanionSlot = 'headwear' | 'accessories' | 'clothes' | 'skirt' | 
 type SkeletalCompanionAttachment = {
   bone: SkeletalCompanionBone;
   id: string;
+  image: string;
 };
+type SkeletalCompanionStyle = CSSProperties & Record<`--${string}`, string>;
 
 export type SkeletalStudyCompanionProps = {
   action: SkeletalCompanionAction;
@@ -27,15 +29,28 @@ const SKELETAL_COMPANION_BONES: SkeletalCompanionBone[] = [
   'leftLeg',
   'rightLeg',
 ];
+const SKELETAL_COMPANION_ASSET_BASE_PATH = '/live2d/skeletal-companion';
+const SKELETAL_COMPANION_ASSETS = {
+  body: 'base-body.png',
+  head: 'base-head.png',
+  hairBack: 'hair-back.png',
+  hairBangs: 'hair-bangs.png',
+  faceFeatures: 'face-features.png',
+  headwear: 'headwear-yellow-helmet.png',
+  accessories: 'accessories-round-glasses.png',
+  clothes: 'clothes-sailor-uniform.png',
+  skirt: 'clothes-navy-skirt.png',
+  shoes: 'shoes-brown-loafers.png',
+} as const;
 const SKELETAL_COMPANION_WARDROBE_ATTACHMENTS: Record<SkeletalCompanionSlot, SkeletalCompanionAttachment> = {
-  headwear: { bone: 'head', id: 'headwear/yellow-helmet' },
-  accessories: { bone: 'head', id: 'accessories/round-glasses' },
-  clothes: { bone: 'torso', id: 'clothes/sailor-uniform' },
-  skirt: { bone: 'torso', id: 'clothes/navy-skirt' },
-  leftShoe: { bone: 'leftLeg', id: 'shoes/brown-loafers' },
-  rightShoe: { bone: 'rightLeg', id: 'shoes/brown-loafers' },
+  headwear: { bone: 'head', id: 'headwear/yellow-helmet', image: SKELETAL_COMPANION_ASSETS.headwear },
+  accessories: { bone: 'head', id: 'accessories/round-glasses', image: SKELETAL_COMPANION_ASSETS.accessories },
+  clothes: { bone: 'torso', id: 'clothes/sailor-uniform', image: SKELETAL_COMPANION_ASSETS.clothes },
+  skirt: { bone: 'torso', id: 'clothes/navy-skirt', image: SKELETAL_COMPANION_ASSETS.skirt },
+  leftShoe: { bone: 'leftLeg', id: 'shoes/brown-loafers', image: SKELETAL_COMPANION_ASSETS.shoes },
+  rightShoe: { bone: 'rightLeg', id: 'shoes/brown-loafers', image: SKELETAL_COMPANION_ASSETS.shoes },
 };
-const SKELETAL_COMPANION_POSE_PARAMETERS: Record<SkeletalCompanionPose, Record<string, string>> = {
+const SKELETAL_COMPANION_POSE_PARAMETERS: Record<SkeletalCompanionPose, Record<`--${string}`, string>> = {
   idle: {
     '--skeleton-body-z': '0deg',
     '--skeleton-depth': '0px',
@@ -96,7 +111,7 @@ export function SkeletalStudyCompanion({
       data-companion-bones={SKELETAL_COMPANION_BONES.join(' ')}
       data-companion-expression={expression}
       data-companion-pose={pose}
-      style={createSkeletalCompanionStyle(pose, parameters)}
+      style={createSkeletalCompanionStyle(pose, parameters, SKELETAL_COMPANION_ASSETS)}
       aria-hidden="true"
     >
       <span className="live2dStudyCompanionSkeletonShadow" />
@@ -120,6 +135,7 @@ export function SkeletalStudyCompanion({
         <span className="live2dStudyCompanionSkeletonEye left" />
         <span className="live2dStudyCompanionSkeletonEye right" />
         <span className="live2dStudyCompanionSkeletonMouth" />
+        <span className="live2dStudyCompanionSkeletonFaceFeatures" />
         <span className="live2dStudyCompanionSkeletonSlot accessories" data-attachment={SKELETAL_COMPANION_WARDROBE_ATTACHMENTS.accessories.id} />
         <span className="live2dStudyCompanionSkeletonSlot headwear" data-attachment={SKELETAL_COMPANION_WARDROBE_ATTACHMENTS.headwear.id} />
       </div>
@@ -130,9 +146,10 @@ export function SkeletalStudyCompanion({
 function createSkeletalCompanionStyle(
   pose: SkeletalCompanionPose,
   parameters: SkeletalCompanionParameters,
-): CSSProperties {
+  assets: typeof SKELETAL_COMPANION_ASSETS,
+): SkeletalCompanionStyle {
   const poseStyle = SKELETAL_COMPANION_POSE_PARAMETERS[pose];
-  return Object.entries(SKELETAL_COMPANION_PARAMETER_VARIABLES).reduce<CSSProperties>(
+  return Object.entries(SKELETAL_COMPANION_PARAMETER_VARIABLES).reduce<SkeletalCompanionStyle>(
     (style, [parameterKey, cssVariableName]) => ({
       ...style,
       [cssVariableName]: formatSkeletalCompanionParameter(
@@ -140,8 +157,24 @@ function createSkeletalCompanionStyle(
         parameters[parameterKey as SkeletalCompanionParameterKey],
       ),
     }),
-    { ...poseStyle },
+    {
+      ...poseStyle,
+      '--skeleton-asset-body': createSkeletalAssetUrl(assets.body),
+      '--skeleton-asset-head': createSkeletalAssetUrl(assets.head),
+      '--skeleton-asset-hair-back': createSkeletalAssetUrl(assets.hairBack),
+      '--skeleton-asset-hair-bangs': createSkeletalAssetUrl(assets.hairBangs),
+      '--skeleton-asset-face-features': createSkeletalAssetUrl(assets.faceFeatures),
+      '--skeleton-asset-headwear': createSkeletalAssetUrl(assets.headwear),
+      '--skeleton-asset-accessories': createSkeletalAssetUrl(assets.accessories),
+      '--skeleton-asset-clothes': createSkeletalAssetUrl(assets.clothes),
+      '--skeleton-asset-skirt': createSkeletalAssetUrl(assets.skirt),
+      '--skeleton-asset-shoes': createSkeletalAssetUrl(assets.shoes),
+    } satisfies SkeletalCompanionStyle,
   );
+}
+
+function createSkeletalAssetUrl(filename: string): string {
+  return `url("${SKELETAL_COMPANION_ASSET_BASE_PATH}/${filename}")`;
 }
 
 function formatSkeletalCompanionParameter(parameterKey: SkeletalCompanionParameterKey, value: number): string {

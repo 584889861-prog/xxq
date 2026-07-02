@@ -1,9 +1,17 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const companionPath = resolve(dirname(fileURLToPath(import.meta.url)), 'Live2DStudyCompanion.tsx');
+const webRootPath = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const aiCompanionAssetDirectoryPath = resolve(webRootPath, 'public', 'live2d', 'study-companion', 'ai-beauty');
+const aiCompanionAssetFilenames = [
+  'q-companion-idle.png',
+  'q-companion-cheer.png',
+  'q-companion-correct.png',
+  'q-companion-thinking.png',
+];
 
 describe('Live2DStudyCompanion source contracts', () => {
   it('uses the self-hosted GPL Live2D model with a generated static fallback', () => {
@@ -21,10 +29,17 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('widget.destroy()');
   });
 
-  it('defaults to an open skeletal role with Live2D-like parameters instead of a static PNG', () => {
+  it('defaults to a generated AI beauty sprite while retaining Live2D-like parameters', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';");
+    expect(source).toContain("const AI_COMPANION_OUTFIT_ID = 'ai-beauty-study-companion';");
+    expect(source).toContain('const DEFAULT_COMPANION_OUTFIT_ID = AI_COMPANION_OUTFIT_ID;');
+    expect(source).toContain("label: 'AI 美少女立绘'");
+    expect(source).toContain("pathPrefix: '/live2d/study-companion/ai-beauty/q-companion'");
+    expect(source).toContain("className={selectedOutfit.id === AI_COMPANION_OUTFIT_ID ? 'aiBeauty' : undefined}");
+    for (const assetFilename of aiCompanionAssetFilenames) {
+      expect(existsSync(resolve(aiCompanionAssetDirectoryPath, assetFilename))).toBe(true);
+    }
     expect(source).toContain("type: 'layered'");
     expect(source).toContain('function LayeredStudyCompanion');
     expect(source).toContain('const COMPANION_PARAMETER_CSS_VARIABLES');

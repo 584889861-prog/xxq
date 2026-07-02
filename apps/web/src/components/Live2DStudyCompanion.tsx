@@ -34,10 +34,11 @@ const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
 const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
 const COMPANION_OUTFIT_STORAGE_VERSION_KEY = 'xqq-study.live2d-companion-outfit-version';
-const COMPANION_OUTFIT_STORAGE_VERSION = 'open-skeleton-default-v1';
+const COMPANION_OUTFIT_STORAGE_VERSION = 'ai-beauty-default-v1';
+const AI_COMPANION_OUTFIT_ID = 'ai-beauty-study-companion';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const SKELETAL_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';
-const DEFAULT_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';
+const DEFAULT_COMPANION_OUTFIT_ID = AI_COMPANION_OUTFIT_ID;
 const LAYERED_COMPANION_OUTFIT_ID = 'layered-study-companion';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_PARAMETER_CSS_VARIABLES: Record<CompanionParameterKey, string> = {
@@ -55,8 +56,15 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
   correct: 'q-companion-correct.png',
   thinking: 'q-companion-thinking.png',
 };
-const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
-  id: DEFAULT_COMPANION_OUTFIT_ID,
+const AI_COMPANION_OUTFIT: CompanionOutfit = {
+  id: AI_COMPANION_OUTFIT_ID,
+  label: 'AI 美少女立绘',
+  pathPrefix: '/live2d/study-companion/ai-beauty/q-companion',
+  type: 'static',
+};
+const DEFAULT_COMPANION_OUTFIT = AI_COMPANION_OUTFIT;
+const SKELETAL_COMPANION_OUTFIT: CompanionOutfit = {
+  id: SKELETAL_COMPANION_OUTFIT_ID,
   label: '开源骨骼换装',
   pathPrefix: '',
   type: 'skeleton',
@@ -75,6 +83,7 @@ const STATIC_COMPANION_OUTFIT: CompanionOutfit = {
 };
 const COMPANION_OUTFITS: CompanionOutfit[] = [
   DEFAULT_COMPANION_OUTFIT,
+  SKELETAL_COMPANION_OUTFIT,
   LAYERED_COMPANION_OUTFIT,
   STATIC_COMPANION_OUTFIT,
   {
@@ -286,6 +295,7 @@ export function Live2DStudyCompanion({
           />
         ) : selectedOutfit.type === 'static' ? (
           <img
+            className={selectedOutfit.id === AI_COMPANION_OUTFIT_ID ? 'aiBeauty' : undefined}
             key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
             src={companionImagePath}
             alt={COMPANION_IMAGE_ALT}

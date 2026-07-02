@@ -5203,6 +5203,13 @@ section {
   pointer-events: none;
 }
 
+.live2dStudyCompanionCanvas img.aiBeauty {
+  width: auto;
+  height: min(300px, 46vh);
+  max-height: 300px;
+  animation: live2dStudyCompanionBreath 4.8s ease-in-out infinite;
+}
+
 .live2dStudyCompanionLayeredRole {
   --companion-eye-open: 1;
   --companion-mouth-form: 64%;
@@ -5236,6 +5243,16 @@ section {
   --skeleton-right-arm-z: 13deg;
   --skeleton-left-leg-z: 4deg;
   --skeleton-right-leg-z: -4deg;
+  --skeleton-asset-body: url("/live2d/skeletal-companion/base-body.png");
+  --skeleton-asset-head: url("/live2d/skeletal-companion/base-head.png");
+  --skeleton-asset-hair-back: url("/live2d/skeletal-companion/hair-back.png");
+  --skeleton-asset-hair-bangs: url("/live2d/skeletal-companion/hair-bangs.png");
+  --skeleton-asset-face-features: url("/live2d/skeletal-companion/face-features.png");
+  --skeleton-asset-headwear: url("/live2d/skeletal-companion/headwear-yellow-helmet.png");
+  --skeleton-asset-accessories: url("/live2d/skeletal-companion/accessories-round-glasses.png");
+  --skeleton-asset-clothes: url("/live2d/skeletal-companion/clothes-sailor-uniform.png");
+  --skeleton-asset-skirt: url("/live2d/skeletal-companion/clothes-navy-skirt.png");
+  --skeleton-asset-shoes: url("/live2d/skeletal-companion/shoes-brown-loafers.png");
   position: relative;
   width: min(184px, 42vw);
   height: 220px;
@@ -5255,7 +5272,8 @@ section {
 .live2dStudyCompanionSkeletonHairBang,
 .live2dStudyCompanionSkeletonBrow,
 .live2dStudyCompanionSkeletonEye,
-.live2dStudyCompanionSkeletonMouth {
+.live2dStudyCompanionSkeletonMouth,
+.live2dStudyCompanionSkeletonFaceFeatures {
   position: absolute;
   display: block;
   pointer-events: none;
@@ -5282,6 +5300,10 @@ section {
   height: 78px;
   border-radius: 34px 34px 18px 18px;
   background: #ffd0b8;
+  background-image: var(--skeleton-asset-body);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   transform: rotate(calc(var(--skeleton-body-z) + var(--skeleton-feedback-body-z)));
   transform-origin: 50% 86%;
 }
@@ -5295,6 +5317,10 @@ section {
   background:
     repeating-linear-gradient(90deg, rgba(214, 164, 106, 0.28) 0 2px, transparent 2px 8px),
     linear-gradient(180deg, #fff8e8 0%, #f5ead0 100%);
+  background-image: var(--skeleton-asset-clothes);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   border: 1px solid rgba(165, 122, 77, 0.42);
   transform: rotate(calc(var(--skeleton-body-z) + var(--skeleton-feedback-body-z)));
   transform-origin: 50% 86%;
@@ -5321,6 +5347,10 @@ section {
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 4px, transparent 4px 13px),
     linear-gradient(180deg, #27395f, #17264a);
+  background-image: var(--skeleton-asset-skirt);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   transform: rotate(var(--skeleton-body-z));
   transform-origin: 50% 0;
 }
@@ -5372,6 +5402,10 @@ section {
   height: 12px;
   border-radius: 12px 12px 8px 8px;
   background: linear-gradient(180deg, #8d5435, #5c3224);
+  background-image: var(--skeleton-asset-shoes);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 .live2dStudyCompanionSkeletonSlot.leftShoe {
@@ -5389,6 +5423,10 @@ section {
   top: 6px;
   width: 116px;
   height: 130px;
+  background-image: var(--skeleton-asset-head);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   transform: translate(var(--skeleton-head-x), var(--skeleton-head-y)) rotate(var(--skeleton-head-z));
   transform-origin: 50% 80%;
 }
@@ -5397,6 +5435,10 @@ section {
   inset: 4px 5px 0;
   border-radius: 58px 58px 48px 48px;
   background: linear-gradient(160deg, #ffa2b8 0%, #f37fa1 55%, #c95f86 100%);
+  background-image: var(--skeleton-asset-hair-back);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 .live2dStudyCompanionSkeletonFace {
@@ -5410,27 +5452,26 @@ section {
 }
 
 .live2dStudyCompanionSkeletonHairBang {
-  top: 11px;
-  width: 32px;
-  height: 43px;
-  border-radius: 20px 20px 22px 22px;
-  background: linear-gradient(180deg, #ffb1c4, #ed7ea0);
+  top: 0;
+  left: 0;
+  width: 116px;
+  height: 130px;
+  background-image: var(--skeleton-asset-hair-bangs);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 .live2dStudyCompanionSkeletonHairBang.left {
-  left: 20px;
-  transform: rotate(22deg);
+  opacity: 1;
 }
 
 .live2dStudyCompanionSkeletonHairBang.center {
-  left: 42px;
-  width: 34px;
-  transform: rotate(2deg);
+  display: none;
 }
 
 .live2dStudyCompanionSkeletonHairBang.right {
-  right: 20px;
-  transform: rotate(-22deg);
+  display: none;
 }
 
 .live2dStudyCompanionSkeletonBrow {
@@ -5482,24 +5523,29 @@ section {
   transform: translateX(-50%);
 }
 
+.live2dStudyCompanionSkeletonFaceFeatures {
+  inset: 0;
+  background-image: var(--skeleton-asset-face-features);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
 .live2dStudyCompanionSkeletonSlot.accessories {
-  left: 28px;
-  top: 63px;
-  width: 60px;
-  height: 22px;
-  border-top: 3px solid #783a4e;
+  left: 0;
+  top: 0;
+  width: 116px;
+  height: 130px;
+  background-image: var(--skeleton-asset-accessories);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
 .live2dStudyCompanionSkeletonSlot.accessories::before,
 .live2dStudyCompanionSkeletonSlot.accessories::after {
-  position: absolute;
-  top: -6px;
-  width: 22px;
-  height: 18px;
-  border: 3px solid #783a4e;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  content: "";
+  display: none;
+  content: none;
 }
 
 .live2dStudyCompanionSkeletonSlot.accessories::before {
@@ -5511,25 +5557,20 @@ section {
 }
 
 .live2dStudyCompanionSkeletonSlot.headwear {
-  left: 12px;
-  top: 1px;
-  width: 92px;
-  height: 39px;
-  border-radius: 48px 48px 14px 14px;
-  background: linear-gradient(180deg, #ffe66d, #ffc83d);
-  border: 2px solid rgba(174, 128, 42, 0.4);
+  left: 0;
+  top: 0;
+  width: 116px;
+  height: 130px;
+  background-image: var(--skeleton-asset-headwear);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   transform: rotate(-3deg);
 }
 
 .live2dStudyCompanionSkeletonSlot.headwear::after {
-  position: absolute;
-  left: 45px;
-  bottom: -4px;
-  width: 48px;
-  height: 8px;
-  border-radius: 999px;
-  background: #ffdf62;
-  content: "";
+  display: none;
+  content: none;
 }
 
 .live2dStudyCompanionBody,
@@ -10172,28 +10213,44 @@ section {
 
 @media (max-width: 768px) {
   .live2dStudyCompanionHost {
+    right: -18px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    width: 86px;
+    gap: 4px;
+  }
+
+  .live2dStudyCompanionHost.collapsed {
     right: 10px;
-    bottom: calc(168px + env(safe-area-inset-bottom));
-    width: min(220px, calc(100vw - 20px));
+    width: auto;
   }
 
   .live2dStudyCompanionTip {
-    max-width: 196px;
-    font-size: 12px;
+    display: none;
   }
 
   .live2dStudyCompanionCanvas {
-    width: 132px;
-    min-height: 128px;
+    width: 78px;
+    min-height: 126px;
   }
 
   .live2dStudyCompanionCanvas img {
-    width: min(132px, 36vw);
-    max-height: 156px;
+    width: min(78px, 22vw);
+    max-height: 126px;
+  }
+
+  .live2dStudyCompanionCanvas img.aiBeauty {
+    width: auto;
+    height: min(126px, 20vh);
+    max-height: 126px;
   }
 
   .live2dStudyCompanionControls {
-    max-width: 210px;
+    display: none;
+    max-width: 86px;
+  }
+
+  .live2dStudyCompanionControls .ant-select {
+    display: none;
   }
 }
 

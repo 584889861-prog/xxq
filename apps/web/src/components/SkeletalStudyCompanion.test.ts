@@ -1,9 +1,23 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const skeletalCompanionPath = resolve(dirname(fileURLToPath(import.meta.url)), 'SkeletalStudyCompanion.tsx');
+const webRootPath = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const skeletalAssetDirectoryPath = resolve(webRootPath, 'public', 'live2d', 'skeletal-companion');
+const requiredSkeletalAssetFilenames = [
+  'base-body.png',
+  'base-head.png',
+  'hair-back.png',
+  'hair-bangs.png',
+  'face-features.png',
+  'headwear-yellow-helmet.png',
+  'accessories-round-glasses.png',
+  'clothes-sailor-uniform.png',
+  'clothes-navy-skirt.png',
+  'shoes-brown-loafers.png',
+];
 
 describe('SkeletalStudyCompanion source contracts', () => {
   it('uses only project-owned React and CSS instead of licensed animation runtimes', () => {
@@ -21,6 +35,7 @@ describe('SkeletalStudyCompanion source contracts', () => {
     const source = readFileSync(skeletalCompanionPath, 'utf8');
 
     expect(source).toContain('SKELETAL_COMPANION_BONES');
+    expect(source).toContain('SKELETAL_COMPANION_ASSET_BASE_PATH');
     expect(source).toContain("'torso'");
     expect(source).toContain("'head'");
     expect(source).toContain("'leftArm'");
@@ -30,6 +45,15 @@ describe('SkeletalStudyCompanion source contracts', () => {
     expect(source).toContain("'accessories/round-glasses'");
     expect(source).toContain("'clothes/sailor-uniform'");
     expect(source).toContain("'shoes/brown-loafers'");
+  });
+
+  it('keeps every skeletal slot backed by a project-owned transparent PNG asset', () => {
+    const source = readFileSync(skeletalCompanionPath, 'utf8');
+
+    for (const assetFilename of requiredSkeletalAssetFilenames) {
+      expect(source).toContain(assetFilename);
+      expect(existsSync(resolve(skeletalAssetDirectoryPath, assetFilename))).toBe(true);
+    }
   });
 
   it('maps practice poses to CSS variables for pseudo-3D skeletal motion', () => {

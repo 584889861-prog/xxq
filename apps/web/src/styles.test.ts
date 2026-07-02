@@ -131,9 +131,11 @@ describe('global styles', () => {
     const tipRule = readCssRule(styles, '.live2dStudyCompanionTip');
     const canvasRule = readCssRule(styles, '.live2dStudyCompanionCanvas');
     const canvasImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img');
+    const aiBeautyImageRule = readCssRule(styles, '.live2dStudyCompanionCanvas img.aiBeauty');
     const layeredRoleRule = readCssRule(styles, '.live2dStudyCompanionLayeredRole');
     const skeletonRoleRule = readCssRule(styles, '.live2dStudyCompanionSkeletonRole');
     const skeletonSlotRule = readCssRule(styles, '.live2dStudyCompanionSkeletonSlot');
+    const skeletonHeadRule = readCssRule(styles, '.live2dStudyCompanionSkeletonBone.head');
 
     expect(hostRule).toContain('position: fixed;');
     expect(hostRule).toContain('right: 18px;');
@@ -144,10 +146,15 @@ describe('global styles', () => {
     expect(tipRule).toContain('pointer-events: none;');
     expect(canvasRule).toContain('pointer-events: none;');
     expect(canvasImageRule).toContain('pointer-events: none;');
+    expect(aiBeautyImageRule).toContain('height: min(300px, 46vh);');
+    expect(aiBeautyImageRule).toContain('animation: live2dStudyCompanionBreath');
     expect(layeredRoleRule).toContain('animation: live2dStudyCompanionBreath');
     expect(skeletonRoleRule).toContain('pointer-events: none;');
     expect(skeletonRoleRule).toContain('width: min(184px, 42vw);');
     expect(skeletonSlotRule).toContain('pointer-events: none;');
+    expect(skeletonHeadRule).toContain('background-image: var(--skeleton-asset-head);');
+    expect(styles).toContain('--skeleton-asset-headwear: url("/live2d/skeletal-companion/headwear-yellow-helmet.png");');
+    expect(styles).toContain('--skeleton-asset-clothes: url("/live2d/skeletal-companion/clothes-sailor-uniform.png");');
     expect(styles).toContain('.live2dStudyCompanionEyelid');
     expect(styles).toContain('@keyframes live2dStudyCompanionBlink');
     expect(styles).toContain('@keyframes live2dStudyCompanionBreath');
@@ -158,7 +165,10 @@ describe('global styles', () => {
       /\.live2dStudyCompanionToggle\s*\{[\s\S]*pointer-events:\s*auto;/u,
     );
     expect(styles).toMatch(
-      /@media \(max-width:\s*768px\)\s*\{[\s\S]*\.live2dStudyCompanionHost\s*\{[\s\S]*bottom:\s*calc\(168px \+ env\(safe-area-inset-bottom\)\);/u,
+      /@media \(max-width:\s*768px\)\s*\{[\s\S]*\.live2dStudyCompanionHost\s*\{[\s\S]*bottom:\s*calc\(92px \+ env\(safe-area-inset-bottom\)\);/u,
+    );
+    expect(styles).toMatch(
+      /@media \(max-width:\s*768px\)\s*\{[\s\S]*\.live2dStudyCompanionControls \.ant-select\s*\{[\s\S]*display:\s*none;/u,
     );
     expect(styles).toMatch(
       /\.positivePracticeProgress\s*\{[\s\S]*background:\s*#ecfdf3;/u,
