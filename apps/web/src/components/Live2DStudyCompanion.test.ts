@@ -21,10 +21,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('widget.destroy()');
   });
 
-  it('defaults to a layered role with Live2D-like parameters instead of a static PNG', () => {
+  it('defaults to an open skeletal role with Live2D-like parameters instead of a static PNG', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'layered-study-companion';");
+    expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';");
     expect(source).toContain("type: 'layered'");
     expect(source).toContain('function LayeredStudyCompanion');
     expect(source).toContain('const COMPANION_PARAMETER_CSS_VARIABLES');
@@ -39,17 +39,18 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('live2dStudyCompanionMouth');
   });
 
-  it('offers a Spine/Pixi skeletal wardrobe path with a safe layered fallback', () => {
+  it('offers an open-source skeletal wardrobe path without Spine or Pixi dependencies', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    expect(source).toContain("import { SpineStudyCompanion } from './SpineStudyCompanion';");
-    expect(source).toContain("const SPINE_COMPANION_OUTFIT_ID = 'spine-study-companion';");
-    expect(source).toContain("label: 'Spine 骨骼换装'");
-    expect(source).toContain("type: 'spine'");
-    expect(source).toContain('selectedOutfit.type === \'spine\'');
-    expect(source).toContain('<SpineStudyCompanion');
-    expect(source).toContain('onFallback={() => setIsSpineReady(false)}');
-    expect(source).toContain('!isSpineReady');
+    expect(source).toContain("import { SkeletalStudyCompanion } from './SkeletalStudyCompanion';");
+    expect(source).toContain("const SKELETAL_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';");
+    expect(source).toContain("label: '开源骨骼换装'");
+    expect(source).toContain("type: 'skeleton'");
+    expect(source).toContain('selectedOutfit.type === \'skeleton\'');
+    expect(source).toContain('<SkeletalStudyCompanion');
+    expect(source).not.toContain('SpineStudyCompanion');
+    expect(source).not.toContain('spine-pixi');
+    expect(source).not.toContain('pixi.js');
   });
 
   it('maps companion actions to the complete expression set', () => {

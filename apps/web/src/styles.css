@@ -5221,27 +5221,315 @@ section {
   animation: live2dStudyCompanionBreath 4.8s ease-in-out infinite;
 }
 
-.live2dStudyCompanionSpineLayer {
+.live2dStudyCompanionSkeletonRole {
+  --skeleton-eye-open: 1;
+  --skeleton-mouth-form: 64%;
+  --skeleton-mouth-open: 0px;
+  --skeleton-head-x: 0px;
+  --skeleton-head-y: 0px;
+  --skeleton-head-z: 0deg;
+  --skeleton-body-z: 0deg;
+  --skeleton-feedback-body-z: 0deg;
+  --skeleton-brow-z: 0deg;
+  --skeleton-depth: 0px;
+  --skeleton-left-arm-z: -13deg;
+  --skeleton-right-arm-z: 13deg;
+  --skeleton-left-leg-z: 4deg;
+  --skeleton-right-leg-z: -4deg;
   position: relative;
   width: min(184px, 42vw);
   height: 220px;
+  transform: translateY(var(--skeleton-depth));
+  transform-origin: 50% 92%;
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.22));
+  pointer-events: none;
+  user-select: none;
+  animation: live2dStudyCompanionBreath 4.8s ease-in-out infinite;
+}
+
+.live2dStudyCompanionSkeletonBone,
+.live2dStudyCompanionSkeletonSlot,
+.live2dStudyCompanionSkeletonShadow,
+.live2dStudyCompanionSkeletonHairBack,
+.live2dStudyCompanionSkeletonFace,
+.live2dStudyCompanionSkeletonHairBang,
+.live2dStudyCompanionSkeletonBrow,
+.live2dStudyCompanionSkeletonEye,
+.live2dStudyCompanionSkeletonMouth {
+  position: absolute;
+  display: block;
   pointer-events: none;
 }
 
-.live2dStudyCompanionSpineCanvas {
-  position: absolute;
-  inset: 0;
-  width: min(184px, 42vw);
-  height: 220px;
+.live2dStudyCompanionSkeletonSlot {
   pointer-events: none;
 }
 
-.live2dStudyCompanionSpineFallback {
+.live2dStudyCompanionSkeletonShadow {
+  left: 42px;
+  right: 42px;
+  bottom: 2px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.14);
+  transform: scaleX(0.88);
+}
+
+.live2dStudyCompanionSkeletonBone.torso {
+  left: 47px;
+  bottom: 44px;
+  width: 90px;
+  height: 78px;
+  border-radius: 34px 34px 18px 18px;
+  background: #ffd0b8;
+  transform: rotate(calc(var(--skeleton-body-z) + var(--skeleton-feedback-body-z)));
+  transform-origin: 50% 86%;
+}
+
+.live2dStudyCompanionSkeletonSlot.clothes {
+  left: 49px;
+  bottom: 51px;
+  width: 86px;
+  height: 68px;
+  border-radius: 30px 30px 16px 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(214, 164, 106, 0.28) 0 2px, transparent 2px 8px),
+    linear-gradient(180deg, #fff8e8 0%, #f5ead0 100%);
+  border: 1px solid rgba(165, 122, 77, 0.42);
+  transform: rotate(calc(var(--skeleton-body-z) + var(--skeleton-feedback-body-z)));
+  transform-origin: 50% 86%;
+}
+
+.live2dStudyCompanionSkeletonSlot.clothes::before {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
+  left: 50%;
+  top: 5px;
+  width: 22px;
+  height: 25px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #edf5e5, #b8c992);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.live2dStudyCompanionSkeletonSlot.skirt {
+  left: 43px;
+  bottom: 31px;
+  width: 98px;
+  height: 30px;
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 4px, transparent 4px 13px),
+    linear-gradient(180deg, #27395f, #17264a);
+  transform: rotate(var(--skeleton-body-z));
+  transform-origin: 50% 0;
+}
+
+.live2dStudyCompanionSkeletonBone.leftArm,
+.live2dStudyCompanionSkeletonBone.rightArm {
+  bottom: 72px;
+  width: 52px;
+  height: 15px;
+  border-radius: 999px;
+  background: #ffd0b8;
+  transform-origin: 86% 50%;
+}
+
+.live2dStudyCompanionSkeletonBone.leftArm {
+  left: 16px;
+  transform: rotate(var(--skeleton-left-arm-z));
+}
+
+.live2dStudyCompanionSkeletonBone.rightArm {
+  right: 16px;
+  transform: scaleX(-1) rotate(var(--skeleton-right-arm-z));
+}
+
+.live2dStudyCompanionSkeletonBone.leftLeg,
+.live2dStudyCompanionSkeletonBone.rightLeg {
+  bottom: 12px;
+  width: 17px;
+  height: 42px;
+  border-radius: 12px;
+  background: #ffd0b8;
+  transform-origin: 50% 0;
+}
+
+.live2dStudyCompanionSkeletonBone.leftLeg {
+  left: 73px;
+  transform: rotate(var(--skeleton-left-leg-z));
+}
+
+.live2dStudyCompanionSkeletonBone.rightLeg {
+  right: 73px;
+  transform: rotate(var(--skeleton-right-leg-z));
+}
+
+.live2dStudyCompanionSkeletonSlot.leftShoe,
+.live2dStudyCompanionSkeletonSlot.rightShoe {
+  bottom: 4px;
+  width: 25px;
+  height: 12px;
+  border-radius: 12px 12px 8px 8px;
+  background: linear-gradient(180deg, #8d5435, #5c3224);
+}
+
+.live2dStudyCompanionSkeletonSlot.leftShoe {
+  left: 68px;
+  transform: rotate(var(--skeleton-left-leg-z));
+}
+
+.live2dStudyCompanionSkeletonSlot.rightShoe {
+  right: 68px;
+  transform: rotate(var(--skeleton-right-leg-z));
+}
+
+.live2dStudyCompanionSkeletonBone.head {
+  left: 34px;
+  top: 6px;
+  width: 116px;
+  height: 130px;
+  transform: translate(var(--skeleton-head-x), var(--skeleton-head-y)) rotate(var(--skeleton-head-z));
+  transform-origin: 50% 80%;
+}
+
+.live2dStudyCompanionSkeletonHairBack {
+  inset: 4px 5px 0;
+  border-radius: 58px 58px 48px 48px;
+  background: linear-gradient(160deg, #ffa2b8 0%, #f37fa1 55%, #c95f86 100%);
+}
+
+.live2dStudyCompanionSkeletonFace {
+  left: 15px;
+  top: 25px;
+  width: 86px;
+  height: 91px;
+  border-radius: 42px 42px 38px 38px;
+  background: radial-gradient(circle at 50% 64%, #ffd8c5 0 58%, #ffc7b2 100%);
+  box-shadow: inset 0 -6px 14px rgba(188, 103, 82, 0.15);
+}
+
+.live2dStudyCompanionSkeletonHairBang {
+  top: 11px;
+  width: 32px;
+  height: 43px;
+  border-radius: 20px 20px 22px 22px;
+  background: linear-gradient(180deg, #ffb1c4, #ed7ea0);
+}
+
+.live2dStudyCompanionSkeletonHairBang.left {
+  left: 20px;
+  transform: rotate(22deg);
+}
+
+.live2dStudyCompanionSkeletonHairBang.center {
+  left: 42px;
+  width: 34px;
+  transform: rotate(2deg);
+}
+
+.live2dStudyCompanionSkeletonHairBang.right {
+  right: 20px;
+  transform: rotate(-22deg);
+}
+
+.live2dStudyCompanionSkeletonBrow {
+  top: 58px;
+  width: 19px;
+  height: 4px;
+  border-radius: 999px;
+  background: #8d5062;
+  transform: rotate(var(--skeleton-brow-z));
+}
+
+.live2dStudyCompanionSkeletonBrow.left {
+  left: 35px;
+}
+
+.live2dStudyCompanionSkeletonBrow.right {
+  right: 35px;
+}
+
+.live2dStudyCompanionSkeletonEye {
+  top: 67px;
+  width: 18px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 38% 28%, rgba(255, 255, 255, 0.95) 0 14%, transparent 15%),
+    radial-gradient(circle at 52% 58%, #d04a64 0 18%, #82264b 42%, #341b37 80%);
+  transform: scaleY(var(--skeleton-eye-open));
+  transform-origin: 50% 50%;
+  animation: live2dStudyCompanionBlink 5.8s ease-in-out infinite;
+}
+
+.live2dStudyCompanionSkeletonEye.left {
+  left: 35px;
+}
+
+.live2dStudyCompanionSkeletonEye.right {
+  right: 35px;
+}
+
+.live2dStudyCompanionSkeletonMouth {
+  left: 50%;
+  top: 96px;
+  width: 25px;
+  height: calc(4px + var(--skeleton-mouth-open));
+  border-bottom: 3px solid #9d3446;
+  border-radius: 0 0 var(--skeleton-mouth-form) var(--skeleton-mouth-form);
+  transform: translateX(-50%);
+}
+
+.live2dStudyCompanionSkeletonSlot.accessories {
+  left: 28px;
+  top: 63px;
+  width: 60px;
+  height: 22px;
+  border-top: 3px solid #783a4e;
+}
+
+.live2dStudyCompanionSkeletonSlot.accessories::before,
+.live2dStudyCompanionSkeletonSlot.accessories::after {
+  position: absolute;
+  top: -6px;
+  width: 22px;
+  height: 18px;
+  border: 3px solid #783a4e;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  content: "";
+}
+
+.live2dStudyCompanionSkeletonSlot.accessories::before {
+  left: 0;
+}
+
+.live2dStudyCompanionSkeletonSlot.accessories::after {
+  right: 0;
+}
+
+.live2dStudyCompanionSkeletonSlot.headwear {
+  left: 12px;
+  top: 1px;
+  width: 92px;
+  height: 39px;
+  border-radius: 48px 48px 14px 14px;
+  background: linear-gradient(180deg, #ffe66d, #ffc83d);
+  border: 2px solid rgba(174, 128, 42, 0.4);
+  transform: rotate(-3deg);
+}
+
+.live2dStudyCompanionSkeletonSlot.headwear::after {
+  position: absolute;
+  left: 45px;
+  bottom: -4px;
+  width: 48px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffdf62;
+  content: "";
 }
 
 .live2dStudyCompanionBody,
@@ -9917,6 +10205,16 @@ section {
   .live2dStudyCompanionEyelid,
   .live2dStudyCompanionMouth,
   .live2dStudyCompanionBrow) {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  :where(
+  .live2dStudyCompanionSkeletonRole,
+  .live2dStudyCompanionSkeletonBone,
+  .live2dStudyCompanionSkeletonEye,
+  .live2dStudyCompanionSkeletonSlot) {
     animation: none;
     transition: none;
     transform: none;

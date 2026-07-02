@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { EyeInvisibleOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select } from 'antd';
 import type { Widget } from 'l2d-widget';
-import { SpineStudyCompanion } from './SpineStudyCompanion';
+import { SkeletalStudyCompanion } from './SkeletalStudyCompanion';
 
 type CompanionFeedback = 'correct' | 'wrong' | 'idle';
 type CompanionPose = 'idle' | 'cheer' | 'correct' | 'thinking';
@@ -14,7 +14,7 @@ type CompanionOutfit = {
   id: string;
   label: string;
   pathPrefix: string;
-  type: 'layered' | 'static' | 'live2d' | 'spine';
+  type: 'skeleton' | 'layered' | 'static' | 'live2d';
 };
 type Live2DWidgetWithCanvas = Widget & {
   l2d: {
@@ -34,10 +34,11 @@ const LIVE2D_MODEL_PATH = '/live2d/shizuku/assets/shizuku.model.json';
 const COMPANION_VISIBLE_STORAGE_KEY = 'xqq-study.live2d-companion-visible';
 const COMPANION_OUTFIT_STORAGE_KEY = 'xqq-study.live2d-companion-outfit';
 const COMPANION_OUTFIT_STORAGE_VERSION_KEY = 'xqq-study.live2d-companion-outfit-version';
-const COMPANION_OUTFIT_STORAGE_VERSION = 'layered-default-v1';
+const COMPANION_OUTFIT_STORAGE_VERSION = 'open-skeleton-default-v1';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
-const SPINE_COMPANION_OUTFIT_ID = 'spine-study-companion';
-const DEFAULT_COMPANION_OUTFIT_ID = 'layered-study-companion';
+const SKELETAL_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';
+const DEFAULT_COMPANION_OUTFIT_ID = 'open-skeleton-study-companion';
+const LAYERED_COMPANION_OUTFIT_ID = 'layered-study-companion';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_PARAMETER_CSS_VARIABLES: Record<CompanionParameterKey, string> = {
   eyeOpen: '--companion-eye-open',
@@ -56,6 +57,12 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
 };
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: DEFAULT_COMPANION_OUTFIT_ID,
+  label: '开源骨骼换装',
+  pathPrefix: '',
+  type: 'skeleton',
+};
+const LAYERED_COMPANION_OUTFIT: CompanionOutfit = {
+  id: LAYERED_COMPANION_OUTFIT_ID,
   label: '分层角色',
   pathPrefix: '',
   type: 'layered',
@@ -68,6 +75,7 @@ const STATIC_COMPANION_OUTFIT: CompanionOutfit = {
 };
 const COMPANION_OUTFITS: CompanionOutfit[] = [
   DEFAULT_COMPANION_OUTFIT,
+  LAYERED_COMPANION_OUTFIT,
   STATIC_COMPANION_OUTFIT,
   {
     id: 'spring',
@@ -104,12 +112,6 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     label: '睡衣',
     pathPrefix: '/live2d/study-companion/outfits/pajamas/q-companion',
     type: 'static',
-  },
-  {
-    id: SPINE_COMPANION_OUTFIT_ID,
-    label: 'Spine 骨骼换装',
-    pathPrefix: '',
-    type: 'spine',
   },
   {
     id: LIVE2D_COMPANION_OUTFIT_ID,
@@ -158,7 +160,6 @@ export function Live2DStudyCompanion({
   const [isVisible, setIsVisible] = useState(() => readBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, true));
   const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
   const [isLive2DReady, setIsLive2DReady] = useState(false);
-  const [isSpineReady, setIsSpineReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
   const selectedOutfit = useMemo<CompanionOutfit>(
     () => COMPANION_OUTFITS.find((outfit) => outfit.id === selectedOutfitId) ?? DEFAULT_COMPANION_OUTFIT,
@@ -194,9 +195,6 @@ export function Live2DStudyCompanion({
     writeTextStorage(COMPANION_OUTFIT_STORAGE_KEY, selectedOutfit.id);
     writeTextStorage(COMPANION_OUTFIT_STORAGE_VERSION_KEY, COMPANION_OUTFIT_STORAGE_VERSION);
     setImageFallbackKey((currentKey) => currentKey + 1);
-    if (selectedOutfit.type !== 'spine') {
-      setIsSpineReady(false);
-    }
   }, [selectedOutfit.id, selectedOutfit.type]);
 
   useEffect(() => {
@@ -273,23 +271,13 @@ export function Live2DStudyCompanion({
     <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
       <div className="live2dStudyCompanionTip">{companionMessage}</div>
       <div className="live2dStudyCompanionCanvas">
-        {selectedOutfit.type === 'spine' ? (
-          <div className="live2dStudyCompanionSpineLayer">
-            <SpineStudyCompanion
-              pose={companionPose}
-              onReady={() => setIsSpineReady(true)}
-              onFallback={() => setIsSpineReady(false)}
-            />
-            {!isSpineReady ? (
-              <div className="live2dStudyCompanionSpineFallback">
-                <LayeredStudyCompanion
-                  action={companionAction}
-                  expression={companionExpression}
-                  parameters={companionParameters}
-                />
-              </div>
-            ) : null}
-          </div>
+        {selectedOutfit.type === 'skeleton' ? (
+          <SkeletalStudyCompanion
+            action={companionAction}
+            expression={companionExpression}
+            parameters={companionParameters}
+            pose={companionPose}
+          />
         ) : selectedOutfit.type === 'layered' || (selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID && !isLive2DReady) ? (
           <LayeredStudyCompanion
             action={companionAction}
@@ -539,7 +527,7 @@ function readOutfitStorage(): string {
   try {
     const storedValue = window.localStorage.getItem(COMPANION_OUTFIT_STORAGE_KEY);
     const storedVersion = window.localStorage.getItem(COMPANION_OUTFIT_STORAGE_VERSION_KEY);
-    if (storedVersion !== COMPANION_OUTFIT_STORAGE_VERSION && storedValue === STATIC_COMPANION_OUTFIT.id) {
+    if (storedVersion !== COMPANION_OUTFIT_STORAGE_VERSION) {
       return DEFAULT_COMPANION_OUTFIT_ID;
     }
     return storedValue && COMPANION_OUTFITS.some((outfit) => outfit.id === storedValue)
