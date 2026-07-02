@@ -712,6 +712,7 @@ class MemoryRepository implements StudyRepository {
     });
     const studyLoopInput = {
       dailyQuestionGoal: plan.dailyGoal,
+      targetScore: plan.targetScore,
       remainingDays,
       unattemptedCount,
       wrongCount,

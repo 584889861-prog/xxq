@@ -36,7 +36,7 @@ describe('classification', () => {
       buildHeuristicClassification(questionBank.questions).map((item) => [item.questionNumber, item]),
     );
 
-    expect(classificationByQuestionNumber.get(1)?.chapter).toBe('企业网络安全综合案例');
+    expect(classificationByQuestionNumber.get(1)?.chapter).toBe('IPSec VPN 技术与应用');
     expect(classificationByQuestionNumber.get(7)?.chapter).toBe('防火墙流量管理');
     expect(classificationByQuestionNumber.get(48)?.chapter).toBe('网络接入控制');
     expect(classificationByQuestionNumber.get(780)?.chapter).toBe('应急响应');

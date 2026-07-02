@@ -163,7 +163,7 @@ describe('api', () => {
     ]));
     expect(response.body.knowledgePoints[0]).toEqual(expect.objectContaining({
       knowledgePoint: 'IPSec核心概念',
-      chapter: 'VPN 与密码学隧道',
+      chapter: 'IPSec VPN 技术与应用',
       examWeightPercent: 13,
       questionCount: 1,
       weakQuestionCount: 1,
@@ -910,8 +910,8 @@ describe('api', () => {
       actionMode: 'unattempted',
       status: 'pending',
     }));
-    expect(todayResponse.body.task.isSprintMode).toBe(false);
-    expect(todayResponse.body.task.sprintPlan.isActive).toBe(false);
+    expect(todayResponse.body.task.isSprintMode).toBe(true);
+    expect(todayResponse.body.task.sprintPlan.isActive).toBe(true);
     expect(todayResponse.body.task.forgettingReminderPlan.items.map((item: { key: string }) => item.key)).toEqual([
       'due-review',
       'high-frequency-wrong-streak',
@@ -1103,6 +1103,7 @@ describe('api', () => {
   it('builds sprint strategy by compressing low-value new questions', () => {
     const sprintPlan = buildStudySprintPlan({
       dailyQuestionGoal: 100,
+      targetScore: 88,
       remainingDays: 5,
       todayDueCount: 18,
       unattemptedCount: 800,

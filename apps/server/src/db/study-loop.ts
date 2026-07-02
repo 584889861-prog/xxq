@@ -13,6 +13,7 @@ import type {
 
 export interface StudyLoopInput {
   dailyQuestionGoal: number;
+  targetScore: number;
   remainingDays: number;
   unattemptedCount: number;
   wrongCount: number;
@@ -328,7 +329,7 @@ export function buildStudySprintPlan(input: StudyLoopInput): StudySprintPlan {
       cramPackGoal: 0,
       mockExamGoal: 0,
       compressedLowValueCount: 0,
-      summary: `距离考试还有 ${input.remainingDays} 天，暂未进入考前 7 天冲刺模式。`,
+      summary: `距离考试还有 ${input.remainingDays} 天，目标 ${input.targetScore} 分，暂未进入考前 7 天冲刺模式。`,
       items: [],
     };
   }
@@ -352,7 +353,7 @@ export function buildStudySprintPlan(input: StudyLoopInput): StudySprintPlan {
     cramPackGoal,
     mockExamGoal,
     compressedLowValueCount,
-    summary: `距离考试 ${input.remainingDays} 天，已自动进入冲刺模式：压缩普通新题到 ${adjustedNewQuestionGoal} 道，优先错题、高频、模考和必背题。`,
+    summary: `距离考试 ${input.remainingDays} 天，目标 ${input.targetScore} 分，已自动进入冲刺模式：压缩普通新题到 ${adjustedNewQuestionGoal} 道，优先错题、高频、模考和必背题。`,
     items: [
       {
         key: 'sprint-wrong',

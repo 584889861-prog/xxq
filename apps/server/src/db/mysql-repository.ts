@@ -1163,6 +1163,7 @@ class MySqlRepository implements StudyRepository {
     });
     const studyLoopInput = {
       dailyQuestionGoal: plan.dailyGoal,
+      targetScore: plan.targetScore,
       remainingDays,
       unattemptedCount,
       wrongCount,
