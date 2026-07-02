@@ -69,6 +69,21 @@ export type PracticeLimitKey = 'defaultBatchSize' | 'wrongFavoriteMax' | 'cramPa
 
 export const QUESTION_TYPE_VALUES = ['判断', '单选', '多选', '填空', '拖拽', '连线'] as const;
 export type QuestionType = (typeof QUESTION_TYPE_VALUES)[number];
+export const PRACTICE_QUESTION_TYPE_ORDER = ['单选', '多选', '填空', '判断', '拖拽', '连线'] as const satisfies readonly QuestionType[];
+
+const UNKNOWN_PRACTICE_QUESTION_TYPE_ORDER = Number.MAX_SAFE_INTEGER;
+const PRACTICE_QUESTION_TYPE_ORDER_MAP = new Map<string, number>(
+  PRACTICE_QUESTION_TYPE_ORDER.map((questionType, questionTypeIndex) => [questionType, questionTypeIndex]),
+);
+
+export function getPracticeQuestionTypeOrder(questionType: string): number {
+  return PRACTICE_QUESTION_TYPE_ORDER_MAP.get(questionType) ?? UNKNOWN_PRACTICE_QUESTION_TYPE_ORDER;
+}
+
+export function comparePracticeQuestionTypes(leftQuestionType: string, rightQuestionType: string): number {
+  const orderDifference = getPracticeQuestionTypeOrder(leftQuestionType) - getPracticeQuestionTypeOrder(rightQuestionType);
+  return orderDifference !== 0 ? orderDifference : leftQuestionType.localeCompare(rightQuestionType, 'zh-Hans-CN');
+}
 
 export const DEFAULT_EXAM_QUESTION_TYPE_POINTS: Record<QuestionType, number> = {
   判断: 1,

@@ -1,6 +1,6 @@
 
 import { Button, Checkbox, Collapse, Descriptions, Image, Input, Radio, Tag } from 'antd';
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactElement, type ReactNode, type WheelEvent } from 'react';
 import type { QuestionImage, StudyQuestion } from '../api/client';
 import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
@@ -30,6 +30,15 @@ const FALLBACK_EXPLANATION_DESCRIPTION = '题库暂未提供人工文字解析�
 const IMAGE_REFERENCE_EXPLANATION_DESCRIPTION = '本题包含图片参考，需要结合图片中的配置、拓扑或题干条件一起核对。';
 const EMPTY_SELECTED_ANSWER_LABEL = '未作答';
 const EMPTY_INLINE_IMAGE_PREVIEW_SRC = '';
+const QUESTION_IMAGE_PREVIEW_ROOT_CLASS_NAME = 'questionImagePreview';
+const QUESTION_IMAGE_PREVIEW_WHEEL_BOUNDARY_CLASS_NAME = 'questionImagePreviewWheelBoundary';
+const QUESTION_STEM_TRAILING_METADATA_MAX_STRIP_PASSES = 16;
+const QUESTION_STEM_TRAILING_METADATA_BOUNDARY_PATTERN = String.raw`(?<prefix>^|[\s\u00a0·,，、;；|/／:：?？!！])`;
+const QUESTION_STEM_TRAILING_METADATA_CLOSING_TAG_PATTERN = String.raw`(?<trailingTags>(?:\s*</(?:span|em|strong|b|small|p|div|section)>\s*)*)`;
+const QUESTION_STEM_TRAILING_SEPARATOR_PATTERN = new RegExp(
+  String.raw`[\s\u00a0·,，、;；|/／-]+${QUESTION_STEM_TRAILING_METADATA_CLOSING_TAG_PATTERN}$`,
+  'u'
+);
 const EXPLANATION_SECTION_TITLE_PATTERN = /^(考点|选项区别|为什么这样选|记忆方法|易错点)：\s*(.*)$/u;
 const EXPLANATION_LINE_LEAD_PATTERN = /^([^：]{1,14})：(.*)$/u;
 
@@ -70,6 +79,8 @@ export function QuestionViewer({
     : null;
   const referenceAnswer = resolveQuestionReferenceAnswer(question);
   const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
+  const questionStemHtml = stripQuestionStemTrailingMetadata(question.questionHtml || question.question, question);
+  const visibleQuestionTags = createVisibleQuestionTags(question);
   const shouldShowAnswerBox = (showAnswerPanel ?? answered) && (
     shouldShowAnswerContent
     || shouldShowExplanationContent
@@ -89,7 +100,7 @@ export function QuestionViewer({
       {shouldShowQuestionContent ? (
         <HtmlContentWithImages
           className="questionText"
-          html={question.questionHtml || question.question}
+          html={questionStemHtml}
           images={question.images.filter((image) => image.field === 'questionHtml')}
         />
       ) : (
@@ -110,10 +121,11 @@ export function QuestionViewer({
       ) : (
         <div className="maskedBlock">选项已遮挡</div>
       )}
-      <div className="tagLine">
-        <span>{question.knowledgePoint}</span>
-        {question.tags.map((tag) => <em key={tag}>{tag}</em>)}
-      </div>
+      {visibleQuestionTags.length > 0 && (
+        <div className="tagLine">
+          {visibleQuestionTags.map((tag) => <em key={tag}>{tag}</em>)}
+        </div>
+      )}
       {shouldShowAnswerBox && (
         <QuestionAnswerPanel
           question={question}
@@ -127,6 +139,76 @@ export function QuestionViewer({
       )}
     </article>
   );
+}
+
+export function stripQuestionStemTrailingMetadata(
+  rawHtml: string,
+  question: Pick<StudyQuestion, 'chapter' | 'difficulty' | 'knowledgePoint' | 'source' | 'tags' | 'type'>,
+): string {
+  let cleanedHtml = rawHtml.trim();
+  if (!cleanedHtml) {
+    return cleanedHtml;
+  }
+
+  const metadataValues = createQuestionStemTrailingMetadataValues(question);
+  for (let stripPassIndex = 0; stripPassIndex < QUESTION_STEM_TRAILING_METADATA_MAX_STRIP_PASSES; stripPassIndex += 1) {
+    const nextHtml = stripQuestionStemTrailingMetadataOnce(cleanedHtml, metadataValues);
+    if (nextHtml === cleanedHtml) {
+      return cleanedHtml;
+    }
+    cleanedHtml = nextHtml;
+  }
+
+  return cleanedHtml;
+}
+
+function stripQuestionStemTrailingMetadataOnce(html: string, metadataValues: string[]): string {
+  for (const metadataValue of metadataValues) {
+    const metadataPattern = new RegExp(
+      `${QUESTION_STEM_TRAILING_METADATA_BOUNDARY_PATTERN}${escapeRegExp(metadataValue)}${QUESTION_STEM_TRAILING_METADATA_CLOSING_TAG_PATTERN}$`,
+      'u'
+    );
+    const strippedHtml = html.replace(metadataPattern, (...replaceArguments: unknown[]) => {
+      const groups = replaceArguments[replaceArguments.length - 1] as { prefix?: string; trailingTags?: string } | undefined;
+      return `${groups?.prefix ?? ''}${groups?.trailingTags ?? ''}`;
+    });
+    if (strippedHtml !== html) {
+      return stripQuestionStemTrailingSeparator(strippedHtml.trim());
+    }
+  }
+
+  return html;
+}
+
+function stripQuestionStemTrailingSeparator(html: string): string {
+  return html.replace(QUESTION_STEM_TRAILING_SEPARATOR_PATTERN, (...replaceArguments: unknown[]) => {
+    const groups = replaceArguments[replaceArguments.length - 1] as { trailingTags?: string } | undefined;
+    return groups?.trailingTags ?? '';
+  }).trim();
+}
+
+function createQuestionStemTrailingMetadataValues(
+  question: Pick<StudyQuestion, 'chapter' | 'difficulty' | 'knowledgePoint' | 'source' | 'tags' | 'type'>,
+): string[] {
+  return Array.from(new Set([
+    question.type,
+    question.knowledgePoint,
+    question.difficulty,
+    question.source,
+    question.chapter,
+    ...question.tags,
+  ]
+    .map((metadataValue) => metadataValue.trim())
+    .filter(Boolean)))
+    .sort((leftValue, rightValue) => rightValue.length - leftValue.length);
+}
+
+function createVisibleQuestionTags(question: StudyQuestion): string[] {
+  return Array.from(new Set(question.tags.map((tag) => tag.trim()).filter(Boolean)));
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 }
 
 export function QuestionAnswerPanel({
@@ -429,10 +511,13 @@ function HtmlContentWithImages({ className, html, images }: { className?: string
       {previewImageSrc && (
         <Image
           className="inlineImagePreviewController"
+          wrapperClassName="inlineImagePreviewController"
           src={previewImageSrc}
           preview={{
             visible: Boolean(previewImageSrc),
             src: previewImageSrc,
+            rootClassName: QUESTION_IMAGE_PREVIEW_ROOT_CLASS_NAME,
+            imageRender: renderQuestionImagePreviewNode,
             onVisibleChange: (visible) => {
               if (!visible) {
                 setPreviewImageSrc(EMPTY_INLINE_IMAGE_PREVIEW_SRC);
@@ -451,7 +536,12 @@ function ImageGallery({ images }: { images: QuestionImage[] }) {
   }
 
   return (
-    <Image.PreviewGroup>
+    <Image.PreviewGroup
+      preview={{
+        rootClassName: QUESTION_IMAGE_PREVIEW_ROOT_CLASS_NAME,
+        imageRender: renderQuestionImagePreviewNode,
+      }}
+    >
       <div className="imageGallery">
         <span className="imageGalleryHint">点击图片放大查看</span>
         {images.map((image) => (
@@ -460,6 +550,19 @@ function ImageGallery({ images }: { images: QuestionImage[] }) {
       </div>
     </Image.PreviewGroup>
   );
+}
+
+function renderQuestionImagePreviewNode(originalNode: ReactElement): ReactElement {
+  return (
+    <div className={QUESTION_IMAGE_PREVIEW_WHEEL_BOUNDARY_CLASS_NAME} onWheel={stopQuestionImagePreviewWheel}>
+      {originalNode}
+    </div>
+  );
+}
+
+function stopQuestionImagePreviewWheel(event: WheelEvent<HTMLDivElement>) {
+  event.preventDefault();
+  event.stopPropagation();
 }
 
 function htmlContainsImage(html: string, image: QuestionImage): boolean {

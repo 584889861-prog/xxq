@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { compareCoursewareChapterNames } from '@xqq-study/shared';
+import { compareCoursewareChapterNames, comparePracticeQuestionTypes } from '@xqq-study/shared';
 import { buildHeuristicClassification } from '../core/classification.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
@@ -349,9 +349,7 @@ class MemoryRepository implements StudyRepository {
         selectedQuestions = selectedQuestions.filter((question) => question.state.mastery !== '掌握');
       }
       if (input.mode === 'sequential') {
-        selectedQuestions = [...selectedQuestions].sort((leftQuestion, rightQuestion) => {
-          return leftQuestion.questionNumber - rightQuestion.questionNumber;
-        });
+        selectedQuestions = [...selectedQuestions].sort(compareSequentialPracticeQuestions);
       }
       if (input.mode === 'random' || input.mode === 'highFrequency' || input.mode === 'highFrequencyWrong' || input.mode === 'reviewDue' || input.mode === 'reviewSoon') {
         selectedQuestions = shuffleQuestions(selectedQuestions);
@@ -1497,6 +1495,11 @@ class MemoryRepository implements StudyRepository {
 
 function shuffleQuestions<T>(questions: T[]): T[] {
   return [...questions].sort(() => Math.random() - 0.5);
+}
+
+function compareSequentialPracticeQuestions(leftQuestion: StudyQuestion, rightQuestion: StudyQuestion): number {
+  return comparePracticeQuestionTypes(leftQuestion.type, rightQuestion.type)
+    || leftQuestion.questionNumber - rightQuestion.questionNumber;
 }
 
 function toRate(correctCount: number, totalCount: number): number {

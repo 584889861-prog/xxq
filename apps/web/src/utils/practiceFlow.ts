@@ -39,7 +39,7 @@ const QUESTION_ANSWER_ONLY_PANEL_KEYS = [ANSWER_PANEL_KEY];
 export const PRACTICE_FILTER_ALL_VALUE = 'all';
 const WRONG_ANSWER_AUTO_REVEAL_STATE: WrongAnswerAutoRevealState = {
   shouldRevealAnswer: true,
-  shouldRevealExplanation: false,
+  shouldRevealExplanation: true,
   shouldOpenAnswerDrawer: false,
 };
 const CORRECT_ANSWER_AUTO_ADVANCE_DELAY_MS = 0;
@@ -53,6 +53,15 @@ const PROGRESS_RESET_FILTERED_PRACTICE_MODES = new Set<PracticeMode>([
   'reviewSoon',
   'cramPack',
 ]);
+const PRACTICE_QUESTION_TYPE_ACCENT_CLASS_NAMES = new Map<string, string>([
+  ['单选', 'typeSingleChoice'],
+  ['多选', 'typeMultipleChoice'],
+  ['填空', 'typeFillBlank'],
+  ['判断', 'typeTrueFalse'],
+  ['拖拽', 'typeDrag'],
+  ['连线', 'typeConnect'],
+]);
+const PRACTICE_QUESTION_TYPE_FALLBACK_ACCENT_CLASS_NAME = 'typeOther';
 
 export function createPracticeProgressResetRestartExtra(input: {
   currentQuestionIds: number[];
@@ -143,6 +152,10 @@ export function normalizePracticeTypeFilterValues(value: unknown): string[] {
 
 export function isQuestionTypeVisibleByPracticeTypeFilters(questionType: string, activeTypeFilters: string[]): boolean {
   return activeTypeFilters.length === 0 || activeTypeFilters.includes(questionType);
+}
+
+export function getPracticeQuestionTypeAccentClassName(questionType: string): string {
+  return PRACTICE_QUESTION_TYPE_ACCENT_CLASS_NAMES.get(questionType) ?? PRACTICE_QUESTION_TYPE_FALLBACK_ACCENT_CLASS_NAME;
 }
 
 export function createPracticeTypeFilterSummary(activeTypeFilters: string[]): string | null {

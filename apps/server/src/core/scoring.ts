@@ -1,6 +1,15 @@
 import type { JudgementResult, NormalizedAnswer, QuestionType } from './types.js';
 
 const MAPPING_ANSWER_PATTERN = /^[A-Z]+-\d+$/i;
+const COMPACT_MULTIPLE_CHOICE_ANSWER_PATTERN = /^[A-Z]{2,}$/i;
+const TRUE_FALSE_ANSWER_ALIASES = new Map<string, string>([
+  ['A', '对'],
+  ['B', '错'],
+  ['正确', '对'],
+  ['错误', '错'],
+  ['对', '对'],
+  ['错', '错'],
+]);
 const FILL_ANSWER_EQUIVALENT_TEXTS: ReadonlyArray<readonly [string, string]> = [
   ['模版', '模板'],
 ];
@@ -35,7 +44,7 @@ export function normalizeAnswerValues(questionType: QuestionType, answerValues: 
       .map((answerValue) => normalizeSingleValue(questionType, answerValue))
       .filter((answerValue) => answerValue.length > 0)
     : answerValues
-      .flatMap((answerValue) => splitAnswerValue(answerValue))
+      .flatMap((answerValue) => splitAnswerValue(questionType, answerValue))
       .map((answerValue) => normalizeSingleValue(questionType, answerValue))
       .filter((answerValue) => answerValue.length > 0);
 
@@ -46,7 +55,7 @@ export function normalizeAnswerValues(questionType: QuestionType, answerValues: 
   return flattenedAnswers.slice(0, 1);
 }
 
-function splitAnswerValue(answerValue: string): string[] {
+function splitAnswerValue(questionType: QuestionType, answerValue: string): string[] {
   const trimmedAnswer = answerValue.trim();
   if (trimmedAnswer.length === 0) {
     return [];
@@ -56,20 +65,27 @@ function splitAnswerValue(answerValue: string): string[] {
     return [trimmedAnswer];
   }
 
-  return trimmedAnswer.split(/[，,、\s]+/u);
+  const separatedAnswers = trimmedAnswer.split(/[，,、\s]+/u).filter((separatedAnswer) => separatedAnswer.length > 0);
+  if (questionType === '多选') {
+    return separatedAnswers.flatMap(splitCompactMultipleChoiceAnswer);
+  }
+
+  return separatedAnswers;
+}
+
+function splitCompactMultipleChoiceAnswer(answerValue: string): string[] {
+  if (!COMPACT_MULTIPLE_CHOICE_ANSWER_PATTERN.test(answerValue)) {
+    return [answerValue];
+  }
+
+  return Array.from(answerValue);
 }
 
 function normalizeSingleValue(questionType: QuestionType, answerValue: string): string {
   const compactValue = answerValue.trim().replace(/\s+/gu, '');
 
   if (questionType === '判断') {
-    if (compactValue === '正确') {
-      return '对';
-    }
-    if (compactValue === '错误') {
-      return '错';
-    }
-    return compactValue;
+    return normalizeTrueFalseValue(compactValue);
   }
 
   if (questionType === '填空') {
@@ -77,6 +93,10 @@ function normalizeSingleValue(questionType: QuestionType, answerValue: string): 
   }
 
   return compactValue.toUpperCase();
+}
+
+function normalizeTrueFalseValue(answerValue: string): string {
+  return TRUE_FALSE_ANSWER_ALIASES.get(answerValue.toUpperCase()) ?? answerValue;
 }
 
 function answersEqual(questionType: QuestionType, referenceValues: string[], submittedValues: string[]): boolean {
