@@ -69,7 +69,7 @@ describe('practice settings persistence', () => {
     }, true)).toEqual([
       '每组 30 题',
       '答对自动下一题',
-      '答错显示解析',
+      '答错展开参考答案',
       '自动读题、错题读解析',
     ]);
     expect(createPracticeSettingsSummaryItems({

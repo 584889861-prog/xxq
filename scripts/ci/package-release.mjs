@@ -22,6 +22,7 @@ const REQUIRED_RELEASE_PATHS = [
   'apps/server/dist',
   'apps/web/package.json',
   'apps/web/dist',
+  'data/classified/question-classification.json',
   'packages/shared/package.json',
   'packages/shared/dist',
   'deploy',

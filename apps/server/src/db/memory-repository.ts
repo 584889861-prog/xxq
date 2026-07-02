@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { compareCoursewareChapterNames } from '@xqq-study/shared';
 import { buildHeuristicClassification } from '../core/classification.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
@@ -220,7 +221,9 @@ class MemoryRepository implements StudyRepository {
     }
 
     return {
-      chapters: [...chapterMap.values()].map((chapterStats) => ({
+      chapters: [...chapterMap.values()].sort((leftChapter, rightChapter) => (
+        compareCoursewareChapterNames(leftChapter.name, rightChapter.name)
+      )).map((chapterStats) => ({
         name: chapterStats.name,
         questionCount: chapterStats.questionCount,
         answered: chapterStats.answered,

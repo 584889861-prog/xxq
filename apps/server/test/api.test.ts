@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { COURSEWARE_CHAPTERS } from '@xqq-study/shared';
 import { createApp } from '../src/app.js';
 import { createMemoryRepository } from '../src/db/memory-repository.js';
 import { buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudySprintPlan, createFutureLocalDateKey } from '../src/db/study-loop.js';
@@ -155,6 +156,27 @@ describe('api', () => {
       snippet: expect.any(String),
     }));
     expect(JSON.stringify(response.body)).not.toContain('D:\\');
+  });
+
+  it('returns chapter categories in courseware order', async () => {
+    const unsortedRepository = await createMemoryRepository({
+      username: 'admin',
+      password: 'secret-pass',
+      questions: [TEST_QUESTIONS[1]!, TEST_QUESTIONS[0]!],
+    });
+    const app = createApp({ repository: unsortedRepository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const response = await agent.get('/api/banks/1/categories').expect(200);
+
+    expect(response.body.chapters.map((chapter: { name: string }) => chapter.name)).toEqual([
+      'IPSec VPN 技术与应用',
+      '网络接入控制',
+    ]);
+    expect(response.body.chapters.every((chapter: { name: string }) => (
+      COURSEWARE_CHAPTERS.includes(chapter.name as (typeof COURSEWARE_CHAPTERS)[number])
+    ))).toBe(true);
   });
 
   it('serves OpenAPI JSON and Swagger UI', async () => {
@@ -603,7 +625,7 @@ describe('api', () => {
         question: '更新后的 IPSec 真题题干',
         referenceAnswer: 'B',
         explanation: '更新后的解析',
-        chapter: 'VPN 与密码学隧道',
+        chapter: 'IPSec VPN 技术与应用',
         knowledgePoint: 'IPSec 真题编辑知识点',
         difficulty: '困难',
         source: '真题',
@@ -1138,7 +1160,7 @@ describe('api', () => {
 
     const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1, prompt: '为什么选 B？' }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
-    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(200);
     const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
     const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
     const planResponse = await agent
@@ -1213,7 +1235,7 @@ describe('api', () => {
 
     const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
-    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'VPN 与密码学隧道' }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(200);
     const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
     const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
     const planResponse = await agent

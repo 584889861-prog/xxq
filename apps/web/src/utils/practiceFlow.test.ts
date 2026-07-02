@@ -2,10 +2,16 @@ import { describe, expect, it } from 'vitest';
 import type { StudyQuestion } from '../api/client';
 import {
   createMemorizeDefaultSelectedAnswers,
+  createPracticeFilterOptions,
   createPracticeGroupAnswerItems,
   createPracticeProgressResetRestartExtra,
   createQuestionNavigationItems,
+  createQuestionAnswerPanelDefaultActiveKeys,
+  createWrongAnswerAutoRevealState,
+  createPracticeTypeFilterSummary,
   getCorrectAnswerAutoAdvanceDelayMs,
+  isQuestionTypeVisibleByPracticeTypeFilters,
+  normalizePracticeTypeFilterValues,
   resolvePracticeAnswerPresentation,
   shouldAutoSubmitAnswerSelection,
   shouldHandleQuestionNavigationShortcut,
@@ -47,6 +53,24 @@ describe('practice flow helpers', () => {
 
     expect(navigationItems.map((item) => item.question.questionNumber)).toEqual([300, 10]);
     expect(navigationItems.map((item) => item.index)).toEqual([0, 1]);
+  });
+
+  it('sorts chapter filter options in courseware order', () => {
+    const chapterFilterOptions = createPracticeFilterOptions([
+      '网络接入控制',
+      'IPSec VPN 技术与应用',
+      '防火墙高可靠性技术',
+      '网络接入控制',
+      '未知章节',
+    ], '全部章节');
+
+    expect(chapterFilterOptions.map((option) => option.label)).toEqual([
+      '全部章节',
+      '防火墙高可靠性技术 (1)',
+      'IPSec VPN 技术与应用 (1)',
+      '网络接入控制 (2)',
+      '未知章节 (1)',
+    ]);
   });
 
   it('uses persisted answer state when local answer results are not available', () => {
@@ -113,6 +137,22 @@ describe('practice flow helpers', () => {
       isSpeedMode: false,
       questionType: '多选',
     })).toBe(false);
+  });
+
+  it('normalizes multiple question type filters for practice navigation', () => {
+    expect(normalizePracticeTypeFilterValues(['单选', '多选', '单选', 'all', ' '])).toEqual(['单选', '多选']);
+    expect(normalizePracticeTypeFilterValues('all')).toEqual([]);
+  });
+
+  it('matches question types when multiple practice type filters are selected', () => {
+    expect(isQuestionTypeVisibleByPracticeTypeFilters('判断', [])).toBe(true);
+    expect(isQuestionTypeVisibleByPracticeTypeFilters('单选', ['单选', '多选'])).toBe(true);
+    expect(isQuestionTypeVisibleByPracticeTypeFilters('判断', ['单选', '多选'])).toBe(false);
+  });
+
+  it('creates a compact summary for multiple practice type filters', () => {
+    expect(createPracticeTypeFilterSummary([])).toBeNull();
+    expect(createPracticeTypeFilterSummary(['单选', '多选'])).toBe('题型 单选、多选');
   });
 
   it('does not render the range notice as a dismissible status message', () => {
@@ -208,6 +248,19 @@ describe('practice flow helpers', () => {
     });
   });
 
+  it('keeps normal answer reveal from automatically revealing explanation', () => {
+    expect(resolvePracticeAnswerPresentation({
+      isAnswerRevealed: false,
+      isExplanationRevealed: false,
+      isMemorizeMode: false,
+      memorizeDisplayMode: 'questionFirst',
+      shouldShowAnswer: true,
+    })).toEqual({
+      shouldRevealAnswer: true,
+      shouldRevealExplanation: false,
+    });
+  });
+
   it('keeps explicit memorize masks effective after the default reveal', () => {
     expect(resolvePracticeAnswerPresentation({
       isAnswerRevealed: false,
@@ -238,6 +291,22 @@ describe('practice flow helpers', () => {
       isGroupAnswerOverviewOpen: true,
       shouldRevealWrongAnswer: false,
     })).toBe(true);
+  });
+
+  it('reveals only the answer after a wrong answer auto reveal', () => {
+    expect(createWrongAnswerAutoRevealState()).toEqual({
+      shouldRevealAnswer: true,
+      shouldRevealExplanation: false,
+      shouldOpenAnswerDrawer: false,
+    });
+  });
+
+  it('opens only the answer panel when the answer is revealed without explanation', () => {
+    expect(createQuestionAnswerPanelDefaultActiveKeys({
+      isAnswerCorrect: false,
+      shouldRevealAnswer: true,
+      shouldRevealExplanation: false,
+    })).toEqual(['answer']);
   });
 
   it('creates group answer overview items in session order', () => {

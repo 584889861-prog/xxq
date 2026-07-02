@@ -1,97 +1,306 @@
+import { COURSEWARE_CHAPTERS } from '@xqq-study/shared';
 import type { DifficultyLevel, Question, QuestionClassification } from './types.js';
 
-export const CHAPTERS = [
-  '防火墙基础与安全区域',
-  '安全策略与访问控制',
-  '路由选路、NAT 与智能 DNS',
-  'VPN 与密码学隧道',
-  '高可靠性与双机热备',
-  '虚拟系统与资源管理',
-  '带宽管理与 QoS',
-  '身份认证与准入控制',
-  '内容安全与上网行为管控',
-  '入侵防御、漏洞与攻击基础',
-  'DDoS 与流量清洗',
-  'WAF、云安全与安全产品场景',
-  '威胁检测、沙箱与安全联动',
-  '日志审计、主机运维与诊断',
-] as const;
+export const CHAPTERS = COURSEWARE_CHAPTERS;
 
 type ChapterName = (typeof CHAPTERS)[number];
+type ChapterKeyword = string | {
+  term: string;
+  weight: number;
+};
 
 interface ChapterRule {
   chapter: ChapterName;
-  keywords: string[];
+  keywords: ChapterKeyword[];
 }
 
 const CHAPTER_RULES: ChapterRule[] = [
   {
-    chapter: 'VPN 与密码学隧道',
-    keywords: ['IPSec', 'IKE', 'SA', 'AH', 'ESP', 'NAT-T', 'DSVPN', 'SSL VPN', 'L2TP', 'GRE', 'PKI', '证书', 'CA', '加密', '隧道', '传输模式']
+    chapter: '企业网络安全综合案例',
+    keywords: [
+      { term: '企业综合案例', weight: 4 },
+      { term: '企业网络安全综合案例', weight: 4 },
+      { term: '综合案例', weight: 3 },
+      { term: '大型企业网络安全部署', weight: 3 },
+      { term: '企业网络安全方案', weight: 3 },
+      { term: '安全需求', weight: 2 },
+      { term: '方案设计', weight: 2 },
+      { term: '通信网络设计', weight: 2 },
+      { term: '边界区域设计', weight: 2 },
+      { term: '计算环境设计', weight: 2 },
+      { term: '管理中心设计', weight: 2 },
+      '视频业务故障',
+      'ASPF',
+      '故障处理流程'
+    ]
   },
   {
-    chapter: '身份认证与准入控制',
-    keywords: ['Portal', 'MAC认证', 'MAC 认证', '802.1X', '802. 1X', 'NAC', 'AAA', 'RADIUS', 'LDAP', 'AD域', 'Active Directory', 'iMaster', '准入', '认证逃生', '授权VLAN']
+    chapter: '应急响应',
+    keywords: [
+      { term: '应急响应', weight: 4 },
+      { term: 'WannaCry', weight: 4 },
+      { term: 'HiSec Insight', weight: 3 },
+      { term: '态势感知', weight: 3 },
+      { term: '安全事件', weight: 3 },
+      { term: '抑制阶段', weight: 3 },
+      { term: '根除阶段', weight: 3 },
+      { term: '恢复阶段', weight: 3 },
+      { term: '总结阶段', weight: 3 },
+      { term: '检测阶段', weight: 2 },
+      { term: '日志分析', weight: 2 },
+      { term: '溯源取证', weight: 2 },
+      { term: '攻击溯源', weight: 2 },
+      { term: 'PATH 环境变量', weight: 2 },
+      { term: '$PATH', weight: 2 },
+      'netstat',
+      'top',
+      'ps',
+      'lastlog',
+      'auth.log',
+      'secure',
+      'access.log',
+      'crontab',
+      'rc.local',
+      '445端口',
+      'Wireshark'
+    ]
   },
   {
-    chapter: 'DDoS 与流量清洗',
-    keywords: ['DDoS', 'Anti-DDoS', 'Flood', 'SYN Flood', 'UDP Flood', 'ICMP Flood', 'HTTP Flood', '清洗', '引流', '虚假源', '异常流量', '会话检查']
+    chapter: '网络接入控制',
+    keywords: [
+      { term: '网络接入控制', weight: 4 },
+      { term: '网络准入控制', weight: 4 },
+      { term: 'Portal', weight: 3 },
+      { term: 'MAC认证', weight: 3 },
+      { term: 'MAC 认证', weight: 3 },
+      { term: '802.1X', weight: 3 },
+      { term: '802. 1X', weight: 3 },
+      { term: 'NAC', weight: 3 },
+      { term: 'iMaster', weight: 2 },
+      'AAA',
+      'RADIUS',
+      'HWTACACS',
+      'LDAP',
+      'AD域',
+      'Active Directory',
+      '准入',
+      '认证逃生',
+      '授权VLAN',
+      'WAC'
+    ]
   },
   {
-    chapter: '高可靠性与双机热备',
-    keywords: ['双机热备', '主备', '负载分担', 'VRRP', 'VGMP', 'HRP', '心跳', '会话备份', '状态同步', 'BFD', 'Eth-Trunk', 'Link-Group', 'Bypass', '故障切换']
+    chapter: 'SSL VPN 技术与应用',
+    keywords: [
+      { term: 'SSL VPN', weight: 4 },
+      { term: 'SSL/TLS', weight: 3 },
+      { term: '虚拟网关', weight: 2 },
+      { term: 'Web代理', weight: 2 },
+      { term: 'Web 代理', weight: 2 },
+      { term: '文件共享', weight: 2 },
+      { term: '端口转发', weight: 2 },
+      { term: '网络扩展', weight: 2 },
+      '网络资源',
+      '移动办公',
+      '出差员工'
+    ]
   },
   {
-    chapter: '安全策略与访问控制',
-    keywords: ['安全策略', 'ACL', '策略匹配', '策略命中', 'permit', 'deny', '源地址', '目的地址', '黑名单', '白名单', '访问控制', '父子策略']
+    chapter: 'IPSec VPN 技术与应用',
+    keywords: [
+      { term: 'IPSec', weight: 4 },
+      { term: 'IKE', weight: 2 },
+      { term: 'IPSec SA', weight: 2 },
+      { term: 'IKE SA', weight: 2 },
+      { term: 'AH', weight: 2 },
+      { term: 'ESP', weight: 2 },
+      { term: 'NAT-T', weight: 2 },
+      { term: 'NAT 穿越', weight: 2 },
+      { term: 'DSVPN', weight: 2 },
+      { term: 'L2TP', weight: 2 },
+      { term: 'GRE', weight: 2 },
+      'PKI',
+      '证书',
+      'CA',
+      '加密',
+      '隧道',
+      '传输模式',
+      'DPD'
+    ]
   },
   {
-    chapter: '路由选路、NAT 与智能 DNS',
-    keywords: ['NAT', 'NAPT', 'NAT Server', '路由', '策略路由', '静态路由', '智能选路', '源进源出', 'ISP', '多出口', '智能DNS', 'DNS']
+    chapter: '内容安全过滤技术',
+    keywords: [
+      { term: '内容安全过滤', weight: 4 },
+      { term: '内容过滤', weight: 3 },
+      { term: 'URL过滤', weight: 3 },
+      { term: 'URL 过滤', weight: 3 },
+      { term: 'DNS过滤', weight: 3 },
+      { term: 'DNS 过滤', weight: 3 },
+      { term: '文件过滤', weight: 3 },
+      { term: '邮件过滤', weight: 3 },
+      { term: '应用行为控制', weight: 3 },
+      { term: 'URL分类', weight: 2 },
+      { term: 'URL 分类', weight: 2 },
+      'URL',
+      '安全配置文件',
+      '关键字',
+      '上传',
+      '下载',
+      '垃圾邮件',
+      'RBL'
+    ]
   },
   {
-    chapter: '内容安全与上网行为管控',
-    keywords: ['URL', 'DNS过滤', '内容过滤', '文件过滤', '邮件过滤', '反病毒', '应用控制', '安全配置文件', '关键字', '上传', '下载']
+    chapter: '漏洞防御与渗透测试',
+    keywords: [
+      { term: '漏洞防御', weight: 4 },
+      { term: '渗透测试', weight: 4 },
+      { term: '网络攻击链', weight: 3 },
+      { term: 'Linux 系统加固', weight: 3 },
+      { term: '系统加固', weight: 3 },
+      { term: 'WAF', weight: 3 },
+      { term: 'IPS', weight: 3 },
+      { term: '入侵防御', weight: 3 },
+      { term: 'CVE', weight: 2 },
+      { term: 'SQL注入', weight: 2 },
+      { term: 'SQL 注入', weight: 2 },
+      { term: 'XSS', weight: 2 },
+      { term: 'Nmap', weight: 2 },
+      { term: 'Metasploit', weight: 2 },
+      { term: 'Kali', weight: 2 },
+      '签名',
+      '特征库',
+      '漏洞',
+      '零日',
+      '弱口令',
+      '缓冲区溢出',
+      '木马',
+      '僵尸网络',
+      '钓鱼',
+      '恶意域名',
+      '口令策略',
+      '服务启动管理',
+      '补丁管理',
+      'Tcpdump'
+    ]
   },
   {
-    chapter: '入侵防御、漏洞与攻击基础',
-    keywords: ['IPS', '入侵防御', '签名', '特征库', '漏洞', '零日', 'SQL注入', 'SQL 注入', 'XSS', '扫描', '木马', '僵尸网络', '钓鱼', '恶意域名']
+    chapter: '网络攻击与防范',
+    keywords: [
+      { term: '网络攻击与防范', weight: 4 },
+      { term: 'DDoS', weight: 3 },
+      { term: 'Anti-DDoS', weight: 3 },
+      { term: 'AntiDDoS', weight: 3 },
+      { term: 'Flood', weight: 3 },
+      { term: 'SYN Flood', weight: 3 },
+      { term: 'UDP Flood', weight: 3 },
+      { term: 'ICMP Flood', weight: 3 },
+      { term: 'HTTP Flood', weight: 3 },
+      { term: '单包攻击', weight: 2 },
+      { term: '扫描类攻击', weight: 2 },
+      { term: '畸形报文', weight: 2 },
+      { term: '特殊报文', weight: 2 },
+      { term: '攻击防范', weight: 2 },
+      '清洗',
+      '引流',
+      '虚假源',
+      '异常流量',
+      '会话检查'
+    ]
   },
   {
-    chapter: 'WAF、云安全与安全产品场景',
-    keywords: ['WAF', '云WAF', 'HSS', 'CFW', 'EdgeFW', 'DBSS', '云数据中心', '云服务器', '网站防护', '数据库防护', '安全产品']
+    chapter: '防火墙高可靠性技术',
+    keywords: [
+      { term: '防火墙高可靠性', weight: 4 },
+      { term: '高可靠性技术', weight: 3 },
+      { term: '双机热备', weight: 3 },
+      { term: '负载分担', weight: 2 },
+      { term: '故障切换', weight: 2 },
+      '主备',
+      'VRRP',
+      'VGMP',
+      'HRP',
+      '心跳',
+      '会话备份',
+      '状态同步',
+      'BFD',
+      'Eth-Trunk',
+      'Link-Group',
+      'Bypass',
+      '免费 ARP'
+    ]
   },
   {
-    chapter: '威胁检测、沙箱与安全联动',
-    keywords: ['HiSec', 'CIS', 'FireHunter', '沙箱', 'APT', '威胁情报', '诱捕', '采集器', '分析器', '态势感知', '联动']
+    chapter: '防火墙流量管理',
+    keywords: [
+      { term: '防火墙流量管理', weight: 4 },
+      { term: '带宽管理', weight: 3 },
+      { term: '配额控制', weight: 3 },
+      { term: '流量管理', weight: 3 },
+      { term: '带宽策略', weight: 2 },
+      { term: '带宽通道', weight: 2 },
+      { term: '接口带宽', weight: 2 },
+      { term: '保证带宽', weight: 2 },
+      { term: '最大带宽', weight: 2 },
+      'QoS',
+      'DSCP',
+      '限速',
+      '优先级',
+      '流量分类',
+      '连接数限制'
+    ]
   },
   {
-    chapter: '虚拟系统与资源管理',
-    keywords: ['虚拟系统', '根系统', 'Virtual-if', 'VPN实例', '资源类', '资源分配', '多租户', '虚拟接口']
+    chapter: '防火墙虚拟系统',
+    keywords: [
+      { term: '防火墙虚拟系统', weight: 4 },
+      { term: '虚拟系统', weight: 4 },
+      { term: 'Virtual-if', weight: 3 },
+      { term: '根系统', weight: 2 },
+      { term: '资源类', weight: 2 },
+      { term: '资源分配', weight: 2 },
+      '虚拟化',
+      'VPN实例',
+      '多租户',
+      '虚拟接口',
+      '虚拟链路',
+      'VSYS'
+    ]
   },
   {
-    chapter: '带宽管理与 QoS',
-    keywords: ['带宽', 'QoS', 'DSCP', '限速', '优先级', '流量分类', '保证带宽', '最大带宽', '带宽通道']
-  },
-  {
-    chapter: '日志审计、主机运维与诊断',
-    keywords: ['日志', '审计', '告警', 'display', 'debug', 'netstat', 'top', 'messages', 'tracert', '诊断', '应急响应', '主机']
-  },
-  {
-    chapter: '防火墙基础与安全区域',
-    keywords: ['防火墙', '接口', '透明模式', '安全区域', 'Trust', 'Untrust', 'DMZ', '会话', '状态检测', '二层', '三层']
+    chapter: '防火墙智能选路',
+    keywords: [
+      { term: '防火墙智能选路', weight: 4 },
+      { term: '智能选路', weight: 4 },
+      { term: '全局选路', weight: 3 },
+      { term: '策略路由', weight: 3 },
+      { term: 'PBR', weight: 3 },
+      { term: '源进源出', weight: 3 },
+      { term: '智能DNS', weight: 3 },
+      { term: '智能 DNS', weight: 3 },
+      { term: '多出口', weight: 2 },
+      { term: '链路质量', weight: 2 },
+      'NAT',
+      'NAPT',
+      'NAT Server',
+      'ISP',
+      'DNS',
+      '健康检查',
+      '等价路由'
+    ]
   }
 ];
 
 const ERROR_PRONE_TERMS = ['错误的是', '不属于', '不包括', '无法', '只', '必须', '默认', '推荐', '不支持'];
 const IMPORTANT_TERMS = ['协议', '机制', '配置', '顺序', '部署', '场景', '产品能力', '诊断', '命令', '默认', '推荐', '组网'];
 const HIGH_FREQUENCY_CHAPTERS = new Set<ChapterName>([
-  'VPN 与密码学隧道',
-  '身份认证与准入控制',
-  'DDoS 与流量清洗',
-  '入侵防御、漏洞与攻击基础',
-  '内容安全与上网行为管控',
-  '安全策略与访问控制',
+  'IPSec VPN 技术与应用',
+  'SSL VPN 技术与应用',
+  '网络接入控制',
+  '网络攻击与防范',
+  '漏洞防御与渗透测试',
+  '内容安全过滤技术',
 ]);
 
 export function buildHeuristicClassification(questions: Question[]): QuestionClassification[] {
@@ -143,17 +352,29 @@ export function validateClassificationCoverage(
 
 function classifyQuestion(question: Question): QuestionClassification {
   const searchableText = buildSearchableText(question);
+  const normalizedSearchableText = searchableText.toLocaleLowerCase();
   const chapterScores = CHAPTER_RULES.map((rule) => {
-    const matchedTerms = rule.keywords.filter((keyword) => searchableText.toLocaleLowerCase().includes(keyword.toLocaleLowerCase()));
+    const matchedTerms: string[] = [];
+    let score = 0;
+
+    for (const keyword of rule.keywords) {
+      const chapterKeyword = normalizeChapterKeyword(keyword);
+      if (!searchableTextIncludesTerm(searchableText, normalizedSearchableText, chapterKeyword.term)) {
+        continue;
+      }
+      matchedTerms.push(chapterKeyword.term);
+      score += chapterKeyword.weight;
+    }
+
     return {
       chapter: rule.chapter,
       matchedTerms,
-      score: matchedTerms.length
+      score
     };
   }).sort((left, right) => right.score - left.score);
 
   const bestMatch = chapterScores[0];
-  const selectedChapter = bestMatch && bestMatch.score > 0 ? bestMatch.chapter : '防火墙基础与安全区域';
+  const selectedChapter = bestMatch && bestMatch.score > 0 ? bestMatch.chapter : '企业网络安全综合案例';
   const matchedTerms = bestMatch?.matchedTerms ?? [];
   const difficulty = inferDifficulty(question, searchableText);
   const knowledgePoint = buildKnowledgePoint(question, selectedChapter, matchedTerms);
@@ -170,6 +391,25 @@ function classifyQuestion(question: Question): QuestionClassification {
     secondaryChapter: chapterScores[1] && chapterScores[1].score > 0 ? chapterScores[1].chapter : null,
     confidence: Math.min(1, Math.max(0.35, (bestMatch?.score ?? 0) / 4))
   };
+}
+
+function normalizeChapterKeyword(keyword: ChapterKeyword): { term: string; weight: number } {
+  if (typeof keyword === 'string') {
+    return { term: keyword, weight: 1 };
+  }
+  return keyword;
+}
+
+function searchableTextIncludesTerm(searchableText: string, normalizedSearchableText: string, term: string): boolean {
+  if (/^[a-z0-9]+$/iu.test(term)) {
+    return new RegExp(`(?<![a-z0-9])${escapeRegExp(term)}(?![a-z0-9])`, 'iu').test(searchableText);
+  }
+
+  return normalizedSearchableText.includes(term.toLocaleLowerCase());
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 }
 
 function buildSearchableText(question: Question): string {
