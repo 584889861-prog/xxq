@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-07-03T18:35:47.690Z",
+  "slot": "necklace",
+  "itemId": "soft-choker",
+  "pose": "thinking",
+  "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-thinking.png",
+  "repairType": "local-pixel-material-color-repair",
+  "rootCause": "soft pink choker highlight pixels matched the forbidden skin-color heuristic inside the thinking pose handLeft radius, even though the visible layer geometry remained a necklace-only asset.",
+  "inputFailure": {
+    "fitAudit": "docs/superpowers/audits/fit-necklace-soft-choker.json",
+    "errorCode": "forbidden-skin-pixels",
+    "forbiddenAnchor": "handLeft",
+    "skinColoredPixelCountBeforeRepair": 55,
+    "sourceSha256BeforeRepair": "sha256:b6bd5f1a8963f4816a0a87274df0dac057edf6441204058e3781b2a61fa87479"
+  },
+  "repairScope": {
+    "changedPixelCount": 55,
+    "changedBounds": {
+      "minimumX": 450,
+      "minimumY": 324,
+      "maximumX": 500,
+      "maximumY": 335
+    },
+    "alphaPolicy": "preserve-existing-alpha",
+    "geometryPolicy": "preserve-1024-canvas-bbox-anchor-coverage",
+    "colorPolicy": "raise blue channel enough to classify the pixels as pink-purple accessory material instead of skin tone"
+  },
+  "outputValidation": {
+    "fitStatus": "pass",
+    "checkedPoseCount": 4,
+    "sourceSha256AfterRepair": "sha256:7b6b8fbc5996cb3194f334daf9cf95001f0f0d5c703f96108e75289b8414e349",
+    "thinkingVisibleAlphaPixels": 3197,
+    "thinkingPartialAlphaPixels": 1099,
+    "thinkingVisibleBBox": {
+      "minimumX": 441,
+      "minimumY": 299,
+      "maximumX": 557,
+      "maximumY": 336
+    },
+    "cornerVisibleAlphaPixels": {
+      "topLeft": 0,
+      "topRight": 0,
+      "bottomLeft": 0,
+      "bottomRight": 0
+    }
+  },
+  "nextGate": {
+    "readinessState": "visually-reviewed-required",
+    "candidateEvidence": "docs/superpowers/audits/companion-dressup-candidate-visual-evidence.json",
+    "visualReviewQueue": "docs/superpowers/audits/companion-dressup-visual-review-queue.json",
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  }
+}
