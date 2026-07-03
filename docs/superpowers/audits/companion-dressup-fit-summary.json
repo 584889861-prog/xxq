@@ -1,6 +1,5 @@
 {
-  "generatedAt": "2026-07-03T19:19:51.818Z",
-  "gateMeaning": "fitPassQueue means automatic dimensions/alpha/anchor/bbox gate passed; it is not production approval.",
+  "generatedAt": "2026-07-03T19:40:08.196Z",
   "slots": {
     "accessory": {
       "totalCount": 2,
@@ -225,15 +224,14 @@
     },
     "legwear": {
       "totalCount": 7,
-      "passCount": 5,
-      "failCount": 2,
-      "retryQueue": [
-        "dark-tights-white-socks",
-        "white-pantyhose"
-      ],
+      "passCount": 7,
+      "failCount": 0,
+      "retryQueue": [],
       "fitPassQueue": [
+        "dark-tights-white-socks",
         "red-socks",
         "white-loose-socks",
+        "white-pantyhose",
         "white-short-socks",
         "white-sport-socks",
         "yellow-mismatched-socks"
@@ -241,13 +239,11 @@
       "items": [
         {
           "itemId": "dark-tights-white-socks",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "missing-required-anchor-coverage"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "red-socks",
@@ -267,13 +263,11 @@
         },
         {
           "itemId": "white-pantyhose",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "missing-required-anchor-coverage"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "white-short-socks",

@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-07-03T19:39:13.581Z",
+  "repairType": "safe-base-derived-legwear-regeneration",
+  "slot": "legwear",
+  "geometryAuthority": [
+    "apps/web/public/live2d/study-companion/base/q-companion-base-<pose>.png",
+    "apps/web/public/live2d/study-companion/wardrobe-manifest.json templateAnchors"
+  ],
+  "sourceReferenceBoundary": {
+    "fullOutfitSources": [
+      "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-<pose>.png",
+      "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-<pose>.png"
+    ],
+    "allowedUse": "texture-and-style-reference-only",
+    "geometryAuthority": false,
+    "bodyGenerationAllowed": false
+  },
+  "rootCause": {
+    "summary": "The previous correct-pose legwear PNGs were shifted away from the safe base pose. The right ankle anchor had no visible legwear alpha within the required radius, while the nearest visible alpha was roughly 78-79px away.",
+    "rejectedFixes": [
+      "Do not widen the legwear anchor radius.",
+      "Do not add a tiny invisible anchor patch just to pass the verifier.",
+      "Do not use CSS transform, offset, clip, mask, or z-index repair.",
+      "Do not use the full outfit images as geometry authority."
+    ]
+  },
+  "method": {
+    "summary": "Regenerated both legwear candidates from the current safe base lower-body alpha silhouette for each pose, recoloring the opaque clothing pixels into white pantyhose or dark tights with white socks while excluding hand regions.",
+    "outputCanvas": "1024x1024",
+    "outputFormat": "PNG RGBA",
+    "coordinatePolicy": "full-canvas coordinates, no trim, no crop, no CSS repair",
+    "productionApprovalChanged": false
+  },
+  "items": [
+    {
+      "itemId": "dark-tights-white-socks",
+      "statusBefore": "fail",
+      "statusAfter": "pass",
+      "previousFailure": "correct pose missing visible alpha near ankleRight",
+      "fitReport": "docs/superpowers/audits/fit-legwear-dark-tights-white-socks.json",
+      "candidateEvidence": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-dark-tights-white-socks-candidate-contact-sheet.png",
+      "outputs": {
+        "idle": "sha256:1c5d1d5f1bf698e56d7e08643b0dfc5a7f2d9eeeec01495733ffc16f78bba6ea",
+        "correct": "sha256:deda51ccea7e83554bdcfd1941e931f0d11df6f26ff237dd8253661f9c7d43cc",
+        "cheer": "sha256:d3c5d9e9958bc89ef0e46509d1f508c1c6d15f14d066f2b8eb34672f0c626eb8",
+        "thinking": "sha256:7fca5aef3fa55aa18f40a2363c52efaa5d56b8f2688f12edd8e25e767db645b4"
+      }
+    },
+    {
+      "itemId": "white-pantyhose",
+      "statusBefore": "fail",
+      "statusAfter": "pass",
+      "previousFailure": "correct pose missing visible alpha near ankleRight",
+      "fitReport": "docs/superpowers/audits/fit-legwear-white-pantyhose.json",
+      "candidateEvidence": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-white-pantyhose-candidate-contact-sheet.png",
+      "outputs": {
+        "idle": "sha256:d14bcd3e7321ef9bb4501c35a03c8ca207ed7302457b33368b5debbadfa9f9ae",
+        "correct": "sha256:08ba0a9bd4bff634c8dee64233ec52751faac3c5bfc63a2e91674a22a911ea86",
+        "cheer": "sha256:a26432b26d46abc4aa0c44d788d4a91b82bed6e3cde6ee88f4f6126d2a01d485",
+        "thinking": "sha256:29646ad5701374eaefd164e797682f92a9281437d324cb097b78b5e13ef49207"
+      }
+    }
+  ],
+  "fitResult": {
+    "passCountBefore": 36,
+    "failCountBefore": 8,
+    "passCountAfter": 38,
+    "failCountAfter": 6,
+    "remainingRetryItems": {
+      "top": [
+        "golden-placeholder-top",
+        "pink-sailor",
+        "retro-garden"
+      ],
+      "headwear": [
+        "chef-hat",
+        "frilled-headband",
+        "rabbit-hood"
+      ]
+    }
+  },
+  "approvalBoundary": {
+    "candidateEvidenceAllowed": true,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "reason": "These are fit-pass draft candidates only. They still require visual review, production-png copy, and manifest approval before production mix-and-match approval."
+  }
+}

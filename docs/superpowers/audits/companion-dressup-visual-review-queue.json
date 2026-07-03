@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-07-03T19:21:37.644Z",
+  "generatedAt": "2026-07-03T19:40:21.310Z",
   "status": "pending",
-  "totalReviewItemCount": 13,
+  "totalReviewItemCount": 15,
   "reviewItemIds": [
     "rabbit-sleepwear",
     "retro-gym-sport",
@@ -9,6 +9,8 @@
     "white-lolita",
     "chef-apron-skirt",
     "frilled-skirt",
+    "dark-tights-white-socks",
+    "white-pantyhose",
     "soft-choker",
     "frilled-choker",
     "tiny-bracelet",
@@ -325,6 +327,112 @@
         "correct": "/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-correct.png",
         "cheer": "/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-cheer.png",
         "thinking": "/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "legwear-dark-tights-white-socks-visual-review",
+      "itemId": "dark-tights-white-socks",
+      "slot": "legwear",
+      "label": "深色裤袜叠白袜",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "legwear-white-pantyhose-visual-review",
+      "itemId": "white-pantyhose",
+      "slot": "legwear",
+      "label": "白色连裤袜",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-thinking.png"
       },
       "checks": [
         "body-action-fit: four poses match the current body silhouette and action anchors",
