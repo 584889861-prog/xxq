@@ -21,11 +21,19 @@
 
 ### 并发与串行拓扑
 
-- **可并发启动：** Task 6、Task 7、Task 8、Task 9、Task 10、Task 11 是按 slot 拆分的 profile worker，分别负责 `hair`、`top`、`bottom`、`socks`、`shoes`、`accessory`，只写各自 slot 文件。
+- **可并发启动：** Task 6、Task 7、Task 8、Task 9、Task 10、Task 11 是按 slot 拆分的 profile worker，分别负责 `hair`、`top`、`bottom`、`legwear`、`shoes`、`accessoryBack/accessoryFront`，只写各自 slot 文件。
 - **可并发启动：** Task 12 资产覆盖审计、Task 13 prompt pack 生成、Task 14 contact sheet 计划、Task 18 浏览器验收 smoke、Task 19 Cubism/Live2D PSD 规范，均以只读输入或独立文档为边界。
 - **局部并发：** Task 15 fit pass 可以按 slot 分批并行记录 `fit-checked` 与 `visually-reviewed`，但不得写 manifest approved，也不得复制 production。
 - **必须串行：** Task 16 production 复制必须等 Task 15 QA pass；Task 17 manifest approved 标记必须等 fit pass、QA pass、production 文件存在且 validator 通过。
 - **必须串行：** 涉及 `apps/web/src/components/Live2DStudyCompanion.tsx`、`apps/web/src/styles.css`、`apps/web/public/live2d/study-companion/wardrobe-manifest.json` 的真实写入不得与其他 worker 并发抢占。
+
+### 2026-07-04 状态校正
+
+- 当前 fit summary 已刷新为 `43/44` pass，唯一失败项是 `top/golden-placeholder-top`，失败原因是四姿态 PNG 缺失。
+- `pink-sailor` 与 `chef-hat` 只做边界外 alpha 清理；`retro-garden`、`frilled-headband`、`rabbit-hood` 用 canonical 四姿态候选替换当前 draft 路径。它们只能进入 `fit-checked` 和视觉复核队列，不允许跳到 Task 16/17。
+- Task 9 后续统一使用正式 slot 名 `legwear`；旧文档里的 `socks` 只作为用户口语/兼容别名，新增 profile 和 prompt pack 不再创建 `socks.json`。
+- Task 11 不再把所有配饰塞进单一 `accessory`：背包、披风、尾巴等走 `accessoryBack`；手持物、前景包带、前景装饰走 `accessoryFront`；旧 `accessory` 只保留当前 manifest 兼容。
+- `golden-placeholder-top` 后续任务必须是原生 `1024x1024` 透明 RGBA PNG 的四姿态生成或人工交付；已有内置生图探针连续失败，不能继续用失败样本 resize、padding、CSS 位移或生产批准。
 
 ### 批次状态机
 
@@ -120,8 +128,8 @@ candidate
 - **写入文件范围：**
   - Create/Modify: `scripts/companion-wardrobe/slot-profiles/bottom.json`
   - Create/Modify: `docs/superpowers/audits/companion-dressup-slots/bottom.md`
-- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/socks.json`, `scripts/companion-wardrobe/slot-profiles/shoes.json`, `scripts/companion-wardrobe/slot-profiles/accessory.json`
-- **输入：** Task 5 profile 约定、base avatar 下半身尺寸、top/bottom 接缝风险、socks/shoes 层级范围。
+- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/legwear.json`, `scripts/companion-wardrobe/slot-profiles/shoes.json`, `scripts/companion-wardrobe/slot-profiles/accessory-back.json`, `scripts/companion-wardrobe/slot-profiles/accessory-front.json`
+- **输入：** Task 5 profile 约定、base avatar 下半身尺寸、top/bottom 接缝风险、legwear/shoes 层级范围。
 - **输出：** `slot: "bottom"` 的 JSON profile；一份 bottom QA 备注，列出腰线、裙摆、裤脚、腿部遮挡、四 pose 变形风险。
 - **验证命令：**
   ```powershell
@@ -134,43 +142,43 @@ candidate
   }
   git diff --check -- scripts/companion-wardrobe/slot-profiles/bottom.json docs/superpowers/audits/companion-dressup-slots/bottom.md
   ```
-- **失败回滚/大回重试条件：** 如果 bottom 影响 socks/shoes 可见性且无法通过 drawOrder 修正，只回滚 bottom 输出；连续 3 轮失败时拆分 skirt/pants 与 leg-occlusion part 后重试。
+- **失败回滚/大回重试条件：** 如果 bottom 影响 legwear/shoes 可见性且无法通过 drawOrder 修正，只回滚 bottom 输出；连续 3 轮失败时拆分 skirt/pants 与 leg-occlusion part 后重试。
 
-### Task 9：socks slot profile worker
+### Task 9：legwear slot profile worker
 
-- **目标：** 为 `socks` slot 拆出独立 profile，覆盖袜口、腿部贴合、鞋口遮挡和透明边缘。
+- **目标：** 为 `legwear` slot 拆出独立 profile，覆盖袜子、裤袜、袜口、腿部贴合、鞋口遮挡和透明边缘；`socks` 只作为旧口语别名，不创建正式 slot。
 - **写入文件范围：**
-  - Create/Modify: `scripts/companion-wardrobe/slot-profiles/socks.json`
-  - Create/Modify: `docs/superpowers/audits/companion-dressup-slots/socks.md`
-- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/bottom.json`, `scripts/companion-wardrobe/slot-profiles/shoes.json`, `scripts/companion-wardrobe/slot-profiles/accessory.json`
+  - Create/Modify: `scripts/companion-wardrobe/slot-profiles/legwear.json`
+  - Create/Modify: `docs/superpowers/audits/companion-dressup-slots/legwear.md`
+- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/bottom.json`, `scripts/companion-wardrobe/slot-profiles/shoes.json`, `scripts/companion-wardrobe/slot-profiles/accessory-back.json`, `scripts/companion-wardrobe/slot-profiles/accessory-front.json`
 - **输入：** Task 5 profile 约定、base avatar leg bounds、bottom 与 shoes profile 的只读版本。
-- **输出：** `slot: "socks"` 的 JSON profile；一份 socks QA 备注，列出袜口高度、左右脚对称、鞋口遮挡和移动端缩放可见性。
+- **输出：** `slot: "legwear"` 的 JSON profile；一份 legwear QA 备注，列出袜口高度、左右脚对称、鞋口遮挡和移动端缩放可见性。
 - **验证命令：**
   ```powershell
-  node -e "const fs=require('node:fs'); const profile=JSON.parse(fs.readFileSync('scripts/companion-wardrobe/slot-profiles/socks.json','utf8')); if(profile.slotId!=='socks') throw new Error('socks slotId mismatch'); if(!profile.coverageBox) throw new Error('socks coverageBox missing'); if(!profile.drawOrderBand) throw new Error('socks drawOrderBand missing');"
-  $requiredPatterns = @('socks', 'alpha', 'shoe', 'candidate', 'fit-checked', 'visually-reviewed', 'rejected-regenerate')
+  node -e "const fs=require('node:fs'); const profile=JSON.parse(fs.readFileSync('scripts/companion-wardrobe/slot-profiles/legwear.json','utf8')); if(profile.slotId!=='legwear') throw new Error('legwear slotId mismatch'); if(!profile.coverageBox) throw new Error('legwear coverageBox missing'); if(!profile.drawOrderBand) throw new Error('legwear drawOrderBand missing');"
+  $requiredPatterns = @('legwear', 'socks alias', 'alpha', 'shoe', 'candidate', 'fit-checked', 'visually-reviewed', 'rejected-regenerate')
   foreach ($requiredPattern in $requiredPatterns) {
-    if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-slots/socks.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
-      throw "Missing socks audit pattern: $requiredPattern"
+    if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-slots/legwear.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
+      throw "Missing legwear audit pattern: $requiredPattern"
     }
   }
-  git diff --check -- scripts/companion-wardrobe/slot-profiles/socks.json docs/superpowers/audits/companion-dressup-slots/socks.md
+  git diff --check -- scripts/companion-wardrobe/slot-profiles/legwear.json docs/superpowers/audits/companion-dressup-slots/legwear.md
   ```
-- **失败回滚/大回重试条件：** 如果 socks 被 bottom 或 shoes 完全遮挡导致无有效展示，只回滚 socks 输出；连续 3 轮失败时调整袜口高度和 shoes overlap 策略后回到 `candidate`。
+- **失败回滚/大回重试条件：** 如果 legwear 被 bottom 或 shoes 完全遮挡导致无有效展示，只回滚 legwear 输出；连续 3 轮失败时调整袜口高度和 shoes overlap 策略后回到 `candidate`。
 
 ### Task 10：shoes slot profile worker
 
-- **目标：** 为 `shoes` slot 拆出独立 profile，覆盖鞋型、鞋底、左右脚落点、袜子重叠和画布底部边界。
+- **目标：** 为 `shoes` slot 拆出独立 profile，覆盖鞋型、鞋底、左右脚落点、legwear 重叠和画布底部边界。
 - **写入文件范围：**
   - Create/Modify: `scripts/companion-wardrobe/slot-profiles/shoes.json`
   - Create/Modify: `docs/superpowers/audits/companion-dressup-slots/shoes.md`
-- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/bottom.json`, `scripts/companion-wardrobe/slot-profiles/socks.json`, `scripts/companion-wardrobe/slot-profiles/accessory.json`
-- **输入：** Task 5 profile 约定、base avatar foot bounds、socks profile 的只读版本、移动端最小可见尺寸要求。
+- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/bottom.json`, `scripts/companion-wardrobe/slot-profiles/legwear.json`, `scripts/companion-wardrobe/slot-profiles/accessory-back.json`, `scripts/companion-wardrobe/slot-profiles/accessory-front.json`
+- **输入：** Task 5 profile 约定、base avatar foot bounds、legwear profile 的只读版本、移动端最小可见尺寸要求。
 - **输出：** `slot: "shoes"` 的 JSON profile；一份 shoes QA 备注，列出鞋底不裁切、鞋口遮挡、左右脚比例和四 pose 底部安全边距。
 - **验证命令：**
   ```powershell
   node -e "const fs=require('node:fs'); const profile=JSON.parse(fs.readFileSync('scripts/companion-wardrobe/slot-profiles/shoes.json','utf8')); if(profile.slotId!=='shoes') throw new Error('shoes slotId mismatch'); if(!profile.coverageBox) throw new Error('shoes coverageBox missing'); if(!profile.drawOrderBand) throw new Error('shoes drawOrderBand missing');"
-  $requiredPatterns = @('shoes', 'foot', 'socks', 'candidate', 'alpha-cleaned', 'fit-checked', 'rejected-regenerate')
+  $requiredPatterns = @('shoes', 'foot', 'legwear', 'candidate', 'alpha-cleaned', 'fit-checked', 'rejected-regenerate')
   foreach ($requiredPattern in $requiredPatterns) {
     if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-slots/shoes.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
       throw "Missing shoes audit pattern: $requiredPattern"
@@ -180,27 +188,35 @@ candidate
   ```
 - **失败回滚/大回重试条件：** 如果 shoes 触底裁切或左右脚比例无法修正，只回滚 shoes 输出；连续 3 轮失败时降低鞋底厚度、扩大底部 bleed，再回到 `candidate`。
 
-### Task 11：accessory slot profile worker
+### Task 11：accessoryBack/accessoryFront slot profile workers
 
-- **目标：** 为 `accessory` slot 拆出独立 profile，覆盖包、帽子、手持物、发饰等可选配件与其他 slot 的冲突规则。
+- **目标：** 为 `accessoryBack` 与 `accessoryFront` 拆出独立 profile，覆盖背包后片、披风、尾巴、手持物、前景包带和前景装饰与其他 slot 的冲突规则；旧 `accessory` 只作为当前 manifest 兼容层。
 - **写入文件范围：**
-  - Create/Modify: `scripts/companion-wardrobe/slot-profiles/accessory.json`
-  - Create/Modify: `docs/superpowers/audits/companion-dressup-slots/accessory.md`
-- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/bottom.json`, `scripts/companion-wardrobe/slot-profiles/socks.json`, `scripts/companion-wardrobe/slot-profiles/shoes.json`
+  - Create/Modify: `scripts/companion-wardrobe/slot-profiles/accessory-back.json`
+  - Create/Modify: `scripts/companion-wardrobe/slot-profiles/accessory-front.json`
+  - Create/Modify: `docs/superpowers/audits/companion-dressup-slots/accessory-back.md`
+  - Create/Modify: `docs/superpowers/audits/companion-dressup-slots/accessory-front.md`
+- **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/layers-production/**`, `scripts/companion-wardrobe/slot-profiles/hair.json`, `scripts/companion-wardrobe/slot-profiles/top.json`, `scripts/companion-wardrobe/slot-profiles/bottom.json`, `scripts/companion-wardrobe/slot-profiles/legwear.json`, `scripts/companion-wardrobe/slot-profiles/shoes.json`
 - **输入：** Task 5 profile 约定、现有 accessory 候选描述、hair/top/body 冲突清单、`requires/conflicts/replacesSlots` 规则。
-- **输出：** `slot: "accessory"` 的 JSON profile；一份 accessory QA 备注，列出冲突、依赖、替换槽位、手持物遮挡和安全路径约束。
+- **输出：** `slot: "accessoryBack"` 与 `slot: "accessoryFront"` 两份 JSON profile；两份 QA 备注分别列出冲突、依赖、替换槽位、手持物遮挡和安全路径约束。
 - **验证命令：**
   ```powershell
-  node -e "const fs=require('node:fs'); const profile=JSON.parse(fs.readFileSync('scripts/companion-wardrobe/slot-profiles/accessory.json','utf8')); if(profile.slotId!=='accessory') throw new Error('accessory slotId mismatch'); if(!profile.drawOrderBand) throw new Error('accessory drawOrderBand missing'); if(!Array.isArray(profile.compatibilityRules)) throw new Error('accessory compatibilityRules missing');"
+  node -e "const fs=require('node:fs'); for (const slotId of ['accessoryBack','accessoryFront']) { const fileName=slotId==='accessoryBack'?'accessory-back.json':'accessory-front.json'; const profile=JSON.parse(fs.readFileSync(`scripts/companion-wardrobe/slot-profiles/${fileName}`,'utf8')); if(profile.slotId!==slotId) throw new Error(`${slotId} slotId mismatch`); if(!profile.drawOrderBand) throw new Error(`${slotId} drawOrderBand missing`); if(!Array.isArray(profile.compatibilityRules)) throw new Error(`${slotId} compatibilityRules missing`); }"
+  $accessoryProfileFiles = @(
+    'docs/superpowers/audits/companion-dressup-slots/accessory-back.md',
+    'docs/superpowers/audits/companion-dressup-slots/accessory-front.md'
+  )
   $requiredPatterns = @('accessory', 'conflicts', 'requires', 'candidate', 'fit-checked', 'visually-reviewed', 'rejected-regenerate')
-  foreach ($requiredPattern in $requiredPatterns) {
-    if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-slots/accessory.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
-      throw "Missing accessory audit pattern: $requiredPattern"
+  foreach ($accessoryProfileFile in $accessoryProfileFiles) {
+    foreach ($requiredPattern in $requiredPatterns) {
+      if (-not (Select-String -Path $accessoryProfileFile -Pattern $requiredPattern -SimpleMatch -Quiet)) {
+        throw "Missing accessory audit pattern in ${accessoryProfileFile}: $requiredPattern"
+      }
     }
   }
-  git diff --check -- scripts/companion-wardrobe/slot-profiles/accessory.json docs/superpowers/audits/companion-dressup-slots/accessory.md
+  git diff --check -- scripts/companion-wardrobe/slot-profiles/accessory-back.json scripts/companion-wardrobe/slot-profiles/accessory-front.json docs/superpowers/audits/companion-dressup-slots/accessory-back.md docs/superpowers/audits/companion-dressup-slots/accessory-front.md
   ```
-- **失败回滚/大回重试条件：** 如果 accessory 需要覆盖多个 slot 且规则无法表达，只回滚 accessory 输出；连续 3 轮失败时拆成更小 accessory subtype，重新定义 conflicts/replacesSlots 后回到 `candidate`。
+- **失败回滚/大回重试条件：** 如果 accessoryBack 或 accessoryFront 需要覆盖多个 slot 且规则无法表达，只回滚对应输出；连续 3 轮失败时拆成更小 accessory subtype，重新定义 conflicts/replacesSlots 后回到 `candidate`。
 
 ### Task 12：资产覆盖审计 worker
 
@@ -212,7 +228,7 @@ candidate
 - **输出：** 按 slot/pose/item/state 分组的覆盖矩阵；每个缺口标记 `candidate`、`generated`、`alpha-cleaned`、`fit-checked`、`visually-reviewed`、`production-approved` 或 `rejected-regenerate`。
 - **验证命令：**
   ```powershell
-  $requiredPatterns = @('hair', 'top', 'bottom', 'socks', 'shoes', 'accessory', 'candidate', 'generated', 'alpha-cleaned', 'fit-checked', 'visually-reviewed', 'production-approved', 'rejected-regenerate')
+  $requiredPatterns = @('hair', 'top', 'bottom', 'legwear', 'shoes', 'accessoryBack', 'accessoryFront', 'candidate', 'generated', 'alpha-cleaned', 'fit-checked', 'visually-reviewed', 'production-approved', 'rejected-regenerate')
   foreach ($requiredPattern in $requiredPatterns) {
     if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-asset-coverage.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
       throw "Missing coverage pattern: $requiredPattern"
@@ -231,10 +247,10 @@ candidate
   - Create/Modify: `docs/superpowers/audits/companion-dressup-prompt-pack-review.md`
 - **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/public/live2d/study-companion/**/*.png`, `scripts/companion-wardrobe/slot-profiles/*.json`
 - **输入：** Task 5 profile 约定、Task 6-11 slot profile 当前版本、image generation spec、negative prompt 安全约束。
-- **输出：** 包含 `hair/top/bottom/socks/shoes/accessory` 的 prompt pack；每条 prompt 输出路径只允许指向 `layers-imagegen` 或审计草稿路径，默认状态为 `candidate` 或 `generated`。
+- **输出：** 包含 `hair/top/bottom/legwear/shoes/accessoryBack/accessoryFront` 的 prompt pack；每条 prompt 输出路径只允许指向 `layers-imagegen` 或审计草稿路径，默认状态为 `candidate` 或 `generated`。
 - **验证命令：**
   ```powershell
-  node -e "const fs=require('node:fs'); const pack=JSON.parse(fs.readFileSync('scripts/companion-wardrobe/prompt-packs/companion-wardrobe-prompts.json','utf8')); for (const slotId of ['hair','top','bottom','socks','shoes','accessory']) { if (!pack.slots?.[slotId]) throw new Error('Missing prompt slot: '+slotId); } if (JSON.stringify(pack).includes('layers-production')) throw new Error('Prompt pack must not target layers-production');"
+  node -e "const fs=require('node:fs'); const pack=JSON.parse(fs.readFileSync('scripts/companion-wardrobe/prompt-packs/companion-wardrobe-prompts.json','utf8')); for (const slotId of ['hair','top','bottom','legwear','shoes','accessoryBack','accessoryFront']) { if (!pack.slots?.[slotId]) throw new Error('Missing prompt slot: '+slotId); } if (JSON.stringify(pack).includes('layers-production')) throw new Error('Prompt pack must not target layers-production');"
   $requiredPatterns = @('negativePrompt', 'transparent', 'full canvas', 'candidate', 'generated', 'rejected-regenerate')
   foreach ($requiredPattern in $requiredPatterns) {
     if (-not (Select-String -Path 'scripts/companion-wardrobe/prompt-packs/README.md','docs/superpowers/audits/companion-dressup-prompt-pack-review.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
@@ -259,7 +275,7 @@ candidate
 - **验证命令：**
   ```powershell
   node --test scripts/companion-wardrobe/generate-companion-contact-sheet.test.mjs
-  $requiredPatterns = @('contact sheet', 'hair', 'top', 'bottom', 'socks', 'shoes', 'accessory', 'generated', 'alpha-cleaned', 'fit-checked')
+  $requiredPatterns = @('contact sheet', 'hair', 'top', 'bottom', 'legwear', 'shoes', 'accessoryBack', 'accessoryFront', 'generated', 'alpha-cleaned', 'fit-checked')
   foreach ($requiredPattern in $requiredPatterns) {
     if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-contact-sheet-index.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
       throw "Missing contact sheet pattern: $requiredPattern"
@@ -280,7 +296,7 @@ candidate
 - **输出：** 每个 item 的 `fit-checked` 结果、`visually-reviewed` Pass/Fail、P0/P1/P2/P3 问题、是否允许进入 Task 16 production copy。
 - **验证命令：**
   ```powershell
-  $requiredPatterns = @('fit-checked', 'visually-reviewed', 'P0', 'P1', 'P2', 'P3', 'hair', 'top', 'bottom', 'socks', 'shoes', 'accessory', 'rejected-regenerate')
+  $requiredPatterns = @('fit-checked', 'visually-reviewed', 'P0', 'P1', 'P2', 'P3', 'hair', 'top', 'bottom', 'legwear', 'shoes', 'accessoryBack', 'accessoryFront', 'rejected-regenerate')
   foreach ($requiredPattern in $requiredPatterns) {
     if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-fit-pass.md','docs/superpowers/audits/companion-dressup-visual-review.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
       throw "Missing fit/visual review pattern: $requiredPattern"
@@ -289,6 +305,32 @@ candidate
   git diff --check -- docs/superpowers/audits/companion-dressup-fit-pass.md docs/superpowers/audits/companion-dressup-visual-review.md
   ```
 - **失败回滚/大回重试条件：** 如果发现 P0/P1 视觉问题，只在审核文档标记 `rejected-regenerate`，不改图片和 manifest；同一 slot 超过 3 个 item 失败时停止该 slot 后续 QA，回到对应 Task 6-11 重新定义 profile。
+
+### Task 15-G：golden-placeholder-top 原生透明 PNG 生成 worker
+
+- **目标：** 补齐 `golden-placeholder-top` 的 `idle/correct/cheer/thinking` 四姿态 `1024x1024` 透明 `PNG RGBA` 上衣层，让唯一剩余 fit blocker 进入可审核状态。
+- **写入文件范围：**
+  - Create/Modify: `apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top/q-companion-idle.png`
+  - Create/Modify: `apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top/q-companion-correct.png`
+  - Create/Modify: `apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top/q-companion-cheer.png`
+  - Create/Modify: `apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top/q-companion-thinking.png`
+  - Create/Modify: `docs/superpowers/audits/fit-top-golden-placeholder-top.json`
+  - Create/Modify: `docs/superpowers/audits/<batch-id>-golden-placeholder-top-native-transparent-qa.json`
+- **不得触碰的文件：** `apps/web/public/live2d/study-companion/layers-production/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `apps/web/src/**`
+- **输入：** `docs/superpowers/audits/regeneration-batches/2026-07-03-top-golden-placeholder-top-regenerate-v001.json`、`docs/superpowers/audits/2026-07-04-top-golden-placeholder-top-v006-generator-failure.json`、base 四姿态、top slot fit bounds。
+- **生成方式硬约束：**
+  - 必须使用可输出原生透明 PNG 的授权 CLI/API 或人工美术交付；当前内置生图探针已连续输出 `1254x1254` RGB 或缺 alpha，不能继续同路径重试。
+  - 输出必须是 isolated top layer：无身体、无皮肤、无脸、无手、无腿、无裙裤、无背景、无阴影、无棋盘格。
+  - 不允许把失败样本 resize、pad、crop、CSS 位移或手动塞入 production。
+  - 若需要参考人体几何，只能使用 `base/q-companion-base-<pose>.png` 和 manifest anchors；不得生成裸、透明人体或无衣身体补全图。
+- **验证命令：**
+  ```powershell
+  node scripts/companion-wardrobe/verify-companion-wardrobe-fit.mjs --slot top --asset-dir apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top --out docs/superpowers/audits/fit-top-golden-placeholder-top.json
+  node scripts/companion-wardrobe/create-companion-candidate-evidence.mjs --item golden-placeholder-top
+  node scripts/companion-wardrobe/validate-companion-production-readiness.mjs --out docs/superpowers/audits/companion-dressup-production-readiness.json
+  git diff --check -- apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top docs/superpowers/audits/fit-top-golden-placeholder-top.json docs/superpowers/audits/companion-dressup-production-readiness.json
+  ```
+- **失败回滚/大回重试条件：** 任一 pose 出现非 `1024x1024`、缺 alpha、背景、身体皮肤、canvas edge、bbox outside、hand/knee/face contamination 或四姿态风格不一致，整批 `rejected-regenerate`；同一生成方式连续 2 次失败时停止，先重写 prompt pack 和 top slot profile。
 
 ### Task 16：QA pass 后 production 复制 worker
 
@@ -302,7 +344,7 @@ candidate
 - **验证命令：**
   ```powershell
   python scripts/companion-wardrobe/validate-imagegen-wardrobe-layers.py
-  $requiredPatterns = @('QA pass', 'checksum', 'layers-production', 'hair', 'top', 'bottom', 'socks', 'shoes', 'accessory')
+  $requiredPatterns = @('QA pass', 'checksum', 'layers-production', 'hair', 'top', 'bottom', 'legwear', 'shoes', 'accessoryBack', 'accessoryFront')
   foreach ($requiredPattern in $requiredPatterns) {
     if (-not (Select-String -Path 'docs/superpowers/audits/companion-dressup-production-copy-log.md' -Pattern $requiredPattern -SimpleMatch -Quiet)) {
       throw "Missing production copy log pattern: $requiredPattern"

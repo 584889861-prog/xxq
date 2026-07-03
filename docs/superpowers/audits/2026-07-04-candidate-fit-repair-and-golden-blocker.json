@@ -1,0 +1,132 @@
+{
+  "auditId": "2026-07-04-candidate-fit-repair-and-golden-blocker",
+  "generatedAt": "2026-07-04T03:50:40+08:00",
+  "scope": "study-companion layered wardrobe candidate fit repair",
+  "approvalIntent": "visual-review-only",
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "fitSummaryBefore": {
+    "source": "docs/superpowers/audits/companion-dressup-fit-summary.json before refresh",
+    "passCount": 38,
+    "failCount": 6,
+    "retryQueue": {
+      "headwear": [
+        "chef-hat",
+        "frilled-headband",
+        "rabbit-hood"
+      ],
+      "top": [
+        "golden-placeholder-top",
+        "pink-sailor",
+        "retro-garden"
+      ]
+    }
+  },
+  "fitSummaryAfter": {
+    "source": "docs/superpowers/audits/companion-dressup-fit-summary.json",
+    "passCount": 43,
+    "failCount": 1,
+    "retryQueue": {
+      "top": [
+        "golden-placeholder-top"
+      ]
+    }
+  },
+  "repairs": [
+    {
+      "itemId": "pink-sailor",
+      "slot": "top",
+      "repairType": "alpha-bounds-cleanup",
+      "sourcePath": "apps/web/public/live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-thinking.png",
+      "pose": "thinking",
+      "clearedAlphaPixelCount": 682,
+      "fitReport": "docs/superpowers/audits/fit-top-pink-sailor.json",
+      "decision": "fit-checked"
+    },
+    {
+      "itemId": "chef-hat",
+      "slot": "headwear",
+      "repairType": "alpha-bounds-cleanup",
+      "sourcePathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-{pose}.png",
+      "poses": {
+        "idle": {
+          "clearedAlphaPixelCount": 988
+        },
+        "correct": {
+          "clearedAlphaPixelCount": 94
+        },
+        "cheer": {
+          "clearedAlphaPixelCount": 1136
+        },
+        "thinking": {
+          "clearedAlphaPixelCount": 374
+        }
+      },
+      "fitReport": "docs/superpowers/audits/fit-headwear-chef-hat.json",
+      "decision": "fit-checked"
+    },
+    {
+      "itemId": "retro-garden",
+      "slot": "top",
+      "repairType": "canonical-candidate-replacement",
+      "sourcePathPattern": "apps/web/public/live2d/study-companion/layers-canonical/top/retro-garden/q-companion-{pose}.png",
+      "targetPathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/q-companion-{pose}.png",
+      "fitReport": "docs/superpowers/audits/fit-top-retro-garden.json",
+      "visualRisk": "canonical asset is fit-safe but less detailed than the rejected imagegen layer; requires visual review before any production copy",
+      "decision": "fit-checked"
+    },
+    {
+      "itemId": "frilled-headband",
+      "slot": "headwear",
+      "repairType": "canonical-candidate-replacement",
+      "sourcePathPattern": "apps/web/public/live2d/study-companion/layers-canonical/headwear/frilled-headband/q-companion-{pose}.png",
+      "targetPathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-{pose}.png",
+      "fitReport": "docs/superpowers/audits/fit-headwear-frilled-headband.json",
+      "decision": "fit-checked"
+    },
+    {
+      "itemId": "rabbit-hood",
+      "slot": "headwear",
+      "repairType": "canonical-candidate-replacement",
+      "sourcePathPattern": "apps/web/public/live2d/study-companion/layers-canonical/headwear/rabbit-hood/q-companion-{pose}.png",
+      "targetPathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-{pose}.png",
+      "fitReport": "docs/superpowers/audits/fit-headwear-rabbit-hood.json",
+      "visualRisk": "large hood coverage requires viewport review before production copy",
+      "decision": "fit-checked"
+    }
+  ],
+  "remainingBlocker": {
+    "itemId": "golden-placeholder-top",
+    "slot": "top",
+    "state": "rejected-regenerate",
+    "fitReport": "docs/superpowers/audits/fit-top-golden-placeholder-top.json",
+    "blockingCodes": [
+      "image-read-failed",
+      "production-png-missing:idle,correct,cheer,thinking"
+    ],
+    "requiredNextAction": "generate or receive native 1024x1024 transparent RGBA PNG layers for idle, correct, cheer, and thinking through an authorized CLI/API or human art workflow; do not retry built-in image_gen probes, resize failed samples, CSS-shift, or mark production approved",
+    "blockedByPriorEvidence": [
+      "docs/superpowers/audits/2026-07-04-top-golden-placeholder-top-v006-generator-failure.json",
+      "docs/superpowers/audits/regeneration-batches/2026-07-03-top-golden-placeholder-top-regenerate-v001.json"
+    ]
+  },
+  "evidence": {
+    "candidateVisualEvidence": "docs/superpowers/audits/companion-dressup-candidate-visual-evidence.json",
+    "overviewContactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-20260704-fit-repair-contact-sheet-overview.png",
+    "readinessReport": "docs/superpowers/audits/companion-dressup-production-readiness.json",
+    "visualReviewQueue": "docs/superpowers/audits/companion-dressup-visual-review-queue.json"
+  },
+  "cleanup": {
+    "removedTemporaryFiles": [
+      "docs/superpowers/audits/canonical-fit-candidate-preview.png",
+      "docs/superpowers/audits/tmp-fit-canonical-headwear-frilled-headband.json",
+      "docs/superpowers/audits/tmp-fit-canonical-headwear-rabbit-hood.json",
+      "docs/superpowers/audits/tmp-fit-canonical-top-retro-garden.json"
+    ],
+    "retainedHighRiskLegacyAssets": [
+      "apps/web/public/live2d/study-companion/layers",
+      "apps/web/public/live2d/study-companion/ai-beauty"
+    ],
+    "retentionReason": "legacy visual asset directories are not referenced by the current manifest, but deleting visual source material needs a separate archive/compare pass; this audit only removed files created as temporary diagnostics during the current run"
+  }
+}

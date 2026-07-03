@@ -1,8 +1,10 @@
 {
-  "generatedAt": "2026-07-03T19:40:21.310Z",
+  "generatedAt": "2026-07-03T19:50:30.498Z",
   "status": "pending",
-  "totalReviewItemCount": 15,
+  "totalReviewItemCount": 20,
   "reviewItemIds": [
+    "pink-sailor",
+    "retro-garden",
     "rabbit-sleepwear",
     "retro-gym-sport",
     "cat-chef",
@@ -15,6 +17,9 @@
     "frilled-choker",
     "tiny-bracelet",
     "yellow-cloche",
+    "rabbit-hood",
+    "chef-hat",
+    "frilled-headband",
     "red-side-bow",
     "scrunchie",
     "hair-flower"
@@ -32,6 +37,112 @@
     "thinking"
   ],
   "items": [
+    {
+      "reviewId": "top-pink-sailor-visual-review",
+      "itemId": "pink-sailor",
+      "slot": "top",
+      "label": "粉白水手",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "top-retro-garden-visual-review",
+      "itemId": "retro-garden",
+      "slot": "top",
+      "label": "复古园游会",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/top/retro-garden/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/top/retro-garden/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/top/retro-garden/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/top/retro-garden/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
     {
       "reviewId": "top-rabbit-sleepwear-visual-review",
       "itemId": "rabbit-sleepwear",
@@ -645,6 +756,165 @@
         "correct": "/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-correct.png",
         "cheer": "/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-cheer.png",
         "thinking": "/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "headwear-rabbit-hood-visual-review",
+      "itemId": "rabbit-hood",
+      "slot": "headwear",
+      "label": "兔耳兜帽",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "headwear-chef-hat-visual-review",
+      "itemId": "chef-hat",
+      "slot": "headwear",
+      "label": "厨娘帽",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "headwear-frilled-headband-visual-review",
+      "itemId": "frilled-headband",
+      "slot": "headwear",
+      "label": "荷叶边发箍",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-thinking.png"
       },
       "checks": [
         "body-action-fit: four poses match the current body silhouette and action anchors",
