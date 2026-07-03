@@ -1,0 +1,162 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+
+import {
+  createCompanionImagegenBatchPlan,
+  loadCompanionImagegenPromptPack,
+} from './create-companion-imagegen-batch.mjs';
+
+const execFileAsync = promisify(execFile);
+const SCRIPT_PATH = new URL('./create-companion-imagegen-batch.mjs', import.meta.url);
+const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+const SAMPLE_BATCH_INPUT = {
+  batchId: '2026-07-03-top-sailor-collar-v001',
+  slot: 'top',
+  item: 'sailor-collar-navy',
+  partRole: 'base',
+  itemStyle: 'navy sailor blouse',
+  palette: 'navy, cream',
+  material: 'cotton',
+  templateReference: 'study-companion-v2',
+  candidateCountPerPose: 6,
+  seedBase: 7000,
+};
+
+test('creates four pose output paths and prompts from the prompt pack', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const batchPlan = createCompanionImagegenBatchPlan({
+    promptPack,
+    ...SAMPLE_BATCH_INPUT,
+  });
+
+  assert.equal(batchPlan.batchId, SAMPLE_BATCH_INPUT.batchId);
+  assert.deepEqual(batchPlan.canvas, {
+    width: 1024,
+    height: 1024,
+    background: 'transparent',
+  });
+  assert.equal(batchPlan.slot, SAMPLE_BATCH_INPUT.slot);
+  assert.equal(batchPlan.item, SAMPLE_BATCH_INPUT.item);
+  assert.equal(batchPlan.partRole, SAMPLE_BATCH_INPUT.partRole);
+  assert.deepEqual(batchPlan.poses, REQUIRED_POSES);
+  assert.equal(batchPlan.candidateCountPerPose, SAMPLE_BATCH_INPUT.candidateCountPerPose);
+  assert.equal(batchPlan.reviewPolicy.sourceMode, 'draft');
+  assert.equal(batchPlan.reviewPolicy.approvedForMixAndMatch, false);
+  assert.equal(typeof batchPlan.negativePrompt, 'string');
+  assert.ok(batchPlan.negativePrompt.includes('no body'));
+  assert.equal(Object.keys(batchPlan.outputPaths).length, REQUIRED_POSES.length);
+  assert.equal(Object.keys(batchPlan.positivePrompts).length, REQUIRED_POSES.length);
+  assert.equal(batchPlan.seeds.idle, SAMPLE_BATCH_INPUT.seedBase);
+  assert.equal(batchPlan.seeds.thinking, SAMPLE_BATCH_INPUT.seedBase + 3);
+
+  for (const pose of REQUIRED_POSES) {
+    assert.equal(
+      batchPlan.outputPaths[pose],
+      `apps/web/public/live2d/study-companion/layers-imagegen/top/sailor-collar-navy/base/q-companion-${pose}.png`,
+    );
+    assert.match(batchPlan.positivePrompts[pose], /Slot: top\./u);
+    assert.match(batchPlan.positivePrompts[pose], new RegExp(`Pose: ${pose}\\.`, 'u'));
+    assert.match(batchPlan.hashInputs.positivePromptHashes[pose], /^sha256:[a-f0-9]{64}$/u);
+    assert.match(batchPlan.hashInputs.outputPathHashes[pose], /^sha256:[a-f0-9]{64}$/u);
+  }
+
+  assert.match(batchPlan.hashInputs.negativePromptHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.match(batchPlan.batchConfigHash, /^sha256:[a-f0-9]{64}$/u);
+});
+
+test('rejects slot values that do not exist in the prompt pack', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+
+  assert.throws(
+    () =>
+      createCompanionImagegenBatchPlan({
+        promptPack,
+        ...SAMPLE_BATCH_INPUT,
+        slot: 'missingSlot',
+      }),
+    /slot must exist/u,
+  );
+});
+
+test('rejects part roles that do not belong to the selected slot', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+
+  assert.throws(
+    () =>
+      createCompanionImagegenBatchPlan({
+        promptPack,
+        ...SAMPLE_BATCH_INPUT,
+        partRole: 'collar',
+      }),
+    /partRole must belong/u,
+  );
+});
+
+test('rejects malicious item path fragments without leaking the token', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const maliciousToken = 'secret-token';
+
+  assert.throws(
+    () =>
+      createCompanionImagegenBatchPlan({
+        promptPack,
+        ...SAMPLE_BATCH_INPUT,
+        item: `..%2F${maliciousToken}`,
+      }),
+    (error) => {
+      assert.ok(error instanceof Error);
+      assert.match(error.message, /item must be a safe path segment/u);
+      assert.equal(error.message.includes(maliciousToken), false);
+      assert.equal(error.message.includes('..%2F'), false);
+
+      return true;
+    },
+  );
+});
+
+test('rejects prompt packs whose output path resolves to production', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+
+  assert.throws(
+    () =>
+      createCompanionImagegenBatchPlan({
+        promptPack: {
+          ...promptPack,
+          outputPathPattern:
+            'apps/web/public/live2d/study-companion/layers-production/{slot}/{item}/{partRole}/q-companion-{pose}.png',
+        },
+        ...SAMPLE_BATCH_INPUT,
+      }),
+    /layers-imagegen/u,
+  );
+});
+
+test('prints parseable JSON from the CLI', async () => {
+  const { stdout } = await execFileAsync('node', [
+    fileURLToPath(SCRIPT_PATH),
+    '--slot',
+    SAMPLE_BATCH_INPUT.slot,
+    '--item',
+    SAMPLE_BATCH_INPUT.item,
+    '--part-role',
+    SAMPLE_BATCH_INPUT.partRole,
+    '--item-style',
+    SAMPLE_BATCH_INPUT.itemStyle,
+    '--palette',
+    SAMPLE_BATCH_INPUT.palette,
+    '--material',
+    SAMPLE_BATCH_INPUT.material,
+    '--template-reference',
+    SAMPLE_BATCH_INPUT.templateReference,
+    '--batch-id',
+    SAMPLE_BATCH_INPUT.batchId,
+  ]);
+  const batchPlan = JSON.parse(stdout);
+
+  assert.equal(batchPlan.batchId, SAMPLE_BATCH_INPUT.batchId);
+  assert.deepEqual(batchPlan.poses, REQUIRED_POSES);
+  assert.equal(batchPlan.outputPaths.idle.endsWith('/q-companion-idle.png'), true);
+});

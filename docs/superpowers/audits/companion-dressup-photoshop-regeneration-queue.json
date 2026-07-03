@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-07-03T15:08:10.341Z",
+  "sourceEvidenceGeneratedAt": "2026-07-03T15:04:26.502Z",
+  "stateMachine": [
+    "candidate",
+    "generated",
+    "alpha-cleaned",
+    "fit-checked",
+    "visually-reviewed",
+    "production-approved",
+    "rejected-regenerate"
+  ],
+  "generatorModeStatus": {
+    "builtInImageGen": "blocked-by-generator-output-spec",
+    "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
+    "requiredUserAuthorizationForNextGeneratorPath": "explicit CLI/API fallback authorization is required before using model-native 1024 transparent PNG generation outside the built-in tool path.",
+    "probes": [
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 4,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "corner-alpha-visible",
+          "missing-alpha-channel"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "q-template-alignment-failed"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "forbidden-skin-pixels",
+          "missing-alpha-channel"
+        ]
+      }
+    ]
+  },
+  "authorizedGeneratorMode": null,
+  "totalRetryCount": 1,
+  "retryItems": [
+    {
+      "slot": "top",
+      "itemId": "school-q",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-school-q-fit-after.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "body-action-fit-failed",
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [],
+        "cheer": [
+          "body-action-fit-failed"
+        ],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "cheer:The raised-left-arm body action is not matched by the sleeve shape; the garment remains a static front-facing top and leaves the raised arm visually detached from the shirt.",
+        "idle:The shirt passes bbox and alpha checks after Photoshop scaling, but the sleeve volume and shoulder width are still oversized against the base body."
+      ]
+    }
+  ]
+}

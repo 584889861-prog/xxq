@@ -1,0 +1,348 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_PROMPT_PACK_PATH = path.join(
+  SCRIPT_DIRECTORY,
+  'prompt-packs',
+  'companion-wardrobe-prompts.json',
+);
+const DEFAULT_CANDIDATE_COUNT_PER_POSE = 6;
+const IMAGEGEN_LAYER_PATH_SEGMENT = '/layers-imagegen/';
+const PRODUCTION_LAYER_PATH_SEGMENT = '/layers-production/';
+const SHA256_PREFIX = 'sha256:';
+const SUCCESS_EXIT_CODE = 0;
+const FAILURE_EXIT_CODE = 1;
+const REQUIRED_ARGUMENT_NAMES = new Set([
+  '--slot',
+  '--item',
+  '--part-role',
+  '--item-style',
+  '--palette',
+  '--material',
+  '--template-reference',
+  '--batch-id',
+]);
+const OPTIONAL_ARGUMENT_NAMES = new Set(['--candidate-count-per-pose', '--seed-base']);
+const SAFE_PATH_SEGMENT_PATTERN = /^[A-Za-z0-9-]+$/u;
+const PLACEHOLDER_PATTERN = /\{([A-Za-z0-9]+)\}/gu;
+
+export async function loadCompanionImagegenPromptPack(promptPackPath = DEFAULT_PROMPT_PACK_PATH) {
+  const promptPackContent = await readFile(promptPackPath, 'utf8');
+
+  return JSON.parse(promptPackContent);
+}
+
+export function createCompanionImagegenBatchPlan({
+  promptPack,
+  batchId,
+  slot,
+  item,
+  partRole,
+  itemStyle,
+  palette,
+  material,
+  templateReference,
+  candidateCountPerPose = DEFAULT_CANDIDATE_COUNT_PER_POSE,
+  seedBase,
+}) {
+  validatePromptPack(promptPack);
+  validateRequiredString('batchId', batchId);
+  validateRequiredString('slot', slot);
+  validateRequiredString('item', item);
+  validateRequiredString('partRole', partRole);
+  validateRequiredString('itemStyle', itemStyle);
+  validateRequiredString('palette', palette);
+  validateRequiredString('material', material);
+  validateRequiredString('templateReference', templateReference);
+  validateSafePathSegment('batchId', batchId);
+  validateSafePathSegment('slot', slot);
+  validateSafePathSegment('item', item);
+  validateSafePathSegment('partRole', partRole);
+  const normalizedCandidateCountPerPose = normalizePositiveInteger(
+    'candidateCountPerPose',
+    candidateCountPerPose,
+  );
+  const normalizedSeedBase = seedBase === undefined ? undefined : normalizeSafeInteger('seedBase', seedBase);
+
+  const slotDefinition = promptPack.slots[slot];
+
+  if (!slotDefinition) {
+    throw new Error('slot must exist in prompt pack slots');
+  }
+
+  if (!Array.isArray(slotDefinition.partRoles) || !slotDefinition.partRoles.includes(partRole)) {
+    throw new Error('partRole must belong to the selected slot partRoles');
+  }
+
+  const outputPaths = Object.fromEntries(
+    promptPack.poses.map((pose) => [
+      pose,
+      expandOutputPath({
+        outputPathPattern: promptPack.outputPathPattern,
+        slot,
+        item,
+        partRole,
+        pose,
+      }),
+    ]),
+  );
+  validateImagegenOutputPaths(outputPaths);
+
+  const positivePrompts = Object.fromEntries(
+    promptPack.poses.map((pose) => [
+      pose,
+      expandTemplate(promptPack.positivePromptTemplate, {
+        slot,
+        itemStyle,
+        partRole,
+        pose,
+        palette,
+        material,
+        templateReference,
+      }),
+    ]),
+  );
+  const poseSeeds = createPoseSeeds({ poses: promptPack.poses, seedBase: normalizedSeedBase });
+  const positivePromptHashes = Object.fromEntries(
+    Object.entries(positivePrompts).map(([pose, positivePrompt]) => [pose, createSha256Hash(positivePrompt)]),
+  );
+  const negativePromptHash = createSha256Hash(promptPack.negativePrompt);
+  const hashInputs = {
+    promptPackVersion: promptPack.version,
+    outputPathPattern: promptPack.outputPathPattern,
+    canvas: promptPack.canvas,
+    poses: promptPack.poses,
+    slot,
+    item,
+    partRole,
+    itemStyle,
+    palette,
+    material,
+    templateReference,
+    candidateCountPerPose: normalizedCandidateCountPerPose,
+    seedBase: normalizedSeedBase ?? null,
+    outputPathHashes: Object.fromEntries(
+      Object.entries(outputPaths).map(([pose, outputPath]) => [pose, createSha256Hash(outputPath)]),
+    ),
+    positivePromptHashes,
+    negativePromptHash,
+  };
+
+  return {
+    batchId,
+    template: {
+      reference: templateReference,
+    },
+    canvas: promptPack.canvas,
+    slot,
+    item,
+    partRole,
+    poses: [...promptPack.poses],
+    candidateCountPerPose: normalizedCandidateCountPerPose,
+    seedStrategy: normalizedSeedBase === undefined ? 'unassigned' : 'seed-base-plus-pose-index',
+    seeds: poseSeeds,
+    outputPaths,
+    positivePrompts,
+    negativePrompt: promptPack.negativePrompt,
+    reviewPolicy: structuredClone(promptPack.reviewPolicy),
+    slotGuidance: {
+      group: slotDefinition.group,
+      promptFocus: [...(slotDefinition.promptFocus ?? [])],
+      avoidRegions: [...(slotDefinition.avoidRegions ?? [])],
+    },
+    hashInputs,
+    batchConfigHash: createSha256Hash(
+      JSON.stringify({
+        batchId,
+        hashInputs,
+      }),
+    ),
+  };
+}
+
+function validatePromptPack(promptPack) {
+  if (!isPlainObject(promptPack)) {
+    throw new Error('promptPack must be a JSON object');
+  }
+
+  if (!Array.isArray(promptPack.poses) || promptPack.poses.length === 0) {
+    throw new Error('promptPack.poses must be a non-empty array');
+  }
+
+  for (const pose of promptPack.poses) {
+    validateSafePathSegment('pose', pose);
+  }
+
+  if (!isPlainObject(promptPack.canvas)) {
+    throw new Error('promptPack.canvas must be an object');
+  }
+
+  validateRequiredString('promptPack.outputPathPattern', promptPack.outputPathPattern);
+  validateRequiredString('promptPack.positivePromptTemplate', promptPack.positivePromptTemplate);
+  validateRequiredString('promptPack.negativePrompt', promptPack.negativePrompt);
+
+  if (!isPlainObject(promptPack.reviewPolicy)) {
+    throw new Error('promptPack.reviewPolicy must be an object');
+  }
+
+  if (!isPlainObject(promptPack.slots)) {
+    throw new Error('promptPack.slots must be an object');
+  }
+}
+
+function expandOutputPath({ outputPathPattern, slot, item, partRole, pose }) {
+  const outputPath = expandTemplate(outputPathPattern, {
+    slot,
+    item,
+    partRole,
+    pose,
+  });
+
+  return outputPath.split(path.sep).join('/');
+}
+
+function validateImagegenOutputPaths(outputPaths) {
+  for (const outputPath of Object.values(outputPaths)) {
+    const normalizedOutputPath = `/${outputPath.replace(/^\/+/u, '')}`;
+
+    if (!normalizedOutputPath.includes(IMAGEGEN_LAYER_PATH_SEGMENT)) {
+      throw new Error('outputPathPattern must resolve inside layers-imagegen');
+    }
+
+    if (normalizedOutputPath.includes(PRODUCTION_LAYER_PATH_SEGMENT)) {
+      throw new Error('outputPathPattern must not resolve inside layers-production');
+    }
+
+    if (path.isAbsolute(outputPath) || /^[A-Za-z]:/u.test(outputPath)) {
+      throw new Error('outputPathPattern must resolve to a project-relative path');
+    }
+  }
+}
+
+function expandTemplate(template, values) {
+  return template.replace(PLACEHOLDER_PATTERN, (placeholder, placeholderName) => {
+    if (!(placeholderName in values)) {
+      return placeholder;
+    }
+
+    return values[placeholderName];
+  });
+}
+
+function createPoseSeeds({ poses, seedBase }) {
+  if (seedBase === undefined) {
+    return Object.fromEntries(poses.map((pose) => [pose, null]));
+  }
+
+  const numericSeedBase = Number(seedBase);
+
+  return Object.fromEntries(poses.map((pose, poseIndex) => [pose, numericSeedBase + poseIndex]));
+}
+
+function createSha256Hash(value) {
+  return `${SHA256_PREFIX}${createHash('sha256').update(String(value)).digest('hex')}`;
+}
+
+function validateRequiredString(fieldName, value) {
+  if (typeof value !== 'string' || value.trim().length === 0) {
+    throw new Error(`${fieldName} must be a non-empty string`);
+  }
+}
+
+function validateSafePathSegment(fieldName, value) {
+  validateRequiredString(fieldName, value);
+
+  if (!SAFE_PATH_SEGMENT_PATTERN.test(value)) {
+    throw new Error(`${fieldName} must be a safe path segment`);
+  }
+}
+
+function normalizePositiveInteger(fieldName, value) {
+  if (!Number.isInteger(Number(value)) || Number(value) < 1) {
+    throw new Error(`${fieldName} must be a positive integer`);
+  }
+
+  return Number(value);
+}
+
+function normalizeSafeInteger(fieldName, value) {
+  if (!Number.isSafeInteger(Number(value))) {
+    throw new Error(`${fieldName} must be a safe integer`);
+  }
+
+  return Number(value);
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+async function runCli() {
+  const cliOptions = parseCliOptions(process.argv.slice(2));
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const batchPlan = createCompanionImagegenBatchPlan({
+    promptPack,
+    batchId: cliOptions.batchId,
+    slot: cliOptions.slot,
+    item: cliOptions.item,
+    partRole: cliOptions.partRole,
+    itemStyle: cliOptions.itemStyle,
+    palette: cliOptions.palette,
+    material: cliOptions.material,
+    templateReference: cliOptions.templateReference,
+    candidateCountPerPose: cliOptions.candidateCountPerPose,
+    seedBase: cliOptions.seedBase,
+  });
+
+  console.log(JSON.stringify(batchPlan, null, 2));
+  process.exitCode = SUCCESS_EXIT_CODE;
+}
+
+function parseCliOptions(args) {
+  const cliOptions = {};
+
+  for (let index = 0; index < args.length; index += 1) {
+    const argumentName = args[index];
+
+    if (!REQUIRED_ARGUMENT_NAMES.has(argumentName) && !OPTIONAL_ARGUMENT_NAMES.has(argumentName)) {
+      throw new Error('unknown argument');
+    }
+
+    const argumentValue = args[index + 1];
+
+    if (typeof argumentValue !== 'string' || argumentValue.length === 0 || argumentValue.startsWith('--')) {
+      throw new Error(`${argumentName} requires a value`);
+    }
+
+    cliOptions[toCamelCaseArgumentName(argumentName)] = argumentValue;
+    index += 1;
+  }
+
+  const missingArgumentNames = Array.from(REQUIRED_ARGUMENT_NAMES).filter(
+    (argumentName) => cliOptions[toCamelCaseArgumentName(argumentName)] === undefined,
+  );
+
+  if (missingArgumentNames.length > 0) {
+    throw new Error(`${missingArgumentNames[0]} requires a value`);
+  }
+
+  return cliOptions;
+}
+
+function toCamelCaseArgumentName(argumentName) {
+  return argumentName
+    .replace(/^--/u, '')
+    .replace(/-([a-z])/gu, (_match, letter) => letter.toUpperCase());
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  runCli().catch((error) => {
+    assert(error instanceof Error);
+    console.error(error.message);
+    process.exitCode = FAILURE_EXIT_CODE;
+  });
+}

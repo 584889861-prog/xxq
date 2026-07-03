@@ -2,6 +2,11 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { EyeInvisibleOutlined, HeartOutlined, ProfileOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select, Switch } from 'antd';
 import type { Widget } from 'l2d-widget';
+import { CompanionLayeredAvatar as CompanionManifestLayeredAvatar } from './live2d-companion/CompanionLayeredAvatar';
+import { loadWardrobeManifest } from './live2d-companion/wardrobe/manifestLoader';
+import { createWardrobePreloadQueue } from './live2d-companion/wardrobe/preload';
+import { createWardrobeRenderPlan } from './live2d-companion/wardrobe/renderPlan';
+import type { WardrobeManifest } from './live2d-companion/wardrobe/types';
 import {
   COMPANION_ACTIONS,
   COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
@@ -103,11 +108,6 @@ type CompanionWardrobeRewardSummary = {
   unlockedRewardCount: number;
   totalRewardCount: number;
 };
-type CompanionWardrobeLayerDescriptor = {
-  slotId: CompanionWardrobeLayerSlotId;
-  optionId: string;
-  imagePath: string;
-};
 type Live2DWidgetWithCanvas = Widget & {
   l2d: {
     getCanvas?: () => HTMLCanvasElement | null;
@@ -130,11 +130,14 @@ const COMPANION_BOND_STORAGE_KEY = 'xqq-study.live2d-companion-bond';
 const COMPANION_SETTINGS_STORAGE_KEY = 'xqq-study.live2d-companion-settings';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
-const DEFAULT_COMPANION_OUTFIT_ID = COMPANION_LAYERED_OUTFIT_ID;
+const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';
 const CUSTOM_COMPANION_WARDROBE_PRESET_ID = 'custom';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';
-const COMPANION_WARDROBE_LAYER_ASSET_ROOT = '/live2d/study-companion/layers-imagegen';
+const COMPANION_WARDROBE_MANIFEST_URL = '/live2d/study-companion/wardrobe-manifest.json';
+const MINIMUM_MANIFEST_RENDER_LAYER_COUNT = 2;
+const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';
+const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
 const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
 const COMPANION_FEEDBACK_MOTION_DURATION_MS = 3_200;
@@ -469,44 +472,7 @@ const COMPANION_WARDROBE_SLOTS: readonly CompanionWardrobeSlot[] = [
   { id: 'shoes', label: '鞋', options: COMPANION_WARDROBE_SHOE_OPTIONS },
   { id: 'accessory', label: '配饰', options: COMPANION_WARDROBE_ACCESSORY_OPTIONS },
 ];
-const COMPANION_WARDROBE_LAYER_ASSETS: Record<CompanionWardrobeLayerSlotId, readonly string[]> = {
-  accessory: ['school-bag', 'oven-mitt'],
-  legwear: [
-    'white-loose-socks',
-    'dark-tights-white-socks',
-    'white-short-socks',
-    'white-sport-socks',
-    'yellow-mismatched-socks',
-    'red-socks',
-    'white-pantyhose',
-  ],
-  shoes: ['pink-sneakers', 'loafers', 'pink-slippers', 'uwabaki', 'brown-boots', 'yellow-flats', 'black-mary-janes'],
-  top: [
-    'pink-sailor',
-    'school-q',
-    'retro-garden',
-    'rabbit-sleepwear',
-    'retro-gym-sport',
-    'cat-chef',
-    'hoodie-backpack',
-    'white-lolita',
-  ],
-  bottom: [
-    'navy-pleated-skirt',
-    'pink-skirt',
-    'plaid-skirt',
-    'navy-dress',
-    'rabbit-shorts',
-    'sport-buruma',
-    'chef-apron-skirt',
-    'frilled-skirt',
-  ],
-  jewelry: ['tiny-bracelet'],
-  necklace: ['black-choker', 'soft-choker', 'frilled-choker'],
-  headwear: ['yellow-cloche', 'rabbit-hood', 'chef-hat', 'frilled-headband'],
-  hairAccessory: ['red-side-bow', 'scrunchie', 'hair-flower'],
-};
-const COMPANION_WARDROBE_LAYER_SEQUENCE: readonly CompanionWardrobeLayerSlotId[] = [
+const COMPANION_LAYERED_WARDROBE_SLOT_IDS: readonly CompanionWardrobeLayerSlotId[] = [
   'accessory',
   'legwear',
   'shoes',
@@ -738,6 +704,7 @@ export function Live2DStudyCompanion({
   const [isVisible, setIsVisible] = useState(() => readBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, true));
   const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
   const [selectedWardrobe, setSelectedWardrobe] = useState(() => readWardrobeStorage());
+  const [wardrobeManifest, setWardrobeManifest] = useState<WardrobeManifest | null>(null);
   const [companionBondState, setCompanionBondState] = useState(() => readBondStorage());
   const [companionSettings, setCompanionSettings] = useState(() => readCompanionSettings());
   const [expandedPanelId, setExpandedPanelId] = useState<CompanionPanelId | null>(null);
@@ -809,6 +776,32 @@ export function Live2DStudyCompanion({
     : COMPANION_ACTION_VISUAL_LABELS[companionActionVisualState];
   const companionFallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionBaseLayerImagePath = createCompanionBaseLayerImagePath(companionPose);
+  const companionManifestRenderPlan = useMemo(
+    () =>
+      wardrobeManifest
+        ? createWardrobeRenderPlan({
+          manifest: wardrobeManifest,
+          pose: companionPose,
+          selection: { ...selectedWardrobe },
+          baseImagePath: companionBaseLayerImagePath,
+        })
+        : null,
+    [companionBaseLayerImagePath, companionPose, selectedWardrobe, wardrobeManifest],
+  );
+  const shouldUseManifestWardrobeRenderPlan = Boolean(
+    companionManifestRenderPlan
+    && companionManifestRenderPlan.layers.length >= MINIMUM_MANIFEST_RENDER_LAYER_COUNT,
+  );
+  const companionManifestPreloadImagePaths = useMemo(
+    () =>
+      wardrobeManifest && shouldUseManifestWardrobeRenderPlan
+        ? createWardrobePreloadQueue({
+          currentPose: companionPose,
+          imagePatterns: createCompanionWardrobeManifestImagePatterns(wardrobeManifest, selectedWardrobe),
+        })
+        : [],
+    [companionPose, selectedWardrobe, shouldUseManifestWardrobeRenderPlan, wardrobeManifest],
+  );
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
     : companionFallbackImagePath;
@@ -821,12 +814,51 @@ export function Live2DStudyCompanion({
   const shouldLoadLive2D = enabled
     && isVisible
     && selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID;
-  const shouldRenderLayeredAvatar = selectedOutfit.type === 'layered';
+  const shouldRenderLayeredAvatar = selectedOutfit.type === 'layered'
+    && shouldUseManifestWardrobeRenderPlan
+    && companionManifestRenderPlan !== null;
   const shouldRenderWardrobeControls = selectedOutfit.type !== 'live2d';
 
   useEffect(() => {
     dialogContextRef.current = dialogContext;
   }, [dialogContext]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+
+    let isWardrobeManifestRequestActive = true;
+    loadWardrobeManifest({
+      manifestUrl: COMPANION_WARDROBE_MANIFEST_URL,
+      fetchImpl: window.fetch.bind(window),
+    })
+      .then((loadedWardrobeManifest) => {
+        if (isWardrobeManifestRequestActive) {
+          setWardrobeManifest(loadedWardrobeManifest);
+        }
+      })
+      .catch(() => {
+        if (isWardrobeManifestRequestActive) {
+          setWardrobeManifest(null);
+        }
+      });
+
+    return () => {
+      isWardrobeManifestRequestActive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || companionManifestPreloadImagePaths.length === 0) {
+      return;
+    }
+
+    for (const companionManifestPreloadImagePath of companionManifestPreloadImagePaths) {
+      const preloadImage = new window.Image();
+      preloadImage.src = companionManifestPreloadImagePath;
+    }
+  }, [companionManifestPreloadImagePaths]);
 
   useEffect(() => {
     writeBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, isVisible);
@@ -1174,7 +1206,11 @@ export function Live2DStudyCompanion({
   }
 
   return (
-    <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
+    <aside
+      className="live2dStudyCompanionHost"
+      aria-label="学习看板娘"
+      data-companion-wardrobe-open={expandedPanelId === 'wardrobe'}
+    >
       {companionSettings.dialog && <div className="live2dStudyCompanionTip">{companionMessage}</div>}
       <div className="live2dStudyCompanionCharacterRow">
         <div className="live2dStudyCompanionStage">
@@ -1192,12 +1228,8 @@ export function Live2DStudyCompanion({
                 {companionActionVisualLabel}
               </span>
             )}
-            {shouldRenderLayeredAvatar ? (
-              <CompanionLayeredAvatar
-                baseImagePath={companionBaseLayerImagePath}
-                pose={companionPose}
-                selection={selectedWardrobe}
-              />
+            {shouldRenderLayeredAvatar && companionManifestRenderPlan ? (
+              <CompanionManifestLayeredAvatar renderPlan={companionManifestRenderPlan} />
             ) : selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
               <img
                 key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
@@ -1364,93 +1396,62 @@ export function Live2DStudyCompanion({
         </div>
       )}
       {expandedPanelId === 'wardrobe' && (
-        <div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel" aria-label="看板娘衣柜面板">
-          <div className="live2dStudyCompanionWardrobeControls">
-            <label className="live2dStudyCompanionWardrobeField">
-              <span>套装模板</span>
-              <Select
-                aria-label="套用看板娘拆件套装"
-                size="small"
-                value={selectedWardrobePresetId}
-                options={COMPANION_WARDROBE_PRESET_OPTIONS}
-                onChange={handleWardrobePresetChange}
-              />
-            </label>
-          </div>
-          {shouldRenderWardrobeControls && (
-            <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
-              <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
-                {COMPANION_WARDROBE_PRESETS.map((preset) => {
-                  const isPresetUnlocked = isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel);
-                  return (
-                    <AntdButton
-                      key={preset.id}
-                      size="small"
-                      title={isPresetUnlocked ? preset.description : preset.unlockHint}
-                      aria-label={isPresetUnlocked
-                        ? `套用看板娘${preset.label}套装`
-                        : `${preset.label}套装需要羁绊Lv.${preset.unlockLevel}解锁`}
-                      disabled={!isPresetUnlocked}
-                      onClick={() => handleWardrobePresetChange(preset.id)}
-                    >
-                      <span>{preset.label}</span>
-                      {preset.unlockLevel > WARDROBE_UNLOCK_LEVEL_OPEN && (
-                        <span className="live2dStudyCompanionWardrobeUnlockBadge">Lv.{preset.unlockLevel}</span>
-                      )}
-                    </AntdButton>
-                  );
-                })}
-              </div>
-              {COMPANION_LAYERED_WARDROBE_SLOTS.map((slot) => (
-                <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
-                  <span>{slot.label}</span>
-                  <Select
-                    aria-label={`切换看板娘${slot.label}`}
-                    size="small"
-                    value={selectedWardrobe[slot.id]}
-                    options={slot.options.map(createCompanionWardrobeOption)}
-                    onChange={(optionId) => handleWardrobeSlotChange(slot.id, optionId)}
-                  />
-                </label>
-              ))}
+        <div className="live2dStudyCompanionWardrobeEditor">
+          <div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel" aria-label="看板娘衣柜面板">
+            <div className="live2dStudyCompanionWardrobeControls">
+              <label className="live2dStudyCompanionWardrobeField">
+                <span>套装模板</span>
+                <Select
+                  aria-label="套用看板娘拆件套装"
+                  size="small"
+                  value={selectedWardrobePresetId}
+                  options={COMPANION_WARDROBE_PRESET_OPTIONS}
+                  onChange={handleWardrobePresetChange}
+                />
+              </label>
             </div>
-          )}
+            {shouldRenderWardrobeControls && (
+              <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
+                <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
+                  {COMPANION_WARDROBE_PRESETS.map((preset) => {
+                    const isPresetUnlocked = isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel);
+                    return (
+                      <AntdButton
+                        key={preset.id}
+                        size="small"
+                        title={isPresetUnlocked ? preset.description : preset.unlockHint}
+                        aria-label={isPresetUnlocked
+                          ? `套用看板娘${preset.label}套装`
+                          : `${preset.label}套装需要羁绊Lv.${preset.unlockLevel}解锁`}
+                        disabled={!isPresetUnlocked}
+                        onClick={() => handleWardrobePresetChange(preset.id)}
+                      >
+                        <span>{preset.label}</span>
+                        {preset.unlockLevel > WARDROBE_UNLOCK_LEVEL_OPEN && (
+                          <span className="live2dStudyCompanionWardrobeUnlockBadge">Lv.{preset.unlockLevel}</span>
+                        )}
+                      </AntdButton>
+                    );
+                  })}
+                </div>
+                {COMPANION_LAYERED_WARDROBE_SLOTS.map((slot) => (
+                  <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
+                    <span>{slot.label}</span>
+                    <Select
+                      aria-label={`切换看板娘${slot.label}`}
+                      size="small"
+                      value={selectedWardrobe[slot.id]}
+                      options={slot.options.map(createCompanionWardrobeOption)}
+                      onChange={(optionId) => handleWardrobeSlotChange(slot.id, optionId)}
+                    />
+                  </label>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </aside>
-  );
-}
-
-function CompanionLayeredAvatar({
-  baseImagePath,
-  pose,
-  selection,
-}: {
-  baseImagePath: string;
-  pose: CompanionPose;
-  selection: CompanionWardrobeSelection;
-}) {
-  const wardrobeLayers = createCompanionWardrobeLayerDescriptors(selection, pose);
-
-  return (
-    <div
-      aria-hidden="true"
-      className="live2dStudyCompanionLayeredAvatar"
-      data-companion-pose={pose}
-      data-base-image-path={baseImagePath}
-    >
-      <img className="live2dStudyCompanionLayeredBase" src={baseImagePath} alt="" />
-      {wardrobeLayers.map((layer) => (
-        <img
-          key={`${layer.slotId}-${layer.optionId}`}
-          className="live2dStudyCompanionWardrobeLayer"
-          data-companion-layer-slot={layer.slotId}
-          data-companion-layer-option={layer.optionId}
-          src={layer.imagePath}
-          alt=""
-        />
-      ))}
-    </div>
   );
 }
 
@@ -1504,7 +1505,7 @@ function resolveCompanionOutfitWardrobePreset(outfit: CompanionOutfit): Companio
 }
 
 function isCompanionVisualOutfit(outfit: CompanionOutfit | undefined): outfit is CompanionOutfit {
-  return outfit?.type === 'layered' || outfit?.type === 'live2d';
+  return outfit?.type === 'static' || outfit?.type === 'layered' || outfit?.type === 'live2d';
 }
 
 function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
@@ -1519,40 +1520,29 @@ function createCompanionBaseLayerImagePath(pose: CompanionPose): string {
   return `${COMPANION_BASE_LAYER_PATH_PREFIX}-${pose}.png`;
 }
 
-function createCompanionWardrobeLayerImagePath(
-  slotId: CompanionWardrobeLayerSlotId,
-  optionId: string,
-  pose: CompanionPose,
-): string {
-  return `${COMPANION_WARDROBE_LAYER_ASSET_ROOT}/${slotId}/${optionId}/${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
-}
-
-function createCompanionWardrobeLayerDescriptors(
+function createCompanionWardrobeManifestImagePatterns(
+  manifest: WardrobeManifest,
   selection: CompanionWardrobeSelection,
-  pose: CompanionPose,
-): CompanionWardrobeLayerDescriptor[] {
-  return COMPANION_WARDROBE_LAYER_SEQUENCE.reduce<CompanionWardrobeLayerDescriptor[]>((layers, slotId) => {
-    const optionId = selection[slotId];
-    if (!hasCompanionWardrobeLayerAsset(slotId, optionId)) {
-      return layers;
+): string[] {
+  return Object.entries(selection).flatMap(([selectedSlot, selectedItemId]) => {
+    const selectedItem = manifest.items.find((wardrobeItem) =>
+      wardrobeItem.slot === selectedSlot && wardrobeItem.id === selectedItemId,
+    );
+    if (
+      !selectedItem
+      || selectedItem.sourceMode !== COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE
+      || selectedItem.approvalStatus !== COMPANION_WARDROBE_APPROVED_STATUS
+      || selectedItem.approvedForMixAndMatch !== true
+    ) {
+      return [];
     }
-    return [
-      ...layers,
-      {
-        slotId,
-        optionId,
-        imagePath: createCompanionWardrobeLayerImagePath(slotId, optionId, pose),
-      },
-    ];
-  }, []);
+
+    return selectedItem.parts.flatMap((part) => (part.imagePattern ? [part.imagePattern] : []));
+  });
 }
 
 function isCompanionWardrobeLayerSlot(slotId: CompanionWardrobeSlotId): slotId is CompanionWardrobeLayerSlotId {
-  return Object.prototype.hasOwnProperty.call(COMPANION_WARDROBE_LAYER_ASSETS, slotId);
-}
-
-function hasCompanionWardrobeLayerAsset(slotId: CompanionWardrobeLayerSlotId, optionId: string): boolean {
-  return COMPANION_WARDROBE_LAYER_ASSETS[slotId].includes(optionId);
+  return (COMPANION_LAYERED_WARDROBE_SLOT_IDS as readonly CompanionWardrobeSlotId[]).includes(slotId);
 }
 
 function createCompanionOutfitPoseImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {

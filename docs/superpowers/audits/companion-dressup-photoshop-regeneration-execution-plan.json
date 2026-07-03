@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-07-03T15:11:01.510Z",
+  "status": "locked",
+  "authorizedGeneratorMode": null,
+  "generationLock": {
+    "locked": true,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
+  },
+  "totalBatchCount": 1,
+  "executableTaskCount": 0,
+  "lockedItemCount": 1,
+  "executableTasks": [],
+  "lockedItems": [
+    {
+      "batchId": "2026-07-03-top-school-q-regenerate-v001",
+      "slot": "top",
+      "itemId": "school-q",
+      "failedPoses": [
+        "idle",
+        "cheer"
+      ],
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+      "blockedActions": [
+        "built-in-image-gen-retry",
+        "production-copy",
+        "manifest-approval"
+      ],
+      "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold"
+    }
+  ]
+}

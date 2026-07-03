@@ -1,0 +1,150 @@
+{
+  "generatedAt": "2026-07-03T15:10:19.667Z",
+  "sourceQueueGeneratedAt": "2026-07-03T15:08:10.341Z",
+  "totalBatchCount": 1,
+  "generatorModeStatus": {
+    "builtInImageGen": "blocked-by-generator-output-spec",
+    "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
+    "requiredUserAuthorizationForNextGeneratorPath": "explicit CLI/API fallback authorization is required before using model-native 1024 transparent PNG generation outside the built-in tool path.",
+    "probes": [
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 4,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "corner-alpha-visible",
+          "missing-alpha-channel"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "q-template-alignment-failed"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "forbidden-skin-pixels",
+          "missing-alpha-channel"
+        ]
+      }
+    ],
+    "retryEscalation": {
+      "threshold": 3,
+      "status": "needs-authorized-native-transparent-generator",
+      "blocksBuiltInRetries": true,
+      "escalatedFamilies": [
+        {
+          "familyKey": "top-golden-placeholder:generator-output-spec",
+          "failedProbeCount": 5,
+          "threshold": 3,
+          "errorCodes": [
+            "bbox-touches-canvas-edge",
+            "canvas-size-mismatch",
+            "corner-alpha-visible",
+            "forbidden-skin-pixels",
+            "missing-alpha-channel",
+            "q-template-alignment-failed"
+          ],
+          "files": [
+            "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+            "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+            "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+            "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+            "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json"
+          ]
+        }
+      ]
+    }
+  },
+  "generationLock": {
+    "locked": true,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
+  },
+  "batches": [
+    {
+      "batchId": "2026-07-03-top-school-q-regenerate-v001",
+      "slot": "top",
+      "item": "school-q",
+      "partRole": "base",
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-school-q-fit-after.json",
+      "sourceQueuePath": "docs/superpowers/audits/companion-dressup-photoshop-regeneration-queue.json",
+      "previousErrorCodes": [
+        "body-action-fit-failed",
+        "garment-proportion-mismatch"
+      ],
+      "failedPoses": [
+        "idle",
+        "cheer"
+      ],
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "outputPaths": {
+        "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-thinking.png"
+      },
+      "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-03-top-school-q-regenerate-v001.json",
+      "reviewPolicy": {
+        "sourceMode": "draft",
+        "approvedForMixAndMatch": false,
+        "note": "layers-imagegen outputs are draft candidates only and are not production approved assets.",
+        "approvalStatus": "draft",
+        "visibleInWardrobe": false,
+        "renderPlanEnabled": false
+      },
+      "generationLock": {
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
+      }
+    }
+  ]
+}

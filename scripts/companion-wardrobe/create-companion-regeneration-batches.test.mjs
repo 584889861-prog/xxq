@@ -1,0 +1,282 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { loadCompanionImagegenPromptPack } from './create-companion-imagegen-batch.mjs';
+import {
+  createCompanionRegenerationBatchPlans,
+  writeCompanionRegenerationBatchPlans,
+} from './create-companion-regeneration-batches.mjs';
+
+const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+
+test('creates draft regeneration batch plans from failed fit queue items', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const queueDocument = createQueueFixture();
+  const manifest = createManifestFixture();
+
+  const result = createCompanionRegenerationBatchPlans({
+    queueDocument,
+    manifest,
+    promptPack,
+    batchDate: '2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+    seedBaseStart: 9000,
+  });
+
+  assert.equal(result.totalBatchCount, 1);
+  assert.equal(result.batches.length, 1);
+  assert.equal(result.batches[0].batchId, '2026-07-03-top-rabbit-sleepwear-regenerate-v001');
+  assert.equal(result.batches[0].sourceQueueState, 'rejected-regenerate');
+  assert.equal(result.batches[0].sourceQueuePath, 'docs/superpowers/audits/companion-dressup-regeneration-queue.json');
+  assert.equal(result.batches[0].reviewPolicy.sourceMode, 'draft');
+  assert.equal(result.batches[0].reviewPolicy.approvalStatus, 'draft');
+  assert.equal(result.batches[0].reviewPolicy.approvedForMixAndMatch, false);
+  assert.equal(result.batches[0].reviewPolicy.visibleInWardrobe, false);
+  assert.equal(result.batches[0].reviewPolicy.renderPlanEnabled, false);
+  assert.deepEqual(result.batches[0].poses, REQUIRED_POSES);
+  assert.deepEqual(result.batches[0].outputHardSpec, {
+    width: 1024,
+    height: 1024,
+    pngMode: 'RGBA',
+    colorSpace: 'sRGB',
+    background: 'transparent',
+    cornerAlphaMax: 0,
+    noTrim: true,
+    noCrop: true,
+    noResize: true,
+    noCoordinateShift: true,
+  });
+  assert.deepEqual(result.batches[0].verificationContract.poses.thinking.requiredTemplateAnchors, [
+    'neck',
+    'shoulderLeft',
+    'shoulderRight',
+    'waist',
+  ]);
+  assert.deepEqual(result.batches[0].verificationContract.template, {
+    id: 'study-companion-v2',
+    version: '2026-07-03',
+    reference: 'study-companion-v2/2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    templateId: 'study-companion-v2',
+    templateVersion: '2026-07-03',
+    baseArtVersion: 'study-companion-v2-base-2026-07-03',
+    referenceHash: `sha256:${createHash('sha256').update('study-companion-v2/2026-07-03').digest('hex')}`,
+    baseArtHash: `sha256:${createHash('sha256').update('study-companion-v2-base-2026-07-03').digest('hex')}`,
+    styleGuideVersion: 'companion-dressup-imagegen-spec-2026-07-03',
+  });
+  assert.equal(result.batches[0].verificationContract.slotMaskContract.slot, 'top');
+  assert.equal(result.batches[0].verificationContract.slotMaskContract.fitMaskId, 'top-fit');
+  assert.match(result.batches[0].verificationContract.slotMaskContract.maskHashesByPose.thinking.fitMask, /^sha256:[a-f0-9]{64}$/u);
+  assert.match(result.batches[0].verificationContract.slotMaskContract.templateAnchorsHashByPose.thinking, /^sha256:[a-f0-9]{64}$/u);
+  assert.equal(result.batches[0].verificationContract.poses.thinking.fitMaskId, 'top-fit');
+  assert.equal(result.batches[0].verificationContract.poses.thinking.fitMaskSource, 'derived-slot-contract');
+  assert.equal(result.batches[0].verificationContract.poses.thinking.legacyManifestMaskId, 'body-front');
+  assert.match(result.batches[0].verificationContract.poses.thinking.fitMaskHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.match(result.batches[0].verificationContract.poses.thinking.forbiddenMaskHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.match(result.batches[0].verificationContract.poses.thinking.allowedBBoxHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.match(result.batches[0].hashInputs.verificationContractHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.deepEqual(result.batches[0].verificationContract.poses.thinking.forbiddenMaskIds, [
+    'head',
+    'handLeft',
+    'handRight',
+    'kneeLeft',
+    'kneeRight',
+  ]);
+  assert.equal(result.batches[0].verificationContract.poses.thinking.allowedBBox.minimumY < 370, true);
+  assert.equal(result.batches[0].modelConfig.mode, 'pending-user-authorized-generator');
+  assert.match(result.batches[0].modelConfigHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.equal(result.generatorModeStatus.retryEscalation.status, 'needs-authorized-native-transparent-generator');
+  assert.equal(result.generatorModeStatus.retryEscalation.blocksBuiltInRetries, true);
+  assert.equal(result.generatorModeStatus.retryEscalation.escalatedFamilies[0].failedProbeCount, 3);
+  assert.equal(result.generationLock.locked, true);
+  assert.equal(result.generationLock.requiredAuthorizedGeneratorMode, 'cli-or-api-fallback');
+  assert.deepEqual(result.generationLock.blockedActions, ['built-in-image-gen-retry', 'production-copy', 'manifest-approval']);
+  assert.equal(result.batches[0].generationLock.locked, true);
+  assert.equal(result.batches[0].regeneration.generationLock.locked, true);
+  assert.deepEqual(result.batches[0].regeneration.previousErrorCodes, [
+    'bbox-outside-pose-fit',
+    'forbidden-skin-pixels',
+  ]);
+  assert.equal(result.batches[0].regeneration.mustRemainDraft, true);
+  assert.equal(result.batches[0].regeneration.generatorModeStatus.builtInImageGen, 'blocked-by-generator-output-spec');
+  assert.deepEqual(result.batches[0].regeneration.poseRetryNotes.thinking, [
+    'Keep the visible pixels inside the current slot bounds for this pose; tighten the silhouette instead of shifting with CSS.',
+    'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
+  ]);
+  assert.match(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors for thinking: bbox-outside-pose-fit, forbidden-skin-pixels/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Regenerate the current pose from the template; do not CSS-shift/u);
+  assert.equal(
+    result.batches[0].promptHashes.positivePrompts.thinking,
+    `sha256:${createHash('sha256').update(result.batches[0].positivePrompts.thinking).digest('hex')}`,
+  );
+  assert.equal(
+    result.batches[0].outputPaths.thinking,
+    'apps/web/public/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/base/q-companion-thinking.png',
+  );
+});
+
+test('rejects queue items missing from the manifest', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+
+  assert.throws(
+    () =>
+      createCompanionRegenerationBatchPlans({
+        queueDocument: createQueueFixture({ itemId: 'missing-item' }),
+        manifest: createManifestFixture(),
+        promptPack,
+        batchDate: '2026-07-03',
+        templateReference: 'study-companion-v2/2026-07-03',
+        sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+      }),
+    /retry item must exist in manifest/u,
+  );
+});
+
+test('keeps generation locked until an authorized fallback generator mode is present', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const manifest = createManifestFixture();
+  const lockedResult = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture(),
+    manifest,
+    promptPack,
+    batchDate: '2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+  const authorizedResult = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture({ authorizedGeneratorMode: 'cli-or-api-fallback' }),
+    manifest,
+    promptPack,
+    batchDate: '2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+
+  assert.equal(lockedResult.generationLock.locked, true);
+  assert.equal(authorizedResult.generationLock.locked, false);
+  assert.equal(authorizedResult.generationLock.authorizedGeneratorMode, 'cli-or-api-fallback');
+  assert.deepEqual(authorizedResult.generationLock.blockedActions, []);
+});
+
+test('writes per-batch files and a parseable summary file', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-regeneration-batches-'));
+  const outputDirectory = path.join(temporaryDirectory, 'batches');
+  const summaryPath = path.join(temporaryDirectory, 'summary.json');
+  const result = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture(),
+    manifest: createManifestFixture(),
+    promptPack,
+    batchDate: '2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+    seedBaseStart: 9100,
+  });
+
+  const writeResult = await writeCompanionRegenerationBatchPlans({
+    result,
+    outputDirectory,
+    summaryPath,
+  });
+
+  assert.equal(writeResult.batchFiles.length, 1);
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.equal(summary.totalBatchCount, 1);
+  assert.equal(summary.generationLock.locked, true);
+  assert.equal(summary.batches[0].generationLock.locked, true);
+  assert.equal(JSON.parse(await readFile(writeResult.batchFiles[0], 'utf8')).batchId, result.batches[0].batchId);
+});
+
+function createQueueFixture(overrides = {}) {
+  return {
+    authorizedGeneratorMode: overrides.authorizedGeneratorMode,
+    generatorModeStatus: {
+      builtInImageGen: 'blocked-by-generator-output-spec',
+      blockerReason: 'non-1024 output',
+      requiredUserAuthorizationForNextGeneratorPath: 'explicit CLI/API fallback authorization is required',
+      probes: [
+        {
+          file: 'docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json',
+          status: 'fail',
+          checkedPoseCount: 1,
+          errorCodes: ['canvas-size-mismatch'],
+        },
+        {
+          file: 'docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json',
+          status: 'fail',
+          checkedPoseCount: 1,
+          errorCodes: ['canvas-size-mismatch'],
+        },
+        {
+          file: 'docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json',
+          status: 'fail',
+          checkedPoseCount: 1,
+          errorCodes: ['canvas-size-mismatch', 'missing-alpha-channel'],
+        },
+      ],
+    },
+    retryItems: [
+      {
+        slot: 'top',
+        itemId: overrides.itemId ?? 'rabbit-sleepwear',
+        sourceFitFile: 'docs/superpowers/audits/fit-top-rabbit-sleepwear.json',
+        errorCodes: ['bbox-outside-pose-fit', 'forbidden-skin-pixels'],
+        errorsByPose: {
+          idle: ['forbidden-skin-pixels'],
+          correct: ['forbidden-skin-pixels'],
+          cheer: ['forbidden-skin-pixels'],
+          thinking: ['bbox-outside-pose-fit', 'forbidden-skin-pixels'],
+        },
+        nextState: 'rejected-regenerate',
+        retryAction: 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference',
+      },
+    ],
+  };
+}
+
+function createManifestFixture() {
+  return {
+    templateAnchors: {
+      idle: createPoseAnchorsFixture(),
+      correct: createPoseAnchorsFixture(),
+      cheer: createPoseAnchorsFixture(),
+      thinking: createPoseAnchorsFixture(),
+    },
+    items: [
+      {
+        id: 'rabbit-sleepwear',
+        slot: 'top',
+        label: '兔耳睡衣',
+        parts: [{
+          id: 'top',
+          maskId: 'body-front',
+          seamIds: ['neckline', 'waist'],
+        }],
+      },
+    ],
+  };
+}
+
+function createPoseAnchorsFixture() {
+  return {
+    head: { x: 512, y: 206 },
+    neck: { x: 512, y: 370 },
+    shoulderLeft: { x: 430, y: 404 },
+    shoulderRight: { x: 590, y: 404 },
+    waist: { x: 512, y: 585 },
+    hip: { x: 512, y: 665 },
+    handLeft: { x: 332, y: 612 },
+    handRight: { x: 690, y: 615 },
+    kneeLeft: { x: 455, y: 792 },
+    kneeRight: { x: 568, y: 792 },
+    ankleLeft: { x: 430, y: 920 },
+    ankleRight: { x: 590, y: 920 },
+    footLeft: { x: 425, y: 970 },
+    footRight: { x: 595, y: 970 },
+  };
+}

@@ -1,0 +1,160 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  createCompanionProductionReadinessReport,
+  validateProductionReadinessItem,
+} from './validate-companion-production-readiness.mjs';
+
+const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+
+test('blocks retry items even when other evidence is present', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({ id: 'retry-top' }),
+    fitItem: createFitItemFixture({ itemId: 'retry-top', status: 'fail' }),
+    visualReviewItem: createVisualReviewItemFixture({ itemId: 'retry-top', status: 'pass' }),
+    productionFiles: createProductionFilesFixture({ itemId: 'retry-top' }),
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.match(result.blockers.join('\n'), /fit-status-fail/u);
+});
+
+test('blocks fit-passed draft items until visual review and production files exist', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({ id: 'school-q' }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: undefined,
+    productionFiles: {},
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.match(result.blockers.join('\n'), /visual-review-missing/u);
+  assert.match(result.blockers.join('\n'), /production-png-missing/u);
+  assert.equal(result.readyForProductionApproval, false);
+});
+
+test('routes visually rejected fit-passed items back to regeneration', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({ id: 'school-q' }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({ itemId: 'school-q', status: 'rejected-regenerate' }),
+    productionFiles: {},
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.match(result.blockers.join('\n'), /visual-review-rejected-regenerate/u);
+});
+
+test('allows an item only when fit, visual review, production files, and manifest state agree', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'school-q',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/top/school-q/base/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({ itemId: 'school-q', status: 'pass' }),
+    productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
+  });
+
+  assert.equal(result.status, 'ready');
+  assert.deepEqual(result.blockers, []);
+  assert.equal(result.readyForProductionApproval, true);
+});
+
+test('creates a report with retry, fit-pass-waiting-review, and ready buckets', () => {
+  const report = createCompanionProductionReadinessReport({
+    manifest: {
+      items: [
+        createManifestItemFixture({ id: 'retry-top' }),
+        createManifestItemFixture({ id: 'school-q' }),
+        createManifestItemFixture({
+          id: 'approved-top',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          imagePattern: '/live2d/study-companion/layers-production/top/approved-top/base/q-companion-{pose}.png',
+        }),
+      ],
+    },
+    fitSummary: {
+      slots: {
+        top: {
+          items: [
+            createFitItemFixture({ itemId: 'retry-top', status: 'fail' }),
+            createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+            createFitItemFixture({ itemId: 'approved-top', status: 'pass' }),
+          ],
+        },
+      },
+    },
+    visualReview: {
+      items: [createVisualReviewItemFixture({ itemId: 'approved-top', status: 'pass' })],
+    },
+    productionFilesByItemId: {
+      'approved-top': createProductionFilesFixture({ itemId: 'approved-top' }),
+    },
+  });
+
+  assert.equal(report.totalItemCount, 3);
+  assert.deepEqual(report.readyItemIds, ['approved-top']);
+  assert.deepEqual(report.blockedItemIds.sort(), ['retry-top', 'school-q']);
+  assert.equal(report.items.find((item) => item.itemId === 'school-q')?.nextState, 'visually-reviewed-required');
+});
+
+function createManifestItemFixture({
+  id,
+  sourceMode = 'draft',
+  approvalStatus = 'draft',
+  approvedForMixAndMatch = false,
+  imagePattern = `/live2d/study-companion/layers-imagegen/top/${id}/base/q-companion-{pose}.png`,
+}) {
+  return {
+    id,
+    slot: 'top',
+    label: id,
+    sourceMode,
+    approvalStatus,
+    approvedForMixAndMatch,
+    parts: [
+      {
+        id: 'base',
+        role: 'base',
+        drawOrder: 500,
+        imagePattern,
+      },
+    ],
+  };
+}
+
+function createFitItemFixture({ itemId, status }) {
+  return {
+    itemId,
+    status,
+    checkedPoseCount: REQUIRED_POSES.length,
+    errorCodes: status === 'pass' ? [] : ['bbox-outside-pose-fit'],
+  };
+}
+
+function createVisualReviewItemFixture({ itemId, status }) {
+  return {
+    itemId,
+    status,
+    reviewedAt: '2026-07-03T00:00:00.000Z',
+    reviewer: 'test',
+    evidence: ['docs/superpowers/audits/contact-sheet.png'],
+  };
+}
+
+function createProductionFilesFixture({ itemId }) {
+  return Object.fromEntries(
+    REQUIRED_POSES.map((pose) => [
+      pose,
+      `/live2d/study-companion/layers-production/top/${itemId}/base/q-companion-${pose}.png`,
+    ]),
+  );
+}

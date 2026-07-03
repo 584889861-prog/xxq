@@ -1,0 +1,525 @@
+{
+  "batchId": "2026-07-03-bottom-chef-apron-skirt-regenerate-v001",
+  "template": {
+    "reference": "study-companion-v2/2026-07-03"
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "background": "transparent"
+  },
+  "slot": "bottom",
+  "item": "chef-apron-skirt",
+  "partRole": "base",
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "candidateCountPerPose": 6,
+  "seedStrategy": "seed-base-plus-pose-index",
+  "seeds": {
+    "idle": 100000,
+    "correct": 100001,
+    "cheer": 100002,
+    "thinking": 100003
+  },
+  "outputPaths": {
+    "idle": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/base/q-companion-idle.png",
+    "correct": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/base/q-companion-correct.png",
+    "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/base/q-companion-cheer.png",
+    "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/base/q-companion-thinking.png"
+  },
+  "positivePrompts": {
+    "idle": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: bottom.\nItem style: 厨娘围裙裙 (chef apron skirt) isolated bottom layer regenerated from fit-gate failures.\nPart role: base.\nPose: idle.\nPalette: preserve the existing palette identity for 厨娘围裙裙; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime lower garment fabric with clean hem and seam edges.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated bottom base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious fit errors for idle: none for this pose; keep the passing fit behavior stable.\nRetry action: regenerate-with-forbidden-skin-negative-prompt-and-mask-reference.\n- Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.",
+    "correct": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: bottom.\nItem style: 厨娘围裙裙 (chef apron skirt) isolated bottom layer regenerated from fit-gate failures.\nPart role: base.\nPose: correct.\nPalette: preserve the existing palette identity for 厨娘围裙裙; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime lower garment fabric with clean hem and seam edges.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated bottom base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious fit errors for correct: none for this pose; keep the passing fit behavior stable.\nRetry action: regenerate-with-forbidden-skin-negative-prompt-and-mask-reference.\n- Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.",
+    "cheer": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: bottom.\nItem style: 厨娘围裙裙 (chef apron skirt) isolated bottom layer regenerated from fit-gate failures.\nPart role: base.\nPose: cheer.\nPalette: preserve the existing palette identity for 厨娘围裙裙; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime lower garment fabric with clean hem and seam edges.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated bottom base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious fit errors for cheer: forbidden-skin-pixels.\nRetry action: regenerate-with-forbidden-skin-negative-prompt-and-mask-reference.\n- Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.",
+    "thinking": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: bottom.\nItem style: 厨娘围裙裙 (chef apron skirt) isolated bottom layer regenerated from fit-gate failures.\nPart role: base.\nPose: thinking.\nPalette: preserve the existing palette identity for 厨娘围裙裙; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime lower garment fabric with clean hem and seam edges.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated bottom base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious fit errors for thinking: none for this pose; keep the passing fit behavior stable.\nRetry action: regenerate-with-forbidden-skin-negative-prompt-and-mask-reference.\n- Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose."
+  },
+  "negativePrompt": "no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra limbs, no pose change, no perspective shift, no merged outfit, no full outfit, no full body, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions",
+  "reviewPolicy": {
+    "sourceMode": "draft",
+    "approvedForMixAndMatch": false,
+    "note": "layers-imagegen outputs are draft candidates only and are not production approved assets.",
+    "approvalStatus": "draft",
+    "visibleInWardrobe": false,
+    "renderPlanEnabled": false
+  },
+  "slotGuidance": {
+    "group": "bottom",
+    "promptFocus": [
+      "waist seam locked to the template",
+      "skirt hem, pleats, shorts, or pants volume",
+      "knee-area perspective and lower-body alignment"
+    ],
+    "avoidRegions": [
+      "upper garment neckline",
+      "shoe surface",
+      "hand skin",
+      "leg skin fill",
+      "background"
+    ]
+  },
+  "hashInputs": {
+    "promptPackVersion": "2026-07-03-w2-b.1",
+    "outputPathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/{slot}/{item}/{partRole}/q-companion-{pose}.png",
+    "canvas": {
+      "width": 1024,
+      "height": 1024,
+      "background": "transparent"
+    },
+    "poses": [
+      "idle",
+      "correct",
+      "cheer",
+      "thinking"
+    ],
+    "slot": "bottom",
+    "item": "chef-apron-skirt",
+    "partRole": "base",
+    "itemStyle": "厨娘围裙裙 (chef apron skirt) isolated bottom layer regenerated from fit-gate failures",
+    "palette": "preserve the existing palette identity for 厨娘围裙裙; avoid skin tones, background colors, chroma-key colors, and full-body preview colors",
+    "material": "anime lower garment fabric with clean hem and seam edges",
+    "templateReference": "study-companion-v2/2026-07-03",
+    "candidateCountPerPose": 6,
+    "seedBase": 100000,
+    "outputPathHashes": {
+      "idle": "sha256:bc9a38642ebcd1883d8f2fb61cc0bf54c431500aa0a0effee1a3a9a13a4ec447",
+      "correct": "sha256:b9ef5658c76fdf9565ae639fdc03951c09835043b0526931b3f4ab36dc107e23",
+      "cheer": "sha256:deaa79421a67b76125e0dcac76043c2a3f8156aeca17dc7b269c4871ef71953f",
+      "thinking": "sha256:516d73d670540c73f853340a53fb46090c19de4d54e9ccbb87869d12fb6860e5"
+    },
+    "positivePromptHashes": {
+      "idle": "sha256:8b23aa4326287d035beee5344528b44ed2cfa73c3b75cc9d15c6d05fd2ff6955",
+      "correct": "sha256:ed11d2333f803948d2af5dc6ee85451747146a17ca71ead77a2a080c7d0f224f",
+      "cheer": "sha256:ff1c220dc36b32f2d85dcaf1a57ee9bd6d02243fe011b4063d38dda408311ae2",
+      "thinking": "sha256:035c091f6f1775481a0f63e35191e51270450ff1ca235e7c7c833a4931b900ae"
+    },
+    "negativePromptHash": "sha256:4ac18fed6f7461acdbd30c69fd083e01cd183f5f3a70a8123860dd75270704c8",
+    "templateMetadata": {
+      "id": "study-companion-v2",
+      "version": "2026-07-03",
+      "reference": "study-companion-v2/2026-07-03",
+      "templateReference": "study-companion-v2/2026-07-03",
+      "templateId": "study-companion-v2",
+      "templateVersion": "2026-07-03",
+      "baseArtVersion": "study-companion-v2-base-2026-07-03",
+      "referenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+      "baseArtHash": "sha256:c8848f258d151fe9947c64f99e35192aaf2aa18db522ccaaad5c6b1ca0ed46d6",
+      "styleGuideVersion": "companion-dressup-imagegen-spec-2026-07-03"
+    },
+    "modelConfigHash": "sha256:263d7d1ef1487bc1b99cadf26c9cae8a2f7f74cede0ab65e63d36f5bcccefc19",
+    "outputHardSpecHash": "sha256:5d813477361849a3f003a559081431e0c5bb9d311ded955a3d77556045b1a73d",
+    "verificationContractHash": "sha256:e233a63fc8ff28b55e0a337b9458f1c6c00a482f70144cb8ee3bbcf2f43a3f55"
+  },
+  "batchConfigHash": "sha256:02b02ee04fb1d71689ab55ce6d99b17be0d79b39eb165a57f8aa4f4468dd11b8",
+  "generatedAt": "2026-07-03T14:20:52.210Z",
+  "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
+  "itemId": "chef-apron-skirt",
+  "sourceQueueState": "rejected-regenerate",
+  "outputHardSpec": {
+    "width": 1024,
+    "height": 1024,
+    "pngMode": "RGBA",
+    "colorSpace": "sRGB",
+    "background": "transparent",
+    "cornerAlphaMax": 0,
+    "noTrim": true,
+    "noCrop": true,
+    "noResize": true,
+    "noCoordinateShift": true
+  },
+  "modelConfig": {
+    "mode": "pending-user-authorized-generator",
+    "requiredOutput": "1024x1024 transparent PNG RGBA sRGB",
+    "productionWriteAllowed": false
+  },
+  "generationLock": {
+    "locked": true,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
+  },
+  "modelConfigHash": "sha256:263d7d1ef1487bc1b99cadf26c9cae8a2f7f74cede0ab65e63d36f5bcccefc19",
+  "promptHashes": {
+    "positivePrompts": {
+      "idle": "sha256:8b23aa4326287d035beee5344528b44ed2cfa73c3b75cc9d15c6d05fd2ff6955",
+      "correct": "sha256:ed11d2333f803948d2af5dc6ee85451747146a17ca71ead77a2a080c7d0f224f",
+      "cheer": "sha256:ff1c220dc36b32f2d85dcaf1a57ee9bd6d02243fe011b4063d38dda408311ae2",
+      "thinking": "sha256:035c091f6f1775481a0f63e35191e51270450ff1ca235e7c7c833a4931b900ae"
+    },
+    "negativePrompt": "sha256:4ac18fed6f7461acdbd30c69fd083e01cd183f5f3a70a8123860dd75270704c8"
+  },
+  "verificationContract": {
+    "slot": "bottom",
+    "itemId": "chef-apron-skirt",
+    "partRole": "base",
+    "template": {
+      "id": "study-companion-v2",
+      "version": "2026-07-03",
+      "reference": "study-companion-v2/2026-07-03",
+      "templateReference": "study-companion-v2/2026-07-03",
+      "templateId": "study-companion-v2",
+      "templateVersion": "2026-07-03",
+      "baseArtVersion": "study-companion-v2-base-2026-07-03",
+      "referenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+      "baseArtHash": "sha256:c8848f258d151fe9947c64f99e35192aaf2aa18db522ccaaad5c6b1ca0ed46d6",
+      "styleGuideVersion": "companion-dressup-imagegen-spec-2026-07-03"
+    },
+    "anchorSetId": "bottom-template",
+    "slotMaskContract": {
+      "slot": "bottom",
+      "partRole": "base",
+      "anchorSetId": "bottom-template",
+      "fitMaskId": "bottom-fit",
+      "forbiddenMaskIds": [
+        "head",
+        "handLeft",
+        "handRight",
+        "footLeft",
+        "footRight"
+      ],
+      "maskHashesByPose": {
+        "idle": {
+          "fitMask": "sha256:2efb227747da7a174a110a71e493e3a3443103f8f33f4e201971fbf88749c995",
+          "forbiddenMask": "sha256:5dbddc2b16556325322535906307363686e9f20329729c857229ec11dc82864a",
+          "allowedBBox": "sha256:3b9671077af244cf0685a02b60e8e0c4976a7a2a5d46c294efcd5aee15d3976b"
+        },
+        "correct": {
+          "fitMask": "sha256:93d9c0abf224d0d8636bde94376d8c05a7ca3c8df40b1a1b80303140d1f74883",
+          "forbiddenMask": "sha256:2918a458fd21e6f339097f057877172c930e81fa11dc03feda517c7dbdf3292f",
+          "allowedBBox": "sha256:c021cec9eaafb939f10bc115af7815a8330756d559c8d3532f123670a8422e5c"
+        },
+        "cheer": {
+          "fitMask": "sha256:1ca99d1978e96a8ed472d04ba932281348b46b9d9b66018e1ee7dd11059d8c34",
+          "forbiddenMask": "sha256:cf98be7c722cb975db8ff4fa5f093364e957e6733e9f93249834ea7d522b2044",
+          "allowedBBox": "sha256:092a1b6f40d63958d5ae197266d3c93868cddf5a69c35267d059dd697be07f0f"
+        },
+        "thinking": {
+          "fitMask": "sha256:a4b99580301af59d7666a1ab72df1d107734241cba31188d4f13064cd63d6b49",
+          "forbiddenMask": "sha256:1771d437a0436e3b03b7fb89a16298e6496bc059de64b43de5bb3457ff28927c",
+          "allowedBBox": "sha256:3d2e4dc91d68deab2f8cdf5daf4fa0681cd1477613cc6836dc2ffa575f7bebf3"
+        }
+      },
+      "templateAnchorsHashByPose": {
+        "idle": "sha256:93b968f8c2e291f05d6f3272b54d0479185a2b517b696b014ae3b6a51362ac82",
+        "correct": "sha256:df46e38a10aae4634157eb4d697d7f7d093195479e8ef305483e711d6089f9be",
+        "cheer": "sha256:b38247500adc6afd180d4e43ac620661281a08fa8dff086aaeb00c30742523d8",
+        "thinking": "sha256:8f72ee1bd441873d1d55808aadb750472bd667ac125fd7fb4874d8b8560a86e8"
+      }
+    },
+    "alphaCoverageBudget": {
+      "minimum": 0.02,
+      "maximum": 0.16
+    },
+    "bboxPolicy": "visible alpha bbox must stay inside allowedBBox and must not touch canvas edge",
+    "forbiddenMaskPolicy": "forbiddenMaskIds must have no visible alpha or skin-colored pixels",
+    "seamPolicy": "seam gap or overlap must stay within 2px unless a stricter slot profile applies",
+    "fourPoseCompletenessPolicy": "idle, correct, cheer, and thinking must all exist and be independently fit-checked",
+    "retryEscalationPolicy": "same item and error family fails 3 times -> needs-human-production-decision",
+    "poses": {
+      "idle": {
+        "requiredTemplateAnchors": [
+          "waist",
+          "hip"
+        ],
+        "templateAnchors": {
+          "waist": {
+            "x": 512,
+            "y": 585
+          },
+          "hip": {
+            "x": 512,
+            "y": 665
+          }
+        },
+        "templateAnchorsHash": "sha256:93b968f8c2e291f05d6f3272b54d0479185a2b517b696b014ae3b6a51362ac82",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "bottom-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:2efb227747da7a174a110a71e493e3a3443103f8f33f4e201971fbf88749c995",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "footLeft",
+          "footRight"
+        ],
+        "forbiddenMaskBundleId": "bottom-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:5dbddc2b16556325322535906307363686e9f20329729c857229ec11dc82864a",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 318,
+          "minimumY": 497,
+          "maximumX": 702,
+          "maximumY": 1012
+        },
+        "allowedBBoxHash": "sha256:3b9671077af244cf0685a02b60e8e0c4976a7a2a5d46c294efcd5aee15d3976b"
+      },
+      "correct": {
+        "requiredTemplateAnchors": [
+          "waist",
+          "hip"
+        ],
+        "templateAnchors": {
+          "waist": {
+            "x": 512,
+            "y": 580
+          },
+          "hip": {
+            "x": 512,
+            "y": 660
+          }
+        },
+        "templateAnchorsHash": "sha256:df46e38a10aae4634157eb4d697d7f7d093195479e8ef305483e711d6089f9be",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "bottom-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:93d9c0abf224d0d8636bde94376d8c05a7ca3c8df40b1a1b80303140d1f74883",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "footLeft",
+          "footRight"
+        ],
+        "forbiddenMaskBundleId": "bottom-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:2918a458fd21e6f339097f057877172c930e81fa11dc03feda517c7dbdf3292f",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 320,
+          "minimumY": 492,
+          "maximumX": 754,
+          "maximumY": 1012
+        },
+        "allowedBBoxHash": "sha256:c021cec9eaafb939f10bc115af7815a8330756d559c8d3532f123670a8422e5c"
+      },
+      "cheer": {
+        "requiredTemplateAnchors": [
+          "waist",
+          "hip"
+        ],
+        "templateAnchors": {
+          "waist": {
+            "x": 514,
+            "y": 582
+          },
+          "hip": {
+            "x": 514,
+            "y": 662
+          }
+        },
+        "templateAnchorsHash": "sha256:b38247500adc6afd180d4e43ac620661281a08fa8dff086aaeb00c30742523d8",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "bottom-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:1ca99d1978e96a8ed472d04ba932281348b46b9d9b66018e1ee7dd11059d8c34",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "footLeft",
+          "footRight"
+        ],
+        "forbiddenMaskBundleId": "bottom-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:cf98be7c722cb975db8ff4fa5f093364e957e6733e9f93249834ea7d522b2044",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 318,
+          "minimumY": 494,
+          "maximumX": 750,
+          "maximumY": 1010
+        },
+        "allowedBBoxHash": "sha256:092a1b6f40d63958d5ae197266d3c93868cddf5a69c35267d059dd697be07f0f"
+      },
+      "thinking": {
+        "requiredTemplateAnchors": [
+          "waist",
+          "hip"
+        ],
+        "templateAnchors": {
+          "waist": {
+            "x": 512,
+            "y": 582
+          },
+          "hip": {
+            "x": 512,
+            "y": 662
+          }
+        },
+        "templateAnchorsHash": "sha256:8f72ee1bd441873d1d55808aadb750472bd667ac125fd7fb4874d8b8560a86e8",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "bottom-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:a4b99580301af59d7666a1ab72df1d107734241cba31188d4f13064cd63d6b49",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "footLeft",
+          "footRight"
+        ],
+        "forbiddenMaskBundleId": "bottom-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:1771d437a0436e3b03b7fb89a16298e6496bc059de64b43de5bb3457ff28927c",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 343,
+          "minimumY": 494,
+          "maximumX": 718,
+          "maximumY": 1012
+        },
+        "allowedBBoxHash": "sha256:3d2e4dc91d68deab2f8cdf5daf4fa0681cd1477613cc6836dc2ffa575f7bebf3"
+      }
+    }
+  },
+  "regeneration": {
+    "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
+    "sourceFitFile": "docs/superpowers/audits/fit-bottom-chef-apron-skirt.json",
+    "sourceQueueState": "rejected-regenerate",
+    "previousErrorCodes": [
+      "forbidden-skin-pixels"
+    ],
+    "errorsByPose": {
+      "idle": [],
+      "correct": [],
+      "cheer": [
+        "forbidden-skin-pixels"
+      ],
+      "thinking": []
+    },
+    "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
+    "retryNotes": [
+      "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+    ],
+    "poseRetryNotes": {
+      "idle": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ],
+      "correct": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ],
+      "cheer": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ],
+      "thinking": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ]
+    },
+    "failedPoses": [
+      "cheer"
+    ],
+    "mustRemainDraft": true,
+    "generationLock": {
+      "locked": true,
+      "authorizedGeneratorMode": null,
+      "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+      "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+      "blockedActions": [
+        "built-in-image-gen-retry",
+        "production-copy",
+        "manifest-approval"
+      ]
+    },
+    "productionApprovalBlockedUntil": [
+      "generated",
+      "alpha-cleaned",
+      "fit-checked",
+      "visually-reviewed",
+      "production-copied",
+      "manifest-approved"
+    ],
+    "generatorModeStatus": {
+      "builtInImageGen": "blocked-by-generator-output-spec",
+      "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
+      "requiredUserAuthorizationForNextGeneratorPath": "explicit CLI/API fallback authorization is required before using model-native 1024 transparent PNG generation outside the built-in tool path.",
+      "probes": [
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "canvas-size-mismatch"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "canvas-size-mismatch"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "bbox-touches-canvas-edge",
+            "canvas-size-mismatch",
+            "corner-alpha-visible",
+            "missing-alpha-channel"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "bbox-touches-canvas-edge",
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "q-template-alignment-failed"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "bbox-touches-canvas-edge",
+            "canvas-size-mismatch",
+            "forbidden-skin-pixels",
+            "missing-alpha-channel"
+          ]
+        }
+      ],
+      "retryEscalation": {
+        "threshold": 3,
+        "status": "needs-authorized-native-transparent-generator",
+        "blocksBuiltInRetries": true,
+        "escalatedFamilies": [
+          {
+            "familyKey": "top-golden-placeholder:generator-output-spec",
+            "failedProbeCount": 5,
+            "threshold": 3,
+            "errorCodes": [
+              "bbox-touches-canvas-edge",
+              "canvas-size-mismatch",
+              "corner-alpha-visible",
+              "forbidden-skin-pixels",
+              "missing-alpha-channel",
+              "q-template-alignment-failed"
+            ],
+            "files": [
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

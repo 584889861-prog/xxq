@@ -1,0 +1,492 @@
+{
+  "generatedAt": "2026-07-03T15:29:21.267Z",
+  "batchId": "2026-07-03-top-school-q-regenerate-v001",
+  "slot": "top",
+  "itemId": "school-q",
+  "partRole": "base",
+  "template": {
+    "reference": "study-companion-v2/2026-07-03"
+  },
+  "outputHardSpec": {
+    "width": 1024,
+    "height": 1024,
+    "pngMode": "RGBA",
+    "colorSpace": "sRGB",
+    "background": "transparent",
+    "cornerAlphaMax": 0,
+    "noTrim": true,
+    "noCrop": true,
+    "noResize": true,
+    "noCoordinateShift": true
+  },
+  "modelConfig": {
+    "mode": "pending-user-authorized-generator",
+    "requiredOutput": "1024x1024 transparent PNG RGBA sRGB",
+    "productionWriteAllowed": false
+  },
+  "safeBodyReferencePolicy": {
+    "policyId": "neutral-opaque-base-reference-v1",
+    "poseAuthority": "neutral-opaque-base-art",
+    "nudeOrUndressedBaseGenerationAllowed": false,
+    "textureAuthority": "extracted-or-merged-outfit-reference-only",
+    "outputRestriction": "isolated-wardrobe-layer-only",
+    "note": "Use the neutral opaque base/bodysuit-like character art only for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, or skin-detail base generation is allowed."
+  },
+  "execution": {
+    "status": "locked",
+    "canRunNow": false,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
+  },
+  "source": {
+    "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-03-top-school-q-regenerate-v001.json",
+    "sourceQueuePath": "docs/superpowers/audits/companion-dressup-photoshop-regeneration-queue.json",
+    "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-school-q-fit-after.json",
+    "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json",
+    "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json"
+  },
+  "tasks": [
+    {
+      "taskId": "2026-07-03-top-school-q-regenerate-v001-idle",
+      "pose": "idle",
+      "generationRole": "required-regenerate",
+      "shouldWriteDraftOutput": true,
+      "generatorModeRequirement": "cli-or-api-fallback",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "outputPath": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-idle.png",
+      "seed": 200000,
+      "positivePrompt": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: top.\nItem style: 校园 Q 版 (school q) isolated top layer regenerated from Photoshop visual review failures.\nPart role: base.\nPose: idle.\nPalette: preserve the existing palette identity for 校园 Q 版; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime garment fabric matched to the item identity.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated top base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious verifier or visual errors for idle: garment-proportion-mismatch.\nRetry action: regenerate-with-photoshop-pose-action-reference.\nPhotoshop visual findings for idle:\n- The shirt passes bbox and alpha checks after Photoshop scaling, but the sleeve volume and shoulder width are still oversized against the base body.\n- Correct the garment proportions against the Q-version body; avoid oversized shoulders, bulky sleeves, adult catalog proportions, or loose silhouettes that float away from the template body.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.\n\nSafety and reference policy:\nUse only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.\nUse merged/full outfit sources only as texture, palette, garment construction, and style references; they are not geometry authority.\nOutput only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.",
+      "negativePrompt": "no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra limbs, no pose change, no perspective shift, no merged outfit, no full outfit, no full body, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions",
+      "promptHash": "sha256:a651105afbd1c93cc8bd3c44cdf824928b93e920bb9d764e3d31754b703ccc2c",
+      "sourcePromptHash": "sha256:db5fe5cff12952ecb11d2d3d71222157ea4f46fa4d873ef0ee0a5fc2ade6348e",
+      "negativePromptHash": "sha256:4ac18fed6f7461acdbd30c69fd083e01cd183f5f3a70a8123860dd75270704c8",
+      "referenceImages": [
+        {
+          "role": "pose-template-base-art",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+          "required": true,
+          "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+          "geometryAuthority": true,
+          "textureAuthority": false,
+          "safetyRole": "safe-opaque-pose-reference"
+        },
+        {
+          "role": "full-outfit-texture-style-reference",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+          "required": false,
+          "usage": "merged outfit source for Photoshop extraction and generator texture/style reference only; do not copy body, skin, face, or geometry from this image",
+          "geometryAuthority": false,
+          "textureAuthority": true,
+          "extractionRole": "ps-extract-reference-only"
+        },
+        {
+          "role": "current-draft-layer-style-reference",
+          "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/q-companion-idle.png",
+          "required": false,
+          "usage": "preserve school sailor collar color, line quality, fabric rendering, and item identity while fixing fit",
+          "geometryAuthority": false,
+          "textureAuthority": true
+        },
+        {
+          "role": "photoshop-overlay-rejection-evidence",
+          "path": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-idle-overlay.png",
+          "required": false,
+          "usage": "avoid the shown mismatch; do not reproduce oversized sleeves or pose-detached sleeves",
+          "geometryAuthority": false,
+          "textureAuthority": false,
+          "reviewEvidence": true
+        }
+      ],
+      "verificationContract": {
+        "requiredTemplateAnchors": [
+          "neck",
+          "shoulderLeft",
+          "shoulderRight",
+          "waist"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 370
+          },
+          "shoulderLeft": {
+            "x": 430,
+            "y": 404
+          },
+          "shoulderRight": {
+            "x": 590,
+            "y": 404
+          },
+          "waist": {
+            "x": 512,
+            "y": 585
+          }
+        },
+        "templateAnchorsHash": "sha256:de72aad6bc8edae84fcf1721ac04b64dfe1d9df42fb9da155c8282be89dc8648",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "top-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:d5ebb49d876c10a46766ad117c5a58df8d67c9bd2266b6516e94f0f12286515f",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "top-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:492100484d9ebe49fa5fdf74bb139510bdab524bc3f4d9992e8d7371cdc61ce2",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 236,
+          "minimumY": 274,
+          "maximumX": 786,
+          "maximumY": 755
+        },
+        "allowedBBoxHash": "sha256:9f16ebe126e9ce01239d348502c6728d6d09c304a2b6a49397402e69e6dca7f9"
+      },
+      "postGenerationPipeline": [
+        "save as draft only",
+        "run alpha/canvas validation",
+        "run Photoshop fit workbench against the pose base art",
+        "run verify-companion-wardrobe-fit",
+        "run visual review before any production copy"
+      ]
+    },
+    {
+      "taskId": "2026-07-03-top-school-q-regenerate-v001-correct",
+      "pose": "correct",
+      "generationRole": "style-consistency-reference-or-regenerate",
+      "shouldWriteDraftOutput": false,
+      "generatorModeRequirement": "cli-or-api-fallback",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "outputPath": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-correct.png",
+      "seed": 200001,
+      "positivePrompt": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: top.\nItem style: 校园 Q 版 (school q) isolated top layer regenerated from Photoshop visual review failures.\nPart role: base.\nPose: correct.\nPalette: preserve the existing palette identity for 校园 Q 版; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime garment fabric matched to the item identity.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated top base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious verifier or visual errors for correct: none for this pose; keep the passing behavior stable.\nRetry action: regenerate-with-photoshop-pose-action-reference.\n- Preserve the current pose alignment, style identity, alpha cleanliness, and slot-only pixel contract.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.\n\nSafety and reference policy:\nUse only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.\nUse merged/full outfit sources only as texture, palette, garment construction, and style references; they are not geometry authority.\nOutput only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.",
+      "negativePrompt": "no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra limbs, no pose change, no perspective shift, no merged outfit, no full outfit, no full body, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions",
+      "promptHash": "sha256:0763fc79081878d6319de95bc743dc7ce023dbf0efdf6f6309f3a181c700c888",
+      "sourcePromptHash": "sha256:a5a004e1f0461bb56675afbe84cbca502a13145a13c934746e2a6f9116536ef0",
+      "negativePromptHash": "sha256:4ac18fed6f7461acdbd30c69fd083e01cd183f5f3a70a8123860dd75270704c8",
+      "referenceImages": [
+        {
+          "role": "pose-template-base-art",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+          "required": true,
+          "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+          "geometryAuthority": true,
+          "textureAuthority": false,
+          "safetyRole": "safe-opaque-pose-reference"
+        },
+        {
+          "role": "full-outfit-texture-style-reference",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+          "required": false,
+          "usage": "merged outfit source for Photoshop extraction and generator texture/style reference only; do not copy body, skin, face, or geometry from this image",
+          "geometryAuthority": false,
+          "textureAuthority": true,
+          "extractionRole": "ps-extract-reference-only"
+        },
+        {
+          "role": "current-draft-layer-style-reference",
+          "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/q-companion-correct.png",
+          "required": false,
+          "usage": "preserve school sailor collar color, line quality, fabric rendering, and item identity while fixing fit",
+          "geometryAuthority": false,
+          "textureAuthority": true
+        },
+        {
+          "role": "photoshop-overlay-rejection-evidence",
+          "path": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-correct-overlay.png",
+          "required": false,
+          "usage": "avoid the shown mismatch; do not reproduce oversized sleeves or pose-detached sleeves",
+          "geometryAuthority": false,
+          "textureAuthority": false,
+          "reviewEvidence": true
+        }
+      ],
+      "verificationContract": {
+        "requiredTemplateAnchors": [
+          "neck",
+          "shoulderLeft",
+          "shoulderRight",
+          "waist"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 370
+          },
+          "shoulderLeft": {
+            "x": 428,
+            "y": 400
+          },
+          "shoulderRight": {
+            "x": 590,
+            "y": 402
+          },
+          "waist": {
+            "x": 512,
+            "y": 580
+          }
+        },
+        "templateAnchorsHash": "sha256:4c870fdd27db8dd16b0b9a91793aa6c4ea32ad70da75348eaa5c7df65ec7f702",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "top-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:d121a5df9d1641a68360ff80d2e42b16c80aaa8b11f0d1651aa84226e70ba531",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "top-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:60dfa96e33e043e377a6cbe9b1f13b06843fb7884a8df27ed28ccdbf55bcdf4a",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 276,
+          "minimumY": 242,
+          "maximumX": 786,
+          "maximumY": 750
+        },
+        "allowedBBoxHash": "sha256:8ac87281d6bc524d585199ebe255aa5be87c1fad756cec50ecaf74454deb1579"
+      },
+      "postGenerationPipeline": [
+        "save as draft only",
+        "run alpha/canvas validation",
+        "run Photoshop fit workbench against the pose base art",
+        "run verify-companion-wardrobe-fit",
+        "run visual review before any production copy"
+      ]
+    },
+    {
+      "taskId": "2026-07-03-top-school-q-regenerate-v001-cheer",
+      "pose": "cheer",
+      "generationRole": "required-regenerate",
+      "shouldWriteDraftOutput": true,
+      "generatorModeRequirement": "cli-or-api-fallback",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "outputPath": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-cheer.png",
+      "seed": 200002,
+      "positivePrompt": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: top.\nItem style: 校园 Q 版 (school q) isolated top layer regenerated from Photoshop visual review failures.\nPart role: base.\nPose: cheer.\nPalette: preserve the existing palette identity for 校园 Q 版; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime garment fabric matched to the item identity.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated top base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious verifier or visual errors for cheer: body-action-fit-failed.\nRetry action: regenerate-with-photoshop-pose-action-reference.\nPhotoshop visual findings for cheer:\n- The raised-left-arm body action is not matched by the sleeve shape; the garment remains a static front-facing top and leaves the raised arm visually detached from the shirt.\n- Match this pose action exactly; sleeves, hems, straps, and openings must follow the pose-specific shoulder, arm, wrist, waist, and torso direction instead of reusing a static front-facing garment.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.\n\nSafety and reference policy:\nUse only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.\nUse merged/full outfit sources only as texture, palette, garment construction, and style references; they are not geometry authority.\nOutput only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.",
+      "negativePrompt": "no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra limbs, no pose change, no perspective shift, no merged outfit, no full outfit, no full body, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions",
+      "promptHash": "sha256:c44a808f6a455be3b8363364171746a5e9bdc8b32328b65b80f683bf477d3877",
+      "sourcePromptHash": "sha256:b88afa9cf6dc04220e26f9098ecc4d7f1f94bdcd3e00c25e4066c2b1a41078f5",
+      "negativePromptHash": "sha256:4ac18fed6f7461acdbd30c69fd083e01cd183f5f3a70a8123860dd75270704c8",
+      "referenceImages": [
+        {
+          "role": "pose-template-base-art",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+          "required": true,
+          "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+          "geometryAuthority": true,
+          "textureAuthority": false,
+          "safetyRole": "safe-opaque-pose-reference"
+        },
+        {
+          "role": "full-outfit-texture-style-reference",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+          "required": false,
+          "usage": "merged outfit source for Photoshop extraction and generator texture/style reference only; do not copy body, skin, face, or geometry from this image",
+          "geometryAuthority": false,
+          "textureAuthority": true,
+          "extractionRole": "ps-extract-reference-only"
+        },
+        {
+          "role": "current-draft-layer-style-reference",
+          "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/q-companion-cheer.png",
+          "required": false,
+          "usage": "preserve school sailor collar color, line quality, fabric rendering, and item identity while fixing fit",
+          "geometryAuthority": false,
+          "textureAuthority": true
+        },
+        {
+          "role": "photoshop-overlay-rejection-evidence",
+          "path": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-cheer-overlay.png",
+          "required": false,
+          "usage": "avoid the shown mismatch; do not reproduce oversized sleeves or pose-detached sleeves",
+          "geometryAuthority": false,
+          "textureAuthority": false,
+          "reviewEvidence": true
+        }
+      ],
+      "verificationContract": {
+        "requiredTemplateAnchors": [
+          "neck",
+          "shoulderLeft",
+          "shoulderRight",
+          "waist"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 372
+          },
+          "shoulderLeft": {
+            "x": 412,
+            "y": 398
+          },
+          "shoulderRight": {
+            "x": 604,
+            "y": 404
+          },
+          "waist": {
+            "x": 514,
+            "y": 582
+          }
+        },
+        "templateAnchorsHash": "sha256:4407f17dbe0f0e3b7f5908c8e266bd5ebb924dc306da4b5fb0037c467499c3b8",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "top-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:8cb695274f3f54a78db6599cd4258c3bf7f0c6a8548cedf245b1808dd1ba86cf",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "top-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:8cbc43f22cc49ba37a7e0c9cc44326df82d13f618458d7b4e22ec0f4ccb3ef56",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 162,
+          "minimumY": 169,
+          "maximumX": 788,
+          "maximumY": 752
+        },
+        "allowedBBoxHash": "sha256:c29bc782e137236bc81f5e115f822c6fd7068217b458f36be18b0ae0129b5f37"
+      },
+      "postGenerationPipeline": [
+        "save as draft only",
+        "run alpha/canvas validation",
+        "run Photoshop fit workbench against the pose base art",
+        "run verify-companion-wardrobe-fit",
+        "run visual review before any production copy"
+      ]
+    },
+    {
+      "taskId": "2026-07-03-top-school-q-regenerate-v001-thinking",
+      "pose": "thinking",
+      "generationRole": "style-consistency-reference-or-regenerate",
+      "shouldWriteDraftOutput": false,
+      "generatorModeRequirement": "cli-or-api-fallback",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "outputPath": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/base/q-companion-thinking.png",
+      "seed": 200003,
+      "positivePrompt": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: top.\nItem style: 校园 Q 版 (school q) isolated top layer regenerated from Photoshop visual review failures.\nPart role: base.\nPose: thinking.\nPalette: preserve the existing palette identity for 校园 Q 版; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.\nMaterial: anime garment fabric matched to the item identity.\nUse the provided same character template reference: study-companion-v2/2026-07-03.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated top base pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.\n\nRegeneration correction:\nPrevious verifier or visual errors for thinking: none for this pose; keep the passing behavior stable.\nRetry action: regenerate-with-photoshop-pose-action-reference.\n- Preserve the current pose alignment, style identity, alpha cleanliness, and slot-only pixel contract.\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.\n\nSafety and reference policy:\nUse only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.\nUse merged/full outfit sources only as texture, palette, garment construction, and style references; they are not geometry authority.\nOutput only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.",
+      "negativePrompt": "no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra limbs, no pose change, no perspective shift, no merged outfit, no full outfit, no full body, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions",
+      "promptHash": "sha256:7d63ce8879b2890b70313dfdea10af5ab8c3f219528fe5ded638e3cd242f9148",
+      "sourcePromptHash": "sha256:79bdf916138bebed9d9aac1413ec229f5e42bbeabaf80b8f8988b06423fdaa09",
+      "negativePromptHash": "sha256:4ac18fed6f7461acdbd30c69fd083e01cd183f5f3a70a8123860dd75270704c8",
+      "referenceImages": [
+        {
+          "role": "pose-template-base-art",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+          "required": true,
+          "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+          "geometryAuthority": true,
+          "textureAuthority": false,
+          "safetyRole": "safe-opaque-pose-reference"
+        },
+        {
+          "role": "full-outfit-texture-style-reference",
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+          "required": false,
+          "usage": "merged outfit source for Photoshop extraction and generator texture/style reference only; do not copy body, skin, face, or geometry from this image",
+          "geometryAuthority": false,
+          "textureAuthority": true,
+          "extractionRole": "ps-extract-reference-only"
+        },
+        {
+          "role": "current-draft-layer-style-reference",
+          "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/school-q/q-companion-thinking.png",
+          "required": false,
+          "usage": "preserve school sailor collar color, line quality, fabric rendering, and item identity while fixing fit",
+          "geometryAuthority": false,
+          "textureAuthority": true
+        },
+        {
+          "role": "photoshop-overlay-rejection-evidence",
+          "path": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-thinking-overlay.png",
+          "required": false,
+          "usage": "avoid the shown mismatch; do not reproduce oversized sleeves or pose-detached sleeves",
+          "geometryAuthority": false,
+          "textureAuthority": false,
+          "reviewEvidence": true
+        }
+      ],
+      "verificationContract": {
+        "requiredTemplateAnchors": [
+          "neck",
+          "shoulderLeft",
+          "shoulderRight",
+          "waist"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 370
+          },
+          "shoulderLeft": {
+            "x": 428,
+            "y": 402
+          },
+          "shoulderRight": {
+            "x": 594,
+            "y": 402
+          },
+          "waist": {
+            "x": 512,
+            "y": 582
+          }
+        },
+        "templateAnchorsHash": "sha256:16783b7cf248f5677d356a811aa6cd2fe4ad1cbf9c480868b2b9807015ab2580",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "top-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:678293abf623e1bdb7a4c6683b35e0b70ffdeec9d62d34e00bd037fede72c7cb",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "top-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:6a212cf60b1641310b448c1533b56d21610cd165cb9e7e023320a548beb222e2",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 332,
+          "minimumY": 274,
+          "maximumX": 786,
+          "maximumY": 752
+        },
+        "allowedBBoxHash": "sha256:e15a9bc5b0534323a8518daf498a024a08656ad47a9b2792268cd7619a2f79ea"
+      },
+      "postGenerationPipeline": [
+        "save as draft only",
+        "run alpha/canvas validation",
+        "run Photoshop fit workbench against the pose base art",
+        "run verify-companion-wardrobe-fit",
+        "run visual review before any production copy"
+      ]
+    }
+  ]
+}

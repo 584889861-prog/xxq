@@ -1,0 +1,543 @@
+{
+  "generatedAt": "2026-07-03T13:39:23.124Z",
+  "gateMeaning": "fitPassQueue means automatic dimensions/alpha/anchor/bbox gate passed; it is not production approval.",
+  "slots": {
+    "accessory": {
+      "totalCount": 2,
+      "passCount": 2,
+      "failCount": 0,
+      "retryQueue": [],
+      "fitPassQueue": [
+        "oven-mitt",
+        "school-bag"
+      ],
+      "items": [
+        {
+          "itemId": "oven-mitt",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "school-bag",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        }
+      ]
+    },
+    "bottom": {
+      "totalCount": 8,
+      "passCount": 6,
+      "failCount": 2,
+      "retryQueue": [
+        "chef-apron-skirt",
+        "frilled-skirt"
+      ],
+      "fitPassQueue": [
+        "navy-dress",
+        "navy-pleated-skirt",
+        "pink-skirt",
+        "plaid-skirt",
+        "rabbit-shorts",
+        "sport-buruma"
+      ],
+      "items": [
+        {
+          "itemId": "chef-apron-skirt",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "forbidden-skin-pixels"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "frilled-skirt",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "forbidden-skin-pixels"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "navy-dress",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "navy-pleated-skirt",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "pink-skirt",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "plaid-skirt",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "rabbit-shorts",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "sport-buruma",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        }
+      ]
+    },
+    "hairAccessory": {
+      "totalCount": 3,
+      "passCount": 0,
+      "failCount": 3,
+      "retryQueue": [
+        "hair-flower",
+        "red-side-bow",
+        "scrunchie"
+      ],
+      "fitPassQueue": [],
+      "items": [
+        {
+          "itemId": "hair-flower",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "red-side-bow",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "scrunchie",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        }
+      ]
+    },
+    "headwear": {
+      "totalCount": 4,
+      "passCount": 0,
+      "failCount": 4,
+      "retryQueue": [
+        "chef-hat",
+        "frilled-headband",
+        "rabbit-hood",
+        "yellow-cloche"
+      ],
+      "fitPassQueue": [],
+      "items": [
+        {
+          "itemId": "chef-hat",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "frilled-headband",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "rabbit-hood",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit",
+            "bbox-touches-canvas-edge",
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "yellow-cloche",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        }
+      ]
+    },
+    "jewelry": {
+      "totalCount": 1,
+      "passCount": 0,
+      "failCount": 1,
+      "retryQueue": [
+        "tiny-bracelet"
+      ],
+      "fitPassQueue": [],
+      "items": [
+        {
+          "itemId": "tiny-bracelet",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        }
+      ]
+    },
+    "legwear": {
+      "totalCount": 7,
+      "passCount": 5,
+      "failCount": 2,
+      "retryQueue": [
+        "dark-tights-white-socks",
+        "white-pantyhose"
+      ],
+      "fitPassQueue": [
+        "red-socks",
+        "white-loose-socks",
+        "white-short-socks",
+        "white-sport-socks",
+        "yellow-mismatched-socks"
+      ],
+      "items": [
+        {
+          "itemId": "dark-tights-white-socks",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "red-socks",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "white-loose-socks",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "white-pantyhose",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "missing-required-anchor-coverage"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "white-short-socks",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "white-sport-socks",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "yellow-mismatched-socks",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        }
+      ]
+    },
+    "necklace": {
+      "totalCount": 3,
+      "passCount": 1,
+      "failCount": 2,
+      "retryQueue": [
+        "frilled-choker",
+        "soft-choker"
+      ],
+      "fitPassQueue": [
+        "black-choker"
+      ],
+      "items": [
+        {
+          "itemId": "black-choker",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "frilled-choker",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "soft-choker",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "forbidden-skin-pixels"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        }
+      ]
+    },
+    "shoes": {
+      "totalCount": 7,
+      "passCount": 7,
+      "failCount": 0,
+      "retryQueue": [],
+      "fitPassQueue": [
+        "black-mary-janes",
+        "brown-boots",
+        "loafers",
+        "pink-slippers",
+        "pink-sneakers",
+        "uwabaki",
+        "yellow-flats"
+      ],
+      "items": [
+        {
+          "itemId": "black-mary-janes",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "brown-boots",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "loafers",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "pink-slippers",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "pink-sneakers",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "uwabaki",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "yellow-flats",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        }
+      ]
+    },
+    "top": {
+      "totalCount": 9,
+      "passCount": 2,
+      "failCount": 7,
+      "retryQueue": [
+        "cat-chef",
+        "golden-placeholder-top",
+        "pink-sailor",
+        "rabbit-sleepwear",
+        "retro-garden",
+        "retro-gym-sport",
+        "white-lolita"
+      ],
+      "fitPassQueue": [
+        "hoodie-backpack",
+        "school-q"
+      ],
+      "items": [
+        {
+          "itemId": "cat-chef",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "golden-placeholder-top",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "image-read-failed"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "hoodie-backpack",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "pink-sailor",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "rabbit-sleepwear",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit",
+            "forbidden-skin-pixels"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "retro-garden",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit",
+            "forbidden-skin-pixels"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "retro-gym-sport",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "forbidden-skin-pixels"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        },
+        {
+          "itemId": "school-q",
+          "status": "pass",
+          "checkedPoseCount": 4,
+          "errorCodes": [],
+          "warningCodes": [],
+          "retryRequired": false
+        },
+        {
+          "itemId": "white-lolita",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "bbox-outside-pose-fit",
+            "forbidden-skin-pixels"
+          ],
+          "warningCodes": [],
+          "retryRequired": true
+        }
+      ]
+    }
+  }
+}

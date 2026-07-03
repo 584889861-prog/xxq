@@ -1,0 +1,365 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { createCompanionRegenerationRequestPackages } from './create-companion-regeneration-request-package.mjs';
+
+const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+const REQUIRED_REGENERATE_POSES = ['idle', 'cheer'];
+const REVIEW_REFERENCE_ROLE = 'style-consistency-reference-or-regenerate';
+const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'cli-or-api-fallback';
+const TEST_BATCH_ID = '2026-07-03-top-school-q-regenerate-v001';
+const TEST_SLOT = 'top';
+const TEST_ITEM_ID = 'school-q';
+const TEST_PART_ROLE = 'base';
+const TEST_BATCH_RELATIVE_PATH =
+  'docs/superpowers/audits/regeneration-batches/2026-07-03-top-school-q-regenerate-v001.json';
+const TEST_SOURCE_REVIEW_RELATIVE_PATH =
+  'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json';
+const TEST_SOURCE_QUEUE_RELATIVE_PATH =
+  'docs/superpowers/audits/companion-dressup-photoshop-regeneration-queue.json';
+const TEST_SOURCE_EVIDENCE_RELATIVE_PATH =
+  'docs/superpowers/audits/companion-dressup-visual-review-evidence.json';
+const LOCKED_BLOCKED_ACTIONS = ['built-in-image-gen-retry', 'production-copy', 'manifest-approval'];
+const SAFETY_BOUNDARY_PATTERNS = [
+  {
+    label: 'nude or undressed base generation disabled',
+    pattern: /"nudeOrUndressedBaseGenerationAllowed":false|do not generate, infer, or request a nude/iu,
+  },
+  { label: 'neutral opaque base', pattern: /neutral opaque base/iu },
+  { label: 'bodysuit', pattern: /\bbodysuit\b/iu },
+  {
+    label: 'no bare or unclothed body',
+    pattern: /(?:\u4e0d\u751f\u6210.*(?:\u88f8|\u65e0\u8863\u8eab\u4f53))|(?:no .*bare.*body)|(?:no .*unclothed.*body)|(?:nude, undressed, underwear-only, exposed-body)/iu,
+  },
+];
+
+test('locks request packages when the execution plan is locked', async () => {
+  const { result, requestPackage } = await createRequestPackageFromFixture();
+
+  assert.equal(result.status, 'locked');
+  assert.equal(result.totalPackageCount, 1);
+  assert.equal(result.totalTaskCount, REQUIRED_POSES.length);
+  assert.equal(requestPackage.execution.status, 'locked');
+  assert.equal(requestPackage.execution.canRunNow, false);
+  assert.equal(requestPackage.execution.requiredAuthorizedGeneratorMode, REQUIRED_AUTHORIZED_GENERATOR_MODE);
+  assert.deepEqual(requestPackage.execution.blockedActions, LOCKED_BLOCKED_ACTIONS);
+  assert.equal(requestPackage.source.sourceReviewFile, TEST_SOURCE_REVIEW_RELATIVE_PATH);
+  assert.equal(requestPackage.source.sourceEvidenceFile, TEST_SOURCE_EVIDENCE_RELATIVE_PATH);
+});
+
+test('creates all pose tasks and marks only failed Photoshop poses for regeneration', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture();
+  const tasksByPose = indexTasksByPose(requestPackage.tasks);
+
+  assert.deepEqual(requestPackage.tasks.map((task) => task.pose), REQUIRED_POSES);
+  assert.equal(tasksByPose.idle.generationRole, 'required-regenerate');
+  assert.equal(tasksByPose.cheer.generationRole, 'required-regenerate');
+  assert.equal(tasksByPose.correct.generationRole, REVIEW_REFERENCE_ROLE);
+  assert.equal(tasksByPose.thinking.generationRole, REVIEW_REFERENCE_ROLE);
+  assert.equal(tasksByPose.idle.shouldWriteDraftOutput, true);
+  assert.equal(tasksByPose.cheer.shouldWriteDraftOutput, true);
+  assert.equal(tasksByPose.correct.shouldWriteDraftOutput, false);
+  assert.equal(tasksByPose.thinking.shouldWriteDraftOutput, false);
+});
+
+test('includes base pose, current draft layer, and Photoshop overlay references for each pose', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture();
+
+  for (const pose of REQUIRED_POSES) {
+    const task = requestPackage.tasks.find((candidateTask) => candidateTask.pose === pose);
+    assert.ok(task);
+
+    const referenceImagesByRole = Object.fromEntries(
+      task.referenceImages.map((referenceImage) => [referenceImage.role, referenceImage]),
+    );
+
+    assert.equal(
+      referenceImagesByRole['pose-template-base-art']?.path,
+      `apps/web/public/live2d/study-companion/base/q-companion-base-${pose}.png`,
+    );
+    assert.equal(referenceImagesByRole['pose-template-base-art']?.required, true);
+    assert.equal(referenceImagesByRole['pose-template-base-art']?.geometryAuthority, true);
+    assert.equal(referenceImagesByRole['pose-template-base-art']?.safetyRole, 'safe-opaque-pose-reference');
+    assert.equal(
+      referenceImagesByRole['full-outfit-texture-style-reference']?.path,
+      `apps/web/public/live2d/study-companion/outfits/${TEST_ITEM_ID}/q-companion-${pose}.png`,
+    );
+    assert.equal(referenceImagesByRole['full-outfit-texture-style-reference']?.geometryAuthority, false);
+    assert.equal(referenceImagesByRole['full-outfit-texture-style-reference']?.textureAuthority, true);
+    assert.equal(referenceImagesByRole['full-outfit-texture-style-reference']?.extractionRole, 'ps-extract-reference-only');
+    assert.match(
+      referenceImagesByRole['current-draft-layer-style-reference']?.path ?? '',
+      new RegExp(`layers-imagegen/${TEST_SLOT}/${TEST_ITEM_ID}(?:/${TEST_PART_ROLE})?/q-companion-${pose}\\.png$`, 'u'),
+    );
+    assert.equal(
+      referenceImagesByRole['photoshop-overlay-rejection-evidence']?.path,
+      `docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-${pose}-overlay.png`,
+    );
+  }
+});
+
+test('keeps explicit safe-body boundaries in generated prompt and spec fields', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture();
+  const missingSafetyBoundaries = [];
+
+  for (const task of requestPackage.tasks) {
+    const promptAndSpecText = JSON.stringify({
+      positivePrompt: task.positivePrompt,
+      negativePrompt: task.negativePrompt,
+      generatorModeRequirement: task.generatorModeRequirement,
+      verificationContract: task.verificationContract,
+      postGenerationPipeline: task.postGenerationPipeline,
+      packageOutputHardSpec: requestPackage.outputHardSpec,
+      packageModelConfig: requestPackage.modelConfig,
+      packageSafeBodyReferencePolicy: requestPackage.safeBodyReferencePolicy,
+    });
+
+    for (const { label, pattern } of SAFETY_BOUNDARY_PATTERNS) {
+      if (!pattern.test(promptAndSpecText)) {
+        missingSafetyBoundaries.push(`${task.pose}: ${label}`);
+      }
+    }
+  }
+
+  assert.deepEqual(missingSafetyBoundaries, []);
+
+  for (const task of requestPackage.tasks) {
+    assert.equal(task.promptHash, `sha256:${createHash('sha256').update(task.positivePrompt).digest('hex')}`);
+    assert.equal(task.sourcePromptHash, `sha256:${task.pose}`);
+  }
+});
+
+async function createRequestPackageFromFixture() {
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-request-package-'));
+  await writeJsonFixture({
+    projectRoot: temporaryDirectory,
+    relativePath: TEST_BATCH_RELATIVE_PATH,
+    document: createBatchFixture(),
+  });
+  await writeJsonFixture({
+    projectRoot: temporaryDirectory,
+    relativePath: TEST_SOURCE_REVIEW_RELATIVE_PATH,
+    document: createSourceReviewFixture(),
+  });
+  await writeJsonFixture({
+    projectRoot: temporaryDirectory,
+    relativePath: TEST_SOURCE_QUEUE_RELATIVE_PATH,
+    document: createSourceQueueFixture(),
+  });
+
+  const result = await createCompanionRegenerationRequestPackages({
+    summary: createSummaryFixture(),
+    executionPlan: createLockedExecutionPlanFixture(),
+    projectRoot: temporaryDirectory,
+  });
+
+  return {
+    result,
+    requestPackage: result.packages[0],
+  };
+}
+
+async function writeJsonFixture({ projectRoot, relativePath, document }) {
+  const filePath = path.join(projectRoot, relativePath);
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+}
+
+function createSummaryFixture() {
+  return {
+    generatedAt: '2026-07-03T15:10:19.667Z',
+    totalBatchCount: 1,
+    generationLock: {
+      locked: true,
+      authorizedGeneratorMode: null,
+      requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+      reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
+      blockedActions: LOCKED_BLOCKED_ACTIONS,
+    },
+    batches: [
+      {
+        batchId: TEST_BATCH_ID,
+        slot: TEST_SLOT,
+        item: TEST_ITEM_ID,
+        partRole: TEST_PART_ROLE,
+        poses: REQUIRED_POSES,
+        failedPoses: REQUIRED_REGENERATE_POSES,
+        retryAction: 'regenerate-with-photoshop-pose-action-reference',
+        outputPaths: createOutputPathsFixture(),
+        batchFile: TEST_BATCH_RELATIVE_PATH,
+        generationLock: {
+          locked: true,
+          authorizedGeneratorMode: null,
+          requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+          reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
+          blockedActions: LOCKED_BLOCKED_ACTIONS,
+        },
+      },
+    ],
+  };
+}
+
+function createLockedExecutionPlanFixture() {
+  return {
+    generatedAt: '2026-07-03T15:11:00.000Z',
+    status: 'locked',
+    authorizedGeneratorMode: null,
+    lockedItems: [
+      {
+        batchId: TEST_BATCH_ID,
+        slot: TEST_SLOT,
+        itemId: TEST_ITEM_ID,
+        failedPoses: REQUIRED_REGENERATE_POSES,
+        requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+        reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
+        blockedActions: LOCKED_BLOCKED_ACTIONS,
+      },
+    ],
+  };
+}
+
+function createBatchFixture() {
+  return {
+    batchId: TEST_BATCH_ID,
+    template: {
+      reference: 'study-companion-v2/2026-07-03',
+    },
+    slot: TEST_SLOT,
+    item: TEST_ITEM_ID,
+    itemId: TEST_ITEM_ID,
+    partRole: TEST_PART_ROLE,
+    poses: REQUIRED_POSES,
+    seeds: {
+      idle: 200000,
+      correct: 200001,
+      cheer: 200002,
+      thinking: 200003,
+    },
+    outputPaths: createOutputPathsFixture(),
+    positivePrompts: Object.fromEntries(
+      REQUIRED_POSES.map((pose) => [pose, createPositivePromptFixture(pose)]),
+    ),
+    negativePrompt:
+      'no body, no face, no skin, no background, no text, no watermark, no full body, no mannequin, no CSS repair assumptions',
+    outputHardSpec: {
+      width: 1024,
+      height: 1024,
+      pngMode: 'RGBA',
+      colorSpace: 'sRGB',
+      background: 'transparent',
+      noTrim: true,
+      noCrop: true,
+      noResize: true,
+      noCoordinateShift: true,
+    },
+    modelConfig: {
+      mode: 'pending-user-authorized-generator',
+      requiredOutput: '1024x1024 transparent PNG RGBA sRGB',
+      productionWriteAllowed: false,
+    },
+    promptHashes: {
+      positivePrompts: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, `sha256:${pose}`])),
+      negativePrompt: 'sha256:negative',
+    },
+    verificationContract: {
+      slot: TEST_SLOT,
+      itemId: TEST_ITEM_ID,
+      partRole: TEST_PART_ROLE,
+      slotMaskContract: {
+        fitMaskId: 'top-fit',
+        forbiddenMaskIds: ['head', 'handLeft', 'handRight', 'kneeLeft', 'kneeRight'],
+      },
+      forbiddenMaskPolicy: 'forbiddenMaskIds must have no visible alpha or skin-colored pixels',
+      poses: Object.fromEntries(
+        REQUIRED_POSES.map((pose) => [
+          pose,
+          {
+            fitMaskId: 'top-fit',
+            requiredTemplateAnchors: ['neck', 'shoulderLeft', 'shoulderRight', 'waist'],
+          },
+        ]),
+      ),
+    },
+    generationLock: {
+      locked: true,
+      authorizedGeneratorMode: null,
+      requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+      reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
+      blockedActions: LOCKED_BLOCKED_ACTIONS,
+    },
+    sourceQueuePath: TEST_SOURCE_QUEUE_RELATIVE_PATH,
+    regeneration: {
+      sourceQueuePath: TEST_SOURCE_QUEUE_RELATIVE_PATH,
+      sourceFitFile: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-school-q-fit-after.json',
+      previousErrorCodes: ['body-action-fit-failed', 'garment-proportion-mismatch'],
+      retryAction: 'regenerate-with-photoshop-pose-action-reference',
+      failedPoses: REQUIRED_REGENERATE_POSES,
+      mustRemainDraft: true,
+      generationLock: {
+        locked: true,
+        authorizedGeneratorMode: null,
+        requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+        reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
+        blockedActions: LOCKED_BLOCKED_ACTIONS,
+      },
+    },
+  };
+}
+
+function createOutputPathsFixture() {
+  return Object.fromEntries(
+    REQUIRED_POSES.map((pose) => [
+      pose,
+      `apps/web/public/live2d/study-companion/layers-imagegen/${TEST_SLOT}/${TEST_ITEM_ID}/${TEST_PART_ROLE}/q-companion-${pose}.png`,
+    ]),
+  );
+}
+
+function createPositivePromptFixture(pose) {
+  return [
+    'Create an isolated layer for the requested study companion wardrobe asset.',
+    `Slot: ${TEST_SLOT}.`,
+    `Pose: ${pose}.`,
+    'Generate only the isolated top base pixels that belong inside the slot fit mask.',
+    'Keep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, or base character pixels should remain visible.',
+    'Do not include body, face, skin, background, text, watermark, preview frame, merged outfit pixels, or any full character silhouette.',
+    'Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.',
+  ].join('\n');
+}
+
+function createSourceQueueFixture() {
+  return {
+    retryItems: [
+      {
+        slot: TEST_SLOT,
+        itemId: TEST_ITEM_ID,
+        sourceReviewFile: TEST_SOURCE_REVIEW_RELATIVE_PATH,
+        sourceEvidenceFile: TEST_SOURCE_EVIDENCE_RELATIVE_PATH,
+      },
+    ],
+  };
+}
+
+function createSourceReviewFixture() {
+  return {
+    generatedAt: '2026-07-03T14:58:18.431Z',
+    itemId: TEST_ITEM_ID,
+    slot: TEST_SLOT,
+    source: 'photoshop-fit-workbench',
+    decision: 'rejected-regenerate',
+    reviewEvidence: Object.fromEntries(
+      REQUIRED_POSES.map((pose) => [
+        pose,
+        `docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-${pose}-overlay.png`,
+      ]),
+    ),
+  };
+}
+
+function indexTasksByPose(tasks) {
+  return Object.fromEntries(tasks.map((task) => [task.pose, task]));
+}

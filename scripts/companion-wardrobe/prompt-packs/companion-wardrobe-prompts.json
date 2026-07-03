@@ -1,0 +1,324 @@
+{
+  "version": "2026-07-03-w2-b.1",
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "background": "transparent"
+  },
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "outputPathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/{slot}/{item}/{partRole}/q-companion-{pose}.png",
+  "reviewPolicy": {
+    "sourceMode": "draft",
+    "approvedForMixAndMatch": false,
+    "note": "layers-imagegen outputs are draft candidates only and are not production approved assets."
+  },
+  "positivePromptTemplate": "Create an isolated layer for the requested study companion wardrobe asset.\nSlot: {slot}.\nItem style: {itemStyle}.\nPart role: {partRole}.\nPose: {pose}.\nPalette: {palette}.\nMaterial: {material}.\nUse the provided same character template reference: {templateReference}.\nThe output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.\nPreserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.\nGenerate only the isolated {slot} {partRole} pixels that belong inside the slot fit mask.\nKeep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.\nDo not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.\nPreserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.",
+  "negativePrompt": "no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra limbs, no pose change, no perspective shift, no merged outfit, no full outfit, no full body, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions",
+  "slots": {
+    "hairBack": {
+      "group": "hair",
+      "partRoles": [
+        "back",
+        "tail-back",
+        "side-back"
+      ],
+      "promptFocus": [
+        "back hair layer behind the body silhouette",
+        "hair tail grouping and volume consistency across poses",
+        "shoulder-back occlusion aligned to the template"
+      ],
+      "avoidRegions": [
+        "face",
+        "neck skin",
+        "upper garment texture",
+        "background"
+      ]
+    },
+    "hair": {
+      "group": "hair",
+      "partRoles": [
+        "base",
+        "side"
+      ],
+      "promptFocus": [
+        "main hair mass aligned to the template head",
+        "hairline and side volume consistency",
+        "ear-side clearance for accessories"
+      ],
+      "avoidRegions": [
+        "eyes",
+        "mouth",
+        "face shadow",
+        "hat interior",
+        "background"
+      ]
+    },
+    "hairFront": {
+      "group": "hair",
+      "partRoles": [
+        "front",
+        "bangs",
+        "side-front"
+      ],
+      "promptFocus": [
+        "front bangs only",
+        "transparent strand edges",
+        "face-frame contour aligned to the template"
+      ],
+      "avoidRegions": [
+        "eye highlights",
+        "eyebrow expression",
+        "face skin fill",
+        "background"
+      ]
+    },
+    "topBack": {
+      "group": "top",
+      "partRoles": [
+        "back",
+        "cape-back",
+        "hood-back"
+      ],
+      "promptFocus": [
+        "back garment panel behind torso",
+        "shoulder seam alignment",
+        "rear cape, hood, or ribbon perspective"
+      ],
+      "avoidRegions": [
+        "back hair main contour",
+        "outside body silhouette",
+        "body skin",
+        "background"
+      ]
+    },
+    "top": {
+      "group": "top",
+      "partRoles": [
+        "base",
+        "sleeve-left",
+        "sleeve-right",
+        "hem"
+      ],
+      "promptFocus": [
+        "upper garment base only",
+        "neckline, wrist openings, and waist seam alignment",
+        "torso perspective and fabric details"
+      ],
+      "avoidRegions": [
+        "face",
+        "hands",
+        "lower garment outside overlap",
+        "leg skin",
+        "background"
+      ]
+    },
+    "topFront": {
+      "group": "top",
+      "partRoles": [
+        "front",
+        "collar",
+        "ribbon",
+        "jacket-front"
+      ],
+      "promptFocus": [
+        "front overlay details only",
+        "clean alpha around collar, buttons, ribbons, and lapels",
+        "occlusion relationship with necklace and hand-front layers"
+      ],
+      "avoidRegions": [
+        "chin",
+        "palms",
+        "front hair",
+        "main jewelry pixels",
+        "background"
+      ]
+    },
+    "bottom": {
+      "group": "bottom",
+      "partRoles": [
+        "base",
+        "skirt-front",
+        "skirt-back-visible",
+        "pants"
+      ],
+      "promptFocus": [
+        "waist seam locked to the template",
+        "skirt hem, pleats, shorts, or pants volume",
+        "knee-area perspective and lower-body alignment"
+      ],
+      "avoidRegions": [
+        "upper garment neckline",
+        "shoe surface",
+        "hand skin",
+        "leg skin fill",
+        "background"
+      ]
+    },
+    "legwear": {
+      "group": "legwear",
+      "partRoles": [
+        "base",
+        "left-leg",
+        "right-leg",
+        "cuff"
+      ],
+      "promptFocus": [
+        "sock or stocking layer only",
+        "ankle seam and shoe-opening alignment",
+        "left and right leg length consistency"
+      ],
+      "avoidRegions": [
+        "shoe pixels",
+        "skin-colored fill",
+        "skirt upper edge outside overlap",
+        "background"
+      ]
+    },
+    "shoes": {
+      "group": "shoes",
+      "partRoles": [
+        "base",
+        "left-shoe",
+        "right-shoe",
+        "sole"
+      ],
+      "promptFocus": [
+        "shoe layer only aligned to the foot template",
+        "shoe opening, toe shape, buckle, lace, and sole thickness",
+        "left and right foot contact points"
+      ],
+      "avoidRegions": [
+        "region above sock cuff",
+        "ankle skin",
+        "leg skin",
+        "floor shadow",
+        "background"
+      ]
+    },
+    "headwear": {
+      "group": "accessory",
+      "partRoles": [
+        "base",
+        "brim",
+        "crown",
+        "veil"
+      ],
+      "promptFocus": [
+        "hat layer only",
+        "head-top anchor and hat-hair seam alignment",
+        "transparent inner gaps where hair remains visible"
+      ],
+      "avoidRegions": [
+        "face",
+        "brows and eyes",
+        "main hair repaint outside contact area",
+        "extra hair",
+        "background"
+      ]
+    },
+    "hairAccessory": {
+      "group": "accessory",
+      "partRoles": [
+        "clip",
+        "bow",
+        "pin",
+        "flower"
+      ],
+      "promptFocus": [
+        "small hair ornament attached to the template hair anchor",
+        "clear direction, scale, and silhouette",
+        "crisp detail for small accessory pixels"
+      ],
+      "avoidRegions": [
+        "face",
+        "eyes",
+        "hair repaint outside attachment point",
+        "background"
+      ]
+    },
+    "necklace": {
+      "group": "accessory",
+      "partRoles": [
+        "chain",
+        "pendant",
+        "choker"
+      ],
+      "promptFocus": [
+        "neck accessory pixels only",
+        "chain curve and pendant center alignment",
+        "collar conflict avoidance and thin alpha clarity"
+      ],
+      "avoidRegions": [
+        "face",
+        "large shirt-collar area",
+        "neck skin fill",
+        "background"
+      ]
+    },
+    "jewelry": {
+      "group": "accessory",
+      "partRoles": [
+        "earring-left",
+        "earring-right",
+        "bracelet",
+        "ring"
+      ],
+      "promptFocus": [
+        "jewelry only",
+        "earring hang points, wrist seam, or ring placement",
+        "metal highlights and crisp small alpha edges"
+      ],
+      "avoidRegions": [
+        "ear skin",
+        "finger skin",
+        "large hair regions",
+        "background"
+      ]
+    },
+    "accessoryBack": {
+      "group": "accessory",
+      "partRoles": [
+        "bag-back",
+        "wing-back",
+        "tail-back",
+        "prop-back"
+      ],
+      "promptFocus": [
+        "behind-character accessory part",
+        "rear bag panel, wing back layer, tail, or prop perspective",
+        "strap-back and shoulder-back alignment"
+      ],
+      "avoidRegions": [
+        "front torso repaint",
+        "face",
+        "hands",
+        "background"
+      ]
+    },
+    "accessoryFront": {
+      "group": "accessory",
+      "partRoles": [
+        "bag-front",
+        "strap-front",
+        "held-prop",
+        "prop-front"
+      ],
+      "promptFocus": [
+        "front accessory part only",
+        "handheld object, strap-front, bag flap, or front prop silhouette",
+        "transparent gaps around hands and sleeves"
+      ],
+      "avoidRegions": [
+        "facial expression",
+        "question card UI",
+        "non-contact skin",
+        "background"
+      ]
+    }
+  }
+}

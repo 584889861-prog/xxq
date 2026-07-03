@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 const componentDirectory = dirname(fileURLToPath(import.meta.url));
 const companionPath = resolve(componentDirectory, 'Live2DStudyCompanion.tsx');
 const companionDialogPath = resolve(componentDirectory, 'live2dStudyCompanionDialog.ts');
+const stylesPath = resolve(componentDirectory, '../styles.css');
 const companionPlanningDocumentPath = resolve(
   componentDirectory,
   '../../../../docs/superpowers/plans/2026-06-27-question-explanation-image-evidence.md',
@@ -17,7 +18,7 @@ const companionAssetAuditPath = resolve(
 );
 const publicOutfitRoot = resolve(componentDirectory, '../../public/live2d/study-companion/outfits');
 const publicBaseLayerRoot = resolve(componentDirectory, '../../public/live2d/study-companion/base');
-const publicWardrobeLayerRoot = resolve(componentDirectory, '../../public/live2d/study-companion/layers-imagegen');
+const companionLayeredAvatarPath = resolve(componentDirectory, 'live2d-companion/CompanionLayeredAvatar.tsx');
 
 const TARGET_COMPANION_OUTFIT_IDS = [
   'school-q',
@@ -54,17 +55,6 @@ const REQUIRED_COMPANION_BASE_IMAGE_FILENAMES = [
   'q-companion-base-cheer.png',
   'q-companion-base-thinking.png',
 ];
-const REQUIRED_COMPANION_WARDROBE_LAYER_ASSETS = [
-  ['headwear', 'frilled-headband'],
-  ['hairAccessory', 'red-side-bow'],
-  ['necklace', 'black-choker'],
-  ['top', 'pink-sailor'],
-  ['top', 'white-lolita'],
-  ['bottom', 'frilled-skirt'],
-  ['legwear', 'white-pantyhose'],
-  ['shoes', 'black-mary-janes'],
-  ['accessory', 'oven-mitt'],
-] as const;
 const COMPANION_OUTFIT_GENERATION_BATCHES = [
   ['school-q', 'street-sailor-pink', 'retro-garden-dress'],
   ['rabbit-sleepwear', 'retro-gym-sport', 'cat-chef'],
@@ -72,8 +62,6 @@ const COMPANION_OUTFIT_GENERATION_BATCHES = [
 ];
 const MINIMUM_COMPANION_IMAGE_BYTES = 100_000;
 const MAXIMUM_COMPANION_IMAGE_BYTES = 1_200_000;
-const MINIMUM_COMPANION_LAYER_IMAGE_BYTES = 500;
-const MINIMUM_COMPANION_LAYER_VISIBLE_ALPHA_PIXELS = 200;
 const COMPANION_ASSET_CANVAS_SIZE = 1024;
 const PNG_COLOR_TYPE_TRUECOLOR_ALPHA = 6;
 const PNG_COLOR_TYPE_GRAYSCALE_ALPHA = 4;
@@ -390,11 +378,27 @@ describe('Live2DStudyCompanion source contracts', () => {
 
   it('uses generated base pose layers for paper-doll wardrobe rendering', () => {
     const source = readFileSync(companionPath, 'utf8');
+    const layeredAvatarSource = readFileSync(companionLayeredAvatarPath, 'utf8');
 
     expect(source).toContain("const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';");
+    expect(source).toContain("const COMPANION_WARDROBE_MANIFEST_URL = '/live2d/study-companion/wardrobe-manifest.json';");
+    expect(source).toContain('const MINIMUM_MANIFEST_RENDER_LAYER_COUNT = 2;');
+    expect(source).toContain("const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';");
+    expect(source).toContain("const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';");
     expect(source).toContain('createCompanionBaseLayerImagePath(companionPose)');
-    expect(source).toContain('baseImagePath={companionBaseLayerImagePath}');
-    expect(source).toContain('className="live2dStudyCompanionLayeredBase"');
+    expect(source).toContain('loadWardrobeManifest({');
+    expect(source).toContain('manifestUrl: COMPANION_WARDROBE_MANIFEST_URL');
+    expect(source).toContain('createWardrobeRenderPlan({');
+    expect(source).toContain('createWardrobePreloadQueue({');
+    expect(source).toContain('createCompanionWardrobeManifestImagePatterns(wardrobeManifest, selectedWardrobe)');
+    expect(source).toContain('shouldUseManifestWardrobeRenderPlan');
+    expect(source).toContain('<CompanionManifestLayeredAvatar renderPlan={companionManifestRenderPlan} />');
+    expect(source).toContain('baseImagePath: companionBaseLayerImagePath');
+    expect(layeredAvatarSource).toContain("const COMPANION_BASE_LAYER_CLASS_NAME = 'live2dStudyCompanionLayeredBase';");
+    expect(source).toContain('function createCompanionWardrobeManifestImagePatterns');
+    expect(source).toContain('selectedItem.sourceMode !== COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE');
+    expect(source).toContain('selectedItem.approvalStatus !== COMPANION_WARDROBE_APPROVED_STATUS');
+    expect(source).toContain('selectedItem.approvedForMixAndMatch !== true');
     expect(source).not.toContain('live2dStudyCompanionPoseQueue');
     for (const baseImageFilename of REQUIRED_COMPANION_BASE_IMAGE_FILENAMES) {
       const assetPath = resolve(publicBaseLayerRoot, baseImageFilename);
@@ -420,7 +424,7 @@ describe('Live2DStudyCompanion source contracts', () => {
   it('keeps generated outfit legwear matched to each clothing style', () => {
     const source = readFileSync(companionPath, 'utf8');
 
-    expect(source).toContain('const DEFAULT_COMPANION_OUTFIT_ID = COMPANION_LAYERED_OUTFIT_ID;');
+    expect(source).toContain("const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';");
     expect(source).not.toContain('黑丝');
     expect(source).toMatch(/type CompanionOutfit = \{[\s\S]*?styleLabel: string;[\s\S]*?legwearHint: string;/u);
     expect(source).not.toContain('live2dStudyCompanionOutfitFitNote');
@@ -538,45 +542,71 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('aria-label={isPresetUnlocked');
   });
 
-  it('renders layered wardrobe from transparent PNG clothing and accessory assets', () => {
+  it('keeps the wardrobe editor interactive without covering companion controls', () => {
     const source = readFileSync(companionPath, 'utf8');
+    const styles = readFileSync(stylesPath, 'utf8');
+    const wardrobeEditorRule = readCssRuleBody(styles, '.live2dStudyCompanionWardrobeEditor');
+    const mobileWardrobeOpenHostRule = readCssRuleBody(
+      styles,
+      ".live2dStudyCompanionHost[data-companion-wardrobe-open='true']",
+    );
+    const mobileWardrobeEditorRule = readCssRuleBody(
+      styles,
+      ".live2dStudyCompanionHost[data-companion-wardrobe-open='true'] .live2dStudyCompanionWardrobeEditor",
+    );
 
-    expect(source).toContain("const COMPANION_WARDROBE_LAYER_ASSET_ROOT = '/live2d/study-companion/layers-imagegen';");
+    expect(source).toMatch(
+      /<aside[\s\S]*className="live2dStudyCompanionHost"[\s\S]*aria-label="学习看板娘"[\s\S]*data-companion-wardrobe-open=\{expandedPanelId === 'wardrobe'\}/u,
+    );
+    expect(source).toMatch(
+      /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionWardrobeEditor">\s*<div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel"[\s\S]*live2dStudyCompanionWardrobeControls[\s\S]*shouldRenderWardrobeControls &&/u,
+    );
+    expect(source).not.toMatch(
+      /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel"/u,
+    );
+    expect(styles).toContain('--live2d-companion-wardrobe-clearance');
+    expect(wardrobeEditorRule).toMatch(/position:\s*fixed;/u);
+    expect(wardrobeEditorRule).toMatch(
+      /right:\s*calc\([^;]*var\(--live2d-companion-wardrobe-clearance\)[^;]*\);/u,
+    );
+    expect(wardrobeEditorRule).toMatch(/bottom:\s*var\(--live2d-companion-edge-offset\);/u);
+    expect(wardrobeEditorRule).toMatch(/pointer-events:\s*auto;/u);
+    expect(wardrobeEditorRule).toMatch(/overflow-y:\s*auto;/u);
+    expect(wardrobeEditorRule).toMatch(/overscroll-behavior:\s*contain;/u);
+    expect(wardrobeEditorRule).not.toMatch(/right:\s*18px;/u);
+    expect(wardrobeEditorRule).not.toMatch(/padding:\s*10px;[\s\S]*padding-right:\s*2px;/u);
+    expect(mobileWardrobeOpenHostRule).toMatch(/pointer-events:\s*none;/u);
+    expect(mobileWardrobeEditorRule).toMatch(/width:\s*100%;/u);
+    expect(mobileWardrobeEditorRule).toMatch(/max-height:\s*calc\([^;]*100dvh[^;]*safe-area-inset-top[^;]*\);/u);
+    expect(mobileWardrobeEditorRule).not.toMatch(/top:\s*0;/u);
+    expect(styles).not.toMatch(
+      /\.live2dStudyCompanionWardrobePanel\s*\{[^}]*position:\s*fixed;/u,
+    );
+  });
+
+  it('keeps draft imagegen layers out of runtime rendering until production approval exists', () => {
+    const source = readFileSync(companionPath, 'utf8');
+    const layeredAvatarSource = readFileSync(companionLayeredAvatarPath, 'utf8');
+
+    expect(source).not.toContain('COMPANION_WARDROBE_LEGACY_DRAFT_LAYER_ASSET_ROOT');
+    expect(source).not.toContain('layers-imagegen');
+    expect(source).not.toContain('createCompanionWardrobeLayerImagePath');
+    expect(source).not.toContain('createCompanionWardrobeLayerDescriptors');
+    expect(source).not.toContain('data-companion-layer-option');
     expect(source).toContain('type CompanionWardrobeLayerSlotId');
-    expect(source).toContain('const COMPANION_WARDROBE_LAYER_ASSETS');
-    expect(source).toContain('const COMPANION_WARDROBE_LAYER_SEQUENCE');
+    expect(source).toContain('const COMPANION_LAYERED_WARDROBE_SLOT_IDS');
+    expect(source).toContain("const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';");
+    expect(source).toContain("const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';");
+    expect(source).toContain('selectedItem.approvedForMixAndMatch !== true');
+    expect(source).toMatch(
+      /const shouldRenderLayeredAvatar = selectedOutfit\.type === 'layered'[\s\S]*shouldUseManifestWardrobeRenderPlan[\s\S]*companionManifestRenderPlan !== null;/u,
+    );
+    expect(layeredAvatarSource).toContain('className={isBaseLayer(layer) ? COMPANION_BASE_LAYER_CLASS_NAME : COMPANION_WARDROBE_LAYER_CLASS_NAME}');
+    expect(layeredAvatarSource).toContain('data-companion-layer-error');
     expect(source).not.toContain("earrings: ['pearl-drops']");
-    expect(source).toContain('createCompanionWardrobeLayerImagePath');
-    expect(source).toContain('createCompanionWardrobeLayerDescriptors');
-    expect(source).toContain('className="live2dStudyCompanionWardrobeLayer"');
     expect(source).not.toContain('live2dStudyCompanionLayeredSkeleton');
     expect(source).not.toContain('live2dStudyCompanionLayer live2dStudyCompanionLayerTop');
     expect(source).not.toContain('live2dStudyCompanionLayeredFallback');
-
-    for (const [slotId, optionId] of REQUIRED_COMPANION_WARDROBE_LAYER_ASSETS) {
-      for (const poseImageFilename of REQUIRED_COMPANION_POSE_IMAGE_FILENAMES) {
-        const assetPath = resolve(publicWardrobeLayerRoot, slotId, optionId, poseImageFilename);
-        const pngMetadata = readPngMetadata(assetPath);
-
-        expect(existsSync(assetPath), `${slotId}/${optionId}/${poseImageFilename}`).toBe(true);
-        expect(statSync(assetPath).size, `${slotId}/${optionId}/${poseImageFilename}: byteSize`).toBeGreaterThan(
-          MINIMUM_COMPANION_LAYER_IMAGE_BYTES,
-        );
-        expect(pngMetadata.width, `${slotId}/${optionId}/${poseImageFilename}: width`).toBe(COMPANION_ASSET_CANVAS_SIZE);
-        expect(pngMetadata.height, `${slotId}/${optionId}/${poseImageFilename}: height`).toBe(COMPANION_ASSET_CANVAS_SIZE);
-        expect(
-          [PNG_COLOR_TYPE_TRUECOLOR_ALPHA, PNG_COLOR_TYPE_GRAYSCALE_ALPHA],
-          `${slotId}/${optionId}/${poseImageFilename}: transparent PNG color type`,
-        ).toContain(pngMetadata.colorType);
-        expect(
-          pngMetadata.transparentCornerAlphaPixels,
-          `${slotId}/${optionId}/${poseImageFilename}: transparent canvas corners`,
-        ).toBeGreaterThanOrEqual(MINIMUM_TRANSPARENT_CORNER_ALPHA_PIXELS);
-        expect(pngMetadata.visibleAlphaPixels, `${slotId}/${optionId}/${poseImageFilename}: visible layer area`).toBeGreaterThan(
-          MINIMUM_COMPANION_LAYER_VISIBLE_ALPHA_PIXELS,
-        );
-      }
-    }
   });
 
   it('shows a concrete Cubism production evaluation before full model work', () => {
@@ -778,7 +808,169 @@ describe('Live2DStudyCompanion source contracts', () => {
       expect(plan).not.toContain(`\`${removedOutfitId}\``);
     }
   });
+
+  it('blocks companion layer-specific CSS visual patch rules', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+    const forbiddenLayerCssDeclarations = findForbiddenCompanionLayerCssDeclarations(styles);
+
+    expect(forbiddenLayerCssDeclarations, forbiddenLayerCssDeclarations.join('\n')).toEqual([]);
+  });
 });
+
+function readCssRuleBody(styles: string, selector: string): string {
+  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const ruleMatch = styles.match(new RegExp(`${escapedSelector}\\s*\\{([\\s\\S]*?)\\}`, 'u'));
+
+  expect(ruleMatch, `${selector} should exist`).toBeTruthy();
+  return ruleMatch?.[1] ?? '';
+}
+
+type CssRule = {
+  selector: string;
+  declarations: string;
+};
+
+const COMPANION_LAYER_CSS_SELECTOR_ATTRIBUTES = [
+  'data-companion-layer-item',
+  'data-companion-layer-option',
+  'data-companion-layer-part',
+  'data-companion-layer-slot',
+] as const;
+const FORBIDDEN_COMPANION_LAYER_CSS_PROPERTIES = new Set([
+  'z-index',
+  'transform',
+  'translate',
+  'scale',
+  'rotate',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'inset',
+  'margin',
+  'padding',
+  'width',
+  'height',
+  'object-position',
+  'filter',
+  'opacity',
+  'clip-path',
+  'mask',
+]);
+const CSS_COMMENT_PATTERN = /\/\*[\s\S]*?\*\//gu;
+const CSS_DECLARATION_PROPERTY_PATTERN = /(?:^|;)\s*([a-z-]+)\s*:/giu;
+const CSS_OPENING_BRACE = '{';
+const CSS_CLOSING_BRACE = '}';
+const CSS_SINGLE_QUOTE = "'";
+const CSS_DOUBLE_QUOTE = '"';
+const CSS_ESCAPE_CHARACTER = '\\';
+
+function findForbiddenCompanionLayerCssDeclarations(styles: string): string[] {
+  return extractCssRules(styles).flatMap((cssRule) => {
+    if (!hasCompanionLayerSpecificSelector(cssRule.selector)) {
+      return [];
+    }
+
+    return extractCssDeclarationProperties(cssRule.declarations)
+      .filter((propertyName) => FORBIDDEN_COMPANION_LAYER_CSS_PROPERTIES.has(propertyName))
+      .map((forbiddenPropertyName) => `${cssRule.selector} uses forbidden property ${forbiddenPropertyName}`);
+  });
+}
+
+function extractCssRules(styles: string): CssRule[] {
+  const cssRules: CssRule[] = [];
+  collectCssRules(styles.replace(CSS_COMMENT_PATTERN, ''), cssRules);
+  return cssRules;
+}
+
+function collectCssRules(styles: string, cssRules: CssRule[]): void {
+  let ruleStartIndex = 0;
+
+  while (ruleStartIndex < styles.length) {
+    const openingBraceIndex = styles.indexOf(CSS_OPENING_BRACE, ruleStartIndex);
+    if (openingBraceIndex < 0) {
+      return;
+    }
+
+    const selector = normalizeCssSelector(styles.slice(ruleStartIndex, openingBraceIndex));
+    const closingBraceIndex = findMatchingCssClosingBrace(styles, openingBraceIndex);
+    if (closingBraceIndex < 0) {
+      throw new Error(`Unclosed CSS rule: ${selector}`);
+    }
+
+    const declarations = styles.slice(openingBraceIndex + 1, closingBraceIndex);
+    if (selector.startsWith('@') && declarations.includes(CSS_OPENING_BRACE)) {
+      collectCssRules(declarations, cssRules);
+    } else if (selector.length > 0) {
+      cssRules.push({ selector, declarations });
+    }
+
+    ruleStartIndex = closingBraceIndex + 1;
+  }
+}
+
+function findMatchingCssClosingBrace(styles: string, openingBraceIndex: number): number {
+  let nestedBraceDepth = 1;
+  let activeQuote: string | null = null;
+
+  for (let characterIndex = openingBraceIndex + 1; characterIndex < styles.length; characterIndex += 1) {
+    const currentCharacter = styles[characterIndex] ?? '';
+
+    if (activeQuote !== null) {
+      if (currentCharacter === CSS_ESCAPE_CHARACTER) {
+        characterIndex += 1;
+        continue;
+      }
+      if (currentCharacter === activeQuote) {
+        activeQuote = null;
+      }
+      continue;
+    }
+
+    if (currentCharacter === CSS_SINGLE_QUOTE || currentCharacter === CSS_DOUBLE_QUOTE) {
+      activeQuote = currentCharacter;
+      continue;
+    }
+
+    if (currentCharacter === CSS_OPENING_BRACE) {
+      nestedBraceDepth += 1;
+      continue;
+    }
+
+    if (currentCharacter === CSS_CLOSING_BRACE) {
+      nestedBraceDepth -= 1;
+      if (nestedBraceDepth === 0) {
+        return characterIndex;
+      }
+    }
+  }
+
+  return -1;
+}
+
+function hasCompanionLayerSpecificSelector(selector: string): boolean {
+  return COMPANION_LAYER_CSS_SELECTOR_ATTRIBUTES.some((selectorAttribute) => selector.includes(selectorAttribute));
+}
+
+function extractCssDeclarationProperties(declarations: string): string[] {
+  const declarationProperties: string[] = [];
+  CSS_DECLARATION_PROPERTY_PATTERN.lastIndex = 0;
+
+  let declarationPropertyMatch = CSS_DECLARATION_PROPERTY_PATTERN.exec(declarations);
+  while (declarationPropertyMatch !== null) {
+    const propertyName = declarationPropertyMatch[1]?.toLowerCase();
+    if (propertyName) {
+      declarationProperties.push(propertyName);
+    }
+    declarationPropertyMatch = CSS_DECLARATION_PROPERTY_PATTERN.exec(declarations);
+  }
+
+  return declarationProperties;
+}
+
+function normalizeCssSelector(selector: string): string {
+  return selector.replace(/\s+/gu, ' ').trim();
+}
 
 function readPngMetadata(assetPath: string): {
   width: number;

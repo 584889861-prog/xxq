@@ -19,6 +19,11 @@ const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const ASSET_ROOT_OVERRIDE_ARGUMENT_NAME = '--asset-root';
 const CANONICAL_LAYER_ASSET_ROOT = '/live2d/study-companion/layers-canonical';
+const PRODUCTION_LAYER_ASSET_ROOT = '/live2d/study-companion/layers-production';
+const PRODUCTION_LAYER_PATH_PREFIX = `${PRODUCTION_LAYER_ASSET_ROOT}/`;
+const ASSET_ROOT_OVERRIDE_TARGETS = [CANONICAL_LAYER_ASSET_ROOT, PRODUCTION_LAYER_ASSET_ROOT];
+const MANIFEST_SCHEMA_VERSION_V1 = 1;
+const MANIFEST_SCHEMA_VERSION_V2 = 2;
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const REQUIRED_ANCHORS = [
   'head',
@@ -38,9 +43,16 @@ const REQUIRED_ANCHORS = [
 ];
 const CANONICAL_SOURCE_MODE = 'canonical-template';
 const IMAGEGEN_SOURCE_MODE = 'imagegen-layer';
+const PRODUCTION_PNG_SOURCE_MODE = 'production-png';
+const DRAFT_SOURCE_MODE = 'draft';
+const APPROVED_APPROVAL_STATUS = 'approved';
+const DRAFT_APPROVAL_STATUS = 'draft';
+const BLOCKED_APPROVAL_STATUS = 'blocked';
 const APPROVED_SOURCE_MODES = new Set([CANONICAL_SOURCE_MODE, IMAGEGEN_SOURCE_MODE]);
+const APPROVED_V2_SOURCE_MODES = new Set([PRODUCTION_PNG_SOURCE_MODE]);
 const LEGACY_SOURCE_MODES = new Set(['legacy-diff', 'diff-from-full-outfit']);
 const ALLOWED_ASSET_PATH_PREFIX = '/live2d/study-companion/';
+const STUDY_COMPANION_PUBLIC_ROOT_RELATIVE_PATH = path.join('live2d', 'study-companion');
 
 export async function loadCompanionWardrobeManifest(options = {}) {
   const projectRoot = options.projectRoot ?? PROJECT_ROOT;
@@ -61,6 +73,7 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
       height: manifest?.canvas?.height,
     },
     itemCount: Array.isArray(manifest?.items) ? manifest.items.length : 0,
+    draftItemCount: 0,
     approvedItemCount: 0,
     legacyItemCount: 0,
     imageCount: 0,
@@ -85,6 +98,8 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
   }
 
   const itemIds = new Set();
+  const v2References =
+    manifest.schemaVersion === MANIFEST_SCHEMA_VERSION_V2 ? createV2ManifestReferences(manifest) : undefined;
 
   for (const item of manifest.items) {
     if (!isPlainObject(item)) {
@@ -94,11 +109,30 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
 
     validateItemIdentity(item, itemIds, errors);
 
-    if (item.approvedForMixAndMatch === true) {
+    const isBlockedProductionItem = isBlockedProductionPngItem(item);
+
+    if (isApprovedProductionMixAndMatchItem(item)) {
       summary.approvedItemCount += 1;
-      if (!APPROVED_SOURCE_MODES.has(item.sourceMode)) {
+    }
+
+    if (isBlockedProductionItem && item.approvedForMixAndMatch !== false) {
+      errors.push(`${formatItemName(item)} blocked production placeholder must set approvedForMixAndMatch to false`);
+    }
+
+    if (item.blockedReason !== undefined && !isNonEmptyString(item.blockedReason)) {
+      errors.push(`${formatItemName(item)} blockedReason must be a non-empty string`);
+    }
+
+    if (isDraftMixAndMatchItem(item)) {
+      summary.draftItemCount += 1;
+    }
+
+    if (item.approvedForMixAndMatch === true) {
+      const approvedSourceModes = getApprovedSourceModes(manifest.schemaVersion);
+
+      if (!approvedSourceModes.has(item.sourceMode)) {
         errors.push(
-          `${formatItemName(item)} approved item must use one of sourceMode ${formatAllowedValues(APPROVED_SOURCE_MODES)}`,
+          `${formatItemName(item)} approved item must use one of sourceMode ${formatAllowedValues(approvedSourceModes)}`,
         );
       }
     } else if (LEGACY_SOURCE_MODES.has(item.sourceMode)) {
@@ -118,6 +152,8 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
         assetRootOverride,
         projectRoot,
         summary,
+        v2References,
+        warnings,
       });
     }
   }
@@ -134,8 +170,8 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
 }
 
 function validateManifestShape(manifest, errors) {
-  if (manifest.schemaVersion !== 1) {
-    errors.push('manifest.schemaVersion must be 1');
+  if (![MANIFEST_SCHEMA_VERSION_V1, MANIFEST_SCHEMA_VERSION_V2].includes(manifest.schemaVersion)) {
+    errors.push('manifest.schemaVersion must be 1 or 2');
   }
 
   if (manifest.canvas?.width !== CANONICAL_CANVAS_SIZE || manifest.canvas?.height !== CANONICAL_CANVAS_SIZE) {
@@ -147,6 +183,10 @@ function validateManifestShape(manifest, errors) {
       errors.push(`manifest.poses must include "${pose}"`);
     }
 
+    if (manifest.schemaVersion !== MANIFEST_SCHEMA_VERSION_V1) {
+      continue;
+    }
+
     for (const anchorName of REQUIRED_ANCHORS) {
       const anchor = manifest.templateAnchors?.[pose]?.[anchorName];
 
@@ -155,6 +195,23 @@ function validateManifestShape(manifest, errors) {
       }
     }
   }
+}
+
+function createV2ManifestReferences(manifest) {
+  return {
+    slotIds: new Set(readObjectIds(manifest.slots)),
+    anchorSetIds: new Set(Object.keys(isPlainObject(manifest.anchorSets) ? manifest.anchorSets : {})),
+    maskIds: new Set(readObjectIds(manifest.masks)),
+    drawOrderBands: isPlainObject(manifest.drawOrderBands) ? manifest.drawOrderBands : {},
+  };
+}
+
+function readObjectIds(values) {
+  if (!Array.isArray(values)) {
+    return [];
+  }
+
+  return values.map((value) => value?.id).filter(isNonEmptyString);
 }
 
 function validateItemIdentity(item, itemIds, errors) {
@@ -180,7 +237,7 @@ function validateItemIdentity(item, itemIds, errors) {
 }
 
 async function validateItemPart(context) {
-  const { errors, item, part, assetRootOverride, projectRoot, summary } = context;
+  const { errors, item, part, assetRootOverride, projectRoot, summary, v2References, warnings } = context;
 
   if (!isPlainObject(part)) {
     errors.push(`${formatItemName(item)} part must be an object`);
@@ -195,24 +252,49 @@ async function validateItemPart(context) {
     errors.push(`${formatItemName(item)} part "${part.id ?? 'unknown'}" must include numeric drawOrder`);
   }
 
+  const isV2Manifest = Boolean(v2References);
+  const isV2ApprovedProductionItem = isV2Manifest && isApprovedProductionMixAndMatchItem(item);
+  const isBlockedProductionItem = isBlockedProductionPngItem(item);
+
   if (item.approvedForMixAndMatch === true) {
     if (!isNonEmptyString(part.anchorSetId)) {
       errors.push(`${formatItemName(item)} approved part "${part.id ?? 'unknown'}" must include anchorSetId`);
     }
 
-    if (!isNonEmptyString(part.maskId)) {
+    if (isV2Manifest && !isNonEmptyString(part.fitMaskId)) {
+      errors.push(`${formatItemName(item)} approved part "${part.id ?? 'unknown'}" must include fitMaskId`);
+    } else if (!isV2Manifest && !isNonEmptyString(part.maskId)) {
       errors.push(`${formatItemName(item)} approved part "${part.id ?? 'unknown'}" must include maskId`);
     }
   }
 
-  for (const pose of REQUIRED_POSES) {
-    const imagePath = resolvePartImagePath(part, pose, assetRootOverride);
+  if (isV2ApprovedProductionItem) {
+    validateV2ItemPartReferences({
+      errors,
+      item,
+      part,
+      v2References,
+    });
+  }
 
-    if (!isNonEmptyString(imagePath)) {
+  for (const pose of REQUIRED_POSES) {
+    const manifestImagePath = resolvePartImagePath(part, pose);
+
+    if (!isNonEmptyString(manifestImagePath)) {
       errors.push(`${formatItemName(item)} part "${part.id ?? 'unknown'}" is missing image for pose "${pose}"`);
       continue;
     }
 
+    if (isV2ApprovedProductionItem || isBlockedProductionItem) {
+      validateProductionLayerImagePath({
+        errors,
+        item,
+        part,
+        imagePath: manifestImagePath,
+      });
+    }
+
+    const imagePath = applyAssetRootOverride(manifestImagePath, assetRootOverride);
     const resolvedPath = resolvePublicAssetPath(projectRoot, imagePath, errors);
 
     if (!resolvedPath) {
@@ -222,6 +304,11 @@ async function validateItemPart(context) {
     const pngMetadata = await readPngMetadata(resolvedPath);
 
     if (pngMetadata.error) {
+      if (isBlockedProductionItem) {
+        warnings.push(`${formatItemName(item)} ${imagePath}: blocked placeholder is missing production PNG`);
+        continue;
+      }
+
       errors.push(`${formatItemName(item)} ${imagePath}: ${pngMetadata.error}`);
       continue;
     }
@@ -240,14 +327,95 @@ async function validateItemPart(context) {
   }
 }
 
-function resolvePartImagePath(part, pose, assetRootOverride) {
-  const imagePath = resolveRawPartImagePath(part, pose);
+function validateV2ItemPartReferences(context) {
+  const { errors, item, part, v2References } = context;
+  const partName = part.id ?? 'unknown';
 
+  if (!v2References.slotIds.has(item.slot)) {
+    errors.push(`${formatItemName(item)} references unknown slot "${item.slot ?? 'unknown'}"`);
+  }
+
+  if (!v2References.anchorSetIds.has(part.anchorSetId)) {
+    errors.push(`${formatItemName(item)} part "${partName}" references unknown anchorSetId "${part.anchorSetId ?? 'unknown'}"`);
+  }
+
+  if (isNonEmptyString(part.fitMaskId) && !v2References.maskIds.has(part.fitMaskId)) {
+    errors.push(`${formatItemName(item)} part "${partName}" references unknown maskId "${part.fitMaskId ?? 'unknown'}"`);
+  }
+
+  validateV2DrawOrderBand({
+    errors,
+    item,
+    part,
+    partName,
+    drawOrderBands: v2References.drawOrderBands,
+  });
+}
+
+function validateV2DrawOrderBand(context) {
+  const { errors, item, part, partName, drawOrderBands } = context;
+
+  if (!Number.isFinite(part.drawOrder)) {
+    return;
+  }
+
+  const drawOrderBand = drawOrderBands[item.slot];
+
+  if (!isValidDrawOrderBand(drawOrderBand)) {
+    errors.push(
+      `${formatItemName(item)} part "${partName}" drawOrder ${part.drawOrder} has no configured range for slot "${item.slot ?? 'unknown'}"; available ranges: ${formatDrawOrderBands(drawOrderBands)}`,
+    );
+    return;
+  }
+
+  const [minimumDrawOrder, maximumDrawOrder] = drawOrderBand;
+
+  if (part.drawOrder < minimumDrawOrder || part.drawOrder > maximumDrawOrder) {
+    errors.push(
+      `${formatItemName(item)} part "${partName}" drawOrder ${part.drawOrder} must be between ${minimumDrawOrder} and ${maximumDrawOrder} for slot "${item.slot}"`,
+    );
+  }
+}
+
+function isValidDrawOrderBand(drawOrderBand) {
+  return (
+    Array.isArray(drawOrderBand) &&
+    drawOrderBand.length === 2 &&
+    Number.isFinite(drawOrderBand[0]) &&
+    Number.isFinite(drawOrderBand[1])
+  );
+}
+
+function validateProductionLayerImagePath(context) {
+  const { errors, item, part, imagePath } = context;
+
+  if (imagePath.startsWith(PRODUCTION_LAYER_PATH_PREFIX)) {
+    return;
+  }
+
+  errors.push(
+    `${formatItemName(item)} part "${part.id ?? 'unknown'}" ${imagePath} production-png must use ${PRODUCTION_LAYER_PATH_PREFIX}`,
+  );
+}
+
+function resolvePartImagePath(part, pose) {
+  return resolveRawPartImagePath(part, pose);
+}
+
+function applyAssetRootOverride(imagePath, assetRootOverride) {
   if (!assetRootOverride || !isNonEmptyString(imagePath)) {
     return imagePath;
   }
 
-  return imagePath.replace(CANONICAL_LAYER_ASSET_ROOT, assetRootOverride);
+  const assetRootOverrideTarget = ASSET_ROOT_OVERRIDE_TARGETS.find((assetRoot) =>
+    imagePath === assetRoot || imagePath.startsWith(`${assetRoot}/`),
+  );
+
+  if (!assetRootOverrideTarget) {
+    return imagePath;
+  }
+
+  return imagePath.replace(assetRootOverrideTarget, assetRootOverride);
 }
 
 function resolveRawPartImagePath(part, pose) {
@@ -277,6 +445,7 @@ function resolvePublicAssetPath(projectRoot, publicAssetPath, errors) {
   }
 
   const publicRoot = path.resolve(projectRoot, PUBLIC_ROOT_RELATIVE_PATH);
+  const studyCompanionPublicRoot = path.resolve(publicRoot, STUDY_COMPANION_PUBLIC_ROOT_RELATIVE_PATH);
   const relativePublicAssetPath = publicAssetPath.replace(/^\/+/u, '');
   const resolvedPath = path.resolve(publicRoot, relativePublicAssetPath);
 
@@ -285,7 +454,16 @@ function resolvePublicAssetPath(projectRoot, publicAssetPath, errors) {
     return undefined;
   }
 
+  if (!isPathInsideDirectory(resolvedPath, studyCompanionPublicRoot)) {
+    errors.push(`${publicAssetPath} resolves outside ${ALLOWED_ASSET_PATH_PREFIX}`);
+    return undefined;
+  }
+
   return resolvedPath;
+}
+
+function isPathInsideDirectory(filePath, directoryPath) {
+  return filePath === directoryPath || filePath.startsWith(directoryPath + path.sep);
 }
 
 async function readPngMetadata(filePath) {
@@ -325,6 +503,54 @@ function formatItemName(item) {
 
 function formatAllowedValues(values) {
   return Array.from(values, (value) => `"${value}"`).join(', ');
+}
+
+function formatDrawOrderBands(drawOrderBands) {
+  const formattedDrawOrderBands = Object.entries(drawOrderBands)
+    .filter(([, drawOrderBand]) => isValidDrawOrderBand(drawOrderBand))
+    .map(([slotId, [minimumDrawOrder, maximumDrawOrder]]) => `${slotId} [${minimumDrawOrder}, ${maximumDrawOrder}]`);
+
+  if (formattedDrawOrderBands.length === 0) {
+    return 'none';
+  }
+
+  return formattedDrawOrderBands.join(', ');
+}
+
+function getApprovedSourceModes(schemaVersion) {
+  if (schemaVersion === MANIFEST_SCHEMA_VERSION_V2) {
+    return APPROVED_V2_SOURCE_MODES;
+  }
+
+  return APPROVED_SOURCE_MODES;
+}
+
+function isApprovedProductionMixAndMatchItem(item) {
+  return (
+    item.approvalStatus === APPROVED_APPROVAL_STATUS &&
+    item.approvedForMixAndMatch === true &&
+    item.sourceMode === PRODUCTION_PNG_SOURCE_MODE
+  );
+}
+
+function isBlockedProductionPngItem(item) {
+  return (
+    item.approvalStatus === BLOCKED_APPROVAL_STATUS &&
+    item.sourceMode === PRODUCTION_PNG_SOURCE_MODE
+  );
+}
+
+function isDraftMixAndMatchItem(item) {
+  if (isApprovedProductionMixAndMatchItem(item)) {
+    return false;
+  }
+
+  return (
+    item.sourceMode === DRAFT_SOURCE_MODE ||
+    item.sourceMode === IMAGEGEN_SOURCE_MODE ||
+    item.approvalStatus === DRAFT_APPROVAL_STATUS ||
+    item.approvedForMixAndMatch !== true
+  );
 }
 
 function hasPngAlphaChannel(colorType) {
