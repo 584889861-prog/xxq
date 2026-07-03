@@ -1,7 +1,10 @@
 {
-  "generatedAt": "2026-07-03T15:04:34.264Z",
+  "generatedAt": "2026-07-03T17:11:33.925Z",
   "totalItemCount": 44,
-  "readyItemIds": [],
+  "readyItemIds": [
+    "black-mary-janes",
+    "black-choker"
+  ],
   "blockedItemIds": [
     "golden-placeholder-top",
     "pink-sailor",
@@ -33,8 +36,6 @@
     "uwabaki",
     "brown-boots",
     "yellow-flats",
-    "black-mary-janes",
-    "black-choker",
     "soft-choker",
     "frilled-choker",
     "tiny-bracelet",
@@ -634,40 +635,44 @@
     {
       "itemId": "black-mary-janes",
       "slot": "shoes",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
-      "productionFiles": {}
+      "visualReviewStatus": "pass",
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "black-choker",
       "slot": "necklace",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
-      "productionFiles": {}
+      "visualReviewStatus": "pass",
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/necklace/black-choker/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/necklace/black-choker/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/necklace/black-choker/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/necklace/black-choker/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "soft-choker",

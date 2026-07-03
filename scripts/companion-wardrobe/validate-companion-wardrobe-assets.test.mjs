@@ -95,6 +95,19 @@ test('rejects approved v2 production parts outside layers-production', async (te
   }
 });
 
+test('rejects approved v1 production parts outside layers-production', async () => {
+  const manifest = createApprovedV1ProductionManifest({
+    part: {
+      imagePattern: IMAGEGEN_LAYER_PATTERN,
+    },
+  });
+
+  const validationResult = await validateCompanionWardrobeManifest(manifest);
+  const errorOutput = validationResult.errors.join('\n');
+
+  assert.match(errorOutput, PRODUCTION_LAYER_PREFIX_ERROR);
+});
+
 test('allows draft production items to reference imagegen paths without approving them', async () => {
   const manifest = createApprovedV2ProductionManifest({
     item: {
@@ -287,6 +300,41 @@ test('accepts approved v2 production parts with fitMaskId', async () => {
 
   assert.deepEqual(validationResult.errors, []);
 });
+
+function createApprovedV1ProductionManifest(overrides = {}) {
+  const { item = {}, part = {} } = overrides;
+
+  return {
+    schemaVersion: 1,
+    canvas: {
+      width: CANONICAL_CANVAS_SIZE,
+      height: CANONICAL_CANVAS_SIZE,
+    },
+    poses: REQUIRED_POSES,
+    templateAnchors: {},
+    items: [
+      {
+        id: 'safe-top',
+        slot: 'top',
+        label: 'Safe top',
+        sourceMode: 'production-png',
+        approvalStatus: 'approved',
+        approvedForMixAndMatch: true,
+        ...item,
+        parts: [
+          {
+            id: 'front',
+            drawOrder: 500,
+            anchorSetId: 'top-template',
+            maskId: 'body-front',
+            imagePattern: PRODUCTION_LAYER_PATTERN,
+            ...part,
+          },
+        ],
+      },
+    ],
+  };
+}
 
 function createApprovedV2ProductionManifest(overrides = {}) {
   const { item = {}, part = {} } = overrides;

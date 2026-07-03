@@ -48,7 +48,7 @@ const DRAFT_SOURCE_MODE = 'draft';
 const APPROVED_APPROVAL_STATUS = 'approved';
 const DRAFT_APPROVAL_STATUS = 'draft';
 const BLOCKED_APPROVAL_STATUS = 'blocked';
-const APPROVED_SOURCE_MODES = new Set([CANONICAL_SOURCE_MODE, IMAGEGEN_SOURCE_MODE]);
+const APPROVED_SOURCE_MODES = new Set([CANONICAL_SOURCE_MODE, IMAGEGEN_SOURCE_MODE, PRODUCTION_PNG_SOURCE_MODE]);
 const APPROVED_V2_SOURCE_MODES = new Set([PRODUCTION_PNG_SOURCE_MODE]);
 const LEGACY_SOURCE_MODES = new Set(['legacy-diff', 'diff-from-full-outfit']);
 const ALLOWED_ASSET_PATH_PREFIX = '/live2d/study-companion/';
@@ -285,7 +285,7 @@ async function validateItemPart(context) {
       continue;
     }
 
-    if (isV2ApprovedProductionItem || isBlockedProductionItem) {
+    if (isApprovedProductionMixAndMatchItem(item) || isBlockedProductionItem) {
       validateProductionLayerImagePath({
         errors,
         item,

@@ -135,7 +135,7 @@ const CUSTOM_COMPANION_WARDROBE_PRESET_ID = 'custom';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';
 const COMPANION_WARDROBE_MANIFEST_URL = '/live2d/study-companion/wardrobe-manifest.json';
-const MINIMUM_MANIFEST_RENDER_LAYER_COUNT = 2;
+const COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS: readonly CompanionWardrobeLayerSlotId[] = ['top', 'bottom', 'legwear', 'shoes'];
 const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';
 const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
@@ -789,8 +789,7 @@ export function Live2DStudyCompanion({
     [companionBaseLayerImagePath, companionPose, selectedWardrobe, wardrobeManifest],
   );
   const shouldUseManifestWardrobeRenderPlan = Boolean(
-    companionManifestRenderPlan
-    && companionManifestRenderPlan.layers.length >= MINIMUM_MANIFEST_RENDER_LAYER_COUNT,
+    hasCompleteCompanionWardrobeRenderPlan(companionManifestRenderPlan),
   );
   const companionManifestPreloadImagePaths = useMemo(
     () =>
@@ -1539,6 +1538,18 @@ function createCompanionWardrobeManifestImagePatterns(
 
     return selectedItem.parts.flatMap((part) => (part.imagePattern ? [part.imagePattern] : []));
   });
+}
+
+function hasCompleteCompanionWardrobeRenderPlan(
+  renderPlan: ReturnType<typeof createWardrobeRenderPlan> | null,
+): boolean {
+  if (!renderPlan) {
+    return false;
+  }
+
+  const renderedSlotIds = new Set(renderPlan.layers.map((layer) => layer.slot));
+
+  return COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS.every((requiredSlotId) => renderedSlotIds.has(requiredSlotId));
 }
 
 function isCompanionWardrobeLayerSlot(slotId: CompanionWardrobeSlotId): slotId is CompanionWardrobeLayerSlotId {

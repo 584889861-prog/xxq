@@ -382,7 +382,7 @@ describe('Live2DStudyCompanion source contracts', () => {
 
     expect(source).toContain("const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';");
     expect(source).toContain("const COMPANION_WARDROBE_MANIFEST_URL = '/live2d/study-companion/wardrobe-manifest.json';");
-    expect(source).toContain('const MINIMUM_MANIFEST_RENDER_LAYER_COUNT = 2;');
+    expect(source).toContain("const COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS: readonly CompanionWardrobeLayerSlotId[] = ['top', 'bottom', 'legwear', 'shoes'];");
     expect(source).toContain("const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';");
     expect(source).toContain("const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';");
     expect(source).toContain('createCompanionBaseLayerImagePath(companionPose)');
@@ -392,6 +392,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('createWardrobePreloadQueue({');
     expect(source).toContain('createCompanionWardrobeManifestImagePatterns(wardrobeManifest, selectedWardrobe)');
     expect(source).toContain('shouldUseManifestWardrobeRenderPlan');
+    expect(source).toContain('hasCompleteCompanionWardrobeRenderPlan(companionManifestRenderPlan)');
+    expect(source).toMatch(/COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS\.every\(\(requiredSlotId\) => renderedSlotIds\.has\(requiredSlotId\)\)/u);
     expect(source).toContain('<CompanionManifestLayeredAvatar renderPlan={companionManifestRenderPlan} />');
     expect(source).toContain('baseImagePath: companionBaseLayerImagePath');
     expect(layeredAvatarSource).toContain("const COMPANION_BASE_LAYER_CLASS_NAME = 'live2dStudyCompanionLayeredBase';");
