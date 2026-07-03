@@ -48,6 +48,7 @@ test('package-release creates a staging tree with required deploy files', async 
       'apps/server/package.json',
       'apps/web/dist',
       'apps/web/package.json',
+      'data/classified/question-classification.json',
       'deploy',
       'package-lock.json',
       'package.json',
@@ -62,6 +63,13 @@ test('package-release creates a staging tree with required deploy files', async 
       ),
       '<div id="root"></div>',
     );
+    assert.equal(
+      await readFile(
+        path.join(temporaryProjectRoot, 'deploy', '.release-staging', RELEASE_VERSION, 'deploy', 'deploy-host.sh'),
+        'utf8',
+      ),
+      '#!/usr/bin/env bash\nset -Eeuo pipefail\n',
+    );
   } finally {
     await rm(temporaryProjectRoot, { force: true, recursive: true });
   }
@@ -71,6 +79,7 @@ async function createFakeBuiltProject(projectRoot) {
   const directories = [
     'apps/server/dist',
     'apps/web/dist',
+    'data/classified',
     'packages/shared/dist',
     'deploy',
   ];
@@ -85,9 +94,10 @@ async function createFakeBuiltProject(projectRoot) {
   await writeFile(path.join(projectRoot, 'apps/server/dist/index.js'), 'console.log("server");\n');
   await writeFile(path.join(projectRoot, 'apps/web/package.json'), '{"name":"@xqq-study/web"}\n');
   await writeFile(path.join(projectRoot, 'apps/web/dist/index.html'), '<div id="root"></div>');
+  await writeFile(path.join(projectRoot, 'data/classified/question-classification.json'), '{}\n');
   await writeFile(path.join(projectRoot, 'packages/shared/package.json'), '{"name":"@xqq-study/shared"}\n');
   await writeFile(path.join(projectRoot, 'packages/shared/dist/index.js'), 'export {};\n');
-  await writeFile(path.join(projectRoot, 'deploy/deploy-host.sh'), '#!/usr/bin/env bash\n');
+  await writeFile(path.join(projectRoot, 'deploy/deploy-host.sh'), '#!/usr/bin/env bash\r\nset -Eeuo pipefail\r\n');
 }
 
 function runNodeScript(scriptArguments, options) {
