@@ -220,6 +220,42 @@ test('accepts headwear layers that cover the head anchor without touching body z
   assert.equal(result.status, 'pass');
 });
 
+test('accepts side hair accessory layers near the head silhouette', async () => {
+  const fixture = await createFitFixture({
+    width: CANONICAL_CANVAS_SIZE,
+    height: CANONICAL_CANVAS_SIZE,
+    visibleRect: [385, 130, 445, 182],
+  });
+
+  const result = await verifyWardrobeFitBatch({
+    manifest: createManifestFixture(),
+    slot: 'hairAccessory',
+    imagePaths: { idle: fixture },
+    projectRoot: path.dirname(fixture),
+  });
+
+  assert.equal(formatErrors(result), '');
+  assert.equal(result.status, 'pass');
+});
+
+test('rejects hair accessory layers far from the head silhouette', async () => {
+  const fixture = await createFitFixture({
+    width: CANONICAL_CANVAS_SIZE,
+    height: CANONICAL_CANVAS_SIZE,
+    visibleRect: [700, 190, 735, 230],
+  });
+
+  const result = await verifyWardrobeFitBatch({
+    manifest: createManifestFixture(),
+    slot: 'hairAccessory',
+    imagePaths: { idle: fixture },
+    projectRoot: path.dirname(fixture),
+  });
+
+  assert.equal(result.status, 'fail');
+  assert.match(formatErrors(result), /missing-required-anchor-coverage/u);
+});
+
 test('accepts accessory layers that attach to at least one configured body anchor', async () => {
   const fixture = await createFitFixture({
     width: CANONICAL_CANVAS_SIZE,

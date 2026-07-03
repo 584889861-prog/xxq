@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-07-03T19:09:09.341Z",
+  "generatedAt": "2026-07-03T19:21:37.644Z",
   "status": "pending",
-  "totalReviewItemCount": 10,
+  "totalReviewItemCount": 13,
   "reviewItemIds": [
     "rabbit-sleepwear",
     "retro-gym-sport",
@@ -12,7 +12,10 @@
     "soft-choker",
     "frilled-choker",
     "tiny-bracelet",
-    "yellow-cloche"
+    "yellow-cloche",
+    "red-side-bow",
+    "scrunchie",
+    "hair-flower"
   ],
   "requiredViewports": [
     "1920x1080",
@@ -534,6 +537,165 @@
         "correct": "/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-correct.png",
         "cheer": "/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-cheer.png",
         "thinking": "/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "hairAccessory-red-side-bow-visual-review",
+      "itemId": "red-side-bow",
+      "slot": "hairAccessory",
+      "label": "红色侧蝴蝶结",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "hairAccessory-scrunchie-visual-review",
+      "itemId": "scrunchie",
+      "slot": "hairAccessory",
+      "label": "粉色发圈",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "hairAccessory-hair-flower-visual-review",
+      "itemId": "hair-flower",
+      "slot": "hairAccessory",
+      "label": "小花发饰",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-thinking.png"
       },
       "checks": [
         "body-action-fit: four poses match the current body silhouette and action anchors",

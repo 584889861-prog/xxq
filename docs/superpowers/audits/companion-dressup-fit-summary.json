@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-03T19:08:53.842Z",
+  "generatedAt": "2026-07-03T19:19:51.818Z",
   "gateMeaning": "fitPassQueue means automatic dimensions/alpha/anchor/bbox gate passed; it is not production approval.",
   "slots": {
     "accessory": {
@@ -114,44 +114,38 @@
     },
     "hairAccessory": {
       "totalCount": 3,
-      "passCount": 0,
-      "failCount": 3,
-      "retryQueue": [
+      "passCount": 3,
+      "failCount": 0,
+      "retryQueue": [],
+      "fitPassQueue": [
         "hair-flower",
         "red-side-bow",
         "scrunchie"
       ],
-      "fitPassQueue": [],
       "items": [
         {
           "itemId": "hair-flower",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "missing-required-anchor-coverage"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "red-side-bow",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "missing-required-anchor-coverage"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "scrunchie",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "missing-required-anchor-coverage"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         }
       ]
     },

@@ -32,6 +32,7 @@ const PNG_TRUECOLOR_CHANNEL_COUNT = 3;
 const PNG_GRAYSCALE_ALPHA_CHANNEL_COUNT = 2;
 const TRANSPARENT_CORNER_SAMPLE_SIZE = 16;
 const REQUIRED_ANCHOR_RADIUS = 48;
+const HAIR_ACCESSORY_REQUIRED_ANCHOR_RADIUS = 112;
 const FORBIDDEN_SKIN_RADIUS = 56;
 const FORBIDDEN_SKIN_PIXEL_LIMIT = 24;
 const BBOX_EDGE_CLEARANCE_PX = 1;
@@ -114,6 +115,7 @@ const SLOT_FIT_PROFILES = {
   [HAIR_ACCESSORY_SLOT_ID]: {
     label: 'hairAccessory',
     requiredAnchors: ['head'],
+    requiredAnchorRadius: HAIR_ACCESSORY_REQUIRED_ANCHOR_RADIUS,
     forbiddenSkinAnchors: HEAD_SLOT_FORBIDDEN_SKIN_ANCHORS,
     expectedBoundsFactory: createHairAccessorySlotExpectedBounds,
   },
