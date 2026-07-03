@@ -1,0 +1,26 @@
+{
+  "batchId": "2026-07-04-hairAccessory-red-side-bow-idle-v002",
+  "itemId": "red-side-bow",
+  "slot": "hairAccessory",
+  "pose": "idle",
+  "generator": "built-in image_gen",
+  "sourceThread": "019f25af-7f56-7f73-bebf-a3e02ea35efb",
+  "requiredOutput": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "alpha": "required",
+    "canvasPolicy": "full 1024x1024 untrimmed canvas; no crop, resize, padding, CSS shift, or coordinate repair",
+    "layerPolicy": "hairAccessory bow pixels only; body, face, skin, hair repaint, glasses, clothing, background, frame, shadow, and text must remain transparent"
+  },
+  "promptIntent": {
+    "style": "polished anime game wardrobe layer",
+    "item": "small crimson red side ribbon bow hair accessory with center knot, two loops, and two short tails",
+    "poseAlignment": "idle pose, bow near x=560 y=205 and visibly overlapping the head-anchor neighborhood",
+    "negativePrompt": "no body, face, skin, hair repaint, clothing, full character, mannequin, background, shadow, text, watermark, UI, or frame"
+  },
+  "acceptanceGate": {
+    "script": "scripts/companion-wardrobe/verify-companion-wardrobe-fit.mjs",
+    "requiredDecision": "Only copy to layers-imagegen after native dimensions, alpha, transparent-corner, bbox, anchor, and forbidden-region checks pass. Never copy this probe to layers-production."
+  }
+}
