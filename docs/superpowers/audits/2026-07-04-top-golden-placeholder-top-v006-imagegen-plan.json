@@ -1,0 +1,26 @@
+{
+  "batchId": "2026-07-04-top-golden-placeholder-top-v006",
+  "itemId": "golden-placeholder-top",
+  "slot": "top",
+  "pose": "cheer",
+  "generator": "built-in image_gen",
+  "sourceThread": "019f25af-7f56-7f73-bebf-a3e02ea35efb",
+  "requiredOutput": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "alpha": "required",
+    "canvasPolicy": "full 1024x1024 untrimmed canvas; no crop, resize, padding, CSS shift, or coordinate repair",
+    "layerPolicy": "top garment pixels only; body, skin, hair, face, hands, legs, bottom, socks, shoes, accessories, background, frame, shadow, and text must remain transparent"
+  },
+  "promptIntent": {
+    "style": "polished Japanese mobile dress-up game Q-version wardrobe layer",
+    "item": "warm golden school blouse/cardigan with collar, cuffs, small ribbon, and cel-shaded folds",
+    "poseAlignment": "cheer pose with one raised-left-arm sleeve and one relaxed sleeve; garment aligned to the existing 1024 study-companion template",
+    "negativePrompt": "no girl, body, skin, head, hair, face, hands, legs, skirt, shoes, full outfit, mannequin, background, shadow, frame, text, watermark, preview UI, or cropped garment"
+  },
+  "acceptanceGate": {
+    "script": "scripts/companion-wardrobe/verify-companion-wardrobe-fit.mjs",
+    "requiredDecision": "Only copy to layers-imagegen or layers-production after native dimensions, alpha, transparent-corner, bbox, anchor, and forbidden-region checks pass."
+  }
+}

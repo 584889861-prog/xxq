@@ -1,0 +1,21 @@
+{
+  "batchId": "2026-07-04-top-golden-placeholder-top-v006",
+  "itemId": "golden-placeholder-top",
+  "slot": "top",
+  "pose": "cheer",
+  "generator": "built-in image_gen",
+  "sourcePath": "C:/Users/admin/.codex/generated_images/019f25af-7f56-7f73-bebf-a3e02ea35efb/ig_0a510f832df678a7016a47f7f64d3c8191a830d789a2d9f7c4.png",
+  "samplePath": "docs/superpowers/audits/2026-07-04-top-golden-placeholder-top-v006-generator-failure-sample.png",
+  "expectedWidth": 1024,
+  "expectedHeight": 1024,
+  "actualWidth": 1254,
+  "actualHeight": 1254,
+  "pngColorType": 2,
+  "hasAlpha": false,
+  "failureCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel"
+  ],
+  "promptSummary": "Built-in image_gen probe for a golden cheer-pose top layer. The visual silhouette is closer to an isolated upper garment than earlier probes, but the output is a 1254x1254 RGB preview and paints the transparency/checkerboard into the pixels instead of providing native alpha.",
+  "decision": "Do not copy to layers-imagegen or layers-production; do not resize, pad, chroma-repair, CSS-shift, or manually align this sample. Regenerate through a model/API path that can return native 1024x1024 transparent PNG layers."
+}
