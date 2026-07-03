@@ -17,6 +17,18 @@
 - `production-png`：通过正式验收的全画布透明 PNG 资产，是 Web layered fallback 的生产级图像来源。
 - `runtime load failure`：Cubism runtime 任一必要条件失败后的统一错误类别，不向用户暴露内部细节。
 
+## runtime 状态机
+
+运行时状态只能使用以下固定 id，便于测试、日志和 UI 降级保持一致：
+
+- `disabled`：用户设置、`prefers-reduced-motion`、模型未启用或运行时不可用；必须直接使用 Web layered 或静态 PNG。
+- `loading`：Cubism 模块、model key、manifest version、纹理和动作资源仍在受控加载中；Web layered 必须保持可见，不显示空白等待区。
+- `ready`：Cubism 首帧可见、资源路径全部通过校验，且卸载清理函数已经注册。
+- `failed`：出现 `runtime_load_failure` 或更具体的受控错误类别；必须停止当前 Cubism 渲染尝试。
+- `fallbackWebLayered`：Cubism 被禁用或失败后进入 Web layered 渲染，优先使用 manifest v2 + `renderPlan` + `production-png`，再按顺序回到本地 idle PNG。
+
+`failed` 到 `fallbackWebLayered` 必须是单向降级，不允许循环重试导致练习页面闪烁或遮挡操作区。
+
 ## Cubism 初始化成功条件
 
 Cubism 只有在以下条件全部成立时才算初始化成功：

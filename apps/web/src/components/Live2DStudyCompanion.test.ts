@@ -471,9 +471,14 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('COMPANION_LAYERED_WARDROBE_SLOTS.map((slot) => (');
     expect(source).toContain('const selectedWardrobePresetId = useMemo');
     expect(source).toContain('resolveCompanionWardrobePresetId(selectedWardrobe)');
-    expect(source).toContain('aria-label="套用看板娘拆件套装"');
-    expect(source).toContain('options={COMPANION_WARDROBE_PRESET_OPTIONS}');
-    expect(source).toContain('createCompanionWardrobePresetOption');
+    expect(source).toContain('CompanionWardrobePanel');
+    expect(source).toContain('presets={companionWardrobePanelPresets}');
+    expect(source).toContain('slots={companionWardrobePanelSlots}');
+    expect(source).toContain('conflicts={companionWardrobeCompatibilityConflicts}');
+    expect(source).toContain('onPresetChange={handleWardrobePanelPresetChange}');
+    expect(source).toContain('onSlotChange={handleWardrobePanelSlotChange}');
+    expect(source).toContain('createWardrobePanelOptions(manifest)');
+    expect(source).toContain('createCompanionWardrobeCompatibilityConflicts');
     expect(source).toContain('const shouldRenderWardrobeControls = selectedOutfit.type !== \'live2d\';');
     expect(source).toContain('shouldRenderWardrobeControls && (');
     expect(source).not.toContain('options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}');
@@ -526,11 +531,15 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('handleWardrobePresetChange');
     expect(source).toMatch(/function handleWardrobeSlotChange[\s\S]*?setSelectedOutfitId\(COMPANION_LAYERED_OUTFIT_ID\)/u);
     expect(source).toMatch(/function handleWardrobePresetChange[\s\S]*?setSelectedOutfitId\(COMPANION_LAYERED_OUTFIT_ID\)/u);
-    expect(source).toContain('aria-label="一键套装"');
+    expect(source).toContain('CompanionWardrobePanel');
+    expect(source).toContain('createCompanionWardrobePanelPresets');
+    expect(source).toContain('createCompanionWardrobePanelSlots');
+    expect(source).toContain('handleWardrobePanelSlotChange');
     expect(source).not.toContain('aria-label="当前套装搭配说明"');
     expect(source).not.toContain('live2dStudyCompanionWardrobeFitNote');
     expect(source).not.toContain('live2dStudyCompanionWardrobeFitLabel');
-    expect(source).toContain('isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel)');
+    expect(source).toContain('createCompanionWardrobePanelPresets(companionBondState.affectionLevel)');
+    expect(source).toContain('isCompanionWardrobePresetUnlocked(preset, affectionLevel)');
     expect(source).toContain('createCompanionWardrobePresetUnlockMessage(wardrobePreset)');
     expect(source).toContain('createCompanionWardrobeLevelUpMessage(currentState.affectionLevel, progressResult.state.affectionLevel)');
     expect(source).toContain('createCompanionWardrobeLevelUpMessage(companionBondState.affectionLevel, actionResult.state.affectionLevel)');
@@ -538,10 +547,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('套装解锁：');
     expect(source).toContain('下一套装奖励：');
     expect(source).toContain('套装奖励已全部解锁。');
-    expect(source).toContain('disabled={!isPresetUnlocked}');
-    expect(source).toContain('live2dStudyCompanionWardrobeUnlockBadge');
-    expect(source).toContain('Lv.{preset.unlockLevel}');
-    expect(source).toContain('aria-label={isPresetUnlocked');
+    expect(source).toContain("status: isCompanionWardrobePresetUnlocked(preset, affectionLevel) ? 'approved' : 'blocked'");
+    expect(source).not.toContain('live2dStudyCompanionWardrobeUnlockBadge');
   });
 
   it('keeps the wardrobe editor interactive without covering companion controls', () => {
@@ -561,7 +568,7 @@ describe('Live2DStudyCompanion source contracts', () => {
       /<aside[\s\S]*className="live2dStudyCompanionHost"[\s\S]*aria-label="学习看板娘"[\s\S]*data-companion-wardrobe-open=\{expandedPanelId === 'wardrobe'\}/u,
     );
     expect(source).toMatch(
-      /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionWardrobeEditor">\s*<div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel"[\s\S]*live2dStudyCompanionWardrobeControls[\s\S]*shouldRenderWardrobeControls &&/u,
+      /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionWardrobeEditor">\s*\{shouldRenderWardrobeControls && \(\s*<CompanionWardrobePanel/u,
     );
     expect(source).not.toMatch(
       /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel"/u,
