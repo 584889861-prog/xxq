@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-03T18:46:15.011Z",
+  "generatedAt": "2026-07-03T18:54:31.442Z",
   "gateMeaning": "fitPassQueue means automatic dimensions/alpha/anchor/bbox gate passed; it is not production approval.",
   "slots": {
     "accessory": {
@@ -312,13 +312,12 @@
     },
     "necklace": {
       "totalCount": 3,
-      "passCount": 2,
-      "failCount": 1,
-      "retryQueue": [
-        "frilled-choker"
-      ],
+      "passCount": 3,
+      "failCount": 0,
+      "retryQueue": [],
       "fitPassQueue": [
         "black-choker",
+        "frilled-choker",
         "soft-choker"
       ],
       "items": [
@@ -332,13 +331,11 @@
         },
         {
           "itemId": "frilled-choker",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "bbox-outside-pose-fit"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "soft-choker",
@@ -425,19 +422,19 @@
     },
     "top": {
       "totalCount": 9,
-      "passCount": 2,
-      "failCount": 7,
+      "passCount": 3,
+      "failCount": 6,
       "retryQueue": [
         "cat-chef",
         "golden-placeholder-top",
         "pink-sailor",
         "rabbit-sleepwear",
         "retro-garden",
-        "retro-gym-sport",
         "white-lolita"
       ],
       "fitPassQueue": [
         "hoodie-backpack",
+        "retro-gym-sport",
         "school-q"
       ],
       "items": [
@@ -503,13 +500,11 @@
         },
         {
           "itemId": "retro-gym-sport",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "forbidden-skin-pixels"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "school-q",

@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-07-03T18:46:15.376Z",
+  "generatedAt": "2026-07-03T18:54:31.764Z",
   "status": "pending",
-  "totalReviewItemCount": 3,
+  "totalReviewItemCount": 5,
   "reviewItemIds": [
+    "retro-gym-sport",
     "chef-apron-skirt",
     "frilled-skirt",
-    "soft-choker"
+    "soft-choker",
+    "frilled-choker"
   ],
   "requiredViewports": [
     "1920x1080",
@@ -20,6 +22,59 @@
     "thinking"
   ],
   "items": [
+    {
+      "reviewId": "top-retro-gym-sport-visual-review",
+      "itemId": "retro-gym-sport",
+      "slot": "top",
+      "label": "复古运动服",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
     {
       "reviewId": "bottom-chef-apron-skirt-visual-review",
       "itemId": "chef-apron-skirt",
@@ -156,6 +211,59 @@
         "correct": "/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-correct.png",
         "cheer": "/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-cheer.png",
         "thinking": "/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-thinking.png"
+      },
+      "checks": [
+        "body-action-fit: four poses match the current body silhouette and action anchors",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved"
+      ],
+      "evidenceRequired": {
+        "contactSheet": true,
+        "browserScreenshots": [
+          "1920x1080",
+          "1366x768",
+          "390x844",
+          "414x896"
+        ],
+        "reviewer": true,
+        "reviewedAt": true,
+        "finalDecision": "pass-or-rejected-regenerate"
+      }
+    },
+    {
+      "reviewId": "necklace-frilled-choker-visual-review",
+      "itemId": "frilled-choker",
+      "slot": "necklace",
+      "label": "荷叶颈饰",
+      "status": "pending",
+      "approvedForProduction": false,
+      "sourceReadinessState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "viewports": [
+        "1920x1080",
+        "1366x768",
+        "390x844",
+        "414x896"
+      ],
+      "imagePaths": {
+        "idle": "/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-thinking.png"
       },
       "checks": [
         "body-action-fit: four poses match the current body silhouette and action anchors",
