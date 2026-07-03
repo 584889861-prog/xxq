@@ -1,7 +1,9 @@
 {
-  "generatedAt": "2026-07-03T17:11:33.925Z",
+  "generatedAt": "2026-07-03T17:24:54.718Z",
   "totalItemCount": 44,
   "readyItemIds": [
+    "navy-pleated-skirt",
+    "white-sport-socks",
     "black-mary-janes",
     "black-choker"
   ],
@@ -15,7 +17,6 @@
     "cat-chef",
     "hoodie-backpack",
     "white-lolita",
-    "navy-pleated-skirt",
     "pink-skirt",
     "plaid-skirt",
     "navy-dress",
@@ -26,7 +27,6 @@
     "white-loose-socks",
     "dark-tights-white-socks",
     "white-short-socks",
-    "white-sport-socks",
     "yellow-mismatched-socks",
     "red-socks",
     "white-pantyhose",
@@ -195,9 +195,9 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -206,7 +206,7 @@
         "approvedForMixAndMatch": true
       },
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "rejected-regenerate",
       "productionFiles": {}
     },
     {
@@ -232,21 +232,23 @@
     {
       "itemId": "navy-pleated-skirt",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
-      "productionFiles": {}
+      "visualReviewStatus": "pass",
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/bottom/navy-pleated-skirt/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/bottom/navy-pleated-skirt/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/bottom/navy-pleated-skirt/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/bottom/navy-pleated-skirt/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "pink-skirt",
@@ -444,21 +446,23 @@
     {
       "itemId": "white-sport-socks",
       "slot": "legwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
-      "productionFiles": {}
+      "visualReviewStatus": "pass",
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "yellow-mismatched-socks",
