@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-03T18:54:31.442Z",
+  "generatedAt": "2026-07-03T19:08:53.842Z",
   "gateMeaning": "fitPassQueue means automatic dimensions/alpha/anchor/bbox gate passed; it is not production approval.",
   "slots": {
     "accessory": {
@@ -157,15 +157,16 @@
     },
     "headwear": {
       "totalCount": 4,
-      "passCount": 0,
-      "failCount": 4,
+      "passCount": 1,
+      "failCount": 3,
       "retryQueue": [
         "chef-hat",
         "frilled-headband",
-        "rabbit-hood",
+        "rabbit-hood"
+      ],
+      "fitPassQueue": [
         "yellow-cloche"
       ],
-      "fitPassQueue": [],
       "items": [
         {
           "itemId": "chef-hat",
@@ -192,43 +193,39 @@
           "status": "fail",
           "checkedPoseCount": 4,
           "errorCodes": [
-            "bbox-outside-pose-fit",
             "bbox-touches-canvas-edge",
-            "missing-required-anchor-coverage"
+            "missing-required-anchor-coverage",
+            "bbox-outside-pose-fit"
           ],
           "warningCodes": [],
           "retryRequired": true
         },
         {
           "itemId": "yellow-cloche",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "bbox-outside-pose-fit"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         }
       ]
     },
     "jewelry": {
       "totalCount": 1,
-      "passCount": 0,
-      "failCount": 1,
-      "retryQueue": [
+      "passCount": 1,
+      "failCount": 0,
+      "retryQueue": [],
+      "fitPassQueue": [
         "tiny-bracelet"
       ],
-      "fitPassQueue": [],
       "items": [
         {
           "itemId": "tiny-bracelet",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "missing-required-anchor-coverage"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         }
       ]
     },
@@ -422,31 +419,29 @@
     },
     "top": {
       "totalCount": 9,
-      "passCount": 3,
-      "failCount": 6,
+      "passCount": 6,
+      "failCount": 3,
       "retryQueue": [
-        "cat-chef",
         "golden-placeholder-top",
         "pink-sailor",
-        "rabbit-sleepwear",
-        "retro-garden",
-        "white-lolita"
+        "retro-garden"
       ],
       "fitPassQueue": [
+        "cat-chef",
         "hoodie-backpack",
+        "rabbit-sleepwear",
         "retro-gym-sport",
-        "school-q"
+        "school-q",
+        "white-lolita"
       ],
       "items": [
         {
           "itemId": "cat-chef",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "bbox-outside-pose-fit"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "golden-placeholder-top",
@@ -478,22 +473,19 @@
         },
         {
           "itemId": "rabbit-sleepwear",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "bbox-outside-pose-fit",
-            "forbidden-skin-pixels"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         },
         {
           "itemId": "retro-garden",
           "status": "fail",
           "checkedPoseCount": 4,
           "errorCodes": [
-            "bbox-outside-pose-fit",
-            "forbidden-skin-pixels"
+            "forbidden-skin-pixels",
+            "bbox-outside-pose-fit"
           ],
           "warningCodes": [],
           "retryRequired": true
@@ -516,14 +508,11 @@
         },
         {
           "itemId": "white-lolita",
-          "status": "fail",
+          "status": "pass",
           "checkedPoseCount": 4,
-          "errorCodes": [
-            "bbox-outside-pose-fit",
-            "forbidden-skin-pixels"
-          ],
+          "errorCodes": [],
           "warningCodes": [],
-          "retryRequired": true
+          "retryRequired": false
         }
       ]
     }
