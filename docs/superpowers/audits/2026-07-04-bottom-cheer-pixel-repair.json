@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-07-03T18:45:58.299Z",
+  "slot": "bottom",
+  "pose": "cheer",
+  "repairType": "local-pixel-material-color-repair",
+  "rootCause": "warm skirt trim and ruffle highlight pixels matched the forbidden skin-color heuristic inside the cheer pose handRight radius. The layer geometry, 1024 canvas, alpha channel, transparent corners, and bottom-slot bbox remained valid.",
+  "items": [
+    {
+      "itemId": "chef-apron-skirt",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-cheer.png",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-bottom-chef-apron-skirt.json",
+        "errorCode": "forbidden-skin-pixels",
+        "forbiddenAnchor": "handRight",
+        "skinColoredPixelCountBeforeRepair": 68,
+        "sourceSha256BeforeRepair": "sha256:4a3a63b8e710b6c3ae6a41fb755c5b4f8a68e11af4d3bd8ca987fa615564f3e1"
+      },
+      "repairScope": {
+        "changedPixelCount": 68,
+        "changedBounds": {
+          "minimumX": 637,
+          "minimumY": 626,
+          "maximumX": 673,
+          "maximumY": 663
+        },
+        "alphaPolicy": "preserve-existing-alpha",
+        "geometryPolicy": "preserve-1024-canvas-bbox-anchor-coverage",
+        "colorPolicy": "raise blue channel enough to classify the pixels as clothing material instead of skin tone"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:272a2647ece38419d239262d8c1d46c646943ae2e323dc674ee642538a5abec2",
+        "cheerVisibleAlphaPixels": 28755,
+        "cheerPartialAlphaPixels": 2208,
+        "cheerVisibleBBox": {
+          "minimumX": 370,
+          "minimumY": 571,
+          "maximumX": 673,
+          "maximumY": 699
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      }
+    },
+    {
+      "itemId": "frilled-skirt",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-cheer.png",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-bottom-frilled-skirt.json",
+        "errorCode": "forbidden-skin-pixels",
+        "forbiddenAnchor": "handRight",
+        "skinColoredPixelCountBeforeRepair": 32,
+        "sourceSha256BeforeRepair": "sha256:b6dedcbde799c2dc327eca8f6491606e69f865fa33eda84b4144019a8d139c5f"
+      },
+      "repairScope": {
+        "changedPixelCount": 32,
+        "changedBounds": {
+          "minimumX": 646,
+          "minimumY": 634,
+          "maximumX": 669,
+          "maximumY": 660
+        },
+        "alphaPolicy": "preserve-existing-alpha",
+        "geometryPolicy": "preserve-1024-canvas-bbox-anchor-coverage",
+        "colorPolicy": "raise blue channel enough to classify the pixels as clothing material instead of skin tone"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:1ad93443b3c78292d7dd0def1b5ed59ada2e32e77a11384592392605c8516099",
+        "cheerVisibleAlphaPixels": 31342,
+        "cheerPartialAlphaPixels": 2277,
+        "cheerVisibleBBox": {
+          "minimumX": 365,
+          "minimumY": 579,
+          "maximumX": 675,
+          "maximumY": 720
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      }
+    }
+  ],
+  "nextGate": {
+    "readinessState": "visually-reviewed-required",
+    "candidateEvidence": "docs/superpowers/audits/companion-dressup-candidate-visual-evidence.json",
+    "visualReviewQueue": "docs/superpowers/audits/companion-dressup-visual-review-queue.json",
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  }
+}
