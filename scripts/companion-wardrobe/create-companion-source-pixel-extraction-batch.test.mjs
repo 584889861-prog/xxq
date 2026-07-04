@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { deflateSync } from 'node:zlib';
 
 import { runCompanionSourcePixelExtractionBatch } from './create-companion-source-pixel-extraction-batch.mjs';
 
+const execFileAsync = promisify(execFile);
+const SCRIPT_PATH = fileURLToPath(new URL('./create-companion-source-pixel-extraction-batch.mjs', import.meta.url));
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const PNG_COLOR_TYPE_TRUECOLOR_ALPHA = 6;
@@ -143,6 +148,87 @@ test('passes only after a source-pixel extraction has a complete approved review
   assert.equal(summary.reviewGate.status, 'pass');
   assert.equal(summary.reviewGate.reviewPath, 'audits/top-school-shirt-approved/source-pixel-extraction-review.json');
   assert.equal(summary.productionCopyAllowed, true);
+});
+
+test('accepts a reviewed source-visible top fragment with an explicitly optional covered waist anchor', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-fragment-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-visible-fragment.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-visible-fragment');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      shirtBottomExclusive: 520,
+    });
+  }
+
+  await mkdir(outputDirectory, { recursive: true });
+  await writeFile(
+    path.join(outputDirectory, 'contact-sheet.png'),
+    createPngBuffer({
+      width: 1,
+      height: 1,
+      pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+    }),
+  );
+  await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+    schemaVersion: 1,
+    batchId: 'top-visible-fragment',
+    status: 'source-visible-fragment-pass',
+    productionCopyAllowed: false,
+    sourceVisibleFragmentAllowed: true,
+    fitGateStatus: 'fail',
+    sourceVisibleFragmentGateStatus: 'pass',
+    semanticGateStatus: 'pass',
+    checkedPoses: REQUIRED_POSES,
+    reviewedContactSheetPath: 'audits/top-visible-fragment/contact-sheet.png',
+    semanticChecks: {
+      frontFacingTop: 'pass',
+      noBackCollarVisible: 'pass',
+      noBackSleeveCuffVisible: 'pass',
+      noSkinRemnants: 'pass',
+      noBottomSlotContamination: 'pass',
+    },
+    blockingFindings: [],
+  });
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-visible-fragment',
+    slot: 'top',
+    itemId: 'source-visible-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-visible-fragment',
+    profile: null,
+    includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+    sourceVisibleFragmentOptionalAnchors: ['waist'],
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.status, 'source-visible-fragment-pass');
+  assert.equal(summary.fitResult.status, 'fail');
+  assert.equal(summary.sourceVisibleFragmentGate.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'pass');
+  assert.equal(summary.reviewGate.status, 'pass');
+  assert.equal(summary.reviewGate.decision.status, 'source-visible-fragment-pass');
+  assert.equal(summary.productionCopyAllowed, false);
+
+  const { stdout } = await execFileAsync(process.execPath, [
+    SCRIPT_PATH,
+    '--recipe',
+    recipePath,
+    '--project-root',
+    temporaryProjectRoot,
+  ]);
+  assert.match(stdout, /"status": "source-visible-fragment-pass"/u);
 });
 
 test('fails an approved review decision when the reviewed contact sheet file is missing', async () => {
@@ -332,6 +418,7 @@ async function createSourceFixture({
   filePath,
   includeBottomContamination = false,
   includeSkinLeak = false,
+  shirtBottomExclusive = 620,
 }) {
   const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
 
@@ -340,7 +427,7 @@ async function createSourceFixture({
     left: 390,
     top: 330,
     rightExclusive: 635,
-    bottomExclusive: 620,
+    bottomExclusive: shirtBottomExclusive,
     rgba: [250, 250, 250, 255],
   });
 

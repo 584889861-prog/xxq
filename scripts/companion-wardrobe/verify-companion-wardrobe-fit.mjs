@@ -551,6 +551,7 @@ function verifySlotFitProfile({ errors, imagePath, pose, poseAnchors, pngAnalysi
         createCheckError(
           'missing-required-anchor-coverage',
           `${formatPosePath(pose, imagePath)} ${slotFitProfile.label} layer has no visible alpha near ${requiredAnchorResult.anchorName}`,
+          { anchorName: requiredAnchorResult.anchorName },
         ),
       );
     }
@@ -572,6 +573,7 @@ function verifySlotFitProfile({ errors, imagePath, pose, poseAnchors, pngAnalysi
         createCheckError(
           'missing-required-anchor-coverage',
           `${formatPosePath(pose, imagePath)} ${slotFitProfile.label} layer has no visible alpha near any of ${requiredAnchorGroup.join(', ')}`,
+          { anchorGroup: requiredAnchorGroup },
         ),
       );
     }
@@ -916,8 +918,8 @@ function isAnchor(anchor) {
   return Number.isFinite(anchor?.x) && Number.isFinite(anchor?.y);
 }
 
-function createCheckError(code, message) {
-  return { code, message };
+function createCheckError(code, message, details = {}) {
+  return { code, message, ...details };
 }
 
 function createCheckWarning(code, message) {

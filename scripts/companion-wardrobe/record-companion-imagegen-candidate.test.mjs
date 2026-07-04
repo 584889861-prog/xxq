@@ -9,6 +9,29 @@ import {
   recordCompanionImagegenCandidate,
 } from './record-companion-imagegen-candidate.mjs';
 
+test('requires a source edit target by default for imagegen candidate recording', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(tmpdir(), `imagegen-requires-source-${Date.now()}.png`);
+  const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'missing-source-target');
+  const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
+
+  await writeFile(sourcePath, createMinimalPngBuffer({ width: 1024, height: 1024, colorType: 6 }));
+
+  await assert.rejects(
+    () =>
+      recordCompanionImagegenCandidate({
+        sourcePath,
+        slot: 'top',
+        itemId: 'retro-gym-sport',
+        pose: 'idle',
+        outputDirectory,
+        summaryPath,
+        projectRoot: temporaryProjectRoot,
+      }),
+    /sourceEditTargetPath is required when sourcePixelMatchRequired is true/u,
+  );
+});
+
 test('records RGB 1254x1254 imagegen output as a failed hard gate candidate', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(tmpdir(), `imagegen-rgb-${Date.now()}.png`);
@@ -28,6 +51,7 @@ test('records RGB 1254x1254 imagegen output as a failed hard gate candidate', as
     summaryPath,
     projectRoot: temporaryProjectRoot,
     generatedAt: '2026-07-04T01:00:00.000Z',
+    sourcePixelMatchRequired: false,
   });
 
   assert.equal(review.status, 'failed-hard-gate');
@@ -76,6 +100,7 @@ test('records RGBA 1024x1024 output as hard gate passed while blocking productio
     summaryPath,
     projectRoot: temporaryProjectRoot,
     generatedAt: '2026-07-04T02:00:00.000Z',
+    sourcePixelMatchRequired: false,
   });
 
   assert.equal(review.status, 'passed-hard-gate');
@@ -123,6 +148,7 @@ test('semantic rejection evidence fails the candidate even when PNG hard gates p
     semanticRejectionPath,
     projectRoot: temporaryProjectRoot,
     generatedAt: '2026-07-04T03:00:00.000Z',
+    sourcePixelMatchRequired: false,
   });
 
   assert.equal(review.status, 'failed-semantic-gate');

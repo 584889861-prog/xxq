@@ -106,11 +106,8 @@ In every opening, never draw rear collar rims, rear sleeve rims, inner cuff elli
 Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.
 Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.
 Existing source-pixel extraction evidence:
-Local source-pixel extraction top-retro-gym-sport-v009 status is fail; productionCopyAllowed is false.
-Fit gate status is fail; semantic gate status is fail.
-Blocking source-pixel finding non-target-skin-pixels-visible: 深色下装污染已剔除，但四个 pose 仍有浅肤色残片。
-Blocking source-pixel finding missing-required-anchor-coverage: 剔除下装污染后，上衣 waist 锚点覆盖缺失，说明源图中可见上衣像素不足以独立形成可混搭 top 层。
-Blocking source-pixel finding source-image-unsuitable-for-source-pixel-top: 该 full-outfit 源图的上衣下摆被短裤/身体遮挡；若强行补下摆会违反 source-pixel preserving。
+Local source-pixel extraction top-retro-gym-sport-v010 status is source-visible-fragment-pass; productionCopyAllowed is false.
+Fit gate status is fail; semantic gate status is pass.
 If these findings show that the full-outfit source lacks visible target garment pixels, reject with source-image-mismatch or source-edit-not-supported; do not complete missing waist, hem, collar, sleeve, or occluded cloth pixels.
 Extraction geometry contract:
 All coordinates below are pixel coordinates on the exact 1024x1024 canvas.

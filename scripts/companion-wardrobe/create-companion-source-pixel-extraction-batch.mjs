@@ -43,6 +43,9 @@ const SKIN_BLUE_MINIMUM = 105;
 const SKIN_BLUE_MAXIMUM = 235;
 const SKIN_RED_BLUE_MINIMUM_DIFFERENCE = 18;
 const APPROVED_FOR_PRODUCTION_COPY_STATUS = 'approved-for-production-copy';
+const SOURCE_VISIBLE_FRAGMENT_PASS_STATUS = 'source-visible-fragment-pass';
+const MISSING_REQUIRED_ANCHOR_COVERAGE_CODE = 'missing-required-anchor-coverage';
+const SUCCESSFUL_BATCH_STATUSES = new Set(['pass', SOURCE_VISIBLE_FRAGMENT_PASS_STATUS]);
 const REQUIRED_REVIEW_SEMANTIC_CHECKS = [
   'frontFacingTop',
   'noBackCollarVisible',
@@ -121,6 +124,11 @@ export async function runCompanionSourcePixelExtractionBatch({
     imagePaths: outputLayers,
     projectRoot: resolvedProjectRoot,
   });
+  const sourceVisibleFragmentGate = createSourceVisibleFragmentGateResult({
+    fitResult,
+    recipe,
+    slot: recipe.slot,
+  });
   const semanticGate = await createSemanticGateResult({
     outputLayers,
     projectRoot: resolvedProjectRoot,
@@ -134,11 +142,24 @@ export async function runCompanionSourcePixelExtractionBatch({
     projectRoot: resolvedProjectRoot,
     recipe,
     semanticGate,
+    sourceVisibleFragmentGate,
   });
   const fitResultPath = path.join(outputDirectory, FIT_RESULT_FILE_NAME);
-  const status = fitResult.status === 'pass' && semanticGate.status === 'pass' && reviewGate.status === 'pass'
+  const productionCopyReady = (
+    fitResult.status === 'pass' &&
+    semanticGate.status === 'pass' &&
+    reviewGate.status === 'pass' &&
+    reviewGate.decision?.status === APPROVED_FOR_PRODUCTION_COPY_STATUS
+  );
+  const sourceVisibleFragmentReady = (
+    sourceVisibleFragmentGate.status === 'pass' &&
+    semanticGate.status === 'pass' &&
+    reviewGate.status === 'pass' &&
+    reviewGate.decision?.status === SOURCE_VISIBLE_FRAGMENT_PASS_STATUS
+  );
+  const status = productionCopyReady
     ? 'pass'
-    : 'fail';
+    : (sourceVisibleFragmentReady ? SOURCE_VISIBLE_FRAGMENT_PASS_STATUS : 'fail');
   const summary = {
     schemaVersion: 1,
     generatedAt,
@@ -154,10 +175,11 @@ export async function runCompanionSourcePixelExtractionBatch({
     extractionReports,
     fitResultPath: normalizeProjectRelativePath(resolvedProjectRoot, fitResultPath),
     fitResult,
+    sourceVisibleFragmentGate,
     semanticGate,
     reviewGate,
     sourcePixelPreserving: true,
-    productionCopyAllowed: status === 'pass' && reviewGate.productionCopyAllowed === true,
+    productionCopyAllowed: productionCopyReady && reviewGate.productionCopyAllowed === true,
   };
 
   await writeFile(fitResultPath, `${JSON.stringify(fitResult, null, 2)}\n`, 'utf8');
@@ -173,6 +195,7 @@ async function createReviewGateResult({
   projectRoot,
   recipe,
   semanticGate,
+  sourceVisibleFragmentGate,
 }) {
   const reviewPath = resolveReviewPath({
     outputDirectory,
@@ -204,6 +227,7 @@ async function createReviewGateResult({
     recipe,
     reviewDocument,
     semanticGate,
+    sourceVisibleFragmentGate,
   });
 
   return {
@@ -212,6 +236,7 @@ async function createReviewGateResult({
     productionCopyAllowed: reviewDocument.productionCopyAllowed === true,
     decision: {
       status: reviewDocument.status ?? null,
+      sourceVisibleFragmentAllowed: reviewDocument.sourceVisibleFragmentAllowed === true,
       checkedPoseCount: Array.isArray(reviewDocument.checkedPoses) ? reviewDocument.checkedPoses.length : 0,
       reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath ?? null,
     },
@@ -255,6 +280,7 @@ async function validateReviewDocument({
   recipe,
   reviewDocument,
   semanticGate,
+  sourceVisibleFragmentGate,
 }) {
   const errors = [];
 
@@ -271,6 +297,17 @@ async function validateReviewDocument({
     errors.push({
       code: 'source-pixel-review-batch-mismatch',
       message: `review batchId must be ${recipe.batchId}`,
+    });
+  }
+
+  if (reviewDocument.status === SOURCE_VISIBLE_FRAGMENT_PASS_STATUS) {
+    return validateSourceVisibleFragmentReviewDocument({
+      outputDirectory,
+      outputLayers,
+      projectRoot,
+      reviewDocument,
+      semanticGate,
+      sourceVisibleFragmentGate,
     });
   }
 
@@ -331,6 +368,164 @@ async function validateReviewDocument({
   }
 
   return errors;
+}
+
+async function validateSourceVisibleFragmentReviewDocument({
+  outputDirectory,
+  outputLayers,
+  projectRoot,
+  reviewDocument,
+  semanticGate,
+  sourceVisibleFragmentGate,
+}) {
+  const errors = [];
+
+  if (reviewDocument.productionCopyAllowed !== false) {
+    errors.push({
+      code: 'source-visible-fragment-review-production-copy-not-allowed',
+      message: 'source-visible-fragment review productionCopyAllowed must be false',
+    });
+  }
+
+  if (reviewDocument.sourceVisibleFragmentAllowed !== true) {
+    errors.push({
+      code: 'source-visible-fragment-review-not-allowed',
+      message: 'source-visible-fragment review sourceVisibleFragmentAllowed must be true',
+    });
+  }
+
+  if (
+    reviewDocument.sourceVisibleFragmentGateStatus !== sourceVisibleFragmentGate.status ||
+    reviewDocument.sourceVisibleFragmentGateStatus !== 'pass'
+  ) {
+    errors.push({
+      code: 'source-visible-fragment-review-gate-mismatch',
+      message: `review sourceVisibleFragmentGateStatus must be pass and match current fragment gate ${sourceVisibleFragmentGate.status}`,
+    });
+  }
+
+  if (reviewDocument.semanticGateStatus !== semanticGate.status || reviewDocument.semanticGateStatus !== 'pass') {
+    errors.push({
+      code: 'source-visible-fragment-review-semantic-gate-mismatch',
+      message: `review semanticGateStatus must be pass and match current semantic status ${semanticGate.status}`,
+    });
+  }
+
+  const checkedPoses = Array.isArray(reviewDocument.checkedPoses) ? reviewDocument.checkedPoses : [];
+  const missingCheckedPoses = Object.keys(outputLayers).filter((pose) => !checkedPoses.includes(pose));
+  if (missingCheckedPoses.length > 0) {
+    errors.push({
+      code: 'source-visible-fragment-review-poses-incomplete',
+      message: `review checkedPoses missing: ${missingCheckedPoses.join(',')}`,
+    });
+  }
+
+  errors.push(...await validateReviewContactSheet({
+    outputDirectory,
+    projectRoot,
+    reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath,
+  }));
+  errors.push(...validateReviewSemanticChecks(reviewDocument.semanticChecks));
+
+  if (!Array.isArray(reviewDocument.blockingFindings)) {
+    errors.push({
+      code: 'source-visible-fragment-review-blocking-findings-invalid',
+      message: 'review blockingFindings must be an array',
+    });
+  } else if (reviewDocument.blockingFindings.length > 0) {
+    errors.push({
+      code: 'source-visible-fragment-review-blocking-findings-present',
+      message: `review has ${reviewDocument.blockingFindings.length} blocking findings`,
+    });
+  }
+
+  return errors;
+}
+
+function createSourceVisibleFragmentGateResult({
+  fitResult,
+  recipe,
+  slot,
+}) {
+  const optionalAnchors = resolveSourceVisibleFragmentOptionalAnchors({
+    recipe,
+    slot,
+  });
+  const toleratedFitErrors = [];
+  const blockingFitErrors = [];
+
+  for (const fitError of fitResult.errors ?? []) {
+    if (isOptionalSourceVisibleFragmentFitError({
+      fitError,
+      optionalAnchors,
+    })) {
+      toleratedFitErrors.push({
+        code: fitError.code,
+        anchorName: readFitErrorAnchorName(fitError),
+        message: fitError.message,
+      });
+    } else {
+      blockingFitErrors.push(fitError);
+    }
+  }
+
+  return {
+    status: blockingFitErrors.length === 0 ? 'pass' : 'fail',
+    fitGateStatus: fitResult.status,
+    optionalAnchors,
+    toleratedFitErrors,
+    blockingFitErrors,
+    warnings: toleratedFitErrors.map((fitError) => ({
+      code: 'source-visible-fragment-anchor-transparent',
+      anchorName: fitError.anchorName,
+      message: `${fitError.anchorName} is transparent because source-visible extraction must not invent hidden garment pixels`,
+    })),
+  };
+}
+
+function resolveSourceVisibleFragmentOptionalAnchors({
+  recipe,
+  slot,
+}) {
+  const rawOptionalAnchors = recipe.sourceVisibleFragmentOptionalAnchors;
+
+  if (rawOptionalAnchors === undefined) {
+    return [];
+  }
+
+  if (Array.isArray(rawOptionalAnchors) || typeof rawOptionalAnchors === 'string') {
+    return normalizeOptionalStringList(rawOptionalAnchors, 'recipe.sourceVisibleFragmentOptionalAnchors');
+  }
+
+  if (isPlainObject(rawOptionalAnchors)) {
+    return normalizeOptionalStringList(
+      rawOptionalAnchors[slot],
+      `recipe.sourceVisibleFragmentOptionalAnchors.${slot}`,
+    );
+  }
+
+  throw new Error('recipe.sourceVisibleFragmentOptionalAnchors must be a string, string array, or slot map when provided');
+}
+
+function isOptionalSourceVisibleFragmentFitError({
+  fitError,
+  optionalAnchors,
+}) {
+  if (fitError.code !== MISSING_REQUIRED_ANCHOR_COVERAGE_CODE) {
+    return false;
+  }
+
+  const anchorName = readFitErrorAnchorName(fitError);
+  return typeof anchorName === 'string' && optionalAnchors.includes(anchorName);
+}
+
+function readFitErrorAnchorName(fitError) {
+  if (typeof fitError.anchorName === 'string' && fitError.anchorName.length > 0) {
+    return fitError.anchorName;
+  }
+
+  const anchorMatch = /near ([A-Za-z0-9_-]+)$/u.exec(fitError.message ?? '');
+  return anchorMatch?.[1] ?? null;
 }
 
 async function validateReviewContactSheet({
@@ -1047,7 +1242,9 @@ async function runCli() {
     productionCopyAllowed: summary.productionCopyAllowed,
     summaryPath: `${summary.outputDirectory}/${BATCH_FILE_NAME}`,
   }, null, 2));
-  process.exitCode = summary.status === 'pass' ? SUCCESS_EXIT_CODE : FAILURE_EXIT_CODE;
+  process.exitCode = SUCCESSFUL_BATCH_STATUSES.has(summary.status)
+    ? SUCCESS_EXIT_CODE
+    : FAILURE_EXIT_CODE;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
