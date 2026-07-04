@@ -346,7 +346,7 @@
       "id": "retro-gym-sport",
       "slot": "top",
       "label": "复古运动服",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -354,9 +354,17 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-{pose}.png",
+          "contentHash": "sha256:ebdded7f3c183966930557c10a6ceca4a313a33246f19b9315672453516f5a44",
+          "poseContentHashes": {
+            "idle": "sha256:5f70dbe5719a64475af3f3c15319899d131c74db92e742a43e9029bf900593c9",
+            "correct": "sha256:87a5d586dae0427dc0d604d52ae96fc757ba55f2d0057371e987a82e933a48c5",
+            "cheer": "sha256:6556ba58d53dabbbe94b1ea3670f90506abadf177573a550a56f3f08efaf6dd5",
+            "thinking": "sha256:3d538b5d8cf290282d8d39627582d8d77ecd7a8768ca2cc271ad17022a9f2798"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "approved"
     },
     {
       "id": "cat-chef",

@@ -124,3 +124,12 @@
 | correct | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-correct.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-correct.png | sha256:b9ac1807e9aa6cd07aca4880c85d1a57529bde581e176e772e5a577cb7496d5c |
 | cheer | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-cheer.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-cheer.png | sha256:9fa432b3c1cd617be3dbde46da69fb05f97d3cbb54178990ed23bed2c684c788 |
 | thinking | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-thinking.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-thinking.png | sha256:f7d79983fd6361d519c67ee7298713e59da9c564a4554ed8632d4e592e2511ac |
+
+## 2026-07-04T04:59:09.789Z top/retro-gym-sport
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | /live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-idle.png | /live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-idle.png | sha256:5f70dbe5719a64475af3f3c15319899d131c74db92e742a43e9029bf900593c9 |
+| correct | /live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-correct.png | /live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-correct.png | sha256:87a5d586dae0427dc0d604d52ae96fc757ba55f2d0057371e987a82e933a48c5 |
+| cheer | /live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-cheer.png | /live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-cheer.png | sha256:6556ba58d53dabbbe94b1ea3670f90506abadf177573a550a56f3f08efaf6dd5 |
+| thinking | /live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-thinking.png | /live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-thinking.png | sha256:3d538b5d8cf290282d8d39627582d8d77ecd7a8768ca2cc271ad17022a9f2798 |
