@@ -114,6 +114,8 @@ function createExecutableTask({ batch, batchDocument, pose, authorizedGeneratorM
   const positivePrompt = batchDocument.positivePrompts?.[pose];
   const outputPath = batch.outputPaths?.[pose] ?? batchDocument.outputPaths?.[pose];
   const promptHash = batchDocument.promptHashes?.positivePrompts?.[pose];
+  const sourceImagePath = batch.sourceImagePaths?.[pose] ?? batchDocument.sourceImagePaths?.[pose];
+  const inputImages = batch.inputImages?.[pose] ?? batchDocument.inputImages?.[pose] ?? [];
 
   if (typeof positivePrompt !== 'string' || positivePrompt.length === 0) {
     throw new Error(`batch ${batch.batchId} pose ${pose} is missing a positive prompt`);
@@ -133,6 +135,9 @@ function createExecutableTask({ batch, batchDocument, pose, authorizedGeneratorM
     pose,
     authorizedGeneratorMode,
     outputPath,
+    sourceOutfit: batch.sourceOutfit ?? batchDocument.sourceOutfit ?? null,
+    sourceImagePath: typeof sourceImagePath === 'string' && sourceImagePath.length > 0 ? sourceImagePath : null,
+    inputImages: structuredClone(inputImages),
     outputHardSpec: structuredClone(batchDocument.outputHardSpec),
     promptHash,
     positivePrompt,

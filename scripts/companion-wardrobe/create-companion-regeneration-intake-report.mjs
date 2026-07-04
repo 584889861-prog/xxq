@@ -165,6 +165,9 @@ function createTaskBase(executableTask) {
     partRole: executableTask.partRole,
     pose: executableTask.pose,
     outputPath: executableTask.outputPath,
+    sourceOutfit: executableTask.sourceOutfit ?? null,
+    sourceImagePath: executableTask.sourceImagePath ?? null,
+    inputImages: structuredClone(executableTask.inputImages ?? []),
     promptHash: executableTask.promptHash ?? null,
   };
 }

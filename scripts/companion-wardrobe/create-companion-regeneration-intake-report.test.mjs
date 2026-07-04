@@ -59,6 +59,12 @@ test('routes missing generated PNGs back to pending generation', async () => {
 
   assert.equal(report.status, 'pending-generation');
   assert.equal(report.pendingGenerationTaskCount, 1);
+  assert.equal(report.tasks[0].sourceOutfit, 'rabbit-sleepwear');
+  assert.equal(
+    report.tasks[0].sourceImagePath,
+    'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+  );
+  assert.equal(report.tasks[0].inputImages[0].inputRole, 'source-image-edit-input');
   assert.equal(report.items[0].nextState, 'pending-generation');
   assert.deepEqual(report.items[0].blockers, ['output-png-missing']);
 });
@@ -105,6 +111,15 @@ function createReadyExecutionPlan({ outputPaths }) {
       pose: 'idle',
       outputPath,
       promptHash: `sha256:${outputPathIndex}`,
+      sourceOutfit: 'rabbit-sleepwear',
+      sourceImagePath: 'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+      inputImages: [
+        {
+          id: 'full-outfit-source',
+          inputRole: 'source-image-edit-input',
+          path: 'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+        },
+      ],
     })),
   };
 }

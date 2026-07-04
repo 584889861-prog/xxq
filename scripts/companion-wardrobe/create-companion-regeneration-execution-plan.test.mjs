@@ -47,6 +47,16 @@ test('creates failed-pose tasks only after native source-image edit mode is pres
   );
   assert.equal(executionPlan.executableTasks[0].productionWriteAllowed, false);
   assert.equal(executionPlan.executableTasks[0].mustFitCheckBeforeProduction, true);
+  assert.equal(executionPlan.executableTasks[0].sourceOutfit, 'rabbit-sleepwear');
+  assert.equal(
+    executionPlan.executableTasks[0].sourceImagePath,
+    'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+  );
+  assert.equal(executionPlan.executableTasks[0].inputImages[0].inputRole, 'source-image-edit-input');
+  assert.equal(
+    executionPlan.executableTasks[0].inputImages[0].path,
+    'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+  );
   assert.match(executionPlan.executableTasks[0].positivePrompt, /Prompt idle/u);
 });
 
@@ -122,6 +132,27 @@ function createSummaryFixture({ batchFile }) {
         outputPaths: {
           idle: 'apps/web/public/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/base/q-companion-idle.png',
           thinking: 'apps/web/public/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/base/q-companion-thinking.png',
+        },
+        sourceOutfit: 'rabbit-sleepwear',
+        sourceImagePaths: {
+          idle: 'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+          thinking: 'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png',
+        },
+        inputImages: {
+          idle: [
+            {
+              id: 'full-outfit-source',
+              inputRole: 'source-image-edit-input',
+              path: 'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
+            },
+          ],
+          thinking: [
+            {
+              id: 'full-outfit-source',
+              inputRole: 'source-image-edit-input',
+              path: 'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png',
+            },
+          ],
         },
       },
     ],
