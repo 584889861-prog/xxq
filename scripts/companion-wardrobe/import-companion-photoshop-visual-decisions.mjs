@@ -141,10 +141,6 @@ function createChecksFromDecision({ decision, finalDecision, queueItem }) {
       checks[checkName] = 'pass';
     } else if (checkName.startsWith('body-action-fit')) {
       checks[checkName] = 'fail';
-    } else if (checkName.startsWith('layering-fit') && decision.fitGateStatus === PASS_DECISION) {
-      checks[checkName] = 'pass';
-    } else if (checkName.startsWith('alpha-edge-clean') && decision.fitGateStatus === PASS_DECISION) {
-      checks[checkName] = 'pass';
     } else {
       checks[checkName] = 'not-reviewed-after-rejection';
     }
@@ -171,7 +167,7 @@ function createDecisionNotes(decision) {
   );
 
   return [
-    `Photoshop workbench decision: ${decision.decision}; fit gate: ${decision.fitGateStatus}.`,
+    `Photoshop workbench decision: ${decision.decision}; automated pixel fit gate: ${decision.fitGateStatus}; not a visual approval.`,
     ...findingLines,
   ].join('\n');
 }

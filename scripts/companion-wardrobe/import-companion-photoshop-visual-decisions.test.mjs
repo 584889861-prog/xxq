@@ -43,6 +43,14 @@ test('imports Photoshop rejected decisions over pending evidence entries', async
     schoolEvidence.checks['body-action-fit: four poses match the current body silhouette and action anchors'],
     'fail',
   );
+  assert.equal(
+    schoolEvidence.checks['alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean'],
+    'not-reviewed-after-rejection',
+  );
+  assert.equal(
+    schoolEvidence.checks['layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking'],
+    'not-reviewed-after-rejection',
+  );
 });
 
 test('refreshes Photoshop decisions for evidence entries no longer in the pending queue', async () => {
