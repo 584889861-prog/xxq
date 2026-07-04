@@ -8,10 +8,15 @@ import path from 'node:path';
 import { loadCompanionImagegenPromptPack } from './create-companion-imagegen-batch.mjs';
 import {
   createCompanionRegenerationBatchPlans,
+  createDefaultBatchDate,
   writeCompanionRegenerationBatchPlans,
 } from './create-companion-regeneration-batches.mjs';
 
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+
+test('formats default batch date from the current generator date', () => {
+  assert.equal(createDefaultBatchDate(new Date('2026-07-04T15:30:45.000Z')), '2026-07-04');
+});
 
 test('creates draft regeneration batch plans from failed fit queue items', async () => {
   const promptPack = await loadCompanionImagegenPromptPack();

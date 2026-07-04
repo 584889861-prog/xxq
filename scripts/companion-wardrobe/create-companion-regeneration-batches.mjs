@@ -41,7 +41,7 @@ const DEFAULT_SUMMARY_PATH = path.join(
   'audits',
   'companion-dressup-regeneration-batches-summary.json',
 );
-const DEFAULT_BATCH_DATE = '2026-07-03';
+const DEFAULT_TEMPLATE_METADATA_VERSION = '2026-07-03';
 const DEFAULT_TEMPLATE_REFERENCE = 'study-companion-v2/2026-07-03';
 const DEFAULT_BASE_ART_VERSION = 'study-companion-v2-base-2026-07-03';
 const DEFAULT_STYLE_GUIDE_VERSION = 'companion-dressup-imagegen-spec-2026-07-03';
@@ -220,11 +220,15 @@ export async function loadJsonFile(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
 }
 
+export function createDefaultBatchDate(currentDate = new Date()) {
+  return currentDate.toISOString().slice(0, 10);
+}
+
 export function createCompanionRegenerationBatchPlans({
   queueDocument,
   manifest,
   promptPack,
-  batchDate = DEFAULT_BATCH_DATE,
+  batchDate = createDefaultBatchDate(),
   templateReference = DEFAULT_TEMPLATE_REFERENCE,
   sourceQueuePath = null,
   candidateCountPerPose = DEFAULT_CANDIDATE_COUNT_PER_POSE,
@@ -542,11 +546,11 @@ function createTemplateMetadata(templateReference) {
 
   return {
     id: templateId || DEFAULT_TEMPLATE_REFERENCE,
-    version: templateVersion || DEFAULT_BATCH_DATE,
+    version: templateVersion || DEFAULT_TEMPLATE_METADATA_VERSION,
     reference: templateReference,
     templateReference,
     templateId: templateId || DEFAULT_TEMPLATE_REFERENCE,
-    templateVersion: templateVersion || DEFAULT_BATCH_DATE,
+    templateVersion: templateVersion || DEFAULT_TEMPLATE_METADATA_VERSION,
     baseArtVersion: DEFAULT_BASE_ART_VERSION,
     referenceHash: createSha256Hash(templateReference),
     baseArtHash: createSha256Hash(DEFAULT_BASE_ART_VERSION),
@@ -931,7 +935,7 @@ async function runCli() {
     queueDocument,
     manifest,
     promptPack,
-    batchDate: cliOptions.batchDate ?? DEFAULT_BATCH_DATE,
+    batchDate: cliOptions.batchDate ?? createDefaultBatchDate(),
     templateReference: cliOptions.templateReference ?? DEFAULT_TEMPLATE_REFERENCE,
     sourceQueuePath: normalizeProjectRelativePath(resolveProjectInputPath(cliOptions.queuePath ?? DEFAULT_QUEUE_PATH)),
     candidateCountPerPose: cliOptions.candidateCountPerPose ?? DEFAULT_CANDIDATE_COUNT_PER_POSE,

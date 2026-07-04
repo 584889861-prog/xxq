@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import test from 'node:test';
 
 import {
   createLayerTransform,
+  createPhotoshopLayerOutputPath,
   createTopTargetBounds,
+  resolvePhotoshopLayerOutputDirectory,
 } from './create-companion-photoshop-fit-workbench.mjs';
 
 test('creates verifier-compatible top target bounds for thinking pose', () => {
@@ -46,4 +49,52 @@ test('creates a Photoshop transform that recenters source bounds into target bou
     translateY: 8.5,
     clampedScale: false,
   });
+});
+
+test('routes processed Photoshop layers to the audit batch directory by default', () => {
+  const projectRoot = path.resolve('D:/IDEA/xqq');
+  const batchDirectoryPath = path.join(
+    projectRoot,
+    'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden',
+  );
+  const outputDirectory = resolvePhotoshopLayerOutputDirectory({
+    batchDirectoryPath,
+    selectedQueueItem: {
+      slot: 'top',
+      itemId: 'retro-garden',
+    },
+  });
+  const outputPath = createPhotoshopLayerOutputPath({
+    layerOutputDirectory: outputDirectory,
+    pose: 'cheer',
+  });
+
+  assert.equal(
+    outputPath,
+    path.join(batchDirectoryPath, 'processed-layers', 'q-companion-cheer.png'),
+  );
+  assert.doesNotMatch(outputPath, /apps[\\/]web[\\/]public/u);
+});
+
+test('rejects processed Photoshop layer output roots inside runtime public assets', () => {
+  const projectRoot = path.resolve('D:/IDEA/xqq');
+
+  assert.throws(
+    () =>
+      resolvePhotoshopLayerOutputDirectory({
+        batchDirectoryPath: path.join(
+          projectRoot,
+          'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden',
+        ),
+        requestedPhotoshopLayerRoot: path.join(
+          projectRoot,
+          'apps/web/public/live2d/study-companion/layers-photoshop',
+        ),
+        selectedQueueItem: {
+          slot: 'top',
+          itemId: 'retro-garden',
+        },
+      }),
+    /Photoshop processed layer output must stay outside runtime public assets/u,
+  );
 });

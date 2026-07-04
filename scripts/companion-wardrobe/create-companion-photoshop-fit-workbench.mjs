@@ -30,14 +30,13 @@ const DEFAULT_OUTPUT_ROOT = path.join(
   'audits',
   'photoshop-fit-workbench',
 );
-const DEFAULT_PHOTOSHOP_LAYER_ROOT = path.join(
+const COMPANION_PUBLIC_DIRECTORY = path.join(
   PROJECT_ROOT,
   'apps',
   'web',
   'public',
   'live2d',
   'study-companion',
-  'layers-photoshop',
 );
 const COMPANION_PUBLIC_ROOT = '/live2d/study-companion';
 const CANONICAL_CANVAS_SIZE = 1024;
@@ -46,6 +45,7 @@ const PHOTOSHOP_SCRIPT_FILE_NAME = 'photoshop-fit-workbench.jsx';
 const PHOTOSHOP_BATCH_FILE_NAME = 'photoshop-fit-workbench-input.json';
 const PHOTOSHOP_RESULT_FILE_NAME = 'photoshop-fit-workbench-result.json';
 const REVIEW_DIRECTORY_NAME = 'review';
+const PROCESSED_LAYER_DIRECTORY_NAME = 'processed-layers';
 const PSD_DIRECTORY_NAME = 'psd';
 const LAYER_DIRECTORY_NAME = 'layers';
 const SUCCESS_EXIT_CODE = 0;
@@ -73,7 +73,9 @@ async function runCli() {
   const manifestPath = resolveProjectInputPath(cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH);
   const visualQueuePath = resolveProjectInputPath(cliOptions.visualQueuePath ?? DEFAULT_VISUAL_QUEUE_PATH);
   const outputRoot = resolveProjectInputPath(cliOptions.outputRoot ?? DEFAULT_OUTPUT_ROOT);
-  const photoshopLayerRoot = resolveProjectInputPath(cliOptions.photoshopLayerRoot ?? DEFAULT_PHOTOSHOP_LAYER_ROOT);
+  const requestedPhotoshopLayerRoot = cliOptions.photoshopLayerRoot
+    ? resolveProjectInputPath(cliOptions.photoshopLayerRoot)
+    : null;
   const manifest = await readJsonFile(manifestPath);
   const visualQueue = await readJsonFile(visualQueuePath);
   const selectedQueueItem = selectVisualQueueItem({
@@ -92,11 +94,16 @@ async function runCli() {
   const photoshopScriptPath = path.join(batchDirectoryPath, PHOTOSHOP_SCRIPT_FILE_NAME);
   const resultJsonPath = path.join(batchDirectoryPath, PHOTOSHOP_RESULT_FILE_NAME);
   const traceLogPath = path.join(batchDirectoryPath, 'photoshop-fit-workbench-trace.txt');
+  const photoshopLayerOutputDirectory = resolvePhotoshopLayerOutputDirectory({
+    batchDirectoryPath,
+    requestedPhotoshopLayerRoot,
+    selectedQueueItem,
+  });
   const tasks = await createPhotoshopTasks({
     batchDirectoryPath,
     manifest,
     manifestItem,
-    photoshopLayerRoot,
+    photoshopLayerOutputDirectory,
     savePsd: cliOptions.savePsd,
     selectedQueueItem,
   });
@@ -136,7 +143,7 @@ async function runCli() {
         batchJsonPath: normalizeProjectRelativePath(batchJsonPath),
         photoshopScriptPath: normalizeProjectRelativePath(photoshopScriptPath),
         resultJsonPath: normalizeProjectRelativePath(resultJsonPath),
-        layerOutputDirectory: normalizeProjectRelativePath(path.join(photoshopLayerRoot, selectedQueueItem.slot, selectedQueueItem.itemId)),
+        layerOutputDirectory: normalizeProjectRelativePath(photoshopLayerOutputDirectory),
       },
       null,
       2,
@@ -187,7 +194,7 @@ async function createPhotoshopTasks({
   batchDirectoryPath,
   manifest,
   manifestItem,
-  photoshopLayerRoot,
+  photoshopLayerOutputDirectory,
   savePsd,
   selectedQueueItem,
 }) {
@@ -224,7 +231,10 @@ async function createPhotoshopTasks({
     const transform = createLayerTransform({ sourceBounds, targetBounds });
     const poseFileName = `q-companion-${pose}.png`;
     const posePsdFileName = `q-companion-${pose}.psd`;
-    const layerOutputPath = path.join(photoshopLayerRoot, selectedQueueItem.slot, selectedQueueItem.itemId, poseFileName);
+    const layerOutputPath = createPhotoshopLayerOutputPath({
+      layerOutputDirectory: photoshopLayerOutputDirectory,
+      pose,
+    });
 
     tasks.push({
       pose,
@@ -256,6 +266,27 @@ async function createPhotoshopTasks({
   }
 
   return tasks;
+}
+
+function resolvePhotoshopLayerOutputDirectory({
+  batchDirectoryPath,
+  requestedPhotoshopLayerRoot = null,
+  selectedQueueItem,
+}) {
+  const layerOutputDirectory = requestedPhotoshopLayerRoot
+    ? path.join(requestedPhotoshopLayerRoot, selectedQueueItem.slot, selectedQueueItem.itemId)
+    : path.join(batchDirectoryPath, PROCESSED_LAYER_DIRECTORY_NAME);
+  const resolvedLayerOutputDirectory = path.resolve(layerOutputDirectory);
+
+  if (isPathInsideDirectory(resolvedLayerOutputDirectory, COMPANION_PUBLIC_DIRECTORY)) {
+    throw new Error('Photoshop processed layer output must stay outside runtime public assets');
+  }
+
+  return resolvedLayerOutputDirectory;
+}
+
+function createPhotoshopLayerOutputPath({ layerOutputDirectory, pose }) {
+  return path.join(layerOutputDirectory, `q-companion-${pose}.png`);
 }
 
 function resolveSourceImagePattern({ manifestItem, selectedQueueItem }) {
@@ -871,6 +902,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
 export {
   createLayerTransform,
+  createPhotoshopLayerOutputPath,
+  resolvePhotoshopLayerOutputDirectory,
   createTopTargetBounds,
   createPhotoshopJsx,
   parseCliOptions,

@@ -45,6 +45,52 @@ test('imports Photoshop rejected decisions over pending evidence entries', async
   );
 });
 
+test('refreshes Photoshop decisions for evidence entries no longer in the pending queue', async () => {
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-photoshop-decisions-'));
+  const decisionsRoot = path.join(temporaryDirectory, 'photoshop-fit-workbench');
+  const decisionDirectory = path.join(decisionsRoot, 'top-school-q');
+  await mkdir(decisionDirectory, { recursive: true });
+  await writeFile(
+    path.join(decisionDirectory, 'photoshop-visual-decision.json'),
+    `${JSON.stringify({
+      ...createPhotoshopDecisionFixture(),
+      processedLayerDirectory: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/processed-layers',
+    }, null, 2)}\n`,
+    'utf8',
+  );
+
+  const report = await importPhotoshopVisualDecisions({
+    queue: { items: [] },
+    evidence: {
+      items: [
+        {
+          itemId: 'school-q',
+          finalDecision: 'rejected-regenerate',
+          checks: {
+            'body-action-fit: four poses match the current body silhouette and action anchors': 'fail',
+            'layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking': 'pass',
+          },
+          photoshopProcessedLayerDirectory: 'apps/web/public/live2d/study-companion/layers-photoshop/top/school-q',
+        },
+      ],
+    },
+    decisionsRoot,
+    projectRoot: temporaryDirectory,
+  });
+
+  const schoolEvidence = report.items.find((item) => item.itemId === 'school-q');
+
+  assert.equal(report.importedPhotoshopDecisionCount, 1);
+  assert.equal(
+    schoolEvidence.photoshopProcessedLayerDirectory,
+    'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/processed-layers',
+  );
+  assert.equal(
+    schoolEvidence.checks['body-action-fit: four poses match the current body silhouette and action anchors'],
+    'fail',
+  );
+});
+
 function createQueueFixture() {
   return {
     items: [

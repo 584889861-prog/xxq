@@ -22,7 +22,7 @@ test('rejects clamped Photoshop fit output instead of treating fit pass as visua
           pose: 'idle',
           layerOutputPath: path.join(
             projectRoot,
-            'apps/web/public/live2d/study-companion/layers-photoshop/top/retro-garden/q-companion-idle.png',
+            'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/processed-layers/q-companion-idle.png',
           ),
           reviewOutputPath: path.join(
             projectRoot,
@@ -40,7 +40,7 @@ test('rejects clamped Photoshop fit output instead of treating fit pass as visua
           pose: 'cheer',
           layerOutputPath: path.join(
             projectRoot,
-            'apps/web/public/live2d/study-companion/layers-photoshop/top/retro-garden/q-companion-cheer.png',
+            'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/processed-layers/q-companion-cheer.png',
           ),
           reviewOutputPath: path.join(
             projectRoot,
@@ -73,7 +73,7 @@ test('rejects clamped Photoshop fit output instead of treating fit pass as visua
   );
   assert.equal(
     decision.processedLayerDirectory,
-    'apps/web/public/live2d/study-companion/layers-photoshop/top/retro-garden',
+    'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/processed-layers',
   );
   assert.match(
     decision.blockingFindings.map((finding) => finding.finding).join('\n'),

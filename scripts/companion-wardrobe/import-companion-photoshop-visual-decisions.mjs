@@ -39,12 +39,14 @@ export async function importPhotoshopVisualDecisions({
   projectRoot = PROJECT_ROOT,
 }) {
   const queueItemsByItemId = new Map((queue.items ?? []).map((queueItem) => [queueItem.itemId, queueItem]));
+  const evidenceItemsByItemId = new Map((evidence.items ?? []).map((evidenceItem) => [evidenceItem.itemId, evidenceItem]));
   const decisionPaths = await collectPhotoshopDecisionPaths(decisionsRoot);
   const decisions = [];
 
   for (const decisionPath of decisionPaths) {
     const decision = JSON.parse(await readFile(decisionPath, 'utf8'));
-    const queueItem = queueItemsByItemId.get(decision.itemId);
+    const queueItem = queueItemsByItemId.get(decision.itemId)
+      ?? createQueueItemFromEvidenceItem(evidenceItemsByItemId.get(decision.itemId));
 
     if (!queueItem) {
       continue;
@@ -61,7 +63,6 @@ export async function importPhotoshopVisualDecisions({
     });
   }
 
-  const evidenceItemsByItemId = new Map((evidence.items ?? []).map((evidenceItem) => [evidenceItem.itemId, evidenceItem]));
   for (const { evidenceItem } of decisions) {
     evidenceItemsByItemId.set(evidenceItem.itemId, evidenceItem);
   }
@@ -79,6 +80,30 @@ export async function importPhotoshopVisualDecisions({
     importedPhotoshopDecisionCount: decisions.length,
     importedPhotoshopDecisionPaths: decisions.map(({ decisionPath }) => normalizeProjectRelativePath(projectRoot, decisionPath)),
   };
+}
+
+function createQueueItemFromEvidenceItem(evidenceItem) {
+  if (!evidenceItem || typeof evidenceItem.itemId !== 'string') {
+    return null;
+  }
+
+  return {
+    itemId: evidenceItem.itemId,
+    slot: evidenceItem.slot ?? null,
+    checks: normalizeEvidenceCheckNames(evidenceItem.checks),
+  };
+}
+
+function normalizeEvidenceCheckNames(checks) {
+  if (Array.isArray(checks)) {
+    return checks.filter((checkName) => typeof checkName === 'string' && checkName.length > 0);
+  }
+
+  if (checks && typeof checks === 'object') {
+    return Object.keys(checks);
+  }
+
+  return [];
 }
 
 function createEvidenceItemFromPhotoshopDecision({
