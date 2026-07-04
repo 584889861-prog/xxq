@@ -29,6 +29,15 @@ const REQUIRED_RELEASE_PATHS = [
   'packages/shared/dist',
   'deploy',
 ];
+const WEB_DIST_COMPANION_RELATIVE_PATH = path.join('apps', 'web', 'dist', 'live2d', 'study-companion');
+const FORBIDDEN_COMPANION_DIST_DIRECTORY_NAMES = [
+  'layers-imagegen',
+  'layers-canonical',
+  'layers',
+  'layers-photoshop',
+  'docs',
+  'audits',
+];
 const IGNORED_DEPLOY_FILE_NAMES = new Set([
   RELEASE_STAGING_ROOT_DIRECTORY_NAME,
 ]);
@@ -52,6 +61,7 @@ try {
   const archivePath = path.join(releaseOutputDirectory, archiveFileName);
 
   assertRequiredPaths(projectRoot);
+  assertNoForbiddenCompanionDistAssetDirectories(projectRoot);
 
   await rm(stagingDirectory, { force: true, recursive: true });
   await mkdir(stagingDirectory, { recursive: true });
@@ -119,6 +129,17 @@ function assertRequiredPaths(projectRoot) {
 
   if (missingPaths.length > 0) {
     throw new Error(`release artifact is missing required paths: ${missingPaths.join(', ')}`);
+  }
+}
+
+function assertNoForbiddenCompanionDistAssetDirectories(projectRoot) {
+  const companionDistDirectory = path.join(projectRoot, WEB_DIST_COMPANION_RELATIVE_PATH);
+  const forbiddenDirectories = FORBIDDEN_COMPANION_DIST_DIRECTORY_NAMES
+    .map((directoryName) => path.join(companionDistDirectory, directoryName))
+    .filter((directoryPath) => existsSync(directoryPath));
+
+  if (forbiddenDirectories.length > 0) {
+    throw new Error(`release artifact contains forbidden companion dist asset directory: ${forbiddenDirectories.join(', ')}`);
   }
 }
 

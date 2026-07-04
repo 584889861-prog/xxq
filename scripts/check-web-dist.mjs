@@ -12,6 +12,14 @@ const REQUIRED_GLOBAL_STYLE_MARKERS = [
   '.desktopLoginPage',
   '.proAppShell',
 ];
+const FORBIDDEN_COMPANION_DIST_DIRECTORIES = [
+  'layers-imagegen',
+  'layers-canonical',
+  'layers',
+  'layers-photoshop',
+  'docs',
+  'audits',
+];
 
 const indexHtmlPath = INDEX_HTML_CANDIDATES.find((candidatePath) => existsSync(candidatePath));
 
@@ -30,6 +38,7 @@ if (stylesheetPaths.length === 0) {
 }
 
 const distDirectory = resolve(indexHtmlPath, '..');
+assertNoForbiddenCompanionDistAssetDirectories(distDirectory);
 const stylesheetFiles = stylesheetPaths.map((stylesheetPath) => {
   const fileName = basename(stylesheetPath.split('?')[0]);
   return resolve(distDirectory, fileName);
@@ -51,6 +60,17 @@ if (!hasGlobalStyles) {
 }
 
 process.stdout.write('Web dist stylesheet check passed\n');
+
+function assertNoForbiddenCompanionDistAssetDirectories(distDirectory) {
+  const companionDistDirectory = resolve(distDirectory, 'live2d', 'study-companion');
+
+  for (const forbiddenDirectoryName of FORBIDDEN_COMPANION_DIST_DIRECTORIES) {
+    const forbiddenDirectoryPath = resolve(companionDistDirectory, forbiddenDirectoryName);
+    if (existsSync(forbiddenDirectoryPath)) {
+      fail(`Web dist contains forbidden companion dist asset directory: ${forbiddenDirectoryPath}`);
+    }
+  }
+}
 
 function fail(message) {
   process.stderr.write(`${message}\n`);

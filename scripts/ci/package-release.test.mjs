@@ -75,6 +75,33 @@ test('package-release creates a staging tree with required deploy files', async 
   }
 });
 
+test('package-release rejects stale web dist companion draft directories', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'xqq-release-package-'));
+
+  try {
+    await createFakeBuiltProject(temporaryProjectRoot);
+    await mkdir(
+      path.join(temporaryProjectRoot, 'apps/web/dist/live2d/study-companion/layers-imagegen'),
+      { recursive: true },
+    );
+
+    const result = await runNodeScript([PACKAGE_RELEASE_SCRIPT], {
+      cwd: PROJECT_ROOT,
+      env: {
+        ...process.env,
+        XQQ_STUDY_PROJECT_ROOT: temporaryProjectRoot,
+        XQQ_STUDY_RELEASE_ARCHIVE_ENABLED: 'false',
+        XQQ_STUDY_RELEASE_VERSION: RELEASE_VERSION,
+      },
+    });
+
+    assert.notEqual(result.exitCode, SUCCESS_EXIT_CODE);
+    assert.match(result.stderr, /forbidden companion dist asset directory/u);
+  } finally {
+    await rm(temporaryProjectRoot, { force: true, recursive: true });
+  }
+});
+
 async function createFakeBuiltProject(projectRoot) {
   const directories = [
     'apps/server/dist',
