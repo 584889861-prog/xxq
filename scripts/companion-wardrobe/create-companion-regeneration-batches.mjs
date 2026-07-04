@@ -51,6 +51,7 @@ const GENERATOR_PROBE_ESCALATION_THRESHOLD = 3;
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
+const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SAFE_BATCH_ID_PATTERN = /^[A-Za-z0-9-]+$/u;
 const SHA256_PREFIX = 'sha256:';
 const GENERATOR_OUTPUT_SPEC_ERROR_CODES = new Set([
@@ -107,7 +108,7 @@ const RETRY_NOTES_BY_ERROR_CODE = {
   'forbidden-skin-pixels': 'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   'body-action-fit-failed': 'Match this pose action exactly; sleeves, hems, straps, and openings must follow the pose-specific shoulder, arm, wrist, waist, and torso direction instead of reusing a static front-facing garment.',
   'garment-proportion-mismatch': 'Correct the garment proportions against the Q-version body; avoid oversized shoulders, bulky sleeves, adult catalog proportions, or loose silhouettes that float away from the template body.',
-  'image-read-failed': 'Regenerate the missing or unreadable four-pose PNG set before any production review.',
+  'image-read-failed': 'Recover the missing or unreadable four-pose PNG set through source-image garment extraction before any production review.',
   'missing-alpha-channel': 'Output a true PNG RGBA transparent layer with a real alpha channel.',
   'missing-required-anchor-coverage': 'Attach the asset to the current pose template anchors; the generated layer must visibly cover the required anchor area.',
 };
@@ -127,7 +128,8 @@ const SLOT_NEGATIVE_PROMPT_CONTRACTS = {
 
 const ITEM_STYLE_CONTRACTS = {
   'retro-gym-sport': [
-    'Item identity contract: white short-sleeve retro gym ringer T-shirt only, with red crew neck, red sleeve cuffs, and red hem trim.',
+    'Item identity contract: white short-sleeve retro gym ringer T-shirt only; preserve the source-visible dark navy collar, sleeve cuffs, raglan seam lines, and garment shading.',
+    'The full-outfit source image remains the color and pixel authority; do not recolor navy trim to red, do not invent a different gym shirt, and do not override source-visible garment pixels with written color guesses.',
     'Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
   ],
 };
@@ -715,7 +717,7 @@ function appendRegenerationPromptNotes({ positivePrompts, retryItem }) {
 
       return [
         pose,
-        `${positivePrompt}${itemStyleContractText}\n\nRegeneration correction:\nPrevious verifier or visual errors for ${pose}: ${poseErrorText}.\nRetry action: ${retryItem.retryAction}.${poseFindingsText}\n${retryNotesText}\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.`,
+        `${positivePrompt}${itemStyleContractText}\n\nExtraction correction:\nPrevious verifier or visual errors for ${pose}: ${poseErrorText}.\nExtraction action: ${DIRECT_EXTRACTION_ACTION}.${poseFindingsText}\n${retryNotesText}\nUse the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.`,
       ];
     }),
   );
@@ -748,15 +750,28 @@ function createPoseRejectionFindings({ pose, retryItem }) {
       const message = messageParts.join(':').trim();
 
       if (reasonPose === pose && message.length > 0) {
-        return [message];
+        return [normalizeExtractionPromptText(message)];
       }
 
       if (!REQUIRED_POSES.includes(reasonPose) && rejectionReason.length > 0) {
-        return [rejectionReason];
+        return [normalizeExtractionPromptText(rejectionReason)];
       }
 
       return [];
     });
+}
+
+function normalizeExtractionPromptText(promptText) {
+  return String(promptText)
+    .replace(/\bRegeneration\b/gu, 'Extraction')
+    .replace(/\bregeneration\b/gu, 'extraction')
+    .replace(/\bRegenerate\b/gu, 'Extract')
+    .replace(/\bregenerate\b/gu, 'extract')
+    .replace(/\bRegenerating\b/gu, 'Extracting')
+    .replace(/\bregenerating\b/gu, 'extracting')
+    .replace(/\bRegenerated\b/gu, 'Extracted')
+    .replace(/\bregenerated\b/gu, 'extracted')
+    .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images');
 }
 
 function createRetryNotes(errorCodes) {
@@ -804,7 +819,7 @@ function createItemStyle({ manifestItem, retryItem }) {
     ? 'Photoshop visual review failures'
     : 'fit-gate failures';
 
-  return `${label} (${readableItemId}) isolated ${retryItem.slot} layer regenerated from ${failureSource}`;
+  return `${label} (${readableItemId}) isolated ${retryItem.slot} layer direct visible garment extraction from ${failureSource}`;
 }
 
 function createPaletteGuidance({ manifestItem, retryItem }) {

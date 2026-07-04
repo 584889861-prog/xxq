@@ -44,6 +44,8 @@ test('records RGB 1254x1254 imagegen output as a failed hard gate candidate', as
     colorType: 2,
     hasAlpha: false,
   });
+  assert.match(review.nextAction, /image-edit extraction/u);
+  assert.doesNotMatch(review.nextAction, /Regenerate|regenerate/u);
   assert.equal(review.workspaceSourcePath, 'docs/audits/retro-gym-sport/source.png');
 
   const copiedSource = await readFile(path.join(outputDirectory, 'source.png'));

@@ -120,8 +120,11 @@ test('creates draft regeneration batch plans from failed fit queue items', async
     'Keep the visible pixels inside the current slot bounds for this pose; tighten the silhouette instead of shifting with CSS.',
     'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   ]);
+  assert.match(result.batches[0].positivePrompts.thinking, /Extraction correction:/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors for thinking: bbox-outside-pose-fit, forbidden-skin-pixels/u);
-  assert.match(result.batches[0].positivePrompts.thinking, /Regenerate the current pose from the template; do not CSS-shift/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Use the target pose template only as a geometry check; do not CSS-shift/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Regeneration correction|Retry action|regenerated/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /regenerat/iu);
   assert.equal(
     result.batches[0].promptHashes.positivePrompts.thinking,
     `sha256:${createHash('sha256').update(result.batches[0].positivePrompts.thinking).digest('hex')}`,
@@ -173,6 +176,35 @@ test('keeps generation locked until an authorized fallback generator mode is pre
   assert.equal(authorizedResult.generationLock.locked, false);
   assert.equal(authorizedResult.generationLock.authorizedGeneratorMode, 'cli-or-api-fallback');
   assert.deepEqual(authorizedResult.generationLock.blockedActions, []);
+});
+
+test('keeps retro gym prompt colors tied to the full outfit source pixels', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const result = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture({
+      itemId: 'retro-gym-sport',
+      rejectionReasons: [
+        'idle:garment-proportion mismatch: do not promote this top without regenerating all four pose-specific layers from exact body references.',
+      ],
+    }),
+    manifest: createManifestFixture({ itemId: 'retro-gym-sport' }),
+    promptPack,
+    batchDate: '2026-07-04',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+  const idlePrompt = result.batches[0].positivePrompts.idle;
+
+  assert.match(idlePrompt, /source-visible dark navy collar, sleeve cuffs, raglan seam lines, and garment shading/u);
+  assert.doesNotMatch(idlePrompt, /red crew neck, red sleeve cuffs, and red hem trim/u);
+  assert.doesNotMatch(idlePrompt, /white short-sleeve gym shirt with red collar/u);
+  assert.doesNotMatch(idlePrompt, /Regenerate the current pose from the template/u);
+  assert.doesNotMatch(idlePrompt, /Regeneration correction|Retry action|regenerated/u);
+  assert.doesNotMatch(idlePrompt, /regenerat/iu);
+  assert.doesNotMatch(idlePrompt, /body references/u);
+  assert.match(idlePrompt, /pose-matched full-outfit source images/u);
+  assert.match(idlePrompt, /direct visible garment extraction from/u);
+  assert.match(idlePrompt, /full-outfit source image remains the color and pixel authority/u);
 });
 
 test('writes per-batch files and a parseable summary file', async () => {
@@ -246,12 +278,13 @@ function createQueueFixture(overrides = {}) {
         },
         nextState: 'rejected-regenerate',
         retryAction: 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference',
+        rejectionReasons: overrides.rejectionReasons ?? [],
       },
     ],
   };
 }
 
-function createManifestFixture() {
+function createManifestFixture({ itemId = 'rabbit-sleepwear' } = {}) {
   return {
     templateAnchors: {
       idle: createPoseAnchorsFixture(),
@@ -261,9 +294,9 @@ function createManifestFixture() {
     },
     items: [
       {
-        id: 'rabbit-sleepwear',
+        id: itemId,
         slot: 'top',
-        label: '兔耳睡衣',
+        label: itemId === 'retro-gym-sport' ? '复古运动服' : '兔耳睡衣',
         parts: [{
           id: 'top',
           maskId: 'body-front',

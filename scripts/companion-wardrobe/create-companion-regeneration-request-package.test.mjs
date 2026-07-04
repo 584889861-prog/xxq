@@ -9,7 +9,8 @@ import { createCompanionRegenerationRequestPackages } from './create-companion-r
 
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const REQUIRED_REGENERATE_POSES = ['idle', 'cheer'];
-const REVIEW_REFERENCE_ROLE = 'style-consistency-reference-or-regenerate';
+const REQUIRED_EXTRACTION_ROLE = 'required-visible-garment-extraction';
+const REVIEW_REFERENCE_ROLE = 'style-consistency-reference-or-extraction';
 const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'cli-or-api-fallback';
 const TEST_BATCH_ID = '2026-07-03-top-school-q-regenerate-v001';
 const TEST_SLOT = 'top';
@@ -51,13 +52,13 @@ test('locks request packages when the execution plan is locked', async () => {
   assert.equal(requestPackage.source.sourceEvidenceFile, TEST_SOURCE_EVIDENCE_RELATIVE_PATH);
 });
 
-test('creates all pose tasks and marks only failed Photoshop poses for regeneration', async () => {
+test('creates all pose tasks and marks only failed Photoshop poses for direct extraction', async () => {
   const { requestPackage } = await createRequestPackageFromFixture();
   const tasksByPose = indexTasksByPose(requestPackage.tasks);
 
   assert.deepEqual(requestPackage.tasks.map((task) => task.pose), REQUIRED_POSES);
-  assert.equal(tasksByPose.idle.generationRole, 'required-regenerate');
-  assert.equal(tasksByPose.cheer.generationRole, 'required-regenerate');
+  assert.equal(tasksByPose.idle.generationRole, REQUIRED_EXTRACTION_ROLE);
+  assert.equal(tasksByPose.cheer.generationRole, REQUIRED_EXTRACTION_ROLE);
   assert.equal(tasksByPose.correct.generationRole, REVIEW_REFERENCE_ROLE);
   assert.equal(tasksByPose.thinking.generationRole, REVIEW_REFERENCE_ROLE);
   assert.equal(tasksByPose.idle.shouldWriteDraftOutput, true);
@@ -168,7 +169,14 @@ test('adds retro gym item identity to request prompts without approving generati
   const firstTask = requestPackage.tasks[0];
 
   assert.match(firstTask.positivePrompt, /white short-sleeve retro gym ringer T-shirt only/u);
-  assert.match(firstTask.positivePrompt, /red crew neck, red sleeve cuffs, and red hem trim/u);
+  assert.match(firstTask.positivePrompt, /preserve the source-visible dark navy collar, sleeve cuffs, raglan seam lines, and garment shading/u);
+  assert.match(firstTask.positivePrompt, /full-outfit source image remains the color and pixel authority/u);
+  assert.doesNotMatch(firstTask.positivePrompt, /red crew neck, red sleeve cuffs, and red hem trim/u);
+  assert.doesNotMatch(firstTask.positivePrompt, /white short-sleeve gym shirt with red collar/u);
+  assert.doesNotMatch(firstTask.positivePrompt, /Regenerate the current pose from the template/u);
+  assert.doesNotMatch(firstTask.positivePrompt, /Regeneration correction|Retry action|regenerated/u);
+  assert.doesNotMatch(firstTask.positivePrompt, /regenerat/iu);
+  assert.equal(firstTask.generationRole, REQUIRED_EXTRACTION_ROLE);
   assert.match(firstTask.negativePrompt, /no sailor collar/u);
   assert.match(firstTask.negativePrompt, /no full sport outfit/u);
   assert.equal(requestPackage.execution.status, 'locked');
@@ -203,8 +211,13 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /Do not draw or infer hidden back collar, back sleeve openings/u);
   assert.match(cheerTask.positivePrompt, /Remove the character subject pixels/u);
   assert.match(cheerTask.positivePrompt, /reject this task for new full-outfit source generation/u);
+  assert.match(cheerTask.positivePrompt, /Do not generate, redraw, repaint, or complete the clothing/u);
+  assert.match(cheerTask.positivePrompt, /Slot-only target: output only top pixels/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /first create a full-outfit pose-match draft/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /full-outfit source only changes UI effects or reaction marks/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /Slot-only target: generate only/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /Regeneration correction|Retry action|regenerated/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /regenerat/iu);
   assert.ok(cheerTask.postGenerationPipeline.includes('reject if full-outfit source is not pose-matched before image-to-image extraction'));
   assert.match(cheerTask.negativePrompt, /no standalone clothing/u);
   assert.match(cheerTask.negativePrompt, /no empty shirt/u);

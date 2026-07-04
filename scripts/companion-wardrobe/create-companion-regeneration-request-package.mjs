@@ -38,6 +38,9 @@ const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'cli-or-api-fallback';
 const LOCKED_STATUS = 'locked';
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const CANONICAL_IMAGE_SIZE = '1024x1024';
+const REQUIRED_DIRECT_EXTRACTION_ROLE = 'required-visible-garment-extraction';
+const REVIEW_REFERENCE_OR_EXTRACTION_ROLE = 'style-consistency-reference-or-extraction';
+const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SAFE_BODY_REFERENCE_POLICY = {
   policyId: 'neutral-opaque-base-reference-v1',
   poseAuthority: 'neutral-opaque-base-art',
@@ -69,7 +72,8 @@ const ITEM_NEGATIVE_PROMPT_CONTRACTS = {
 };
 const ITEM_STYLE_CONTRACTS = {
   'retro-gym-sport': [
-    'Item identity contract: white short-sleeve retro gym ringer T-shirt only, with red crew neck, red sleeve cuffs, and red hem trim.',
+    'Item identity contract: white short-sleeve retro gym ringer T-shirt only; preserve the source-visible dark navy collar, sleeve cuffs, raglan seam lines, and garment shading.',
+    'The full-outfit source image remains the color and pixel authority; do not recolor navy trim to red, do not invent a different gym shirt, and do not override source-visible garment pixels with written color guesses.',
     'Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
   ],
 };
@@ -83,6 +87,8 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no catalog clothing',
   'no product mockup',
   'no pose-match draft',
+  'no completed clothing',
+  'no generated replacement clothing',
   'no back collar',
   'no back sleeve openings',
   'no hidden garment reconstruction',
@@ -183,8 +189,8 @@ async function writeRequestPackages({ result, outputDirectory, summaryPath }) {
       executionStatus: requestPackage.execution.status,
       requiredAuthorizedGeneratorMode: requestPackage.execution.requiredAuthorizedGeneratorMode,
       taskCount: requestPackage.tasks.length,
-      requiredRegeneratePoses: requestPackage.tasks
-        .filter((task) => task.generationRole === 'required-regenerate')
+      requiredDirectExtractionPoses: requestPackage.tasks
+        .filter((task) => task.generationRole === REQUIRED_DIRECT_EXTRACTION_ROLE)
         .map((task) => task.pose),
       packagePath: normalizeMaybeProjectRelativePath(packagePaths[packageIndex]),
       requestJsonlPath: normalizeMaybeProjectRelativePath(path.join(path.dirname(packagePaths[packageIndex]), 'requests.jsonl')),
@@ -264,8 +270,8 @@ function createPoseTask({
   sourceReview,
 }) {
   const generationRole = failedPoses.has(pose)
-    ? 'required-regenerate'
-    : 'style-consistency-reference-or-regenerate';
+    ? REQUIRED_DIRECT_EXTRACTION_ROLE
+    : REVIEW_REFERENCE_OR_EXTRACTION_ROLE;
   const sourceReviewEvidencePath = sourceReview?.reviewEvidence?.[pose] ?? null;
   const verificationContract = batchDocument.verificationContract?.poses?.[pose] ?? null;
   const positivePrompt = appendRequestContractPromptBlock({
@@ -285,7 +291,7 @@ function createPoseTask({
     taskId: `${batchDocument.batchId}-${pose}`,
     pose,
     generationRole,
-    shouldWriteDraftOutput: generationRole === 'required-regenerate',
+    shouldWriteDraftOutput: generationRole === REQUIRED_DIRECT_EXTRACTION_ROLE,
     generatorModeRequirement: REQUIRED_AUTHORIZED_GENERATOR_MODE,
     imageSize: CANONICAL_IMAGE_SIZE,
     transparentOutputRequired: true,
@@ -384,7 +390,7 @@ function appendRequestContractPromptBlock({
     'Generation geometry contract:',
     'All coordinates below are pixel coordinates on the exact 1024x1024 canvas.',
     ...createItemStyleContractLines({ itemId, positivePrompt }),
-    `Slot-only target: generate only ${slot} pixels for ${itemId}; every body, face, skin, hand, hair, bottom, legwear, shoe, background, and preview region must stay transparent.`,
+    `Slot-only target: output only ${slot} pixels for ${itemId}; every body, face, skin, hand, hair, bottom, legwear, shoe, background, and preview region must stay transparent.`,
     ...createVerificationContractPromptLines({ pose, verificationContract }),
   ];
 
@@ -399,6 +405,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     'The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.',
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
     'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
+    'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
     'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
@@ -477,7 +484,39 @@ function appendSafetyPromptBlock(positivePrompt) {
     return SAFETY_PROMPT_BLOCK;
   }
 
-  return `${positivePrompt}\n\n${SAFETY_PROMPT_BLOCK}`;
+  return `${normalizePositivePromptForExtraction(positivePrompt)}\n\n${SAFETY_PROMPT_BLOCK}`;
+}
+
+function normalizePositivePromptForExtraction(positivePrompt) {
+  return positivePrompt
+    .replace(
+      /Create an isolated layer for the requested study companion wardrobe asset\./gu,
+      'Prepare an isolated layer for the requested study companion wardrobe asset.',
+    )
+    .replace(
+      /Generate only the isolated ([^\n]+?) pixels that belong inside the slot fit mask\./gu,
+      'Output only the isolated $1 pixels that belong inside the slot fit mask.',
+    )
+    .replace(/\bisolated ([^\n.]+?) layer regenerated from\b/gu, 'isolated $1 layer direct visible garment extraction from')
+    .replace(/Regeneration correction:/gu, 'Extraction correction:')
+    .replace(/Retry action: [^\n.]+\./gu, `Extraction action: ${DIRECT_EXTRACTION_ACTION}.`)
+    .replace(/\bRegeneration\b/gu, 'Extraction')
+    .replace(/\bregeneration\b/gu, 'extraction')
+    .replace(/\bRegenerate\b/gu, 'Extract')
+    .replace(/\bregenerate\b/gu, 'extract')
+    .replace(/\bRegenerating\b/gu, 'Extracting')
+    .replace(/\bregenerating\b/gu, 'extracting')
+    .replace(/\bRegenerated\b/gu, 'Extracted')
+    .replace(/\bregenerated\b/gu, 'extracted')
+    .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images')
+    .replace(
+      /Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
+      'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
+    )
+    .replace(
+      /Extract the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
+      'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
+    );
 }
 
 function createJsonlRequest(task) {

@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-07-04T11:12:15.065Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "idle",
+  "status": "failed-semantic-review",
+  "productionCopyAllowed": false,
+  "sourceImage": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-direct-extraction-v001/source.png",
+  "requestPackagePath": "docs/superpowers/audits/imagegen-request-packages/2026-07-04-top-retro-gym-sport-regenerate-v001/request-package.json",
+  "semanticErrorCodes": [
+    "standalone-empty-shirt",
+    "hidden-garment-reconstruction",
+    "not-pixel-preserving-extraction",
+    "missing-transparent-occlusion-holes",
+    "not-source-canvas-coordinate-preserving"
+  ],
+  "visualFindings": [
+    "candidate looks like a newly created product-style empty shirt instead of pixels extracted from the worn full-outfit source",
+    "candidate completes neckline and sleeve structures that are hidden by the character body, which creates impossible back collar or back sleeve openings",
+    "candidate does not keep transparent holes where the character face, neck, hair, hands, body, and other wardrobe slots occlude the garment",
+    "candidate fails the direct image-edit extraction contract even before Photoshop fit comparison"
+  ],
+  "requiredNextAction": "Use true image-to-image editing with the full-outfit source as the edit target; remove only the character subject and non-target pixels, preserve visible garment pixels unchanged, keep occluded regions transparent, and reject any candidate that invents hidden garment structure."
+}

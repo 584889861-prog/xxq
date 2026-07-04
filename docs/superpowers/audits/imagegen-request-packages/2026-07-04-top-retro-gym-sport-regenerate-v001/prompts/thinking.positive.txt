@@ -1,6 +1,6 @@
-Create an isolated layer for the requested study companion wardrobe asset.
+Prepare an isolated layer for the requested study companion wardrobe asset.
 Slot: top.
-Item style: 复古运动服 (retro gym sport) isolated top layer regenerated from Photoshop visual review failures.
+Item style: 复古运动服 (retro gym sport) isolated top layer direct visible garment extraction from Photoshop visual review failures.
 Part role: base.
 Pose: thinking.
 Palette: preserve the existing palette identity for 复古运动服; avoid skin tones, background colors, chroma-key colors, and full-body preview colors.
@@ -8,21 +8,22 @@ Material: anime garment fabric matched to the item identity.
 Use the provided same character template reference: study-companion-v2/2026-07-03.
 The output must be a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.
 Preserve the same template alignment, same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template reference.
-Generate only the isolated top base pixels that belong inside the slot fit mask.
+Output only the isolated top base pixels that belong inside the slot fit mask.
 Keep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, other wardrobe slots, or base character pixels should remain visible.
 Do not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.
 Preserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.
 
-Item identity contract: white short-sleeve retro gym ringer T-shirt only, with red crew neck, red sleeve cuffs, and red hem trim.
+Item identity contract: white short-sleeve retro gym ringer T-shirt only; preserve the source-visible dark navy collar, sleeve cuffs, raglan seam lines, and garment shading.
+The full-outfit source image remains the color and pixel authority; do not recolor navy trim to red, do not invent a different gym shirt, and do not override source-visible garment pixels with written color guesses.
 Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.
 
-Regeneration correction:
+Extraction correction:
 Previous verifier or visual errors for thinking: body-action-fit-failed.
-Retry action: regenerate-with-photoshop-pose-action-reference.
+Extraction action: direct-visible-garment-extraction-from-full-outfit-source.
 Photoshop visual findings for thinking:
 - body-action-fit failed: hand-to-mouth sleeve opening, neckline, and right sleeve drift away from the thinking body pose.
 - Match this pose action exactly; sleeves, hems, straps, and openings must follow the pose-specific shoulder, arm, wrist, waist, and torso direction instead of reusing a static front-facing garment.
-Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.
+Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.
 
 Safety and reference policy:
 Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.
@@ -35,12 +36,13 @@ The source image is the pixel authority for the visible worn garment. Remove onl
 The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.
 Keep the currently visible worn garment pixels unchanged for top retro-gym-sport, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.
 Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.
+Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.
 Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.
 Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.
 Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.
 Generation geometry contract:
 All coordinates below are pixel coordinates on the exact 1024x1024 canvas.
-Slot-only target: generate only top pixels for retro-gym-sport; every body, face, skin, hand, hair, bottom, legwear, shoe, background, and preview region must stay transparent.
+Slot-only target: output only top pixels for retro-gym-sport; every body, face, skin, hand, hair, bottom, legwear, shoe, background, and preview region must stay transparent.
 Pose contract: thinking.
 Fit mask: top-fit; forbidden body regions: head, handLeft, handRight, kneeLeft, kneeRight.
 Visible alpha bbox must stay inside allowedBBox (332,274)-(786,752).

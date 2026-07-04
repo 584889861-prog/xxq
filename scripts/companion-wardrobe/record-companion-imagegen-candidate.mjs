@@ -192,7 +192,7 @@ function createHardGateErrorCodes({ actual, expected }) {
 
 function createNextAction({ errorCodes }) {
   if (errorCodes.length > 0) {
-    return 'Regenerate the candidate as a native 1024x1024 transparent PNG with a real alpha channel before any PS layer comparison or production copy.';
+    return 'Rerun image-edit extraction as a native 1024x1024 transparent PNG with a real alpha channel before any PS layer comparison or production copy.';
   }
 
   return 'Run PS layer comparison evidence before any production copy; hard gate pass does not approve this candidate for production.';
