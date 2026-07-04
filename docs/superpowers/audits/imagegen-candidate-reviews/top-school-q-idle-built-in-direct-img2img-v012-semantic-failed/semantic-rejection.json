@@ -1,0 +1,21 @@
+{
+  "status": "failed-semantic-review",
+  "semanticErrorCodes": [
+    "standalone-empty-shirt",
+    "hidden-garment-reconstruction",
+    "not-pixel-preserving-extraction",
+    "checkerboard-preview-background",
+    "native-alpha-missing"
+  ],
+  "blockingFindings": [
+    "The built-in image edit produced a standalone complete cardigan instead of a sparse source-coordinate cutout from the school-q full outfit source.",
+    "The candidate invents hidden collar and sleeve interior structure after removing the character, instead of leaving body-removal holes transparent.",
+    "The output has a visible checkerboard preview background and no native alpha channel, so it cannot be treated as a transparent wardrobe layer.",
+    "The output is 1254x1254 RGB instead of the required 1024x1024 PNG RGBA full-canvas layer."
+  ],
+  "visualFindings": [
+    "Visible rear collar / inside collar fabric is present.",
+    "Sleeve openings are rendered as complete empty garment tubes.",
+    "Garment pixels are redrawn and repositioned instead of copied from the same source coordinates."
+  ]
+}

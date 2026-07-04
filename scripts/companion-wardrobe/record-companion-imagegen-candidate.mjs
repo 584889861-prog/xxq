@@ -13,6 +13,9 @@ const DEFAULT_EXPECTED_WIDTH = 1024;
 const DEFAULT_EXPECTED_HEIGHT = 1024;
 const DEFAULT_EXPECTED_ALPHA = true;
 const DEFAULT_SOURCE_PIXEL_MATCH_REQUIRED = true;
+const DEFAULT_SUBJECT_REMOVAL_REQUIRED = true;
+const MAX_RETAINED_SOURCE_VISIBLE_PIXEL_RATIO = 0.95;
+const MINIMUM_REMOVED_SOURCE_VISIBLE_PIXEL_COUNT = 1;
 const REVIEW_FILE_NAME = 'imagegen-candidate-review.json';
 const SOURCE_COPY_FILE_NAME = 'source.png';
 const SUCCESS_EXIT_CODE = 0;
@@ -26,6 +29,7 @@ const OPTIONAL_ARGUMENT_NAMES = new Set([
   '--semantic-rejection',
   '--source-edit-target',
   '--source-pixel-match-required',
+  '--subject-removal-required',
 ]);
 const PNG_COLOR_TYPES_WITH_ALPHA = new Set([4, 6]);
 const PNG_RGBA_CHANNEL_COUNT = 4;
@@ -35,9 +39,15 @@ const CANVAS_SIZE_MISMATCH_ERROR_CODE = 'canvas-size-mismatch';
 const MISSING_ALPHA_CHANNEL_ERROR_CODE = 'missing-alpha-channel';
 const SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE = 'semantic-imagegen-rejection';
 const SOURCE_PIXEL_MISMATCH_ERROR_CODE = 'source-pixel-mismatch';
+const SUBJECT_REMOVAL_NOT_PERFORMED_ERROR_CODE = 'subject-removal-not-performed';
+const MISSING_VISIBLE_TARGET_PIXELS_ERROR_CODE = 'missing-visible-target-pixels';
+const VISIBLE_BBOX_OUTSIDE_ALLOWED_BBOX_ERROR_CODE = 'visible-bbox-outside-allowed-bbox';
 const SEMANTIC_GATE_ERROR_CODES = new Set([
   SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE,
   SOURCE_PIXEL_MISMATCH_ERROR_CODE,
+  SUBJECT_REMOVAL_NOT_PERFORMED_ERROR_CODE,
+  MISSING_VISIBLE_TARGET_PIXELS_ERROR_CODE,
+  VISIBLE_BBOX_OUTSIDE_ALLOWED_BBOX_ERROR_CODE,
 ]);
 
 export async function recordCompanionImagegenCandidate({
@@ -51,6 +61,7 @@ export async function recordCompanionImagegenCandidate({
   semanticRejectionPath = null,
   sourceEditTargetPath = null,
   sourcePixelMatchRequired = DEFAULT_SOURCE_PIXEL_MATCH_REQUIRED,
+  subjectRemovalRequired = DEFAULT_SUBJECT_REMOVAL_REQUIRED,
   expectedWidth = DEFAULT_EXPECTED_WIDTH,
   expectedHeight = DEFAULT_EXPECTED_HEIGHT,
   expectedAlpha = DEFAULT_EXPECTED_ALPHA,
@@ -76,9 +87,17 @@ export async function recordCompanionImagegenCandidate({
     inputPath: summaryPath,
     projectRoot: absoluteProjectRoot,
   });
+  const absoluteRequestPackagePath = requestPackagePath
+    ? resolveProjectPath({
+      fieldName: 'request-package',
+      inputPath: requestPackagePath,
+      projectRoot: absoluteProjectRoot,
+    })
+    : null;
   const absoluteWorkspaceSourcePath = path.join(absoluteOutputDirectory, SOURCE_COPY_FILE_NAME);
   const absoluteReviewPath = path.join(absoluteOutputDirectory, REVIEW_FILE_NAME);
   const shouldRequireSourcePixelMatch = normalizeBoolean('sourcePixelMatchRequired', sourcePixelMatchRequired);
+  const shouldRequireSubjectRemoval = normalizeBoolean('subjectRemovalRequired', subjectRemovalRequired);
   if (shouldRequireSourcePixelMatch && !sourceEditTargetPath) {
     throw new Error('sourceEditTargetPath is required when sourcePixelMatchRequired is true');
   }
@@ -125,6 +144,16 @@ export async function recordCompanionImagegenCandidate({
       sourceEditTargetPath: absoluteSourceEditTargetPath,
     })
     : null;
+  const sourceEditExtraction = sourcePixelMatch?.status === 'pass' && shouldRequireSubjectRemoval
+    ? createSourceEditExtractionProof(sourcePixelMatch)
+    : null;
+  const requestPackageGate = sourcePixelMatch?.status === 'pass' && absoluteRequestPackagePath
+    ? await createRequestPackageGate({
+      requestPackagePath: absoluteRequestPackagePath,
+      pose,
+      visibleBBox: sourcePixelMatch.visibleCandidateBBox,
+    })
+    : null;
   const errorCodes = createHardGateErrorCodes({ actual, expected });
   if (semanticRejection) {
     errorCodes.push(SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE);
@@ -132,9 +161,19 @@ export async function recordCompanionImagegenCandidate({
   if (shouldRequireSourcePixelMatch && sourcePixelMatch?.status !== 'pass') {
     errorCodes.push(SOURCE_PIXEL_MISMATCH_ERROR_CODE);
   }
+  if (sourceEditExtraction?.status === 'fail') {
+    errorCodes.push(
+      sourceEditExtraction.reason === MISSING_VISIBLE_TARGET_PIXELS_ERROR_CODE
+        ? MISSING_VISIBLE_TARGET_PIXELS_ERROR_CODE
+        : SUBJECT_REMOVAL_NOT_PERFORMED_ERROR_CODE,
+    );
+  }
+  if (requestPackageGate?.status === 'fail') {
+    errorCodes.push(VISIBLE_BBOX_OUTSIDE_ALLOWED_BBOX_ERROR_CODE);
+  }
   const status = createCandidateStatus({
     hardGateErrorCodes: errorCodes.filter((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode)),
-    hasSemanticFailure: Boolean(semanticRejection) || errorCodes.includes(SOURCE_PIXEL_MISMATCH_ERROR_CODE),
+    hasSemanticFailure: errorCodes.some((errorCode) => SEMANTIC_GATE_ERROR_CODES.has(errorCode)),
   });
   const review = {
     generatedAt,
@@ -149,16 +188,15 @@ export async function recordCompanionImagegenCandidate({
       sourcePath: absoluteSourcePath,
     }),
     workspaceSourcePath: normalizeProjectRelativePath(absoluteWorkspaceSourcePath, absoluteProjectRoot),
-    requestPackagePath: requestPackagePath
-      ? normalizeProjectRelativePath(resolveProjectPath({
-        fieldName: 'request-package',
-        inputPath: requestPackagePath,
-        projectRoot: absoluteProjectRoot,
-      }), absoluteProjectRoot)
+    requestPackagePath: absoluteRequestPackagePath
+      ? normalizeProjectRelativePath(absoluteRequestPackagePath, absoluteProjectRoot)
       : null,
     ...(normalizedSourceEditTargetPath ? { sourceEditTargetPath: normalizedSourceEditTargetPath } : {}),
     sourcePixelMatchRequired: shouldRequireSourcePixelMatch,
     ...(sourcePixelMatch ? { sourcePixelMatch } : {}),
+    subjectRemovalRequired: shouldRequireSubjectRemoval,
+    ...(sourceEditExtraction ? { sourceEditExtraction } : {}),
+    ...(requestPackageGate ? { requestPackageGate } : {}),
     ...(normalizedSemanticRejectionPath ? { semanticRejectionPath: normalizedSemanticRejectionPath } : {}),
     ...(semanticRejection ? { semanticRejection } : {}),
     expected,
@@ -167,6 +205,9 @@ export async function recordCompanionImagegenCandidate({
       errorCodes,
       hasSemanticRejection: Boolean(semanticRejection),
       hasSourcePixelMismatch: errorCodes.includes(SOURCE_PIXEL_MISMATCH_ERROR_CODE),
+      hasSubjectRemovalFailure: errorCodes.includes(SUBJECT_REMOVAL_NOT_PERFORMED_ERROR_CODE),
+      hasMissingVisibleTargetPixels: errorCodes.includes(MISSING_VISIBLE_TARGET_PIXELS_ERROR_CODE),
+      hasAllowedBBoxFailure: errorCodes.includes(VISIBLE_BBOX_OUTSIDE_ALLOWED_BBOX_ERROR_CODE),
       hasSourcePixelProof: sourcePixelMatch?.status === 'pass',
     }),
   };
@@ -232,6 +273,13 @@ async function upsertSummaryCandidateReview({ generatedAt, review, reviewPath, s
     ...(review.sourceEditTargetPath ? { sourceEditTargetPath: review.sourceEditTargetPath } : {}),
     sourcePixelMatchRequired: review.sourcePixelMatchRequired,
     ...(review.sourcePixelMatch ? { sourcePixelMatch: createSummarySourcePixelMatch(review.sourcePixelMatch) } : {}),
+    subjectRemovalRequired: review.subjectRemovalRequired,
+    ...(review.sourceEditExtraction
+      ? { sourceEditExtraction: createSummarySourceEditExtraction(review.sourceEditExtraction) }
+      : {}),
+    ...(review.requestPackageGate
+      ? { requestPackageGate: createSummaryRequestPackageGate(review.requestPackageGate) }
+      : {}),
     ...(review.semanticRejectionPath ? { semanticRejectionPath: review.semanticRejectionPath } : {}),
   };
   const retainedCandidateReviews = existingCandidateReviews.filter(
@@ -289,6 +337,9 @@ function createNextAction({
   errorCodes,
   hasSemanticRejection,
   hasSourcePixelMismatch,
+  hasSubjectRemovalFailure,
+  hasMissingVisibleTargetPixels,
+  hasAllowedBBoxFailure,
   hasSourcePixelProof,
 }) {
   if (hasSourcePixelMismatch) {
@@ -297,6 +348,30 @@ function createNextAction({
       : '';
 
     return `${hardGatePrefix}Reject this candidate because of source pixel mismatch: visible output pixels must be exact same-coordinate copies from the full-outfit edit target. Do not run PS layer comparison or production copy; rerun direct image-to-image subject-removal extraction, deterministic source-pixel masking, or Photoshop cleanup that deletes non-target pixels without redrawing clothing.`;
+  }
+
+  if (hasSubjectRemovalFailure) {
+    const hardGatePrefix = errorCodes.some((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode))
+      ? 'Also fix the native 1024x1024 RGBA output requirements. '
+      : '';
+
+    return `${hardGatePrefix}Reject this candidate because the source edit did not remove the character/person subject. Do not run PS layer comparison or production copy; rerun direct image-to-image extraction that deletes body, skin, hair, hands, background, and non-target slots to transparent alpha while preserving only target wardrobe source pixels.`;
+  }
+
+  if (hasMissingVisibleTargetPixels) {
+    const hardGatePrefix = errorCodes.some((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode))
+      ? 'Also fix the native 1024x1024 RGBA output requirements. '
+      : '';
+
+    return `${hardGatePrefix}Reject this candidate because no target wardrobe pixels were preserved from the source image. Do not run PS layer comparison or production copy; rerun source-image extraction and keep the already-visible target wardrobe pixels unchanged while deleting non-target pixels to transparent alpha.`;
+  }
+
+  if (hasAllowedBBoxFailure) {
+    const hardGatePrefix = errorCodes.some((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode))
+      ? 'Also fix the native 1024x1024 RGBA output requirements. '
+      : '';
+
+    return `${hardGatePrefix}Reject this candidate because its visible pixels exceed the request package allowedBBox. Do not run PS layer comparison or production copy; rerun source-image extraction with only the target slot pixels inside the verified garment bounds.`;
   }
 
   if (hasSemanticRejection) {
@@ -321,7 +396,9 @@ function createNextAction({
 async function compareSourcePixelPreservation({ candidatePath, sourceEditTargetPath }) {
   const candidatePixels = await readPngRgbaPixels(candidatePath);
   const sourcePixels = await readPngRgbaPixels(sourceEditTargetPath);
-  const visibleCandidatePixelCount = countVisiblePixels(candidatePixels);
+  const candidateVisibleStats = createVisiblePixelStats(candidatePixels);
+  const sourceVisibleStats = createVisiblePixelStats(sourcePixels);
+  const visibleCandidatePixelCount = candidateVisibleStats.visiblePixelCount;
   const sameCanvasSize = candidatePixels.width === sourcePixels.width && candidatePixels.height === sourcePixels.height;
 
   if (!sameCanvasSize) {
@@ -336,6 +413,9 @@ async function compareSourcePixelPreservation({ candidatePath, sourceEditTargetP
         height: sourcePixels.height,
       },
       visibleCandidatePixelCount,
+      sourceVisiblePixelCount: sourceVisibleStats.visiblePixelCount,
+      visibleCandidateBBox: candidateVisibleStats.visibleBBox,
+      sourceVisibleBBox: sourceVisibleStats.visibleBBox,
       matchingPixelCount: 0,
       mismatchedPixelCount: 1,
       mismatchSamples: [
@@ -403,6 +483,9 @@ async function compareSourcePixelPreservation({ candidatePath, sourceEditTargetP
       height: sourcePixels.height,
     },
     visibleCandidatePixelCount,
+    sourceVisiblePixelCount: sourceVisibleStats.visiblePixelCount,
+    visibleCandidateBBox: candidateVisibleStats.visibleBBox,
+    sourceVisibleBBox: sourceVisibleStats.visibleBBox,
     matchingPixelCount,
     mismatchedPixelCount,
     mismatchSamples,
@@ -410,15 +493,146 @@ async function compareSourcePixelPreservation({ candidatePath, sourceEditTargetP
 }
 
 function countVisiblePixels(pngPixels) {
+  return createVisiblePixelStats(pngPixels).visiblePixelCount;
+}
+
+function createVisiblePixelStats(pngPixels) {
   let visiblePixelCount = 0;
+  let minimumX = Number.POSITIVE_INFINITY;
+  let minimumY = Number.POSITIVE_INFINITY;
+  let maximumX = Number.NEGATIVE_INFINITY;
+  let maximumY = Number.NEGATIVE_INFINITY;
 
   for (let pixelOffset = 0; pixelOffset < pngPixels.rgba.length; pixelOffset += PNG_RGBA_CHANNEL_COUNT) {
     if ((pngPixels.rgba[pixelOffset + 3] ?? 0) > VISIBLE_ALPHA_THRESHOLD) {
       visiblePixelCount += 1;
+      const pixelIndex = pixelOffset / PNG_RGBA_CHANNEL_COUNT;
+      const x = pixelIndex % pngPixels.width;
+      const y = Math.floor(pixelIndex / pngPixels.width);
+      minimumX = Math.min(minimumX, x);
+      minimumY = Math.min(minimumY, y);
+      maximumX = Math.max(maximumX, x);
+      maximumY = Math.max(maximumY, y);
     }
   }
 
-  return visiblePixelCount;
+  return {
+    visiblePixelCount,
+    visibleBBox: visiblePixelCount > 0
+      ? {
+        minimumX,
+        minimumY,
+        maximumX,
+        maximumY,
+      }
+      : null,
+  };
+}
+
+function createSourceEditExtractionProof(sourcePixelMatch) {
+  const sourceVisiblePixelCount = sourcePixelMatch.sourceVisiblePixelCount ?? 0;
+  const visibleCandidatePixelCount = sourcePixelMatch.visibleCandidatePixelCount ?? 0;
+  const removedSourceVisiblePixelCount = Math.max(0, sourceVisiblePixelCount - visibleCandidatePixelCount);
+  const retainedSourceVisiblePixelRatio = sourceVisiblePixelCount > 0
+    ? visibleCandidatePixelCount / sourceVisiblePixelCount
+    : 0;
+  const reason = visibleCandidatePixelCount < 1
+    ? MISSING_VISIBLE_TARGET_PIXELS_ERROR_CODE
+    : SUBJECT_REMOVAL_NOT_PERFORMED_ERROR_CODE;
+  const status =
+    visibleCandidatePixelCount >= 1 &&
+    removedSourceVisiblePixelCount >= MINIMUM_REMOVED_SOURCE_VISIBLE_PIXEL_COUNT &&
+    retainedSourceVisiblePixelRatio <= MAX_RETAINED_SOURCE_VISIBLE_PIXEL_RATIO
+      ? 'pass'
+      : 'fail';
+
+  return {
+    status,
+    ...(status === 'fail' ? { reason } : {}),
+    sourceVisiblePixelCount,
+    visibleCandidatePixelCount,
+    removedSourceVisiblePixelCount,
+    retainedSourceVisiblePixelRatio: Number(retainedSourceVisiblePixelRatio.toFixed(6)),
+    minimumRemovedSourceVisiblePixelCount: MINIMUM_REMOVED_SOURCE_VISIBLE_PIXEL_COUNT,
+    maximumRetainedSourceVisiblePixelRatio: MAX_RETAINED_SOURCE_VISIBLE_PIXEL_RATIO,
+  };
+}
+
+async function createRequestPackageGate({ requestPackagePath, pose, visibleBBox }) {
+  const requestPackage = JSON.parse(await readFile(requestPackagePath, 'utf8'));
+  const task = Array.isArray(requestPackage.tasks)
+    ? requestPackage.tasks.find((candidateTask) => candidateTask?.pose === pose)
+    : null;
+  const allowedBBox = normalizeBBox(task?.verificationContract?.allowedBBox ?? requestPackage?.verificationContract?.allowedBBox);
+
+  if (!allowedBBox) {
+    return {
+      status: 'skipped',
+      reason: 'allowed-bbox-missing',
+    };
+  }
+
+  if (!visibleBBox) {
+    return {
+      status: 'fail',
+      reason: 'visible-bbox-missing',
+      allowedBBox,
+      visibleBBox: null,
+    };
+  }
+
+  const status = isBBoxInsideAllowedBBox(visibleBBox, allowedBBox) ? 'pass' : 'fail';
+
+  return {
+    status,
+    allowedBBox,
+    visibleBBox,
+  };
+}
+
+function normalizeBBox(bbox) {
+  if (!isPlainObject(bbox)) {
+    return null;
+  }
+
+  if (
+    Number.isFinite(bbox.minimumX) &&
+    Number.isFinite(bbox.minimumY) &&
+    Number.isFinite(bbox.maximumX) &&
+    Number.isFinite(bbox.maximumY)
+  ) {
+    return {
+      minimumX: bbox.minimumX,
+      minimumY: bbox.minimumY,
+      maximumX: bbox.maximumX,
+      maximumY: bbox.maximumY,
+    };
+  }
+
+  if (
+    Number.isFinite(bbox.x) &&
+    Number.isFinite(bbox.y) &&
+    Number.isFinite(bbox.width) &&
+    Number.isFinite(bbox.height)
+  ) {
+    return {
+      minimumX: bbox.x,
+      minimumY: bbox.y,
+      maximumX: bbox.x + bbox.width - 1,
+      maximumY: bbox.y + bbox.height - 1,
+    };
+  }
+
+  return null;
+}
+
+function isBBoxInsideAllowedBBox(visibleBBox, allowedBBox) {
+  return (
+    visibleBBox.minimumX >= allowedBBox.minimumX &&
+    visibleBBox.minimumY >= allowedBBox.minimumY &&
+    visibleBBox.maximumX <= allowedBBox.maximumX &&
+    visibleBBox.maximumY <= allowedBBox.maximumY
+  );
 }
 
 function readRgbaPixel(rgba, pixelOffset) {
@@ -450,8 +664,30 @@ function createSummarySourcePixelMatch(sourcePixelMatch) {
   return {
     status: sourcePixelMatch.status,
     visibleCandidatePixelCount: sourcePixelMatch.visibleCandidatePixelCount,
+    sourceVisiblePixelCount: sourcePixelMatch.sourceVisiblePixelCount,
+    visibleCandidateBBox: sourcePixelMatch.visibleCandidateBBox,
     matchingPixelCount: sourcePixelMatch.matchingPixelCount,
     mismatchedPixelCount: sourcePixelMatch.mismatchedPixelCount,
+  };
+}
+
+function createSummarySourceEditExtraction(sourceEditExtraction) {
+  return {
+    status: sourceEditExtraction.status,
+    ...(sourceEditExtraction.reason ? { reason: sourceEditExtraction.reason } : {}),
+    sourceVisiblePixelCount: sourceEditExtraction.sourceVisiblePixelCount,
+    visibleCandidatePixelCount: sourceEditExtraction.visibleCandidatePixelCount,
+    removedSourceVisiblePixelCount: sourceEditExtraction.removedSourceVisiblePixelCount,
+    retainedSourceVisiblePixelRatio: sourceEditExtraction.retainedSourceVisiblePixelRatio,
+  };
+}
+
+function createSummaryRequestPackageGate(requestPackageGate) {
+  return {
+    status: requestPackageGate.status,
+    ...(requestPackageGate.reason ? { reason: requestPackageGate.reason } : {}),
+    ...(requestPackageGate.allowedBBox ? { allowedBBox: requestPackageGate.allowedBBox } : {}),
+    ...(requestPackageGate.visibleBBox !== undefined ? { visibleBBox: requestPackageGate.visibleBBox } : {}),
   };
 }
 
@@ -639,6 +875,7 @@ async function runCli() {
     semanticRejectionPath: cliOptions.semanticRejection ?? null,
     sourceEditTargetPath: cliOptions.sourceEditTarget ?? null,
     sourcePixelMatchRequired: cliOptions.sourcePixelMatchRequired ?? DEFAULT_SOURCE_PIXEL_MATCH_REQUIRED,
+    subjectRemovalRequired: cliOptions.subjectRemovalRequired ?? DEFAULT_SUBJECT_REMOVAL_REQUIRED,
     expectedWidth: cliOptions.expectedWidth ?? DEFAULT_EXPECTED_WIDTH,
     expectedHeight: cliOptions.expectedHeight ?? DEFAULT_EXPECTED_HEIGHT,
     expectedAlpha: cliOptions.expectedAlpha ?? DEFAULT_EXPECTED_ALPHA,

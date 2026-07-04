@@ -60,8 +60,14 @@ const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const FAILED_HARD_GATE_STATUS = 'failed-hard-gate';
 const SEMANTIC_REJECTED_BLOCKER_PREFIX = 'imagegen-candidate-semantic-rejected:';
 const SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-mismatch:';
+const SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX = 'imagegen-candidate-source-edit-semantic-failed:';
 const SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-proof-missing:';
 const SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX = 'source-pixel-extraction-rejected-regenerate:';
+const SOURCE_EDIT_SEMANTIC_ERROR_CODES = new Set([
+  'subject-removal-not-performed',
+  'missing-visible-target-pixels',
+  'visible-bbox-outside-allowed-bbox',
+]);
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 
@@ -272,6 +278,7 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     hasBlockerPrefix(blockers, 'imagegen-candidate-failed-hard-gate:')
     || hasBlockerPrefix(blockers, SEMANTIC_REJECTED_BLOCKER_PREFIX)
     || hasBlockerPrefix(blockers, SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX)
     || hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX)
   ) {
     return 'rejected-regenerate';
@@ -340,6 +347,12 @@ function createImagegenCandidateReviewBlockers({
 
     if (Array.isArray(candidateReview.errorCodes) && candidateReview.errorCodes.includes('source-pixel-mismatch')) {
       blockers.push(`${SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX}${pose}`);
+    }
+
+    for (const errorCode of candidateReview.errorCodes ?? []) {
+      if (SOURCE_EDIT_SEMANTIC_ERROR_CODES.has(errorCode)) {
+        blockers.push(`${SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX}${pose}:${errorCode}`);
+      }
     }
 
     if (candidateReview.sourcePixelMatchRequired !== true || !candidateReview.sourcePixelMatch) {

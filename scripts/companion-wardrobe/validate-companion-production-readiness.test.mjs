@@ -122,6 +122,42 @@ test('routes source-pixel mismatched imagegen candidates back to regeneration', 
   assert.match(result.blockers.join('\n'), /imagegen-candidate-source-pixel-mismatch:cheer/u);
 });
 
+test('routes source-edit semantic gate failures back to regeneration', () => {
+  const sourceEditSemanticFailures = [
+    'subject-removal-not-performed',
+    'missing-visible-target-pixels',
+    'visible-bbox-outside-allowed-bbox',
+  ];
+
+  for (const sourceEditSemanticFailure of sourceEditSemanticFailures) {
+    const result = validateProductionReadinessItem({
+      manifestItem: createManifestItemFixture({ id: 'school-q' }),
+      fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+      visualReviewItem: createVisualReviewItemFixture({ itemId: 'school-q', status: 'pass' }),
+      productionFiles: {},
+      imagegenCandidateReviews: [
+        createImagegenCandidateReviewFixture({
+          itemId: 'school-q',
+          status: 'failed-semantic-gate',
+          productionCopyAllowed: true,
+          pose: 'idle',
+          errorCodes: [sourceEditSemanticFailure],
+          sourcePixelMatch: {
+            status: 'pass',
+            visibleCandidatePixelCount: sourceEditSemanticFailure === 'missing-visible-target-pixels' ? 0 : 3,
+            matchingPixelCount: sourceEditSemanticFailure === 'missing-visible-target-pixels' ? 0 : 3,
+            mismatchedPixelCount: 0,
+          },
+        }),
+      ],
+    });
+
+    assert.equal(result.status, 'blocked');
+    assert.equal(result.nextState, 'rejected-regenerate');
+    assert.match(result.blockers.join('\n'), new RegExp(`imagegen-candidate-source-edit-semantic-failed:idle:${sourceEditSemanticFailure}`, 'u'));
+  }
+});
+
 test('routes rejected source-pixel extraction batches back to regeneration', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({ id: 'sport-buruma', slot: 'bottom' }),

@@ -220,6 +220,170 @@ test('records a source-pixel match when every visible candidate pixel is preserv
   assert.equal(summary.candidateReviews[0].sourceEditTargetPath, 'apps/web/public/source-outfit.png');
 });
 
+test('rejects unchanged source image because character subject removal was not performed', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(tmpdir(), `imagegen-source-unchanged-${Date.now()}.png`);
+  const sourceEditTargetPath = path.join(temporaryProjectRoot, 'apps', 'web', 'public', 'source-outfit.png');
+  const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'source-unchanged');
+  const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
+  const sourceEditPixels = createRgbaPixels({ width: 4, height: 4 });
+
+  setPixel(sourceEditPixels, { width: 4, x: 0, y: 0, rgba: [255, 200, 200, 255] });
+  setPixel(sourceEditPixels, { width: 4, x: 1, y: 1, rgba: [240, 20, 20, 255] });
+  setPixel(sourceEditPixels, { width: 4, x: 2, y: 2, rgba: [40, 40, 40, 255] });
+
+  await mkdir(path.dirname(sourceEditTargetPath), { recursive: true });
+  await writeFile(sourceEditTargetPath, createRgbaPngBuffer({ width: 4, height: 4, pixels: sourceEditPixels }));
+  await writeFile(sourcePath, createRgbaPngBuffer({ width: 4, height: 4, pixels: sourceEditPixels }));
+
+  const review = await recordCompanionImagegenCandidate({
+    sourcePath,
+    slot: 'top',
+    itemId: 'school-q',
+    pose: 'idle',
+    outputDirectory,
+    summaryPath,
+    sourceEditTargetPath,
+    sourcePixelMatchRequired: true,
+    expectedWidth: 4,
+    expectedHeight: 4,
+    projectRoot: temporaryProjectRoot,
+    generatedAt: '2026-07-04T04:30:00.000Z',
+  });
+
+  assert.equal(review.status, 'failed-semantic-gate');
+  assert.deepEqual(review.errorCodes, ['subject-removal-not-performed']);
+  assert.equal(review.sourcePixelMatch.status, 'pass');
+  assert.equal(review.sourceEditExtraction.status, 'fail');
+  assert.equal(review.sourceEditExtraction.sourceVisiblePixelCount, 3);
+  assert.equal(review.sourceEditExtraction.visibleCandidatePixelCount, 3);
+  assert.equal(review.sourceEditExtraction.removedSourceVisiblePixelCount, 0);
+  assert.match(review.nextAction, /remove the character\/person subject/u);
+
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.equal(summary.candidateReviews[0].status, 'failed-semantic-gate');
+  assert.deepEqual(summary.candidateReviews[0].errorCodes, ['subject-removal-not-performed']);
+  assert.equal(summary.candidateReviews[0].sourceEditExtraction.status, 'fail');
+});
+
+test('rejects fully transparent output because target wardrobe pixels were not preserved', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(tmpdir(), `imagegen-empty-extraction-${Date.now()}.png`);
+  const sourceEditTargetPath = path.join(temporaryProjectRoot, 'apps', 'web', 'public', 'source-outfit.png');
+  const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'empty-extraction');
+  const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
+  const sourceEditPixels = createRgbaPixels({ width: 4, height: 4 });
+  const candidatePixels = createRgbaPixels({ width: 4, height: 4 });
+
+  setPixel(sourceEditPixels, { width: 4, x: 1, y: 1, rgba: [240, 20, 20, 255] });
+  setPixel(sourceEditPixels, { width: 4, x: 2, y: 2, rgba: [240, 20, 20, 255] });
+
+  await mkdir(path.dirname(sourceEditTargetPath), { recursive: true });
+  await writeFile(sourceEditTargetPath, createRgbaPngBuffer({ width: 4, height: 4, pixels: sourceEditPixels }));
+  await writeFile(sourcePath, createRgbaPngBuffer({ width: 4, height: 4, pixels: candidatePixels }));
+
+  const review = await recordCompanionImagegenCandidate({
+    sourcePath,
+    slot: 'top',
+    itemId: 'school-q',
+    pose: 'idle',
+    outputDirectory,
+    summaryPath,
+    sourceEditTargetPath,
+    sourcePixelMatchRequired: true,
+    expectedWidth: 4,
+    expectedHeight: 4,
+    projectRoot: temporaryProjectRoot,
+    generatedAt: '2026-07-04T04:40:00.000Z',
+  });
+
+  assert.equal(review.status, 'failed-semantic-gate');
+  assert.deepEqual(review.errorCodes, ['missing-visible-target-pixels']);
+  assert.equal(review.sourcePixelMatch.status, 'pass');
+  assert.equal(review.sourceEditExtraction.status, 'fail');
+  assert.equal(review.sourceEditExtraction.visibleCandidatePixelCount, 0);
+  assert.equal(review.sourceEditExtraction.removedSourceVisiblePixelCount, 2);
+  assert.match(review.nextAction, /target wardrobe pixels/u);
+
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.deepEqual(summary.candidateReviews[0].errorCodes, ['missing-visible-target-pixels']);
+  assert.equal(summary.candidateReviews[0].sourceEditExtraction.status, 'fail');
+});
+
+test('rejects source-pixel preserving output whose visible bbox exceeds request package allowedBBox', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(tmpdir(), `imagegen-bbox-exceeds-${Date.now()}.png`);
+  const sourceEditTargetPath = path.join(temporaryProjectRoot, 'apps', 'web', 'public', 'source-outfit.png');
+  const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'bbox-exceeds');
+  const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
+  const requestPackagePath = path.join(temporaryProjectRoot, 'docs', 'audits', 'request-package.json');
+  const sourceEditPixels = createRgbaPixels({ width: 4, height: 4 });
+  const candidatePixels = createRgbaPixels({ width: 4, height: 4 });
+
+  setPixel(sourceEditPixels, { width: 4, x: 0, y: 0, rgba: [240, 20, 20, 255] });
+  setPixel(sourceEditPixels, { width: 4, x: 1, y: 1, rgba: [120, 40, 200, 255] });
+  setPixel(sourceEditPixels, { width: 4, x: 3, y: 3, rgba: [255, 230, 210, 255] });
+  setPixel(candidatePixels, { width: 4, x: 0, y: 0, rgba: [240, 20, 20, 255] });
+  setPixel(candidatePixels, { width: 4, x: 1, y: 1, rgba: [120, 40, 200, 255] });
+
+  await mkdir(path.dirname(sourceEditTargetPath), { recursive: true });
+  await mkdir(path.dirname(requestPackagePath), { recursive: true });
+  await writeFile(sourceEditTargetPath, createRgbaPngBuffer({ width: 4, height: 4, pixels: sourceEditPixels }));
+  await writeFile(sourcePath, createRgbaPngBuffer({ width: 4, height: 4, pixels: candidatePixels }));
+  await writeFile(
+    requestPackagePath,
+    `${JSON.stringify({
+      tasks: [
+        {
+          pose: 'idle',
+          verificationContract: {
+            allowedBBox: {
+              minimumX: 1,
+              minimumY: 1,
+              maximumX: 2,
+              maximumY: 2,
+            },
+          },
+        },
+      ],
+    })}\n`,
+    'utf8',
+  );
+
+  const review = await recordCompanionImagegenCandidate({
+    sourcePath,
+    slot: 'top',
+    itemId: 'school-q',
+    pose: 'idle',
+    outputDirectory,
+    summaryPath,
+    requestPackagePath,
+    sourceEditTargetPath,
+    sourcePixelMatchRequired: true,
+    expectedWidth: 4,
+    expectedHeight: 4,
+    projectRoot: temporaryProjectRoot,
+    generatedAt: '2026-07-04T04:45:00.000Z',
+  });
+
+  assert.equal(review.status, 'failed-semantic-gate');
+  assert.deepEqual(review.errorCodes, ['visible-bbox-outside-allowed-bbox']);
+  assert.equal(review.sourcePixelMatch.status, 'pass');
+  assert.equal(review.sourceEditExtraction.status, 'pass');
+  assert.equal(review.requestPackageGate.status, 'fail');
+  assert.deepEqual(review.requestPackageGate.visibleBBox, {
+    minimumX: 0,
+    minimumY: 0,
+    maximumX: 1,
+    maximumY: 1,
+  });
+  assert.match(review.nextAction, /allowedBBox/u);
+
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.deepEqual(summary.candidateReviews[0].errorCodes, ['visible-bbox-outside-allowed-bbox']);
+  assert.equal(summary.candidateReviews[0].requestPackageGate.status, 'fail');
+});
+
 test('rejects image edit output that changes or invents visible garment pixels', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(tmpdir(), `imagegen-source-pixel-fail-${Date.now()}.png`);
