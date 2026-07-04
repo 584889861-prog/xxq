@@ -59,10 +59,23 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(batchPlan.positivePrompts[pose], /Slot: top\./u);
     assert.match(batchPlan.positivePrompts[pose], new RegExp(`Pose: ${pose}\\.`, 'u'));
+    assert.match(batchPlan.positivePrompts[pose], /Direct image-to-image source edit task/u);
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u,
+    );
+    assert.match(batchPlan.positivePrompts[pose], /No newly generated garment pixels are allowed/u);
+    assert.doesNotMatch(batchPlan.positivePrompts[pose], /Create an isolated|Prepare an isolated|Generate only/u);
+    assert.doesNotMatch(batchPlan.positivePrompts[pose], /Material:/u);
     assert.match(batchPlan.hashInputs.positivePromptHashes[pose], /^sha256:[a-f0-9]{64}$/u);
     assert.match(batchPlan.hashInputs.outputPathHashes[pose], /^sha256:[a-f0-9]{64}$/u);
   }
 
+  assert.match(batchPlan.negativePrompt, /no back collar/u);
+  assert.match(batchPlan.negativePrompt, /no back sleeve openings/u);
+  assert.match(batchPlan.negativePrompt, /no hidden garment reconstruction/u);
+  assert.match(batchPlan.negativePrompt, /no inferred clothing backside/u);
+  assert.match(batchPlan.negativePrompt, /no generated replacement clothing/u);
   assert.match(batchPlan.hashInputs.negativePromptHash, /^sha256:[a-f0-9]{64}$/u);
   assert.match(batchPlan.batchConfigHash, /^sha256:[a-f0-9]{64}$/u);
 });

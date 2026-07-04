@@ -115,15 +115,15 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
       'image-edit-visible-garment-only',
     );
     assert.match(
-      referenceImagesByRole['current-draft-layer-style-reference']?.path ?? '',
+      referenceImagesByRole['current-draft-layer-audit-reference']?.path ?? '',
       new RegExp(`layers-imagegen/${TEST_SLOT}/${TEST_ITEM_ID}(?:/${TEST_PART_ROLE})?/q-companion-${pose}\\.png$`, 'u'),
     );
     assert.equal(
-      referenceImagesByRole['current-draft-layer-style-reference']?.usage,
-      'preserve the current draft school q top layer colors, line quality, fabric rendering, and item identity while fixing fit',
+      referenceImagesByRole['current-draft-layer-audit-reference']?.usage,
+      'read-only rejected draft audit reference for school q top; do not use it as an edit target, visual source, or garment pixel source',
     );
     assert.doesNotMatch(
-      referenceImagesByRole['current-draft-layer-style-reference']?.usage ?? '',
+      referenceImagesByRole['current-draft-layer-audit-reference']?.usage ?? '',
       /school sailor collar/u,
     );
     assert.equal(
@@ -161,7 +161,7 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
   for (const task of requestPackage.tasks) {
     assert.deepEqual(task.outputHardSpec, requestPackage.outputHardSpec);
     assert.equal(task.verificationContract.fitMaskId, 'top-fit');
-    assert.match(task.positivePrompt, /Generation geometry contract/u);
+    assert.match(task.positivePrompt, /Extraction geometry contract/u);
     assert.match(task.positivePrompt, /Visible alpha bbox must stay inside allowedBBox \(236,274\)-\(786,755\)/u);
     assert.match(task.positivePrompt, /Required garment anchors: neck \(512,370\), shoulderLeft \(430,404\), shoulderRight \(590,404\), waist \(512,585\)/u);
     assert.match(task.positivePrompt, /Action anchors that sleeves\/openings must follow without generating hand pixels: handLeft \(332,612\), handRight \(690,615\)/u);
@@ -222,6 +222,8 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
   assert.match(cheerTask.positivePrompt, /Direct image-to-image edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u);
+  assert.match(cheerTask.positivePrompt, /No newly generated garment pixels are allowed/u);
   assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct image-edit input/u);
   assert.match(cheerTask.positivePrompt, /Apply the removal mask only to character subject pixels/u);
   assert.match(cheerTask.positivePrompt, /never mask the visible target garment pixels/u);
@@ -230,9 +232,16 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /Do not draw or infer hidden back collar, back sleeve openings/u);
   assert.match(cheerTask.positivePrompt, /Do not inpaint garment-shaped holes/u);
   assert.match(cheerTask.positivePrompt, /Remove the character subject pixels/u);
-  assert.match(cheerTask.positivePrompt, /reject this task for new full-outfit source generation/u);
+  assert.match(cheerTask.positivePrompt, /source-image-mismatch/u);
+  assert.match(cheerTask.positivePrompt, /produce no image/u);
+  assert.match(cheerTask.positivePrompt, /No replacement source may be created inside this garment extraction task/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /new full-outfit source generation/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /create a new full-outfit source/u);
   assert.match(cheerTask.positivePrompt, /Do not generate, redraw, repaint, or complete the clothing/u);
   assert.match(cheerTask.positivePrompt, /Slot-only target: output only top pixels/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /Create an isolated|Prepare an isolated|Generate only/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /Material:/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /style reference|fixing fit/iu);
   assert.doesNotMatch(cheerTask.positivePrompt, /first create a full-outfit pose-match draft/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /full-outfit source only changes UI effects or reaction marks/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Slot-only target: generate only/u);
@@ -485,6 +494,7 @@ function createPositivePromptFixture(pose) {
     'Generate only the isolated top base pixels that belong inside the slot fit mask.',
     'Keep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, or base character pixels should remain visible.',
     'Do not include body, face, skin, background, text, watermark, preview frame, merged outfit pixels, or any full character silhouette.',
+    'idle:garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top.',
     'all:source layer is extracted from a full outfit and requires coordinate repair; extract native slot-only layers from exact pose base references.',
     'Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.',
   ].join('\n');

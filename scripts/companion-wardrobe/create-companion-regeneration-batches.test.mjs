@@ -125,6 +125,15 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   ]);
   assert.match(result.batches[0].positivePrompts.thinking, /Extraction correction:/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Direct image-to-image edit the full-outfit source image/u);
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u,
+  );
+  assert.match(result.batches[0].positivePrompts.thinking, /source-image-mismatch/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /produce no image/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /new full-outfit source generation/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /create a new full-outfit source/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /No newly generated garment pixels are allowed/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Use the full-outfit source image as the direct image-edit input/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Apply the removal mask only to character subject pixels/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Remove only the character subject and non-target pixels/u);
@@ -133,6 +142,9 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].positivePrompts.thinking, /removal holes caused by body, skin, hands, hair, or other slots must stay transparent/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors for thinking: bbox-outside-pose-fit, forbidden-skin-pixels/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Use the target pose template only as a geometry check; do not CSS-shift/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Create an isolated|Prepare an isolated|Generate only/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Material:/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /style reference|fixing fit/iu);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /regenerat/iu);
   assert.match(result.batches[0].negativePrompt, /no empty shirt/u);
@@ -160,6 +172,10 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].referenceImages.thinking[1].maskPolicy, /mask only character subject pixels/u);
   assert.match(result.batches[0].referenceImages.thinking[1].preservePolicy, /preserve every visible target garment pixel unchanged/u);
   assert.match(result.batches[0].referenceImages.thinking[1].occlusionPolicy, /occlusion holes must remain transparent/u);
+  assert.equal(
+    result.batches[0].referenceImages.thinking[2].usage,
+    'read-only rejected draft audit reference; do not use it as an edit target, visual source, or garment pixel source',
+  );
   assert.match(result.batches[0].hashInputs.referenceImagesHash, /^sha256:[a-f0-9]{64}$/u);
 });
 
@@ -213,6 +229,7 @@ test('keeps retro gym prompt colors tied to the full outfit source pixels', asyn
       itemId: 'retro-gym-sport',
       rejectionReasons: [
         'idle:garment-proportion mismatch: do not promote this top without regenerating all four pose-specific layers from exact body references.',
+        'idle:garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top.',
         'all:source layer is extracted from a full outfit and requires coordinate repair; extract native slot-only layers from exact pose base references.',
       ],
     }),
@@ -230,6 +247,7 @@ test('keeps retro gym prompt colors tied to the full outfit source pixels', asyn
   assert.doesNotMatch(idlePrompt, /Regenerate the current pose from the template/u);
   assert.doesNotMatch(idlePrompt, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(idlePrompt, /regenerat/iu);
+  assert.doesNotMatch(idlePrompt, /style reference/iu);
   assert.doesNotMatch(idlePrompt, /body references/u);
   assert.doesNotMatch(idlePrompt, /pose base references/u);
   assert.match(idlePrompt, /pose-matched full-outfit source images/u);

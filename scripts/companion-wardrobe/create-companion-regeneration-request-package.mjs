@@ -41,6 +41,12 @@ const CANONICAL_IMAGE_SIZE = '1024x1024';
 const REQUIRED_DIRECT_EXTRACTION_ROLE = 'required-visible-garment-extraction';
 const REVIEW_REFERENCE_OR_EXTRACTION_ROLE = 'style-consistency-reference-or-extraction';
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
+const SOURCE_EDIT_COMMAND =
+  'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
+const NO_NEW_GARMENT_PIXELS_COMMAND =
+  'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, or reinterpret the clothing.';
+const SOURCE_IMAGE_MISMATCH_COMMAND =
+  'If the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
 const SAFE_BODY_REFERENCE_POLICY = {
   policyId: 'neutral-opaque-base-reference-v1',
   poseAuthority: 'neutral-opaque-base-art',
@@ -100,7 +106,7 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
   'Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.',
-  'Use merged/full outfit sources as edit targets for visible garment extraction, texture, palette, and garment construction only; they are not body geometry authority.',
+  'Use the required full-outfit source image as the source image-edit target and pixel authority for visible target wardrobe pixels; it is not a loose visual guide.',
   'Output only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.',
 ].join('\n');
 const SUCCESS_EXIT_CODE = 0;
@@ -360,12 +366,12 @@ function createReferenceImages({
       extractionRole: 'image-edit-visible-garment-only',
     },
     {
-      role: 'current-draft-layer-style-reference',
+      role: 'current-draft-layer-audit-reference',
       path: `apps/web/public/live2d/study-companion/layers-imagegen/${slot}/${itemId}/q-companion-${pose}.png`,
       required: false,
       usage: createCurrentDraftLayerStyleReferenceUsage({ itemId, slot }),
       geometryAuthority: false,
-      textureAuthority: true,
+      textureAuthority: false,
     },
   ];
 
@@ -393,7 +399,7 @@ function appendRequestContractPromptBlock({
 }) {
   const contractLines = [
     ...createVisibleGarmentExtractionPromptLines({ itemId, slot }),
-    'Generation geometry contract:',
+    'Extraction geometry contract:',
     'All coordinates below are pixel coordinates on the exact 1024x1024 canvas.',
     ...createItemStyleContractLines({ itemId, positivePrompt }),
     `Slot-only target: output only ${slot} pixels for ${itemId}; every body, face, skin, hand, hair, bottom, legwear, shoe, background, and preview region must stay transparent.`,
@@ -406,13 +412,16 @@ function appendRequestContractPromptBlock({
 function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
+    'Direct image-to-image source edit task.',
+    SOURCE_EDIT_COMMAND,
     'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
-    'Use the full-outfit source image as the direct image-edit input, not as a loose style reference, text-to-image prompt, or redraw target.',
+    'Use the full-outfit source image as the direct image-edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
     'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
     'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
-    'The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.',
+    `The extraction target must already match this target pose action and template body. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
     'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
+    NO_NEW_GARMENT_PIXELS_COMMAND,
     'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
@@ -485,7 +494,7 @@ function negativePromptIncludesTerm(negativePrompt, term) {
 
 function createCurrentDraftLayerStyleReferenceUsage({ itemId, slot }) {
   const readableItemName = String(itemId).replace(/-/gu, ' ');
-  return `preserve the current draft ${readableItemName} ${slot} layer colors, line quality, fabric rendering, and item identity while fixing fit`;
+  return `read-only rejected draft audit reference for ${readableItemName} ${slot}; do not use it as an edit target, visual source, or garment pixel source`;
 }
 
 function appendSafetyPromptBlock(positivePrompt) {
@@ -497,15 +506,17 @@ function appendSafetyPromptBlock(positivePrompt) {
 }
 
 function normalizePositivePromptForExtraction(positivePrompt) {
-  return positivePrompt
+  const normalizedPrompt = positivePrompt
     .replace(
       /Create an isolated layer for the requested study companion wardrobe asset\./gu,
-      'Prepare an isolated layer for the requested study companion wardrobe asset.',
+      '',
     )
+    .replace(/Prepare an isolated layer for the requested study companion wardrobe asset\./gu, '')
     .replace(
       /Generate only the isolated ([^\n]+?) pixels that belong inside the slot fit mask\./gu,
-      'Output only the isolated $1 pixels that belong inside the slot fit mask.',
+      '',
     )
+    .replace(/Output only the isolated ([^\n]+?) pixels that belong inside the slot fit mask\./gu, '')
     .replace(/\bisolated ([^\n.]+?) layer regenerated from\b/gu, 'isolated $1 layer direct visible garment extraction from')
     .replace(/Regeneration correction:/gu, 'Extraction correction:')
     .replace(/Retry action: [^\n.]+\./gu, `Extraction action: ${DIRECT_EXTRACTION_ACTION}.`)
@@ -517,6 +528,8 @@ function normalizePositivePromptForExtraction(positivePrompt) {
     .replace(/\bregenerating\b/gu, 'extracting')
     .replace(/\bRegenerated\b/gu, 'Extracted')
     .replace(/\bregenerated\b/gu, 'extracted')
+    .replace(/\bstyle reference\b/giu, 'audit warning')
+    .replace(/\bfixing fit\b/giu, 'correcting extraction audit')
     .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images')
     .replace(/\bexact pose base references\b/gu, 'pose-matched full-outfit source images')
     .replace(/\bpose base references\b/gu, 'pose-matched full-outfit source images')
@@ -528,6 +541,30 @@ function normalizePositivePromptForExtraction(positivePrompt) {
       /Extract the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
       'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
     );
+  const retainedLines = normalizedPrompt
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .filter((line) => line.length > 0)
+    .filter((line) => !isLegacyGenerationPromptLine(line));
+
+  return ['Direct image-to-image source edit task.', ...retainedLines].join('\n');
+}
+
+function isLegacyGenerationPromptLine(line) {
+  return [
+    /^Item style:/u,
+    /^Palette:/u,
+    /^Material:/u,
+    /^Use the provided same character template reference:/u,
+    /^The output must be a transparent PNG layer/u,
+    /^Preserve the same template alignment/u,
+    /^Generate only/u,
+    /^Output only/u,
+    /^Keep all non-target regions fully transparent/u,
+    /^Do not include body, face, skin,/u,
+    /^Preserve clean alpha edges/u,
+    /^Direct image-to-image source edit task\.$/u,
+  ].some((legacyPattern) => legacyPattern.test(line));
 }
 
 function createJsonlRequest(task) {
