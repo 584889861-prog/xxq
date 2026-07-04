@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "status": "failed-semantic-review",
+  "slot": "top",
+  "itemId": "retro-garden",
+  "pose": "idle",
+  "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+  "semanticErrorCodes": [
+    "standalone-catalog-garment-output",
+    "hidden-garment-reconstruction",
+    "not-pixel-preserving-extraction",
+    "checkerboard-preview-background",
+    "complete-wearable-empty-clothing"
+  ],
+  "visualFindings": [
+    "Built-in image edit interpreted the outfit as separated catalog clothing instead of same-coordinate source-pixel extraction.",
+    "Hat, dress and shoes were separated into product-layout pieces rather than retaining the original canvas pose.",
+    "The collar opening and sleeve openings were completed with inferred backside/inside garment structure.",
+    "Candidate contains generated replacement clothing pixels and cannot be used for PS layer comparison or production copy."
+  ],
+  "requiredNextAction": "Reject this candidate. Use deterministic source-pixel extraction or a native source-image edit workflow that deletes only the character subject and non-target pixels to transparent alpha; if that cannot preserve same-coordinate source pixels, return source-edit-not-supported and produce no image."
+}

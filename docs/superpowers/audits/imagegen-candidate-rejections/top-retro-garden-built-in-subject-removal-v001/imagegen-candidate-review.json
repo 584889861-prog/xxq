@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-07-04T17:40:59.908Z",
+  "itemId": "retro-garden",
+  "slot": "top",
+  "pose": "idle",
+  "status": "failed-hard-gate",
+  "errorCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "semantic-imagegen-rejection",
+    "source-pixel-mismatch"
+  ],
+  "productionCopyAllowed": false,
+  "sourceGeneratedPath": "ig_08b083e48f34e2cf016a49428ec884819185c7ba02609338f9.png",
+  "workspaceSourcePath": "docs/superpowers/audits/imagegen-candidate-rejections/top-retro-garden-built-in-subject-removal-v001/source.png",
+  "requestPackagePath": null,
+  "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+  "sourcePixelMatchRequired": true,
+  "sourcePixelMatch": {
+    "status": "fail",
+    "candidateSize": {
+      "width": 1086,
+      "height": 1448
+    },
+    "sourceEditTargetSize": {
+      "width": 1024,
+      "height": 1024
+    },
+    "visibleCandidatePixelCount": 1572528,
+    "matchingPixelCount": 0,
+    "mismatchedPixelCount": 1,
+    "mismatchSamples": [
+      {
+        "reason": "source-canvas-size-mismatch",
+        "candidateSize": "1086x1448",
+        "sourceEditTargetSize": "1024x1024"
+      }
+    ]
+  },
+  "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-rejections/top-retro-garden-built-in-subject-removal-v001/semantic-rejection.json",
+  "semanticRejection": {
+    "status": "failed-semantic-review",
+    "findingCount": 9
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "alpha": true
+  },
+  "actual": {
+    "width": 1086,
+    "height": 1448,
+    "bitDepth": 8,
+    "colorType": 2,
+    "hasAlpha": false
+  },
+  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate because of source pixel mismatch: visible output pixels must be exact same-coordinate copies from the full-outfit edit target. Do not run PS layer comparison or production copy; rerun direct image-to-image subject-removal extraction, deterministic source-pixel masking, or Photoshop cleanup that deletes non-target pixels without redrawing clothing."
+}

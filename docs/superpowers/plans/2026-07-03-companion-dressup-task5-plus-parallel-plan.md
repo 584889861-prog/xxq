@@ -426,7 +426,7 @@ candidate
   ```
 - **失败回滚/大回重试条件：** 如果规范暗示可立即接入 Cubism runtime 或新增模型文件，回滚本 Task 输出并重写停止门；如果 slot profile 仍不稳定，只保留 fallback 契约，不进入 PSD 制作细节。
 
-### Task 20：outfits 动作母源与安全姿态重生 worker
+### Task 20：outfits 动作母源与 source-pixel extraction worker
 
 - **目标：** 以 `apps/web/public/live2d/study-companion/outfits/**/q-companion-<pose>.png` 为动作、服装纹理、表情气质和材质母源，重做更灵动、可爱、俏皮的非性化 Q 版学习伙伴四姿态；避免所有套装动作过于一致或呆板。
 - **写入文件范围：**
@@ -439,7 +439,7 @@ candidate
   - Create/Modify: `scripts/companion-wardrobe/create-companion-regeneration-request-package.test.mjs`
 - **不得触碰的文件：** `apps/web/src/**`, `apps/web/public/live2d/study-companion/layers-production/**`, `apps/web/public/live2d/study-companion/wardrobe-manifest.json`, `*.psd`, `*.moc3`, `*.model3.json`
 - **输入：** `apps/web/public/live2d/study-companion/outfits/**`、`apps/web/public/live2d/study-companion/base/q-companion-base-<pose>.png`、`wardrobe-manifest.templateAnchors`、PS 剥离/overlay 证据、`companion-dressup-outfit-extraction-source-map.json`。
-- **输出：** 每个 item 的 full outfit source、PS extraction reference、safe base pose、anchors、fit mask 和 imagegen request package；request package 必须把 `outfits/**` 标记为 texture/style/garment-construction reference only。
+- **输出：** 每个 item 的 full outfit source、PS extraction reference、safe base pose、anchors、fit mask 和 imagegen request package；request package 必须把 `outfits/**` 标记为 source-image-edit target 和可见衣物像素权威，不得作为 loose reference、style sample 或 redraw target。
 - **动作要求：**
   - `idle`：轻微侧身、小幅摆手、眨眼感或自然重心变化。
   - `correct`：轻快肯定动作，例如小拳头、点头、开心前倾，不遮挡题目。
@@ -448,10 +448,13 @@ candidate
 - **PS 拆解规则：**
   - PS 只负责从 full outfit 剥离衣物、饰品、纹理、边缘和遮挡参考，输出 reference-only 切片、mask、overlay、PSD 审图证据。
   - PS 剥离图不得直接复制进 `layers-production`，不得通过缩放、平移、裁切、CSS 或 manifest 偏移冒充修复。
-- **生图规则：**
-  - 输入必须同时包含 full outfit、PS extraction reference、safe base pose、anchors、fit mask、PS overlay rejection evidence。
-  - 输出必须是 `1024x1024` transparent PNG isolated wardrobe layer，不能是整身合成图。
-  - 几何权威只来自 `base/q-companion-base-<pose>.png` 和 `wardrobe-manifest.templateAnchors`；`outfits/**` 和 PS 剥离图只提供纹理、款式和动作意图。
+- **source-pixel 提取规则：**
+  - 输入必须包含逐 pose 匹配的 full outfit source、PS extraction reference、safe base pose、anchors、fit mask、PS overlay rejection evidence。
+  - 输出必须是 `1024x1024` transparent PNG isolated wardrobe layer，不能是整身合成图、商品衣物图或完整可穿戴空衣服。
+  - `outfits/**` 是可见衣物像素权威；非透明输出像素必须来自 full outfit source 的同坐标采样。
+  - 几何权威只来自 `base/q-companion-base-<pose>.png` 和 `wardrobe-manifest.templateAnchors`；PS 剥离图只提供 mask、overlay 和人工审图证据。
+  - 删除人物主体后的透明洞必须保持透明；禁止补画后领口、后袖口、袖筒内侧、反面布料或任何被身体遮挡的隐藏衣物。
+  - 如果源图不匹配 pose、缺少目标衣物可见像素，或执行器不能做真正 source-image edit，必须返回 `source-image-mismatch` 或 `source-edit-not-supported`，不得生成替代衣物。
 - **安全边界：**
   - 禁止生成裸、无衣、内衣态、透明人体、皮肤细节人体或脱衣后的身体补全。
   - “补充人体框架”只能写作 `neutral opaque base`、`opaque bodysuit reference` 或已有 base art 的安全姿态框架；该框架只作为 geometry authority，不进入 production 衣物层。
@@ -470,7 +473,7 @@ candidate
   }
   git diff --check -- docs/superpowers/audits/companion-dressup-outfit-extraction-source-map.json docs/superpowers/audits/imagegen-request-packages scripts/companion-wardrobe/create-companion-outfit-extraction-source-map.mjs scripts/companion-wardrobe/create-companion-regeneration-request-package.mjs
   ```
-- **失败回滚/大回重试条件：** 如果生成候选仍复用呆板站姿、衣物不跟随动作、带身体/皮肤、整身合成、或依赖 PS/CSS 位移修补，标记 `rejected-regenerate`；同一 item 连续失败时先重写动作 prompt、PS extraction reference 和 slot profile，再重生。
+- **失败回滚/大回重试条件：** 如果候选仍复用呆板站姿、衣物不跟随动作、带身体/皮肤、整身合成、依赖 PS/CSS 位移修补、补画后领口/后袖口或存在非源像素衣物，标记 `source-image-mismatch` 或 `source-edit-not-supported`；同一 item 连续失败时先检查母源、fit mask、source-edit policy 和删除 mask，不得以 prompt 重写授权重绘、重生或补全衣物。
 
 ---
 

@@ -154,23 +154,27 @@ Expected: validator passes with `approvedItemCount:0`; blocked placeholder warni
 - Create: `docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-qa.json`
 - Create only after passing fit: `apps/web/public/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-*.png`
 
-- [ ] **Step 1: Generate v002 with stricter prompt**
+- [ ] **Step 1: Create source-pixel extraction request with stricter deletion mask**
 
 Prompt requirements:
 
-- Exact `1024x1024`; if built-in tool returns any other size, reject without resizing.
-- Q-version top layer, not adult catalog torso.
-- Required alpha near neck, both shoulders, waist.
-- No head, hand, fist, knee, leg, skin pixels.
-- Full-canvas coordinates, no crop, no trim, no CSS repair.
+- Exact `1024x1024`; if the tool returns any other size, reject without resizing.
+- Use the pose-matched full outfit PNG as the direct image-edit target, not as a loose reference or redraw target.
+- Delete only character subject, non-target slot, background and shadow pixels to transparent alpha.
+- Every non-transparent output pixel must be copied from the same canvas coordinate in the source image.
+- Transparent neck, sleeve, armhole and body-removal holes are correct; do not fill them with guessed fabric.
+- No head, hand, fist, knee, leg, skin pixels, back collar, back sleeve opening, rear collar rim, sleeve interior or reverse-side fabric.
+- If true source-image editing is not supported, reject with `source-edit-not-supported` and produce no image.
 
-- [ ] **Step 2: Remove chroma key**
+- [ ] **Step 2: Validate alpha output**
 
 Run:
 
 ```powershell
-python C:\Users\admin\.codex\skills\.system\imagegen\scripts\remove_chroma_key.py --input <raw> --out <alpha> --auto-key border --soft-matte --transparent-threshold 12 --opaque-threshold 220 --despill --force
+node scripts/companion-wardrobe/record-companion-imagegen-candidate.mjs --source <raw> --slot top --item golden-placeholder --pose <pose> --out-dir docs/superpowers/audits/imagegen-candidate-rejections/top-golden-placeholder-v002-<pose> --summary docs/superpowers/audits/companion-imagegen-rejected-candidates-summary.json --source-edit-target apps/web/public/live2d/study-companion/outfits/<source-outfit>/q-companion-<pose>.png --source-pixel-match-required true
 ```
+
+Expected: only exact source-pixel candidates may proceed to fit; chroma-key removal is not a substitute for source-image edit extraction.
 
 - [ ] **Step 3: Run fit verifier**
 

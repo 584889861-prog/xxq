@@ -184,6 +184,9 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       sourcePixelMatchRequired: true,
       deleteToTransparentMaskOnly: true,
       preserveSameCoordinatePixels: true,
+      sparseSourceCoordinateCutoutRequired: true,
+      wearableCompletionAllowed: false,
+      failWhenTrueSourceImageEditUnsupported: true,
     });
     assert.deepEqual(task.inputImages, [
       {
@@ -306,6 +309,22 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(
     cheerTask.positivePrompt,
     /If a pixel cannot be copied exactly from the source image, make it transparent or reject/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Sparse source-coordinate cutout is the desired output/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /transparent holes after body removal are correct/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Do not make the garment look wearable, complete, symmetrical, product-ready, or anatomically filled/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image/u,
   );
   assert.doesNotMatch(cheerTask.positivePrompt, /extract the clothing structure/iu);
   assert.match(cheerTask.positivePrompt, /change the clothing structure/iu);

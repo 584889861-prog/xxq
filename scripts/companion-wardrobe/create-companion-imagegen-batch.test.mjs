@@ -63,6 +63,9 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     transparentOcclusionHolesRequired: true,
     failOnBacksideStructure: true,
     rejectIfSourceMismatch: true,
+    sparseSourceCoordinateCutoutRequired: true,
+    wearableCompletionAllowed: false,
+    failWhenTrueSourceImageEditUnsupported: true,
     textToImageFallbackAllowed: false,
     standaloneGarmentOutputAllowed: false,
     checkerboardPreviewAllowed: false,
@@ -164,6 +167,22 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(
       batchPlan.positivePrompts[pose],
       /If a pixel cannot be copied exactly from Image 1, make it transparent or reject/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Sparse source-coordinate cutout is the desired output/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /transparent holes after body removal are correct/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Do not make the garment look wearable, complete, symmetrical, product-ready, or anatomically filled/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image/u,
     );
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Create an isolated|Prepare an isolated|Generate only/u);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Material:/u);

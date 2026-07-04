@@ -67,6 +67,10 @@ const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
   'Do not output a complete wearable garment after removing the character; output only a pixel cutout of the currently visible clothing fragments from the source pose.';
 const SAME_COORDINATE_PIXEL_COPY_COMMAND =
   'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
+const SPARSE_SOURCE_CUTOUT_COMMAND =
+  'Sparse source-coordinate cutout is the desired output; transparent holes after body removal are correct, even when the remaining clothing is not a complete wearable garment.';
+const NO_WEARABLE_COMPLETION_COMMAND =
+  'Do not make the garment look wearable, complete, symmetrical, product-ready, or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
@@ -77,6 +81,8 @@ const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
   'If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions.';
 const SOURCE_EDIT_UNSUPPORTED_REJECTION_NOTE =
   'If the image editor cannot preserve the visible source pixels in their original coordinates, stop with rejection status source-edit-not-supported instead of generating replacement clothing.';
+const SOURCE_EDIT_UNSUPPORTED_NO_IMAGE_COMMAND =
+  'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.';
 const SAFE_BODY_REFERENCE_POLICY = {
   policyId: 'neutral-opaque-base-reference-v1',
   poseAuthority: 'neutral-opaque-base-art',
@@ -158,6 +164,9 @@ const SOURCE_IMAGE_EDIT_CONTRACT = {
   sourcePixelMatchRequired: true,
   deleteToTransparentMaskOnly: true,
   preserveSameCoordinatePixels: true,
+  sparseSourceCoordinateCutoutRequired: true,
+  wearableCompletionAllowed: false,
+  failWhenTrueSourceImageEditUnsupported: true,
 };
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
@@ -570,6 +579,8 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     NO_NEW_GARMENT_PIXELS_COMMAND,
     SOURCE_PIXEL_CUTOUT_ONLY_COMMAND,
     SAME_COORDINATE_PIXEL_COPY_COMMAND,
+    SPARSE_SOURCE_CUTOUT_COMMAND,
+    NO_WEARABLE_COMPLETION_COMMAND,
     'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
@@ -577,6 +588,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     NO_REVERSE_SIDE_OPENING_COMMAND,
     'Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
     'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
+    SOURCE_EDIT_UNSUPPORTED_NO_IMAGE_COMMAND,
   ];
 }
 

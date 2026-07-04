@@ -161,16 +161,16 @@
 - `P3`：audit 字段缺失、contact sheet 排版不清、命名可读性弱但路径安全。处理：补审计记录，不重生 PNG。
 - 同一 item 同一 part 连续 `2` 个 batch 因相同 P1 失败时，标记 `blocked`，由资产 owner 重新检查母版、fitMask、prompt pack 和 part 拆分。
 
-### outfits 动作母源与安全姿态重生目标
+### outfits 动作母源与 source-pixel 提取目标
 
 - 新增长期目标：以 `apps/web/public/live2d/study-companion/outfits/**/q-companion-<pose>.png` 内的完整人物形象作为动作、服装纹理、表情气质和材质风格母源，重做更灵动、可爱、俏皮的 Q 版学习伙伴姿态；当前 `idle|correct|cheer|thinking` 不得继续复用同一呆板站姿。
 - 动作要求：同一套 outfit 的四姿态必须有可辨识动作差异，例如 `idle` 轻微侧身或小幅摆手、`correct` 轻快肯定动作、`cheer` 明确高举或跳跃感、`thinking` 歪头托腮或小步内扣；衣袖、裙摆、书包、帽子、发饰等必须随动作产生合理形变。
 - PS 职责：用本机 Photoshop 从 full outfit 中剥离衣物、配饰、纹理、局部遮挡和边缘参考，输出 reference-only 切片、mask、overlay 和 PSD 证据；PS 剥离结果不得直接作为 production layer，也不得通过缩放/平移冒充修复。
-- 生图职责：将 full outfit、PS 剥离参考、base pose、manifest anchors、fit mask、PS overlay rejection evidence 一起作为输入，重新生成每个 slot 的 `1024x1024` 透明 PNG 图层；输出必须是 isolated wardrobe layer，不是整身合成图。
+- 提取职责：以已确认、逐 pose 匹配的 full outfit 人物整图为唯一衣物像素权威，只删除人物主体、非目标 slot、背景和阴影到透明 alpha；目标衣物可见像素只能从源图同坐标复制，透明洞保留透明，不得重新生成、补画或创建替代衣物。
 - 安全边界：不得生成裸、无衣、内衣态、透明人体、皮肤细节人体或“脱衣后身体补全”。所谓“人体框架补充”必须实现为 `neutral opaque base`、`opaque bodysuit reference` 或已有 `base/q-companion-base-<pose>.png` 的安全姿态框架，只能作为 geometry authority。
-- 几何权威：`base/q-companion-base-<pose>.png` 与 `wardrobe-manifest.templateAnchors` 是 pose、比例、相机、锚点的唯一几何权威；`outfits/**` 与 PS 剥离图只作为 texture/style/garment-construction reference。
+- 几何权威：`base/q-companion-base-<pose>.png` 与 `wardrobe-manifest.templateAnchors` 是 pose、比例、相机、锚点的唯一几何权威；`outfits/**` 是可见衣物像素权威，PS 剥离图只作为 mask、overlay 和人工审图证据。
 - 审计输入：`docs/superpowers/audits/companion-dressup-outfit-extraction-source-map.json` 是 outfits 到 full outfit source、现有拆层、base pose 和安全策略的权威清单。
-- 失败回退：任一生成候选出现姿态呆板、动作未随 outfit 变化、衣物不跟随肢体、带身体/皮肤、整身合成、CSS/PS 位移修复假象，均按 `rejected-regenerate` 处理；连续失败后先改动作 prompt、PS 剥离参考和 slot profile，再重生。
+- 失败回退：任一候选出现姿态呆板、动作未随 outfit 变化、衣物不跟随肢体、带身体/皮肤、整身合成、CSS/PS 位移修复假象、后领口/后袖口补画或非源像素衣物，均按 `source-image-mismatch` 或 `source-edit-not-supported` 处理；连续失败后先检查母源、fit mask、source-edit policy 和删除 mask，不得用 prompt 授权重绘或补全衣物。
 
 ## 当前阻塞图
 

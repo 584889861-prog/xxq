@@ -47,11 +47,19 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   transparentOcclusionHolesRequired: true,
   failOnBacksideStructure: true,
   rejectIfSourceMismatch: true,
+  sparseSourceCoordinateCutoutRequired: true,
+  wearableCompletionAllowed: false,
+  failWhenTrueSourceImageEditUnsupported: true,
   textToImageFallbackAllowed: false,
   standaloneGarmentOutputAllowed: false,
   checkerboardPreviewAllowed: false,
   regenerateClothingStructureAllowed: false,
 };
+const SOURCE_IMAGE_EDIT_COMPLETION_GUARD_LINES = [
+  'Sparse source-coordinate cutout is the desired output; transparent holes after body removal are correct, even when the remaining clothing is not a complete wearable garment.',
+  'Do not make the garment look wearable, complete, symmetrical, product-ready, or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.',
+  'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.',
+];
 
 export async function loadCompanionImagegenPromptPack(promptPackPath = DEFAULT_PROMPT_PACK_PATH) {
   const promptPackContent = await readFile(promptPackPath, 'utf8');
@@ -143,16 +151,18 @@ export function createCompanionImagegenBatchPlan({
   const positivePrompts = Object.fromEntries(
     promptPack.poses.map((pose) => [
       pose,
-      expandTemplate(promptPack.positivePromptTemplate, {
-        slot,
-        itemStyle,
-        partRole,
-        pose,
-        palette,
-        material,
-        templateReference,
-        sourceImagePath: sourceImagePaths[pose],
-      }),
+      appendSourceImageEditCompletionGuard(
+        expandTemplate(promptPack.positivePromptTemplate, {
+          slot,
+          itemStyle,
+          partRole,
+          pose,
+          palette,
+          material,
+          templateReference,
+          sourceImagePath: sourceImagePaths[pose],
+        }),
+      ),
     ]),
   );
   const poseSeeds = createPoseSeeds({ poses: promptPack.poses, seedBase: normalizedSeedBase });
@@ -266,6 +276,18 @@ function validateSourceEditPolicy(sourceEditPolicy) {
       throw new Error(`promptPack.sourceEditPolicy.${policyKey} must be ${expectedValue}`);
     }
   }
+}
+
+function appendSourceImageEditCompletionGuard(positivePrompt) {
+  const missingGuardLines = SOURCE_IMAGE_EDIT_COMPLETION_GUARD_LINES.filter(
+    (guardLine) => !positivePrompt.includes(guardLine),
+  );
+
+  if (missingGuardLines.length === 0) {
+    return positivePrompt;
+  }
+
+  return `${positivePrompt}\n${missingGuardLines.join('\n')}`;
 }
 
 function expandOutputPath({ outputPathPattern, slot, item, partRole, pose }) {

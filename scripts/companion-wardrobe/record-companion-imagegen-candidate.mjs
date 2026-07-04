@@ -144,7 +144,10 @@ export async function recordCompanionImagegenCandidate({
     status,
     errorCodes,
     productionCopyAllowed: false,
-    sourceGeneratedPath: absoluteSourcePath,
+    sourceGeneratedPath: createSourceGeneratedPathReference({
+      projectRoot: absoluteProjectRoot,
+      sourcePath: absoluteSourcePath,
+    }),
     workspaceSourcePath: normalizeProjectRelativePath(absoluteWorkspaceSourcePath, absoluteProjectRoot),
     requestPackagePath: requestPackagePath
       ? normalizeProjectRelativePath(resolveProjectPath({
@@ -532,6 +535,14 @@ function resolveProjectPath({ fieldName, inputPath, projectRoot }) {
 
 function normalizeProjectRelativePath(filePath, projectRoot) {
   return path.relative(projectRoot, filePath).replace(/\\/gu, '/');
+}
+
+function createSourceGeneratedPathReference({ projectRoot, sourcePath }) {
+  if (isPathInsideDirectory(sourcePath, projectRoot)) {
+    return normalizeProjectRelativePath(sourcePath, projectRoot);
+  }
+
+  return path.basename(sourcePath);
 }
 
 function isPathInsideDirectory(filePath, directoryPath) {
