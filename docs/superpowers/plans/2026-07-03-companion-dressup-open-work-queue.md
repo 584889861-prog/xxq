@@ -176,10 +176,10 @@
 
 ### 2026-07-04 当前执行状态
 
-- 自动 fit 当前口径：`43/44` pass；唯一 `retryQueue` 为 `top/golden-placeholder-top`。
+- 自动 fit 当前口径：`44/44` pass；`retryQueue` 已清空。
 - `pink-sailor`、`chef-hat` 已通过透明边界清理进入 `fit-checked`，证据见 `docs/superpowers/audits/2026-07-04-candidate-fit-repair-and-golden-blocker.json`。
 - `retro-garden`、`frilled-headband`、`rabbit-hood` 已用 `layers-canonical` 的四姿态 PNG 覆盖当前 `layers-imagegen` 候选并通过 fit；三者仍是 `visual-review-only`，不得复制 production。
-- `golden-placeholder-top` 仍是 hard blocker：四姿态 PNG 缺失，内置生图探针已连续违反 `1024x1024 RGBA` 输出规格；下一步只能走已授权的原生透明 PNG CLI/API 生成、人工美术交付，或明确的安全工作流，不允许 resize 失败样本、CSS 位移或直接 approved。
+- `golden-placeholder-top` 已补齐 `layers-imagegen` 四姿态派生候选并通过 fit，证据见 `docs/superpowers/audits/2026-07-04-golden-placeholder-top-derived-candidate.json`；它沿用 `hoodie-backpack` 几何，可能继承 cheer 抬手袖子不随动作的视觉风险，仍是 `visual-review-only`，真实 manifest 继续保持 production blocked，不得复制 production 或直接 approved。
 - 当前 production readiness：`17 ready / 27 blocked`；fit 通过不等于 production approved。
 - 清理边界：本轮只删除临时诊断文件；`layers-imagegen`、`layers-production`、`layers-canonical`、`outfits`、candidate evidence 均保留。旧 `layers` 与 `ai-beauty` 需要独立归档比对任务后再删。
 

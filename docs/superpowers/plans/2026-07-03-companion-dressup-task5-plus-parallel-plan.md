@@ -29,11 +29,12 @@
 
 ### 2026-07-04 状态校正
 
-- 当前 fit summary 已刷新为 `43/44` pass，唯一失败项是 `top/golden-placeholder-top`，失败原因是四姿态 PNG 缺失。
+- 当前 fit summary 已刷新为 `44/44` pass，`top/golden-placeholder-top` 已有四姿态 `layers-imagegen` 候选并通过 fit。
 - `pink-sailor` 与 `chef-hat` 只做边界外 alpha 清理；`retro-garden`、`frilled-headband`、`rabbit-hood` 用 canonical 四姿态候选替换当前 draft 路径。它们只能进入 `fit-checked` 和视觉复核队列，不允许跳到 Task 16/17。
+- `golden-placeholder-top` 当前证据来自 fit-safe `hoodie-backpack` 上衣的金色调色派生，审计文件为 `docs/superpowers/audits/2026-07-04-golden-placeholder-top-derived-candidate.json`；它可能继承 `hoodie-backpack` cheer 抬手袖子不随动作的视觉拒绝风险，这不是 production copy，也不是 manifest approval。
 - Task 9 后续统一使用正式 slot 名 `legwear`；旧文档里的 `socks` 只作为用户口语/兼容别名，新增 profile 和 prompt pack 不再创建 `socks.json`。
 - Task 11 不再把所有配饰塞进单一 `accessory`：背包、披风、尾巴等走 `accessoryBack`；手持物、前景包带、前景装饰走 `accessoryFront`；旧 `accessory` 只保留当前 manifest 兼容。
-- `golden-placeholder-top` 后续任务必须是原生 `1024x1024` 透明 RGBA PNG 的四姿态生成或人工交付；已有内置生图探针连续失败，不能继续用失败样本 resize、padding、CSS 位移或生产批准。
+- `golden-placeholder-top` 后续仍必须经过视觉复核、production copy、manifest approval 和 production evidence；若视觉复核确认袖子动作风险，则按 rejected-regenerate 大回重试；已有内置生图探针连续失败，不能继续用失败样本 resize、padding、CSS 位移或生产批准。
 
 ### 批次状态机
 
