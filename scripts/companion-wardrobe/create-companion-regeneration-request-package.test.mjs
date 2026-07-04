@@ -198,6 +198,8 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       preserveSameCoordinatePixels: true,
       sparseSourceCoordinateCutoutRequired: true,
       wearableCompletionAllowed: false,
+      backsideCompletionAllowed: false,
+      completeWearableOutputAllowed: false,
       failWhenTrueSourceImageEditUnsupported: true,
     });
     assert.deepEqual(task.inputImages, [
@@ -300,6 +302,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /Remove the character\/person subject/u);
   assert.match(cheerTask.positivePrompt, /keep only the already-visible target wardrobe pixels/u);
   assert.match(cheerTask.positivePrompt, /change nothing else/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变/u,
+  );
   assert.match(cheerTask.positivePrompt, /Execution must be direct image-to-image source edit with a delete-to-transparent mask/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /not image-to-image/u);
   assert.match(cheerTask.positivePrompt, /Allowed operation: alpha-mask deletion only/u);
@@ -346,6 +352,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /Do not infer any pixels hidden by body, hair, hands, other clothing, or camera angle/u);
   assert.match(cheerTask.positivePrompt, /All openings and gaps must stay transparent alpha cutouts/u);
   assert.match(cheerTask.positivePrompt, /In every opening, never add non-source pixels/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing/u,
+  );
   assert.match(cheerTask.positivePrompt, /Do not fill transparent holes/u);
   assert.match(cheerTask.positivePrompt, /Remove the character\/person subject pixels/u);
   assert.match(cheerTask.positivePrompt, /source-image-mismatch/u);
@@ -367,7 +377,7 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.doesNotMatch(cheerTask.positivePrompt, /regenerat/iu);
   assert.doesNotMatch(
     cheerTask.positivePrompt,
-    /complete wearable|style sample|loose reference|back neckline|back sleeve|rear collar|rear sleeve|inner cuff|reverse-side fabric/iu,
+    /style sample|loose reference/iu,
   );
   assert.match(
     cheerTask.positivePrompt,
@@ -384,9 +394,19 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.negativePrompt, /filled transparent gaps/u);
   assert.match(cheerTask.negativePrompt, /no source pixel mismatch/u);
   assert.match(cheerTask.negativePrompt, /no checkerboard preview/u);
+  assert.match(cheerTask.negativePrompt, /hidden back collar/u);
+  assert.match(cheerTask.negativePrompt, /rear sleeve cuff/u);
+  assert.match(cheerTask.negativePrompt, /sleeve tube interior/u);
+  assert.match(cheerTask.negativePrompt, /inside collar wall/u);
+  assert.match(cheerTask.negativePrompt, /reverse-side fabric/u);
+  assert.match(cheerTask.negativePrompt, /complete empty wearable clothing/u);
+  assert.match(cheerTask.negativePrompt, /standalone clothing/u);
+  assert.match(cheerTask.negativePrompt, /symmetrical product garment/u);
+  assert.match(cheerTask.negativePrompt, /filled neck hole/u);
+  assert.match(cheerTask.negativePrompt, /filled sleeve opening/u);
   assert.doesNotMatch(
     cheerTask.negativePrompt,
-    /complete wearable|style sample|loose reference|back neckline|back sleeve|rear collar|rear sleeve|inner cuff|reverse-side fabric|standalone clothing|empty shirt|symmetrical product|generated replacement clothing/iu,
+    /style sample|loose reference|generated replacement clothing/iu,
   );
   assert.equal(
     cheerTask.inputEditTargetPath,

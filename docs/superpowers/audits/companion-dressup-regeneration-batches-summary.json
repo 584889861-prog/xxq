@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T15:35:58.542Z",
+  "generatedAt": "2026-07-04T18:44:59.635Z",
   "sourceQueueGeneratedAt": "2026-07-03T13:40:18.809Z",
   "totalBatchCount": 21,
   "generatorModeStatus": {
@@ -86,11 +86,15 @@
     }
   },
   "generationLock": {
-    "locked": false,
-    "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-    "requiredAuthorizedGeneratorMode": null,
-    "reason": null,
-    "blockedActions": []
+    "locked": true,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
   },
   "batches": [
     {
@@ -104,6 +108,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "chef-apron-skirt",
       "sourceFitFile": "docs/superpowers/audits/fit-bottom-chef-apron-skirt.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -265,6 +270,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/base/q-companion-correct.png",
@@ -281,11 +350,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -299,6 +372,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "frilled-skirt",
       "sourceFitFile": "docs/superpowers/audits/fit-bottom-frilled-skirt.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -460,6 +534,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/base/q-companion-correct.png",
@@ -476,11 +614,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -494,6 +636,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "hair-flower",
       "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-hair-flower.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -658,6 +801,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/flower/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/flower/q-companion-correct.png",
@@ -674,11 +881,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -692,6 +903,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "red-side-bow",
       "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-red-side-bow.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -856,6 +1068,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/bow/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/bow/q-companion-correct.png",
@@ -872,11 +1148,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -890,6 +1170,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "scrunchie",
       "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-scrunchie.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1054,6 +1335,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/clip/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/clip/q-companion-correct.png",
@@ -1070,11 +1415,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1088,6 +1437,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "chef-hat",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-chef-hat.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1252,6 +1602,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/chef-hat/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/chef-hat/base/q-companion-correct.png",
@@ -1268,11 +1682,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1286,6 +1704,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "frilled-headband",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-frilled-headband.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1450,6 +1869,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/frilled-headband/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/frilled-headband/base/q-companion-correct.png",
@@ -1466,11 +1949,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1484,6 +1971,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "rabbit-hood",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-rabbit-hood.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1650,6 +2138,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/base/q-companion-correct.png",
@@ -1666,11 +2218,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1684,6 +2240,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "yellow-cloche",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-yellow-cloche.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1845,6 +2402,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/base/q-companion-correct.png",
@@ -1861,11 +2482,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1879,6 +2504,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "tiny-bracelet",
       "sourceFitFile": "docs/superpowers/audits/fit-jewelry-tiny-bracelet.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2040,6 +2666,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/bracelet/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/bracelet/q-companion-correct.png",
@@ -2056,11 +2746,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2074,6 +2768,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "dark-tights-white-socks",
       "sourceFitFile": "docs/superpowers/audits/fit-legwear-dark-tights-white-socks.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2235,6 +2930,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/base/q-companion-correct.png",
@@ -2251,11 +3010,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2269,6 +3032,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "white-pantyhose",
       "sourceFitFile": "docs/superpowers/audits/fit-legwear-white-pantyhose.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2430,6 +3194,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/base/q-companion-correct.png",
@@ -2446,11 +3274,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2464,6 +3296,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "frilled-choker",
       "sourceFitFile": "docs/superpowers/audits/fit-necklace-frilled-choker.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2626,6 +3459,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/frilled-choker/choker/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/frilled-choker/choker/q-companion-correct.png",
@@ -2642,11 +3539,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2660,6 +3561,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "soft-choker",
       "sourceFitFile": "docs/superpowers/audits/fit-necklace-soft-choker.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2821,6 +3723,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-correct.png",
@@ -2837,11 +3803,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2855,6 +3825,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "cat-chef",
       "sourceFitFile": "docs/superpowers/audits/fit-top-cat-chef.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -3016,6 +3987,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/cat-chef/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/cat-chef/base/q-companion-correct.png",
@@ -3032,11 +4067,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3050,6 +4089,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "golden-placeholder-top",
       "sourceFitFile": "docs/superpowers/audits/fit-top-golden-placeholder-top.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -3214,6 +4254,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/golden-placeholder-top/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/golden-placeholder-top/base/q-companion-correct.png",
@@ -3230,11 +4334,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3248,6 +4356,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "pink-sailor",
       "sourceFitFile": "docs/superpowers/audits/fit-top-pink-sailor.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -3409,6 +4518,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/pink-sailor/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/pink-sailor/base/q-companion-correct.png",
@@ -3425,11 +4598,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3443,6 +4620,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "rabbit-sleepwear",
       "sourceFitFile": "docs/superpowers/audits/fit-top-rabbit-sleepwear.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -3608,6 +4786,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/base/q-companion-correct.png",
@@ -3624,11 +4866,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3642,6 +4888,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "retro-garden-dress",
       "sourceFitFile": "docs/superpowers/audits/fit-top-retro-garden.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -3805,6 +5052,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-correct.png",
@@ -3821,11 +5132,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3839,6 +5154,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "retro-gym-sport",
       "sourceFitFile": "docs/superpowers/audits/fit-top-retro-gym-sport.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -4000,6 +5316,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-correct.png",
@@ -4016,11 +5396,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -4034,6 +5418,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "white-lolita",
       "sourceFitFile": "docs/superpowers/audits/fit-top-white-lolita.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -4196,6 +5581,70 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
+            "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/white-lolita/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/white-lolita/base/q-companion-correct.png",
@@ -4212,11 +5661,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     }
   ]

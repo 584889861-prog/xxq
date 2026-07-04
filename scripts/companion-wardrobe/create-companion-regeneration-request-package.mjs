@@ -50,6 +50,8 @@ const DIRECT_SOURCE_EXTRACTION_BATCH_SUFFIX = 'direct-source-extraction';
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.';
+const CHINESE_SOURCE_IMAGE_EDIT_COMMAND =
+  '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。';
 const PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND =
   'Open the full-outfit source PNG as the image-edit target, select the character subject plus non-target wardrobe slots, delete only the character subject and non-target regions to transparent alpha, and leave the target wardrobe pixels in place.';
 const TRUE_IMAGE_EDIT_EXECUTION_COMMAND =
@@ -76,6 +78,8 @@ const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All openings and gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
   'In every opening, never add non-source pixels.';
+const BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND =
+  'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.';
 const SOURCE_IMAGE_MISMATCH_COMMAND =
   'If the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
 const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
@@ -141,6 +145,16 @@ const CLEAN_EXTRACTION_NEGATIVE_PROMPT = [
   'no text-to-image fallback',
   'no source-free generation',
   'no source pixel mismatch',
+  'hidden back collar',
+  'rear sleeve cuff',
+  'sleeve tube interior',
+  'inside collar wall',
+  'reverse-side fabric',
+  'complete empty wearable clothing',
+  'standalone clothing',
+  'symmetrical product garment',
+  'filled neck hole',
+  'filled sleeve opening',
 ].join(', ');
 const ITEM_STYLE_CONTRACTS = {
   'retro-gym-sport': [
@@ -160,6 +174,16 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'non-target slot pixels',
   'no source pixel mismatch',
   'no checkerboard preview',
+  'hidden back collar',
+  'rear sleeve cuff',
+  'sleeve tube interior',
+  'inside collar wall',
+  'reverse-side fabric',
+  'complete empty wearable clothing',
+  'standalone clothing',
+  'symmetrical product garment',
+  'filled neck hole',
+  'filled sleeve opening',
 ];
 const SOURCE_PIXEL_POLICY = {
   operationScope: 'alpha-mask-subject-removal-only',
@@ -181,6 +205,8 @@ const SOURCE_IMAGE_EDIT_CONTRACT = {
   preserveSameCoordinatePixels: true,
   sparseSourceCoordinateCutoutRequired: true,
   wearableCompletionAllowed: false,
+  backsideCompletionAllowed: false,
+  completeWearableOutputAllowed: false,
   failWhenTrueSourceImageEditUnsupported: true,
 };
 const SAFETY_PROMPT_BLOCK = [
@@ -593,6 +619,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     'Visible worn garment extraction workflow:',
     'Direct image-to-image source edit task.',
     'Direct image-to-image edit only: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.',
+    CHINESE_SOURCE_IMAGE_EDIT_COMMAND,
     TRUE_IMAGE_EDIT_EXECUTION_COMMAND,
     PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND,
     SOURCE_EDIT_COMMAND,
@@ -619,6 +646,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     'Do not infer any pixels hidden by body, hair, hands, other clothing, or camera angle.',
     TRANSPARENT_OPENING_CUTOUT_COMMAND,
     NO_REVERSE_SIDE_OPENING_COMMAND,
+    BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND,
     'Do not fill transparent holes after removing the character/person subject; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
     'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
     SOURCE_EDIT_UNSUPPORTED_NO_IMAGE_COMMAND,

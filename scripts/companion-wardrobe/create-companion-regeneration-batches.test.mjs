@@ -144,6 +144,10 @@ test('creates draft regeneration batch plans from failed fit queue items', async
     result.batches[0].positivePrompts.thinking,
     /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u,
   );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变/u,
+  );
   assert.match(result.batches[0].positivePrompts.thinking, /source-image-mismatch/u);
   assert.match(result.batches[0].positivePrompts.thinking, /produce no image/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /new full-outfit source generation/u);
@@ -188,6 +192,10 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(
     result.batches[0].positivePrompts.thinking,
     /never draw rear collar rims, rear sleeve rims, inner cuff ellipses, or reverse-side fabric visible through those openings/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing/u,
   );
   assert.match(result.batches[0].positivePrompts.thinking, /removal holes caused by body, skin, hands, hair, or other slots must stay transparent/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors for thinking: bbox-outside-pose-fit, forbidden-skin-pixels/u);

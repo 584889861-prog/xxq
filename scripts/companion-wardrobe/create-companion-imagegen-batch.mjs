@@ -57,11 +57,16 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   standaloneGarmentOutputAllowed: false,
   checkerboardPreviewAllowed: false,
   regenerateClothingStructureAllowed: false,
+  preserveNothingElseChanged: true,
+  backsideCompletionAllowed: false,
+  completeWearableOutputAllowed: false,
 };
 const SOURCE_IMAGE_EDIT_COMPLETION_GUARD_LINES = [
   'Direct image-to-image edit only: remove the character/person subject from the confirmed source image, keep only the already-visible target wardrobe pixels, and change nothing else.',
+  '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。',
   'Sparse source-coordinate cutout is the desired output; transparent holes after subject removal are correct, and every unavailable, occluded, or removed-subject area must stay transparent alpha.',
   'Do not make the cutout look product-ready or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.',
+  'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
   'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.',
 ];
 

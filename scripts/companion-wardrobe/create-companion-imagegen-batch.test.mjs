@@ -73,6 +73,9 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     standaloneGarmentOutputAllowed: false,
     checkerboardPreviewAllowed: false,
     regenerateClothingStructureAllowed: false,
+    preserveNothingElseChanged: true,
+    backsideCompletionAllowed: false,
+    completeWearableOutputAllowed: false,
   });
   assert.equal(typeof batchPlan.negativePrompt, 'string');
   assert.equal(batchPlan.sourceEditPolicy.confirmedSourceImageRequired, true);
@@ -82,7 +85,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.sourceEditPolicy.subjectRemovalOnly, true);
   assert.equal(batchPlan.sourceEditPolicy.sourcePixelPreserving, true);
   assert.equal(batchPlan.sourceEditPolicy.regenerateClothingStructureAllowed, false);
-  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.1');
+  assert.equal(batchPlan.sourceEditPolicy.preserveNothingElseChanged, true);
+  assert.equal(batchPlan.sourceEditPolicy.backsideCompletionAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.completeWearableOutputAllowed, false);
+  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.2');
   assert.match(batchPlan.negativePrompt, /\bbody\b/u);
   assert.equal(Object.keys(batchPlan.outputPaths).length, REQUIRED_POSES.length);
   assert.equal(Object.keys(batchPlan.sourceImagePaths).length, REQUIRED_POSES.length);
@@ -129,6 +135,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(batchPlan.positivePrompts[pose], /Remove the character\/person subject/u);
     assert.match(batchPlan.positivePrompts[pose], /keep only the already-visible target wardrobe pixels/u);
     assert.match(batchPlan.positivePrompts[pose], /change nothing else/u);
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变/u,
+    );
     assert.match(batchPlan.positivePrompts[pose], /Operation type: source-image subject removal only/u);
     assert.match(batchPlan.positivePrompts[pose], /Mask-only edit protocol/u);
     assert.match(
@@ -182,6 +192,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       batchPlan.positivePrompts[pose],
       /If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image/u,
     );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing/u,
+    );
     assert.match(batchPlan.positivePrompts[pose], /Audit labels only/u);
     assert.match(batchPlan.positivePrompts[pose], /do not recolor source pixels/u);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Create an isolated|Prepare an isolated|Generate only/u);
@@ -189,7 +203,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Palette authority:/u);
     assert.doesNotMatch(
       batchPlan.positivePrompts[pose],
-      /complete wearable|style sample|back neckline|back sleeve|rear collar|rear sleeve|inner cuff|reverse-side fabric|regenerate/iu,
+      /style sample|loose reference|regenerate/iu,
     );
     assert.match(batchPlan.hashInputs.positivePromptHashes[pose], /^sha256:[a-f0-9]{64}$/u);
     assert.match(batchPlan.hashInputs.outputPathHashes[pose], /^sha256:[a-f0-9]{64}$/u);
@@ -202,9 +216,19 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.negativePrompt, /no source-free generation/u);
   assert.match(batchPlan.negativePrompt, /no source pixel mismatch/u);
   assert.match(batchPlan.negativePrompt, /checkerboard preview/u);
+  assert.match(batchPlan.negativePrompt, /hidden back collar/u);
+  assert.match(batchPlan.negativePrompt, /rear sleeve cuff/u);
+  assert.match(batchPlan.negativePrompt, /sleeve tube interior/u);
+  assert.match(batchPlan.negativePrompt, /inside collar wall/u);
+  assert.match(batchPlan.negativePrompt, /reverse-side fabric/u);
+  assert.match(batchPlan.negativePrompt, /complete empty wearable clothing/u);
+  assert.match(batchPlan.negativePrompt, /standalone clothing/u);
+  assert.match(batchPlan.negativePrompt, /symmetrical product garment/u);
+  assert.match(batchPlan.negativePrompt, /filled neck hole/u);
+  assert.match(batchPlan.negativePrompt, /filled sleeve opening/u);
   assert.doesNotMatch(
     batchPlan.negativePrompt,
-    /complete wearable|style sample|loose reference|back neckline|back sleeve|rear collar|rear sleeve|inner cuff|reverse-side fabric|regenerated clothing|generated replacement clothing/iu,
+    /style sample|loose reference|regenerated clothing|generated replacement clothing/iu,
   );
   assert.match(batchPlan.hashInputs.negativePromptHash, /^sha256:[a-f0-9]{64}$/u);
   assert.match(batchPlan.batchConfigHash, /^sha256:[a-f0-9]{64}$/u);

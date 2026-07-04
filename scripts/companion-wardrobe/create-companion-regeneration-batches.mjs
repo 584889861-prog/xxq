@@ -57,6 +57,8 @@ const FAILURE_EXIT_CODE = 1;
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
+const CHINESE_SOURCE_IMAGE_EDIT_COMMAND =
+  '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。';
 const MASK_ONLY_EDIT_PROTOCOL_COMMAND =
   'Mask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to design, redraw, complete, or create clothing.';
 const TARGET_PIXELS_ONLY_COMMAND =
@@ -75,6 +77,8 @@ const TRANSPARENT_HOLE_OUTPUT_COMMAND =
   'For neck holes, sleeve holes, armholes, and body-occluded gaps, output transparent alpha, not fabric.';
 const BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND =
   'Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures.';
+const BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND =
+  'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.';
 const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
@@ -845,6 +849,7 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
     'Visible worn garment extraction workflow:',
     'Direct source image edit task.',
     SOURCE_EDIT_COMMAND,
+    CHINESE_SOURCE_IMAGE_EDIT_COMMAND,
     MASK_ONLY_EDIT_PROTOCOL_COMMAND,
     TARGET_PIXELS_ONLY_COMMAND,
     TRUE_IMAGE_EDIT_EXECUTION_COMMAND,
@@ -868,6 +873,7 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
     TRANSPARENT_HOLE_OUTPUT_COMMAND,
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
     BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND,
+    BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND,
     TRANSPARENT_OPENING_CUTOUT_COMMAND,
     NO_REVERSE_SIDE_OPENING_COMMAND,
     'Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
