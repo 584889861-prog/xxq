@@ -139,17 +139,29 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].positivePrompts.thinking, /Remove only the character subject and non-target pixels/u);
   assert.match(result.batches[0].positivePrompts.thinking, /keep every visible garment pixel in its original canvas coordinate/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Do not draw or infer hidden back collar, back sleeve openings/u);
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /never draw rear collar rims, rear sleeve rims, inner cuff ellipses, or reverse-side fabric visible through those openings/u,
+  );
   assert.match(result.batches[0].positivePrompts.thinking, /removal holes caused by body, skin, hands, hair, or other slots must stay transparent/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors for thinking: bbox-outside-pose-fit, forbidden-skin-pixels/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Use the target pose template only as a geometry check; do not CSS-shift/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Create an isolated|Prepare an isolated|Generate only/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Material:/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /style reference|fixing fit/iu);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /coordinate repair|repair coordinates/iu);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /regenerat/iu);
   assert.match(result.batches[0].negativePrompt, /no empty shirt/u);
   assert.match(result.batches[0].negativePrompt, /no back collar/u);
   assert.match(result.batches[0].negativePrompt, /no back sleeve openings/u);
+  assert.match(result.batches[0].negativePrompt, /no rear collar rim/u);
+  assert.match(result.batches[0].negativePrompt, /no inner cuff ellipse/u);
+  assert.match(result.batches[0].negativePrompt, /no reverse-side fabric/u);
   assert.match(result.batches[0].negativePrompt, /no invented occluded fabric/u);
   assert.match(result.batches[0].negativePrompt, /no inpainted garment holes/u);
   assert.match(result.batches[0].negativePrompt, /no filled occlusion holes/u);
@@ -230,6 +242,7 @@ test('keeps retro gym prompt colors tied to the full outfit source pixels', asyn
       rejectionReasons: [
         'idle:garment-proportion mismatch: do not promote this top without regenerating all four pose-specific layers from exact body references.',
         'idle:garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top.',
+        'idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.',
         'all:source layer is extracted from a full outfit and requires coordinate repair; extract native slot-only layers from exact pose base references.',
       ],
     }),
@@ -244,6 +257,7 @@ test('keeps retro gym prompt colors tied to the full outfit source pixels', asyn
   assert.match(idlePrompt, /source-visible dark navy collar, sleeve cuffs, raglan seam lines, and garment shading/u);
   assert.doesNotMatch(idlePrompt, /red crew neck, red sleeve cuffs, and red hem trim/u);
   assert.doesNotMatch(idlePrompt, /white short-sleeve gym shirt with red collar/u);
+  assert.doesNotMatch(idlePrompt, /coordinate repair|repair coordinates/iu);
   assert.doesNotMatch(idlePrompt, /Regenerate the current pose from the template/u);
   assert.doesNotMatch(idlePrompt, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(idlePrompt, /regenerat/iu);
@@ -253,6 +267,31 @@ test('keeps retro gym prompt colors tied to the full outfit source pixels', asyn
   assert.match(idlePrompt, /pose-matched full-outfit source images/u);
   assert.match(idlePrompt, /direct visible garment extraction from/u);
   assert.match(idlePrompt, /full-outfit source image remains the color and pixel authority/u);
+});
+
+test('turns body-action and proportion retry notes into source mismatch rejection guidance', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const result = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture({
+      errorCodes: ['body-action-fit-failed', 'garment-proportion-mismatch'],
+      errorsByPose: {
+        idle: ['body-action-fit-failed', 'garment-proportion-mismatch'],
+      },
+    }),
+    manifest: createManifestFixture(),
+    promptPack,
+    batchDate: '2026-07-04',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+  const idlePrompt = result.batches[0].positivePrompts.idle;
+
+  assert.match(idlePrompt, /source-image-mismatch/u);
+  assert.match(idlePrompt, /must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions/u);
+  assert.doesNotMatch(idlePrompt, /Match this pose action exactly/u);
+  assert.doesNotMatch(idlePrompt, /Correct the garment proportions/u);
+  assert.doesNotMatch(idlePrompt, /reusing a static front-facing garment/u);
+  assert.doesNotMatch(idlePrompt, /bulky sleeves|adult catalog proportions|loose silhouettes/u);
 });
 
 test('uses mapped full outfit source directory for batch image-edit targets', async () => {
@@ -313,6 +352,8 @@ test('writes per-batch files and a parseable summary file', async () => {
 });
 
 function createQueueFixture(overrides = {}) {
+  const errorCodes = overrides.errorCodes ?? ['bbox-outside-pose-fit', 'forbidden-skin-pixels'];
+
   return {
     authorizedGeneratorMode: overrides.authorizedGeneratorMode,
     generatorModeStatus: {
@@ -345,8 +386,8 @@ function createQueueFixture(overrides = {}) {
         slot: 'top',
         itemId: overrides.itemId ?? 'rabbit-sleepwear',
         sourceFitFile: 'docs/superpowers/audits/fit-top-rabbit-sleepwear.json',
-        errorCodes: ['bbox-outside-pose-fit', 'forbidden-skin-pixels'],
-        errorsByPose: {
+        errorCodes,
+        errorsByPose: overrides.errorsByPose ?? {
           idle: ['forbidden-skin-pixels'],
           correct: ['forbidden-skin-pixels'],
           cheer: ['forbidden-skin-pixels'],

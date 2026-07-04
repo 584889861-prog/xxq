@@ -80,6 +80,18 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.batchConfigHash, /^sha256:[a-f0-9]{64}$/u);
 });
 
+test('keeps slot guidance extraction-only instead of backside generation cues', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const slotGuidanceText = Object.values(promptPack.slots)
+    .flatMap((slotDefinition) => slotDefinition.promptFocus ?? [])
+    .join('\n');
+
+  assert.match(slotGuidanceText, /preserve only source-visible/u);
+  assert.doesNotMatch(slotGuidanceText, /back garment panel behind torso/u);
+  assert.doesNotMatch(slotGuidanceText, /rear cape, hood, or ribbon perspective/u);
+  assert.doesNotMatch(slotGuidanceText, /torso perspective and fabric details/u);
+});
+
 test('rejects slot values that do not exist in the prompt pack', async () => {
   const promptPack = await loadCompanionImagegenPromptPack();
 

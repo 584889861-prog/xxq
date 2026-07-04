@@ -230,6 +230,14 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /The source image is the pixel authority for the visible worn garment/u);
   assert.match(cheerTask.positivePrompt, /Keep the currently visible worn garment pixels unchanged/u);
   assert.match(cheerTask.positivePrompt, /Do not draw or infer hidden back collar, back sleeve openings/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /never draw rear collar rims, rear sleeve rims, inner cuff ellipses, or reverse-side fabric visible through those openings/u,
+  );
   assert.match(cheerTask.positivePrompt, /Do not inpaint garment-shaped holes/u);
   assert.match(cheerTask.positivePrompt, /Remove the character subject pixels/u);
   assert.match(cheerTask.positivePrompt, /source-image-mismatch/u);
@@ -242,16 +250,28 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.doesNotMatch(cheerTask.positivePrompt, /Create an isolated|Prepare an isolated|Generate only/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Material:/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /style reference|fixing fit/iu);
+  assert.doesNotMatch(cheerTask.positivePrompt, /coordinate repair|repair coordinates/iu);
   assert.doesNotMatch(cheerTask.positivePrompt, /first create a full-outfit pose-match draft/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /full-outfit source only changes UI effects or reaction marks/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Slot-only target: generate only/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /pose base references/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /regenerat/iu);
+  assert.match(
+    cheerTask.positivePrompt,
+    /must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions/u,
+  );
+  assert.doesNotMatch(cheerTask.positivePrompt, /Match this pose action exactly/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /Correct the garment proportions/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /reusing a static front-facing garment/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /bulky sleeves|adult catalog proportions|loose silhouettes/u);
   assert.ok(cheerTask.postGenerationPipeline.includes('reject if full-outfit source is not pose-matched before image-to-image extraction'));
   assert.match(cheerTask.negativePrompt, /no standalone clothing/u);
   assert.match(cheerTask.negativePrompt, /no empty shirt/u);
   assert.match(cheerTask.negativePrompt, /no back collar/u);
+  assert.match(cheerTask.negativePrompt, /no rear collar rim/u);
+  assert.match(cheerTask.negativePrompt, /no inner cuff ellipse/u);
+  assert.match(cheerTask.negativePrompt, /no reverse-side fabric/u);
   assert.match(cheerTask.negativePrompt, /no pose-match draft/u);
   assert.match(cheerTask.negativePrompt, /no invented occluded fabric/u);
   assert.match(cheerTask.negativePrompt, /no inpainted garment holes/u);

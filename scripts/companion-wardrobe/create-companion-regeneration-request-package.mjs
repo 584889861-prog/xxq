@@ -45,8 +45,14 @@ const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, or reinterpret the clothing.';
+const TRANSPARENT_OPENING_CUTOUT_COMMAND =
+  'All collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
+const NO_REVERSE_SIDE_OPENING_COMMAND =
+  'In every opening, never draw rear collar rims, rear sleeve rims, inner cuff ellipses, or reverse-side fabric visible through those openings; also no inner collar walls or underside cloth.';
 const SOURCE_IMAGE_MISMATCH_COMMAND =
   'If the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
+const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
+  'If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions.';
 const SAFE_BODY_REFERENCE_POLICY = {
   policyId: 'neutral-opaque-base-reference-v1',
   poseAuthority: 'neutral-opaque-base-art',
@@ -97,6 +103,12 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no generated replacement clothing',
   'no back collar',
   'no back sleeve openings',
+  'no rear collar rim',
+  'no rear sleeve rim',
+  'no inner cuff ellipse',
+  'no inner collar wall',
+  'no underside cloth',
+  'no reverse-side fabric',
   'no hidden garment reconstruction',
   'no inferred clothing backside',
   'no invented occluded fabric',
@@ -419,12 +431,15 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
     'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
     `The extraction target must already match this target pose action and template body. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
+    SOURCE_MISMATCH_FIT_REJECTION_NOTE,
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
     'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
     NO_NEW_GARMENT_PIXELS_COMMAND,
     'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
+    TRANSPARENT_OPENING_CUTOUT_COMMAND,
+    NO_REVERSE_SIDE_OPENING_COMMAND,
     'Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
     'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
   ];
@@ -530,6 +545,11 @@ function normalizePositivePromptForExtraction(positivePrompt) {
     .replace(/\bregenerated\b/gu, 'extracted')
     .replace(/\bstyle reference\b/giu, 'audit warning')
     .replace(/\bfixing fit\b/giu, 'correcting extraction audit')
+    .replace(
+      /\brequires coordinate repair\b/giu,
+      'was rejected for coordinate mismatch; current task must only extract from a pose-matched full-outfit source or reject with source-image-mismatch',
+    )
+    .replace(/\bcoordinate repair\b/giu, 'coordinate mismatch')
     .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images')
     .replace(/\bexact pose base references\b/gu, 'pose-matched full-outfit source images')
     .replace(/\bpose base references\b/gu, 'pose-matched full-outfit source images')
