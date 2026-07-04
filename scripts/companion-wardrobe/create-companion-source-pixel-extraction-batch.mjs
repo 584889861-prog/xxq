@@ -44,15 +44,23 @@ const SKIN_BLUE_MAXIMUM = 235;
 const SKIN_RED_BLUE_MINIMUM_DIFFERENCE = 18;
 const APPROVED_FOR_PRODUCTION_COPY_STATUS = 'approved-for-production-copy';
 const SOURCE_VISIBLE_FRAGMENT_PASS_STATUS = 'source-visible-fragment-pass';
+const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const MISSING_REQUIRED_ANCHOR_COVERAGE_CODE = 'missing-required-anchor-coverage';
-const SUCCESSFUL_BATCH_STATUSES = new Set(['pass', SOURCE_VISIBLE_FRAGMENT_PASS_STATUS]);
-const REQUIRED_REVIEW_SEMANTIC_CHECKS = [
+const SUCCESSFUL_BATCH_STATUSES = new Set(['pass', SOURCE_VISIBLE_FRAGMENT_PASS_STATUS, REJECTED_REGENERATE_STATUS]);
+const TOP_REVIEW_SEMANTIC_CHECKS = [
   'frontFacingTop',
   'noBackCollarVisible',
   'noBackSleeveCuffVisible',
   'noSkinRemnants',
   'noBottomSlotContamination',
 ];
+const DEFAULT_REVIEW_SEMANTIC_CHECKS = [
+  'noSkinRemnants',
+  'noNonTargetSlotContamination',
+];
+const SLOT_REVIEW_SEMANTIC_CHECKS = {
+  top: TOP_REVIEW_SEMANTIC_CHECKS,
+};
 
 export async function runCompanionSourcePixelExtractionBatch({
   projectRoot = PROJECT_ROOT,
@@ -129,6 +137,7 @@ export async function runCompanionSourcePixelExtractionBatch({
     recipe,
     slot: recipe.slot,
   });
+  const requiredReviewSemanticChecks = resolveRequiredReviewSemanticChecks(recipe);
   const semanticGate = await createSemanticGateResult({
     outputLayers,
     projectRoot: resolvedProjectRoot,
@@ -141,6 +150,7 @@ export async function runCompanionSourcePixelExtractionBatch({
     outputLayers,
     projectRoot: resolvedProjectRoot,
     recipe,
+    requiredReviewSemanticChecks,
     semanticGate,
     sourceVisibleFragmentGate,
   });
@@ -157,9 +167,10 @@ export async function runCompanionSourcePixelExtractionBatch({
     reviewGate.status === 'pass' &&
     reviewGate.decision?.status === SOURCE_VISIBLE_FRAGMENT_PASS_STATUS
   );
+  const rejectedRegenerateReady = reviewGate.status === REJECTED_REGENERATE_STATUS;
   const status = productionCopyReady
     ? 'pass'
-    : (sourceVisibleFragmentReady ? SOURCE_VISIBLE_FRAGMENT_PASS_STATUS : 'fail');
+    : (sourceVisibleFragmentReady ? SOURCE_VISIBLE_FRAGMENT_PASS_STATUS : (rejectedRegenerateReady ? REJECTED_REGENERATE_STATUS : 'fail'));
   const summary = {
     schemaVersion: 1,
     generatedAt,
@@ -178,6 +189,7 @@ export async function runCompanionSourcePixelExtractionBatch({
     sourceVisibleFragmentGate,
     semanticGate,
     reviewGate,
+    requiredReviewSemanticChecks,
     sourcePixelPreserving: true,
     productionCopyAllowed: productionCopyReady && reviewGate.productionCopyAllowed === true,
   };
@@ -194,6 +206,7 @@ async function createReviewGateResult({
   outputLayers,
   projectRoot,
   recipe,
+  requiredReviewSemanticChecks,
   semanticGate,
   sourceVisibleFragmentGate,
 }) {
@@ -226,12 +239,17 @@ async function createReviewGateResult({
     projectRoot,
     recipe,
     reviewDocument,
+    requiredReviewSemanticChecks,
     semanticGate,
     sourceVisibleFragmentGate,
   });
 
+  const reviewGateStatus = errors.length > 0
+    ? 'fail'
+    : (reviewDocument.status === REJECTED_REGENERATE_STATUS ? REJECTED_REGENERATE_STATUS : 'pass');
+
   return {
-    status: errors.length === 0 ? 'pass' : 'fail',
+    status: reviewGateStatus,
     reviewPath: reviewPathRelative,
     productionCopyAllowed: reviewDocument.productionCopyAllowed === true,
     decision: {
@@ -279,6 +297,7 @@ async function validateReviewDocument({
   projectRoot,
   recipe,
   reviewDocument,
+  requiredReviewSemanticChecks,
   semanticGate,
   sourceVisibleFragmentGate,
 }) {
@@ -306,8 +325,21 @@ async function validateReviewDocument({
       outputLayers,
       projectRoot,
       reviewDocument,
+      requiredReviewSemanticChecks,
       semanticGate,
       sourceVisibleFragmentGate,
+    });
+  }
+
+  if (reviewDocument.status === REJECTED_REGENERATE_STATUS) {
+    return validateRejectedRegenerateReviewDocument({
+      fitResult,
+      outputDirectory,
+      outputLayers,
+      projectRoot,
+      requiredReviewSemanticChecks,
+      reviewDocument,
+      semanticGate,
     });
   }
 
@@ -353,7 +385,10 @@ async function validateReviewDocument({
     projectRoot,
     reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath,
   }));
-  errors.push(...validateReviewSemanticChecks(reviewDocument.semanticChecks));
+  errors.push(...validateReviewSemanticChecks({
+    requiredReviewSemanticChecks,
+    semanticChecks: reviewDocument.semanticChecks,
+  }));
 
   if (!Array.isArray(reviewDocument.blockingFindings)) {
     errors.push({
@@ -370,11 +405,78 @@ async function validateReviewDocument({
   return errors;
 }
 
+async function validateRejectedRegenerateReviewDocument({
+  fitResult,
+  outputDirectory,
+  outputLayers,
+  projectRoot,
+  requiredReviewSemanticChecks,
+  reviewDocument,
+  semanticGate,
+}) {
+  const errors = [];
+
+  if (reviewDocument.productionCopyAllowed !== false) {
+    errors.push({
+      code: 'source-pixel-rejected-review-production-copy-must-be-false',
+      message: 'rejected-regenerate review productionCopyAllowed must be false',
+    });
+  }
+
+  if (reviewDocument.fitGateStatus !== fitResult.status) {
+    errors.push({
+      code: 'source-pixel-rejected-review-fit-gate-mismatch',
+      message: `rejected-regenerate review fitGateStatus must match current fit status ${fitResult.status}`,
+    });
+  }
+
+  if (reviewDocument.semanticGateStatus !== semanticGate.status) {
+    errors.push({
+      code: 'source-pixel-rejected-review-semantic-gate-mismatch',
+      message: `rejected-regenerate review semanticGateStatus must match current semantic status ${semanticGate.status}`,
+    });
+  }
+
+  const checkedPoses = Array.isArray(reviewDocument.checkedPoses) ? reviewDocument.checkedPoses : [];
+  const missingCheckedPoses = Object.keys(outputLayers).filter((pose) => !checkedPoses.includes(pose));
+  if (missingCheckedPoses.length > 0) {
+    errors.push({
+      code: 'source-pixel-rejected-review-poses-incomplete',
+      message: `rejected-regenerate review checkedPoses missing: ${missingCheckedPoses.join(',')}`,
+    });
+  }
+
+  errors.push(...await validateReviewContactSheet({
+    outputDirectory,
+    projectRoot,
+    reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath,
+  }));
+  errors.push(...validateRejectedReviewSemanticChecks({
+    requiredReviewSemanticChecks,
+    semanticChecks: reviewDocument.semanticChecks,
+  }));
+
+  if (!Array.isArray(reviewDocument.blockingFindings)) {
+    errors.push({
+      code: 'source-pixel-rejected-review-blocking-findings-invalid',
+      message: 'rejected-regenerate review blockingFindings must be an array',
+    });
+  } else if (reviewDocument.blockingFindings.length === 0) {
+    errors.push({
+      code: 'source-pixel-rejected-review-blocking-findings-missing',
+      message: 'rejected-regenerate review must include at least one blocking finding',
+    });
+  }
+
+  return errors;
+}
+
 async function validateSourceVisibleFragmentReviewDocument({
   outputDirectory,
   outputLayers,
   projectRoot,
   reviewDocument,
+  requiredReviewSemanticChecks,
   semanticGate,
   sourceVisibleFragmentGate,
 }) {
@@ -425,7 +527,10 @@ async function validateSourceVisibleFragmentReviewDocument({
     projectRoot,
     reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath,
   }));
-  errors.push(...validateReviewSemanticChecks(reviewDocument.semanticChecks));
+  errors.push(...validateReviewSemanticChecks({
+    requiredReviewSemanticChecks,
+    semanticChecks: reviewDocument.semanticChecks,
+  }));
 
   if (!Array.isArray(reviewDocument.blockingFindings)) {
     errors.push({
@@ -591,7 +696,27 @@ async function fileExists(filePath) {
   }
 }
 
-function validateReviewSemanticChecks(semanticChecks) {
+function resolveRequiredReviewSemanticChecks(recipe) {
+  if (recipe.requiredReviewSemanticChecks !== undefined) {
+    const requiredReviewSemanticChecks = normalizeOptionalStringList(
+      recipe.requiredReviewSemanticChecks,
+      'recipe.requiredReviewSemanticChecks',
+    );
+
+    if (requiredReviewSemanticChecks.length === 0) {
+      throw new Error('recipe.requiredReviewSemanticChecks must contain at least one semantic check when provided');
+    }
+
+    return requiredReviewSemanticChecks;
+  }
+
+  return SLOT_REVIEW_SEMANTIC_CHECKS[recipe.slot] ?? DEFAULT_REVIEW_SEMANTIC_CHECKS;
+}
+
+function validateReviewSemanticChecks({
+  requiredReviewSemanticChecks,
+  semanticChecks,
+}) {
   if (!isPlainObject(semanticChecks)) {
     return [
       {
@@ -601,11 +726,32 @@ function validateReviewSemanticChecks(semanticChecks) {
     ];
   }
 
-  return REQUIRED_REVIEW_SEMANTIC_CHECKS
+  return requiredReviewSemanticChecks
     .filter((semanticCheckName) => semanticChecks[semanticCheckName] !== 'pass')
     .map((semanticCheckName) => ({
       code: 'source-pixel-review-semantic-check-not-pass',
       message: `review semanticChecks.${semanticCheckName} must be pass`,
+    }));
+}
+
+function validateRejectedReviewSemanticChecks({
+  requiredReviewSemanticChecks,
+  semanticChecks,
+}) {
+  if (!isPlainObject(semanticChecks)) {
+    return [
+      {
+        code: 'source-pixel-rejected-review-semantic-checks-missing',
+        message: 'rejected-regenerate review semanticChecks object is required',
+      },
+    ];
+  }
+
+  return requiredReviewSemanticChecks
+    .filter((semanticCheckName) => typeof semanticChecks[semanticCheckName] !== 'string')
+    .map((semanticCheckName) => ({
+      code: 'source-pixel-rejected-review-semantic-check-missing',
+      message: `rejected-regenerate review semanticChecks.${semanticCheckName} must be recorded`,
     }));
 }
 

@@ -150,6 +150,166 @@ test('passes only after a source-pixel extraction has a complete approved review
   assert.equal(summary.productionCopyAllowed, true);
 });
 
+test('uses recipe-specific review semantic checks for non-top source-pixel extraction', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-shoes-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'shoes-white-sneakers.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'shoes-white-sneakers-approved');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createShoesSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await mkdir(outputDirectory, { recursive: true });
+  await writeFile(
+    path.join(outputDirectory, 'contact-sheet.png'),
+    createPngBuffer({
+      width: 1,
+      height: 1,
+      pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+    }),
+  );
+  await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+    schemaVersion: 1,
+    batchId: 'shoes-white-sneakers-approved',
+    status: 'approved-for-production-copy',
+    productionCopyAllowed: true,
+    fitGateStatus: 'pass',
+    semanticGateStatus: 'pass',
+    checkedPoses: REQUIRED_POSES,
+    reviewedContactSheetPath: 'audits/shoes-white-sneakers-approved/contact-sheet.png',
+    semanticChecks: {
+      noSkinRemnants: 'pass',
+      noLegwearContamination: 'pass',
+      noFloorShadow: 'pass',
+    },
+    blockingFindings: [],
+  });
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'shoes-white-sneakers-approved',
+    slot: 'shoes',
+    itemId: 'white-sneakers',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/shoes-white-sneakers-approved',
+    profile: null,
+    includeRgbRanges: ['shoe-white:235,255,235,255,235,255'],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,840,660,980'])),
+    requiredReviewSemanticChecks: [
+      'noSkinRemnants',
+      'noLegwearContamination',
+      'noFloorShadow',
+    ],
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.slot, 'shoes');
+  assert.deepEqual(summary.requiredReviewSemanticChecks, [
+    'noSkinRemnants',
+    'noLegwearContamination',
+    'noFloorShadow',
+  ]);
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'pass');
+  assert.equal(summary.reviewGate.status, 'pass');
+  assert.equal(summary.productionCopyAllowed, true);
+});
+
+test('records a complete rejected-regenerate source-pixel review without production copy', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-rejected-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'shoes-rejected.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'shoes-rejected');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createShoesSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await mkdir(outputDirectory, { recursive: true });
+  await writeFile(
+    path.join(outputDirectory, 'contact-sheet.png'),
+    createPngBuffer({
+      width: 1,
+      height: 1,
+      pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+    }),
+  );
+  await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+    schemaVersion: 1,
+    batchId: 'shoes-rejected',
+    status: 'rejected-regenerate',
+    productionCopyAllowed: false,
+    fitGateStatus: 'pass',
+    semanticGateStatus: 'pass',
+    checkedPoses: REQUIRED_POSES,
+    reviewedContactSheetPath: 'audits/shoes-rejected/contact-sheet.png',
+    semanticChecks: {
+      noSkinRemnants: 'pass',
+      noLegwearContamination: 'pass',
+      noBodyLineArtRemnants: 'fail',
+    },
+    blockingFindings: [
+      {
+        code: 'body-line-art-remnants',
+        severity: 'P1',
+        poses: ['idle'],
+        message: 'source-pixel extraction kept non-target body line art',
+      },
+    ],
+  });
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'shoes-rejected',
+    slot: 'shoes',
+    itemId: 'white-sneakers',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/shoes-rejected',
+    profile: null,
+    includeRgbRanges: ['shoe-white:235,255,235,255,235,255'],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,840,660,980'])),
+    requiredReviewSemanticChecks: [
+      'noSkinRemnants',
+      'noLegwearContamination',
+      'noBodyLineArtRemnants',
+    ],
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.status, 'rejected-regenerate');
+  assert.equal(summary.reviewGate.status, 'rejected-regenerate');
+  assert.equal(summary.reviewGate.productionCopyAllowed, false);
+  assert.equal(summary.reviewGate.errors.length, 0);
+  assert.equal(summary.reviewGate.decision.status, 'rejected-regenerate');
+  assert.equal(summary.productionCopyAllowed, false);
+
+  const { stdout } = await execFileAsync(process.execPath, [
+    SCRIPT_PATH,
+    '--recipe',
+    recipePath,
+    '--project-root',
+    temporaryProjectRoot,
+  ]);
+  assert.match(stdout, /"status": "rejected-regenerate"/u);
+});
+
 test('accepts a reviewed source-visible top fragment with an explicitly optional covered waist anchor', async () => {
   const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-fragment-'));
   const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-visible-fragment.json');
@@ -405,6 +565,10 @@ async function createManifestFixture(projectRoot) {
           handRight: { x: 714, y: 700 },
           kneeLeft: { x: 455, y: 792 },
           kneeRight: { x: 568, y: 792 },
+          ankleLeft: { x: 448, y: 878 },
+          ankleRight: { x: 576, y: 878 },
+          footLeft: { x: 440, y: 922 },
+          footRight: { x: 584, y: 922 },
         },
       ]),
     ),
@@ -452,6 +616,36 @@ async function createSourceFixture({
       rgba: [18, 39, 104, 255],
     });
   }
+
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, createPngBuffer({
+    width: CANVAS_SIZE,
+    height: CANVAS_SIZE,
+    pixels,
+  }));
+}
+
+async function createShoesSourceFixture({
+  filePath,
+}) {
+  const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
+
+  fillRectangle({
+    pixels,
+    left: 408,
+    top: 890,
+    rightExclusive: 474,
+    bottomExclusive: 948,
+    rgba: [246, 246, 246, 255],
+  });
+  fillRectangle({
+    pixels,
+    left: 550,
+    top: 890,
+    rightExclusive: 616,
+    bottomExclusive: 948,
+    rgba: [246, 246, 246, 255],
+  });
 
   await mkdir(path.dirname(filePath), { recursive: true });
   await writeFile(filePath, createPngBuffer({
