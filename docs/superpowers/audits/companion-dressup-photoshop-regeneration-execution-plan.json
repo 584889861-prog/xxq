@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T05:38:24.298Z",
+  "generatedAt": "2026-07-04T06:44:58.514Z",
   "status": "locked",
   "authorizedGeneratorMode": null,
   "generationLock": {
@@ -13,11 +13,30 @@
       "manifest-approval"
     ]
   },
-  "totalBatchCount": 1,
+  "totalBatchCount": 2,
   "executableTaskCount": 0,
-  "lockedItemCount": 1,
+  "lockedItemCount": 2,
   "executableTasks": [],
   "lockedItems": [
+    {
+      "batchId": "2026-07-04-top-retro-garden-regenerate-v001",
+      "slot": "top",
+      "itemId": "retro-garden",
+      "failedPoses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+      "blockedActions": [
+        "built-in-image-gen-retry",
+        "production-copy",
+        "manifest-approval"
+      ],
+      "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold"
+    },
     {
       "batchId": "2026-07-04-top-retro-gym-sport-regenerate-v001",
       "slot": "top",

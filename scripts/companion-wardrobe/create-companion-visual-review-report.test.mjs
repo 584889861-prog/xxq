@@ -143,6 +143,44 @@ test('turns rejected visual review evidence into regeneration state', () => {
   assert.deepEqual(report.items[0].blockers, ['body-action-fit-failed']);
 });
 
+test('keeps existing evidence-only pass items when the current queue only contains new pending items', () => {
+  const queue = {
+    generatedAt: '2026-07-04T00:00:00.000Z',
+    requiredViewports: ['1920x1080', '390x844'],
+    items: [
+      {
+        reviewId: 'top-retry-top-visual-review',
+        itemId: 'retry-top',
+        slot: 'top',
+        label: '待重审上衣',
+        checks: [
+          'body-action-fit: four poses match the current body silhouette and action anchors',
+        ],
+      },
+    ],
+  };
+  const report = createCompanionVisualReviewReport({
+    queue,
+    evidence: {
+      items: [
+        createEvidenceFixture({
+          queue: createQueueFixture(),
+          finalDecision: 'pass',
+        }),
+      ],
+    },
+  });
+
+  const passedEvidenceItem = report.items.find((item) => item.itemId === 'school-q');
+  const pendingQueueItem = report.items.find((item) => item.itemId === 'retry-top');
+
+  assert.equal(report.totalReviewItemCount, 2);
+  assert.equal(report.passItemCount, 1);
+  assert.equal(report.pendingItemCount, 1);
+  assert.equal(passedEvidenceItem.status, 'pass');
+  assert.equal(pendingQueueItem.status, 'pending');
+});
+
 test('accepts complete rejected evidence without pass-only screenshots and checks', () => {
   const report = createCompanionVisualReviewReport({
     queue: createQueueFixture(),

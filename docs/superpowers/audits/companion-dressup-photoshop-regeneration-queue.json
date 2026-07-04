@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-04T05:38:23.798Z",
-  "sourceEvidenceGeneratedAt": "2026-07-04T05:24:16.065Z",
+  "generatedAt": "2026-07-04T06:43:07.942Z",
+  "sourceEvidenceGeneratedAt": "2026-07-04T06:40:27.492Z",
   "stateMachine": [
     "candidate",
     "generated",
@@ -63,21 +63,57 @@
           "forbidden-skin-pixels",
           "missing-alpha-channel"
         ]
-      },
-      {
-        "file": "docs/superpowers/audits/imagegen-failed-candidates/2026-07-04-top-retro-gym-sport-cheer-v002/imagegen-candidate-review.json",
-        "status": "fail",
-        "checkedPoseCount": 1,
-        "errorCodes": [
-          "canvas-size-mismatch",
-          "missing-alpha-channel"
-        ]
       }
     ]
   },
   "authorizedGeneratorMode": null,
-  "totalRetryCount": 1,
+  "totalRetryCount": 2,
   "retryItems": [
+    {
+      "slot": "top",
+      "itemId": "retro-garden",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "body-action-fit-failed",
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch",
+          "body-action-fit-failed"
+        ],
+        "correct": [
+          "garment-proportion-mismatch",
+          "body-action-fit-failed"
+        ],
+        "cheer": [
+          "body-action-fit-failed"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch",
+          "body-action-fit-failed"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 129.304% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate -4px x -46.5px.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 133.9623% x 127.5304%.",
+        "correct:photoshop transform exceeds strict visual tolerance: translate -9px x -35px.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate -15.5px x -45.5px.",
+        "idle:body-action-fit failed: shoulder width and neckline sit above the body; sleeve openings do not wrap the idle arms.",
+        "correct:body-action-fit failed: raised-arm sleeve and shoulder seam detach from the torso; cuff floats outside the arm anchor.",
+        "cheer:body-action-fit failed: raised-left-arm sleeve is detached; neckline and bodice flatten over the chest action.",
+        "thinking:body-action-fit failed: hand-to-mouth pose is hidden by an oversized collar and sleeve; right sleeve drifts from the arm.",
+        "all:source layer is extracted from a full outfit and requires coordinate repair; regenerate native slot-only layers from exact pose base references."
+      ]
+    },
     {
       "slot": "top",
       "itemId": "retro-gym-sport",

@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
 import { normalizeWardrobeManifestDocument } from '../manifest';
 import { createWardrobePanelOptions } from '../panelOptions';
 import type { WardrobeManifest } from '../types';
+
+const PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';
+const REAL_WARDROBE_MANIFEST_PATH = path.join(
+  process.cwd(),
+  'apps/web/public/live2d/study-companion/wardrobe-manifest.json',
+);
 
 const PANEL_SUPPORTED_SLOT_IDS = [
   'hair',
@@ -223,5 +231,30 @@ describe('createWardrobePanelOptions', () => {
 
     expect(emptyPanelOptions).toEqual([]);
     expect(createWardrobePanelOptions(unknownSlotManifest)).toEqual([]);
+  });
+
+  it('keeps every real manifest panel option backed by approved production PNG parts', () => {
+    const realManifest = normalizeWardrobeManifestDocument(
+      JSON.parse(readFileSync(REAL_WARDROBE_MANIFEST_PATH, 'utf8')),
+    );
+    const visibleItemIds = createWardrobePanelOptions(realManifest)
+      .flatMap((slotGroup) => slotGroup.options)
+      .map((panelOption) => panelOption.itemId);
+    const realItemsById = new Map(realManifest.items.map((wardrobeItem) => [wardrobeItem.id, wardrobeItem]));
+
+    expect(visibleItemIds.length).toBeGreaterThan(0);
+    for (const visibleItemId of visibleItemIds) {
+      const wardrobeItem = realItemsById.get(visibleItemId);
+
+      expect(wardrobeItem).toMatchObject({
+        sourceMode: 'production-png',
+        approvalStatus: 'approved',
+        approvedForMixAndMatch: true,
+      });
+      expect(wardrobeItem?.parts.length).toBeGreaterThan(0);
+      expect(wardrobeItem?.parts.every((part) =>
+        part.imagePattern?.startsWith(PRODUCTION_LAYER_PATH_PREFIX),
+      )).toBe(true);
+    }
   });
 });

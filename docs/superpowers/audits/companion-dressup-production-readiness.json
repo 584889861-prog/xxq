@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T06:11:01.896Z",
+  "generatedAt": "2026-07-04T06:52:01.627Z",
   "totalItemCount": 44,
   "readyItemIds": [
     "pink-sailor",
@@ -57,7 +57,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -68,7 +68,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -118,19 +118,21 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-rejected-regenerate",
         "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
+        "manifest-not-production-approved",
+        "imagegen-candidate-failed-hard-gate:cheer",
+        "imagegen-candidate-production-copy-blocked:cheer"
       ],
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
         "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "productionFiles": {}
     },
     {
@@ -140,7 +142,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -150,7 +152,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -182,7 +184,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -192,7 +194,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -222,7 +224,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -232,7 +234,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -374,7 +376,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -384,7 +386,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -394,7 +396,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -404,7 +406,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -434,7 +436,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -444,7 +446,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -536,7 +538,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -546,7 +548,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -732,7 +734,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -742,7 +744,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -752,7 +754,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -762,7 +764,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -772,7 +774,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -782,7 +784,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -792,7 +794,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -802,7 +804,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -812,7 +814,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -822,7 +824,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -832,7 +834,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -842,7 +844,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -852,7 +854,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -862,7 +864,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -872,7 +874,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -882,7 +884,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -892,7 +894,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -902,7 +904,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {
@@ -912,7 +914,7 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-missing",
+        "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -922,7 +924,7 @@
       },
       "fitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
+      "visualReviewStatus": "pending",
       "productionFiles": {}
     },
     {

@@ -73,6 +73,9 @@ const ITEM_STYLE_CONTRACTS = {
     'Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
   ],
 };
+const ITEM_FULL_OUTFIT_REFERENCE_IDS = {
+  'retro-garden': 'retro-garden-dress',
+};
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
   'Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.',
@@ -305,6 +308,7 @@ function createReferenceImages({
 }) {
   const slot = batchDocument.slot;
   const itemId = batchDocument.itemId ?? batchDocument.item;
+  const fullOutfitReferenceId = ITEM_FULL_OUTFIT_REFERENCE_IDS[itemId] ?? itemId;
   const references = [
     {
       role: 'pose-template-base-art',
@@ -317,7 +321,7 @@ function createReferenceImages({
     },
     {
       role: 'full-outfit-texture-style-reference',
-      path: `apps/web/public/live2d/study-companion/outfits/${itemId}/q-companion-${pose}.png`,
+      path: `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
       required: false,
       usage: 'merged outfit source for Photoshop extraction and generator texture/style reference only; do not copy body, skin, face, or geometry from this image',
       geometryAuthority: false,

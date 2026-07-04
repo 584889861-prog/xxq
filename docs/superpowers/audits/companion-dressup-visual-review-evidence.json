@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-04T05:24:16.065Z",
+  "generatedAt": "2026-07-04T06:40:27.492Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
-  "totalEvidenceItemCount": 25,
+  "totalEvidenceItemCount": 26,
   "contactSheet": "docs/superpowers/audits/companion-dressup-visual-contact-sheet.html",
   "requiredViewports": [
     "1920x1080",
@@ -359,6 +359,42 @@
       "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer"
     },
     {
+      "itemId": "retro-garden",
+      "finalDecision": "rejected-regenerate",
+      "reviewer": "Codex Photoshop Workbench",
+      "reviewedAt": "2026-07-04T06:39:45.812Z",
+      "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/review/q-companion-cheer-overlay.png",
+      "browserScreenshots": {},
+      "checks": {
+        "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
+      },
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 129.304% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate -4px x -46.5px.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 133.9623% x 127.5304%.",
+        "correct:photoshop transform exceeds strict visual tolerance: translate -9px x -35px.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate -15.5px x -45.5px.",
+        "idle:body-action-fit failed: shoulder width and neckline sit above the body; sleeve openings do not wrap the idle arms.",
+        "correct:body-action-fit failed: raised-arm sleeve and shoulder seam detach from the torso; cuff floats outside the arm anchor.",
+        "cheer:body-action-fit failed: raised-left-arm sleeve is detached; neckline and bodice flatten over the chest action.",
+        "thinking:body-action-fit failed: hand-to-mouth pose is hidden by an oversized collar and sleeve; right sleeve drifts from the arm.",
+        "all:source layer is extracted from a full outfit and requires coordinate repair; regenerate native slot-only layers from exact pose base references."
+      ],
+      "notes": "Photoshop workbench decision: rejected-regenerate; fit gate: pass.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 129.304% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -4px x -46.5px.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 133.9623% x 127.5304%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate -9px x -35px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -15.5px x -45.5px.\nP1 idle: body-action-fit failed: shoulder width and neckline sit above the body; sleeve openings do not wrap the idle arms.\nP1 correct: body-action-fit failed: raised-arm sleeve and shoulder seam detach from the torso; cuff floats outside the arm anchor.\nP1 cheer: body-action-fit failed: raised-left-arm sleeve is detached; neckline and bodice flatten over the chest action.\nP1 thinking: body-action-fit failed: hand-to-mouth pose is hidden by an oversized collar and sleeve; right sleeve drifts from the arm.\nP1 all: source layer is extracted from a full outfit and requires coordinate repair; regenerate native slot-only layers from exact pose base references.",
+      "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
+      "photoshopFitAfterPath": null,
+      "photoshopProcessedLayerDirectory": "apps/web/public/live2d/study-companion/layers-photoshop/top/retro-garden"
+    },
+    {
       "itemId": "retro-gym-sport",
       "finalDecision": "rejected-regenerate",
       "reviewer": "Codex Photoshop Workbench",
@@ -608,7 +644,7 @@
   ],
   "importedPhotoshopDecisionCount": 1,
   "importedPhotoshopDecisionPaths": [
-    "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json"
+    "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json"
   ],
   "productionIntakeItemIds": [
     "black-choker",

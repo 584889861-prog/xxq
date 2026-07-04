@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-07-04T05:51:09.057Z",
-  "sourceQueueGeneratedAt": "2026-07-04T05:38:23.798Z",
-  "totalBatchCount": 1,
+  "generatedAt": "2026-07-04T06:44:27.851Z",
+  "sourceQueueGeneratedAt": "2026-07-04T06:43:07.942Z",
+  "totalBatchCount": 2,
   "generatorModeStatus": {
     "builtInImageGen": "blocked-by-generator-output-spec",
     "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
@@ -55,15 +55,6 @@
           "forbidden-skin-pixels",
           "missing-alpha-channel"
         ]
-      },
-      {
-        "file": "docs/superpowers/audits/imagegen-failed-candidates/2026-07-04-top-retro-gym-sport-cheer-v002/imagegen-candidate-review.json",
-        "status": "fail",
-        "checkedPoseCount": 1,
-        "errorCodes": [
-          "canvas-size-mismatch",
-          "missing-alpha-channel"
-        ]
       }
     ],
     "retryEscalation": {
@@ -106,6 +97,57 @@
     ]
   },
   "batches": [
+    {
+      "batchId": "2026-07-04-top-retro-garden-regenerate-v001",
+      "slot": "top",
+      "item": "retro-garden",
+      "partRole": "base",
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
+      "sourceQueuePath": "docs/superpowers/audits/companion-dressup-photoshop-regeneration-queue.json",
+      "previousErrorCodes": [
+        "body-action-fit-failed",
+        "garment-proportion-mismatch"
+      ],
+      "failedPoses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "outputPaths": {
+        "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-thinking.png"
+      },
+      "batchFile": "docs/superpowers/audits/photoshop-regeneration-batches/2026-07-04-top-retro-garden-regenerate-v001.json",
+      "reviewPolicy": {
+        "sourceMode": "draft",
+        "approvedForMixAndMatch": false,
+        "note": "layers-imagegen outputs are draft candidates only and are not production approved assets.",
+        "approvalStatus": "draft",
+        "visibleInWardrobe": false,
+        "renderPlanEnabled": false
+      },
+      "generationLock": {
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
+      }
+    },
     {
       "batchId": "2026-07-04-top-retro-gym-sport-regenerate-v001",
       "slot": "top",

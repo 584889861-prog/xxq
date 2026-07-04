@@ -167,6 +167,23 @@ test('adds retro gym item identity to request prompts without approving generati
   assert.equal(requestPackage.modelConfig.productionWriteAllowed, false);
 });
 
+test('uses explicit full outfit reference directory when it differs from the item id', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture({
+    itemId: 'retro-garden',
+    sourceReviewRelativePath:
+      'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json',
+  });
+  const cheerTask = requestPackage.tasks.find((task) => task.pose === 'cheer');
+  const fullOutfitReference = cheerTask.referenceImages.find((referenceImage) =>
+    referenceImage.role === 'full-outfit-texture-style-reference'
+  );
+
+  assert.equal(
+    fullOutfitReference.path,
+    'apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png',
+  );
+});
+
 async function createRequestPackageFromFixture({
   itemId = TEST_ITEM_ID,
   sourceReviewRelativePath = TEST_SOURCE_REVIEW_RELATIVE_PATH,

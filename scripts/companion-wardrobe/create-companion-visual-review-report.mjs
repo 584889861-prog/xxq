@@ -49,11 +49,18 @@ export function createCompanionVisualReviewReport({ queue, evidence = { items: [
   validateQueue(queue);
   validateEvidence(evidence);
   const evidenceItemsByItemId = new Map((evidence.items ?? []).map((evidenceItem) => [evidenceItem.itemId, evidenceItem]));
-  const items = queue.items.map((queueItem) => createVisualReviewReportItem({
+  const queueItemIds = new Set((queue.items ?? []).map((queueItem) => queueItem.itemId));
+  const queueItems = queue.items.map((queueItem) => createVisualReviewReportItem({
     queue,
     queueItem,
     evidenceItem: evidenceItemsByItemId.get(queueItem.itemId),
   }));
+  const evidenceOnlyItems = (evidence.items ?? [])
+    .filter((evidenceItem) => !queueItemIds.has(evidenceItem.itemId))
+    .map(createEvidenceOnlyVisualReviewReportItem);
+  const items = [...queueItems, ...evidenceOnlyItems].sort((leftItem, rightItem) =>
+    `${leftItem.itemId}`.localeCompare(`${rightItem.itemId}`),
+  );
 
   return {
     generatedAt: new Date().toISOString(),
@@ -65,6 +72,38 @@ export function createCompanionVisualReviewReport({ queue, evidence = { items: [
     pendingItemCount: items.filter((item) => item.status === PENDING_STATUS).length,
     productionApprovalAllowed: false,
     items,
+  };
+}
+
+function createEvidenceOnlyVisualReviewReportItem(evidenceItem) {
+  const blockers = createEvidenceOnlyBlockers(evidenceItem);
+
+  if (blockers.length > 0) {
+    return {
+      ...createEvidenceOnlyBaseReportItem(evidenceItem),
+      status: PENDING_STATUS,
+      finalDecision: evidenceItem.finalDecision ?? PENDING_STATUS,
+      blockers,
+      productionApprovalAllowed: false,
+    };
+  }
+
+  if (evidenceItem.finalDecision === REJECTED_REGENERATE_STATUS) {
+    return {
+      ...createEvidenceOnlyBaseReportItem(evidenceItem),
+      status: REJECTED_REGENERATE_STATUS,
+      finalDecision: evidenceItem.finalDecision,
+      blockers: [...(evidenceItem.rejectionReasons ?? ['visual-review-rejected'])],
+      productionApprovalAllowed: false,
+    };
+  }
+
+  return {
+    ...createEvidenceOnlyBaseReportItem(evidenceItem),
+    status: PASS_STATUS,
+    finalDecision: evidenceItem.finalDecision,
+    blockers: [],
+    productionApprovalAllowed: false,
   };
 }
 
@@ -132,6 +171,25 @@ function createBaseReportItem({ queueItem, evidenceItem }) {
   };
 }
 
+function createEvidenceOnlyBaseReportItem(evidenceItem) {
+  return {
+    itemId: evidenceItem.itemId,
+    slot: evidenceItem.slot ?? null,
+    reviewId: evidenceItem.reviewId ?? null,
+    label: evidenceItem.label ?? evidenceItem.itemId,
+    reviewer: evidenceItem.reviewer ?? null,
+    reviewedAt: evidenceItem.reviewedAt ?? null,
+    evidence: {
+      contactSheet: evidenceItem.contactSheet ?? null,
+      browserScreenshots: evidenceItem.browserScreenshots ?? {},
+      checks: evidenceItem.checks ?? {},
+      notes: evidenceItem.notes ?? null,
+      psLayerComparison: evidenceItem.psLayerComparison ?? null,
+      photoshopDecisionPath: evidenceItem.photoshopDecisionPath ?? null,
+    },
+  };
+}
+
 function createEvidenceBlockers({ queue, queueItem, evidenceItem }) {
   const blockers = [];
 
@@ -175,6 +233,35 @@ function createEvidenceBlockers({ queue, queueItem, evidenceItem }) {
     if (checks[checkName] !== PASS_STATUS) {
       blockers.push(`visual-check-not-pass:${checkName}`);
     }
+  }
+
+  return blockers;
+}
+
+function createEvidenceOnlyBlockers(evidenceItem) {
+  const blockers = [];
+
+  if (!VALID_FINAL_DECISIONS.has(evidenceItem.finalDecision)) {
+    blockers.push('final-decision-missing-or-invalid');
+  }
+
+  if (!isNonEmptyString(evidenceItem.reviewer)) {
+    blockers.push('reviewer-missing');
+  }
+
+  if (!isNonEmptyString(evidenceItem.reviewedAt)) {
+    blockers.push('reviewed-at-missing');
+  }
+
+  if (!isNonEmptyString(evidenceItem.contactSheet)) {
+    blockers.push('contact-sheet-missing');
+  }
+
+  if (
+    evidenceItem.finalDecision === REJECTED_REGENERATE_STATUS
+    && (!Array.isArray(evidenceItem.rejectionReasons) || evidenceItem.rejectionReasons.length === 0)
+  ) {
+    blockers.push('rejection-reasons-missing');
   }
 
   return blockers;
