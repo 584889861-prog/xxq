@@ -69,15 +69,19 @@ No non-source wardrobe pixels are allowed; do not redraw, repaint, resize, rotat
 Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.
 Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.
 Sparse source-coordinate cutout is the desired output; transparent holes after subject removal are correct, and every unavailable, occluded, or removed-subject area must stay transparent alpha.
+The desired output is a sparse same-coordinate source-pixel fragment mask, not an empty wearable clothing object, catalog garment, or completed shirt.
 Do not make the cutout look product-ready or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.
+Do not output an empty wearable clothing object; output only source-visible front pixels with transparent holes where the character/person was removed.
 Do not add, redraw, repaint, or alter clothing pixels; this is an extraction task.
 Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.
 Do not infer any pixels hidden by body, hair, hands, other clothing, or camera angle.
+Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric; those regions must remain transparent unless they are visible source pixels at the same coordinates.
 All openings and gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.
 In every opening, never add non-source pixels.
 Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.
 Do not fill transparent holes after removing the character/person subject; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.
 Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.
+If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.
 If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.
 Extraction geometry contract:
 All coordinates below are pixel coordinates on the exact 1024x1024 canvas.

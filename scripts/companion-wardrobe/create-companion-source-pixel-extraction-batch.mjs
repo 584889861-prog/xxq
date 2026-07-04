@@ -765,6 +765,10 @@ async function createSemanticGateResult({
 }) {
   const errors = [];
   const poseResults = {};
+  const allowedSkinLikeRegions = resolveSemanticAllowedSkinLikeRegions({
+    recipe,
+    slot,
+  });
   const forbiddenColorRegions = resolveSemanticForbiddenColorRegions({
     recipe,
     slot,
@@ -777,7 +781,11 @@ async function createSemanticGateResult({
       fieldName: `outputLayer:${pose}`,
     });
     const pngPixels = await readPngRgbaPixels(resolvedOutputLayerPath);
-    const skinPixelCount = countSkinColoredPixels(pngPixels);
+    const skinPixelStats = countSkinColoredPixels({
+      allowedSkinLikeRegions,
+      pngPixels,
+      pose,
+    });
     const forbiddenColorRegionResults = countForbiddenColorRegionPixels({
       forbiddenColorRegions,
       pngPixels,
@@ -785,15 +793,17 @@ async function createSemanticGateResult({
     });
 
     poseResults[pose] = {
-      skinPixelCount,
+      skinPixelCount: skinPixelStats.skinPixelCount,
+      allowedSkinLikePixelCount: skinPixelStats.allowedSkinLikePixelCount,
+      allowedSkinLikeRegions: skinPixelStats.allowedRegions,
       forbiddenColorRegions: forbiddenColorRegionResults,
     };
 
-    if (slot === 'top' && skinPixelCount > 0) {
+    if (slot === 'top' && skinPixelStats.skinPixelCount > 0) {
       errors.push({
         code: 'non-target-skin-pixels-visible',
         pose,
-        message: `${pose} top source-pixel extraction contains ${skinPixelCount} skin-colored alpha pixels`,
+        message: `${pose} top source-pixel extraction contains ${skinPixelStats.skinPixelCount} skin-colored alpha pixels`,
       });
     }
 
@@ -842,6 +852,46 @@ function resolveSemanticForbiddenColorRegions({
       forbiddenColorRegion.applicableSlots.length === 0 ||
       forbiddenColorRegion.applicableSlots.includes(slot),
     );
+}
+
+function resolveSemanticAllowedSkinLikeRegions({
+  recipe,
+  slot,
+}) {
+  const rawAllowedSkinLikeRegions = recipe.semanticAllowedSkinLikeRegions ?? [];
+
+  if (!Array.isArray(rawAllowedSkinLikeRegions)) {
+    throw new Error('recipe.semanticAllowedSkinLikeRegions must be an array when provided');
+  }
+
+  return rawAllowedSkinLikeRegions
+    .map((rawAllowedSkinLikeRegion, regionIndex) =>
+      normalizeSemanticAllowedSkinLikeRegion(rawAllowedSkinLikeRegion, regionIndex),
+    )
+    .filter((allowedSkinLikeRegion) =>
+      allowedSkinLikeRegion.applicableSlots.length === 0 ||
+      allowedSkinLikeRegion.applicableSlots.includes(slot),
+    );
+}
+
+function normalizeSemanticAllowedSkinLikeRegion(rawAllowedSkinLikeRegion, regionIndex) {
+  const fieldPrefix = `recipe.semanticAllowedSkinLikeRegions[${regionIndex}]`;
+
+  if (!isPlainObject(rawAllowedSkinLikeRegion)) {
+    throw new Error(`${fieldPrefix} must be an object`);
+  }
+
+  return {
+    applicableSlots: normalizeOptionalStringList(
+      rawAllowedSkinLikeRegion.applicableSlots ?? rawAllowedSkinLikeRegion.slots,
+      `${fieldPrefix}.applicableSlots`,
+    ),
+    code: readNonEmptyString(rawAllowedSkinLikeRegion.code, `${fieldPrefix}.code`),
+    regionsByPose: normalizeSemanticRegionMap(
+      rawAllowedSkinLikeRegion.regions ?? rawAllowedSkinLikeRegion.region,
+      `${fieldPrefix}.regions`,
+    ),
+  };
 }
 
 function normalizeSemanticForbiddenColorRegion(rawForbiddenColorRegion, regionIndex) {
@@ -939,8 +989,17 @@ function countForbiddenColorRegionPixels({
   });
 }
 
-function countSkinColoredPixels(pngPixels) {
+function countSkinColoredPixels({
+  allowedSkinLikeRegions,
+  pngPixels,
+  pose,
+}) {
   let skinPixelCount = 0;
+  let allowedSkinLikePixelCount = 0;
+  const allowedRegions = resolvePoseAllowedSkinLikeRegions({
+    allowedSkinLikeRegions,
+    pose,
+  });
 
   for (let y = 0; y < pngPixels.height; y += 1) {
     for (let x = 0; x < pngPixels.width; x += 1) {
@@ -956,12 +1015,43 @@ function countSkinColoredPixels(pngPixels) {
         green: pngPixels.rgba[pixelOffset + 1] ?? 0,
         blue: pngPixels.rgba[pixelOffset + 2] ?? 0,
       })) {
+        if (isPointInsideAnyBoundingBox({ boundingBoxes: allowedRegions, x, y })) {
+          allowedSkinLikePixelCount += 1;
+          continue;
+        }
+
         skinPixelCount += 1;
       }
     }
   }
 
-  return skinPixelCount;
+  return {
+    allowedRegions,
+    allowedSkinLikePixelCount,
+    skinPixelCount,
+  };
+}
+
+function resolvePoseAllowedSkinLikeRegions({
+  allowedSkinLikeRegions,
+  pose,
+}) {
+  return allowedSkinLikeRegions
+    .map((allowedSkinLikeRegion) => allowedSkinLikeRegion.regionsByPose[pose] ?? allowedSkinLikeRegion.regionsByPose.default)
+    .filter((boundingBox) => boundingBox !== undefined);
+}
+
+function isPointInsideAnyBoundingBox({
+  boundingBoxes,
+  x,
+  y,
+}) {
+  return boundingBoxes.some((boundingBox) =>
+    x >= boundingBox.minimumX &&
+    x < boundingBox.maximumXExclusive &&
+    y >= boundingBox.minimumY &&
+    y < boundingBox.maximumYExclusive,
+  );
 }
 
 function isSkinColoredPixel({ red, green, blue }) {

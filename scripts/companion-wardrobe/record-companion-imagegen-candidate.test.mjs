@@ -158,13 +158,24 @@ test('semantic rejection evidence fails the candidate even when PNG hard gates p
   assert.deepEqual(review.semanticRejection, {
     status: 'failed-semantic-review',
     findingCount: 4,
+    semanticErrorCodes: [
+      'standalone-empty-shirt',
+      'hidden-garment-reconstruction',
+      'not-pixel-preserving-extraction',
+    ],
   });
   assert.match(review.nextAction, /not pixel-preserving/u);
+  assert.match(review.nextAction, /hidden garment reconstruction/u);
   assert.match(review.nextAction, /Do not run PS layer comparison/u);
 
   const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
   assert.equal(summary.candidateReviews[0].status, 'failed-semantic-gate');
   assert.deepEqual(summary.candidateReviews[0].errorCodes, ['semantic-imagegen-rejection']);
+  assert.deepEqual(summary.candidateReviews[0].semanticErrorCodes, [
+    'standalone-empty-shirt',
+    'hidden-garment-reconstruction',
+    'not-pixel-preserving-extraction',
+  ]);
   assert.equal(
     summary.candidateReviews[0].semanticRejectionPath,
     'docs/audits/retro-gym-sport-semantic/semantic-rejection.json',

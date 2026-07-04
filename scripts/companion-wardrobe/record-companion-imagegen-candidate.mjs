@@ -209,6 +209,7 @@ export async function recordCompanionImagegenCandidate({
       hasMissingVisibleTargetPixels: errorCodes.includes(MISSING_VISIBLE_TARGET_PIXELS_ERROR_CODE),
       hasAllowedBBoxFailure: errorCodes.includes(VISIBLE_BBOX_OUTSIDE_ALLOWED_BBOX_ERROR_CODE),
       hasSourcePixelProof: sourcePixelMatch?.status === 'pass',
+      semanticErrorCodes: semanticRejection?.semanticErrorCodes ?? [],
     }),
   };
 
@@ -281,6 +282,9 @@ async function upsertSummaryCandidateReview({ generatedAt, review, reviewPath, s
       ? { requestPackageGate: createSummaryRequestPackageGate(review.requestPackageGate) }
       : {}),
     ...(review.semanticRejectionPath ? { semanticRejectionPath: review.semanticRejectionPath } : {}),
+    ...(review.semanticRejection?.semanticErrorCodes?.length > 0
+      ? { semanticErrorCodes: [...review.semanticRejection.semanticErrorCodes] }
+      : {}),
   };
   const retainedCandidateReviews = existingCandidateReviews.filter(
     (candidateReview) => candidateReview?.reviewPath !== normalizedReviewPath,
@@ -341,6 +345,7 @@ function createNextAction({
   hasMissingVisibleTargetPixels,
   hasAllowedBBoxFailure,
   hasSourcePixelProof,
+  semanticErrorCodes,
 }) {
   if (hasSourcePixelMismatch) {
     const hardGatePrefix = errorCodes.some((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode))
@@ -378,8 +383,11 @@ function createNextAction({
     const hardGatePrefix = errorCodes.some((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode))
       ? 'Also fix the native 1024x1024 RGBA output requirements. '
       : '';
+    const semanticErrorSuffix = semanticErrorCodes.length > 0
+      ? ` Semantic error codes: ${semanticErrorCodes.join(', ')}.`
+      : '';
 
-    return `${hardGatePrefix}Reject this candidate as not pixel-preserving image-edit extraction. Do not run PS layer comparison or production copy; rerun direct source-pixel extraction from the full-outfit edit target with transparent occlusion holes and no invented back collar, sleeve interior, or hidden garment reconstruction.`;
+    return `${hardGatePrefix}Reject this candidate as not pixel-preserving image-edit extraction. Do not run PS layer comparison or production copy; rerun direct source-pixel extraction from the full-outfit edit target with transparent occlusion holes and no invented back collar, sleeve interior, hidden garment reconstruction, standalone empty clothing, or completed wearable output.${semanticErrorSuffix}`;
   }
 
   if (errorCodes.length > 0) {
@@ -708,6 +716,7 @@ async function loadSemanticRejectionEvidence(filePath) {
     ? parsedEvidence.status
     : 'failed-semantic-review';
   const findingCount = countSemanticRejectionFindings(parsedEvidence);
+  const semanticErrorCodes = normalizeSemanticErrorCodes(parsedEvidence.semanticErrorCodes);
 
   if (findingCount < 1) {
     throw new Error('semantic rejection evidence must include at least one blocking finding or semantic error code');
@@ -716,7 +725,19 @@ async function loadSemanticRejectionEvidence(filePath) {
   return {
     status,
     findingCount,
+    ...(semanticErrorCodes.length > 0 ? { semanticErrorCodes } : {}),
   };
+}
+
+function normalizeSemanticErrorCodes(rawSemanticErrorCodes) {
+  if (!Array.isArray(rawSemanticErrorCodes)) {
+    return [];
+  }
+
+  return rawSemanticErrorCodes
+    .filter((semanticErrorCode) => typeof semanticErrorCode === 'string')
+    .map((semanticErrorCode) => semanticErrorCode.trim())
+    .filter((semanticErrorCode) => semanticErrorCode.length > 0);
 }
 
 function countSemanticRejectionFindings(parsedEvidence) {

@@ -669,6 +669,56 @@ test('fails the batch when a top extraction keeps skin-colored subject pixels', 
   assert.equal(summary.semanticGate.errors[0].code, 'non-target-skin-pixels-visible');
 });
 
+test('ignores skin-like shirt pixels inside explicit semantic allowed regions', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-skin-like-shirt-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-warm-white-shirt.json');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      shirtRgba: [244, 224, 210, 255],
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-warm-white-shirt-v001',
+    slot: 'top',
+    itemId: 'warm-white-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-warm-white-shirt-v001',
+    profile: null,
+    includeRgbRanges: [
+      'warm-white-shirt:240,255,210,235,200,220'
+    ],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+    semanticAllowedSkinLikeRegions: [
+      {
+        code: 'warm-white-shirt-body',
+        applicableSlots: [
+          'top'
+        ],
+        regions: '390,330,635,620'
+      }
+    ]
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'pass');
+  assert.equal(summary.status, 'fail');
+  assert.equal(summary.reviewGate.errors[0].code, 'source-pixel-review-missing');
+  assert.equal(summary.semanticGate.poses.idle.skinPixelCount, 0);
+  assert.equal(summary.semanticGate.poses.idle.allowedSkinLikePixelCount > 0, true);
+});
+
 test('fails the batch when a top extraction keeps lower-garment colored pixels inside a forbidden region', async () => {
   const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-bottom-'));
   const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-bottom-contamination.json');
@@ -762,6 +812,7 @@ async function createSourceFixture({
   filePath,
   includeBottomContamination = false,
   includeSkinLeak = false,
+  shirtRgba = [250, 250, 250, 255],
   shirtBottomExclusive = 620,
 }) {
   const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
@@ -772,7 +823,7 @@ async function createSourceFixture({
     top: 330,
     rightExclusive: 635,
     bottomExclusive: shirtBottomExclusive,
-    rgba: [250, 250, 250, 255],
+    rgba: shirtRgba,
   });
 
   if (includeSkinLeak) {

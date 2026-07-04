@@ -84,6 +84,10 @@ test('routes semantically rejected imagegen candidates back to regeneration even
         productionCopyAllowed: true,
         semanticRejectionPath:
           'docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle/semantic-rejection.json',
+        semanticErrorCodes: [
+          'standalone-empty-shirt',
+          'hidden-garment-reconstruction',
+        ],
         pose: 'idle',
       }),
     ],
@@ -92,6 +96,7 @@ test('routes semantically rejected imagegen candidates back to regeneration even
   assert.equal(result.status, 'blocked');
   assert.equal(result.nextState, 'rejected-regenerate');
   assert.match(result.blockers.join('\n'), /imagegen-candidate-semantic-rejected:idle/u);
+  assert.match(result.blockers.join('\n'), /imagegen-candidate-semantic-rejected:idle:hidden-garment-reconstruction/u);
 });
 
 test('routes source-pixel mismatched imagegen candidates back to regeneration', () => {
@@ -386,6 +391,7 @@ function createImagegenCandidateReviewFixture({
   productionCopyAllowed = true,
   pose = 'cheer',
   semanticRejectionPath = null,
+  semanticErrorCodes = [],
   sourcePixelMatch = {
     status: 'pass',
     visibleCandidatePixelCount: 20,
@@ -405,6 +411,7 @@ function createImagegenCandidateReviewFixture({
     sourcePixelMatch,
     reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/${itemId}/${pose}.json`,
     ...(semanticRejectionPath ? { semanticRejectionPath } : {}),
+    ...(semanticErrorCodes.length > 0 ? { semanticErrorCodes } : {}),
   };
 }
 

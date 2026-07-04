@@ -76,6 +76,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     preserveNothingElseChanged: true,
     backsideCompletionAllowed: false,
     completeWearableOutputAllowed: false,
+    sourceVisibleFragmentMaskRequired: true,
+    referenceOnlyPromptingAllowed: false,
+    emptyWearableObjectOutputAllowed: false,
+    hiddenBacksideStructureAllowed: false,
   });
   assert.equal(typeof batchPlan.negativePrompt, 'string');
   assert.equal(batchPlan.sourceEditPolicy.confirmedSourceImageRequired, true);
@@ -88,7 +92,11 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.sourceEditPolicy.preserveNothingElseChanged, true);
   assert.equal(batchPlan.sourceEditPolicy.backsideCompletionAllowed, false);
   assert.equal(batchPlan.sourceEditPolicy.completeWearableOutputAllowed, false);
-  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.2');
+  assert.equal(batchPlan.sourceEditPolicy.sourceVisibleFragmentMaskRequired, true);
+  assert.equal(batchPlan.sourceEditPolicy.referenceOnlyPromptingAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.emptyWearableObjectOutputAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.hiddenBacksideStructureAllowed, false);
+  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.3');
   assert.match(batchPlan.negativePrompt, /\bbody\b/u);
   assert.equal(Object.keys(batchPlan.outputPaths).length, REQUIRED_POSES.length);
   assert.equal(Object.keys(batchPlan.sourceImagePaths).length, REQUIRED_POSES.length);
@@ -174,6 +182,18 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(
       batchPlan.positivePrompts[pose],
+      /The desired output is a sparse same-coordinate source-pixel fragment mask/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Do not output an empty wearable clothing object/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Visible front pixels do not authorize rear collar rims/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
       /If a pixel cannot be copied exactly from Image 1, make it transparent or reject/u,
     );
     assert.match(
@@ -191,6 +211,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(
       batchPlan.positivePrompts[pose],
       /If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image/u,
     );
     assert.match(
       batchPlan.positivePrompts[pose],
@@ -226,6 +250,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.negativePrompt, /symmetrical product garment/u);
   assert.match(batchPlan.negativePrompt, /filled neck hole/u);
   assert.match(batchPlan.negativePrompt, /filled sleeve opening/u);
+  assert.match(batchPlan.negativePrompt, /empty wearable object/u);
+  assert.match(batchPlan.negativePrompt, /hidden garment reconstruction/u);
+  assert.match(batchPlan.negativePrompt, /reference-only prompting/u);
+  assert.match(batchPlan.negativePrompt, /rear collar rim/u);
   assert.doesNotMatch(
     batchPlan.negativePrompt,
     /style sample|loose reference|regenerated clothing|generated replacement clothing/iu,

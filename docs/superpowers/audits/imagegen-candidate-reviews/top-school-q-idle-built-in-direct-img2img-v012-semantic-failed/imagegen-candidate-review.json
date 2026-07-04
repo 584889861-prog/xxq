@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T19:03:04.320Z",
+  "generatedAt": "2026-07-04T19:27:15.988Z",
   "itemId": "school-q",
   "slot": "top",
   "pose": "idle",
@@ -10,15 +10,22 @@
     "semantic-imagegen-rejection"
   ],
   "productionCopyAllowed": false,
-  "sourceGeneratedPath": "ig_0519b5709cf7f455016a4958512cec8191bf3a3abfa1e5270f.png",
+  "sourceGeneratedPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-direct-img2img-v012-semantic-failed/source.png",
   "workspaceSourcePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-direct-img2img-v012-semantic-failed/source.png",
-  "requestPackagePath": "docs/superpowers/audits/imagegen-request-packages/2026-07-04-top-school-q-direct-source-extraction-v001/request-package.json",
+  "requestPackagePath": null,
   "sourcePixelMatchRequired": false,
   "subjectRemovalRequired": true,
   "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-direct-img2img-v012-semantic-failed/semantic-rejection.json",
   "semanticRejection": {
     "status": "failed-semantic-review",
-    "findingCount": 12
+    "findingCount": 12,
+    "semanticErrorCodes": [
+      "standalone-empty-shirt",
+      "hidden-garment-reconstruction",
+      "not-pixel-preserving-extraction",
+      "checkerboard-preview-background",
+      "native-alpha-missing"
+    ]
   },
   "expected": {
     "width": 1024,
@@ -32,5 +39,5 @@
     "colorType": 2,
     "hasAlpha": false
   },
-  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate as not pixel-preserving image-edit extraction. Do not run PS layer comparison or production copy; rerun direct source-pixel extraction from the full-outfit edit target with transparent occlusion holes and no invented back collar, sleeve interior, or hidden garment reconstruction."
+  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate as not pixel-preserving image-edit extraction. Do not run PS layer comparison or production copy; rerun direct source-pixel extraction from the full-outfit edit target with transparent occlusion holes and no invented back collar, sleeve interior, hidden garment reconstruction, standalone empty clothing, or completed wearable output. Semantic error codes: standalone-empty-shirt, hidden-garment-reconstruction, not-pixel-preserving-extraction, checkerboard-preview-background, native-alpha-missing."
 }

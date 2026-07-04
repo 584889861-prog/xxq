@@ -197,8 +197,12 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       subjectRemovalOnly: true,
       preserveSameCoordinatePixels: true,
       sparseSourceCoordinateCutoutRequired: true,
+      sourceVisibleFragmentMaskRequired: true,
+      referenceOnlyPromptingAllowed: false,
       wearableCompletionAllowed: false,
+      emptyWearableObjectOutputAllowed: false,
       backsideCompletionAllowed: false,
+      hiddenBacksideStructureAllowed: false,
       completeWearableOutputAllowed: false,
       failWhenTrueSourceImageEditUnsupported: true,
     });
@@ -218,7 +222,9 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       sourcePixelMatchRequired: true,
       standaloneGarmentOutputAllowed: false,
       checkerboardPreviewAllowed: false,
+      emptyWearableObjectOutputAllowed: false,
       backsideStructureAllowed: false,
+      sourceVisibleFragmentMaskRequired: true,
     });
   }
 });
@@ -329,6 +335,22 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(
     cheerTask.positivePrompt,
     /Sparse source-coordinate cutout is the desired output/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /The desired output is a sparse same-coordinate source-pixel fragment mask/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Do not output an empty wearable clothing object/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric/u,
   );
   assert.match(
     cheerTask.positivePrompt,

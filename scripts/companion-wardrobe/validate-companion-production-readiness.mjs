@@ -343,6 +343,9 @@ function createImagegenCandidateReviewBlockers({
 
     if (hasSemanticRejection(candidateReview)) {
       blockers.push(`${SEMANTIC_REJECTED_BLOCKER_PREFIX}${pose}`);
+      for (const semanticErrorCode of normalizeSemanticErrorCodes(candidateReview.semanticErrorCodes)) {
+        blockers.push(`${SEMANTIC_REJECTED_BLOCKER_PREFIX}${pose}:${semanticErrorCode}`);
+      }
     }
 
     if (Array.isArray(candidateReview.errorCodes) && candidateReview.errorCodes.includes('source-pixel-mismatch')) {
@@ -402,6 +405,17 @@ function createSourcePixelExtractionBatchBlockers({
 function hasSemanticRejection(candidateReview) {
   return typeof candidateReview.semanticRejectionPath === 'string'
     && candidateReview.semanticRejectionPath.trim().length > 0;
+}
+
+function normalizeSemanticErrorCodes(rawSemanticErrorCodes) {
+  if (!Array.isArray(rawSemanticErrorCodes)) {
+    return [];
+  }
+
+  return rawSemanticErrorCodes
+    .filter((semanticErrorCode) => typeof semanticErrorCode === 'string')
+    .map((semanticErrorCode) => semanticErrorCode.trim().toLowerCase().replace(/[^a-z0-9-]+/gu, '-').replace(/^-|-$/gu, ''))
+    .filter((semanticErrorCode) => semanticErrorCode.length > 0);
 }
 
 function createPhotoshopComparisonBlockers({ visualReviewItem, photoshopDecisionRecord }) {
