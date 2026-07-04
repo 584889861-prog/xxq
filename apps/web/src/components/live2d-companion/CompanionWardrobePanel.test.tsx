@@ -13,6 +13,7 @@ const DRAFT_STATUS = 'draft';
 type TestElementProps = {
   children?: ReactNode;
   'aria-label'?: string;
+  options?: Array<{ value: string; label: ReactNode; disabled: boolean }>;
   onChange?: (value: string) => void;
   onClick?: () => void;
 };
@@ -37,6 +38,14 @@ const testSlots: CompanionWardrobePanelSlot[] = [
         approvalStatus: BLOCKED_STATUS,
         approvedForMixAndMatch: false,
         blockedReason: 'asset-missing',
+      },
+      {
+        id: 'review-only-top',
+        label: '仅审核上衣',
+        slot: 'top',
+        approvalStatus: APPROVED_STATUS,
+        approvedForMixAndMatch: false,
+        disabledReason: 'not-mix-ready',
       },
       {
         id: 'draft-top',
@@ -116,6 +125,15 @@ describe('CompanionWardrobePanel', () => {
     expect(onSlotChange).not.toHaveBeenCalled();
   });
 
+  it('labels approved but not mix-ready options with their disabled reason', () => {
+    const panel = renderPanelElement(createPanelProps());
+    const topSelect = findElementByAriaLabel(panel, '切换看板娘上衣');
+    const reviewOnlyOption = topSelect.props.options?.find((option) => option.value === 'review-only-top');
+
+    expect(reviewOnlyOption?.disabled).toBe(true);
+    expect(hasText(reviewOnlyOption?.label, '未验收')).toBe(true);
+  });
+
   it('does not render conflict alert when conflicts are empty', () => {
     const panel = renderPanelElement(createPanelProps({ conflicts: [] }));
 
@@ -136,6 +154,22 @@ function findElementByAriaLabel(element: ReactNode, ariaLabel: string): TestReac
 
 function hasElementByAriaLabel(element: ReactNode, ariaLabel: string): boolean {
   return findElement(element, (candidateElement) => candidateElement.props['aria-label'] === ariaLabel) !== null;
+}
+
+function hasText(element: ReactNode, text: string): boolean {
+  if (typeof element === 'string') {
+    return element.includes(text);
+  }
+
+  if (Array.isArray(element)) {
+    return element.some((child) => hasText(child, text));
+  }
+
+  if (!isReactElementLike(element)) {
+    return false;
+  }
+
+  return hasText(element.props.children, text);
 }
 
 function findElement(element: ReactNode, predicate: (candidateElement: TestReactElement) => boolean): TestReactElement | null {

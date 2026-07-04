@@ -1771,6 +1771,7 @@ function createCompanionWardrobePanelSlots(manifest: WardrobeManifest | null): M
           approvalStatus: option.approvalStatus,
           approvedForMixAndMatch: option.approvedForMixAndMatch,
           blockedReason: option.blockedReason,
+          disabledReason: option.disabledReason,
         })),
       ]),
     };

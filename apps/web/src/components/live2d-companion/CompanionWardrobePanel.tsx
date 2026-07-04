@@ -19,6 +19,7 @@ export type CompanionWardrobePanelOption = Pick<
 > & {
   approvalStatus?: CompanionWardrobePanelStatus;
   status?: CompanionWardrobePanelStatus;
+  disabledReason?: string;
 };
 
 export type CompanionWardrobePanelSlot = {
@@ -43,8 +44,14 @@ const APPROVED_WARDROBE_STATUS = 'approved';
 const UNAVAILABLE_STATUS_LABELS: Readonly<Record<string, string>> = {
   blocked: '不可用',
   draft: '草稿',
+  'draft-source': '草稿',
+  'not-mix-ready': '未验收',
+  'not-production-png': '非正式',
   reviewing: '审核中',
+  'reviewing-source': '审核中',
   rejected: '不可用',
+  'rejected-source': '不可用',
+  'blocked-source': '不可用',
 };
 const EMPTY_CONFLICTS: readonly WardrobeSelectionCompatibilityConflict[] = [];
 
@@ -176,7 +183,7 @@ function resolveWardrobePresetStatus(preset: CompanionWardrobePanelPreset): Comp
 }
 
 function resolveWardrobeOptionStatus(option: CompanionWardrobePanelOption): CompanionWardrobePanelStatus {
-  return option.approvalStatus ?? option.status ?? APPROVED_WARDROBE_STATUS;
+  return option.disabledReason ?? option.approvalStatus ?? option.status ?? APPROVED_WARDROBE_STATUS;
 }
 
 function createUnavailableStatusLabel(status: CompanionWardrobePanelStatus): string {

@@ -7,6 +7,10 @@ import type {
 
 const PRODUCTION_PNG_SOURCE_MODE: WardrobeSourceMode = 'production-png';
 const APPROVED_APPROVAL_STATUS: WardrobeApprovalStatus = 'approved';
+const DRAFT_APPROVAL_STATUS: WardrobeApprovalStatus = 'draft';
+const REVIEWING_APPROVAL_STATUS: WardrobeApprovalStatus = 'reviewing';
+const REJECTED_APPROVAL_STATUS: WardrobeApprovalStatus = 'rejected';
+const BLOCKED_APPROVAL_STATUS: WardrobeApprovalStatus = 'blocked';
 const PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';
 
 export const WARDROBE_PANEL_SUPPORTED_SLOT_IDS = [
@@ -74,7 +78,7 @@ export function createWardrobePanelOptions(manifest: WardrobeManifest): Wardrobe
       slotId: wardrobeSlot.id,
       displayName: wardrobeSlot.label,
       options: (wardrobeItemsBySlot.get(wardrobeSlot.id) ?? [])
-        .filter(isWardrobeItemVisibleInPanel)
+        .filter(isWardrobeItemAuditableInPanel)
         .map(createWardrobePanelOption),
     });
   }
@@ -104,13 +108,15 @@ function groupWardrobeItemsBySlot(
 }
 
 function createWardrobePanelOption(wardrobeItem: WardrobeItemDefinition): WardrobePanelOption {
+  const isSelectable = isWardrobeItemSelectableInPanel(wardrobeItem);
+
   return {
     id: wardrobeItem.id,
     itemId: wardrobeItem.id,
     displayName: wardrobeItem.label,
     slot: wardrobeItem.slot as WardrobePanelSlotId,
-    disabled: false,
-    disabledReason: undefined,
+    disabled: !isSelectable,
+    disabledReason: isSelectable ? undefined : createWardrobePanelDisabledReason(wardrobeItem),
     sourceMode: wardrobeItem.sourceMode,
     approvalStatus: wardrobeItem.approvalStatus,
     approvedForMixAndMatch: wardrobeItem.approvedForMixAndMatch,
@@ -118,13 +124,55 @@ function createWardrobePanelOption(wardrobeItem: WardrobeItemDefinition): Wardro
   };
 }
 
-function isWardrobeItemVisibleInPanel(wardrobeItem: WardrobeItemDefinition): boolean {
+function isWardrobeItemAuditableInPanel(wardrobeItem: WardrobeItemDefinition): boolean {
+  if (wardrobeItem.sourceMode !== PRODUCTION_PNG_SOURCE_MODE) {
+    return false;
+  }
+
+  return (
+    isWardrobeItemSelectableInPanel(wardrobeItem)
+    || wardrobeItem.approvalStatus !== APPROVED_APPROVAL_STATUS
+    || wardrobeItem.approvedForMixAndMatch !== true
+  );
+}
+
+function isWardrobeItemSelectableInPanel(wardrobeItem: WardrobeItemDefinition): boolean {
   return (
     wardrobeItem.approvalStatus === APPROVED_APPROVAL_STATUS &&
     wardrobeItem.sourceMode === PRODUCTION_PNG_SOURCE_MODE &&
     wardrobeItem.approvedForMixAndMatch === true &&
     hasOnlyProductionLayerParts(wardrobeItem)
   );
+}
+
+function createWardrobePanelDisabledReason(
+  wardrobeItem: WardrobeItemDefinition,
+): WardrobePanelDisabledReason {
+  if (wardrobeItem.sourceMode !== PRODUCTION_PNG_SOURCE_MODE) {
+    return 'not-production-png';
+  }
+
+  if (wardrobeItem.approvalStatus === DRAFT_APPROVAL_STATUS) {
+    return 'draft-source';
+  }
+
+  if (wardrobeItem.approvalStatus === REVIEWING_APPROVAL_STATUS) {
+    return 'reviewing-source';
+  }
+
+  if (wardrobeItem.approvalStatus === REJECTED_APPROVAL_STATUS) {
+    return 'rejected-source';
+  }
+
+  if (wardrobeItem.approvalStatus === BLOCKED_APPROVAL_STATUS) {
+    return 'blocked-source';
+  }
+
+  if (wardrobeItem.approvedForMixAndMatch !== true) {
+    return 'not-mix-ready';
+  }
+
+  return 'not-production-png';
 }
 
 function hasOnlyProductionLayerParts(wardrobeItem: WardrobeItemDefinition): boolean {

@@ -155,7 +155,7 @@ describe('createWardrobePanelOptions', () => {
     expect(topGroup?.options).toEqual([]);
   });
 
-  it('hides blocked production-png items from user-facing options', () => {
+  it('keeps blocked production-png items visible but disabled for audit status', () => {
     const manifest: WardrobeManifest = {
       ...createSlotManifest(['top']),
       items: [
@@ -192,7 +192,21 @@ describe('createWardrobePanelOptions', () => {
 
     const [topGroup] = createWardrobePanelOptions(manifest);
 
-    expect(topGroup?.options.map((option) => option.id)).toEqual(['approved-top']);
+    expect(topGroup?.options).toEqual([
+      expect.objectContaining({
+        id: 'approved-top',
+        disabled: false,
+        disabledReason: undefined,
+      }),
+      expect.objectContaining({
+        id: 'blocked-top',
+        disabled: true,
+        disabledReason: 'blocked-source',
+        approvalStatus: 'blocked',
+        approvedForMixAndMatch: false,
+        blockedReason: 'missing-production-png',
+      }),
+    ]);
   });
 
   it('hides schema version 1 imagegen items after manifest normalization', () => {
@@ -225,7 +239,7 @@ describe('createWardrobePanelOptions', () => {
     expect(topGroup?.options).toEqual([]);
   });
 
-  it('hides reviewing, non-production, and not-mix-ready items from user-facing options', () => {
+  it('keeps production-png review states visible but disabled while hiding non-production sources', () => {
     const manifest: WardrobeManifest = {
       ...createSlotManifest(['top']),
       items: [
@@ -279,7 +293,23 @@ describe('createWardrobePanelOptions', () => {
 
     const [topGroup] = createWardrobePanelOptions(manifest);
 
-    expect(topGroup?.options.map((option) => option.id)).toEqual(['approved-top']);
+    expect(topGroup?.options).toEqual([
+      expect.objectContaining({
+        id: 'approved-top',
+        disabled: false,
+        disabledReason: undefined,
+      }),
+      expect.objectContaining({
+        id: 'reviewing-top',
+        disabled: true,
+        disabledReason: 'reviewing-source',
+      }),
+      expect.objectContaining({
+        id: 'preview-top',
+        disabled: true,
+        disabledReason: 'not-mix-ready',
+      }),
+    ]);
   });
 
   it('returns empty groups for empty slots and ignores unknown slots predictably', () => {
@@ -307,13 +337,14 @@ describe('createWardrobePanelOptions', () => {
     const realManifest = normalizeWardrobeManifestDocument(
       JSON.parse(readFileSync(REAL_WARDROBE_MANIFEST_PATH, 'utf8')),
     );
-    const visibleItemIds = createWardrobePanelOptions(realManifest)
+    const selectableItemIds = createWardrobePanelOptions(realManifest)
       .flatMap((slotGroup) => slotGroup.options)
+      .filter((panelOption) => !panelOption.disabled)
       .map((panelOption) => panelOption.itemId);
     const realItemsById = new Map(realManifest.items.map((wardrobeItem) => [wardrobeItem.id, wardrobeItem]));
 
-    for (const visibleItemId of visibleItemIds) {
-      const wardrobeItem = realItemsById.get(visibleItemId);
+    for (const selectableItemId of selectableItemIds) {
+      const wardrobeItem = realItemsById.get(selectableItemId);
 
       expect(wardrobeItem).toMatchObject({
         sourceMode: 'production-png',
@@ -335,10 +366,11 @@ describe('createWardrobePanelOptions', () => {
       blockedItemIds?: string[];
     };
     const blockedItemIds = new Set(productionReadiness.blockedItemIds ?? []);
-    const visibleItemIds = createWardrobePanelOptions(realManifest)
+    const selectableItemIds = createWardrobePanelOptions(realManifest)
       .flatMap((slotGroup) => slotGroup.options)
+      .filter((panelOption) => !panelOption.disabled)
       .map((panelOption) => panelOption.itemId);
 
-    expect(visibleItemIds.filter((visibleItemId) => blockedItemIds.has(visibleItemId))).toEqual([]);
+    expect(selectableItemIds.filter((visibleItemId) => blockedItemIds.has(visibleItemId))).toEqual([]);
   });
 });
