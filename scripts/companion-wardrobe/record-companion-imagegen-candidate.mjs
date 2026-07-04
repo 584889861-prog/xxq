@@ -3,6 +3,8 @@ import { copyFile, mkdir, open, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { readPngRgbaPixels } from './verify-companion-wardrobe-fit.mjs';
+
 const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(SCRIPT_DIRECTORY, '..', '..');
 const PNG_HEADER_LENGTH = 33;
@@ -10,6 +12,7 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
 const DEFAULT_EXPECTED_WIDTH = 1024;
 const DEFAULT_EXPECTED_HEIGHT = 1024;
 const DEFAULT_EXPECTED_ALPHA = true;
+const DEFAULT_SOURCE_PIXEL_MATCH_REQUIRED = false;
 const REVIEW_FILE_NAME = 'imagegen-candidate-review.json';
 const SOURCE_COPY_FILE_NAME = 'source.png';
 const SUCCESS_EXIT_CODE = 0;
@@ -21,11 +24,21 @@ const OPTIONAL_ARGUMENT_NAMES = new Set([
   '--expected-height',
   '--expected-alpha',
   '--semantic-rejection',
+  '--source-edit-target',
+  '--source-pixel-match-required',
 ]);
 const PNG_COLOR_TYPES_WITH_ALPHA = new Set([4, 6]);
+const PNG_RGBA_CHANNEL_COUNT = 4;
+const VISIBLE_ALPHA_THRESHOLD = 0;
+const MAX_SOURCE_PIXEL_MISMATCH_SAMPLES = 10;
 const CANVAS_SIZE_MISMATCH_ERROR_CODE = 'canvas-size-mismatch';
 const MISSING_ALPHA_CHANNEL_ERROR_CODE = 'missing-alpha-channel';
 const SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE = 'semantic-imagegen-rejection';
+const SOURCE_PIXEL_MISMATCH_ERROR_CODE = 'source-pixel-mismatch';
+const SEMANTIC_GATE_ERROR_CODES = new Set([
+  SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE,
+  SOURCE_PIXEL_MISMATCH_ERROR_CODE,
+]);
 
 export async function recordCompanionImagegenCandidate({
   sourcePath,
@@ -36,6 +49,8 @@ export async function recordCompanionImagegenCandidate({
   summaryPath,
   requestPackagePath = null,
   semanticRejectionPath = null,
+  sourceEditTargetPath = null,
+  sourcePixelMatchRequired = DEFAULT_SOURCE_PIXEL_MATCH_REQUIRED,
   expectedWidth = DEFAULT_EXPECTED_WIDTH,
   expectedHeight = DEFAULT_EXPECTED_HEIGHT,
   expectedAlpha = DEFAULT_EXPECTED_ALPHA,
@@ -63,6 +78,20 @@ export async function recordCompanionImagegenCandidate({
   });
   const absoluteWorkspaceSourcePath = path.join(absoluteOutputDirectory, SOURCE_COPY_FILE_NAME);
   const absoluteReviewPath = path.join(absoluteOutputDirectory, REVIEW_FILE_NAME);
+  const shouldRequireSourcePixelMatch = normalizeBoolean('sourcePixelMatchRequired', sourcePixelMatchRequired);
+  if (shouldRequireSourcePixelMatch && !sourceEditTargetPath) {
+    throw new Error('sourceEditTargetPath is required when sourcePixelMatchRequired is true');
+  }
+  const absoluteSourceEditTargetPath = sourceEditTargetPath
+    ? resolveProjectPath({
+      fieldName: 'source-edit-target',
+      inputPath: sourceEditTargetPath,
+      projectRoot: absoluteProjectRoot,
+    })
+    : null;
+  const normalizedSourceEditTargetPath = absoluteSourceEditTargetPath
+    ? normalizeProjectRelativePath(absoluteSourceEditTargetPath, absoluteProjectRoot)
+    : null;
   const normalizedSemanticRejectionPath = semanticRejectionPath
     ? normalizeProjectRelativePath(resolveProjectPath({
       fieldName: 'semantic-rejection',
@@ -90,13 +119,22 @@ export async function recordCompanionImagegenCandidate({
     colorType: pngMetadata.colorType,
     hasAlpha: hasPngAlphaChannel(pngMetadata.colorType),
   };
+  const sourcePixelMatch = absoluteSourceEditTargetPath
+    ? await compareSourcePixelPreservation({
+      candidatePath: absoluteSourcePath,
+      sourceEditTargetPath: absoluteSourceEditTargetPath,
+    })
+    : null;
   const errorCodes = createHardGateErrorCodes({ actual, expected });
   if (semanticRejection) {
     errorCodes.push(SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE);
   }
+  if (shouldRequireSourcePixelMatch && sourcePixelMatch?.status !== 'pass') {
+    errorCodes.push(SOURCE_PIXEL_MISMATCH_ERROR_CODE);
+  }
   const status = createCandidateStatus({
-    hardGateErrorCodes: errorCodes.filter((errorCode) => errorCode !== SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE),
-    hasSemanticRejection: Boolean(semanticRejection),
+    hardGateErrorCodes: errorCodes.filter((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode)),
+    hasSemanticFailure: Boolean(semanticRejection) || errorCodes.includes(SOURCE_PIXEL_MISMATCH_ERROR_CODE),
   });
   const review = {
     generatedAt,
@@ -115,11 +153,19 @@ export async function recordCompanionImagegenCandidate({
         projectRoot: absoluteProjectRoot,
       }), absoluteProjectRoot)
       : null,
+    ...(normalizedSourceEditTargetPath ? { sourceEditTargetPath: normalizedSourceEditTargetPath } : {}),
+    sourcePixelMatchRequired: shouldRequireSourcePixelMatch,
+    ...(sourcePixelMatch ? { sourcePixelMatch } : {}),
     ...(normalizedSemanticRejectionPath ? { semanticRejectionPath: normalizedSemanticRejectionPath } : {}),
     ...(semanticRejection ? { semanticRejection } : {}),
     expected,
     actual,
-    nextAction: createNextAction({ errorCodes, hasSemanticRejection: Boolean(semanticRejection) }),
+    nextAction: createNextAction({
+      errorCodes,
+      hasSemanticRejection: Boolean(semanticRejection),
+      hasSourcePixelMismatch: errorCodes.includes(SOURCE_PIXEL_MISMATCH_ERROR_CODE),
+      hasSourcePixelProof: sourcePixelMatch?.status === 'pass',
+    }),
   };
 
   await mkdir(absoluteOutputDirectory, { recursive: true });
@@ -180,6 +226,9 @@ async function upsertSummaryCandidateReview({ generatedAt, review, reviewPath, s
     errorCodes: [...review.errorCodes],
     productionCopyAllowed: false,
     reviewPath: normalizedReviewPath,
+    ...(review.sourceEditTargetPath ? { sourceEditTargetPath: review.sourceEditTargetPath } : {}),
+    sourcePixelMatchRequired: review.sourcePixelMatchRequired,
+    ...(review.sourcePixelMatch ? { sourcePixelMatch: createSummarySourcePixelMatch(review.sourcePixelMatch) } : {}),
     ...(review.semanticRejectionPath ? { semanticRejectionPath: review.semanticRejectionPath } : {}),
   };
   const retainedCandidateReviews = existingCandidateReviews.filter(
@@ -221,21 +270,34 @@ function createHardGateErrorCodes({ actual, expected }) {
   return errorCodes;
 }
 
-function createCandidateStatus({ hardGateErrorCodes, hasSemanticRejection }) {
+function createCandidateStatus({ hardGateErrorCodes, hasSemanticFailure }) {
   if (hardGateErrorCodes.length > 0) {
     return 'failed-hard-gate';
   }
 
-  if (hasSemanticRejection) {
+  if (hasSemanticFailure) {
     return 'failed-semantic-gate';
   }
 
   return 'passed-hard-gate';
 }
 
-function createNextAction({ errorCodes, hasSemanticRejection }) {
+function createNextAction({
+  errorCodes,
+  hasSemanticRejection,
+  hasSourcePixelMismatch,
+  hasSourcePixelProof,
+}) {
+  if (hasSourcePixelMismatch) {
+    const hardGatePrefix = errorCodes.some((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode))
+      ? 'Also fix the native 1024x1024 RGBA output requirements. '
+      : '';
+
+    return `${hardGatePrefix}Reject this candidate because of source pixel mismatch: visible output pixels must be exact same-coordinate copies from the full-outfit edit target. Do not run PS layer comparison or production copy; rerun direct image-to-image subject-removal extraction, deterministic source-pixel masking, or Photoshop cleanup that deletes non-target pixels without redrawing clothing.`;
+  }
+
   if (hasSemanticRejection) {
-    const hardGatePrefix = errorCodes.some((errorCode) => errorCode !== SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE)
+    const hardGatePrefix = errorCodes.some((errorCode) => !SEMANTIC_GATE_ERROR_CODES.has(errorCode))
       ? 'Also fix the native 1024x1024 RGBA output requirements. '
       : '';
 
@@ -246,7 +308,148 @@ function createNextAction({ errorCodes, hasSemanticRejection }) {
     return 'Rerun image-edit extraction as a native 1024x1024 transparent PNG with a real alpha channel before any PS layer comparison or production copy.';
   }
 
+  if (hasSourcePixelProof) {
+    return 'Run PS layer comparison evidence after source-pixel proof; hard gate pass does not approve this candidate for production.';
+  }
+
   return 'Run PS layer comparison evidence before any production copy; hard gate pass does not approve this candidate for production.';
+}
+
+async function compareSourcePixelPreservation({ candidatePath, sourceEditTargetPath }) {
+  const candidatePixels = await readPngRgbaPixels(candidatePath);
+  const sourcePixels = await readPngRgbaPixels(sourceEditTargetPath);
+  const visibleCandidatePixelCount = countVisiblePixels(candidatePixels);
+  const sameCanvasSize = candidatePixels.width === sourcePixels.width && candidatePixels.height === sourcePixels.height;
+
+  if (!sameCanvasSize) {
+    return {
+      status: 'fail',
+      candidateSize: {
+        width: candidatePixels.width,
+        height: candidatePixels.height,
+      },
+      sourceEditTargetSize: {
+        width: sourcePixels.width,
+        height: sourcePixels.height,
+      },
+      visibleCandidatePixelCount,
+      matchingPixelCount: 0,
+      mismatchedPixelCount: 1,
+      mismatchSamples: [
+        {
+          reason: 'source-canvas-size-mismatch',
+          candidateSize: `${candidatePixels.width}x${candidatePixels.height}`,
+          sourceEditTargetSize: `${sourcePixels.width}x${sourcePixels.height}`,
+        },
+      ],
+    };
+  }
+
+  let matchingPixelCount = 0;
+  let mismatchedPixelCount = 0;
+  const mismatchSamples = [];
+
+  for (let y = 0; y < candidatePixels.height; y += 1) {
+    for (let x = 0; x < candidatePixels.width; x += 1) {
+      const pixelOffset = (y * candidatePixels.width + x) * PNG_RGBA_CHANNEL_COUNT;
+      const candidateAlpha = candidatePixels.rgba[pixelOffset + 3] ?? 0;
+
+      if (candidateAlpha <= VISIBLE_ALPHA_THRESHOLD) {
+        continue;
+      }
+
+      const candidateRgba = readRgbaPixel(candidatePixels.rgba, pixelOffset);
+      const sourceRgba = readRgbaPixel(sourcePixels.rgba, pixelOffset);
+
+      if ((sourceRgba[3] ?? 0) <= VISIBLE_ALPHA_THRESHOLD) {
+        mismatchedPixelCount += 1;
+        pushSourcePixelMismatchSample(mismatchSamples, {
+          x,
+          y,
+          reason: 'candidate-visible-where-source-transparent',
+          candidateRgba,
+          sourceRgba,
+        });
+        continue;
+      }
+
+      if (!rgbaPixelsEqual(candidateRgba, sourceRgba)) {
+        mismatchedPixelCount += 1;
+        pushSourcePixelMismatchSample(mismatchSamples, {
+          x,
+          y,
+          reason: 'source-pixel-rgba-mismatch',
+          candidateRgba,
+          sourceRgba,
+        });
+        continue;
+      }
+
+      matchingPixelCount += 1;
+    }
+  }
+
+  return {
+    status: mismatchedPixelCount === 0 ? 'pass' : 'fail',
+    candidateSize: {
+      width: candidatePixels.width,
+      height: candidatePixels.height,
+    },
+    sourceEditTargetSize: {
+      width: sourcePixels.width,
+      height: sourcePixels.height,
+    },
+    visibleCandidatePixelCount,
+    matchingPixelCount,
+    mismatchedPixelCount,
+    mismatchSamples,
+  };
+}
+
+function countVisiblePixels(pngPixels) {
+  let visiblePixelCount = 0;
+
+  for (let pixelOffset = 0; pixelOffset < pngPixels.rgba.length; pixelOffset += PNG_RGBA_CHANNEL_COUNT) {
+    if ((pngPixels.rgba[pixelOffset + 3] ?? 0) > VISIBLE_ALPHA_THRESHOLD) {
+      visiblePixelCount += 1;
+    }
+  }
+
+  return visiblePixelCount;
+}
+
+function readRgbaPixel(rgba, pixelOffset) {
+  return [
+    rgba[pixelOffset] ?? 0,
+    rgba[pixelOffset + 1] ?? 0,
+    rgba[pixelOffset + 2] ?? 0,
+    rgba[pixelOffset + 3] ?? 0,
+  ];
+}
+
+function rgbaPixelsEqual(candidateRgba, sourceRgba) {
+  for (let channelIndex = 0; channelIndex < PNG_RGBA_CHANNEL_COUNT; channelIndex += 1) {
+    if (candidateRgba[channelIndex] !== sourceRgba[channelIndex]) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function pushSourcePixelMismatchSample(samples, sample) {
+  if (samples.length < MAX_SOURCE_PIXEL_MISMATCH_SAMPLES) {
+    samples.push(sample);
+  }
+}
+
+function createSummarySourcePixelMatch(sourcePixelMatch) {
+  return {
+    status: sourcePixelMatch.status,
+    visibleCandidatePixelCount: sourcePixelMatch.visibleCandidatePixelCount,
+    matchingPixelCount: sourcePixelMatch.matchingPixelCount,
+    mismatchedPixelCount: sourcePixelMatch.mismatchedPixelCount,
+  };
 }
 
 async function loadSemanticRejectionEvidence(filePath) {
@@ -423,6 +626,8 @@ async function runCli() {
     summaryPath: cliOptions.summary,
     requestPackagePath: cliOptions.requestPackage ?? null,
     semanticRejectionPath: cliOptions.semanticRejection ?? null,
+    sourceEditTargetPath: cliOptions.sourceEditTarget ?? null,
+    sourcePixelMatchRequired: cliOptions.sourcePixelMatchRequired ?? DEFAULT_SOURCE_PIXEL_MATCH_REQUIRED,
     expectedWidth: cliOptions.expectedWidth ?? DEFAULT_EXPECTED_WIDTH,
     expectedHeight: cliOptions.expectedHeight ?? DEFAULT_EXPECTED_HEIGHT,
     expectedAlpha: cliOptions.expectedAlpha ?? DEFAULT_EXPECTED_ALPHA,

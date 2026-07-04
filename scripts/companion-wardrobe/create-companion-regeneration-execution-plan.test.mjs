@@ -19,7 +19,7 @@ test('does not create executable image generation tasks while the generation loc
   assert.equal(executionPlan.status, 'locked');
   assert.equal(executionPlan.executableTaskCount, 0);
   assert.equal(executionPlan.lockedItemCount, 1);
-  assert.equal(executionPlan.generationLock.requiredAuthorizedGeneratorMode, 'cli-or-api-fallback');
+  assert.equal(executionPlan.generationLock.requiredAuthorizedGeneratorMode, 'native-image-edit-source-pixel-extraction');
   assert.deepEqual(executionPlan.lockedItems[0].blockedActions, [
     'built-in-image-gen-retry',
     'production-copy',
@@ -27,14 +27,14 @@ test('does not create executable image generation tasks while the generation loc
   ]);
 });
 
-test('creates failed-pose tasks only after the authorized fallback generator mode is present', async () => {
+test('creates failed-pose tasks only after native source-image edit mode is present', async () => {
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-execution-plan-'));
   const batchFile = await writeBatchFixture(temporaryDirectory);
   const summary = createSummaryFixture({ batchFile });
 
   const executionPlan = await createCompanionRegenerationExecutionPlan({
     summary,
-    authorizedGeneratorMode: 'cli-or-api-fallback',
+    authorizedGeneratorMode: 'native-image-edit-source-pixel-extraction',
     projectRoot: temporaryDirectory,
   });
 
@@ -50,14 +50,14 @@ test('creates failed-pose tasks only after the authorized fallback generator mod
   assert.match(executionPlan.executableTasks[0].positivePrompt, /Prompt idle/u);
 });
 
-test('keeps the plan locked when an unsupported generator mode is supplied', async () => {
+test('keeps the plan locked when a generic fallback generator mode is supplied', async () => {
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-execution-plan-'));
   const batchFile = await writeBatchFixture(temporaryDirectory);
   const summary = createSummaryFixture({ batchFile });
 
   const executionPlan = await createCompanionRegenerationExecutionPlan({
     summary,
-    authorizedGeneratorMode: 'built-in-image-gen',
+    authorizedGeneratorMode: 'cli-or-api-fallback',
     projectRoot: temporaryDirectory,
   });
 
@@ -101,7 +101,7 @@ function createSummaryFixture({ batchFile }) {
     generationLock: {
       locked: true,
       authorizedGeneratorMode: null,
-      requiredAuthorizedGeneratorMode: 'cli-or-api-fallback',
+      requiredAuthorizedGeneratorMode: 'native-image-edit-source-pixel-extraction',
       reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
       blockedActions: [
         'built-in-image-gen-retry',

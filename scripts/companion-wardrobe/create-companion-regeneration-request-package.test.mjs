@@ -10,8 +10,7 @@ import { createCompanionRegenerationRequestPackages } from './create-companion-r
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const REQUIRED_REGENERATE_POSES = ['idle', 'cheer'];
 const REQUIRED_EXTRACTION_ROLE = 'required-visible-garment-extraction';
-const REVIEW_REFERENCE_ROLE = 'style-consistency-reference-or-extraction';
-const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'cli-or-api-fallback';
+const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'native-image-edit-source-pixel-extraction';
 const TEST_BATCH_ID = '2026-07-03-top-school-q-regenerate-v001';
 const TEST_SLOT = 'top';
 const TEST_ITEM_ID = 'school-q';
@@ -52,19 +51,19 @@ test('locks request packages when the execution plan is locked', async () => {
   assert.equal(requestPackage.source.sourceEvidenceFile, TEST_SOURCE_EVIDENCE_RELATIVE_PATH);
 });
 
-test('creates all pose tasks and marks only failed Photoshop poses for direct extraction', async () => {
+test('creates all pose tasks as required source-image extraction tasks', async () => {
   const { requestPackage } = await createRequestPackageFromFixture();
   const tasksByPose = indexTasksByPose(requestPackage.tasks);
 
   assert.deepEqual(requestPackage.tasks.map((task) => task.pose), REQUIRED_POSES);
   assert.equal(tasksByPose.idle.generationRole, REQUIRED_EXTRACTION_ROLE);
   assert.equal(tasksByPose.cheer.generationRole, REQUIRED_EXTRACTION_ROLE);
-  assert.equal(tasksByPose.correct.generationRole, REVIEW_REFERENCE_ROLE);
-  assert.equal(tasksByPose.thinking.generationRole, REVIEW_REFERENCE_ROLE);
+  assert.equal(tasksByPose.correct.generationRole, REQUIRED_EXTRACTION_ROLE);
+  assert.equal(tasksByPose.thinking.generationRole, REQUIRED_EXTRACTION_ROLE);
   assert.equal(tasksByPose.idle.shouldWriteDraftOutput, true);
   assert.equal(tasksByPose.cheer.shouldWriteDraftOutput, true);
-  assert.equal(tasksByPose.correct.shouldWriteDraftOutput, false);
-  assert.equal(tasksByPose.thinking.shouldWriteDraftOutput, false);
+  assert.equal(tasksByPose.correct.shouldWriteDraftOutput, true);
+  assert.equal(tasksByPose.thinking.shouldWriteDraftOutput, true);
 });
 
 test('includes base pose, current draft layer, and Photoshop overlay references for each pose', async () => {
@@ -141,7 +140,10 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
     const promptAndSpecText = JSON.stringify({
       positivePrompt: task.positivePrompt,
       negativePrompt: task.negativePrompt,
+      operationType: task.operationType,
       generatorModeRequirement: task.generatorModeRequirement,
+      sourceImageEditContract: task.sourceImageEditContract,
+      inputImages: task.inputImages,
       verificationContract: task.verificationContract,
       postGenerationPipeline: task.postGenerationPipeline,
       packageOutputHardSpec: requestPackage.outputHardSpec,
@@ -173,9 +175,30 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
     assert.equal(task.sourceNegativePromptHash, 'sha256:negative');
     assert.equal(task.inputEditTargetPath, `apps/web/public/live2d/study-companion/outfits/${TEST_ITEM_ID}/q-companion-${task.pose}.png`);
     assert.equal(task.inputEditTargetRole, 'full-outfit-visible-garment-extraction-target');
+    assert.equal(task.operationType, 'source-image-edit');
+    assert.equal(task.failureMode, 'source-edit-not-supported');
+    assert.deepEqual(task.sourceImageEditContract, {
+      sourceImageEditRequired: true,
+      disallowTextToImage: true,
+      disallowSourceFreeGeneration: true,
+      sourcePixelMatchRequired: true,
+      deleteToTransparentMaskOnly: true,
+      preserveSameCoordinatePixels: true,
+    });
+    assert.deepEqual(task.inputImages, [
+      {
+        path: `apps/web/public/live2d/study-companion/outfits/${TEST_ITEM_ID}/q-companion-${task.pose}.png`,
+        role: 'full-outfit-visible-garment-extraction-target',
+        editTarget: true,
+        required: true,
+        directImageEditTarget: true,
+        pixelAuthority: true,
+      },
+    ]);
     assert.deepEqual(task.sourcePixelPolicy, {
       operationScope: 'alpha-mask-subject-removal-only',
       preservedRgbMustMatchSource: true,
+      sourcePixelMatchRequired: true,
       standaloneGarmentOutputAllowed: false,
       checkerboardPreviewAllowed: false,
       backsideStructureAllowed: false,
@@ -206,6 +229,33 @@ test('adds retro gym item identity to request prompts without approving generati
   assert.equal(requestPackage.modelConfig.productionWriteAllowed, false);
 });
 
+test('includes failed local source-pixel extraction evidence in request prompts', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture({
+    itemId: 'retro-gym-sport',
+    sourceReviewRelativePath:
+      'docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json',
+    sourcePixelExtractionBatchId: 'top-retro-gym-sport-v009',
+  });
+  const firstTask = requestPackage.tasks[0];
+
+  assert.equal(
+    requestPackage.source.sourcePixelExtractionEvidenceFile,
+    'docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v009/source-pixel-extraction-batch.json',
+  );
+  assert.equal(requestPackage.sourcePixelExtractionEvidence.status, 'fail');
+  assert.equal(requestPackage.sourcePixelExtractionEvidence.productionCopyAllowed, false);
+  assert.deepEqual(
+    requestPackage.sourcePixelExtractionEvidence.blockingFindings.map((finding) => finding.code),
+    ['non-target-skin-pixels-visible', 'missing-required-anchor-coverage', 'source-image-unsuitable-for-source-pixel-top'],
+  );
+  assert.equal(firstTask.sourcePixelExtractionEvidence.status, 'fail');
+  assert.match(firstTask.positivePrompt, /Existing source-pixel extraction evidence/u);
+  assert.match(firstTask.positivePrompt, /Local source-pixel extraction top-retro-gym-sport-v009 status is fail/u);
+  assert.match(firstTask.positivePrompt, /source-image-unsuitable-for-source-pixel-top/u);
+  assert.match(firstTask.positivePrompt, /reject with source-image-mismatch or source-edit-not-supported/u);
+  assert.match(firstTask.positivePrompt, /do not complete missing waist, hem, collar, sleeve, or occluded cloth pixels/u);
+});
+
 test('uses full-outfit image editing instructions for worn garment extraction', async () => {
   const { requestPackage } = await createRequestPackageFromFixture({
     itemId: 'retro-gym-sport',
@@ -230,8 +280,9 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.inputRole, 'source-image-edit-input');
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
-  assert.match(cheerTask.positivePrompt, /Direct image-to-image edit the full-outfit source image for this exact pose/u);
-  assert.match(cheerTask.positivePrompt, /Execution must be image-to-image or inpainting with the full-outfit source PNG as the input image/u);
+  assert.match(cheerTask.positivePrompt, /Direct source image edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Execution must be source image edit with a delete-to-transparent mask/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /image-to-image or inpainting/u);
   assert.match(cheerTask.positivePrompt, /Allowed operation: alpha-mask deletion only/u);
   assert.match(cheerTask.positivePrompt, /For every preserved target garment pixel, the RGB value and alpha edge must match the source image/u);
   assert.match(
@@ -244,9 +295,21 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /If the image editor cannot preserve the visible source pixels/u);
   assert.match(cheerTask.positivePrompt, /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u);
   assert.match(cheerTask.positivePrompt, /No newly generated garment pixels are allowed/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /Do not output a complete wearable garment after removing the character/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Every non-transparent output pixel must be sampled from the same coordinate of the source image/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /If a pixel cannot be copied exactly from the source image, make it transparent or reject/u,
+  );
   assert.doesNotMatch(cheerTask.positivePrompt, /extract the clothing structure/iu);
   assert.match(cheerTask.positivePrompt, /change the clothing structure/iu);
-  assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct image-edit input/u);
+  assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct source-image edit input/u);
   assert.match(cheerTask.positivePrompt, /Apply the removal mask only to character subject pixels/u);
   assert.match(cheerTask.positivePrompt, /never mask the visible target garment pixels/u);
   assert.match(cheerTask.positivePrompt, /The source image is the pixel authority for the visible worn garment/u);
@@ -287,10 +350,13 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.doesNotMatch(cheerTask.positivePrompt, /Correct the garment proportions/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /reusing a static front-facing garment/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /bulky sleeves|adult catalog proportions|loose silhouettes/u);
-  assert.ok(cheerTask.postGenerationPipeline.includes('reject if full-outfit source is not pose-matched before image-to-image extraction'));
+  assert.ok(cheerTask.postGenerationPipeline.includes('reject if full-outfit source is not pose-matched before source-image extraction'));
+  assert.ok(cheerTask.postGenerationPipeline.includes('record candidate with --source-edit-target and --source-pixel-match-required true'));
   assert.match(cheerTask.negativePrompt, /no standalone clothing/u);
   assert.match(cheerTask.negativePrompt, /no empty shirt/u);
   assert.match(cheerTask.negativePrompt, /no back collar/u);
+  assert.match(cheerTask.negativePrompt, /no complete wearable garment after subject removal/u);
+  assert.match(cheerTask.negativePrompt, /no source pixel mismatch/u);
   assert.match(cheerTask.negativePrompt, /no rear collar rim/u);
   assert.match(cheerTask.negativePrompt, /no inner cuff ellipse/u);
   assert.match(cheerTask.negativePrompt, /no reverse-side fabric/u);
@@ -327,6 +393,7 @@ test('uses explicit full outfit reference directory when it differs from the ite
 async function createRequestPackageFromFixture({
   itemId = TEST_ITEM_ID,
   sourceReviewRelativePath = TEST_SOURCE_REVIEW_RELATIVE_PATH,
+  sourcePixelExtractionBatchId = null,
 } = {}) {
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-request-package-'));
   await writeJsonFixture({
@@ -344,6 +411,24 @@ async function createRequestPackageFromFixture({
     relativePath: TEST_SOURCE_QUEUE_RELATIVE_PATH,
     document: createSourceQueueFixture({ itemId, sourceReviewRelativePath }),
   });
+  if (sourcePixelExtractionBatchId) {
+    const sourcePixelExtractionReviewPath =
+      `docs/superpowers/audits/source-pixel-extractions/${sourcePixelExtractionBatchId}/source-pixel-extraction-review.json`;
+    await writeJsonFixture({
+      projectRoot: temporaryDirectory,
+      relativePath: `docs/superpowers/audits/source-pixel-extractions/${sourcePixelExtractionBatchId}/source-pixel-extraction-batch.json`,
+      document: createSourcePixelExtractionBatchFixture({
+        batchId: sourcePixelExtractionBatchId,
+        itemId,
+        reviewPath: sourcePixelExtractionReviewPath,
+      }),
+    });
+    await writeJsonFixture({
+      projectRoot: temporaryDirectory,
+      relativePath: sourcePixelExtractionReviewPath,
+      document: createSourcePixelExtractionReviewFixture(),
+    });
+  }
 
   const result = await createCompanionRegenerationRequestPackages({
     summary: createSummaryFixture(),
@@ -578,6 +663,58 @@ function createSourceReviewFixture({ itemId = TEST_ITEM_ID } = {}) {
         `docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-${pose}-overlay.png`,
       ]),
     ),
+  };
+}
+
+function createSourcePixelExtractionBatchFixture({ batchId, itemId, reviewPath }) {
+  return {
+    schemaVersion: 1,
+    batchId,
+    slot: TEST_SLOT,
+    itemId,
+    partRole: TEST_PART_ROLE,
+    status: 'fail',
+    sourcePattern: `apps/web/public/live2d/study-companion/outfits/${itemId}/q-companion-{pose}.png`,
+    outputDirectory: `docs/superpowers/audits/source-pixel-extractions/${batchId}`,
+    outputLayers: createOutputPathsFixture({ itemId }),
+    fitResult: {
+      status: 'fail',
+    },
+    semanticGate: {
+      status: 'fail',
+    },
+    reviewGate: {
+      reviewPath,
+      decision: {
+        status: 'rejected-regenerate',
+      },
+    },
+    productionCopyAllowed: false,
+  };
+}
+
+function createSourcePixelExtractionReviewFixture() {
+  return {
+    schemaVersion: 1,
+    status: 'rejected-regenerate',
+    productionCopyAllowed: false,
+    blockingFindings: [
+      {
+        code: 'non-target-skin-pixels-visible',
+        severity: 'P1',
+        detail: 'source-pixel extraction still contains skin-colored remnants.',
+      },
+      {
+        code: 'missing-required-anchor-coverage',
+        severity: 'P1',
+        detail: 'waist anchor coverage is missing after deleting the subject.',
+      },
+      {
+        code: 'source-image-unsuitable-for-source-pixel-top',
+        severity: 'P1',
+        detail: 'source-visible top pixels are insufficient for a standalone mix-and-match top.',
+      },
+    ],
   };
 }
 

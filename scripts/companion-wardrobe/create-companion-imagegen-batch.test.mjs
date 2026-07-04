@@ -71,6 +71,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.sourceEditPolicy.editTarget, 'confirmed-full-character-source-image');
   assert.equal(batchPlan.sourceEditPolicy.sourcePixelPreserving, true);
   assert.equal(batchPlan.sourceEditPolicy.regenerateClothingStructureAllowed, false);
+  assert.equal(promptPack.version, '2026-07-04-source-edit-extraction.7');
   assert.ok(batchPlan.negativePrompt.includes('no body'));
   assert.equal(Object.keys(batchPlan.outputPaths).length, REQUIRED_POSES.length);
   assert.equal(Object.keys(batchPlan.positivePrompts).length, REQUIRED_POSES.length);
@@ -86,7 +87,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(batchPlan.positivePrompts[pose], new RegExp(`Pose: ${pose}\\.`, 'u'));
     assert.match(
       batchPlan.positivePrompts[pose],
-      /Confirmed source-image extraction \/ image-to-image edit \/ source-pixel preserving task/u,
+      /Confirmed source-image extraction \/ source image edit \/ source-pixel preserving task/u,
     );
     assert.match(batchPlan.positivePrompts[pose], /Operation type: source-image subject removal only/u);
     assert.match(batchPlan.positivePrompts[pose], /Mask-only edit protocol/u);
@@ -98,6 +99,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       batchPlan.positivePrompts[pose],
       /Allowed operation: alpha-mask deletion only/u,
     );
+    assert.match(batchPlan.positivePrompts[pose], /Execution must be source image edit with a delete-to-transparent mask/u);
+    assert.doesNotMatch(batchPlan.positivePrompts[pose], /image-to-image or inpainting/u);
     assert.match(
       batchPlan.positivePrompts[pose],
       /A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection/u,
@@ -119,6 +122,22 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       /Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures/u,
     );
     assert.match(batchPlan.positivePrompts[pose], /No newly generated garment pixels are allowed/u);
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Do not output a complete wearable garment after removing the character/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /output only a pixel cutout of the currently visible clothing fragments/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Every non-transparent output pixel must be sampled from the same coordinate of the source image/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /If a pixel cannot be copied exactly from the source image, make it transparent or reject/u,
+    );
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Create an isolated|Prepare an isolated|Generate only/u);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Material:/u);
     assert.match(batchPlan.hashInputs.positivePromptHashes[pose], /^sha256:[a-f0-9]{64}$/u);
@@ -137,6 +156,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.negativePrompt, /no hallucinated cloth behind body/u);
   assert.match(batchPlan.negativePrompt, /no text-to-image fallback/u);
   assert.match(batchPlan.negativePrompt, /no source-free generation/u);
+  assert.match(batchPlan.negativePrompt, /no complete wearable garment after subject removal/u);
+  assert.match(batchPlan.negativePrompt, /no source pixel mismatch/u);
   assert.match(batchPlan.negativePrompt, /no checkerboard preview/u);
   assert.match(batchPlan.negativePrompt, /no symmetrical product render/u);
   assert.match(batchPlan.hashInputs.negativePromptHash, /^sha256:[a-f0-9]{64}$/u);

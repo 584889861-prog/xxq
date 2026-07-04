@@ -19,7 +19,7 @@ const DEFAULT_OUTPUT_PATH = path.join(
   'audits',
   'companion-dressup-regeneration-execution-plan.json',
 );
-const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'cli-or-api-fallback';
+const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'native-image-edit-source-pixel-extraction';
 const LOCKED_STATUS = 'locked';
 const READY_STATUS = 'ready-for-authorized-generator';
 const SUCCESS_EXIT_CODE = 0;

@@ -52,6 +52,8 @@ const FAIL_STATUS = 'fail';
 const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const FAILED_HARD_GATE_STATUS = 'failed-hard-gate';
 const SEMANTIC_REJECTED_BLOCKER_PREFIX = 'imagegen-candidate-semantic-rejected:';
+const SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-mismatch:';
+const SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-proof-missing:';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 
@@ -146,6 +148,10 @@ export function validateProductionReadinessItem({
     itemId,
     slot,
     imagegenCandidateReviews,
+    requireCompleteReviews:
+      fitItem?.status === PASS_STATUS &&
+      visualReviewItem?.status === PASS_STATUS &&
+      !hasBlockerPrefix(blockers, 'photoshop-comparison-'),
   }));
 
   const readyForProductionApproval = blockers.length === 0;
@@ -249,6 +255,7 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
   if (
     hasBlockerPrefix(blockers, 'imagegen-candidate-failed-hard-gate:')
     || hasBlockerPrefix(blockers, SEMANTIC_REJECTED_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX)
   ) {
     return 'rejected-regenerate';
   }
@@ -292,7 +299,12 @@ function resolveReportedFitStatus({ fitItem, visualReviewItem }) {
   return fitItem?.status ?? 'missing';
 }
 
-function createImagegenCandidateReviewBlockers({ itemId, slot, imagegenCandidateReviews }) {
+function createImagegenCandidateReviewBlockers({
+  itemId,
+  slot,
+  imagegenCandidateReviews,
+  requireCompleteReviews = false,
+}) {
   const blockers = [];
   const latestReviewsByPose = createLatestImagegenCandidateReviewsByPose({
     itemId,
@@ -309,8 +321,26 @@ function createImagegenCandidateReviewBlockers({ itemId, slot, imagegenCandidate
       blockers.push(`${SEMANTIC_REJECTED_BLOCKER_PREFIX}${pose}`);
     }
 
+    if (Array.isArray(candidateReview.errorCodes) && candidateReview.errorCodes.includes('source-pixel-mismatch')) {
+      blockers.push(`${SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX}${pose}`);
+    }
+
+    if (candidateReview.sourcePixelMatchRequired !== true || !candidateReview.sourcePixelMatch) {
+      blockers.push(`${SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX}${pose}`);
+    } else if (candidateReview.sourcePixelMatch.status !== PASS_STATUS) {
+      blockers.push(`${SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX}${pose}`);
+    }
+
     if (candidateReview.productionCopyAllowed !== true) {
       blockers.push(`imagegen-candidate-production-copy-blocked:${pose}`);
+    }
+  }
+
+  if (requireCompleteReviews) {
+    for (const pose of REQUIRED_POSES) {
+      if (!latestReviewsByPose.has(pose)) {
+        blockers.push(`imagegen-candidate-production-allowed-missing:${pose}`);
+      }
     }
   }
 

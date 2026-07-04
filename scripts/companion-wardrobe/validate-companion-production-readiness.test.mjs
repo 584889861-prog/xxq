@@ -94,6 +94,34 @@ test('routes semantically rejected imagegen candidates back to regeneration even
   assert.match(result.blockers.join('\n'), /imagegen-candidate-semantic-rejected:idle/u);
 });
 
+test('routes source-pixel mismatched imagegen candidates back to regeneration', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({ id: 'retro-gym-sport' }),
+    fitItem: createFitItemFixture({ itemId: 'retro-gym-sport', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({ itemId: 'retro-gym-sport', status: 'pass' }),
+    productionFiles: {},
+    imagegenCandidateReviews: [
+      createImagegenCandidateReviewFixture({
+        itemId: 'retro-gym-sport',
+        status: 'passed-hard-gate',
+        productionCopyAllowed: true,
+        pose: 'cheer',
+        errorCodes: ['source-pixel-mismatch'],
+        sourcePixelMatch: {
+          status: 'fail',
+          visibleCandidatePixelCount: 2,
+          matchingPixelCount: 0,
+          mismatchedPixelCount: 2,
+        },
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.match(result.blockers.join('\n'), /imagegen-candidate-source-pixel-mismatch:cheer/u);
+});
+
 test('blocks visual pass items until Photoshop comparison decision is present', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
@@ -159,6 +187,7 @@ test('allows an item only when fit, visual review, Photoshop comparison, product
     }),
     photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
     productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
+    imagegenCandidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'school-q' }),
   });
 
   assert.equal(result.status, 'ready');
@@ -207,6 +236,9 @@ test('creates a report with retry, fit-pass-waiting-review, and ready buckets', 
     },
     productionFilesByItemId: {
       'approved-top': createProductionFilesFixture({ itemId: 'approved-top' }),
+    },
+    imagegenCandidateReviewSummary: {
+      candidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'approved-top' }),
     },
   });
 
@@ -296,17 +328,35 @@ function createImagegenCandidateReviewFixture({
   productionCopyAllowed = true,
   pose = 'cheer',
   semanticRejectionPath = null,
+  sourcePixelMatch = {
+    status: 'pass',
+    visibleCandidatePixelCount: 20,
+    matchingPixelCount: 20,
+    mismatchedPixelCount: 0,
+  },
+  errorCodes = status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
 }) {
   return {
     itemId,
     slot: 'top',
     pose,
     status,
-    errorCodes: status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
+    errorCodes,
     productionCopyAllowed,
+    sourcePixelMatchRequired: true,
+    sourcePixelMatch,
     reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/${itemId}/${pose}.json`,
     ...(semanticRejectionPath ? { semanticRejectionPath } : {}),
   };
+}
+
+function createPassedImagegenCandidateReviewFixtures({ itemId }) {
+  return REQUIRED_POSES.map((pose) =>
+    createImagegenCandidateReviewFixture({
+      itemId,
+      pose,
+    }),
+  );
 }
 
 function createProductionFilesFixture({ itemId }) {

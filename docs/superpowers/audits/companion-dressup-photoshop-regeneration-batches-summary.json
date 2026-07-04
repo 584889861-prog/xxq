@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-04T14:58:55.363Z",
+  "generatedAt": "2026-07-04T15:35:58.592Z",
   "sourceQueueGeneratedAt": "2026-07-04T07:09:08.870Z",
   "totalBatchCount": 2,
   "generatorModeStatus": {
     "builtInImageGen": "blocked-by-generator-output-spec",
     "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
-    "requiredUserAuthorizationForNextGeneratorPath": "explicit CLI/API fallback authorization is required before using model-native 1024 transparent PNG generation outside the built-in tool path.",
+    "requiredUserAuthorizationForNextGeneratorPath": "explicit native source-image edit authorization is required before using source-pixel extraction outside the built-in tool path.",
     "probes": [
       {
         "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
@@ -86,15 +86,11 @@
     }
   },
   "generationLock": {
-    "locked": true,
-    "authorizedGeneratorMode": null,
-    "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
-    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
-    "blockedActions": [
-      "built-in-image-gen-retry",
-      "production-copy",
-      "manifest-approval"
-    ]
+    "locked": false,
+    "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "requiredAuthorizedGeneratorMode": null,
+    "reason": null,
+    "blockedActions": []
   },
   "batches": [
     {
@@ -122,7 +118,7 @@
       ],
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
-      "sourceRetryAction": "regenerate-with-photoshop-pose-action-reference",
+      "previousRejectedAction": "regenerate-with-photoshop-pose-action-reference",
       "referenceImages": {
         "idle": [
           {
@@ -279,7 +275,7 @@
         "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-cheer.png",
         "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-thinking.png"
       },
-      "batchFile": "docs/superpowers/audits/photoshop-regeneration-batches/2026-07-04-top-retro-garden-regenerate-v001.json",
+      "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-04-top-retro-garden-regenerate-v001.json",
       "reviewPolicy": {
         "sourceMode": "draft",
         "approvedForMixAndMatch": false,
@@ -289,15 +285,11 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": true,
-        "authorizedGeneratorMode": null,
-        "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
-        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
-        "blockedActions": [
-          "built-in-image-gen-retry",
-          "production-copy",
-          "manifest-approval"
-        ]
+        "locked": false,
+        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "requiredAuthorizedGeneratorMode": null,
+        "reason": null,
+        "blockedActions": []
       }
     },
     {
@@ -325,7 +317,7 @@
       ],
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
-      "sourceRetryAction": "regenerate-with-photoshop-pose-action-reference",
+      "previousRejectedAction": "regenerate-with-photoshop-pose-action-reference",
       "referenceImages": {
         "idle": [
           {
@@ -482,7 +474,7 @@
         "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-cheer.png",
         "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-thinking.png"
       },
-      "batchFile": "docs/superpowers/audits/photoshop-regeneration-batches/2026-07-04-top-retro-gym-sport-regenerate-v001.json",
+      "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-04-top-retro-gym-sport-regenerate-v001.json",
       "reviewPolicy": {
         "sourceMode": "draft",
         "approvedForMixAndMatch": false,
@@ -492,15 +484,11 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": true,
-        "authorizedGeneratorMode": null,
-        "requiredAuthorizedGeneratorMode": "cli-or-api-fallback",
-        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
-        "blockedActions": [
-          "built-in-image-gen-retry",
-          "production-copy",
-          "manifest-approval"
-        ]
+        "locked": false,
+        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "requiredAuthorizedGeneratorMode": null,
+        "reason": null,
+        "blockedActions": []
       }
     }
   ]

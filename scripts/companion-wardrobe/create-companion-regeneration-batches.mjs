@@ -48,6 +48,9 @@ const DEFAULT_STYLE_GUIDE_VERSION = 'companion-dressup-imagegen-spec-2026-07-03'
 const DEFAULT_SEED_BASE_START = 100000;
 const DEFAULT_CANDIDATE_COUNT_PER_POSE = 6;
 const GENERATOR_PROBE_ESCALATION_THRESHOLD = 3;
+const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'native-image-edit-source-pixel-extraction';
+const REQUIRED_USER_AUTHORIZATION_FOR_SOURCE_EDIT =
+  'explicit native source-image edit authorization is required before using source-pixel extraction outside the built-in tool path.';
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
@@ -59,7 +62,7 @@ const MASK_ONLY_EDIT_PROTOCOL_COMMAND =
 const TARGET_PIXELS_ONLY_COMMAND =
   'The target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.';
 const TRUE_IMAGE_EDIT_EXECUTION_COMMAND =
-  'Execution must be image-to-image or inpainting with the full-outfit source PNG as the input image; using it only as a reference image is not allowed.';
+  'Execution must be source image edit with a delete-to-transparent mask on the full-outfit source PNG; inpainting, fill, completion, and using it only as a reference image are not allowed.';
 const ALPHA_ONLY_SOURCE_PIXEL_COMMAND =
   'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not create, complete, or synthesize garment pixels.';
 const PRESERVED_RGB_SOURCE_MATCH_COMMAND =
@@ -74,6 +77,10 @@ const BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND =
   'Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.';
+const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
+  'Do not output a complete wearable garment after removing the character; output only a pixel cutout of the currently visible clothing fragments from the source pose.';
+const SAME_COORDINATE_PIXEL_COPY_COMMAND =
+  'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
@@ -159,11 +166,13 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no standalone clothing',
   'no empty shirt',
   'no catalog clothing',
+  'no complete wearable garment after subject removal',
   'no symmetrical product render',
   'no product mockup',
   'no pose-match draft',
   'no completed clothing',
   'no generated replacement clothing',
+  'no source pixel mismatch',
   'no back collar',
   'no back sleeve openings',
   'no rear collar rim',
@@ -292,6 +301,7 @@ export function createCompanionRegenerationBatchPlans({
   queueDocument,
   manifest,
   promptPack,
+  authorizedGeneratorMode = null,
   batchDate = createDefaultBatchDate(),
   templateReference = DEFAULT_TEMPLATE_REFERENCE,
   sourceQueuePath = null,
@@ -302,7 +312,7 @@ export function createCompanionRegenerationBatchPlans({
   validateManifest(manifest);
   const manifestItemsById = new Map(manifest.items.map((manifestItem) => [manifestItem.id, manifestItem]));
   const generatorModeStatus = createGeneratorModeStatus(queueDocument.generatorModeStatus);
-  const generationLock = createGenerationLock({ generatorModeStatus, queueDocument });
+  const generationLock = createGenerationLock({ authorizedGeneratorMode, generatorModeStatus, queueDocument });
   const templateMetadata = createTemplateMetadata(templateReference);
   const batches = queueDocument.retryItems.map((retryItem, retryItemIndex) => {
     const manifestItem = manifestItemsById.get(retryItem.itemId);
@@ -397,7 +407,7 @@ export function createCompanionRegenerationBatchPlans({
         previousErrorCodes: [...retryItem.errorCodes],
         errorsByPose: structuredClone(retryItem.errorsByPose),
         retryAction: DIRECT_EXTRACTION_ACTION,
-        sourceRetryAction: retryItem.retryAction,
+        previousRejectedAction: retryItem.retryAction,
         retryNotes: createRetryNotes(retryItem.errorCodes),
         poseRetryNotes: createPoseRetryNotes(retryItem),
         failedPoses: Object.entries(retryItem.errorsByPose)
@@ -468,7 +478,7 @@ function createSummary(result, batchFiles) {
       failedPoses: batch.regeneration.failedPoses,
       retryAction: batch.regeneration.retryAction,
       generationAction: batch.generationAction,
-      sourceRetryAction: batch.regeneration.sourceRetryAction,
+      previousRejectedAction: batch.regeneration.previousRejectedAction,
       referenceImages: batch.referenceImages,
       outputPaths: batch.outputPaths,
       batchFile: normalizeMaybeProjectRelativePath(batchFiles[batchIndex]),
@@ -639,20 +649,23 @@ function createGeneratorModeStatus(generatorModeStatus) {
 
   return {
     ...structuredClone(generatorModeStatus),
+    requiredUserAuthorizationForNextGeneratorPath: REQUIRED_USER_AUTHORIZATION_FOR_SOURCE_EDIT,
     retryEscalation: generatorProbeEscalation,
   };
 }
 
-function createGenerationLock({ generatorModeStatus, queueDocument }) {
-  const authorizedGeneratorMode = queueDocument.authorizedGeneratorMode
+function createGenerationLock({ authorizedGeneratorMode, generatorModeStatus, queueDocument }) {
+  const effectiveAuthorizedGeneratorMode = authorizedGeneratorMode
+    ?? queueDocument.authorizedGeneratorMode
     ?? generatorModeStatus.authorizedGeneratorMode
     ?? null;
-  const locked = generatorModeStatus.retryEscalation.blocksBuiltInRetries && authorizedGeneratorMode !== 'cli-or-api-fallback';
+  const locked = generatorModeStatus.retryEscalation.blocksBuiltInRetries
+    && effectiveAuthorizedGeneratorMode !== REQUIRED_AUTHORIZED_GENERATOR_MODE;
 
   return {
     locked,
-    authorizedGeneratorMode,
-    requiredAuthorizedGeneratorMode: locked ? 'cli-or-api-fallback' : null,
+    authorizedGeneratorMode: effectiveAuthorizedGeneratorMode,
+    requiredAuthorizedGeneratorMode: locked ? REQUIRED_AUTHORIZED_GENERATOR_MODE : null,
     reason: locked
       ? 'built-in image generation has reached the repeated generator-output-spec failure threshold'
       : null,
@@ -824,7 +837,7 @@ function createItemStyleContractText(itemId) {
 function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
-    'Direct image-to-image source edit task.',
+    'Direct source image edit task.',
     SOURCE_EDIT_COMMAND,
     MASK_ONLY_EDIT_PROTOCOL_COMMAND,
     TARGET_PIXELS_ONLY_COMMAND,
@@ -833,8 +846,8 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
     PRESERVED_RGB_SOURCE_MATCH_COMMAND,
     STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND,
     NO_INPAINT_BEHIND_BODY_COMMAND,
-    'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
-    'Use the full-outfit source image as the direct image-edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
+    'Direct source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
+    'Use the full-outfit source image as the direct source-image edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
     'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
     'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
     `The extraction target must already match this target pose action and template body. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
@@ -842,6 +855,8 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
     'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
     NO_NEW_GARMENT_PIXELS_COMMAND,
+    SOURCE_PIXEL_CUTOUT_ONLY_COMMAND,
+    SAME_COORDINATE_PIXEL_COPY_COMMAND,
     'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     TRANSPARENT_HOLE_OUTPUT_COMMAND,
@@ -917,7 +932,7 @@ function normalizePositivePromptForExtraction(positivePrompt) {
     .filter((line) => line.length > 0)
     .filter((line) => !isLegacyGenerationPromptLine(line));
 
-  return ['Direct image-to-image source edit task.', ...retainedLines].join('\n');
+  return ['Direct source image edit task.', ...retainedLines].join('\n');
 }
 
 function isLegacyGenerationPromptLine(line) {
@@ -936,6 +951,7 @@ function isLegacyGenerationPromptLine(line) {
     /^Do not include body, face, skin,/u,
     /^Preserve clean alpha edges/u,
     /^Direct image-to-image source edit task\.$/u,
+    /^Direct source image edit task\.$/u,
   ].some((legacyPattern) => legacyPattern.test(line));
 }
 
@@ -1157,6 +1173,7 @@ async function runCli() {
     queueDocument,
     manifest,
     promptPack,
+    authorizedGeneratorMode: cliOptions.authorizedGeneratorMode ?? null,
     batchDate: cliOptions.batchDate ?? createDefaultBatchDate(),
     templateReference: cliOptions.templateReference ?? DEFAULT_TEMPLATE_REFERENCE,
     sourceQueuePath: normalizeProjectRelativePath(resolveProjectInputPath(cliOptions.queuePath ?? DEFAULT_QUEUE_PATH)),
@@ -1194,6 +1211,8 @@ function parseCliOptions(args) {
       cliOptions.manifestPath = argumentValue;
     } else if (argumentName === '--prompt-pack') {
       cliOptions.promptPackPath = resolveProjectInputPath(argumentValue);
+    } else if (argumentName === '--authorized-generator-mode') {
+      cliOptions.authorizedGeneratorMode = argumentValue;
     } else if (argumentName === '--out-dir') {
       cliOptions.outputDirectory = argumentValue;
     } else if (argumentName === '--summary') {

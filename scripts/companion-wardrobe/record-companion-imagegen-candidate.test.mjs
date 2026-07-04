@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { deflateSync } from 'node:zlib';
 
 import {
   recordCompanionImagegenCandidate,
@@ -143,6 +144,107 @@ test('semantic rejection evidence fails the candidate even when PNG hard gates p
   );
 });
 
+test('records a source-pixel match when every visible candidate pixel is preserved from the edit target', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(tmpdir(), `imagegen-source-pixel-pass-${Date.now()}.png`);
+  const sourceEditTargetPath = path.join(temporaryProjectRoot, 'apps', 'web', 'public', 'source-outfit.png');
+  const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'source-pixel-pass');
+  const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
+  const sourceEditPixels = createRgbaPixels({ width: 4, height: 4 });
+  const candidatePixels = createRgbaPixels({ width: 4, height: 4 });
+
+  setPixel(sourceEditPixels, { width: 4, x: 1, y: 1, rgba: [240, 20, 20, 255] });
+  setPixel(sourceEditPixels, { width: 4, x: 2, y: 1, rgba: [120, 40, 200, 180] });
+  setPixel(sourceEditPixels, { width: 4, x: 3, y: 3, rgba: [255, 230, 210, 255] });
+  setPixel(candidatePixels, { width: 4, x: 1, y: 1, rgba: [240, 20, 20, 255] });
+  setPixel(candidatePixels, { width: 4, x: 2, y: 1, rgba: [120, 40, 200, 180] });
+
+  await mkdir(path.dirname(sourceEditTargetPath), { recursive: true });
+  await writeFile(sourceEditTargetPath, createRgbaPngBuffer({ width: 4, height: 4, pixels: sourceEditPixels }));
+  await writeFile(sourcePath, createRgbaPngBuffer({ width: 4, height: 4, pixels: candidatePixels }));
+
+  const review = await recordCompanionImagegenCandidate({
+    sourcePath,
+    slot: 'top',
+    itemId: 'retro-gym-sport',
+    pose: 'idle',
+    outputDirectory,
+    summaryPath,
+    sourceEditTargetPath,
+    sourcePixelMatchRequired: true,
+    expectedWidth: 4,
+    expectedHeight: 4,
+    projectRoot: temporaryProjectRoot,
+    generatedAt: '2026-07-04T04:00:00.000Z',
+  });
+
+  assert.equal(review.status, 'passed-hard-gate');
+  assert.deepEqual(review.errorCodes, []);
+  assert.equal(review.productionCopyAllowed, false);
+  assert.equal(review.sourcePixelMatch.status, 'pass');
+  assert.equal(review.sourcePixelMatch.visibleCandidatePixelCount, 2);
+  assert.equal(review.sourcePixelMatch.matchingPixelCount, 2);
+  assert.equal(review.sourcePixelMatch.mismatchedPixelCount, 0);
+  assert.equal(review.sourceEditTargetPath, 'apps/web/public/source-outfit.png');
+  assert.match(review.nextAction, /source-pixel proof/u);
+
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.equal(summary.candidateReviews[0].sourcePixelMatch.status, 'pass');
+  assert.equal(summary.candidateReviews[0].sourceEditTargetPath, 'apps/web/public/source-outfit.png');
+});
+
+test('rejects image edit output that changes or invents visible garment pixels', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(tmpdir(), `imagegen-source-pixel-fail-${Date.now()}.png`);
+  const sourceEditTargetPath = path.join(temporaryProjectRoot, 'apps', 'web', 'public', 'source-outfit.png');
+  const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'source-pixel-fail');
+  const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
+  const sourceEditPixels = createRgbaPixels({ width: 4, height: 4 });
+  const candidatePixels = createRgbaPixels({ width: 4, height: 4 });
+
+  setPixel(sourceEditPixels, { width: 4, x: 1, y: 1, rgba: [240, 20, 20, 255] });
+  setPixel(candidatePixels, { width: 4, x: 1, y: 1, rgba: [240, 30, 20, 255] });
+  setPixel(candidatePixels, { width: 4, x: 2, y: 2, rgba: [80, 80, 80, 255] });
+
+  await mkdir(path.dirname(sourceEditTargetPath), { recursive: true });
+  await writeFile(sourceEditTargetPath, createRgbaPngBuffer({ width: 4, height: 4, pixels: sourceEditPixels }));
+  await writeFile(sourcePath, createRgbaPngBuffer({ width: 4, height: 4, pixels: candidatePixels }));
+
+  const review = await recordCompanionImagegenCandidate({
+    sourcePath,
+    slot: 'top',
+    itemId: 'retro-gym-sport',
+    pose: 'cheer',
+    outputDirectory,
+    summaryPath,
+    sourceEditTargetPath,
+    sourcePixelMatchRequired: true,
+    expectedWidth: 4,
+    expectedHeight: 4,
+    projectRoot: temporaryProjectRoot,
+    generatedAt: '2026-07-04T05:00:00.000Z',
+  });
+
+  assert.equal(review.status, 'failed-semantic-gate');
+  assert.deepEqual(review.errorCodes, ['source-pixel-mismatch']);
+  assert.equal(review.productionCopyAllowed, false);
+  assert.equal(review.sourcePixelMatch.status, 'fail');
+  assert.equal(review.sourcePixelMatch.visibleCandidatePixelCount, 2);
+  assert.equal(review.sourcePixelMatch.matchingPixelCount, 0);
+  assert.equal(review.sourcePixelMatch.mismatchedPixelCount, 2);
+  assert.deepEqual(
+    review.sourcePixelMatch.mismatchSamples.map((sample) => sample.reason),
+    ['source-pixel-rgba-mismatch', 'candidate-visible-where-source-transparent'],
+  );
+  assert.match(review.nextAction, /source pixel mismatch/u);
+  assert.match(review.nextAction, /Do not run PS layer comparison/u);
+
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.equal(summary.candidateReviews[0].status, 'failed-semantic-gate');
+  assert.deepEqual(summary.candidateReviews[0].errorCodes, ['source-pixel-mismatch']);
+  assert.equal(summary.candidateReviews[0].sourcePixelMatch.status, 'fail');
+});
+
 test('rejects output directories outside the project root', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(tmpdir(), `imagegen-outside-${Date.now()}.png`);
@@ -183,4 +285,50 @@ function createMinimalPngBuffer({ width, height, colorType }) {
   buffer[27] = 0;
   buffer[28] = 0;
   return buffer;
+}
+
+function createRgbaPixels({ width, height }) {
+  return Buffer.alloc(width * height * 4);
+}
+
+function setPixel(pixels, { width, x, y, rgba }) {
+  const pixelOffset = (y * width + x) * 4;
+
+  for (let channelIndex = 0; channelIndex < 4; channelIndex += 1) {
+    pixels[pixelOffset + channelIndex] = rgba[channelIndex];
+  }
+}
+
+function createRgbaPngBuffer({ width, height, pixels }) {
+  const rawImageData = Buffer.alloc((1 + width * 4) * height);
+
+  for (let y = 0; y < height; y += 1) {
+    const scanlineOffset = y * (1 + width * 4);
+    rawImageData[scanlineOffset] = 0;
+    pixels.copy(rawImageData, scanlineOffset + 1, y * width * 4, (y + 1) * width * 4);
+  }
+
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    createPngChunk('IHDR', ihdr),
+    createPngChunk('IDAT', deflateSync(rawImageData)),
+    createPngChunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+function createPngChunk(type, payload) {
+  const chunk = Buffer.alloc(8 + payload.length + 4);
+  chunk.writeUInt32BE(payload.length, 0);
+  chunk.write(type, 4, 'ascii');
+  payload.copy(chunk, 8);
+  return chunk;
 }

@@ -95,7 +95,7 @@ test('routes failed fit checks back to regeneration and passed checks to visual 
 function createReadyExecutionPlan({ outputPaths }) {
   return {
     status: 'ready-for-authorized-generator',
-    authorizedGeneratorMode: 'cli-or-api-fallback',
+    authorizedGeneratorMode: 'native-image-edit-source-pixel-extraction',
     executableTasks: outputPaths.map((outputPath, outputPathIndex) => ({
       taskId: `task-${outputPathIndex}`,
       batchId: 'batch-top-rabbit-sleepwear',

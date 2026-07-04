@@ -46,6 +46,8 @@ const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
 const PASSED_HARD_GATE_STATUS = 'passed-hard-gate';
 const SEMANTIC_REJECTED_STATUS = 'semantic-rejected';
+const SOURCE_PIXEL_PROOF_MISSING_STATUS = 'source-pixel-proof-missing';
+const SOURCE_PIXEL_MISMATCH_STATUS = 'source-pixel-mismatch';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const SHA256_PREFIX = 'sha256:';
@@ -219,6 +221,20 @@ function assertCandidateReviewsAllowProductionCopy({ itemId, slot, candidateRevi
 function resolveCandidateReviewBlockerStatus(candidateReview) {
   if (hasSemanticRejection(candidateReview)) {
     return SEMANTIC_REJECTED_STATUS;
+  }
+
+  if (Array.isArray(candidateReview.errorCodes) && candidateReview.errorCodes.includes(SOURCE_PIXEL_MISMATCH_STATUS)) {
+    return SOURCE_PIXEL_MISMATCH_STATUS;
+  }
+
+  if (candidateReview.sourcePixelMatchRequired !== true || !candidateReview.sourcePixelMatch) {
+    return SOURCE_PIXEL_PROOF_MISSING_STATUS;
+  }
+
+  if (candidateReview.sourcePixelMatch.status !== 'pass') {
+    return candidateReview.sourcePixelMatch.status === 'fail'
+      ? SOURCE_PIXEL_MISMATCH_STATUS
+      : SOURCE_PIXEL_PROOF_MISSING_STATUS;
   }
 
   if (candidateReview.status !== PASSED_HARD_GATE_STATUS || candidateReview.productionCopyAllowed !== true) {

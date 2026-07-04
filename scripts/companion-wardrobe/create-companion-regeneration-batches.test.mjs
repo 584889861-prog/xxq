@@ -102,12 +102,16 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].modelConfigHash, /^sha256:[a-f0-9]{64}$/u);
   assert.equal(result.batches[0].generationAction, 'direct-visible-garment-extraction-from-full-outfit-source');
   assert.equal(result.batches[0].regeneration.retryAction, 'direct-visible-garment-extraction-from-full-outfit-source');
-  assert.equal(result.batches[0].regeneration.sourceRetryAction, 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference');
+  assert.equal(
+    result.batches[0].regeneration.previousRejectedAction,
+    'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference',
+  );
+  assert.equal('sourceRetryAction' in result.batches[0].regeneration, false);
   assert.equal(result.generatorModeStatus.retryEscalation.status, 'needs-authorized-native-transparent-generator');
   assert.equal(result.generatorModeStatus.retryEscalation.blocksBuiltInRetries, true);
   assert.equal(result.generatorModeStatus.retryEscalation.escalatedFamilies[0].failedProbeCount, 3);
   assert.equal(result.generationLock.locked, true);
-  assert.equal(result.generationLock.requiredAuthorizedGeneratorMode, 'cli-or-api-fallback');
+  assert.equal(result.generationLock.requiredAuthorizedGeneratorMode, 'native-image-edit-source-pixel-extraction');
   assert.deepEqual(result.generationLock.blockedActions, ['built-in-image-gen-retry', 'production-copy', 'manifest-approval']);
   assert.equal(result.batches[0].generationLock.locked, true);
   assert.equal(result.batches[0].regeneration.generationLock.locked, true);
@@ -119,12 +123,17 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   ]);
   assert.equal(result.batches[0].regeneration.mustRemainDraft, true);
   assert.equal(result.batches[0].regeneration.generatorModeStatus.builtInImageGen, 'blocked-by-generator-output-spec');
+  assert.equal(
+    result.batches[0].regeneration.generatorModeStatus.requiredUserAuthorizationForNextGeneratorPath,
+    'explicit native source-image edit authorization is required before using source-pixel extraction outside the built-in tool path.',
+  );
   assert.deepEqual(result.batches[0].regeneration.poseRetryNotes.thinking, [
     'If source-visible target pixels fall outside the current slot bounds for this pose, reject as source-image-mismatch; do not tighten, shift, crop, resize, repaint, or CSS-repair the silhouette.',
     'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   ]);
   assert.match(result.batches[0].positivePrompts.thinking, /Extraction correction:/u);
-  assert.match(result.batches[0].positivePrompts.thinking, /Direct image-to-image edit the full-outfit source image/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Direct source image edit the full-outfit source image/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /image-to-image or inpainting/u);
   assert.match(
     result.batches[0].positivePrompts.thinking,
     /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u,
@@ -134,9 +143,21 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /new full-outfit source generation/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /create a new full-outfit source/u);
   assert.match(result.batches[0].positivePrompts.thinking, /No newly generated garment pixels are allowed/u);
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Do not output a complete wearable garment after removing the character/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Every non-transparent output pixel must be sampled from the same coordinate of the source image/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /If a pixel cannot be copied exactly from the source image, make it transparent or reject/u,
+  );
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /extract the clothing structure/iu);
   assert.match(result.batches[0].positivePrompts.thinking, /change the clothing structure/iu);
-  assert.match(result.batches[0].positivePrompts.thinking, /Use the full-outfit source image as the direct image-edit input/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Use the full-outfit source image as the direct source-image edit input/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Mask-only edit protocol/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Apply the removal mask only to character subject pixels/u);
   assert.match(
@@ -185,6 +206,8 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].negativePrompt, /no invented occluded fabric/u);
   assert.match(result.batches[0].negativePrompt, /no inpainted garment holes/u);
   assert.match(result.batches[0].negativePrompt, /no filled occlusion holes/u);
+  assert.match(result.batches[0].negativePrompt, /no complete wearable garment after subject removal/u);
+  assert.match(result.batches[0].negativePrompt, /no source pixel mismatch/u);
   assert.equal(
     result.batches[0].promptHashes.positivePrompts.thinking,
     `sha256:${createHash('sha256').update(result.batches[0].positivePrompts.thinking).digest('hex')}`,
@@ -228,7 +251,7 @@ test('rejects queue items missing from the manifest', async () => {
   );
 });
 
-test('keeps generation locked until an authorized fallback generator mode is present', async () => {
+test('keeps generation locked until native source-image edit mode is present', async () => {
   const promptPack = await loadCompanionImagegenPromptPack();
   const manifest = createManifestFixture();
   const lockedResult = createCompanionRegenerationBatchPlans({
@@ -239,7 +262,7 @@ test('keeps generation locked until an authorized fallback generator mode is pre
     templateReference: 'study-companion-v2/2026-07-03',
     sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
   });
-  const authorizedResult = createCompanionRegenerationBatchPlans({
+  const genericFallbackResult = createCompanionRegenerationBatchPlans({
     queueDocument: createQueueFixture({ authorizedGeneratorMode: 'cli-or-api-fallback' }),
     manifest,
     promptPack,
@@ -247,11 +270,42 @@ test('keeps generation locked until an authorized fallback generator mode is pre
     templateReference: 'study-companion-v2/2026-07-03',
     sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
   });
+  const textToImageResult = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture({ authorizedGeneratorMode: 'text-to-image' }),
+    manifest,
+    promptPack,
+    batchDate: '2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+  const authorizedResult = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture({ authorizedGeneratorMode: 'native-image-edit-source-pixel-extraction' }),
+    manifest,
+    promptPack,
+    batchDate: '2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+  const authorizedOverrideResult = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture(),
+    manifest,
+    promptPack,
+    authorizedGeneratorMode: 'native-image-edit-source-pixel-extraction',
+    batchDate: '2026-07-03',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
 
   assert.equal(lockedResult.generationLock.locked, true);
+  assert.equal(genericFallbackResult.generationLock.locked, true);
+  assert.equal(textToImageResult.generationLock.locked, true);
+  assert.deepEqual(genericFallbackResult.generationLock.blockedActions, ['built-in-image-gen-retry', 'production-copy', 'manifest-approval']);
+  assert.deepEqual(textToImageResult.generationLock.blockedActions, ['built-in-image-gen-retry', 'production-copy', 'manifest-approval']);
   assert.equal(authorizedResult.generationLock.locked, false);
-  assert.equal(authorizedResult.generationLock.authorizedGeneratorMode, 'cli-or-api-fallback');
+  assert.equal(authorizedResult.generationLock.authorizedGeneratorMode, 'native-image-edit-source-pixel-extraction');
   assert.deepEqual(authorizedResult.generationLock.blockedActions, []);
+  assert.equal(authorizedOverrideResult.generationLock.locked, false);
+  assert.equal(authorizedOverrideResult.generationLock.authorizedGeneratorMode, 'native-image-edit-source-pixel-extraction');
 });
 
 test('keeps retro gym prompt colors tied to the full outfit source pixels', async () => {
@@ -366,7 +420,8 @@ test('writes per-batch files and a parseable summary file', async () => {
   assert.equal(summary.batches[0].generationLock.locked, true);
   assert.equal(summary.batches[0].retryAction, 'direct-visible-garment-extraction-from-full-outfit-source');
   assert.equal(summary.batches[0].generationAction, 'direct-visible-garment-extraction-from-full-outfit-source');
-  assert.equal(summary.batches[0].sourceRetryAction, 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference');
+  assert.equal(summary.batches[0].previousRejectedAction, 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference');
+  assert.equal('sourceRetryAction' in summary.batches[0], false);
   assert.equal(summary.batches[0].referenceImages.thinking[1].directImageEditTarget, true);
   assert.equal(JSON.parse(await readFile(writeResult.batchFiles[0], 'utf8')).batchId, result.batches[0].batchId);
 });
@@ -379,7 +434,7 @@ function createQueueFixture(overrides = {}) {
     generatorModeStatus: {
       builtInImageGen: 'blocked-by-generator-output-spec',
       blockerReason: 'non-1024 output',
-      requiredUserAuthorizationForNextGeneratorPath: 'explicit CLI/API fallback authorization is required',
+      requiredUserAuthorizationForNextGeneratorPath: 'explicit native source-image edit authorization is required',
       probes: [
         {
           file: 'docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json',

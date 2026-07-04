@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,19 +34,25 @@ const DEFAULT_PACKAGE_SUMMARY_PATH = path.join(
   'audits',
   'companion-dressup-imagegen-request-packages-summary.json',
 );
-const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'cli-or-api-fallback';
+const DEFAULT_SOURCE_PIXEL_EXTRACTION_DIRECTORY = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'source-pixel-extractions',
+);
+const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'native-image-edit-source-pixel-extraction';
 const LOCKED_STATUS = 'locked';
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const CANONICAL_IMAGE_SIZE = '1024x1024';
 const REQUIRED_DIRECT_EXTRACTION_ROLE = 'required-visible-garment-extraction';
-const REVIEW_REFERENCE_OR_EXTRACTION_ROLE = 'style-consistency-reference-or-extraction';
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
 const PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND =
   'Open the full-outfit source PNG as the image-edit target, select the character subject plus non-target wardrobe slots, delete only the character subject and non-target regions to transparent alpha, and leave the target wardrobe pixels in place.';
 const TRUE_IMAGE_EDIT_EXECUTION_COMMAND =
-  'Execution must be image-to-image or inpainting with the full-outfit source PNG as the input image; using it only as a reference image is not allowed.';
+  'Execution must be source image edit with a delete-to-transparent mask on the full-outfit source PNG; inpainting, fill, completion, and using it only as a reference image are not allowed.';
 const ALPHA_ONLY_SOURCE_PIXEL_COMMAND =
   'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not create, complete, or synthesize garment pixels.';
 const PRESERVED_RGB_SOURCE_MATCH_COMMAND =
@@ -57,6 +63,10 @@ const SOURCE_PIXEL_COPY_COMMAND =
   'The remaining output pixels must be copied from the source image, not redrawn, reconstructed, expanded, completed, smoothed, recolored, or reinterpreted.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.';
+const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
+  'Do not output a complete wearable garment after removing the character; output only a pixel cutout of the currently visible clothing fragments from the source pose.';
+const SAME_COORDINATE_PIXEL_COPY_COMMAND =
+  'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
@@ -111,11 +121,13 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no standalone clothing',
   'no empty shirt',
   'no catalog clothing',
+  'no complete wearable garment after subject removal',
   'no symmetrical product render',
   'no product mockup',
   'no pose-match draft',
   'no completed clothing',
   'no generated replacement clothing',
+  'no source pixel mismatch',
   'no back collar',
   'no back sleeve openings',
   'no rear collar rim',
@@ -134,9 +146,18 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
 const SOURCE_PIXEL_POLICY = {
   operationScope: 'alpha-mask-subject-removal-only',
   preservedRgbMustMatchSource: true,
+  sourcePixelMatchRequired: true,
   standaloneGarmentOutputAllowed: false,
   checkerboardPreviewAllowed: false,
   backsideStructureAllowed: false,
+};
+const SOURCE_IMAGE_EDIT_CONTRACT = {
+  sourceImageEditRequired: true,
+  disallowTextToImage: true,
+  disallowSourceFreeGeneration: true,
+  sourcePixelMatchRequired: true,
+  deleteToTransparentMaskOnly: true,
+  preserveSameCoordinatePixels: true,
 };
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
@@ -161,12 +182,18 @@ export async function createCompanionRegenerationRequestPackages({
       batchDocument,
       projectRoot,
     });
+    const sourcePixelExtractionContext = await loadLatestSourcePixelExtractionContext({
+      itemId: batchDocument.itemId ?? batchDocument.item ?? batchSummary.item,
+      projectRoot,
+      slot: batchDocument.slot ?? batchSummary.slot,
+    });
     const lockedItem = (executionPlan.lockedItems ?? []).find((item) => item.batchId === batchDocument.batchId) ?? null;
     const packageDocument = createRequestPackage({
       batchDocument,
       batchSummary,
       executionPlan,
       lockedItem,
+      sourcePixelExtractionContext,
       sourceReviewContext,
     });
 
@@ -256,6 +283,7 @@ function createRequestPackage({
   batchSummary,
   executionPlan,
   lockedItem,
+  sourcePixelExtractionContext,
   sourceReviewContext,
 }) {
   const failedPoses = new Set(batchDocument.regeneration?.failedPoses ?? batchSummary.failedPoses ?? []);
@@ -267,6 +295,7 @@ function createRequestPackage({
     batchSummary,
     failedPoses,
     pose,
+    sourcePixelExtractionEvidence: sourcePixelExtractionContext.evidence,
     sourceReview: sourceReviewContext.document,
   }));
 
@@ -300,7 +329,11 @@ function createRequestPackage({
       sourceFitFile: batchDocument.regeneration?.sourceFitFile ?? null,
       sourceReviewFile: sourceReviewContext.sourceReviewFile,
       sourceEvidenceFile: sourceReviewContext.sourceEvidenceFile,
+      sourcePixelExtractionEvidenceFile: sourcePixelExtractionContext.batchPath,
     },
+    ...(sourcePixelExtractionContext.evidence
+      ? { sourcePixelExtractionEvidence: sourcePixelExtractionContext.evidence }
+      : {}),
     tasks,
   };
 }
@@ -310,11 +343,10 @@ function createPoseTask({
   batchSummary,
   failedPoses,
   pose,
+  sourcePixelExtractionEvidence,
   sourceReview,
 }) {
-  const generationRole = failedPoses.has(pose)
-    ? REQUIRED_DIRECT_EXTRACTION_ROLE
-    : REVIEW_REFERENCE_OR_EXTRACTION_ROLE;
+  const generationRole = REQUIRED_DIRECT_EXTRACTION_ROLE;
   const sourceReviewEvidencePath = sourceReview?.reviewEvidence?.[pose] ?? null;
   const verificationContract = batchDocument.verificationContract?.poses?.[pose] ?? null;
   const positivePrompt = appendRequestContractPromptBlock({
@@ -322,6 +354,7 @@ function createPoseTask({
     pose,
     positivePrompt: appendSafetyPromptBlock(batchDocument.positivePrompts?.[pose]),
     slot: batchDocument.slot,
+    sourcePixelExtractionEvidence,
     verificationContract,
   });
   const negativePrompt = appendRequestNegativePromptBlock({
@@ -340,12 +373,28 @@ function createPoseTask({
     generationRole,
     shouldWriteDraftOutput: generationRole === REQUIRED_DIRECT_EXTRACTION_ROLE,
     generatorModeRequirement: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+    operationType: 'source-image-edit',
     imageSize: CANONICAL_IMAGE_SIZE,
     transparentOutputRequired: true,
     outputPath: batchDocument.outputPaths?.[pose] ?? batchSummary.outputPaths?.[pose],
     inputEditTargetPath: directEditTarget.path,
     inputEditTargetRole: directEditTarget.role,
+    inputImages: [
+      {
+        path: directEditTarget.path,
+        role: directEditTarget.role,
+        editTarget: true,
+        required: true,
+        directImageEditTarget: true,
+        pixelAuthority: true,
+      },
+    ],
     sourcePixelPolicy: { ...SOURCE_PIXEL_POLICY },
+    sourceImageEditContract: { ...SOURCE_IMAGE_EDIT_CONTRACT },
+    ...(sourcePixelExtractionEvidence
+      ? { sourcePixelExtractionEvidence: createTaskSourcePixelExtractionEvidence(sourcePixelExtractionEvidence) }
+      : {}),
+    failureMode: 'source-edit-not-supported',
     seed: batchDocument.seeds?.[pose] ?? null,
     positivePrompt,
     negativePrompt,
@@ -362,8 +411,9 @@ function createPoseTask({
     verificationContract,
     postGenerationPipeline: [
       'save as draft only',
-      'reject if full-outfit source is not pose-matched before image-to-image extraction',
+      'reject if full-outfit source is not pose-matched before source-image extraction',
       'run alpha/canvas validation',
+      'record candidate with --source-edit-target and --source-pixel-match-required true',
       'run Photoshop fit workbench against the pose base art',
       'run verify-companion-wardrobe-fit',
       'run visual review before any production copy',
@@ -445,10 +495,12 @@ function appendRequestContractPromptBlock({
   pose,
   positivePrompt,
   slot,
+  sourcePixelExtractionEvidence,
   verificationContract,
 }) {
   const contractLines = [
     ...createVisibleGarmentExtractionPromptLines({ itemId, slot }),
+    ...createSourcePixelExtractionEvidencePromptLines(sourcePixelExtractionEvidence),
     'Extraction geometry contract:',
     'All coordinates below are pixel coordinates on the exact 1024x1024 canvas.',
     ...createItemStyleContractLines({ itemId, positivePrompt }),
@@ -459,10 +511,46 @@ function appendRequestContractPromptBlock({
   return `${positivePrompt}\n\n${contractLines.join('\n')}`;
 }
 
+function createSourcePixelExtractionEvidencePromptLines(sourcePixelExtractionEvidence) {
+  if (!sourcePixelExtractionEvidence) {
+    return [];
+  }
+
+  const promptLines = [
+    'Existing source-pixel extraction evidence:',
+    `Local source-pixel extraction ${sourcePixelExtractionEvidence.batchId} status is ${sourcePixelExtractionEvidence.status}; productionCopyAllowed is ${sourcePixelExtractionEvidence.productionCopyAllowed}.`,
+    `Fit gate status is ${sourcePixelExtractionEvidence.fitGateStatus}; semantic gate status is ${sourcePixelExtractionEvidence.semanticGateStatus}.`,
+  ];
+  const blockingFindings = sourcePixelExtractionEvidence.blockingFindings ?? [];
+
+  for (const finding of blockingFindings) {
+    promptLines.push(`Blocking source-pixel finding ${finding.code}: ${finding.detail}`);
+  }
+
+  if (sourcePixelExtractionEvidence.status !== 'pass' || sourcePixelExtractionEvidence.productionCopyAllowed !== true) {
+    promptLines.push(
+      'If these findings show that the full-outfit source lacks visible target garment pixels, reject with source-image-mismatch or source-edit-not-supported; do not complete missing waist, hem, collar, sleeve, or occluded cloth pixels.',
+    );
+  }
+
+  return promptLines;
+}
+
+function createTaskSourcePixelExtractionEvidence(sourcePixelExtractionEvidence) {
+  return {
+    batchId: sourcePixelExtractionEvidence.batchId,
+    status: sourcePixelExtractionEvidence.status,
+    productionCopyAllowed: sourcePixelExtractionEvidence.productionCopyAllowed,
+    fitGateStatus: sourcePixelExtractionEvidence.fitGateStatus,
+    semanticGateStatus: sourcePixelExtractionEvidence.semanticGateStatus,
+    blockingFindings: sourcePixelExtractionEvidence.blockingFindings,
+  };
+}
+
 function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
-    'Direct image-to-image source edit task.',
+    'Direct source image edit task.',
     TRUE_IMAGE_EDIT_EXECUTION_COMMAND,
     PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND,
     SOURCE_EDIT_COMMAND,
@@ -470,8 +558,8 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     PRESERVED_RGB_SOURCE_MATCH_COMMAND,
     STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND,
     SOURCE_PIXEL_COPY_COMMAND,
-    'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
-    'Use the full-outfit source image as the direct image-edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
+    'Direct source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
+    'Use the full-outfit source image as the direct source-image edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
     'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
     'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
     `The extraction target must already match this target pose action and template body. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
@@ -480,6 +568,8 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
     'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
     NO_NEW_GARMENT_PIXELS_COMMAND,
+    SOURCE_PIXEL_CUTOUT_ONLY_COMMAND,
+    SAME_COORDINATE_PIXEL_COPY_COMMAND,
     'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
@@ -613,7 +703,7 @@ function normalizePositivePromptForExtraction(positivePrompt) {
     .filter((line) => line.length > 0)
     .filter((line) => !isLegacyGenerationPromptLine(line));
 
-  return ['Direct image-to-image source edit task.', ...retainedLines].join('\n');
+  return ['Direct source image edit task.', ...retainedLines].join('\n');
 }
 
 function isLegacyGenerationPromptLine(line) {
@@ -630,6 +720,7 @@ function isLegacyGenerationPromptLine(line) {
     /^Do not include body, face, skin,/u,
     /^Preserve clean alpha edges/u,
     /^Direct image-to-image source edit task\.$/u,
+    /^Direct source image edit task\.$/u,
   ].some((legacyPattern) => legacyPattern.test(line));
 }
 
@@ -639,12 +730,16 @@ function createJsonlRequest(task) {
     pose: task.pose,
     generationRole: task.generationRole,
     generatorModeRequirement: task.generatorModeRequirement,
+    operationType: task.operationType,
     imageSize: task.imageSize,
     transparentOutputRequired: task.transparentOutputRequired,
     outputPath: task.outputPath,
     inputEditTargetPath: task.inputEditTargetPath,
     inputEditTargetRole: task.inputEditTargetRole,
+    inputImages: task.inputImages,
     sourcePixelPolicy: task.sourcePixelPolicy,
+    sourceImageEditContract: task.sourceImageEditContract,
+    failureMode: task.failureMode,
     seed: task.seed,
     positivePrompt: task.positivePrompt,
     negativePrompt: task.negativePrompt,
@@ -688,6 +783,125 @@ async function loadSourceReviewContext({ batchDocument, projectRoot }) {
 
     throw error;
   }
+}
+
+async function loadLatestSourcePixelExtractionContext({ itemId, projectRoot, slot }) {
+  const sourcePixelExtractionDirectory = path.join(projectRoot, path.relative(PROJECT_ROOT, DEFAULT_SOURCE_PIXEL_EXTRACTION_DIRECTORY));
+
+  let directoryEntries;
+  try {
+    directoryEntries = await readdir(sourcePixelExtractionDirectory, { withFileTypes: true });
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return {
+        batchPath: null,
+        evidence: null,
+      };
+    }
+
+    throw error;
+  }
+
+  const directoryPrefix = `${slot}-${itemId}-v`;
+  const versionedDirectories = directoryEntries
+    .filter((directoryEntry) => directoryEntry.isDirectory())
+    .map((directoryEntry) => ({
+      directoryName: directoryEntry.name,
+      version: parseSourcePixelExtractionVersion({
+        directoryName: directoryEntry.name,
+        directoryPrefix,
+      }),
+    }))
+    .filter((directoryEntry) => directoryEntry.version !== null)
+    .sort((leftEntry, rightEntry) => rightEntry.version - leftEntry.version);
+
+  for (const versionedDirectory of versionedDirectories) {
+    const batchPath = path.join(sourcePixelExtractionDirectory, versionedDirectory.directoryName, 'source-pixel-extraction-batch.json');
+    try {
+      const batchDocument = await loadJsonFile(batchPath);
+      const reviewDocument = await loadSourcePixelExtractionReviewDocument({
+        batchDocument,
+        projectRoot,
+      });
+      return {
+        batchPath: normalizeProjectRelativePath(projectRoot, batchPath),
+        evidence: createSourcePixelExtractionEvidence({ batchDocument, reviewDocument }),
+      };
+    } catch (error) {
+      if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+        continue;
+      }
+
+      throw error;
+    }
+  }
+
+  return {
+    batchPath: null,
+    evidence: null,
+  };
+}
+
+async function loadSourcePixelExtractionReviewDocument({ batchDocument, projectRoot }) {
+  const reviewPath = batchDocument.reviewGate?.reviewPath;
+  if (typeof reviewPath !== 'string' || reviewPath.length === 0) {
+    return null;
+  }
+
+  try {
+    return await loadJsonFile(resolveProjectInputPath(projectRoot, reviewPath));
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return null;
+    }
+
+    throw error;
+  }
+}
+
+function parseSourcePixelExtractionVersion({ directoryName, directoryPrefix }) {
+  if (!directoryName.startsWith(directoryPrefix)) {
+    return null;
+  }
+
+  const versionText = directoryName.slice(directoryPrefix.length);
+  if (!/^\d+$/u.test(versionText)) {
+    return null;
+  }
+
+  return Number(versionText);
+}
+
+function createSourcePixelExtractionEvidence({ batchDocument, reviewDocument }) {
+  const reviewGateDecision = batchDocument.reviewGate?.decision ?? {};
+  const blockingFindings = reviewDocument?.blockingFindings ?? reviewGateDecision.blockingFindings ?? [];
+
+  return {
+    batchId: batchDocument.batchId ?? null,
+    status: batchDocument.status ?? null,
+    productionCopyAllowed: batchDocument.productionCopyAllowed === true,
+    fitGateStatus: batchDocument.fitResult?.status ?? reviewGateDecision.fitGateStatus ?? null,
+    semanticGateStatus: batchDocument.semanticGate?.status ?? reviewGateDecision.semanticGateStatus ?? null,
+    sourcePattern: batchDocument.sourcePattern ?? null,
+    outputDirectory: batchDocument.outputDirectory ?? null,
+    outputLayers: isPlainObject(batchDocument.outputLayers) ? structuredClone(batchDocument.outputLayers) : {},
+    reviewStatus: reviewGateDecision.status ?? null,
+    blockingFindings: normalizeSourcePixelBlockingFindings(blockingFindings),
+  };
+}
+
+function normalizeSourcePixelBlockingFindings(blockingFindings) {
+  if (!Array.isArray(blockingFindings)) {
+    return [];
+  }
+
+  return blockingFindings
+    .filter((finding) => isPlainObject(finding))
+    .map((finding) => ({
+      code: typeof finding.code === 'string' ? finding.code : 'source-pixel-finding',
+      severity: typeof finding.severity === 'string' ? finding.severity : null,
+      detail: typeof finding.detail === 'string' ? finding.detail : '',
+    }));
 }
 
 async function loadSourceQueueRetryItem({ batchDocument, projectRoot }) {
@@ -799,8 +1013,16 @@ function normalizeMaybeProjectRelativePath(filePath) {
   return path.relative(PROJECT_ROOT, resolvedPath).split(path.sep).join('/');
 }
 
+function normalizeProjectRelativePath(projectRoot, filePath) {
+  return path.relative(projectRoot, filePath).split(path.sep).join('/');
+}
+
 function isPathInsideDirectory(filePath, directoryPath) {
   return filePath === directoryPath || filePath.startsWith(directoryPath + path.sep);
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 async function runCli() {

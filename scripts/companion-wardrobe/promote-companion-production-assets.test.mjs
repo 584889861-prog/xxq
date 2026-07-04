@@ -96,6 +96,58 @@ test('uses the latest imagegen candidate review for each pose before promotion',
   assert.equal(plan.itemId, 'pink-skirt');
 });
 
+test('rejects production copy when production-allowed candidates lack source-pixel proof', async () => {
+  const { createProductionPromotionPlan } = await loadPromotionModule();
+
+  assert.throws(
+    () =>
+      createProductionPromotionPlan({
+        manifest: createManifestFixture(),
+        readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
+        candidateReviewSummary: {
+          candidateReviews: createPassedCandidateReviewFixtures().map((review) => {
+            const { sourcePixelMatch, sourcePixelMatchRequired, ...reviewWithoutSourcePixelProof } = review;
+            return reviewWithoutSourcePixelProof;
+          }),
+        },
+        itemId: 'pink-skirt',
+      }),
+    /source-pixel-proof-missing/u,
+  );
+});
+
+test('rejects production copy when source-pixel proof failed even if productionCopyAllowed is true', async () => {
+  const { createProductionPromotionPlan } = await loadPromotionModule();
+
+  assert.throws(
+    () =>
+      createProductionPromotionPlan({
+        manifest: createManifestFixture(),
+        readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
+        candidateReviewSummary: {
+          candidateReviews: [
+            ...createPassedCandidateReviewFixtures().filter((review) => review.pose !== 'cheer'),
+            createCandidateReviewFixture({
+              generatedAt: '2026-07-04T02:10:00.000Z',
+              status: 'passed-hard-gate',
+              productionCopyAllowed: true,
+              pose: 'cheer',
+              sourcePixelMatch: {
+                status: 'fail',
+                visibleCandidatePixelCount: 2,
+                matchingPixelCount: 0,
+                mismatchedPixelCount: 2,
+              },
+              errorCodes: ['source-pixel-mismatch'],
+            }),
+          ],
+        },
+        itemId: 'pink-skirt',
+      }),
+    /source-pixel-mismatch/u,
+  );
+});
+
 test('rejects production copy when any required pose lacks a production-allowed candidate review', async () => {
   const { createProductionPromotionPlan } = await loadPromotionModule();
 
@@ -210,6 +262,13 @@ function createCandidateReviewFixture({
   productionCopyAllowed,
   pose = 'cheer',
   semanticRejectionPath = null,
+  sourcePixelMatch = {
+    status: 'pass',
+    visibleCandidatePixelCount: 20,
+    matchingPixelCount: 20,
+    mismatchedPixelCount: 0,
+  },
+  errorCodes = status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
 }) {
   return {
     generatedAt,
@@ -217,8 +276,10 @@ function createCandidateReviewFixture({
     slot: 'bottom',
     pose,
     status,
-    errorCodes: status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
+    errorCodes,
     productionCopyAllowed,
+    sourcePixelMatchRequired: true,
+    sourcePixelMatch,
     reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/pink-skirt/${generatedAt}.json`,
     ...(semanticRejectionPath ? { semanticRejectionPath } : {}),
   };
