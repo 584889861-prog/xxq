@@ -1042,8 +1042,18 @@ async function runExtractor({
   });
   appendRepeatedArguments({
     args: extractorArguments,
+    flag: '--keep-connected-bbox',
+    values: resolvePoseValues({ recipe, pose, fieldName: 'keepConnectedBBoxes' }),
+  });
+  appendRepeatedArguments({
+    args: extractorArguments,
     flag: '--include-rgb-range',
     values: resolvePoseValues({ recipe, pose, fieldName: 'includeRgbRanges' }),
+  });
+  appendRepeatedArguments({
+    args: extractorArguments,
+    flag: '--include-rgb-range-bbox',
+    values: resolvePoseValues({ recipe, pose, fieldName: 'includeRgbRangeBBoxes' }),
   });
   appendRepeatedArguments({
     args: extractorArguments,

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,6 +15,16 @@ SUCCESS_EXIT_CODE = 0
 CANVAS_SIZE = (1024, 1024)
 RGB_CHANNEL_COUNT = 3
 RGBA_CHANNEL_COUNT = 4
+EIGHT_CONNECTED_NEIGHBOR_OFFSETS = (
+    (-1, -1),
+    (0, -1),
+    (1, -1),
+    (-1, 0),
+    (1, 0),
+    (-1, 1),
+    (0, 1),
+    (1, 1),
+)
 
 
 @dataclass(frozen=True)
@@ -105,6 +116,11 @@ def main() -> int:
     allowed_bbox = parse_allowed_bbox(args.allowed_bbox)
     include_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.include_bbox]
     exclude_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.exclude_bbox]
+    keep_connected_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.keep_connected_bbox]
+    include_range_bbox_rules = [
+        parse_rgb_range_bbox_rule(raw_rule)
+        for raw_rule in args.include_rgb_range_bbox
+    ]
     exclude_range_bbox_rules = [
         parse_rgb_range_bbox_rule(raw_rule)
         for raw_rule in args.exclude_rgb_range_bbox
@@ -115,6 +131,8 @@ def main() -> int:
         exclude_bboxes=exclude_bboxes,
         exclude_range_bbox_rules=exclude_range_bbox_rules,
         include_bboxes=include_bboxes,
+        include_range_bbox_rules=include_range_bbox_rules,
+        keep_connected_bboxes=keep_connected_bboxes,
         exclude_ranges=exclude_ranges,
         include_ranges=include_ranges,
         item_id=args.item,
@@ -145,9 +163,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--allowed-bbox", required=True)
     parser.add_argument("--include-bbox", action="append", default=[])
     parser.add_argument("--exclude-bbox", action="append", default=[])
+    parser.add_argument("--keep-connected-bbox", action="append", default=[])
     parser.add_argument("--profile", choices=sorted(PROFILE_RGB_RANGES), default=None)
     parser.add_argument("--include-rgb-range", action="append", default=[])
     parser.add_argument("--exclude-rgb-range", action="append", default=[])
+    parser.add_argument("--include-rgb-range-bbox", action="append", default=[])
     parser.add_argument("--exclude-rgb-range-bbox", action="append", default=[])
     parser.add_argument("--slot", default=None)
     parser.add_argument("--item", default=None)
@@ -163,6 +183,8 @@ def extract_source_pixel_layer(
     exclude_bboxes: list[BoundingBox],
     exclude_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_bboxes: list[BoundingBox],
+    include_range_bbox_rules: list[RgbRangeBoundingBoxRule],
+    keep_connected_bboxes: list[BoundingBox],
     exclude_ranges: list[RgbRange],
     include_ranges: list[RgbRange],
     item_id: str | None,
@@ -176,6 +198,8 @@ def extract_source_pixel_layer(
     output_image = Image.new("RGBA", source_image.size, (0, 0, 0, 0))
     source_pixels = source_image.load()
     output_pixels = output_image.load()
+    candidate_mask = bytearray(source_image.width * source_image.height)
+    candidate_alpha_pixels = 0
     visible_bbox = None
     visible_alpha_pixels = 0
 
@@ -190,12 +214,32 @@ def extract_source_pixel_layer(
                 exclude_bboxes,
                 exclude_range_bbox_rules,
                 include_bboxes,
+                include_range_bbox_rules,
                 include_ranges,
                 exclude_ranges,
             ):
-                output_pixels[x, y] = source_pixel
-                visible_alpha_pixels += 1
-                visible_bbox = expand_visible_bbox(visible_bbox, x, y)
+                candidate_mask[y * source_image.width + x] = 1
+                candidate_alpha_pixels += 1
+
+    connected_seed_pixel_count = None
+    if keep_connected_bboxes:
+        final_mask, connected_seed_pixel_count = keep_mask_pixels_connected_to_bboxes(
+            candidate_mask,
+            source_image.width,
+            source_image.height,
+            keep_connected_bboxes,
+        )
+    else:
+        final_mask = candidate_mask
+
+    for y in range(source_image.height):
+        for x in range(source_image.width):
+            if final_mask[y * source_image.width + x] == 0:
+                continue
+
+            output_pixels[x, y] = source_pixels[x, y]
+            visible_alpha_pixels += 1
+            visible_bbox = expand_visible_bbox(visible_bbox, x, y)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_image.save(output_path)
@@ -218,12 +262,23 @@ def extract_source_pixel_layer(
         "allowedBBox": allowed_bbox.to_json(),
         "includeBBoxes": [include_bbox.to_json() for include_bbox in include_bboxes],
         "excludeBBoxes": [exclude_bbox.to_json() for exclude_bbox in exclude_bboxes],
+        "keepConnectedBBoxes": [
+            keep_connected_bbox.to_json()
+            for keep_connected_bbox in keep_connected_bboxes
+        ],
+        "includeRgbRangeBBoxes": [
+            include_range_bbox_rule.to_json()
+            for include_range_bbox_rule in include_range_bbox_rules
+        ],
         "excludeRgbRangeBBoxes": [
             exclude_range_bbox_rule.to_json()
             for exclude_range_bbox_rule in exclude_range_bbox_rules
         ],
         "includeRgbRangeNames": [rgb_range.name for rgb_range in include_ranges],
         "excludeRgbRangeNames": [rgb_range.name for rgb_range in exclude_ranges],
+        "candidateAlphaPixels": candidate_alpha_pixels,
+        "connectedSeedPixelCount": connected_seed_pixel_count,
+        "removedDisconnectedAlphaPixels": candidate_alpha_pixels - visible_alpha_pixels,
         "visibleAlphaPixels": visible_alpha_pixels,
         "visibleBBox": visible_bbox,
         "sourcePixelPreserving": True,
@@ -242,6 +297,7 @@ def should_keep_pixel(
     exclude_bboxes: list[BoundingBox],
     exclude_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_bboxes: list[BoundingBox],
+    include_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_ranges: list[RgbRange],
     exclude_ranges: list[RgbRange],
 ) -> bool:
@@ -257,13 +313,62 @@ def should_keep_pixel(
     if any(exclude_bbox.contains(x, y) for exclude_bbox in exclude_bboxes):
         return False
 
-    if not any(rgb_range.matches(pixel) for rgb_range in include_ranges):
+    if not (
+        any(rgb_range.matches(pixel) for rgb_range in include_ranges)
+        or any(rule.matches(x, y, pixel) for rule in include_range_bbox_rules)
+    ):
         return False
 
     if any(rule.matches(x, y, pixel) for rule in exclude_range_bbox_rules):
         return False
 
     return not any(rgb_range.matches(pixel) for rgb_range in exclude_ranges)
+
+
+def keep_mask_pixels_connected_to_bboxes(
+    candidate_mask: bytearray,
+    width: int,
+    height: int,
+    seed_bboxes: list[BoundingBox],
+) -> tuple[bytearray, int]:
+    connected_mask = bytearray(width * height)
+    pending_pixels: deque[tuple[int, int]] = deque()
+    connected_seed_pixel_count = 0
+
+    for seed_bbox in seed_bboxes:
+        minimum_x = max(0, seed_bbox.min_x)
+        minimum_y = max(0, seed_bbox.min_y)
+        maximum_x_exclusive = min(width, seed_bbox.max_x_exclusive)
+        maximum_y_exclusive = min(height, seed_bbox.max_y_exclusive)
+
+        for y in range(minimum_y, maximum_y_exclusive):
+            for x in range(minimum_x, maximum_x_exclusive):
+                pixel_index = y * width + x
+                if candidate_mask[pixel_index] == 0 or connected_mask[pixel_index] != 0:
+                    continue
+
+                connected_mask[pixel_index] = 1
+                pending_pixels.append((x, y))
+                connected_seed_pixel_count += 1
+
+    while pending_pixels:
+        x, y = pending_pixels.popleft()
+
+        for offset_x, offset_y in EIGHT_CONNECTED_NEIGHBOR_OFFSETS:
+            neighbor_x = x + offset_x
+            neighbor_y = y + offset_y
+
+            if neighbor_x < 0 or neighbor_y < 0 or neighbor_x >= width or neighbor_y >= height:
+                continue
+
+            neighbor_index = neighbor_y * width + neighbor_x
+            if candidate_mask[neighbor_index] == 0 or connected_mask[neighbor_index] != 0:
+                continue
+
+            connected_mask[neighbor_index] = 1
+            pending_pixels.append((neighbor_x, neighbor_y))
+
+    return connected_mask, connected_seed_pixel_count
 
 
 def expand_visible_bbox(visible_bbox: dict | None, x: int, y: int) -> dict:

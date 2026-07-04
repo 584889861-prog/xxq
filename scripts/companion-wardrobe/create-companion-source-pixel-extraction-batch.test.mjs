@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 import { deflateSync } from 'node:zlib';
 
 import { runCompanionSourcePixelExtractionBatch } from './create-companion-source-pixel-extraction-batch.mjs';
+import { readPngRgbaPixels } from './verify-companion-wardrobe-fit.mjs';
 
 const execFileAsync = promisify(execFile);
 const SCRIPT_PATH = fileURLToPath(new URL('./create-companion-source-pixel-extraction-batch.mjs', import.meta.url));
@@ -308,6 +309,110 @@ test('records a complete rejected-regenerate source-pixel review without product
     temporaryProjectRoot,
   ]);
   assert.match(stdout, /"status": "rejected-regenerate"/u);
+});
+
+test('removes disconnected non-target line art outside connected garment seed bboxes', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-connected-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'bottom-connected-buruma.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'bottom-connected-buruma');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createBottomSourceFixtureWithDisconnectedLineArt({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'bottom-connected-buruma',
+    slot: 'bottom',
+    itemId: 'sport-buruma',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/bottom-connected-buruma',
+    profile: null,
+    includeRgbRanges: ['buruma-navy:0,70,0,80,45,140'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,500,690,710'])),
+    keepConnectedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '430,540,585,650'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  const idleReport = JSON.parse(
+    await readFile(path.join(outputDirectory, 'reports', 'q-companion-idle.json'), 'utf8'),
+  );
+  const idleLayerPixels = await readPngRgbaPixels(path.join(outputDirectory, 'layers', 'q-companion-idle.png'));
+  const disconnectedLinePixelOffset = (560 * CANVAS_SIZE + 650) * PNG_CHANNEL_COUNT;
+
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.status, 'fail');
+  assert.equal(idleReport.removedDisconnectedAlphaPixels, 270);
+  assert.deepEqual(idleReport.keepConnectedBBoxes, [
+    {
+      minX: 430,
+      minY: 540,
+      maxXExclusive: 585,
+      maxYExclusive: 650,
+    },
+  ]);
+  assert.equal(idleLayerPixels.rgba[disconnectedLinePixelOffset + 3], 0);
+});
+
+test('keeps dark garment line pixels only inside include rgb range bboxes', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-line-bbox-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'bottom-line-bbox-buruma.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'bottom-line-bbox-buruma');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createBottomSourceFixtureWithLineBBoxes({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'bottom-line-bbox-buruma',
+    slot: 'bottom',
+    itemId: 'sport-buruma',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/bottom-line-bbox-buruma',
+    profile: null,
+    includeRgbRanges: ['buruma-fabric:40,70,40,90,100,150'],
+    includeRgbRangeBBoxes: Object.fromEntries(
+      REQUIRED_POSES.map((pose) => [
+        pose,
+        ['buruma-deep-seam:0,20,0,35,45,85@500,560,524,650'],
+      ]),
+    ),
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,500,690,710'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  const idleReport = JSON.parse(
+    await readFile(path.join(outputDirectory, 'reports', 'q-companion-idle.json'), 'utf8'),
+  );
+  const idleLayerPixels = await readPngRgbaPixels(path.join(outputDirectory, 'layers', 'q-companion-idle.png'));
+  const insideSeamPixelOffset = (590 * CANVAS_SIZE + 512) * PNG_CHANNEL_COUNT;
+  const outsideBodyLinePixelOffset = (590 * CANVAS_SIZE + 650) * PNG_CHANNEL_COUNT;
+
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.status, 'fail');
+  assert.equal(idleReport.includeRgbRangeBBoxes.length, 1);
+  assert.equal(idleReport.includeRgbRangeBBoxes[0].name, 'buruma-deep-seam');
+  assert.equal(idleLayerPixels.rgba[insideSeamPixelOffset + 3], 255);
+  assert.equal(idleLayerPixels.rgba[outsideBodyLinePixelOffset + 3], 0);
 });
 
 test('accepts a reviewed source-visible top fragment with an explicitly optional covered waist anchor', async () => {
@@ -645,6 +750,125 @@ async function createShoesSourceFixture({
     rightExclusive: 616,
     bottomExclusive: 948,
     rgba: [246, 246, 246, 255],
+  });
+
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, createPngBuffer({
+    width: CANVAS_SIZE,
+    height: CANVAS_SIZE,
+    pixels,
+  }));
+}
+
+async function createBottomSourceFixtureWithDisconnectedLineArt({
+  filePath,
+}) {
+  const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
+  const burumaNavy = [12, 32, 102, 255];
+
+  fillRectangle({
+    pixels,
+    left: 420,
+    top: 525,
+    rightExclusive: 596,
+    bottomExclusive: 652,
+    rgba: burumaNavy,
+  });
+  fillRectangle({
+    pixels,
+    left: 455,
+    top: 650,
+    rightExclusive: 505,
+    bottomExclusive: 690,
+    rgba: burumaNavy,
+  });
+  fillRectangle({
+    pixels,
+    left: 525,
+    top: 650,
+    rightExclusive: 575,
+    bottomExclusive: 690,
+    rgba: burumaNavy,
+  });
+  fillRectangle({
+    pixels,
+    left: 650,
+    top: 520,
+    rightExclusive: 653,
+    bottomExclusive: 550,
+    rgba: burumaNavy,
+  });
+  fillRectangle({
+    pixels,
+    left: 650,
+    top: 560,
+    rightExclusive: 653,
+    bottomExclusive: 590,
+    rgba: burumaNavy,
+  });
+  fillRectangle({
+    pixels,
+    left: 650,
+    top: 600,
+    rightExclusive: 653,
+    bottomExclusive: 630,
+    rgba: burumaNavy,
+  });
+
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, createPngBuffer({
+    width: CANVAS_SIZE,
+    height: CANVAS_SIZE,
+    pixels,
+  }));
+}
+
+async function createBottomSourceFixtureWithLineBBoxes({
+  filePath,
+}) {
+  const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
+  const burumaFabric = [52, 64, 124, 255];
+  const burumaDeepLine = [8, 18, 70, 255];
+
+  fillRectangle({
+    pixels,
+    left: 420,
+    top: 525,
+    rightExclusive: 596,
+    bottomExclusive: 652,
+    rgba: burumaFabric,
+  });
+  fillRectangle({
+    pixels,
+    left: 455,
+    top: 650,
+    rightExclusive: 505,
+    bottomExclusive: 690,
+    rgba: burumaFabric,
+  });
+  fillRectangle({
+    pixels,
+    left: 525,
+    top: 650,
+    rightExclusive: 575,
+    bottomExclusive: 690,
+    rgba: burumaFabric,
+  });
+  fillRectangle({
+    pixels,
+    left: 510,
+    top: 560,
+    rightExclusive: 514,
+    bottomExclusive: 650,
+    rgba: burumaDeepLine,
+  });
+  fillRectangle({
+    pixels,
+    left: 650,
+    top: 560,
+    rightExclusive: 654,
+    bottomExclusive: 650,
+    rgba: burumaDeepLine,
   });
 
   await mkdir(path.dirname(filePath), { recursive: true });

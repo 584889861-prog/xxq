@@ -122,6 +122,27 @@ test('routes source-pixel mismatched imagegen candidates back to regeneration', 
   assert.match(result.blockers.join('\n'), /imagegen-candidate-source-pixel-mismatch:cheer/u);
 });
 
+test('routes rejected source-pixel extraction batches back to regeneration', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({ id: 'sport-buruma', slot: 'bottom' }),
+    fitItem: createFitItemFixture({ itemId: 'sport-buruma', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({ itemId: 'sport-buruma', status: 'pending' }),
+    productionFiles: createProductionFilesFixture({ itemId: 'sport-buruma', slot: 'bottom' }),
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'bottom-sport-buruma-v002',
+        itemId: 'sport-buruma',
+        slot: 'bottom',
+        status: 'rejected-regenerate',
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.match(result.blockers.join('\n'), /source-pixel-extraction-rejected-regenerate:bottom-sport-buruma-v002/u);
+});
+
 test('blocks visual pass items until Photoshop comparison decision is present', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
@@ -250,14 +271,15 @@ test('creates a report with retry, fit-pass-waiting-review, and ready buckets', 
 
 function createManifestItemFixture({
   id,
+  slot = 'top',
   sourceMode = 'draft',
   approvalStatus = 'draft',
   approvedForMixAndMatch = false,
-  imagePattern = `/live2d/study-companion/layers-imagegen/top/${id}/base/q-companion-{pose}.png`,
+  imagePattern = `/live2d/study-companion/layers-imagegen/${slot}/${id}/base/q-companion-{pose}.png`,
 }) {
   return {
     id,
-    slot: 'top',
+    slot,
     label: id,
     sourceMode,
     approvalStatus,
@@ -350,6 +372,28 @@ function createImagegenCandidateReviewFixture({
   };
 }
 
+function createSourcePixelExtractionBatchFixture({
+  batchId,
+  itemId,
+  slot,
+  status,
+  productionCopyAllowed = false,
+  generatedAt = '2026-07-05T00:00:00.000Z',
+}) {
+  return {
+    batchId,
+    generatedAt,
+    itemId,
+    slot,
+    status,
+    productionCopyAllowed,
+    reviewGate: {
+      status,
+      productionCopyAllowed,
+    },
+  };
+}
+
 function createPassedImagegenCandidateReviewFixtures({ itemId }) {
   return REQUIRED_POSES.map((pose) =>
     createImagegenCandidateReviewFixture({
@@ -359,11 +403,11 @@ function createPassedImagegenCandidateReviewFixtures({ itemId }) {
   );
 }
 
-function createProductionFilesFixture({ itemId }) {
+function createProductionFilesFixture({ itemId, slot = 'top' }) {
   return Object.fromEntries(
     REQUIRED_POSES.map((pose) => [
       pose,
-      `/live2d/study-companion/layers-production/top/${itemId}/base/q-companion-${pose}.png`,
+      `/live2d/study-companion/layers-production/${slot}/${itemId}/base/q-companion-${pose}.png`,
     ]),
   );
 }

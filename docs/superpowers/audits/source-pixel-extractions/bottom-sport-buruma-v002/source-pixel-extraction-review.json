@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-sport-buruma-v002",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "fail",
+  "semanticGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noTopSlotContamination": "pass",
+    "noLegwearContamination": "pass",
+    "noBodyLineArtRemnants": "fail",
+    "noInventedHiddenFabric": "pass"
+  },
+  "blockingFindings": [
+    {
+      "code": "right-side-body-line-remnants",
+      "severity": "P1",
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "message": "The extracted bottom layer still keeps non-target right-side body or hand contour pixels attached to the shorts side stripe."
+    },
+    {
+      "code": "cheer-hip-anchor-damaged",
+      "severity": "P1",
+      "poses": [
+        "cheer"
+      ],
+      "message": "The cleanup recipe removed enough lower-garment pixels that the cheer pose no longer covers the required hip anchor."
+    }
+  ],
+  "reviewNotes": [
+    "v002 proves keepConnectedBBoxes and includeRgbRangeBBoxes work technically, but the real source still has attached right-side contour contamination.",
+    "Do not copy this batch to layers-production and do not approve sport-buruma in the manifest.",
+    "Next retry should use a per-pose mask or source image with the right hand/side contour separated before extraction."
+  ]
+}

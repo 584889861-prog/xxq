@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,6 +35,13 @@ const DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH = path.join(
   'audits',
   'companion-dressup-imagegen-candidate-reviews-summary.json',
 );
+const DEFAULT_SOURCE_PIXEL_EXTRACTION_DIRECTORY = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'source-pixel-extractions',
+);
 const DEFAULT_OUTPUT_PATH = path.join(
   PROJECT_ROOT,
   'docs',
@@ -54,6 +61,7 @@ const FAILED_HARD_GATE_STATUS = 'failed-hard-gate';
 const SEMANTIC_REJECTED_BLOCKER_PREFIX = 'imagegen-candidate-semantic-rejected:';
 const SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-mismatch:';
 const SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-proof-missing:';
+const SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX = 'source-pixel-extraction-rejected-regenerate:';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 
@@ -74,6 +82,7 @@ export function createCompanionProductionReadinessReport({
   fitSummary,
   visualReview = { items: [] },
   imagegenCandidateReviewSummary = { candidateReviews: [] },
+  sourcePixelExtractionBatches = [],
   photoshopDecisionRecordsByItemId = {},
   productionFilesByItemId = {},
 }) {
@@ -86,6 +95,7 @@ export function createCompanionProductionReadinessReport({
       visualReviewItem: visualReviewItemsByItemId.get(manifestItem.id),
       productionFiles: productionFilesByItemId[manifestItem.id] ?? {},
       imagegenCandidateReviews: imagegenCandidateReviewSummary.candidateReviews ?? [],
+      sourcePixelExtractionBatches,
       photoshopDecisionRecord: photoshopDecisionRecordsByItemId[manifestItem.id],
     }),
   );
@@ -105,6 +115,7 @@ export function validateProductionReadinessItem({
   visualReviewItem,
   productionFiles,
   imagegenCandidateReviews = [],
+  sourcePixelExtractionBatches = [],
   photoshopDecisionRecord = null,
 }) {
   const blockers = [];
@@ -152,6 +163,11 @@ export function validateProductionReadinessItem({
       fitItem?.status === PASS_STATUS &&
       visualReviewItem?.status === PASS_STATUS &&
       !hasBlockerPrefix(blockers, 'photoshop-comparison-'),
+  }));
+  blockers.push(...createSourcePixelExtractionBatchBlockers({
+    itemId,
+    slot,
+    sourcePixelExtractionBatches,
   }));
 
   const readyForProductionApproval = blockers.length === 0;
@@ -256,6 +272,7 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     hasBlockerPrefix(blockers, 'imagegen-candidate-failed-hard-gate:')
     || hasBlockerPrefix(blockers, SEMANTIC_REJECTED_BLOCKER_PREFIX)
     || hasBlockerPrefix(blockers, SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX)
   ) {
     return 'rejected-regenerate';
   }
@@ -345,6 +362,28 @@ function createImagegenCandidateReviewBlockers({
   }
 
   return blockers;
+}
+
+function createSourcePixelExtractionBatchBlockers({
+  itemId,
+  slot,
+  sourcePixelExtractionBatches,
+}) {
+  const latestBatch = createLatestSourcePixelExtractionBatch({
+    itemId,
+    slot,
+    sourcePixelExtractionBatches,
+  });
+
+  if (!latestBatch) {
+    return [];
+  }
+
+  if (latestBatch.status === REJECTED_REGENERATE_STATUS) {
+    return [`${SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX}${latestBatch.batchId}`];
+  }
+
+  return [];
 }
 
 function hasSemanticRejection(candidateReview) {
@@ -512,6 +551,36 @@ function resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }) {
   return hasBlockerPrefix(blockers, 'photoshop-comparison-') ? 'missing-or-failed' : PASS_STATUS;
 }
 
+function createLatestSourcePixelExtractionBatch({
+  itemId,
+  slot,
+  sourcePixelExtractionBatches,
+}) {
+  let latestBatch = null;
+
+  for (const batch of sourcePixelExtractionBatches ?? []) {
+    if (!batch || batch.itemId !== itemId || batch.slot !== slot || typeof batch.batchId !== 'string') {
+      continue;
+    }
+
+    if (!latestBatch || compareSourcePixelExtractionBatchFreshness(latestBatch, batch) < 0) {
+      latestBatch = batch;
+    }
+  }
+
+  return latestBatch;
+}
+
+function compareSourcePixelExtractionBatchFreshness(leftBatch, rightBatch) {
+  const generatedAtComparison = String(leftBatch.generatedAt ?? '').localeCompare(String(rightBatch.generatedAt ?? ''));
+
+  if (generatedAtComparison !== 0) {
+    return generatedAtComparison;
+  }
+
+  return String(leftBatch.batchId ?? '').localeCompare(String(rightBatch.batchId ?? ''));
+}
+
 function createLatestImagegenCandidateReviewsByPose({ itemId, slot, imagegenCandidateReviews }) {
   const latestReviewsByPose = new Map();
 
@@ -542,6 +611,32 @@ function compareCandidateReviewFreshness(leftReview, rightReview) {
   }
 
   return String(leftReview.reviewPath ?? '').localeCompare(String(rightReview.reviewPath ?? ''));
+}
+
+async function discoverSourcePixelExtractionBatches({
+  sourcePixelExtractionDirectory = DEFAULT_SOURCE_PIXEL_EXTRACTION_DIRECTORY,
+} = {}) {
+  const batches = [];
+
+  if (!(await fileExists(sourcePixelExtractionDirectory))) {
+    return batches;
+  }
+
+  const directoryEntries = await readdir(sourcePixelExtractionDirectory, { withFileTypes: true });
+
+  for (const directoryEntry of directoryEntries) {
+    if (!directoryEntry.isDirectory()) {
+      continue;
+    }
+
+    const batchPath = path.join(sourcePixelExtractionDirectory, directoryEntry.name, 'source-pixel-extraction-batch.json');
+    const batch = await loadJsonFileIfExists(batchPath, null);
+    if (batch) {
+      batches.push(batch);
+    }
+  }
+
+  return batches;
 }
 
 function normalizeStatusCode(value) {
@@ -575,11 +670,13 @@ async function runCli() {
   );
   const photoshopDecisionRecordsByItemId = await createPhotoshopDecisionRecordsByItemId({ visualReview });
   const productionFilesByItemId = await discoverProductionFilesByItemId({ manifest });
+  const sourcePixelExtractionBatches = await discoverSourcePixelExtractionBatches();
   const report = createCompanionProductionReadinessReport({
     manifest,
     fitSummary,
     visualReview,
     imagegenCandidateReviewSummary,
+    sourcePixelExtractionBatches,
     photoshopDecisionRecordsByItemId,
     productionFilesByItemId,
   });
