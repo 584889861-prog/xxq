@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-07-04T09:43:07.329Z",
-  "sourceQueueGeneratedAt": "2026-07-04T08:19:19.499Z",
+  "generatedAt": "2026-07-04T10:04:03.681Z",
+  "sourceQueueGeneratedAt": "2026-07-04T09:59:56.051Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 44,
   "passItemCount": 0,
-  "rejectedRegenerateItemCount": 8,
-  "pendingItemCount": 36,
+  "rejectedRegenerateItemCount": 9,
+  "pendingItemCount": 35,
   "productionApprovalAllowed": false,
   "items": [
     {
       "itemId": "black-choker",
-      "slot": null,
-      "reviewId": null,
-      "label": "black-choker",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:09:35.233Z",
+      "slot": "necklace",
+      "reviewId": "necklace-black-choker-visual-review",
+      "label": "黑色颈圈",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.021Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-necklace-black-choker-production-contact-sheet.png",
         "browserScreenshots": {
@@ -24,32 +24,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "black-mary-janes",
-      "slot": null,
-      "reviewId": null,
-      "label": "black-mary-janes",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:09:35.233Z",
+      "slot": "shoes",
+      "reviewId": "shoes-black-mary-janes-visual-review",
+      "label": "黑色圆头鞋",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-production-contact-sheet.png",
         "browserScreenshots": {
@@ -59,32 +67,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "brown-boots",
-      "slot": null,
-      "reviewId": null,
-      "label": "brown-boots",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:22.203Z",
+      "slot": "shoes",
+      "reviewId": "shoes-brown-boots-visual-review",
+      "label": "棕色短靴",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-production-contact-sheet.png",
         "browserScreenshots": {
@@ -94,22 +110,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -281,11 +305,11 @@
     },
     {
       "itemId": "loafers",
-      "slot": null,
-      "reviewId": null,
-      "label": "loafers",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:15.994Z",
+      "slot": "shoes",
+      "reviewId": "shoes-loafers-visual-review",
+      "label": "棕色乐福鞋",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-loafers-production-contact-sheet.png",
         "browserScreenshots": {
@@ -295,32 +319,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "navy-dress",
-      "slot": null,
-      "reviewId": null,
-      "label": "navy-dress",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:08.259Z",
+      "slot": "bottom",
+      "reviewId": "bottom-navy-dress-visual-review",
+      "label": "深蓝连衣裙",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-navy-dress-production-contact-sheet.png",
         "browserScreenshots": {
@@ -330,32 +362,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-bottom-navy-dress-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "navy-pleated-skirt",
-      "slot": null,
-      "reviewId": null,
-      "label": "navy-pleated-skirt",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:33:15.693Z",
+      "slot": "bottom",
+      "reviewId": "bottom-navy-pleated-skirt-visual-review",
+      "label": "藏蓝百褶裙",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-production-contact-sheet.png",
         "browserScreenshots": {
@@ -365,32 +405,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "oven-mitt",
-      "slot": null,
-      "reviewId": null,
-      "label": "oven-mitt",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:27.758Z",
+      "slot": "accessory",
+      "reviewId": "accessory-oven-mitt-visual-review",
+      "label": "隔热手套",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-production-contact-sheet.png",
         "browserScreenshots": {
@@ -400,22 +448,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -424,43 +480,41 @@
       "slot": null,
       "reviewId": null,
       "label": "pink-sailor",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-04T04:26:12.509Z",
+      "reviewer": "Codex Photoshop Workbench",
+      "reviewedAt": "2026-07-04T09:56:35.812Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-top-pink-sailor-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-414x896.png"
-        },
+        "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/top-pink-sailor/review/q-companion-cheer-overlay.png",
+        "browserScreenshots": {},
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -45.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -48px x -16px.",
         "psLayerComparison": null,
-        "photoshopDecisionPath": null
+        "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-pink-sailor/photoshop-visual-decision.json"
       },
-      "status": "pending",
-      "finalDecision": "pass",
+      "status": "rejected-regenerate",
+      "finalDecision": "rejected-regenerate",
       "blockers": [
-        "photoshop-decision-missing"
+        "idle:photoshop transform exceeds strict visual tolerance: translate 1px x -45.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate -48px x -16px."
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "pink-skirt",
-      "slot": null,
-      "reviewId": null,
-      "label": "pink-skirt",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:04.551Z",
+      "slot": "bottom",
+      "reviewId": "bottom-pink-skirt-visual-review",
+      "label": "粉色短裙",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-production-contact-sheet.png",
         "browserScreenshots": {
@@ -470,32 +524,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "pink-slippers",
-      "slot": null,
-      "reviewId": null,
-      "label": "pink-slippers",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:18.185Z",
+      "slot": "shoes",
+      "reviewId": "shoes-pink-slippers-visual-review",
+      "label": "粉白拖鞋",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-production-contact-sheet.png",
         "browserScreenshots": {
@@ -505,32 +567,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "pink-sneakers",
-      "slot": null,
-      "reviewId": null,
-      "label": "pink-sneakers",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:13.940Z",
+      "slot": "shoes",
+      "reviewId": "shoes-pink-sneakers-visual-review",
+      "label": "粉色球鞋",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-production-contact-sheet.png",
         "browserScreenshots": {
@@ -540,32 +610,40 @@
           "414x896": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
     {
       "itemId": "plaid-skirt",
-      "slot": null,
-      "reviewId": null,
-      "label": "plaid-skirt",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:06.244Z",
+      "slot": "bottom",
+      "reviewId": "bottom-plaid-skirt-visual-review",
+      "label": "格纹短裙",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-production-contact-sheet.png",
         "browserScreenshots": {
@@ -575,22 +653,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -611,11 +697,11 @@
     },
     {
       "itemId": "rabbit-shorts",
-      "slot": null,
-      "reviewId": null,
-      "label": "rabbit-shorts",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:10.149Z",
+      "slot": "bottom",
+      "reviewId": "bottom-rabbit-shorts-visual-review",
+      "label": "粉色睡裤",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-rabbit-shorts-production-contact-sheet.png",
         "browserScreenshots": {
@@ -625,22 +711,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-bottom-rabbit-shorts-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -786,11 +880,11 @@
     },
     {
       "itemId": "school-bag",
-      "slot": null,
-      "reviewId": null,
-      "label": "school-bag",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:26.006Z",
+      "slot": "accessory",
+      "reviewId": "accessory-school-bag-visual-review",
+      "label": "书包",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-accessory-school-bag-production-contact-sheet.png",
         "browserScreenshots": {
@@ -800,22 +894,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -883,11 +985,11 @@
     },
     {
       "itemId": "sport-buruma",
-      "slot": null,
-      "reviewId": null,
-      "label": "sport-buruma",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:12.030Z",
+      "slot": "bottom",
+      "reviewId": "bottom-sport-buruma-visual-review",
+      "label": "复古运动短裤",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-production-contact-sheet.png",
         "browserScreenshots": {
@@ -897,22 +999,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -933,11 +1043,11 @@
     },
     {
       "itemId": "uwabaki",
-      "slot": null,
-      "reviewId": null,
-      "label": "uwabaki",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:20.292Z",
+      "slot": "shoes",
+      "reviewId": "shoes-uwabaki-visual-review",
+      "label": "白色室内鞋",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-production-contact-sheet.png",
         "browserScreenshots": {
@@ -947,22 +1057,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -1068,11 +1186,11 @@
     },
     {
       "itemId": "white-sport-socks",
-      "slot": null,
-      "reviewId": null,
-      "label": "white-sport-socks",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:33:15.693Z",
+      "slot": "legwear",
+      "reviewId": "legwear-white-sport-socks-visual-review",
+      "label": "白色运动袜",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-legwear-white-sport-socks-production-contact-sheet.png",
         "browserScreenshots": {
@@ -1082,22 +1200,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-legwear-white-sport-socks-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },
@@ -1118,11 +1244,11 @@
     },
     {
       "itemId": "yellow-flats",
-      "slot": null,
-      "reviewId": null,
-      "label": "yellow-flats",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:24.196Z",
+      "slot": "shoes",
+      "reviewId": "shoes-yellow-flats-visual-review",
+      "label": "黄色圆头鞋",
+      "reviewer": "Codex Photoshop Comparison Gate",
+      "reviewedAt": "2026-07-04T10:03:51.022Z",
       "evidence": {
         "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-yellow-flats-production-contact-sheet.png",
         "browserScreenshots": {
@@ -1132,22 +1258,30 @@
           "414x896": "docs/superpowers/audits/companion-dressup-shoes-yellow-flats-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
         },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null
       },
       "status": "pending",
-      "finalDecision": "pass",
+      "finalDecision": "pending",
       "blockers": [
-        "photoshop-decision-missing"
+        "final-decision-missing-or-invalid",
+        "photoshop-decision-missing",
+        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
+        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
+        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
+        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
+        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
+        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
+        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
       ],
       "productionApprovalAllowed": false
     },

@@ -11,6 +11,10 @@ const REAL_WARDROBE_MANIFEST_PATH = path.join(
   process.cwd(),
   'apps/web/public/live2d/study-companion/wardrobe-manifest.json',
 );
+const REAL_PRODUCTION_READINESS_PATH = path.join(
+  process.cwd(),
+  'docs/superpowers/audits/companion-dressup-production-readiness.json',
+);
 
 const PANEL_SUPPORTED_SLOT_IDS = [
   'hair',
@@ -299,7 +303,7 @@ describe('createWardrobePanelOptions', () => {
     expect(createWardrobePanelOptions(unknownSlotManifest)).toEqual([]);
   });
 
-  it('keeps every real manifest panel option backed by approved production PNG parts', () => {
+  it('keeps real manifest panel options backed by approved production PNG parts', () => {
     const realManifest = normalizeWardrobeManifestDocument(
       JSON.parse(readFileSync(REAL_WARDROBE_MANIFEST_PATH, 'utf8')),
     );
@@ -308,7 +312,6 @@ describe('createWardrobePanelOptions', () => {
       .map((panelOption) => panelOption.itemId);
     const realItemsById = new Map(realManifest.items.map((wardrobeItem) => [wardrobeItem.id, wardrobeItem]));
 
-    expect(visibleItemIds.length).toBeGreaterThan(0);
     for (const visibleItemId of visibleItemIds) {
       const wardrobeItem = realItemsById.get(visibleItemId);
 
@@ -322,5 +325,20 @@ describe('createWardrobePanelOptions', () => {
         part.imagePattern?.startsWith(PRODUCTION_LAYER_PATH_PREFIX),
       )).toBe(true);
     }
+  });
+
+  it('hides real manifest items that are blocked by production readiness', () => {
+    const realManifest = normalizeWardrobeManifestDocument(
+      JSON.parse(readFileSync(REAL_WARDROBE_MANIFEST_PATH, 'utf8')),
+    );
+    const productionReadiness = JSON.parse(readFileSync(REAL_PRODUCTION_READINESS_PATH, 'utf8')) as {
+      blockedItemIds?: string[];
+    };
+    const blockedItemIds = new Set(productionReadiness.blockedItemIds ?? []);
+    const visibleItemIds = createWardrobePanelOptions(realManifest)
+      .flatMap((slotGroup) => slotGroup.options)
+      .map((panelOption) => panelOption.itemId);
+
+    expect(visibleItemIds.filter((visibleItemId) => blockedItemIds.has(visibleItemId))).toEqual([]);
   });
 });
