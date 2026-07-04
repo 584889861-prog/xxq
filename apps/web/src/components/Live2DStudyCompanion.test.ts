@@ -481,8 +481,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('onSlotChange={handleWardrobePanelSlotChange}');
     expect(source).toContain('createWardrobePanelOptions(manifest)');
     expect(source).toContain('createCompanionWardrobeCompatibilityConflicts');
-    expect(source).toContain('const shouldRenderWardrobeControls = selectedOutfit.type !== \'live2d\';');
-    expect(source).toContain('shouldRenderWardrobeControls && (');
+    expect(source).toContain('const hasCompanionWardrobeProductionReady = hasCompanionWardrobeCompleteProductionOptions(wardrobeManifest);');
+    expect(source).toContain("const shouldRenderWardrobeControls = selectedOutfit.type !== 'live2d' && hasCompanionWardrobeProductionReady;");
+    expect(source).toContain('disabled={!hasCompanionWardrobeProductionReady}');
+    expect(source).toContain('shouldRenderWardrobeControls ? (');
     expect(source).not.toContain('options={COMPANION_OUTFITS.map(createCompanionOutfitOption)}');
     expect(source).toContain("{ id: 'top', label: '上衣'");
     expect(source).toContain("{ id: 'bottom', label: '下装'");
@@ -572,8 +574,9 @@ describe('Live2DStudyCompanion source contracts', () => {
       /<aside[\s\S]*className="live2dStudyCompanionHost"[\s\S]*aria-label="学习看板娘"[\s\S]*data-companion-wardrobe-open=\{expandedPanelId === 'wardrobe'\}/u,
     );
     expect(source).toMatch(
-      /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionWardrobeEditor">\s*\{shouldRenderWardrobeControls && \(\s*<CompanionWardrobePanel/u,
+      /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionWardrobeEditor">\s*\{shouldRenderWardrobeControls \? \(\s*<CompanionWardrobePanel/u,
     );
+    expect(source).toContain('aria-label="看板娘衣柜审核状态"');
     expect(source).not.toMatch(
       /expandedPanelId === 'wardrobe' && \(\s*<div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel"/u,
     );
@@ -612,15 +615,15 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';");
     expect(source).toContain('selectedItem.approvedForMixAndMatch !== true');
     expect(source).toContain('part.imagePattern?.startsWith(COMPANION_WARDROBE_PRODUCTION_LAYER_PATH_PREFIX) === true');
+    expect(source).toContain("const isCompanionLayeredWardrobeReady = selectedOutfit.type === 'layered'");
     expect(source).toMatch(
-      /const companionImagePath = selectedOutfit\.type === 'static'[\s\S]*selectedOutfit\.type === 'layered'[\s\S]*\? companionBaseLayerImagePath[\s\S]*: companionFallbackImagePath;/u,
+      /const companionImagePath = selectedOutfit\.type === 'static'[\s\S]*isCompanionLayeredWardrobeReady[\s\S]*\? companionBaseLayerImagePath[\s\S]*: companionFallbackImagePath;/u,
     );
     expect(source).toMatch(
-      /const companionImageFallbackPaths = selectedOutfit\.type === 'static'[\s\S]*selectedOutfit\.type === 'layered'[\s\S]*\? \[companionBaseLayerImagePath\][\s\S]*createCompanionImageFallbackPaths\(DEFAULT_COMPANION_OUTFIT, companionPose\);/u,
+      /const companionImageFallbackPaths = selectedOutfit\.type === 'static'[\s\S]*isCompanionLayeredWardrobeReady[\s\S]*\? \[companionBaseLayerImagePath\][\s\S]*createCompanionImageFallbackPaths\(DEFAULT_COMPANION_OUTFIT, companionPose\);/u,
     );
-    expect(source).toMatch(
-      /const shouldRenderLayeredAvatar = selectedOutfit\.type === 'layered'[\s\S]*shouldUseManifestWardrobeRenderPlan[\s\S]*companionManifestRenderPlan !== null;/u,
-    );
+    expect(source).toContain('const shouldRenderLayeredAvatar = isCompanionLayeredWardrobeReady;');
+    expect(source).toContain('function hasCompanionWardrobeCompleteProductionOptions(');
     expect(layeredAvatarSource).toContain('className={isBaseLayer(layer) ? COMPANION_BASE_LAYER_CLASS_NAME : COMPANION_WARDROBE_LAYER_CLASS_NAME}');
     expect(layeredAvatarSource).toContain('data-companion-layer-error');
     expect(source).not.toContain("earrings: ['pearl-drops']");

@@ -92,6 +92,9 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.textureAuthority, true);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.pixelAuthority, true);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.editTarget, true);
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.directImageEditTarget, true);
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.mustPreserveVisiblePixels, true);
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.rejectIfPoseMismatched, true);
     assert.equal(
       referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.extractionRole,
       'image-edit-visible-garment-only',
@@ -191,15 +194,23 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.equal(fullOutfitReference.editTarget, true);
   assert.equal(fullOutfitReference.pixelAuthority, true);
-  assert.match(cheerTask.positivePrompt, /Edit the full-outfit source image for this exact pose/u);
+  assert.equal(fullOutfitReference.directImageEditTarget, true);
+  assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
+  assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
+  assert.match(cheerTask.positivePrompt, /Direct image-to-image edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /The source image is the pixel authority for the visible worn garment/u);
   assert.match(cheerTask.positivePrompt, /Keep the currently visible worn garment pixels unchanged/u);
   assert.match(cheerTask.positivePrompt, /Do not draw or infer hidden back collar, back sleeve openings/u);
   assert.match(cheerTask.positivePrompt, /Remove the character subject pixels/u);
-  assert.match(cheerTask.positivePrompt, /The extraction target must already match this target pose action/u);
-  assert.match(cheerTask.positivePrompt, /full-outfit source only changes UI effects or reaction marks/u);
+  assert.match(cheerTask.positivePrompt, /reject this task for new full-outfit source generation/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /first create a full-outfit pose-match draft/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /full-outfit source only changes UI effects or reaction marks/u);
+  assert.ok(cheerTask.postGenerationPipeline.includes('reject if full-outfit source is not pose-matched before image-to-image extraction'));
   assert.match(cheerTask.negativePrompt, /no standalone clothing/u);
   assert.match(cheerTask.negativePrompt, /no empty shirt/u);
   assert.match(cheerTask.negativePrompt, /no back collar/u);
+  assert.match(cheerTask.negativePrompt, /no pose-match draft/u);
+  assert.match(cheerTask.negativePrompt, /no invented occluded fabric/u);
 });
 
 test('uses explicit full outfit reference directory when it differs from the item id', async () => {

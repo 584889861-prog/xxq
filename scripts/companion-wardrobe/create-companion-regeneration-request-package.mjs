@@ -82,10 +82,12 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no empty shirt',
   'no catalog clothing',
   'no product mockup',
+  'no pose-match draft',
   'no back collar',
   'no back sleeve openings',
   'no hidden garment reconstruction',
   'no inferred clothing backside',
+  'no invented occluded fabric',
 ];
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
@@ -304,6 +306,7 @@ function createPoseTask({
     verificationContract,
     postGenerationPipeline: [
       'save as draft only',
+      'reject if full-outfit source is not pose-matched before image-to-image extraction',
       'run alpha/canvas validation',
       'run Photoshop fit workbench against the pose base art',
       'run verify-companion-wardrobe-fit',
@@ -339,6 +342,9 @@ function createReferenceImages({
       textureAuthority: true,
       pixelAuthority: true,
       editTarget: true,
+      directImageEditTarget: true,
+      mustPreserveVisiblePixels: true,
+      rejectIfPoseMismatched: true,
       extractionRole: 'image-edit-visible-garment-only',
     },
     {
@@ -388,9 +394,9 @@ function appendRequestContractPromptBlock({
 function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
-    'Edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, or imagined clothing layer.',
-    'The extraction target must already match this target pose action. If the full-outfit source only changes UI effects or reaction marks while the body action stays static, do not use it as extraction geometry.',
-    'When the full-outfit source does not match the pose-template base art, first create a full-outfit pose-match draft that preserves the outfit identity on the target base pose, then extract visible garment pixels from that pose-matched draft.',
+    'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
+    'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
+    'The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.',
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
     'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
