@@ -174,19 +174,21 @@ drawOrder band 是生产约束，不是前端 CSS 特例。具体数值最终由
 英文主模板：
 
 ```text
-Create an isolated clothing/accessory layer for a cute study companion character.
+Confirmed source-image extraction / image-to-image edit / source-pixel preserving task.
+Use the confirmed full-character source image for this exact pose as the edit target.
 Slot: {slot}.
 Item style: {itemStyle}.
 Part role: {partRole}.
 Pose: {pose}.
 Palette: {palette}.
 Material: {material}.
-Use the provided same character template reference: {templateReference}.
-The output must be a transparent PNG layer on the full 1024x1024 canvas, aligned to the exact same character template coordinates, with no trim, no crop, no resize, and no coordinate shift.
-Generate only the {slot} {partRole} pixels that belong inside its fit mask.
-Keep the same pose, same scale, same camera, same perspective, same anchor points, and same style guide as the template.
-Do not include body, face, skin, hair outside the requested slot, background, cast shadow, text, watermark, preview frame, or merged outfit pixels.
-Preserve clean alpha edges, production-ready line quality, and consistent lighting for Web layered mix-and-match rendering.
+Use the provided same character template reference only as a geometry check: {templateReference}.
+Delete or hide the character subject and every non-target slot from the edit target; keep only the current {slot} {partRole} clothing/accessory source pixels.
+The output must be a full-canvas 1024x1024 transparent PNG RGBA layer, with no trim, no crop, no resize, no coordinate shift, and no post-export resampling.
+Preserve the source pixels exactly: clothing/accessory texture, silhouette, folds, perspective, occlusion boundary, alpha edge, position, and canvas coordinates must remain unchanged.
+Do not regenerate, redesign, redraw, inpaint, complete, expand, smooth, recolor, reinterpret, or invent any clothing structure.
+Any holes left after removing body, skin, hair, hands, legs, other wardrobe slots, or the background must remain transparent alpha.
+If the source image is not pose-matched, does not already contain the requested visible pixels, or the editor cannot preserve source pixels in place, stop with a rejection status and produce no replacement clothing.
 ```
 
 变量要求：
@@ -345,7 +347,7 @@ No extra body parts, no extra hair, no merged outfit, no CSS repair assumptions.
 英文负向模板：
 
 ```text
-no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra limbs, no pose change, no perspective shift, no merged outfit, no full outfit, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions
+no redesigning clothing, no redrawing clothing, no regenerated clothing, no replacement clothing, no completed clothing, no inferred clothing structure, no back neckline, no back collar, no rear collar rim, no back sleeve openings, no rear sleeve rim, no back garment structure, no garment backside, no inner cuff ellipse, no inner collar wall, no underside cloth, no invented occluded fabric, no lower garment contamination, no body, no face, no skin, no background, no text, no watermark, no shadow, no cropped, no resized, no trim, no coordinate shift, no extra body, no extra limbs, no extra skin, no extra hands, no extra legs, no extra hair, no head hair, no pose change, no perspective shift, no merged outfit, no full outfit, no full body character, no mannequin, no duplicate character, no base body, no facial features, no hair unless the slot is hair-related, no hands unless the requested accessory visibly touches the hand, no UI, no frame, no opaque background, no white background, no gray checkerboard, no floor shadow, no cast shadow, no blurry edges, no jagged alpha, no random props, no unrelated accessories, no changed character proportions, no changed camera angle, no hidden reference body pixels, no CSS repair assumptions, no text-to-image fallback, no source-free generation
 ```
 
 使用规则：
@@ -492,6 +494,7 @@ chroma-key 中间图规则：
 | bbox 越界 | `opaqueBBox` 超出 manifest 当前 part 的 `allowedBBox` 或 fitMask 溢出超过预算 | 重生当前 pose，缩窄 item 描述和 visible range，必要时拆分 part 或修正 fitMask 后重新验收 | 禁止前端裁切、负 margin、transform 位移、z-index 盖边 |
 | required 锚点缺失 | `templateAnchorHits` 有 required anchor `hit=false` 或 `distancePx` 超过门限 | 重生当前 pose，prompt 中列出缺失 anchor 名称和期望接触边；如果多个 pose 缺失，同一 item 整组重生 | 禁止通过 CSS left/top、scale、rotate、drawOrder 异常值补锚点 |
 | 出现皮肤像素 | forbiddenMask、肤色检测或人工验收发现脸、脖子、手、腿、耳朵、脚踝等皮肤 | 重生并强化负向词 `no skin, no body, no hands, no legs, transparent holes`; 必要时增加 forbiddenMask reference | 禁止用前端遮罩盖皮肤、把皮肤色改成衣物色、把身体片段留作遮挡补丁 |
+| 正面衣服出现背面结构 | 正面穿着的衣服在领口、袖口、腋下或透明洞内出现后领口、后袖口、背面衣物结构、内侧管状布料或反面布边 | 大回重试或直接拒绝该候选，强化 `source-pixel preserving`、`no back neckline`、`no back sleeve openings`、`no back garment structure`，只允许保留源图已可见正面衣物像素 | 禁止把背面结构当作立体细节保留，禁止重绘衣服内侧或用补布填透明洞 |
 | 姿态漂移 | 中心线、头顶线、脚底线、手腕线、templateAnchors 或可见透视与当前 pose 母版不一致 | 丢弃漂移 pose 候选，使用当前 pose reference 独立重生；若四姿态身份不一致，整组 item 重生 | 禁止把 idle 复制成其他 pose、CSS transform、图像扭曲、局部拉伸 |
 | slot 污染 | PNG 中出现非本 slot 的头发、衣物、鞋袜、配饰、UI 或背景 | 重生并拆清 part role，收紧 fitMask/forbiddenMask；跨 slot 单品拆分后分别生成 | 禁止保留污染像素并依赖层级遮挡 |
 | seam 断裂或重叠超限 | seam gap/overlap 超过 `2px`，或透明裂缝连续超过 `8px` | 重生相关 part，prompt 明确 seam 名称、相邻 part 和 expected overlap；必要时整组 part 一起重生 | 禁止 CSS 补洞、伪元素盖缝、专属选择器遮挡 |

@@ -36,6 +36,29 @@ class RgbRange:
 
 
 @dataclass(frozen=True)
+class RgbRangeBoundingBoxRule:
+    rgb_range: RgbRange
+    bounding_box: "BoundingBox"
+
+    def matches(self, x: int, y: int, pixel: tuple[int, int, int, int]) -> bool:
+        return self.bounding_box.contains(x, y) and self.rgb_range.matches(pixel)
+
+    def to_json(self) -> dict:
+        return {
+            "name": self.rgb_range.name,
+            "rgbRange": {
+                "redMin": self.rgb_range.red_min,
+                "redMax": self.rgb_range.red_max,
+                "greenMin": self.rgb_range.green_min,
+                "greenMax": self.rgb_range.green_max,
+                "blueMin": self.rgb_range.blue_min,
+                "blueMax": self.rgb_range.blue_max,
+            },
+            "boundingBox": self.bounding_box.to_json(),
+        }
+
+
+@dataclass(frozen=True)
 class BoundingBox:
     min_x: int
     min_y: int
@@ -82,10 +105,15 @@ def main() -> int:
     allowed_bbox = parse_allowed_bbox(args.allowed_bbox)
     include_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.include_bbox]
     exclude_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.exclude_bbox]
+    exclude_range_bbox_rules = [
+        parse_rgb_range_bbox_rule(raw_rule)
+        for raw_rule in args.exclude_rgb_range_bbox
+    ]
     include_ranges, exclude_ranges = resolve_rgb_ranges(args)
     report = extract_source_pixel_layer(
         allowed_bbox=allowed_bbox,
         exclude_bboxes=exclude_bboxes,
+        exclude_range_bbox_rules=exclude_range_bbox_rules,
         include_bboxes=include_bboxes,
         exclude_ranges=exclude_ranges,
         include_ranges=include_ranges,
@@ -120,6 +148,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--profile", choices=sorted(PROFILE_RGB_RANGES), default=None)
     parser.add_argument("--include-rgb-range", action="append", default=[])
     parser.add_argument("--exclude-rgb-range", action="append", default=[])
+    parser.add_argument("--exclude-rgb-range-bbox", action="append", default=[])
     parser.add_argument("--slot", default=None)
     parser.add_argument("--item", default=None)
     parser.add_argument("--pose", default=None)
@@ -132,6 +161,7 @@ def extract_source_pixel_layer(
     *,
     allowed_bbox: BoundingBox,
     exclude_bboxes: list[BoundingBox],
+    exclude_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_bboxes: list[BoundingBox],
     exclude_ranges: list[RgbRange],
     include_ranges: list[RgbRange],
@@ -158,6 +188,7 @@ def extract_source_pixel_layer(
                 source_pixel,
                 allowed_bbox,
                 exclude_bboxes,
+                exclude_range_bbox_rules,
                 include_bboxes,
                 include_ranges,
                 exclude_ranges,
@@ -187,6 +218,10 @@ def extract_source_pixel_layer(
         "allowedBBox": allowed_bbox.to_json(),
         "includeBBoxes": [include_bbox.to_json() for include_bbox in include_bboxes],
         "excludeBBoxes": [exclude_bbox.to_json() for exclude_bbox in exclude_bboxes],
+        "excludeRgbRangeBBoxes": [
+            exclude_range_bbox_rule.to_json()
+            for exclude_range_bbox_rule in exclude_range_bbox_rules
+        ],
         "includeRgbRangeNames": [rgb_range.name for rgb_range in include_ranges],
         "excludeRgbRangeNames": [rgb_range.name for rgb_range in exclude_ranges],
         "visibleAlphaPixels": visible_alpha_pixels,
@@ -205,6 +240,7 @@ def should_keep_pixel(
     pixel: tuple[int, int, int, int],
     allowed_bbox: BoundingBox,
     exclude_bboxes: list[BoundingBox],
+    exclude_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_bboxes: list[BoundingBox],
     include_ranges: list[RgbRange],
     exclude_ranges: list[RgbRange],
@@ -222,6 +258,9 @@ def should_keep_pixel(
         return False
 
     if not any(rgb_range.matches(pixel) for rgb_range in include_ranges):
+        return False
+
+    if any(rule.matches(x, y, pixel) for rule in exclude_range_bbox_rules):
         return False
 
     return not any(rgb_range.matches(pixel) for rgb_range in exclude_ranges)
@@ -274,6 +313,17 @@ def parse_rgb_range(raw_range: str) -> RgbRange:
         raise ValueError("rgb range min values must not exceed max values")
 
     return RgbRange(name, red_min, red_max, green_min, green_max, blue_min, blue_max)
+
+
+def parse_rgb_range_bbox_rule(raw_rule: str) -> RgbRangeBoundingBoxRule:
+    raw_range, separator, raw_bbox = raw_rule.partition("@")
+    if not raw_range or separator != "@" or not raw_bbox:
+        raise ValueError("rgb range bbox rule must use name:rMin,rMax,gMin,gMax,bMin,bMax@minX,minY,maxXExclusive,maxYExclusive")
+
+    return RgbRangeBoundingBoxRule(
+        rgb_range=parse_rgb_range(raw_range),
+        bounding_box=parse_allowed_bbox(raw_bbox),
+    )
 
 
 def parse_allowed_bbox(raw_bbox: str) -> BoundingBox:

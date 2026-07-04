@@ -47,13 +47,21 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.reviewPolicy.approvedForMixAndMatch, false);
   assert.deepEqual(batchPlan.sourceEditPolicy, {
     directImageEditOnly: true,
+    confirmedSourceImageRequired: true,
+    editTarget: 'confirmed-full-character-source-image',
+    sourcePixelPreserving: true,
     pixelAuthority: 'full-outfit-source-image',
     visiblePixelsMustBeUnchanged: true,
     occlusionHolesMustStayTransparent: true,
     rejectIfSourceMismatch: true,
     textToImageFallbackAllowed: false,
+    regenerateClothingStructureAllowed: false,
   });
   assert.equal(typeof batchPlan.negativePrompt, 'string');
+  assert.equal(batchPlan.sourceEditPolicy.confirmedSourceImageRequired, true);
+  assert.equal(batchPlan.sourceEditPolicy.editTarget, 'confirmed-full-character-source-image');
+  assert.equal(batchPlan.sourceEditPolicy.sourcePixelPreserving, true);
+  assert.equal(batchPlan.sourceEditPolicy.regenerateClothingStructureAllowed, false);
   assert.ok(batchPlan.negativePrompt.includes('no body'));
   assert.equal(Object.keys(batchPlan.outputPaths).length, REQUIRED_POSES.length);
   assert.equal(Object.keys(batchPlan.positivePrompts).length, REQUIRED_POSES.length);
@@ -67,7 +75,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(batchPlan.positivePrompts[pose], /Slot: top\./u);
     assert.match(batchPlan.positivePrompts[pose], new RegExp(`Pose: ${pose}\\.`, 'u'));
-    assert.match(batchPlan.positivePrompts[pose], /Direct image-to-image source edit task/u);
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Confirmed source-image extraction \/ image-to-image edit \/ source-pixel preserving task/u,
+    );
     assert.match(batchPlan.positivePrompts[pose], /Operation type: source-image subject removal only/u);
     assert.match(
       batchPlan.positivePrompts[pose],
@@ -82,6 +93,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
 
   assert.match(batchPlan.negativePrompt, /no back collar/u);
   assert.match(batchPlan.negativePrompt, /no back sleeve openings/u);
+  assert.match(batchPlan.negativePrompt, /no redesigning clothing/u);
+  assert.match(batchPlan.negativePrompt, /no regenerated clothing/u);
   assert.match(batchPlan.negativePrompt, /no hidden garment reconstruction/u);
   assert.match(batchPlan.negativePrompt, /no inferred clothing backside/u);
   assert.match(batchPlan.negativePrompt, /no generated replacement clothing/u);

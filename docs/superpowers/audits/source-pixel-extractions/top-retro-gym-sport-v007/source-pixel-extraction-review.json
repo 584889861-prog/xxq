@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-retro-gym-sport-v007",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "sourcePixelPreserving": true,
+  "fitGateStatus": "pass",
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/fit-result.json",
+  "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/contact-sheet.png",
+  "candidateLayerDirectory": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers",
+  "blockingFindings": [
+    {
+      "code": "non-target-skin-pixels-visible",
+      "finding": "The extracted layer still contains visible arm or skin-colored remnants around sleeve openings, especially in raised or thinking poses."
+    },
+    {
+      "code": "bottom-slot-contamination",
+      "finding": "The extracted top layer still includes dark lower waist or shorts pixels, so it is not a top-only wardrobe layer."
+    },
+    {
+      "code": "visual-fit-not-production-ready",
+      "finding": "Although the automatic fit gate passes, the contact sheet shows the layer is not clean enough for mix-and-match production."
+    }
+  ],
+  "nextAction": "Tighten semantic cleanup after source-pixel extraction: add non-target skin-pixel rejection, bottom-slot contamination checks, and a cleanup mask or Photoshop pass before production copy. Fit pass alone must not approve this batch."
+}

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-04T13:51:14.151Z",
+  "batchId": "top-retro-gym-sport-v008",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "partRole": "base",
+  "status": "fail",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/fit-result.json",
+  "fitResult": {
+    "status": "pass",
+    "slot": "top",
+    "checkedPoseCount": 4,
+    "errors": [],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-idle.png",
+        "sha256": "sha256:e1161cc53b77e3188cd9ef84a3e4782a8c737b37a0b15131507792bd3c9b4992",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 30602,
+        "partialAlphaPixels": 588,
+        "visibleBBox": {
+          "minimumX": 392,
+          "minimumY": 330,
+          "maximumX": 629,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "correct": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-correct.png",
+        "sha256": "sha256:af6296afe7db760830a14aa9b3d799c983b2481aae34708c7dec733e6069a046",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 31760,
+        "partialAlphaPixels": 637,
+        "visibleBBox": {
+          "minimumX": 416,
+          "minimumY": 330,
+          "maximumX": 629,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-cheer.png",
+        "sha256": "sha256:e07b398616c8bff911f7d97a7fcff5a9edaccf521e53ba3ce306b9e4b8277146",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 34128,
+        "partialAlphaPixels": 692,
+        "visibleBBox": {
+          "minimumX": 396,
+          "minimumY": 330,
+          "maximumX": 629,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/layers/q-companion-thinking.png",
+        "sha256": "sha256:ebbd13f9d8efc538f292bfeff602f35655986605e9bd605ff95971b830cbb44d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 30221,
+        "partialAlphaPixels": 672,
+        "visibleBBox": {
+          "minimumX": 419,
+          "minimumY": 330,
+          "maximumX": 634,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "semanticGate": {
+    "status": "fail",
+    "errors": [
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "idle",
+        "message": "idle top source-pixel extraction contains 4401 skin-colored alpha pixels"
+      },
+      {
+        "code": "bottom-slot-contamination",
+        "pose": "idle",
+        "message": "idle top source-pixel extraction contains 4206 dark-bottom pixels inside bottom-slot-contamination region"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "correct",
+        "message": "correct top source-pixel extraction contains 4201 skin-colored alpha pixels"
+      },
+      {
+        "code": "bottom-slot-contamination",
+        "pose": "correct",
+        "message": "correct top source-pixel extraction contains 4749 dark-bottom pixels inside bottom-slot-contamination region"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "cheer",
+        "message": "cheer top source-pixel extraction contains 4478 skin-colored alpha pixels"
+      },
+      {
+        "code": "bottom-slot-contamination",
+        "pose": "cheer",
+        "message": "cheer top source-pixel extraction contains 5038 dark-bottom pixels inside bottom-slot-contamination region"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "thinking",
+        "message": "thinking top source-pixel extraction contains 4548 skin-colored alpha pixels"
+      },
+      {
+        "code": "bottom-slot-contamination",
+        "pose": "thinking",
+        "message": "thinking top source-pixel extraction contains 4282 dark-bottom pixels inside bottom-slot-contamination region"
+      }
+    ],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 4401,
+        "forbiddenColorRegions": [
+          {
+            "code": "bottom-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 360,
+              "minimumY": 512,
+              "maximumXExclusive": 690,
+              "maximumYExclusive": 556
+            },
+            "regionMissing": false,
+            "rgbRangeName": "dark-bottom",
+            "visiblePixelCount": 4206
+          }
+        ]
+      },
+      "correct": {
+        "skinPixelCount": 4201,
+        "forbiddenColorRegions": [
+          {
+            "code": "bottom-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 360,
+              "minimumY": 512,
+              "maximumXExclusive": 690,
+              "maximumYExclusive": 556
+            },
+            "regionMissing": false,
+            "rgbRangeName": "dark-bottom",
+            "visiblePixelCount": 4749
+          }
+        ]
+      },
+      "cheer": {
+        "skinPixelCount": 4478,
+        "forbiddenColorRegions": [
+          {
+            "code": "bottom-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 360,
+              "minimumY": 512,
+              "maximumXExclusive": 690,
+              "maximumYExclusive": 556
+            },
+            "regionMissing": false,
+            "rgbRangeName": "dark-bottom",
+            "visiblePixelCount": 5038
+          }
+        ]
+      },
+      "thinking": {
+        "skinPixelCount": 4548,
+        "forbiddenColorRegions": [
+          {
+            "code": "bottom-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 360,
+              "minimumY": 512,
+              "maximumXExclusive": 690,
+              "maximumYExclusive": 556
+            },
+            "regionMissing": false,
+            "rgbRangeName": "dark-bottom",
+            "visiblePixelCount": 4282
+          }
+        ]
+      }
+    }
+  },
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": false
+}

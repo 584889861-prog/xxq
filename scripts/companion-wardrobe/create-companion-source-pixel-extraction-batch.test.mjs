@@ -1,0 +1,330 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { deflateSync } from 'node:zlib';
+
+import { runCompanionSourcePixelExtractionBatch } from './create-companion-source-pixel-extraction-batch.mjs';
+
+const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const PNG_COLOR_TYPE_TRUECOLOR_ALPHA = 6;
+const PNG_BIT_DEPTH = 8;
+const PNG_COMPRESSION_METHOD = 0;
+const PNG_FILTER_METHOD = 0;
+const PNG_INTERLACE_METHOD = 0;
+const PNG_CHANNEL_COUNT = 4;
+const PNG_FILTER_NONE = 0;
+const CANVAS_SIZE = 1024;
+
+test('runs a four-pose source-pixel extraction recipe and keeps the result out of production', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-v001');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-v001',
+    slot: 'top',
+    itemId: 'school-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-school-shirt-v001',
+    profile: null,
+    includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.status, 'pass');
+  assert.equal(summary.batchId, 'top-school-shirt-v001');
+  assert.equal(summary.productionCopyAllowed, false);
+  assert.equal(summary.poseCount, REQUIRED_POSES.length);
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.fitResult.checkedPoseCount, REQUIRED_POSES.length);
+  assert.equal(summary.fitResultPath, 'audits/top-school-shirt-v001/fit-result.json');
+
+  for (const pose of REQUIRED_POSES) {
+    const poseOutputPath = path.join(outputDirectory, 'layers', `q-companion-${pose}.png`);
+    const poseReportPath = path.join(outputDirectory, 'reports', `q-companion-${pose}.json`);
+    const poseReport = JSON.parse(await readFile(poseReportPath, 'utf8'));
+
+    assert.equal(poseReport.sourcePixelPreserving, true);
+    assert.equal(poseReport.productionCopyAllowed, false);
+    assert.equal(poseReport.outputPath.endsWith(`q-companion-${pose}.png`), true);
+    assert.equal((await readFile(poseOutputPath)).subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE), true);
+    assert.equal(summary.extractionReports[pose], `audits/top-school-shirt-v001/reports/q-companion-${pose}.json`);
+    assert.equal(summary.outputLayers[pose], `audits/top-school-shirt-v001/layers/q-companion-${pose}.png`);
+  }
+
+  const savedSummary = JSON.parse(await readFile(path.join(outputDirectory, 'source-pixel-extraction-batch.json'), 'utf8'));
+  assert.deepEqual(savedSummary.outputLayers, summary.outputLayers);
+});
+
+test('fails the batch when a top extraction keeps skin-colored subject pixels', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-skin-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-skin-leak.json');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      includeSkinLeak: true,
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-skin-leak-v001',
+    slot: 'top',
+    itemId: 'skin-leak-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-skin-leak-v001',
+    profile: null,
+    includeRgbRanges: [
+      'white-shirt:240,255,240,255,240,255',
+      'pale-skin-leak:230,255,160,245,120,235'
+    ],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'fail');
+  assert.equal(summary.status, 'fail');
+  assert.equal(summary.productionCopyAllowed, false);
+  assert.equal(summary.semanticGate.errors.length, REQUIRED_POSES.length);
+  assert.equal(summary.semanticGate.errors[0].code, 'non-target-skin-pixels-visible');
+});
+
+test('fails the batch when a top extraction keeps lower-garment colored pixels inside a forbidden region', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-bottom-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-bottom-contamination.json');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      includeBottomContamination: true,
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-bottom-contamination-v001',
+    slot: 'top',
+    itemId: 'bottom-contaminated-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-bottom-contamination-v001',
+    profile: null,
+    includeRgbRanges: [
+      'white-shirt:240,255,240,255,240,255',
+      'dark-bottom:0,95,0,95,35,155',
+    ],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+    semanticForbiddenColorRegions: [
+      {
+        code: 'bottom-slot-contamination',
+        applicableSlots: ['top'],
+        rgbRange: 'dark-bottom:0,95,0,95,35,155',
+        maxVisiblePixels: 8,
+        regions: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,512,690,556'])),
+      },
+    ],
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'fail');
+  assert.equal(summary.status, 'fail');
+  assert.equal(summary.semanticGate.errors.length, REQUIRED_POSES.length);
+  assert.equal(summary.semanticGate.errors[0].code, 'bottom-slot-contamination');
+  assert.equal(summary.semanticGate.poses.idle.forbiddenColorRegions[0].visiblePixelCount > 8, true);
+});
+
+async function createManifestFixture(projectRoot) {
+  const manifestPath = path.join(projectRoot, 'apps', 'web', 'public', 'live2d', 'study-companion', 'wardrobe-manifest.json');
+  const manifest = {
+    schemaVersion: 1,
+    assetRoot: '/live2d/study-companion',
+    canvas: {
+      width: CANVAS_SIZE,
+      height: CANVAS_SIZE,
+    },
+    poses: REQUIRED_POSES,
+    templateAnchors: Object.fromEntries(
+      REQUIRED_POSES.map((pose) => [
+        pose,
+        {
+          head: { x: 512, y: 206 },
+          neck: { x: 512, y: 370 },
+          shoulderLeft: { x: 430, y: 404 },
+          shoulderRight: { x: 590, y: 404 },
+          waist: { x: 512, y: 585 },
+          hip: { x: 512, y: 665 },
+          handLeft: { x: 310, y: 700 },
+          handRight: { x: 714, y: 700 },
+          kneeLeft: { x: 455, y: 792 },
+          kneeRight: { x: 568, y: 792 },
+        },
+      ]),
+    ),
+    items: [],
+  };
+
+  await writeJsonFixture(manifestPath, manifest);
+}
+
+async function createSourceFixture({
+  filePath,
+  includeBottomContamination = false,
+  includeSkinLeak = false,
+}) {
+  const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
+
+  fillRectangle({
+    pixels,
+    left: 390,
+    top: 330,
+    rightExclusive: 635,
+    bottomExclusive: 620,
+    rgba: [250, 250, 250, 255],
+  });
+
+  if (includeSkinLeak) {
+    fillRectangle({
+      pixels,
+      left: 640,
+      top: 430,
+      rightExclusive: 650,
+      bottomExclusive: 440,
+      rgba: [254, 237, 226, 255],
+    });
+  }
+
+  if (includeBottomContamination) {
+    fillRectangle({
+      pixels,
+      left: 460,
+      top: 534,
+      rightExclusive: 565,
+      bottomExclusive: 552,
+      rgba: [18, 39, 104, 255],
+    });
+  }
+
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, createPngBuffer({
+    width: CANVAS_SIZE,
+    height: CANVAS_SIZE,
+    pixels,
+  }));
+}
+
+function fillRectangle({
+  pixels,
+  left,
+  top,
+  rightExclusive,
+  bottomExclusive,
+  rgba,
+}) {
+  for (let y = top; y < bottomExclusive; y += 1) {
+    for (let x = left; x < rightExclusive; x += 1) {
+      const pixelOffset = (y * CANVAS_SIZE + x) * PNG_CHANNEL_COUNT;
+      for (let channelIndex = 0; channelIndex < PNG_CHANNEL_COUNT; channelIndex += 1) {
+        pixels[pixelOffset + channelIndex] = rgba[channelIndex];
+      }
+    }
+  }
+}
+
+function createPngBuffer({ width, height, pixels }) {
+  const scanlineLength = 1 + width * PNG_CHANNEL_COUNT;
+  const rawImageData = Buffer.alloc(scanlineLength * height);
+
+  for (let y = 0; y < height; y += 1) {
+    const scanlineOffset = y * scanlineLength;
+    rawImageData[scanlineOffset] = PNG_FILTER_NONE;
+    pixels.copy(
+      rawImageData,
+      scanlineOffset + 1,
+      y * width * PNG_CHANNEL_COUNT,
+      (y + 1) * width * PNG_CHANNEL_COUNT,
+    );
+  }
+
+  return Buffer.concat([
+    PNG_SIGNATURE,
+    createPngChunk('IHDR', createIhdrPayload({ width, height })),
+    createPngChunk('IDAT', deflateSync(rawImageData)),
+    createPngChunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+function createIhdrPayload({ width, height }) {
+  const payload = Buffer.alloc(13);
+  payload.writeUInt32BE(width, 0);
+  payload.writeUInt32BE(height, 4);
+  payload[8] = PNG_BIT_DEPTH;
+  payload[9] = PNG_COLOR_TYPE_TRUECOLOR_ALPHA;
+  payload[10] = PNG_COMPRESSION_METHOD;
+  payload[11] = PNG_FILTER_METHOD;
+  payload[12] = PNG_INTERLACE_METHOD;
+  return payload;
+}
+
+function createPngChunk(type, payload) {
+  const typeBuffer = Buffer.from(type, 'ascii');
+  const lengthBuffer = Buffer.alloc(4);
+  lengthBuffer.writeUInt32BE(payload.length, 0);
+  const crcBuffer = Buffer.alloc(4);
+  crcBuffer.writeUInt32BE(calculateCrc32(Buffer.concat([typeBuffer, payload])), 0);
+  return Buffer.concat([lengthBuffer, typeBuffer, payload, crcBuffer]);
+}
+
+function calculateCrc32(buffer) {
+  let crc = 0xffffffff;
+
+  for (const byte of buffer) {
+    crc ^= byte;
+    for (let bitIndex = 0; bitIndex < 8; bitIndex += 1) {
+      const mask = -(crc & 1);
+      crc = (crc >>> 1) ^ (0xedb88320 & mask);
+    }
+  }
+
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+async function writeJsonFixture(filePath, document) {
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+}

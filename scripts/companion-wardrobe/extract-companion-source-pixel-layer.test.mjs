@@ -161,6 +161,41 @@ test('include bbox limits extraction to explicit garment regions', async () => {
   assert.equal(readPixel(outputPixels, 10, 10)[3], 0);
 });
 
+test('exclude rgb range bbox removes matching contamination while preserving other pixels', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(temporaryProjectRoot, 'source.png');
+  const outputPath = path.join(temporaryProjectRoot, 'out', 'layer.png');
+  const sourcePixels = createTransparentPixels({ width: 16, height: 16 });
+
+  setPixel(sourcePixels, 16, 4, 4, [18, 39, 104, 255]);
+  setPixel(sourcePixels, 16, 10, 10, [18, 39, 104, 255]);
+  setPixel(sourcePixels, 16, 10, 9, [250, 248, 245, 255]);
+  await writeFile(sourcePath, createPngBuffer({ width: 16, height: 16, pixels: sourcePixels }));
+
+  await execFileAsync('python', [
+    fileUrlToPath(SCRIPT_PATH),
+    '--project-root',
+    temporaryProjectRoot,
+    '--source',
+    sourcePath,
+    '--out',
+    outputPath,
+    '--allowed-bbox',
+    '0,0,16,16',
+    '--include-rgb-range',
+    'white:240,255,240,255,240,255',
+    '--include-rgb-range',
+    'navy:0,40,20,70,80,140',
+    '--exclude-rgb-range-bbox',
+    'navy-bottom:0,40,20,70,80,140@8,8,12,12',
+  ]);
+
+  const outputPixels = await readPngRgbaPixels(outputPath);
+  assert.deepEqual(readPixel(outputPixels, 4, 4), [18, 39, 104, 255]);
+  assert.equal(readPixel(outputPixels, 10, 10)[3], 0);
+  assert.deepEqual(readPixel(outputPixels, 10, 9), [250, 248, 245, 255]);
+});
+
 test('rejects output paths outside the project root', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(temporaryProjectRoot, 'source.png');
