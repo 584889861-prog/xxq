@@ -13,6 +13,20 @@ Keep all non-target regions fully transparent, including transparent gaps where 
 Do not include body, face, skin, background, cast shadow, text, watermark, preview frame, merged outfit pixels, or any full character silhouette; no body/face/background.
 Preserve clean alpha edges, production-ready line quality, consistent lighting, and Web layered mix-and-match compatibility.
 
+Visible worn garment extraction workflow:
+Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.
+Use the full-outfit source image as the direct image-edit input, not as a loose style reference, text-to-image prompt, or redraw target.
+Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.
+The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.
+The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.
+Keep the currently visible worn garment pixels unchanged for top retro-garden, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.
+Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.
+Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.
+Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.
+Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.
+Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.
+Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.
+
 Extraction correction:
 Previous verifier or visual errors for thinking: garment-proportion-mismatch, body-action-fit-failed.
 Extraction action: direct-visible-garment-extraction-from-full-outfit-source.
@@ -21,7 +35,7 @@ Photoshop visual findings for thinking:
 - photoshop transform exceeds strict visual tolerance: scale 138% x 138%.
 - photoshop transform exceeds strict visual tolerance: translate -15.5px x -45.5px.
 - body-action-fit failed: hand-to-mouth pose is hidden by an oversized collar and sleeve; right sleeve drifts from the arm.
-- all:source layer is extracted from a full outfit and requires coordinate repair; extract native slot-only layers from exact pose base references.
+- all:source layer is extracted from a full outfit and requires coordinate repair; extract native slot-only layers from pose-matched full-outfit source images.
 - Match this pose action exactly; sleeves, hems, straps, and openings must follow the pose-specific shoulder, arm, wrist, waist, and torso direction instead of reusing a static front-facing garment.
 - Correct the garment proportions against the Q-version body; avoid oversized shoulders, bulky sleeves, adult catalog proportions, or loose silhouettes that float away from the template body.
 Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.
@@ -33,6 +47,8 @@ Output only the isolated wardrobe layer pixels for the requested slot, with all 
 
 Visible worn garment extraction workflow:
 Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.
+Use the full-outfit source image as the direct image-edit input, not as a loose style reference, text-to-image prompt, or redraw target.
+Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.
 The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.
 The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.
 Keep the currently visible worn garment pixels unchanged for top retro-garden, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.
@@ -40,6 +56,7 @@ Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, 
 Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.
 Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.
 Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.
+Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.
 Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.
 Generation geometry contract:
 All coordinates below are pixel coordinates on the exact 1024x1024 canvas.

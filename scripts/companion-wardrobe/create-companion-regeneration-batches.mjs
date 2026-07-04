@@ -125,6 +125,22 @@ const SLOT_NEGATIVE_PROMPT_CONTRACTS = {
     'no lower-body garment pixels',
   ],
 };
+const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
+  'no standalone clothing',
+  'no empty shirt',
+  'no catalog clothing',
+  'no product mockup',
+  'no pose-match draft',
+  'no completed clothing',
+  'no generated replacement clothing',
+  'no back collar',
+  'no back sleeve openings',
+  'no hidden garment reconstruction',
+  'no inferred clothing backside',
+  'no invented occluded fabric',
+  'no inpainted garment holes',
+  'no filled occlusion holes',
+];
 
 const ITEM_STYLE_CONTRACTS = {
   'retro-gym-sport': [
@@ -133,6 +149,10 @@ const ITEM_STYLE_CONTRACTS = {
     'Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
   ],
 };
+const ITEM_FULL_OUTFIT_REFERENCE_IDS = {
+  'retro-garden': 'retro-garden-dress',
+};
+const FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE = 'full-outfit-visible-garment-extraction-target';
 
 const SLOT_CONTRACT_PROFILES = {
   top: {
@@ -288,6 +308,11 @@ export function createCompanionRegenerationBatchPlans({
       retryItem,
       templateMetadata,
     });
+    const referenceImages = createReferenceImages({
+      itemId: retryItem.itemId,
+      outputPaths: batchPlan.outputPaths,
+      slot: retryItem.slot,
+    });
     const hashInputs = {
       ...batchPlan.hashInputs,
       templateMetadata,
@@ -296,6 +321,7 @@ export function createCompanionRegenerationBatchPlans({
       modelConfigHash,
       outputHardSpecHash: createSha256Hash(JSON.stringify(OUTPUT_HARD_SPEC)),
       verificationContractHash: createSha256Hash(JSON.stringify(verificationContract)),
+      referenceImagesHash: createSha256Hash(JSON.stringify(referenceImages)),
     };
 
     return {
@@ -304,6 +330,8 @@ export function createCompanionRegenerationBatchPlans({
       sourceQueuePath,
       itemId: retryItem.itemId,
       sourceQueueState: retryItem.nextState,
+      generationAction: DIRECT_EXTRACTION_ACTION,
+      referenceImages,
       positivePrompts,
       negativePrompt,
       reviewPolicy,
@@ -326,7 +354,8 @@ export function createCompanionRegenerationBatchPlans({
         sourceQueueState: retryItem.nextState,
         previousErrorCodes: [...retryItem.errorCodes],
         errorsByPose: structuredClone(retryItem.errorsByPose),
-        retryAction: retryItem.retryAction,
+        retryAction: DIRECT_EXTRACTION_ACTION,
+        sourceRetryAction: retryItem.retryAction,
         retryNotes: createRetryNotes(retryItem.errorCodes),
         poseRetryNotes: createPoseRetryNotes(retryItem),
         failedPoses: Object.entries(retryItem.errorsByPose)
@@ -396,6 +425,9 @@ function createSummary(result, batchFiles) {
       previousErrorCodes: batch.regeneration.previousErrorCodes,
       failedPoses: batch.regeneration.failedPoses,
       retryAction: batch.regeneration.retryAction,
+      generationAction: batch.generationAction,
+      sourceRetryAction: batch.regeneration.sourceRetryAction,
+      referenceImages: batch.referenceImages,
       outputPaths: batch.outputPaths,
       batchFile: normalizeMaybeProjectRelativePath(batchFiles[batchIndex]),
       reviewPolicy: batch.reviewPolicy,
@@ -714,10 +746,14 @@ function appendRegenerationPromptNotes({ positivePrompts, retryItem }) {
         : '';
       const itemStyleContract = createItemStyleContractText(retryItem.itemId);
       const itemStyleContractText = itemStyleContract.length > 0 ? `\n\n${itemStyleContract}` : '';
+      const directExtractionPromptText = createDirectVisibleExtractionPromptText({
+        itemId: retryItem.itemId,
+        slot: retryItem.slot,
+      });
 
       return [
         pose,
-        `${positivePrompt}${itemStyleContractText}\n\nExtraction correction:\nPrevious verifier or visual errors for ${pose}: ${poseErrorText}.\nExtraction action: ${DIRECT_EXTRACTION_ACTION}.${poseFindingsText}\n${retryNotesText}\nUse the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.`,
+        `${positivePrompt}${itemStyleContractText}\n\n${directExtractionPromptText}\n\nExtraction correction:\nPrevious verifier or visual errors for ${pose}: ${poseErrorText}.\nExtraction action: ${DIRECT_EXTRACTION_ACTION}.${poseFindingsText}\n${retryNotesText}\nUse the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.`,
       ];
     }),
   );
@@ -725,6 +761,7 @@ function appendRegenerationPromptNotes({ positivePrompts, retryItem }) {
 
 function appendRegenerationNegativePromptNotes({ negativePrompt, retryItem }) {
   const extraNegativePromptTerms = [
+    ...EXTRACTION_NEGATIVE_PROMPT_TERMS,
     ...(SLOT_NEGATIVE_PROMPT_CONTRACTS[retryItem.slot] ?? []),
     ...(retryItem.itemId === 'retro-gym-sport'
       ? ['no sailor collar', 'no hoodie', 'no scarf', 'no jacket', 'no full sport outfit']
@@ -740,6 +777,71 @@ function appendRegenerationNegativePromptNotes({ negativePrompt, retryItem }) {
 
 function createItemStyleContractText(itemId) {
   return (ITEM_STYLE_CONTRACTS[itemId] ?? []).join('\n');
+}
+
+function createDirectVisibleExtractionPromptText({ itemId, slot }) {
+  return [
+    'Visible worn garment extraction workflow:',
+    'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
+    'Use the full-outfit source image as the direct image-edit input, not as a loose style reference, text-to-image prompt, or redraw target.',
+    'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
+    'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
+    'The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.',
+    `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
+    'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
+    'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
+    'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
+    'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
+    'Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
+    'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
+  ].join('\n');
+}
+
+function createReferenceImages({ itemId, outputPaths, slot }) {
+  const fullOutfitReferenceId = ITEM_FULL_OUTFIT_REFERENCE_IDS[itemId] ?? itemId;
+
+  return Object.fromEntries(
+    REQUIRED_POSES.map((pose) => [
+      pose,
+      [
+        {
+          role: 'pose-template-base-art',
+          path: `apps/web/public/live2d/study-companion/base/q-companion-base-${pose}.png`,
+          required: true,
+          usage: 'neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions',
+          geometryAuthority: true,
+          textureAuthority: false,
+          safetyRole: 'safe-opaque-pose-reference',
+        },
+        {
+          role: FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE,
+          path: `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
+          required: true,
+          usage: 'direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged',
+          geometryAuthority: false,
+          textureAuthority: true,
+          pixelAuthority: true,
+          editTarget: true,
+          directImageEditTarget: true,
+          inputRole: 'source-image-edit-input',
+          maskPolicy: 'mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows',
+          preservePolicy: 'preserve every visible target garment pixel unchanged in the original canvas coordinate',
+          occlusionPolicy: 'removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric',
+          mustPreserveVisiblePixels: true,
+          rejectIfPoseMismatched: true,
+          extractionRole: 'image-edit-visible-garment-only',
+        },
+        {
+          role: 'current-draft-layer-style-reference',
+          path: outputPaths?.[pose] ?? `apps/web/public/live2d/study-companion/layers-imagegen/${slot}/${itemId}/q-companion-${pose}.png`,
+          required: false,
+          usage: `read-only draft ${slot} layer audit reference; do not use it as the source image-edit input`,
+          geometryAuthority: false,
+          textureAuthority: true,
+        },
+      ],
+    ]),
+  );
 }
 
 function createPoseRejectionFindings({ pose, retryItem }) {
@@ -771,7 +873,9 @@ function normalizeExtractionPromptText(promptText) {
     .replace(/\bregenerating\b/gu, 'extracting')
     .replace(/\bRegenerated\b/gu, 'Extracted')
     .replace(/\bregenerated\b/gu, 'extracted')
-    .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images');
+    .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images')
+    .replace(/\bexact pose base references\b/gu, 'pose-matched full-outfit source images')
+    .replace(/\bpose base references\b/gu, 'pose-matched full-outfit source images');
 }
 
 function createRetryNotes(errorCodes) {

@@ -89,11 +89,25 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
       referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.path,
       `apps/web/public/live2d/study-companion/outfits/${TEST_ITEM_ID}/q-companion-${pose}.png`,
     );
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.required, true);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.geometryAuthority, false);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.textureAuthority, true);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.pixelAuthority, true);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.editTarget, true);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.directImageEditTarget, true);
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.inputRole, 'source-image-edit-input');
+    assert.match(
+      referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.maskPolicy ?? '',
+      /mask only character subject pixels/u,
+    );
+    assert.match(
+      referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.preservePolicy ?? '',
+      /preserve every visible target garment pixel unchanged/u,
+    );
+    assert.match(
+      referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.occlusionPolicy ?? '',
+      /occlusion holes must remain transparent/u,
+    );
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.mustPreserveVisiblePixels, true);
     assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.rejectIfPoseMismatched, true);
     assert.equal(
@@ -203,12 +217,18 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.editTarget, true);
   assert.equal(fullOutfitReference.pixelAuthority, true);
   assert.equal(fullOutfitReference.directImageEditTarget, true);
+  assert.equal(fullOutfitReference.required, true);
+  assert.equal(fullOutfitReference.inputRole, 'source-image-edit-input');
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
   assert.match(cheerTask.positivePrompt, /Direct image-to-image edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct image-edit input/u);
+  assert.match(cheerTask.positivePrompt, /Apply the removal mask only to character subject pixels/u);
+  assert.match(cheerTask.positivePrompt, /never mask the visible target garment pixels/u);
   assert.match(cheerTask.positivePrompt, /The source image is the pixel authority for the visible worn garment/u);
   assert.match(cheerTask.positivePrompt, /Keep the currently visible worn garment pixels unchanged/u);
   assert.match(cheerTask.positivePrompt, /Do not draw or infer hidden back collar, back sleeve openings/u);
+  assert.match(cheerTask.positivePrompt, /Do not inpaint garment-shaped holes/u);
   assert.match(cheerTask.positivePrompt, /Remove the character subject pixels/u);
   assert.match(cheerTask.positivePrompt, /reject this task for new full-outfit source generation/u);
   assert.match(cheerTask.positivePrompt, /Do not generate, redraw, repaint, or complete the clothing/u);
@@ -216,6 +236,7 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.doesNotMatch(cheerTask.positivePrompt, /first create a full-outfit pose-match draft/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /full-outfit source only changes UI effects or reaction marks/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Slot-only target: generate only/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /pose base references/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /regenerat/iu);
   assert.ok(cheerTask.postGenerationPipeline.includes('reject if full-outfit source is not pose-matched before image-to-image extraction'));
@@ -224,6 +245,8 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.negativePrompt, /no back collar/u);
   assert.match(cheerTask.negativePrompt, /no pose-match draft/u);
   assert.match(cheerTask.negativePrompt, /no invented occluded fabric/u);
+  assert.match(cheerTask.negativePrompt, /no inpainted garment holes/u);
+  assert.match(cheerTask.negativePrompt, /no filled occlusion holes/u);
 });
 
 test('uses explicit full outfit reference directory when it differs from the item id', async () => {
@@ -462,6 +485,7 @@ function createPositivePromptFixture(pose) {
     'Generate only the isolated top base pixels that belong inside the slot fit mask.',
     'Keep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, or base character pixels should remain visible.',
     'Do not include body, face, skin, background, text, watermark, preview frame, merged outfit pixels, or any full character silhouette.',
+    'all:source layer is extracted from a full outfit and requires coordinate repair; extract native slot-only layers from exact pose base references.',
     'Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.',
   ].join('\n');
 }

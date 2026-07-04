@@ -94,6 +94,8 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no hidden garment reconstruction',
   'no inferred clothing backside',
   'no invented occluded fabric',
+  'no inpainted garment holes',
+  'no filled occlusion holes',
 ];
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
@@ -342,13 +344,17 @@ function createReferenceImages({
     {
       role: FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE,
       path: `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
-      required: false,
+      required: true,
       usage: 'edit target for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged',
       geometryAuthority: false,
       textureAuthority: true,
       pixelAuthority: true,
       editTarget: true,
       directImageEditTarget: true,
+      inputRole: 'source-image-edit-input',
+      maskPolicy: 'mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows',
+      preservePolicy: 'preserve every visible target garment pixel unchanged in the original canvas coordinate',
+      occlusionPolicy: 'removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric',
       mustPreserveVisiblePixels: true,
       rejectIfPoseMismatched: true,
       extractionRole: 'image-edit-visible-garment-only',
@@ -401,6 +407,8 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
     'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
+    'Use the full-outfit source image as the direct image-edit input, not as a loose style reference, text-to-image prompt, or redraw target.',
+    'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
     'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
     'The extraction target must already match this target pose action and template body. If it does not match, reject this task for new full-outfit source generation; do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.',
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
@@ -408,6 +416,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
+    'Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
     'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
   ];
 }
@@ -509,6 +518,8 @@ function normalizePositivePromptForExtraction(positivePrompt) {
     .replace(/\bRegenerated\b/gu, 'Extracted')
     .replace(/\bregenerated\b/gu, 'extracted')
     .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images')
+    .replace(/\bexact pose base references\b/gu, 'pose-matched full-outfit source images')
+    .replace(/\bpose base references\b/gu, 'pose-matched full-outfit source images')
     .replace(
       /Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
       'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',

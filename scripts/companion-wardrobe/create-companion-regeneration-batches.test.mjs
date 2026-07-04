@@ -100,6 +100,9 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.equal(result.batches[0].verificationContract.poses.thinking.allowedBBox.minimumY < 370, true);
   assert.equal(result.batches[0].modelConfig.mode, 'pending-user-authorized-generator');
   assert.match(result.batches[0].modelConfigHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.equal(result.batches[0].generationAction, 'direct-visible-garment-extraction-from-full-outfit-source');
+  assert.equal(result.batches[0].regeneration.retryAction, 'direct-visible-garment-extraction-from-full-outfit-source');
+  assert.equal(result.batches[0].regeneration.sourceRetryAction, 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference');
   assert.equal(result.generatorModeStatus.retryEscalation.status, 'needs-authorized-native-transparent-generator');
   assert.equal(result.generatorModeStatus.retryEscalation.blocksBuiltInRetries, true);
   assert.equal(result.generatorModeStatus.retryEscalation.escalatedFamilies[0].failedProbeCount, 3);
@@ -121,10 +124,23 @@ test('creates draft regeneration batch plans from failed fit queue items', async
     'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   ]);
   assert.match(result.batches[0].positivePrompts.thinking, /Extraction correction:/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Direct image-to-image edit the full-outfit source image/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Use the full-outfit source image as the direct image-edit input/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Apply the removal mask only to character subject pixels/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Remove only the character subject and non-target pixels/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /keep every visible garment pixel in its original canvas coordinate/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Do not draw or infer hidden back collar, back sleeve openings/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /removal holes caused by body, skin, hands, hair, or other slots must stay transparent/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors for thinking: bbox-outside-pose-fit, forbidden-skin-pixels/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Use the target pose template only as a geometry check; do not CSS-shift/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /regenerat/iu);
+  assert.match(result.batches[0].negativePrompt, /no empty shirt/u);
+  assert.match(result.batches[0].negativePrompt, /no back collar/u);
+  assert.match(result.batches[0].negativePrompt, /no back sleeve openings/u);
+  assert.match(result.batches[0].negativePrompt, /no invented occluded fabric/u);
+  assert.match(result.batches[0].negativePrompt, /no inpainted garment holes/u);
+  assert.match(result.batches[0].negativePrompt, /no filled occlusion holes/u);
   assert.equal(
     result.batches[0].promptHashes.positivePrompts.thinking,
     `sha256:${createHash('sha256').update(result.batches[0].positivePrompts.thinking).digest('hex')}`,
@@ -133,6 +149,18 @@ test('creates draft regeneration batch plans from failed fit queue items', async
     result.batches[0].outputPaths.thinking,
     'apps/web/public/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/base/q-companion-thinking.png',
   );
+  assert.equal(
+    result.batches[0].referenceImages.thinking[1].path,
+    'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png',
+  );
+  assert.equal(result.batches[0].referenceImages.thinking[1].required, true);
+  assert.equal(result.batches[0].referenceImages.thinking[1].pixelAuthority, true);
+  assert.equal(result.batches[0].referenceImages.thinking[1].directImageEditTarget, true);
+  assert.equal(result.batches[0].referenceImages.thinking[1].inputRole, 'source-image-edit-input');
+  assert.match(result.batches[0].referenceImages.thinking[1].maskPolicy, /mask only character subject pixels/u);
+  assert.match(result.batches[0].referenceImages.thinking[1].preservePolicy, /preserve every visible target garment pixel unchanged/u);
+  assert.match(result.batches[0].referenceImages.thinking[1].occlusionPolicy, /occlusion holes must remain transparent/u);
+  assert.match(result.batches[0].hashInputs.referenceImagesHash, /^sha256:[a-f0-9]{64}$/u);
 });
 
 test('rejects queue items missing from the manifest', async () => {
@@ -185,6 +213,7 @@ test('keeps retro gym prompt colors tied to the full outfit source pixels', asyn
       itemId: 'retro-gym-sport',
       rejectionReasons: [
         'idle:garment-proportion mismatch: do not promote this top without regenerating all four pose-specific layers from exact body references.',
+        'all:source layer is extracted from a full outfit and requires coordinate repair; extract native slot-only layers from exact pose base references.',
       ],
     }),
     manifest: createManifestFixture({ itemId: 'retro-gym-sport' }),
@@ -202,9 +231,34 @@ test('keeps retro gym prompt colors tied to the full outfit source pixels', asyn
   assert.doesNotMatch(idlePrompt, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(idlePrompt, /regenerat/iu);
   assert.doesNotMatch(idlePrompt, /body references/u);
+  assert.doesNotMatch(idlePrompt, /pose base references/u);
   assert.match(idlePrompt, /pose-matched full-outfit source images/u);
   assert.match(idlePrompt, /direct visible garment extraction from/u);
   assert.match(idlePrompt, /full-outfit source image remains the color and pixel authority/u);
+});
+
+test('uses mapped full outfit source directory for batch image-edit targets', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const result = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture({ itemId: 'retro-garden' }),
+    manifest: createManifestFixture({ itemId: 'retro-garden' }),
+    promptPack,
+    batchDate: '2026-07-04',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+  const cheerReferenceImages = result.batches[0].referenceImages.cheer;
+  const fullOutfitReference = cheerReferenceImages.find((referenceImage) =>
+    referenceImage.role === 'full-outfit-visible-garment-extraction-target'
+  );
+
+  assert.equal(
+    fullOutfitReference.path,
+    'apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png',
+  );
+  assert.equal(fullOutfitReference.required, true);
+  assert.equal(fullOutfitReference.directImageEditTarget, true);
+  assert.equal(fullOutfitReference.pixelAuthority, true);
 });
 
 test('writes per-batch files and a parseable summary file', async () => {
@@ -233,6 +287,10 @@ test('writes per-batch files and a parseable summary file', async () => {
   assert.equal(summary.totalBatchCount, 1);
   assert.equal(summary.generationLock.locked, true);
   assert.equal(summary.batches[0].generationLock.locked, true);
+  assert.equal(summary.batches[0].retryAction, 'direct-visible-garment-extraction-from-full-outfit-source');
+  assert.equal(summary.batches[0].generationAction, 'direct-visible-garment-extraction-from-full-outfit-source');
+  assert.equal(summary.batches[0].sourceRetryAction, 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference');
+  assert.equal(summary.batches[0].referenceImages.thinking[1].directImageEditTarget, true);
   assert.equal(JSON.parse(await readFile(writeResult.batchFiles[0], 'utf8')).batchId, result.batches[0].batchId);
 });
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T11:09:32.305Z",
+  "generatedAt": "2026-07-04T11:31:27.195Z",
   "sourceQueueGeneratedAt": "2026-07-04T07:09:08.870Z",
   "totalBatchCount": 2,
   "generatorModeStatus": {
@@ -120,7 +120,159 @@
         "cheer",
         "thinking"
       ],
-      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
+      "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
+      "sourceRetryAction": "regenerate-with-photoshop-pose-action-reference",
+      "referenceImages": {
+        "idle": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-idle.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ],
+        "correct": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-correct.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ],
+        "cheer": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-cheer.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ],
+        "thinking": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-thinking.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-correct.png",
@@ -171,7 +323,159 @@
         "cheer",
         "thinking"
       ],
-      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
+      "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
+      "sourceRetryAction": "regenerate-with-photoshop-pose-action-reference",
+      "referenceImages": {
+        "idle": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-idle.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ],
+        "correct": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-correct.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ],
+        "cheer": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-cheer.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ],
+        "thinking": [
+          {
+            "role": "pose-template-base-art",
+            "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+            "required": true,
+            "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+            "geometryAuthority": true,
+            "textureAuthority": false,
+            "safetyRole": "safe-opaque-pose-reference"
+          },
+          {
+            "role": "full-outfit-visible-garment-extraction-target",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
+            "required": true,
+            "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+            "geometryAuthority": false,
+            "textureAuthority": true,
+            "pixelAuthority": true,
+            "editTarget": true,
+            "directImageEditTarget": true,
+            "inputRole": "source-image-edit-input",
+            "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+            "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+            "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+            "mustPreserveVisiblePixels": true,
+            "rejectIfPoseMismatched": true,
+            "extractionRole": "image-edit-visible-garment-only"
+          },
+          {
+            "role": "current-draft-layer-style-reference",
+            "path": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-thinking.png",
+            "required": false,
+            "usage": "read-only draft top layer audit reference; do not use it as the source image-edit input",
+            "geometryAuthority": false,
+            "textureAuthority": true
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-correct.png",
