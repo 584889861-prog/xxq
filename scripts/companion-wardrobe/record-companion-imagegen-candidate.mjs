@@ -15,7 +15,13 @@ const SOURCE_COPY_FILE_NAME = 'source.png';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const REQUIRED_ARGUMENT_NAMES = new Set(['--source', '--slot', '--item', '--pose', '--out-dir', '--summary']);
-const OPTIONAL_ARGUMENT_NAMES = new Set(['--request-package', '--expected-width', '--expected-height', '--expected-alpha']);
+const OPTIONAL_ARGUMENT_NAMES = new Set([
+  '--request-package',
+  '--expected-width',
+  '--expected-height',
+  '--expected-alpha',
+  '--semantic-rejection',
+]);
 const PNG_COLOR_TYPES_WITH_ALPHA = new Set([4, 6]);
 const CANVAS_SIZE_MISMATCH_ERROR_CODE = 'canvas-size-mismatch';
 const MISSING_ALPHA_CHANNEL_ERROR_CODE = 'missing-alpha-channel';
@@ -28,6 +34,7 @@ export async function recordCompanionImagegenCandidate({
   outputDirectory,
   summaryPath,
   requestPackagePath = null,
+  semanticRejectionPath = null,
   expectedWidth = DEFAULT_EXPECTED_WIDTH,
   expectedHeight = DEFAULT_EXPECTED_HEIGHT,
   expectedAlpha = DEFAULT_EXPECTED_ALPHA,
@@ -55,6 +62,13 @@ export async function recordCompanionImagegenCandidate({
   });
   const absoluteWorkspaceSourcePath = path.join(absoluteOutputDirectory, SOURCE_COPY_FILE_NAME);
   const absoluteReviewPath = path.join(absoluteOutputDirectory, REVIEW_FILE_NAME);
+  const normalizedSemanticRejectionPath = semanticRejectionPath
+    ? normalizeProjectRelativePath(resolveProjectPath({
+      fieldName: 'semantic-rejection',
+      inputPath: semanticRejectionPath,
+      projectRoot: absoluteProjectRoot,
+    }), absoluteProjectRoot)
+    : null;
   const expected = {
     width: normalizePositiveInteger('expectedWidth', expectedWidth),
     height: normalizePositiveInteger('expectedHeight', expectedHeight),
@@ -87,6 +101,7 @@ export async function recordCompanionImagegenCandidate({
         projectRoot: absoluteProjectRoot,
       }), absoluteProjectRoot)
       : null,
+    ...(normalizedSemanticRejectionPath ? { semanticRejectionPath: normalizedSemanticRejectionPath } : {}),
     expected,
     actual,
     nextAction: createNextAction({ errorCodes }),
@@ -150,6 +165,7 @@ async function upsertSummaryCandidateReview({ generatedAt, review, reviewPath, s
     errorCodes: [...review.errorCodes],
     productionCopyAllowed: false,
     reviewPath: normalizedReviewPath,
+    ...(review.semanticRejectionPath ? { semanticRejectionPath: review.semanticRejectionPath } : {}),
   };
   const retainedCandidateReviews = existingCandidateReviews.filter(
     (candidateReview) => candidateReview?.reviewPath !== normalizedReviewPath,
@@ -325,6 +341,7 @@ async function runCli() {
     outputDirectory: cliOptions.outDir,
     summaryPath: cliOptions.summary,
     requestPackagePath: cliOptions.requestPackage ?? null,
+    semanticRejectionPath: cliOptions.semanticRejection ?? null,
     expectedWidth: cliOptions.expectedWidth ?? DEFAULT_EXPECTED_WIDTH,
     expectedHeight: cliOptions.expectedHeight ?? DEFAULT_EXPECTED_HEIGHT,
     expectedAlpha: cliOptions.expectedAlpha ?? DEFAULT_EXPECTED_ALPHA,

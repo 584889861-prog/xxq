@@ -87,6 +87,36 @@ test('records RGBA 1024x1024 output as hard gate passed while blocking productio
   assert.equal(summary.candidateReviews[0].productionCopyAllowed, false);
 });
 
+test('preserves semantic rejection evidence in the review and summary', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(tmpdir(), `imagegen-semantic-${Date.now()}.png`);
+  const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'retro-gym-sport-semantic');
+  const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
+  const semanticRejectionPath = path.join(outputDirectory, 'semantic-rejection.json');
+
+  await writeFile(sourcePath, createMinimalPngBuffer({ width: 1254, height: 1254, colorType: 2 }));
+
+  const review = await recordCompanionImagegenCandidate({
+    sourcePath,
+    slot: 'top',
+    itemId: 'retro-gym-sport',
+    pose: 'idle',
+    outputDirectory,
+    summaryPath,
+    semanticRejectionPath,
+    projectRoot: temporaryProjectRoot,
+    generatedAt: '2026-07-04T03:00:00.000Z',
+  });
+
+  assert.equal(review.semanticRejectionPath, 'docs/audits/retro-gym-sport-semantic/semantic-rejection.json');
+
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.equal(
+    summary.candidateReviews[0].semanticRejectionPath,
+    'docs/audits/retro-gym-sport-semantic/semantic-rejection.json',
+  );
+});
+
 test('rejects output directories outside the project root', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(tmpdir(), `imagegen-outside-${Date.now()}.png`);
