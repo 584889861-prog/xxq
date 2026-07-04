@@ -134,6 +134,8 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /new full-outfit source generation/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /create a new full-outfit source/u);
   assert.match(result.batches[0].positivePrompts.thinking, /No newly generated garment pixels are allowed/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /extract the clothing structure/iu);
+  assert.match(result.batches[0].positivePrompts.thinking, /change the clothing structure/iu);
   assert.match(result.batches[0].positivePrompts.thinking, /Use the full-outfit source image as the direct image-edit input/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Mask-only edit protocol/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Apply the removal mask only to character subject pixels/u);

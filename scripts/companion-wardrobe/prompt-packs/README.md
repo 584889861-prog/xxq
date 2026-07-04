@@ -56,12 +56,16 @@ Open the full-outfit source PNG as the image-to-image edit target, select the ch
 Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.
 Mask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to design, redraw, complete, or create clothing.
 The target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.
+Execution must be image-to-image or inpainting with the full-outfit source PNG as the input image; using it only as a reference image is not allowed.
+Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not create, complete, or synthesize garment pixels.
+For every preserved target garment pixel, the RGB value and alpha edge must match the source image; source-visible garment pixels may only be copied, never repainted.
+A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection.
 Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.
 The remaining output pixels must be preserved from the source image, not redrawn, reconstructed, expanded, completed, smoothed, recolored, reinterpreted, or replaced.
 The output must be a full-canvas transparent PNG layer, exactly 1024x1024, with no trim, no crop, no resize, no coordinate shift, and no post-export resampling.
 Keep every already visible topFront collar pixel unchanged: original canvas coordinate, texture, silhouette, line art, folds, perspective, trim, occlusion boundary, sleeve opening, hem position, color, alpha edge, and lighting.
 Delete to transparent alpha: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, lower-garment contamination outside the requested slot, background, preview frame, shadows, and any pixels outside the target slot.
-No newly generated garment pixels are allowed; do not redesign, redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or regenerate the clothing structure.
+No newly generated garment pixels are allowed; do not redesign, redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.
 For neck holes, sleeve holes, armholes, and body-occluded gaps, output transparent alpha, not fabric.
 Do not infer hidden back neckline, back collar, back sleeve openings, inside fabric tubes, back garment structure, garment backside, or fabric hidden by body, hair, hands, other clothing, or camera angle.
 Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures.

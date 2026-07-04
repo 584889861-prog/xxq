@@ -171,6 +171,15 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
     assert.equal(task.negativePromptHash, `sha256:${createHash('sha256').update(task.negativePrompt).digest('hex')}`);
     assert.equal(task.sourcePromptHash, `sha256:${task.pose}`);
     assert.equal(task.sourceNegativePromptHash, 'sha256:negative');
+    assert.equal(task.inputEditTargetPath, `apps/web/public/live2d/study-companion/outfits/${TEST_ITEM_ID}/q-companion-${task.pose}.png`);
+    assert.equal(task.inputEditTargetRole, 'full-outfit-visible-garment-extraction-target');
+    assert.deepEqual(task.sourcePixelPolicy, {
+      operationScope: 'alpha-mask-subject-removal-only',
+      preservedRgbMustMatchSource: true,
+      standaloneGarmentOutputAllowed: false,
+      checkerboardPreviewAllowed: false,
+      backsideStructureAllowed: false,
+    });
   }
 });
 
@@ -222,12 +231,21 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
   assert.match(cheerTask.positivePrompt, /Direct image-to-image edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Execution must be image-to-image or inpainting with the full-outfit source PNG as the input image/u);
+  assert.match(cheerTask.positivePrompt, /Allowed operation: alpha-mask deletion only/u);
+  assert.match(cheerTask.positivePrompt, /For every preserved target garment pixel, the RGB value and alpha edge must match the source image/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection/u,
+  );
   assert.match(cheerTask.positivePrompt, /Open the full-outfit source PNG as the image-edit target/u);
   assert.match(cheerTask.positivePrompt, /delete only the character subject and non-target regions to transparent alpha/u);
   assert.match(cheerTask.positivePrompt, /The remaining output pixels must be copied from the source image, not redrawn/u);
   assert.match(cheerTask.positivePrompt, /If the image editor cannot preserve the visible source pixels/u);
   assert.match(cheerTask.positivePrompt, /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u);
   assert.match(cheerTask.positivePrompt, /No newly generated garment pixels are allowed/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /extract the clothing structure/iu);
+  assert.match(cheerTask.positivePrompt, /change the clothing structure/iu);
   assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct image-edit input/u);
   assert.match(cheerTask.positivePrompt, /Apply the removal mask only to character subject pixels/u);
   assert.match(cheerTask.positivePrompt, /never mask the visible target garment pixels/u);
@@ -277,9 +295,16 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.negativePrompt, /no inner cuff ellipse/u);
   assert.match(cheerTask.negativePrompt, /no reverse-side fabric/u);
   assert.match(cheerTask.negativePrompt, /no pose-match draft/u);
+  assert.match(cheerTask.negativePrompt, /no checkerboard preview/u);
+  assert.match(cheerTask.negativePrompt, /no symmetrical product render/u);
   assert.match(cheerTask.negativePrompt, /no invented occluded fabric/u);
   assert.match(cheerTask.negativePrompt, /no inpainted garment holes/u);
   assert.match(cheerTask.negativePrompt, /no filled occlusion holes/u);
+  assert.equal(
+    cheerTask.inputEditTargetPath,
+    'apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png',
+  );
+  assert.equal(cheerTask.inputEditTargetRole, 'full-outfit-visible-garment-extraction-target');
 });
 
 test('uses explicit full outfit reference directory when it differs from the item id', async () => {

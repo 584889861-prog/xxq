@@ -31,7 +31,12 @@ const SAFE_PATH_SEGMENT_PATTERN = /^[A-Za-z0-9-]+$/u;
 const PLACEHOLDER_PATTERN = /\{([A-Za-z0-9]+)\}/gu;
 const REQUIRED_SOURCE_EDIT_POLICY = {
   directImageEditOnly: true,
+  confirmedSourceImageRequired: true,
+  editTarget: 'confirmed-full-character-source-image',
+  operationScope: 'alpha-mask-subject-removal-only',
+  sourcePixelPreserving: true,
   pixelAuthority: 'full-outfit-source-image',
+  preservedRgbMustMatchSource: true,
   visiblePixelsMustBeUnchanged: true,
   maskOnlySubjectRemoval: true,
   targetPixelsOnly: true,
@@ -41,6 +46,9 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   failOnBacksideStructure: true,
   rejectIfSourceMismatch: true,
   textToImageFallbackAllowed: false,
+  standaloneGarmentOutputAllowed: false,
+  checkerboardPreviewAllowed: false,
+  regenerateClothingStructureAllowed: false,
 };
 
 export async function loadCompanionImagegenPromptPack(promptPackPath = DEFAULT_PROMPT_PACK_PATH) {

@@ -74,6 +74,7 @@ export function createProductionPromotionPlan({
     itemId,
     slot: manifestItem.slot,
     candidateReviews: candidateReviewSummary.candidateReviews ?? [],
+    requiredPoses: resolvePoses(manifest),
   });
 
   const primaryPart = (manifestItem.parts ?? []).find((part) => typeof part.imagePattern === 'string');
@@ -189,7 +190,7 @@ async function loadJsonFileIfExists(filePath, fallbackValue) {
   }
 }
 
-function assertCandidateReviewsAllowProductionCopy({ itemId, slot, candidateReviews }) {
+function assertCandidateReviewsAllowProductionCopy({ itemId, slot, candidateReviews, requiredPoses }) {
   const latestReviewsByPose = createLatestCandidateReviewsByPose({ itemId, slot, candidateReviews });
   const blockingReviews = [...latestReviewsByPose.values()]
     .map((candidateReview) => ({
@@ -198,15 +199,21 @@ function assertCandidateReviewsAllowProductionCopy({ itemId, slot, candidateRevi
     }))
     .filter((candidateReviewResult) => candidateReviewResult.blockerStatus !== null);
 
-  if (blockingReviews.length === 0) {
-    return;
+  if (blockingReviews.length > 0) {
+    const blockingReviewSummary = blockingReviews
+      .map(({ candidateReview, blockerStatus }) => `${candidateReview.pose ?? 'unknown-pose'}:${blockerStatus}`)
+      .join(', ');
+
+    throw new Error(`imagegen candidate blocks production copy for "${itemId}": ${blockingReviewSummary}`);
   }
 
-  const blockingReviewSummary = blockingReviews
-    .map(({ candidateReview, blockerStatus }) => `${candidateReview.pose ?? 'unknown-pose'}:${blockerStatus}`)
-    .join(', ');
+  const missingProductionAllowedPoses = requiredPoses.filter((pose) => !latestReviewsByPose.has(pose));
 
-  throw new Error(`imagegen candidate blocks production copy for "${itemId}": ${blockingReviewSummary}`);
+  if (missingProductionAllowedPoses.length > 0) {
+    throw new Error(
+      `missing production-allowed imagegen candidate reviews for "${itemId}": ${missingProductionAllowedPoses.join(', ')}`,
+    );
+  }
 }
 
 function resolveCandidateReviewBlockerStatus(candidateReview) {

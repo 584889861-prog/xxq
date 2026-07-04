@@ -45,10 +45,18 @@ const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
 const PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND =
   'Open the full-outfit source PNG as the image-edit target, select the character subject plus non-target wardrobe slots, delete only the character subject and non-target regions to transparent alpha, and leave the target wardrobe pixels in place.';
+const TRUE_IMAGE_EDIT_EXECUTION_COMMAND =
+  'Execution must be image-to-image or inpainting with the full-outfit source PNG as the input image; using it only as a reference image is not allowed.';
+const ALPHA_ONLY_SOURCE_PIXEL_COMMAND =
+  'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not create, complete, or synthesize garment pixels.';
+const PRESERVED_RGB_SOURCE_MATCH_COMMAND =
+  'For every preserved target garment pixel, the RGB value and alpha edge must match the source image; source-visible garment pixels may only be copied, never repainted.';
+const STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND =
+  'A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection.';
 const SOURCE_PIXEL_COPY_COMMAND =
   'The remaining output pixels must be copied from the source image, not redrawn, reconstructed, expanded, completed, smoothed, recolored, or reinterpreted.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
-  'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, or reinterpret the clothing.';
+  'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
@@ -103,6 +111,7 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no standalone clothing',
   'no empty shirt',
   'no catalog clothing',
+  'no symmetrical product render',
   'no product mockup',
   'no pose-match draft',
   'no completed clothing',
@@ -120,7 +129,15 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no invented occluded fabric',
   'no inpainted garment holes',
   'no filled occlusion holes',
+  'no checkerboard preview',
 ];
+const SOURCE_PIXEL_POLICY = {
+  operationScope: 'alpha-mask-subject-removal-only',
+  preservedRgbMustMatchSource: true,
+  standaloneGarmentOutputAllowed: false,
+  checkerboardPreviewAllowed: false,
+  backsideStructureAllowed: false,
+};
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
   'Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.',
@@ -312,6 +329,10 @@ function createPoseTask({
     negativePrompt: batchDocument.negativePrompt,
     slot: batchDocument.slot,
   });
+  const directEditTarget = createDirectEditTargetReference({
+    batchDocument,
+    pose,
+  });
 
   return {
     taskId: `${batchDocument.batchId}-${pose}`,
@@ -322,6 +343,9 @@ function createPoseTask({
     imageSize: CANONICAL_IMAGE_SIZE,
     transparentOutputRequired: true,
     outputPath: batchDocument.outputPaths?.[pose] ?? batchSummary.outputPaths?.[pose],
+    inputEditTargetPath: directEditTarget.path,
+    inputEditTargetRole: directEditTarget.role,
+    sourcePixelPolicy: { ...SOURCE_PIXEL_POLICY },
     seed: batchDocument.seeds?.[pose] ?? null,
     positivePrompt,
     negativePrompt,
@@ -408,6 +432,14 @@ function createReferenceImages({
   return references;
 }
 
+function createDirectEditTargetReference({ batchDocument, pose }) {
+  return createReferenceImages({
+    batchDocument,
+    pose,
+    sourceReviewEvidencePath: null,
+  }).find((referenceImage) => referenceImage.role === FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE);
+}
+
 function appendRequestContractPromptBlock({
   itemId,
   pose,
@@ -431,8 +463,12 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
     'Direct image-to-image source edit task.',
+    TRUE_IMAGE_EDIT_EXECUTION_COMMAND,
     PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND,
     SOURCE_EDIT_COMMAND,
+    ALPHA_ONLY_SOURCE_PIXEL_COMMAND,
+    PRESERVED_RGB_SOURCE_MATCH_COMMAND,
+    STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND,
     SOURCE_PIXEL_COPY_COMMAND,
     'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
     'Use the full-outfit source image as the direct image-edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
@@ -554,6 +590,7 @@ function normalizePositivePromptForExtraction(positivePrompt) {
     .replace(/\bregenerated\b/gu, 'extracted')
     .replace(/\bstyle reference\b/giu, 'audit warning')
     .replace(/\bfixing fit\b/giu, 'correcting extraction audit')
+    .replace(/\bextract the clothing structure\b/giu, 'change the clothing structure')
     .replace(
       /\brequires coordinate repair\b/giu,
       'was rejected for coordinate mismatch; current task must only extract from a pose-matched full-outfit source or reject with source-image-mismatch',
@@ -605,6 +642,9 @@ function createJsonlRequest(task) {
     imageSize: task.imageSize,
     transparentOutputRequired: task.transparentOutputRequired,
     outputPath: task.outputPath,
+    inputEditTargetPath: task.inputEditTargetPath,
+    inputEditTargetRole: task.inputEditTargetRole,
+    sourcePixelPolicy: task.sourcePixelPolicy,
     seed: task.seed,
     positivePrompt: task.positivePrompt,
     negativePrompt: task.negativePrompt,

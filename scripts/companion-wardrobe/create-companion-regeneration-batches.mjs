@@ -58,6 +58,14 @@ const MASK_ONLY_EDIT_PROTOCOL_COMMAND =
   'Mask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to design, redraw, complete, or create clothing.';
 const TARGET_PIXELS_ONLY_COMMAND =
   'The target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.';
+const TRUE_IMAGE_EDIT_EXECUTION_COMMAND =
+  'Execution must be image-to-image or inpainting with the full-outfit source PNG as the input image; using it only as a reference image is not allowed.';
+const ALPHA_ONLY_SOURCE_PIXEL_COMMAND =
+  'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not create, complete, or synthesize garment pixels.';
+const PRESERVED_RGB_SOURCE_MATCH_COMMAND =
+  'For every preserved target garment pixel, the RGB value and alpha edge must match the source image; source-visible garment pixels may only be copied, never repainted.';
+const STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND =
+  'A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection.';
 const NO_INPAINT_BEHIND_BODY_COMMAND =
   'Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.';
 const TRANSPARENT_HOLE_OUTPUT_COMMAND =
@@ -65,7 +73,7 @@ const TRANSPARENT_HOLE_OUTPUT_COMMAND =
 const BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND =
   'Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
-  'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, or reinterpret the clothing.';
+  'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
@@ -151,6 +159,7 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no standalone clothing',
   'no empty shirt',
   'no catalog clothing',
+  'no symmetrical product render',
   'no product mockup',
   'no pose-match draft',
   'no completed clothing',
@@ -172,6 +181,7 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no invented occluded fabric',
   'no inpainted garment holes',
   'no filled occlusion holes',
+  'no checkerboard preview',
 ];
 
 const ITEM_STYLE_CONTRACTS = {
@@ -818,6 +828,10 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
     SOURCE_EDIT_COMMAND,
     MASK_ONLY_EDIT_PROTOCOL_COMMAND,
     TARGET_PIXELS_ONLY_COMMAND,
+    TRUE_IMAGE_EDIT_EXECUTION_COMMAND,
+    ALPHA_ONLY_SOURCE_PIXEL_COMMAND,
+    PRESERVED_RGB_SOURCE_MATCH_COMMAND,
+    STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND,
     NO_INPAINT_BEHIND_BODY_COMMAND,
     'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
     'Use the full-outfit source image as the direct image-edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
@@ -956,6 +970,7 @@ function normalizeExtractionPromptText(promptText) {
     .replace(/\bregenerated\b/gu, 'extracted')
     .replace(/\bstyle reference\b/giu, 'audit warning')
     .replace(/\bfixing fit\b/giu, 'correcting extraction audit')
+    .replace(/\bextract the clothing structure\b/giu, 'change the clothing structure')
     .replace(
       /\brequires coordinate repair\b/giu,
       'was rejected for coordinate mismatch; current task must only extract from a pose-matched full-outfit source or reject with source-image-mismatch',

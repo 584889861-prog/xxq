@@ -49,8 +49,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     directImageEditOnly: true,
     confirmedSourceImageRequired: true,
     editTarget: 'confirmed-full-character-source-image',
+    operationScope: 'alpha-mask-subject-removal-only',
     sourcePixelPreserving: true,
     pixelAuthority: 'full-outfit-source-image',
+    preservedRgbMustMatchSource: true,
     visiblePixelsMustBeUnchanged: true,
     maskOnlySubjectRemoval: true,
     targetPixelsOnly: true,
@@ -60,6 +62,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     failOnBacksideStructure: true,
     rejectIfSourceMismatch: true,
     textToImageFallbackAllowed: false,
+    standaloneGarmentOutputAllowed: false,
+    checkerboardPreviewAllowed: false,
     regenerateClothingStructureAllowed: false,
   });
   assert.equal(typeof batchPlan.negativePrompt, 'string');
@@ -89,6 +93,14 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(
       batchPlan.positivePrompts[pose],
       /The target garment pixels are not a generation target; they are the only pixels copied forward/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Allowed operation: alpha-mask deletion only/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection/u,
     );
     assert.match(
       batchPlan.positivePrompts[pose],
@@ -125,6 +137,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.negativePrompt, /no hallucinated cloth behind body/u);
   assert.match(batchPlan.negativePrompt, /no text-to-image fallback/u);
   assert.match(batchPlan.negativePrompt, /no source-free generation/u);
+  assert.match(batchPlan.negativePrompt, /no checkerboard preview/u);
+  assert.match(batchPlan.negativePrompt, /no symmetrical product render/u);
   assert.match(batchPlan.hashInputs.negativePromptHash, /^sha256:[a-f0-9]{64}$/u);
   assert.match(batchPlan.batchConfigHash, /^sha256:[a-f0-9]{64}$/u);
 });

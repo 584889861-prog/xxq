@@ -14,6 +14,7 @@ test('creates deterministic production copy operations for a copy-ready item', a
   const plan = createProductionPromotionPlan({
     manifest: createManifestFixture(),
     readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
+    candidateReviewSummary: createPassedCandidateReviewSummaryFixture(),
     itemId: 'pink-skirt',
   });
 
@@ -60,6 +61,7 @@ test('rejects imagegen candidates whose hard gate review blocks production copy'
               productionCopyAllowed: false,
               reviewPath: 'docs/superpowers/audits/imagegen-failed-candidates/pink-skirt/cheer.json',
             },
+            ...createPassedCandidateReviewFixtures().filter((review) => review.pose !== 'cheer'),
           ],
         },
         itemId: 'pink-skirt',
@@ -75,6 +77,7 @@ test('uses the latest imagegen candidate review for each pose before promotion',
     readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
     candidateReviewSummary: {
       candidateReviews: [
+        ...createPassedCandidateReviewFixtures().filter((review) => review.pose !== 'cheer'),
         createCandidateReviewFixture({
           generatedAt: '2026-07-04T00:00:00.000Z',
           status: 'failed-hard-gate',
@@ -93,6 +96,23 @@ test('uses the latest imagegen candidate review for each pose before promotion',
   assert.equal(plan.itemId, 'pink-skirt');
 });
 
+test('rejects production copy when any required pose lacks a production-allowed candidate review', async () => {
+  const { createProductionPromotionPlan } = await loadPromotionModule();
+
+  assert.throws(
+    () =>
+      createProductionPromotionPlan({
+        manifest: createManifestFixture(),
+        readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
+        candidateReviewSummary: {
+          candidateReviews: createPassedCandidateReviewFixtures().filter((review) => review.pose !== 'thinking'),
+        },
+        itemId: 'pink-skirt',
+      }),
+    /missing production-allowed imagegen candidate reviews for "pink-skirt": thinking/u,
+  );
+});
+
 test('rejects semantically rejected imagegen candidates even when hard gate passed', async () => {
   const { createProductionPromotionPlan } = await loadPromotionModule();
 
@@ -103,6 +123,7 @@ test('rejects semantically rejected imagegen candidates even when hard gate pass
         readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
         candidateReviewSummary: {
           candidateReviews: [
+            ...createPassedCandidateReviewFixtures().filter((review) => review.pose !== 'cheer'),
             createCandidateReviewFixture({
               generatedAt: '2026-07-04T02:00:00.000Z',
               status: 'passed-hard-gate',
@@ -201,4 +222,21 @@ function createCandidateReviewFixture({
     reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/pink-skirt/${generatedAt}.json`,
     ...(semanticRejectionPath ? { semanticRejectionPath } : {}),
   };
+}
+
+function createPassedCandidateReviewSummaryFixture() {
+  return {
+    candidateReviews: createPassedCandidateReviewFixtures(),
+  };
+}
+
+function createPassedCandidateReviewFixtures() {
+  return ['idle', 'correct', 'cheer', 'thinking'].map((pose, poseIndex) =>
+    createCandidateReviewFixture({
+      generatedAt: `2026-07-04T01:00:0${poseIndex}.000Z`,
+      status: 'passed-hard-gate',
+      productionCopyAllowed: true,
+      pose,
+    }),
+  );
 }
