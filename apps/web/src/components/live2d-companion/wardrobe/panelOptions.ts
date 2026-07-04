@@ -27,22 +27,15 @@ export const WARDROBE_PANEL_SUPPORTED_SLOT_IDS = [
 
 const WARDROBE_PANEL_SUPPORTED_SLOT_ID_SET: ReadonlySet<string> = new Set(WARDROBE_PANEL_SUPPORTED_SLOT_IDS);
 
-const DRAFT_SOURCE_DISABLED_REASON = 'draft-source';
-const REVIEWING_SOURCE_DISABLED_REASON = 'reviewing-source';
-const BLOCKED_SOURCE_DISABLED_REASON = 'blocked-source';
-const REJECTED_SOURCE_DISABLED_REASON = 'rejected-source';
-const NOT_PRODUCTION_PNG_DISABLED_REASON = 'not-production-png';
-const NOT_MIX_READY_DISABLED_REASON = 'not-mix-ready';
-
 export type WardrobePanelSlotId = (typeof WARDROBE_PANEL_SUPPORTED_SLOT_IDS)[number];
 
 export type WardrobePanelDisabledReason =
-  | typeof DRAFT_SOURCE_DISABLED_REASON
-  | typeof REVIEWING_SOURCE_DISABLED_REASON
-  | typeof BLOCKED_SOURCE_DISABLED_REASON
-  | typeof REJECTED_SOURCE_DISABLED_REASON
-  | typeof NOT_PRODUCTION_PNG_DISABLED_REASON
-  | typeof NOT_MIX_READY_DISABLED_REASON;
+  | 'draft-source'
+  | 'reviewing-source'
+  | 'blocked-source'
+  | 'rejected-source'
+  | 'not-production-png'
+  | 'not-mix-ready';
 
 export type WardrobePanelOption = {
   id: string;
@@ -64,15 +57,6 @@ export type WardrobePanelSlotOptionGroup = {
   options: readonly WardrobePanelOption[];
 };
 
-const WARDROBE_PANEL_DISABLED_REASON_BY_APPROVAL_STATUS: Partial<
-Record<WardrobeApprovalStatus, WardrobePanelDisabledReason>
-> = {
-  blocked: BLOCKED_SOURCE_DISABLED_REASON,
-  draft: DRAFT_SOURCE_DISABLED_REASON,
-  rejected: REJECTED_SOURCE_DISABLED_REASON,
-  reviewing: REVIEWING_SOURCE_DISABLED_REASON,
-};
-
 export function createWardrobePanelOptions(manifest: WardrobeManifest): WardrobePanelSlotOptionGroup[] {
   const wardrobeItemsBySlot = groupWardrobeItemsBySlot(manifest.items);
   const seenSlotIds = new Set<WardrobePanelSlotId>();
@@ -88,7 +72,9 @@ export function createWardrobePanelOptions(manifest: WardrobeManifest): Wardrobe
       slot: wardrobeSlot.id,
       slotId: wardrobeSlot.id,
       displayName: wardrobeSlot.label,
-      options: (wardrobeItemsBySlot.get(wardrobeSlot.id) ?? []).map(createWardrobePanelOption),
+      options: (wardrobeItemsBySlot.get(wardrobeSlot.id) ?? [])
+        .filter(isWardrobeItemVisibleInPanel)
+        .map(createWardrobePanelOption),
     });
   }
 
@@ -117,15 +103,13 @@ function groupWardrobeItemsBySlot(
 }
 
 function createWardrobePanelOption(wardrobeItem: WardrobeItemDefinition): WardrobePanelOption {
-  const disabledReason = resolveWardrobePanelDisabledReason(wardrobeItem);
-
   return {
     id: wardrobeItem.id,
     itemId: wardrobeItem.id,
     displayName: wardrobeItem.label,
     slot: wardrobeItem.slot as WardrobePanelSlotId,
-    disabled: disabledReason !== undefined,
-    disabledReason,
+    disabled: false,
+    disabledReason: undefined,
     sourceMode: wardrobeItem.sourceMode,
     approvalStatus: wardrobeItem.approvalStatus,
     approvedForMixAndMatch: wardrobeItem.approvedForMixAndMatch,
@@ -133,22 +117,12 @@ function createWardrobePanelOption(wardrobeItem: WardrobeItemDefinition): Wardro
   };
 }
 
-function resolveWardrobePanelDisabledReason(
-  wardrobeItem: WardrobeItemDefinition,
-): WardrobePanelDisabledReason | undefined {
-  if (wardrobeItem.approvalStatus !== APPROVED_APPROVAL_STATUS) {
-    return WARDROBE_PANEL_DISABLED_REASON_BY_APPROVAL_STATUS[wardrobeItem.approvalStatus];
-  }
-
-  if (wardrobeItem.sourceMode !== PRODUCTION_PNG_SOURCE_MODE) {
-    return NOT_PRODUCTION_PNG_DISABLED_REASON;
-  }
-
-  if (wardrobeItem.approvedForMixAndMatch !== true) {
-    return NOT_MIX_READY_DISABLED_REASON;
-  }
-
-  return undefined;
+function isWardrobeItemVisibleInPanel(wardrobeItem: WardrobeItemDefinition): boolean {
+  return (
+    wardrobeItem.approvalStatus === APPROVED_APPROVAL_STATUS &&
+    wardrobeItem.sourceMode === PRODUCTION_PNG_SOURCE_MODE &&
+    wardrobeItem.approvedForMixAndMatch === true
+  );
 }
 
 function isSupportedWardrobePanelSlotId(slotId: string): slotId is WardrobePanelSlotId {

@@ -50,6 +50,23 @@ function createLegacyWardrobeManifestFixture() {
           },
         ],
       },
+      {
+        id: 'legacy-approved-production-top',
+        slot: 'top',
+        label: '旧版正式上衣',
+        sourceMode: 'production-png',
+        approvalStatus: 'approved',
+        approvedForMixAndMatch: true,
+        parts: [
+          {
+            id: 'top',
+            drawOrder: 500,
+            anchorSetId: 'top-template',
+            maskId: 'body-front',
+            imagePattern: '/live2d/study-companion/layers-production/top/legacy-approved/q-companion-{pose}.png',
+          },
+        ],
+      },
     ],
   };
 }
@@ -176,7 +193,7 @@ describe('loadWardrobeManifest', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
-  it('loads legacy schema version 1 manifests as draft-only runtime manifests', async () => {
+  it('loads legacy schema version 1 manifests with draft imagegen and approved production runtime items', async () => {
     const fetchImpl = createWardrobeManifestFetch(createLegacyWardrobeManifestFixture());
 
     const manifest = await loadWardrobeManifest({
@@ -189,12 +206,18 @@ describe('loadWardrobeManifest', () => {
       templateId: 'study-companion-legacy-v1',
       canvas: { width: 1024, height: 1024 },
     });
-    expect(manifest.items).toHaveLength(1);
+    expect(manifest.items).toHaveLength(2);
     expect(manifest.items[0]).toMatchObject({
       id: 'legacy-imagegen-top',
       sourceMode: 'draft',
       approvalStatus: 'draft',
       approvedForMixAndMatch: false,
+    });
+    expect(manifest.items[1]).toMatchObject({
+      id: 'legacy-approved-production-top',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
     });
   });
 

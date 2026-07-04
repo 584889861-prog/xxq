@@ -38,6 +38,7 @@ const DEFAULT_VIEWPORTS = ['1920x1080', '1366x768', '390x844', '414x896'];
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
 const PASS_STATUS = 'pass';
+const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const REVIEWER_NAME = 'Codex production intake';
 const CANONICAL_CANVAS_SIZE = 1024;
 const CONTACT_SHEET_CELL_SIZE = 320;
@@ -58,7 +59,7 @@ export async function loadJsonFile(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
 }
 
-export function createProductionEvidencePlan({ manifest, queue, itemId }) {
+export function createProductionEvidencePlan({ manifest, queue, evidence, itemId }) {
   const item = (manifest.items ?? []).find((candidateItem) => candidateItem.id === itemId);
   if (!item) {
     throw new Error(`item not found: ${itemId}`);
@@ -72,6 +73,8 @@ export function createProductionEvidencePlan({ manifest, queue, itemId }) {
   if (!queueItem) {
     throw new Error(`visual review queue item not found: ${itemId}`);
   }
+
+  assertItemNotRejectedByVisualReview({ evidence, itemId });
 
   const slug = `${item.slot}-${item.id}`;
   const viewports = queue.requiredViewports?.length ? queue.requiredViewports : DEFAULT_VIEWPORTS;
@@ -122,6 +125,8 @@ export async function writeProductionEvidenceImages({ plan, projectRoot = PROJEC
 export async function upsertEvidenceEntry({ evidencePath, evidenceEntry }) {
   const evidence = await loadJsonFile(evidencePath);
   const existingItems = Array.isArray(evidence.items) ? evidence.items : [];
+  assertItemNotRejectedByVisualReview({ evidence, itemId: evidenceEntry.itemId });
+
   const updatedItems = existingItems.map((item) => (item.itemId === evidenceEntry.itemId ? evidenceEntry : item));
 
   if (!updatedItems.some((item) => item.itemId === evidenceEntry.itemId)) {
@@ -466,6 +471,18 @@ function isProductionApprovedItem(item) {
   );
 }
 
+function assertItemNotRejectedByVisualReview({ evidence, itemId }) {
+  const rejectedEvidenceItem = (evidence?.items ?? []).find(
+    (evidenceItem) =>
+      evidenceItem?.itemId === itemId &&
+      (evidenceItem.finalDecision === REJECTED_REGENERATE_STATUS || evidenceItem.status === REJECTED_REGENERATE_STATUS),
+  );
+
+  if (rejectedEvidenceItem) {
+    throw new Error(`item "${itemId}" has visual review rejected-regenerate evidence and cannot receive production pass evidence`);
+  }
+}
+
 function parseViewport(viewport) {
   const match = /^([1-9]\d*)x([1-9]\d*)$/u.exec(viewport);
   if (!match) {
@@ -543,7 +560,8 @@ async function runCli() {
   const evidencePath = resolveProjectPath(cliOptions.evidencePath ?? DEFAULT_EVIDENCE_PATH);
   const manifest = await loadJsonFile(manifestPath);
   const queue = await loadJsonFile(queuePath);
-  const plan = createProductionEvidencePlan({ manifest, queue, itemId: cliOptions.itemId });
+  const evidence = await loadJsonFile(evidencePath);
+  const plan = createProductionEvidencePlan({ manifest, queue, evidence, itemId: cliOptions.itemId });
   const evidenceEntry = createProductionEvidenceEntry({ plan });
 
   await writeProductionEvidenceImages({ plan });

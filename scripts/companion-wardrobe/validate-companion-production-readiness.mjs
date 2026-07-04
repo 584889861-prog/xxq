@@ -49,6 +49,8 @@ const APPROVED_STATUS = 'approved';
 const PASS_STATUS = 'pass';
 const READY_STATUS = 'ready';
 const BLOCKED_STATUS = 'blocked';
+const FAIL_STATUS = 'fail';
+const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const FAILED_HARD_GATE_STATUS = 'failed-hard-gate';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
@@ -148,7 +150,8 @@ export function validateProductionReadinessItem({
     nextState: resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles }),
     blockers,
     currentManifestState,
-    fitStatus: fitItem?.status ?? 'missing',
+    fitGateStatus: fitItem?.status ?? 'missing',
+    fitStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
     visualReviewStatus: visualReviewItem?.status ?? 'missing',
     productionFiles,
   };
@@ -211,7 +214,7 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     return 'rejected-regenerate';
   }
 
-  if (visualReviewItem?.status === 'fail' || visualReviewItem?.status === 'rejected-regenerate') {
+  if (visualReviewItem?.status === FAIL_STATUS || visualReviewItem?.status === REJECTED_REGENERATE_STATUS) {
     return 'rejected-regenerate';
   }
 
@@ -236,6 +239,14 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
   }
 
   return 'production-approved';
+}
+
+function resolveReportedFitStatus({ fitItem, visualReviewItem }) {
+  if (visualReviewItem?.status === FAIL_STATUS || visualReviewItem?.status === REJECTED_REGENERATE_STATUS) {
+    return visualReviewItem.status;
+  }
+
+  return fitItem?.status ?? 'missing';
 }
 
 function createImagegenCandidateReviewBlockers({ itemId, slot, imagegenCandidateReviews }) {

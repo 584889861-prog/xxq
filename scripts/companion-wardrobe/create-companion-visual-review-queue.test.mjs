@@ -35,6 +35,33 @@ test('creates pending visual review entries only for fit-passed readiness items'
   assert.match(queue.items[0].checks.join('\n'), /no-production-approval/u);
 });
 
+test('filters readiness items already rejected by visual review evidence', () => {
+  const queue = createCompanionVisualReviewQueue({
+    manifest: createManifestFixture(),
+    readinessReport: {
+      items: [
+        createReadinessItemFixture({ itemId: 'school-q', nextState: 'visually-reviewed-required' }),
+        createReadinessItemFixture({ itemId: 'retry-top', nextState: 'visually-reviewed-required' }),
+      ],
+    },
+    evidence: {
+      items: [
+        {
+          itemId: 'retry-top',
+          finalDecision: 'rejected-regenerate',
+          reviewer: 'Codex Photoshop Workbench',
+          reviewedAt: '2026-07-04T09:00:00.000Z',
+          rejectionReasons: ['thinking sleeve mismatch'],
+          photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-retry-top/photoshop-visual-decision.json',
+        },
+      ],
+    },
+  });
+
+  assert.equal(queue.totalReviewItemCount, 1);
+  assert.deepEqual(queue.reviewItemIds, ['school-q']);
+});
+
 test('renders a review HTML packet without marking items as approved', () => {
   const queue = createCompanionVisualReviewQueue({
     manifest: createManifestFixture(),

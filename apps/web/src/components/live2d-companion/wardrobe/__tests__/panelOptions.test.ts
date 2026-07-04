@@ -95,10 +95,19 @@ describe('createWardrobePanelOptions', () => {
     ]);
   });
 
-  it('disables blocked production-png items and keeps blockedReason for tooltips', () => {
+  it('hides blocked production-png items from user-facing options', () => {
     const manifest: WardrobeManifest = {
       ...createSlotManifest(['top']),
       items: [
+        {
+          id: 'approved-top',
+          slot: 'top',
+          label: '正式上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          parts: [],
+        },
         {
           id: 'blocked-top',
           slot: 'top',
@@ -114,17 +123,10 @@ describe('createWardrobePanelOptions', () => {
 
     const [topGroup] = createWardrobePanelOptions(manifest);
 
-    expect(topGroup?.options[0]).toMatchObject({
-      id: 'blocked-top',
-      itemId: 'blocked-top',
-      displayName: '缺素材上衣',
-      disabled: true,
-      disabledReason: 'blocked-source',
-      blockedReason: 'missing-production-png',
-    });
+    expect(topGroup?.options.map((option) => option.id)).toEqual(['approved-top']);
   });
 
-  it('keeps schema version 1 imagegen items disabled after manifest normalization', () => {
+  it('hides schema version 1 imagegen items after manifest normalization', () => {
     const manifest = normalizeWardrobeManifestDocument({
       schemaVersion: 1,
       canvas: { width: 1024, height: 1024 },
@@ -151,21 +153,22 @@ describe('createWardrobePanelOptions', () => {
 
     const [topGroup] = createWardrobePanelOptions(manifest);
 
-    expect(topGroup?.options[0]).toMatchObject({
-      id: 'legacy-imagegen-top',
-      itemId: 'legacy-imagegen-top',
-      sourceMode: 'draft',
-      approvalStatus: 'draft',
-      approvedForMixAndMatch: false,
-      disabled: true,
-      disabledReason: 'draft-source',
-    });
+    expect(topGroup?.options).toEqual([]);
   });
 
-  it('uses stable disabled reasons for reviewing, non-production, and not-mix-ready items', () => {
+  it('hides reviewing, non-production, and not-mix-ready items from user-facing options', () => {
     const manifest: WardrobeManifest = {
       ...createSlotManifest(['top']),
       items: [
+        {
+          id: 'approved-top',
+          slot: 'top',
+          label: '正式上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          parts: [],
+        },
         {
           id: 'reviewing-top',
           slot: 'top',
@@ -198,11 +201,7 @@ describe('createWardrobePanelOptions', () => {
 
     const [topGroup] = createWardrobePanelOptions(manifest);
 
-    expect(topGroup?.options.map((option) => [option.id, option.disabled, option.disabledReason])).toEqual([
-      ['reviewing-top', true, 'reviewing-source'],
-      ['cubism-top', true, 'not-production-png'],
-      ['preview-top', true, 'not-mix-ready'],
-    ]);
+    expect(topGroup?.options.map((option) => option.id)).toEqual(['approved-top']);
   });
 
   it('returns empty groups for empty slots and ignores unknown slots predictably', () => {

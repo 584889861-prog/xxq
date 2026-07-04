@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-07-04T14:17:50+08:00",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "assetPath": "docs/superpowers/audits/imagegen-reference/2026-07-04-retro-gym-sport-corrected-reference-sheet.png",
+  "sourcePath": "C:/Users/admin/.codex/generated_images/019f25af-7f56-7f73-bebf-a3e02ea35efb/ig_0a589a61f882db9b016a48a4f1663c81919fb51284e0e01890.png",
+  "sha256": "sha256:560f10f558ae7d0ef44e8c1010bb7347e871cbd18a5edee2773e0a52b41a3dc0",
+  "sourceTool": "built-in-image_gen",
+  "assetUse": "reference-only",
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "renderPlanEnabled": false,
+  "observedImageSpec": {
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "background": "white",
+    "containsMergedFullBodyCharacters": true
+  },
+  "productionLayerSpecRequired": {
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGBA",
+    "background": "transparent",
+    "containsOnlySlotPixels": true
+  },
+  "hardGateBlockers": [
+    "canvas-size-mismatch:expected-1024x1024-got-1254x1254",
+    "missing-alpha-channel:expected-RGBA-got-RGB",
+    "not-isolated-layer:contains-merged-full-body-reference-sheet",
+    "not-slot-only:contains-bottom-legwear-shoes-hair-face-and-body"
+  ],
+  "referencePurpose": [
+    "pose-action-reference-for-regeneration",
+    "q-version-proportion-reference",
+    "avoid-oversized-sleeves-and-floating-neckline",
+    "do-not-use-as-production-layer"
+  ],
+  "comparisonEvidence": {
+    "rejectedPhotoshopEvidence": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/review/user-visual-rejection.png",
+    "rejectedDecision": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json"
+  },
+  "prompt": {
+    "useCase": "illustration-story",
+    "assetType": "corrected reference sheet for a web layered dress-up study companion, not final production asset",
+    "primaryRequest": "Create a corrected anime chibi study companion reference sheet for a fully clothed retro school gym outfit. The sheet should show the same pink-haired girl with red round glasses and red side bow in four cute lively poses: idle standing, small correct-answer gesture, cheerful raised-arm wave, and thinking hand-near-mouth pose. Outfit: white short-sleeve gym shirt with red collar and red sleeve cuffs, red gym shorts, white sport socks, white indoor shoes. Keep the body proportions consistent across all four poses, not squashed, not stretched, no mismatched clothing scale. The sleeves, neckline, hem, shorts, socks, and shoes must follow each pose's shoulders, arms, waist, knees, ankles, and feet exactly.",
+    "constraints": "Fully clothed non-sexual school sports outfit; preserve the pink bob hair, red glasses, red bow, cute lively expression, consistent head-to-body ratio, consistent canvas scale; no detached sleeves, no floating neckline, no oversized shirt, no copied static shirt across different poses, no cropped feet, no watermark."
+  },
+  "nextRequiredStep": "Use this image only as a human/Photoshop pose-proportion reference. Regenerate actual wardrobe layers through the locked request package, then run alpha/canvas validation, Photoshop fit workbench, verify-companion-wardrobe-fit, visual review, production copy, and manifest approval."
+}

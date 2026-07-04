@@ -12,6 +12,7 @@ const BLOCKED_WARDROBE_STATUS = 'blocked';
 const DRAFT_WARDROBE_STATUS = 'draft';
 const APPROVED_WARDROBE_STATUS = 'approved';
 const MISSING_PRODUCTION_PNG_REASON = 'missing-production-png';
+const PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';
 const REMOTE_ASSET_URL_PATTERN = /^[a-z][a-z\d+.-]*:\/\//iu;
 const PROTOCOL_RELATIVE_ASSET_PATH_PREFIX = '//';
 const TRAVERSAL_PATH_SEGMENT = '..';
@@ -328,7 +329,7 @@ function convertLegacyWardrobeManifestToDraftDocument(legacyManifest: Record<str
     anchorSets: {},
     masks: Array.isArray(legacyManifest.masks) ? legacyManifest.masks : [],
     seams: [],
-    items: legacyItems.map(convertLegacyWardrobeItemToDraftItem),
+    items: legacyItems.map(convertLegacyWardrobeItemToRuntimeItem),
     presets: [],
     compatibilityRules: [],
     unlockRules: [],
@@ -338,18 +339,29 @@ function convertLegacyWardrobeManifestToDraftDocument(legacyManifest: Record<str
   return convertedManifest;
 }
 
-function convertLegacyWardrobeItemToDraftItem(legacyItem: Record<string, unknown>): WardrobeItemDefinition {
+function convertLegacyWardrobeItemToRuntimeItem(legacyItem: Record<string, unknown>): WardrobeItemDefinition {
   const isBlockedProductionPlaceholder =
     legacyItem.sourceMode === APPROVED_WARDROBE_SOURCE_MODE
     && legacyItem.approvalStatus === BLOCKED_WARDROBE_STATUS;
+  const isApprovedProductionItem =
+    legacyItem.sourceMode === APPROVED_WARDROBE_SOURCE_MODE
+    && legacyItem.approvalStatus === APPROVED_WARDROBE_STATUS
+    && legacyItem.approvedForMixAndMatch === true
+    && hasOnlyProductionLayerParts(legacyItem.parts);
 
   return {
     id: readLegacyString(legacyItem.id, 'legacy-item'),
     slot: readLegacyString(legacyItem.slot, 'legacy-slot'),
     label: readLegacyString(legacyItem.label, '旧版草稿'),
-    sourceMode: isBlockedProductionPlaceholder ? APPROVED_WARDROBE_SOURCE_MODE : DRAFT_WARDROBE_SOURCE_MODE,
-    approvalStatus: isBlockedProductionPlaceholder ? BLOCKED_WARDROBE_STATUS : DRAFT_WARDROBE_STATUS,
-    approvedForMixAndMatch: false,
+    sourceMode: isBlockedProductionPlaceholder || isApprovedProductionItem
+      ? APPROVED_WARDROBE_SOURCE_MODE
+      : DRAFT_WARDROBE_SOURCE_MODE,
+    approvalStatus: isApprovedProductionItem
+      ? APPROVED_WARDROBE_STATUS
+      : isBlockedProductionPlaceholder
+        ? BLOCKED_WARDROBE_STATUS
+        : DRAFT_WARDROBE_STATUS,
+    approvedForMixAndMatch: isApprovedProductionItem,
     blockedReason: isBlockedProductionPlaceholder
       ? readLegacyString(legacyItem.blockedReason, MISSING_PRODUCTION_PNG_REASON)
       : undefined,
@@ -357,6 +369,16 @@ function convertLegacyWardrobeItemToDraftItem(legacyItem: Record<string, unknown
       ? legacyItem.parts.filter(isObjectRecord).map(convertLegacyWardrobePartToDraftPart)
       : [],
   };
+}
+
+function hasOnlyProductionLayerParts(parts: unknown): boolean {
+  return Array.isArray(parts)
+    && parts.length > 0
+    && parts.every((part) =>
+      isObjectRecord(part)
+      && typeof part.imagePattern === 'string'
+      && part.imagePattern.startsWith(PRODUCTION_LAYER_PATH_PREFIX),
+    );
 }
 
 function convertLegacyWardrobePartToDraftPart(legacyPart: Record<string, unknown>) {

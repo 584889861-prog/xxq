@@ -187,6 +187,94 @@ describe('wardrobe manifest parser', () => {
     expect(filterApprovedWardrobeItems(manifest)).toEqual([]);
   });
 
+  it('preserves legacy schema version 1 approved production PNG items for runtime mix-and-match', () => {
+    const legacyManifestDocument = {
+      schemaVersion: 1,
+      canvas: { width: 1024, height: 1024 },
+      poses: ['idle', 'correct', 'cheer', 'thinking'],
+      masks: [{ id: 'body-front' }],
+      items: [
+        {
+          id: 'legacy-approved-production-top',
+          slot: 'top',
+          label: '旧版正式上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          parts: [
+            {
+              id: 'top',
+              drawOrder: 500,
+              maskId: 'body-front',
+              imagePattern: '/live2d/study-companion/layers-production/top/legacy-approved/q-companion-{pose}.png',
+            },
+          ],
+        },
+        {
+          id: 'legacy-imagegen-top',
+          slot: 'top',
+          label: '旧版草稿上衣',
+          sourceMode: 'imagegen-layer',
+          approvedForMixAndMatch: true,
+          parts: [
+            {
+              id: 'top',
+              drawOrder: 500,
+              maskId: 'body-front',
+              imagePattern: '/live2d/study-companion/layers-imagegen/top/legacy/q-companion-{pose}.png',
+            },
+          ],
+        },
+      ],
+    };
+
+    const manifest = normalizeWardrobeManifestDocument(legacyManifestDocument);
+
+    expect(manifest.items[0]).toMatchObject({
+      id: 'legacy-approved-production-top',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+    });
+    expect(manifest.items[1]).toMatchObject({
+      id: 'legacy-imagegen-top',
+      sourceMode: 'draft',
+      approvalStatus: 'draft',
+      approvedForMixAndMatch: false,
+    });
+    expect(filterApprovedWardrobeItems(manifest).map((item) => item.id)).toEqual([
+      'legacy-approved-production-top',
+    ]);
+  });
+
+  it('downgrades malformed legacy production PNG items instead of approving empty runtime layers', () => {
+    const manifest = normalizeWardrobeManifestDocument({
+      schemaVersion: 1,
+      canvas: { width: 1024, height: 1024 },
+      poses: ['idle', 'correct', 'cheer', 'thinking'],
+      masks: [{ id: 'body-front' }],
+      items: [
+        {
+          id: 'legacy-malformed-production-top',
+          slot: 'top',
+          label: '旧版坏正式上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          parts: ['not-a-part'],
+        },
+      ],
+    });
+
+    expect(manifest.items[0]).toMatchObject({
+      id: 'legacy-malformed-production-top',
+      sourceMode: 'draft',
+      approvalStatus: 'draft',
+      approvedForMixAndMatch: false,
+    });
+    expect(filterApprovedWardrobeItems(manifest)).toEqual([]);
+  });
+
   it('rejects manifests with unsupported schema version, canvas size, or poses', () => {
     expect(() =>
       normalizeWardrobeManifest({ ...VALID_WARDROBE_MANIFEST_FIXTURE, schemaVersion: 1 }),

@@ -21,6 +21,13 @@ const DEFAULT_READINESS_PATH = path.join(
   'audits',
   'companion-dressup-production-readiness.json',
 );
+const DEFAULT_EVIDENCE_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-visual-review-evidence.json',
+);
 const DEFAULT_QUEUE_PATH = path.join(
   PROJECT_ROOT,
   'docs',
@@ -38,6 +45,7 @@ const DEFAULT_HTML_PATH = path.join(
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const REQUIRED_VIEWPORTS = ['1920x1080', '1366x768', '390x844', '414x896'];
 const VISUAL_REVIEW_REQUIRED_STATE = 'visually-reviewed-required';
+const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const PENDING_STATUS = 'pending';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
@@ -55,12 +63,29 @@ export async function loadJsonFile(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
 }
 
-export function createCompanionVisualReviewQueue({ manifest, readinessReport }) {
+export async function loadJsonFileIfExists(filePath, fallbackValue) {
+  try {
+    return await loadJsonFile(filePath);
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return fallbackValue;
+    }
+
+    throw error;
+  }
+}
+
+export function createCompanionVisualReviewQueue({ manifest, readinessReport, evidence = { items: [] } }) {
   const manifestItemsById = new Map((manifest.items ?? []).map((item) => [item.id, item]));
+  const rejectedEvidenceItemIds = createRejectedEvidenceItemIdSet(evidence);
   const items = [];
 
   for (const readinessItem of readinessReport.items ?? []) {
     if (readinessItem.nextState !== VISUAL_REVIEW_REQUIRED_STATE) {
+      continue;
+    }
+
+    if (rejectedEvidenceItemIds.has(readinessItem.itemId)) {
       continue;
     }
 
@@ -81,6 +106,16 @@ export function createCompanionVisualReviewQueue({ manifest, readinessReport }) 
     requiredPoses: [...REQUIRED_POSES],
     items,
   };
+}
+
+function createRejectedEvidenceItemIdSet(evidence) {
+  return new Set(
+    (evidence.items ?? [])
+      .filter((evidenceItem) =>
+        evidenceItem.finalDecision === REJECTED_REGENERATE_STATUS
+        || evidenceItem.decision === REJECTED_REGENERATE_STATUS)
+      .map((evidenceItem) => evidenceItem.itemId),
+  );
 }
 
 export function renderCompanionVisualReviewHtml(queue) {
@@ -209,7 +244,9 @@ async function runCli() {
   const cliOptions = parseCliOptions(process.argv.slice(2));
   const manifest = await loadJsonFile(resolveProjectPath(cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH));
   const readinessReport = await loadJsonFile(resolveProjectPath(cliOptions.readinessPath ?? DEFAULT_READINESS_PATH));
-  const queue = createCompanionVisualReviewQueue({ manifest, readinessReport });
+  const evidencePath = resolveProjectPath(cliOptions.evidencePath ?? DEFAULT_EVIDENCE_PATH);
+  const evidence = await loadJsonFileIfExists(evidencePath, { items: [] });
+  const queue = createCompanionVisualReviewQueue({ manifest, readinessReport, evidence });
   const queuePath = resolveProjectPath(cliOptions.queuePath ?? DEFAULT_QUEUE_PATH);
   const htmlPath = resolveProjectPath(cliOptions.htmlPath ?? DEFAULT_HTML_PATH);
 
@@ -238,6 +275,8 @@ function parseCliOptions(args) {
       cliOptions.manifestPath = argumentValue;
     } else if (argumentName === '--readiness') {
       cliOptions.readinessPath = argumentValue;
+    } else if (argumentName === '--evidence') {
+      cliOptions.evidencePath = argumentValue;
     } else if (argumentName === '--queue') {
       cliOptions.queuePath = argumentValue;
     } else if (argumentName === '--html') {

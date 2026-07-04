@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
 async function loadProductionEvidenceModule() {
   try {
@@ -105,6 +108,48 @@ test('rejects items that are not production approved', async () => {
   );
 });
 
+test('rejects production evidence plans for visual review rejected items', async () => {
+  const { createProductionEvidencePlan } = await loadProductionEvidenceModule();
+
+  assert.throws(
+    () =>
+      createProductionEvidencePlan({
+        manifest: createManifestFixture(),
+        queue: createQueueFixture(),
+        evidence: createRejectedEvidenceFixture(),
+        itemId: 'navy-pleated-skirt',
+      }),
+    /visual review rejected-regenerate/u,
+  );
+});
+
+test('does not overwrite rejected visual evidence with production pass evidence', async () => {
+  const { createProductionEvidenceEntry, upsertEvidenceEntry } = await loadProductionEvidenceModule();
+  const temporaryDirectory = await mkdtemp(path.join(os.tmpdir(), 'xqq-production-evidence-'));
+  const evidencePath = path.join(temporaryDirectory, 'evidence.json');
+  const rejectedEvidence = createRejectedEvidenceFixture();
+
+  await writeFile(evidencePath, `${JSON.stringify(rejectedEvidence, null, 2)}\n`, 'utf8');
+
+  try {
+    await assert.rejects(
+      () =>
+        upsertEvidenceEntry({
+          evidencePath,
+          evidenceEntry: createProductionEvidenceEntry({
+            plan: createProductionEvidencePlanFixture(),
+            reviewedAt: '2026-07-04T01:00:00.000Z',
+          }),
+        }),
+      /visual review rejected-regenerate/u,
+    );
+
+    assert.deepEqual(JSON.parse(await readFile(evidencePath, 'utf8')), rejectedEvidence);
+  } finally {
+    await rm(temporaryDirectory, { recursive: true, force: true });
+  }
+});
+
 test('alpha blends transparent source pixels without erasing the evidence background', async () => {
   const { alphaBlendImageForEvidence } = await loadProductionEvidenceModule();
   const targetImage = {
@@ -141,6 +186,23 @@ function createProductionEvidencePlanFixture() {
     checks: [
       'body-action-fit: four poses match the current body silhouette and action anchors',
       'slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels',
+    ],
+  };
+}
+
+function createRejectedEvidenceFixture() {
+  return {
+    generatedAt: '2026-07-04T00:00:00.000Z',
+    status: 'rejected-regenerate',
+    items: [
+      {
+        itemId: 'navy-pleated-skirt',
+        finalDecision: 'rejected-regenerate',
+        status: 'rejected-regenerate',
+        reviewer: 'Photoshop visual review',
+        reviewedAt: '2026-07-04T00:00:00.000Z',
+        rejectionReasons: ['hem alignment fails in cheer pose'],
+      },
     ],
   };
 }
