@@ -1,0 +1,31 @@
+{
+  "status": "failed-semantic-review",
+  "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+  "promptPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-cheer-built-in-direct-extraction-v007/prompt.txt",
+  "semanticErrorCodes": [
+    "standalone-empty-shirt",
+    "not-source-pixel-preserving",
+    "coordinate-shifted-output",
+    "hidden-garment-reconstruction",
+    "transparent-background-rendered-as-checkerboard"
+  ],
+  "blockingFindings": [
+    {
+      "code": "standalone-empty-shirt",
+      "finding": "The generated candidate is a centered empty shirt, not the source shirt pixels left in their original canvas coordinates."
+    },
+    {
+      "code": "not-source-pixel-preserving",
+      "finding": "The candidate redraws shirt folds, contour, and sleeve geometry instead of preserving the exact visible source pixels."
+    },
+    {
+      "code": "hidden-garment-reconstruction",
+      "finding": "The candidate invents neckline and sleeve interior structure that is not visible in the worn source pose."
+    },
+    {
+      "code": "coordinate-shifted-output",
+      "finding": "The shirt is recentered and resized, so it cannot be compared against the body pose or copied into production."
+    }
+  ],
+  "nextAction": "Reject this built-in direct image edit candidate. Continue with deterministic source-pixel extraction, Photoshop/mask cleanup, or an image-edit API path with an explicit alpha mask; do not promote generated empty clothing."
+}

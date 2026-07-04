@@ -222,6 +222,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
   assert.match(cheerTask.positivePrompt, /Direct image-to-image edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Open the full-outfit source PNG as the image-edit target/u);
+  assert.match(cheerTask.positivePrompt, /delete only the character subject and non-target regions to transparent alpha/u);
+  assert.match(cheerTask.positivePrompt, /The remaining output pixels must be copied from the source image, not redrawn/u);
+  assert.match(cheerTask.positivePrompt, /If the image editor cannot preserve the visible source pixels/u);
   assert.match(cheerTask.positivePrompt, /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u);
   assert.match(cheerTask.positivePrompt, /No newly generated garment pixels are allowed/u);
   assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct image-edit input/u);

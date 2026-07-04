@@ -52,7 +52,9 @@ Pose: idle.
 Palette authority: navy blue main fabric, cream trim, muted red ribbon, no neon colors.
 Input image requirement: use the already approved full-outfit source image for this exact pose as the edit source.
 Use the provided same character template reference only as a geometry check: study-companion-v2/2026-07-03/idle sha256:<template-reference-hash>.
+Open the full-outfit source PNG as the image-edit target, select the character subject plus non-target wardrobe slots, delete only the character subject and non-target regions to transparent alpha, and leave the target wardrobe pixels in place.
 Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.
+The remaining output pixels must be copied from the source image, not redrawn, reconstructed, expanded, completed, smoothed, recolored, or reinterpreted.
 The output must remain a transparent PNG layer on the full canvas, exactly 1024x1024, with no trim, no crop, no resize, and no coordinate shift.
 Keep every already visible topFront collar pixel unchanged: original canvas coordinate, line art, folds, trim, occlusion boundary, sleeve opening, hem position, color, alpha edge, and lighting.
 Delete to transparent alpha: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, shadows, and any pixels outside the target slot.
@@ -60,6 +62,7 @@ No newly generated garment pixels are allowed; do not redraw, repaint, resize, r
 Do not infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or fabric hidden by body, hair, hands, other clothing, or camera angle.
 Any holes left by removing body, hair, hands, skin, or other slots must remain transparent; do not inpaint or fill them with guessed fabric.
 If the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.
+If the image editor cannot preserve the visible source pixels in their original coordinates, stop with rejection status source-edit-not-supported instead of generating replacement clothing.
 ```
 
 负向 prompt 使用 JSON 中的 `negativePrompt` 原文，不在批次里删减。

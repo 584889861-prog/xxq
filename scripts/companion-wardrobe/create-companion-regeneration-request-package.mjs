@@ -43,6 +43,10 @@ const REVIEW_REFERENCE_OR_EXTRACTION_ROLE = 'style-consistency-reference-or-extr
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
+const PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND =
+  'Open the full-outfit source PNG as the image-edit target, select the character subject plus non-target wardrobe slots, delete only the character subject and non-target regions to transparent alpha, and leave the target wardrobe pixels in place.';
+const SOURCE_PIXEL_COPY_COMMAND =
+  'The remaining output pixels must be copied from the source image, not redrawn, reconstructed, expanded, completed, smoothed, recolored, or reinterpreted.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, or reinterpret the clothing.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
@@ -53,6 +57,8 @@ const SOURCE_IMAGE_MISMATCH_COMMAND =
   'If the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
 const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
   'If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions.';
+const SOURCE_EDIT_UNSUPPORTED_REJECTION_NOTE =
+  'If the image editor cannot preserve the visible source pixels in their original coordinates, stop with rejection status source-edit-not-supported instead of generating replacement clothing.';
 const SAFE_BODY_REFERENCE_POLICY = {
   policyId: 'neutral-opaque-base-reference-v1',
   poseAuthority: 'neutral-opaque-base-art',
@@ -425,13 +431,16 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
     'Direct image-to-image source edit task.',
+    PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND,
     SOURCE_EDIT_COMMAND,
+    SOURCE_PIXEL_COPY_COMMAND,
     'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
     'Use the full-outfit source image as the direct image-edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
     'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
     'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
     `The extraction target must already match this target pose action and template body. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
     SOURCE_MISMATCH_FIT_REJECTION_NOTE,
+    SOURCE_EDIT_UNSUPPORTED_REJECTION_NOTE,
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
     'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
     NO_NEW_GARMENT_PIXELS_COMMAND,
