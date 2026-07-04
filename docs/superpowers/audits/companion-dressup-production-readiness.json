@@ -1,9 +1,8 @@
 {
-  "generatedAt": "2026-07-04T04:59:39.360Z",
+  "generatedAt": "2026-07-04T04:31:56.371Z",
   "totalItemCount": 44,
   "readyItemIds": [
     "pink-sailor",
-    "retro-gym-sport",
     "navy-pleated-skirt",
     "pink-skirt",
     "plaid-skirt",
@@ -27,6 +26,7 @@
     "school-q",
     "retro-garden",
     "rabbit-sleepwear",
+    "retro-gym-sport",
     "cat-chef",
     "hoodie-backpack",
     "white-lolita",
@@ -151,23 +151,21 @@
     {
       "itemId": "retro-gym-sport",
       "slot": "top",
-      "status": "ready",
-      "readyForProductionApproval": true,
-      "nextState": "production-approved",
-      "blockers": [],
+      "status": "blocked",
+      "readyForProductionApproval": false,
+      "nextState": "visually-reviewed-required",
+      "blockers": [
+        "visual-review-missing",
+        "production-png-missing:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
+      ],
       "currentManifestState": {
-        "sourceMode": "production-png",
-        "approvalStatus": "approved",
+        "sourceMode": "imagegen-layer",
         "approvedForMixAndMatch": true
       },
       "fitStatus": "pass",
-      "visualReviewStatus": "pass",
-      "productionFiles": {
-        "idle": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-idle.png",
-        "correct": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-correct.png",
-        "cheer": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-cheer.png",
-        "thinking": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-thinking.png"
-      }
+      "visualReviewStatus": "missing",
+      "productionFiles": {}
     },
     {
       "itemId": "cat-chef",

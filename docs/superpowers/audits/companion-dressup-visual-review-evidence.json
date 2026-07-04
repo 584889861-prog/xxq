@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-04T04:59:39.181Z",
-  "status": "rejected-regenerate",
+  "generatedAt": "2026-07-04T04:26:12.509Z",
+  "status": "partial-pass-production-intake",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
-  "totalEvidenceItemCount": 25,
+  "totalEvidenceItemCount": 24,
   "contactSheet": "docs/superpowers/audits/companion-dressup-visual-contact-sheet.html",
   "requiredViewports": [
     "1920x1080",
@@ -357,31 +357,6 @@
         "P1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer"
       ],
       "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer"
-    },
-    {
-      "itemId": "retro-gym-sport",
-      "finalDecision": "pass",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-04T04:59:10.026Z",
-      "contactSheet": "docs/superpowers/audits/companion-dressup-top-retro-gym-sport-production-contact-sheet.png",
-      "browserScreenshots": {
-        "1920x1080": "docs/superpowers/audits/companion-dressup-top-retro-gym-sport-viewport-1920x1080.png",
-        "1366x768": "docs/superpowers/audits/companion-dressup-top-retro-gym-sport-viewport-1366x768.png",
-        "390x844": "docs/superpowers/audits/companion-dressup-top-retro-gym-sport-viewport-390x844.png",
-        "414x896": "docs/superpowers/audits/companion-dressup-top-retro-gym-sport-viewport-414x896.png"
-      },
-      "checks": {
-        "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-      },
-      "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.\nPS layer comparison: docs/superpowers/audits/candidate-evidence/companion-dressup-top-retro-gym-sport-ps-layer-fit-review-v4.png.",
-      "rejectionReasons": [],
-      "psLayerComparison": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-retro-gym-sport-ps-layer-fit-review-v4.png"
     },
     {
       "itemId": "school-bag",
