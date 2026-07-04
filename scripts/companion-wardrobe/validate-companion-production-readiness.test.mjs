@@ -47,6 +47,27 @@ test('routes visually rejected fit-passed items back to regeneration', () => {
   assert.match(result.blockers.join('\n'), /visual-review-rejected-regenerate/u);
 });
 
+test('routes failed imagegen candidates back to regeneration before production copy', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({ id: 'retro-gym-sport' }),
+    fitItem: createFitItemFixture({ itemId: 'retro-gym-sport', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({ itemId: 'retro-gym-sport', status: 'pass' }),
+    productionFiles: {},
+    imagegenCandidateReviews: [
+      createImagegenCandidateReviewFixture({
+        itemId: 'retro-gym-sport',
+        status: 'failed-hard-gate',
+        productionCopyAllowed: false,
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.match(result.blockers.join('\n'), /imagegen-candidate-failed-hard-gate:cheer/u);
+  assert.match(result.blockers.join('\n'), /imagegen-candidate-production-copy-blocked:cheer/u);
+});
+
 test('allows an item only when fit, visual review, production files, and manifest state agree', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
@@ -147,6 +168,23 @@ function createVisualReviewItemFixture({ itemId, status }) {
     reviewedAt: '2026-07-03T00:00:00.000Z',
     reviewer: 'test',
     evidence: ['docs/superpowers/audits/contact-sheet.png'],
+  };
+}
+
+function createImagegenCandidateReviewFixture({
+  itemId,
+  status = 'passed-hard-gate',
+  productionCopyAllowed = true,
+  pose = 'cheer',
+}) {
+  return {
+    itemId,
+    slot: 'top',
+    pose,
+    status,
+    errorCodes: status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
+    productionCopyAllowed,
+    reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/${itemId}/${pose}.json`,
   };
 }
 

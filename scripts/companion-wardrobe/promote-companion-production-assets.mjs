@@ -22,6 +22,13 @@ const DEFAULT_READINESS_PATH = path.join(
   'audits',
   'companion-dressup-production-readiness.json',
 );
+const DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-imagegen-candidate-reviews-summary.json',
+);
 const DEFAULT_COPY_LOG_PATH = path.join(
   PROJECT_ROOT,
   'docs',
@@ -37,11 +44,17 @@ const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PRODUCTION_COPY_REQUIRED_STATE = 'production-copy-required';
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
+const PASSED_HARD_GATE_STATUS = 'passed-hard-gate';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const SHA256_PREFIX = 'sha256:';
 
-export function createProductionPromotionPlan({ manifest, readinessReport, itemId }) {
+export function createProductionPromotionPlan({
+  manifest,
+  readinessReport,
+  itemId,
+  candidateReviewSummary = { candidateReviews: [] },
+}) {
   const manifestItem = (manifest.items ?? []).find((item) => item.id === itemId);
   if (!manifestItem) {
     throw new Error(`item not found in manifest: ${itemId}`);
@@ -55,6 +68,12 @@ export function createProductionPromotionPlan({ manifest, readinessReport, itemI
   if (readinessItem.nextState !== PRODUCTION_COPY_REQUIRED_STATE) {
     throw new Error(`item "${itemId}" must be in production-copy-required, got ${readinessItem.nextState}`);
   }
+
+  assertCandidateReviewsAllowProductionCopy({
+    itemId,
+    slot: manifestItem.slot,
+    candidateReviews: candidateReviewSummary.candidateReviews ?? [],
+  });
 
   const primaryPart = (manifestItem.parts ?? []).find((part) => typeof part.imagePattern === 'string');
   if (!primaryPart) {
@@ -118,13 +137,23 @@ export function applyProductionPromotionToManifest({
 export async function promoteCompanionProductionAssets({
   manifestPath,
   readinessPath,
+  candidateReviewSummaryPath,
   copyLogPath,
   itemId,
   projectRoot = PROJECT_ROOT,
 }) {
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
   const readinessReport = JSON.parse(await readFile(readinessPath, 'utf8'));
-  const plan = createProductionPromotionPlan({ manifest, readinessReport, itemId });
+  const candidateReviewSummary = await loadJsonFileIfExists(
+    candidateReviewSummaryPath,
+    { candidateReviews: [] },
+  );
+  const plan = createProductionPromotionPlan({
+    manifest,
+    readinessReport,
+    itemId,
+    candidateReviewSummary,
+  });
   const contentHashesByPose = await copyPromotionAssets({ plan, projectRoot });
   const updatedManifest = applyProductionPromotionToManifest({
     manifest,
@@ -141,6 +170,70 @@ export async function promoteCompanionProductionAssets({
     productionImagePattern: plan.productionImagePattern,
     contentHashesByPose,
   };
+}
+
+async function loadJsonFileIfExists(filePath, fallbackValue) {
+  if (!filePath) {
+    return fallbackValue;
+  }
+
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8'));
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return fallbackValue;
+    }
+
+    throw error;
+  }
+}
+
+function assertCandidateReviewsAllowProductionCopy({ itemId, slot, candidateReviews }) {
+  const latestReviewsByPose = createLatestCandidateReviewsByPose({ itemId, slot, candidateReviews });
+  const blockingReviews = [...latestReviewsByPose.values()].filter((candidateReview) =>
+    (candidateReview.status !== PASSED_HARD_GATE_STATUS || candidateReview.productionCopyAllowed !== true),
+  );
+
+  if (blockingReviews.length === 0) {
+    return;
+  }
+
+  const blockingReviewSummary = blockingReviews
+    .map((candidateReview) => `${candidateReview.pose ?? 'unknown-pose'}:${candidateReview.status ?? 'unknown-status'}`)
+    .join(', ');
+
+  throw new Error(`imagegen candidate blocks production copy for "${itemId}": ${blockingReviewSummary}`);
+}
+
+function createLatestCandidateReviewsByPose({ itemId, slot, candidateReviews }) {
+  const latestReviewsByPose = new Map();
+
+  for (const candidateReview of candidateReviews ?? []) {
+    if (
+      candidateReview?.itemId !== itemId ||
+      candidateReview?.slot !== slot ||
+      typeof candidateReview.pose !== 'string'
+    ) {
+      continue;
+    }
+
+    const currentReview = latestReviewsByPose.get(candidateReview.pose);
+    if (!currentReview || compareCandidateReviewFreshness(currentReview, candidateReview) < 0) {
+      latestReviewsByPose.set(candidateReview.pose, candidateReview);
+    }
+  }
+
+  return latestReviewsByPose;
+}
+
+function compareCandidateReviewFreshness(leftReview, rightReview) {
+  const generatedAtComparison = String(leftReview.generatedAt ?? '').localeCompare(String(rightReview.generatedAt ?? ''));
+
+  if (generatedAtComparison !== 0) {
+    return generatedAtComparison;
+  }
+
+  return String(leftReview.reviewPath ?? '').localeCompare(String(rightReview.reviewPath ?? ''));
 }
 
 async function copyPromotionAssets({ plan, projectRoot }) {
@@ -303,6 +396,8 @@ function parseCliOptions(args) {
       cliOptions.manifestPath = argumentValue;
     } else if (argumentName === '--readiness') {
       cliOptions.readinessPath = argumentValue;
+    } else if (argumentName === '--imagegen-candidate-reviews') {
+      cliOptions.imagegenCandidateReviewSummaryPath = argumentValue;
     } else if (argumentName === '--copy-log') {
       cliOptions.copyLogPath = argumentValue;
     } else {
@@ -324,6 +419,9 @@ async function runCli() {
   const result = await promoteCompanionProductionAssets({
     manifestPath: resolveProjectPath(cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH),
     readinessPath: resolveProjectPath(cliOptions.readinessPath ?? DEFAULT_READINESS_PATH),
+    candidateReviewSummaryPath: resolveProjectPath(
+      cliOptions.imagegenCandidateReviewSummaryPath ?? DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH,
+    ),
     copyLogPath: resolveProjectPath(cliOptions.copyLogPath ?? DEFAULT_COPY_LOG_PATH),
     itemId: cliOptions.itemId,
   });

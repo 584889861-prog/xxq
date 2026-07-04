@@ -41,6 +41,58 @@ test('rejects items that are not ready for production copy', async () => {
   );
 });
 
+test('rejects imagegen candidates whose hard gate review blocks production copy', async () => {
+  const { createProductionPromotionPlan } = await loadPromotionModule();
+
+  assert.throws(
+    () =>
+      createProductionPromotionPlan({
+        manifest: createManifestFixture(),
+        readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
+        candidateReviewSummary: {
+          candidateReviews: [
+            {
+              itemId: 'pink-skirt',
+              slot: 'bottom',
+              pose: 'cheer',
+              status: 'failed-hard-gate',
+              errorCodes: ['canvas-size-mismatch', 'missing-alpha-channel'],
+              productionCopyAllowed: false,
+              reviewPath: 'docs/superpowers/audits/imagegen-failed-candidates/pink-skirt/cheer.json',
+            },
+          ],
+        },
+        itemId: 'pink-skirt',
+      }),
+    /imagegen candidate blocks production copy/u,
+  );
+});
+
+test('uses the latest imagegen candidate review for each pose before promotion', async () => {
+  const { createProductionPromotionPlan } = await loadPromotionModule();
+  const plan = createProductionPromotionPlan({
+    manifest: createManifestFixture(),
+    readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
+    candidateReviewSummary: {
+      candidateReviews: [
+        createCandidateReviewFixture({
+          generatedAt: '2026-07-04T00:00:00.000Z',
+          status: 'failed-hard-gate',
+          productionCopyAllowed: false,
+        }),
+        createCandidateReviewFixture({
+          generatedAt: '2026-07-04T01:00:00.000Z',
+          status: 'passed-hard-gate',
+          productionCopyAllowed: true,
+        }),
+      ],
+    },
+    itemId: 'pink-skirt',
+  });
+
+  assert.equal(plan.itemId, 'pink-skirt');
+});
+
 test('applies production fields and hashes to a manifest item', async () => {
   const { applyProductionPromotionToManifest } = await loadPromotionModule();
   const manifest = createManifestFixture();
@@ -103,5 +155,23 @@ function createReadinessFixture({ nextState }) {
         visualReviewStatus: nextState === 'production-copy-required' ? 'pass' : 'pending',
       },
     ],
+  };
+}
+
+function createCandidateReviewFixture({
+  generatedAt,
+  status,
+  productionCopyAllowed,
+  pose = 'cheer',
+}) {
+  return {
+    generatedAt,
+    itemId: 'pink-skirt',
+    slot: 'bottom',
+    pose,
+    status,
+    errorCodes: status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
+    productionCopyAllowed,
+    reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/pink-skirt/${generatedAt}.json`,
   };
 }

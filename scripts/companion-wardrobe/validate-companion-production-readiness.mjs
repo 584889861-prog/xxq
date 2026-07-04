@@ -28,6 +28,13 @@ const DEFAULT_VISUAL_REVIEW_PATH = path.join(
   'audits',
   'companion-dressup-visual-review.json',
 );
+const DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-imagegen-candidate-reviews-summary.json',
+);
 const DEFAULT_OUTPUT_PATH = path.join(
   PROJECT_ROOT,
   'docs',
@@ -42,6 +49,7 @@ const APPROVED_STATUS = 'approved';
 const PASS_STATUS = 'pass';
 const READY_STATUS = 'ready';
 const BLOCKED_STATUS = 'blocked';
+const FAILED_HARD_GATE_STATUS = 'failed-hard-gate';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 
@@ -61,6 +69,7 @@ export function createCompanionProductionReadinessReport({
   manifest,
   fitSummary,
   visualReview = { items: [] },
+  imagegenCandidateReviewSummary = { candidateReviews: [] },
   productionFilesByItemId = {},
 }) {
   const fitItemsByItemId = createFitItemsByItemId(fitSummary);
@@ -71,6 +80,7 @@ export function createCompanionProductionReadinessReport({
       fitItem: fitItemsByItemId.get(manifestItem.id),
       visualReviewItem: visualReviewItemsByItemId.get(manifestItem.id),
       productionFiles: productionFilesByItemId[manifestItem.id] ?? {},
+      imagegenCandidateReviews: imagegenCandidateReviewSummary.candidateReviews ?? [],
     }),
   );
 
@@ -88,6 +98,7 @@ export function validateProductionReadinessItem({
   fitItem,
   visualReviewItem,
   productionFiles,
+  imagegenCandidateReviews = [],
 }) {
   const blockers = [];
   const itemId = manifestItem.id;
@@ -120,6 +131,12 @@ export function validateProductionReadinessItem({
   if (!isManifestProductionApproved(manifestItem)) {
     blockers.push('manifest-not-production-approved');
   }
+
+  blockers.push(...createImagegenCandidateReviewBlockers({
+    itemId,
+    slot,
+    imagegenCandidateReviews,
+  }));
 
   const readyForProductionApproval = blockers.length === 0;
 
@@ -198,7 +215,15 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     return 'rejected-regenerate';
   }
 
+  if (hasBlockerPrefix(blockers, 'imagegen-candidate-failed-hard-gate:')) {
+    return 'rejected-regenerate';
+  }
+
   if (!visualReviewItem || visualReviewItem.status !== PASS_STATUS) {
+    return 'visually-reviewed-required';
+  }
+
+  if (hasBlockerPrefix(blockers, 'imagegen-candidate-production-copy-blocked:')) {
     return 'visually-reviewed-required';
   }
 
@@ -211,6 +236,63 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
   }
 
   return 'production-approved';
+}
+
+function createImagegenCandidateReviewBlockers({ itemId, slot, imagegenCandidateReviews }) {
+  const blockers = [];
+  const latestReviewsByPose = createLatestImagegenCandidateReviewsByPose({
+    itemId,
+    slot,
+    imagegenCandidateReviews,
+  });
+
+  for (const [pose, candidateReview] of latestReviewsByPose) {
+    if (candidateReview.status === FAILED_HARD_GATE_STATUS) {
+      blockers.push(`imagegen-candidate-failed-hard-gate:${pose}`);
+    }
+
+    if (candidateReview.productionCopyAllowed !== true) {
+      blockers.push(`imagegen-candidate-production-copy-blocked:${pose}`);
+    }
+  }
+
+  return blockers;
+}
+
+function createLatestImagegenCandidateReviewsByPose({ itemId, slot, imagegenCandidateReviews }) {
+  const latestReviewsByPose = new Map();
+
+  for (const candidateReview of imagegenCandidateReviews ?? []) {
+    if (
+      !candidateReview ||
+      candidateReview.itemId !== itemId ||
+      candidateReview.slot !== slot ||
+      typeof candidateReview.pose !== 'string'
+    ) {
+      continue;
+    }
+
+    const currentReview = latestReviewsByPose.get(candidateReview.pose);
+    if (!currentReview || compareCandidateReviewFreshness(currentReview, candidateReview) < 0) {
+      latestReviewsByPose.set(candidateReview.pose, candidateReview);
+    }
+  }
+
+  return latestReviewsByPose;
+}
+
+function compareCandidateReviewFreshness(leftReview, rightReview) {
+  const generatedAtComparison = String(leftReview.generatedAt ?? '').localeCompare(String(rightReview.generatedAt ?? ''));
+
+  if (generatedAtComparison !== 0) {
+    return generatedAtComparison;
+  }
+
+  return String(leftReview.reviewPath ?? '').localeCompare(String(rightReview.reviewPath ?? ''));
+}
+
+function hasBlockerPrefix(blockers, blockerPrefix) {
+  return blockers.some((blocker) => blocker.startsWith(blockerPrefix));
 }
 
 function isManifestProductionApproved(manifestItem) {
@@ -226,11 +308,16 @@ async function runCli() {
   const manifest = await loadJsonFileIfExists(resolveProjectPath(cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH), { items: [] });
   const fitSummary = await loadJsonFileIfExists(resolveProjectPath(cliOptions.fitSummaryPath ?? DEFAULT_FIT_SUMMARY_PATH), { slots: {} });
   const visualReview = await loadJsonFileIfExists(resolveProjectPath(cliOptions.visualReviewPath ?? DEFAULT_VISUAL_REVIEW_PATH), { items: [] });
+  const imagegenCandidateReviewSummary = await loadJsonFileIfExists(
+    resolveProjectPath(cliOptions.imagegenCandidateReviewSummaryPath ?? DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH),
+    { candidateReviews: [] },
+  );
   const productionFilesByItemId = await discoverProductionFilesByItemId({ manifest });
   const report = createCompanionProductionReadinessReport({
     manifest,
     fitSummary,
     visualReview,
+    imagegenCandidateReviewSummary,
     productionFilesByItemId,
   });
   const outputPath = resolveProjectPath(cliOptions.outputPath ?? DEFAULT_OUTPUT_PATH);
@@ -263,6 +350,8 @@ function parseCliOptions(args) {
       cliOptions.fitSummaryPath = argumentValue;
     } else if (argumentName === '--visual-review') {
       cliOptions.visualReviewPath = argumentValue;
+    } else if (argumentName === '--imagegen-candidate-reviews') {
+      cliOptions.imagegenCandidateReviewSummaryPath = argumentValue;
     } else if (argumentName === '--out') {
       cliOptions.outputPath = argumentValue;
     } else {
