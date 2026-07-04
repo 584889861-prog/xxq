@@ -71,6 +71,29 @@ test('routes failed imagegen candidates back to regeneration before production c
   assert.match(result.blockers.join('\n'), /imagegen-candidate-production-copy-blocked:cheer/u);
 });
 
+test('routes semantically rejected imagegen candidates back to regeneration even after hard gate pass', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({ id: 'retro-gym-sport' }),
+    fitItem: createFitItemFixture({ itemId: 'retro-gym-sport', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({ itemId: 'retro-gym-sport', status: 'pass' }),
+    productionFiles: {},
+    imagegenCandidateReviews: [
+      createImagegenCandidateReviewFixture({
+        itemId: 'retro-gym-sport',
+        status: 'passed-hard-gate',
+        productionCopyAllowed: true,
+        semanticRejectionPath:
+          'docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle/semantic-rejection.json',
+        pose: 'idle',
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.match(result.blockers.join('\n'), /imagegen-candidate-semantic-rejected:idle/u);
+});
+
 test('blocks visual pass items until Photoshop comparison decision is present', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
@@ -272,6 +295,7 @@ function createImagegenCandidateReviewFixture({
   status = 'passed-hard-gate',
   productionCopyAllowed = true,
   pose = 'cheer',
+  semanticRejectionPath = null,
 }) {
   return {
     itemId,
@@ -281,6 +305,7 @@ function createImagegenCandidateReviewFixture({
     errorCodes: status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
     productionCopyAllowed,
     reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/${itemId}/${pose}.json`,
+    ...(semanticRejectionPath ? { semanticRejectionPath } : {}),
   };
 }
 

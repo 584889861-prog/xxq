@@ -93,6 +93,31 @@ test('uses the latest imagegen candidate review for each pose before promotion',
   assert.equal(plan.itemId, 'pink-skirt');
 });
 
+test('rejects semantically rejected imagegen candidates even when hard gate passed', async () => {
+  const { createProductionPromotionPlan } = await loadPromotionModule();
+
+  assert.throws(
+    () =>
+      createProductionPromotionPlan({
+        manifest: createManifestFixture(),
+        readinessReport: createReadinessFixture({ nextState: 'production-copy-required' }),
+        candidateReviewSummary: {
+          candidateReviews: [
+            createCandidateReviewFixture({
+              generatedAt: '2026-07-04T02:00:00.000Z',
+              status: 'passed-hard-gate',
+              productionCopyAllowed: true,
+              semanticRejectionPath:
+                'docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle/semantic-rejection.json',
+            }),
+          ],
+        },
+        itemId: 'pink-skirt',
+      }),
+    /semantic-rejected/u,
+  );
+});
+
 test('applies production fields and hashes to a manifest item', async () => {
   const { applyProductionPromotionToManifest } = await loadPromotionModule();
   const manifest = createManifestFixture();
@@ -163,6 +188,7 @@ function createCandidateReviewFixture({
   status,
   productionCopyAllowed,
   pose = 'cheer',
+  semanticRejectionPath = null,
 }) {
   return {
     generatedAt,
@@ -173,5 +199,6 @@ function createCandidateReviewFixture({
     errorCodes: status === 'passed-hard-gate' ? [] : ['canvas-size-mismatch'],
     productionCopyAllowed,
     reviewPath: `docs/superpowers/audits/imagegen-failed-candidates/pink-skirt/${generatedAt}.json`,
+    ...(semanticRejectionPath ? { semanticRejectionPath } : {}),
   };
 }

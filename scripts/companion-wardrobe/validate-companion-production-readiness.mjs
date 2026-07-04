@@ -51,6 +51,7 @@ const BLOCKED_STATUS = 'blocked';
 const FAIL_STATUS = 'fail';
 const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const FAILED_HARD_GATE_STATUS = 'failed-hard-gate';
+const SEMANTIC_REJECTED_BLOCKER_PREFIX = 'imagegen-candidate-semantic-rejected:';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 
@@ -245,7 +246,10 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     return 'rejected-regenerate';
   }
 
-  if (hasBlockerPrefix(blockers, 'imagegen-candidate-failed-hard-gate:')) {
+  if (
+    hasBlockerPrefix(blockers, 'imagegen-candidate-failed-hard-gate:')
+    || hasBlockerPrefix(blockers, SEMANTIC_REJECTED_BLOCKER_PREFIX)
+  ) {
     return 'rejected-regenerate';
   }
 
@@ -301,12 +305,21 @@ function createImagegenCandidateReviewBlockers({ itemId, slot, imagegenCandidate
       blockers.push(`imagegen-candidate-failed-hard-gate:${pose}`);
     }
 
+    if (hasSemanticRejection(candidateReview)) {
+      blockers.push(`${SEMANTIC_REJECTED_BLOCKER_PREFIX}${pose}`);
+    }
+
     if (candidateReview.productionCopyAllowed !== true) {
       blockers.push(`imagegen-candidate-production-copy-blocked:${pose}`);
     }
   }
 
   return blockers;
+}
+
+function hasSemanticRejection(candidateReview) {
+  return typeof candidateReview.semanticRejectionPath === 'string'
+    && candidateReview.semanticRejectionPath.trim().length > 0;
 }
 
 function createPhotoshopComparisonBlockers({ visualReviewItem, photoshopDecisionRecord }) {

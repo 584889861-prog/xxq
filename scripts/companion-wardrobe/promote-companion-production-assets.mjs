@@ -45,6 +45,7 @@ const PRODUCTION_COPY_REQUIRED_STATE = 'production-copy-required';
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
 const PASSED_HARD_GATE_STATUS = 'passed-hard-gate';
+const SEMANTIC_REJECTED_STATUS = 'semantic-rejected';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const SHA256_PREFIX = 'sha256:';
@@ -190,19 +191,39 @@ async function loadJsonFileIfExists(filePath, fallbackValue) {
 
 function assertCandidateReviewsAllowProductionCopy({ itemId, slot, candidateReviews }) {
   const latestReviewsByPose = createLatestCandidateReviewsByPose({ itemId, slot, candidateReviews });
-  const blockingReviews = [...latestReviewsByPose.values()].filter((candidateReview) =>
-    (candidateReview.status !== PASSED_HARD_GATE_STATUS || candidateReview.productionCopyAllowed !== true),
-  );
+  const blockingReviews = [...latestReviewsByPose.values()]
+    .map((candidateReview) => ({
+      candidateReview,
+      blockerStatus: resolveCandidateReviewBlockerStatus(candidateReview),
+    }))
+    .filter((candidateReviewResult) => candidateReviewResult.blockerStatus !== null);
 
   if (blockingReviews.length === 0) {
     return;
   }
 
   const blockingReviewSummary = blockingReviews
-    .map((candidateReview) => `${candidateReview.pose ?? 'unknown-pose'}:${candidateReview.status ?? 'unknown-status'}`)
+    .map(({ candidateReview, blockerStatus }) => `${candidateReview.pose ?? 'unknown-pose'}:${blockerStatus}`)
     .join(', ');
 
   throw new Error(`imagegen candidate blocks production copy for "${itemId}": ${blockingReviewSummary}`);
+}
+
+function resolveCandidateReviewBlockerStatus(candidateReview) {
+  if (hasSemanticRejection(candidateReview)) {
+    return SEMANTIC_REJECTED_STATUS;
+  }
+
+  if (candidateReview.status !== PASSED_HARD_GATE_STATUS || candidateReview.productionCopyAllowed !== true) {
+    return candidateReview.status ?? 'unknown-status';
+  }
+
+  return null;
+}
+
+function hasSemanticRejection(candidateReview) {
+  return typeof candidateReview.semanticRejectionPath === 'string'
+    && candidateReview.semanticRejectionPath.trim().length > 0;
 }
 
 function createLatestCandidateReviewsByPose({ itemId, slot, candidateReviews }) {
