@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-04T13:34:49.134Z",
+  "generatedAt": "2026-07-04T14:07:02.426Z",
   "batchId": "top-retro-gym-sport-v007",
   "slot": "top",
   "itemId": "retro-gym-sport",
@@ -137,38 +137,82 @@
       {
         "code": "non-target-skin-pixels-visible",
         "pose": "idle",
-        "message": "idle top source-pixel extraction contains 25 skin-colored alpha pixels"
+        "message": "idle top source-pixel extraction contains 4484 skin-colored alpha pixels"
       },
       {
         "code": "non-target-skin-pixels-visible",
         "pose": "correct",
-        "message": "correct top source-pixel extraction contains 28 skin-colored alpha pixels"
+        "message": "correct top source-pixel extraction contains 4298 skin-colored alpha pixels"
       },
       {
         "code": "non-target-skin-pixels-visible",
         "pose": "cheer",
-        "message": "cheer top source-pixel extraction contains 16 skin-colored alpha pixels"
+        "message": "cheer top source-pixel extraction contains 4557 skin-colored alpha pixels"
       },
       {
         "code": "non-target-skin-pixels-visible",
         "pose": "thinking",
-        "message": "thinking top source-pixel extraction contains 34 skin-colored alpha pixels"
+        "message": "thinking top source-pixel extraction contains 4637 skin-colored alpha pixels"
       }
     ],
     "poses": {
       "idle": {
-        "skinPixelCount": 25
+        "skinPixelCount": 4484,
+        "forbiddenColorRegions": []
       },
       "correct": {
-        "skinPixelCount": 28
+        "skinPixelCount": 4298,
+        "forbiddenColorRegions": []
       },
       "cheer": {
-        "skinPixelCount": 16
+        "skinPixelCount": 4557,
+        "forbiddenColorRegions": []
       },
       "thinking": {
-        "skinPixelCount": 34
+        "skinPixelCount": 4637,
+        "forbiddenColorRegions": []
       }
     }
+  },
+  "reviewGate": {
+    "status": "fail",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "decision": {
+      "status": "rejected-regenerate",
+      "checkedPoseCount": 0,
+      "reviewedContactSheetPath": null
+    },
+    "errors": [
+      {
+        "code": "source-pixel-review-not-approved",
+        "message": "review status must be approved-for-production-copy"
+      },
+      {
+        "code": "source-pixel-review-production-copy-not-allowed",
+        "message": "review productionCopyAllowed must be true"
+      },
+      {
+        "code": "source-pixel-review-semantic-gate-mismatch",
+        "message": "review semanticGateStatus must be pass and match current semantic status fail"
+      },
+      {
+        "code": "source-pixel-review-poses-incomplete",
+        "message": "review checkedPoses missing: idle,correct,cheer,thinking"
+      },
+      {
+        "code": "source-pixel-review-contact-sheet-missing",
+        "message": "reviewedContactSheetPath is required"
+      },
+      {
+        "code": "source-pixel-review-semantic-checks-missing",
+        "message": "review semanticChecks object is required"
+      },
+      {
+        "code": "source-pixel-review-blocking-findings-present",
+        "message": "review has 3 blocking findings"
+      }
+    ]
   },
   "sourcePixelPreserving": true,
   "productionCopyAllowed": false

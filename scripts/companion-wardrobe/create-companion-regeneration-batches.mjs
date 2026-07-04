@@ -54,6 +54,16 @@ const FAILURE_EXIT_CODE = 1;
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
+const MASK_ONLY_EDIT_PROTOCOL_COMMAND =
+  'Mask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to design, redraw, complete, or create clothing.';
+const TARGET_PIXELS_ONLY_COMMAND =
+  'The target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.';
+const NO_INPAINT_BEHIND_BODY_COMMAND =
+  'Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.';
+const TRANSPARENT_HOLE_OUTPUT_COMMAND =
+  'For neck holes, sleeve holes, armholes, and body-occluded gaps, output transparent alpha, not fabric.';
+const BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND =
+  'Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, or reinterpret the clothing.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
@@ -113,14 +123,14 @@ const SLOT_FIT_MASK_IDS = {
 };
 
 const RETRY_NOTES_BY_ERROR_CODE = {
-  'bbox-outside-pose-fit': 'Keep the visible pixels inside the current slot bounds for this pose; tighten the silhouette instead of shifting with CSS.',
+  'bbox-outside-pose-fit': 'If source-visible target pixels fall outside the current slot bounds for this pose, reject as source-image-mismatch; do not tighten, shift, crop, resize, repaint, or CSS-repair the silhouette.',
   'bbox-touches-canvas-edge': 'Keep generous transparent padding around the canvas edges; do not touch or crop at any edge.',
   'canvas-size-mismatch': 'The extracted source-edit output must remain a native exact 1024x1024 full-canvas transparent PNG; do not resize, crop, pad, or re-sample after output.',
   'corner-alpha-visible': 'All four 16x16 corner samples must remain fully transparent with alpha 0.',
   'forbidden-skin-pixels': 'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   'body-action-fit-failed': SOURCE_MISMATCH_FIT_REJECTION_NOTE,
   'garment-proportion-mismatch': SOURCE_MISMATCH_FIT_REJECTION_NOTE,
-  'image-read-failed': 'Recover the missing or unreadable four-pose PNG set through source-image garment extraction before any production review.',
+  'image-read-failed': 'A readable pose-matched full-outfit source PNG set is required; if any source image is missing or unreadable, reject without producing a replacement image.',
   'missing-alpha-channel': 'Output a true PNG RGBA transparent layer with a real alpha channel.',
   'missing-required-anchor-coverage': 'Extracted visible garment pixels must already cover the required current-pose template anchor area in the source image.',
 };
@@ -149,12 +159,16 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no back sleeve openings',
   'no rear collar rim',
   'no rear sleeve rim',
+  'no rear sleeve cuff',
+  'no sleeve tube interior',
   'no inner cuff ellipse',
   'no inner collar wall',
+  'no inpainted collar interior',
   'no underside cloth',
   'no reverse-side fabric',
   'no hidden garment reconstruction',
   'no inferred clothing backside',
+  'no hallucinated cloth behind body',
   'no invented occluded fabric',
   'no inpainted garment holes',
   'no filled occlusion holes',
@@ -802,6 +816,9 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
     'Visible worn garment extraction workflow:',
     'Direct image-to-image source edit task.',
     SOURCE_EDIT_COMMAND,
+    MASK_ONLY_EDIT_PROTOCOL_COMMAND,
+    TARGET_PIXELS_ONLY_COMMAND,
+    NO_INPAINT_BEHIND_BODY_COMMAND,
     'Direct image-to-image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
     'Use the full-outfit source image as the direct image-edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
     'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
@@ -813,7 +830,9 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
     NO_NEW_GARMENT_PIXELS_COMMAND,
     'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
+    TRANSPARENT_HOLE_OUTPUT_COMMAND,
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
+    BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND,
     TRANSPARENT_OPENING_CUTOUT_COMMAND,
     NO_REVERSE_SIDE_OPENING_COMMAND,
     'Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',

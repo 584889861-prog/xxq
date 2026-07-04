@@ -27,6 +27,7 @@ const DEFAULT_PYTHON_COMMAND = 'python';
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const BATCH_FILE_NAME = 'source-pixel-extraction-batch.json';
 const FIT_RESULT_FILE_NAME = 'fit-result.json';
+const REVIEW_FILE_NAME = 'source-pixel-extraction-review.json';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const RGBA_CHANNEL_COUNT = 4;
@@ -41,6 +42,14 @@ const SKIN_GREEN_MAXIMUM = 245;
 const SKIN_BLUE_MINIMUM = 105;
 const SKIN_BLUE_MAXIMUM = 235;
 const SKIN_RED_BLUE_MINIMUM_DIFFERENCE = 18;
+const APPROVED_FOR_PRODUCTION_COPY_STATUS = 'approved-for-production-copy';
+const REQUIRED_REVIEW_SEMANTIC_CHECKS = [
+  'frontFacingTop',
+  'noBackCollarVisible',
+  'noBackSleeveCuffVisible',
+  'noSkinRemnants',
+  'noBottomSlotContamination',
+];
 
 export async function runCompanionSourcePixelExtractionBatch({
   projectRoot = PROJECT_ROOT,
@@ -118,8 +127,18 @@ export async function runCompanionSourcePixelExtractionBatch({
     recipe,
     slot: recipe.slot,
   });
+  const reviewGate = await createReviewGateResult({
+    fitResult,
+    outputDirectory,
+    outputLayers,
+    projectRoot: resolvedProjectRoot,
+    recipe,
+    semanticGate,
+  });
   const fitResultPath = path.join(outputDirectory, FIT_RESULT_FILE_NAME);
-  const status = fitResult.status === 'pass' && semanticGate.status === 'pass' ? 'pass' : 'fail';
+  const status = fitResult.status === 'pass' && semanticGate.status === 'pass' && reviewGate.status === 'pass'
+    ? 'pass'
+    : 'fail';
   const summary = {
     schemaVersion: 1,
     generatedAt,
@@ -136,14 +155,263 @@ export async function runCompanionSourcePixelExtractionBatch({
     fitResultPath: normalizeProjectRelativePath(resolvedProjectRoot, fitResultPath),
     fitResult,
     semanticGate,
+    reviewGate,
     sourcePixelPreserving: true,
-    productionCopyAllowed: false,
+    productionCopyAllowed: status === 'pass' && reviewGate.productionCopyAllowed === true,
   };
 
   await writeFile(fitResultPath, `${JSON.stringify(fitResult, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outputDirectory, BATCH_FILE_NAME), `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
 
   return summary;
+}
+
+async function createReviewGateResult({
+  fitResult,
+  outputDirectory,
+  outputLayers,
+  projectRoot,
+  recipe,
+  semanticGate,
+}) {
+  const reviewPath = resolveReviewPath({
+    outputDirectory,
+    projectRoot,
+    recipe,
+  });
+  const reviewPathRelative = normalizeProjectRelativePath(projectRoot, reviewPath);
+  const reviewDocument = await loadJsonFileIfExists(reviewPath, null);
+
+  if (!reviewDocument) {
+    return {
+      status: 'fail',
+      reviewPath: reviewPathRelative,
+      productionCopyAllowed: false,
+      errors: [
+        {
+          code: 'source-pixel-review-missing',
+          message: `${reviewPathRelative} is required before a source-pixel extraction batch can pass`,
+        },
+      ],
+    };
+  }
+
+  const errors = await validateReviewDocument({
+    fitResult,
+    outputDirectory,
+    outputLayers,
+    projectRoot,
+    recipe,
+    reviewDocument,
+    semanticGate,
+  });
+
+  return {
+    status: errors.length === 0 ? 'pass' : 'fail',
+    reviewPath: reviewPathRelative,
+    productionCopyAllowed: reviewDocument.productionCopyAllowed === true,
+    decision: {
+      status: reviewDocument.status ?? null,
+      checkedPoseCount: Array.isArray(reviewDocument.checkedPoses) ? reviewDocument.checkedPoses.length : 0,
+      reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath ?? null,
+    },
+    errors,
+  };
+}
+
+async function loadJsonFileIfExists(filePath, fallbackValue) {
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8'));
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return fallbackValue;
+    }
+
+    throw error;
+  }
+}
+
+function resolveReviewPath({
+  outputDirectory,
+  projectRoot,
+  recipe,
+}) {
+  if (recipe.reviewPath) {
+    return resolveProjectPath({
+      projectRoot,
+      inputPath: recipe.reviewPath,
+      fieldName: 'reviewPath',
+    });
+  }
+
+  return path.join(outputDirectory, REVIEW_FILE_NAME);
+}
+
+async function validateReviewDocument({
+  fitResult,
+  outputDirectory,
+  outputLayers,
+  projectRoot,
+  recipe,
+  reviewDocument,
+  semanticGate,
+}) {
+  const errors = [];
+
+  if (!isPlainObject(reviewDocument)) {
+    return [
+      {
+        code: 'source-pixel-review-invalid',
+        message: 'source-pixel review must be a JSON object',
+      },
+    ];
+  }
+
+  if (reviewDocument.batchId !== recipe.batchId) {
+    errors.push({
+      code: 'source-pixel-review-batch-mismatch',
+      message: `review batchId must be ${recipe.batchId}`,
+    });
+  }
+
+  if (reviewDocument.status !== APPROVED_FOR_PRODUCTION_COPY_STATUS) {
+    errors.push({
+      code: 'source-pixel-review-not-approved',
+      message: `review status must be ${APPROVED_FOR_PRODUCTION_COPY_STATUS}`,
+    });
+  }
+
+  if (reviewDocument.productionCopyAllowed !== true) {
+    errors.push({
+      code: 'source-pixel-review-production-copy-not-allowed',
+      message: 'review productionCopyAllowed must be true',
+    });
+  }
+
+  if (reviewDocument.fitGateStatus !== fitResult.status || reviewDocument.fitGateStatus !== 'pass') {
+    errors.push({
+      code: 'source-pixel-review-fit-gate-mismatch',
+      message: `review fitGateStatus must be pass and match current fit status ${fitResult.status}`,
+    });
+  }
+
+  if (reviewDocument.semanticGateStatus !== semanticGate.status || reviewDocument.semanticGateStatus !== 'pass') {
+    errors.push({
+      code: 'source-pixel-review-semantic-gate-mismatch',
+      message: `review semanticGateStatus must be pass and match current semantic status ${semanticGate.status}`,
+    });
+  }
+
+  const checkedPoses = Array.isArray(reviewDocument.checkedPoses) ? reviewDocument.checkedPoses : [];
+  const missingCheckedPoses = Object.keys(outputLayers).filter((pose) => !checkedPoses.includes(pose));
+  if (missingCheckedPoses.length > 0) {
+    errors.push({
+      code: 'source-pixel-review-poses-incomplete',
+      message: `review checkedPoses missing: ${missingCheckedPoses.join(',')}`,
+    });
+  }
+
+  errors.push(...await validateReviewContactSheet({
+    outputDirectory,
+    projectRoot,
+    reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath,
+  }));
+  errors.push(...validateReviewSemanticChecks(reviewDocument.semanticChecks));
+
+  if (!Array.isArray(reviewDocument.blockingFindings)) {
+    errors.push({
+      code: 'source-pixel-review-blocking-findings-invalid',
+      message: 'review blockingFindings must be an array',
+    });
+  } else if (reviewDocument.blockingFindings.length > 0) {
+    errors.push({
+      code: 'source-pixel-review-blocking-findings-present',
+      message: `review has ${reviewDocument.blockingFindings.length} blocking findings`,
+    });
+  }
+
+  return errors;
+}
+
+async function validateReviewContactSheet({
+  outputDirectory,
+  projectRoot,
+  reviewedContactSheetPath,
+}) {
+  if (typeof reviewedContactSheetPath !== 'string' || reviewedContactSheetPath.length === 0) {
+    return [
+      {
+        code: 'source-pixel-review-contact-sheet-missing',
+        message: 'reviewedContactSheetPath is required',
+      },
+    ];
+  }
+
+  const resolvedContactSheetPath = resolveProjectPath({
+    projectRoot,
+    inputPath: reviewedContactSheetPath,
+    fieldName: 'reviewedContactSheetPath',
+  });
+
+  if (!isPathInsideDirectory(resolvedContactSheetPath, outputDirectory)) {
+    return [
+      {
+        code: 'source-pixel-review-contact-sheet-outside-batch',
+        message: 'reviewedContactSheetPath must stay inside the source-pixel batch output directory',
+      },
+    ];
+  }
+
+  if (path.extname(resolvedContactSheetPath).toLowerCase() !== '.png') {
+    return [
+      {
+        code: 'source-pixel-review-contact-sheet-not-png',
+        message: 'reviewedContactSheetPath must point at a PNG file',
+      },
+    ];
+  }
+
+  if (!(await fileExists(resolvedContactSheetPath))) {
+    return [
+      {
+        code: 'source-pixel-review-contact-sheet-file-missing',
+        message: 'reviewedContactSheetPath must point at an existing PNG file',
+      },
+    ];
+  }
+
+  return [];
+}
+
+async function fileExists(filePath) {
+  try {
+    await readFile(filePath);
+    return true;
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return false;
+    }
+
+    throw error;
+  }
+}
+
+function validateReviewSemanticChecks(semanticChecks) {
+  if (!isPlainObject(semanticChecks)) {
+    return [
+      {
+        code: 'source-pixel-review-semantic-checks-missing',
+        message: 'review semanticChecks object is required',
+      },
+    ];
+  }
+
+  return REQUIRED_REVIEW_SEMANTIC_CHECKS
+    .filter((semanticCheckName) => semanticChecks[semanticCheckName] !== 'pass')
+    .map((semanticCheckName) => ({
+      code: 'source-pixel-review-semantic-check-not-pass',
+      message: `review semanticChecks.${semanticCheckName} must be pass`,
+    }));
 }
 
 async function createSemanticGateResult({

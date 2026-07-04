@@ -18,7 +18,7 @@ const PNG_CHANNEL_COUNT = 4;
 const PNG_FILTER_NONE = 0;
 const CANVAS_SIZE = 1024;
 
-test('runs a four-pose source-pixel extraction recipe and keeps the result out of production', async () => {
+test('fails an otherwise clean source-pixel extraction when the review decision is missing', async () => {
   const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-'));
   const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
   const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-v001');
@@ -50,11 +50,14 @@ test('runs a four-pose source-pixel extraction recipe and keeps the result out o
     recipePath,
   });
 
-  assert.equal(summary.status, 'pass');
+  assert.equal(summary.status, 'fail');
   assert.equal(summary.batchId, 'top-school-shirt-v001');
   assert.equal(summary.productionCopyAllowed, false);
   assert.equal(summary.poseCount, REQUIRED_POSES.length);
   assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'pass');
+  assert.equal(summary.reviewGate.status, 'fail');
+  assert.equal(summary.reviewGate.errors[0].code, 'source-pixel-review-missing');
   assert.equal(summary.fitResult.checkedPoseCount, REQUIRED_POSES.length);
   assert.equal(summary.fitResultPath, 'audits/top-school-shirt-v001/fit-result.json');
 
@@ -73,6 +76,129 @@ test('runs a four-pose source-pixel extraction recipe and keeps the result out o
 
   const savedSummary = JSON.parse(await readFile(path.join(outputDirectory, 'source-pixel-extraction-batch.json'), 'utf8'));
   assert.deepEqual(savedSummary.outputLayers, summary.outputLayers);
+});
+
+test('passes only after a source-pixel extraction has a complete approved review decision', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-approved-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-approved');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await mkdir(outputDirectory, { recursive: true });
+  await writeFile(
+    path.join(outputDirectory, 'contact-sheet.png'),
+    createPngBuffer({
+      width: 1,
+      height: 1,
+      pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+    }),
+  );
+  await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-approved',
+    status: 'approved-for-production-copy',
+    productionCopyAllowed: true,
+    fitGateStatus: 'pass',
+    semanticGateStatus: 'pass',
+    checkedPoses: REQUIRED_POSES,
+    reviewedContactSheetPath: 'audits/top-school-shirt-approved/contact-sheet.png',
+    semanticChecks: {
+      frontFacingTop: 'pass',
+      noBackCollarVisible: 'pass',
+      noBackSleeveCuffVisible: 'pass',
+      noSkinRemnants: 'pass',
+      noBottomSlotContamination: 'pass',
+    },
+    blockingFindings: [],
+  });
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-approved',
+    slot: 'top',
+    itemId: 'school-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-school-shirt-approved',
+    profile: null,
+    includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.status, 'pass');
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'pass');
+  assert.equal(summary.reviewGate.status, 'pass');
+  assert.equal(summary.reviewGate.reviewPath, 'audits/top-school-shirt-approved/source-pixel-extraction-review.json');
+  assert.equal(summary.productionCopyAllowed, true);
+});
+
+test('fails an approved review decision when the reviewed contact sheet file is missing', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-missing-contact-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-missing-contact');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-missing-contact',
+    status: 'approved-for-production-copy',
+    productionCopyAllowed: true,
+    fitGateStatus: 'pass',
+    semanticGateStatus: 'pass',
+    checkedPoses: REQUIRED_POSES,
+    reviewedContactSheetPath: 'audits/top-school-shirt-missing-contact/contact-sheet.png',
+    semanticChecks: {
+      frontFacingTop: 'pass',
+      noBackCollarVisible: 'pass',
+      noBackSleeveCuffVisible: 'pass',
+      noSkinRemnants: 'pass',
+      noBottomSlotContamination: 'pass',
+    },
+    blockingFindings: [],
+  });
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-missing-contact',
+    slot: 'top',
+    itemId: 'school-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-school-shirt-missing-contact',
+    profile: null,
+    includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.status, 'fail');
+  assert.equal(summary.reviewGate.status, 'fail');
+  assert.equal(summary.reviewGate.errors[0].code, 'source-pixel-review-contact-sheet-file-missing');
+  assert.equal(summary.productionCopyAllowed, false);
 });
 
 test('fails the batch when a top extraction keeps skin-colored subject pixels', async () => {

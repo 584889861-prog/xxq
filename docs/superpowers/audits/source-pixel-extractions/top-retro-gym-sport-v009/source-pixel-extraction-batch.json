@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-04T13:51:14.313Z",
+  "generatedAt": "2026-07-04T14:07:02.512Z",
   "batchId": "top-retro-gym-sport-v009",
   "slot": "top",
   "itemId": "retro-gym-sport",
@@ -266,6 +266,54 @@
         ]
       }
     }
+  },
+  "reviewGate": {
+    "status": "fail",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v009/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "decision": {
+      "status": "rejected-regenerate",
+      "checkedPoseCount": 4,
+      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v009/contact-sheet.png"
+    },
+    "errors": [
+      {
+        "code": "source-pixel-review-not-approved",
+        "message": "review status must be approved-for-production-copy"
+      },
+      {
+        "code": "source-pixel-review-production-copy-not-allowed",
+        "message": "review productionCopyAllowed must be true"
+      },
+      {
+        "code": "source-pixel-review-fit-gate-mismatch",
+        "message": "review fitGateStatus must be pass and match current fit status fail"
+      },
+      {
+        "code": "source-pixel-review-semantic-gate-mismatch",
+        "message": "review semanticGateStatus must be pass and match current semantic status fail"
+      },
+      {
+        "code": "source-pixel-review-semantic-check-not-pass",
+        "message": "review semanticChecks.frontFacingTop must be pass"
+      },
+      {
+        "code": "source-pixel-review-semantic-check-not-pass",
+        "message": "review semanticChecks.noBackCollarVisible must be pass"
+      },
+      {
+        "code": "source-pixel-review-semantic-check-not-pass",
+        "message": "review semanticChecks.noBackSleeveCuffVisible must be pass"
+      },
+      {
+        "code": "source-pixel-review-semantic-check-not-pass",
+        "message": "review semanticChecks.noSkinRemnants must be pass"
+      },
+      {
+        "code": "source-pixel-review-blocking-findings-present",
+        "message": "review has 3 blocking findings"
+      }
+    ]
   },
   "sourcePixelPreserving": true,
   "productionCopyAllowed": false

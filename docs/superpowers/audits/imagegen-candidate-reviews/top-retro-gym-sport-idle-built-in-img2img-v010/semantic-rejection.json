@@ -1,0 +1,21 @@
+{
+  "status": "failed-semantic-review",
+  "sourceFullOutfitPath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+  "candidatePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-img2img-v010/source.png",
+  "generatorMode": "built-in-image-gen-edit",
+  "semanticErrorCodes": [
+    "not-pixel-preserving-extraction",
+    "standalone-empty-shirt",
+    "source-coordinate-shift",
+    "missing-transparent-alpha",
+    "checkerboard-background",
+    "hidden-garment-reconstruction-risk"
+  ],
+  "visualFindings": [
+    "The candidate is a centered empty shirt instead of the source-visible worn top pixels at the original 1024x1024 canvas coordinates.",
+    "The candidate uses an opaque checkerboard-style background instead of transparent alpha.",
+    "The candidate does not preserve the full-outfit source geometry, scale, or coordinate placement.",
+    "The candidate is not eligible for Photoshop fit comparison or production copy."
+  ],
+  "nextAction": "Reject this built-in image-edit candidate. Rerun with a generator path that supports native 1024x1024 transparent PNG output, source-pixel preservation, and mask-only subject removal from the full-outfit edit target."
+}

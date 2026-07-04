@@ -52,7 +52,12 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     sourcePixelPreserving: true,
     pixelAuthority: 'full-outfit-source-image',
     visiblePixelsMustBeUnchanged: true,
+    maskOnlySubjectRemoval: true,
+    targetPixelsOnly: true,
+    alphaMatteRequired: true,
     occlusionHolesMustStayTransparent: true,
+    transparentOcclusionHolesRequired: true,
+    failOnBacksideStructure: true,
     rejectIfSourceMismatch: true,
     textToImageFallbackAllowed: false,
     regenerateClothingStructureAllowed: false,
@@ -80,9 +85,26 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       /Confirmed source-image extraction \/ image-to-image edit \/ source-pixel preserving task/u,
     );
     assert.match(batchPlan.positivePrompts[pose], /Operation type: source-image subject removal only/u);
+    assert.match(batchPlan.positivePrompts[pose], /Mask-only edit protocol/u);
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /The target garment pixels are not a generation target; they are the only pixels copied forward/u,
+    );
     assert.match(
       batchPlan.positivePrompts[pose],
       /remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /For neck holes, sleeve holes, armholes, and body-occluded gaps, output transparent alpha, not fabric/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures/u,
     );
     assert.match(batchPlan.positivePrompts[pose], /No newly generated garment pixels are allowed/u);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Create an isolated|Prepare an isolated|Generate only/u);
@@ -98,6 +120,9 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.negativePrompt, /no hidden garment reconstruction/u);
   assert.match(batchPlan.negativePrompt, /no inferred clothing backside/u);
   assert.match(batchPlan.negativePrompt, /no generated replacement clothing/u);
+  assert.match(batchPlan.negativePrompt, /no sleeve tube interior/u);
+  assert.match(batchPlan.negativePrompt, /no inpainted collar interior/u);
+  assert.match(batchPlan.negativePrompt, /no hallucinated cloth behind body/u);
   assert.match(batchPlan.negativePrompt, /no text-to-image fallback/u);
   assert.match(batchPlan.negativePrompt, /no source-free generation/u);
   assert.match(batchPlan.hashInputs.negativePromptHash, /^sha256:[a-f0-9]{64}$/u);

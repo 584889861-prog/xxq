@@ -120,7 +120,7 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.equal(result.batches[0].regeneration.mustRemainDraft, true);
   assert.equal(result.batches[0].regeneration.generatorModeStatus.builtInImageGen, 'blocked-by-generator-output-spec');
   assert.deepEqual(result.batches[0].regeneration.poseRetryNotes.thinking, [
-    'Keep the visible pixels inside the current slot bounds for this pose; tighten the silhouette instead of shifting with CSS.',
+    'If source-visible target pixels fall outside the current slot bounds for this pose, reject as source-image-mismatch; do not tighten, shift, crop, resize, repaint, or CSS-repair the silhouette.',
     'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   ]);
   assert.match(result.batches[0].positivePrompts.thinking, /Extraction correction:/u);
@@ -135,10 +135,23 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /create a new full-outfit source/u);
   assert.match(result.batches[0].positivePrompts.thinking, /No newly generated garment pixels are allowed/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Use the full-outfit source image as the direct image-edit input/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Mask-only edit protocol/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Apply the removal mask only to character subject pixels/u);
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /The target garment pixels are not a generation target; they are the only pixels copied forward/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it/u,
+  );
   assert.match(result.batches[0].positivePrompts.thinking, /Remove only the character subject and non-target pixels/u);
   assert.match(result.batches[0].positivePrompts.thinking, /keep every visible garment pixel in its original canvas coordinate/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Do not draw or infer hidden back collar, back sleeve openings/u);
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures/u,
+  );
   assert.match(
     result.batches[0].positivePrompts.thinking,
     /collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts/u,
@@ -154,6 +167,8 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Material:/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /style reference|fixing fit/iu);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /coordinate repair|repair coordinates/iu);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /tighten the silhouette/iu);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Recover the missing/iu);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /regenerat/iu);
   assert.match(result.batches[0].negativePrompt, /no empty shirt/u);
@@ -161,6 +176,9 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].negativePrompt, /no back sleeve openings/u);
   assert.match(result.batches[0].negativePrompt, /no rear collar rim/u);
   assert.match(result.batches[0].negativePrompt, /no inner cuff ellipse/u);
+  assert.match(result.batches[0].negativePrompt, /no sleeve tube interior/u);
+  assert.match(result.batches[0].negativePrompt, /no inpainted collar interior/u);
+  assert.match(result.batches[0].negativePrompt, /no hallucinated cloth behind body/u);
   assert.match(result.batches[0].negativePrompt, /no reverse-side fabric/u);
   assert.match(result.batches[0].negativePrompt, /no invented occluded fabric/u);
   assert.match(result.batches[0].negativePrompt, /no inpainted garment holes/u);

@@ -33,7 +33,12 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   directImageEditOnly: true,
   pixelAuthority: 'full-outfit-source-image',
   visiblePixelsMustBeUnchanged: true,
+  maskOnlySubjectRemoval: true,
+  targetPixelsOnly: true,
+  alphaMatteRequired: true,
   occlusionHolesMustStayTransparent: true,
+  transparentOcclusionHolesRequired: true,
+  failOnBacksideStructure: true,
   rejectIfSourceMismatch: true,
   textToImageFallbackAllowed: false,
 };

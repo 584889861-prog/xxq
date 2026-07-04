@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-04T13:29:47.357Z",
+  "generatedAt": "2026-07-04T14:07:02.298Z",
   "batchId": "top-retro-gym-sport-v006",
   "slot": "top",
   "itemId": "retro-gym-sport",
@@ -167,6 +167,93 @@
         "warnings": []
       }
     }
+  },
+  "semanticGate": {
+    "status": "fail",
+    "errors": [
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "idle",
+        "message": "idle top source-pixel extraction contains 2482 skin-colored alpha pixels"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "correct",
+        "message": "correct top source-pixel extraction contains 2057 skin-colored alpha pixels"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "cheer",
+        "message": "cheer top source-pixel extraction contains 2960 skin-colored alpha pixels"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "thinking",
+        "message": "thinking top source-pixel extraction contains 1689 skin-colored alpha pixels"
+      }
+    ],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 2482,
+        "forbiddenColorRegions": []
+      },
+      "correct": {
+        "skinPixelCount": 2057,
+        "forbiddenColorRegions": []
+      },
+      "cheer": {
+        "skinPixelCount": 2960,
+        "forbiddenColorRegions": []
+      },
+      "thinking": {
+        "skinPixelCount": 1689,
+        "forbiddenColorRegions": []
+      }
+    }
+  },
+  "reviewGate": {
+    "status": "fail",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v006/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "decision": {
+      "status": "rejected-regenerate",
+      "checkedPoseCount": 0,
+      "reviewedContactSheetPath": null
+    },
+    "errors": [
+      {
+        "code": "source-pixel-review-not-approved",
+        "message": "review status must be approved-for-production-copy"
+      },
+      {
+        "code": "source-pixel-review-production-copy-not-allowed",
+        "message": "review productionCopyAllowed must be true"
+      },
+      {
+        "code": "source-pixel-review-fit-gate-mismatch",
+        "message": "review fitGateStatus must be pass and match current fit status fail"
+      },
+      {
+        "code": "source-pixel-review-semantic-gate-mismatch",
+        "message": "review semanticGateStatus must be pass and match current semantic status fail"
+      },
+      {
+        "code": "source-pixel-review-poses-incomplete",
+        "message": "review checkedPoses missing: idle,correct,cheer,thinking"
+      },
+      {
+        "code": "source-pixel-review-contact-sheet-missing",
+        "message": "reviewedContactSheetPath is required"
+      },
+      {
+        "code": "source-pixel-review-semantic-checks-missing",
+        "message": "review semanticChecks object is required"
+      },
+      {
+        "code": "source-pixel-review-blocking-findings-present",
+        "message": "review has 2 blocking findings"
+      }
+    ]
   },
   "sourcePixelPreserving": true,
   "productionCopyAllowed": false
