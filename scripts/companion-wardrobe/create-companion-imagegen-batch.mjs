@@ -29,6 +29,14 @@ const REQUIRED_ARGUMENT_NAMES = new Set([
 const OPTIONAL_ARGUMENT_NAMES = new Set(['--candidate-count-per-pose', '--seed-base']);
 const SAFE_PATH_SEGMENT_PATTERN = /^[A-Za-z0-9-]+$/u;
 const PLACEHOLDER_PATTERN = /\{([A-Za-z0-9]+)\}/gu;
+const REQUIRED_SOURCE_EDIT_POLICY = {
+  directImageEditOnly: true,
+  pixelAuthority: 'full-outfit-source-image',
+  visiblePixelsMustBeUnchanged: true,
+  occlusionHolesMustStayTransparent: true,
+  rejectIfSourceMismatch: true,
+  textToImageFallbackAllowed: false,
+};
 
 export async function loadCompanionImagegenPromptPack(promptPackPath = DEFAULT_PROMPT_PACK_PATH) {
   const promptPackContent = await readFile(promptPackPath, 'utf8');
@@ -116,6 +124,7 @@ export function createCompanionImagegenBatchPlan({
     outputPathPattern: promptPack.outputPathPattern,
     canvas: promptPack.canvas,
     poses: promptPack.poses,
+    sourceEditPolicy: promptPack.sourceEditPolicy,
     slot,
     item,
     partRole,
@@ -149,6 +158,7 @@ export function createCompanionImagegenBatchPlan({
     positivePrompts,
     negativePrompt: promptPack.negativePrompt,
     reviewPolicy: structuredClone(promptPack.reviewPolicy),
+    sourceEditPolicy: structuredClone(promptPack.sourceEditPolicy),
     slotGuidance: {
       group: slotDefinition.group,
       promptFocus: [...(slotDefinition.promptFocus ?? [])],
@@ -189,8 +199,22 @@ function validatePromptPack(promptPack) {
     throw new Error('promptPack.reviewPolicy must be an object');
   }
 
+  validateSourceEditPolicy(promptPack.sourceEditPolicy);
+
   if (!isPlainObject(promptPack.slots)) {
     throw new Error('promptPack.slots must be an object');
+  }
+}
+
+function validateSourceEditPolicy(sourceEditPolicy) {
+  if (!isPlainObject(sourceEditPolicy)) {
+    throw new Error('promptPack.sourceEditPolicy must be an object');
+  }
+
+  for (const [policyKey, expectedValue] of Object.entries(REQUIRED_SOURCE_EDIT_POLICY)) {
+    if (sourceEditPolicy[policyKey] !== expectedValue) {
+      throw new Error(`promptPack.sourceEditPolicy.${policyKey} must be ${expectedValue}`);
+    }
   }
 }
 

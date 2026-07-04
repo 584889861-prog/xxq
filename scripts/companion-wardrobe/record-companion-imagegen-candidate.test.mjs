@@ -87,14 +87,30 @@ test('records RGBA 1024x1024 output as hard gate passed while blocking productio
   assert.equal(summary.candidateReviews[0].productionCopyAllowed, false);
 });
 
-test('preserves semantic rejection evidence in the review and summary', async () => {
+test('semantic rejection evidence fails the candidate even when PNG hard gates pass', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(tmpdir(), `imagegen-semantic-${Date.now()}.png`);
   const outputDirectory = path.join(temporaryProjectRoot, 'docs', 'audits', 'retro-gym-sport-semantic');
   const summaryPath = path.join(temporaryProjectRoot, 'docs', 'audits', 'summary.json');
   const semanticRejectionPath = path.join(outputDirectory, 'semantic-rejection.json');
 
-  await writeFile(sourcePath, createMinimalPngBuffer({ width: 1254, height: 1254, colorType: 2 }));
+  await mkdir(outputDirectory, { recursive: true });
+  await writeFile(sourcePath, createMinimalPngBuffer({ width: 1024, height: 1024, colorType: 6 }));
+  await writeFile(
+    semanticRejectionPath,
+    `${JSON.stringify({
+      status: 'failed-semantic-review',
+      semanticErrorCodes: [
+        'standalone-empty-shirt',
+        'hidden-garment-reconstruction',
+        'not-pixel-preserving-extraction',
+      ],
+      visualFindings: [
+        'candidate invents hidden rear collar and sleeve interiors instead of preserving visible source pixels',
+      ],
+    })}\n`,
+    'utf8',
+  );
 
   const review = await recordCompanionImagegenCandidate({
     sourcePath,
@@ -108,9 +124,19 @@ test('preserves semantic rejection evidence in the review and summary', async ()
     generatedAt: '2026-07-04T03:00:00.000Z',
   });
 
+  assert.equal(review.status, 'failed-semantic-gate');
+  assert.deepEqual(review.errorCodes, ['semantic-imagegen-rejection']);
   assert.equal(review.semanticRejectionPath, 'docs/audits/retro-gym-sport-semantic/semantic-rejection.json');
+  assert.deepEqual(review.semanticRejection, {
+    status: 'failed-semantic-review',
+    findingCount: 4,
+  });
+  assert.match(review.nextAction, /not pixel-preserving/u);
+  assert.match(review.nextAction, /Do not run PS layer comparison/u);
 
   const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  assert.equal(summary.candidateReviews[0].status, 'failed-semantic-gate');
+  assert.deepEqual(summary.candidateReviews[0].errorCodes, ['semantic-imagegen-rejection']);
   assert.equal(
     summary.candidateReviews[0].semanticRejectionPath,
     'docs/audits/retro-gym-sport-semantic/semantic-rejection.json',

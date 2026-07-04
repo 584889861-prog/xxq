@@ -9,8 +9,9 @@
 - `poses`：每个 item 必须生成的四个 pose：`idle`、`correct`、`cheer`、`thinking`。
 - `outputPathPattern`：draft 候选图输出路径模板，必须写入 `apps/web/public/live2d/study-companion/layers-imagegen/<slot>/<item>/<part>/q-companion-<pose>.png`，对应 JSON 模板为 `apps/web/public/live2d/study-companion/layers-imagegen/{slot}/{item}/{partRole}/q-companion-{pose}.png`，不能写入 production 路径。
 - `reviewPolicy`：审核边界。`sourceMode` 固定为 `draft`，`layers-imagegen` 不等于 production approved，也不代表可进入正式混搭。
+- `sourceEditPolicy`：图生图硬约束。必须是直接编辑 full-outfit 源图、源图可见像素为唯一权威、遮挡洞保持透明，并且禁止 text-to-image/source-free fallback。
 - `positivePromptTemplate`：图生图抠衣物模板。调用时替换 `{slot}`、`{itemStyle}`、`{partRole}`、`{pose}`、`{palette}`、`{material}`、`{templateReference}`；输入必须是当前 pose 的完整人物源图，输出只允许保留源图中已经可见的目标衣物像素。
-- `negativePrompt`：每次生成必须同时保存的负向提示词，用于禁止身体、脸、背景、整身图、裁切、坐标漂移、棋盘格、空衣服、后领口、后袖口、遮挡补布料和 CSS 修图假设。
+- `negativePrompt`：每次生成必须同时保存的负向提示词，用于禁止身体、脸、背景、整身图、裁切、坐标漂移、棋盘格、空衣服、后领口、后袖口、遮挡补布料、text-to-image fallback、source-free generation 和 CSS 修图假设。
 - `slots`：按 slot 描述用户分组、允许的 `partRoles`、prompt 关注点和必须避开的区域。生成时先选 slot，再选该 slot 内的 part role。
 
 ## 完整生成样例
@@ -43,6 +44,7 @@ apps/web/public/live2d/study-companion/layers-imagegen/topFront/sailor-collar-na
 
 ```text
 Direct image-to-image source edit task.
+Operation type: source-image subject removal only; this is not text-to-image, not source-free generation, not redraw, not inpaint completion, and not standalone clothing creation.
 Slot: topFront.
 Target item identity: navy sailor collar front overlay with cream trim and a small red ribbon.
 Part role: collar.

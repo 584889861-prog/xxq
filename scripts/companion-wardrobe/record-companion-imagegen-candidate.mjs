@@ -25,6 +25,7 @@ const OPTIONAL_ARGUMENT_NAMES = new Set([
 const PNG_COLOR_TYPES_WITH_ALPHA = new Set([4, 6]);
 const CANVAS_SIZE_MISMATCH_ERROR_CODE = 'canvas-size-mismatch';
 const MISSING_ALPHA_CHANNEL_ERROR_CODE = 'missing-alpha-channel';
+const SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE = 'semantic-imagegen-rejection';
 
 export async function recordCompanionImagegenCandidate({
   sourcePath,
@@ -69,6 +70,13 @@ export async function recordCompanionImagegenCandidate({
       projectRoot: absoluteProjectRoot,
     }), absoluteProjectRoot)
     : null;
+  const semanticRejection = semanticRejectionPath
+    ? await loadSemanticRejectionEvidence(resolveProjectPath({
+      fieldName: 'semantic-rejection',
+      inputPath: semanticRejectionPath,
+      projectRoot: absoluteProjectRoot,
+    }))
+    : null;
   const expected = {
     width: normalizePositiveInteger('expectedWidth', expectedWidth),
     height: normalizePositiveInteger('expectedHeight', expectedHeight),
@@ -83,7 +91,13 @@ export async function recordCompanionImagegenCandidate({
     hasAlpha: hasPngAlphaChannel(pngMetadata.colorType),
   };
   const errorCodes = createHardGateErrorCodes({ actual, expected });
-  const status = errorCodes.length > 0 ? 'failed-hard-gate' : 'passed-hard-gate';
+  if (semanticRejection) {
+    errorCodes.push(SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE);
+  }
+  const status = createCandidateStatus({
+    hardGateErrorCodes: errorCodes.filter((errorCode) => errorCode !== SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE),
+    hasSemanticRejection: Boolean(semanticRejection),
+  });
   const review = {
     generatedAt,
     itemId,
@@ -102,9 +116,10 @@ export async function recordCompanionImagegenCandidate({
       }), absoluteProjectRoot)
       : null,
     ...(normalizedSemanticRejectionPath ? { semanticRejectionPath: normalizedSemanticRejectionPath } : {}),
+    ...(semanticRejection ? { semanticRejection } : {}),
     expected,
     actual,
-    nextAction: createNextAction({ errorCodes }),
+    nextAction: createNextAction({ errorCodes, hasSemanticRejection: Boolean(semanticRejection) }),
   };
 
   await mkdir(absoluteOutputDirectory, { recursive: true });
@@ -206,12 +221,78 @@ function createHardGateErrorCodes({ actual, expected }) {
   return errorCodes;
 }
 
-function createNextAction({ errorCodes }) {
+function createCandidateStatus({ hardGateErrorCodes, hasSemanticRejection }) {
+  if (hardGateErrorCodes.length > 0) {
+    return 'failed-hard-gate';
+  }
+
+  if (hasSemanticRejection) {
+    return 'failed-semantic-gate';
+  }
+
+  return 'passed-hard-gate';
+}
+
+function createNextAction({ errorCodes, hasSemanticRejection }) {
+  if (hasSemanticRejection) {
+    const hardGatePrefix = errorCodes.some((errorCode) => errorCode !== SEMANTIC_IMAGEGEN_REJECTION_ERROR_CODE)
+      ? 'Also fix the native 1024x1024 RGBA output requirements. '
+      : '';
+
+    return `${hardGatePrefix}Reject this candidate as not pixel-preserving image-edit extraction. Do not run PS layer comparison or production copy; rerun direct source-pixel extraction from the full-outfit edit target with transparent occlusion holes and no invented back collar, sleeve interior, or hidden garment reconstruction.`;
+  }
+
   if (errorCodes.length > 0) {
     return 'Rerun image-edit extraction as a native 1024x1024 transparent PNG with a real alpha channel before any PS layer comparison or production copy.';
   }
 
   return 'Run PS layer comparison evidence before any production copy; hard gate pass does not approve this candidate for production.';
+}
+
+async function loadSemanticRejectionEvidence(filePath) {
+  let parsedEvidence;
+
+  try {
+    parsedEvidence = JSON.parse(await readFile(filePath, 'utf8'));
+  } catch (error) {
+    throw new Error(`failed to read semantic rejection evidence from ${filePath}: ${formatErrorMessage(error)}`);
+  }
+
+  if (!isPlainObject(parsedEvidence)) {
+    throw new Error('semantic rejection evidence must be a JSON object');
+  }
+
+  const status = typeof parsedEvidence.status === 'string' && parsedEvidence.status.length > 0
+    ? parsedEvidence.status
+    : 'failed-semantic-review';
+  const findingCount = countSemanticRejectionFindings(parsedEvidence);
+
+  if (findingCount < 1) {
+    throw new Error('semantic rejection evidence must include at least one blocking finding or semantic error code');
+  }
+
+  return {
+    status,
+    findingCount,
+  };
+}
+
+function countSemanticRejectionFindings(parsedEvidence) {
+  return [
+    parsedEvidence.blockingFindings,
+    parsedEvidence.visualFindings,
+    parsedEvidence.semanticErrorCodes,
+  ].reduce((findingCount, findingList) => {
+    if (!Array.isArray(findingList)) {
+      return findingCount;
+    }
+
+    return findingCount + findingList.length;
+  }, 0);
+}
+
+function isPlainObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 async function copySourceFile({ sourcePath, destinationPath }) {

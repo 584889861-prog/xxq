@@ -45,6 +45,14 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.candidateCountPerPose, SAMPLE_BATCH_INPUT.candidateCountPerPose);
   assert.equal(batchPlan.reviewPolicy.sourceMode, 'draft');
   assert.equal(batchPlan.reviewPolicy.approvedForMixAndMatch, false);
+  assert.deepEqual(batchPlan.sourceEditPolicy, {
+    directImageEditOnly: true,
+    pixelAuthority: 'full-outfit-source-image',
+    visiblePixelsMustBeUnchanged: true,
+    occlusionHolesMustStayTransparent: true,
+    rejectIfSourceMismatch: true,
+    textToImageFallbackAllowed: false,
+  });
   assert.equal(typeof batchPlan.negativePrompt, 'string');
   assert.ok(batchPlan.negativePrompt.includes('no body'));
   assert.equal(Object.keys(batchPlan.outputPaths).length, REQUIRED_POSES.length);
@@ -60,6 +68,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(batchPlan.positivePrompts[pose], /Slot: top\./u);
     assert.match(batchPlan.positivePrompts[pose], new RegExp(`Pose: ${pose}\\.`, 'u'));
     assert.match(batchPlan.positivePrompts[pose], /Direct image-to-image source edit task/u);
+    assert.match(batchPlan.positivePrompts[pose], /Operation type: source-image subject removal only/u);
     assert.match(
       batchPlan.positivePrompts[pose],
       /remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u,
@@ -76,6 +85,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.negativePrompt, /no hidden garment reconstruction/u);
   assert.match(batchPlan.negativePrompt, /no inferred clothing backside/u);
   assert.match(batchPlan.negativePrompt, /no generated replacement clothing/u);
+  assert.match(batchPlan.negativePrompt, /no text-to-image fallback/u);
+  assert.match(batchPlan.negativePrompt, /no source-free generation/u);
   assert.match(batchPlan.hashInputs.negativePromptHash, /^sha256:[a-f0-9]{64}$/u);
   assert.match(batchPlan.batchConfigHash, /^sha256:[a-f0-9]{64}$/u);
 });
