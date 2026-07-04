@@ -436,6 +436,16 @@ test('writes per-batch files and a parseable summary file', async () => {
   assert.equal(summary.batches[0].generationAction, 'direct-visible-garment-extraction-from-full-outfit-source');
   assert.equal(summary.batches[0].previousRejectedAction, 'regenerate-with-forbidden-skin-negative-prompt-and-mask-reference');
   assert.equal('sourceRetryAction' in summary.batches[0], false);
+  assert.equal(summary.batches[0].sourceOutfit, 'rabbit-sleepwear');
+  assert.equal(
+    summary.batches[0].sourceImagePaths.thinking,
+    'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png',
+  );
+  assert.equal(summary.batches[0].inputImages.thinking[0].inputRole, 'source-image-edit-input');
+  assert.equal(
+    summary.batches[0].inputImages.thinking[0].path,
+    'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png',
+  );
   assert.equal(summary.batches[0].referenceImages.thinking[1].directImageEditTarget, true);
   assert.equal(JSON.parse(await readFile(writeResult.batchFiles[0], 'utf8')).batchId, result.batches[0].batchId);
 });

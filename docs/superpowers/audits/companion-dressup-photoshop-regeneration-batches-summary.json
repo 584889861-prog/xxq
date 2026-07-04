@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T15:35:58.592Z",
+  "generatedAt": "2026-07-04T16:28:15.931Z",
   "sourceQueueGeneratedAt": "2026-07-04T07:09:08.870Z",
   "totalBatchCount": 2,
   "generatorModeStatus": {
@@ -86,15 +86,19 @@
     }
   },
   "generationLock": {
-    "locked": false,
-    "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-    "requiredAuthorizedGeneratorMode": null,
-    "reason": null,
-    "blockedActions": []
+    "locked": true,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
   },
   "batches": [
     {
-      "batchId": "2026-07-04-top-retro-garden-regenerate-v001",
+      "batchId": "2026-07-05-top-retro-garden-regenerate-v001",
       "slot": "top",
       "item": "retro-garden",
       "partRole": "base",
@@ -104,6 +108,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "retro-garden-dress",
       "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-photoshop-regeneration-queue.json",
       "previousErrorCodes": [
@@ -269,13 +274,77 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-correct.png",
         "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-cheer.png",
         "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-garden/base/q-companion-thinking.png"
       },
-      "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-04-top-retro-garden-regenerate-v001.json",
+      "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-05-top-retro-garden-regenerate-v001.json",
       "reviewPolicy": {
         "sourceMode": "draft",
         "approvedForMixAndMatch": false,
@@ -285,15 +354,19 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
-      "batchId": "2026-07-04-top-retro-gym-sport-regenerate-v001",
+      "batchId": "2026-07-05-top-retro-gym-sport-regenerate-v001",
       "slot": "top",
       "item": "retro-gym-sport",
       "partRole": "base",
@@ -303,6 +376,7 @@
         "cheer",
         "thinking"
       ],
+      "sourceOutfit": "retro-gym-sport",
       "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-photoshop-regeneration-queue.json",
       "previousErrorCodes": [
@@ -468,13 +542,77 @@
           }
         ]
       },
+      "sourceImagePaths": {
+        "idle": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png"
+      },
+      "inputImages": {
+        "idle": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "correct": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "cheer": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ],
+        "thinking": [
+          {
+            "id": "full-outfit-source",
+            "inputRole": "source-image-edit-input",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
+            "usage": "edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged"
+          },
+          {
+            "id": "same-character-template-reference",
+            "inputRole": "geometry-reference-only",
+            "reference": "study-companion-v2/2026-07-03",
+            "usage": "geometry check only; not a garment pixel source and not a redraw target"
+          }
+        ]
+      },
       "outputPaths": {
         "idle": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-idle.png",
         "correct": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-correct.png",
         "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-cheer.png",
         "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/base/q-companion-thinking.png"
       },
-      "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-04-top-retro-gym-sport-regenerate-v001.json",
+      "batchFile": "docs/superpowers/audits/regeneration-batches/2026-07-05-top-retro-gym-sport-regenerate-v001.json",
       "reviewPolicy": {
         "sourceMode": "draft",
         "approvedForMixAndMatch": false,
@@ -484,11 +622,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     }
   ]
