@@ -29,6 +29,7 @@ test('creates complete pass evidence from candidate visual evidence', async () =
     reviewer: 'Codex visual review',
     reviewedAt: '2026-07-04T02:30:00.000Z',
     psLayerComparison: 'candidate/pink-skirt-ps-layer-fit-review.png',
+    photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/bottom-pink-skirt/photoshop-visual-decision.json',
   });
 
   assert.equal(evidenceEntry.itemId, 'pink-skirt');
@@ -42,10 +43,14 @@ test('creates complete pass evidence from candidate visual evidence', async () =
   });
   assert.deepEqual(Object.values(evidenceEntry.checks), ['pass', 'pass']);
   assert.equal(evidenceEntry.psLayerComparison, 'candidate/pink-skirt-ps-layer-fit-review.png');
+  assert.equal(
+    evidenceEntry.photoshopDecisionPath,
+    'docs/superpowers/audits/photoshop-fit-workbench/bottom-pink-skirt/photoshop-visual-decision.json',
+  );
   assert.deepEqual(evidenceEntry.rejectionReasons, []);
 });
 
-test('requires Photoshop layer comparison evidence for pass decisions', async () => {
+test('requires Photoshop workbench decision evidence for pass decisions', async () => {
   const { createVisualDecisionEvidenceEntry } = await loadVisualDecisionModule();
 
   assert.throws(
@@ -57,12 +62,13 @@ test('requires Photoshop layer comparison evidence for pass decisions', async ()
         finalDecision: 'pass',
         reviewer: 'Codex visual review',
         reviewedAt: '2026-07-04T02:30:00.000Z',
+        psLayerComparison: 'candidate/pink-skirt-ps-layer-fit-review.png',
       }),
-    /psLayerComparison/u,
+    /photoshopDecisionPath/u,
   );
 });
 
-test('rejects blank Photoshop layer comparison evidence for pass decisions', async () => {
+test('rejects blank Photoshop workbench decision evidence for pass decisions', async () => {
   const { createVisualDecisionEvidenceEntry } = await loadVisualDecisionModule();
 
   assert.throws(
@@ -75,12 +81,13 @@ test('rejects blank Photoshop layer comparison evidence for pass decisions', asy
         reviewer: 'Codex visual review',
         reviewedAt: '2026-07-04T02:30:00.000Z',
         psLayerComparison: '   ',
+        photoshopDecisionPath: '   ',
       }),
-    /psLayerComparison/u,
+    /photoshopDecisionPath/u,
   );
 });
 
-test('CLI rejects pass decisions without Photoshop layer comparison evidence', async () => {
+test('CLI rejects pass decisions without Photoshop workbench decision evidence', async () => {
   const temporaryRootDirectory = path.join(PROJECT_ROOT, 'tmp');
   await mkdir(temporaryRootDirectory, { recursive: true });
   const temporaryDirectory = await mkdtemp(path.join(temporaryRootDirectory, 'companion-visual-decision-'));
@@ -109,7 +116,7 @@ test('CLI rejects pass decisions without Photoshop layer comparison evidence', a
         evidencePath,
       ]),
     (error) => {
-      assert.match(`${error.stderr ?? ''}\n${error.stdout ?? ''}\n${error.message ?? ''}`, /psLayerComparison/u);
+      assert.match(`${error.stderr ?? ''}\n${error.stdout ?? ''}\n${error.message ?? ''}`, /photoshopDecisionPath/u);
       return true;
     },
   );

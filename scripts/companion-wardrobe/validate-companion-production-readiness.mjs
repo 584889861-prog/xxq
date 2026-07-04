@@ -42,7 +42,6 @@ const DEFAULT_OUTPUT_PATH = path.join(
   'audits',
   'companion-dressup-production-readiness.json',
 );
-const PUBLIC_ROOT = path.join(PROJECT_ROOT, 'apps', 'web', 'public');
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
@@ -72,6 +71,7 @@ export function createCompanionProductionReadinessReport({
   fitSummary,
   visualReview = { items: [] },
   imagegenCandidateReviewSummary = { candidateReviews: [] },
+  photoshopDecisionRecordsByItemId = {},
   productionFilesByItemId = {},
 }) {
   const fitItemsByItemId = createFitItemsByItemId(fitSummary);
@@ -83,6 +83,7 @@ export function createCompanionProductionReadinessReport({
       visualReviewItem: visualReviewItemsByItemId.get(manifestItem.id),
       productionFiles: productionFilesByItemId[manifestItem.id] ?? {},
       imagegenCandidateReviews: imagegenCandidateReviewSummary.candidateReviews ?? [],
+      photoshopDecisionRecord: photoshopDecisionRecordsByItemId[manifestItem.id],
     }),
   );
 
@@ -101,6 +102,7 @@ export function validateProductionReadinessItem({
   visualReviewItem,
   productionFiles,
   imagegenCandidateReviews = [],
+  photoshopDecisionRecord = null,
 }) {
   const blockers = [];
   const itemId = manifestItem.id;
@@ -124,6 +126,11 @@ export function validateProductionReadinessItem({
   } else if (visualReviewItem.status !== PASS_STATUS) {
     blockers.push(`visual-review-${visualReviewItem.status}`);
   }
+
+  blockers.push(...createPhotoshopComparisonBlockers({
+    visualReviewItem,
+    photoshopDecisionRecord,
+  }));
 
   const missingProductionPoses = REQUIRED_POSES.filter((pose) => !productionFiles[pose]);
   if (missingProductionPoses.length > 0) {
@@ -154,8 +161,27 @@ export function validateProductionReadinessItem({
     pixelFitGateStatus: fitItem?.status ?? 'missing',
     fitStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
     visualReviewStatus: visualReviewItem?.status ?? 'missing',
+    photoshopComparisonStatus: resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }),
     productionFiles,
   };
+}
+
+export async function createPhotoshopDecisionRecordsByItemId({ visualReview, projectRoot = PROJECT_ROOT }) {
+  const photoshopDecisionRecordsByItemId = {};
+
+  for (const visualReviewItem of visualReview.items ?? []) {
+    const decisionPath = visualReviewItem?.evidence?.photoshopDecisionPath;
+    if (typeof decisionPath !== 'string' || decisionPath.trim().length === 0) {
+      continue;
+    }
+
+    photoshopDecisionRecordsByItemId[visualReviewItem.itemId] = await createPhotoshopDecisionRecord({
+      decisionPath,
+      projectRoot,
+    });
+  }
+
+  return photoshopDecisionRecordsByItemId;
 }
 
 export async function discoverProductionFilesByItemId({ manifest, projectRoot = PROJECT_ROOT }) {
@@ -223,8 +249,20 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     return 'rejected-regenerate';
   }
 
+  if (
+    hasBlockerPrefix(blockers, 'photoshop-comparison-decision-rejected-regenerate')
+    || hasBlockerPrefix(blockers, 'photoshop-comparison-fit-')
+    || hasBlockerPrefix(blockers, 'photoshop-comparison-blocking-findings:')
+  ) {
+    return 'rejected-regenerate';
+  }
+
   if (!visualReviewItem || visualReviewItem.status !== PASS_STATUS) {
     return 'visually-reviewed-required';
+  }
+
+  if (hasBlockerPrefix(blockers, 'photoshop-comparison-')) {
+    return 'photoshop-comparison-required';
   }
 
   if (hasBlockerPrefix(blockers, 'imagegen-candidate-production-copy-blocked:')) {
@@ -271,6 +309,166 @@ function createImagegenCandidateReviewBlockers({ itemId, slot, imagegenCandidate
   return blockers;
 }
 
+function createPhotoshopComparisonBlockers({ visualReviewItem, photoshopDecisionRecord }) {
+  if (visualReviewItem?.status !== PASS_STATUS) {
+    return [];
+  }
+
+  const blockers = [];
+  const photoshopDecisionPath = visualReviewItem?.evidence?.photoshopDecisionPath;
+
+  if (typeof photoshopDecisionPath !== 'string' || photoshopDecisionPath.trim().length === 0) {
+    blockers.push('photoshop-comparison-decision-missing');
+    return blockers;
+  }
+
+  if (!photoshopDecisionRecord) {
+    blockers.push('photoshop-comparison-decision-record-missing');
+    return blockers;
+  }
+
+  if (photoshopDecisionRecord.status !== PASS_STATUS) {
+    blockers.push(`photoshop-comparison-${photoshopDecisionRecord.status}`);
+    return blockers;
+  }
+
+  const decision = photoshopDecisionRecord.decision;
+  const decisionStatus = normalizeStatusCode(decision?.decision ?? 'missing');
+  const fitGateStatus = normalizeStatusCode(decision?.fitGateStatus ?? 'missing');
+
+  if (decisionStatus !== PASS_STATUS) {
+    blockers.push(`photoshop-comparison-decision-${decisionStatus}`);
+  }
+
+  if (fitGateStatus !== PASS_STATUS) {
+    blockers.push(`photoshop-comparison-fit-${fitGateStatus}`);
+  }
+
+  const blockingFindingCount = Array.isArray(decision?.blockingFindings)
+    ? decision.blockingFindings.length
+    : 0;
+  if (blockingFindingCount > 0) {
+    blockers.push(`photoshop-comparison-blocking-findings:${blockingFindingCount}`);
+  }
+
+  if (photoshopDecisionRecord.missingReviewEvidencePoses.length > 0) {
+    blockers.push(`photoshop-comparison-overlay-missing:${photoshopDecisionRecord.missingReviewEvidencePoses.join(',')}`);
+  }
+
+  if (photoshopDecisionRecord.invalidReviewEvidencePoses.length > 0) {
+    blockers.push(`photoshop-comparison-overlay-path-invalid:${photoshopDecisionRecord.invalidReviewEvidencePoses.join(',')}`);
+  }
+
+  if (photoshopDecisionRecord.processedLayerDirectoryStatus === 'outside-workbench') {
+    blockers.push('photoshop-comparison-processed-layer-directory-outside-workbench');
+  } else if (photoshopDecisionRecord.processedLayerDirectoryStatus === 'runtime-public') {
+    blockers.push('photoshop-comparison-processed-layer-directory-runtime-public');
+  }
+
+  return blockers;
+}
+
+async function createPhotoshopDecisionRecord({ decisionPath, projectRoot }) {
+  const resolvedDecisionPath = tryResolveProjectPath(decisionPath, projectRoot);
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+
+  if (!resolvedDecisionPath || !isPathInsideDirectory(resolvedDecisionPath, photoshopWorkbenchRoot)) {
+    return {
+      status: 'decision-path-outside-workbench',
+      decisionPath,
+    };
+  }
+
+  const decision = await loadJsonFileIfExists(resolvedDecisionPath, null);
+  if (!decision) {
+    return {
+      status: 'decision-record-missing',
+      decisionPath: normalizeProjectRelativePath(resolvedDecisionPath),
+    };
+  }
+
+  return {
+    status: PASS_STATUS,
+    decisionPath: normalizeProjectRelativePath(resolvedDecisionPath),
+    decision,
+    missingReviewEvidencePoses: await findMissingReviewEvidencePoses({ decision, projectRoot }),
+    invalidReviewEvidencePoses: findInvalidReviewEvidencePoses({ decision, projectRoot }),
+    processedLayerDirectoryStatus: resolveProcessedLayerDirectoryStatus({ decision, projectRoot }),
+  };
+}
+
+async function findMissingReviewEvidencePoses({ decision, projectRoot }) {
+  const missingReviewEvidencePoses = [];
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    const reviewEvidencePath = decision?.reviewEvidence?.[pose];
+    const resolvedReviewEvidencePath = tryResolveProjectPath(reviewEvidencePath, projectRoot);
+
+    if (
+      typeof reviewEvidencePath !== 'string'
+      || reviewEvidencePath.trim().length === 0
+      || !resolvedReviewEvidencePath
+      || !isPathInsideDirectory(resolvedReviewEvidencePath, photoshopWorkbenchRoot)
+      || path.extname(resolvedReviewEvidencePath).toLowerCase() !== '.png'
+      || !(await fileExists(resolvedReviewEvidencePath))
+    ) {
+      missingReviewEvidencePoses.push(pose);
+    }
+  }
+
+  return missingReviewEvidencePoses;
+}
+
+function findInvalidReviewEvidencePoses({ decision, projectRoot }) {
+  const invalidReviewEvidencePoses = [];
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    const reviewEvidencePath = decision?.reviewEvidence?.[pose];
+    if (typeof reviewEvidencePath !== 'string' || reviewEvidencePath.trim().length === 0) {
+      continue;
+    }
+
+    const resolvedReviewEvidencePath = tryResolveProjectPath(reviewEvidencePath, projectRoot);
+    if (
+      !resolvedReviewEvidencePath
+      || !isPathInsideDirectory(resolvedReviewEvidencePath, photoshopWorkbenchRoot)
+      || path.extname(resolvedReviewEvidencePath).toLowerCase() !== '.png'
+    ) {
+      invalidReviewEvidencePoses.push(pose);
+    }
+  }
+
+  return invalidReviewEvidencePoses;
+}
+
+function resolveProcessedLayerDirectoryStatus({ decision, projectRoot }) {
+  if (typeof decision?.processedLayerDirectory !== 'string' || decision.processedLayerDirectory.trim().length === 0) {
+    return 'not-provided';
+  }
+
+  const resolvedProcessedLayerDirectory = tryResolveProjectPath(decision.processedLayerDirectory, projectRoot);
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+  if (!resolvedProcessedLayerDirectory || !isPathInsideDirectory(resolvedProcessedLayerDirectory, photoshopWorkbenchRoot)) {
+    return 'outside-workbench';
+  }
+
+  if (isPathInsideDirectory(resolvedProcessedLayerDirectory, path.join(projectRoot, 'apps', 'web', 'public'))) {
+    return 'runtime-public';
+  }
+
+  return PASS_STATUS;
+}
+
+function resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }) {
+  if (visualReviewItem?.status !== PASS_STATUS) {
+    return 'not-required';
+  }
+
+  return hasBlockerPrefix(blockers, 'photoshop-comparison-') ? 'missing-or-failed' : PASS_STATUS;
+}
+
 function createLatestImagegenCandidateReviewsByPose({ itemId, slot, imagegenCandidateReviews }) {
   const latestReviewsByPose = new Map();
 
@@ -303,6 +501,14 @@ function compareCandidateReviewFreshness(leftReview, rightReview) {
   return String(leftReview.reviewPath ?? '').localeCompare(String(rightReview.reviewPath ?? ''));
 }
 
+function normalizeStatusCode(value) {
+  return String(value).trim().toLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '') || 'missing';
+}
+
+function resolvePhotoshopWorkbenchRoot(projectRoot = PROJECT_ROOT) {
+  return path.join(projectRoot, 'docs', 'superpowers', 'audits', 'photoshop-fit-workbench');
+}
+
 function hasBlockerPrefix(blockers, blockerPrefix) {
   return blockers.some((blocker) => blocker.startsWith(blockerPrefix));
 }
@@ -324,12 +530,14 @@ async function runCli() {
     resolveProjectPath(cliOptions.imagegenCandidateReviewSummaryPath ?? DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH),
     { candidateReviews: [] },
   );
+  const photoshopDecisionRecordsByItemId = await createPhotoshopDecisionRecordsByItemId({ visualReview });
   const productionFilesByItemId = await discoverProductionFilesByItemId({ manifest });
   const report = createCompanionProductionReadinessReport({
     manifest,
     fitSummary,
     visualReview,
     imagegenCandidateReviewSummary,
+    photoshopDecisionRecordsByItemId,
     productionFilesByItemId,
   });
   const outputPath = resolveProjectPath(cliOptions.outputPath ?? DEFAULT_OUTPUT_PATH);
@@ -383,6 +591,23 @@ function resolveProjectPath(inputPath) {
 
   if (!isPathInsideDirectory(resolvedPath, PROJECT_ROOT)) {
     throw new Error('path resolves outside project root');
+  }
+
+  return resolvedPath;
+}
+
+function tryResolveProjectPath(inputPath, projectRoot = PROJECT_ROOT) {
+  if (typeof inputPath !== 'string' || inputPath.trim().length === 0) {
+    return null;
+  }
+
+  const resolvedProjectRoot = path.resolve(projectRoot);
+  const resolvedPath = path.isAbsolute(inputPath)
+    ? path.resolve(inputPath)
+    : path.resolve(resolvedProjectRoot, inputPath);
+
+  if (!isPathInsideDirectory(resolvedPath, resolvedProjectRoot)) {
+    return null;
   }
 
   return resolvedPath;

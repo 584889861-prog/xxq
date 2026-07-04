@@ -42,6 +42,9 @@ export function createVisualDecisionEvidenceEntry({
   reviewer = DEFAULT_REVIEWER,
   reviewedAt = new Date().toISOString(),
   psLayerComparison = null,
+  photoshopDecisionPath = null,
+  photoshopFitAfterPath = null,
+  photoshopProcessedLayerDirectory = null,
   rejectionReasons = [],
 }) {
   if (!VALID_DECISIONS.has(finalDecision)) {
@@ -62,8 +65,8 @@ export function createVisualDecisionEvidenceEntry({
     throw new Error('at least one rejection reason is required for rejected-regenerate decisions');
   }
 
-  if (finalDecision === PASS_STATUS && !isNonEmptyString(psLayerComparison)) {
-    throw new Error('psLayerComparison is required for pass decisions');
+  if (finalDecision === PASS_STATUS && !isNonEmptyString(photoshopDecisionPath)) {
+    throw new Error('photoshopDecisionPath is required for pass decisions');
   }
 
   const checks = finalDecision === PASS_STATUS
@@ -78,13 +81,17 @@ export function createVisualDecisionEvidenceEntry({
     contactSheet: candidateEvidenceItem.contactSheet,
     browserScreenshots: { ...(candidateEvidenceItem.browserScreenshots ?? {}) },
     checks,
-    psLayerComparison: finalDecision === PASS_STATUS ? psLayerComparison : null,
+    psLayerComparison: finalDecision === PASS_STATUS && isNonEmptyString(psLayerComparison) ? psLayerComparison : null,
+    photoshopDecisionPath: finalDecision === PASS_STATUS ? photoshopDecisionPath : null,
+    photoshopFitAfterPath: finalDecision === PASS_STATUS ? photoshopFitAfterPath : null,
+    photoshopProcessedLayerDirectory: finalDecision === PASS_STATUS ? photoshopProcessedLayerDirectory : null,
     rejectionReasons: finalDecision === REJECTED_REGENERATE_STATUS ? [...rejectionReasons] : [],
     notes: createDecisionNotes({ finalDecision, rejectionReasons }),
   };
 }
 
 export async function upsertVisualDecisionEvidenceEntry({ evidencePath, evidenceEntry }) {
+  assertPassEvidenceHasPhotoshopDecision(evidenceEntry);
   const evidence = await loadJsonFileIfExists(evidencePath, { items: [] });
   const existingItems = Array.isArray(evidence.items) ? evidence.items : [];
   const updatedItems = existingItems.map((item) => (item.itemId === evidenceEntry.itemId ? evidenceEntry : item));
@@ -104,6 +111,16 @@ export async function upsertVisualDecisionEvidenceEntry({ evidencePath, evidence
   await mkdir(path.dirname(evidencePath), { recursive: true });
   await writeFile(evidencePath, `${JSON.stringify(updatedEvidence, null, 2)}\n`, 'utf8');
   return updatedEvidence;
+}
+
+function assertPassEvidenceHasPhotoshopDecision(evidenceEntry) {
+  if (evidenceEntry?.finalDecision !== PASS_STATUS) {
+    return;
+  }
+
+  if (!isNonEmptyString(evidenceEntry.photoshopDecisionPath)) {
+    throw new Error('photoshopDecisionPath is required for pass decisions');
+  }
 }
 
 function createRejectedChecks({ checks, rejectionReasons }) {
@@ -200,6 +217,12 @@ function parseCliOptions(args) {
       cliOptions.reviewer = argumentValue;
     } else if (argumentName === '--ps-layer-comparison') {
       cliOptions.psLayerComparison = argumentValue;
+    } else if (argumentName === '--photoshop-decision') {
+      cliOptions.photoshopDecisionPath = argumentValue;
+    } else if (argumentName === '--photoshop-fit-after') {
+      cliOptions.photoshopFitAfterPath = argumentValue;
+    } else if (argumentName === '--photoshop-processed-layer-directory') {
+      cliOptions.photoshopProcessedLayerDirectory = argumentValue;
     } else if (argumentName === '--queue') {
       cliOptions.queuePath = argumentValue;
     } else if (argumentName === '--candidate-evidence') {
@@ -238,6 +261,9 @@ async function runCli() {
     finalDecision: cliOptions.finalDecision,
     reviewer: cliOptions.reviewer ?? DEFAULT_REVIEWER,
     psLayerComparison: cliOptions.psLayerComparison ?? null,
+    photoshopDecisionPath: cliOptions.photoshopDecisionPath ?? null,
+    photoshopFitAfterPath: cliOptions.photoshopFitAfterPath ?? null,
+    photoshopProcessedLayerDirectory: cliOptions.photoshopProcessedLayerDirectory ?? null,
     rejectionReasons: cliOptions.rejectionReasons,
   });
   const evidence = await upsertVisualDecisionEvidenceEntry({ evidencePath, evidenceEntry });

@@ -75,6 +75,7 @@ export function createProductionEvidencePlan({ manifest, queue, evidence, itemId
   }
 
   assertItemNotRejectedByVisualReview({ evidence, itemId });
+  const sourceVisualEvidenceItem = findVisualEvidenceItem({ evidence, itemId });
 
   const slug = `${item.slot}-${item.id}`;
   const viewports = queue.requiredViewports?.length ? queue.requiredViewports : DEFAULT_VIEWPORTS;
@@ -87,6 +88,9 @@ export function createProductionEvidencePlan({ manifest, queue, evidence, itemId
     poses: resolvePoses(manifest),
     checks: [...(queueItem.checks ?? [])],
     item,
+    photoshopDecisionPath: sourceVisualEvidenceItem?.photoshopDecisionPath ?? null,
+    photoshopFitAfterPath: sourceVisualEvidenceItem?.photoshopFitAfterPath ?? null,
+    photoshopProcessedLayerDirectory: sourceVisualEvidenceItem?.photoshopProcessedLayerDirectory ?? null,
     contactSheetPath: normalizeProjectRelativePath(path.join(AUDIT_DIRECTORY, `companion-dressup-${slug}-production-contact-sheet.png`)),
     viewportPaths: Object.fromEntries(
       viewports.map((viewport) => [
@@ -98,6 +102,10 @@ export function createProductionEvidencePlan({ manifest, queue, evidence, itemId
 }
 
 export function createProductionEvidenceEntry({ plan, reviewedAt = new Date().toISOString() }) {
+  if (!isNonEmptyString(plan.photoshopDecisionPath)) {
+    throw new Error(`item "${plan.itemId}" requires Photoshop workbench decision evidence before production pass evidence`);
+  }
+
   return {
     itemId: plan.itemId,
     finalDecision: PASS_STATUS,
@@ -106,6 +114,9 @@ export function createProductionEvidenceEntry({ plan, reviewedAt = new Date().to
     contactSheet: plan.contactSheetPath,
     browserScreenshots: { ...plan.viewportPaths },
     checks: Object.fromEntries(plan.checks.map((checkName) => [checkName, PASS_STATUS])),
+    photoshopDecisionPath: plan.photoshopDecisionPath,
+    photoshopFitAfterPath: plan.photoshopFitAfterPath ?? null,
+    photoshopProcessedLayerDirectory: plan.photoshopProcessedLayerDirectory ?? null,
     notes:
       'Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.',
   };
@@ -126,6 +137,7 @@ export async function upsertEvidenceEntry({ evidencePath, evidenceEntry }) {
   const evidence = await loadJsonFile(evidencePath);
   const existingItems = Array.isArray(evidence.items) ? evidence.items : [];
   assertItemNotRejectedByVisualReview({ evidence, itemId: evidenceEntry.itemId });
+  assertProductionPassEvidenceHasPhotoshopDecision(evidenceEntry);
 
   const updatedItems = existingItems.map((item) => (item.itemId === evidenceEntry.itemId ? evidenceEntry : item));
 
@@ -483,6 +495,20 @@ function assertItemNotRejectedByVisualReview({ evidence, itemId }) {
   }
 }
 
+function assertProductionPassEvidenceHasPhotoshopDecision(evidenceEntry) {
+  if (evidenceEntry?.finalDecision !== PASS_STATUS) {
+    return;
+  }
+
+  if (!isNonEmptyString(evidenceEntry.photoshopDecisionPath)) {
+    throw new Error(`item "${evidenceEntry.itemId}" requires Photoshop workbench decision evidence before production pass evidence`);
+  }
+}
+
+function findVisualEvidenceItem({ evidence, itemId }) {
+  return (evidence?.items ?? []).find((evidenceItem) => evidenceItem?.itemId === itemId) ?? null;
+}
+
 function parseViewport(viewport) {
   const match = /^([1-9]\d*)x([1-9]\d*)$/u.exec(viewport);
   if (!match) {
@@ -518,6 +544,10 @@ function normalizeProjectRelativePath(filePath) {
 
 function isPathInsideDirectory(filePath, directoryPath) {
   return filePath === directoryPath || filePath.startsWith(directoryPath + path.sep);
+}
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
 }
 
 function parseCliOptions(args) {

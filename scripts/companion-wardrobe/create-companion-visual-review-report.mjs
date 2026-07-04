@@ -217,8 +217,8 @@ function createEvidenceBlockers({ queue, queueItem, evidenceItem }) {
     return blockers;
   }
 
-  if (!hasPhotoshopComparisonEvidence(evidenceItem)) {
-    blockers.push('photoshop-layer-comparison-missing');
+  if (!hasPhotoshopDecisionEvidence(evidenceItem)) {
+    blockers.push('photoshop-decision-missing');
   }
 
   const browserScreenshots = evidenceItem.browserScreenshots ?? {};
@@ -264,11 +264,15 @@ function createEvidenceOnlyBlockers(evidenceItem) {
     blockers.push('rejection-reasons-missing');
   }
 
+  if (evidenceItem.finalDecision === PASS_STATUS && !hasPhotoshopDecisionEvidence(evidenceItem)) {
+    blockers.push('photoshop-decision-missing');
+  }
+
   return blockers;
 }
 
-function hasPhotoshopComparisonEvidence(evidenceItem) {
-  return isNonEmptyString(evidenceItem.psLayerComparison) || isNonEmptyString(evidenceItem.photoshopDecisionPath);
+function hasPhotoshopDecisionEvidence(evidenceItem) {
+  return isNonEmptyString(evidenceItem.photoshopDecisionPath);
 }
 
 function resolveReportStatus(items) {

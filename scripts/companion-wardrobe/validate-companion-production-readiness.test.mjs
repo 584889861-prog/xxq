@@ -71,7 +71,7 @@ test('routes failed imagegen candidates back to regeneration before production c
   assert.match(result.blockers.join('\n'), /imagegen-candidate-production-copy-blocked:cheer/u);
 });
 
-test('allows an item only when fit, visual review, production files, and manifest state agree', () => {
+test('blocks visual pass items until Photoshop comparison decision is present', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
       id: 'school-q',
@@ -85,9 +85,63 @@ test('allows an item only when fit, visual review, production files, and manifes
     productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
   });
 
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'photoshop-comparison-required');
+  assert.equal(result.photoshopComparisonStatus, 'missing-or-failed');
+  assert.deepEqual(result.blockers, ['photoshop-comparison-decision-missing']);
+});
+
+test('routes rejected Photoshop comparison decisions back to regeneration', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'school-q',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/top/school-q/base/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'school-q',
+      status: 'pass',
+      photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture({
+      decision: 'rejected-regenerate',
+      blockingFindings: [{ pose: 'cheer', severity: 'P1', finding: 'sleeve detached' }],
+    }),
+    productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.match(result.blockers.join('\n'), /photoshop-comparison-decision-rejected-regenerate/u);
+  assert.match(result.blockers.join('\n'), /photoshop-comparison-blocking-findings:1/u);
+});
+
+test('allows an item only when fit, visual review, Photoshop comparison, production files, and manifest state agree', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'school-q',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/top/school-q/base/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'school-q',
+      status: 'pass',
+      photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
+  });
+
   assert.equal(result.status, 'ready');
   assert.deepEqual(result.blockers, []);
   assert.equal(result.readyForProductionApproval, true);
+  assert.equal(result.photoshopComparisonStatus, 'pass');
 });
 
 test('creates a report with retry, fit-pass-waiting-review, and ready buckets', () => {
@@ -117,7 +171,16 @@ test('creates a report with retry, fit-pass-waiting-review, and ready buckets', 
       },
     },
     visualReview: {
-      items: [createVisualReviewItemFixture({ itemId: 'approved-top', status: 'pass' })],
+      items: [
+        createVisualReviewItemFixture({
+          itemId: 'approved-top',
+          status: 'pass',
+          photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-approved-top/photoshop-visual-decision.json',
+        }),
+      ],
+    },
+    photoshopDecisionRecordsByItemId: {
+      'approved-top': createPhotoshopDecisionRecordFixture(),
     },
     productionFilesByItemId: {
       'approved-top': createProductionFilesFixture({ itemId: 'approved-top' }),
@@ -164,13 +227,43 @@ function createFitItemFixture({ itemId, status }) {
   };
 }
 
-function createVisualReviewItemFixture({ itemId, status }) {
+function createVisualReviewItemFixture({ itemId, status, photoshopDecisionPath = null }) {
   return {
     itemId,
     status,
     reviewedAt: '2026-07-03T00:00:00.000Z',
     reviewer: 'test',
     evidence: ['docs/superpowers/audits/contact-sheet.png'],
+    ...(photoshopDecisionPath
+      ? {
+          evidence: {
+            contactSheet: 'docs/superpowers/audits/contact-sheet.png',
+            photoshopDecisionPath,
+          },
+        }
+      : {}),
+  };
+}
+
+function createPhotoshopDecisionRecordFixture({
+  decision = 'pass',
+  fitGateStatus = 'pass',
+  blockingFindings = [],
+  missingReviewEvidencePoses = [],
+  invalidReviewEvidencePoses = [],
+  processedLayerDirectoryStatus = 'pass',
+} = {}) {
+  return {
+    status: 'pass',
+    decisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+    decision: {
+      decision,
+      fitGateStatus,
+      blockingFindings,
+    },
+    missingReviewEvidencePoses,
+    invalidReviewEvidencePoses,
+    processedLayerDirectoryStatus,
   };
 }
 

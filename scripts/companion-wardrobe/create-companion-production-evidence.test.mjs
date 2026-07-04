@@ -71,9 +71,10 @@ test('creates deterministic production evidence paths for one approved item', as
     '1920x1080': 'docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-1920x1080.png',
     '390x844': 'docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-390x844.png',
   });
+  assert.equal(plan.photoshopDecisionPath, null);
 });
 
-test('creates a pass visual evidence entry from queue checks', async () => {
+test('creates a pass visual evidence entry from queue checks and Photoshop decision evidence', async () => {
   const { createProductionEvidenceEntry } = await loadProductionEvidenceModule();
 
   const evidenceEntry = createProductionEvidenceEntry({
@@ -90,6 +91,25 @@ test('creates a pass visual evidence entry from queue checks', async () => {
     'docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-1920x1080.png',
   );
   assert.deepEqual(Object.values(evidenceEntry.checks), ['pass', 'pass']);
+  assert.equal(
+    evidenceEntry.photoshopDecisionPath,
+    'docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-pleated-skirt/photoshop-visual-decision.json',
+  );
+});
+
+test('rejects production pass evidence without Photoshop decision evidence', async () => {
+  const { createProductionEvidenceEntry } = await loadProductionEvidenceModule();
+  const plan = createProductionEvidencePlanFixture();
+  delete plan.photoshopDecisionPath;
+
+  assert.throws(
+    () =>
+      createProductionEvidenceEntry({
+        plan,
+        reviewedAt: '2026-07-04T01:00:00.000Z',
+      }),
+    /requires Photoshop workbench decision evidence/u,
+  );
 });
 
 test('rejects items that are not production approved', async () => {
@@ -150,6 +170,30 @@ test('does not overwrite rejected visual evidence with production pass evidence'
   }
 });
 
+test('does not upsert manually constructed pass evidence without Photoshop decision evidence', async () => {
+  const { upsertEvidenceEntry } = await loadProductionEvidenceModule();
+  const temporaryDirectory = await mkdtemp(path.join(os.tmpdir(), 'xqq-production-evidence-'));
+  const evidencePath = path.join(temporaryDirectory, 'evidence.json');
+
+  await writeFile(evidencePath, `${JSON.stringify({ items: [] }, null, 2)}\n`, 'utf8');
+
+  try {
+    await assert.rejects(
+      () =>
+        upsertEvidenceEntry({
+          evidencePath,
+          evidenceEntry: {
+            itemId: 'navy-pleated-skirt',
+            finalDecision: 'pass',
+          },
+        }),
+      /requires Photoshop workbench decision evidence/u,
+    );
+  } finally {
+    await rm(temporaryDirectory, { recursive: true, force: true });
+  }
+});
+
 test('alpha blends transparent source pixels without erasing the evidence background', async () => {
   const { alphaBlendImageForEvidence } = await loadProductionEvidenceModule();
   const targetImage = {
@@ -187,6 +231,9 @@ function createProductionEvidencePlanFixture() {
       'body-action-fit: four poses match the current body silhouette and action anchors',
       'slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels',
     ],
+    photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-pleated-skirt/photoshop-visual-decision.json',
+    photoshopFitAfterPath: null,
+    photoshopProcessedLayerDirectory: null,
   };
 }
 
