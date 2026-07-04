@@ -85,12 +85,17 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
     assert.equal(referenceImagesByRole['pose-template-base-art']?.geometryAuthority, true);
     assert.equal(referenceImagesByRole['pose-template-base-art']?.safetyRole, 'safe-opaque-pose-reference');
     assert.equal(
-      referenceImagesByRole['full-outfit-texture-style-reference']?.path,
+      referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.path,
       `apps/web/public/live2d/study-companion/outfits/${TEST_ITEM_ID}/q-companion-${pose}.png`,
     );
-    assert.equal(referenceImagesByRole['full-outfit-texture-style-reference']?.geometryAuthority, false);
-    assert.equal(referenceImagesByRole['full-outfit-texture-style-reference']?.textureAuthority, true);
-    assert.equal(referenceImagesByRole['full-outfit-texture-style-reference']?.extractionRole, 'ps-extract-reference-only');
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.geometryAuthority, false);
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.textureAuthority, true);
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.pixelAuthority, true);
+    assert.equal(referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.editTarget, true);
+    assert.equal(
+      referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.extractionRole,
+      'image-edit-visible-garment-only',
+    );
     assert.match(
       referenceImagesByRole['current-draft-layer-style-reference']?.path ?? '',
       new RegExp(`layers-imagegen/${TEST_SLOT}/${TEST_ITEM_ID}(?:/${TEST_PART_ROLE})?/q-companion-${pose}\\.png$`, 'u'),
@@ -167,6 +172,36 @@ test('adds retro gym item identity to request prompts without approving generati
   assert.equal(requestPackage.modelConfig.productionWriteAllowed, false);
 });
 
+test('uses full-outfit image editing instructions for worn garment extraction', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture({
+    itemId: 'retro-gym-sport',
+    sourceReviewRelativePath:
+      'docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json',
+  });
+  const cheerTask = requestPackage.tasks.find((task) => task.pose === 'cheer');
+  assert.ok(cheerTask);
+
+  const fullOutfitReference = cheerTask.referenceImages.find((referenceImage) =>
+    referenceImage.role === 'full-outfit-visible-garment-extraction-target'
+  );
+
+  assert.equal(
+    fullOutfitReference.path,
+    'apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png',
+  );
+  assert.equal(fullOutfitReference.editTarget, true);
+  assert.equal(fullOutfitReference.pixelAuthority, true);
+  assert.match(cheerTask.positivePrompt, /Edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Keep the currently visible worn garment pixels unchanged/u);
+  assert.match(cheerTask.positivePrompt, /Do not draw or infer hidden back collar, back sleeve openings/u);
+  assert.match(cheerTask.positivePrompt, /Remove the character subject pixels/u);
+  assert.match(cheerTask.positivePrompt, /The extraction target must already match this target pose action/u);
+  assert.match(cheerTask.positivePrompt, /full-outfit source only changes UI effects or reaction marks/u);
+  assert.match(cheerTask.negativePrompt, /no standalone clothing/u);
+  assert.match(cheerTask.negativePrompt, /no empty shirt/u);
+  assert.match(cheerTask.negativePrompt, /no back collar/u);
+});
+
 test('uses explicit full outfit reference directory when it differs from the item id', async () => {
   const { requestPackage } = await createRequestPackageFromFixture({
     itemId: 'retro-garden',
@@ -175,7 +210,7 @@ test('uses explicit full outfit reference directory when it differs from the ite
   });
   const cheerTask = requestPackage.tasks.find((task) => task.pose === 'cheer');
   const fullOutfitReference = cheerTask.referenceImages.find((referenceImage) =>
-    referenceImage.role === 'full-outfit-texture-style-reference'
+    referenceImage.role === 'full-outfit-visible-garment-extraction-target'
   );
 
   assert.equal(

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-04T10:04:03.681Z",
-  "sourceQueueGeneratedAt": "2026-07-04T09:59:56.051Z",
+  "generatedAt": "2026-07-04T10:12:39.116Z",
+  "sourceQueueGeneratedAt": "2026-07-04T10:04:04.261Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 44,
   "passItemCount": 0,
-  "rejectedRegenerateItemCount": 9,
-  "pendingItemCount": 35,
+  "rejectedRegenerateItemCount": 10,
+  "pendingItemCount": 34,
   "productionApprovalAllowed": false,
   "items": [
     {
@@ -13,41 +13,39 @@
       "slot": "necklace",
       "reviewId": "necklace-black-choker-visual-review",
       "label": "黑色颈圈",
-      "reviewer": "Codex Photoshop Comparison Gate",
-      "reviewedAt": "2026-07-04T10:03:51.021Z",
+      "reviewer": "Codex Photoshop Workbench",
+      "reviewedAt": "2026-07-04T10:12:38.591Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-necklace-black-choker-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-414x896.png"
-        },
+        "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/necklace-black-choker/review/q-companion-cheer-overlay.png",
+        "browserScreenshots": {},
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
         },
-        "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
+        "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -5px x 61.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 13px x 79.5px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 9px x 70.5px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 13.5px x 77.5px.",
         "psLayerComparison": null,
-        "photoshopDecisionPath": null
+        "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/necklace-black-choker/photoshop-visual-decision.json"
       },
-      "status": "pending",
-      "finalDecision": "pending",
+      "status": "rejected-regenerate",
+      "finalDecision": "rejected-regenerate",
       "blockers": [
-        "final-decision-missing-or-invalid",
-        "photoshop-decision-missing",
-        "visual-check-not-pass:body-action-fit: four poses match the current body silhouette and action anchors",
-        "visual-check-not-pass:slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels",
-        "visual-check-not-pass:alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean",
-        "visual-check-not-pass:layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking",
-        "visual-check-not-pass:cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations",
-        "visual-check-not-pass:viewport-readiness: no overlap with study UI at required desktop and mobile viewports",
-        "visual-check-not-pass:no-production-approval: pending visual review cannot be copied to production or marked approved"
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate -5px x 61.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "correct:photoshop transform exceeds strict visual tolerance: translate 13px x 79.5px.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "cheer:photoshop transform exceeds strict visual tolerance: translate 9px x 70.5px.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate 13.5px x 77.5px."
       ],
       "productionApprovalAllowed": false
     },

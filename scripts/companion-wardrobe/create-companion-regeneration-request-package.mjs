@@ -76,10 +76,21 @@ const ITEM_STYLE_CONTRACTS = {
 const ITEM_FULL_OUTFIT_REFERENCE_IDS = {
   'retro-garden': 'retro-garden-dress',
 };
+const FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE = 'full-outfit-visible-garment-extraction-target';
+const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
+  'no standalone clothing',
+  'no empty shirt',
+  'no catalog clothing',
+  'no product mockup',
+  'no back collar',
+  'no back sleeve openings',
+  'no hidden garment reconstruction',
+  'no inferred clothing backside',
+];
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
   'Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.',
-  'Use merged/full outfit sources only as texture, palette, garment construction, and style references; they are not geometry authority.',
+  'Use merged/full outfit sources as edit targets for visible garment extraction, texture, palette, and garment construction only; they are not body geometry authority.',
   'Output only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.',
 ].join('\n');
 const SUCCESS_EXIT_CODE = 0;
@@ -320,13 +331,15 @@ function createReferenceImages({
       safetyRole: 'safe-opaque-pose-reference',
     },
     {
-      role: 'full-outfit-texture-style-reference',
+      role: FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE,
       path: `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
       required: false,
-      usage: 'merged outfit source for Photoshop extraction and generator texture/style reference only; do not copy body, skin, face, or geometry from this image',
+      usage: 'edit target for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged',
       geometryAuthority: false,
       textureAuthority: true,
-      extractionRole: 'ps-extract-reference-only',
+      pixelAuthority: true,
+      editTarget: true,
+      extractionRole: 'image-edit-visible-garment-only',
     },
     {
       role: 'current-draft-layer-style-reference',
@@ -361,6 +374,7 @@ function appendRequestContractPromptBlock({
   verificationContract,
 }) {
   const contractLines = [
+    ...createVisibleGarmentExtractionPromptLines({ itemId, slot }),
     'Generation geometry contract:',
     'All coordinates below are pixel coordinates on the exact 1024x1024 canvas.',
     ...createItemStyleContractLines({ itemId, positivePrompt }),
@@ -369,6 +383,20 @@ function appendRequestContractPromptBlock({
   ];
 
   return `${positivePrompt}\n\n${contractLines.join('\n')}`;
+}
+
+function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
+  return [
+    'Visible worn garment extraction workflow:',
+    'Edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, or imagined clothing layer.',
+    'The extraction target must already match this target pose action. If the full-outfit source only changes UI effects or reaction marks while the body action stays static, do not use it as extraction geometry.',
+    'When the full-outfit source does not match the pose-template base art, first create a full-outfit pose-match draft that preserves the outfit identity on the target base pose, then extract visible garment pixels from that pose-matched draft.',
+    `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
+    'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
+    'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
+    'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
+    'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
+  ];
 }
 
 function createItemStyleContractLines({ itemId, positivePrompt }) {
@@ -416,6 +444,7 @@ function formatAnchorMap(anchors) {
 
 function appendRequestNegativePromptBlock({ itemId, negativePrompt, slot }) {
   const extraNegativePromptTerms = [
+    ...EXTRACTION_NEGATIVE_PROMPT_TERMS,
     ...(SLOT_NEGATIVE_PROMPT_CONTRACTS[slot] ?? []),
     ...(ITEM_NEGATIVE_PROMPT_CONTRACTS[itemId] ?? []),
   ];
