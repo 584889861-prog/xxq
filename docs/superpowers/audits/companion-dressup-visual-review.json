@@ -1,45 +1,104 @@
 {
-  "generatedAt": "2026-07-03T18:02:07.046Z",
-  "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
+  "generatedAt": "2026-07-04T04:26:48.138Z",
+  "sourceQueueGeneratedAt": null,
   "status": "rejected-regenerate",
-  "totalReviewItemCount": 23,
-  "passItemCount": 17,
+  "totalReviewItemCount": 24,
+  "passItemCount": 18,
   "rejectedRegenerateItemCount": 6,
   "pendingItemCount": 0,
   "productionApprovalAllowed": false,
   "items": [
     {
-      "itemId": "school-q",
-      "slot": "top",
-      "reviewId": "top-school-q-visual-review",
-      "label": "校园 Q 版",
-      "reviewer": "Codex visual review",
-      "reviewedAt": "2026-07-03T18:02:06.822Z",
+      "itemId": "black-choker",
+      "slot": "necklace",
+      "reviewId": "necklace-black-choker-visual-review",
+      "label": "黑色颈圈",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:09:35.233Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-contact-sheet.png",
+        "contactSheet": "docs/superpowers/audits/companion-dressup-necklace-black-choker-production-contact-sheet.png",
         "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-414x896.png"
+          "1920x1080": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
         },
-        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt\nP2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body"
+        "notes": "Production intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
       },
-      "status": "rejected-regenerate",
-      "finalDecision": "rejected-regenerate",
-      "blockers": [
-        "P1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt",
-        "P2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body"
-      ],
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "black-mary-janes",
+      "slot": "shoes",
+      "reviewId": "shoes-black-mary-janes-visual-review",
+      "label": "黑色圆头鞋",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:09:35.233Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "brown-boots",
+      "slot": "shoes",
+      "reviewId": "shoes-brown-boots-visual-review",
+      "label": "棕色短靴",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:22.203Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
       "productionApprovalAllowed": false
     },
     {
@@ -72,81 +131,19 @@
       "productionApprovalAllowed": false
     },
     {
-      "itemId": "navy-pleated-skirt",
-      "slot": "bottom",
-      "reviewId": "bottom-navy-pleated-skirt-visual-review",
-      "label": "藏蓝百褶裙",
+      "itemId": "loafers",
+      "slot": "shoes",
+      "reviewId": "shoes-loafers-visual-review",
+      "label": "棕色乐福鞋",
       "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:33:15.693Z",
+      "reviewedAt": "2026-07-03T17:56:15.994Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-production-contact-sheet.png",
+        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-loafers-production-contact-sheet.png",
         "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "pink-skirt",
-      "slot": "bottom",
-      "reviewId": "bottom-pink-skirt-visual-review",
-      "label": "粉色短裙",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:04.551Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "plaid-skirt",
-      "slot": "bottom",
-      "reviewId": "bottom-plaid-skirt-visual-review",
-      "label": "格纹短裙",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:06.244Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-414x896.png"
+          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-414x896.png"
         },
         "checks": {
           "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
@@ -196,6 +193,223 @@
       "productionApprovalAllowed": false
     },
     {
+      "itemId": "navy-pleated-skirt",
+      "slot": "bottom",
+      "reviewId": "bottom-navy-pleated-skirt-visual-review",
+      "label": "藏蓝百褶裙",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:33:15.693Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-bottom-navy-pleated-skirt-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "oven-mitt",
+      "slot": "accessory",
+      "reviewId": "accessory-oven-mitt-visual-review",
+      "label": "隔热手套",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:27.758Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "pink-sailor",
+      "slot": "top",
+      "reviewId": "top-pink-sailor-visual-review",
+      "label": "粉白水手",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-04T04:26:12.509Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-top-pink-sailor-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-top-pink-sailor-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "pink-skirt",
+      "slot": "bottom",
+      "reviewId": "bottom-pink-skirt-visual-review",
+      "label": "粉色短裙",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:04.551Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-bottom-pink-skirt-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "pink-slippers",
+      "slot": "shoes",
+      "reviewId": "shoes-pink-slippers-visual-review",
+      "label": "粉白拖鞋",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:18.185Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "pink-sneakers",
+      "slot": "shoes",
+      "reviewId": "shoes-pink-sneakers-visual-review",
+      "label": "粉色球鞋",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:13.940Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "plaid-skirt",
+      "slot": "bottom",
+      "reviewId": "bottom-plaid-skirt-visual-review",
+      "label": "格纹短裙",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:06.244Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-bottom-plaid-skirt-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
       "itemId": "rabbit-shorts",
       "slot": "bottom",
       "reviewId": "bottom-rabbit-shorts-visual-review",
@@ -227,6 +441,104 @@
       "productionApprovalAllowed": false
     },
     {
+      "itemId": "red-socks",
+      "slot": "legwear",
+      "reviewId": "legwear-red-socks-visual-review",
+      "label": "红色短袜",
+      "reviewer": "Codex visual review",
+      "reviewedAt": "2026-07-03T17:52:33.416Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "not-reviewed-after-rejection",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "fail",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
+        },
+        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer"
+      },
+      "status": "rejected-regenerate",
+      "finalDecision": "rejected-regenerate",
+      "blockers": [
+        "P1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer"
+      ],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "school-bag",
+      "slot": "accessory",
+      "reviewId": "accessory-school-bag-visual-review",
+      "label": "书包",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:26.006Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-accessory-school-bag-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "school-q",
+      "slot": "top",
+      "reviewId": "top-school-q-visual-review",
+      "label": "校园 Q 版",
+      "reviewer": "Codex visual review",
+      "reviewedAt": "2026-07-03T18:02:06.822Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
+        },
+        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt\nP2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body"
+      },
+      "status": "rejected-regenerate",
+      "finalDecision": "rejected-regenerate",
+      "blockers": [
+        "P1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt",
+        "P2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body"
+      ],
+      "productionApprovalAllowed": false
+    },
+    {
       "itemId": "sport-buruma",
       "slot": "bottom",
       "reviewId": "bottom-sport-buruma-visual-review",
@@ -240,6 +552,37 @@
           "1366x768": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-viewport-1366x768.png",
           "390x844": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-viewport-390x844.png",
           "414x896": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-viewport-414x896.png"
+        },
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
+      "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "uwabaki",
+      "slot": "shoes",
+      "reviewId": "shoes-uwabaki-visual-review",
+      "label": "白色室内鞋",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-03T17:56:20.292Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-production-contact-sheet.png",
+        "browserScreenshots": {
+          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-414x896.png"
         },
         "checks": {
           "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
@@ -355,227 +698,6 @@
       "productionApprovalAllowed": false
     },
     {
-      "itemId": "yellow-mismatched-socks",
-      "slot": "legwear",
-      "reviewId": "legwear-yellow-mismatched-socks-visual-review",
-      "label": "黄白错落袜",
-      "reviewer": "Codex visual review",
-      "reviewedAt": "2026-07-03T17:52:33.221Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "not-reviewed-after-rejection",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "fail",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
-        },
-        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer"
-      },
-      "status": "rejected-regenerate",
-      "finalDecision": "rejected-regenerate",
-      "blockers": [
-        "P1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer"
-      ],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "red-socks",
-      "slot": "legwear",
-      "reviewId": "legwear-red-socks-visual-review",
-      "label": "红色短袜",
-      "reviewer": "Codex visual review",
-      "reviewedAt": "2026-07-03T17:52:33.416Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-red-socks-candidate-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "not-reviewed-after-rejection",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "fail",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
-        },
-        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer"
-      },
-      "status": "rejected-regenerate",
-      "finalDecision": "rejected-regenerate",
-      "blockers": [
-        "P1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer"
-      ],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "pink-sneakers",
-      "slot": "shoes",
-      "reviewId": "shoes-pink-sneakers-visual-review",
-      "label": "粉色球鞋",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:13.940Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-shoes-pink-sneakers-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "loafers",
-      "slot": "shoes",
-      "reviewId": "shoes-loafers-visual-review",
-      "label": "棕色乐福鞋",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:15.994Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-loafers-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-shoes-loafers-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "pink-slippers",
-      "slot": "shoes",
-      "reviewId": "shoes-pink-slippers-visual-review",
-      "label": "粉白拖鞋",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:18.185Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-shoes-pink-slippers-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "uwabaki",
-      "slot": "shoes",
-      "reviewId": "shoes-uwabaki-visual-review",
-      "label": "白色室内鞋",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:20.292Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-shoes-uwabaki-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "brown-boots",
-      "slot": "shoes",
-      "reviewId": "shoes-brown-boots-visual-review",
-      "label": "棕色短靴",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:22.203Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-shoes-brown-boots-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
       "itemId": "yellow-flats",
       "slot": "shoes",
       "reviewId": "shoes-yellow-flats-visual-review",
@@ -607,127 +729,36 @@
       "productionApprovalAllowed": false
     },
     {
-      "itemId": "black-mary-janes",
-      "slot": "shoes",
-      "reviewId": "shoes-black-mary-janes-visual-review",
-      "label": "黑色圆头鞋",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:09:35.233Z",
+      "itemId": "yellow-mismatched-socks",
+      "slot": "legwear",
+      "reviewId": "legwear-yellow-mismatched-socks-visual-review",
+      "label": "黄白错落袜",
+      "reviewer": "Codex visual review",
+      "reviewedAt": "2026-07-03T17:52:33.221Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-production-contact-sheet.png",
+        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-contact-sheet.png",
         "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-shoes-black-mary-janes-viewport-414x896.png"
+          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-1920x1080.png",
+          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-1366x768.png",
+          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-390x844.png",
+          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-legwear-yellow-mismatched-socks-candidate-viewport-414x896.png"
         },
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "not-reviewed-after-rejection",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "fail",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
         },
-        "notes": "Production intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
+        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer"
       },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "black-choker",
-      "slot": "necklace",
-      "reviewId": "necklace-black-choker-visual-review",
-      "label": "黑色颈圈",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:09:35.233Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-necklace-black-choker-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-necklace-black-choker-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose fit verification on layers-production assets. Contact sheet and viewport panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "school-bag",
-      "slot": "accessory",
-      "reviewId": "accessory-school-bag-visual-review",
-      "label": "书包",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:26.006Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-accessory-school-bag-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-accessory-school-bag-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
-      "productionApprovalAllowed": false
-    },
-    {
-      "itemId": "oven-mitt",
-      "slot": "accessory",
-      "reviewId": "accessory-oven-mitt-visual-review",
-      "label": "隔热手套",
-      "reviewer": "Codex production intake",
-      "reviewedAt": "2026-07-03T17:56:27.758Z",
-      "evidence": {
-        "contactSheet": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-production-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/companion-dressup-accessory-oven-mitt-viewport-414x896.png"
-        },
-        "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
-        },
-        "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
-      },
-      "status": "pass",
-      "finalDecision": "pass",
-      "blockers": [],
+      "status": "rejected-regenerate",
+      "finalDecision": "rejected-regenerate",
+      "blockers": [
+        "P1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer"
+      ],
       "productionApprovalAllowed": false
     }
   ]

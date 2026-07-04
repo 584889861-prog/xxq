@@ -115,3 +115,12 @@
 | correct | /live2d/study-companion/layers-imagegen/accessory/oven-mitt/q-companion-correct.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-correct.png | sha256:bbf40eaf2f8b6e3d4d4bc93c7e8571821a835c228d60c02c7e5e3d3c58653e5c |
 | cheer | /live2d/study-companion/layers-imagegen/accessory/oven-mitt/q-companion-cheer.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-cheer.png | sha256:5290ad583f7ad3f34f2d8bc3dfde83da4c92815a035b81024cb4124a1ad6a611 |
 | thinking | /live2d/study-companion/layers-imagegen/accessory/oven-mitt/q-companion-thinking.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-thinking.png | sha256:b219e209b0f019e5f13c218cd41fb72385299e4df9cd07a4f8bc3b8d54e8e691 |
+
+## 2026-07-04T04:26:12.360Z top/pink-sailor
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-idle.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-idle.png | sha256:8add589eae7ba68e97078ade98bfc321506de04d54c485947d576bfbdb1dd9ad |
+| correct | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-correct.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-correct.png | sha256:b9ac1807e9aa6cd07aca4880c85d1a57529bde581e176e772e5a577cb7496d5c |
+| cheer | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-cheer.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-cheer.png | sha256:9fa432b3c1cd617be3dbde46da69fb05f97d3cbb54178990ed23bed2c684c788 |
+| thinking | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-thinking.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-thinking.png | sha256:f7d79983fd6361d519c67ee7298713e59da9c564a4554ed8632d4e592e2511ac |

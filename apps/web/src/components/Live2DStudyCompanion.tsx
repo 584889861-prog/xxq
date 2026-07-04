@@ -195,7 +195,7 @@ const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
   top: 'pink-sailor',
   bottom: 'pink-skirt',
   jewelry: 'none',
-  legwear: 'white-loose-socks',
+  legwear: 'white-sport-socks',
   shoes: 'pink-sneakers',
   accessory: 'none',
 };
@@ -365,7 +365,7 @@ const DEFAULT_COMPANION_WARDROBE_TOP_OPTION: CompanionWardrobeTopOption = {
   label: '粉白水手',
   className: 'topPinkSailor',
   defaultBottomId: 'pink-skirt',
-  defaultLegwearId: 'white-loose-socks',
+  defaultLegwearId: 'white-sport-socks',
   defaultShoesId: 'pink-sneakers',
 };
 const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
@@ -526,9 +526,9 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
   {
     id: 'street-sailor-pink',
     label: '粉白水手',
-    description: '粉色短裙配白色堆堆袜，保持轻快明亮。',
+    description: '粉色短裙配白色运动袜，保持轻快明亮。',
     styleLabel: '清爽粉白',
-    legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。',
+    legwearHint: '粉色短裙更适合白色运动袜，不压颜色。',
     unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
     unlockHint: '默认套装，随时可以换上。',
     selection: {
@@ -543,7 +543,7 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       top: 'pink-sailor',
       bottom: 'pink-skirt',
       jewelry: 'none',
-      legwear: 'white-loose-socks',
+      legwear: 'white-sport-socks',
       shoes: 'pink-sneakers',
       accessory: 'none',
     },

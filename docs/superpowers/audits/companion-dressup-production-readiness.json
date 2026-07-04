@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-07-04T03:56:47.919Z",
+  "generatedAt": "2026-07-04T04:31:56.371Z",
   "totalItemCount": 44,
   "readyItemIds": [
+    "pink-sailor",
     "navy-pleated-skirt",
     "pink-skirt",
     "plaid-skirt",
@@ -22,7 +23,6 @@
   ],
   "blockedItemIds": [
     "golden-placeholder-top",
-    "pink-sailor",
     "school-q",
     "retro-garden",
     "rabbit-sleepwear",
@@ -73,21 +73,23 @@
     {
       "itemId": "pink-sailor",
       "slot": "top",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-missing",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
       "fitStatus": "pass",
-      "visualReviewStatus": "missing",
-      "productionFiles": {}
+      "visualReviewStatus": "pass",
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "school-q",

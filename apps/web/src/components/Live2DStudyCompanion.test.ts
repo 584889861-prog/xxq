@@ -496,7 +496,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("{ id: 'no-shoes', label: '不穿鞋靴'");
     expect(source).not.toContain('ColorPicker');
     expect(source).not.toContain('aria-label="自定义衣物配色"');
-    expect(source).toMatch(/id: 'pink-sailor',[\s\S]*?defaultLegwearId: 'white-loose-socks'/u);
+    expect(source).toMatch(/id: 'pink-sailor',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?defaultLegwearId: 'bare-legs'/u);
     expect(source).toMatch(/if \(slotId !== 'top'\)[\s\S]*return \{[\s\S]*\[slotId\]: optionId/u);
     expect(source).toMatch(/return \{[\s\S]*\.\.\.currentSelection,[\s\S]*top: topOption\.id/u);
@@ -521,9 +521,9 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_THEMED/u);
     expect(source).toMatch(/id: 'white-lolita',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_ROMANTIC/u);
     expect(source).toMatch(
-      /id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白',[\s\S]*?legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。'/u,
+      /id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白',[\s\S]*?legwearHint: '粉色短裙更适合白色运动袜，不压颜色。'/u,
     );
-    expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
+    expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-sport-socks'/u);
     expect(source).toMatch(/id: 'school-q',[\s\S]*?legwear: 'dark-tights-white-socks'/u);
     expect(source).toMatch(/createCustomWardrobePreset\(selection[\s\S]*resolveCompanionWardrobeTopOption\(selection\.top\)/u);
     expect(source).toMatch(/currentLegwearOption\.id === recommendedLegwearOption\.id/u);

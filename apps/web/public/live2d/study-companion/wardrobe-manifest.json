@@ -274,7 +274,7 @@
       "id": "pink-sailor",
       "slot": "top",
       "label": "粉白水手",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -282,9 +282,17 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-{pose}.png",
+          "contentHash": "sha256:442812e6ace211f7999fc77364e5e80545b6195938726787546e96b0722d3786",
+          "poseContentHashes": {
+            "idle": "sha256:8add589eae7ba68e97078ade98bfc321506de04d54c485947d576bfbdb1dd9ad",
+            "correct": "sha256:b9ac1807e9aa6cd07aca4880c85d1a57529bde581e176e772e5a577cb7496d5c",
+            "cheer": "sha256:9fa432b3c1cd617be3dbde46da69fb05f97d3cbb54178990ed23bed2c684c788",
+            "thinking": "sha256:f7d79983fd6361d519c67ee7298713e59da9c564a4554ed8632d4e592e2511ac"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "approved"
     },
     {
       "id": "school-q",
