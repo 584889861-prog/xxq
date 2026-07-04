@@ -36,6 +36,12 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.equal(result.totalBatchCount, 1);
   assert.equal(result.batches.length, 1);
   assert.equal(result.batches[0].batchId, '2026-07-03-top-rabbit-sleepwear-regenerate-v001');
+  assert.equal(result.batches[0].sourceOutfit, 'rabbit-sleepwear');
+  assert.equal(
+    result.batches[0].sourceImagePaths.thinking,
+    'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png',
+  );
+  assert.equal(result.batches[0].inputImages.thinking[0].inputRole, 'source-image-edit-input');
   assert.equal(result.batches[0].sourceQueueState, 'rejected-regenerate');
   assert.equal(result.batches[0].sourceQueuePath, 'docs/superpowers/audits/companion-dressup-regeneration-queue.json');
   assert.equal(result.batches[0].reviewPolicy.sourceMode, 'draft');
@@ -383,6 +389,14 @@ test('uses mapped full outfit source directory for batch image-edit targets', as
     referenceImage.role === 'full-outfit-visible-garment-extraction-target'
   );
 
+  assert.equal(
+    result.batches[0].sourceImagePaths.cheer,
+    'apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png',
+  );
+  assert.equal(
+    result.batches[0].inputImages.cheer[0].path,
+    'apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png',
+  );
   assert.equal(
     fullOutfitReference.path,
     'apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png',

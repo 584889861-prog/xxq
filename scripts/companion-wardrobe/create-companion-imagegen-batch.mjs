@@ -13,10 +13,12 @@ const DEFAULT_PROMPT_PACK_PATH = path.join(
 const DEFAULT_CANDIDATE_COUNT_PER_POSE = 6;
 const IMAGEGEN_LAYER_PATH_SEGMENT = '/layers-imagegen/';
 const PRODUCTION_LAYER_PATH_SEGMENT = '/layers-production/';
+const OUTFIT_SOURCE_PATH_SEGMENT = '/outfits/';
 const SHA256_PREFIX = 'sha256:';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const REQUIRED_ARGUMENT_NAMES = new Set([
+  '--source-outfit',
   '--slot',
   '--item',
   '--part-role',
@@ -60,6 +62,7 @@ export async function loadCompanionImagegenPromptPack(promptPackPath = DEFAULT_P
 export function createCompanionImagegenBatchPlan({
   promptPack,
   batchId,
+  sourceOutfit,
   slot,
   item,
   partRole,
@@ -72,6 +75,7 @@ export function createCompanionImagegenBatchPlan({
 }) {
   validatePromptPack(promptPack);
   validateRequiredString('batchId', batchId);
+  validateRequiredString('sourceOutfit', sourceOutfit);
   validateRequiredString('slot', slot);
   validateRequiredString('item', item);
   validateRequiredString('partRole', partRole);
@@ -80,6 +84,7 @@ export function createCompanionImagegenBatchPlan({
   validateRequiredString('material', material);
   validateRequiredString('templateReference', templateReference);
   validateSafePathSegment('batchId', batchId);
+  validateSafePathSegment('sourceOutfit', sourceOutfit);
   validateSafePathSegment('slot', slot);
   validateSafePathSegment('item', item);
   validateSafePathSegment('partRole', partRole);
@@ -113,6 +118,28 @@ export function createCompanionImagegenBatchPlan({
   );
   validateImagegenOutputPaths(outputPaths);
 
+  const sourceImagePaths = Object.fromEntries(
+    promptPack.poses.map((pose) => [
+      pose,
+      expandSourceImagePath({
+        sourceImagePathPattern: promptPack.sourceImagePathPattern,
+        sourceOutfit,
+        pose,
+      }),
+    ]),
+  );
+  validateSourceImagePaths(sourceImagePaths);
+
+  const inputImages = Object.fromEntries(
+    promptPack.poses.map((pose) => [
+      pose,
+      createPoseInputImages({
+        sourceImagePath: sourceImagePaths[pose],
+        templateReference,
+      }),
+    ]),
+  );
+
   const positivePrompts = Object.fromEntries(
     promptPack.poses.map((pose) => [
       pose,
@@ -124,6 +151,7 @@ export function createCompanionImagegenBatchPlan({
         palette,
         material,
         templateReference,
+        sourceImagePath: sourceImagePaths[pose],
       }),
     ]),
   );
@@ -135,9 +163,11 @@ export function createCompanionImagegenBatchPlan({
   const hashInputs = {
     promptPackVersion: promptPack.version,
     outputPathPattern: promptPack.outputPathPattern,
+    sourceImagePathPattern: promptPack.sourceImagePathPattern,
     canvas: promptPack.canvas,
     poses: promptPack.poses,
     sourceEditPolicy: promptPack.sourceEditPolicy,
+    sourceOutfit,
     slot,
     item,
     partRole,
@@ -150,6 +180,9 @@ export function createCompanionImagegenBatchPlan({
     outputPathHashes: Object.fromEntries(
       Object.entries(outputPaths).map(([pose, outputPath]) => [pose, createSha256Hash(outputPath)]),
     ),
+    sourceImagePathHashes: Object.fromEntries(
+      Object.entries(sourceImagePaths).map(([pose, sourceImagePath]) => [pose, createSha256Hash(sourceImagePath)]),
+    ),
     positivePromptHashes,
     negativePromptHash,
   };
@@ -160,6 +193,7 @@ export function createCompanionImagegenBatchPlan({
       reference: templateReference,
     },
     canvas: promptPack.canvas,
+    sourceOutfit,
     slot,
     item,
     partRole,
@@ -168,6 +202,8 @@ export function createCompanionImagegenBatchPlan({
     seedStrategy: normalizedSeedBase === undefined ? 'unassigned' : 'seed-base-plus-pose-index',
     seeds: poseSeeds,
     outputPaths,
+    sourceImagePaths,
+    inputImages,
     positivePrompts,
     negativePrompt: promptPack.negativePrompt,
     reviewPolicy: structuredClone(promptPack.reviewPolicy),
@@ -205,6 +241,7 @@ function validatePromptPack(promptPack) {
   }
 
   validateRequiredString('promptPack.outputPathPattern', promptPack.outputPathPattern);
+  validateRequiredString('promptPack.sourceImagePathPattern', promptPack.sourceImagePathPattern);
   validateRequiredString('promptPack.positivePromptTemplate', promptPack.positivePromptTemplate);
   validateRequiredString('promptPack.negativePrompt', promptPack.negativePrompt);
 
@@ -258,6 +295,54 @@ function validateImagegenOutputPaths(outputPaths) {
       throw new Error('outputPathPattern must resolve to a project-relative path');
     }
   }
+}
+
+function expandSourceImagePath({ sourceImagePathPattern, sourceOutfit, pose }) {
+  const sourceImagePath = expandTemplate(sourceImagePathPattern, {
+    sourceOutfit,
+    pose,
+  });
+
+  return sourceImagePath.split(path.sep).join('/');
+}
+
+function validateSourceImagePaths(sourceImagePaths) {
+  for (const sourceImagePath of Object.values(sourceImagePaths)) {
+    const normalizedSourceImagePath = `/${sourceImagePath.replace(/^\/+/u, '')}`;
+
+    if (
+      normalizedSourceImagePath.includes(IMAGEGEN_LAYER_PATH_SEGMENT) ||
+      normalizedSourceImagePath.includes(PRODUCTION_LAYER_PATH_SEGMENT)
+    ) {
+      throw new Error('sourceImagePathPattern must resolve to full-outfit source images, not wardrobe layer paths');
+    }
+
+    if (!normalizedSourceImagePath.includes(OUTFIT_SOURCE_PATH_SEGMENT)) {
+      throw new Error('sourceImagePathPattern must resolve inside outfits');
+    }
+
+    if (path.isAbsolute(sourceImagePath) || /^[A-Za-z]:/u.test(sourceImagePath)) {
+      throw new Error('sourceImagePathPattern must resolve to a project-relative path');
+    }
+  }
+}
+
+function createPoseInputImages({ sourceImagePath, templateReference }) {
+  return [
+    {
+      id: 'full-outfit-source',
+      inputRole: 'source-image-edit-input',
+      path: sourceImagePath,
+      usage:
+        'edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged',
+    },
+    {
+      id: 'same-character-template-reference',
+      inputRole: 'geometry-reference-only',
+      reference: templateReference,
+      usage: 'geometry check only; not a garment pixel source and not a redraw target',
+    },
+  ];
 }
 
 function expandTemplate(template, values) {
@@ -324,6 +409,7 @@ async function runCli() {
   const batchPlan = createCompanionImagegenBatchPlan({
     promptPack,
     batchId: cliOptions.batchId,
+    sourceOutfit: cliOptions.sourceOutfit,
     slot: cliOptions.slot,
     item: cliOptions.item,
     partRole: cliOptions.partRole,

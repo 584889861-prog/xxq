@@ -14,6 +14,7 @@ const SCRIPT_PATH = new URL('./create-companion-imagegen-batch.mjs', import.meta
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const SAMPLE_BATCH_INPUT = {
   batchId: '2026-07-03-top-sailor-collar-v001',
+  sourceOutfit: 'school-q',
   slot: 'top',
   item: 'sailor-collar-navy',
   partRole: 'base',
@@ -41,6 +42,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.slot, SAMPLE_BATCH_INPUT.slot);
   assert.equal(batchPlan.item, SAMPLE_BATCH_INPUT.item);
   assert.equal(batchPlan.partRole, SAMPLE_BATCH_INPUT.partRole);
+  assert.equal(batchPlan.sourceOutfit, SAMPLE_BATCH_INPUT.sourceOutfit);
   assert.deepEqual(batchPlan.poses, REQUIRED_POSES);
   assert.equal(batchPlan.candidateCountPerPose, SAMPLE_BATCH_INPUT.candidateCountPerPose);
   assert.equal(batchPlan.reviewPolicy.sourceMode, 'draft');
@@ -71,9 +73,11 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.sourceEditPolicy.editTarget, 'confirmed-full-character-source-image');
   assert.equal(batchPlan.sourceEditPolicy.sourcePixelPreserving, true);
   assert.equal(batchPlan.sourceEditPolicy.regenerateClothingStructureAllowed, false);
-  assert.equal(promptPack.version, '2026-07-04-source-edit-extraction.7');
+  assert.equal(promptPack.version, '2026-07-05-source-image-edit-target.1');
   assert.ok(batchPlan.negativePrompt.includes('no body'));
   assert.equal(Object.keys(batchPlan.outputPaths).length, REQUIRED_POSES.length);
+  assert.equal(Object.keys(batchPlan.sourceImagePaths).length, REQUIRED_POSES.length);
+  assert.equal(Object.keys(batchPlan.inputImages).length, REQUIRED_POSES.length);
   assert.equal(Object.keys(batchPlan.positivePrompts).length, REQUIRED_POSES.length);
   assert.equal(batchPlan.seeds.idle, SAMPLE_BATCH_INPUT.seedBase);
   assert.equal(batchPlan.seeds.thinking, SAMPLE_BATCH_INPUT.seedBase + 3);
@@ -83,8 +87,31 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       batchPlan.outputPaths[pose],
       `apps/web/public/live2d/study-companion/layers-imagegen/top/sailor-collar-navy/base/q-companion-${pose}.png`,
     );
+    assert.equal(
+      batchPlan.sourceImagePaths[pose],
+      `apps/web/public/live2d/study-companion/outfits/school-q/q-companion-${pose}.png`,
+    );
+    assert.deepEqual(batchPlan.inputImages[pose][0], {
+      id: 'full-outfit-source',
+      inputRole: 'source-image-edit-input',
+      path: `apps/web/public/live2d/study-companion/outfits/school-q/q-companion-${pose}.png`,
+      usage:
+        'edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged',
+    });
+    assert.deepEqual(batchPlan.inputImages[pose][1], {
+      id: 'same-character-template-reference',
+      inputRole: 'geometry-reference-only',
+      reference: SAMPLE_BATCH_INPUT.templateReference,
+      usage: 'geometry check only; not a garment pixel source and not a redraw target',
+    });
     assert.match(batchPlan.positivePrompts[pose], /Slot: top\./u);
     assert.match(batchPlan.positivePrompts[pose], new RegExp(`Pose: ${pose}\\.`, 'u'));
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      new RegExp(`Image 1 edit target path: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-${pose}\\.png`, 'u'),
+    );
+    assert.match(batchPlan.positivePrompts[pose], /Use Image 1 as the direct source image edit target/u);
+    assert.match(batchPlan.positivePrompts[pose], /Image 1 is not a loose reference/u);
     assert.match(
       batchPlan.positivePrompts[pose],
       /Confirmed source-image extraction \/ source image edit \/ source-pixel preserving task/u,
@@ -132,11 +159,11 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(
       batchPlan.positivePrompts[pose],
-      /Every non-transparent output pixel must be sampled from the same coordinate of the source image/u,
+      /Every non-transparent output pixel must be sampled from the same coordinate of Image 1/u,
     );
     assert.match(
       batchPlan.positivePrompts[pose],
-      /If a pixel cannot be copied exactly from the source image, make it transparent or reject/u,
+      /If a pixel cannot be copied exactly from Image 1, make it transparent or reject/u,
     );
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Create an isolated|Prepare an isolated|Generate only/u);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Material:/u);
@@ -226,6 +253,28 @@ test('rejects malicious item path fragments without leaking the token', async ()
   );
 });
 
+test('rejects malicious source outfit path fragments without leaking the token', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const maliciousToken = 'secret-source-token';
+
+  assert.throws(
+    () =>
+      createCompanionImagegenBatchPlan({
+        promptPack,
+        ...SAMPLE_BATCH_INPUT,
+        sourceOutfit: `..%2F${maliciousToken}`,
+      }),
+    (error) => {
+      assert.ok(error instanceof Error);
+      assert.match(error.message, /sourceOutfit must be a safe path segment/u);
+      assert.equal(error.message.includes(maliciousToken), false);
+      assert.equal(error.message.includes('..%2F'), false);
+
+      return true;
+    },
+  );
+});
+
 test('rejects prompt packs whose output path resolves to production', async () => {
   const promptPack = await loadCompanionImagegenPromptPack();
 
@@ -243,9 +292,28 @@ test('rejects prompt packs whose output path resolves to production', async () =
   );
 });
 
+test('rejects prompt packs whose source image path resolves to a wardrobe layer', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+
+  assert.throws(
+    () =>
+      createCompanionImagegenBatchPlan({
+        promptPack: {
+          ...promptPack,
+          sourceImagePathPattern:
+            'apps/web/public/live2d/study-companion/layers-imagegen/{sourceOutfit}/q-companion-{pose}.png',
+        },
+        ...SAMPLE_BATCH_INPUT,
+      }),
+    /full-outfit source images/u,
+  );
+});
+
 test('prints parseable JSON from the CLI', async () => {
   const { stdout } = await execFileAsync('node', [
     fileURLToPath(SCRIPT_PATH),
+    '--source-outfit',
+    SAMPLE_BATCH_INPUT.sourceOutfit,
     '--slot',
     SAMPLE_BATCH_INPUT.slot,
     '--item',
@@ -266,6 +334,11 @@ test('prints parseable JSON from the CLI', async () => {
   const batchPlan = JSON.parse(stdout);
 
   assert.equal(batchPlan.batchId, SAMPLE_BATCH_INPUT.batchId);
+  assert.equal(batchPlan.sourceOutfit, SAMPLE_BATCH_INPUT.sourceOutfit);
   assert.deepEqual(batchPlan.poses, REQUIRED_POSES);
+  assert.equal(
+    batchPlan.sourceImagePaths.idle,
+    'apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png',
+  );
   assert.equal(batchPlan.outputPaths.idle.endsWith('/q-companion-idle.png'), true);
 });

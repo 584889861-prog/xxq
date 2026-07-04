@@ -322,9 +322,11 @@ export function createCompanionRegenerationBatchPlans({
     }
 
     const partRole = resolvePartRole({ manifestItem, promptPack, retryItem });
+    const sourceOutfit = resolveFullOutfitSourceId(retryItem.itemId);
     const batchPlan = createCompanionImagegenBatchPlan({
       promptPack,
       batchId: createBatchId({ batchDate, retryItem }),
+      sourceOutfit,
       slot: retryItem.slot,
       item: retryItem.itemId,
       partRole,
@@ -363,6 +365,7 @@ export function createCompanionRegenerationBatchPlans({
     const referenceImages = createReferenceImages({
       itemId: retryItem.itemId,
       outputPaths: batchPlan.outputPaths,
+      sourceImagePaths: batchPlan.sourceImagePaths,
       slot: retryItem.slot,
     });
     const hashInputs = {
@@ -869,8 +872,8 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   ].join('\n');
 }
 
-function createReferenceImages({ itemId, outputPaths, slot }) {
-  const fullOutfitReferenceId = ITEM_FULL_OUTFIT_REFERENCE_IDS[itemId] ?? itemId;
+function createReferenceImages({ itemId, outputPaths, sourceImagePaths, slot }) {
+  const fullOutfitReferenceId = resolveFullOutfitSourceId(itemId);
 
   return Object.fromEntries(
     REQUIRED_POSES.map((pose) => [
@@ -887,7 +890,9 @@ function createReferenceImages({ itemId, outputPaths, slot }) {
         },
         {
           role: FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE,
-          path: `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
+          path:
+            sourceImagePaths?.[pose] ??
+            `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
           required: true,
           usage: 'direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged',
           geometryAuthority: false,
@@ -914,6 +919,10 @@ function createReferenceImages({ itemId, outputPaths, slot }) {
       ],
     ]),
   );
+}
+
+function resolveFullOutfitSourceId(itemId) {
+  return ITEM_FULL_OUTFIT_REFERENCE_IDS[itemId] ?? itemId;
 }
 
 function normalizePositivePromptForExtraction(positivePrompt) {

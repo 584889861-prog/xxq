@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "retro-gym-sport-idle-built-in-imagegen-source-edit-pilot-2026-07-05",
+  "generatedAt": "2026-07-05T00:21:53+08:00",
+  "slot": "outfit",
+  "itemId": "retro-gym-sport",
+  "pose": "idle",
+  "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+  "candidateImagePath": "docs/superpowers/audits/imagegen-failed-candidates/source-edit-pilot/retro-gym-sport-idle-built-in-imagegen-source-edit-failed.png",
+  "candidateImageSha256": "sha256:02dc781bde60aaadf7a1ae4b406294197f3b957241d74fb0b4a3b777938ce34a",
+  "promptPackVersion": "2026-07-05-source-image-edit-target.1",
+  "generatorPath": "built-in-image-gen",
+  "operationType": "source-image-edit",
+  "finalDecision": "fail",
+  "productionCopyAllowed": false,
+  "failureCodes": [
+    "checkerboard-preview",
+    "standalone-clothing-output",
+    "completed-hidden-garment-structure",
+    "source-pixel-coordinate-mismatch",
+    "non-transparent-background"
+  ],
+  "reviewNotes": [
+    "The output redraws a catalog-like clothing set instead of preserving only source-visible pixels.",
+    "The collar, sleeve openings, sock tubes, and shoe shapes are completed after subject removal.",
+    "The output uses a checkerboard preview background instead of true transparent alpha or flat chroma key.",
+    "This candidate must remain in failed-candidates and must not be promoted to layers-production."
+  ]
+}

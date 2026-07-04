@@ -99,7 +99,7 @@
 - batch id 格式：`<yyyy-mm-dd>-<slot>-<item>-v###`，例如 `2026-07-03-top-sailor-collar-v001`。
 - CLI 只输出 batch plan JSON，不写 PNG：
   ```powershell
-  node scripts/companion-wardrobe/create-companion-imagegen-batch.mjs --slot top --item sailor-collar-navy --part-role base --item-style "navy sailor blouse" --palette "navy, cream" --material cotton --template-reference study-companion-v2 --batch-id 2026-07-03-top-sailor-collar-v001 --candidate-count-per-pose 6
+  node scripts/companion-wardrobe/create-companion-imagegen-batch.mjs --source-outfit school-q --slot top --item sailor-collar-navy --part-role base --item-style "navy sailor blouse" --palette "navy, cream" --material cotton --template-reference study-companion-v2 --batch-id 2026-07-03-top-sailor-collar-v001 --candidate-count-per-pose 6
   ```
 - batch plan 必须保存或粘贴进 audit JSON，至少保留 `batchConfigHash`、`positivePromptHashes`、`negativePromptHash`、`outputPaths`、`seeds`、`template.reference`。
 
@@ -254,7 +254,7 @@ flowchart TD
 - **验证：**
   ```powershell
   node --test scripts/companion-wardrobe/create-companion-imagegen-batch.test.mjs
-  node scripts/companion-wardrobe/create-companion-imagegen-batch.mjs --slot top --item sailor-collar-navy --part-role base --item-style "navy sailor blouse" --palette "navy, cream" --material cotton --template-reference study-companion-v2 --batch-id 2026-07-03-top-sailor-collar-v001
+  node scripts/companion-wardrobe/create-companion-imagegen-batch.mjs --source-outfit school-q --slot top --item sailor-collar-navy --part-role base --item-style "navy sailor blouse" --palette "navy, cream" --material cotton --template-reference study-companion-v2 --batch-id 2026-07-03-top-sailor-collar-v001
   ```
 
 ### Q6-A1：renderPlan avatar component
