@@ -12,6 +12,7 @@ const REQUIRED_REGENERATE_POSES = ['idle', 'cheer'];
 const REQUIRED_EXTRACTION_ROLE = 'required-visible-garment-extraction';
 const REQUIRED_AUTHORIZED_GENERATOR_MODE = 'native-image-edit-source-pixel-extraction';
 const TEST_BATCH_ID = '2026-07-03-top-school-q-regenerate-v001';
+const EXPECTED_DIRECT_SOURCE_EXTRACTION_BATCH_ID = '2026-07-03-top-school-q-direct-source-extraction-v001';
 const TEST_SLOT = 'top';
 const TEST_ITEM_ID = 'school-q';
 const TEST_PART_ROLE = 'base';
@@ -43,6 +44,14 @@ test('locks request packages when the execution plan is locked', async () => {
   assert.equal(result.status, 'locked');
   assert.equal(result.totalPackageCount, 1);
   assert.equal(result.totalTaskCount, REQUIRED_POSES.length);
+  assert.equal(requestPackage.batchId, EXPECTED_DIRECT_SOURCE_EXTRACTION_BATCH_ID);
+  assert.equal(
+    requestPackage.source.sourceAuditFingerprint,
+    createSha256([TEST_BATCH_ID, TEST_BATCH_RELATIVE_PATH, TEST_SOURCE_QUEUE_RELATIVE_PATH].join('\n')),
+  );
+  assert.doesNotMatch(requestPackage.batchId, /regenerate|regeneration/u);
+  assert.ok(requestPackage.tasks.every((task) => task.taskId.startsWith(EXPECTED_DIRECT_SOURCE_EXTRACTION_BATCH_ID)));
+  assert.ok(requestPackage.tasks.every((task) => !/regenerate|regeneration/u.test(task.taskId)));
   assert.equal(requestPackage.execution.status, 'locked');
   assert.equal(requestPackage.execution.canRunNow, false);
   assert.equal(requestPackage.execution.requiredAuthorizedGeneratorMode, REQUIRED_AUTHORIZED_GENERATOR_MODE);
@@ -179,10 +188,13 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
     assert.equal(task.failureMode, 'source-edit-not-supported');
     assert.deepEqual(task.sourceImageEditContract, {
       sourceImageEditRequired: true,
+      directImageToImageEditRequired: true,
+      sourceImageAsEditTargetNotReference: true,
       disallowTextToImage: true,
       disallowSourceFreeGeneration: true,
       sourcePixelMatchRequired: true,
       deleteToTransparentMaskOnly: true,
+      subjectRemovalOnly: true,
       preserveSameCoordinatePixels: true,
       sparseSourceCoordinateCutoutRequired: true,
       wearableCompletionAllowed: false,
@@ -283,25 +295,23 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.inputRole, 'source-image-edit-input');
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
-  assert.match(cheerTask.positivePrompt, /Direct source image edit the full-outfit source image for this exact pose/u);
-  assert.match(cheerTask.positivePrompt, /Execution must be source image edit with a delete-to-transparent mask/u);
-  assert.doesNotMatch(cheerTask.positivePrompt, /image-to-image or inpainting/u);
+  assert.match(cheerTask.positivePrompt, /Direct image-to-image source edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Direct image-to-image edit only/u);
+  assert.match(cheerTask.positivePrompt, /Remove the character\/person subject/u);
+  assert.match(cheerTask.positivePrompt, /keep only the already-visible target wardrobe pixels/u);
+  assert.match(cheerTask.positivePrompt, /change nothing else/u);
+  assert.match(cheerTask.positivePrompt, /Execution must be direct image-to-image source edit with a delete-to-transparent mask/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /not image-to-image/u);
   assert.match(cheerTask.positivePrompt, /Allowed operation: alpha-mask deletion only/u);
   assert.match(cheerTask.positivePrompt, /For every preserved target garment pixel, the RGB value and alpha edge must match the source image/u);
-  assert.match(
-    cheerTask.positivePrompt,
-    /A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection/u,
-  );
+  assert.match(cheerTask.positivePrompt, /Any output containing pixels unavailable at the same source coordinates is a semantic rejection/u);
   assert.match(cheerTask.positivePrompt, /Open the full-outfit source PNG as the image-edit target/u);
   assert.match(cheerTask.positivePrompt, /delete only the character subject and non-target regions to transparent alpha/u);
   assert.match(cheerTask.positivePrompt, /The remaining output pixels must be copied from the source image, not redrawn/u);
   assert.match(cheerTask.positivePrompt, /If the image editor cannot preserve the visible source pixels/u);
-  assert.match(cheerTask.positivePrompt, /Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else/u);
-  assert.match(cheerTask.positivePrompt, /No newly generated garment pixels are allowed/u);
-  assert.match(
-    cheerTask.positivePrompt,
-    /Do not output a complete wearable garment after removing the character/u,
-  );
+  assert.match(cheerTask.positivePrompt, /Source edit command: remove the character\/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else/u);
+  assert.match(cheerTask.positivePrompt, /No non-source wardrobe pixels are allowed/u);
+  assert.match(cheerTask.positivePrompt, /Output only the source-visible target-slot pixel cutout from the current pose/u);
   assert.match(
     cheerTask.positivePrompt,
     /Every non-transparent output pixel must be sampled from the same coordinate of the source image/u,
@@ -316,40 +326,34 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.match(
     cheerTask.positivePrompt,
-    /transparent holes after body removal are correct/u,
+    /transparent holes after subject removal are correct/u,
   );
   assert.match(
     cheerTask.positivePrompt,
-    /Do not make the garment look wearable, complete, symmetrical, product-ready, or anatomically filled/u,
+    /Do not make the cutout look product-ready or anatomically filled/u,
   );
   assert.match(
     cheerTask.positivePrompt,
     /If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image/u,
   );
   assert.doesNotMatch(cheerTask.positivePrompt, /extract the clothing structure/iu);
-  assert.match(cheerTask.positivePrompt, /change the clothing structure/iu);
-  assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct source-image edit input/u);
+  assert.match(cheerTask.positivePrompt, /change the source pixels/iu);
+  assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct image-to-image edit input/u);
   assert.match(cheerTask.positivePrompt, /Apply the removal mask only to character subject pixels/u);
   assert.match(cheerTask.positivePrompt, /never mask the visible target garment pixels/u);
   assert.match(cheerTask.positivePrompt, /The source image is the pixel authority for the visible worn garment/u);
   assert.match(cheerTask.positivePrompt, /Keep the currently visible worn garment pixels unchanged/u);
-  assert.match(cheerTask.positivePrompt, /Do not draw or infer hidden back collar, back sleeve openings/u);
-  assert.match(
-    cheerTask.positivePrompt,
-    /collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts/u,
-  );
-  assert.match(
-    cheerTask.positivePrompt,
-    /never draw rear collar rims, rear sleeve rims, inner cuff ellipses, or reverse-side fabric visible through those openings/u,
-  );
-  assert.match(cheerTask.positivePrompt, /Do not inpaint garment-shaped holes/u);
-  assert.match(cheerTask.positivePrompt, /Remove the character subject pixels/u);
+  assert.match(cheerTask.positivePrompt, /Do not infer any pixels hidden by body, hair, hands, other clothing, or camera angle/u);
+  assert.match(cheerTask.positivePrompt, /All openings and gaps must stay transparent alpha cutouts/u);
+  assert.match(cheerTask.positivePrompt, /In every opening, never add non-source pixels/u);
+  assert.match(cheerTask.positivePrompt, /Do not fill transparent holes/u);
+  assert.match(cheerTask.positivePrompt, /Remove the character\/person subject pixels/u);
   assert.match(cheerTask.positivePrompt, /source-image-mismatch/u);
   assert.match(cheerTask.positivePrompt, /produce no image/u);
   assert.match(cheerTask.positivePrompt, /No replacement source may be created inside this garment extraction task/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /new full-outfit source generation/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /create a new full-outfit source/u);
-  assert.match(cheerTask.positivePrompt, /Do not generate, redraw, repaint, or complete the clothing/u);
+  assert.match(cheerTask.positivePrompt, /Do not add, redraw, repaint, or alter clothing pixels/u);
   assert.match(cheerTask.positivePrompt, /Slot-only target: output only top pixels/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Create an isolated|Prepare an isolated|Generate only/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Material:/u);
@@ -361,6 +365,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.doesNotMatch(cheerTask.positivePrompt, /pose base references/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /regenerat/iu);
+  assert.doesNotMatch(
+    cheerTask.positivePrompt,
+    /complete wearable|style sample|loose reference|back neckline|back sleeve|rear collar|rear sleeve|inner cuff|reverse-side fabric/iu,
+  );
   assert.match(
     cheerTask.positivePrompt,
     /must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions/u,
@@ -371,20 +379,15 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.doesNotMatch(cheerTask.positivePrompt, /bulky sleeves|adult catalog proportions|loose silhouettes/u);
   assert.ok(cheerTask.postGenerationPipeline.includes('reject if full-outfit source is not pose-matched before source-image extraction'));
   assert.ok(cheerTask.postGenerationPipeline.includes('record candidate with --source-edit-target and --source-pixel-match-required true'));
-  assert.match(cheerTask.negativePrompt, /no standalone clothing/u);
-  assert.match(cheerTask.negativePrompt, /no empty shirt/u);
-  assert.match(cheerTask.negativePrompt, /no back collar/u);
-  assert.match(cheerTask.negativePrompt, /no complete wearable garment after subject removal/u);
+  assert.match(cheerTask.negativePrompt, /non-source pixels/u);
+  assert.match(cheerTask.negativePrompt, /changed source pixels/u);
+  assert.match(cheerTask.negativePrompt, /filled transparent gaps/u);
   assert.match(cheerTask.negativePrompt, /no source pixel mismatch/u);
-  assert.match(cheerTask.negativePrompt, /no rear collar rim/u);
-  assert.match(cheerTask.negativePrompt, /no inner cuff ellipse/u);
-  assert.match(cheerTask.negativePrompt, /no reverse-side fabric/u);
-  assert.match(cheerTask.negativePrompt, /no pose-match draft/u);
   assert.match(cheerTask.negativePrompt, /no checkerboard preview/u);
-  assert.match(cheerTask.negativePrompt, /no symmetrical product render/u);
-  assert.match(cheerTask.negativePrompt, /no invented occluded fabric/u);
-  assert.match(cheerTask.negativePrompt, /no inpainted garment holes/u);
-  assert.match(cheerTask.negativePrompt, /no filled occlusion holes/u);
+  assert.doesNotMatch(
+    cheerTask.negativePrompt,
+    /complete wearable|style sample|loose reference|back neckline|back sleeve|rear collar|rear sleeve|inner cuff|reverse-side fabric|standalone clothing|empty shirt|symmetrical product|generated replacement clothing/iu,
+  );
   assert.equal(
     cheerTask.inputEditTargetPath,
     'apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png',
@@ -644,6 +647,12 @@ function createPositivePromptFixture(pose) {
     'Create an isolated layer for the requested study companion wardrobe asset.',
     `Slot: ${TEST_SLOT}.`,
     `Pose: ${pose}.`,
+    'Confirmed source-image extraction / source image edit / source-pixel preserving task.',
+    'Use Image 1 as the direct source image edit target, not as a reference, guide, style sample, or redraw target.',
+    'Image 1 is not a loose reference; every kept target wardrobe pixel must come from Image 1 at the same canvas coordinate.',
+    'A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection.',
+    'Do not output a complete wearable garment after removing the character; output only a pixel cutout of the currently visible clothing fragments from the source pose.',
+    'Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures.',
     'Generate only the isolated top base pixels that belong inside the slot fit mask.',
     'Keep all non-target regions fully transparent, including transparent gaps where body, face, hands, skin, or base character pixels should remain visible.',
     'Do not include body, face, skin, background, text, watermark, preview frame, merged outfit pixels, or any full character silhouette.',
@@ -739,4 +748,8 @@ function createSourcePixelExtractionReviewFixture() {
 
 function indexTasksByPose(tasks) {
   return Object.fromEntries(tasks.map((task) => [task.pose, task]));
+}
+
+function createSha256(text) {
+  return `sha256:${createHash('sha256').update(text).digest('hex')}`;
 }

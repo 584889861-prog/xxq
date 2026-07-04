@@ -119,6 +119,8 @@ test('passes only after a source-pixel extraction has a complete approved review
       frontFacingTop: 'pass',
       noBackCollarVisible: 'pass',
       noBackSleeveCuffVisible: 'pass',
+      transparentOpeningCutouts: 'pass',
+      noInpaintedOpeningFabric: 'pass',
       noSkinRemnants: 'pass',
       noBottomSlotContamination: 'pass',
     },
@@ -149,6 +151,75 @@ test('passes only after a source-pixel extraction has a complete approved review
   assert.equal(summary.reviewGate.status, 'pass');
   assert.equal(summary.reviewGate.reviewPath, 'audits/top-school-shirt-approved/source-pixel-extraction-review.json');
   assert.equal(summary.productionCopyAllowed, true);
+});
+
+test('fails a top source-pixel review that does not explicitly approve transparent garment openings', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-openings-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-openings');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await mkdir(outputDirectory, { recursive: true });
+  await writeFile(
+    path.join(outputDirectory, 'contact-sheet.png'),
+    createPngBuffer({
+      width: 1,
+      height: 1,
+      pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+    }),
+  );
+  await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-openings',
+    status: 'approved-for-production-copy',
+    productionCopyAllowed: true,
+    fitGateStatus: 'pass',
+    semanticGateStatus: 'pass',
+    checkedPoses: REQUIRED_POSES,
+    reviewedContactSheetPath: 'audits/top-school-shirt-openings/contact-sheet.png',
+    semanticChecks: {
+      frontFacingTop: 'pass',
+      noBackCollarVisible: 'pass',
+      noBackSleeveCuffVisible: 'pass',
+      noSkinRemnants: 'pass',
+      noBottomSlotContamination: 'pass',
+    },
+    blockingFindings: [],
+  });
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-openings',
+    slot: 'top',
+    itemId: 'school-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-school-shirt-openings',
+    profile: null,
+    includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+    excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.status, 'fail');
+  assert.equal(summary.productionCopyAllowed, false);
+  assert.deepEqual(
+    summary.reviewGate.errors.map((error) => error.code),
+    ['source-pixel-review-semantic-check-not-pass', 'source-pixel-review-semantic-check-not-pass'],
+  );
+  assert.match(summary.reviewGate.errors[0].message, /transparentOpeningCutouts/u);
+  assert.match(summary.reviewGate.errors[1].message, /noInpaintedOpeningFabric/u);
 });
 
 test('uses recipe-specific review semantic checks for non-top source-pixel extraction', async () => {
@@ -453,6 +524,8 @@ test('accepts a reviewed source-visible top fragment with an explicitly optional
       frontFacingTop: 'pass',
       noBackCollarVisible: 'pass',
       noBackSleeveCuffVisible: 'pass',
+      transparentOpeningCutouts: 'pass',
+      noInpaintedOpeningFabric: 'pass',
       noSkinRemnants: 'pass',
       noBottomSlotContamination: 'pass',
     },
@@ -522,6 +595,8 @@ test('fails an approved review decision when the reviewed contact sheet file is 
       frontFacingTop: 'pass',
       noBackCollarVisible: 'pass',
       noBackSleeveCuffVisible: 'pass',
+      transparentOpeningCutouts: 'pass',
+      noInpaintedOpeningFabric: 'pass',
       noSkinRemnants: 'pass',
       noBottomSlotContamination: 'pass',
     },

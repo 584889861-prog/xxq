@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "status": "failed-semantic-review",
+  "candidateId": "top-retro-gym-sport-cheer-built-in-direct-img2img-v011",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "pose": "cheer",
+  "semanticErrorCodes": [
+    "not-source-pixel-preserving-extraction",
+    "complete-empty-garment-output",
+    "checkerboard-preview-visible",
+    "source-coordinate-mismatch"
+  ],
+  "visualFindings": [
+    "Built-in image edit produced a centered empty shirt/product-style output instead of preserving same-coordinate source pixels from the full-outfit source.",
+    "The result contains non-source pixels and a checkerboard-style preview background, so transparent alpha and source-coordinate preservation are not proven.",
+    "The result is not a sparse source-visible target-slot cutout and must not proceed to Photoshop comparison or production copy."
+  ],
+  "blockingFindings": [
+    {
+      "code": "not-source-pixel-preserving-extraction",
+      "severity": "P1",
+      "message": "Every visible output pixel must match the same coordinate in the full-outfit source image; this candidate does not satisfy that contract."
+    },
+    {
+      "code": "complete-empty-garment-output",
+      "severity": "P1",
+      "message": "The output is a completed empty top rather than the source-visible top pixels left after subject removal."
+    },
+    {
+      "code": "checkerboard-preview-visible",
+      "severity": "P1",
+      "message": "The output appears to include a checkerboard-style preview/background instead of a verified transparent alpha layer."
+    }
+  ],
+  "productionCopyAllowed": false,
+  "nextAction": "Reject this built-in imagegen candidate. Use deterministic source-pixel extraction or a true image editor mask workflow that deletes non-target pixels while preserving same-coordinate source pixels."
+}

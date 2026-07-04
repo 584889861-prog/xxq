@@ -51,6 +51,8 @@ const TOP_REVIEW_SEMANTIC_CHECKS = [
   'frontFacingTop',
   'noBackCollarVisible',
   'noBackSleeveCuffVisible',
+  'transparentOpeningCutouts',
+  'noInpaintedOpeningFabric',
   'noSkinRemnants',
   'noBottomSlotContamination',
 ];

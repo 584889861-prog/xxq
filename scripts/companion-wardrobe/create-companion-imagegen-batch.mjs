@@ -41,6 +41,9 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   preservedRgbMustMatchSource: true,
   visiblePixelsMustBeUnchanged: true,
   maskOnlySubjectRemoval: true,
+  directImageToImageEditRequired: true,
+  sourceImageAsEditTargetNotReference: true,
+  subjectRemovalOnly: true,
   targetPixelsOnly: true,
   alphaMatteRequired: true,
   occlusionHolesMustStayTransparent: true,
@@ -56,8 +59,9 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   regenerateClothingStructureAllowed: false,
 };
 const SOURCE_IMAGE_EDIT_COMPLETION_GUARD_LINES = [
-  'Sparse source-coordinate cutout is the desired output; transparent holes after body removal are correct, even when the remaining clothing is not a complete wearable garment.',
-  'Do not make the garment look wearable, complete, symmetrical, product-ready, or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.',
+  'Direct image-to-image edit only: remove the character/person subject from the confirmed source image, keep only the already-visible target wardrobe pixels, and change nothing else.',
+  'Sparse source-coordinate cutout is the desired output; transparent holes after subject removal are correct, and every unavailable, occluded, or removed-subject area must stay transparent alpha.',
+  'Do not make the cutout look product-ready or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.',
   'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.',
 ];
 
@@ -356,7 +360,7 @@ function createPoseInputImages({ sourceImagePath, templateReference }) {
       inputRole: 'source-image-edit-input',
       path: sourceImagePath,
       usage:
-        'edit target and pixel authority; remove non-target character pixels while preserving visible target wardrobe pixels unchanged',
+        'direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged',
     },
     {
       id: 'same-character-template-reference',

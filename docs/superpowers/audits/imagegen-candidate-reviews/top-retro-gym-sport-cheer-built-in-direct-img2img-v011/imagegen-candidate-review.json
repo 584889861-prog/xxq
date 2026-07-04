@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-07-04T18:08:19.030Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "cheer",
+  "status": "failed-hard-gate",
+  "errorCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "semantic-imagegen-rejection",
+    "source-pixel-mismatch"
+  ],
+  "productionCopyAllowed": false,
+  "sourceGeneratedPath": "ig_0ae237ab5dc6fb67016a494b711e508191b90801d3a17d9a63.png",
+  "workspaceSourcePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-cheer-built-in-direct-img2img-v011/source.png",
+  "requestPackagePath": null,
+  "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+  "sourcePixelMatchRequired": true,
+  "sourcePixelMatch": {
+    "status": "fail",
+    "candidateSize": {
+      "width": 1254,
+      "height": 1254
+    },
+    "sourceEditTargetSize": {
+      "width": 1024,
+      "height": 1024
+    },
+    "visibleCandidatePixelCount": 1572516,
+    "matchingPixelCount": 0,
+    "mismatchedPixelCount": 1,
+    "mismatchSamples": [
+      {
+        "reason": "source-canvas-size-mismatch",
+        "candidateSize": "1254x1254",
+        "sourceEditTargetSize": "1024x1024"
+      }
+    ]
+  },
+  "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-cheer-built-in-direct-img2img-v011/semantic-rejection.json",
+  "semanticRejection": {
+    "status": "failed-semantic-review",
+    "findingCount": 10
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "alpha": true
+  },
+  "actual": {
+    "width": 1254,
+    "height": 1254,
+    "bitDepth": 8,
+    "colorType": 2,
+    "hasAlpha": false
+  },
+  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate because of source pixel mismatch: visible output pixels must be exact same-coordinate copies from the full-outfit edit target. Do not run PS layer comparison or production copy; rerun direct image-to-image subject-removal extraction, deterministic source-pixel masking, or Photoshop cleanup that deletes non-target pixels without redrawing clothing."
+}
