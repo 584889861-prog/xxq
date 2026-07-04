@@ -7,6 +7,7 @@ import {
   createPhotoshopLayerOutputPath,
   createTopTargetBounds,
   resolvePhotoshopLayerOutputDirectory,
+  selectVisualQueueItem,
 } from './create-companion-photoshop-fit-workbench.mjs';
 
 test('creates verifier-compatible top target bounds for thinking pose', () => {
@@ -97,4 +98,52 @@ test('rejects processed Photoshop layer output roots inside runtime public asset
       }),
     /Photoshop processed layer output must stay outside runtime public assets/u,
   );
+});
+
+test('recreates a Photoshop queue item from rejected visual evidence', () => {
+  const selectedQueueItem = selectVisualQueueItem({
+    visualQueue: { items: [] },
+    visualEvidence: {
+      items: [
+        {
+          itemId: 'school-q',
+          finalDecision: 'rejected-regenerate',
+          checks: {
+            'body-action-fit: four poses match the current body silhouette and action anchors': 'fail',
+            'layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking':
+              'not-reviewed-after-rejection',
+          },
+        },
+      ],
+    },
+    manifest: {
+      items: [
+        {
+          id: 'school-q',
+          slot: 'top',
+          label: '学校 Q 版',
+          parts: [
+            {
+              imagePattern: '/live2d/study-companion/layers-imagegen/top/school-q/q-companion-{pose}.png',
+            },
+          ],
+        },
+      ],
+    },
+    itemId: 'school-q',
+    slot: 'top',
+  });
+
+  assert.equal(selectedQueueItem.itemId, 'school-q');
+  assert.equal(selectedQueueItem.slot, 'top');
+  assert.equal(selectedQueueItem.status, 'evidence-recheck');
+  assert.equal(selectedQueueItem.sourceReadinessState, 'recheck-from-visual-evidence');
+  assert.equal(
+    selectedQueueItem.imagePaths.cheer,
+    '/live2d/study-companion/layers-imagegen/top/school-q/q-companion-cheer.png',
+  );
+  assert.deepEqual(selectedQueueItem.checks, [
+    'body-action-fit: four poses match the current body silhouette and action anchors',
+    'layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking',
+  ]);
 });

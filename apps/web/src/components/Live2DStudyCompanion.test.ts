@@ -385,6 +385,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("const COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS: readonly CompanionWardrobeLayerSlotId[] = ['top', 'bottom', 'legwear', 'shoes'];");
     expect(source).toContain("const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';");
     expect(source).toContain("const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';");
+    expect(source).toContain("const COMPANION_WARDROBE_PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';");
     expect(source).toContain('createCompanionBaseLayerImagePath(companionPose)');
     expect(source).toContain('loadWardrobeManifest({');
     expect(source).toContain('manifestUrl: COMPANION_WARDROBE_MANIFEST_URL');
@@ -401,6 +402,7 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('selectedItem.sourceMode !== COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE');
     expect(source).toContain('selectedItem.approvalStatus !== COMPANION_WARDROBE_APPROVED_STATUS');
     expect(source).toContain('selectedItem.approvedForMixAndMatch !== true');
+    expect(source).toContain('hasOnlyCompanionWardrobeProductionLayerParts(selectedItem)');
     expect(source).not.toContain('live2dStudyCompanionPoseQueue');
     for (const baseImageFilename of REQUIRED_COMPANION_BASE_IMAGE_FILENAMES) {
       const assetPath = resolve(publicBaseLayerRoot, baseImageFilename);
@@ -538,8 +540,9 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).not.toContain('aria-label="当前套装搭配说明"');
     expect(source).not.toContain('live2dStudyCompanionWardrobeFitNote');
     expect(source).not.toContain('live2dStudyCompanionWardrobeFitLabel');
-    expect(source).toContain('createCompanionWardrobePanelPresets(companionBondState.affectionLevel)');
+    expect(source).toContain('createCompanionWardrobePanelPresets(companionBondState.affectionLevel, wardrobeManifest)');
     expect(source).toContain('isCompanionWardrobePresetUnlocked(preset, affectionLevel)');
+    expect(source).toContain('isCompanionWardrobePresetProductionReady(preset, manifest)');
     expect(source).toContain('createCompanionWardrobePresetUnlockMessage(wardrobePreset)');
     expect(source).toContain('createCompanionWardrobeLevelUpMessage(currentState.affectionLevel, progressResult.state.affectionLevel)');
     expect(source).toContain('createCompanionWardrobeLevelUpMessage(companionBondState.affectionLevel, actionResult.state.affectionLevel)');
@@ -547,7 +550,8 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('套装解锁：');
     expect(source).toContain('下一套装奖励：');
     expect(source).toContain('套装奖励已全部解锁。');
-    expect(source).toContain("status: isCompanionWardrobePresetUnlocked(preset, affectionLevel) ? 'approved' : 'blocked'");
+    expect(source).toContain("status: isUnlocked && isProductionReady ? 'approved' : 'blocked'");
+    expect(source).toContain('COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION');
     expect(source).not.toContain('live2dStudyCompanionWardrobeUnlockBadge');
   });
 
@@ -607,6 +611,13 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';");
     expect(source).toContain("const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';");
     expect(source).toContain('selectedItem.approvedForMixAndMatch !== true');
+    expect(source).toContain('part.imagePattern?.startsWith(COMPANION_WARDROBE_PRODUCTION_LAYER_PATH_PREFIX) === true');
+    expect(source).toMatch(
+      /const companionImagePath = selectedOutfit\.type === 'static'[\s\S]*selectedOutfit\.type === 'layered'[\s\S]*\? companionBaseLayerImagePath[\s\S]*: companionFallbackImagePath;/u,
+    );
+    expect(source).toMatch(
+      /const companionImageFallbackPaths = selectedOutfit\.type === 'static'[\s\S]*selectedOutfit\.type === 'layered'[\s\S]*\? \[companionBaseLayerImagePath\][\s\S]*createCompanionImageFallbackPaths\(DEFAULT_COMPANION_OUTFIT, companionPose\);/u,
+    );
     expect(source).toMatch(
       /const shouldRenderLayeredAvatar = selectedOutfit\.type === 'layered'[\s\S]*shouldUseManifestWardrobeRenderPlan[\s\S]*companionManifestRenderPlan !== null;/u,
     );

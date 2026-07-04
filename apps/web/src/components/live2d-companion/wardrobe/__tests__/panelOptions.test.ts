@@ -80,7 +80,16 @@ describe('createWardrobePanelOptions', () => {
           sourceMode: 'production-png',
           approvalStatus: 'approved',
           approvedForMixAndMatch: true,
-          parts: [],
+          parts: [
+            {
+              id: 'front',
+              role: 'front',
+              drawOrder: 500,
+              anchorSetId: 'top-template',
+              fitMaskId: 'top-fit',
+              imagePattern: PRODUCTION_LAYER_PATH_PREFIX + 'top/approved-top/q-companion-{pose}.png',
+            },
+          ],
         },
       ],
     };
@@ -103,6 +112,45 @@ describe('createWardrobePanelOptions', () => {
     ]);
   });
 
+  it('hides approved production items without production layer parts', () => {
+    const manifest: WardrobeManifest = {
+      ...createSlotManifest(['top']),
+      items: [
+        {
+          id: 'empty-approved-top',
+          slot: 'top',
+          label: '空素材上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          parts: [],
+        },
+        {
+          id: 'unsafe-approved-top',
+          slot: 'top',
+          label: '非生产路径上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          parts: [
+            {
+              id: 'front',
+              role: 'front',
+              drawOrder: 500,
+              anchorSetId: 'top-template',
+              fitMaskId: 'top-fit',
+              imagePattern: '/live2d/study-companion/layers-imagegen/top/unsafe/q-companion-{pose}.png',
+            },
+          ],
+        },
+      ],
+    };
+
+    const [topGroup] = createWardrobePanelOptions(manifest);
+
+    expect(topGroup?.options).toEqual([]);
+  });
+
   it('hides blocked production-png items from user-facing options', () => {
     const manifest: WardrobeManifest = {
       ...createSlotManifest(['top']),
@@ -114,7 +162,16 @@ describe('createWardrobePanelOptions', () => {
           sourceMode: 'production-png',
           approvalStatus: 'approved',
           approvedForMixAndMatch: true,
-          parts: [],
+          parts: [
+            {
+              id: 'front',
+              role: 'front',
+              drawOrder: 500,
+              anchorSetId: 'top-template',
+              fitMaskId: 'top-fit',
+              imagePattern: PRODUCTION_LAYER_PATH_PREFIX + 'top/approved-top/q-companion-{pose}.png',
+            },
+          ],
         },
         {
           id: 'blocked-top',
@@ -175,7 +232,16 @@ describe('createWardrobePanelOptions', () => {
           sourceMode: 'production-png',
           approvalStatus: 'approved',
           approvedForMixAndMatch: true,
-          parts: [],
+          parts: [
+            {
+              id: 'front',
+              role: 'front',
+              drawOrder: 500,
+              anchorSetId: 'top-template',
+              fitMaskId: 'top-fit',
+              imagePattern: PRODUCTION_LAYER_PATH_PREFIX + 'top/approved-top/q-companion-{pose}.png',
+            },
+          ],
         },
         {
           id: 'reviewing-top',

@@ -119,6 +119,16 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
       errors.push(`${formatItemName(item)} blocked production placeholder must set approvedForMixAndMatch to false`);
     }
 
+    if (item.sourceMode === IMAGEGEN_SOURCE_MODE) {
+      if (item.approvedForMixAndMatch === true) {
+        errors.push(`${formatItemName(item)} imagegen-layer items must set approvedForMixAndMatch to false`);
+      }
+
+      if (item.approvalStatus === APPROVED_APPROVAL_STATUS) {
+        errors.push(`${formatItemName(item)} imagegen-layer items must not use approved approvalStatus`);
+      }
+    }
+
     if (item.blockedReason !== undefined && !isNonEmptyString(item.blockedReason)) {
       errors.push(`${formatItemName(item)} blockedReason must be a non-empty string`);
     }

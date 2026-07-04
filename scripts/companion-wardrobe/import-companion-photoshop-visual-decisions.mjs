@@ -129,7 +129,7 @@ function createEvidenceItemFromPhotoshopDecision({
     notes: createDecisionNotes(decision),
     photoshopDecisionPath: normalizeProjectRelativePath(projectRoot, decisionPath),
     photoshopFitAfterPath: decision.fitAfterPath ?? null,
-    photoshopProcessedLayerDirectory: decision.processedLayerDirectory ?? null,
+    photoshopProcessedLayerDirectory: finalDecision === PASS_DECISION ? decision.processedLayerDirectory ?? null : null,
   };
 }
 

@@ -149,6 +149,8 @@ const COMPANION_WARDROBE_MANIFEST_URL = '/live2d/study-companion/wardrobe-manife
 const COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS: readonly CompanionWardrobeLayerSlotId[] = ['top', 'bottom', 'legwear', 'shoes'];
 const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';
 const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';
+const COMPANION_WARDROBE_PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';
+const COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION = '套装分层素材还没有通过生产验收。';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
 const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
 const COMPANION_FEEDBACK_MOTION_DURATION_MS = 3_200;
@@ -773,8 +775,8 @@ export function Live2DStudyCompanion({
     [selectedWardrobe],
   );
   const companionWardrobePanelPresets = useMemo(
-    () => createCompanionWardrobePanelPresets(companionBondState.affectionLevel),
-    [companionBondState.affectionLevel],
+    () => createCompanionWardrobePanelPresets(companionBondState.affectionLevel, wardrobeManifest),
+    [companionBondState.affectionLevel, wardrobeManifest],
   );
   const companionWardrobePanelSlots = useMemo(
     () => createCompanionWardrobePanelSlots(wardrobeManifest),
@@ -830,10 +832,14 @@ export function Live2DStudyCompanion({
   );
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
-    : companionFallbackImagePath;
+    : selectedOutfit.type === 'layered'
+      ? companionBaseLayerImagePath
+      : companionFallbackImagePath;
   const companionImageFallbackPaths = selectedOutfit.type === 'static'
     ? createCompanionImageFallbackPaths(selectedOutfit, companionPose)
-    : createCompanionImageFallbackPaths(DEFAULT_COMPANION_OUTFIT, companionPose);
+    : selectedOutfit.type === 'layered'
+      ? [companionBaseLayerImagePath]
+      : createCompanionImageFallbackPaths(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionMessage = companionSettings.dialog
     ? transientDialog?.text ?? createCompanionMessage(dialogContext)
     : '';
@@ -1198,6 +1204,10 @@ export function Live2DStudyCompanion({
       showCompanionDialogText(createCompanionWardrobePresetUnlockMessage(wardrobePreset));
       return;
     }
+    if (!isCompanionWardrobePresetProductionReady(wardrobePreset, wardrobeManifest)) {
+      showCompanionDialogText(COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION);
+      return;
+    }
 
     setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
     setSelectedWardrobe({ ...wardrobePreset.selection });
@@ -1525,17 +1535,37 @@ function createCompanionWardrobeManifestImagePatterns(
     const selectedItem = manifest.items.find((wardrobeItem) =>
       wardrobeItem.slot === selectedSlot && wardrobeItem.id === selectedItemId,
     );
-    if (
-      !selectedItem
-      || selectedItem.sourceMode !== COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE
-      || selectedItem.approvalStatus !== COMPANION_WARDROBE_APPROVED_STATUS
-      || selectedItem.approvedForMixAndMatch !== true
-    ) {
+    if (!isCompanionWardrobeProductionLayerItem(selectedItem)) {
       return [];
     }
 
     return selectedItem.parts.flatMap((part) => (part.imagePattern ? [part.imagePattern] : []));
   });
+}
+
+function isCompanionWardrobeProductionLayerItem(
+  selectedItem: WardrobeManifest['items'][number] | undefined,
+): selectedItem is WardrobeManifest['items'][number] {
+  if (
+    !selectedItem
+    || selectedItem.sourceMode !== COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE
+    || selectedItem.approvalStatus !== COMPANION_WARDROBE_APPROVED_STATUS
+    || selectedItem.approvedForMixAndMatch !== true
+    || !hasOnlyCompanionWardrobeProductionLayerParts(selectedItem)
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
+function hasOnlyCompanionWardrobeProductionLayerParts(wardrobeItem: WardrobeManifest['items'][number]): boolean {
+  return (
+    wardrobeItem.parts.length > 0 &&
+    wardrobeItem.parts.every((part) =>
+      part.imagePattern?.startsWith(COMPANION_WARDROBE_PRODUCTION_LAYER_PATH_PREFIX) === true,
+    )
+  );
 }
 
 function hasCompleteCompanionWardrobeRenderPlan(
@@ -1629,7 +1659,10 @@ function resolveCompanionWardrobePresetId(selection: CompanionWardrobeSelection)
   return matchingPreset?.id ?? CUSTOM_COMPANION_WARDROBE_PRESET_ID;
 }
 
-function createCompanionWardrobePanelPresets(affectionLevel: number): ManifestWardrobePanelPreset[] {
+function createCompanionWardrobePanelPresets(
+  affectionLevel: number,
+  manifest: WardrobeManifest | null,
+): ManifestWardrobePanelPreset[] {
   return [
     {
       id: CUSTOM_COMPANION_WARDROBE_PRESET_ID,
@@ -1637,16 +1670,39 @@ function createCompanionWardrobePanelPresets(affectionLevel: number): ManifestWa
       description: '保留当前手动拆件搭配',
       status: 'approved',
     },
-    ...COMPANION_WARDROBE_PRESETS.map((preset) => ({
-      id: preset.id,
-      label: preset.label,
-      description: isCompanionWardrobePresetUnlocked(preset, affectionLevel)
-        ? preset.description
-        : preset.unlockHint,
-      status: isCompanionWardrobePresetUnlocked(preset, affectionLevel) ? 'approved' : 'blocked',
-      selection: preset.selection,
-    })),
+    ...COMPANION_WARDROBE_PRESETS.map((preset) => {
+      const isUnlocked = isCompanionWardrobePresetUnlocked(preset, affectionLevel);
+      const isProductionReady = isCompanionWardrobePresetProductionReady(preset, manifest);
+      return {
+        id: preset.id,
+        label: preset.label,
+        description: !isUnlocked
+          ? preset.unlockHint
+          : isProductionReady
+            ? preset.description
+            : COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION,
+        status: isUnlocked && isProductionReady ? 'approved' : 'blocked',
+        selection: preset.selection,
+      };
+    }),
   ];
+}
+
+function isCompanionWardrobePresetProductionReady(
+  preset: CompanionWardrobePreset,
+  manifest: WardrobeManifest | null,
+): boolean {
+  if (!manifest) {
+    return false;
+  }
+
+  return COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS.every((requiredSlotId) => {
+    const selectedItemId = preset.selection[requiredSlotId];
+    const selectedItem = manifest.items.find((wardrobeItem) =>
+      wardrobeItem.slot === requiredSlotId && wardrobeItem.id === selectedItemId,
+    );
+    return isCompanionWardrobeProductionLayerItem(selectedItem);
+  });
 }
 
 function createCompanionWardrobePanelSlots(manifest: WardrobeManifest | null): ManifestWardrobePanelSlot[] {

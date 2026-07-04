@@ -57,7 +57,7 @@ export function createCompanionPhotoshopVisualDecision({
       filePath: photoshopResultPath,
     }),
     fitAfterPath: null,
-    processedLayerDirectory,
+    processedLayerDirectory: decision === PASS_STATUS ? processedLayerDirectory : null,
     reviewEvidence,
     strictVisualTransformTolerance: {
       maxScalePercent: MAX_STRICT_VISUAL_SCALE_PERCENT,

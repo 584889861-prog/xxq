@@ -7,6 +7,7 @@ import type {
 
 const PRODUCTION_PNG_SOURCE_MODE: WardrobeSourceMode = 'production-png';
 const APPROVED_APPROVAL_STATUS: WardrobeApprovalStatus = 'approved';
+const PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';
 
 export const WARDROBE_PANEL_SUPPORTED_SLOT_IDS = [
   'hair',
@@ -121,7 +122,15 @@ function isWardrobeItemVisibleInPanel(wardrobeItem: WardrobeItemDefinition): boo
   return (
     wardrobeItem.approvalStatus === APPROVED_APPROVAL_STATUS &&
     wardrobeItem.sourceMode === PRODUCTION_PNG_SOURCE_MODE &&
-    wardrobeItem.approvedForMixAndMatch === true
+    wardrobeItem.approvedForMixAndMatch === true &&
+    hasOnlyProductionLayerParts(wardrobeItem)
+  );
+}
+
+function hasOnlyProductionLayerParts(wardrobeItem: WardrobeItemDefinition): boolean {
+  return (
+    wardrobeItem.parts.length > 0 &&
+    wardrobeItem.parts.every((part) => part.imagePattern?.startsWith(PRODUCTION_LAYER_PATH_PREFIX) === true)
   );
 }
 

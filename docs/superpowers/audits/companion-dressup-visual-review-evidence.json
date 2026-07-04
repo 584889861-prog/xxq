@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T07:30:49.824Z",
+  "generatedAt": "2026-07-04T09:11:15.184Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
   "totalEvidenceItemCount": 26,
@@ -392,7 +392,7 @@
       "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 129.304% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -4px x -46.5px.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 133.9623% x 127.5304%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate -9px x -35px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -15.5px x -45.5px.\nP1 idle: body-action-fit failed: shoulder width and neckline sit above the body; sleeve openings do not wrap the idle arms.\nP1 correct: body-action-fit failed: raised-arm sleeve and shoulder seam detach from the torso; cuff floats outside the arm anchor.\nP1 cheer: body-action-fit failed: raised-left-arm sleeve is detached; neckline and bodice flatten over the chest action.\nP1 thinking: body-action-fit failed: hand-to-mouth pose is hidden by an oversized collar and sleeve; right sleeve drifts from the arm.\nP1 all: source layer is extracted from a full outfit and requires coordinate repair; regenerate native slot-only layers from exact pose base references.",
       "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
       "photoshopFitAfterPath": null,
-      "photoshopProcessedLayerDirectory": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/processed-layers"
+      "photoshopProcessedLayerDirectory": null
     },
     {
       "itemId": "retro-gym-sport",
@@ -447,15 +447,10 @@
     {
       "itemId": "school-q",
       "finalDecision": "rejected-regenerate",
-      "reviewer": "Codex visual review",
-      "reviewedAt": "2026-07-03T18:02:06.822Z",
-      "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-contact-sheet.png",
-      "browserScreenshots": {
-        "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1920x1080.png",
-        "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1366x768.png",
-        "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-390x844.png",
-        "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-414x896.png"
-      },
+      "reviewer": "Codex Photoshop Workbench",
+      "reviewedAt": "2026-07-04T09:08:45.248Z",
+      "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-cheer-overlay.png",
+      "browserScreenshots": {},
       "checks": {
         "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
         "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
@@ -466,10 +461,14 @@
         "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
       },
       "rejectionReasons": [
-        "P1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt",
-        "P2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body"
+        "cheer:body-action-fit failed: raised-left-arm sleeve remains static and detached from the cheer arm direction after Photoshop overlay.",
+        "idle:garment-proportion mismatch: shoulder width and sleeve volume remain oversized against the idle base body after Photoshop overlay.",
+        "all:Photoshop transform is review evidence only; do not promote school-q until regenerated native pose-fit transparent top layers match the exact base body actions."
       ],
-      "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt\nP2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body"
+      "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 cheer: body-action-fit failed: raised-left-arm sleeve remains static and detached from the cheer arm direction after Photoshop overlay.\nP2 idle: garment-proportion mismatch: shoulder width and sleeve volume remain oversized against the idle base body after Photoshop overlay.\nP1 all: Photoshop transform is review evidence only; do not promote school-q until regenerated native pose-fit transparent top layers match the exact base body actions.",
+      "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json",
+      "photoshopFitAfterPath": null,
+      "photoshopProcessedLayerDirectory": null
     },
     {
       "itemId": "sport-buruma",
@@ -642,10 +641,11 @@
       "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer"
     }
   ],
-  "importedPhotoshopDecisionCount": 2,
+  "importedPhotoshopDecisionCount": 3,
   "importedPhotoshopDecisionPaths": [
     "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json"
+    "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
+    "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json"
   ],
   "productionIntakeItemIds": [
     "black-choker",

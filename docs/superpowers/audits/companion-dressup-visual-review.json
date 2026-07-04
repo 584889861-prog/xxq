@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-04T07:30:49.989Z",
-  "sourceQueueGeneratedAt": "2026-07-04T07:08:54.550Z",
+  "generatedAt": "2026-07-04T09:11:15.587Z",
+  "sourceQueueGeneratedAt": "2026-07-04T08:19:19.499Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 44,
   "passItemCount": 18,
@@ -796,16 +796,11 @@
       "slot": null,
       "reviewId": null,
       "label": "school-q",
-      "reviewer": "Codex visual review",
-      "reviewedAt": "2026-07-03T18:02:06.822Z",
+      "reviewer": "Codex Photoshop Workbench",
+      "reviewedAt": "2026-07-04T09:08:45.248Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-school-q-candidate-viewport-414x896.png"
-        },
+        "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-cheer-overlay.png",
+        "browserScreenshots": {},
         "checks": {
           "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
           "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
@@ -815,15 +810,16 @@
           "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
           "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
         },
-        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt\nP2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body",
+        "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 cheer: body-action-fit failed: raised-left-arm sleeve remains static and detached from the cheer arm direction after Photoshop overlay.\nP2 idle: garment-proportion mismatch: shoulder width and sleeve volume remain oversized against the idle base body after Photoshop overlay.\nP1 all: Photoshop transform is review evidence only; do not promote school-q until regenerated native pose-fit transparent top layers match the exact base body actions.",
         "psLayerComparison": null,
-        "photoshopDecisionPath": null
+        "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json"
       },
       "status": "rejected-regenerate",
       "finalDecision": "rejected-regenerate",
       "blockers": [
-        "P1 body-action-fit: cheer raised-left-arm body action is not matched by the sleeve shape; garment remains static and leaves the raised arm visually detached from the shirt",
-        "P2 body-action-fit: idle shirt passes bbox and alpha checks after Photoshop scaling, but sleeve volume and shoulder width remain oversized against the base body"
+        "cheer:body-action-fit failed: raised-left-arm sleeve remains static and detached from the cheer arm direction after Photoshop overlay.",
+        "idle:garment-proportion mismatch: shoulder width and sleeve volume remain oversized against the idle base body after Photoshop overlay.",
+        "all:Photoshop transform is review evidence only; do not promote school-q until regenerated native pose-fit transparent top layers match the exact base body actions."
       ],
       "productionApprovalAllowed": false
     },

@@ -126,6 +126,48 @@ test('allows draft production items to reference imagegen paths without approvin
   assert.equal(validationResult.summary.approvedItemCount, 0);
 });
 
+test('rejects imagegen draft items marked as mix-and-match approved', async () => {
+  const manifest = createApprovedV2ProductionManifest({
+    item: {
+      id: 'draft-school-q',
+      sourceMode: 'imagegen-layer',
+      approvalStatus: 'draft',
+      approvedForMixAndMatch: true,
+    },
+    part: {
+      imagePattern: IMAGEGEN_LAYER_PATTERN,
+    },
+  });
+
+  const validationResult = await validateCompanionWardrobeManifest(manifest, {
+    assetRootOverride: PRODUCTION_LAYER_ASSET_ROOT_OVERRIDE,
+  });
+  const errorOutput = validationResult.errors.join('\n');
+
+  assert.match(errorOutput, /imagegen-layer items must set approvedForMixAndMatch to false/u);
+});
+
+test('rejects imagegen draft items with approved status', async () => {
+  const manifest = createApprovedV2ProductionManifest({
+    item: {
+      id: 'draft-school-q',
+      sourceMode: 'imagegen-layer',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: false,
+    },
+    part: {
+      imagePattern: IMAGEGEN_LAYER_PATTERN,
+    },
+  });
+
+  const validationResult = await validateCompanionWardrobeManifest(manifest, {
+    assetRootOverride: PRODUCTION_LAYER_ASSET_ROOT_OVERRIDE,
+  });
+  const errorOutput = validationResult.errors.join('\n');
+
+  assert.match(errorOutput, /imagegen-layer items must not use approved approvalStatus/u);
+});
+
 test('accepts blocked production placeholders without PNG files as warnings', async () => {
   const manifest = createApprovedV2ProductionManifest({
     item: {

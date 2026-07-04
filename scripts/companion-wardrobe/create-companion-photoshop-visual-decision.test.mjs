@@ -71,10 +71,7 @@ test('rejects clamped Photoshop fit output instead of treating fit pass as visua
     decision.photoshopResultPath,
     'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-fit-workbench-result.json',
   );
-  assert.equal(
-    decision.processedLayerDirectory,
-    'docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/processed-layers',
-  );
+  assert.equal(decision.processedLayerDirectory, null);
   assert.match(
     decision.blockingFindings.map((finding) => finding.finding).join('\n'),
     /clamped scale|exceeds strict visual tolerance/u,

@@ -23,6 +23,13 @@ const DEFAULT_VISUAL_QUEUE_PATH = path.join(
   'audits',
   'companion-dressup-visual-review-queue.json',
 );
+const DEFAULT_VISUAL_EVIDENCE_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-visual-review-evidence.json',
+);
 const DEFAULT_OUTPUT_ROOT = path.join(
   PROJECT_ROOT,
   'docs',
@@ -48,6 +55,8 @@ const REVIEW_DIRECTORY_NAME = 'review';
 const PROCESSED_LAYER_DIRECTORY_NAME = 'processed-layers';
 const PSD_DIRECTORY_NAME = 'psd';
 const LAYER_DIRECTORY_NAME = 'layers';
+const EVIDENCE_RECHECK_STATUS = 'evidence-recheck';
+const EVIDENCE_RECHECK_SOURCE = 'recheck-from-visual-evidence';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const SCALE_RATIO_MINIMUM = 0.72;
@@ -72,14 +81,18 @@ async function runCli() {
   const cliOptions = parseCliOptions(process.argv.slice(2));
   const manifestPath = resolveProjectInputPath(cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH);
   const visualQueuePath = resolveProjectInputPath(cliOptions.visualQueuePath ?? DEFAULT_VISUAL_QUEUE_PATH);
+  const visualEvidencePath = resolveProjectInputPath(cliOptions.visualEvidencePath ?? DEFAULT_VISUAL_EVIDENCE_PATH);
   const outputRoot = resolveProjectInputPath(cliOptions.outputRoot ?? DEFAULT_OUTPUT_ROOT);
   const requestedPhotoshopLayerRoot = cliOptions.photoshopLayerRoot
     ? resolveProjectInputPath(cliOptions.photoshopLayerRoot)
     : null;
   const manifest = await readJsonFile(manifestPath);
   const visualQueue = await readJsonFile(visualQueuePath);
+  const visualEvidence = await readJsonFile(visualEvidencePath);
   const selectedQueueItem = selectVisualQueueItem({
     visualQueue,
+    visualEvidence,
+    manifest,
     itemId: cliOptions.itemId,
     slot: cliOptions.slot,
   });
@@ -155,7 +168,13 @@ async function readJsonFile(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
 }
 
-function selectVisualQueueItem({ visualQueue, itemId, slot }) {
+function selectVisualQueueItem({
+  visualQueue,
+  visualEvidence = { items: [] },
+  manifest = { items: [] },
+  itemId,
+  slot,
+}) {
   const visualQueueItems = visualQueue.items ?? visualQueue.queue ?? [];
   const matchingItems = visualQueueItems.filter((visualQueueItem) => {
     if (itemId && visualQueueItem.itemId !== itemId) {
@@ -170,6 +189,17 @@ function selectVisualQueueItem({ visualQueue, itemId, slot }) {
   });
 
   if (matchingItems.length === 0) {
+    const evidenceQueueItem = createVisualQueueItemFromEvidence({
+      visualEvidence,
+      manifest,
+      itemId,
+      slot,
+    });
+
+    if (evidenceQueueItem) {
+      return evidenceQueueItem;
+    }
+
     throw new Error(`no visual review queue item matched item=${itemId ?? '*'} slot=${slot ?? '*'}`);
   }
 
@@ -178,6 +208,84 @@ function selectVisualQueueItem({ visualQueue, itemId, slot }) {
   }
 
   return matchingItems[0];
+}
+
+function createVisualQueueItemFromEvidence({
+  visualEvidence,
+  manifest,
+  itemId,
+  slot,
+}) {
+  if (!itemId || !slot) {
+    return null;
+  }
+
+  const evidenceItem = (visualEvidence.items ?? []).find((candidateItem) => candidateItem.itemId === itemId);
+  const manifestItem = manifest.items?.find((candidateItem) => candidateItem.id === itemId && candidateItem.slot === slot);
+
+  if (!evidenceItem || !manifestItem) {
+    return null;
+  }
+
+  const sourceImagePattern = manifestItem.parts
+    ?.map((part) => part.imagePattern)
+    .find((imagePattern) => typeof imagePattern === 'string');
+
+  if (typeof sourceImagePattern !== 'string') {
+    throw new Error(`manifest item ${slot}/${itemId} has no imagePattern`);
+  }
+
+  return {
+    reviewId: `${slot}-${itemId}-visual-evidence-recheck`,
+    itemId,
+    slot,
+    label: manifestItem.label ?? evidenceItem.label ?? itemId,
+    status: EVIDENCE_RECHECK_STATUS,
+    approvedForProduction: false,
+    sourceReadinessState: EVIDENCE_RECHECK_SOURCE,
+    blockers: normalizeEvidenceBlockers(evidenceItem),
+    poses: REQUIRED_POSES,
+    viewports: [],
+    imagePaths: createPoseImagePaths(sourceImagePattern),
+    checks: normalizeEvidenceCheckNames(evidenceItem.checks),
+    evidenceRequired: {
+      photoshopWorkbench: true,
+      reviewer: true,
+    },
+  };
+}
+
+function normalizeEvidenceBlockers(evidenceItem) {
+  if (Array.isArray(evidenceItem.rejectionReasons)) {
+    return evidenceItem.rejectionReasons;
+  }
+
+  if (Array.isArray(evidenceItem.blockers)) {
+    return evidenceItem.blockers;
+  }
+
+  return [];
+}
+
+function normalizeEvidenceCheckNames(checks) {
+  if (Array.isArray(checks)) {
+    return checks.filter((checkName) => typeof checkName === 'string' && checkName.length > 0);
+  }
+
+  if (checks && typeof checks === 'object') {
+    return Object.keys(checks);
+  }
+
+  return [];
+}
+
+function createPoseImagePaths(imagePattern) {
+  return Object.fromEntries(
+    REQUIRED_POSES.map((pose) => [
+      pose,
+      imagePattern.replace('{pose}', pose),
+    ]),
+  );
 }
 
 function selectManifestItem({ manifest, itemId, slot }) {
@@ -834,6 +942,8 @@ function parseCliOptions(args) {
       options.manifestPath = argumentValue;
     } else if (argumentName === '--visual-queue') {
       options.visualQueuePath = argumentValue;
+    } else if (argumentName === '--visual-evidence') {
+      options.visualEvidencePath = argumentValue;
     } else if (argumentName === '--out-dir') {
       options.outputRoot = argumentValue;
     } else if (argumentName === '--photoshop-layer-root') {
@@ -906,6 +1016,7 @@ export {
   resolvePhotoshopLayerOutputDirectory,
   createTopTargetBounds,
   createPhotoshopJsx,
+  selectVisualQueueItem,
   parseCliOptions,
   SUCCESS_EXIT_CODE,
   FAILURE_EXIT_CODE,

@@ -44,7 +44,8 @@ test('routes visually rejected fit-passed items back to regeneration', () => {
 
   assert.equal(result.status, 'blocked');
   assert.equal(result.nextState, 'rejected-regenerate');
-  assert.equal(result.fitGateStatus, 'pass');
+  assert.equal(result.fitGateStatus, 'rejected-regenerate');
+  assert.equal(result.pixelFitGateStatus, 'pass');
   assert.equal(result.fitStatus, 'rejected-regenerate');
   assert.match(result.blockers.join('\n'), /visual-review-rejected-regenerate/u);
 });

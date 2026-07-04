@@ -91,7 +91,7 @@ test('refreshes Photoshop decisions for evidence entries no longer in the pendin
   assert.equal(report.importedPhotoshopDecisionCount, 1);
   assert.equal(
     schoolEvidence.photoshopProcessedLayerDirectory,
-    'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/processed-layers',
+    null,
   );
   assert.equal(
     schoolEvidence.checks['body-action-fit: four poses match the current body silhouette and action anchors'],
