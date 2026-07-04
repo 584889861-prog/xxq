@@ -17,6 +17,10 @@ import { loadWardrobeManifest } from './live2d-companion/wardrobe/manifestLoader
 import { createWardrobePanelOptions } from './live2d-companion/wardrobe/panelOptions';
 import { createWardrobePreloadQueue } from './live2d-companion/wardrobe/preload';
 import { createWardrobeRenderPlan } from './live2d-companion/wardrobe/renderPlan';
+import {
+  createNextWardrobeSelectionFromPanelSlots,
+  normalizeWardrobeSelectionFromPanelSlots,
+} from './live2d-companion/wardrobe/selection';
 import type { WardrobeManifest } from './live2d-companion/wardrobe/types';
 import {
   COMPANION_ACTIONS,
@@ -702,6 +706,7 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
   },
 ];
 const COMPANION_EMPTY_LAYER_OPTION_IDS = new Set(['none', 'no-legwear', 'bare-legs', 'no-shoes']);
+const COMPANION_WARDROBE_OPTION_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const COMPANION_IMAGE_ALT = '原创 Q 版学习看板娘';
 
 export function Live2DStudyCompanion({
@@ -782,6 +787,21 @@ export function Live2DStudyCompanion({
     () => createCompanionWardrobePanelSlots(wardrobeManifest),
     [wardrobeManifest],
   );
+  useEffect(() => {
+    setSelectedWardrobe((currentSelection) => {
+      const normalizedSelection = normalizeWardrobeSelectionFromPanelSlots({
+        value: currentSelection,
+        panelSlots: companionWardrobePanelSlots,
+        fallbackSelection: createCompanionWardrobePanelFallbackSelection(
+          currentSelection,
+          companionWardrobePanelSlots,
+        ),
+      });
+      return isSameCompanionWardrobeSelection(currentSelection, normalizedSelection)
+        ? currentSelection
+        : normalizedSelection;
+    });
+  }, [companionWardrobePanelSlots]);
   const companionWardrobeCompatibilityRules = useMemo(
     () => createCompanionWardrobeCompatibilityRules(wardrobeManifest),
     [wardrobeManifest],
@@ -1184,7 +1204,12 @@ export function Live2DStudyCompanion({
     }
 
     setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
-    setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
+    setSelectedWardrobe((currentSelection) => createNextWardrobeSelectionFromPanelSlots({
+      currentSelection,
+      slotId,
+      optionId,
+      panelSlots: companionWardrobePanelSlots,
+    }));
   }
 
   function handleWardrobePanelSlotChange(slotId: string, optionId: string): void {
@@ -1804,6 +1829,19 @@ function mergeCompanionWardrobePanelOptions(
   });
 }
 
+function createCompanionWardrobePanelFallbackSelection(
+  currentSelection: CompanionWardrobeSelection,
+  panelSlots: readonly ManifestWardrobePanelSlot[],
+): CompanionWardrobeSelection {
+  const fallbackSelection = { ...currentSelection };
+  for (const panelSlot of panelSlots) {
+    if (isCompanionWardrobeSelectionSlotId(panelSlot.id)) {
+      fallbackSelection[panelSlot.id] = DEFAULT_COMPANION_WARDROBE_SELECTION[panelSlot.id];
+    }
+  }
+  return fallbackSelection;
+}
+
 function createCompanionWardrobeCompatibilityRules(
   manifest: WardrobeManifest | null,
 ): Record<string, WardrobeSelectionCompatibilityRule> {
@@ -1937,30 +1975,6 @@ function isSameCompanionWardrobeSelection(
   return COMPANION_WARDROBE_SLOTS.every((slot) => leftSelection[slot.id] === rightSelection[slot.id]);
 }
 
-function createNextWardrobeSelection(
-  currentSelection: CompanionWardrobeSelection,
-  slotId: CompanionWardrobeSlotId,
-  optionId: string,
-): CompanionWardrobeSelection {
-  if (!hasCompanionWardrobeOption(slotId, optionId)) {
-    return currentSelection;
-  }
-
-  if (slotId !== 'top') {
-    return {
-      ...currentSelection,
-      [slotId]: optionId,
-    };
-  }
-
-  const topOption = resolveCompanionWardrobeTopOption(optionId);
-
-  return {
-    ...currentSelection,
-    top: topOption.id,
-  };
-}
-
 function resolveCompanionWardrobeTopOption(optionId: string): CompanionWardrobeTopOption {
   return COMPANION_WARDROBE_TOP_OPTIONS.find((option) => option.id === optionId)
     ?? DEFAULT_COMPANION_WARDROBE_TOP_OPTION;
@@ -1977,11 +1991,6 @@ function resolveCompanionWardrobeOption(slotId: CompanionWardrobeSlotId, optionI
   return slot?.options.find((option) => option.id === optionId) ?? fallbackOption;
 }
 
-function hasCompanionWardrobeOption(slotId: CompanionWardrobeSlotId, optionId: string): boolean {
-  const slot = COMPANION_WARDROBE_SLOTS.find((candidateSlot) => candidateSlot.id === slotId);
-  return Boolean(slot?.options.some((option) => option.id === optionId));
-}
-
 function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeSelection {
   if (!value || typeof value !== 'object') {
     return DEFAULT_COMPANION_WARDROBE_SELECTION;
@@ -1990,7 +1999,7 @@ function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeS
   const storedSelection = value as Partial<Record<CompanionWardrobeSlotId, unknown>>;
   return COMPANION_WARDROBE_SLOTS.reduce<CompanionWardrobeSelection>((selection, slot) => {
     const optionId = storedSelection[slot.id];
-    if (typeof optionId === 'string' && hasCompanionWardrobeOption(slot.id, optionId)) {
+    if (isCompanionWardrobeStoredOptionId(optionId)) {
       return {
         ...selection,
         [slot.id]: optionId,
@@ -1998,6 +2007,10 @@ function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeS
     }
     return selection;
   }, DEFAULT_COMPANION_WARDROBE_SELECTION);
+}
+
+function isCompanionWardrobeStoredOptionId(value: unknown): value is string {
+  return typeof value === 'string' && COMPANION_WARDROBE_OPTION_ID_PATTERN.test(value);
 }
 
 function normalizeCompanionSettings(value: unknown): CompanionSettings {
