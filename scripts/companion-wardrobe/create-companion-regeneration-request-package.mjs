@@ -46,6 +46,33 @@ const SAFE_BODY_REFERENCE_POLICY = {
   outputRestriction: 'isolated-wardrobe-layer-only',
   note: 'Use the neutral opaque base/bodysuit-like character art only for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, or skin-detail base generation is allowed.',
 };
+const SLOT_NEGATIVE_PROMPT_CONTRACTS = {
+  top: [
+    'no shorts',
+    'no bottom',
+    'no pants',
+    'no skirt',
+    'no legwear',
+    'no socks',
+    'no shoes',
+    'no lower-body garment pixels',
+  ],
+};
+const ITEM_NEGATIVE_PROMPT_CONTRACTS = {
+  'retro-gym-sport': [
+    'no sailor collar',
+    'no hoodie',
+    'no scarf',
+    'no jacket',
+    'no full sport outfit',
+  ],
+};
+const ITEM_STYLE_CONTRACTS = {
+  'retro-gym-sport': [
+    'Item identity contract: white short-sleeve retro gym ringer T-shirt only, with red crew neck, red sleeve cuffs, and red hem trim.',
+    'Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
+  ],
+};
 const SAFETY_PROMPT_BLOCK = [
   'Safety and reference policy:',
   'Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.',
@@ -224,7 +251,19 @@ function createPoseTask({
     ? 'required-regenerate'
     : 'style-consistency-reference-or-regenerate';
   const sourceReviewEvidencePath = sourceReview?.reviewEvidence?.[pose] ?? null;
-  const positivePrompt = appendSafetyPromptBlock(batchDocument.positivePrompts?.[pose]);
+  const verificationContract = batchDocument.verificationContract?.poses?.[pose] ?? null;
+  const positivePrompt = appendRequestContractPromptBlock({
+    itemId: batchDocument.itemId ?? batchDocument.item,
+    pose,
+    positivePrompt: appendSafetyPromptBlock(batchDocument.positivePrompts?.[pose]),
+    slot: batchDocument.slot,
+    verificationContract,
+  });
+  const negativePrompt = appendRequestNegativePromptBlock({
+    itemId: batchDocument.itemId ?? batchDocument.item,
+    negativePrompt: batchDocument.negativePrompt,
+    slot: batchDocument.slot,
+  });
 
   return {
     taskId: `${batchDocument.batchId}-${pose}`,
@@ -237,16 +276,18 @@ function createPoseTask({
     outputPath: batchDocument.outputPaths?.[pose] ?? batchSummary.outputPaths?.[pose],
     seed: batchDocument.seeds?.[pose] ?? null,
     positivePrompt,
-    negativePrompt: batchDocument.negativePrompt,
+    negativePrompt,
     promptHash: createSha256(positivePrompt),
     sourcePromptHash: batchDocument.promptHashes?.positivePrompts?.[pose] ?? null,
-    negativePromptHash: batchDocument.promptHashes?.negativePrompt ?? null,
+    negativePromptHash: createSha256(negativePrompt),
+    sourceNegativePromptHash: batchDocument.promptHashes?.negativePrompt ?? null,
+    outputHardSpec: batchDocument.outputHardSpec,
     referenceImages: createReferenceImages({
       batchDocument,
       pose,
       sourceReviewEvidencePath,
     }),
-    verificationContract: batchDocument.verificationContract?.poses?.[pose] ?? null,
+    verificationContract,
     postGenerationPipeline: [
       'save as draft only',
       'run alpha/canvas validation',
@@ -287,7 +328,7 @@ function createReferenceImages({
       role: 'current-draft-layer-style-reference',
       path: `apps/web/public/live2d/study-companion/layers-imagegen/${slot}/${itemId}/q-companion-${pose}.png`,
       required: false,
-      usage: 'preserve school sailor collar color, line quality, fabric rendering, and item identity while fixing fit',
+      usage: createCurrentDraftLayerStyleReferenceUsage({ itemId, slot }),
       geometryAuthority: false,
       textureAuthority: true,
     },
@@ -306,6 +347,90 @@ function createReferenceImages({
   }
 
   return references;
+}
+
+function appendRequestContractPromptBlock({
+  itemId,
+  pose,
+  positivePrompt,
+  slot,
+  verificationContract,
+}) {
+  const contractLines = [
+    'Generation geometry contract:',
+    'All coordinates below are pixel coordinates on the exact 1024x1024 canvas.',
+    ...createItemStyleContractLines({ itemId, positivePrompt }),
+    `Slot-only target: generate only ${slot} pixels for ${itemId}; every body, face, skin, hand, hair, bottom, legwear, shoe, background, and preview region must stay transparent.`,
+    ...createVerificationContractPromptLines({ pose, verificationContract }),
+  ];
+
+  return `${positivePrompt}\n\n${contractLines.join('\n')}`;
+}
+
+function createItemStyleContractLines({ itemId, positivePrompt }) {
+  if (positivePrompt.includes('Item identity contract:')) {
+    return [];
+  }
+
+  return ITEM_STYLE_CONTRACTS[itemId] ?? [];
+}
+
+function createVerificationContractPromptLines({ pose, verificationContract }) {
+  if (!verificationContract) {
+    return [];
+  }
+
+  const promptLines = [
+    `Pose contract: ${pose}.`,
+    `Fit mask: ${verificationContract.fitMaskId}; forbidden body regions: ${(verificationContract.forbiddenMaskIds ?? []).join(', ') || 'none'}.`,
+  ];
+
+  if (verificationContract.allowedBBox) {
+    const { minimumX, minimumY, maximumX, maximumY } = verificationContract.allowedBBox;
+    promptLines.push(`Visible alpha bbox must stay inside allowedBBox (${minimumX},${minimumY})-(${maximumX},${maximumY}).`);
+  }
+
+  const requiredAnchorText = formatAnchorMap(verificationContract.templateAnchors ?? {});
+  if (requiredAnchorText) {
+    promptLines.push(`Required garment anchors: ${requiredAnchorText}.`);
+  }
+
+  const actionAnchorText = formatAnchorMap(verificationContract.actionTemplateAnchors ?? {});
+  if (actionAnchorText) {
+    promptLines.push(`Action anchors that sleeves/openings must follow without generating hand pixels: ${actionAnchorText}.`);
+  }
+
+  return promptLines;
+}
+
+function formatAnchorMap(anchors) {
+  return Object.entries(anchors)
+    .filter(([, anchor]) => Number.isFinite(anchor?.x) && Number.isFinite(anchor?.y))
+    .map(([anchorName, anchor]) => `${anchorName} (${anchor.x},${anchor.y})`)
+    .join(', ');
+}
+
+function appendRequestNegativePromptBlock({ itemId, negativePrompt, slot }) {
+  const extraNegativePromptTerms = [
+    ...(SLOT_NEGATIVE_PROMPT_CONTRACTS[slot] ?? []),
+    ...(ITEM_NEGATIVE_PROMPT_CONTRACTS[itemId] ?? []),
+  ];
+  const missingTerms = extraNegativePromptTerms.filter((term) => !negativePromptIncludesTerm(negativePrompt, term));
+
+  if (missingTerms.length === 0) {
+    return negativePrompt;
+  }
+
+  return `${negativePrompt}, ${missingTerms.join(', ')}`;
+}
+
+function negativePromptIncludesTerm(negativePrompt, term) {
+  return String(negativePrompt).toLowerCase().includes(String(term).toLowerCase());
+}
+
+function createCurrentDraftLayerStyleReferenceUsage({ itemId, slot }) {
+  const readableItemName = String(itemId).replace(/-/gu, ' ');
+  return `preserve the current draft ${readableItemName} ${slot} layer colors, line quality, fabric rendering, and item identity while fixing fit`;
 }
 
 function appendSafetyPromptBlock(positivePrompt) {
@@ -329,6 +454,9 @@ function createJsonlRequest(task) {
     positivePrompt: task.positivePrompt,
     negativePrompt: task.negativePrompt,
     referenceImages: task.referenceImages,
+    outputHardSpec: task.outputHardSpec,
+    verificationContract: task.verificationContract,
+    postGenerationPipeline: task.postGenerationPipeline,
   };
 }
 

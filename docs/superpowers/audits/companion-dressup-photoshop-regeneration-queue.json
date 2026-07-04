@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-03T15:08:10.341Z",
-  "sourceEvidenceGeneratedAt": "2026-07-03T15:04:26.502Z",
+  "generatedAt": "2026-07-04T05:38:23.798Z",
+  "sourceEvidenceGeneratedAt": "2026-07-04T05:24:16.065Z",
   "stateMachine": [
     "candidate",
     "generated",
@@ -71,9 +71,9 @@
   "retryItems": [
     {
       "slot": "top",
-      "itemId": "school-q",
-      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-school-q-fit-after.json",
-      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json",
+      "itemId": "retro-gym-sport",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
       "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
       "errorCodes": [
         "body-action-fit-failed",
@@ -81,19 +81,27 @@
       ],
       "errorsByPose": {
         "idle": [
+          "body-action-fit-failed",
           "garment-proportion-mismatch"
         ],
-        "correct": [],
-        "cheer": [
+        "correct": [
           "body-action-fit-failed"
         ],
-        "thinking": []
+        "cheer": [
+          "body-action-fit-failed",
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "body-action-fit-failed"
+        ]
       },
       "nextState": "rejected-regenerate",
       "retryAction": "regenerate-with-photoshop-pose-action-reference",
       "rejectionReasons": [
-        "cheer:The raised-left-arm body action is not matched by the sleeve shape; the garment remains a static front-facing top and leaves the raised arm visually detached from the shirt.",
-        "idle:The shirt passes bbox and alpha checks after Photoshop scaling, but the sleeve volume and shoulder width are still oversized against the base body."
+        "correct:body-action-fit failed: raised sleeve cuff and shoulder are detached from the character arm pose; neckline floats above the torso.",
+        "cheer:body-action-fit failed: raised sleeve and garment body are oversized and do not follow the cheer arm direction.",
+        "thinking:body-action-fit failed: hand-to-mouth sleeve opening, neckline, and right sleeve drift away from the thinking body pose.",
+        "idle:garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top without regenerating all four pose-specific layers from exact body references."
       ]
     }
   ]

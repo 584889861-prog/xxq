@@ -1,5 +1,14 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+
+const execFileAsync = promisify(execFile);
+const SCRIPT_PATH = fileURLToPath(new URL('./record-companion-visual-review-decision.mjs', import.meta.url));
+const PROJECT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..', '..');
 
 async function loadVisualDecisionModule() {
   try {
@@ -19,6 +28,7 @@ test('creates complete pass evidence from candidate visual evidence', async () =
     finalDecision: 'pass',
     reviewer: 'Codex visual review',
     reviewedAt: '2026-07-04T02:30:00.000Z',
+    psLayerComparison: 'candidate/pink-skirt-ps-layer-fit-review.png',
   });
 
   assert.equal(evidenceEntry.itemId, 'pink-skirt');
@@ -31,7 +41,78 @@ test('creates complete pass evidence from candidate visual evidence', async () =
     '390x844': 'candidate/pink-skirt-mobile.png',
   });
   assert.deepEqual(Object.values(evidenceEntry.checks), ['pass', 'pass']);
+  assert.equal(evidenceEntry.psLayerComparison, 'candidate/pink-skirt-ps-layer-fit-review.png');
   assert.deepEqual(evidenceEntry.rejectionReasons, []);
+});
+
+test('requires Photoshop layer comparison evidence for pass decisions', async () => {
+  const { createVisualDecisionEvidenceEntry } = await loadVisualDecisionModule();
+
+  assert.throws(
+    () =>
+      createVisualDecisionEvidenceEntry({
+        queue: createQueueFixture(),
+        candidateEvidence: createCandidateEvidenceFixture(),
+        itemId: 'pink-skirt',
+        finalDecision: 'pass',
+        reviewer: 'Codex visual review',
+        reviewedAt: '2026-07-04T02:30:00.000Z',
+      }),
+    /psLayerComparison/u,
+  );
+});
+
+test('rejects blank Photoshop layer comparison evidence for pass decisions', async () => {
+  const { createVisualDecisionEvidenceEntry } = await loadVisualDecisionModule();
+
+  assert.throws(
+    () =>
+      createVisualDecisionEvidenceEntry({
+        queue: createQueueFixture(),
+        candidateEvidence: createCandidateEvidenceFixture(),
+        itemId: 'pink-skirt',
+        finalDecision: 'pass',
+        reviewer: 'Codex visual review',
+        reviewedAt: '2026-07-04T02:30:00.000Z',
+        psLayerComparison: '   ',
+      }),
+    /psLayerComparison/u,
+  );
+});
+
+test('CLI rejects pass decisions without Photoshop layer comparison evidence', async () => {
+  const temporaryRootDirectory = path.join(PROJECT_ROOT, 'tmp');
+  await mkdir(temporaryRootDirectory, { recursive: true });
+  const temporaryDirectory = await mkdtemp(path.join(temporaryRootDirectory, 'companion-visual-decision-'));
+  const queuePath = path.join(temporaryDirectory, 'queue.json');
+  const candidateEvidencePath = path.join(temporaryDirectory, 'candidate-evidence.json');
+  const evidencePath = path.join(temporaryDirectory, 'visual-evidence.json');
+  await mkdir(temporaryDirectory, { recursive: true });
+  await writeFile(queuePath, `${JSON.stringify(createQueueFixture(), null, 2)}\n`, 'utf8');
+  await writeFile(candidateEvidencePath, `${JSON.stringify(createCandidateEvidenceFixture(), null, 2)}\n`, 'utf8');
+
+  await assert.rejects(
+    () =>
+      execFileAsync('node', [
+        SCRIPT_PATH,
+        '--item',
+        'pink-skirt',
+        '--decision',
+        'pass',
+        '--reviewer',
+        'Codex visual review',
+        '--queue',
+        queuePath,
+        '--candidate-evidence',
+        candidateEvidencePath,
+        '--evidence',
+        evidencePath,
+      ]),
+    (error) => {
+      assert.match(`${error.stderr ?? ''}\n${error.stdout ?? ''}\n${error.message ?? ''}`, /psLayerComparison/u);
+      return true;
+    },
+  );
 });
 
 test('creates rejected evidence with reasons and without pass-only viewport requirements', async () => {

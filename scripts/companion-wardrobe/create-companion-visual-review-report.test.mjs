@@ -39,6 +39,7 @@ test('requires reviewer, screenshots, contact sheet, and every check before pass
   assert.equal(report.status, 'pending');
   assert.match(report.items[0].blockers.join('\n'), /reviewed-at-missing/u);
   assert.match(report.items[0].blockers.join('\n'), /contact-sheet-missing/u);
+  assert.match(report.items[0].blockers.join('\n'), /photoshop-layer-comparison-missing/u);
   assert.match(report.items[0].blockers.join('\n'), /browser-screenshot-missing:390x844/u);
 });
 
@@ -55,7 +56,70 @@ test('creates pass visual review items only from complete evidence', () => {
   assert.equal(report.passItemCount, 1);
   assert.equal(report.items[0].status, 'pass');
   assert.deepEqual(report.items[0].blockers, []);
+  assert.equal(report.items[0].evidence.psLayerComparison, 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/ps-layer-fit-review.png');
   assert.equal(report.items[0].productionApprovalAllowed, false);
+});
+
+test('keeps pass visual review pending without Photoshop comparison evidence', () => {
+  const queue = createQueueFixture();
+  const report = createCompanionVisualReviewReport({
+    queue,
+    evidence: {
+      items: [
+        {
+          ...createEvidenceFixture({ queue, finalDecision: 'pass' }),
+          psLayerComparison: null,
+        },
+      ],
+    },
+  });
+
+  assert.equal(report.status, 'pending');
+  assert.equal(report.items[0].status, 'pending');
+  assert.deepEqual(report.items[0].blockers, ['photoshop-layer-comparison-missing']);
+});
+
+test('keeps pass visual review pending when Photoshop comparison evidence is blank', () => {
+  const queue = createQueueFixture();
+  const report = createCompanionVisualReviewReport({
+    queue,
+    evidence: {
+      items: [
+        {
+          ...createEvidenceFixture({ queue, finalDecision: 'pass' }),
+          psLayerComparison: '   ',
+          photoshopDecisionPath: '\t',
+        },
+      ],
+    },
+  });
+
+  assert.equal(report.status, 'pending');
+  assert.equal(report.items[0].status, 'pending');
+  assert.deepEqual(report.items[0].blockers, ['photoshop-layer-comparison-missing']);
+});
+
+test('accepts Photoshop workbench decision path as pass comparison evidence', () => {
+  const queue = createQueueFixture();
+  const report = createCompanionVisualReviewReport({
+    queue,
+    evidence: {
+      items: [
+        {
+          ...createEvidenceFixture({ queue, finalDecision: 'pass' }),
+          psLayerComparison: null,
+          photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+        },
+      ],
+    },
+  });
+
+  assert.equal(report.status, 'pass');
+  assert.equal(report.items[0].status, 'pass');
+  assert.equal(
+    report.items[0].evidence.photoshopDecisionPath,
+    'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+  );
 });
 
 test('turns rejected visual review evidence into regeneration state', () => {
@@ -136,6 +200,7 @@ function createEvidenceFixture({ queue, finalDecision, rejectionReasons = [] }) 
       '390x844': 'mobile.png',
     },
     checks: Object.fromEntries(queue.items[0].checks.map((checkName) => [checkName, 'pass'])),
+    psLayerComparison: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/ps-layer-fit-review.png',
     rejectionReasons,
   };
 }

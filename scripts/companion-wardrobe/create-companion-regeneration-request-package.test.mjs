@@ -96,6 +96,14 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
       new RegExp(`layers-imagegen/${TEST_SLOT}/${TEST_ITEM_ID}(?:/${TEST_PART_ROLE})?/q-companion-${pose}\\.png$`, 'u'),
     );
     assert.equal(
+      referenceImagesByRole['current-draft-layer-style-reference']?.usage,
+      'preserve the current draft school q top layer colors, line quality, fabric rendering, and item identity while fixing fit',
+    );
+    assert.doesNotMatch(
+      referenceImagesByRole['current-draft-layer-style-reference']?.usage ?? '',
+      /school sailor collar/u,
+    );
+    assert.equal(
       referenceImagesByRole['photoshop-overlay-rejection-evidence']?.path,
       `docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-${pose}-overlay.png`,
     );
@@ -128,27 +136,56 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
   assert.deepEqual(missingSafetyBoundaries, []);
 
   for (const task of requestPackage.tasks) {
+    assert.deepEqual(task.outputHardSpec, requestPackage.outputHardSpec);
+    assert.equal(task.verificationContract.fitMaskId, 'top-fit');
+    assert.match(task.positivePrompt, /Generation geometry contract/u);
+    assert.match(task.positivePrompt, /Visible alpha bbox must stay inside allowedBBox \(236,274\)-\(786,755\)/u);
+    assert.match(task.positivePrompt, /Required garment anchors: neck \(512,370\), shoulderLeft \(430,404\), shoulderRight \(590,404\), waist \(512,585\)/u);
+    assert.match(task.positivePrompt, /Action anchors that sleeves\/openings must follow without generating hand pixels: handLeft \(332,612\), handRight \(690,615\)/u);
+    assert.match(task.negativePrompt, /no shorts/u);
+    assert.match(task.negativePrompt, /no shoes/u);
     assert.equal(task.promptHash, `sha256:${createHash('sha256').update(task.positivePrompt).digest('hex')}`);
+    assert.equal(task.negativePromptHash, `sha256:${createHash('sha256').update(task.negativePrompt).digest('hex')}`);
     assert.equal(task.sourcePromptHash, `sha256:${task.pose}`);
+    assert.equal(task.sourceNegativePromptHash, 'sha256:negative');
   }
 });
 
-async function createRequestPackageFromFixture() {
+test('adds retro gym item identity to request prompts without approving generation', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture({
+    itemId: 'retro-gym-sport',
+    sourceReviewRelativePath:
+      'docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json',
+  });
+  const firstTask = requestPackage.tasks[0];
+
+  assert.match(firstTask.positivePrompt, /white short-sleeve retro gym ringer T-shirt only/u);
+  assert.match(firstTask.positivePrompt, /red crew neck, red sleeve cuffs, and red hem trim/u);
+  assert.match(firstTask.negativePrompt, /no sailor collar/u);
+  assert.match(firstTask.negativePrompt, /no full sport outfit/u);
+  assert.equal(requestPackage.execution.status, 'locked');
+  assert.equal(requestPackage.modelConfig.productionWriteAllowed, false);
+});
+
+async function createRequestPackageFromFixture({
+  itemId = TEST_ITEM_ID,
+  sourceReviewRelativePath = TEST_SOURCE_REVIEW_RELATIVE_PATH,
+} = {}) {
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-request-package-'));
   await writeJsonFixture({
     projectRoot: temporaryDirectory,
     relativePath: TEST_BATCH_RELATIVE_PATH,
-    document: createBatchFixture(),
+    document: createBatchFixture({ itemId, sourceReviewRelativePath }),
   });
   await writeJsonFixture({
     projectRoot: temporaryDirectory,
-    relativePath: TEST_SOURCE_REVIEW_RELATIVE_PATH,
-    document: createSourceReviewFixture(),
+    relativePath: sourceReviewRelativePath,
+    document: createSourceReviewFixture({ itemId }),
   });
   await writeJsonFixture({
     projectRoot: temporaryDirectory,
     relativePath: TEST_SOURCE_QUEUE_RELATIVE_PATH,
-    document: createSourceQueueFixture(),
+    document: createSourceQueueFixture({ itemId, sourceReviewRelativePath }),
   });
 
   const result = await createCompanionRegenerationRequestPackages({
@@ -222,15 +259,18 @@ function createLockedExecutionPlanFixture() {
   };
 }
 
-function createBatchFixture() {
+function createBatchFixture({
+  itemId = TEST_ITEM_ID,
+  sourceReviewRelativePath = TEST_SOURCE_REVIEW_RELATIVE_PATH,
+} = {}) {
   return {
     batchId: TEST_BATCH_ID,
     template: {
       reference: 'study-companion-v2/2026-07-03',
     },
     slot: TEST_SLOT,
-    item: TEST_ITEM_ID,
-    itemId: TEST_ITEM_ID,
+    item: itemId,
+    itemId,
     partRole: TEST_PART_ROLE,
     poses: REQUIRED_POSES,
     seeds: {
@@ -239,7 +279,7 @@ function createBatchFixture() {
       cheer: 200002,
       thinking: 200003,
     },
-    outputPaths: createOutputPathsFixture(),
+    outputPaths: createOutputPathsFixture({ itemId }),
     positivePrompts: Object.fromEntries(
       REQUIRED_POSES.map((pose) => [pose, createPositivePromptFixture(pose)]),
     ),
@@ -280,6 +320,23 @@ function createBatchFixture() {
           {
             fitMaskId: 'top-fit',
             requiredTemplateAnchors: ['neck', 'shoulderLeft', 'shoulderRight', 'waist'],
+            templateAnchors: {
+              neck: { x: 512, y: 370 },
+              shoulderLeft: { x: 430, y: 404 },
+              shoulderRight: { x: 590, y: 404 },
+              waist: { x: 512, y: 585 },
+            },
+            actionTemplateAnchors: {
+              handLeft: { x: 332, y: 612 },
+              handRight: { x: 690, y: 615 },
+            },
+            forbiddenMaskIds: ['head', 'handLeft', 'handRight', 'kneeLeft', 'kneeRight'],
+            allowedBBox: {
+              minimumX: 236,
+              minimumY: 274,
+              maximumX: 786,
+              maximumY: 755,
+            },
           },
         ]),
       ),
@@ -295,6 +352,8 @@ function createBatchFixture() {
     regeneration: {
       sourceQueuePath: TEST_SOURCE_QUEUE_RELATIVE_PATH,
       sourceFitFile: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-school-q-fit-after.json',
+      sourceReviewFile: sourceReviewRelativePath,
+      sourceEvidenceFile: TEST_SOURCE_EVIDENCE_RELATIVE_PATH,
       previousErrorCodes: ['body-action-fit-failed', 'garment-proportion-mismatch'],
       retryAction: 'regenerate-with-photoshop-pose-action-reference',
       failedPoses: REQUIRED_REGENERATE_POSES,
@@ -310,11 +369,11 @@ function createBatchFixture() {
   };
 }
 
-function createOutputPathsFixture() {
+function createOutputPathsFixture({ itemId = TEST_ITEM_ID } = {}) {
   return Object.fromEntries(
     REQUIRED_POSES.map((pose) => [
       pose,
-      `apps/web/public/live2d/study-companion/layers-imagegen/${TEST_SLOT}/${TEST_ITEM_ID}/${TEST_PART_ROLE}/q-companion-${pose}.png`,
+      `apps/web/public/live2d/study-companion/layers-imagegen/${TEST_SLOT}/${itemId}/${TEST_PART_ROLE}/q-companion-${pose}.png`,
     ]),
   );
 }
@@ -331,23 +390,26 @@ function createPositivePromptFixture(pose) {
   ].join('\n');
 }
 
-function createSourceQueueFixture() {
+function createSourceQueueFixture({
+  itemId = TEST_ITEM_ID,
+  sourceReviewRelativePath = TEST_SOURCE_REVIEW_RELATIVE_PATH,
+} = {}) {
   return {
     retryItems: [
       {
         slot: TEST_SLOT,
-        itemId: TEST_ITEM_ID,
-        sourceReviewFile: TEST_SOURCE_REVIEW_RELATIVE_PATH,
+        itemId,
+        sourceReviewFile: sourceReviewRelativePath,
         sourceEvidenceFile: TEST_SOURCE_EVIDENCE_RELATIVE_PATH,
       },
     ],
   };
 }
 
-function createSourceReviewFixture() {
+function createSourceReviewFixture({ itemId = TEST_ITEM_ID } = {}) {
   return {
     generatedAt: '2026-07-03T14:58:18.431Z',
-    itemId: TEST_ITEM_ID,
+    itemId,
     slot: TEST_SLOT,
     source: 'photoshop-fit-workbench',
     decision: 'rejected-regenerate',

@@ -41,6 +41,10 @@ test('creates regeneration retry items from Photoshop rejected evidence', async 
   assert.deepEqual(queue.retryItems[0].errorsByPose.cheer, ['body-action-fit-failed']);
   assert.deepEqual(queue.retryItems[0].errorsByPose.idle, ['garment-proportion-mismatch']);
   assert.deepEqual(queue.retryItems[0].errorsByPose.correct, []);
+  assert.deepEqual(queue.retryItems[0].errorsByPose.thinking, [
+    'body-action-fit-failed',
+    'garment-proportion-mismatch',
+  ]);
   assert.deepEqual(queue.retryItems[0].errorCodes, [
     'body-action-fit-failed',
     'garment-proportion-mismatch',
@@ -60,6 +64,11 @@ function createPhotoshopDecisionFixture() {
         pose: 'cheer',
         severity: 'P1',
         finding: 'The raised-left-arm body action is not matched by the sleeve shape.',
+      },
+      {
+        pose: 'thinking',
+        severity: 'P1',
+        finding: 'The sleeve opening is oversized and drifts away from the thinking pose.',
       },
       {
         pose: 'idle',

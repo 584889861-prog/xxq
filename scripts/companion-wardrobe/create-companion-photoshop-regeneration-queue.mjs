@@ -76,14 +76,14 @@ function createRetryItemFromPhotoshopDecision({ evidenceItem, photoshopDecision 
   const errorsByPose = Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, []]));
 
   for (const finding of photoshopDecision.blockingFindings ?? []) {
-    const errorCode = classifyPhotoshopFinding(finding.finding);
+    const errorCodes = classifyPhotoshopFinding(finding.finding);
     const pose = REQUIRED_POSES.includes(finding.pose) ? finding.pose : null;
 
     if (pose) {
-      errorsByPose[pose].push(errorCode);
+      errorsByPose[pose].push(...errorCodes);
     } else {
       for (const requiredPose of REQUIRED_POSES) {
-        errorsByPose[requiredPose].push(errorCode);
+        errorsByPose[requiredPose].push(...errorCodes);
       }
     }
   }
@@ -119,16 +119,17 @@ function createRetryItemFromPhotoshopDecision({ evidenceItem, photoshopDecision 
 
 function classifyPhotoshopFinding(findingText) {
   const normalizedFindingText = String(findingText);
+  const errorCodes = [];
 
-  if (/oversized|proportion|bulky|volume|width|adult catalog/iu.test(normalizedFindingText)) {
-    return GARMENT_PROPORTION_ERROR_CODE;
+  if (/arm|sleeve|cuff|neckline|pose|action|detached|drift|float/iu.test(normalizedFindingText)) {
+    errorCodes.push(BODY_ACTION_FIT_ERROR_CODE);
   }
 
-  if (/arm|sleeve|pose|action|detached/iu.test(normalizedFindingText)) {
-    return BODY_ACTION_FIT_ERROR_CODE;
+  if (/oversized|proportion|bulky|volume|width|adult catalog|loose silhouette/iu.test(normalizedFindingText)) {
+    errorCodes.push(GARMENT_PROPORTION_ERROR_CODE);
   }
 
-  return GARMENT_PROPORTION_ERROR_CODE;
+  return errorCodes.length > 0 ? [...new Set(errorCodes)] : [GARMENT_PROPORTION_ERROR_CODE];
 }
 
 function findBodyActionCheckName(checks) {

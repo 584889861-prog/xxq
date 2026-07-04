@@ -41,6 +41,7 @@ export function createVisualDecisionEvidenceEntry({
   finalDecision,
   reviewer = DEFAULT_REVIEWER,
   reviewedAt = new Date().toISOString(),
+  psLayerComparison = null,
   rejectionReasons = [],
 }) {
   if (!VALID_DECISIONS.has(finalDecision)) {
@@ -61,6 +62,10 @@ export function createVisualDecisionEvidenceEntry({
     throw new Error('at least one rejection reason is required for rejected-regenerate decisions');
   }
 
+  if (finalDecision === PASS_STATUS && !isNonEmptyString(psLayerComparison)) {
+    throw new Error('psLayerComparison is required for pass decisions');
+  }
+
   const checks = finalDecision === PASS_STATUS
     ? Object.fromEntries((queueItem.checks ?? []).map((checkName) => [checkName, PASS_STATUS]))
     : createRejectedChecks({ checks: queueItem.checks ?? [], rejectionReasons });
@@ -73,6 +78,7 @@ export function createVisualDecisionEvidenceEntry({
     contactSheet: candidateEvidenceItem.contactSheet,
     browserScreenshots: { ...(candidateEvidenceItem.browserScreenshots ?? {}) },
     checks,
+    psLayerComparison: finalDecision === PASS_STATUS ? psLayerComparison : null,
     rejectionReasons: finalDecision === REJECTED_REGENERATE_STATUS ? [...rejectionReasons] : [],
     notes: createDecisionNotes({ finalDecision, rejectionReasons }),
   };
@@ -135,6 +141,10 @@ function resolveEvidenceStatus(items) {
   return PASS_STATUS;
 }
 
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
 async function loadJsonFile(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
 }
@@ -188,6 +198,8 @@ function parseCliOptions(args) {
       cliOptions.rejectionReasons.push(argumentValue);
     } else if (argumentName === '--reviewer') {
       cliOptions.reviewer = argumentValue;
+    } else if (argumentName === '--ps-layer-comparison') {
+      cliOptions.psLayerComparison = argumentValue;
     } else if (argumentName === '--queue') {
       cliOptions.queuePath = argumentValue;
     } else if (argumentName === '--candidate-evidence') {
@@ -225,6 +237,7 @@ async function runCli() {
     itemId: cliOptions.itemId,
     finalDecision: cliOptions.finalDecision,
     reviewer: cliOptions.reviewer ?? DEFAULT_REVIEWER,
+    psLayerComparison: cliOptions.psLayerComparison ?? null,
     rejectionReasons: cliOptions.rejectionReasons,
   });
   const evidence = await upsertVisualDecisionEvidenceEntry({ evidencePath, evidenceEntry });

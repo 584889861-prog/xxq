@@ -112,9 +112,30 @@ const RETRY_NOTES_BY_ERROR_CODE = {
   'missing-required-anchor-coverage': 'Attach the asset to the current pose template anchors; the generated layer must visibly cover the required anchor area.',
 };
 
+const SLOT_NEGATIVE_PROMPT_CONTRACTS = {
+  top: [
+    'no shorts',
+    'no bottom',
+    'no pants',
+    'no skirt',
+    'no legwear',
+    'no socks',
+    'no shoes',
+    'no lower-body garment pixels',
+  ],
+};
+
+const ITEM_STYLE_CONTRACTS = {
+  'retro-gym-sport': [
+    'Item identity contract: white short-sleeve retro gym ringer T-shirt only, with red crew neck, red sleeve cuffs, and red hem trim.',
+    'Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
+  ],
+};
+
 const SLOT_CONTRACT_PROFILES = {
   top: {
     requiredTemplateAnchors: ['neck', 'shoulderLeft', 'shoulderRight', 'waist'],
+    actionAnchorNames: ['handLeft', 'handRight'],
     forbiddenMaskIds: ['head', 'handLeft', 'handRight', 'kneeLeft', 'kneeRight'],
     boundsAnchorNames: ['neck', 'shoulderLeft', 'shoulderRight', 'waist', 'hip', 'handLeft', 'handRight'],
     horizontalMargin: 96,
@@ -123,6 +144,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   bottom: {
     requiredTemplateAnchors: ['waist', 'hip'],
+    actionAnchorNames: [],
     forbiddenMaskIds: ['head', 'handLeft', 'handRight', 'footLeft', 'footRight'],
     boundsAnchorNames: ['waist', 'hip', 'kneeLeft', 'kneeRight', 'ankleLeft', 'ankleRight'],
     horizontalMargin: 112,
@@ -131,6 +153,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   legwear: {
     requiredTemplateAnchors: ['ankleLeft', 'ankleRight'],
+    actionAnchorNames: [],
     forbiddenMaskIds: ['head', 'handLeft', 'handRight'],
     boundsAnchorNames: ['waist', 'hip', 'kneeLeft', 'kneeRight', 'ankleLeft', 'ankleRight', 'footLeft', 'footRight'],
     horizontalMargin: 96,
@@ -139,6 +162,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   shoes: {
     requiredTemplateAnchors: ['footLeft', 'footRight'],
+    actionAnchorNames: [],
     forbiddenMaskIds: ['head', 'handLeft', 'handRight', 'kneeLeft', 'kneeRight'],
     boundsAnchorNames: ['ankleLeft', 'ankleRight', 'footLeft', 'footRight'],
     horizontalMargin: 128,
@@ -147,6 +171,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   necklace: {
     requiredTemplateAnchors: ['neck'],
+    actionAnchorNames: [],
     forbiddenMaskIds: ['head', 'handLeft', 'handRight', 'kneeLeft', 'kneeRight'],
     boundsAnchorNames: ['neck', 'shoulderLeft', 'shoulderRight'],
     horizontalMargin: 96,
@@ -155,6 +180,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   jewelry: {
     requiredTemplateAnchors: ['handLeft', 'handRight', 'neck', 'head'],
+    actionAnchorNames: ['handLeft', 'handRight'],
     forbiddenMaskIds: ['kneeLeft', 'kneeRight', 'ankleLeft', 'ankleRight'],
     boundsAnchorNames: ['head', 'neck', 'handLeft', 'handRight'],
     horizontalMargin: 88,
@@ -163,6 +189,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   headwear: {
     requiredTemplateAnchors: ['head'],
+    actionAnchorNames: [],
     forbiddenMaskIds: ['handLeft', 'handRight', 'kneeLeft', 'kneeRight', 'ankleLeft', 'ankleRight'],
     boundsAnchorNames: ['head', 'neck', 'shoulderLeft', 'shoulderRight'],
     horizontalMargin: 168,
@@ -171,6 +198,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   hairAccessory: {
     requiredTemplateAnchors: ['head'],
+    actionAnchorNames: [],
     forbiddenMaskIds: ['handLeft', 'handRight', 'kneeLeft', 'kneeRight', 'ankleLeft', 'ankleRight'],
     boundsAnchorNames: ['head', 'neck', 'shoulderLeft', 'shoulderRight'],
     horizontalMargin: 152,
@@ -179,6 +207,7 @@ const SLOT_CONTRACT_PROFILES = {
   },
   accessory: {
     requiredTemplateAnchors: ['handLeft', 'handRight', 'shoulderLeft', 'shoulderRight', 'waist', 'hip'],
+    actionAnchorNames: ['handLeft', 'handRight'],
     forbiddenMaskIds: ['head', 'kneeLeft', 'kneeRight', 'ankleLeft', 'ankleRight'],
     boundsAnchorNames: ['head', 'shoulderLeft', 'shoulderRight', 'waist', 'hip', 'handLeft', 'handRight', 'footLeft', 'footRight'],
     horizontalMargin: 152,
@@ -232,7 +261,11 @@ export function createCompanionRegenerationBatchPlans({
       positivePrompts: batchPlan.positivePrompts,
       retryItem,
     });
-    const promptHashes = createPromptHashes({ positivePrompts, negativePrompt: batchPlan.negativePrompt });
+    const negativePrompt = appendRegenerationNegativePromptNotes({
+      negativePrompt: batchPlan.negativePrompt,
+      retryItem,
+    });
+    const promptHashes = createPromptHashes({ positivePrompts, negativePrompt });
     const reviewPolicy = {
       ...batchPlan.reviewPolicy,
       sourceMode: 'draft',
@@ -266,6 +299,7 @@ export function createCompanionRegenerationBatchPlans({
       itemId: retryItem.itemId,
       sourceQueueState: retryItem.nextState,
       positivePrompts,
+      negativePrompt,
       reviewPolicy,
       outputHardSpec: structuredClone(OUTPUT_HARD_SPEC),
       modelConfig: structuredClone(MODEL_CONFIG),
@@ -367,6 +401,7 @@ function createSummary(result, batchFiles) {
 function createVerificationContract({ manifest, manifestItem, partRole, retryItem, templateMetadata }) {
   const slotContractProfile = SLOT_CONTRACT_PROFILES[retryItem.slot] ?? {
     requiredTemplateAnchors: [],
+    actionAnchorNames: [],
     forbiddenMaskIds: [],
     boundsAnchorNames: [],
     horizontalMargin: 128,
@@ -434,6 +469,10 @@ function createPoseVerificationContract({
   templateMetadata,
 }) {
   const templateAnchors = pickTemplateAnchors({ poseAnchors, anchorNames: requiredTemplateAnchors });
+  const actionTemplateAnchors = pickTemplateAnchors({
+    poseAnchors,
+    anchorNames: slotContractProfile.actionAnchorNames ?? [],
+  });
   const allowedBBox = createAllowedBBox({ poseAnchors, slotContractProfile });
   const seamIdsCopy = [...seamIds];
   const forbiddenMaskIdsCopy = [...forbiddenMaskIds];
@@ -456,9 +495,11 @@ function createPoseVerificationContract({
   };
 
   return {
-        requiredTemplateAnchors: [...slotContractProfile.requiredTemplateAnchors],
+    requiredTemplateAnchors: [...slotContractProfile.requiredTemplateAnchors],
     templateAnchors,
     templateAnchorsHash: createSha256Hash(JSON.stringify(templateAnchors)),
+    actionTemplateAnchors,
+    actionTemplateAnchorsHash: createSha256Hash(JSON.stringify(actionTemplateAnchors)),
     templateReferenceHash: createSha256Hash(templateMetadata.templateReference),
     fitMaskId,
     fitMaskSource: 'derived-slot-contract',
@@ -665,13 +706,34 @@ function appendRegenerationPromptNotes({ positivePrompts, retryItem }) {
       const poseFindingsText = poseFindings.length > 0
         ? `\nPhotoshop visual findings for ${pose}:\n${poseFindings.map((finding) => `- ${finding}`).join('\n')}`
         : '';
+      const itemStyleContract = createItemStyleContractText(retryItem.itemId);
+      const itemStyleContractText = itemStyleContract.length > 0 ? `\n\n${itemStyleContract}` : '';
 
       return [
         pose,
-        `${positivePrompt}\n\nRegeneration correction:\nPrevious verifier or visual errors for ${pose}: ${poseErrorText}.\nRetry action: ${retryItem.retryAction}.${poseFindingsText}\n${retryNotesText}\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.`,
+        `${positivePrompt}${itemStyleContractText}\n\nRegeneration correction:\nPrevious verifier or visual errors for ${pose}: ${poseErrorText}.\nRetry action: ${retryItem.retryAction}.${poseFindingsText}\n${retryNotesText}\nRegenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose.`,
       ];
     }),
   );
+}
+
+function appendRegenerationNegativePromptNotes({ negativePrompt, retryItem }) {
+  const extraNegativePromptTerms = [
+    ...(SLOT_NEGATIVE_PROMPT_CONTRACTS[retryItem.slot] ?? []),
+    ...(retryItem.itemId === 'retro-gym-sport'
+      ? ['no sailor collar', 'no hoodie', 'no scarf', 'no jacket', 'no full sport outfit']
+      : []),
+  ];
+
+  if (extraNegativePromptTerms.length === 0) {
+    return negativePrompt;
+  }
+
+  return `${negativePrompt}, ${[...new Set(extraNegativePromptTerms)].join(', ')}`;
+}
+
+function createItemStyleContractText(itemId) {
+  return (ITEM_STYLE_CONTRACTS[itemId] ?? []).join('\n');
 }
 
 function createPoseRejectionFindings({ pose, retryItem }) {

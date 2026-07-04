@@ -80,6 +80,11 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].verificationContract.poses.thinking.forbiddenMaskHash, /^sha256:[a-f0-9]{64}$/u);
   assert.match(result.batches[0].verificationContract.poses.thinking.allowedBBoxHash, /^sha256:[a-f0-9]{64}$/u);
   assert.match(result.batches[0].hashInputs.verificationContractHash, /^sha256:[a-f0-9]{64}$/u);
+  assert.deepEqual(result.batches[0].verificationContract.poses.thinking.actionTemplateAnchors, {
+    handLeft: { x: 332, y: 612 },
+    handRight: { x: 690, y: 615 },
+  });
+  assert.match(result.batches[0].verificationContract.poses.thinking.actionTemplateAnchorsHash, /^sha256:[a-f0-9]{64}$/u);
   assert.deepEqual(result.batches[0].verificationContract.poses.thinking.forbiddenMaskIds, [
     'head',
     'handLeft',
@@ -98,6 +103,8 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.deepEqual(result.generationLock.blockedActions, ['built-in-image-gen-retry', 'production-copy', 'manifest-approval']);
   assert.equal(result.batches[0].generationLock.locked, true);
   assert.equal(result.batches[0].regeneration.generationLock.locked, true);
+  assert.match(result.batches[0].negativePrompt, /no shorts/u);
+  assert.match(result.batches[0].negativePrompt, /no shoes/u);
   assert.deepEqual(result.batches[0].regeneration.previousErrorCodes, [
     'bbox-outside-pose-fit',
     'forbidden-skin-pixels',

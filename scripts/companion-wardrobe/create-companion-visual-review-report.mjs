@@ -125,6 +125,8 @@ function createBaseReportItem({ queueItem, evidenceItem }) {
           browserScreenshots: evidenceItem.browserScreenshots ?? {},
           checks: evidenceItem.checks ?? {},
           notes: evidenceItem.notes ?? null,
+          psLayerComparison: evidenceItem.psLayerComparison ?? null,
+          photoshopDecisionPath: evidenceItem.photoshopDecisionPath ?? null,
         }
       : null,
   };
@@ -157,6 +159,10 @@ function createEvidenceBlockers({ queue, queueItem, evidenceItem }) {
     return blockers;
   }
 
+  if (!hasPhotoshopComparisonEvidence(evidenceItem)) {
+    blockers.push('photoshop-layer-comparison-missing');
+  }
+
   const browserScreenshots = evidenceItem.browserScreenshots ?? {};
   for (const viewport of queue.requiredViewports ?? []) {
     if (!isNonEmptyString(browserScreenshots[viewport])) {
@@ -172,6 +178,10 @@ function createEvidenceBlockers({ queue, queueItem, evidenceItem }) {
   }
 
   return blockers;
+}
+
+function hasPhotoshopComparisonEvidence(evidenceItem) {
+  return isNonEmptyString(evidenceItem.psLayerComparison) || isNonEmptyString(evidenceItem.photoshopDecisionPath);
 }
 
 function resolveReportStatus(items) {
@@ -254,7 +264,7 @@ function isPlainObject(value) {
 }
 
 function isNonEmptyString(value) {
-  return typeof value === 'string' && value.length > 0;
+  return typeof value === 'string' && value.trim().length > 0;
 }
 
 async function runCli() {

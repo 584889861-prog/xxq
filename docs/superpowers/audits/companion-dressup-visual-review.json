@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-04T05:17:46.485Z",
+  "generatedAt": "2026-07-04T05:24:37.466Z",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 25,
@@ -478,32 +478,32 @@
       "slot": "top",
       "reviewId": "top-retro-gym-sport-visual-review",
       "label": "复古运动服",
-      "reviewer": "User visual review",
-      "reviewedAt": "2026-07-04T05:17:22.110Z",
+      "reviewer": "Codex Photoshop Workbench",
+      "reviewedAt": "2026-07-04T05:28:00.000Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-retro-gym-sport-candidate-contact-sheet.png",
-        "browserScreenshots": {
-          "1920x1080": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-retro-gym-sport-candidate-viewport-1920x1080.png",
-          "1366x768": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-retro-gym-sport-candidate-viewport-1366x768.png",
-          "390x844": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-retro-gym-sport-candidate-viewport-390x844.png",
-          "414x896": "docs/superpowers/audits/candidate-evidence/companion-dressup-top-retro-gym-sport-candidate-viewport-414x896.png"
-        },
+        "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/review/user-visual-rejection.png",
+        "browserScreenshots": {},
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "not-reviewed-after-rejection",
+          "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
           "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
           "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
           "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
           "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
         },
-        "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nPS comparison shows top layer does not match the base body: shoulder line, sleeve cuffs, neckline, and waist hem drift away from the character pose\nGenerated standalone clothing cannot be promoted until it is regenerated from exact body-pose references and rechecked in Photoshop"
+        "notes": "Photoshop workbench decision: rejected-regenerate; fit gate: pass.\nP1 correct: body-action-fit failed: raised sleeve cuff and shoulder are detached from the character arm pose; neckline floats above the torso.\nP1 cheer: body-action-fit failed: raised sleeve and garment body are oversized and do not follow the cheer arm direction.\nP1 thinking: body-action-fit failed: hand-to-mouth sleeve opening, neckline, and right sleeve drift away from the thinking body pose.\nP2 idle: garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top without regenerating all four pose-specific layers from exact body references.",
+        "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
+        "photoshopFitAfterPath": null,
+        "photoshopProcessedLayerDirectory": null
       },
       "status": "rejected-regenerate",
       "finalDecision": "rejected-regenerate",
       "blockers": [
-        "PS comparison shows top layer does not match the base body: shoulder line, sleeve cuffs, neckline, and waist hem drift away from the character pose",
-        "Generated standalone clothing cannot be promoted until it is regenerated from exact body-pose references and rechecked in Photoshop"
+        "correct:body-action-fit failed: raised sleeve cuff and shoulder are detached from the character arm pose; neckline floats above the torso.",
+        "cheer:body-action-fit failed: raised sleeve and garment body are oversized and do not follow the cheer arm direction.",
+        "thinking:body-action-fit failed: hand-to-mouth sleeve opening, neckline, and right sleeve drift away from the thinking body pose.",
+        "idle:garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top without regenerating all four pose-specific layers from exact body references."
       ],
       "productionApprovalAllowed": false
     },
