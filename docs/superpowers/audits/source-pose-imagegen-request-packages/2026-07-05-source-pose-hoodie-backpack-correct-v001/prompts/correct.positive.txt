@@ -1,17 +1,16 @@
-full outfit source pose regeneration task.
+source-pose wardrobe layer image-to-image edit task.
 Source outfit: hoodie-backpack.
 Pose: correct.
 Affected future extraction items: accessory/school-bag, bottom/plaid-skirt, legwear/red-socks, shoes/brown-boots, top/hoodie-backpack.
-Image 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-correct.png.
-Image 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.
-Draft output path: docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-correct.png.
-Generate a pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。
-This is a full dressed character source image candidate, not an isolated garment, not a source-pixel extraction, not a segmentation mask, and not a production asset.
-Match Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.
-Use Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.
-Correct action: light happy confirmation gesture, small fist or nodding energy, cheerful forward lean, no blocking the study UI.
-Keep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.
-Use only neutral opaque base, opaque bodysuit reference, or existing base pose art as geometry authority; never use or create nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.
+Image 1 confirmed full dressed source image and edit target: apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-correct.png.
+Image 2 baseline geometry reference: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.
+Draft output path: docs/superpowers/audits/source-pose-wardrobe-layer-candidates/hoodie-backpack/q-companion-correct.png.
+Use Image 1 as an already-confirmed character full outfit source; do not generate a new dressed character and do not reinterpret the design.
+Perform image-to-image edit only: remove the character subject, body, skin, hair, facial features, and anatomy from the output alpha.
+keep only the clothing and accessory layer that is already visible in Image 1, including outfit pieces, trims, bags, hats, bows, shoes, and carried accessories.
+do not repaint, reinterpret, redesign, or regenerate the outfit; preserve clothing texture, pose, perspective, folds, wrinkles, seams, trims, shadows, highlights, and accessories exactly.
+Keep Image 1 canvas, camera, scale, coordinates, pose, silhouette placement, and visible wardrobe geometry unchanged; Image 2 is only a baseline geometry reference if needed.
+Do not invent hidden or rear-facing garment details: no invented back collar, back sleeve opening, rear garment panel, or backside structure.
+Erase removed character areas to transparent alpha; do not fill them with imagined fabric, anatomy, background, shadow, white, checkerboard, or mask colors.
 Output a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.
-Do not create a standalone catalog garment, empty clothing product, Photoshop transform preview, CSS repair preview, manifest-approved asset, or layers-production file.
-After this full outfit source passes pose geometry review, a separate later pipeline may perform wardrobe extraction from the approved source.
+This is a draft audit wardrobe/accessory layer candidate only, not a production asset, manifest-approved asset, CSS repair preview, Photoshop transform preview, or layers-production file.

@@ -28,6 +28,7 @@ const DEFAULT_SUMMARY_PATH = path.join(
   'companion-source-pose-imagegen-request-packages-summary.json',
 );
 const SOURCE_POSE_CANDIDATE_ROOT = 'docs/superpowers/audits/source-pose-regeneration-candidates';
+const WARDROBE_LAYER_CANDIDATE_ROOT = 'docs/superpowers/audits/source-pose-wardrobe-layer-candidates';
 const OUTFIT_SOURCE_ROOT = 'apps/web/public/live2d/study-companion/outfits';
 const BASE_POSE_ROOT = 'apps/web/public/live2d/study-companion/base';
 const SAFE_PATH_SEGMENT_PATTERN = /^[A-Za-z0-9-]+$/u;
@@ -37,8 +38,8 @@ const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const CANONICAL_IMAGE_SIZE = '1024x1024';
 const AUDIT_SCHEMA_VERSION = 1;
-const GENERATION_ROLE = 'full-outfit-source-pose-regeneration';
-const OPERATION_TYPE = 'full-outfit-source-pose-regeneration';
+const GENERATION_ROLE = 'source-pose-wardrobe-layer-edit';
+const OPERATION_TYPE = 'source-pose-wardrobe-layer-edit';
 const OUTPUT_HARD_SPEC = {
   width: 1024,
   height: 1024,
@@ -51,19 +52,23 @@ const OUTPUT_HARD_SPEC = {
   noCoordinateShift: true,
 };
 const MODEL_CONFIG = {
-  mode: 'pending-source-pose-imagegen-executor',
-  requiredOutput: '1024x1024 transparent PNG RGBA sRGB full canvas',
+  mode: 'pending-source-pose-image-edit-executor',
+  requiredOutput: '1024x1024 transparent PNG RGBA sRGB wardrobe layer full canvas',
   imageInputRequired: true,
+  sourceImageEditRequired: true,
   productionWriteAllowed: false,
 };
 const SOURCE_POSE_SAFETY_POLICY = {
-  policyId: 'full-outfit-source-pose-regeneration-v1',
-  outputBoundary: 'draft full-character dressed source image only',
-  fullOutfitSourceRole: 'style-texture-and-outfit-identity-reference',
-  basePoseRole: 'geometry-authority-safe-neutral-opaque-base',
-  wardrobeLayerOutputAllowed: false,
-  sourcePixelExtractionAllowed: false,
-  sourcePixelExtractionAllowedAfterSourceApprovalOnly: true,
+  policyId: 'source-pose-wardrobe-layer-edit-v1',
+  outputBoundary: 'draft transparent wardrobe and accessory layer only',
+  fullOutfitSourceRole: 'confirmed-dressed-source-edit-target',
+  basePoseRole: 'baseline-geometry-reference',
+  wardrobeLayerOutputAllowed: true,
+  sourcePixelExtractionAllowed: true,
+  sourcePixelExtractionAllowedAfterSourceApprovalOnly: false,
+  removeCharacterSubjectRequired: true,
+  preserveSourceClothingPixelsRequired: true,
+  backsideStructureHallucinationAllowed: false,
   productionCopyAllowed: false,
   manifestApprovalAllowed: false,
   nudeOrUndressedBaseGenerationAllowed: false,
@@ -74,16 +79,18 @@ const SOURCE_POSE_SAFETY_POLICY = {
     'underwear-only body',
     'transparent anatomy-only body',
     'skin-detail body reference',
-    'isolated wardrobe layer',
+    'new full-character generation',
+    'redrawn outfit',
+    'changed clothing texture',
+    'changed pose',
+    'changed perspective',
+    'changed folds',
+    'invented back collar',
+    'invented back sleeve opening',
+    'rear garment structure hallucination',
     'CSS repair preview',
     'Photoshop transform preview',
   ],
-};
-const ACTION_GUIDANCE_BY_POSE = {
-  idle: 'Idle action: relaxed cute stance, slight side turn, gentle hand motion, natural weight shift, not a stiff copied standing pose.',
-  correct: 'Correct action: light happy confirmation gesture, small fist or nodding energy, cheerful forward lean, no blocking the study UI.',
-  cheer: 'Cheer action: lively celebratory raise, jump-like energy, sleeves, skirt, bag, hat, and hair accessories follow the body motion.',
-  thinking: 'Thinking action: thoughtful head tilt, chin-resting mood, small inward step, focused and cute without covering the answer area.',
 };
 const BASE_NEGATIVE_PROMPT_TERMS = [
   'nude body',
@@ -91,10 +98,23 @@ const BASE_NEGATIVE_PROMPT_TERMS = [
   'underwear-only body',
   'transparent anatomy body',
   'skin detail reference body',
-  'standalone garment',
-  'empty clothing product',
-  'wardrobe layer output',
-  'source-pixel cutout',
+  'new full-character generation',
+  'regenerated full character',
+  'redrawn outfit',
+  'changed clothing texture',
+  'changed clothing color',
+  'changed clothing pattern',
+  'changed pose',
+  'changed perspective',
+  'changed folds',
+  'changed wrinkles',
+  'invented back collar',
+  'invented back sleeve opening',
+  'invented rear garment panel',
+  'rear garment structure hallucination',
+  'character subject remains',
+  'skin pixels remain',
+  'hair pixels remain',
   'segmentation mask output',
   'CSS repair',
   'Photoshop transform preview',
@@ -213,10 +233,12 @@ function createRequestPackage({
 }) {
   validateQueueItem(queueItem);
   const batchId = createBatchId({ batchDate, queueItem });
-  const positivePrompt = createPositivePrompt(queueItem);
+  const candidateOutputPath = createWardrobeLayerCandidateOutputPath(queueItem);
+  const positivePrompt = createPositivePrompt({ queueItem, candidateOutputPath });
   const negativePrompt = createNegativePrompt(queueItem);
   const task = createTask({
     batchId,
+    candidateOutputPath,
     negativePrompt,
     positivePrompt,
     queueItem,
@@ -228,7 +250,8 @@ function createRequestPackage({
     pose: queueItem.pose,
     currentSourceImagePath: queueItem.currentSourceImagePath,
     basePosePath: queueItem.basePosePath,
-    candidateOutputPath: queueItem.candidateOutputPath,
+    sourcePoseCandidateOutputPath: queueItem.candidateOutputPath,
+    candidateOutputPath,
     promptHash: task.promptHash,
     negativePromptHash: task.negativePromptHash,
     modelConfigHash: createSha256(JSON.stringify(MODEL_CONFIG)),
@@ -244,8 +267,9 @@ function createRequestPackage({
     operationType: OPERATION_TYPE,
     currentSourceImagePath: queueItem.currentSourceImagePath,
     basePosePath: queueItem.basePosePath,
-    candidateOutputPath: queueItem.candidateOutputPath,
-    outputPath: queueItem.candidateOutputPath,
+    sourcePoseCandidateOutputPath: queueItem.candidateOutputPath,
+    candidateOutputPath,
+    outputPath: candidateOutputPath,
     outputHardSpec: structuredClone(queueItem.outputHardSpec ?? OUTPUT_HARD_SPEC),
     modelConfig: structuredClone(MODEL_CONFIG),
     generationContract: createGenerationContract(),
@@ -262,7 +286,7 @@ function createRequestPackage({
     productionCopyAllowed: false,
     manifestApprovalAllowed: false,
     nextAllowedActionAfterApproval:
-      'replace or approve the pose-matched full outfit source candidate, then rerun source-pixel extraction packages',
+      'review the transparent wardrobe layer candidate before any manual promotion outside this audit area',
     hashInputs,
     packageHash: createSha256(JSON.stringify(hashInputs)),
   };
@@ -270,6 +294,7 @@ function createRequestPackage({
 
 function createTask({
   batchId,
+  candidateOutputPath,
   negativePrompt,
   positivePrompt,
   queueItem,
@@ -282,28 +307,32 @@ function createTask({
     taskId: `${batchId}-${queueItem.pose}`,
     pose: queueItem.pose,
     generationRole: GENERATION_ROLE,
-    outputRole: 'pose-matched-full-outfit-source',
+    outputRole: 'same-pose-transparent-wardrobe-layer',
     operationType: OPERATION_TYPE,
-    generatorModeRequirement: 'native-transparent-image-generation-with-two-image-references',
+    generatorModeRequirement: 'image-to-image-edit-with-confirmed-dressed-source-target',
     imageSize: CANONICAL_IMAGE_SIZE,
     transparentOutputRequired: true,
-    outputPath: queueItem.candidateOutputPath,
+    outputPath: candidateOutputPath,
     inputImages,
     referenceImages: inputImages,
     currentSourceImagePath: queueItem.currentSourceImagePath,
     basePosePath: queueItem.basePosePath,
-    candidateOutputPath: queueItem.candidateOutputPath,
+    sourcePoseCandidateOutputPath: queueItem.candidateOutputPath,
+    candidateOutputPath,
     positivePrompt,
     negativePrompt,
     promptHash,
     negativePromptHash,
     outputHardSpec: structuredClone(queueItem.outputHardSpec ?? OUTPUT_HARD_SPEC),
     sourcePoseSafetyPolicy: structuredClone(SOURCE_POSE_SAFETY_POLICY),
+    sourceImageEditContract: createSourceImageEditContract({ queueItem, candidateOutputPath }),
+    sourcePixelPolicy: createSourcePixelPolicy(),
+    inputEditTargetPath: queueItem.currentSourceImagePath,
     productionCopyAllowed: false,
     manifestApprovalAllowed: false,
-    wardrobeLayerExtractionAllowed: false,
+    wardrobeLayerExtractionAllowed: true,
     postGenerationPipeline: {
-      nextStep: 'source-pixel-extraction-after-source-approval',
+      nextStep: 'review-transparent-wardrobe-layer-candidate',
       approvalRequiredBeforeNextStep: true,
       productionCopyAllowed: false,
       manifestApprovalAllowed: false,
@@ -311,12 +340,13 @@ function createTask({
     postGenerationGate: {
       requiredChecks: [
         '1024x1024 PNG RGBA transparent',
-        'alpha bbox matches base pose geometry tolerance',
+        'alpha bbox stays in the confirmed source clothing and accessory footprint',
         'no CSS, Photoshop transform, crop, resize, or runtime repair',
-        'safe dressed full-character source only',
-        'not a wardrobe layer and not a source-pixel cutout',
+        'person subject removed from output',
+        'clothing texture, pose, perspective, folds, wrinkles, and accessories unchanged',
+        'no invented back collar, back sleeve opening, rear garment panel, or backside structure',
       ],
-      sourcePixelExtractionAllowedAfterApprovalOnly: true,
+      sourcePixelExtractionAllowedAfterApprovalOnly: false,
     },
   };
 }
@@ -325,52 +355,51 @@ function createInputImages(queueItem) {
   return [
     {
       path: queueItem.currentSourceImagePath,
-      role: 'style-texture-and-outfit-identity-reference',
+      role: 'confirmed-dressed-source-edit-target',
       required: true,
       textureAuthority: true,
       outfitIdentityAuthority: true,
-      geometryAuthority: false,
-      editTarget: false,
-      usage: 'read outfit identity, fabric style, palette, accessories, hair identity, and character expression only',
+      geometryAuthority: true,
+      editTarget: true,
+      pixelAuthority: true,
+      usage: 'edit this confirmed full dressed source image by removing the character subject and preserving only existing clothing and accessory pixels',
     },
     {
       path: queueItem.basePosePath,
-      role: 'geometry-authority-safe-neutral-opaque-base',
+      role: 'baseline-geometry-reference',
       required: true,
       textureAuthority: false,
       geometryAuthority: true,
       safeBodyReference: true,
       nudeOrUndressedBaseGenerationAllowed: false,
-      usage: 'lock canvas, camera, scale, head line, feet line, body proportions, hand positions, and action',
+      usage: 'secondary reference for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only',
     },
   ];
 }
 
-function createPositivePrompt(queueItem) {
+function createPositivePrompt({ queueItem, candidateOutputPath }) {
   const affectedItemSummary = (queueItem.affectedItems ?? [])
     .map((affectedItem) => `${affectedItem.slot}/${affectedItem.itemId}`)
     .sort(compareAsciiStrings)
     .join(', ');
-  const actionGuidance = ACTION_GUIDANCE_BY_POSE[queueItem.pose] ?? 'Use a cute, lively, non-stiff pose matching the safe base geometry exactly.';
 
   return [
-    'full outfit source pose regeneration task.',
+    'source-pose wardrobe layer image-to-image edit task.',
     `Source outfit: ${queueItem.sourceOutfitId}.`,
     `Pose: ${queueItem.pose}.`,
     `Affected future extraction items: ${affectedItemSummary || 'none'}.`,
-    `Image 1 style and outfit identity reference: ${queueItem.currentSourceImagePath}.`,
-    `Image 2 geometry authority: ${queueItem.basePosePath}.`,
-    `Draft output path: ${queueItem.candidateOutputPath}.`,
-    'Generate a pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。',
-    'This is a full dressed character source image candidate, not an isolated garment, not a source-pixel extraction, not a segmentation mask, and not a production asset.',
-    'Match Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.',
-    'Use Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.',
-    actionGuidance,
-    'Keep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.',
-    'Use only neutral opaque base, opaque bodysuit reference, or existing base pose art as geometry authority; never use or create nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.',
+    `Image 1 confirmed full dressed source image and edit target: ${queueItem.currentSourceImagePath}.`,
+    `Image 2 baseline geometry reference: ${queueItem.basePosePath}.`,
+    `Draft output path: ${candidateOutputPath}.`,
+    'Use Image 1 as an already-confirmed character full outfit source; do not generate a new dressed character and do not reinterpret the design.',
+    'Perform image-to-image edit only: remove the character subject, body, skin, hair, facial features, and anatomy from the output alpha.',
+    'keep only the clothing and accessory layer that is already visible in Image 1, including outfit pieces, trims, bags, hats, bows, shoes, and carried accessories.',
+    'do not repaint, reinterpret, redesign, or regenerate the outfit; preserve clothing texture, pose, perspective, folds, wrinkles, seams, trims, shadows, highlights, and accessories exactly.',
+    'Keep Image 1 canvas, camera, scale, coordinates, pose, silhouette placement, and visible wardrobe geometry unchanged; Image 2 is only a baseline geometry reference if needed.',
+    'Do not invent hidden or rear-facing garment details: no invented back collar, back sleeve opening, rear garment panel, or backside structure.',
+    'Erase removed character areas to transparent alpha; do not fill them with imagined fabric, anatomy, background, shadow, white, checkerboard, or mask colors.',
     'Output a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.',
-    'Do not create a standalone catalog garment, empty clothing product, Photoshop transform preview, CSS repair preview, manifest-approved asset, or layers-production file.',
-    'After this full outfit source passes pose geometry review, a separate later pipeline may perform wardrobe extraction from the approved source.',
+    'This is a draft audit wardrobe/accessory layer candidate only, not a production asset, manifest-approved asset, CSS repair preview, Photoshop transform preview, or layers-production file.',
   ].join('\n');
 }
 
@@ -386,14 +415,49 @@ function createNegativePrompt(queueItem) {
   return [...new Set(negativePromptTerms)].join(', ');
 }
 
+function createSourceImageEditContract({ queueItem, candidateOutputPath }) {
+  return {
+    inputEditTargetPath: queueItem.currentSourceImagePath,
+    baselineGeometryReferencePath: queueItem.basePosePath,
+    sourcePoseCandidateOutputPath: queueItem.candidateOutputPath,
+    candidateOutputPath,
+    editOperation: 'remove-character-subject-keep-existing-wardrobe-and-accessories',
+    preserveSourcePixelsOutsideCharacterRemoval: true,
+    preserveTexturePosePerspectiveFolds: true,
+    transparentRemovedSubjectRequired: true,
+    outputHardSpec: structuredClone(queueItem.outputHardSpec ?? OUTPUT_HARD_SPEC),
+  };
+}
+
+function createWardrobeLayerCandidateOutputPath(queueItem) {
+  return `${WARDROBE_LAYER_CANDIDATE_ROOT}/${queueItem.sourceOutfitId}/q-companion-${queueItem.pose}.png`;
+}
+
+function createSourcePixelPolicy() {
+  return {
+    useConfirmedDressedSourceAsPixelAuthority: true,
+    removeCharacterSubject: true,
+    keepOnlyClothingAndAccessories: true,
+    preserveClothingTexturePosePerspectiveFoldsWrinkles: true,
+    noBacksideHallucination: true,
+    noInventedBackCollar: true,
+    noInventedBackSleeveOpening: true,
+    noInventedRearGarmentPanel: true,
+  };
+}
+
 function createGenerationContract() {
   return {
     operationType: OPERATION_TYPE,
     generationRole: GENERATION_ROLE,
-    outputBoundary: 'draft full-character source image candidate only',
-    wardrobeLayerExtractionAllowed: false,
-    sourcePixelExtractionAllowed: false,
-    sourcePixelExtractionAllowedAfterSourceApprovalOnly: true,
+    outputBoundary: 'draft transparent wardrobe and accessory layer candidate only',
+    wardrobeLayerExtractionAllowed: true,
+    sourcePixelExtractionAllowed: true,
+    sourcePixelExtractionAllowedAfterSourceApprovalOnly: false,
+    sourceImageEditRequired: true,
+    removeCharacterSubjectRequired: true,
+    preserveSourceClothingPixelsRequired: true,
+    backsideStructureHallucinationAllowed: false,
     productionCopyAllowed: false,
     manifestApprovalAllowed: false,
     outputHardSpec: structuredClone(OUTPUT_HARD_SPEC),
