@@ -8,7 +8,7 @@ import { createCompanionOutfitExtractionSourceMap } from './create-companion-out
 
 const SOURCE_OUTFIT_MAP = new Map([['top:sailor-top', 'full-sailor']]);
 
-test('marks existing full outfit sources as texture-only references', async () => {
+test('marks existing full outfit sources as source-image edit targets only', async () => {
   const fixture = await createFixtureProject({ createFullOutfitSource: true });
   const sourceMap = await createCompanionOutfitExtractionSourceMap({
     projectRoot: fixture.projectRoot,
@@ -18,10 +18,16 @@ test('marks existing full outfit sources as texture-only references', async () =
   const fullOutfitSource = sourceMap.items[0].poses[0].fullOutfitSource;
 
   assert.equal(fullOutfitSource.exists, true);
-  assert.equal(fullOutfitSource.referenceRole, 'texture-reference-only');
+  assert.equal(fullOutfitSource.referenceRole, 'source-image-edit-target-only');
   assert.equal(fullOutfitSource.geometryAuthority, false);
   assert.equal(fullOutfitSource.missingReason, null);
+  assert.equal(fullOutfitSource.allowedUses.includes('source-image-edit-target'), true);
+  assert.equal(fullOutfitSource.allowedUses.includes('same-coordinate-pixel-copy'), true);
+  assert.equal(fullOutfitSource.allowedUses.includes('garment-construction-reference'), false);
   assert.equal(fullOutfitSource.forbiddenUses.includes('pose-geometry'), true);
+  assert.equal(fullOutfitSource.forbiddenUses.includes('garment-construction-reference'), true);
+  assert.equal(fullOutfitSource.forbiddenUses.includes('reference-only-prompting'), true);
+  assert.equal(fullOutfitSource.forbiddenUses.includes('hidden-backside-inference'), true);
 });
 
 test('records a missing reason when the full outfit source is unavailable', async () => {

@@ -70,6 +70,12 @@ const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
   'Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.';
 const ONLY_REMOVE_PIXELS_COMMAND =
   'Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
+const SOURCE_SEGMENTATION_NOT_GENERATION_COMMAND =
+  'This is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.';
+const NO_POST_REMOVAL_INPAINT_COMMAND =
+  'Do not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.';
+const VISIBLE_SOURCE_CLOTHING_PIXELS_ONLY_COMMAND =
+  'Keep only target clothing pixels already visible in the source image at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.';
 const SAME_COORDINATE_PIXEL_COPY_COMMAND =
   'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
 const SPARSE_SOURCE_CUTOUT_COMMAND =
@@ -221,6 +227,11 @@ const SOURCE_PIXEL_POLICY = {
   pixelAdditionAllowed: false,
   productReadyGarmentCompletionAllowed: false,
   openingBacksideInferenceAllowed: false,
+  segmentationOnlyNotGeneration: true,
+  sourceClothingPixelsOnly: true,
+  hiddenPixelInpaintingAllowed: false,
+  generatedClothingPixelsAllowed: false,
+  sameCoordinateCopyOnly: true,
 };
 const SOURCE_IMAGE_EDIT_CONTRACT = {
   sourceImageEditRequired: true,
@@ -243,6 +254,11 @@ const SOURCE_IMAGE_EDIT_CONTRACT = {
   pixelAdditionAllowed: false,
   productReadyGarmentCompletionAllowed: false,
   openingBacksideInferenceAllowed: false,
+  segmentationOnlyNotGeneration: true,
+  sourceClothingPixelsOnly: true,
+  hiddenPixelInpaintingAllowed: false,
+  generatedClothingPixelsAllowed: false,
+  sameCoordinateCopyOnly: true,
   failWhenTrueSourceImageEditUnsupported: true,
 };
 const SAFETY_PROMPT_BLOCK = [
@@ -376,6 +392,14 @@ function createRequestPackage({
   const executionStatus = executionPlan.status === LOCKED_STATUS || batchDocument.generationLock?.locked === true
     ? LOCKED_STATUS
     : 'ready';
+  const requiredAuthorizedGeneratorMode =
+    lockedItem?.requiredAuthorizedGeneratorMode
+    ?? executionPlan.generationLock?.requiredAuthorizedGeneratorMode
+    ?? batchDocument.generationLock?.requiredAuthorizedGeneratorMode
+    ?? REQUIRED_AUTHORIZED_GENERATOR_MODE;
+  const canRunNow =
+    executionStatus !== LOCKED_STATUS
+    && executionPlan.authorizedGeneratorMode === requiredAuthorizedGeneratorMode;
   const directSourceExtractionBatchId = createDirectSourceExtractionBatchId(batchDocument.batchId);
   const tasks = REQUIRED_POSES.map((pose) => createPoseTask({
     batchId: directSourceExtractionBatchId,
@@ -399,11 +423,9 @@ function createRequestPackage({
     safeBodyReferencePolicy: { ...SAFE_BODY_REFERENCE_POLICY },
     execution: {
       status: executionStatus,
-      canRunNow: executionStatus !== LOCKED_STATUS,
+      canRunNow,
       authorizedGeneratorMode: executionPlan.authorizedGeneratorMode ?? null,
-      requiredAuthorizedGeneratorMode: executionStatus === LOCKED_STATUS
-        ? lockedItem?.requiredAuthorizedGeneratorMode ?? batchDocument.generationLock?.requiredAuthorizedGeneratorMode ?? REQUIRED_AUTHORIZED_GENERATOR_MODE
-        : null,
+      requiredAuthorizedGeneratorMode,
       reason: executionStatus === LOCKED_STATUS
         ? lockedItem?.reason ?? batchDocument.generationLock?.reason ?? 'authorized generator mode is required'
         : null,
@@ -660,6 +682,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND,
     SOURCE_EDIT_COMMAND,
     ALPHA_ONLY_SOURCE_PIXEL_COMMAND,
+    SOURCE_SEGMENTATION_NOT_GENERATION_COMMAND,
     ONLY_REMOVE_PIXELS_COMMAND,
     PRESERVED_RGB_SOURCE_MATCH_COMMAND,
     STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND,
@@ -679,6 +702,8 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     SPARSE_SOURCE_CUTOUT_COMMAND,
     SOURCE_VISIBLE_FRAGMENT_MASK_COMMAND,
     SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND,
+    NO_POST_REMOVAL_INPAINT_COMMAND,
+    VISIBLE_SOURCE_CLOTHING_PIXELS_ONLY_COMMAND,
     NO_WEARABLE_COMPLETION_COMMAND,
     NO_EMPTY_WEARABLE_OBJECT_COMMAND,
     'Do not add, redraw, repaint, or alter clothing pixels; this is an extraction task.',

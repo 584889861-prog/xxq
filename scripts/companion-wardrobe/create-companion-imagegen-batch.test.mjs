@@ -12,6 +12,7 @@ import {
 const execFileAsync = promisify(execFile);
 const SCRIPT_PATH = new URL('./create-companion-imagegen-batch.mjs', import.meta.url);
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+const MAX_SOURCE_EDIT_PROMPT_LENGTH = 3800;
 const SAMPLE_BATCH_INPUT = {
   batchId: '2026-07-03-top-sailor-collar-v001',
   sourceOutfit: 'school-q',
@@ -83,6 +84,11 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     pixelAdditionAllowed: false,
     productReadyGarmentCompletionAllowed: false,
     openingBacksideInferenceAllowed: false,
+    segmentationOnlyNotGeneration: true,
+    sourceClothingPixelsOnly: true,
+    hiddenPixelInpaintingAllowed: false,
+    generatedClothingPixelsAllowed: false,
+    sameCoordinateCopyOnly: true,
   });
   assert.equal(typeof batchPlan.negativePrompt, 'string');
   assert.equal(batchPlan.sourceEditPolicy.confirmedSourceImageRequired, true);
@@ -102,7 +108,12 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.sourceEditPolicy.pixelAdditionAllowed, false);
   assert.equal(batchPlan.sourceEditPolicy.productReadyGarmentCompletionAllowed, false);
   assert.equal(batchPlan.sourceEditPolicy.openingBacksideInferenceAllowed, false);
-  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.5');
+  assert.equal(batchPlan.sourceEditPolicy.segmentationOnlyNotGeneration, true);
+  assert.equal(batchPlan.sourceEditPolicy.sourceClothingPixelsOnly, true);
+  assert.equal(batchPlan.sourceEditPolicy.hiddenPixelInpaintingAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.generatedClothingPixelsAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.sameCoordinateCopyOnly, true);
+  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.6');
   assert.doesNotMatch(promptPack.directImageEditPromptTemplate, /Image 2|geometry reference|template reference/iu);
   assert.doesNotMatch(promptPack.directImageEditPromptTemplate, /Audit labels|item style|palette|material/iu);
   assert.doesNotMatch(promptPack.positivePromptTemplate, /Image 2|geometry reference|template reference/iu);
@@ -140,7 +151,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       new RegExp(`Image 1 edit target path: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-${pose}\\.png`, 'u'),
     );
     assert.match(batchPlan.positivePrompts[pose], /Use Image 1 as the direct image-to-image source edit target/u);
-    assert.equal(batchPlan.positivePrompts[pose].length < 3200, true);
+    assert.equal(batchPlan.positivePrompts[pose].length < MAX_SOURCE_EDIT_PROMPT_LENGTH, true);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /loose reference/u);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Image 2|geometry reference|template reference/iu);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Audit labels|item style|palette|material/iu);
@@ -158,6 +169,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(batchPlan.positivePrompts[pose], /Operation type: source-image subject removal only/u);
     assert.match(batchPlan.positivePrompts[pose], /Mask-only edit protocol/u);
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /This is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion/u,
+    );
     assert.match(
       batchPlan.positivePrompts[pose],
       /The target garment pixels are not a generation target; they are the only pixels copied forward/u,
@@ -200,6 +215,22 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(
       batchPlan.positivePrompts[pose],
       /Sparse source-visible clothing fragments are the desired final layer/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Do not erase the person and then infer missing cloth/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Keep only target clothing pixels already visible in Image 1 at the same coordinate/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /covered, hidden, or ambiguous clothing must not appear in the output/u,
     );
     assert.match(
       batchPlan.positivePrompts[pose],

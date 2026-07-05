@@ -30,6 +30,9 @@ test('rejects built-in image edit outputs that become RGB standalone garments', 
   assert.match(result.blockers.join('\n'), /hidden-back-collar-visible/u);
   assert.match(result.blockers.join('\n'), /hidden-back-sleeve-cuff-visible/u);
   assert.match(result.blockers.join('\n'), /non-source-pixels-generated/u);
+  assert.match(result.blockers.join('\n'), /generated-clothing-pixels/u);
+  assert.match(result.blockers.join('\n'), /post-removal-cloth-inpainted/u);
+  assert.match(result.blockers.join('\n'), /source-segmentation-not-used/u);
   assert.match(result.blockers.join('\n'), /transparent-opening-filled/u);
 });
 
@@ -81,6 +84,9 @@ test('fails the gate when backside and non-source semantic blockers are not reco
   assert.match(result.failures.join('\n'), /semantic-blocker-missing:hidden-back-collar-visible/u);
   assert.match(result.failures.join('\n'), /semantic-blocker-missing:hidden-back-sleeve-cuff-visible/u);
   assert.match(result.failures.join('\n'), /semantic-blocker-missing:non-source-pixels-generated/u);
+  assert.match(result.failures.join('\n'), /semantic-blocker-missing:generated-clothing-pixels/u);
+  assert.match(result.failures.join('\n'), /semantic-blocker-missing:post-removal-cloth-inpainted/u);
+  assert.match(result.failures.join('\n'), /semantic-blocker-missing:source-segmentation-not-used/u);
   assert.match(result.failures.join('\n'), /semantic-blocker-missing:transparent-opening-filled/u);
 });
 
@@ -131,6 +137,9 @@ function createEvidenceFixture({
     'hidden-back-collar-visible',
     'hidden-back-sleeve-cuff-visible',
     'non-source-pixels-generated',
+    'generated-clothing-pixels',
+    'post-removal-cloth-inpainted',
+    'source-segmentation-not-used',
     'empty-wearable-shirt-generated',
     'transparent-opening-filled',
     'filled-occlusion-holes',

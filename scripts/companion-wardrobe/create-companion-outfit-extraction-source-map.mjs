@@ -24,7 +24,7 @@ const LIVE2D_PUBLIC_ROOT_RELATIVE_PATH = path.join(PUBLIC_ROOT_RELATIVE_PATH, 'l
 const POSE_IMAGE_PATTERN = 'q-companion-{pose}.png';
 const BASE_POSE_IMAGE_PATTERN = 'q-companion-base-{pose}.png';
 const AUDIT_SCHEMA_VERSION = 1;
-const FULL_OUTFIT_REFERENCE_ROLE = 'texture-reference-only';
+const FULL_OUTFIT_REFERENCE_ROLE = 'source-image-edit-target-only';
 const MISSING_REFERENCE_ROLE = 'missing';
 const SAFE_BASE_REFERENCE_ROLE = 'geometry-authority-safe-base';
 const ANCHOR_REFERENCE_ROLE = 'geometry-authority-anchors';
@@ -249,8 +249,16 @@ async function inspectFullOutfitSource({ manifest, pose, projectRoot, sourceOutf
     exists,
     referenceRole: exists ? FULL_OUTFIT_REFERENCE_ROLE : MISSING_REFERENCE_ROLE,
     geometryAuthority: false,
-    allowedUses: ['texture', 'palette', 'style', 'garment-construction-reference'],
-    forbiddenUses: ['pose-geometry', 'body-geometry', 'anchor-authority', 'body-generation'],
+    allowedUses: ['source-image-edit-target', 'visible-pixel-authority', 'same-coordinate-pixel-copy'],
+    forbiddenUses: [
+      'pose-geometry',
+      'body-geometry',
+      'anchor-authority',
+      'body-generation',
+      'garment-construction-reference',
+      'reference-only-prompting',
+      'hidden-backside-inference',
+    ],
     missingReason: exists ? null : 'full-outfit-source-not-found',
   };
 }

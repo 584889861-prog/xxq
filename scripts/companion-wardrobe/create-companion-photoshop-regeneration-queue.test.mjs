@@ -37,7 +37,8 @@ test('creates regeneration retry items from Photoshop rejected evidence', async 
 
   assert.equal(queue.totalRetryCount, 1);
   assert.equal(queue.retryItems[0].itemId, 'school-q');
-  assert.equal(queue.retryItems[0].retryAction, 'regenerate-with-photoshop-pose-action-reference');
+  assert.equal(queue.retryItems[0].retryAction, 'source-image-edit-with-photoshop-visual-rejection-evidence');
+  assert.doesNotMatch(queue.retryItems[0].retryAction, /regenerate|reference/iu);
   assert.deepEqual(queue.retryItems[0].errorsByPose.cheer, ['body-action-fit-failed']);
   assert.deepEqual(queue.retryItems[0].errorsByPose.idle, ['garment-proportion-mismatch']);
   assert.deepEqual(queue.retryItems[0].errorsByPose.correct, []);

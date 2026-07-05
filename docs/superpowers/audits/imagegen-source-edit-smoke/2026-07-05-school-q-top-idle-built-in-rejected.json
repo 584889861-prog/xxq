@@ -8,7 +8,7 @@
   "itemId": "school-q",
   "pose": "idle",
   "intendedOperation": "direct-image-to-image-subject-removal-only",
-  "promptProtocol": "2026-07-05-direct-img2img-source-extraction.4",
+  "promptProtocol": "2026-07-05-direct-img2img-source-extraction.6",
   "metadata": {
     "width": 1237,
     "height": 1271,
@@ -24,13 +24,21 @@
     "source-pixel-preservation-failed",
     "standalone-empty-wearable-garment",
     "hidden-backside-structure-generated",
+    "hidden-back-collar-visible",
+    "hidden-back-sleeve-cuff-visible",
+    "non-source-pixels-generated",
+    "generated-clothing-pixels",
+    "post-removal-cloth-inpainted",
+    "source-segmentation-not-used",
+    "empty-wearable-shirt-generated",
+    "transparent-opening-filled",
     "filled-occlusion-holes",
     "not-production-copy-eligible"
   ],
   "decision": {
     "productionCopyAllowed": false,
     "manifestApprovalAllowed": false,
-    "nextRequiredGeneratorMode": "native-image-edit-delete-to-transparent-mask",
+    "nextRequiredGeneratorMode": "native-image-edit-source-pixel-extraction",
     "note": "The built-in image edit smoke test generated a completed empty garment preview instead of deleting the character subject while preserving source pixels in place."
   }
 }

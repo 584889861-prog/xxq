@@ -60,6 +60,35 @@ test('locks request packages when the execution plan is locked', async () => {
   assert.equal(requestPackage.source.sourceEvidenceFile, TEST_SOURCE_EVIDENCE_RELATIVE_PATH);
 });
 
+test('keeps required native source-image edit mode on ready request packages', async () => {
+  const { result, requestPackage } = await createRequestPackageFromFixture({
+    generationLocked: false,
+    executionPlan: createReadyExecutionPlanFixture({
+      authorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+    }),
+  });
+
+  assert.equal(result.status, 'ready');
+  assert.equal(requestPackage.execution.status, 'ready');
+  assert.equal(requestPackage.execution.canRunNow, true);
+  assert.equal(requestPackage.execution.authorizedGeneratorMode, REQUIRED_AUTHORIZED_GENERATOR_MODE);
+  assert.equal(requestPackage.execution.requiredAuthorizedGeneratorMode, REQUIRED_AUTHORIZED_GENERATOR_MODE);
+});
+
+test('keeps ready request packages non-runnable when generator mode does not match', async () => {
+  const { requestPackage } = await createRequestPackageFromFixture({
+    generationLocked: false,
+    executionPlan: createReadyExecutionPlanFixture({
+      authorizedGeneratorMode: 'reference-image-fallback',
+    }),
+  });
+
+  assert.equal(requestPackage.execution.status, 'ready');
+  assert.equal(requestPackage.execution.canRunNow, false);
+  assert.equal(requestPackage.execution.authorizedGeneratorMode, 'reference-image-fallback');
+  assert.equal(requestPackage.execution.requiredAuthorizedGeneratorMode, REQUIRED_AUTHORIZED_GENERATOR_MODE);
+});
+
 test('creates all pose tasks as required source-image extraction tasks', async () => {
   const { requestPackage } = await createRequestPackageFromFixture();
   const tasksByPose = indexTasksByPose(requestPackage.tasks);
@@ -207,6 +236,11 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       pixelAdditionAllowed: false,
       productReadyGarmentCompletionAllowed: false,
       openingBacksideInferenceAllowed: false,
+      segmentationOnlyNotGeneration: true,
+      sourceClothingPixelsOnly: true,
+      hiddenPixelInpaintingAllowed: false,
+      generatedClothingPixelsAllowed: false,
+      sameCoordinateCopyOnly: true,
       failWhenTrueSourceImageEditUnsupported: true,
     });
     assert.deepEqual(task.inputImages, [
@@ -231,6 +265,11 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       pixelAdditionAllowed: false,
       productReadyGarmentCompletionAllowed: false,
       openingBacksideInferenceAllowed: false,
+      segmentationOnlyNotGeneration: true,
+      sourceClothingPixelsOnly: true,
+      hiddenPixelInpaintingAllowed: false,
+      generatedClothingPixelsAllowed: false,
+      sameCoordinateCopyOnly: true,
     });
   }
 });
@@ -321,6 +360,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /Execution must be direct image-to-image source edit with a delete-to-transparent mask/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /not image-to-image/u);
   assert.match(cheerTask.positivePrompt, /Allowed operation: alpha-mask deletion only/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /This is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion/u,
+  );
   assert.match(cheerTask.positivePrompt, /For every preserved target garment pixel, the RGB value and alpha edge must match the source image/u);
   assert.match(cheerTask.positivePrompt, /Any output containing pixels unavailable at the same source coordinates is a semantic rejection/u);
   assert.match(cheerTask.positivePrompt, /Open the full-outfit source PNG as the image-edit target/u);
@@ -353,6 +396,22 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(
     cheerTask.positivePrompt,
     /Sparse source-visible clothing fragments are the desired final layer/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Do not erase the person and then infer missing cloth/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Keep only target clothing pixels already visible in the source image at the same coordinate/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /covered, hidden, or ambiguous clothing must not appear in the output/u,
   );
   assert.match(
     cheerTask.positivePrompt,
@@ -481,12 +540,14 @@ async function createRequestPackageFromFixture({
   itemId = TEST_ITEM_ID,
   sourceReviewRelativePath = TEST_SOURCE_REVIEW_RELATIVE_PATH,
   sourcePixelExtractionBatchId = null,
+  generationLocked = true,
+  executionPlan = createLockedExecutionPlanFixture(),
 } = {}) {
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-request-package-'));
   await writeJsonFixture({
     projectRoot: temporaryDirectory,
     relativePath: TEST_BATCH_RELATIVE_PATH,
-    document: createBatchFixture({ itemId, sourceReviewRelativePath }),
+    document: createBatchFixture({ itemId, sourceReviewRelativePath, generationLocked }),
   });
   await writeJsonFixture({
     projectRoot: temporaryDirectory,
@@ -518,8 +579,8 @@ async function createRequestPackageFromFixture({
   }
 
   const result = await createCompanionRegenerationRequestPackages({
-    summary: createSummaryFixture(),
-    executionPlan: createLockedExecutionPlanFixture(),
+    summary: createSummaryFixture({ generationLocked }),
+    executionPlan,
     projectRoot: temporaryDirectory,
   });
 
@@ -535,13 +596,13 @@ async function writeJsonFixture({ projectRoot, relativePath, document }) {
   await writeFile(filePath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
 }
 
-function createSummaryFixture() {
+function createSummaryFixture({ generationLocked = true } = {}) {
   return {
     generatedAt: '2026-07-03T15:10:19.667Z',
     totalBatchCount: 1,
     generationLock: {
-      locked: true,
-      authorizedGeneratorMode: null,
+      locked: generationLocked,
+      authorizedGeneratorMode: generationLocked ? null : REQUIRED_AUTHORIZED_GENERATOR_MODE,
       requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
       reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
       blockedActions: LOCKED_BLOCKED_ACTIONS,
@@ -558,8 +619,8 @@ function createSummaryFixture() {
         outputPaths: createOutputPathsFixture(),
         batchFile: TEST_BATCH_RELATIVE_PATH,
         generationLock: {
-          locked: true,
-          authorizedGeneratorMode: null,
+          locked: generationLocked,
+          authorizedGeneratorMode: generationLocked ? null : REQUIRED_AUTHORIZED_GENERATOR_MODE,
           requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
           reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
           blockedActions: LOCKED_BLOCKED_ACTIONS,
@@ -588,9 +649,26 @@ function createLockedExecutionPlanFixture() {
   };
 }
 
+function createReadyExecutionPlanFixture({ authorizedGeneratorMode }) {
+  return {
+    generatedAt: '2026-07-03T15:11:00.000Z',
+    status: 'ready',
+    authorizedGeneratorMode,
+    generationLock: {
+      locked: false,
+      authorizedGeneratorMode,
+      requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+      reason: null,
+      blockedActions: [],
+    },
+    lockedItems: [],
+  };
+}
+
 function createBatchFixture({
   itemId = TEST_ITEM_ID,
   sourceReviewRelativePath = TEST_SOURCE_REVIEW_RELATIVE_PATH,
+  generationLocked = true,
 } = {}) {
   return {
     batchId: TEST_BATCH_ID,
@@ -671,8 +749,8 @@ function createBatchFixture({
       ),
     },
     generationLock: {
-      locked: true,
-      authorizedGeneratorMode: null,
+      locked: generationLocked,
+      authorizedGeneratorMode: generationLocked ? null : REQUIRED_AUTHORIZED_GENERATOR_MODE,
       requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
       reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
       blockedActions: LOCKED_BLOCKED_ACTIONS,
@@ -688,8 +766,8 @@ function createBatchFixture({
       failedPoses: REQUIRED_REGENERATE_POSES,
       mustRemainDraft: true,
       generationLock: {
-        locked: true,
-        authorizedGeneratorMode: null,
+        locked: generationLocked,
+        authorizedGeneratorMode: generationLocked ? null : REQUIRED_AUTHORIZED_GENERATOR_MODE,
         requiredAuthorizedGeneratorMode: REQUIRED_AUTHORIZED_GENERATOR_MODE,
         reason: 'built-in image generation has reached the repeated generator-output-spec failure threshold',
         blockedActions: LOCKED_BLOCKED_ACTIONS,

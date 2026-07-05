@@ -1,10 +1,45 @@
 {
-  "generatedAt": "2026-07-05T00:22:34.732Z",
+  "generatedAt": "2026-07-05T01:33:07.502Z",
   "status": "pass",
-  "evidenceCount": 1,
-  "blockedEvidenceCount": 1,
+  "evidenceCount": 2,
+  "blockedEvidenceCount": 2,
   "failedEvidenceCount": 0,
   "evidence": [
+    {
+      "status": "blocked",
+      "generatorMode": "legacy-imagegen-layer-audit",
+      "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+      "outputImagePath": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-correct.png",
+      "slot": "top",
+      "itemId": "retro-gym-sport",
+      "pose": "correct",
+      "pngMetadata": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA",
+        "colorType": 6
+      },
+      "derivedBlockers": [],
+      "blockers": [
+        "checkerboard-preview-background",
+        "source-pixel-preservation-failed",
+        "standalone-empty-wearable-garment",
+        "hidden-backside-structure-generated",
+        "hidden-back-collar-visible",
+        "hidden-back-sleeve-cuff-visible",
+        "non-source-pixels-generated",
+        "generated-clothing-pixels",
+        "post-removal-cloth-inpainted",
+        "source-segmentation-not-used",
+        "empty-wearable-shirt-generated",
+        "transparent-opening-filled",
+        "filled-occlusion-holes",
+        "not-production-copy-eligible"
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "failures": []
+    },
     {
       "status": "blocked",
       "generatorMode": "built-in-image-gen-image-edit-smoke",
@@ -30,6 +65,14 @@
         "source-pixel-preservation-failed",
         "standalone-empty-wearable-garment",
         "hidden-backside-structure-generated",
+        "hidden-back-collar-visible",
+        "hidden-back-sleeve-cuff-visible",
+        "non-source-pixels-generated",
+        "generated-clothing-pixels",
+        "post-removal-cloth-inpainted",
+        "source-segmentation-not-used",
+        "empty-wearable-shirt-generated",
+        "transparent-opening-filled",
         "filled-occlusion-holes",
         "not-production-copy-eligible"
       ],

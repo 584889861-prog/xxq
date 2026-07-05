@@ -24,6 +24,49 @@ const LOCKED_STATUS = 'locked';
 const READY_STATUS = 'ready-for-authorized-generator';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
+const REQUIRED_SOURCE_EDIT_PROMPT_PATTERNS = [
+  /Direct image-to-image edit only/u,
+  /delete-to-transparent mask/u,
+  /source-image-mismatch/u,
+  /source-edit-not-supported/u,
+  /reference-image prompting/u,
+  /source-free generation/u,
+  /hidden back collar/u,
+  /rear sleeve cuff/u,
+];
+const SOURCE_IMAGE_EDIT_CONTRACT = {
+  sourceImageEditRequired: true,
+  directImageToImageEditRequired: true,
+  sourceImageAsEditTargetNotReference: true,
+  disallowTextToImage: true,
+  disallowSourceFreeGeneration: true,
+  sourcePixelMatchRequired: true,
+  deleteToTransparentMaskOnly: true,
+  subjectRemovalOnly: true,
+  preserveSameCoordinatePixels: true,
+  sourceVisibleFragmentMaskRequired: true,
+  referenceOnlyPromptingAllowed: false,
+  wearableCompletionAllowed: false,
+  hiddenBacksideStructureAllowed: false,
+  pixelAdditionAllowed: false,
+  generatedClothingPixelsAllowed: false,
+  hiddenPixelInpaintingAllowed: false,
+  failWhenTrueSourceImageEditUnsupported: true,
+};
+const SOURCE_PIXEL_POLICY = {
+  operationScope: 'alpha-mask-subject-removal-only',
+  preservedRgbMustMatchSource: true,
+  sourcePixelMatchRequired: true,
+  sourceClothingPixelsOnly: true,
+  sameCoordinateCopyOnly: true,
+  segmentationOnlyNotGeneration: true,
+  standaloneGarmentOutputAllowed: false,
+  emptyWearableObjectOutputAllowed: false,
+  backsideStructureAllowed: false,
+  pixelAdditionAllowed: false,
+  generatedClothingPixelsAllowed: false,
+  hiddenPixelInpaintingAllowed: false,
+};
 
 export async function loadJsonFile(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
@@ -82,14 +125,17 @@ function createEffectiveGenerationLock({ summaryGenerationLock, authorizedGenera
   const requiredAuthorizedGeneratorMode =
     summaryGenerationLock?.requiredAuthorizedGeneratorMode ?? REQUIRED_AUTHORIZED_GENERATOR_MODE;
   const upstreamLocked = summaryGenerationLock?.locked === true;
-  const locked = upstreamLocked && authorizedGeneratorMode !== requiredAuthorizedGeneratorMode;
+  const locked = authorizedGeneratorMode !== requiredAuthorizedGeneratorMode;
 
   return {
     locked,
     authorizedGeneratorMode,
-    requiredAuthorizedGeneratorMode: locked ? requiredAuthorizedGeneratorMode : null,
+    requiredAuthorizedGeneratorMode,
     reason: locked
-      ? summaryGenerationLock?.reason ?? 'regeneration is locked until an authorized generator mode is present'
+      ? summaryGenerationLock?.reason
+        ?? (upstreamLocked
+          ? 'regeneration is locked until an authorized generator mode is present'
+          : 'native source-image edit generator mode is required before execution')
       : null,
     blockedActions: locked
       ? [...(summaryGenerationLock?.blockedActions ?? ['built-in-image-gen-retry', 'production-copy', 'manifest-approval'])]
@@ -120,6 +166,7 @@ function createExecutableTask({ batch, batchDocument, pose, authorizedGeneratorM
   if (typeof positivePrompt !== 'string' || positivePrompt.length === 0) {
     throw new Error(`batch ${batch.batchId} pose ${pose} is missing a positive prompt`);
   }
+  assertPromptContainsSourceImageEditContract({ batchId: batch.batchId, pose, positivePrompt });
 
   if (typeof outputPath !== 'string' || outputPath.length === 0) {
     throw new Error(`batch ${batch.batchId} pose ${pose} is missing an output path`);
@@ -134,10 +181,14 @@ function createExecutableTask({ batch, batchDocument, pose, authorizedGeneratorM
     partRole: batch.partRole,
     pose,
     authorizedGeneratorMode,
+    generatorModeRequirement: REQUIRED_AUTHORIZED_GENERATOR_MODE,
+    operationType: 'source-image-edit',
     outputPath,
     sourceOutfit: batch.sourceOutfit ?? batchDocument.sourceOutfit ?? null,
     sourceImagePath: typeof sourceImagePath === 'string' && sourceImagePath.length > 0 ? sourceImagePath : null,
     inputImages: structuredClone(inputImages),
+    sourceImageEditContract: structuredClone(SOURCE_IMAGE_EDIT_CONTRACT),
+    sourcePixelPolicy: structuredClone(SOURCE_PIXEL_POLICY),
     outputHardSpec: structuredClone(batchDocument.outputHardSpec),
     promptHash,
     positivePrompt,
@@ -146,6 +197,18 @@ function createExecutableTask({ batch, batchDocument, pose, authorizedGeneratorM
     productionWriteAllowed: false,
     mustFitCheckBeforeProduction: true,
   };
+}
+
+function assertPromptContainsSourceImageEditContract({ batchId, pose, positivePrompt }) {
+  const missingPatterns = REQUIRED_SOURCE_EDIT_PROMPT_PATTERNS
+    .filter((requiredPattern) => !requiredPattern.test(positivePrompt))
+    .map((requiredPattern) => requiredPattern.source);
+
+  if (missingPatterns.length > 0) {
+    throw new Error(
+      `batch ${batchId} pose ${pose} positive prompt is missing source-image edit constraints: ${missingPatterns.join(', ')}`,
+    );
+  }
 }
 
 function resolvePoseExecutionScope(batch) {

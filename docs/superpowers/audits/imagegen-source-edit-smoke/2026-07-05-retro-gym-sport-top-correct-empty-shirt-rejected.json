@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-07-05T23:58:00+08:00",
+  "status": "rejected-regenerate",
+  "generatorMode": "legacy-imagegen-layer-audit",
+  "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+  "outputImagePath": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-correct.png",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "pose": "correct",
+  "intendedOperation": "direct-image-to-image-subject-removal-only",
+  "promptProtocol": "2026-07-05-direct-img2img-source-extraction.6",
+  "metadata": {
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGBA",
+    "requiredWidth": 1024,
+    "requiredHeight": 1024,
+    "requiredMode": "RGBA"
+  },
+  "blockers": [
+    "checkerboard-preview-background",
+    "source-pixel-preservation-failed",
+    "standalone-empty-wearable-garment",
+    "hidden-backside-structure-generated",
+    "hidden-back-collar-visible",
+    "hidden-back-sleeve-cuff-visible",
+    "non-source-pixels-generated",
+    "generated-clothing-pixels",
+    "post-removal-cloth-inpainted",
+    "source-segmentation-not-used",
+    "empty-wearable-shirt-generated",
+    "transparent-opening-filled",
+    "filled-occlusion-holes",
+    "not-production-copy-eligible"
+  ],
+  "decision": {
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "nextRequiredGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "note": "The legacy draft is a completed empty shirt with non-source red trim and inferred collar/sleeve backside details; it must be replaced by same-coordinate source-pixel extraction or remain blocked."
+  }
+}

@@ -39,6 +39,7 @@ test('creates failed-pose tasks only after native source-image edit mode is pres
   });
 
   assert.equal(executionPlan.status, 'ready-for-authorized-generator');
+  assert.equal(executionPlan.generationLock.requiredAuthorizedGeneratorMode, 'native-image-edit-source-pixel-extraction');
   assert.equal(executionPlan.executableTaskCount, 2);
   assert.equal(executionPlan.lockedItemCount, 0);
   assert.deepEqual(
@@ -57,7 +58,19 @@ test('creates failed-pose tasks only after native source-image edit mode is pres
     executionPlan.executableTasks[0].inputImages[0].path,
     'apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png',
   );
-  assert.match(executionPlan.executableTasks[0].positivePrompt, /Prompt idle/u);
+  assert.equal(executionPlan.executableTasks[0].generatorModeRequirement, 'native-image-edit-source-pixel-extraction');
+  assert.equal(executionPlan.executableTasks[0].operationType, 'source-image-edit');
+  assert.equal(executionPlan.executableTasks[0].sourceImageEditContract.pixelAdditionAllowed, false);
+  assert.equal(executionPlan.executableTasks[0].sourceImageEditContract.generatedClothingPixelsAllowed, false);
+  assert.equal(executionPlan.executableTasks[0].sourceImageEditContract.hiddenPixelInpaintingAllowed, false);
+  assert.equal(executionPlan.executableTasks[0].sourcePixelPolicy.segmentationOnlyNotGeneration, true);
+  assert.equal(executionPlan.executableTasks[0].sourcePixelPolicy.sourceClothingPixelsOnly, true);
+  assert.match(executionPlan.executableTasks[0].positivePrompt, /Direct image-to-image edit only/u);
+  assert.match(executionPlan.executableTasks[0].positivePrompt, /delete-to-transparent mask/u);
+  assert.match(executionPlan.executableTasks[0].positivePrompt, /source-image-mismatch/u);
+  assert.match(executionPlan.executableTasks[0].positivePrompt, /source-edit-not-supported/u);
+  assert.match(executionPlan.executableTasks[0].positivePrompt, /hidden back collar/u);
+  assert.match(executionPlan.executableTasks[0].positivePrompt, /rear sleeve cuff/u);
 });
 
 test('keeps the plan locked when a generic fallback generator mode is supplied', async () => {
@@ -75,7 +88,47 @@ test('keeps the plan locked when a generic fallback generator mode is supplied',
   assert.equal(executionPlan.executableTaskCount, 0);
 });
 
-async function writeBatchFixture(temporaryDirectory) {
+test('keeps the plan locked when upstream lock is missing but native edit mode is absent', async () => {
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-execution-plan-'));
+  const batchFile = await writeBatchFixture(temporaryDirectory);
+  const summary = createSummaryFixture({ batchFile });
+  summary.generationLock.locked = false;
+  summary.generationLock.authorizedGeneratorMode = null;
+  summary.generationLock.reason = null;
+  summary.generationLock.blockedActions = [];
+
+  const executionPlan = await createCompanionRegenerationExecutionPlan({
+    summary,
+    projectRoot: temporaryDirectory,
+  });
+
+  assert.equal(executionPlan.status, 'locked');
+  assert.equal(executionPlan.executableTaskCount, 0);
+  assert.equal(executionPlan.generationLock.requiredAuthorizedGeneratorMode, 'native-image-edit-source-pixel-extraction');
+  assert.match(executionPlan.generationLock.reason, /native source-image edit generator mode is required/u);
+});
+
+test('rejects executable tasks when legacy prompts do not contain source-image edit constraints', async () => {
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-execution-plan-'));
+  const batchFile = await writeBatchFixture(temporaryDirectory, {
+    positivePrompts: {
+      idle: 'Prompt idle',
+      thinking: createSourceImageEditPromptFixture('thinking'),
+    },
+  });
+  const summary = createSummaryFixture({ batchFile });
+
+  await assert.rejects(
+    () => createCompanionRegenerationExecutionPlan({
+      summary,
+      authorizedGeneratorMode: 'native-image-edit-source-pixel-extraction',
+      projectRoot: temporaryDirectory,
+    }),
+    /positive prompt is missing source-image edit constraints/u,
+  );
+});
+
+async function writeBatchFixture(temporaryDirectory, overrides = {}) {
   const batchFile = path.join(temporaryDirectory, 'batch.json');
   await writeFile(batchFile, `${JSON.stringify({
     outputHardSpec: {
@@ -84,8 +137,9 @@ async function writeBatchFixture(temporaryDirectory) {
       pngMode: 'RGBA',
     },
     positivePrompts: {
-      idle: 'Prompt idle',
-      thinking: 'Prompt thinking',
+      idle: createSourceImageEditPromptFixture('idle'),
+      thinking: createSourceImageEditPromptFixture('thinking'),
+      ...(overrides.positivePrompts ?? {}),
     },
     negativePrompt: 'No body',
     promptHashes: {
@@ -103,6 +157,17 @@ async function writeBatchFixture(temporaryDirectory) {
   }, null, 2)}\n`, 'utf8');
 
   return 'batch.json';
+}
+
+function createSourceImageEditPromptFixture(pose) {
+  return [
+    `Pose: ${pose}.`,
+    'Direct image-to-image edit only: Remove the character/person subject, keep only the already-visible target wardrobe pixels, and change nothing else.',
+    'Execution must be direct image-to-image source edit with a delete-to-transparent mask on the full-outfit source PNG.',
+    'If the source image is not pose-matched, stop with rejection status source-image-mismatch and produce no image.',
+    'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.',
+    'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
+  ].join('\n');
 }
 
 function createSummaryFixture({ batchFile }) {
