@@ -1,0 +1,776 @@
+{
+  "batchId": "2026-07-05-necklace-soft-choker-regenerate-v001",
+  "template": {
+    "reference": "study-companion-v2/2026-07-03"
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "background": "transparent"
+  },
+  "sourceOutfit": "soft-choker",
+  "slot": "necklace",
+  "item": "soft-choker",
+  "partRole": "choker",
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "candidateCountPerPose": 6,
+  "seedStrategy": "seed-base-plus-pose-index",
+  "seeds": {
+    "idle": 101300,
+    "correct": 101301,
+    "cheer": 101302,
+    "thinking": 101303
+  },
+  "outputPaths": {
+    "idle": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-idle.png",
+    "correct": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-correct.png",
+    "cheer": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-cheer.png",
+    "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-thinking.png"
+  },
+  "sourceImagePaths": {
+    "idle": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
+    "correct": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
+    "cheer": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
+    "thinking": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png"
+  },
+  "inputImages": {
+    "idle": [
+      {
+        "id": "full-outfit-source",
+        "inputRole": "source-image-edit-input",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
+        "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+      }
+    ],
+    "correct": [
+      {
+        "id": "full-outfit-source",
+        "inputRole": "source-image-edit-input",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
+        "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+      }
+    ],
+    "cheer": [
+      {
+        "id": "full-outfit-source",
+        "inputRole": "source-image-edit-input",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
+        "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+      }
+    ],
+    "thinking": [
+      {
+        "id": "full-outfit-source",
+        "inputRole": "source-image-edit-input",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png",
+        "usage": "direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged"
+      }
+    ]
+  },
+  "positivePrompts": {
+    "idle": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSlot: necklace.\nPose: idle.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png.\nDirect image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThe target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing target pixels, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from the source image only.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDirect source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.\nIf the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.\nDo not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.",
+    "correct": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSlot: necklace.\nPose: correct.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png.\nDirect image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThe target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing target pixels, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from the source image only.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDirect source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.\nIf the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.\nDo not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.",
+    "cheer": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSlot: necklace.\nPose: cheer.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png.\nDirect image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThe target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing target pixels, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from the source image only.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDirect source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.\nIf the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.\nDo not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.",
+    "thinking": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSlot: necklace.\nPose: thinking.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png.\nDirect image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThe target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing target pixels, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from the source image only.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDirect source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.\nIf the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.\nDo not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle."
+  },
+  "negativePrompt": "body, face, skin, background, text, watermark, crop, resize, coordinate shift, non-source pixels, changed source pixels, filled transparent gaps, opaque background, preview frame, checkerboard preview, extra props, changed pose, changed camera angle, non-target slot pixels, full character silhouette, shadow, blur, jagged alpha, CSS repair assumptions, no text-to-image fallback, no source-free generation, no source pixel mismatch, hidden back collar, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, complete empty wearable clothing, standalone clothing, symmetrical product garment, filled neck hole, filled sleeve opening, empty wearable object, hidden garment reconstruction, reference-only prompting, source-free redraw, backside completion, rear collar rim, rear sleeve opening, inside sleeve wall, no standalone clothing, no empty shirt, no catalog clothing, no complete wearable garment after subject removal, no symmetrical product render, no product mockup, no pose-match draft, no completed clothing, no generated replacement clothing, no source pixel mismatch, no back collar, no back sleeve openings, no rear collar rim, no rear sleeve rim, no rear sleeve cuff, no sleeve tube interior, no inner cuff ellipse, no inner collar wall, no inpainted collar interior, no underside cloth, no reverse-side fabric, no hidden garment reconstruction, no inferred clothing backside, no hallucinated cloth behind body, no invented occluded fabric, no inpainted garment holes, no filled occlusion holes, no checkerboard preview",
+  "reviewPolicy": {
+    "sourceMode": "draft",
+    "approvedForMixAndMatch": false,
+    "note": "layers-imagegen outputs are draft candidates only and are not production approved assets.",
+    "approvalStatus": "draft",
+    "visibleInWardrobe": false,
+    "renderPlanEnabled": false
+  },
+  "sourceEditPolicy": {
+    "directImageEditOnly": true,
+    "confirmedSourceImageRequired": true,
+    "editTarget": "confirmed-full-character-source-image",
+    "operationScope": "alpha-mask-subject-removal-only",
+    "sourcePixelPreserving": true,
+    "pixelAuthority": "full-outfit-source-image",
+    "preservedRgbMustMatchSource": true,
+    "visiblePixelsMustBeUnchanged": true,
+    "maskOnlySubjectRemoval": true,
+    "directImageToImageEditRequired": true,
+    "sourceImageAsEditTargetNotReference": true,
+    "subjectRemovalOnly": true,
+    "targetPixelsOnly": true,
+    "alphaMatteRequired": true,
+    "occlusionHolesMustStayTransparent": true,
+    "transparentOcclusionHolesRequired": true,
+    "failOnBacksideStructure": true,
+    "rejectIfSourceMismatch": true,
+    "sparseSourceCoordinateCutoutRequired": true,
+    "wearableCompletionAllowed": false,
+    "failWhenTrueSourceImageEditUnsupported": true,
+    "textToImageFallbackAllowed": false,
+    "standaloneGarmentOutputAllowed": false,
+    "checkerboardPreviewAllowed": false,
+    "regenerateClothingStructureAllowed": false,
+    "preserveNothingElseChanged": true,
+    "backsideCompletionAllowed": false,
+    "completeWearableOutputAllowed": false,
+    "sourceVisibleFragmentMaskRequired": true,
+    "referenceOnlyPromptingAllowed": false,
+    "emptyWearableObjectOutputAllowed": false,
+    "hiddenBacksideStructureAllowed": false
+  },
+  "slotGuidance": {
+    "group": "accessory",
+    "promptFocus": [
+      "neck accessory pixels only",
+      "chain curve and pendant center alignment",
+      "collar conflict avoidance and thin alpha clarity"
+    ],
+    "avoidRegions": [
+      "face",
+      "large shirt-collar area",
+      "neck skin fill",
+      "background"
+    ]
+  },
+  "hashInputs": {
+    "promptPackVersion": "2026-07-05-direct-img2img-source-extraction.4",
+    "outputPathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/{slot}/{item}/{partRole}/q-companion-{pose}.png",
+    "sourceImagePathPattern": "apps/web/public/live2d/study-companion/outfits/{sourceOutfit}/q-companion-{pose}.png",
+    "canvas": {
+      "width": 1024,
+      "height": 1024,
+      "background": "transparent"
+    },
+    "poses": [
+      "idle",
+      "correct",
+      "cheer",
+      "thinking"
+    ],
+    "sourceEditPolicy": {
+      "directImageEditOnly": true,
+      "confirmedSourceImageRequired": true,
+      "editTarget": "confirmed-full-character-source-image",
+      "operationScope": "alpha-mask-subject-removal-only",
+      "sourcePixelPreserving": true,
+      "pixelAuthority": "full-outfit-source-image",
+      "preservedRgbMustMatchSource": true,
+      "visiblePixelsMustBeUnchanged": true,
+      "maskOnlySubjectRemoval": true,
+      "directImageToImageEditRequired": true,
+      "sourceImageAsEditTargetNotReference": true,
+      "subjectRemovalOnly": true,
+      "targetPixelsOnly": true,
+      "alphaMatteRequired": true,
+      "occlusionHolesMustStayTransparent": true,
+      "transparentOcclusionHolesRequired": true,
+      "failOnBacksideStructure": true,
+      "rejectIfSourceMismatch": true,
+      "sparseSourceCoordinateCutoutRequired": true,
+      "wearableCompletionAllowed": false,
+      "failWhenTrueSourceImageEditUnsupported": true,
+      "textToImageFallbackAllowed": false,
+      "standaloneGarmentOutputAllowed": false,
+      "checkerboardPreviewAllowed": false,
+      "regenerateClothingStructureAllowed": false,
+      "preserveNothingElseChanged": true,
+      "backsideCompletionAllowed": false,
+      "completeWearableOutputAllowed": false,
+      "sourceVisibleFragmentMaskRequired": true,
+      "referenceOnlyPromptingAllowed": false,
+      "emptyWearableObjectOutputAllowed": false,
+      "hiddenBacksideStructureAllowed": false
+    },
+    "sourceOutfit": "soft-choker",
+    "slot": "necklace",
+    "item": "soft-choker",
+    "partRole": "choker",
+    "itemStyle": "软绒颈饰 (soft choker) isolated necklace layer direct visible garment extraction from fit-gate failures",
+    "palette": "preserve the existing palette identity for 软绒颈饰; avoid skin tones, background colors, chroma-key colors, and full-body preview colors",
+    "material": "small neck accessory material with crisp alpha edges",
+    "templateReference": "study-companion-v2/2026-07-03",
+    "candidateCountPerPose": 6,
+    "seedBase": 101300,
+    "outputPathHashes": {
+      "idle": "sha256:85b92e33e1fef6de2feec4730805045724bfbfa9a005b41f5a45fc8788986850",
+      "correct": "sha256:e79809188c54e6216e5c9bd68d01a8ea9de74f896a5f93c50efd2089c83ab814",
+      "cheer": "sha256:1f710dce4fa61e50b9952134f8100e44de15a9d7a7795f17fe77b741a5eac35e",
+      "thinking": "sha256:fb105053a3df5d7abe77edea9d3d27273c775418091008144d2e0e068dd3fe58"
+    },
+    "sourceImagePathHashes": {
+      "idle": "sha256:be1f1843f8f2a0a1ed3450063f936539f24fdca0cf38f217c0a83adc397154e8",
+      "correct": "sha256:3ee9a7670a0351256d9ad13d6a8f58f1adc6050e6f535e1875e4a83a7f4738a1",
+      "cheer": "sha256:8a0c129a2050aa7a224c3dd9a74a52084226d7e30902067ac2545d6d98392c7b",
+      "thinking": "sha256:f598171a93db18419a21ce9393c38fadf46d47405d227c6714299c4de871d391"
+    },
+    "positivePromptHashes": {
+      "idle": "sha256:79efccea2c682e163860d181bcb4d08bf8110123ee03102a20686c1ac804e120",
+      "correct": "sha256:31c49e7b7753417ba11fe810381cfa215b1947bac35157e2b623f611eab741fb",
+      "cheer": "sha256:ac419f92966af5e6aab45f20225f5c3dcaacbb80244d3d6e0ef79941f8ad83c0",
+      "thinking": "sha256:f08ecdcbd145dcb4f1f8ebf2cfcb55249d4afd3144f41a9a5eb23b315a25b7e8"
+    },
+    "negativePromptHash": "sha256:6c689aa6500b66ef24113409191d76719713bdb58d1b582ad94ca32ec372d535",
+    "templateMetadata": {
+      "id": "study-companion-v2",
+      "version": "2026-07-03",
+      "reference": "study-companion-v2/2026-07-03",
+      "templateReference": "study-companion-v2/2026-07-03",
+      "templateId": "study-companion-v2",
+      "templateVersion": "2026-07-03",
+      "baseArtVersion": "study-companion-v2-base-2026-07-03",
+      "referenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+      "baseArtHash": "sha256:c8848f258d151fe9947c64f99e35192aaf2aa18db522ccaaad5c6b1ca0ed46d6",
+      "styleGuideVersion": "companion-dressup-imagegen-spec-2026-07-03"
+    },
+    "modelConfigHash": "sha256:263d7d1ef1487bc1b99cadf26c9cae8a2f7f74cede0ab65e63d36f5bcccefc19",
+    "outputHardSpecHash": "sha256:5d813477361849a3f003a559081431e0c5bb9d311ded955a3d77556045b1a73d",
+    "verificationContractHash": "sha256:559936fd34daad418e732604fbc8b09d59d532c25fd3f04223e978947498bc7f",
+    "referenceImagesHash": "sha256:a46a6a1b4900c0c0d9be3a5890559f943a664312278ad5e62f2577c0bfcb23be"
+  },
+  "batchConfigHash": "sha256:0d1e5c0a6c6b80b202fd3df50f67909b8ecc045dec641b23380abe6d563de911",
+  "generatedAt": "2026-07-05T00:17:12.112Z",
+  "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
+  "itemId": "soft-choker",
+  "sourceQueueState": "rejected-regenerate",
+  "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
+  "referenceImages": {
+    "idle": [
+      {
+        "role": "pose-template-base-art",
+        "path": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+        "required": true,
+        "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+        "geometryAuthority": true,
+        "textureAuthority": false,
+        "safetyRole": "safe-opaque-pose-reference"
+      },
+      {
+        "role": "full-outfit-visible-garment-extraction-target",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
+        "required": true,
+        "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+        "geometryAuthority": false,
+        "textureAuthority": true,
+        "pixelAuthority": true,
+        "editTarget": true,
+        "directImageEditTarget": true,
+        "inputRole": "source-image-edit-input",
+        "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+        "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+        "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+        "mustPreserveVisiblePixels": true,
+        "rejectIfPoseMismatched": true,
+        "extractionRole": "image-edit-visible-garment-only"
+      },
+      {
+        "role": "current-draft-layer-audit-reference",
+        "path": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-idle.png",
+        "required": false,
+        "usage": "read-only rejected draft audit reference; do not use it as an edit target, visual source, or garment pixel source",
+        "geometryAuthority": false,
+        "textureAuthority": false
+      }
+    ],
+    "correct": [
+      {
+        "role": "pose-template-base-art",
+        "path": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "required": true,
+        "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+        "geometryAuthority": true,
+        "textureAuthority": false,
+        "safetyRole": "safe-opaque-pose-reference"
+      },
+      {
+        "role": "full-outfit-visible-garment-extraction-target",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
+        "required": true,
+        "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+        "geometryAuthority": false,
+        "textureAuthority": true,
+        "pixelAuthority": true,
+        "editTarget": true,
+        "directImageEditTarget": true,
+        "inputRole": "source-image-edit-input",
+        "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+        "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+        "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+        "mustPreserveVisiblePixels": true,
+        "rejectIfPoseMismatched": true,
+        "extractionRole": "image-edit-visible-garment-only"
+      },
+      {
+        "role": "current-draft-layer-audit-reference",
+        "path": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-correct.png",
+        "required": false,
+        "usage": "read-only rejected draft audit reference; do not use it as an edit target, visual source, or garment pixel source",
+        "geometryAuthority": false,
+        "textureAuthority": false
+      }
+    ],
+    "cheer": [
+      {
+        "role": "pose-template-base-art",
+        "path": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "required": true,
+        "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+        "geometryAuthority": true,
+        "textureAuthority": false,
+        "safetyRole": "safe-opaque-pose-reference"
+      },
+      {
+        "role": "full-outfit-visible-garment-extraction-target",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
+        "required": true,
+        "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+        "geometryAuthority": false,
+        "textureAuthority": true,
+        "pixelAuthority": true,
+        "editTarget": true,
+        "directImageEditTarget": true,
+        "inputRole": "source-image-edit-input",
+        "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+        "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+        "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+        "mustPreserveVisiblePixels": true,
+        "rejectIfPoseMismatched": true,
+        "extractionRole": "image-edit-visible-garment-only"
+      },
+      {
+        "role": "current-draft-layer-audit-reference",
+        "path": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-cheer.png",
+        "required": false,
+        "usage": "read-only rejected draft audit reference; do not use it as an edit target, visual source, or garment pixel source",
+        "geometryAuthority": false,
+        "textureAuthority": false
+      }
+    ],
+    "thinking": [
+      {
+        "role": "pose-template-base-art",
+        "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "required": true,
+        "usage": "neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions",
+        "geometryAuthority": true,
+        "textureAuthority": false,
+        "safetyRole": "safe-opaque-pose-reference"
+      },
+      {
+        "role": "full-outfit-visible-garment-extraction-target",
+        "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png",
+        "required": true,
+        "usage": "direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged",
+        "geometryAuthority": false,
+        "textureAuthority": true,
+        "pixelAuthority": true,
+        "editTarget": true,
+        "directImageEditTarget": true,
+        "inputRole": "source-image-edit-input",
+        "maskPolicy": "mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows",
+        "preservePolicy": "preserve every visible target garment pixel unchanged in the original canvas coordinate",
+        "occlusionPolicy": "removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric",
+        "mustPreserveVisiblePixels": true,
+        "rejectIfPoseMismatched": true,
+        "extractionRole": "image-edit-visible-garment-only"
+      },
+      {
+        "role": "current-draft-layer-audit-reference",
+        "path": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/soft-choker/choker/q-companion-thinking.png",
+        "required": false,
+        "usage": "read-only rejected draft audit reference; do not use it as an edit target, visual source, or garment pixel source",
+        "geometryAuthority": false,
+        "textureAuthority": false
+      }
+    ]
+  },
+  "outputHardSpec": {
+    "width": 1024,
+    "height": 1024,
+    "pngMode": "RGBA",
+    "colorSpace": "sRGB",
+    "background": "transparent",
+    "cornerAlphaMax": 0,
+    "noTrim": true,
+    "noCrop": true,
+    "noResize": true,
+    "noCoordinateShift": true
+  },
+  "modelConfig": {
+    "mode": "pending-user-authorized-generator",
+    "requiredOutput": "1024x1024 transparent PNG RGBA sRGB",
+    "productionWriteAllowed": false
+  },
+  "generationLock": {
+    "locked": false,
+    "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "requiredAuthorizedGeneratorMode": null,
+    "reason": null,
+    "blockedActions": []
+  },
+  "modelConfigHash": "sha256:263d7d1ef1487bc1b99cadf26c9cae8a2f7f74cede0ab65e63d36f5bcccefc19",
+  "promptHashes": {
+    "positivePrompts": {
+      "idle": "sha256:79efccea2c682e163860d181bcb4d08bf8110123ee03102a20686c1ac804e120",
+      "correct": "sha256:31c49e7b7753417ba11fe810381cfa215b1947bac35157e2b623f611eab741fb",
+      "cheer": "sha256:ac419f92966af5e6aab45f20225f5c3dcaacbb80244d3d6e0ef79941f8ad83c0",
+      "thinking": "sha256:f08ecdcbd145dcb4f1f8ebf2cfcb55249d4afd3144f41a9a5eb23b315a25b7e8"
+    },
+    "negativePrompt": "sha256:6c689aa6500b66ef24113409191d76719713bdb58d1b582ad94ca32ec372d535"
+  },
+  "verificationContract": {
+    "slot": "necklace",
+    "itemId": "soft-choker",
+    "partRole": "choker",
+    "template": {
+      "id": "study-companion-v2",
+      "version": "2026-07-03",
+      "reference": "study-companion-v2/2026-07-03",
+      "templateReference": "study-companion-v2/2026-07-03",
+      "templateId": "study-companion-v2",
+      "templateVersion": "2026-07-03",
+      "baseArtVersion": "study-companion-v2-base-2026-07-03",
+      "referenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+      "baseArtHash": "sha256:c8848f258d151fe9947c64f99e35192aaf2aa18db522ccaaad5c6b1ca0ed46d6",
+      "styleGuideVersion": "companion-dressup-imagegen-spec-2026-07-03"
+    },
+    "anchorSetId": "necklace-template",
+    "slotMaskContract": {
+      "slot": "necklace",
+      "partRole": "choker",
+      "anchorSetId": "necklace-template",
+      "fitMaskId": "necklace-fit",
+      "forbiddenMaskIds": [
+        "head",
+        "handLeft",
+        "handRight",
+        "kneeLeft",
+        "kneeRight"
+      ],
+      "maskHashesByPose": {
+        "idle": {
+          "fitMask": "sha256:4f2d1ffc810aa67aa0395737fbffab750871e653d094bb103e1841e4c043df66",
+          "forbiddenMask": "sha256:563f9615c462611ae52b2387288561a83eba5dcb8eee34343304ea23fa9e52e7",
+          "allowedBBox": "sha256:ebd7135e30750745352ee0fc629231b06b1c4619bf6f38b9fd579c04710b5deb"
+        },
+        "correct": {
+          "fitMask": "sha256:cfd6dcec6e81a6f7b62db894a6af1bb84006812161ed06541810f188d2545f6e",
+          "forbiddenMask": "sha256:3e87394e63131bfa25d2c7c811757e05d61cb0b3027a28a857ab021fac32efcb",
+          "allowedBBox": "sha256:94e4e1b82e386185b88297f34461ec4f93f0336103b82c060d20e82b7de3dcb6"
+        },
+        "cheer": {
+          "fitMask": "sha256:bd6b42966abe977a54f8942d65abc34035d9eb40cb5219f2cbda586d462df2d0",
+          "forbiddenMask": "sha256:3362aa06967cc6f8e0acbbfd3c10da19293d9aa69a01a64d17a6bdb22ef114ab",
+          "allowedBBox": "sha256:d7823890f399562aed7719894c393713220d414e449d5e2bcb004980326dde51"
+        },
+        "thinking": {
+          "fitMask": "sha256:c34dbabbe6aa396b79c8db3fa7cc199b8aac509ec614fcebe2240686a4d5a716",
+          "forbiddenMask": "sha256:6ff567dacf0677ed70ea45ce22399a703f2a2861fbb08bfaa37eaa933d2479b2",
+          "allowedBBox": "sha256:c14eb89f3e9b27df2997480ad7946de6e65b24761f7fd3df12bf79714b391008"
+        }
+      },
+      "templateAnchorsHashByPose": {
+        "idle": "sha256:946854e564699c5ba0072803ee4480e762302bcf643541fe1becf848277a2934",
+        "correct": "sha256:946854e564699c5ba0072803ee4480e762302bcf643541fe1becf848277a2934",
+        "cheer": "sha256:1e2e1398a9fae7c3257a57da0c0909c759a9522bee108d284835f8ae96217554",
+        "thinking": "sha256:946854e564699c5ba0072803ee4480e762302bcf643541fe1becf848277a2934"
+      }
+    },
+    "alphaCoverageBudget": {
+      "minimum": 0.002,
+      "maximum": 0.12
+    },
+    "bboxPolicy": "visible alpha bbox must stay inside allowedBBox and must not touch canvas edge",
+    "forbiddenMaskPolicy": "forbiddenMaskIds must have no visible alpha or skin-colored pixels",
+    "seamPolicy": "seam gap or overlap must stay within 2px unless a stricter slot profile applies",
+    "fourPoseCompletenessPolicy": "idle, correct, cheer, and thinking must all exist and be independently fit-checked",
+    "retryEscalationPolicy": "same item and error family fails 3 times -> needs-human-production-decision",
+    "poses": {
+      "idle": {
+        "requiredTemplateAnchors": [
+          "neck"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 370
+          }
+        },
+        "templateAnchorsHash": "sha256:946854e564699c5ba0072803ee4480e762302bcf643541fe1becf848277a2934",
+        "actionTemplateAnchors": {},
+        "actionTemplateAnchorsHash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "necklace-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:4f2d1ffc810aa67aa0395737fbffab750871e653d094bb103e1841e4c043df66",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "necklace-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:563f9615c462611ae52b2387288561a83eba5dcb8eee34343304ea23fa9e52e7",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 334,
+          "minimumY": 298,
+          "maximumX": 686,
+          "maximumY": 494
+        },
+        "allowedBBoxHash": "sha256:ebd7135e30750745352ee0fc629231b06b1c4619bf6f38b9fd579c04710b5deb"
+      },
+      "correct": {
+        "requiredTemplateAnchors": [
+          "neck"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 370
+          }
+        },
+        "templateAnchorsHash": "sha256:946854e564699c5ba0072803ee4480e762302bcf643541fe1becf848277a2934",
+        "actionTemplateAnchors": {},
+        "actionTemplateAnchorsHash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "necklace-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:cfd6dcec6e81a6f7b62db894a6af1bb84006812161ed06541810f188d2545f6e",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "necklace-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:3e87394e63131bfa25d2c7c811757e05d61cb0b3027a28a857ab021fac32efcb",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 332,
+          "minimumY": 298,
+          "maximumX": 686,
+          "maximumY": 492
+        },
+        "allowedBBoxHash": "sha256:94e4e1b82e386185b88297f34461ec4f93f0336103b82c060d20e82b7de3dcb6"
+      },
+      "cheer": {
+        "requiredTemplateAnchors": [
+          "neck"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 372
+          }
+        },
+        "templateAnchorsHash": "sha256:1e2e1398a9fae7c3257a57da0c0909c759a9522bee108d284835f8ae96217554",
+        "actionTemplateAnchors": {},
+        "actionTemplateAnchorsHash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "necklace-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:bd6b42966abe977a54f8942d65abc34035d9eb40cb5219f2cbda586d462df2d0",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "necklace-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:3362aa06967cc6f8e0acbbfd3c10da19293d9aa69a01a64d17a6bdb22ef114ab",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 316,
+          "minimumY": 300,
+          "maximumX": 700,
+          "maximumY": 494
+        },
+        "allowedBBoxHash": "sha256:d7823890f399562aed7719894c393713220d414e449d5e2bcb004980326dde51"
+      },
+      "thinking": {
+        "requiredTemplateAnchors": [
+          "neck"
+        ],
+        "templateAnchors": {
+          "neck": {
+            "x": 512,
+            "y": 370
+          }
+        },
+        "templateAnchorsHash": "sha256:946854e564699c5ba0072803ee4480e762302bcf643541fe1becf848277a2934",
+        "actionTemplateAnchors": {},
+        "actionTemplateAnchorsHash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "templateReferenceHash": "sha256:4543ee14a78a1604d1d21ffcba9e22782ff1f1eb89a16c4dd4e14a417346f4a8",
+        "fitMaskId": "necklace-fit",
+        "fitMaskSource": "derived-slot-contract",
+        "fitMaskHash": "sha256:c34dbabbe6aa396b79c8db3fa7cc199b8aac509ec614fcebe2240686a4d5a716",
+        "legacyManifestMaskId": "body-front",
+        "forbiddenMaskIds": [
+          "head",
+          "handLeft",
+          "handRight",
+          "kneeLeft",
+          "kneeRight"
+        ],
+        "forbiddenMaskBundleId": "necklace-fit-forbidden-body-regions",
+        "forbiddenMaskHash": "sha256:6ff567dacf0677ed70ea45ce22399a703f2a2861fbb08bfaa37eaa933d2479b2",
+        "seamIds": [],
+        "allowedBBox": {
+          "minimumX": 332,
+          "minimumY": 298,
+          "maximumX": 690,
+          "maximumY": 492
+        },
+        "allowedBBoxHash": "sha256:c14eb89f3e9b27df2997480ad7946de6e65b24761f7fd3df12bf79714b391008"
+      }
+    }
+  },
+  "regeneration": {
+    "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
+    "sourceFitFile": "docs/superpowers/audits/fit-necklace-soft-choker.json",
+    "sourceReviewFile": null,
+    "sourceEvidenceFile": null,
+    "sourceQueueState": "rejected-regenerate",
+    "previousErrorCodes": [
+      "forbidden-skin-pixels"
+    ],
+    "errorsByPose": {
+      "idle": [],
+      "correct": [],
+      "cheer": [],
+      "thinking": [
+        "forbidden-skin-pixels"
+      ]
+    },
+    "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
+    "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
+    "retryNotes": [
+      "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+    ],
+    "poseRetryNotes": {
+      "idle": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ],
+      "correct": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ],
+      "cheer": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ],
+      "thinking": [
+        "Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent."
+      ]
+    },
+    "failedPoses": [
+      "thinking"
+    ],
+    "mustRemainDraft": true,
+    "generationLock": {
+      "locked": false,
+      "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+      "requiredAuthorizedGeneratorMode": null,
+      "reason": null,
+      "blockedActions": []
+    },
+    "productionApprovalBlockedUntil": [
+      "generated",
+      "alpha-cleaned",
+      "fit-checked",
+      "visually-reviewed",
+      "production-copied",
+      "manifest-approved"
+    ],
+    "generatorModeStatus": {
+      "builtInImageGen": "blocked-by-generator-output-spec",
+      "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
+      "requiredUserAuthorizationForNextGeneratorPath": "explicit native source-image edit authorization is required before using source-pixel extraction outside the built-in tool path.",
+      "probes": [
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 4,
+          "errorCodes": [
+            "canvas-size-mismatch"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "canvas-size-mismatch"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "bbox-touches-canvas-edge",
+            "canvas-size-mismatch",
+            "corner-alpha-visible",
+            "missing-alpha-channel"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "bbox-touches-canvas-edge",
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "q-template-alignment-failed"
+          ]
+        },
+        {
+          "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json",
+          "status": "fail",
+          "checkedPoseCount": 1,
+          "errorCodes": [
+            "bbox-touches-canvas-edge",
+            "canvas-size-mismatch",
+            "forbidden-skin-pixels",
+            "missing-alpha-channel"
+          ]
+        }
+      ],
+      "retryEscalation": {
+        "threshold": 3,
+        "status": "needs-authorized-native-transparent-generator",
+        "blocksBuiltInRetries": true,
+        "escalatedFamilies": [
+          {
+            "familyKey": "top-golden-placeholder:generator-output-spec",
+            "failedProbeCount": 5,
+            "threshold": 3,
+            "errorCodes": [
+              "bbox-touches-canvas-edge",
+              "canvas-size-mismatch",
+              "corner-alpha-visible",
+              "forbidden-skin-pixels",
+              "missing-alpha-channel",
+              "q-template-alignment-failed"
+            ],
+            "files": [
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+              "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

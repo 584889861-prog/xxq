@@ -62,13 +62,35 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   completeWearableOutputAllowed: false,
 };
 const SOURCE_IMAGE_EDIT_COMPLETION_GUARD_LINES = [
-  'Direct image-to-image edit only: remove the character/person subject from the confirmed source image, keep only the already-visible target wardrobe pixels, and change nothing else.',
+  'Direct image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.',
   '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。',
-  'Sparse source-coordinate cutout is the desired output; transparent holes after subject removal are correct, and every unavailable, occluded, or removed-subject area must stay transparent alpha.',
-  'Do not make the cutout look product-ready or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.',
+  'Preserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.',
   'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
   'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.',
 ];
+const DIRECT_IMAGE_EDIT_PROMPT_TEMPLATE = [
+  'Confirmed direct image-to-image edit / source-pixel extraction task.',
+  'Slot: {slot}.',
+  'Pose: {pose}.',
+  'Image 1 edit target path: {sourceImagePath}.',
+  'Direct image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.',
+  '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。',
+  'Operation type: source-image subject removal only.',
+  'Use Image 1 as the direct image-to-image source edit target.',
+  'Source edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.',
+  'Mask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.',
+  'The target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.',
+  'Execution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.',
+  'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not add or synthesize garment pixels.',
+  'Every unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.',
+  'Every non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.',
+  'Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.',
+  'Preserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.',
+  'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
+  'If Image 1 is not pose-matched or missing target pixels, reject source-image-mismatch and produce no image.',
+  'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.',
+  'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.',
+].join('\n');
 
 export async function loadCompanionImagegenPromptPack(promptPackPath = DEFAULT_PROMPT_PACK_PATH) {
   const promptPackContent = await readFile(promptPackPath, 'utf8');
@@ -152,7 +174,6 @@ export function createCompanionImagegenBatchPlan({
       pose,
       createPoseInputImages({
         sourceImagePath: sourceImagePaths[pose],
-        templateReference,
       }),
     ]),
   );
@@ -161,7 +182,7 @@ export function createCompanionImagegenBatchPlan({
     promptPack.poses.map((pose) => [
       pose,
       appendSourceImageEditCompletionGuard(
-        expandTemplate(promptPack.positivePromptTemplate, {
+        expandTemplate(resolveDirectImageEditPromptTemplate(promptPack), {
           slot,
           itemStyle,
           partRole,
@@ -240,6 +261,14 @@ export function createCompanionImagegenBatchPlan({
       }),
     ),
   };
+}
+
+function resolveDirectImageEditPromptTemplate(promptPack) {
+  if (typeof promptPack.directImageEditPromptTemplate === 'string' && promptPack.directImageEditPromptTemplate.length > 0) {
+    return promptPack.directImageEditPromptTemplate;
+  }
+
+  return DIRECT_IMAGE_EDIT_PROMPT_TEMPLATE;
 }
 
 function validatePromptPack(promptPack) {
@@ -358,7 +387,7 @@ function validateSourceImagePaths(sourceImagePaths) {
   }
 }
 
-function createPoseInputImages({ sourceImagePath, templateReference }) {
+function createPoseInputImages({ sourceImagePath }) {
   return [
     {
       id: 'full-outfit-source',
@@ -366,12 +395,6 @@ function createPoseInputImages({ sourceImagePath, templateReference }) {
       path: sourceImagePath,
       usage:
         'direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged',
-    },
-    {
-      id: 'same-character-template-reference',
-      inputRole: 'geometry-reference-only',
-      reference: templateReference,
-      usage: 'geometry check only; not a garment pixel source and not a redraw target',
     },
   ];
 }

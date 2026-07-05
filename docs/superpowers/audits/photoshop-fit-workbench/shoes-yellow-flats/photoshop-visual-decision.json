@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-07-04T19:41:37.931Z",
+  "itemId": "yellow-flats",
+  "slot": "shoes",
+  "decision": "rejected-regenerate",
+  "fitGateStatus": "pass",
+  "reviewer": "Codex Photoshop Visual Gate",
+  "photoshopResultPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-yellow-flats/photoshop-fit-workbench-result.json",
+  "fitAfterPath": null,
+  "processedLayerDirectory": null,
+  "reviewEvidence": {
+    "idle": "docs/superpowers/audits/photoshop-fit-workbench/shoes-yellow-flats/review/q-companion-idle-overlay.png",
+    "correct": "docs/superpowers/audits/photoshop-fit-workbench/shoes-yellow-flats/review/q-companion-correct-overlay.png",
+    "cheer": "docs/superpowers/audits/photoshop-fit-workbench/shoes-yellow-flats/review/q-companion-cheer-overlay.png",
+    "thinking": "docs/superpowers/audits/photoshop-fit-workbench/shoes-yellow-flats/review/q-companion-thinking-overlay.png"
+  },
+  "strictVisualTransformTolerance": {
+    "maxScalePercent": 124,
+    "maxTranslationPixels": 32,
+    "note": "Photoshop transform output is review evidence only; clamped or oversized transforms require regenerating native pose-fit wardrobe layers."
+  },
+  "blockingFindings": [
+    {
+      "pose": "idle",
+      "severity": "P1",
+      "finding": "photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer."
+    },
+    {
+      "pose": "idle",
+      "severity": "P1",
+      "finding": "photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%."
+    },
+    {
+      "pose": "idle",
+      "severity": "P1",
+      "finding": "photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px."
+    },
+    {
+      "pose": "correct",
+      "severity": "P1",
+      "finding": "photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer."
+    },
+    {
+      "pose": "correct",
+      "severity": "P1",
+      "finding": "photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%."
+    },
+    {
+      "pose": "cheer",
+      "severity": "P1",
+      "finding": "photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer."
+    },
+    {
+      "pose": "cheer",
+      "severity": "P1",
+      "finding": "photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%."
+    },
+    {
+      "pose": "thinking",
+      "severity": "P1",
+      "finding": "photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer."
+    },
+    {
+      "pose": "thinking",
+      "severity": "P1",
+      "finding": "photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%."
+    },
+    {
+      "pose": "thinking",
+      "severity": "P1",
+      "finding": "photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px."
+    }
+  ]
+}

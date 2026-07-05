@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-black-mary-janes-v001",
+  "slot": "shoes",
+  "itemId": "black-mary-janes",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001",
+  "allowedBBoxes": {
+    "idle": "420,930,615,1024",
+    "correct": "430,910,650,1024",
+    "cheer": "390,830,610,1024",
+    "thinking": "445,930,640,1024"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "420,930,615,1024"
+    ],
+    "correct": [
+      "430,910,650,1024"
+    ],
+    "cheer": [
+      "390,830,610,1024"
+    ],
+    "thinking": [
+      "445,930,640,1024"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "420,940,505,1010",
+      "525,940,615,1010"
+    ],
+    "correct": [
+      "430,925,530,1010",
+      "560,925,650,1010"
+    ],
+    "cheer": [
+      "390,845,500,1010",
+      "525,845,610,1010"
+    ],
+    "thinking": [
+      "445,940,540,1010",
+      "565,940,640,1010"
+    ]
+  },
+  "includeRgbRanges": [
+    "mary-jane-dark:20,115,10,80,5,75",
+    "mary-jane-brown:70,165,35,105,25,90",
+    "mary-jane-warm-highlight:130,230,90,170,70,145"
+  ],
+  "excludeRgbRanges": [
+    "white-legwear:220,255,205,255,195,255",
+    "skin-broad:205,255,135,245,105,235"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "legwear-contamination",
+      "applicableSlots": [
+        "shoes"
+      ],
+      "rgbRange": "white-legwear:220,255,205,255,195,255",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "420,900,615,990",
+        "correct": "430,880,650,970",
+        "cheer": "390,800,610,950",
+        "thinking": "445,900,640,990"
+      }
+    },
+    {
+      "code": "skin-contamination",
+      "applicableSlots": [
+        "shoes"
+      ],
+      "rgbRange": "skin-broad:205,255,135,245,105,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "420,900,615,1024",
+        "correct": "430,880,650,1024",
+        "cheer": "390,800,610,1024",
+        "thinking": "445,900,640,1024"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "shoeOnlyPixels",
+    "noLegwearContamination",
+    "noSkinRemnants",
+    "noFloorShadow",
+    "noInventedHiddenShoeStructure"
+  ]
+}

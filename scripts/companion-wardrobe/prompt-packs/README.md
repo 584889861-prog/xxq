@@ -9,9 +9,10 @@
 - `poses`：每个 item 必须生成的四个 pose：`idle`、`correct`、`cheer`、`thinking`。
 - `sourceImagePathPattern`：源人物整图路径模板，必须写入 `apps/web/public/live2d/study-companion/outfits/<sourceOutfit>/q-companion-<pose>.png`。这是图生图/edit target 的真实输入，不是参考图路径。
 - `outputPathPattern`：draft 候选图输出路径模板，必须写入 `apps/web/public/live2d/study-companion/layers-imagegen/<slot>/<item>/<part>/q-companion-<pose>.png`，对应 JSON 模板为 `apps/web/public/live2d/study-companion/layers-imagegen/{slot}/{item}/{partRole}/q-companion-{pose}.png`，不能写入 production 路径。
+- `directImageEditPromptTemplate`：当前唯一执行模板。输入只能是当前 pose 的完整人物源图 `Image 1`，操作只能是图生图/编辑式删除人物主体，只保留源图中已可见的目标衣物像素，且不得使用风格标签、palette、material 或第二张几何参考诱导重绘。
 - `reviewPolicy`：审核边界。`sourceMode` 固定为 `draft`，`layers-imagegen` 不等于 production approved，也不代表可进入正式混搭。
 - `sourceEditPolicy`：源图编辑硬约束。必须使用已确认 full-outfit 人物源图作为 source image edit target，源图可见像素为唯一权威，要求 mask-only source-pixel preserving，遮挡洞保持透明，并且禁止 text-to-image/source-free fallback、reference-only prompting、先删身体再补布料、重新生成衣物结构、输出空衣服或补全后背结构。
-- `positivePromptTemplate`：源图编辑抠衣物模板。调用时替换 `{slot}`、`{itemStyle}`、`{partRole}`、`{pose}`、`{palette}`、`{material}`、`{templateReference}`、`{sourceImagePath}`；输入必须是当前 pose 的完整人物源图，且必须作为 Image 1 edit target 喂给图生图/编辑模型，输出只允许保留源图中已经可见的目标衣物/配饰像素碎片，纹理、轮廓、褶皱、透视、位置和画布坐标不得变化，不允许把碎片补成可穿戴单品。
+- `positivePromptTemplate`：兼容字段，内容必须与 `directImageEditPromptTemplate` 保持同一短图生图协议，不能再保留旧长模板。
 - `negativePrompt`：每次生成必须同时保存的负向提示词，用于禁止重新设计衣服、重绘衣服、身体、脸、背景、整身图、裁切、坐标漂移、棋盘格、空衣服、后领口、后袖口、背面衣物结构、袖筒内壁、领口内壁、额外身体/皮肤/手/腿/头发、下装污染、遮挡补布料、text-to-image fallback、source-free generation 和 CSS 修图假设。
 - `slots`：按 slot 描述用户分组、允许的 `partRoles`、prompt 关注点和必须避开的区域。生成时先选 slot，再选该 slot 内的 part role。
 
@@ -42,7 +43,18 @@ apps/web/public/live2d/study-companion/layers-imagegen/topFront/sailor-collar-na
 apps/web/public/live2d/study-companion/layers-imagegen/topFront/sailor-collar-navy/collar/q-companion-thinking.png
 ```
 
-正向 prompt：
+当前执行正向 prompt：
+
+```text
+Confirmed direct image-to-image edit / source-pixel extraction task.
+Image 1 edit target path: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png.
+Direct image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.
+中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。
+Every non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.
+Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.
+```
+
+兼容字段 `positivePromptTemplate` 必须保持同样的短协议，不允许保留旧长模板：
 
 ```text
 Confirmed source-image extraction / source image edit / source-pixel preserving task.

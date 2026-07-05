@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -455,6 +455,8 @@ export async function writeCompanionRegenerationBatchPlans({ result, outputDirec
     batchFiles.push(batchFilePath);
   }
 
+  await removeStaleBatchFiles({ outputDirectory, batchFiles });
+
   if (summaryPath) {
     await mkdir(path.dirname(summaryPath), { recursive: true });
     await writeFile(summaryPath, `${JSON.stringify(createSummary(result, batchFiles), null, 2)}\n`, 'utf8');
@@ -464,6 +466,29 @@ export async function writeCompanionRegenerationBatchPlans({ result, outputDirec
     batchFiles,
     summaryPath,
   };
+}
+
+async function removeStaleBatchFiles({ outputDirectory, batchFiles }) {
+  const resolvedOutputDirectory = path.resolve(outputDirectory);
+  const currentBatchFiles = new Set(batchFiles.map((batchFile) => path.resolve(batchFile)));
+  const directoryEntries = await readdir(resolvedOutputDirectory, { withFileTypes: true });
+
+  for (const directoryEntry of directoryEntries) {
+    if (!directoryEntry.isFile() || !directoryEntry.name.endsWith('.json')) {
+      continue;
+    }
+
+    const staleBatchPath = path.join(resolvedOutputDirectory, directoryEntry.name);
+    if (currentBatchFiles.has(staleBatchPath)) {
+      continue;
+    }
+
+    if (!isPathInsideDirectory(staleBatchPath, resolvedOutputDirectory)) {
+      throw new Error('stale batch path resolves outside output directory');
+    }
+
+    await rm(staleBatchPath, { force: true });
+  }
 }
 
 function createSummary(result, batchFiles) {
@@ -799,18 +824,6 @@ function resolveAlphaCoverageBudget(slot) {
 function appendRegenerationPromptNotes({ positivePrompts, retryItem }) {
   return Object.fromEntries(
     Object.entries(positivePrompts).map(([pose, positivePrompt]) => {
-      const poseErrorCodes = retryItem.errorsByPose[pose] ?? [];
-      const poseErrorText = poseErrorCodes.length > 0 ? poseErrorCodes.join(', ') : 'none for this pose; keep the passing behavior stable';
-      const retryNotes = createRetryNotes(poseErrorCodes);
-      const poseFindings = createPoseRejectionFindings({ pose, retryItem });
-      const retryNotesText = retryNotes.length > 0
-        ? retryNotes.map((retryNote) => `- ${retryNote}`).join('\n')
-        : '- Preserve the current pose alignment, style identity, alpha cleanliness, and slot-only pixel contract.';
-      const poseFindingsText = poseFindings.length > 0
-        ? `\nPhotoshop visual findings for ${pose}:\n${poseFindings.map((finding) => `- ${finding}`).join('\n')}`
-        : '';
-      const itemStyleContract = createItemStyleContractText(retryItem.itemId);
-      const itemStyleContractText = itemStyleContract.length > 0 ? `\n\n${itemStyleContract}` : '';
       const directExtractionPromptText = createDirectVisibleExtractionPromptText({
         itemId: retryItem.itemId,
         slot: retryItem.slot,
@@ -818,7 +831,7 @@ function appendRegenerationPromptNotes({ positivePrompts, retryItem }) {
 
       return [
         pose,
-        `${normalizePositivePromptForExtraction(positivePrompt)}${itemStyleContractText}\n\n${directExtractionPromptText}\n\nExtraction correction:\nPrevious verifier or visual errors for ${pose}: ${poseErrorText}.\nExtraction action: ${DIRECT_EXTRACTION_ACTION}.${poseFindingsText}\n${retryNotesText}\nUse the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.`,
+        `${normalizePositivePromptForExtraction(positivePrompt)}\n${directExtractionPromptText}`,
       ];
     }),
   );
@@ -847,37 +860,11 @@ function createItemStyleContractText(itemId) {
 function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
-    'Direct source image edit task.',
-    SOURCE_EDIT_COMMAND,
-    CHINESE_SOURCE_IMAGE_EDIT_COMMAND,
-    MASK_ONLY_EDIT_PROTOCOL_COMMAND,
-    TARGET_PIXELS_ONLY_COMMAND,
-    TRUE_IMAGE_EDIT_EXECUTION_COMMAND,
-    ALPHA_ONLY_SOURCE_PIXEL_COMMAND,
-    PRESERVED_RGB_SOURCE_MATCH_COMMAND,
-    STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND,
+    'Direct visible garment extraction from the source image only.',
     NO_INPAINT_BEHIND_BODY_COMMAND,
     'Direct source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
-    'Use the full-outfit source image as the direct source-image edit input, not as a loose visual guide, text-to-image prompt, or redraw target.',
-    'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask the visible target garment pixels.',
-    'The source image is the pixel authority for the visible worn garment. Remove only the character subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed body pixels.',
-    `The extraction target must already match this target pose action and template body. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
-    SOURCE_MISMATCH_FIT_REJECTION_NOTE,
-    `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
-    'Remove the character subject pixels: face, head, hair, skin, neck, hands, legs, body silhouette, non-target wardrobe slots, background, preview frame, and shadows must become transparent alpha.',
-    NO_NEW_GARMENT_PIXELS_COMMAND,
-    SOURCE_PIXEL_CUTOUT_ONLY_COMMAND,
-    SAME_COORDINATE_PIXEL_COPY_COMMAND,
-    'Do not generate, redraw, repaint, or complete the clothing; this is an extraction task, not a replacement clothing task.',
-    'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
-    TRANSPARENT_HOLE_OUTPUT_COMMAND,
+    SOURCE_IMAGE_MISMATCH_COMMAND,
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
-    BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND,
-    BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND,
-    TRANSPARENT_OPENING_CUTOUT_COMMAND,
-    NO_REVERSE_SIDE_OPENING_COMMAND,
-    'Do not inpaint garment-shaped holes after removing the character; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
-    'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
   ].join('\n');
 }
 

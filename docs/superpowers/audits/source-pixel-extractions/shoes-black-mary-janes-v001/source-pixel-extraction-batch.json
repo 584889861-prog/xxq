@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-04T19:54:09.926Z",
+  "batchId": "shoes-black-mary-janes-v001",
+  "slot": "shoes",
+  "itemId": "black-mary-janes",
+  "partRole": "base",
+  "status": "rejected-regenerate",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/fit-result.json",
+  "fitResult": {
+    "status": "fail",
+    "slot": "shoes",
+    "checkedPoseCount": 4,
+    "errors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-cheer.png shoes layer has no visible alpha near footRight",
+        "anchorName": "footRight"
+      }
+    ],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-idle.png",
+        "sha256": "sha256:4ce6727d50c3ad9d2063f7b2a8ff82aaaa1c5533e25555dfe1ae37ac996d80d0",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 6282,
+        "partialAlphaPixels": 526,
+        "visibleBBox": {
+          "minimumX": 444,
+          "minimumY": 930,
+          "maximumX": 586,
+          "maximumY": 1010
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "correct": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-correct.png",
+        "sha256": "sha256:9c6eceed9b73db424f5c72e777e4b70de7300b154c90be6352031afef4c25e23",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 6942,
+        "partialAlphaPixels": 1039,
+        "visibleBBox": {
+          "minimumX": 466,
+          "minimumY": 910,
+          "maximumX": 610,
+          "maximumY": 1010
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-cheer.png",
+        "sha256": "sha256:dd52b879da4dde7e3a857d245fd082a111b86585ec66ae0bc644a2ce38aa13c6",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 7653,
+        "partialAlphaPixels": 1358,
+        "visibleBBox": {
+          "minimumX": 405,
+          "minimumY": 840,
+          "maximumX": 567,
+          "maximumY": 1006
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "missing-required-anchor-coverage",
+            "message": "cheer docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-cheer.png shoes layer has no visible alpha near footRight",
+            "anchorName": "footRight"
+          }
+        ],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-thinking.png",
+        "sha256": "sha256:abc6e6599d4a4b193d5c888ab088972d8591e8d87bea5a6aea02ce9216dff94d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 6258,
+        "partialAlphaPixels": 872,
+        "visibleBBox": {
+          "minimumX": 471,
+          "minimumY": 930,
+          "maximumX": 611,
+          "maximumY": 1011
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "sourceVisibleFragmentGate": {
+    "status": "fail",
+    "fitGateStatus": "fail",
+    "optionalAnchors": [],
+    "toleratedFitErrors": [],
+    "blockingFitErrors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/layers/q-companion-cheer.png shoes layer has no visible alpha near footRight",
+        "anchorName": "footRight"
+      }
+    ],
+    "warnings": []
+  },
+  "semanticGate": {
+    "status": "pass",
+    "errors": [],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "legwear-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 420,
+              "minimumY": 900,
+              "maximumXExclusive": 615,
+              "maximumYExclusive": 990
+            },
+            "regionMissing": false,
+            "rgbRangeName": "white-legwear",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 420,
+              "minimumY": 900,
+              "maximumXExclusive": 615,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin-broad",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "correct": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "legwear-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 430,
+              "minimumY": 880,
+              "maximumXExclusive": 650,
+              "maximumYExclusive": 970
+            },
+            "regionMissing": false,
+            "rgbRangeName": "white-legwear",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 430,
+              "minimumY": 880,
+              "maximumXExclusive": 650,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin-broad",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "cheer": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "legwear-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 390,
+              "minimumY": 800,
+              "maximumXExclusive": 610,
+              "maximumYExclusive": 950
+            },
+            "regionMissing": false,
+            "rgbRangeName": "white-legwear",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 390,
+              "minimumY": 800,
+              "maximumXExclusive": 610,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin-broad",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "thinking": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "legwear-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 445,
+              "minimumY": 900,
+              "maximumXExclusive": 640,
+              "maximumYExclusive": 990
+            },
+            "regionMissing": false,
+            "rgbRangeName": "white-legwear",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 445,
+              "minimumY": 900,
+              "maximumXExclusive": 640,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin-broad",
+            "visiblePixelCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "reviewGate": {
+    "status": "rejected-regenerate",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "decision": {
+      "status": "rejected-regenerate",
+      "sourceVisibleFragmentAllowed": false,
+      "checkedPoseCount": 4,
+      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/contact-sheet.png"
+    },
+    "errors": []
+  },
+  "requiredReviewSemanticChecks": [
+    "shoeOnlyPixels",
+    "noLegwearContamination",
+    "noSkinRemnants",
+    "noFloorShadow",
+    "noInventedHiddenShoeStructure"
+  ],
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": false
+}

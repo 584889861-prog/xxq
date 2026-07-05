@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-07-05T04:12:44+08:00",
+  "status": "rejected-regenerate",
+  "generatorMode": "built-in-image-gen-image-edit-smoke",
+  "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+  "outputImagePath": "docs/superpowers/audits/imagegen-source-edit-smoke/2026-07-05-school-q-top-idle-built-in-rejected.png",
+  "slot": "top",
+  "itemId": "school-q",
+  "pose": "idle",
+  "intendedOperation": "direct-image-to-image-subject-removal-only",
+  "promptProtocol": "2026-07-05-direct-img2img-source-extraction.4",
+  "metadata": {
+    "width": 1237,
+    "height": 1271,
+    "mode": "RGB",
+    "requiredWidth": 1024,
+    "requiredHeight": 1024,
+    "requiredMode": "RGBA"
+  },
+  "blockers": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "checkerboard-preview-background",
+    "source-pixel-preservation-failed",
+    "standalone-empty-wearable-garment",
+    "hidden-backside-structure-generated",
+    "filled-occlusion-holes",
+    "not-production-copy-eligible"
+  ],
+  "decision": {
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "nextRequiredGeneratorMode": "native-image-edit-delete-to-transparent-mask",
+    "note": "The built-in image edit smoke test generated a completed empty garment preview instead of deleting the character subject while preserving source pixels in place."
+  }
+}
