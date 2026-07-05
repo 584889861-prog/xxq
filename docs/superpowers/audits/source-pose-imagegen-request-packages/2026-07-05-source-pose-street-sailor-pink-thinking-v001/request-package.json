@@ -1,0 +1,443 @@
+{
+  "generatedAt": "2026-07-05T05:03:15.499Z",
+  "batchId": "2026-07-05-source-pose-street-sailor-pink-thinking-v001",
+  "sourceOutfitId": "street-sailor-pink",
+  "pose": "thinking",
+  "operationType": "full-outfit-source-pose-regeneration",
+  "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+  "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+  "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png",
+  "outputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png",
+  "outputHardSpec": {
+    "width": 1024,
+    "height": 1024,
+    "pngMode": "RGBA",
+    "colorSpace": "sRGB",
+    "background": "transparent",
+    "noTrim": true,
+    "noCrop": true,
+    "noResize": true,
+    "noCoordinateShift": true
+  },
+  "modelConfig": {
+    "mode": "pending-source-pose-imagegen-executor",
+    "requiredOutput": "1024x1024 transparent PNG RGBA sRGB full canvas",
+    "imageInputRequired": true,
+    "productionWriteAllowed": false
+  },
+  "generationContract": {
+    "operationType": "full-outfit-source-pose-regeneration",
+    "generationRole": "full-outfit-source-pose-regeneration",
+    "outputBoundary": "draft full-character source image candidate only",
+    "wardrobeLayerExtractionAllowed": false,
+    "sourcePixelExtractionAllowed": false,
+    "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "outputHardSpec": {
+      "width": 1024,
+      "height": 1024,
+      "pngMode": "RGBA",
+      "colorSpace": "sRGB",
+      "background": "transparent",
+      "noTrim": true,
+      "noCrop": true,
+      "noResize": true,
+      "noCoordinateShift": true
+    },
+    "sourcePoseSafetyPolicy": {
+      "policyId": "full-outfit-source-pose-regeneration-v1",
+      "outputBoundary": "draft full-character dressed source image only",
+      "fullOutfitSourceRole": "style-texture-and-outfit-identity-reference",
+      "basePoseRole": "geometry-authority-safe-neutral-opaque-base",
+      "wardrobeLayerOutputAllowed": false,
+      "sourcePixelExtractionAllowed": false,
+      "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nudeOrUndressedBaseGenerationAllowed": false,
+      "allowedGeometryReferences": [
+        "neutral opaque base",
+        "opaque bodysuit reference",
+        "existing base pose art"
+      ],
+      "forbiddenOutputs": [
+        "nude body",
+        "undressed body",
+        "underwear-only body",
+        "transparent anatomy-only body",
+        "skin-detail body reference",
+        "isolated wardrobe layer",
+        "CSS repair preview",
+        "Photoshop transform preview"
+      ]
+    }
+  },
+  "sourcePoseSafetyPolicy": {
+    "policyId": "full-outfit-source-pose-regeneration-v1",
+    "outputBoundary": "draft full-character dressed source image only",
+    "fullOutfitSourceRole": "style-texture-and-outfit-identity-reference",
+    "basePoseRole": "geometry-authority-safe-neutral-opaque-base",
+    "wardrobeLayerOutputAllowed": false,
+    "sourcePixelExtractionAllowed": false,
+    "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "nudeOrUndressedBaseGenerationAllowed": false,
+    "allowedGeometryReferences": [
+      "neutral opaque base",
+      "opaque bodysuit reference",
+      "existing base pose art"
+    ],
+    "forbiddenOutputs": [
+      "nude body",
+      "undressed body",
+      "underwear-only body",
+      "transparent anatomy-only body",
+      "skin-detail body reference",
+      "isolated wardrobe layer",
+      "CSS repair preview",
+      "Photoshop transform preview"
+    ]
+  },
+  "sourceQueue": {
+    "sourceMapPath": "docs/superpowers/audits/companion-dressup-outfit-extraction-source-map.json",
+    "sourceQueueGeneratedAt": "2026-07-05T04:56:52.639Z",
+    "queueStatus": "needs-pose-matched-full-outfit-source",
+    "blockedExtractionAction": "source-pixel-extraction",
+    "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction"
+  },
+  "affectedItems": [
+    {
+      "slot": "bottom",
+      "itemId": "pink-skirt",
+      "label": "粉色短裙",
+      "sourceMode": "production-png",
+      "approvalStatus": "blocked",
+      "compatibility": {
+        "pose": "thinking",
+        "status": "fail",
+        "tolerancePx": 96,
+        "maximumAbsoluteDelta": 185,
+        "bboxDelta": {
+          "minimumX": -23,
+          "minimumY": 16,
+          "maximumX": 185,
+          "maximumY": 19
+        },
+        "baseVisibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "fullOutfitVisibleBBox": {
+          "minimumX": 307,
+          "minimumY": 32,
+          "maximumX": 867,
+          "maximumY": 1017
+        },
+        "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+      }
+    },
+    {
+      "slot": "hairAccessory",
+      "itemId": "red-side-bow",
+      "label": "红色侧蝴蝶结",
+      "sourceMode": "imagegen-layer",
+      "approvalStatus": "draft",
+      "compatibility": {
+        "pose": "thinking",
+        "status": "fail",
+        "tolerancePx": 96,
+        "maximumAbsoluteDelta": 185,
+        "bboxDelta": {
+          "minimumX": -23,
+          "minimumY": 16,
+          "maximumX": 185,
+          "maximumY": 19
+        },
+        "baseVisibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "fullOutfitVisibleBBox": {
+          "minimumX": 307,
+          "minimumY": 32,
+          "maximumX": 867,
+          "maximumY": 1017
+        },
+        "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+      }
+    },
+    {
+      "slot": "legwear",
+      "itemId": "white-loose-socks",
+      "label": "白色堆堆袜",
+      "sourceMode": "imagegen-layer",
+      "approvalStatus": "draft",
+      "compatibility": {
+        "pose": "thinking",
+        "status": "fail",
+        "tolerancePx": 96,
+        "maximumAbsoluteDelta": 185,
+        "bboxDelta": {
+          "minimumX": -23,
+          "minimumY": 16,
+          "maximumX": 185,
+          "maximumY": 19
+        },
+        "baseVisibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "fullOutfitVisibleBBox": {
+          "minimumX": 307,
+          "minimumY": 32,
+          "maximumX": 867,
+          "maximumY": 1017
+        },
+        "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+      }
+    },
+    {
+      "slot": "necklace",
+      "itemId": "black-choker",
+      "label": "黑色颈圈",
+      "sourceMode": "production-png",
+      "approvalStatus": "blocked",
+      "compatibility": {
+        "pose": "thinking",
+        "status": "fail",
+        "tolerancePx": 96,
+        "maximumAbsoluteDelta": 185,
+        "bboxDelta": {
+          "minimumX": -23,
+          "minimumY": 16,
+          "maximumX": 185,
+          "maximumY": 19
+        },
+        "baseVisibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "fullOutfitVisibleBBox": {
+          "minimumX": 307,
+          "minimumY": 32,
+          "maximumX": 867,
+          "maximumY": 1017
+        },
+        "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+      }
+    },
+    {
+      "slot": "shoes",
+      "itemId": "pink-sneakers",
+      "label": "粉色球鞋",
+      "sourceMode": "production-png",
+      "approvalStatus": "blocked",
+      "compatibility": {
+        "pose": "thinking",
+        "status": "fail",
+        "tolerancePx": 96,
+        "maximumAbsoluteDelta": 185,
+        "bboxDelta": {
+          "minimumX": -23,
+          "minimumY": 16,
+          "maximumX": 185,
+          "maximumY": 19
+        },
+        "baseVisibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "fullOutfitVisibleBBox": {
+          "minimumX": 307,
+          "minimumY": 32,
+          "maximumX": 867,
+          "maximumY": 1017
+        },
+        "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+      }
+    },
+    {
+      "slot": "top",
+      "itemId": "pink-sailor",
+      "label": "粉白水手",
+      "sourceMode": "production-png",
+      "approvalStatus": "blocked",
+      "compatibility": {
+        "pose": "thinking",
+        "status": "fail",
+        "tolerancePx": 96,
+        "maximumAbsoluteDelta": 185,
+        "bboxDelta": {
+          "minimumX": -23,
+          "minimumY": 16,
+          "maximumX": 185,
+          "maximumY": 19
+        },
+        "baseVisibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "fullOutfitVisibleBBox": {
+          "minimumX": 307,
+          "minimumY": 32,
+          "maximumX": 867,
+          "maximumY": 1017
+        },
+        "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "2026-07-05-source-pose-street-sailor-pink-thinking-v001-thinking",
+      "pose": "thinking",
+      "generationRole": "full-outfit-source-pose-regeneration",
+      "outputRole": "pose-matched-full-outfit-source",
+      "operationType": "full-outfit-source-pose-regeneration",
+      "generatorModeRequirement": "native-transparent-image-generation-with-two-image-references",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "outputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png",
+      "inputImages": [
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+          "role": "style-texture-and-outfit-identity-reference",
+          "required": true,
+          "textureAuthority": true,
+          "outfitIdentityAuthority": true,
+          "geometryAuthority": false,
+          "editTarget": false,
+          "usage": "read outfit identity, fabric style, palette, accessories, hair identity, and character expression only"
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+          "role": "geometry-authority-safe-neutral-opaque-base",
+          "required": true,
+          "textureAuthority": false,
+          "geometryAuthority": true,
+          "safeBodyReference": true,
+          "nudeOrUndressedBaseGenerationAllowed": false,
+          "usage": "lock canvas, camera, scale, head line, feet line, body proportions, hand positions, and action"
+        }
+      ],
+      "referenceImages": [
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+          "role": "style-texture-and-outfit-identity-reference",
+          "required": true,
+          "textureAuthority": true,
+          "outfitIdentityAuthority": true,
+          "geometryAuthority": false,
+          "editTarget": false,
+          "usage": "read outfit identity, fabric style, palette, accessories, hair identity, and character expression only"
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+          "role": "geometry-authority-safe-neutral-opaque-base",
+          "required": true,
+          "textureAuthority": false,
+          "geometryAuthority": true,
+          "safeBodyReference": true,
+          "nudeOrUndressedBaseGenerationAllowed": false,
+          "usage": "lock canvas, camera, scale, head line, feet line, body proportions, hand positions, and action"
+        }
+      ],
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png",
+      "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: street-sailor-pink.\nPose: thinking.\nAffected future extraction items: bottom/pink-skirt, hairAccessory/red-side-bow, legwear/white-loose-socks, necklace/black-choker, shoes/pink-sneakers, top/pink-sailor.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nDraft output path: docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png.\nGenerate a pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nThis is a full dressed character source image candidate, not an isolated garment, not a source-pixel extraction, not a segmentation mask, and not a production asset.\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nThinking action: thoughtful head tilt, chin-resting mood, small inward step, focused and cute without covering the answer area.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base, opaque bodysuit reference, or existing base pose art as geometry authority; never use or create nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create a standalone catalog garment, empty clothing product, Photoshop transform preview, CSS repair preview, manifest-approved asset, or layers-production file.\nAfter this full outfit source passes pose geometry review, a separate later pipeline may perform wardrobe extraction from the approved source.",
+      "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, source-pixel cutout, segmentation mask output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer",
+      "promptHash": "sha256:60af201a8fe92bbe4efed7a1b1bc4256deb77daabb2340cd37dcae3d38182591",
+      "negativePromptHash": "sha256:e5f23a6de9db86a4b76b50f7363e741b54cc4f100cf56278b8f2c94e1a8edbdb",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "sourcePoseSafetyPolicy": {
+        "policyId": "full-outfit-source-pose-regeneration-v1",
+        "outputBoundary": "draft full-character dressed source image only",
+        "fullOutfitSourceRole": "style-texture-and-outfit-identity-reference",
+        "basePoseRole": "geometry-authority-safe-neutral-opaque-base",
+        "wardrobeLayerOutputAllowed": false,
+        "sourcePixelExtractionAllowed": false,
+        "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false,
+        "nudeOrUndressedBaseGenerationAllowed": false,
+        "allowedGeometryReferences": [
+          "neutral opaque base",
+          "opaque bodysuit reference",
+          "existing base pose art"
+        ],
+        "forbiddenOutputs": [
+          "nude body",
+          "undressed body",
+          "underwear-only body",
+          "transparent anatomy-only body",
+          "skin-detail body reference",
+          "isolated wardrobe layer",
+          "CSS repair preview",
+          "Photoshop transform preview"
+        ]
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "wardrobeLayerExtractionAllowed": false,
+      "postGenerationPipeline": {
+        "nextStep": "source-pixel-extraction-after-source-approval",
+        "approvalRequiredBeforeNextStep": true,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "postGenerationGate": {
+        "requiredChecks": [
+          "1024x1024 PNG RGBA transparent",
+          "alpha bbox matches base pose geometry tolerance",
+          "no CSS, Photoshop transform, crop, resize, or runtime repair",
+          "safe dressed full-character source only",
+          "not a wardrobe layer and not a source-pixel cutout"
+        ],
+        "sourcePixelExtractionAllowedAfterApprovalOnly": true
+      }
+    }
+  ],
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "nextAllowedActionAfterApproval": "replace or approve the pose-matched full outfit source candidate, then rerun source-pixel extraction packages",
+  "hashInputs": {
+    "batchId": "2026-07-05-source-pose-street-sailor-pink-thinking-v001",
+    "sourceQueueGeneratedAt": "2026-07-05T04:56:52.639Z",
+    "sourceOutfitId": "street-sailor-pink",
+    "pose": "thinking",
+    "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+    "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+    "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png",
+    "promptHash": "sha256:60af201a8fe92bbe4efed7a1b1bc4256deb77daabb2340cd37dcae3d38182591",
+    "negativePromptHash": "sha256:e5f23a6de9db86a4b76b50f7363e741b54cc4f100cf56278b8f2c94e1a8edbdb",
+    "modelConfigHash": "sha256:d20a77b1aa0a72cbdb6c64ef81f2d53ca1bfb2a3d2a446ff8bd001f7b0ecb6ee",
+    "outputHardSpecHash": "sha256:5f8ed0312706e6f394014b26d67a1cfae807b30b3557f62d54c22dd41ad4ff8b",
+    "safetyPolicyHash": "sha256:b499f8c4ccf8331c5163ab70e62e8e822083cbf6e88e0cc6e697505c4d9a3183"
+  },
+  "packageHash": "sha256:af3ab0e6601b7770593c7bbd4205f92cf4acdc63a33f0e1108db03a5653e72f3"
+}
