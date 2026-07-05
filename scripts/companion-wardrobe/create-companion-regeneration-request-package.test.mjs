@@ -139,7 +139,7 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
     );
     assert.match(
       referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.preservePolicy ?? '',
-      /preserve every visible target garment pixel unchanged/u,
+      /preserve every clothing pixel already visible in Image 1 unchanged/u,
     );
     assert.match(
       referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.occlusionPolicy ?? '',
@@ -360,12 +360,22 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
   assert.match(cheerTask.positivePrompt, /Direct image-to-image source edit the full-outfit source image for this exact pose/u);
-  assert.match(cheerTask.positivePrompt, /Single input contract: the full-outfit source image is the edit target, not a reference image/u);
-  assert.match(cheerTask.positivePrompt, /Exact task: remove the character\/person subject; keep the target wardrobe pixels exactly as they are; change nothing else/u);
+  assert.match(cheerTask.positivePrompt, /Single input contract: Image 1 is the edit target, not a reference image/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /Exact task: remove the character\/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else/u,
+  );
   assert.match(cheerTask.positivePrompt, /Direct image-to-image edit only/u);
   assert.match(cheerTask.positivePrompt, /Remove the character\/person subject/u);
-  assert.match(cheerTask.positivePrompt, /keep only the already-visible target wardrobe pixels/u);
+  assert.match(cheerTask.positivePrompt, /keep only clothing pixels already visible in Image 1/u);
   assert.match(cheerTask.positivePrompt, /change nothing else/u);
+  assert.match(cheerTask.positivePrompt, /Image 1 is the edit target, not a reference image/u);
+  assert.match(
+    cheerTask.positivePrompt,
+    /Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else/u,
+  );
+  assert.doesNotMatch(cheerTask.positivePrompt, /already-visible target wardrobe pixels/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /target garment pixels/u);
   assert.match(
     cheerTask.positivePrompt,
     /中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变/u,
@@ -377,15 +387,15 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
     cheerTask.positivePrompt,
     /This is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion/u,
   );
-  assert.match(cheerTask.positivePrompt, /For every preserved target garment pixel, the RGB value and alpha edge must match the source image/u);
+  assert.match(cheerTask.positivePrompt, /For every preserved clothing pixel, the RGB value and alpha edge must match Image 1/u);
   assert.match(cheerTask.positivePrompt, /Any output containing pixels unavailable at the same source coordinates is a semantic rejection/u);
   assert.match(cheerTask.positivePrompt, /Open the full-outfit source PNG as the image-edit target/u);
   assert.match(cheerTask.positivePrompt, /delete only the character subject and non-target regions to transparent alpha/u);
   assert.match(cheerTask.positivePrompt, /The remaining output pixels must be copied from the source image, not redrawn/u);
   assert.match(cheerTask.positivePrompt, /If the image editor cannot preserve the visible source pixels/u);
-  assert.match(cheerTask.positivePrompt, /Source edit command: remove the character\/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else/u);
+  assert.match(cheerTask.positivePrompt, /Source edit command: remove the character\/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else/u);
   assert.match(cheerTask.positivePrompt, /No non-source wardrobe pixels are allowed/u);
-  assert.match(cheerTask.positivePrompt, /Output only the source-visible target-slot pixel cutout from the current pose/u);
+  assert.match(cheerTask.positivePrompt, /Output only the source-visible slot pixel cutout from Image 1 for the current pose/u);
   assert.match(
     cheerTask.positivePrompt,
     /Every non-transparent output pixel must be sampled from the same coordinate of the source image/u,
@@ -420,7 +430,7 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.match(
     cheerTask.positivePrompt,
-    /Keep only target clothing pixels already visible in the source image at the same coordinate/u,
+    /Keep only clothing pixels already visible in Image 1 at the same coordinate/u,
   );
   assert.match(
     cheerTask.positivePrompt,
@@ -458,7 +468,7 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /change the source pixels/iu);
   assert.match(cheerTask.positivePrompt, /Use the full-outfit source image as the direct image-to-image edit input/u);
   assert.match(cheerTask.positivePrompt, /Apply the removal mask only to character subject pixels/u);
-  assert.match(cheerTask.positivePrompt, /never mask the visible target garment pixels/u);
+  assert.match(cheerTask.positivePrompt, /never mask clothing pixels already visible in Image 1/u);
   assert.match(cheerTask.positivePrompt, /The source image is the pixel authority for the visible worn garment/u);
   assert.match(cheerTask.positivePrompt, /Keep the currently visible worn garment pixels unchanged/u);
   assert.match(cheerTask.positivePrompt, /Do not infer any pixels hidden by body, hair, hands, other clothing, or camera angle/u);

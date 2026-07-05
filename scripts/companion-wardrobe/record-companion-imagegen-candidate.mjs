@@ -360,7 +360,7 @@ function createNextAction({
       ? 'Also fix the native 1024x1024 RGBA output requirements. '
       : '';
 
-    return `${hardGatePrefix}Reject this candidate because the source edit did not remove the character/person subject. Do not run PS layer comparison or production copy; rerun direct image-to-image extraction that deletes body, skin, hair, hands, background, and non-target slots to transparent alpha while preserving only target wardrobe source pixels.`;
+    return `${hardGatePrefix}Reject this candidate because the source edit did not remove the character/person subject. Do not run PS layer comparison or production copy; rerun direct image-to-image extraction that deletes body, skin, hair, hands, background, and non-target slots to transparent alpha while preserving only clothing pixels already visible in Image 1.`;
   }
 
   if (hasMissingVisibleTargetPixels) {
@@ -368,7 +368,7 @@ function createNextAction({
       ? 'Also fix the native 1024x1024 RGBA output requirements. '
       : '';
 
-    return `${hardGatePrefix}Reject this candidate because no target wardrobe pixels were preserved from the source image. Do not run PS layer comparison or production copy; rerun source-image extraction and keep the already-visible target wardrobe pixels unchanged while deleting non-target pixels to transparent alpha.`;
+    return `${hardGatePrefix}Reject this candidate because no visible clothing pixels were preserved from Image 1. Do not run PS layer comparison or production copy; rerun source-image extraction and keep clothing pixels already visible in Image 1 unchanged while deleting non-target pixels to transparent alpha.`;
   }
 
   if (hasAllowedBBoxFailure) {

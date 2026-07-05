@@ -65,6 +65,22 @@ test('rejects approval when readiness contains extra blockers despite manifest-a
   );
 });
 
+test('rejects approval when readiness lacks source-pixel production-copy evidence', async () => {
+  const { createManifestApprovalPlan } = await loadApprovalModule();
+
+  assert.throws(
+    () =>
+      createManifestApprovalPlan({
+        manifest: createManifestFixture(),
+        readinessReport: createReadinessFixture({
+          sourcePixelExtraction: null,
+        }),
+        itemId: 'loafers',
+      }),
+    /source-pixel production-copy approval evidence/u,
+  );
+});
+
 test('rejects approval when a production pose is missing from readiness evidence', async () => {
   const { createManifestApprovalPlan } = await loadApprovalModule();
   const readinessReport = createReadinessFixture();
@@ -241,6 +257,11 @@ async function writeInvalidProductionFiles({ projectRoot }) {
 function createReadinessFixture({
   nextState = 'manifest-approved-required',
   blockers = ['manifest-not-production-approved'],
+  sourcePixelExtraction = {
+    batchId: 'shoes-loafers-v001',
+    productionCopyApproved: true,
+    status: 'pass',
+  },
 } = {}) {
   return {
     items: [
@@ -252,6 +273,7 @@ function createReadinessFixture({
         fitStatus: 'pass',
         visualReviewStatus: 'pass',
         photoshopComparisonStatus: 'pass',
+        ...(sourcePixelExtraction === undefined ? {} : { sourcePixelExtraction }),
         productionFiles: {
           idle: '/live2d/study-companion/layers-production/shoes/loafers/q-companion-idle.png',
           correct: '/live2d/study-companion/layers-production/shoes/loafers/q-companion-correct.png',

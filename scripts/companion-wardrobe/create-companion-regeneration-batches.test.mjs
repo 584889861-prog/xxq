@@ -148,12 +148,19 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /image-to-image or inpainting/u);
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /Source edit command: remove the character\/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else/u,
+    /Source edit command: remove the character\/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else/u,
   );
   assert.match(
     result.batches[0].positivePrompts.thinking,
     /中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变/u,
   );
+  assert.match(result.batches[0].positivePrompts.thinking, /Image 1 is the edit target, not a reference image/u);
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else/u,
+  );
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /already-visible target wardrobe pixels/u);
+  assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /target garment pixels/u);
   assert.match(result.batches[0].positivePrompts.thinking, /source-image-mismatch/u);
   assert.match(result.batches[0].positivePrompts.thinking, /produce no image/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /new full-outfit source generation/u);
@@ -184,7 +191,7 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].positivePrompts.thinking, /Mask-only edit protocol/u);
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /The target garment pixels are not a generation target; they are the only pixels copied forward/u,
+    /The visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward/u,
   );
   assert.match(
     result.batches[0].positivePrompts.thinking,
@@ -242,7 +249,7 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.equal(result.batches[0].referenceImages.thinking[1].directImageEditTarget, true);
   assert.equal(result.batches[0].referenceImages.thinking[1].inputRole, 'source-image-edit-input');
   assert.match(result.batches[0].referenceImages.thinking[1].maskPolicy, /mask only character subject pixels/u);
-  assert.match(result.batches[0].referenceImages.thinking[1].preservePolicy, /preserve every visible target garment pixel unchanged/u);
+  assert.match(result.batches[0].referenceImages.thinking[1].preservePolicy, /preserve every clothing pixel already visible in Image 1 unchanged/u);
   assert.match(result.batches[0].referenceImages.thinking[1].occlusionPolicy, /occlusion holes must remain transparent/u);
   assert.equal(
     result.batches[0].referenceImages.thinking[2].usage,

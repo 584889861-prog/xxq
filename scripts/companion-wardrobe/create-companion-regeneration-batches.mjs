@@ -56,19 +56,19 @@ const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SOURCE_EDIT_COMMAND =
-  'Source edit command: remove the character subject, keep only the visible target wardrobe pixels from the source image, and change nothing else.';
+  'Source edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.';
 const CHINESE_SOURCE_IMAGE_EDIT_COMMAND =
   '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。';
 const MASK_ONLY_EDIT_PROTOCOL_COMMAND =
   'Mask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to design, redraw, complete, or create clothing.';
 const TARGET_PIXELS_ONLY_COMMAND =
-  'The target garment pixels are not a generation target; they are the only pixels copied forward from the full-outfit source image.';
+  'The visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.';
 const TRUE_IMAGE_EDIT_EXECUTION_COMMAND =
   'Execution must be source image edit with a delete-to-transparent mask on the full-outfit source PNG; inpainting, fill, completion, and using it only as a reference image are not allowed.';
 const ALPHA_ONLY_SOURCE_PIXEL_COMMAND =
   'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not create, complete, or synthesize garment pixels.';
 const PRESERVED_RGB_SOURCE_MATCH_COMMAND =
-  'For every preserved target garment pixel, the RGB value and alpha edge must match the source image; source-visible garment pixels may only be copied, never repainted.';
+  'For every preserved clothing pixel, the RGB value and alpha edge must match Image 1; source-visible clothing pixels may only be copied, never repainted.';
 const STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND =
   'A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection.';
 const NO_INPAINT_BEHIND_BODY_COMMAND =
@@ -96,7 +96,7 @@ const TRANSPARENT_OPENING_CUTOUT_COMMAND =
 const NO_REVERSE_SIDE_OPENING_COMMAND =
   'In every opening, never draw rear collar rims, rear sleeve rims, inner cuff ellipses, or reverse-side fabric visible through those openings; also no inner collar walls or underside cloth.';
 const SOURCE_IMAGE_MISMATCH_COMMAND =
-  'If the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
+  'If Image 1 is not pose-matched or does not already contain visible clothing pixels for this slot, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
 const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
   'If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions.';
 const SAFE_BATCH_ID_PATTERN = /^[A-Za-z0-9-]+$/u;
@@ -872,14 +872,11 @@ function createItemStyleContractText(itemId) {
 function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
-    'Direct visible garment extraction from the source image only.',
-    ONLY_REMOVE_PIXELS_COMMAND,
-    SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND,
-    NO_INPAINT_BEHIND_BODY_COMMAND,
-    'Direct source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
-    OPENING_BACKSIDE_REJECTION_COMMAND,
-    SOURCE_IMAGE_MISMATCH_COMMAND,
-    'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
+    'Direct visible garment extraction from Image 1 only; Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.',
+    'Direct source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.',
+    'Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.',
+    'Do not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.',
+    'Do not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.',
   ].join('\n');
 }
 
@@ -905,7 +902,7 @@ function createReferenceImages({ itemId, outputPaths, sourceImagePaths, slot }) 
             sourceImagePaths?.[pose] ??
             `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
           required: true,
-          usage: 'direct image-edit input for visible worn garment extraction; remove non-slot character pixels while preserving the currently visible clothing pixels unchanged',
+          usage: 'direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged',
           geometryAuthority: false,
           textureAuthority: true,
           pixelAuthority: true,
@@ -913,7 +910,7 @@ function createReferenceImages({ itemId, outputPaths, sourceImagePaths, slot }) 
           directImageEditTarget: true,
           inputRole: 'source-image-edit-input',
           maskPolicy: 'mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows',
-          preservePolicy: 'preserve every visible target garment pixel unchanged in the original canvas coordinate',
+          preservePolicy: 'preserve every clothing pixel already visible in Image 1 unchanged in the original canvas coordinate',
           occlusionPolicy: 'removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric',
           mustPreserveVisiblePixels: true,
           rejectIfPoseMismatched: true,

@@ -63,6 +63,7 @@ export function createManifestApprovalPlan({
   }
 
   assertOnlyManifestApprovalBlocks({ itemId, blockers: readinessItem.blockers ?? [] });
+  assertSourcePixelProductionCopyApprovalEvidence({ itemId, sourcePixelExtraction: readinessItem.sourcePixelExtraction });
   assertProductionReadyManifestItem(manifestItem);
   const productionFiles = assertCompleteProductionFiles({
     itemId,
@@ -205,6 +206,17 @@ function assertOnlyManifestApprovalBlocks({ itemId, blockers }) {
   const unresolvedBlockers = blockers.filter((blocker) => blocker !== MANIFEST_APPROVAL_BLOCKER);
   if (unresolvedBlockers.length > 0) {
     throw new Error(`item "${itemId}" has unresolved blockers: ${unresolvedBlockers.join(', ')}`);
+  }
+}
+
+function assertSourcePixelProductionCopyApprovalEvidence({ itemId, sourcePixelExtraction }) {
+  if (
+    sourcePixelExtraction?.status !== 'pass' ||
+    sourcePixelExtraction?.productionCopyApproved !== true ||
+    typeof sourcePixelExtraction?.batchId !== 'string' ||
+    sourcePixelExtraction.batchId.length === 0
+  ) {
+    throw new Error(`item "${itemId}" is missing source-pixel production-copy approval evidence`);
   }
 }
 

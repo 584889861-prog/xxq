@@ -48,9 +48,9 @@ apps/web/public/live2d/study-companion/layers-imagegen/topFront/sailor-collar-na
 ```text
 Confirmed direct image-to-image edit / source-pixel extraction task.
 Single input contract: Image 1 is the edit target, not a reference image.
-Exact task: remove the character/person subject; keep the target wardrobe pixels exactly as they are; change nothing else.
+Exact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.
 Image 1 edit target path: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png.
-Direct image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.
+Direct image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.
 中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。
 Every non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.
 Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.

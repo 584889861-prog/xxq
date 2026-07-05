@@ -232,7 +232,7 @@ test('routes rejected Photoshop comparison decisions back to regeneration', () =
   assert.match(result.blockers.join('\n'), /photoshop-comparison-blocking-findings:1/u);
 });
 
-test('allows an item only when fit, visual review, Photoshop comparison, production files, and manifest state agree', () => {
+test('blocks visually approved production items until source-pixel extraction is production-copy approved', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
       id: 'school-q',
@@ -252,10 +252,120 @@ test('allows an item only when fit, visual review, Photoshop comparison, product
     imagegenCandidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'school-q' }),
   });
 
+  assert.equal(result.status, 'blocked');
+  assert.match(result.blockers.join('\n'), /source-pixel-extraction-approved-missing/u);
+  assert.equal(result.sourcePixelExtraction.status, 'missing');
+  assert.equal(result.sourcePixelExtraction.productionCopyApproved, false);
+  assert.equal(result.readyForProductionApproval, false);
+});
+
+test('blocks source-visible fragments from production approval', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'school-q',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/top/school-q/base/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'school-q',
+      status: 'pass',
+      photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
+    imagegenCandidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'school-q' }),
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'top-school-q-v001',
+        itemId: 'school-q',
+        slot: 'top',
+        status: 'source-visible-fragment-pass',
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.match(result.blockers.join('\n'), /source-pixel-extraction-not-production-copy-approved:top-school-q-v001/u);
+  assert.equal(result.sourcePixelExtraction.status, 'source-visible-fragment-pass');
+  assert.equal(result.sourcePixelExtraction.productionCopyApproved, false);
+  assert.equal(result.readyForProductionApproval, false);
+});
+
+test('requires approved source-pixel extraction before manifest approval', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'school-q',
+      sourceMode: 'production-png',
+      approvalStatus: 'blocked',
+      approvedForMixAndMatch: false,
+      imagePattern: '/live2d/study-companion/layers-production/top/school-q/base/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'school-q',
+      status: 'pass',
+      photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
+    imagegenCandidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'school-q' }),
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'source-pixel-extraction-required');
+  assert.deepEqual(result.blockers, [
+    'manifest-not-production-approved',
+    'source-pixel-extraction-approved-missing',
+  ]);
+});
+
+test('allows an item only when fit, visual review, Photoshop comparison, source-pixel extraction, production files, and manifest state agree', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'school-q',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/top/school-q/base/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'school-q', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'school-q',
+      status: 'pass',
+      photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
+    imagegenCandidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'school-q' }),
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'top-school-q-v001',
+        itemId: 'school-q',
+        slot: 'top',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+  });
+
   assert.equal(result.status, 'ready');
   assert.deepEqual(result.blockers, []);
   assert.equal(result.readyForProductionApproval, true);
   assert.equal(result.photoshopComparisonStatus, 'pass');
+  assert.deepEqual(result.sourcePixelExtraction, {
+    batchId: 'top-school-q-v001',
+    fitStatus: 'pass',
+    productionCopyAllowed: true,
+    productionCopyApproved: true,
+    reviewDecisionStatus: 'approved-for-production-copy',
+    reviewProductionCopyAllowed: true,
+    reviewStatus: 'pass',
+    semanticStatus: 'pass',
+    status: 'pass',
+  });
 });
 
 test('creates a report with retry, fit-pass-waiting-review, and ready buckets', () => {
@@ -302,6 +412,15 @@ test('creates a report with retry, fit-pass-waiting-review, and ready buckets', 
     imagegenCandidateReviewSummary: {
       candidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'approved-top' }),
     },
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'top-approved-top-v001',
+        itemId: 'approved-top',
+        slot: 'top',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
   });
 
   assert.equal(report.totalItemCount, 3);
@@ -430,9 +549,18 @@ function createSourcePixelExtractionBatchFixture({
     slot,
     status,
     productionCopyAllowed,
+    fitResult: {
+      status: status === 'pass' ? 'pass' : 'missing',
+    },
+    semanticGate: {
+      status: status === 'pass' ? 'pass' : 'missing',
+    },
     reviewGate: {
-      status,
+      status: status === 'pass' ? 'pass' : status,
       productionCopyAllowed,
+      decision: {
+        status: status === 'pass' ? 'approved-for-production-copy' : status,
+      },
     },
   };
 }

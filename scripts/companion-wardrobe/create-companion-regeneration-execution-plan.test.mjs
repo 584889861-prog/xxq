@@ -162,7 +162,7 @@ async function writeBatchFixture(temporaryDirectory, overrides = {}) {
 function createSourceImageEditPromptFixture(pose) {
   return [
     `Pose: ${pose}.`,
-    'Direct image-to-image edit only: Remove the character/person subject, keep only the already-visible target wardrobe pixels, and change nothing else.',
+    'Direct image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.',
     'Execution must be direct image-to-image source edit with a delete-to-transparent mask on the full-outfit source PNG.',
     'If the source image is not pose-matched, stop with rejection status source-image-mismatch and produce no image.',
     'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.',

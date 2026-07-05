@@ -277,7 +277,7 @@ test('rejects unchanged source image because character subject removal was not p
   assert.equal(summary.candidateReviews[0].sourceEditExtraction.status, 'fail');
 });
 
-test('rejects fully transparent output because target wardrobe pixels were not preserved', async () => {
+test('rejects fully transparent output because Image 1 visible clothing pixels were not preserved', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(tmpdir(), `imagegen-empty-extraction-${Date.now()}.png`);
   const sourceEditTargetPath = path.join(temporaryProjectRoot, 'apps', 'web', 'public', 'source-outfit.png');
@@ -314,7 +314,7 @@ test('rejects fully transparent output because target wardrobe pixels were not p
   assert.equal(review.sourceEditExtraction.status, 'fail');
   assert.equal(review.sourceEditExtraction.visibleCandidatePixelCount, 0);
   assert.equal(review.sourceEditExtraction.removedSourceVisiblePixelCount, 2);
-  assert.match(review.nextAction, /target wardrobe pixels/u);
+  assert.match(review.nextAction, /visible clothing pixels were preserved from Image 1/u);
 
   const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
   assert.deepEqual(summary.candidateReviews[0].errorCodes, ['missing-visible-target-pixels']);

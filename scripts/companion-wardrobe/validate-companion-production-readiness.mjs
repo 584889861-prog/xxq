@@ -52,6 +52,7 @@ const DEFAULT_OUTPUT_PATH = path.join(
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
+const APPROVED_FOR_PRODUCTION_COPY_STATUS = 'approved-for-production-copy';
 const PASS_STATUS = 'pass';
 const READY_STATUS = 'ready';
 const BLOCKED_STATUS = 'blocked';
@@ -63,6 +64,9 @@ const SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-mi
 const SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX = 'imagegen-candidate-source-edit-semantic-failed:';
 const SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-proof-missing:';
 const SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX = 'source-pixel-extraction-rejected-regenerate:';
+const SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX = 'source-pixel-extraction-not-production-copy-approved:';
+const SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER = 'source-pixel-extraction-approved-missing';
+const MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER = 'manifest-not-production-approved';
 const SOURCE_EDIT_SEMANTIC_ERROR_CODES = new Set([
   'subject-removal-not-performed',
   'missing-visible-target-pixels',
@@ -132,6 +136,11 @@ export function validateProductionReadinessItem({
     approvalStatus: manifestItem.approvalStatus,
     approvedForMixAndMatch: manifestItem.approvedForMixAndMatch,
   };
+  const sourcePixelExtraction = createSourcePixelExtractionReadinessState({
+    itemId,
+    slot,
+    sourcePixelExtractionBatches,
+  });
 
   if (!fitItem) {
     blockers.push('fit-summary-missing');
@@ -158,7 +167,7 @@ export function validateProductionReadinessItem({
   }
 
   if (!isManifestProductionApproved(manifestItem)) {
-    blockers.push('manifest-not-production-approved');
+    blockers.push(MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER);
   }
 
   blockers.push(...createImagegenCandidateReviewBlockers({
@@ -171,9 +180,8 @@ export function validateProductionReadinessItem({
       !hasBlockerPrefix(blockers, 'photoshop-comparison-'),
   }));
   blockers.push(...createSourcePixelExtractionBatchBlockers({
-    itemId,
-    slot,
-    sourcePixelExtractionBatches,
+    requireProductionCopyApproved: hasNoBlockersExceptManifestApproval(blockers),
+    sourcePixelExtraction,
   }));
 
   const readyForProductionApproval = blockers.length === 0;
@@ -191,6 +199,7 @@ export function validateProductionReadinessItem({
     fitStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
     visualReviewStatus: visualReviewItem?.status ?? 'missing',
     photoshopComparisonStatus: resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }),
+    sourcePixelExtraction,
     productionFiles,
   };
 }
@@ -304,11 +313,18 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     return 'visually-reviewed-required';
   }
 
+  if (
+    blockers.includes(SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER) ||
+    hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX)
+  ) {
+    return 'source-pixel-extraction-required';
+  }
+
   if (REQUIRED_POSES.some((pose) => !productionFiles[pose])) {
     return 'production-copy-required';
   }
 
-  if (blockers.includes('manifest-not-production-approved')) {
+  if (blockers.includes(MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER)) {
     return 'manifest-approved-required';
   }
 
@@ -381,6 +397,25 @@ function createImagegenCandidateReviewBlockers({
 }
 
 function createSourcePixelExtractionBatchBlockers({
+  requireProductionCopyApproved = false,
+  sourcePixelExtraction,
+}) {
+  if (sourcePixelExtraction.status === 'missing') {
+    return requireProductionCopyApproved ? [SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER] : [];
+  }
+
+  if (sourcePixelExtraction.status === REJECTED_REGENERATE_STATUS) {
+    return [`${SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
+  }
+
+  if (requireProductionCopyApproved && sourcePixelExtraction.productionCopyApproved !== true) {
+    return [`${SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
+  }
+
+  return [];
+}
+
+function createSourcePixelExtractionReadinessState({
   itemId,
   slot,
   sourcePixelExtractionBatches,
@@ -392,14 +427,40 @@ function createSourcePixelExtractionBatchBlockers({
   });
 
   if (!latestBatch) {
-    return [];
+    return {
+      status: 'missing',
+      productionCopyAllowed: false,
+      productionCopyApproved: false,
+    };
   }
 
-  if (latestBatch.status === REJECTED_REGENERATE_STATUS) {
-    return [`${SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX}${latestBatch.batchId}`];
-  }
+  return {
+    batchId: latestBatch.batchId,
+    fitStatus: latestBatch.fitResult?.status ?? 'missing',
+    productionCopyAllowed: latestBatch.productionCopyAllowed === true,
+    productionCopyApproved: isSourcePixelExtractionBatchProductionCopyApproved(latestBatch),
+    reviewDecisionStatus: latestBatch.reviewGate?.decision?.status ?? 'missing',
+    reviewProductionCopyAllowed: latestBatch.reviewGate?.productionCopyAllowed === true,
+    reviewStatus: latestBatch.reviewGate?.status ?? 'missing',
+    semanticStatus: latestBatch.semanticGate?.status ?? 'missing',
+    status: latestBatch.status ?? 'missing',
+  };
+}
 
-  return [];
+function hasNoBlockersExceptManifestApproval(blockers) {
+  return blockers.every((blocker) => blocker === MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER);
+}
+
+function isSourcePixelExtractionBatchProductionCopyApproved(batch) {
+  return (
+    batch.status === PASS_STATUS &&
+    batch.productionCopyAllowed === true &&
+    batch.fitResult?.status === PASS_STATUS &&
+    batch.semanticGate?.status === PASS_STATUS &&
+    batch.reviewGate?.status === PASS_STATUS &&
+    batch.reviewGate?.productionCopyAllowed === true &&
+    batch.reviewGate?.decision?.status === APPROVED_FOR_PRODUCTION_COPY_STATUS
+  );
 }
 
 function hasSemanticRejection(candidateReview) {
