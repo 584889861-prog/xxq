@@ -37,6 +37,7 @@ const FAILURE_EXIT_CODE = 1;
 export function createVisualDecisionEvidenceEntry({
   queue,
   candidateEvidence,
+  existingEvidence = { items: [] },
   itemId,
   finalDecision,
   reviewer = DEFAULT_REVIEWER,
@@ -51,14 +52,19 @@ export function createVisualDecisionEvidenceEntry({
     throw new Error(`finalDecision must be one of: ${[...VALID_DECISIONS].join(', ')}`);
   }
 
-  const queueItem = (queue.items ?? []).find((item) => item.itemId === itemId);
-  if (!queueItem) {
-    throw new Error(`visual review queue item not found: ${itemId}`);
-  }
-
-  const candidateEvidenceItem = (candidateEvidence.items ?? []).find((item) => item.itemId === itemId);
+  const candidateEvidenceItem = findVisualEvidenceSourceItem({
+    candidateEvidence,
+    existingEvidence,
+    itemId,
+  });
   if (!candidateEvidenceItem) {
     throw new Error(`candidate evidence item not found: ${itemId}`);
+  }
+
+  const queueItem = (queue.items ?? []).find((item) => item.itemId === itemId)
+    ?? createQueueItemFromEvidenceItem(candidateEvidenceItem);
+  if (!queueItem) {
+    throw new Error(`visual review queue item not found: ${itemId}`);
   }
 
   if (finalDecision === REJECTED_REGENERATE_STATUS && rejectionReasons.length === 0) {
@@ -75,6 +81,9 @@ export function createVisualDecisionEvidenceEntry({
 
   return {
     itemId,
+    slot: candidateEvidenceItem.slot ?? queueItem.slot ?? null,
+    reviewId: candidateEvidenceItem.reviewId ?? queueItem.reviewId ?? null,
+    label: candidateEvidenceItem.label ?? queueItem.label ?? null,
     finalDecision,
     reviewer,
     reviewedAt,
@@ -88,6 +97,57 @@ export function createVisualDecisionEvidenceEntry({
     rejectionReasons: finalDecision === REJECTED_REGENERATE_STATUS ? [...rejectionReasons] : [],
     notes: createDecisionNotes({ finalDecision, rejectionReasons }),
   };
+}
+
+function findVisualEvidenceSourceItem({ candidateEvidence, existingEvidence, itemId }) {
+  const candidateEvidenceItem = (candidateEvidence.items ?? []).find((item) => item.itemId === itemId);
+  if (candidateEvidenceItem) {
+    return normalizeEvidenceSourceItem(candidateEvidenceItem);
+  }
+
+  const existingEvidenceItem = (existingEvidence.items ?? []).find((item) => item.itemId === itemId);
+  if (existingEvidenceItem) {
+    return normalizeEvidenceSourceItem(existingEvidenceItem);
+  }
+
+  return null;
+}
+
+function normalizeEvidenceSourceItem(evidenceItem) {
+  return {
+    ...evidenceItem,
+    contactSheet: evidenceItem.contactSheet ?? evidenceItem.evidence?.contactSheet ?? null,
+    browserScreenshots: evidenceItem.browserScreenshots ?? evidenceItem.evidence?.browserScreenshots ?? {},
+    checks: evidenceItem.checks ?? evidenceItem.evidence?.checks ?? {},
+  };
+}
+
+function createQueueItemFromEvidenceItem(evidenceItem) {
+  const checks = normalizeEvidenceCheckNames(evidenceItem.checks);
+
+  if (checks.length === 0) {
+    return null;
+  }
+
+  return {
+    itemId: evidenceItem.itemId,
+    slot: evidenceItem.slot ?? null,
+    reviewId: evidenceItem.reviewId ?? null,
+    label: evidenceItem.label ?? evidenceItem.itemId,
+    checks,
+  };
+}
+
+function normalizeEvidenceCheckNames(checks) {
+  if (Array.isArray(checks)) {
+    return checks.filter((checkName) => isNonEmptyString(checkName));
+  }
+
+  if (checks && typeof checks === 'object') {
+    return Object.keys(checks).filter((checkName) => isNonEmptyString(checkName));
+  }
+
+  return [];
 }
 
 export async function upsertVisualDecisionEvidenceEntry({ evidencePath, evidenceEntry }) {
@@ -257,6 +317,7 @@ async function runCli() {
   const evidenceEntry = createVisualDecisionEvidenceEntry({
     queue: await loadJsonFile(queuePath),
     candidateEvidence: await loadJsonFile(candidateEvidencePath),
+    existingEvidence: await loadJsonFileIfExists(evidencePath, { items: [] }),
     itemId: cliOptions.itemId,
     finalDecision: cliOptions.finalDecision,
     reviewer: cliOptions.reviewer ?? DEFAULT_REVIEWER,

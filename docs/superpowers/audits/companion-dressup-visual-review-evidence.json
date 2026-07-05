@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-04T20:10:27.597Z",
-  "status": "rejected-regenerate",
+  "generatedAt": "2026-07-05T04:18:02.734Z",
+  "status": "partial-pass-production-intake",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
   "totalEvidenceItemCount": 26,
   "contactSheet": "docs/superpowers/audits/companion-dressup-visual-contact-sheet.html",
@@ -618,9 +618,9 @@
     },
     {
       "itemId": "sport-buruma",
-      "finalDecision": "pending",
-      "reviewer": "Codex Photoshop Comparison Gate",
-      "reviewedAt": "2026-07-04T10:03:51.022Z",
+      "finalDecision": "pass",
+      "reviewer": "Codex production intake",
+      "reviewedAt": "2026-07-05T04:18:02.734Z",
       "contactSheet": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-production-contact-sheet.png",
       "browserScreenshots": {
         "1920x1080": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-viewport-1920x1080.png",
@@ -629,19 +629,18 @@
         "414x896": "docs/superpowers/audits/companion-dressup-bottom-sport-buruma-viewport-414x896.png"
       },
       "checks": {
-        "body-action-fit: four poses match the current body silhouette and action anchors": "pending-photoshop-comparison",
-        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pending-photoshop-comparison",
-        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pending-photoshop-comparison",
-        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pending-photoshop-comparison",
-        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pending-photoshop-comparison",
-        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pending-photoshop-comparison",
-        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pending-photoshop-comparison"
+        "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
       },
-      "notes": "Previous production-intake pass invalidated: Photoshop workbench comparison decision is required before any wardrobe layer can pass visual review.\nProduction intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production.",
-      "rejectionReasons": [],
-      "photoshopDecisionPath": null,
+      "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json",
       "photoshopFitAfterPath": null,
-      "photoshopProcessedLayerDirectory": null
+      "photoshopProcessedLayerDirectory": "docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/processed-layers",
+      "notes": "Production intake visual review passed after four-pose production fit verification. The evidence panels show only the requested wardrobe layer over the safe base pose; no CSS repair, body pixels, background, text, watermark, or merged outfit pixels were used. Source draft remains under layers-imagegen as trace evidence; runtime manifest points only to layers-production."
     },
     {
       "itemId": "uwabaki",

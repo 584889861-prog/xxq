@@ -1,7 +1,9 @@
 {
-  "generatedAt": "2026-07-05T03:27:59.406Z",
+  "generatedAt": "2026-07-05T04:18:11.085Z",
   "totalItemCount": 44,
-  "readyItemIds": [],
+  "readyItemIds": [
+    "sport-buruma"
+  ],
   "blockedItemIds": [
     "golden-placeholder-top",
     "pink-sailor",
@@ -17,7 +19,6 @@
     "plaid-skirt",
     "navy-dress",
     "rabbit-shorts",
-    "sport-buruma",
     "chef-apron-skirt",
     "frilled-skirt",
     "white-loose-socks",
@@ -351,9 +352,9 @@
       "slot": "bottom",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -361,10 +362,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -383,9 +384,9 @@
       "slot": "bottom",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -393,10 +394,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -415,9 +416,9 @@
       "slot": "bottom",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -425,10 +426,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -447,9 +448,9 @@
       "slot": "bottom",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -457,10 +458,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -479,9 +480,9 @@
       "slot": "bottom",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -489,10 +490,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -509,34 +510,30 @@
     {
       "itemId": "sport-buruma",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-pending",
-        "manifest-not-production-approved",
-        "source-pixel-extraction-rejected-regenerate:bottom-sport-buruma-v005"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
-      "photoshopComparisonStatus": "not-required",
+      "visualReviewStatus": "pass",
+      "photoshopComparisonStatus": "pass",
       "sourcePixelExtraction": {
-        "batchId": "bottom-sport-buruma-v005",
+        "batchId": "bottom-sport-buruma-v006",
         "fitStatus": "pass",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "rejected-regenerate",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "rejected-regenerate",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
-        "status": "rejected-regenerate"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png",
@@ -690,9 +687,9 @@
       "slot": "legwear",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -700,10 +697,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -966,9 +963,9 @@
       "slot": "shoes",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -976,10 +973,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -1000,7 +997,7 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved",
         "source-pixel-extraction-rejected-regenerate:shoes-black-mary-janes-v001"
       ],
@@ -1009,10 +1006,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "batchId": "shoes-black-mary-janes-v001",
@@ -1349,9 +1346,9 @@
       "slot": "accessory",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -1359,10 +1356,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",
@@ -1381,9 +1378,9 @@
       "slot": "accessory",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -1391,10 +1388,10 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "sourcePixelExtraction": {
         "status": "missing",

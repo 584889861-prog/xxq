@@ -25,8 +25,13 @@ const READY_STATUS = 'ready-for-authorized-generator';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const REQUIRED_SOURCE_EDIT_PROMPT_PATTERNS = [
+  /Single input contract: Image 1 is the edit target/u,
   /Direct image-to-image edit only/u,
+  /Only remove pixels from Image 1 or set them transparent/u,
   /delete-to-transparent mask/u,
+  /Every non-transparent output pixel must be sampled from/u,
+  /Sparse, holey source-visible fragments are correct/u,
+  /leave transparent alpha or reject/u,
   /source-image-mismatch/u,
   /source-edit-not-supported/u,
   /reference-image prompting/u,

@@ -64,6 +64,9 @@ const SCALE_RATIO_MAXIMUM = 1.38;
 const TOP_TARGET_HORIZONTAL_MARGIN = 96;
 const TOP_TARGET_NECK_TOP_MARGIN = 62;
 const TOP_TARGET_WAIST_BOTTOM_MARGIN = 42;
+const PRODUCTION_PNG_SOURCE_MODE = 'production-png';
+const TARGET_BOUNDS_FIT_MODE = 'target-bounds-fit';
+const SOURCE_COORDINATE_OVERLAY_MODE = 'source-coordinate-overlay';
 
 const SLOT_TARGET_FACTORIES = {
   top: createTopTargetBounds,
@@ -336,7 +339,11 @@ async function createPhotoshopTasks({
     }
 
     const targetBounds = targetBoundsFactory(poseAnchors);
-    const transform = createLayerTransform({ sourceBounds, targetBounds });
+    const reviewGeometry = createPhotoshopReviewGeometry({
+      manifestItem,
+      sourceBounds,
+      targetBounds,
+    });
     const poseFileName = `q-companion-${pose}.png`;
     const posePsdFileName = `q-companion-${pose}.psd`;
     const layerOutputPath = createPhotoshopLayerOutputPath({
@@ -352,8 +359,6 @@ async function createPhotoshopTasks({
       },
       anchors: poseAnchors,
       sourceBounds,
-      targetBounds,
-      transform,
       baseImagePath: path.join(
         PROJECT_ROOT,
         'apps',
@@ -368,6 +373,9 @@ async function createPhotoshopTasks({
       layerOutputPath,
       reviewOutputPath: path.join(batchDirectoryPath, REVIEW_DIRECTORY_NAME, `q-companion-${pose}-overlay.png`),
       psdOutputPath: savePsd ? path.join(batchDirectoryPath, PSD_DIRECTORY_NAME, posePsdFileName) : null,
+      targetBounds: reviewGeometry.targetBounds,
+      transform: reviewGeometry.transform,
+      photoshopReviewMode: reviewGeometry.mode,
       sourceFitStatus: sourceFitResult.status,
       sourceFitErrors: sourceFitResult.errors,
     });
@@ -435,6 +443,33 @@ function createLayerTransform({ sourceBounds, targetBounds }) {
     translateX: roundToPrecision(targetCenterX - sourceCenterX, 4),
     translateY: roundToPrecision(targetCenterY - sourceCenterY, 4),
     clampedScale: rawScaleX !== scaleX || rawScaleY !== scaleY,
+  };
+}
+
+function createPhotoshopReviewGeometry({ manifestItem, sourceBounds, targetBounds }) {
+  if (manifestItem?.sourceMode === PRODUCTION_PNG_SOURCE_MODE) {
+    return {
+      mode: SOURCE_COORDINATE_OVERLAY_MODE,
+      targetBounds: { ...sourceBounds },
+      transform: createSourceCoordinateOverlayTransform(),
+    };
+  }
+
+  return {
+    mode: TARGET_BOUNDS_FIT_MODE,
+    targetBounds,
+    transform: createLayerTransform({ sourceBounds, targetBounds }),
+  };
+}
+
+function createSourceCoordinateOverlayTransform() {
+  return {
+    mode: SOURCE_COORDINATE_OVERLAY_MODE,
+    scaleXPercent: 100,
+    scaleYPercent: 100,
+    translateX: 0,
+    translateY: 0,
+    clampedScale: false,
   };
 }
 
@@ -1012,6 +1047,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
 export {
   createLayerTransform,
+  createPhotoshopReviewGeometry,
   createPhotoshopLayerOutputPath,
   resolvePhotoshopLayerOutputDirectory,
   createTopTargetBounds,

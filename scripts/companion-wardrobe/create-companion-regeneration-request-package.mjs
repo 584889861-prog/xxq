@@ -73,7 +73,7 @@ const NO_NEW_GARMENT_PIXELS_COMMAND =
 const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
   'Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.';
 const ONLY_REMOVE_PIXELS_COMMAND =
-  'Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
+  'Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
 const SOURCE_SEGMENTATION_NOT_GENERATION_COMMAND =
   'This is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.';
 const NO_POST_REMOVAL_INPAINT_COMMAND =
@@ -87,7 +87,7 @@ const SPARSE_SOURCE_CUTOUT_COMMAND =
 const SOURCE_VISIBLE_FRAGMENT_MASK_COMMAND =
   'The desired output is a sparse same-coordinate source-pixel fragment mask, not an empty wearable clothing object, catalog garment, or completed shirt.';
 const SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND =
-  'Sparse source-visible clothing fragments are the desired final layer; do not make the garment look complete, wearable, or product-ready after removing the person.';
+  'Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.';
 const NO_WEARABLE_COMPLETION_COMMAND =
   'Do not make the cutout look product-ready or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.';
 const NO_EMPTY_WEARABLE_OBJECT_COMMAND =
@@ -95,7 +95,7 @@ const NO_EMPTY_WEARABLE_OBJECT_COMMAND =
 const FRONT_PIXELS_DO_NOT_AUTHORIZE_BACKSIDE_COMMAND =
   'Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric; those regions must remain transparent unless they are visible source pixels at the same coordinates.';
 const OPENING_BACKSIDE_REJECTION_COMMAND =
-  'If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.';
+  'If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All openings and gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =

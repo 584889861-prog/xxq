@@ -84,11 +84,11 @@ const NO_NEW_GARMENT_PIXELS_COMMAND =
 const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
   'Do not output a complete wearable garment after removing the character; output only a pixel cutout of the currently visible clothing fragments from the source pose.';
 const ONLY_REMOVE_PIXELS_COMMAND =
-  'Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
+  'Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
 const SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND =
-  'Sparse source-visible clothing fragments are the desired final layer; do not make the garment look complete, wearable, or product-ready after removing the person.';
+  'Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.';
 const OPENING_BACKSIDE_REJECTION_COMMAND =
-  'If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.';
+  'If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.';
 const SAME_COORDINATE_PIXEL_COPY_COMMAND =
   'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
@@ -872,7 +872,7 @@ function createItemStyleContractText(itemId) {
 function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
-    'Direct visible garment extraction from Image 1 only; Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.',
+    'Direct visible garment extraction from Image 1 only; Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.',
     'Direct source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.',
     'Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.',
     'Do not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.',

@@ -27,6 +27,7 @@ const APPROVED_FOR_PRODUCTION_COPY_STATUS = 'approved-for-production-copy';
 const PASS_STATUS = 'pass';
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const BLOCKED_STATUS = 'blocked';
+const APPROVED_STATUS = 'approved';
 const MANIFEST_APPROVAL_REQUIRED_REASON = 'manifest-approval-required';
 const PUBLIC_ASSET_PREFIX = '/live2d/study-companion/';
 const PRODUCTION_LAYER_SEGMENT = '/layers-production/';
@@ -73,6 +74,7 @@ export function createSourcePixelPromotionPlan({
     slot: sourcePixelBatch.slot,
     partRole: sourcePixelBatch.partRole ?? null,
     productionImagePattern,
+    canReplaceExistingProductionFiles: canReplaceExistingProductionFiles(manifestItem),
     copyOperations,
   };
 }
@@ -216,8 +218,12 @@ async function copySourcePixelPromotionAssets({
     await mkdir(path.dirname(targetPath), { recursive: true });
     if (await fileExists(targetPath)) {
       const targetHash = createSha256Hash(await readFile(targetPath));
-      if (targetHash !== sourceHash) {
+      if (targetHash !== sourceHash && !plan.canReplaceExistingProductionFiles) {
         throw new Error(`target production file already exists with different content: ${copyOperation.targetPublicPath}`);
+      }
+
+      if (targetHash !== sourceHash) {
+        await writeFile(targetPath, sourceContent);
       }
     } else {
       await copyFile(sourcePath, targetPath);
@@ -279,6 +285,14 @@ async function appendSourcePixelPromotionCopyLog({
 
 function createProductionImagePattern({ itemId, slot }) {
   return `/live2d/study-companion/layers-production/${assertSafePathSegment(slot, 'slot')}/${assertSafePathSegment(itemId, 'item')}/q-companion-{pose}.png`;
+}
+
+function canReplaceExistingProductionFiles(manifestItem) {
+  return (
+    manifestItem.sourceMode === PRODUCTION_SOURCE_MODE &&
+    manifestItem.approvalStatus !== APPROVED_STATUS &&
+    manifestItem.approvedForMixAndMatch !== true
+  );
 }
 
 function assertSafePathSegment(value, fieldName) {

@@ -176,15 +176,15 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   );
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
+    /Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
   );
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /Sparse source-visible clothing fragments are the desired final layer/u,
+    /Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment/u,
   );
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject/u,
+    /If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject/u,
   );
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /extract the clothing structure/iu);
   assert.match(result.batches[0].positivePrompts.thinking, /Use Image 1 as the direct image-to-image source edit target/u);

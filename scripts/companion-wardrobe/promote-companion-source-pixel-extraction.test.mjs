@@ -114,6 +114,105 @@ test('copies approved source-pixel layers into production and records hashes', a
   assert.match(copyLog, /q-companion-idle\.png/u);
 });
 
+test('replaces existing blocked production files for the same item', async () => {
+  const projectRoot = await mkdtemp(path.join(tmpdir(), 'source-pixel-promote-replace-blocked-'));
+  const manifestPath = path.join(projectRoot, 'apps/web/public/live2d/study-companion/wardrobe-manifest.json');
+  const batchPath = path.join(
+    projectRoot,
+    'docs/superpowers/audits/source-pixel-extractions/shoes-yellow-flats-v001/source-pixel-extraction-batch.json',
+  );
+  const copyLogPath = path.join(projectRoot, 'docs/superpowers/audits/companion-dressup-source-pixel-production-copy-log.md');
+
+  await writeJson(manifestPath, createManifestFixture({
+    sourceMode: 'production-png',
+    approvalStatus: 'blocked',
+    approvedForMixAndMatch: false,
+    imagePattern: '/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-{pose}.png',
+  }));
+  await writeJson(batchPath, createApprovedSourcePixelBatchFixture());
+
+  for (const pose of REQUIRED_POSES) {
+    await writeFixtureFile(
+      path.join(
+        projectRoot,
+        `docs/superpowers/audits/source-pixel-extractions/shoes-yellow-flats-v001/layers/q-companion-${pose}.png`,
+      ),
+      `new-source-pixel-${pose}`,
+    );
+    await writeFixtureFile(
+      path.join(
+        projectRoot,
+        `apps/web/public/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-${pose}.png`,
+      ),
+      `old-blocked-production-${pose}`,
+    );
+  }
+
+  await promoteCompanionSourcePixelExtraction({
+    batchPath,
+    copyLogPath,
+    manifestPath,
+    projectRoot,
+  });
+
+  for (const pose of REQUIRED_POSES) {
+    const productionBytes = await readFile(
+      path.join(
+        projectRoot,
+        `apps/web/public/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-${pose}.png`,
+      ),
+      'utf8',
+    );
+    assert.equal(productionBytes, `new-source-pixel-${pose}`);
+  }
+});
+
+test('rejects replacing already approved production files', async () => {
+  const projectRoot = await mkdtemp(path.join(tmpdir(), 'source-pixel-promote-keep-approved-'));
+  const manifestPath = path.join(projectRoot, 'apps/web/public/live2d/study-companion/wardrobe-manifest.json');
+  const batchPath = path.join(
+    projectRoot,
+    'docs/superpowers/audits/source-pixel-extractions/shoes-yellow-flats-v001/source-pixel-extraction-batch.json',
+  );
+  const copyLogPath = path.join(projectRoot, 'docs/superpowers/audits/companion-dressup-source-pixel-production-copy-log.md');
+
+  await writeJson(manifestPath, createManifestFixture({
+    sourceMode: 'production-png',
+    approvalStatus: 'approved',
+    approvedForMixAndMatch: true,
+    imagePattern: '/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-{pose}.png',
+  }));
+  await writeJson(batchPath, createApprovedSourcePixelBatchFixture());
+
+  for (const pose of REQUIRED_POSES) {
+    await writeFixtureFile(
+      path.join(
+        projectRoot,
+        `docs/superpowers/audits/source-pixel-extractions/shoes-yellow-flats-v001/layers/q-companion-${pose}.png`,
+      ),
+      `new-source-pixel-${pose}`,
+    );
+    await writeFixtureFile(
+      path.join(
+        projectRoot,
+        `apps/web/public/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-${pose}.png`,
+      ),
+      `approved-production-${pose}`,
+    );
+  }
+
+  await assert.rejects(
+    () =>
+      promoteCompanionSourcePixelExtraction({
+        batchPath,
+        copyLogPath,
+        manifestPath,
+        projectRoot,
+      }),
+    /target production file already exists with different content/u,
+  );
+});
+
 test('rejects source-visible fragment batches for production copy', () => {
   const batch = {
     ...createApprovedSourcePixelBatchFixture(),
@@ -167,7 +266,13 @@ test('rejects source layer paths outside the source-pixel extraction directory',
   );
 });
 
-function createManifestFixture({ slot = 'shoes' } = {}) {
+function createManifestFixture({
+  approvedForMixAndMatch = false,
+  approvalStatus = 'draft',
+  imagePattern,
+  slot = 'shoes',
+  sourceMode = 'imagegen-layer',
+} = {}) {
   return {
     poses: REQUIRED_POSES,
     items: [
@@ -175,14 +280,14 @@ function createManifestFixture({ slot = 'shoes' } = {}) {
         id: 'yellow-flats',
         slot,
         label: '黄色圆头鞋',
-        sourceMode: 'imagegen-layer',
-        approvalStatus: 'draft',
-        approvedForMixAndMatch: false,
+        sourceMode,
+        approvalStatus,
+        approvedForMixAndMatch,
         parts: [
           {
             id: slot,
             drawOrder: 700,
-            imagePattern: `/live2d/study-companion/layers-imagegen/${slot}/yellow-flats/q-companion-{pose}.png`,
+            imagePattern: imagePattern ?? `/live2d/study-companion/layers-imagegen/${slot}/yellow-flats/q-companion-{pose}.png`,
           },
         ],
       },

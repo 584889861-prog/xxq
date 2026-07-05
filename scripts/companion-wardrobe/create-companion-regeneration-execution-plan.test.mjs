@@ -128,6 +128,32 @@ test('rejects executable tasks when legacy prompts do not contain source-image e
   );
 });
 
+test('rejects executable tasks when prompt omits strict source-pixel cutout constraints', async () => {
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'companion-execution-plan-'));
+  const batchFile = await writeBatchFixture(temporaryDirectory, {
+    positivePrompts: {
+      idle: [
+        'Pose: idle.',
+        'Direct image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.',
+        'Execution must be direct image-to-image source edit with a delete-to-transparent mask on the full-outfit source PNG.',
+        'If the source image is not pose-matched, stop with rejection status source-image-mismatch and produce no image.',
+        'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.',
+        'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
+      ].join('\n'),
+    },
+  });
+  const summary = createSummaryFixture({ batchFile });
+
+  await assert.rejects(
+    () => createCompanionRegenerationExecutionPlan({
+      summary,
+      authorizedGeneratorMode: 'native-image-edit-source-pixel-extraction',
+      projectRoot: temporaryDirectory,
+    }),
+    /positive prompt is missing source-image edit constraints/u,
+  );
+});
+
 async function writeBatchFixture(temporaryDirectory, overrides = {}) {
   const batchFile = path.join(temporaryDirectory, 'batch.json');
   await writeFile(batchFile, `${JSON.stringify({
@@ -162,8 +188,13 @@ async function writeBatchFixture(temporaryDirectory, overrides = {}) {
 function createSourceImageEditPromptFixture(pose) {
   return [
     `Pose: ${pose}.`,
+    'Single input contract: Image 1 is the edit target, not a reference image.',
     'Direct image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.',
+    'Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.',
     'Execution must be direct image-to-image source edit with a delete-to-transparent mask on the full-outfit source PNG.',
+    'Every non-transparent output pixel must be sampled from the same coordinate of Image 1.',
+    'Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.',
+    'If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.',
     'If the source image is not pose-matched, stop with rejection status source-image-mismatch and produce no image.',
     'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.',
     'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',

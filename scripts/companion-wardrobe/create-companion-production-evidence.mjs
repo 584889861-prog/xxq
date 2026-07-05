@@ -69,13 +69,13 @@ export function createProductionEvidencePlan({ manifest, queue, evidence, itemId
     throw new Error(`item "${itemId}" must be production-png approved before production evidence is generated`);
   }
 
-  const queueItem = (queue.items ?? []).find((candidateQueueItem) => candidateQueueItem.itemId === itemId);
+  assertItemNotRejectedByVisualReview({ evidence, itemId });
+  const sourceVisualEvidenceItem = findVisualEvidenceItem({ evidence, itemId });
+  const queueItem = (queue.items ?? []).find((candidateQueueItem) => candidateQueueItem.itemId === itemId)
+    ?? createQueueItemFromVisualEvidenceItem(sourceVisualEvidenceItem);
   if (!queueItem) {
     throw new Error(`visual review queue item not found: ${itemId}`);
   }
-
-  assertItemNotRejectedByVisualReview({ evidence, itemId });
-  const sourceVisualEvidenceItem = findVisualEvidenceItem({ evidence, itemId });
 
   const slug = `${item.slot}-${item.id}`;
   const viewports = queue.requiredViewports?.length ? queue.requiredViewports : DEFAULT_VIEWPORTS;
@@ -86,7 +86,7 @@ export function createProductionEvidencePlan({ manifest, queue, evidence, itemId
     label: item.label,
     slug,
     poses: resolvePoses(manifest),
-    checks: [...(queueItem.checks ?? [])],
+    checks: normalizeEvidenceCheckNames(queueItem.checks),
     item,
     photoshopDecisionPath: sourceVisualEvidenceItem?.photoshopDecisionPath ?? null,
     photoshopFitAfterPath: sourceVisualEvidenceItem?.photoshopFitAfterPath ?? null,
@@ -99,6 +99,31 @@ export function createProductionEvidencePlan({ manifest, queue, evidence, itemId
       ]),
     ),
   };
+}
+
+function createQueueItemFromVisualEvidenceItem(evidenceItem) {
+  const checks = normalizeEvidenceCheckNames(evidenceItem?.checks);
+
+  if (checks.length === 0) {
+    return null;
+  }
+
+  return {
+    itemId: evidenceItem.itemId,
+    checks,
+  };
+}
+
+function normalizeEvidenceCheckNames(checks) {
+  if (Array.isArray(checks)) {
+    return checks.filter((checkName) => isNonEmptyString(checkName));
+  }
+
+  if (checks && typeof checks === 'object') {
+    return Object.keys(checks).filter((checkName) => isNonEmptyString(checkName));
+  }
+
+  return [];
 }
 
 export function createProductionEvidenceEntry({ plan, reviewedAt = new Date().toISOString() }) {

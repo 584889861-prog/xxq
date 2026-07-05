@@ -68,6 +68,49 @@ test('requires Photoshop workbench decision evidence for pass decisions', async 
   );
 });
 
+test('creates pass evidence from existing pending visual evidence when queue item is missing', async () => {
+  const { createVisualDecisionEvidenceEntry } = await loadVisualDecisionModule();
+  const evidenceEntry = createVisualDecisionEvidenceEntry({
+    queue: { requiredViewports: ['1920x1080'], items: [] },
+    candidateEvidence: { items: [] },
+    existingEvidence: {
+      items: [
+        {
+          itemId: 'sport-buruma',
+          slot: 'bottom',
+          reviewId: 'bottom-sport-buruma-visual-review',
+          label: '复古运动短裤',
+          contactSheet: 'production/sport-buruma-contact.png',
+          browserScreenshots: {
+            '1920x1080': 'production/sport-buruma-desktop.png',
+          },
+          checks: {
+            'body-action-fit: four poses match the current body silhouette and action anchors':
+              'pending-photoshop-comparison',
+            'slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels':
+              'pending-photoshop-comparison',
+          },
+        },
+      ],
+    },
+    itemId: 'sport-buruma',
+    finalDecision: 'pass',
+    reviewer: 'Codex + Photoshop 2026 source-coordinate visual gate',
+    reviewedAt: '2026-07-05T04:30:00.000Z',
+    psLayerComparison: 'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/review',
+    photoshopDecisionPath:
+      'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json',
+  });
+
+  assert.equal(evidenceEntry.itemId, 'sport-buruma');
+  assert.equal(evidenceEntry.slot, 'bottom');
+  assert.equal(evidenceEntry.reviewId, 'bottom-sport-buruma-visual-review');
+  assert.equal(evidenceEntry.label, '复古运动短裤');
+  assert.deepEqual(Object.values(evidenceEntry.checks), ['pass', 'pass']);
+  assert.equal(evidenceEntry.contactSheet, 'production/sport-buruma-contact.png');
+  assert.equal(evidenceEntry.browserScreenshots['1920x1080'], 'production/sport-buruma-desktop.png');
+});
+
 test('rejects blank Photoshop workbench decision evidence for pass decisions', async () => {
   const { createVisualDecisionEvidenceEntry } = await loadVisualDecisionModule();
 

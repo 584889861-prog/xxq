@@ -233,7 +233,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(
       batchPlan.positivePrompts[pose],
-      /Sparse source-visible clothing fragments are the desired final layer/u,
+      /Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment/u,
     );
     assert.match(
       batchPlan.positivePrompts[pose],
@@ -253,7 +253,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(
       batchPlan.positivePrompts[pose],
-      /If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject/u,
+      /If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject/u,
     );
     assert.match(
       batchPlan.positivePrompts[pose],

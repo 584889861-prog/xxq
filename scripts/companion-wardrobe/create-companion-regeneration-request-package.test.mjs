@@ -413,7 +413,7 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.match(
     cheerTask.positivePrompt,
-    /Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
+    /Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
   );
   assert.match(
     cheerTask.positivePrompt,
@@ -429,7 +429,7 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.match(
     cheerTask.positivePrompt,
-    /Sparse source-visible clothing fragments are the desired final layer/u,
+    /Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment/u,
   );
   assert.match(
     cheerTask.positivePrompt,
@@ -461,7 +461,7 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.match(
     cheerTask.positivePrompt,
-    /If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject/u,
+    /If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject/u,
   );
   assert.match(
     cheerTask.positivePrompt,

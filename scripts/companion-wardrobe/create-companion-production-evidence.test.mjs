@@ -74,6 +74,48 @@ test('creates deterministic production evidence paths for one approved item', as
   assert.equal(plan.photoshopDecisionPath, null);
 });
 
+test('creates production evidence plan from existing visual evidence when queue item is missing', async () => {
+  const { createProductionEvidencePlan } = await loadProductionEvidenceModule();
+  const manifest = createManifestFixture();
+  manifest.items[0].id = 'sport-buruma';
+  manifest.items[0].slot = 'bottom';
+  manifest.items[0].label = '复古运动短裤';
+  manifest.items[0].parts[0].imagePattern =
+    '/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png';
+  const plan = createProductionEvidencePlan({
+    manifest,
+    queue: { requiredViewports: ['1920x1080'], items: [] },
+    evidence: {
+      items: [
+        {
+          itemId: 'sport-buruma',
+          finalDecision: 'pass',
+          checks: {
+            'body-action-fit: four poses match the current body silhouette and action anchors': 'pass',
+            'slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels':
+              'pass',
+          },
+          photoshopDecisionPath:
+            'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json',
+        },
+      ],
+    },
+    itemId: 'sport-buruma',
+  });
+
+  assert.equal(plan.itemId, 'sport-buruma');
+  assert.equal(plan.slot, 'bottom');
+  assert.equal(plan.label, '复古运动短裤');
+  assert.deepEqual(plan.checks, [
+    'body-action-fit: four poses match the current body silhouette and action anchors',
+    'slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels',
+  ]);
+  assert.equal(
+    plan.photoshopDecisionPath,
+    'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json',
+  );
+});
+
 test('creates a pass visual evidence entry from queue checks and Photoshop decision evidence', async () => {
   const { createProductionEvidenceEntry } = await loadProductionEvidenceModule();
 

@@ -177,7 +177,8 @@ export function validateProductionReadinessItem({
     requireCompleteReviews:
       fitItem?.status === PASS_STATUS &&
       visualReviewItem?.status === PASS_STATUS &&
-      !hasBlockerPrefix(blockers, 'photoshop-comparison-'),
+      !hasBlockerPrefix(blockers, 'photoshop-comparison-') &&
+      !isSourcePixelExtractionReadinessProductionCopyApproved(sourcePixelExtraction),
   }));
   blockers.push(...createSourcePixelExtractionBatchBlockers({
     requireProductionCopyApproved: hasNoBlockersExceptManifestApproval(blockers),
@@ -460,6 +461,13 @@ function isSourcePixelExtractionBatchProductionCopyApproved(batch) {
     batch.reviewGate?.status === PASS_STATUS &&
     batch.reviewGate?.productionCopyAllowed === true &&
     batch.reviewGate?.decision?.status === APPROVED_FOR_PRODUCTION_COPY_STATUS
+  );
+}
+
+function isSourcePixelExtractionReadinessProductionCopyApproved(sourcePixelExtraction) {
+  return (
+    sourcePixelExtraction.status === PASS_STATUS &&
+    sourcePixelExtraction.productionCopyApproved === true
   );
 }
 

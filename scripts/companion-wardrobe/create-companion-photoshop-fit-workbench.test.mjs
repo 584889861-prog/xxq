@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import {
   createLayerTransform,
+  createPhotoshopReviewGeometry,
   createPhotoshopLayerOutputPath,
   createTopTargetBounds,
   resolvePhotoshopLayerOutputDirectory,
@@ -49,6 +50,41 @@ test('creates a Photoshop transform that recenters source bounds into target bou
     translateX: 0.5,
     translateY: 8.5,
     clampedScale: false,
+  });
+});
+
+test('keeps production-png layers in source coordinates for Photoshop visual evidence', () => {
+  const sourceBounds = {
+    minimumX: 418,
+    minimumY: 500,
+    maximumX: 601,
+    maximumY: 641,
+  };
+  const targetBounds = {
+    minimumX: 317,
+    minimumY: 541,
+    maximumX: 706,
+    maximumY: 838,
+  };
+  const reviewGeometry = createPhotoshopReviewGeometry({
+    sourceBounds,
+    targetBounds,
+    manifestItem: {
+      sourceMode: 'production-png',
+    },
+  });
+
+  assert.deepEqual(reviewGeometry, {
+    mode: 'source-coordinate-overlay',
+    targetBounds: sourceBounds,
+    transform: {
+      mode: 'source-coordinate-overlay',
+      scaleXPercent: 100,
+      scaleYPercent: 100,
+      translateX: 0,
+      translateY: 0,
+      clampedScale: false,
+    },
   });
 });
 

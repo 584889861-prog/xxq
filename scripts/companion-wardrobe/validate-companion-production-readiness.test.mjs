@@ -322,6 +322,42 @@ test('requires approved source-pixel extraction before manifest approval', () =>
   ]);
 });
 
+test('does not require imagegen candidates when source-pixel extraction is production-copy approved', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'sport-buruma',
+      slot: 'bottom',
+      sourceMode: 'production-png',
+      approvalStatus: 'blocked',
+      approvedForMixAndMatch: false,
+      imagePattern: '/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'sport-buruma', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'sport-buruma',
+      status: 'pass',
+      photoshopDecisionPath:
+        'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'sport-buruma', slot: 'bottom' }),
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'bottom-sport-buruma-v006',
+        itemId: 'sport-buruma',
+        slot: 'bottom',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'manifest-approved-required');
+  assert.deepEqual(result.blockers, ['manifest-not-production-approved']);
+  assert.equal(result.sourcePixelExtraction.productionCopyApproved, true);
+});
+
 test('allows an item only when fit, visual review, Photoshop comparison, source-pixel extraction, production files, and manifest state agree', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
