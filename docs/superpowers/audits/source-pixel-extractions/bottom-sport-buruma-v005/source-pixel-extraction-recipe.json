@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-sport-buruma-v005",
+  "slot": "bottom",
+  "itemId": "sport-buruma",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v005",
+  "profile": null,
+  "allowedBBoxes": {
+    "idle": "375,500,670,675",
+    "correct": "375,500,670,675",
+    "cheer": "375,500,670,675",
+    "thinking": "375,500,670,675"
+  },
+  "includeBBoxes": [
+    "375,500,670,675"
+  ],
+  "excludeBBoxes": [
+    "626,500,670,675"
+  ],
+  "keepConnectedBBoxes": {
+    "idle": "425,520,590,625",
+    "correct": "425,520,590,625",
+    "cheer": "425,520,590,625",
+    "thinking": "425,520,590,625"
+  },
+  "includeRgbRanges": [
+    "retro-buruma-navy-main:20,120,25,130,65,190",
+    "retro-buruma-deep-navy-line:0,70,0,85,0,130"
+  ],
+  "includeRgbRangeBBoxes": [
+    "retro-buruma-side-white-stripe:205,255,205,255,205,255@585,520,626,648",
+    "retro-buruma-side-stripe-shadow:120,220,125,220,145,235@585,520,626,648",
+    "retro-buruma-center-seam:0,75,0,90,0,135@465,530,555,662",
+    "retro-buruma-leg-edge:0,75,0,90,0,135@395,585,620,666"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,95,190,130,215"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "left-hand-body-line-contamination:0,95,0,105,0,145@375,535,418,675",
+    "right-hand-body-line-contamination:0,95,0,105,0,145@620,500,670,675",
+    "left-leg-line-contamination:0,75,0,90,0,135@405,642,500,675",
+    "right-leg-line-contamination:0,75,0,90,0,135@525,642,625,675"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "top-slot-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "shirt-white:205,255,205,255,205,255",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "330,500,585,545",
+        "correct": "330,500,585,545",
+        "cheer": "330,500,585,545",
+        "thinking": "330,500,585,545"
+      }
+    },
+    {
+      "code": "right-body-line-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "dark-non-garment-line:0,95,0,105,0,145",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "620,500,670,675",
+        "correct": "620,500,670,675",
+        "cheer": "620,500,670,675",
+        "thinking": "620,500,670,675"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noTopSlotContamination",
+    "noLegwearContamination",
+    "noBodyLineArtRemnants",
+    "noInventedHiddenFabric"
+  ]
+}

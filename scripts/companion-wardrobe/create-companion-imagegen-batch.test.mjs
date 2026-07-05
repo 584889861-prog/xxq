@@ -49,17 +49,21 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.reviewPolicy.sourceMode, 'draft');
   assert.equal(batchPlan.reviewPolicy.approvedForMixAndMatch, false);
   assert.deepEqual(batchPlan.sourceEditPolicy, {
+    singleImageEditTargetOnly: true,
     directImageEditOnly: true,
     confirmedSourceImageRequired: true,
     editTarget: 'confirmed-full-character-source-image',
     operationScope: 'alpha-mask-subject-removal-only',
+    deletePersonKeepTargetWardrobeOnly: true,
     sourcePixelPreserving: true,
     pixelAuthority: 'full-outfit-source-image',
     preservedRgbMustMatchSource: true,
     visiblePixelsMustBeUnchanged: true,
+    sameCoordinateAlphaSegmentationRequired: true,
     maskOnlySubjectRemoval: true,
     directImageToImageEditRequired: true,
     sourceImageAsEditTargetNotReference: true,
+    sourceImageReferenceUsageAllowed: false,
     subjectRemovalOnly: true,
     targetPixelsOnly: true,
     alphaMatteRequired: true,
@@ -93,8 +97,11 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(typeof batchPlan.negativePrompt, 'string');
   assert.equal(batchPlan.sourceEditPolicy.confirmedSourceImageRequired, true);
   assert.equal(batchPlan.sourceEditPolicy.editTarget, 'confirmed-full-character-source-image');
+  assert.equal(batchPlan.sourceEditPolicy.singleImageEditTargetOnly, true);
   assert.equal(batchPlan.sourceEditPolicy.directImageToImageEditRequired, true);
   assert.equal(batchPlan.sourceEditPolicy.sourceImageAsEditTargetNotReference, true);
+  assert.equal(batchPlan.sourceEditPolicy.sourceImageReferenceUsageAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.deletePersonKeepTargetWardrobeOnly, true);
   assert.equal(batchPlan.sourceEditPolicy.subjectRemovalOnly, true);
   assert.equal(batchPlan.sourceEditPolicy.sourcePixelPreserving, true);
   assert.equal(batchPlan.sourceEditPolicy.regenerateClothingStructureAllowed, false);
@@ -113,7 +120,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.sourceEditPolicy.hiddenPixelInpaintingAllowed, false);
   assert.equal(batchPlan.sourceEditPolicy.generatedClothingPixelsAllowed, false);
   assert.equal(batchPlan.sourceEditPolicy.sameCoordinateCopyOnly, true);
-  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.6');
+  assert.equal(batchPlan.sourceEditPolicy.sameCoordinateAlphaSegmentationRequired, true);
+  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.7');
   assert.doesNotMatch(promptPack.directImageEditPromptTemplate, /Image 2|geometry reference|template reference/iu);
   assert.doesNotMatch(promptPack.directImageEditPromptTemplate, /Audit labels|item style|palette|material/iu);
   assert.doesNotMatch(promptPack.positivePromptTemplate, /Image 2|geometry reference|template reference/iu);
@@ -141,7 +149,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       inputRole: 'source-image-edit-input',
       path: `apps/web/public/live2d/study-companion/outfits/school-q/q-companion-${pose}.png`,
       usage:
-        'direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged',
+        'single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged at the same coordinates',
     });
     assert.equal(batchPlan.inputImages[pose].length, 1);
     assert.match(batchPlan.positivePrompts[pose], /Slot: top\./u);
@@ -159,6 +167,8 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       batchPlan.positivePrompts[pose],
       /Confirmed direct image-to-image edit \/ source-pixel extraction task/u,
     );
+    assert.match(batchPlan.positivePrompts[pose], /Single input contract: Image 1 is the edit target, not a reference image/u);
+    assert.match(batchPlan.positivePrompts[pose], /Exact task: remove the character\/person subject; keep the target wardrobe pixels exactly as they are; change nothing else/u);
     assert.match(batchPlan.positivePrompts[pose], /Direct image-to-image edit only/u);
     assert.match(batchPlan.positivePrompts[pose], /Remove the character\/person subject/u);
     assert.match(batchPlan.positivePrompts[pose], /keep only the already-visible target wardrobe pixels/u);
@@ -235,6 +245,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     assert.match(
       batchPlan.positivePrompts[pose],
       /If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Every removed body\/person\/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric/u,
     );
     assert.match(
       batchPlan.positivePrompts[pose],

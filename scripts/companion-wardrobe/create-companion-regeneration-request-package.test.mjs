@@ -216,14 +216,17 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
     assert.equal(task.operationType, 'source-image-edit');
     assert.equal(task.failureMode, 'source-edit-not-supported');
     assert.deepEqual(task.sourceImageEditContract, {
+      singleImageEditTargetOnly: true,
       sourceImageEditRequired: true,
       directImageToImageEditRequired: true,
       sourceImageAsEditTargetNotReference: true,
+      sourceImageReferenceUsageAllowed: false,
       disallowTextToImage: true,
       disallowSourceFreeGeneration: true,
       sourcePixelMatchRequired: true,
       deleteToTransparentMaskOnly: true,
       subjectRemovalOnly: true,
+      deletePersonKeepTargetWardrobeOnly: true,
       preserveSameCoordinatePixels: true,
       sparseSourceCoordinateCutoutRequired: true,
       sourceVisibleFragmentMaskRequired: true,
@@ -241,6 +244,7 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       hiddenPixelInpaintingAllowed: false,
       generatedClothingPixelsAllowed: false,
       sameCoordinateCopyOnly: true,
+      sameCoordinateAlphaSegmentationRequired: true,
       failWhenTrueSourceImageEditUnsupported: true,
     });
     assert.deepEqual(task.inputImages, [
@@ -254,7 +258,9 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       },
     ]);
     assert.deepEqual(task.sourcePixelPolicy, {
+      singleImageEditTargetOnly: true,
       operationScope: 'alpha-mask-subject-removal-only',
+      deletePersonKeepTargetWardrobeOnly: true,
       preservedRgbMustMatchSource: true,
       sourcePixelMatchRequired: true,
       standaloneGarmentOutputAllowed: false,
@@ -270,8 +276,13 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       hiddenPixelInpaintingAllowed: false,
       generatedClothingPixelsAllowed: false,
       sameCoordinateCopyOnly: true,
+      sameCoordinateAlphaSegmentationRequired: true,
     });
   }
+
+  assert.equal(requestPackage.safeBodyReferencePolicy.textureAuthority, 'none-base-reference-is-not-a-texture-source');
+  assert.match(requestPackage.safeBodyReferencePolicy.note, /wardrobe texture pixels must come from the full-outfit source edit target/u);
+  assert.doesNotMatch(JSON.stringify(requestPackage.safeBodyReferencePolicy), /extracted-or-merged-outfit-reference-only/u);
 });
 
 test('adds retro gym item identity to request prompts without approving generation', async () => {
@@ -349,6 +360,8 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.equal(fullOutfitReference.mustPreserveVisiblePixels, true);
   assert.equal(fullOutfitReference.rejectIfPoseMismatched, true);
   assert.match(cheerTask.positivePrompt, /Direct image-to-image source edit the full-outfit source image for this exact pose/u);
+  assert.match(cheerTask.positivePrompt, /Single input contract: the full-outfit source image is the edit target, not a reference image/u);
+  assert.match(cheerTask.positivePrompt, /Exact task: remove the character\/person subject; keep the target wardrobe pixels exactly as they are; change nothing else/u);
   assert.match(cheerTask.positivePrompt, /Direct image-to-image edit only/u);
   assert.match(cheerTask.positivePrompt, /Remove the character\/person subject/u);
   assert.match(cheerTask.positivePrompt, /keep only the already-visible target wardrobe pixels/u);
@@ -455,6 +468,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
     cheerTask.positivePrompt,
     /Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing/u,
   );
+  assert.match(
+    cheerTask.positivePrompt,
+    /Every removed body\/person\/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric/u,
+  );
   assert.match(cheerTask.positivePrompt, /Do not fill transparent holes/u);
   assert.match(cheerTask.positivePrompt, /Remove the character\/person subject pixels/u);
   assert.match(cheerTask.positivePrompt, /source-image-mismatch/u);
@@ -466,6 +483,8 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.positivePrompt, /Slot-only target: output only top pixels/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Create an isolated|Prepare an isolated|Generate only/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /Material:/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /Audit labels only/u);
+  assert.doesNotMatch(cheerTask.positivePrompt, /Use Image 2/u);
   assert.doesNotMatch(cheerTask.positivePrompt, /style reference|fixing fit/iu);
   assert.doesNotMatch(cheerTask.positivePrompt, /coordinate repair|repair coordinates/iu);
   assert.doesNotMatch(cheerTask.positivePrompt, /first create a full-outfit pose-match draft/u);

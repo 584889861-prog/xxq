@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "generatorMode": "built-in-image-gen-direct-img2img",
+  "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+  "candidateImagePath": "docs/superpowers/audits/imagegen-source-edit-smoke/2026-07-05-retro-gym-sport-top-idle-built-in-direct-img2img-rejected.png",
+  "promptContract": "Direct image edit: remove the character/person subject; keep only source-visible top pixels unchanged at the same canvas coordinates; change nothing else.",
+  "visualDecision": {
+    "status": "rejected",
+    "checkedAt": "2026-07-05T02:06:50.000Z",
+    "findings": [
+      {
+        "code": "standalone-empty-garment-generated",
+        "severity": "blocking",
+        "detail": "The output is a centered complete empty gym shirt instead of a sparse same-coordinate source-pixel cutout."
+      },
+      {
+        "code": "checkerboard-preview-background",
+        "severity": "blocking",
+        "detail": "The output bakes a checkerboard preview background instead of transparent alpha."
+      },
+      {
+        "code": "hidden-garment-structure-inferred",
+        "severity": "blocking",
+        "detail": "The output completes collar and sleeve structure that was not visible as source pixels at the same coordinates."
+      }
+    ]
+  },
+  "nextAction": "Use deterministic source-pixel extraction or a true mask-capable source-image editor; do not promote this built-in image-gen candidate."
+}

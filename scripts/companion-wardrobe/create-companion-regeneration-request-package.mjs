@@ -50,6 +50,10 @@ const DIRECT_SOURCE_EXTRACTION_BATCH_SUFFIX = 'direct-source-extraction';
 const DIRECT_EXTRACTION_ACTION = 'direct-visible-garment-extraction-from-full-outfit-source';
 const SOURCE_EDIT_COMMAND =
   'Source edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.';
+const SINGLE_IMAGE_EDIT_TARGET_COMMAND =
+  'Single input contract: the full-outfit source image is the edit target, not a reference image; do not create a new garment from the prompt.';
+const EXACT_PERSON_REMOVAL_COMMAND =
+  'Exact task: remove the character/person subject; keep the target wardrobe pixels exactly as they are; change nothing else.';
 const CHINESE_SOURCE_IMAGE_EDIT_COMMAND =
   '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。';
 const PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND =
@@ -98,6 +102,8 @@ const NO_REVERSE_SIDE_OPENING_COMMAND =
   'In every opening, never add non-source pixels.';
 const BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND =
   'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.';
+const REMOVED_AREAS_TRANSPARENT_NOT_GUESSED_FABRIC_COMMAND =
+  'Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.';
 const SOURCE_IMAGE_MISMATCH_COMMAND =
   'If the source image is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
 const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
@@ -112,9 +118,9 @@ const SAFE_BODY_REFERENCE_POLICY = {
   policyId: 'neutral-opaque-base-reference-v1',
   poseAuthority: 'neutral-opaque-base-art',
   nudeOrUndressedBaseGenerationAllowed: false,
-  textureAuthority: 'extracted-or-merged-outfit-reference-only',
+  textureAuthority: 'none-base-reference-is-not-a-texture-source',
   outputRestriction: 'isolated-wardrobe-layer-only',
-  note: 'Use the neutral opaque base/bodysuit-like character art only for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, or skin-detail base generation is allowed.',
+  note: 'Use the neutral opaque base/bodysuit-like character art only for pose, scale, camera, and anchors. All wardrobe texture pixels must come from the full-outfit source edit target at the same coordinates. No nude, undressed, underwear-only, exposed-body, or skin-detail base generation is allowed.',
 };
 const SLOT_NEGATIVE_PROMPT_CONTRACTS = {
   top: [
@@ -216,7 +222,9 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'garment backside',
 ];
 const SOURCE_PIXEL_POLICY = {
+  singleImageEditTargetOnly: true,
   operationScope: 'alpha-mask-subject-removal-only',
+  deletePersonKeepTargetWardrobeOnly: true,
   preservedRgbMustMatchSource: true,
   sourcePixelMatchRequired: true,
   standaloneGarmentOutputAllowed: false,
@@ -232,16 +240,20 @@ const SOURCE_PIXEL_POLICY = {
   hiddenPixelInpaintingAllowed: false,
   generatedClothingPixelsAllowed: false,
   sameCoordinateCopyOnly: true,
+  sameCoordinateAlphaSegmentationRequired: true,
 };
 const SOURCE_IMAGE_EDIT_CONTRACT = {
+  singleImageEditTargetOnly: true,
   sourceImageEditRequired: true,
   disallowTextToImage: true,
   disallowSourceFreeGeneration: true,
   directImageToImageEditRequired: true,
   sourceImageAsEditTargetNotReference: true,
+  sourceImageReferenceUsageAllowed: false,
   sourcePixelMatchRequired: true,
   deleteToTransparentMaskOnly: true,
   subjectRemovalOnly: true,
+  deletePersonKeepTargetWardrobeOnly: true,
   preserveSameCoordinatePixels: true,
   sparseSourceCoordinateCutoutRequired: true,
   sourceVisibleFragmentMaskRequired: true,
@@ -259,6 +271,7 @@ const SOURCE_IMAGE_EDIT_CONTRACT = {
   hiddenPixelInpaintingAllowed: false,
   generatedClothingPixelsAllowed: false,
   sameCoordinateCopyOnly: true,
+  sameCoordinateAlphaSegmentationRequired: true,
   failWhenTrueSourceImageEditUnsupported: true,
 };
 const SAFETY_PROMPT_BLOCK = [
@@ -676,6 +689,8 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
     'Direct image-to-image source edit task.',
+    SINGLE_IMAGE_EDIT_TARGET_COMMAND,
+    EXACT_PERSON_REMOVAL_COMMAND,
     'Direct image-to-image edit only: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.',
     CHINESE_SOURCE_IMAGE_EDIT_COMMAND,
     TRUE_IMAGE_EDIT_EXECUTION_COMMAND,
@@ -714,6 +729,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     TRANSPARENT_OPENING_CUTOUT_COMMAND,
     NO_REVERSE_SIDE_OPENING_COMMAND,
     BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND,
+    REMOVED_AREAS_TRANSPARENT_NOT_GUESSED_FABRIC_COMMAND,
     'Do not fill transparent holes after removing the character/person subject; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.',
     'Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.',
     REFERENCE_ONLY_EXECUTOR_UNSUPPORTED_COMMAND,
@@ -859,6 +875,7 @@ function isLegacyGenerationPromptLine(line) {
     /^Material:/u,
     /^Confirmed source-image extraction \/ source image edit \/ source-pixel preserving task\.$/u,
     /^Operation type: source-image subject removal only;/u,
+    /^Audit labels only:/u,
     /^Target item identity:/u,
     /^Palette authority:/u,
     /^Image 1 edit target path:/u,
@@ -868,6 +885,7 @@ function isLegacyGenerationPromptLine(line) {
     /^Image 1 is not a loose reference/u,
     /^Input image requirement:/u,
     /^Use Image 2 only as a geometry check; Image 2 is not/u,
+    /^Use Image 2 only to verify/u,
     /^Open Image 1 as the source-image edit target/u,
     /^Source edit command: remove the character subject/u,
     /^Mask-only edit protocol: build an alpha matte/u,

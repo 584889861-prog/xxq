@@ -3,12 +3,10 @@ Confirmed direct image-to-image edit / source-pixel extraction task.
 Direct image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.
 中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。
 Slot: shoes.
-Audit labels only: target item identity 棕色短靴 (brown boots) isolated shoes layer direct visible garment extraction from Photoshop visual review failures; palette preserve the existing palette identity for 棕色短靴; avoid skin tones, background colors, chroma-key colors, and full-body preview colors; material clean anime shoe material with no floor shadow. These labels are for validation only; do not recolor source pixels, do not restyle source pixels, and do not create new clothing from the labels.
 Part role: base.
 Pose: idle.
 Use Image 1 as the direct image-to-image source edit target and pixel authority.
 Every kept target wardrobe pixel must come from Image 1 at the same canvas coordinate.
-Use Image 2 only to verify canvas, pose, scale, and anchor alignment.
 Source edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.
 Execution must stay direct image-to-image editing with delete-to-transparent alpha masking.
 Any output containing pixels unavailable at the same source coordinates is a semantic rejection.
@@ -47,12 +45,16 @@ Output only the isolated wardrobe layer pixels for the requested slot, with all 
 
 Visible worn garment extraction workflow:
 Direct image-to-image source edit task.
+Single input contract: the full-outfit source image is the edit target, not a reference image; do not create a new garment from the prompt.
+Exact task: remove the character/person subject; keep the target wardrobe pixels exactly as they are; change nothing else.
 Direct image-to-image edit only: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.
 中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。
 Execution must be direct image-to-image source edit with a delete-to-transparent mask on the full-outfit source PNG.
 Open the full-outfit source PNG as the image-edit target, select the character subject plus non-target wardrobe slots, delete only the character subject and non-target regions to transparent alpha, and leave the target wardrobe pixels in place.
 Source edit command: remove the character/person subject, keep only the already-visible target wardrobe pixels from the source image, and change nothing else.
 Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not add or synthesize garment pixels.
+This is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.
+Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.
 For every preserved target garment pixel, the RGB value and alpha edge must match the source image; source-visible garment pixels may only be copied, never repainted.
 Any output containing pixels unavailable at the same source coordinates is a semantic rejection.
 The remaining output pixels must be copied from the source image, not redrawn, reconstructed, expanded, smoothed, recolored, or reinterpreted.
@@ -70,15 +72,20 @@ Output only the source-visible target-slot pixel cutout from the current pose; a
 Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.
 Sparse source-coordinate cutout is the desired output; transparent holes after subject removal are correct, and every unavailable, occluded, or removed-subject area must stay transparent alpha.
 The desired output is a sparse same-coordinate source-pixel fragment mask, not an empty wearable clothing object, catalog garment, or completed shirt.
+Sparse source-visible clothing fragments are the desired final layer; do not make the garment look complete, wearable, or product-ready after removing the person.
+Do not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.
+Keep only target clothing pixels already visible in the source image at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.
 Do not make the cutout look product-ready or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.
 Do not output an empty wearable clothing object; output only source-visible front pixels with transparent holes where the character/person was removed.
 Do not add, redraw, repaint, or alter clothing pixels; this is an extraction task.
 Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.
 Do not infer any pixels hidden by body, hair, hands, other clothing, or camera angle.
 Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric; those regions must remain transparent unless they are visible source pixels at the same coordinates.
+If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.
 All openings and gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.
 In every opening, never add non-source pixels.
 Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.
+Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.
 Do not fill transparent holes after removing the character/person subject; removal holes caused by body, skin, hands, hair, or other slots must stay transparent.
 Keep transparent holes where body, skin, hands, hair, or other slots occluded the garment; do not fill those holes with guessed fabric.
 If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.

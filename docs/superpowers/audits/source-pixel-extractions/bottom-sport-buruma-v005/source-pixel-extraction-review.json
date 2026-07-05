@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-sport-buruma-v005",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v005/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noTopSlotContamination": "pass",
+    "noLegwearContamination": "pass",
+    "noBodyLineArtRemnants": "fail",
+    "noInventedHiddenFabric": "pass"
+  },
+  "blockingFindings": [
+    {
+      "code": "body-line-art-remnants-visible",
+      "severity": "blocking",
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "detail": "Contact sheet shows right-side hand/body contour line art attached to the shorts side stripe, so the output is not a source-visible bottom-only wardrobe layer."
+    },
+    {
+      "code": "leg-line-art-remnants-visible",
+      "severity": "blocking",
+      "poses": [
+        "cheer",
+        "thinking"
+      ],
+      "detail": "Contact sheet shows vertical leg/body line-art tails below the shorts, which would render as character remnants when mixed with the base body."
+    }
+  ]
+}

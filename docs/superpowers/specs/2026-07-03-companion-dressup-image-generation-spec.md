@@ -175,6 +175,8 @@ drawOrder band 是生产约束，不是前端 CSS 特例。具体数值最终由
 
 ```text
 Confirmed source-image extraction / image-to-image edit / source-pixel preserving task.
+Single input contract: Image 1 is the edit target, not a reference image; do not create a new garment from the prompt.
+Exact task: remove the character/person subject; keep the target wardrobe pixels exactly as they are; change nothing else.
 Use the confirmed full-character source image for this exact pose as the edit target.
 Slot: {slot}.
 Item style: {itemStyle}.
@@ -188,6 +190,7 @@ The output must be a full-canvas 1024x1024 transparent PNG RGBA layer, with no t
 Preserve the source pixels exactly: clothing/accessory texture, silhouette, folds, perspective, occlusion boundary, alpha edge, position, and canvas coordinates must remain unchanged.
 Do not regenerate, redesign, redraw, inpaint, complete, expand, smooth, recolor, reinterpret, or invent any clothing structure.
 Any holes left after removing body, skin, hair, hands, legs, other wardrobe slots, or the background must remain transparent alpha.
+Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.
 If the source image is not pose-matched, does not already contain the requested visible pixels, or the editor cannot preserve source pixels in place, stop with a rejection status and produce no replacement clothing.
 ```
 
@@ -208,7 +211,7 @@ If the source image is not pose-matched, does not already contain the requested 
 ### hair 通用模板
 
 ```text
-Create an isolated hair layer for the study companion character.
+Extract the source-visible hair pixels from the confirmed full-character Image 1 edit target.
 Slot group: hair.
 Manifest slot: {slot}.
 Part role: {partRole}.
@@ -217,7 +220,7 @@ Hair style: {itemStyle}.
 Palette: {palette}.
 Use the provided same character template reference: {templateReference}.
 Required templateAnchors: {requiredTemplateAnchors}.
-Generate only hair pixels inside the hair fit mask on the full 1024x1024 transparent sRGB PNG canvas.
+Keep only hair pixels that already exist in Image 1 at the same 1024x1024 canvas coordinates; all removed subject and non-hair pixels stay transparent.
 Align the hairline, temples, crown, nape, bangs, side locks, and hair tips to the current pose templateAnchors.
 Keep the same character scale, camera, line weight, lighting, and pose as the template.
 Leave the face, skin, head base, ears, neck, hands, legs, clothing, and background fully transparent.
@@ -227,7 +230,7 @@ No body repaint, no face repaint, no skin-colored pixels, no CSS repair assumpti
 ### top 通用模板
 
 ```text
-Create an isolated upper garment layer for the study companion character.
+Extract the source-visible upper garment pixels from the confirmed full-character Image 1 edit target.
 Slot group: top.
 Manifest slot: {slot}.
 Part role: {partRole}.
@@ -237,7 +240,7 @@ Palette: {palette}.
 Material: {material}.
 Use the provided same character template reference: {templateReference}.
 Required templateAnchors: {requiredTemplateAnchors}.
-Generate only upper garment pixels inside the top fit mask on the full 1024x1024 transparent sRGB PNG canvas.
+Keep only upper garment pixels that already exist in Image 1 at the same 1024x1024 canvas coordinates; all removed subject and non-top pixels stay transparent.
 Align neckline, shoulders, sleeve openings, wrist openings, front placket, and waist hem to the current pose templateAnchors.
 Preserve transparent holes where neck skin, hands, fingers, lower garment, legs, or background should remain visible.
 Do not include body, face, head, hair, skin, hands, legs, socks, shoes, background, cast shadow, merged outfit pixels, or CSS repair assumptions.
@@ -246,7 +249,7 @@ Do not include body, face, head, hair, skin, hands, legs, socks, shoes, backgrou
 黄金占位上衣详细 prompt：
 
 ```text
-Create an isolated production test upper garment layer for a cute study companion character.
+Extract the source-visible production test upper garment pixels from the confirmed full-character Image 1 edit target.
 Slot group: top.
 Manifest slot: top.
 Part role: base.
@@ -256,7 +259,7 @@ Palette: warm golden yellow fabric #E8B93F, darker golden seam #B8860B, cream tr
 Material: matte cotton twill with clean anime line art, subtle cloth folds, crisp collar and sleeve seams.
 Use the provided same character template reference: {templateReference}.
 Required templateAnchors: neckline-left, neckline-right, shoulder-left, shoulder-right, waist-seam-left, waist-seam-right, wrist-left, wrist-right.
-Generate only the blouse base pixels inside the top fit mask on the full 1024x1024 transparent sRGB PNG canvas.
+Keep only blouse base pixels that already exist in Image 1 at the same 1024x1024 canvas coordinates; all removed subject and non-top pixels stay transparent.
 The blouse has a small rounded collar, short sleeves ending exactly at the wrist/upper-arm template openings for this pose, a simple front seam, two tiny cream buttons, and a clean waist hem aligned to waist-seam-left and waist-seam-right.
 Keep transparent cutouts for the neck, chin clearance, hands, fingers, lower garment, legs, and any forbiddenMask area.
 Do not draw the character body, face, head, hair, neck skin, hands, fingers, legs, skirt, socks, shoes, shadows, background, text, watermark, preview frame, or any full outfit elements.
@@ -266,7 +269,7 @@ Do not shift, crop, resize, rotate, warp, or reinterpret the pose; follow the cu
 ### bottom 通用模板
 
 ```text
-Create an isolated lower garment layer for the study companion character.
+Extract the source-visible lower garment pixels from the confirmed full-character Image 1 edit target.
 Slot group: bottom.
 Manifest slot: bottom.
 Part role: {partRole}.
@@ -276,7 +279,7 @@ Palette: {palette}.
 Material: {material}.
 Use the provided same character template reference: {templateReference}.
 Required templateAnchors: {requiredTemplateAnchors}.
-Generate only skirt, shorts, or pants pixels inside the bottom fit mask on the full 1024x1024 transparent sRGB PNG canvas.
+Keep only skirt, shorts, or pants pixels that already exist in Image 1 at the same 1024x1024 canvas coordinates; all removed subject and non-bottom pixels stay transparent.
 Align waist seam, hip width, hem line, skirt arc, pant legs, and ankle or cuff endpoints to the current pose templateAnchors.
 Leave upper garment, skin, hands, legs, socks, shoes, and background fully transparent.
 No skin-colored fill, no full outfit, no merged dress layer, no CSS offset or clipping assumptions.
@@ -285,7 +288,7 @@ No skin-colored fill, no full outfit, no merged dress layer, no CSS offset or cl
 ### socks 通用模板
 
 ```text
-Create an isolated socks or legwear layer for the study companion character.
+Extract the source-visible socks or legwear pixels from the confirmed full-character Image 1 edit target.
 Slot group: socks.
 Manifest slot: legwear.
 Part role: {partRole}.
@@ -295,7 +298,7 @@ Palette: {palette}.
 Material: {material}.
 Use the provided same character template reference: {templateReference}.
 Required templateAnchors: {requiredTemplateAnchors}.
-Generate only sock fabric pixels inside the legwear fit mask on the full 1024x1024 transparent sRGB PNG canvas.
+Keep only sock fabric pixels that already exist in Image 1 at the same 1024x1024 canvas coordinates; all removed subject and non-legwear pixels stay transparent.
 Align sock cuffs, ankle seams, heel visibility, and shoe-opening overlap to the current pose templateAnchors.
 Keep leg skin, shoes, skirt, shorts, hands, head, and background fully transparent.
 Semi-transparent socks may use material alpha, but must not bake skin color into the PNG.
@@ -305,7 +308,7 @@ No skin pixels, no shoe pixels, no floor shadow, no CSS repair assumptions.
 ### shoes 通用模板
 
 ```text
-Create an isolated shoes layer for the study companion character.
+Extract the source-visible shoes pixels from the confirmed full-character Image 1 edit target.
 Slot group: shoes.
 Manifest slot: shoes.
 Part role: {partRole}.
@@ -315,7 +318,7 @@ Palette: {palette}.
 Material: {material}.
 Use the provided same character template reference: {templateReference}.
 Required templateAnchors: {requiredTemplateAnchors}.
-Generate only shoe pixels inside the shoes fit mask on the full 1024x1024 transparent sRGB PNG canvas.
+Keep only shoe pixels that already exist in Image 1 at the same 1024x1024 canvas coordinates; all removed subject and non-shoes pixels stay transparent.
 Align shoe openings, toe caps, heels, soles, straps, laces, and boot shafts to the current pose templateAnchors.
 Leave ankle skin, leg skin, socks above the shoe opening, hands, head, and background fully transparent.
 Draw volume only inside the shoe object; do not draw ground contact shadows or floor reflections.
@@ -325,7 +328,7 @@ No skin pixels, no leg repaint, no CSS repair assumptions.
 ### accessory 通用模板
 
 ```text
-Create an isolated accessory layer for the study companion character.
+Extract the source-visible accessory pixels from the confirmed full-character Image 1 edit target.
 Slot group: accessory.
 Manifest slot: {slot}.
 Part role: {partRole}.
@@ -335,7 +338,7 @@ Palette: {palette}.
 Material: {material}.
 Use the provided same character template reference: {templateReference}.
 Required templateAnchors: {requiredTemplateAnchors}.
-Generate only the requested accessory pixels inside its fit mask on the full 1024x1024 transparent sRGB PNG canvas.
+Keep only requested accessory pixels that already exist in Image 1 at the same 1024x1024 canvas coordinates; all removed subject and non-accessory pixels stay transparent.
 Align the accessory contact points, straps, clips, pendant center, brim, wrist ring, or held-prop edges to the current pose templateAnchors.
 Leave all character skin, head base, face, hands, legs, hair repaint, clothing repaint, UI, and background fully transparent.
 If the accessory touches a hand, neck, ear, or hair, draw only the accessory object and preserve transparent gaps around the character body.

@@ -32,17 +32,21 @@ const OPTIONAL_ARGUMENT_NAMES = new Set(['--candidate-count-per-pose', '--seed-b
 const SAFE_PATH_SEGMENT_PATTERN = /^[A-Za-z0-9-]+$/u;
 const PLACEHOLDER_PATTERN = /\{([A-Za-z0-9]+)\}/gu;
 const REQUIRED_SOURCE_EDIT_POLICY = {
+  singleImageEditTargetOnly: true,
   directImageEditOnly: true,
   confirmedSourceImageRequired: true,
   editTarget: 'confirmed-full-character-source-image',
   operationScope: 'alpha-mask-subject-removal-only',
+  deletePersonKeepTargetWardrobeOnly: true,
   sourcePixelPreserving: true,
   pixelAuthority: 'full-outfit-source-image',
   preservedRgbMustMatchSource: true,
   visiblePixelsMustBeUnchanged: true,
+  sameCoordinateAlphaSegmentationRequired: true,
   maskOnlySubjectRemoval: true,
   directImageToImageEditRequired: true,
   sourceImageAsEditTargetNotReference: true,
+  sourceImageReferenceUsageAllowed: false,
   subjectRemovalOnly: true,
   targetPixelsOnly: true,
   alphaMatteRequired: true,
@@ -74,6 +78,8 @@ const REQUIRED_SOURCE_EDIT_POLICY = {
   sameCoordinateCopyOnly: true,
 };
 const SOURCE_IMAGE_EDIT_COMPLETION_GUARD_LINES = [
+  'Single input contract: Image 1 is the edit target, not a reference image.',
+  'Exact task: remove the character/person subject; keep the target wardrobe pixels exactly as they are; change nothing else.',
   'Direct image-to-image edit only: Remove the character/person subject from Image 1, keep only the already-visible target wardrobe pixels from Image 1, and change nothing else.',
   '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。',
   'This is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.',
@@ -83,11 +89,14 @@ const SOURCE_IMAGE_EDIT_COMPLETION_GUARD_LINES = [
   'Keep only target clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.',
   'Preserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.',
   'If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.',
+  'Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.',
   'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
   'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.',
 ];
 const DIRECT_IMAGE_EDIT_PROMPT_TEMPLATE = [
   'Confirmed direct image-to-image edit / source-pixel extraction task.',
+  'Single input contract: Image 1 is the edit target, not a reference image.',
+  'Exact task: remove the character/person subject; keep the target wardrobe pixels exactly as they are; change nothing else.',
   'Slot: {slot}.',
   'Pose: {pose}.',
   'Image 1 edit target path: {sourceImagePath}.',
@@ -109,6 +118,7 @@ const DIRECT_IMAGE_EDIT_PROMPT_TEMPLATE = [
   'Every non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.',
   'Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.',
   'If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.',
+  'Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.',
   'Preserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, restyle, redraw, resize, rotate, crop, smooth, or inpaint.',
   'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
   'If Image 1 is not pose-matched or missing target pixels, reject source-image-mismatch and produce no image.',
@@ -418,7 +428,7 @@ function createPoseInputImages({ sourceImagePath }) {
       inputRole: 'source-image-edit-input',
       path: sourceImagePath,
       usage:
-        'direct image-to-image edit target and pixel authority; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged',
+        'single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving visible target wardrobe pixels unchanged at the same coordinates',
     },
   ];
 }
