@@ -8,7 +8,7 @@
     "height": 1024,
     "background": "transparent"
   },
-  "sourceOutfit": "red-side-bow",
+  "sourceOutfit": "street-sailor-pink",
   "slot": "hairAccessory",
   "item": "red-side-bow",
   "partRole": "bow",
@@ -33,17 +33,17 @@
     "thinking": "apps/web/public/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/bow/q-companion-thinking.png"
   },
   "sourceImagePaths": {
-    "idle": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
-    "correct": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
-    "cheer": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
-    "thinking": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png"
+    "idle": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
+    "correct": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
+    "cheer": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
+    "thinking": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png"
   },
   "inputImages": {
     "idle": [
       {
         "id": "full-outfit-source",
         "inputRole": "source-image-edit-input",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
         "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
       }
     ],
@@ -51,7 +51,7 @@
       {
         "id": "full-outfit-source",
         "inputRole": "source-image-edit-input",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
         "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
       }
     ],
@@ -59,7 +59,7 @@
       {
         "id": "full-outfit-source",
         "inputRole": "source-image-edit-input",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
         "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
       }
     ],
@@ -67,16 +67,16 @@
       {
         "id": "full-outfit-source",
         "inputRole": "source-image-edit-input",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
         "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
       }
     ]
   },
   "positivePrompts": {
-    "idle": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: idle.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse source-visible clothing fragments are the desired final layer; do not complete or product-render the garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.",
-    "correct": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: correct.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse source-visible clothing fragments are the desired final layer; do not complete or product-render the garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.",
-    "cheer": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: cheer.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse source-visible clothing fragments are the desired final layer; do not complete or product-render the garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.",
-    "thinking": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: thinking.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse source-visible clothing fragments are the desired final layer; do not complete or product-render the garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject."
+    "idle": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: idle.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.",
+    "correct": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: correct.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.",
+    "cheer": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: cheer.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.",
+    "thinking": "Direct source image edit task.\nConfirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: hairAccessory.\nPose: thinking.\nImage 1 edit target path: apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.\nVisible worn garment extraction workflow:\nDirect visible garment extraction from Image 1 only; Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nDirect source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.\nDo not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.\nDo not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.\nDo not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject."
   },
   "negativePrompt": "body, face, skin, background, text, watermark, crop, resize, coordinate shift, non-source pixels, changed source pixels, filled transparent gaps, opaque background, preview frame, checkerboard preview, extra props, changed pose, changed camera angle, non-target slot pixels, full character silhouette, shadow, blur, jagged alpha, CSS repair assumptions, no text-to-image fallback, no source-free generation, no source pixel mismatch, hidden back collar, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, complete empty wearable clothing, standalone clothing, symmetrical product garment, filled neck hole, filled sleeve opening, empty wearable object, hidden garment reconstruction, reference-only prompting, source-free redraw, backside completion, rear collar rim, rear sleeve opening, inside sleeve wall, back neckline, back sleeve opening, non-source pixel addition, product-ready empty garment, garment backside, new garment from prompt, reference image redraw, garment completion after body removal, collar backs, posterior collar hallucination, posterior sleeve hallucination, guessed fabric behind body, no standalone clothing, no empty shirt, no catalog clothing, no complete wearable garment after subject removal, no product-ready empty garment, no empty wearable shirt, no symmetrical product render, no product mockup, no pose-match draft, no completed clothing, no generated replacement clothing, no source pixel mismatch, no back collar, no back neckline, no back sleeve openings, no back sleeve opening, no rear collar rim, no rear sleeve rim, no rear sleeve cuff, no sleeve tube interior, no inner cuff ellipse, no inner collar wall, no inpainted collar interior, no underside cloth, no reverse-side fabric, no garment backside, no non-source pixel addition, no hidden garment reconstruction, no inferred clothing backside, no hallucinated cloth behind body, no invented occluded fabric, no inpainted garment holes, no filled occlusion holes, no checkerboard preview",
   "reviewPolicy": {
@@ -208,7 +208,7 @@
       "sameCoordinateAlphaSegmentationRequired": true,
       "sourceImageReferenceUsageAllowed": false
     },
-    "sourceOutfit": "red-side-bow",
+    "sourceOutfit": "street-sailor-pink",
     "slot": "hairAccessory",
     "item": "red-side-bow",
     "partRole": "bow",
@@ -225,16 +225,16 @@
       "thinking": "sha256:7357f96266a26c5ab5fb434fe956f3e18d8784d7ab1ec7da728e4c077f77aa4b"
     },
     "sourceImagePathHashes": {
-      "idle": "sha256:60f4dcc3f9fd4dc5187d16947a2e36d536dc28a05ddaf529e1f9d5fcaf0ea30f",
-      "correct": "sha256:611ef5c34285ef7e8b5f0de652c3f6e494179b580664de2a163b91ec6bfd4539",
-      "cheer": "sha256:fadbd0909f06cc0a3c90eb4d36438cb99a9655d3c002c3bbcc243e65135e5cd1",
-      "thinking": "sha256:92a0196553ebcddfd3f44e09780ce02883113e0dc5b32450b0cba050e35ea7f8"
+      "idle": "sha256:77f80c869a252b49216efc04e334ae6b5b2ff22479a7a196c8529b9ba0e4549c",
+      "correct": "sha256:00d2cabac9ca5b76e35cd79efbcdf3a3d1070c3f2ce01486b6c575307ebf7c8a",
+      "cheer": "sha256:655d35072dd7e2a46ab8e285aae26a35d05648418e3220fc21b17da02bc3974e",
+      "thinking": "sha256:47f41477f9c0ec4d49512e5987359e63a6b066662541d4c22ccd31346d67b241"
     },
     "positivePromptHashes": {
-      "idle": "sha256:d77c1bb48a4f3621fe38e0e7f02550c14728fb0276f582e6506ae3f1e3569dca",
-      "correct": "sha256:218388a6b59ff1bb33e4fe40fcee98918a986ff135a15daab041c649673e2954",
-      "cheer": "sha256:b3ddfdbe871cdaec5858d17dd279bbdf9d9df6999e330b24111a68d7519c9a32",
-      "thinking": "sha256:ea10b07595240151aac859d0635b34fd8662901ab42b5ae691e3372c024b3b8f"
+      "idle": "sha256:2fef99c96c1147416b6226f81660e29cd263681d4e5eb0f72b2edd24d7a2d4dd",
+      "correct": "sha256:f1f64382df09a5b9e9e88bf7ca29ce1105a62596f45851c69c3b202df4fdc9b9",
+      "cheer": "sha256:46f0a9b6b3ac091289dfcc4996f204a418da36551d6da889f53c794753eff374",
+      "thinking": "sha256:cb0fdba095726ce96e45a4d69743003e3ceb8ed31d5f6cb09beec0273eedcea1"
     },
     "negativePromptHash": "sha256:6625c020888af5511cb36bbc765ca1413591e7d3f9e47526357050f42451db14",
     "templateMetadata": {
@@ -252,10 +252,11 @@
     "modelConfigHash": "sha256:263d7d1ef1487bc1b99cadf26c9cae8a2f7f74cede0ab65e63d36f5bcccefc19",
     "outputHardSpecHash": "sha256:5d813477361849a3f003a559081431e0c5bb9d311ded955a3d77556045b1a73d",
     "verificationContractHash": "sha256:70f44511c6f477eef38cc680a703577941e49444ab6ddfd9d50828be9f9bd9be",
-    "referenceImagesHash": "sha256:9936dfc910e8805456d6c010e3be018527edee0b40054589bba8e283b22b21cc"
+    "referenceImagesHash": "sha256:7b222d06e9801bd3c73565bf85ceb29ceff9c942054415acbfe993fe109cd7e7",
+    "sourcePoseGeometryGateHash": "sha256:6081e9552943a5c84c2385ef6f11a96e29e31379846ba4c765b4c117ed474032"
   },
-  "batchConfigHash": "sha256:54031015bebb065f7b8197f7d11983d92dec6534a9238c250b0fabbf7e65d109",
-  "generatedAt": "2026-07-05T03:00:32.364Z",
+  "batchConfigHash": "sha256:375dc33714298cab112aad528347efd03f16655366a259f9540b5c8af0ff8d81",
+  "generatedAt": "2026-07-05T04:48:47.810Z",
   "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
   "itemId": "red-side-bow",
   "sourceQueueState": "rejected-regenerate",
@@ -273,7 +274,7 @@
       },
       {
         "role": "full-outfit-visible-garment-extraction-target",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
         "required": true,
         "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
         "geometryAuthority": false,
@@ -310,7 +311,7 @@
       },
       {
         "role": "full-outfit-visible-garment-extraction-target",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
         "required": true,
         "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
         "geometryAuthority": false,
@@ -347,7 +348,7 @@
       },
       {
         "role": "full-outfit-visible-garment-extraction-target",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
         "required": true,
         "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
         "geometryAuthority": false,
@@ -384,7 +385,7 @@
       },
       {
         "role": "full-outfit-visible-garment-extraction-target",
-        "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png",
+        "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
         "required": true,
         "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
         "geometryAuthority": false,
@@ -428,19 +429,23 @@
     "productionWriteAllowed": false
   },
   "generationLock": {
-    "locked": false,
-    "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-    "requiredAuthorizedGeneratorMode": null,
-    "reason": null,
-    "blockedActions": []
+    "locked": true,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
   },
   "modelConfigHash": "sha256:263d7d1ef1487bc1b99cadf26c9cae8a2f7f74cede0ab65e63d36f5bcccefc19",
   "promptHashes": {
     "positivePrompts": {
-      "idle": "sha256:d77c1bb48a4f3621fe38e0e7f02550c14728fb0276f582e6506ae3f1e3569dca",
-      "correct": "sha256:218388a6b59ff1bb33e4fe40fcee98918a986ff135a15daab041c649673e2954",
-      "cheer": "sha256:b3ddfdbe871cdaec5858d17dd279bbdf9d9df6999e330b24111a68d7519c9a32",
-      "thinking": "sha256:ea10b07595240151aac859d0635b34fd8662901ab42b5ae691e3372c024b3b8f"
+      "idle": "sha256:2fef99c96c1147416b6226f81660e29cd263681d4e5eb0f72b2edd24d7a2d4dd",
+      "correct": "sha256:f1f64382df09a5b9e9e88bf7ca29ce1105a62596f45851c69c3b202df4fdc9b9",
+      "cheer": "sha256:46f0a9b6b3ac091289dfcc4996f204a418da36551d6da889f53c794753eff374",
+      "thinking": "sha256:cb0fdba095726ce96e45a4d69743003e3ceb8ed31d5f6cb09beec0273eedcea1"
     },
     "negativePrompt": "sha256:6625c020888af5511cb36bbc765ca1413591e7d3f9e47526357050f42451db14"
   },
@@ -686,6 +691,122 @@
         "missing-required-anchor-coverage"
       ]
     },
+    "sourcePoseGeometryGate": {
+      "status": "fail",
+      "itemId": "red-side-bow",
+      "slot": "hairAccessory",
+      "sourceOutfitId": "street-sailor-pink",
+      "blockedPoses": [
+        "correct",
+        "thinking"
+      ],
+      "poses": {
+        "idle": {
+          "pose": "idle",
+          "status": "pass",
+          "tolerancePx": 96,
+          "maximumAbsoluteDelta": 17,
+          "bboxDelta": {
+            "minimumX": -8,
+            "minimumY": 8,
+            "maximumX": -5,
+            "maximumY": 17
+          },
+          "baseVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "fullOutfitVisibleBBox": {
+            "minimumX": 304,
+            "minimumY": 22,
+            "maximumX": 719,
+            "maximumY": 1011
+          },
+          "reason": null
+        },
+        "correct": {
+          "pose": "correct",
+          "status": "fail",
+          "tolerancePx": 96,
+          "maximumAbsoluteDelta": 137,
+          "bboxDelta": {
+            "minimumX": -57,
+            "minimumY": -14,
+            "maximumX": 137,
+            "maximumY": 14
+          },
+          "baseVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "fullOutfitVisibleBBox": {
+            "minimumX": 296,
+            "minimumY": 9,
+            "maximumX": 829,
+            "maximumY": 1009
+          },
+          "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+        },
+        "cheer": {
+          "pose": "cheer",
+          "status": "pass",
+          "tolerancePx": 96,
+          "maximumAbsoluteDelta": 74,
+          "bboxDelta": {
+            "minimumX": 35,
+            "minimumY": -19,
+            "maximumX": 74,
+            "maximumY": -2
+          },
+          "baseVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "fullOutfitVisibleBBox": {
+            "minimumX": 251,
+            "minimumY": 0,
+            "maximumX": 801,
+            "maximumY": 1001
+          },
+          "reason": null
+        },
+        "thinking": {
+          "pose": "thinking",
+          "status": "fail",
+          "tolerancePx": 96,
+          "maximumAbsoluteDelta": 185,
+          "bboxDelta": {
+            "minimumX": -23,
+            "minimumY": 16,
+            "maximumX": 185,
+            "maximumY": 19
+          },
+          "baseVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "fullOutfitVisibleBBox": {
+            "minimumX": 307,
+            "minimumY": 32,
+            "maximumX": 867,
+            "maximumY": 1017
+          },
+          "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+        }
+      },
+      "retryNotes": {
+        "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+        "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+      }
+    },
     "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
     "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
     "retryNotes": [
@@ -713,11 +834,15 @@
     ],
     "mustRemainDraft": true,
     "generationLock": {
-      "locked": false,
-      "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-      "requiredAuthorizedGeneratorMode": null,
-      "reason": null,
-      "blockedActions": []
+      "locked": true,
+      "authorizedGeneratorMode": null,
+      "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+      "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+      "blockedActions": [
+        "built-in-image-gen-retry",
+        "production-copy",
+        "manifest-approval"
+      ]
     },
     "productionApprovalBlockedUntil": [
       "generated",

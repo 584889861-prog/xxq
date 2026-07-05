@@ -390,6 +390,78 @@ test('turns body-action and proportion retry notes into source mismatch rejectio
   assert.doesNotMatch(idlePrompt, /bulky sleeves|adult catalog proportions|loose silhouettes/u);
 });
 
+test('records source map pose geometry failures as source-image mismatch blockers', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const result = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture(),
+    manifest: createManifestFixture(),
+    promptPack,
+    sourceMapDocument: createSourceMapFixture({
+      itemId: 'rabbit-sleepwear',
+      slot: 'top',
+      sourceOutfitId: 'rabbit-sleepwear',
+      poseStatuses: {
+        idle: 'pass',
+        correct: 'fail',
+        cheer: 'pass',
+        thinking: 'fail',
+      },
+    }),
+    batchDate: '2026-07-04',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+
+  assert.equal(result.batches[0].regeneration.sourcePoseGeometryGate.status, 'fail');
+  assert.deepEqual(result.batches[0].regeneration.sourcePoseGeometryGate.blockedPoses, [
+    'correct',
+    'thinking',
+  ]);
+  assert.equal(result.batches[0].regeneration.sourcePoseGeometryGate.sourceOutfitId, 'rabbit-sleepwear');
+  assert.match(
+    result.batches[0].regeneration.sourcePoseGeometryGate.retryNotes.correct,
+    /source-image-mismatch/u,
+  );
+  assert.equal(
+    result.batches[0].regeneration.sourcePoseGeometryGate.poses.correct.reason,
+    'full-outfit-alpha-bbox-does-not-match-base-pose',
+  );
+});
+
+test('uses source map full outfit ids before item-id fallback source directories', async () => {
+  const promptPack = await loadCompanionImagegenPromptPack();
+  const result = createCompanionRegenerationBatchPlans({
+    queueDocument: createQueueFixture({ itemId: 'pink-sailor' }),
+    manifest: createManifestFixture({ itemId: 'pink-sailor' }),
+    promptPack,
+    sourceMapDocument: createSourceMapFixture({
+      itemId: 'pink-sailor',
+      slot: 'top',
+      sourceOutfitId: 'street-sailor-pink',
+      poseStatuses: {
+        idle: 'pass',
+        correct: 'fail',
+        cheer: 'pass',
+        thinking: 'fail',
+      },
+    }),
+    batchDate: '2026-07-04',
+    templateReference: 'study-companion-v2/2026-07-03',
+    sourceQueuePath: 'docs/superpowers/audits/companion-dressup-regeneration-queue.json',
+  });
+
+  assert.equal(result.batches[0].sourceOutfit, 'street-sailor-pink');
+  assert.equal(
+    result.batches[0].sourceImagePaths.correct,
+    'apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png',
+  );
+  assert.equal(result.batches[0].regeneration.sourcePoseGeometryGate.sourceOutfitId, 'street-sailor-pink');
+  assert.deepEqual(result.batches[0].regeneration.sourcePoseGeometryGate.blockedPoses, [
+    'correct',
+    'thinking',
+  ]);
+});
+
 test('uses mapped full outfit source directory for batch image-edit targets', async () => {
   const promptPack = await loadCompanionImagegenPromptPack();
   const result = createCompanionRegenerationBatchPlans({
@@ -538,6 +610,35 @@ function createManifestFixture({ itemId = 'rabbit-sleepwear' } = {}) {
           maskId: 'body-front',
           seamIds: ['neckline', 'waist'],
         }],
+      },
+    ],
+  };
+}
+
+function createSourceMapFixture({
+  itemId,
+  poseStatuses,
+  slot,
+  sourceOutfitId,
+}) {
+  return {
+    items: [
+      {
+        itemId,
+        slot,
+        sourceOutfitId,
+        poses: REQUIRED_POSES.map((pose) => ({
+          pose,
+          poseGeometryCompatibility: {
+            pose,
+            status: poseStatuses[pose],
+            tolerancePx: 96,
+            maximumAbsoluteDelta: poseStatuses[pose] === 'fail' ? 140 : 12,
+            reason: poseStatuses[pose] === 'fail'
+              ? 'full-outfit-alpha-bbox-does-not-match-base-pose'
+              : null,
+          },
+        })),
       },
     ],
   };

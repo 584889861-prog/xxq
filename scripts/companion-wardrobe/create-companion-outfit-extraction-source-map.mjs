@@ -3,6 +3,8 @@ import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { readPngRgbaPixels } from './verify-companion-wardrobe-fit.mjs';
+
 const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(SCRIPT_DIRECTORY, '..', '..');
 const PUBLIC_ROOT_RELATIVE_PATH = path.join('apps', 'web', 'public');
@@ -53,6 +55,8 @@ const LAYER_SOURCE_ENTRY_PATTERN = /\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)\s*:\s*"(
 const JSON_EXTENSION = '.json';
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
+const RGBA_CHANNEL_COUNT = 4;
+const POSE_GEOMETRY_BBOX_TOLERANCE_PX = 96;
 
 export async function loadJsonFile(filePath) {
   return JSON.parse(await readFile(filePath, 'utf8'));
@@ -192,7 +196,7 @@ async function createItemSourceMap({
       extractedLayers.push(await inspectExtractedLayer({ item, part, pose, projectRoot }));
     }
 
-    poseSourceMaps.push({
+    const poseSourceMap = {
       pose,
       fullOutfitSource: await inspectFullOutfitSource({
         manifest,
@@ -203,6 +207,15 @@ async function createItemSourceMap({
       basePose: baseSourcesByPose[pose],
       anchors: inspectPoseAnchors({ manifest, pose }),
       extractedLayers,
+    };
+
+    poseSourceMaps.push({
+      ...poseSourceMap,
+      poseGeometryCompatibility: createPoseGeometryCompatibility({
+        basePose: poseSourceMap.basePose,
+        fullOutfitSource: poseSourceMap.fullOutfitSource,
+        pose,
+      }),
     });
   }
 
@@ -259,6 +272,9 @@ async function inspectFullOutfitSource({ manifest, pose, projectRoot, sourceOutf
       'reference-only-prompting',
       'hidden-backside-inference',
     ],
+    alphaInspection: exists
+      ? await inspectPngAlphaGeometry(resolvedPath.filePath)
+      : createSkippedAlphaInspection('full-outfit-source-not-found'),
     missingReason: exists ? null : 'full-outfit-source-not-found',
   };
 }
@@ -282,6 +298,9 @@ async function inspectBaseSourcesByPose({ manifest, poses, projectRoot }) {
       referenceRole: SAFE_BASE_REFERENCE_ROLE,
       geometryAuthority: true,
       safeBasePolicyId: SAFE_BODY_REFERENCE_POLICY.policyId,
+      alphaInspection: exists
+        ? await inspectPngAlphaGeometry(resolvedPath.filePath)
+        : createSkippedAlphaInspection('base-pose-source-not-found'),
       missingReason: exists ? null : 'base-pose-source-not-found',
     };
   }
@@ -427,6 +446,15 @@ function createSummary({ baseSourcesByPose, items, manifestItems, poses }) {
     ).length,
     safeBasePolicyPresent: true,
     nudeOrUndressedBaseGenerationAllowed: SAFE_BODY_REFERENCE_POLICY.nudeOrUndressedBaseGenerationAllowed,
+    poseGeometryCompatibilityPassCount: poseRecords.filter(
+      (poseRecord) => poseRecord.poseGeometryCompatibility?.status === 'pass',
+    ).length,
+    poseGeometryCompatibilityFailCount: poseRecords.filter(
+      (poseRecord) => poseRecord.poseGeometryCompatibility?.status === 'fail',
+    ).length,
+    poseGeometryCompatibilityNotInspectedCount: poseRecords.filter(
+      (poseRecord) => poseRecord.poseGeometryCompatibility?.status === 'not-inspected',
+    ).length,
   };
 }
 
@@ -439,6 +467,138 @@ function createItemSummary(poseSourceMaps) {
       .length,
     extractedLayerPosePartCount: extractedLayerRecords.filter((layerRecord) => layerRecord.exists).length,
     missingExtractedLayerPosePartCount: extractedLayerRecords.filter((layerRecord) => !layerRecord.exists).length,
+  };
+}
+
+async function inspectPngAlphaGeometry(filePath) {
+  try {
+    const pngPixels = await readPngRgbaPixels(filePath);
+    const alphaSummary = summarizeVisibleAlpha(pngPixels);
+
+    return {
+      status: 'pass',
+      width: pngPixels.width,
+      height: pngPixels.height,
+      visibleAlphaPixels: alphaSummary.visibleAlphaPixels,
+      visibleBBox: alphaSummary.visibleBBox,
+    };
+  } catch (error) {
+    return {
+      status: 'not-inspected',
+      errorCode: 'png-alpha-inspection-failed',
+      message: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
+
+function createSkippedAlphaInspection(reason) {
+  return {
+    status: 'not-inspected',
+    errorCode: reason,
+    message: reason,
+  };
+}
+
+function summarizeVisibleAlpha(pngPixels) {
+  let visibleAlphaPixels = 0;
+  let visibleBBox = null;
+
+  for (let y = 0; y < pngPixels.height; y += 1) {
+    for (let x = 0; x < pngPixels.width; x += 1) {
+      const alpha = pngPixels.rgba[(y * pngPixels.width + x) * RGBA_CHANNEL_COUNT + 3] ?? 0;
+
+      if (alpha <= 0) {
+        continue;
+      }
+
+      visibleAlphaPixels += 1;
+      visibleBBox = expandVisibleBBox(visibleBBox, x, y);
+    }
+  }
+
+  return {
+    visibleAlphaPixels,
+    visibleBBox,
+  };
+}
+
+function expandVisibleBBox(visibleBBox, x, y) {
+  if (!visibleBBox) {
+    return {
+      minimumX: x,
+      minimumY: y,
+      maximumX: x,
+      maximumY: y,
+    };
+  }
+
+  return {
+    minimumX: Math.min(visibleBBox.minimumX, x),
+    minimumY: Math.min(visibleBBox.minimumY, y),
+    maximumX: Math.max(visibleBBox.maximumX, x),
+    maximumY: Math.max(visibleBBox.maximumY, y),
+  };
+}
+
+function createPoseGeometryCompatibility({
+  basePose,
+  fullOutfitSource,
+  pose,
+}) {
+  const baseAlphaInspection = basePose?.alphaInspection;
+  const sourceAlphaInspection = fullOutfitSource?.alphaInspection;
+
+  if (baseAlphaInspection?.status !== 'pass' || sourceAlphaInspection?.status !== 'pass') {
+    return {
+      pose,
+      status: 'not-inspected',
+      tolerancePx: POSE_GEOMETRY_BBOX_TOLERANCE_PX,
+      reason: 'alpha-inspection-not-available',
+    };
+  }
+
+  if (!baseAlphaInspection.visibleBBox || !sourceAlphaInspection.visibleBBox) {
+    return {
+      pose,
+      status: 'fail',
+      tolerancePx: POSE_GEOMETRY_BBOX_TOLERANCE_PX,
+      reason: 'missing-visible-alpha-bbox',
+    };
+  }
+
+  const bboxDelta = createBBoxDelta({
+    baseBBox: baseAlphaInspection.visibleBBox,
+    sourceBBox: sourceAlphaInspection.visibleBBox,
+  });
+  const maximumAbsoluteDelta = Math.max(
+    Math.abs(bboxDelta.minimumX),
+    Math.abs(bboxDelta.minimumY),
+    Math.abs(bboxDelta.maximumX),
+    Math.abs(bboxDelta.maximumY),
+  );
+  const isWithinTolerance = maximumAbsoluteDelta <= POSE_GEOMETRY_BBOX_TOLERANCE_PX;
+
+  return {
+    pose,
+    status: isWithinTolerance ? 'pass' : 'fail',
+    tolerancePx: POSE_GEOMETRY_BBOX_TOLERANCE_PX,
+    maximumAbsoluteDelta,
+    bboxDelta,
+    baseVisibleBBox: baseAlphaInspection.visibleBBox,
+    fullOutfitVisibleBBox: sourceAlphaInspection.visibleBBox,
+    reason: isWithinTolerance ? null : 'full-outfit-alpha-bbox-does-not-match-base-pose',
+  };
+}
+
+function createBBoxDelta({
+  baseBBox,
+  sourceBBox,
+}) {
+  return {
+    minimumX: sourceBBox.minimumX - baseBBox.minimumX,
+    minimumY: sourceBBox.minimumY - baseBBox.minimumY,
+    maximumX: sourceBBox.maximumX - baseBBox.maximumX,
+    maximumY: sourceBBox.maximumY - baseBBox.maximumY,
   };
 }
 

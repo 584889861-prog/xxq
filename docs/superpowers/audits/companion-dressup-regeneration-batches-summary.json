@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-05T03:00:32.382Z",
+  "generatedAt": "2026-07-05T04:48:47.823Z",
   "sourceQueueGeneratedAt": "2026-07-03T13:40:18.809Z",
   "totalBatchCount": 21,
   "generatorModeStatus": {
@@ -86,11 +86,15 @@
     }
   },
   "generationLock": {
-    "locked": false,
-    "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-    "requiredAuthorizedGeneratorMode": null,
-    "reason": null,
-    "blockedActions": []
+    "locked": true,
+    "authorizedGeneratorMode": null,
+    "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+    "blockedActions": [
+      "built-in-image-gen-retry",
+      "production-copy",
+      "manifest-approval"
+    ]
   },
   "batches": [
     {
@@ -104,7 +108,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "chef-apron-skirt",
+      "sourceOutfit": "cat-chef",
       "sourceFitFile": "docs/superpowers/audits/fit-bottom-chef-apron-skirt.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -113,6 +117,124 @@
       "failedPoses": [
         "cheer"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "chef-apron-skirt",
+        "slot": "bottom",
+        "sourceOutfitId": "cat-chef",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 42,
+            "bboxDelta": {
+              "minimumX": -42,
+              "minimumY": 8,
+              "maximumX": 29,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 270,
+              "minimumY": 22,
+              "maximumX": 753,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
@@ -129,7 +251,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -166,7 +288,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -203,7 +325,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -240,7 +362,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -267,17 +389,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -285,7 +407,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -293,7 +415,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -301,7 +423,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-apron-skirt/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -322,11 +444,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -340,7 +466,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "frilled-skirt",
+      "sourceOutfit": "white-lolita",
       "sourceFitFile": "docs/superpowers/audits/fit-bottom-frilled-skirt.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -349,6 +475,124 @@
       "failedPoses": [
         "cheer"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "frilled-skirt",
+        "slot": "bottom",
+        "sourceOutfitId": "white-lolita",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 18,
+            "bboxDelta": {
+              "minimumX": -18,
+              "minimumY": 8,
+              "maximumX": 5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 294,
+              "minimumY": 22,
+              "maximumX": 729,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
@@ -365,7 +609,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -402,7 +646,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -439,7 +683,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -476,7 +720,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -503,17 +747,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -521,7 +765,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -529,7 +773,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -537,7 +781,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-skirt/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -558,11 +802,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -576,7 +824,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "hair-flower",
+      "sourceOutfit": "white-lolita",
       "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-hair-flower.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -588,6 +836,124 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "hair-flower",
+        "slot": "hairAccessory",
+        "sourceOutfitId": "white-lolita",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 18,
+            "bboxDelta": {
+              "minimumX": -18,
+              "minimumY": 8,
+              "maximumX": 5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 294,
+              "minimumY": 22,
+              "maximumX": 729,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -604,7 +970,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -641,7 +1007,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -678,7 +1044,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -715,7 +1081,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -742,17 +1108,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -760,7 +1126,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -768,7 +1134,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -776,7 +1142,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/hair-flower/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -797,11 +1163,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -815,7 +1185,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "red-side-bow",
+      "sourceOutfit": "street-sailor-pink",
       "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-red-side-bow.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -827,6 +1197,122 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "red-side-bow",
+        "slot": "hairAccessory",
+        "sourceOutfitId": "street-sailor-pink",
+        "blockedPoses": [
+          "correct",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 17,
+            "bboxDelta": {
+              "minimumX": -8,
+              "minimumY": 8,
+              "maximumX": -5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 304,
+              "minimumY": 22,
+              "maximumX": 719,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 74,
+            "bboxDelta": {
+              "minimumX": 35,
+              "minimumY": -19,
+              "maximumX": 74,
+              "maximumY": -2
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 251,
+              "minimumY": 0,
+              "maximumX": 801,
+              "maximumY": 1001
+            },
+            "reason": null
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -843,7 +1329,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -880,7 +1366,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -917,7 +1403,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -954,7 +1440,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -981,17 +1467,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -999,7 +1485,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1007,7 +1493,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1015,7 +1501,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/red-side-bow/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -1036,11 +1522,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1054,7 +1544,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "scrunchie",
+      "sourceOutfit": "retro-gym-sport",
       "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-scrunchie.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1066,6 +1556,124 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "scrunchie",
+        "slot": "hairAccessory",
+        "sourceOutfitId": "retro-gym-sport",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 40,
+            "bboxDelta": {
+              "minimumX": 26,
+              "minimumY": 8,
+              "maximumX": -40,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 338,
+              "minimumY": 22,
+              "maximumX": 684,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -10,
+              "maximumX": 165,
+              "maximumY": 9
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 13,
+              "maximumX": 857,
+              "maximumY": 1004
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1000
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 14,
+              "minimumY": 9,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 344,
+              "minimumY": 25,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -1082,7 +1690,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1119,7 +1727,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1156,7 +1764,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1193,7 +1801,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1220,17 +1828,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1238,7 +1846,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1246,7 +1854,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1254,7 +1862,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/scrunchie/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -1275,11 +1883,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1293,7 +1905,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "chef-hat",
+      "sourceOutfit": "cat-chef",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-chef-hat.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1305,6 +1917,124 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "chef-hat",
+        "slot": "headwear",
+        "sourceOutfitId": "cat-chef",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 42,
+            "bboxDelta": {
+              "minimumX": -42,
+              "minimumY": 8,
+              "maximumX": 29,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 270,
+              "minimumY": 22,
+              "maximumX": 753,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-tighter-visible-range-and-current-pose-reference",
@@ -1321,7 +2051,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1358,7 +2088,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1395,7 +2125,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1432,7 +2162,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1459,17 +2189,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1477,7 +2207,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1485,7 +2215,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1493,7 +2223,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/chef-hat/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -1514,11 +2244,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1532,7 +2266,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "frilled-headband",
+      "sourceOutfit": "white-lolita",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-frilled-headband.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1544,6 +2278,124 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "frilled-headband",
+        "slot": "headwear",
+        "sourceOutfitId": "white-lolita",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 18,
+            "bboxDelta": {
+              "minimumX": -18,
+              "minimumY": 8,
+              "maximumX": 5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 294,
+              "minimumY": 22,
+              "maximumX": 729,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -1560,7 +2412,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1597,7 +2449,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1634,7 +2486,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1671,7 +2523,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1698,17 +2550,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1716,7 +2568,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1724,7 +2576,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1732,7 +2584,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-headband/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -1753,11 +2605,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -1771,7 +2627,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "rabbit-hood",
+      "sourceOutfit": "rabbit-sleepwear",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-rabbit-hood.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -1785,6 +2641,124 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "rabbit-hood",
+        "slot": "headwear",
+        "sourceOutfitId": "rabbit-sleepwear",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 17,
+            "bboxDelta": {
+              "minimumX": -3,
+              "minimumY": 8,
+              "maximumX": -10,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 22,
+              "maximumX": 714,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -1801,7 +2775,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1838,7 +2812,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1875,7 +2849,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1912,7 +2886,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -1939,17 +2913,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1957,7 +2931,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1965,7 +2939,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -1973,7 +2947,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-hood/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -1994,11 +2968,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2012,7 +2990,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "yellow-cloche",
+      "sourceOutfit": "retro-garden-dress",
       "sourceFitFile": "docs/superpowers/audits/fit-headwear-yellow-cloche.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2021,6 +2999,122 @@
       "failedPoses": [
         "idle"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "yellow-cloche",
+        "slot": "headwear",
+        "sourceOutfitId": "retro-garden-dress",
+        "blockedPoses": [
+          "correct",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 22,
+            "bboxDelta": {
+              "minimumX": 8,
+              "minimumY": 8,
+              "maximumX": -22,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 320,
+              "minimumY": 22,
+              "maximumX": 702,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -44,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 13
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 74,
+            "bboxDelta": {
+              "minimumX": 35,
+              "minimumY": -19,
+              "maximumX": 74,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 251,
+              "minimumY": 0,
+              "maximumX": 801,
+              "maximumY": 1000
+            },
+            "reason": null
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -9,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 321,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-tighter-visible-range-and-current-pose-reference",
@@ -2037,7 +3131,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2074,7 +3168,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2111,7 +3205,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2148,7 +3242,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2175,17 +3269,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2193,7 +3287,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2201,7 +3295,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2209,7 +3303,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/yellow-cloche/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -2230,11 +3324,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2248,7 +3346,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "tiny-bracelet",
+      "sourceOutfit": "white-lolita",
       "sourceFitFile": "docs/superpowers/audits/fit-jewelry-tiny-bracelet.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2257,6 +3355,124 @@
       "failedPoses": [
         "correct"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "tiny-bracelet",
+        "slot": "jewelry",
+        "sourceOutfitId": "white-lolita",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 18,
+            "bboxDelta": {
+              "minimumX": -18,
+              "minimumY": 8,
+              "maximumX": 5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 294,
+              "minimumY": 22,
+              "maximumX": 729,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -2273,7 +3489,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2310,7 +3526,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2347,7 +3563,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2384,7 +3600,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2411,17 +3627,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2429,7 +3645,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2437,7 +3653,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2445,7 +3661,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/tiny-bracelet/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -2466,11 +3682,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2484,7 +3704,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "dark-tights-white-socks",
+      "sourceOutfit": "school-q",
       "sourceFitFile": "docs/superpowers/audits/fit-legwear-dark-tights-white-socks.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2493,6 +3713,126 @@
       "failedPoses": [
         "correct"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "dark-tights-white-socks",
+        "slot": "legwear",
+        "sourceOutfitId": "school-q",
+        "blockedPoses": [
+          "idle",
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 241,
+            "bboxDelta": {
+              "minimumX": -241,
+              "minimumY": -14,
+              "maximumX": 227,
+              "maximumY": 29
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 282,
+            "bboxDelta": {
+              "minimumX": -282,
+              "minimumY": -23,
+              "maximumX": 259,
+              "maximumY": 28
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 224,
+            "bboxDelta": {
+              "minimumX": -145,
+              "minimumY": -19,
+              "maximumX": 224,
+              "maximumY": 20
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 269,
+            "bboxDelta": {
+              "minimumX": -259,
+              "minimumY": -16,
+              "maximumX": 269,
+              "maximumY": 25
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "idle": "idle: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -2509,7 +3849,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2546,7 +3886,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2583,7 +3923,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2620,7 +3960,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2647,17 +3987,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2665,7 +4005,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2673,7 +4013,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2681,7 +4021,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/dark-tights-white-socks/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -2702,11 +4042,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2720,7 +4064,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "white-pantyhose",
+      "sourceOutfit": "white-lolita",
       "sourceFitFile": "docs/superpowers/audits/fit-legwear-white-pantyhose.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2729,6 +4073,124 @@
       "failedPoses": [
         "correct"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "white-pantyhose",
+        "slot": "legwear",
+        "sourceOutfitId": "white-lolita",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 18,
+            "bboxDelta": {
+              "minimumX": -18,
+              "minimumY": 8,
+              "maximumX": 5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 294,
+              "minimumY": 22,
+              "maximumX": 729,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt",
@@ -2745,7 +4207,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2782,7 +4244,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2819,7 +4281,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2856,7 +4318,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -2883,17 +4345,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2901,7 +4363,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2909,7 +4371,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -2917,7 +4379,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/white-pantyhose/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -2938,11 +4400,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -2956,7 +4422,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "frilled-choker",
+      "sourceOutfit": "white-lolita",
       "sourceFitFile": "docs/superpowers/audits/fit-necklace-frilled-choker.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -2966,6 +4432,124 @@
         "correct",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "frilled-choker",
+        "slot": "necklace",
+        "sourceOutfitId": "white-lolita",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 18,
+            "bboxDelta": {
+              "minimumX": -18,
+              "minimumY": 8,
+              "maximumX": 5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 294,
+              "minimumY": 22,
+              "maximumX": 729,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-tighter-visible-range-and-current-pose-reference",
@@ -2982,7 +4566,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3019,7 +4603,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3056,7 +4640,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3093,7 +4677,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3120,17 +4704,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -3138,7 +4722,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -3146,7 +4730,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -3154,7 +4738,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/frilled-choker/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -3175,11 +4759,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3193,7 +4781,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "soft-choker",
+      "sourceOutfit": "rabbit-sleepwear",
       "sourceFitFile": "docs/superpowers/audits/fit-necklace-soft-choker.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -3202,6 +4790,124 @@
       "failedPoses": [
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "soft-choker",
+        "slot": "necklace",
+        "sourceOutfitId": "rabbit-sleepwear",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 17,
+            "bboxDelta": {
+              "minimumX": -3,
+              "minimumY": 8,
+              "maximumX": -10,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 22,
+              "maximumX": 714,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
@@ -3218,7 +4924,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3255,7 +4961,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3292,7 +4998,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3329,7 +5035,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3356,17 +5062,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -3374,7 +5080,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -3382,7 +5088,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -3390,7 +5096,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/soft-choker/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -3411,11 +5117,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3438,6 +5148,124 @@
       "failedPoses": [
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "cat-chef",
+        "slot": "top",
+        "sourceOutfitId": "cat-chef",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 42,
+            "bboxDelta": {
+              "minimumX": -42,
+              "minimumY": 8,
+              "maximumX": 29,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 270,
+              "minimumY": 22,
+              "maximumX": 753,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-tighter-visible-range-and-current-pose-reference",
@@ -3647,11 +5475,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3677,6 +5509,37 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "not-inspected",
+        "itemId": "golden-placeholder-top",
+        "slot": "top",
+        "sourceOutfitId": "golden-placeholder-top",
+        "blockedPoses": [],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "not-inspected",
+            "reason": "source-map-item-not-found"
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "not-inspected",
+            "reason": "source-map-item-not-found"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "not-inspected",
+            "reason": "source-map-item-not-found"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "not-inspected",
+            "reason": "source-map-item-not-found"
+          }
+        },
+        "retryNotes": {},
+        "reason": "source-map-item-not-found"
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "restore-or-regenerate-four-pose-png-set-before-fit-review",
@@ -3886,11 +5749,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -3904,7 +5771,7 @@
         "cheer",
         "thinking"
       ],
-      "sourceOutfit": "pink-sailor",
+      "sourceOutfit": "street-sailor-pink",
       "sourceFitFile": "docs/superpowers/audits/fit-top-pink-sailor.json",
       "sourceQueuePath": "docs/superpowers/audits/companion-dressup-regeneration-queue.json",
       "previousErrorCodes": [
@@ -3913,6 +5780,122 @@
       "failedPoses": [
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "pink-sailor",
+        "slot": "top",
+        "sourceOutfitId": "street-sailor-pink",
+        "blockedPoses": [
+          "correct",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 17,
+            "bboxDelta": {
+              "minimumX": -8,
+              "minimumY": 8,
+              "maximumX": -5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 304,
+              "minimumY": 22,
+              "maximumX": 719,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 74,
+            "bboxDelta": {
+              "minimumX": 35,
+              "minimumY": -19,
+              "maximumX": 74,
+              "maximumY": -2
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 251,
+              "minimumY": 0,
+              "maximumX": 801,
+              "maximumY": 1001
+            },
+            "reason": null
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-tighter-visible-range-and-current-pose-reference",
@@ -3929,7 +5912,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -3966,7 +5949,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -4003,7 +5986,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -4040,7 +6023,7 @@
           },
           {
             "role": "full-outfit-visible-garment-extraction-target",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
             "required": true,
             "usage": "direct image-to-image edit target, not a reference image; remove non-slot character pixels while preserving clothing pixels already visible in Image 1 unchanged",
             "geometryAuthority": false,
@@ -4067,17 +6050,17 @@
         ]
       },
       "sourceImagePaths": {
-        "idle": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-idle.png",
-        "correct": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-correct.png",
-        "cheer": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-cheer.png",
-        "thinking": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-thinking.png"
+        "idle": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
+        "correct": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
+        "cheer": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
+        "thinking": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png"
       },
       "inputImages": {
         "idle": [
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-idle.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -4085,7 +6068,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-correct.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -4093,7 +6076,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-cheer.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ],
@@ -4101,7 +6084,7 @@
           {
             "id": "full-outfit-source",
             "inputRole": "source-image-edit-input",
-            "path": "apps/web/public/live2d/study-companion/outfits/pink-sailor/q-companion-thinking.png",
+            "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
             "usage": "single direct image-to-image edit target, not a reference image; remove the character/person subject and non-target pixels while preserving clothing pixels already visible in Image 1 unchanged at the same coordinates"
           }
         ]
@@ -4122,11 +6105,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -4153,6 +6140,124 @@
         "cheer",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "rabbit-sleepwear",
+        "slot": "top",
+        "sourceOutfitId": "rabbit-sleepwear",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 17,
+            "bboxDelta": {
+              "minimumX": -3,
+              "minimumY": 8,
+              "maximumX": -10,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 22,
+              "maximumX": 714,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
@@ -4362,11 +6467,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -4391,6 +6500,122 @@
         "correct",
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "retro-garden",
+        "slot": "top",
+        "sourceOutfitId": "retro-garden-dress",
+        "blockedPoses": [
+          "correct",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 22,
+            "bboxDelta": {
+              "minimumX": 8,
+              "minimumY": 8,
+              "maximumX": -22,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 320,
+              "minimumY": 22,
+              "maximumX": 702,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -44,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 13
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 74,
+            "bboxDelta": {
+              "minimumX": 35,
+              "minimumY": -19,
+              "maximumX": 74,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 251,
+              "minimumY": 0,
+              "maximumX": 801,
+              "maximumY": 1000
+            },
+            "reason": null
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -9,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 321,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
@@ -4600,11 +6825,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -4627,6 +6856,124 @@
       "failedPoses": [
         "correct"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "retro-gym-sport",
+        "slot": "top",
+        "sourceOutfitId": "retro-gym-sport",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 40,
+            "bboxDelta": {
+              "minimumX": 26,
+              "minimumY": 8,
+              "maximumX": -40,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 338,
+              "minimumY": 22,
+              "maximumX": 684,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -10,
+              "maximumX": 165,
+              "maximumY": 9
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 13,
+              "maximumX": 857,
+              "maximumY": 1004
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1000
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 14,
+              "minimumY": 9,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 344,
+              "minimumY": 25,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
@@ -4836,11 +7183,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     },
     {
@@ -4864,6 +7215,124 @@
       "failedPoses": [
         "thinking"
       ],
+      "sourcePoseGeometryGate": {
+        "status": "fail",
+        "itemId": "white-lolita",
+        "slot": "top",
+        "sourceOutfitId": "white-lolita",
+        "blockedPoses": [
+          "correct",
+          "cheer",
+          "thinking"
+        ],
+        "poses": {
+          "idle": {
+            "pose": "idle",
+            "status": "pass",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 18,
+            "bboxDelta": {
+              "minimumX": -18,
+              "minimumY": 8,
+              "maximumX": 5,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 294,
+              "minimumY": 22,
+              "maximumX": 729,
+              "maximumY": 1011
+            },
+            "reason": null
+          },
+          "correct": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "cheer": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          },
+          "thinking": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        "retryNotes": {
+          "correct": "correct: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "cheer": "cheer: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.",
+          "thinking": "thinking: Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction."
+        }
+      },
       "retryAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "generationAction": "direct-visible-garment-extraction-from-full-outfit-source",
       "previousRejectedAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference",
@@ -5073,11 +7542,15 @@
         "renderPlanEnabled": false
       },
       "generationLock": {
-        "locked": false,
-        "authorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
-        "requiredAuthorizedGeneratorMode": null,
-        "reason": null,
-        "blockedActions": []
+        "locked": true,
+        "authorizedGeneratorMode": null,
+        "requiredAuthorizedGeneratorMode": "native-image-edit-source-pixel-extraction",
+        "reason": "built-in image generation has reached the repeated generator-output-spec failure threshold",
+        "blockedActions": [
+          "built-in-image-gen-retry",
+          "production-copy",
+          "manifest-approval"
+        ]
       }
     }
   ]

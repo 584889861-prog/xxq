@@ -41,6 +41,13 @@ const DEFAULT_SUMMARY_PATH = path.join(
   'audits',
   'companion-dressup-regeneration-batches-summary.json',
 );
+const DEFAULT_SOURCE_MAP_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-outfit-extraction-source-map.json',
+);
 const DEFAULT_TEMPLATE_METADATA_VERSION = '2026-07-03';
 const DEFAULT_TEMPLATE_REFERENCE = 'study-companion-v2/2026-07-03';
 const DEFAULT_BASE_ART_VERSION = 'study-companion-v2-base-2026-07-03';
@@ -99,6 +106,8 @@ const SOURCE_IMAGE_MISMATCH_COMMAND =
   'If Image 1 is not pose-matched or does not already contain visible clothing pixels for this slot, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
 const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
   'If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions.';
+const SOURCE_POSE_GEOMETRY_MISMATCH_RETRY_NOTE =
+  'Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.';
 const SAFE_BATCH_ID_PATTERN = /^[A-Za-z0-9-]+$/u;
 const SHA256_PREFIX = 'sha256:';
 const GENERATOR_OUTPUT_SPEC_ERROR_CODES = new Set([
@@ -323,6 +332,7 @@ export function createCompanionRegenerationBatchPlans({
   sourceQueuePath = null,
   candidateCountPerPose = DEFAULT_CANDIDATE_COUNT_PER_POSE,
   seedBaseStart = DEFAULT_SEED_BASE_START,
+  sourceMapDocument = null,
 }) {
   validateQueueDocument(queueDocument);
   validateManifest(manifest);
@@ -338,7 +348,16 @@ export function createCompanionRegenerationBatchPlans({
     }
 
     const partRole = resolvePartRole({ manifestItem, promptPack, retryItem });
-    const sourceOutfit = resolveFullOutfitSourceId(retryItem.itemId);
+    const sourceOutfit = resolveFullOutfitSourceId({
+      itemId: retryItem.itemId,
+      slot: retryItem.slot,
+      sourceMapDocument,
+    });
+    const sourcePoseGeometryGate = createSourcePoseGeometryGate({
+      retryItem,
+      sourceMapDocument,
+      sourceOutfit,
+    });
     const batchPlan = createCompanionImagegenBatchPlan({
       promptPack,
       batchId: createBatchId({ batchDate, retryItem }),
@@ -383,6 +402,7 @@ export function createCompanionRegenerationBatchPlans({
       outputPaths: batchPlan.outputPaths,
       sourceImagePaths: batchPlan.sourceImagePaths,
       slot: retryItem.slot,
+      sourceOutfit,
     });
     const hashInputs = {
       ...batchPlan.hashInputs,
@@ -393,6 +413,7 @@ export function createCompanionRegenerationBatchPlans({
       outputHardSpecHash: createSha256Hash(JSON.stringify(OUTPUT_HARD_SPEC)),
       verificationContractHash: createSha256Hash(JSON.stringify(verificationContract)),
       referenceImagesHash: createSha256Hash(JSON.stringify(referenceImages)),
+      sourcePoseGeometryGateHash: createSha256Hash(JSON.stringify(sourcePoseGeometryGate)),
     };
 
     return {
@@ -425,6 +446,7 @@ export function createCompanionRegenerationBatchPlans({
         sourceQueueState: retryItem.nextState,
         previousErrorCodes: [...retryItem.errorCodes],
         errorsByPose: structuredClone(retryItem.errorsByPose),
+        sourcePoseGeometryGate,
         retryAction: DIRECT_EXTRACTION_ACTION,
         previousRejectedAction: retryItem.retryAction,
         retryNotes: createRetryNotes(retryItem.errorCodes),
@@ -521,6 +543,7 @@ function createSummary(result, batchFiles) {
       sourceQueuePath: batch.sourceQueuePath,
       previousErrorCodes: batch.regeneration.previousErrorCodes,
       failedPoses: batch.regeneration.failedPoses,
+      sourcePoseGeometryGate: batch.regeneration.sourcePoseGeometryGate,
       retryAction: batch.regeneration.retryAction,
       generationAction: batch.generationAction,
       previousRejectedAction: batch.regeneration.previousRejectedAction,
@@ -591,6 +614,139 @@ function createVerificationContract({ manifest, manifestItem, partRole, retryIte
     retryEscalationPolicy: 'same item and error family fails 3 times -> needs-human-production-decision',
     poses,
   };
+}
+
+function createSourcePoseGeometryGate({
+  retryItem,
+  sourceMapDocument,
+  sourceOutfit,
+}) {
+  if (!sourceMapDocument) {
+    return createSourcePoseGeometryGateNotInspected({
+      reason: 'source-map-not-provided',
+      retryItem,
+      sourceOutfit,
+    });
+  }
+
+  const sourceMapItem = findSourceMapItem({
+    retryItem,
+    sourceMapDocument,
+    sourceOutfit,
+  });
+
+  if (!sourceMapItem) {
+    return createSourcePoseGeometryGateNotInspected({
+      reason: 'source-map-item-not-found',
+      retryItem,
+      sourceOutfit,
+    });
+  }
+
+  const poses = Object.fromEntries(
+    REQUIRED_POSES.map((pose) => [
+      pose,
+      normalizeSourcePoseGeometryCompatibility({ pose, sourceMapItem }),
+    ]),
+  );
+  const blockedPoses = Object.entries(poses)
+    .filter(([, poseCompatibility]) => poseCompatibility.status === 'fail')
+    .map(([pose]) => pose);
+  const inspectedPoses = Object.values(poses)
+    .filter((poseCompatibility) => poseCompatibility.status !== 'not-inspected');
+  const status = blockedPoses.length > 0
+    ? 'fail'
+    : (inspectedPoses.length > 0 ? 'pass' : 'not-inspected');
+
+  return {
+    status,
+    itemId: retryItem.itemId,
+    slot: retryItem.slot,
+    sourceOutfitId: sourceMapItem.sourceOutfitId ?? sourceOutfit,
+    blockedPoses,
+    poses,
+    retryNotes: Object.fromEntries(
+      blockedPoses.map((pose) => [
+        pose,
+        `${pose}: ${SOURCE_POSE_GEOMETRY_MISMATCH_RETRY_NOTE}`,
+      ]),
+    ),
+  };
+}
+
+function createSourcePoseGeometryGateNotInspected({
+  reason,
+  retryItem,
+  sourceOutfit,
+}) {
+  return {
+    status: 'not-inspected',
+    itemId: retryItem.itemId,
+    slot: retryItem.slot,
+    sourceOutfitId: sourceOutfit,
+    blockedPoses: [],
+    poses: Object.fromEntries(
+      REQUIRED_POSES.map((pose) => [
+        pose,
+        {
+          pose,
+          status: 'not-inspected',
+          reason,
+        },
+      ]),
+    ),
+    retryNotes: {},
+    reason,
+  };
+}
+
+function findSourceMapItem({
+  retryItem,
+  sourceMapDocument,
+  sourceOutfit,
+}) {
+  if (!Array.isArray(sourceMapDocument.items)) {
+    return null;
+  }
+
+  return sourceMapDocument.items.find((sourceMapItem) =>
+    sourceMapItem?.itemId === retryItem.itemId &&
+    sourceMapItem?.slot === retryItem.slot &&
+    (sourceOutfit === null || sourceMapItem.sourceOutfitId === undefined || sourceMapItem.sourceOutfitId === sourceOutfit),
+  ) ?? null;
+}
+
+function normalizeSourcePoseGeometryCompatibility({ pose, sourceMapItem }) {
+  const sourcePoseRecord = (sourceMapItem.poses ?? [])
+    .find((poseRecord) => poseRecord?.pose === pose);
+  const poseGeometryCompatibility = sourcePoseRecord?.poseGeometryCompatibility;
+
+  if (!isPlainObject(poseGeometryCompatibility)) {
+    return {
+      pose,
+      status: 'not-inspected',
+      reason: 'pose-geometry-compatibility-missing',
+    };
+  }
+
+  return {
+    pose,
+    status: normalizeSourcePoseGeometryStatus(poseGeometryCompatibility.status),
+    tolerancePx: poseGeometryCompatibility.tolerancePx ?? null,
+    maximumAbsoluteDelta: poseGeometryCompatibility.maximumAbsoluteDelta ?? null,
+    bboxDelta: poseGeometryCompatibility.bboxDelta ?? null,
+    baseVisibleBBox: poseGeometryCompatibility.baseVisibleBBox ?? null,
+    fullOutfitVisibleBBox: poseGeometryCompatibility.fullOutfitVisibleBBox ?? null,
+    reason: poseGeometryCompatibility.reason ?? null,
+  };
+}
+
+function normalizeSourcePoseGeometryStatus(status) {
+  if (status === 'pass' || status === 'fail' || status === 'not-inspected') {
+    return status;
+  }
+
+  return 'not-inspected';
 }
 
 function createPoseVerificationContract({
@@ -880,8 +1036,8 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   ].join('\n');
 }
 
-function createReferenceImages({ itemId, outputPaths, sourceImagePaths, slot }) {
-  const fullOutfitReferenceId = resolveFullOutfitSourceId(itemId);
+function createReferenceImages({ itemId, outputPaths, sourceImagePaths, slot, sourceOutfit }) {
+  const fullOutfitReferenceId = sourceOutfit ?? resolveFullOutfitSourceId({ itemId, slot });
 
   return Object.fromEntries(
     REQUIRED_POSES.map((pose) => [
@@ -929,8 +1085,16 @@ function createReferenceImages({ itemId, outputPaths, sourceImagePaths, slot }) 
   );
 }
 
-function resolveFullOutfitSourceId(itemId) {
-  return ITEM_FULL_OUTFIT_REFERENCE_IDS[itemId] ?? itemId;
+function resolveFullOutfitSourceId({ itemId, slot, sourceMapDocument = null }) {
+  const sourceMapItem = sourceMapDocument
+    ? findSourceMapItem({
+      retryItem: { itemId, slot },
+      sourceMapDocument,
+      sourceOutfit: null,
+    })
+    : null;
+
+  return sourceMapItem?.sourceOutfitId ?? ITEM_FULL_OUTFIT_REFERENCE_IDS[itemId] ?? itemId;
 }
 
 function normalizePositivePromptForExtraction(positivePrompt) {
@@ -1186,6 +1350,7 @@ async function runCli() {
   const queueDocument = await loadJsonFile(resolveProjectInputPath(cliOptions.queuePath ?? DEFAULT_QUEUE_PATH));
   const manifest = await loadJsonFile(resolveProjectInputPath(cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH));
   const promptPack = await loadCompanionImagegenPromptPack(cliOptions.promptPackPath);
+  const sourceMapDocument = await loadOptionalSourceMapDocument(cliOptions.sourceMapPath);
   const result = createCompanionRegenerationBatchPlans({
     queueDocument,
     manifest,
@@ -1196,6 +1361,7 @@ async function runCli() {
     sourceQueuePath: normalizeProjectRelativePath(resolveProjectInputPath(cliOptions.queuePath ?? DEFAULT_QUEUE_PATH)),
     candidateCountPerPose: cliOptions.candidateCountPerPose ?? DEFAULT_CANDIDATE_COUNT_PER_POSE,
     seedBaseStart: cliOptions.seedBaseStart ?? DEFAULT_SEED_BASE_START,
+    sourceMapDocument,
   });
   const writeResult = await writeCompanionRegenerationBatchPlans({
     result,
@@ -1234,6 +1400,8 @@ function parseCliOptions(args) {
       cliOptions.outputDirectory = argumentValue;
     } else if (argumentName === '--summary') {
       cliOptions.summaryPath = argumentValue;
+    } else if (argumentName === '--source-map') {
+      cliOptions.sourceMapPath = argumentValue;
     } else if (argumentName === '--batch-date') {
       cliOptions.batchDate = argumentValue;
     } else if (argumentName === '--template-reference') {
@@ -1250,6 +1418,20 @@ function parseCliOptions(args) {
   }
 
   return cliOptions;
+}
+
+async function loadOptionalSourceMapDocument(sourceMapPath) {
+  const resolvedSourceMapPath = resolveProjectInputPath(sourceMapPath ?? DEFAULT_SOURCE_MAP_PATH);
+
+  try {
+    return await loadJsonFile(resolvedSourceMapPath);
+  } catch (error) {
+    if (!sourceMapPath && error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return null;
+    }
+
+    throw error;
+  }
 }
 
 function normalizePositiveInteger(fieldName, value) {
