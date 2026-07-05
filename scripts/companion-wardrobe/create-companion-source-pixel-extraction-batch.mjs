@@ -48,9 +48,14 @@ const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const MISSING_REQUIRED_ANCHOR_COVERAGE_CODE = 'missing-required-anchor-coverage';
 const SUCCESSFUL_BATCH_STATUSES = new Set(['pass', SOURCE_VISIBLE_FRAGMENT_PASS_STATUS, REJECTED_REGENERATE_STATUS]);
 const TOP_REVIEW_SEMANTIC_CHECKS = [
+  'sourceVisibleFragmentsOnly',
+  'noNonSourcePixelAddition',
   'frontFacingTop',
+  'noBackNecklineVisible',
   'noBackCollarVisible',
+  'noRearSleeveOpeningVisible',
   'noBackSleeveCuffVisible',
+  'noGarmentBacksideCompletion',
   'transparentOpeningCutouts',
   'noInpaintedOpeningFabric',
   'noSkinRemnants',

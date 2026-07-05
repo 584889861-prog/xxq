@@ -138,7 +138,7 @@ test('creates draft regeneration batch plans from failed fit queue items', async
     'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   ]);
   assert.equal(result.batches[0].inputImages.thinking.length, 1);
-  assert.equal(result.batches[0].positivePrompts.thinking.length < 3600, true);
+  assert.equal(result.batches[0].positivePrompts.thinking.length < 4600, true);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Extraction correction:/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Photoshop visual findings/u);
@@ -166,6 +166,18 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(
     result.batches[0].positivePrompts.thinking,
     /If a pixel cannot be copied exactly from Image 1, make it transparent or reject/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /Sparse source-visible clothing fragments are the desired final layer/u,
+  );
+  assert.match(
+    result.batches[0].positivePrompts.thinking,
+    /If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject/u,
   );
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /extract the clothing structure/iu);
   assert.match(result.batches[0].positivePrompts.thinking, /Use Image 1 as the direct image-to-image source edit target/u);
@@ -206,6 +218,12 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].negativePrompt, /no inpainted garment holes/u);
   assert.match(result.batches[0].negativePrompt, /no filled occlusion holes/u);
   assert.match(result.batches[0].negativePrompt, /no complete wearable garment after subject removal/u);
+  assert.match(result.batches[0].negativePrompt, /no product-ready empty garment/u);
+  assert.match(result.batches[0].negativePrompt, /no empty wearable shirt/u);
+  assert.match(result.batches[0].negativePrompt, /no back neckline/u);
+  assert.match(result.batches[0].negativePrompt, /no back sleeve opening/u);
+  assert.match(result.batches[0].negativePrompt, /no non-source pixel addition/u);
+  assert.match(result.batches[0].negativePrompt, /no garment backside/u);
   assert.match(result.batches[0].negativePrompt, /no source pixel mismatch/u);
   assert.equal(
     result.batches[0].promptHashes.positivePrompts.thinking,

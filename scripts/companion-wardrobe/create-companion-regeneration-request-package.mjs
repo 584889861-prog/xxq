@@ -68,18 +68,24 @@ const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No non-source wardrobe pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, reinterpret, or change the source pixels.';
 const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
   'Output only the source-visible target-slot pixel cutout from the current pose; all occluded or unavailable areas must stay transparent.';
+const ONLY_REMOVE_PIXELS_COMMAND =
+  'Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
 const SAME_COORDINATE_PIXEL_COPY_COMMAND =
   'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
 const SPARSE_SOURCE_CUTOUT_COMMAND =
   'Sparse source-coordinate cutout is the desired output; transparent holes after subject removal are correct, and every unavailable, occluded, or removed-subject area must stay transparent alpha.';
 const SOURCE_VISIBLE_FRAGMENT_MASK_COMMAND =
   'The desired output is a sparse same-coordinate source-pixel fragment mask, not an empty wearable clothing object, catalog garment, or completed shirt.';
+const SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND =
+  'Sparse source-visible clothing fragments are the desired final layer; do not make the garment look complete, wearable, or product-ready after removing the person.';
 const NO_WEARABLE_COMPLETION_COMMAND =
   'Do not make the cutout look product-ready or anatomically filled; preserving source-visible fragments and transparent occlusion holes is required.';
 const NO_EMPTY_WEARABLE_OBJECT_COMMAND =
   'Do not output an empty wearable clothing object; output only source-visible front pixels with transparent holes where the character/person was removed.';
 const FRONT_PIXELS_DO_NOT_AUTHORIZE_BACKSIDE_COMMAND =
   'Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric; those regions must remain transparent unless they are visible source pixels at the same coordinates.';
+const OPENING_BACKSIDE_REJECTION_COMMAND =
+  'If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
   'All openings and gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
@@ -163,6 +169,11 @@ const CLEAN_EXTRACTION_NEGATIVE_PROMPT = [
   'symmetrical product garment',
   'filled neck hole',
   'filled sleeve opening',
+  'back neckline',
+  'back sleeve opening',
+  'non-source pixel addition',
+  'product-ready empty garment',
+  'garment backside',
 ].join(', ');
 const ITEM_STYLE_CONTRACTS = {
   'retro-gym-sport': [
@@ -192,6 +203,11 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'symmetrical product garment',
   'filled neck hole',
   'filled sleeve opening',
+  'back neckline',
+  'back sleeve opening',
+  'non-source pixel addition',
+  'product-ready empty garment',
+  'garment backside',
 ];
 const SOURCE_PIXEL_POLICY = {
   operationScope: 'alpha-mask-subject-removal-only',
@@ -202,6 +218,9 @@ const SOURCE_PIXEL_POLICY = {
   emptyWearableObjectOutputAllowed: false,
   backsideStructureAllowed: false,
   sourceVisibleFragmentMaskRequired: true,
+  pixelAdditionAllowed: false,
+  productReadyGarmentCompletionAllowed: false,
+  openingBacksideInferenceAllowed: false,
 };
 const SOURCE_IMAGE_EDIT_CONTRACT = {
   sourceImageEditRequired: true,
@@ -221,6 +240,9 @@ const SOURCE_IMAGE_EDIT_CONTRACT = {
   backsideCompletionAllowed: false,
   hiddenBacksideStructureAllowed: false,
   completeWearableOutputAllowed: false,
+  pixelAdditionAllowed: false,
+  productReadyGarmentCompletionAllowed: false,
+  openingBacksideInferenceAllowed: false,
   failWhenTrueSourceImageEditUnsupported: true,
 };
 const SAFETY_PROMPT_BLOCK = [
@@ -638,6 +660,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     PHOTOSHOP_STYLE_SOURCE_EDIT_COMMAND,
     SOURCE_EDIT_COMMAND,
     ALPHA_ONLY_SOURCE_PIXEL_COMMAND,
+    ONLY_REMOVE_PIXELS_COMMAND,
     PRESERVED_RGB_SOURCE_MATCH_COMMAND,
     STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND,
     SOURCE_PIXEL_COPY_COMMAND,
@@ -655,12 +678,14 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     SAME_COORDINATE_PIXEL_COPY_COMMAND,
     SPARSE_SOURCE_CUTOUT_COMMAND,
     SOURCE_VISIBLE_FRAGMENT_MASK_COMMAND,
+    SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND,
     NO_WEARABLE_COMPLETION_COMMAND,
     NO_EMPTY_WEARABLE_OBJECT_COMMAND,
     'Do not add, redraw, repaint, or alter clothing pixels; this is an extraction task.',
     'Do not redraw, repaint, resize, rotate, crop, pad, shift, smooth, stylize, or reinterpret the garment pixels that are already visible in the source image.',
     'Do not infer any pixels hidden by body, hair, hands, other clothing, or camera angle.',
     FRONT_PIXELS_DO_NOT_AUTHORIZE_BACKSIDE_COMMAND,
+    OPENING_BACKSIDE_REJECTION_COMMAND,
     TRANSPARENT_OPENING_CUTOUT_COMMAND,
     NO_REVERSE_SIDE_OPENING_COMMAND,
     BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND,

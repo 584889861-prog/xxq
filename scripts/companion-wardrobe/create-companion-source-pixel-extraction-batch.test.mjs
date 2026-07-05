@@ -116,9 +116,14 @@ test('passes only after a source-pixel extraction has a complete approved review
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/top-school-shirt-approved/contact-sheet.png',
     semanticChecks: {
+      sourceVisibleFragmentsOnly: 'pass',
+      noNonSourcePixelAddition: 'pass',
       frontFacingTop: 'pass',
+      noBackNecklineVisible: 'pass',
       noBackCollarVisible: 'pass',
+      noRearSleeveOpeningVisible: 'pass',
       noBackSleeveCuffVisible: 'pass',
+      noGarmentBacksideCompletion: 'pass',
       transparentOpeningCutouts: 'pass',
       noInpaintedOpeningFabric: 'pass',
       noSkinRemnants: 'pass',
@@ -216,10 +221,23 @@ test('fails a top source-pixel review that does not explicitly approve transpare
   assert.equal(summary.productionCopyAllowed, false);
   assert.deepEqual(
     summary.reviewGate.errors.map((error) => error.code),
-    ['source-pixel-review-semantic-check-not-pass', 'source-pixel-review-semantic-check-not-pass'],
+    [
+      'source-pixel-review-semantic-check-not-pass',
+      'source-pixel-review-semantic-check-not-pass',
+      'source-pixel-review-semantic-check-not-pass',
+      'source-pixel-review-semantic-check-not-pass',
+      'source-pixel-review-semantic-check-not-pass',
+      'source-pixel-review-semantic-check-not-pass',
+      'source-pixel-review-semantic-check-not-pass',
+    ],
   );
-  assert.match(summary.reviewGate.errors[0].message, /transparentOpeningCutouts/u);
-  assert.match(summary.reviewGate.errors[1].message, /noInpaintedOpeningFabric/u);
+  assert.match(summary.reviewGate.errors.map((error) => error.message).join('\n'), /sourceVisibleFragmentsOnly/u);
+  assert.match(summary.reviewGate.errors.map((error) => error.message).join('\n'), /noNonSourcePixelAddition/u);
+  assert.match(summary.reviewGate.errors.map((error) => error.message).join('\n'), /noBackNecklineVisible/u);
+  assert.match(summary.reviewGate.errors.map((error) => error.message).join('\n'), /noRearSleeveOpeningVisible/u);
+  assert.match(summary.reviewGate.errors.map((error) => error.message).join('\n'), /noGarmentBacksideCompletion/u);
+  assert.match(summary.reviewGate.errors.map((error) => error.message).join('\n'), /transparentOpeningCutouts/u);
+  assert.match(summary.reviewGate.errors.map((error) => error.message).join('\n'), /noInpaintedOpeningFabric/u);
 });
 
 test('uses recipe-specific review semantic checks for non-top source-pixel extraction', async () => {
@@ -521,9 +539,14 @@ test('accepts a reviewed source-visible top fragment with an explicitly optional
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/top-visible-fragment/contact-sheet.png',
     semanticChecks: {
+      sourceVisibleFragmentsOnly: 'pass',
+      noNonSourcePixelAddition: 'pass',
       frontFacingTop: 'pass',
+      noBackNecklineVisible: 'pass',
       noBackCollarVisible: 'pass',
+      noRearSleeveOpeningVisible: 'pass',
       noBackSleeveCuffVisible: 'pass',
+      noGarmentBacksideCompletion: 'pass',
       transparentOpeningCutouts: 'pass',
       noInpaintedOpeningFabric: 'pass',
       noSkinRemnants: 'pass',
@@ -592,9 +615,14 @@ test('fails an approved review decision when the reviewed contact sheet file is 
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/top-school-shirt-missing-contact/contact-sheet.png',
     semanticChecks: {
+      sourceVisibleFragmentsOnly: 'pass',
+      noNonSourcePixelAddition: 'pass',
       frontFacingTop: 'pass',
+      noBackNecklineVisible: 'pass',
       noBackCollarVisible: 'pass',
+      noRearSleeveOpeningVisible: 'pass',
       noBackSleeveCuffVisible: 'pass',
+      noGarmentBacksideCompletion: 'pass',
       transparentOpeningCutouts: 'pass',
       noInpaintedOpeningFabric: 'pass',
       noSkinRemnants: 'pass',

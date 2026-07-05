@@ -40,6 +40,11 @@ const SEMANTIC_SOURCE_EDIT_BLOCKERS = [
   'source-pixel-preservation-failed',
   'standalone-empty-wearable-garment',
   'hidden-backside-structure-generated',
+  'hidden-back-collar-visible',
+  'hidden-back-sleeve-cuff-visible',
+  'non-source-pixels-generated',
+  'empty-wearable-shirt-generated',
+  'transparent-opening-filled',
   'filled-occlusion-holes',
 ];
 

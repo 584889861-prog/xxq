@@ -80,6 +80,9 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     referenceOnlyPromptingAllowed: false,
     emptyWearableObjectOutputAllowed: false,
     hiddenBacksideStructureAllowed: false,
+    pixelAdditionAllowed: false,
+    productReadyGarmentCompletionAllowed: false,
+    openingBacksideInferenceAllowed: false,
   });
   assert.equal(typeof batchPlan.negativePrompt, 'string');
   assert.equal(batchPlan.sourceEditPolicy.confirmedSourceImageRequired, true);
@@ -96,7 +99,10 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.equal(batchPlan.sourceEditPolicy.referenceOnlyPromptingAllowed, false);
   assert.equal(batchPlan.sourceEditPolicy.emptyWearableObjectOutputAllowed, false);
   assert.equal(batchPlan.sourceEditPolicy.hiddenBacksideStructureAllowed, false);
-  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.4');
+  assert.equal(batchPlan.sourceEditPolicy.pixelAdditionAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.productReadyGarmentCompletionAllowed, false);
+  assert.equal(batchPlan.sourceEditPolicy.openingBacksideInferenceAllowed, false);
+  assert.equal(promptPack.version, '2026-07-05-direct-img2img-source-extraction.5');
   assert.doesNotMatch(promptPack.directImageEditPromptTemplate, /Image 2|geometry reference|template reference/iu);
   assert.doesNotMatch(promptPack.directImageEditPromptTemplate, /Audit labels|item style|palette|material/iu);
   assert.doesNotMatch(promptPack.positivePromptTemplate, /Image 2|geometry reference|template reference/iu);
@@ -134,7 +140,7 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
       new RegExp(`Image 1 edit target path: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-${pose}\\.png`, 'u'),
     );
     assert.match(batchPlan.positivePrompts[pose], /Use Image 1 as the direct image-to-image source edit target/u);
-    assert.equal(batchPlan.positivePrompts[pose].length < 2600, true);
+    assert.equal(batchPlan.positivePrompts[pose].length < 3200, true);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /loose reference/u);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Image 2|geometry reference|template reference/iu);
     assert.doesNotMatch(batchPlan.positivePrompts[pose], /Audit labels|item style|palette|material/iu);
@@ -189,6 +195,18 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
     );
     assert.match(
       batchPlan.positivePrompts[pose],
+      /Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /Sparse source-visible clothing fragments are the desired final layer/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
+      /If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject/u,
+    );
+    assert.match(
+      batchPlan.positivePrompts[pose],
       /If a pixel cannot be copied exactly from Image 1, make it transparent or reject/u,
     );
     assert.match(
@@ -236,6 +254,11 @@ test('creates four pose output paths and prompts from the prompt pack', async ()
   assert.match(batchPlan.negativePrompt, /hidden garment reconstruction/u);
   assert.match(batchPlan.negativePrompt, /reference-only prompting/u);
   assert.match(batchPlan.negativePrompt, /rear collar rim/u);
+  assert.match(batchPlan.negativePrompt, /back neckline/u);
+  assert.match(batchPlan.negativePrompt, /back sleeve opening/u);
+  assert.match(batchPlan.negativePrompt, /non-source pixel addition/u);
+  assert.match(batchPlan.negativePrompt, /product-ready empty garment/u);
+  assert.match(batchPlan.negativePrompt, /garment backside/u);
   assert.doesNotMatch(
     batchPlan.negativePrompt,
     /style sample|loose reference|regenerated clothing|generated replacement clothing/iu,

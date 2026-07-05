@@ -83,6 +83,12 @@ const NO_NEW_GARMENT_PIXELS_COMMAND =
   'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.';
 const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
   'Do not output a complete wearable garment after removing the character; output only a pixel cutout of the currently visible clothing fragments from the source pose.';
+const ONLY_REMOVE_PIXELS_COMMAND =
+  'Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
+const SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND =
+  'Sparse source-visible clothing fragments are the desired final layer; do not make the garment look complete, wearable, or product-ready after removing the person.';
+const OPENING_BACKSIDE_REJECTION_COMMAND =
+  'If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject.';
 const SAME_COORDINATE_PIXEL_COPY_COMMAND =
   'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
@@ -171,6 +177,8 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no empty shirt',
   'no catalog clothing',
   'no complete wearable garment after subject removal',
+  'no product-ready empty garment',
+  'no empty wearable shirt',
   'no symmetrical product render',
   'no product mockup',
   'no pose-match draft',
@@ -178,7 +186,9 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no generated replacement clothing',
   'no source pixel mismatch',
   'no back collar',
+  'no back neckline',
   'no back sleeve openings',
+  'no back sleeve opening',
   'no rear collar rim',
   'no rear sleeve rim',
   'no rear sleeve cuff',
@@ -188,6 +198,8 @@ const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
   'no inpainted collar interior',
   'no underside cloth',
   'no reverse-side fabric',
+  'no garment backside',
+  'no non-source pixel addition',
   'no hidden garment reconstruction',
   'no inferred clothing backside',
   'no hallucinated cloth behind body',
@@ -861,8 +873,11 @@ function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
     'Direct visible garment extraction from the source image only.',
+    ONLY_REMOVE_PIXELS_COMMAND,
+    SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND,
     NO_INPAINT_BEHIND_BODY_COMMAND,
     'Direct source image edit the full-outfit source image for this exact pose; do not create a new standalone garment, empty clothing product, catalog shirt, imagined clothing layer, or pose-match draft.',
+    OPENING_BACKSIDE_REJECTION_COMMAND,
     SOURCE_IMAGE_MISMATCH_COMMAND,
     'Do not draw or infer hidden back collar, back sleeve openings, inside fabric tubes, garment backside, or any clothing structure hidden by the body, hair, hands, or camera angle.',
   ].join('\n');

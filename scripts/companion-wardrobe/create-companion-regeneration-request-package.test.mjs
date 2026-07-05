@@ -204,6 +204,9 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       backsideCompletionAllowed: false,
       hiddenBacksideStructureAllowed: false,
       completeWearableOutputAllowed: false,
+      pixelAdditionAllowed: false,
+      productReadyGarmentCompletionAllowed: false,
+      openingBacksideInferenceAllowed: false,
       failWhenTrueSourceImageEditUnsupported: true,
     });
     assert.deepEqual(task.inputImages, [
@@ -225,6 +228,9 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       emptyWearableObjectOutputAllowed: false,
       backsideStructureAllowed: false,
       sourceVisibleFragmentMaskRequired: true,
+      pixelAdditionAllowed: false,
+      productReadyGarmentCompletionAllowed: false,
+      openingBacksideInferenceAllowed: false,
     });
   }
 });
@@ -330,6 +336,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.match(
     cheerTask.positivePrompt,
+    /Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
     /If a pixel cannot be copied exactly from the source image, make it transparent or reject/u,
   );
   assert.match(
@@ -342,6 +352,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   );
   assert.match(
     cheerTask.positivePrompt,
+    /Sparse source-visible clothing fragments are the desired final layer/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
     /Do not output an empty wearable clothing object/u,
   );
   assert.match(
@@ -351,6 +365,10 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(
     cheerTask.positivePrompt,
     /Visible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric/u,
+  );
+  assert.match(
+    cheerTask.positivePrompt,
+    /If a collar or sleeve opening would require any hidden back rim, inner tube, rear cuff, or garment backside pixel, make that area transparent or reject/u,
   );
   assert.match(
     cheerTask.positivePrompt,
@@ -426,6 +444,11 @@ test('uses full-outfit image editing instructions for worn garment extraction', 
   assert.match(cheerTask.negativePrompt, /symmetrical product garment/u);
   assert.match(cheerTask.negativePrompt, /filled neck hole/u);
   assert.match(cheerTask.negativePrompt, /filled sleeve opening/u);
+  assert.match(cheerTask.negativePrompt, /back neckline/u);
+  assert.match(cheerTask.negativePrompt, /back sleeve opening/u);
+  assert.match(cheerTask.negativePrompt, /non-source pixel addition/u);
+  assert.match(cheerTask.negativePrompt, /product-ready empty garment/u);
+  assert.match(cheerTask.negativePrompt, /garment backside/u);
   assert.doesNotMatch(
     cheerTask.negativePrompt,
     /style sample|loose reference|generated replacement clothing/iu,

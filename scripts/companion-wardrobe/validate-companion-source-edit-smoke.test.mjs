@@ -27,6 +27,10 @@ test('rejects built-in image edit outputs that become RGB standalone garments', 
   ]);
   assert.match(result.blockers.join('\n'), /standalone-empty-wearable-garment/u);
   assert.match(result.blockers.join('\n'), /hidden-backside-structure-generated/u);
+  assert.match(result.blockers.join('\n'), /hidden-back-collar-visible/u);
+  assert.match(result.blockers.join('\n'), /hidden-back-sleeve-cuff-visible/u);
+  assert.match(result.blockers.join('\n'), /non-source-pixels-generated/u);
+  assert.match(result.blockers.join('\n'), /transparent-opening-filled/u);
 });
 
 test('fails the gate when a bad smoke output is not explicitly blocked from production', async () => {
@@ -51,6 +55,33 @@ test('fails the gate when a bad smoke output is not explicitly blocked from prod
   assert.match(result.failures.join('\n'), /bad-source-edit-output-not-blocked/u);
   assert.match(result.failures.join('\n'), /production-copy-not-blocked/u);
   assert.match(result.failures.join('\n'), /manifest-approval-not-blocked/u);
+});
+
+test('fails the gate when backside and non-source semantic blockers are not recorded', async () => {
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'source-edit-smoke-'));
+  const outputImagePath = path.join(temporaryDirectory, 'bad-missing-semantic-codes.png');
+  await writeFile(outputImagePath, createPngHeaderFixture({ width: 1237, height: 1271, colorType: 2 }));
+  const evidence = createEvidenceFixture({
+    outputImagePath,
+    blockers: [
+      'canvas-size-mismatch',
+      'missing-alpha-channel',
+      'checkerboard-preview-background',
+      'source-pixel-preservation-failed',
+      'standalone-empty-wearable-garment',
+      'hidden-backside-structure-generated',
+      'filled-occlusion-holes',
+      'not-production-copy-eligible',
+    ],
+  });
+
+  const result = await validateSourceEditSmokeEvidence({ evidence, projectRoot: temporaryDirectory });
+
+  assert.equal(result.status, 'fail');
+  assert.match(result.failures.join('\n'), /semantic-blocker-missing:hidden-back-collar-visible/u);
+  assert.match(result.failures.join('\n'), /semantic-blocker-missing:hidden-back-sleeve-cuff-visible/u);
+  assert.match(result.failures.join('\n'), /semantic-blocker-missing:non-source-pixels-generated/u);
+  assert.match(result.failures.join('\n'), /semantic-blocker-missing:transparent-opening-filled/u);
 });
 
 test('creates a gate report from smoke evidence documents', async () => {
@@ -97,6 +128,11 @@ function createEvidenceFixture({
     'source-pixel-preservation-failed',
     'standalone-empty-wearable-garment',
     'hidden-backside-structure-generated',
+    'hidden-back-collar-visible',
+    'hidden-back-sleeve-cuff-visible',
+    'non-source-pixels-generated',
+    'empty-wearable-shirt-generated',
+    'transparent-opening-filled',
     'filled-occlusion-holes',
     'not-production-copy-eligible',
   ],
