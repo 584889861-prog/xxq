@@ -28,10 +28,11 @@ If the executor cannot perform true source-image editing with delete-to-transpar
 Direct visible garment extraction from Image 1 only; Only remove pixels from the source image or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.
 Do not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.
 
-Safety and reference policy:
-Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.
-Use the required full-outfit source image as the source image-edit target and pixel authority for clothing pixels already visible in Image 1.
-Output only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.
+Source-only edit safety policy:
+Use only Image 1 as the image-to-image edit target.
+No body, base, mannequin, pose-template, or geometry reference image may be used by the executor.
+Do not generate, infer, expose, or request any nude, undressed, underwear-only, bare-body, skin-detail, or body-completion image.
+Only delete pixels from Image 1 to transparent alpha; never add person, body, garment backside, or completion pixels.
 
 Visible worn garment extraction workflow:
 Direct image-to-image source edit task.
@@ -52,7 +53,7 @@ Direct image-to-image source edit the full-outfit source image for this exact po
 Use the full-outfit source image as the direct image-to-image edit input and pixel authority.
 Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask clothing pixels already visible in Image 1.
 The source image is the pixel authority for the visible worn garment. Remove only the character/person subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed-subject pixels.
-The extraction target must already match this target pose action and template body. If Image 1 is not pose-matched or does not already contain visible clothing pixels for this slot, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task. Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.
+Image 1 itself must already match this target pose action and source-coordinate garment proportion. If Image 1 is not pose-matched or does not already contain visible clothing pixels for this slot, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task. Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.
 If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions.
 If the image editor cannot preserve the visible source pixels in their original coordinates, stop with rejection status source-edit-not-supported and produce no image.
 Keep the currently visible worn garment pixels unchanged for bottom frilled-skirt, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.
@@ -85,5 +86,7 @@ All coordinates below are pixel coordinates on the exact 1024x1024 canvas.
 Slot-only target: output only bottom pixels for frilled-skirt; every body, face, skin, hand, hair, bottom, legwear, shoe, background, and preview region must stay transparent.
 Pose contract: correct.
 Fit mask: bottom-fit; forbidden body regions: head, handLeft, handRight, footLeft, footRight.
+Anchors are validation-only rejection checks. Do not move, stretch, redraw, complete, or create pixels to hit anchors.
+If source-visible same-coordinate pixels do not already satisfy these anchors, reject with source-image-mismatch or source-edit-not-supported.
 Visible alpha bbox must stay inside allowedBBox (320,492)-(754,1012).
 Required garment anchors: waist (512,580), hip (512,660).

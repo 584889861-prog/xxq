@@ -25,17 +25,29 @@ const TEST_SOURCE_QUEUE_RELATIVE_PATH =
 const TEST_SOURCE_EVIDENCE_RELATIVE_PATH =
   'docs/superpowers/audits/companion-dressup-visual-review-evidence.json';
 const LOCKED_BLOCKED_ACTIONS = ['built-in-image-gen-retry', 'production-copy', 'manifest-approval'];
-const SAFETY_BOUNDARY_PATTERNS = [
+const SOURCE_ONLY_SAFETY_PATTERNS = [
   {
-    label: 'nude or undressed base generation disabled',
-    pattern: /"nudeOrUndressedBaseGenerationAllowed":false|do not generate, infer, or request a nude/iu,
+    label: 'single source image only',
+    pattern: /Use only Image 1 as the image-to-image edit target/iu,
   },
-  { label: 'neutral opaque base', pattern: /neutral opaque base/iu },
-  { label: 'bodysuit', pattern: /\bbodysuit\b/iu },
   {
-    label: 'no bare or unclothed body',
-    pattern: /(?:\u4e0d\u751f\u6210.*(?:\u88f8|\u65e0\u8863\u8eab\u4f53))|(?:no .*bare.*body)|(?:no .*unclothed.*body)|(?:nude, undressed, underwear-only, exposed-body)/iu,
+    label: 'no body reference images',
+    pattern: /No body, base, mannequin, pose-template, or geometry reference image may be used/iu,
   },
+  {
+    label: 'no nude or body completion',
+    pattern: /Do not generate, infer, expose, or request any nude, undressed, underwear-only, bare-body, skin-detail, or body-completion image/iu,
+  },
+];
+const FORBIDDEN_SOURCE_ONLY_EXECUTOR_PATTERNS = [
+  /pose-template-base-art/iu,
+  /neutral opaque base/iu,
+  /\bbodysuit\b/iu,
+  /safe-opaque-pose-reference/iu,
+  /geometryAuthority":true/iu,
+  /Use Image 2/iu,
+  /Image 2 geometry/iu,
+  /as a geometry reference/iu,
 ];
 
 test('locks request packages when the execution plan is locked', async () => {
@@ -104,7 +116,7 @@ test('creates all pose tasks as required source-image extraction tasks', async (
   assert.equal(tasksByPose.thinking.shouldWriteDraftOutput, true);
 });
 
-test('includes base pose, current draft layer, and Photoshop overlay references for each pose', async () => {
+test('uses only the full-outfit source image as executor-visible input for each pose', async () => {
   const { requestPackage } = await createRequestPackageFromFixture();
 
   for (const pose of REQUIRED_POSES) {
@@ -114,14 +126,9 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
     const referenceImagesByRole = Object.fromEntries(
       task.referenceImages.map((referenceImage) => [referenceImage.role, referenceImage]),
     );
+    const executorVisibleReferenceRoles = task.referenceImages.map((referenceImage) => referenceImage.role);
 
-    assert.equal(
-      referenceImagesByRole['pose-template-base-art']?.path,
-      `apps/web/public/live2d/study-companion/base/q-companion-base-${pose}.png`,
-    );
-    assert.equal(referenceImagesByRole['pose-template-base-art']?.required, true);
-    assert.equal(referenceImagesByRole['pose-template-base-art']?.geometryAuthority, true);
-    assert.equal(referenceImagesByRole['pose-template-base-art']?.safetyRole, 'safe-opaque-pose-reference');
+    assert.deepEqual(executorVisibleReferenceRoles, ['full-outfit-visible-garment-extraction-target']);
     assert.equal(
       referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.path,
       `apps/web/public/live2d/study-companion/outfits/${TEST_ITEM_ID}/q-companion-${pose}.png`,
@@ -151,28 +158,14 @@ test('includes base pose, current draft layer, and Photoshop overlay references 
       referenceImagesByRole['full-outfit-visible-garment-extraction-target']?.extractionRole,
       'image-edit-visible-garment-only',
     );
-    assert.match(
-      referenceImagesByRole['current-draft-layer-audit-reference']?.path ?? '',
-      new RegExp(`layers-imagegen/${TEST_SLOT}/${TEST_ITEM_ID}(?:/${TEST_PART_ROLE})?/q-companion-${pose}\\.png$`, 'u'),
-    );
-    assert.equal(
-      referenceImagesByRole['current-draft-layer-audit-reference']?.usage,
-      'read-only rejected draft audit reference for school q top; do not use it as an edit target, visual source, or garment pixel source',
-    );
-    assert.doesNotMatch(
-      referenceImagesByRole['current-draft-layer-audit-reference']?.usage ?? '',
-      /school sailor collar/u,
-    );
-    assert.equal(
-      referenceImagesByRole['photoshop-overlay-rejection-evidence']?.path,
-      `docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-${pose}-overlay.png`,
-    );
+    assert.equal(referenceImagesByRole['current-draft-layer-audit-reference'], undefined);
+    assert.equal(referenceImagesByRole['photoshop-overlay-rejection-evidence'], undefined);
   }
 });
 
-test('keeps explicit safe-body boundaries in generated prompt and spec fields', async () => {
+test('keeps source-only safety boundaries in generated prompt and spec fields', async () => {
   const { requestPackage } = await createRequestPackageFromFixture();
-  const missingSafetyBoundaries = [];
+  const missingSourceOnlySafetyBoundaries = [];
 
   for (const task of requestPackage.tasks) {
     const promptAndSpecText = JSON.stringify({
@@ -182,29 +175,44 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       generatorModeRequirement: task.generatorModeRequirement,
       sourceImageEditContract: task.sourceImageEditContract,
       inputImages: task.inputImages,
+      referenceImages: task.referenceImages,
       verificationContract: task.verificationContract,
       postGenerationPipeline: task.postGenerationPipeline,
       packageOutputHardSpec: requestPackage.outputHardSpec,
       packageModelConfig: requestPackage.modelConfig,
-      packageSafeBodyReferencePolicy: requestPackage.safeBodyReferencePolicy,
+      packageSourceOnlyEditSafetyPolicy: requestPackage.sourceOnlyEditSafetyPolicy,
     });
 
-    for (const { label, pattern } of SAFETY_BOUNDARY_PATTERNS) {
+    for (const { label, pattern } of SOURCE_ONLY_SAFETY_PATTERNS) {
       if (!pattern.test(promptAndSpecText)) {
-        missingSafetyBoundaries.push(`${task.pose}: ${label}`);
+        missingSourceOnlySafetyBoundaries.push(`${task.pose}: ${label}`);
       }
+    }
+
+    for (const forbiddenPattern of FORBIDDEN_SOURCE_ONLY_EXECUTOR_PATTERNS) {
+      assert.doesNotMatch(promptAndSpecText, forbiddenPattern);
     }
   }
 
-  assert.deepEqual(missingSafetyBoundaries, []);
+  assert.deepEqual(missingSourceOnlySafetyBoundaries, []);
+  assert.equal(requestPackage.safeBodyReferencePolicy, undefined);
+  assert.equal(requestPackage.sourceOnlyEditSafetyPolicy.bodyReferenceImagesAllowed, false);
+  assert.equal(requestPackage.sourceOnlyEditSafetyPolicy.geometryReferenceImagesAllowed, false);
+  assert.equal(requestPackage.sourceOnlyEditSafetyPolicy.auxiliaryReferenceImagesAllowed, false);
 
   for (const task of requestPackage.tasks) {
     assert.deepEqual(task.outputHardSpec, requestPackage.outputHardSpec);
     assert.equal(task.verificationContract.fitMaskId, 'top-fit');
     assert.match(task.positivePrompt, /Extraction geometry contract/u);
+    assert.match(task.positivePrompt, /Anchors are validation-only rejection checks/u);
+    assert.match(
+      task.positivePrompt,
+      /If source-visible same-coordinate pixels do not already satisfy these anchors, reject/u,
+    );
     assert.match(task.positivePrompt, /Visible alpha bbox must stay inside allowedBBox \(236,274\)-\(786,755\)/u);
     assert.match(task.positivePrompt, /Required garment anchors: neck \(512,370\), shoulderLeft \(430,404\), shoulderRight \(590,404\), waist \(512,585\)/u);
-    assert.match(task.positivePrompt, /Action anchors that sleeves\/openings must follow without generating hand pixels: handLeft \(332,612\), handRight \(690,615\)/u);
+    assert.match(task.positivePrompt, /Action anchors for validation only: handLeft \(332,612\), handRight \(690,615\)/u);
+    assert.doesNotMatch(task.positivePrompt, /Action anchors that sleeves\/openings must follow/iu);
     assert.match(task.negativePrompt, /no shorts/u);
     assert.match(task.negativePrompt, /no shoes/u);
     assert.equal(task.promptHash, `sha256:${createHash('sha256').update(task.positivePrompt).digest('hex')}`);
@@ -231,6 +239,9 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
       sparseSourceCoordinateCutoutRequired: true,
       sourceVisibleFragmentMaskRequired: true,
       referenceOnlyPromptingAllowed: false,
+      bodyReferenceImagesAllowed: false,
+      geometryReferenceImagesAllowed: false,
+      auxiliaryReferenceImagesAllowed: false,
       wearableCompletionAllowed: false,
       emptyWearableObjectOutputAllowed: false,
       backsideCompletionAllowed: false,
@@ -280,9 +291,9 @@ test('keeps explicit safe-body boundaries in generated prompt and spec fields', 
     });
   }
 
-  assert.equal(requestPackage.safeBodyReferencePolicy.textureAuthority, 'none-base-reference-is-not-a-texture-source');
-  assert.match(requestPackage.safeBodyReferencePolicy.note, /wardrobe texture pixels must come from the full-outfit source edit target/u);
-  assert.doesNotMatch(JSON.stringify(requestPackage.safeBodyReferencePolicy), /extracted-or-merged-outfit-reference-only/u);
+  assert.match(requestPackage.sourceOnlyEditSafetyPolicy.note, /Use only Image 1 as the image-to-image edit target/u);
+  assert.match(requestPackage.sourceOnlyEditSafetyPolicy.note, /No body, base, mannequin, pose-template, or geometry reference image may be used/u);
+  assert.doesNotMatch(JSON.stringify(requestPackage.sourceOnlyEditSafetyPolicy), /extracted-or-merged-outfit-reference-only/u);
 });
 
 test('adds retro gym item identity to request prompts without approving generation', async () => {

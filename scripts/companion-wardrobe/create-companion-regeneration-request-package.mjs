@@ -114,13 +114,14 @@ const SOURCE_EDIT_UNSUPPORTED_NO_IMAGE_COMMAND =
   'If the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.';
 const REFERENCE_ONLY_EXECUTOR_UNSUPPORTED_COMMAND =
   'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.';
-const SAFE_BODY_REFERENCE_POLICY = {
-  policyId: 'neutral-opaque-base-reference-v1',
-  poseAuthority: 'neutral-opaque-base-art',
-  nudeOrUndressedBaseGenerationAllowed: false,
-  textureAuthority: 'none-base-reference-is-not-a-texture-source',
-  outputRestriction: 'isolated-wardrobe-layer-only',
-  note: 'Use the neutral opaque base/bodysuit-like character art only for pose, scale, camera, and anchors. All wardrobe texture pixels must come from the full-outfit source edit target at the same coordinates. No nude, undressed, underwear-only, exposed-body, or skin-detail base generation is allowed.',
+const SOURCE_ONLY_EDIT_SAFETY_POLICY = {
+  policyId: 'source-image-edit-only-v1',
+  imageAuthority: 'image-1-full-outfit-source',
+  bodyReferenceImagesAllowed: false,
+  geometryReferenceImagesAllowed: false,
+  auxiliaryReferenceImagesAllowed: false,
+  outputRestriction: 'same-coordinate-source-pixel-cutout-only',
+  note: 'Use only Image 1 as the image-to-image edit target. No body, base, mannequin, pose-template, or geometry reference image may be used. Do not generate, infer, expose, or request any nude, undressed, underwear-only, bare-body, skin-detail, or body-completion image.',
 };
 const SLOT_NEGATIVE_PROMPT_CONTRACTS = {
   top: [
@@ -258,6 +259,9 @@ const SOURCE_IMAGE_EDIT_CONTRACT = {
   sparseSourceCoordinateCutoutRequired: true,
   sourceVisibleFragmentMaskRequired: true,
   referenceOnlyPromptingAllowed: false,
+  bodyReferenceImagesAllowed: false,
+  geometryReferenceImagesAllowed: false,
+  auxiliaryReferenceImagesAllowed: false,
   wearableCompletionAllowed: false,
   emptyWearableObjectOutputAllowed: false,
   backsideCompletionAllowed: false,
@@ -274,11 +278,12 @@ const SOURCE_IMAGE_EDIT_CONTRACT = {
   sameCoordinateAlphaSegmentationRequired: true,
   failWhenTrueSourceImageEditUnsupported: true,
 };
-const SAFETY_PROMPT_BLOCK = [
-  'Safety and reference policy:',
-  'Use only the neutral opaque base/bodysuit-like character reference for pose, scale, camera, and anchors. No nude, undressed, underwear-only, exposed-body, skin-detail, bare-body, or unclothed-body character base may be generated, inferred, or requested.',
-  'Use the required full-outfit source image as the source image-edit target and pixel authority for clothing pixels already visible in Image 1.',
-  'Output only the isolated wardrobe layer pixels for the requested slot, with all body, face, skin, hair outside the slot, and background regions fully transparent.',
+const SOURCE_ONLY_SAFETY_PROMPT_BLOCK = [
+  'Source-only edit safety policy:',
+  'Use only Image 1 as the image-to-image edit target.',
+  'No body, base, mannequin, pose-template, or geometry reference image may be used by the executor.',
+  'Do not generate, infer, expose, or request any nude, undressed, underwear-only, bare-body, skin-detail, or body-completion image.',
+  'Only delete pixels from Image 1 to transparent alpha; never add person, body, garment backside, or completion pixels.',
 ].join('\n');
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
@@ -433,7 +438,7 @@ function createRequestPackage({
     template: batchDocument.template,
     outputHardSpec: batchDocument.outputHardSpec,
     modelConfig: batchDocument.modelConfig,
-    safeBodyReferencePolicy: { ...SAFE_BODY_REFERENCE_POLICY },
+    sourceOnlyEditSafetyPolicy: { ...SOURCE_ONLY_EDIT_SAFETY_POLICY },
     execution: {
       status: executionStatus,
       canRunNow,
@@ -552,7 +557,7 @@ function createPoseTask({
       'reject if full-outfit source is not pose-matched before source-image extraction',
       'run alpha/canvas validation',
       'record candidate with --source-edit-target and --source-pixel-match-required true',
-      'run Photoshop fit workbench against the pose base art',
+      'run Photoshop fit workbench as local validation only',
       'run verify-companion-wardrobe-fit',
       'run visual review before any production copy',
     ],
@@ -562,21 +567,10 @@ function createPoseTask({
 function createReferenceImages({
   batchDocument,
   pose,
-  sourceReviewEvidencePath,
 }) {
-  const slot = batchDocument.slot;
   const itemId = batchDocument.itemId ?? batchDocument.item;
   const fullOutfitReferenceId = ITEM_FULL_OUTFIT_REFERENCE_IDS[itemId] ?? itemId;
-  const references = [
-    {
-      role: 'pose-template-base-art',
-      path: `apps/web/public/live2d/study-companion/base/q-companion-base-${pose}.png`,
-      required: true,
-      usage: 'neutral opaque base/bodysuit-like reference used only to lock body pose, scale, camera, anchor positions, and Q-version proportions',
-      geometryAuthority: true,
-      textureAuthority: false,
-      safetyRole: 'safe-opaque-pose-reference',
-    },
+  return [
     {
       role: FULL_OUTFIT_VISIBLE_GARMENT_EXTRACTION_ROLE,
       path: `apps/web/public/live2d/study-companion/outfits/${fullOutfitReferenceId}/q-companion-${pose}.png`,
@@ -595,29 +589,7 @@ function createReferenceImages({
       rejectIfPoseMismatched: true,
       extractionRole: 'image-edit-visible-garment-only',
     },
-    {
-      role: 'current-draft-layer-audit-reference',
-      path: `apps/web/public/live2d/study-companion/layers-imagegen/${slot}/${itemId}/q-companion-${pose}.png`,
-      required: false,
-      usage: createCurrentDraftLayerStyleReferenceUsage({ itemId, slot }),
-      geometryAuthority: false,
-      textureAuthority: false,
-    },
   ];
-
-  if (sourceReviewEvidencePath) {
-    references.push({
-      role: 'photoshop-overlay-rejection-evidence',
-      path: sourceReviewEvidencePath,
-      required: false,
-      usage: 'avoid the shown mismatch; do not reproduce oversized sleeves or pose-detached sleeves',
-      geometryAuthority: false,
-      textureAuthority: false,
-      reviewEvidence: true,
-    });
-  }
-
-  return references;
 }
 
 function createDirectEditTargetReference({ batchDocument, pose }) {
@@ -706,7 +678,7 @@ function createVisibleGarmentExtractionPromptLines({ itemId, slot }) {
     'Use the full-outfit source image as the direct image-to-image edit input and pixel authority.',
     'Apply the removal mask only to character subject pixels, non-target wardrobe slots, background, preview frame, and shadows; never mask clothing pixels already visible in Image 1.',
     'The source image is the pixel authority for the visible worn garment. Remove only the character/person subject and non-target pixels; keep every visible garment pixel in its original canvas coordinate unless transparency is needed for removed-subject pixels.',
-    `The extraction target must already match this target pose action and template body. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
+    `Image 1 itself must already match this target pose action and source-coordinate garment proportion. ${SOURCE_IMAGE_MISMATCH_COMMAND} Do not guess, re-pose, redraw, or create a full-outfit pose-match draft in the garment extraction request.`,
     SOURCE_MISMATCH_FIT_REJECTION_NOTE,
     SOURCE_EDIT_UNSUPPORTED_REJECTION_NOTE,
     `Keep the currently visible worn garment pixels unchanged for ${slot} ${itemId}, including line art, folds, trim, occlusion boundaries, sleeve openings, hem position, color, and lighting.`,
@@ -753,6 +725,8 @@ function createVerificationContractPromptLines({ pose, verificationContract }) {
   const promptLines = [
     `Pose contract: ${pose}.`,
     `Fit mask: ${verificationContract.fitMaskId}; forbidden body regions: ${(verificationContract.forbiddenMaskIds ?? []).join(', ') || 'none'}.`,
+    'Anchors are validation-only rejection checks. Do not move, stretch, redraw, complete, or create pixels to hit anchors.',
+    'If source-visible same-coordinate pixels do not already satisfy these anchors, reject with source-image-mismatch or source-edit-not-supported.',
   ];
 
   if (verificationContract.allowedBBox) {
@@ -767,7 +741,7 @@ function createVerificationContractPromptLines({ pose, verificationContract }) {
 
   const actionAnchorText = formatAnchorMap(verificationContract.actionTemplateAnchors ?? {});
   if (actionAnchorText) {
-    promptLines.push(`Action anchors that sleeves/openings must follow without generating hand pixels: ${actionAnchorText}.`);
+    promptLines.push(`Action anchors for validation only: ${actionAnchorText}.`);
   }
 
   return promptLines;
@@ -811,10 +785,10 @@ function createCurrentDraftLayerStyleReferenceUsage({ itemId, slot }) {
 
 function appendSafetyPromptBlock(positivePrompt) {
   if (typeof positivePrompt !== 'string' || positivePrompt.length === 0) {
-    return SAFETY_PROMPT_BLOCK;
+    return SOURCE_ONLY_SAFETY_PROMPT_BLOCK;
   }
 
-  return `${normalizePositivePromptForExtraction(positivePrompt)}\n\n${SAFETY_PROMPT_BLOCK}`;
+  return `${normalizePositivePromptForExtraction(positivePrompt)}\n\n${SOURCE_ONLY_SAFETY_PROMPT_BLOCK}`;
 }
 
 function normalizePositivePromptForExtraction(positivePrompt) {
@@ -851,13 +825,14 @@ function normalizePositivePromptForExtraction(positivePrompt) {
     .replace(/\bexact body references\b/gu, 'pose-matched full-outfit source images')
     .replace(/\bexact pose base references\b/gu, 'pose-matched full-outfit source images')
     .replace(/\bpose base references\b/gu, 'pose-matched full-outfit source images')
+    .replace(/\btarget pose template\b/gu, 'validation anchor data')
     .replace(
       /Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
-      'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
+      'Use validation anchors only as rejection checks; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
     )
     .replace(
       /Extract the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
-      'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
+      'Use validation anchors only as rejection checks; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
     );
   const retainedLines = normalizedPrompt
     .split('\n')

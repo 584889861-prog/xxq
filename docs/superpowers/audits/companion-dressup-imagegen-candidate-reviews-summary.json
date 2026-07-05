@@ -236,6 +236,46 @@
         "checkerboard-preview-background",
         "native-alpha-missing"
       ]
+    },
+    {
+      "generatedAt": "2026-07-05T03:27:35.807Z",
+      "itemId": "school-q",
+      "slot": "top",
+      "pose": "idle",
+      "status": "failed-hard-gate",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "semantic-imagegen-rejection",
+        "source-pixel-mismatch"
+      ],
+      "productionCopyAllowed": false,
+      "reviewPath": "docs/superpowers/audits/imagegen-failed-candidates/top-school-q-idle-source-edit-probe-v001/imagegen-candidate-review.json",
+      "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+      "sourcePixelMatchRequired": true,
+      "sourcePixelMatch": {
+        "status": "fail",
+        "visibleCandidatePixelCount": 1572120,
+        "sourceVisiblePixelCount": 506877,
+        "visibleCandidateBBox": {
+          "minimumX": 0,
+          "minimumY": 0,
+          "maximumX": 1190,
+          "maximumY": 1319
+        },
+        "matchingPixelCount": 0,
+        "mismatchedPixelCount": 1
+      },
+      "subjectRemovalRequired": true,
+      "semanticRejectionPath": "docs/superpowers/audits/imagegen-failed-candidates/top-school-q-idle-source-edit-probe-v001/semantic-rejection.json",
+      "semanticErrorCodes": [
+        "standalone-empty-shirt",
+        "checkerboard-preview-background",
+        "rear-sleeve-cuff-visible",
+        "sleeve-tube-interior-visible",
+        "hidden-garment-reconstruction",
+        "not-pixel-preserving-extraction"
+      ]
     }
   ]
 }

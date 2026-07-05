@@ -1,0 +1,17 @@
+{
+  "status": "failed-semantic-review",
+  "semanticErrorCodes": [
+    "standalone-empty-shirt",
+    "checkerboard-preview-background",
+    "rear-sleeve-cuff-visible",
+    "sleeve-tube-interior-visible",
+    "hidden-garment-reconstruction",
+    "not-pixel-preserving-extraction"
+  ],
+  "visualFindings": [
+    "Built-in image edit produced a complete floating cardigan/shirt instead of a same-coordinate source-pixel fragment mask.",
+    "The output shows a checkerboard preview background instead of transparent alpha.",
+    "The output invents rear sleeve cuffs and sleeve tube interiors that are not allowed after removing the character subject.",
+    "The result redraws and completes garment structure instead of only deleting non-target pixels from Image 1."
+  ]
+}
