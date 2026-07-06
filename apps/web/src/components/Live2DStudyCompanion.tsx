@@ -421,7 +421,7 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     id: 'hoodie-backpack',
     label: '卫衣书包',
     className: 'topHoodieBackpack',
-    defaultBottomId: 'plaid-skirt',
+    defaultBottomId: 'hoodie-plaid-skirt',
     defaultLegwearId: 'red-socks',
     defaultShoesId: 'brown-boots',
   },
@@ -438,6 +438,7 @@ const COMPANION_WARDROBE_BOTTOM_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'navy-pleated-skirt', label: '藏蓝百褶裙', className: 'bottomNavyPleated' },
   { id: 'pink-skirt', label: '粉色短裙', className: 'bottomPinkSkirt' },
   { id: 'plaid-skirt', label: '格纹短裙', className: 'bottomPlaidSkirt' },
+  { id: 'hoodie-plaid-skirt', label: '红格纹短裙', className: 'bottomHoodiePlaidSkirt' },
   { id: 'navy-dress', label: '深蓝连衣裙', className: 'bottomNavyDress' },
   { id: 'rabbit-shorts', label: '粉色睡裤', className: 'bottomRabbitShorts' },
   { id: 'sport-buruma', label: '复古运动短裤', className: 'bottomSportBuruma' },
@@ -475,6 +476,7 @@ const COMPANION_WARDROBE_SHOE_OPTIONS: readonly CompanionWardrobeOption[] = [
 const COMPANION_WARDROBE_ACCESSORY_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'none', label: '无配饰', className: 'accessoryNone' },
   { id: 'school-bag', label: '书包', className: 'accessorySchoolBag' },
+  { id: 'hoodie-school-bag', label: '红色书包', className: 'accessoryHoodieSchoolBag' },
   { id: 'oven-mitt', label: '隔热手套', className: 'accessoryOvenMitt' },
 ];
 const COMPANION_WARDROBE_SLOTS: readonly CompanionWardrobeSlot[] = [
@@ -676,11 +678,11 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       necklace: 'none',
       earrings: 'none',
       top: 'hoodie-backpack',
-      bottom: 'plaid-skirt',
+      bottom: 'hoodie-plaid-skirt',
       jewelry: 'none',
       legwear: 'red-socks',
       shoes: 'brown-boots',
-      accessory: 'school-bag',
+      accessory: 'hoodie-school-bag',
     },
   },
   {

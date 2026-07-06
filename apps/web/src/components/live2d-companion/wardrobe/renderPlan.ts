@@ -48,8 +48,12 @@ export function createWardrobeRenderPlan({
     pose,
     selectedRenderableItems,
   });
+  const sourceMatchedBaseImagePattern = resolveSourceMatchedBaseImagePattern(selectedRenderableItems);
   const selectedLayers = selectedRenderableItems.flatMap((selectedItem) => {
-    if (selectedItem.baseImagePattern && !sourceMatchedBaseImagePath) {
+    if (
+      selectedItem.baseImagePattern
+      && selectedItem.baseImagePattern !== sourceMatchedBaseImagePattern
+    ) {
       return [];
     }
 
@@ -104,6 +108,14 @@ function resolveSourceMatchedBaseImagePath({
   pose: CompanionPose;
   selectedRenderableItems: readonly WardrobeItemDefinition[];
 }): string | undefined {
+  const sourceMatchedBaseImagePattern = resolveSourceMatchedBaseImagePattern(selectedRenderableItems);
+
+  return sourceMatchedBaseImagePattern ? resolveWardrobeImagePath(sourceMatchedBaseImagePattern, pose) : undefined;
+}
+
+function resolveSourceMatchedBaseImagePattern(
+  selectedRenderableItems: readonly WardrobeItemDefinition[],
+): string | undefined {
   const selectedItemsWithSourceMatchedBase = selectedRenderableItems.filter((selectedItem) =>
     selectedItem.baseImagePattern,
   );
@@ -130,7 +142,7 @@ function resolveSourceMatchedBaseImagePath({
     return undefined;
   }
 
-  return resolveWardrobeImagePath(sharedBaseImagePattern, pose);
+  return sharedBaseImagePattern;
 }
 
 function createBaseLayer(pose: CompanionPose, baseImagePath: string): WardrobeRenderLayer {

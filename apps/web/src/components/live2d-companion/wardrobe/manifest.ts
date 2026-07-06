@@ -371,9 +371,12 @@ function convertLegacyWardrobeItemToRuntimeItem(legacyItem: Record<string, unkno
     blockedReason: isBlockedProductionPlaceholder
       ? readLegacyString(legacyItem.blockedReason, MISSING_PRODUCTION_PNG_REASON)
       : undefined,
+    conflicts: readLegacyOptionalStringArray(legacyItem.conflicts),
     parts: Array.isArray(legacyItem.parts)
       ? legacyItem.parts.filter(isObjectRecord).map(convertLegacyWardrobePartToDraftPart)
       : [],
+    replacesSlots: readLegacyOptionalStringArray(legacyItem.replacesSlots),
+    requires: readLegacyOptionalStringArray(legacyItem.requires),
   };
 }
 
@@ -407,6 +410,10 @@ const BASE_DRAFT_DRAW_ORDER = 1;
 
 function readLegacyString(value: unknown, fallbackValue: string): string {
   return isNonEmptyString(value) ? value : fallbackValue;
+}
+
+function readLegacyOptionalStringArray(value: unknown): string[] | undefined {
+  return isStringArray(value) ? value : undefined;
 }
 
 function isNonEmptyString(value: unknown): value is string {
