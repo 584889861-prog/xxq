@@ -55,6 +55,7 @@ export async function pruneCompanionDistAssets({
     missingDirectories,
     preservedRuntimeDirectories: [
       'base',
+      'base-visible',
       'outfits',
       'layers-production',
       'masks',
