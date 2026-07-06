@@ -419,18 +419,31 @@
       "id": "white-lolita",
       "slot": "top",
       "label": "白色洛丽塔",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": false,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "top",
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/white-lolita/q-companion-{pose}.png",
+          "contentHash": "sha256:ada5650df847c3764b42de5aac1ffa0d7fba32bd2ee04cc01a1f4bf6ec027b14",
+          "poseContentHashes": {
+            "idle": "sha256:3f9cb0c6a4f21d9ad5ac9b9c889e9c14e7f91ce086431da7023ea46477abff98",
+            "correct": "sha256:8f6ce1a7864a1ba2edcdbaf23f1e6be2015a4d6b6e43ce85b5358d70889f1ff2",
+            "cheer": "sha256:37a6a3ab0c140bd856ee9514e268405f87ae4b16e93afdd203b2a1de958ec656",
+            "thinking": "sha256:c8f886b3ef942ec06175c70215f3f0af094338f7d2bf91dd3581684cbaf28673"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "frilled-skirt",
+        "white-pantyhose",
+        "black-mary-janes"
+      ]
     },
     {
       "id": "navy-pleated-skirt",
@@ -606,18 +619,31 @@
       "id": "frilled-skirt",
       "slot": "bottom",
       "label": "荷叶边裙",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": false,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "bottom",
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-{pose}.png",
+          "contentHash": "sha256:674ad49570e53ef2d944e8ca331534df9e30f75434ad883055410335681955a7",
+          "poseContentHashes": {
+            "idle": "sha256:c1b15cbf1b7b5cf96f58c12b0dd4af0b12e373f802520ea7f64ea50a5a26019c",
+            "correct": "sha256:8a817f7cdb22680dac13663e1c38f6e9f6ba4a64692e38d82ab5f64b993a6e16",
+            "cheer": "sha256:c5108b781e0d8c33d49127c957fb1f698b476af2df85a29cfbfe0dee99c557a0",
+            "thinking": "sha256:e280fc3c9aa09abdac9abca8e921d23dc197b8d9f75f603e853cd4e65230852c"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "white-pantyhose",
+        "black-mary-janes"
+      ]
     },
     {
       "id": "white-loose-socks",
@@ -759,18 +785,31 @@
       "id": "white-pantyhose",
       "slot": "legwear",
       "label": "白色连裤袜",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": false,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "legwear",
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/white-pantyhose/q-companion-{pose}.png",
+          "contentHash": "sha256:987dacf7a2c567a0047fbf129b5e88f5aa4e764373abe600d902ae582d16ab89",
+          "poseContentHashes": {
+            "idle": "sha256:3e5bf87b6cc83d3b7a5a41842bad6c2ab6a32449cfbe7dfc39a70e28d6a68589",
+            "correct": "sha256:cd4fa1ed2f782ef961f0ebc487c0f8ce48185fe698a74f523bdebfe7a105dae9",
+            "cheer": "sha256:e0ae02a943c138ff9d1f9af9c5c199324fecf1cb32403181d97632bcf4baeb81",
+            "thinking": "sha256:6c5eff248464b37f30232af983002588860e9661e718ef7409212016c2405ece"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "frilled-skirt",
+        "black-mary-janes"
+      ]
     },
     {
       "id": "pink-sneakers",
@@ -937,18 +976,30 @@
       "slot": "shoes",
       "label": "黑色圆头鞋",
       "sourceMode": "production-png",
-      "approvalStatus": "blocked",
-      "approvedForMixAndMatch": false,
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "shoes",
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-{pose}.png",
+          "contentHash": "sha256:52c80e8ad2eed44615e960d8708bfcc9384d949a1c2d11209498c70dfd454e74",
+          "poseContentHashes": {
+            "idle": "sha256:5b3accb77c4769d6e533bf0178bb5632f75bc6bed712b3a6a42af28151394b7d",
+            "correct": "sha256:7f13ce112757184ebcda09e7085cd7200cd3046bcc6f5d92c360c260dc0cfd5f",
+            "cheer": "sha256:c3e7f710739332906d366663d1d2caf5917f422a540a84645a6e8472993ec420",
+            "thinking": "sha256:ee5565c42c646b90f380d2cc1b36199e03fee8125e452fc74f9492a87e39d775"
+          }
         }
       ],
-      "blockedReason": "photoshop-comparison-required"
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "frilled-skirt",
+        "white-pantyhose"
+      ]
     },
     {
       "id": "black-choker",
