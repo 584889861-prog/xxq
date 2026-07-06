@@ -87,7 +87,7 @@ const MINIMUM_TRANSPARENT_CORNER_ALPHA_PIXELS = COMPANION_TRANSPARENT_CORNER_SAM
   * 4;
 const MINIMUM_VISIBLE_ASSET_ALPHA_PIXELS = 90_000;
 const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
-  'school-q': '深色裤袜叠白袜',
+  'school-q': '白色运动袜',
   'street-sailor-pink': '白色堆堆袜',
   'retro-garden-dress': '白色短袜',
   'rabbit-sleepwear': '粉白拖鞋',
@@ -96,7 +96,7 @@ const COMPANION_OUTFIT_LEGWEAR_EXPECTATIONS: Record<string, string> = {
   'hoodie-backpack': '红袜短靴',
   'white-lolita': '白色连裤袜',
 };
-const COMPANION_OUTFITS_WITH_BLACK_LEGWEAR = new Set(['school-q']);
+const COMPANION_OUTFITS_WITH_BLACK_LEGWEAR = new Set<string>();
 const BLACK_LEGWEAR_PATTERN = /黑丝|黑色(?:及膝袜|长袜)|深色裤袜|black-(?:knee|long)-socks/u;
 const REMOVED_COMPANION_STATIC_OUTFIT_PATHS = [
   '/live2d/study-companion/outfits/spring/q-companion',
@@ -395,7 +395,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('shouldUseManifestWardrobeRenderPlan');
     expect(source).toContain('hasCompleteCompanionWardrobeRenderPlan(companionManifestRenderPlan)');
     expect(source).toMatch(/COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS\.every\(\(requiredSlotId\) => renderedSlotIds\.has\(requiredSlotId\)\)/u);
-    expect(source).toContain('<CompanionManifestLayeredAvatar renderPlan={companionManifestRenderPlan} />');
+    expect(source).toContain('failedCompanionLayeredAvatarPlanKey');
+    expect(source).toContain('hasCompanionLayeredAvatarCriticalError');
+    expect(source).toContain('createCompanionManifestRenderPlanKey(companionManifestRenderPlan)');
+    expect(source).toContain('onCriticalLayerError={handleCompanionLayeredAvatarCriticalError}');
     expect(source).toContain('baseImagePath: companionBaseLayerImagePath');
     expect(layeredAvatarSource).toContain("const COMPANION_BASE_LAYER_CLASS_NAME = 'live2dStudyCompanionLayeredBase';");
     expect(source).toContain('function createCompanionWardrobeManifestImagePatterns');
@@ -500,16 +503,18 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("{ id: 'no-shoes', label: '不穿鞋靴'");
     expect(source).not.toContain('ColorPicker');
     expect(source).not.toContain('aria-label="自定义衣物配色"');
-    expect(source).toMatch(/id: 'pink-sailor',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
+    expect(source).toMatch(/id: 'pink-sailor',[\s\S]*?defaultLegwearId: 'white-loose-socks'/u);
     expect(source).toMatch(/id: 'rabbit-sleepwear',[\s\S]*?defaultLegwearId: 'bare-legs'/u);
-    expect(source).toMatch(/if \(slotId !== 'top'\)[\s\S]*return \{[\s\S]*\[slotId\]: optionId/u);
-    expect(source).toMatch(/return \{[\s\S]*\.\.\.currentSelection,[\s\S]*top: topOption\.id/u);
+    expect(source).toMatch(
+      /createNextWardrobeSelectionFromPanelSlots\(\{\s*currentSelection,\s*slotId,\s*optionId,\s*panelSlots: companionWardrobePanelSlots,\s*\}\)/u,
+    );
+    expect(source).toMatch(/if \(selectableSelection === currentSelection\)[\s\S]*return currentSelection/u);
     expect(source).not.toMatch(/topOption\.defaultBottomId[\s\S]*topOption\.defaultLegwearId[\s\S]*topOption\.defaultShoesId/u);
     expect(source).toMatch(/id: 'retro-garden',[\s\S]*?defaultLegwearId: 'white-short-socks'/u);
     expect(source).toMatch(/id: 'retro-gym-sport',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?defaultLegwearId: 'yellow-mismatched-socks'/u);
     expect(source).toMatch(/id: 'hoodie-backpack',[\s\S]*?defaultLegwearId: 'red-socks'/u);
-    expect(source).toMatch(/id: 'school-q',[\s\S]*?defaultLegwearId: 'dark-tights-white-socks'/u);
+    expect(source).toMatch(/id: 'school-q',[\s\S]*?defaultLegwearId: 'white-sport-socks'/u);
     for (const outfitId of TARGET_COMPANION_OUTFIT_IDS) {
       expect(source).toMatch(new RegExp(`id: '${outfitId}',[\\s\\S]*?selection:`, 'u'));
     }
@@ -525,10 +530,10 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toMatch(/id: 'cat-chef',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_THEMED/u);
     expect(source).toMatch(/id: 'white-lolita',[\s\S]*?unlockLevel: WARDROBE_UNLOCK_LEVEL_ROMANTIC/u);
     expect(source).toMatch(
-      /id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白',[\s\S]*?legwearHint: '粉色短裙更适合白色运动袜，不压颜色。'/u,
+      /id: 'street-sailor-pink',[\s\S]*?styleLabel: '清爽粉白',[\s\S]*?legwearHint: '格纹短裙更适合白色堆堆袜，和粉色球鞋更统一。'/u,
     );
-    expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-sport-socks'/u);
-    expect(source).toMatch(/id: 'school-q',[\s\S]*?legwear: 'dark-tights-white-socks'/u);
+    expect(source).toMatch(/id: 'street-sailor-pink',[\s\S]*?legwear: 'white-loose-socks'/u);
+    expect(source).toMatch(/id: 'school-q',[\s\S]*?legwear: 'white-sport-socks'/u);
     expect(source).toMatch(/createCustomWardrobePreset\(selection[\s\S]*resolveCompanionWardrobeTopOption\(selection\.top\)/u);
     expect(source).toMatch(/currentLegwearOption\.id === recommendedLegwearOption\.id/u);
     expect(source).toMatch(/更推荐\$\{recommendedLegwearOption\.label\}/u);
@@ -555,6 +560,18 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain("status: isUnlocked && isProductionReady ? 'approved' : 'blocked'");
     expect(source).toContain('COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION');
     expect(source).not.toContain('live2dStudyCompanionWardrobeUnlockBadge');
+  });
+
+  it('applies wardrobe compatibility rules when changing a panel slot', () => {
+    const source = readFileSync(companionPath, 'utf8');
+
+    expect(source).toContain('applyWardrobeSelectionChange');
+    expect(source).toMatch(
+      /applyWardrobeSelectionChange\(\{\s*currentSelection,\s*changedSlot: slotId,\s*changedItemId: optionId,\s*itemRules: companionWardrobeCompatibilityRules,\s*\}\)/u,
+    );
+    expect(source).toMatch(
+      /createNextWardrobeSelectionFromPanelSlots\(\{\s*currentSelection,\s*slotId,\s*optionId,\s*panelSlots: companionWardrobePanelSlots,\s*\}\)/u,
+    );
   });
 
   it('keeps the wardrobe editor interactive without covering companion controls', () => {
@@ -623,6 +640,7 @@ describe('Live2DStudyCompanion source contracts', () => {
       /const companionImageFallbackPaths = selectedOutfit\.type === 'static'[\s\S]*isCompanionLayeredWardrobeReady[\s\S]*\? \[companionBaseLayerImagePath\][\s\S]*createCompanionImageFallbackPaths\(DEFAULT_COMPANION_OUTFIT, companionPose\);/u,
     );
     expect(source).toContain('const shouldRenderLayeredAvatar = isCompanionLayeredWardrobeReady;');
+    expect(source).toContain('&& !hasCompanionLayeredAvatarCriticalError');
     expect(source).toContain('function hasCompanionWardrobeCompleteProductionOptions(');
     expect(layeredAvatarSource).toContain('className={isBaseLayer(layer) ? COMPANION_BASE_LAYER_CLASS_NAME : COMPANION_WARDROBE_LAYER_CLASS_NAME}');
     expect(layeredAvatarSource).toContain('data-companion-layer-error');

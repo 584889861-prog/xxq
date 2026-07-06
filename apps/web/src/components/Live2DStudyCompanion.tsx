@@ -217,9 +217,9 @@ const COMPANION_IDLE_ONLY_POSES: readonly CompanionPose[] = ['idle'];
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: 'school-q',
   label: '校园 Q 版',
-  legwearLabel: '深色裤袜叠白袜',
+  legwearLabel: '白色运动袜',
   styleLabel: '经典校园',
-  legwearHint: '这张作为备用校园图保留深色裤袜；默认会优先使用更清爽的粉白水手套装。',
+  legwearHint: '这张作为备用校园图使用白色运动袜和室内鞋，比例更清爽。',
   pathPrefix: '/live2d/study-companion/outfits/school-q/q-companion',
   singleImagePath: '/live2d/study-companion/outfits/school-q/q-companion-idle.png',
   availablePoses: COMPANION_ALL_POSES,
@@ -513,9 +513,9 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
   {
     id: 'school-q',
     label: '校园 Q 版',
-    description: '深色裤袜叠白袜的经典校园套装，保留最初 Q 版形象。',
+    description: '白色运动袜配室内鞋的校园运动套装，比例轻快。',
     styleLabel: '经典校园',
-    legwearHint: '校园 Q 版保留深色裤袜叠白袜，和藏蓝裙、乐福鞋更统一。',
+    legwearHint: '校园 Q 版用白色运动袜和室内鞋，和红白运动服更统一。',
     unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
     unlockHint: '默认校园套装，随时可以换上。',
     selection: {
@@ -732,6 +732,7 @@ export function Live2DStudyCompanion({
   const [elapsedStudyMinutes, setElapsedStudyMinutes] = useState(0);
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
+  const [failedCompanionLayeredAvatarPlanKey, setFailedCompanionLayeredAvatarPlanKey] = useState<string | null>(null);
   const [transientDialog, setTransientDialog] = useState<{ id: number; text: string } | null>(null);
   const [companionActionState, setCompanionActionState] = useState(() => createInitialCompanionActionState());
   const [feedbackMotionState, setFeedbackMotionState] = useState<CompanionMotionStateId>('idle');
@@ -846,10 +847,17 @@ export function Live2DStudyCompanion({
   const shouldUseManifestWardrobeRenderPlan = Boolean(
     hasCompleteCompanionWardrobeRenderPlan(companionManifestRenderPlan),
   );
+  const companionManifestRenderPlanKey = useMemo(
+    () => createCompanionManifestRenderPlanKey(companionManifestRenderPlan),
+    [companionManifestRenderPlan],
+  );
+  const hasCompanionLayeredAvatarCriticalError = companionManifestRenderPlanKey !== ''
+    && failedCompanionLayeredAvatarPlanKey === companionManifestRenderPlanKey;
   const hasCompanionWardrobeProductionReady = hasCompanionWardrobeCompleteProductionOptions(wardrobeManifest);
   const isCompanionLayeredWardrobeReady = selectedOutfit.type === 'layered'
     && hasCompanionWardrobeProductionReady
     && shouldUseManifestWardrobeRenderPlan
+    && !hasCompanionLayeredAvatarCriticalError
     && companionManifestRenderPlan !== null;
   const companionManifestPreloadImagePaths = useMemo(
     () =>
@@ -1293,6 +1301,14 @@ export function Live2DStudyCompanion({
     ));
   }
 
+  function handleCompanionLayeredAvatarCriticalError(): void {
+    if (companionManifestRenderPlanKey === '') {
+      return;
+    }
+
+    setFailedCompanionLayeredAvatarPlanKey(companionManifestRenderPlanKey);
+  }
+
   function handleCompanionSettingChange(settingId: CompanionSettingId, checked: boolean): void {
     setCompanionSettings((currentSettings) => ({
       ...currentSettings,
@@ -1350,7 +1366,10 @@ export function Live2DStudyCompanion({
               </span>
             )}
             {shouldRenderLayeredAvatar && companionManifestRenderPlan ? (
-              <CompanionManifestLayeredAvatar renderPlan={companionManifestRenderPlan} />
+              <CompanionManifestLayeredAvatar
+                renderPlan={companionManifestRenderPlan}
+                onCriticalLayerError={handleCompanionLayeredAvatarCriticalError}
+              />
             ) : selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
               <img
                 className="live2dStudyCompanionStaticImage"
@@ -1658,6 +1677,18 @@ function hasCompleteCompanionWardrobeRenderPlan(
   const renderedSlotIds = new Set(renderPlan.layers.map((layer) => layer.slot));
 
   return COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS.every((requiredSlotId) => renderedSlotIds.has(requiredSlotId));
+}
+
+function createCompanionManifestRenderPlanKey(
+  renderPlan: ReturnType<typeof createWardrobeRenderPlan> | null,
+): string {
+  if (!renderPlan) {
+    return '';
+  }
+
+  return renderPlan.layers
+    .map((layer) => `${layer.key}:${layer.imagePath}`)
+    .join('|');
 }
 
 function isCompanionWardrobeLayerSlot(slotId: CompanionWardrobeSlotId): slotId is CompanionWardrobeLayerSlotId {

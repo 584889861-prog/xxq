@@ -4,27 +4,37 @@ import type { WardrobeRenderLayer, WardrobeRenderPlan } from './wardrobe/renderP
 export type CompanionLayeredAvatarProps = {
   renderPlan: WardrobeRenderPlan;
   className?: string;
+  onCriticalLayerError?: (layer: WardrobeRenderLayer) => void;
 };
 
 const BASE_LAYER_KEY_PREFIX = 'base:';
 const BASE_LAYER_ID = 'base';
+const CRITICAL_COMPANION_LAYER_SLOTS = new Set(['base', 'top', 'bottom', 'legwear', 'shoes']);
 const COMPANION_LAYERED_AVATAR_CLASS_NAME = 'live2dStudyCompanionLayeredAvatar';
 const COMPANION_BASE_LAYER_CLASS_NAME = 'live2dStudyCompanionLayeredBase';
 const COMPANION_WARDROBE_LAYER_CLASS_NAME = 'live2dStudyCompanionWardrobeLayer';
 const COMPANION_LAYER_ERROR_ATTRIBUTE_VALUE = 'true';
 const HIDDEN_LAYER_STYLE: CSSProperties = { display: 'none' };
 
-export function CompanionLayeredAvatar({ renderPlan, className }: CompanionLayeredAvatarProps) {
+export function CompanionLayeredAvatar({
+  renderPlan,
+  className,
+  onCriticalLayerError,
+}: CompanionLayeredAvatarProps) {
   const [failedLayerKeys, setFailedLayerKeys] = useState<ReadonlySet<string>>(() => new Set());
   const baseLayer = renderPlan.layers.find(isBaseLayer);
 
-  function handleLayerImageError(layerKey: string): void {
+  function handleLayerImageError(layer: WardrobeRenderLayer): void {
     setFailedLayerKeys((currentFailedLayerKeys) => {
-      if (currentFailedLayerKeys.has(layerKey)) {
+      if (currentFailedLayerKeys.has(layer.key)) {
         return currentFailedLayerKeys;
       }
-      return new Set([...currentFailedLayerKeys, layerKey]);
+      return new Set([...currentFailedLayerKeys, layer.key]);
     });
+
+    if (isCriticalLayer(layer)) {
+      onCriticalLayerError?.(layer);
+    }
   }
 
   return (
@@ -52,7 +62,7 @@ export function CompanionLayeredAvatar({ renderPlan, className }: CompanionLayer
             alt=""
             onError={(event: SyntheticEvent<HTMLImageElement>) => {
               event.currentTarget.onerror = null;
-              handleLayerImageError(layer.key);
+              handleLayerImageError(layer);
             }}
           />
         );
@@ -67,6 +77,10 @@ function isBaseLayer(layer: WardrobeRenderLayer): boolean {
     || layer.partId === BASE_LAYER_ID
     || layer.slot === BASE_LAYER_ID
     || layer.role === BASE_LAYER_ID;
+}
+
+function isCriticalLayer(layer: WardrobeRenderLayer): boolean {
+  return isBaseLayer(layer) || CRITICAL_COMPANION_LAYER_SLOTS.has(layer.slot);
 }
 
 function createAvatarClassName(className: string | undefined): string {

@@ -36,6 +36,15 @@ const testRenderPlan: WardrobeRenderPlan = {
       drawOrder: 640,
       imagePath: '/live2d/study-companion/layers-production/top/top-a/front/q-companion-cheer.png',
     },
+    {
+      key: 'school-bag:front:cheer',
+      itemId: 'school-bag',
+      partId: 'front',
+      slot: 'accessory',
+      role: 'accessoryFront',
+      drawOrder: 920,
+      imagePath: '/live2d/study-companion/layers-production/accessory/school-bag/front/q-companion-cheer.png',
+    },
   ],
 };
 
@@ -66,15 +75,19 @@ describe('CompanionLayeredAvatar', () => {
     );
   });
 
-  it('hides only the failed layer after img onError and keeps other layers visible', async () => {
-    let failedLayerKeys = new Set<string>();
+  it('hides only the optional failed layer after img onError and keeps other layers visible', async () => {
+    let failedLayerKeys: ReadonlySet<string> = new Set();
     vi.doMock('react', async () => {
       const actualReact = await vi.importActual<typeof import('react')>('react');
       return {
         ...actualReact,
         useState: () => [
           failedLayerKeys,
-          (nextFailedLayerKeys: Set<string> | ((currentFailedLayerKeys: Set<string>) => Set<string>)) => {
+          (
+            nextFailedLayerKeys:
+              | ReadonlySet<string>
+              | ((currentFailedLayerKeys: ReadonlySet<string>) => ReadonlySet<string>)
+          ) => {
             failedLayerKeys = typeof nextFailedLayerKeys === 'function'
               ? nextFailedLayerKeys(failedLayerKeys)
               : nextFailedLayerKeys;
@@ -87,7 +100,7 @@ describe('CompanionLayeredAvatar', () => {
     const firstRender = CompanionLayeredAvatar({ renderPlan: testRenderPlan }) as {
       props: { children: Array<{ props: Record<string, unknown> }> };
     };
-    const failedLayerImage = firstRender.props.children[1];
+    const failedLayerImage = firstRender.props.children[3];
 
     expect(failedLayerImage?.props['data-companion-layer-error']).toBeUndefined();
     expect(failedLayerImage?.props.hidden).toBe(false);
@@ -101,23 +114,66 @@ describe('CompanionLayeredAvatar', () => {
       props: { children: Array<{ props: Record<string, unknown> }> };
     };
     const baseLayerImage = secondRender.props.children[0];
-    const hiddenFailedLayerImage = secondRender.props.children[1];
-    const nextLayerImage = secondRender.props.children[2];
+    const shoesLayerImage = secondRender.props.children[1];
+    const topLayerImage = secondRender.props.children[2];
+    const hiddenFailedLayerImage = secondRender.props.children[3];
 
     expect(hiddenFailedLayerImage?.props['data-companion-layer-error']).toBe('true');
     expect(hiddenFailedLayerImage?.props.hidden).toBe(true);
     expect(hiddenFailedLayerImage?.props.style).toEqual({ display: 'none' });
     expect(baseLayerImage?.props['data-companion-layer-error']).toBeUndefined();
     expect(baseLayerImage?.props.hidden).toBe(false);
-    expect(nextLayerImage?.props['data-companion-layer-error']).toBeUndefined();
-    expect(nextLayerImage?.props.hidden).toBe(false);
+    expect(shoesLayerImage?.props['data-companion-layer-error']).toBeUndefined();
+    expect(shoesLayerImage?.props.hidden).toBe(false);
+    expect(topLayerImage?.props['data-companion-layer-error']).toBeUndefined();
+    expect(topLayerImage?.props.hidden).toBe(false);
+  });
+
+  it('reports critical layer image failures so the host can fall back to a full outfit image', async () => {
+    let failedLayerKeys: ReadonlySet<string> = new Set();
+    vi.doMock('react', async () => {
+      const actualReact = await vi.importActual<typeof import('react')>('react');
+      return {
+        ...actualReact,
+        useState: () => [
+          failedLayerKeys,
+          (
+            nextFailedLayerKeys:
+              | ReadonlySet<string>
+              | ((currentFailedLayerKeys: ReadonlySet<string>) => ReadonlySet<string>)
+          ) => {
+            failedLayerKeys = typeof nextFailedLayerKeys === 'function'
+              ? nextFailedLayerKeys(failedLayerKeys)
+              : nextFailedLayerKeys;
+          },
+        ],
+      };
+    });
+
+    const criticalLayerSlots: string[] = [];
+    const { CompanionLayeredAvatar } = await import('./CompanionLayeredAvatar');
+    const firstRender = CompanionLayeredAvatar({
+      renderPlan: testRenderPlan,
+      onCriticalLayerError: (layer) => criticalLayerSlots.push(layer.slot),
+    }) as {
+      props: { children: Array<{ props: Record<string, unknown> }> };
+    };
+    const failedCriticalLayerImage = firstRender.props.children[1];
+    const imageElement = { onerror: () => undefined };
+    const onError = failedCriticalLayerImage?.props.onError as (event: { currentTarget: typeof imageElement }) => void;
+
+    expect(onError).toBeTypeOf('function');
+    expect(() => onError({ currentTarget: imageElement })).not.toThrow();
+    expect(criticalLayerSlots).toEqual(['shoes']);
   });
 
   it('keeps onError and data-companion-layer-error available in source for regression checks', () => {
     const source = readFileSync(companionLayeredAvatarPath, 'utf8');
 
     expect(source).toContain('onError=');
+    expect(source).toContain('onCriticalLayerError');
+    expect(source).toContain('CRITICAL_COMPANION_LAYER_SLOTS');
     expect(source).toContain('data-companion-layer-error');
-    expect(source).toContain('handleLayerImageError(layer.key)');
+    expect(source).toContain('handleLayerImageError(layer)');
   });
 });
