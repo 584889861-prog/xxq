@@ -1,0 +1,151 @@
+{
+  "asset": "street-sailor-pink",
+  "status": "pass",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "renderOrder": [
+    "base",
+    "legwear",
+    "top",
+    "bottom",
+    "shoes"
+  ],
+  "sourceMatchedItems": [
+    "pink-sailor",
+    "plaid-skirt",
+    "white-loose-socks",
+    "pink-sneakers"
+  ],
+  "poseResults": [
+    {
+      "pose": "idle",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
+      "reconstructedPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/idle-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/idle-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    },
+    {
+      "pose": "correct",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
+      "reconstructedPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/correct-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/correct-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    },
+    {
+      "pose": "cheer",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
+      "reconstructedPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/cheer-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/cheer-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    },
+    {
+      "pose": "thinking",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+      "reconstructedPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/thinking-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/street-sailor-pink-source-matched-final/thinking-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    }
+  ],
+  "manifestHashResults": [
+    {
+      "itemId": "pink-sailor",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "plaid-skirt",
+        "white-loose-socks",
+        "pink-sneakers"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    },
+    {
+      "itemId": "plaid-skirt",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "white-loose-socks",
+        "pink-sneakers"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/bottom/plaid-skirt/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    },
+    {
+      "itemId": "white-loose-socks",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "plaid-skirt",
+        "pink-sneakers"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/legwear/white-loose-socks/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    },
+    {
+      "itemId": "pink-sneakers",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "plaid-skirt",
+        "white-loose-socks"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/shoes/pink-sneakers/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    }
+  ],
+  "contactSheet": "docs/superpowers/audits/street-sailor-pink-source-matched-final/street-sailor-pink-production-layers-contact.png",
+  "comparisonSheet": "docs/superpowers/audits/street-sailor-pink-source-matched-final/street-sailor-pink-production-source-vs-reconstruction.png"
+}

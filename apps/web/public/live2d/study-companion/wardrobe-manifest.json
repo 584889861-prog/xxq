@@ -275,7 +275,7 @@
       "slot": "top",
       "label": "粉白水手",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": false,
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "top",
@@ -283,17 +283,22 @@
           "anchorSetId": "top-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-{pose}.png",
-          "contentHash": "sha256:442812e6ace211f7999fc77364e5e80545b6195938726787546e96b0722d3786",
+          "contentHash": "sha256:0a0b7e2952727857a7d8912442ba0377ea3b1ee7c425556ad31d770e09652787",
           "poseContentHashes": {
-            "idle": "sha256:8add589eae7ba68e97078ade98bfc321506de04d54c485947d576bfbdb1dd9ad",
-            "correct": "sha256:b9ac1807e9aa6cd07aca4880c85d1a57529bde581e176e772e5a577cb7496d5c",
-            "cheer": "sha256:9fa432b3c1cd617be3dbde46da69fb05f97d3cbb54178990ed23bed2c684c788",
-            "thinking": "sha256:f7d79983fd6361d519c67ee7298713e59da9c564a4554ed8632d4e592e2511ac"
+            "idle": "sha256:fa250737726011170654fb6eb9e07aefe7d86ee9819702de12e7eb0d7cf27221",
+            "correct": "sha256:7664f4ea33d4062fd899d5d091e7cc72a9938f5a65e33e24fe60067ba2918bba",
+            "cheer": "sha256:eb43d916a1048ac5568da3557293d7f05ad2d89aa44e05a040d901f886a8393f",
+            "thinking": "sha256:d93129c71c3c1e705291754e66bc2bced9afbe2d5d1e2df71587235eaec748d2"
           }
         }
       ],
-      "approvalStatus": "blocked",
-      "blockedReason": "visual-review-rejected-regenerate"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "plaid-skirt",
+        "white-loose-socks",
+        "pink-sneakers"
+      ]
     },
     {
       "id": "school-q",
@@ -475,7 +480,7 @@
       "slot": "bottom",
       "label": "格纹短裙",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": false,
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "bottom",
@@ -483,17 +488,22 @@
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/bottom/plaid-skirt/q-companion-{pose}.png",
-          "contentHash": "sha256:be1ee33e94b57d8cfce7aff28ee0ecd434638f70767eea0c7a4494402108970c",
+          "contentHash": "sha256:56821b96e27d8197b8a55b9cd9af3355c61df6bb718a6566d9b60399edc3eb14",
           "poseContentHashes": {
-            "idle": "sha256:e7d09121a66cc4c2ae65059cf788060844a42dcb601835a39c66a71c45fa0289",
-            "correct": "sha256:16ad4244dc043c9623ba43a8d02129b88db7cf2b800b9620fcb5f9cef9cee152",
-            "cheer": "sha256:662ca37215c0f8e205b8e91897076a41713fc3f8ba75ffbd6625f63c4069227d",
-            "thinking": "sha256:039ddc89f269c70032a975cf3691d223b109bfd36accb3dc80f4788a25f648c8"
+            "idle": "sha256:25c2e3f2e8650eb42a5d8efe8825662a3c8d7be1fea5258becfa67bef7804627",
+            "correct": "sha256:7413d70a4fa5ae4dacc7ba938528fa8a1c6761d0ee7a8a7d5879b7a60f42a189",
+            "cheer": "sha256:e84aefa8255f59766f86a380561ff9ca2f4f74547ac5194e66f9897106cc8075",
+            "thinking": "sha256:5c0a7bd30a3df2c5471d9c74e776a1b012f93351cb2fe285f6340bc1af108ea4"
           }
         }
       ],
-      "approvalStatus": "blocked",
-      "blockedReason": "photoshop-comparison-required"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "white-loose-socks",
+        "pink-sneakers"
+      ]
     },
     {
       "id": "navy-dress",
@@ -613,18 +623,31 @@
       "id": "white-loose-socks",
       "slot": "legwear",
       "label": "白色堆堆袜",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": false,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "legwear",
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/white-loose-socks/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/white-loose-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:b22737ba588ec9a1463caf897986530b5cb8ba9d3487bfbfd7e6d9d4dc7934a1",
+          "poseContentHashes": {
+            "idle": "sha256:c702711ee41f621ce0a8860166c52595b3c3ccafa2a54fd593f16ea8c4f94433",
+            "correct": "sha256:079b2b021afda2d5ee52b1430c0d3f6de268a288e21fb286c003a2bba7ea2d01",
+            "cheer": "sha256:604ec093ec2fc1ab8a0261474175354337b69dca95d6bd5fc1672d6dad5982fd",
+            "thinking": "sha256:7419a699a005abe9f625d706f305d3c85c67f1328f7aadc940eb694dc5e9df20"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "plaid-skirt",
+        "pink-sneakers"
+      ]
     },
     {
       "id": "dark-tights-white-socks",
@@ -754,7 +777,7 @@
       "slot": "shoes",
       "label": "粉色球鞋",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": false,
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "shoes",
@@ -762,17 +785,22 @@
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/shoes/pink-sneakers/q-companion-{pose}.png",
-          "contentHash": "sha256:191588e97cacd020145ade41de3282303041c83bbab198a02edac6019b00fa56",
+          "contentHash": "sha256:27a6ce6dd6cb0dd4cedfdea9336178b70f663fec71bb0ef7556a77d359930c74",
           "poseContentHashes": {
-            "idle": "sha256:0b8aa730a9c0bcf63b07b5368cd789818524e676b578e2c238946e2549e8c369",
-            "correct": "sha256:760b5de01533440883457c95e13ce4d39b71552b59f657d9cd2850df148cac2b",
-            "cheer": "sha256:b0686be2860b686f8e3094d9f7d89b110382dcf5d50d0582156cf74e45fe163f",
-            "thinking": "sha256:588d0dc3a8da0267b190213d2e22d800000b5350697cc2f0b6b0f131729ae663"
+            "idle": "sha256:5709a091ea3294de45657babd2b22c13dd53fc4b8f1ece0f37114680bd8cb26c",
+            "correct": "sha256:8fc6e7c1685ec250cea853754dff2d80d018e6158f5f73d3679b0e3a767389c5",
+            "cheer": "sha256:8cb99e3254756c561e93d7e5c2ae63b32a1f6ee1b5081e62330fac9330e90429",
+            "thinking": "sha256:a0a3da23a0a9194b4704de2bf635e71b9cd914269a6b03ea8b7731d1350f8bb7"
           }
         }
       ],
-      "approvalStatus": "blocked",
-      "blockedReason": "photoshop-comparison-required"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "plaid-skirt",
+        "white-loose-socks"
+      ]
     },
     {
       "id": "loafers",
