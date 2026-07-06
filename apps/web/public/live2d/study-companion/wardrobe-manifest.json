@@ -368,18 +368,31 @@
       "id": "retro-gym-sport",
       "slot": "top",
       "label": "复古运动服",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": false,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "top",
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-{pose}.png",
+          "contentHash": "sha256:e9b44a191bad651e987ca086128dcad568c633a1ec1052f55d430b6666306a1d",
+          "poseContentHashes": {
+            "idle": "sha256:e9b44a191bad651e987ca086128dcad568c633a1ec1052f55d430b6666306a1d",
+            "correct": "sha256:b64663f5a210b8fabc73b8da71ce5463fdc3467b70fbb5fc886bedbed717eb1f",
+            "cheer": "sha256:e7fd5074fd792e0327383b54b6ec04c065f5809a32bc96ed7328e13a6d33b008",
+            "thinking": "sha256:d70cfc18fe027e143e08be8271a40653b2248478c5beaf6034a6f0892b754f93"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-shorts",
+        "navy-stripe-sport-socks",
+        "red-gym-shoes"
+      ]
     },
     {
       "id": "cat-chef",
@@ -599,6 +612,36 @@
       ]
     },
     {
+      "id": "retro-gym-shorts",
+      "slot": "bottom",
+      "label": "深蓝运动短裤",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "parts": [
+        {
+          "id": "bottom",
+          "drawOrder": 600,
+          "anchorSetId": "bottom-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-{pose}.png",
+          "contentHash": "sha256:d481d7df7c832f49c14cf0669ff907c035cb64fe589fb0a238bfe475707fc306",
+          "poseContentHashes": {
+            "idle": "sha256:d481d7df7c832f49c14cf0669ff907c035cb64fe589fb0a238bfe475707fc306",
+            "correct": "sha256:d859c690722f3c57ed3f9027dc38ef12a4e5a6e5ac91505190c27af76f3f4433",
+            "cheer": "sha256:e3115932a58fb3dd48d9e1e9e85e076f02e566351cf9126c007b563a71747299",
+            "thinking": "sha256:b360cf33ef223a55cff20995275df9f438f91bf7ca7f1631c1c4be5201a770c2"
+          }
+        }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-sport",
+        "navy-stripe-sport-socks",
+        "red-gym-shoes"
+      ]
+    },
+    {
       "id": "chef-apron-skirt",
       "slot": "bottom",
       "label": "厨娘围裙裙",
@@ -745,6 +788,36 @@
         "school-q",
         "sport-buruma",
         "uwabaki"
+      ]
+    },
+    {
+      "id": "navy-stripe-sport-socks",
+      "slot": "legwear",
+      "label": "蓝边运动长袜",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "parts": [
+        {
+          "id": "legwear",
+          "drawOrder": 300,
+          "anchorSetId": "legwear-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:6033d5d030d7c191abfeef27ec3322e87f3ac122e68e1ffa38fa976aa5c686ed",
+          "poseContentHashes": {
+            "idle": "sha256:6033d5d030d7c191abfeef27ec3322e87f3ac122e68e1ffa38fa976aa5c686ed",
+            "correct": "sha256:5247e796c8a5ce2bd7b3987ec56f83339257394599abc8ee79fa628472521b20",
+            "cheer": "sha256:08df2bf418e5feef61bd4ac489a40a154b0d45bbcec75613d62170571bf9a899",
+            "thinking": "sha256:0ceb3babf0b15c1ae36816030078c698ff000f89df6ce3f4be556c92aeb6b4ec"
+          }
+        }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-sport",
+        "retro-gym-shorts",
+        "red-gym-shoes"
       ]
     },
     {
@@ -919,6 +992,36 @@
         "school-q",
         "sport-buruma",
         "white-sport-socks"
+      ]
+    },
+    {
+      "id": "red-gym-shoes",
+      "slot": "shoes",
+      "label": "红白运动鞋",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "parts": [
+        {
+          "id": "shoes",
+          "drawOrder": 700,
+          "anchorSetId": "shoes-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/red-gym-shoes/q-companion-{pose}.png",
+          "contentHash": "sha256:5ce79e35775936aef3f49fc25b50df40cfad1e73709cb363b29ffb444aa6108e",
+          "poseContentHashes": {
+            "idle": "sha256:5ce79e35775936aef3f49fc25b50df40cfad1e73709cb363b29ffb444aa6108e",
+            "correct": "sha256:43f82bbccc265005ef64b2649e8176755a4c41c59e97b1d318f2f988e00b03bf",
+            "cheer": "sha256:554f9e49f6f7d433f4e4876ef5ec8fbf15b27f0e86a1e137a3ad1721c40ac979",
+            "thinking": "sha256:96413a9e3e60cff8e1d7124fffa776c4a6d76f8d86221a5630adb10444d9287a"
+          }
+        }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-sport",
+        "retro-gym-shorts",
+        "navy-stripe-sport-socks"
       ]
     },
     {
