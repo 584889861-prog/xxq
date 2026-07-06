@@ -39,6 +39,7 @@ export type WardrobeItemDefinition = {
   sourceMode: WardrobeSourceMode;
   approvalStatus: WardrobeApprovalStatus;
   approvedForMixAndMatch: boolean;
+  baseImagePattern?: string;
   blockedReason?: string;
   requires?: readonly string[];
   conflicts?: readonly string[];

@@ -10,6 +10,7 @@ import {
   type CompanionWardrobePanelSlot as ManifestWardrobePanelSlot,
 } from './live2d-companion/CompanionWardrobePanel';
 import {
+  applyWardrobeSelectionChange,
   type WardrobeSelectionCompatibilityConflict,
   type WardrobeSelectionCompatibilityRule,
 } from './live2d-companion/wardrobe/compatibility';
@@ -847,13 +848,22 @@ export function Live2DStudyCompanion({
     && companionManifestRenderPlan !== null;
   const companionManifestPreloadImagePaths = useMemo(
     () =>
-      wardrobeManifest && shouldUseManifestWardrobeRenderPlan
-        ? createWardrobePreloadQueue({
-          currentPose: companionPose,
-          imagePatterns: createCompanionWardrobeManifestImagePatterns(wardrobeManifest, selectedWardrobe),
-        })
+      wardrobeManifest && shouldUseManifestWardrobeRenderPlan && companionManifestRenderPlan
+        ? Array.from(new Set([
+          ...companionManifestRenderPlan.layers.map((layer) => layer.imagePath),
+          ...createWardrobePreloadQueue({
+            currentPose: companionPose,
+            imagePatterns: createCompanionWardrobeManifestImagePatterns(wardrobeManifest, selectedWardrobe),
+          }),
+        ]))
         : [],
-    [companionPose, selectedWardrobe, shouldUseManifestWardrobeRenderPlan, wardrobeManifest],
+    [
+      companionManifestRenderPlan,
+      companionPose,
+      selectedWardrobe,
+      shouldUseManifestWardrobeRenderPlan,
+      wardrobeManifest,
+    ],
   );
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
@@ -1204,12 +1214,31 @@ export function Live2DStudyCompanion({
     }
 
     setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
-    setSelectedWardrobe((currentSelection) => createNextWardrobeSelectionFromPanelSlots({
-      currentSelection,
-      slotId,
-      optionId,
-      panelSlots: companionWardrobePanelSlots,
-    }));
+    setSelectedWardrobe((currentSelection) => {
+      const selectableSelection = createNextWardrobeSelectionFromPanelSlots({
+        currentSelection,
+        slotId,
+        optionId,
+        panelSlots: companionWardrobePanelSlots,
+      });
+      if (selectableSelection === currentSelection) {
+        return currentSelection;
+      }
+
+      const compatibilitySelectionResult = applyWardrobeSelectionChange({
+        currentSelection,
+        changedSlot: slotId,
+        changedItemId: optionId,
+        itemRules: companionWardrobeCompatibilityRules,
+      });
+      return createCompanionWardrobeRequiredSelection({
+        manifest: wardrobeManifest,
+        selection: {
+          ...currentSelection,
+          ...compatibilitySelectionResult.selection,
+        },
+      });
+    });
   }
 
   function handleWardrobePanelSlotChange(slotId: string, optionId: string): void {
@@ -1319,6 +1348,7 @@ export function Live2DStudyCompanion({
               <CompanionManifestLayeredAvatar renderPlan={companionManifestRenderPlan} />
             ) : selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
               <img
+                className="live2dStudyCompanionStaticImage"
                 key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
                 src={companionImagePath}
                 alt={COMPANION_IMAGE_ALT}
@@ -1857,6 +1887,59 @@ function createCompanionWardrobeCompatibilityRules(
       requires: item.requires,
     },
   ]));
+}
+
+function createCompanionWardrobeRequiredSelection({
+  manifest,
+  selection,
+}: {
+  manifest: WardrobeManifest | null;
+  selection: CompanionWardrobeSelection;
+}): CompanionWardrobeSelection {
+  if (!manifest) {
+    return selection;
+  }
+
+  const itemById = new Map(manifest.items.map((item) => [item.id, item]));
+  const nextSelection = { ...selection };
+  const visitedItemIds = new Set<string>();
+  const pendingItemIds = Object.values(nextSelection).filter((itemId) =>
+    !COMPANION_EMPTY_LAYER_OPTION_IDS.has(itemId),
+  );
+
+  for (let pendingIndex = 0; pendingIndex < pendingItemIds.length; pendingIndex += 1) {
+    const selectedItemId = pendingItemIds[pendingIndex];
+    if (!selectedItemId || visitedItemIds.has(selectedItemId)) {
+      continue;
+    }
+
+    visitedItemIds.add(selectedItemId);
+    const selectedItem = itemById.get(selectedItemId);
+    if (!selectedItem) {
+      continue;
+    }
+
+    for (const requiredItemId of selectedItem.requires ?? []) {
+      const requiredItem = itemById.get(requiredItemId);
+      if (
+        !requiredItem
+        || !isCompanionWardrobeSelectionSlotId(requiredItem.slot)
+        || !isCompanionWardrobeProductionLayerItem(requiredItem)
+      ) {
+        continue;
+      }
+
+      if (nextSelection[requiredItem.slot] !== requiredItem.id) {
+        nextSelection[requiredItem.slot] = requiredItem.id;
+      }
+
+      if (!visitedItemIds.has(requiredItem.id)) {
+        pendingItemIds.push(requiredItem.id);
+      }
+    }
+  }
+
+  return nextSelection;
 }
 
 function createCompanionWardrobeCompatibilityConflicts(

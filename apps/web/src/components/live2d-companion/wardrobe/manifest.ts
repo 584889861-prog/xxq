@@ -198,8 +198,13 @@ function validateWardrobeItem(wardrobeItem: Record<string, unknown>, itemIndex: 
     throw new Error(`wardrobe manifest items[${itemIndex}].approvedForMixAndMatch must be a boolean`);
   }
 
-  if (wardrobeItem.blockedReason !== undefined && !isNonEmptyString(wardrobeItem.blockedReason)) {
-    throw new Error(`wardrobe manifest items[${itemIndex}].blockedReason must be a string`);
+  for (const optionalItemStringProperty of ['baseImagePattern', 'blockedReason'] as const) {
+    if (
+      wardrobeItem[optionalItemStringProperty] !== undefined
+      && !isNonEmptyString(wardrobeItem[optionalItemStringProperty])
+    ) {
+      throw new Error(`wardrobe manifest items[${itemIndex}].${optionalItemStringProperty} must be a string`);
+    }
   }
 
   for (const optionalStringArrayProperty of ['requires', 'conflicts', 'replacesSlots'] as const) {
@@ -362,6 +367,7 @@ function convertLegacyWardrobeItemToRuntimeItem(legacyItem: Record<string, unkno
         ? BLOCKED_WARDROBE_STATUS
         : DRAFT_WARDROBE_STATUS,
     approvedForMixAndMatch: isApprovedProductionItem,
+    baseImagePattern: isNonEmptyString(legacyItem.baseImagePattern) ? legacyItem.baseImagePattern : undefined,
     blockedReason: isBlockedProductionPlaceholder
       ? readLegacyString(legacyItem.blockedReason, MISSING_PRODUCTION_PNG_REASON)
       : undefined,
