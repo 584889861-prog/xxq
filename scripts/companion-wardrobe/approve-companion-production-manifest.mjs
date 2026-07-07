@@ -117,6 +117,7 @@ export async function approveCompanionProductionManifest({
   manifestPath = DEFAULT_MANIFEST_PATH,
   readinessPath = DEFAULT_READINESS_PATH,
   approvalLogPath = DEFAULT_APPROVAL_LOG_PATH,
+  anchorsPath,
   itemId,
   projectRoot = PROJECT_ROOT,
 }) {
@@ -125,6 +126,12 @@ export async function approveCompanionProductionManifest({
   const resolvedApprovalLogPath = resolveProjectInputPath({ projectRoot, inputPath: approvalLogPath });
   const manifest = JSON.parse(await readFile(resolvedManifestPath, 'utf8'));
   const readinessReport = JSON.parse(await readFile(resolvedReadinessPath, 'utf8'));
+  const templateAnchors = anchorsPath
+    ? await loadTemplateAnchorsOverride({
+        anchorsPath,
+        projectRoot,
+      })
+    : undefined;
   const plan = createManifestApprovalPlan({
     manifest,
     readinessReport,
@@ -138,6 +145,7 @@ export async function approveCompanionProductionManifest({
     manifest,
     plan,
     projectRoot,
+    templateAnchors,
   });
   const updatedManifest = applyManifestApproval({
     manifest,
@@ -172,7 +180,7 @@ async function assertCurrentProductionFilesExist({ productionFiles, projectRoot 
   }
 }
 
-async function assertCurrentProductionFitPasses({ manifest, plan, projectRoot }) {
+async function assertCurrentProductionFitPasses({ manifest, plan, projectRoot, templateAnchors }) {
   const imagePaths = Object.fromEntries(
     REQUIRED_POSES.map((pose) => [
       pose,
@@ -187,6 +195,7 @@ async function assertCurrentProductionFitPasses({ manifest, plan, projectRoot })
     slot: plan.slot,
     imagePaths,
     projectRoot,
+    templateAnchors,
   });
 
   if (fitResult.status !== 'pass') {
@@ -334,6 +343,8 @@ function parseCliOptions(args) {
       options.readinessPath = argumentValue;
     } else if (argumentName === '--approval-log') {
       options.approvalLogPath = argumentValue;
+    } else if (argumentName === '--anchors') {
+      options.anchorsPath = argumentValue;
     } else {
       throw new Error(`unknown argument: ${argumentName}`);
     }
@@ -355,6 +366,7 @@ async function runCli() {
     manifestPath: cliOptions.manifestPath,
     readinessPath: cliOptions.readinessPath,
     approvalLogPath: cliOptions.approvalLogPath,
+    anchorsPath: cliOptions.anchorsPath,
   });
 
   console.log(JSON.stringify({
@@ -364,6 +376,21 @@ async function runCli() {
     requiredProductionPoses: plan.requiredProductionPoses,
   }, null, 2));
   process.exitCode = SUCCESS_EXIT_CODE;
+}
+
+async function loadTemplateAnchorsOverride({ anchorsPath, projectRoot }) {
+  const resolvedAnchorsPath = resolveProjectInputPath({ projectRoot, inputPath: anchorsPath });
+  const anchorsDocument = JSON.parse(await readFile(resolvedAnchorsPath, 'utf8'));
+
+  if (isPlainObject(anchorsDocument.templateAnchors)) {
+    return anchorsDocument.templateAnchors;
+  }
+
+  throw new Error('--anchors must point to a JSON file with templateAnchors');
+}
+
+function isPlainObject(value) {
+  return Object.prototype.toString.call(value) === '[object Object]';
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
