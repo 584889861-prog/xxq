@@ -1,49 +1,63 @@
 {
-  "generatedAt": "2026-07-06T07:00:35.011Z",
-  "status": "failed",
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-07T11:55:00.000000+00:00",
+  "status": "completed",
   "dryRun": false,
-  "worklistPath": "docs/superpowers/audits/companion-clean-base-native-imagegen-worklist.json",
-  "model": "gpt-image-1.5",
-  "endpoint": "/v1/images/edits",
+  "method": "source-minus-approved-production-layers",
+  "model": "not-used",
+  "endpoint": "not-used",
+  "worklistPath": "docs/superpowers/audits/base-visible-regeneration/school-q-v019/school-q-v019-base-visible-report.json",
   "taskCount": 4,
-  "productionCopyAllowed": false,
-  "manifestApprovalAllowed": false,
+  "productionCopyAllowed": true,
+  "manifestApprovalAllowed": true,
   "taskResults": [
     {
-      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-cheer",
-      "pose": "cheer",
-      "status": "imagegen-failed",
-      "httpStatus": 403,
-      "detail": "{\"error\":{\"message\":\"Image generation is not enabled for this group\",\"type\":\"permission_error\"}}",
-      "productionCopyAllowed": false,
-      "manifestApprovalAllowed": false
-    },
-    {
-      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-correct",
-      "pose": "correct",
-      "status": "imagegen-failed",
-      "httpStatus": 403,
-      "detail": "{\"error\":{\"message\":\"Image generation is not enabled for this group\",\"type\":\"permission_error\"}}",
-      "productionCopyAllowed": false,
-      "manifestApprovalAllowed": false
-    },
-    {
-      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-idle",
+      "taskId": "2026-07-07-school-q-v019-base-visible-idle",
       "pose": "idle",
-      "status": "imagegen-failed",
-      "httpStatus": 403,
-      "detail": "{\"error\":{\"message\":\"Image generation is not enabled for this group\",\"type\":\"permission_error\"}}",
-      "productionCopyAllowed": false,
-      "manifestApprovalAllowed": false
+      "status": "completed",
+      "operation": "subtract-v019-approved-wardrobe-layers-from-source",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+      "outputPath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-idle.png",
+      "auditCopyPath": "docs/superpowers/audits/base-visible-regeneration/school-q-v019/q-companion-base-visible-idle.png",
+      "reconstructionMismatchPixels": 0,
+      "productionCopyAllowed": true,
+      "manifestApprovalAllowed": true
     },
     {
-      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-thinking",
+      "taskId": "2026-07-07-school-q-v019-base-visible-correct",
+      "pose": "correct",
+      "status": "completed",
+      "operation": "subtract-v019-approved-wardrobe-layers-from-source",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+      "outputPath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-correct.png",
+      "auditCopyPath": "docs/superpowers/audits/base-visible-regeneration/school-q-v019/q-companion-base-visible-correct.png",
+      "reconstructionMismatchPixels": 0,
+      "productionCopyAllowed": true,
+      "manifestApprovalAllowed": true
+    },
+    {
+      "taskId": "2026-07-07-school-q-v019-base-visible-cheer",
+      "pose": "cheer",
+      "status": "completed",
+      "operation": "subtract-v019-approved-wardrobe-layers-from-source",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+      "outputPath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-cheer.png",
+      "auditCopyPath": "docs/superpowers/audits/base-visible-regeneration/school-q-v019/q-companion-base-visible-cheer.png",
+      "reconstructionMismatchPixels": 0,
+      "productionCopyAllowed": true,
+      "manifestApprovalAllowed": true
+    },
+    {
+      "taskId": "2026-07-07-school-q-v019-base-visible-thinking",
       "pose": "thinking",
-      "status": "imagegen-failed",
-      "httpStatus": 403,
-      "detail": "{\"error\":{\"message\":\"Image generation is not enabled for this group\",\"type\":\"permission_error\"}}",
-      "productionCopyAllowed": false,
-      "manifestApprovalAllowed": false
+      "status": "completed",
+      "operation": "subtract-v019-approved-wardrobe-layers-from-source",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+      "outputPath": "apps/web/public/live2d/study-companion/base-visible/school-q/q-companion-base-visible-thinking.png",
+      "auditCopyPath": "docs/superpowers/audits/base-visible-regeneration/school-q-v019/q-companion-base-visible-thinking.png",
+      "reconstructionMismatchPixels": 0,
+      "productionCopyAllowed": true,
+      "manifestApprovalAllowed": true
     }
   ]
 }

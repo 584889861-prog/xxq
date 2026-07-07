@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-07T06:37:24.092Z",
+  "generatedAt": "2026-07-07T12:36:44.934Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -11,13 +11,16 @@
     "blockers": []
   },
   "readyItemIds": [
+    "school-q",
+    "sport-buruma",
     "chef-apron-skirt",
+    "white-sport-socks",
+    "uwabaki",
     "yellow-cloche"
   ],
   "blockedItemIds": [
     "golden-placeholder-top",
     "pink-sailor",
-    "school-q",
     "retro-garden",
     "rabbit-sleepwear",
     "retro-gym-sport",
@@ -30,13 +33,11 @@
     "hoodie-plaid-skirt",
     "navy-dress",
     "rabbit-shorts",
-    "sport-buruma",
     "retro-gym-shorts",
     "frilled-skirt",
     "white-loose-socks",
     "dark-tights-white-socks",
     "white-short-socks",
-    "white-sport-socks",
     "navy-stripe-sport-socks",
     "yellow-mismatched-socks",
     "red-socks",
@@ -44,7 +45,6 @@
     "pink-sneakers",
     "loafers",
     "pink-slippers",
-    "uwabaki",
     "red-gym-shoes",
     "brown-boots",
     "yellow-flats",
@@ -154,39 +154,19 @@
     {
       "itemId": "school-q",
       "slot": "top",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved",
-        "imagegen-candidate-failed-hard-gate:cheer",
-        "imagegen-candidate-source-pixel-proof-missing:cheer",
-        "imagegen-candidate-production-copy-blocked:cheer",
-        "imagegen-candidate-failed-hard-gate:idle",
-        "imagegen-candidate-semantic-rejected:idle",
-        "imagegen-candidate-semantic-rejected:idle:source-pixel-preservation-failed",
-        "imagegen-candidate-semantic-rejected:idle:standalone-empty-wearable-garment",
-        "imagegen-candidate-semantic-rejected:idle:hidden-back-collar-visible",
-        "imagegen-candidate-semantic-rejected:idle:rear-sleeve-cuff-visible",
-        "imagegen-candidate-semantic-rejected:idle:sleeve-tube-interior-visible",
-        "imagegen-candidate-semantic-rejected:idle:hidden-garment-reconstruction",
-        "imagegen-candidate-semantic-rejected:idle:non-source-pixels-generated",
-        "imagegen-candidate-semantic-rejected:idle:not-pixel-preserving-extraction",
-        "imagegen-candidate-source-pixel-mismatch:idle",
-        "imagegen-candidate-source-pixel-mismatch:idle",
-        "imagegen-candidate-production-copy-blocked:idle",
-        "source-pixel-extraction-rejected-regenerate:top-school-q-v006"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "rejected",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -198,22 +178,26 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "missing",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": []
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
+        "auditItemId": "school-q",
+        "auditSlot": "top",
+        "auditItemIdMatches": true,
+        "auditSlotMatches": true
       },
       "sourcePixelExtraction": {
-        "batchId": "top-school-q-v006",
+        "batchId": "top-school-q-v019",
         "fitStatus": "pass",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "rejected-regenerate",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "rejected-regenerate",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "rejected-regenerate"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/school-q/q-companion-idle.png",
@@ -804,12 +788,10 @@
     {
       "itemId": "sport-buruma",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "source-pixel-extraction-required",
-      "blockers": [
-        "source-pixel-extraction-not-production-copy-approved:bottom-sport-buruma-fullsplit-v001"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
@@ -830,22 +812,26 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "missing",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": []
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
+        "auditItemId": "sport-buruma",
+        "auditSlot": "bottom",
+        "auditItemIdMatches": true,
+        "auditSlotMatches": true
       },
       "sourcePixelExtraction": {
-        "batchId": "bottom-sport-buruma-fullsplit-v001",
+        "batchId": "bottom-sport-buruma-v019",
         "fitStatus": "pass",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "rejected-regenerate",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "fail",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "fail"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png",
@@ -1140,12 +1126,10 @@
     {
       "itemId": "white-sport-socks",
       "slot": "legwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "source-pixel-extraction-source-anchor-missing:legwear-white-sport-socks-fullsplit-v001"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
@@ -1166,22 +1150,26 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "missing",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": []
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
+        "auditItemId": "white-sport-socks",
+        "auditSlot": "legwear",
+        "auditItemIdMatches": true,
+        "auditSlotMatches": true
       },
       "sourcePixelExtraction": {
-        "batchId": "legwear-white-sport-socks-fullsplit-v001",
-        "fitStatus": "fail",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "missing",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "fail",
+        "batchId": "legwear-white-sport-socks-v019",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
-        "sourcePixelAnchorCoverageGateStatus": "fail",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "fail"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png",
@@ -1526,22 +1514,19 @@
     {
       "itemId": "uwabaki",
       "slot": "shoes",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "source-pixel-extraction-source-anchor-missing:shoes-uwabaki-fullsplit-v001"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1553,22 +1538,26 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "missing",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": []
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
+        "auditItemId": "uwabaki",
+        "auditSlot": "shoes",
+        "auditItemIdMatches": true,
+        "auditSlotMatches": true
       },
       "sourcePixelExtraction": {
-        "batchId": "shoes-uwabaki-fullsplit-v001",
-        "fitStatus": "fail",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "missing",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "fail",
+        "batchId": "shoes-uwabaki-v019",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
-        "sourcePixelAnchorCoverageGateStatus": "fail",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "fail"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png",
