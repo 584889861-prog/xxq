@@ -697,18 +697,25 @@
       "id": "chef-apron-skirt",
       "slot": "bottom",
       "label": "厨娘围裙裙",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": false,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "bottom",
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-{pose}.png",
+          "contentHash": "sha256:d3c4b77ebfd68cea4d5b0c81907082252ba87ec738a51a3ee529f42a117f6016",
+          "poseContentHashes": {
+            "idle": "sha256:73bbdff22dd5d0c2a3554f347e37c6301607629101c87e0de3e7c8f4ce1c63a3",
+            "correct": "sha256:8e003fa1dd5b9915d12c0c23eadd19fabcea7f1086a35c36f948c218ecce9463",
+            "cheer": "sha256:52b0fa4c328bb930c2c03ce004dcb35725d7b08e524ac9353782611d7539f368",
+            "thinking": "sha256:7fc210194e1594acc91565dffc79d8a549e5df439b96ad779609c51a9eac78aa"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "approved"
     },
     {
       "id": "frilled-skirt",

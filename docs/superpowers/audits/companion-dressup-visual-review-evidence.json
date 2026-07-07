@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-05T12:55:00.000Z",
+  "generatedAt": "2026-07-07T02:21:56.029Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
-  "totalEvidenceItemCount": 30,
+  "totalEvidenceItemCount": 31,
   "contactSheet": "docs/superpowers/audits/companion-dressup-visual-contact-sheet.html",
   "requiredViewports": [
     "1920x1080",
@@ -107,6 +107,32 @@
       "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-brown-boots/photoshop-visual-decision.json",
       "photoshopFitAfterPath": null,
       "photoshopProcessedLayerDirectory": null
+    },
+    {
+      "itemId": "chef-apron-skirt",
+      "finalDecision": "pass",
+      "reviewer": "Codex Photoshop Workbench",
+      "reviewedAt": "2026-07-07T02:13:52.442Z",
+      "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/bottom-chef-apron-skirt/review/q-companion-cheer-overlay.png",
+      "browserScreenshots": {},
+      "checks": {
+        "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+      },
+      "rejectionReasons": [],
+      "notes": "Photoshop workbench decision: pass; automated pixel fit gate: pass; not a visual approval.",
+      "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-chef-apron-skirt/photoshop-visual-decision.json",
+      "photoshopFitAfterPath": null,
+      "photoshopProcessedLayerDirectory": null,
+      "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-batch.json",
+      "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-review.json",
+      "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/fit-result.json",
+      "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-chef-apron-skirt-v003/photoshop-source-pixel-workbench-validation.json"
     },
     {
       "itemId": "dark-tights-white-socks",
@@ -945,27 +971,9 @@
       "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer"
     }
   ],
-  "importedPhotoshopDecisionCount": 19,
+  "importedPhotoshopDecisionCount": 1,
   "importedPhotoshopDecisionPaths": [
-    "docs/superpowers/audits/photoshop-fit-workbench/accessory-oven-mitt/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/accessory-school-bag/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-dress/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-pleated-skirt/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/bottom-pink-skirt/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/bottom-plaid-skirt/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/bottom-rabbit-shorts/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/necklace-black-choker/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/shoes-black-mary-janes/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/shoes-brown-boots/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/shoes-loafers/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-slippers/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-sneakers/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/shoes-uwabaki/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/shoes-yellow-flats/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/top-pink-sailor/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
-    "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json"
+    "docs/superpowers/audits/photoshop-fit-workbench/bottom-chef-apron-skirt/photoshop-visual-decision.json"
   ],
   "productionIntakeItemIds": [
     "black-choker",
