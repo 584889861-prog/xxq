@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-07T02:31:02.854Z",
+  "generatedAt": "2026-07-07T03:51:05.424Z",
   "sourceQueueGeneratedAt": "2026-07-04T20:10:36.185Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 44,
-  "passItemCount": 5,
-  "rejectedRegenerateItemCount": 26,
+  "passItemCount": 6,
+  "rejectedRegenerateItemCount": 25,
   "pendingItemCount": 13,
   "productionApprovalAllowed": false,
   "items": [
@@ -1009,37 +1009,34 @@
     {
       "itemId": "school-q",
       "slot": "top",
-      "reviewId": "top-school-q-top-school-q-v006-source-pixel-visual-review",
+      "reviewId": "top-school-q-top-school-q-v007-source-pixel-visual-review",
       "label": "校园 Q 版",
       "reviewer": "Codex Source-Pixel Workbench",
-      "reviewedAt": "2026-07-05T12:57:54.671Z",
+      "reviewedAt": "2026-07-07T03:40:33.520Z",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/contact-sheet.png",
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v007/contact-sheet.png",
         "browserScreenshots": {},
         "checks": {
-          "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
-          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
-          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
-          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
-          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
-          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
-          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass",
+          "no-lower-shorts-red-band: y>=570 red pixels remain under threshold": "pass"
         },
-        "notes": "Source-pixel extraction review: top-school-q-v006 now rejected after the strict source-pose review was rerun at 24px tolerance.\nThe retained top pixels are same-coordinate source pixels, but the upstream school-q full-character source poses are visually compressed/mismatched and no longer qualify as approved production-copy inputs.\nRegenerate the four full-character school-q source poses first, then rerun source-pixel extraction from those corrected sources.",
+        "notes": "Source-pixel extraction review: top-school-q-v007 approved after source regeneration and strict lower-red rejection. Production pixels are exact same-coordinate source pixels; Photoshop contact confirms base+top alignment; semantic gate rejects bottom short red-band contamination.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
-        "photoshopSourcePixelValidationPath": null,
-        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/source-pixel-extraction-batch.json",
-        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/fit-result.json"
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/top-school-q-v007/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v007/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v007/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v007/fit-result.json"
       },
-      "status": "rejected-regenerate",
-      "finalDecision": "rejected-regenerate",
-      "blockers": [
-        "Source-pose geometry gate rerun at 24px tolerance rejects all school-q source-pose candidates.",
-        "idle maximum source-pose bbox delta is 60px; correct 72px; cheer 40px; thinking 41px.",
-        "The source-pixel layer cannot be production approved because the upstream full-character source is compressed/mismatched."
-      ],
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
       "productionApprovalAllowed": false
     },
     {
