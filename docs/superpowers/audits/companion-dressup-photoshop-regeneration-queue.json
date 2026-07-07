@@ -1,0 +1,444 @@
+{
+  "generatedAt": "2026-07-04T18:37:09.063Z",
+  "sourceEvidenceGeneratedAt": "2026-07-04T18:36:30.142Z",
+  "stateMachine": [
+    "candidate",
+    "generated",
+    "alpha-cleaned",
+    "fit-checked",
+    "visually-reviewed",
+    "production-approved",
+    "rejected-regenerate"
+  ],
+  "generatorModeStatus": {
+    "builtInImageGen": "blocked-by-generator-output-spec",
+    "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
+    "requiredUserAuthorizationForNextGeneratorPath": "explicit CLI/API fallback authorization is required before using model-native 1024 transparent PNG generation outside the built-in tool path.",
+    "probes": [
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 4,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "corner-alpha-visible",
+          "missing-alpha-channel"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "q-template-alignment-failed"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "forbidden-skin-pixels",
+          "missing-alpha-channel"
+        ]
+      }
+    ]
+  },
+  "authorizedGeneratorMode": null,
+  "totalRetryCount": 10,
+  "retryItems": [
+    {
+      "slot": "necklace",
+      "itemId": "black-choker",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/necklace-black-choker/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/necklace-black-choker/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "garment-proportion-mismatch"
+        ],
+        "cheer": [
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate -5px x 61.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "correct:photoshop transform exceeds strict visual tolerance: translate 13px x 79.5px.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "cheer:photoshop transform exceeds strict visual tolerance: translate 9px x 70.5px.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate 13.5px x 77.5px."
+      ]
+    },
+    {
+      "slot": "shoes",
+      "itemId": "brown-boots",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-brown-boots/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-brown-boots/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "garment-proportion-mismatch"
+        ],
+        "cheer": [
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 138% x 123.5294%.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 132.3024% x 121.374%.",
+        "cheer:photoshop transform exceeds strict visual tolerance: scale 131.8644% x 113.9303%.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 138% x 123.1405%."
+      ]
+    },
+    {
+      "slot": "shoes",
+      "itemId": "loafers",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-loafers/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-loafers/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "garment-proportion-mismatch"
+        ],
+        "cheer": [
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px."
+      ]
+    },
+    {
+      "slot": "top",
+      "itemId": "pink-sailor",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-pink-sailor/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-pink-sailor/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "garment-proportion-mismatch"
+        ],
+        "cheer": [
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform exceeds strict visual tolerance: translate 1px x -45.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate -48px x -16px."
+      ]
+    },
+    {
+      "slot": "shoes",
+      "itemId": "pink-slippers",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-slippers/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-slippers/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "garment-proportion-mismatch"
+        ],
+        "cheer": [
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px."
+      ]
+    },
+    {
+      "slot": "shoes",
+      "itemId": "pink-sneakers",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-sneakers/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-sneakers/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "garment-proportion-mismatch"
+        ],
+        "cheer": [
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px."
+      ]
+    },
+    {
+      "slot": "top",
+      "itemId": "retro-garden",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "body-action-fit-failed",
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch",
+          "body-action-fit-failed"
+        ],
+        "correct": [
+          "garment-proportion-mismatch",
+          "body-action-fit-failed"
+        ],
+        "cheer": [
+          "body-action-fit-failed"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch",
+          "body-action-fit-failed"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 129.304% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate -4px x -46.5px.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 133.9623% x 127.5304%.",
+        "correct:photoshop transform exceeds strict visual tolerance: translate -9px x -35px.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 138% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate -15.5px x -45.5px.",
+        "idle:body-action-fit failed: shoulder width and neckline sit above the body; sleeve openings do not wrap the idle arms.",
+        "correct:body-action-fit failed: raised-arm sleeve and shoulder seam detach from the torso; cuff floats outside the arm anchor.",
+        "cheer:body-action-fit failed: raised-left-arm sleeve is detached; neckline and bodice flatten over the chest action.",
+        "thinking:body-action-fit failed: hand-to-mouth pose is hidden by an oversized collar and sleeve; right sleeve drifts from the arm.",
+        "all:source layer is extracted from a full outfit and requires coordinate repair; regenerate native slot-only layers from exact pose base references."
+      ]
+    },
+    {
+      "slot": "top",
+      "itemId": "retro-gym-sport",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "body-action-fit-failed",
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "body-action-fit-failed",
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "body-action-fit-failed"
+        ],
+        "cheer": [
+          "body-action-fit-failed",
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "body-action-fit-failed"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "correct:body-action-fit failed: raised sleeve cuff and shoulder are detached from the character arm pose; neckline floats above the torso.",
+        "cheer:body-action-fit failed: raised sleeve and garment body are oversized and do not follow the cheer arm direction.",
+        "thinking:body-action-fit failed: hand-to-mouth sleeve opening, neckline, and right sleeve drift away from the thinking body pose.",
+        "idle:garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top without regenerating all four pose-specific layers from exact body references."
+      ]
+    },
+    {
+      "slot": "top",
+      "itemId": "school-q",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "body-action-fit-failed",
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "body-action-fit-failed",
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "body-action-fit-failed"
+        ],
+        "cheer": [
+          "body-action-fit-failed"
+        ],
+        "thinking": [
+          "body-action-fit-failed"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "cheer:body-action-fit failed: raised-left-arm sleeve remains static and detached from the cheer arm direction after Photoshop overlay.",
+        "idle:garment-proportion mismatch: shoulder width and sleeve volume remain oversized against the idle base body after Photoshop overlay.",
+        "all:Photoshop transform is review evidence only; do not promote school-q until regenerated native pose-fit transparent top layers match the exact base body actions."
+      ]
+    },
+    {
+      "slot": "shoes",
+      "itemId": "uwabaki",
+      "sourceFitFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-uwabaki/photoshop-visual-decision.json",
+      "sourceReviewFile": "docs/superpowers/audits/photoshop-fit-workbench/shoes-uwabaki/photoshop-visual-decision.json",
+      "sourceEvidenceFile": "docs/superpowers/audits/companion-dressup-visual-review-evidence.json",
+      "errorCodes": [
+        "garment-proportion-mismatch"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "garment-proportion-mismatch"
+        ],
+        "correct": [
+          "garment-proportion-mismatch"
+        ],
+        "cheer": [
+          "garment-proportion-mismatch"
+        ],
+        "thinking": [
+          "garment-proportion-mismatch"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-photoshop-pose-action-reference",
+      "rejectionReasons": [
+        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "idle:photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.",
+        "idle:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
+        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "correct:photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.",
+        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "cheer:photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.",
+        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
+        "thinking:photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.",
+        "thinking:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px."
+      ]
+    }
+  ]
+}

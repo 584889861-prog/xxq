@@ -1,0 +1,15 @@
+Use the first visible reference image in this conversation: the full-character transparent PNG of the pink-haired study companion wearing a white retro gym ringer T-shirt, navy shorts, white socks, and red shoes in the cheer pose. Treat that image as Image 1, the direct image-to-image edit target and pixel authority.
+
+Direct image-to-image edit only: remove the character/person subject from Image 1, remove all non-target wardrobe slots, and keep only the already-visible top-shirt pixels from Image 1. Change nothing else.
+
+Output requirements:
+- 1024x1024 transparent PNG, same canvas coordinates as Image 1.
+- Keep only the already-visible white retro gym ringer T-shirt top pixels from Image 1: source-visible shirt body, navy collar trim, navy sleeve cuff trim, line art, folds, alpha edge, and lighting.
+- Every kept non-transparent pixel must come from the same coordinate of Image 1.
+- Every unavailable, occluded, or removed-subject area must be transparent alpha.
+- All openings and gaps must remain transparent alpha. Runtime body art must show through these openings.
+- Do not add, repaint, recolor, smooth, reinterpret, or alter any wardrobe pixel.
+- Do not use Image 1 as a style reference. Use it only as the edit target and pixel source.
+- If exact same-coordinate source pixels cannot be preserved, return source-edit-not-supported and produce no replacement clothing.
+
+Negative constraints: body, face, skin, hair, hands, legs, shorts, socks, shoes, background, shadow, preview frame, checkerboard preview, non-source pixels, changed source pixels, filled transparent gaps, opaque background, text, watermark, crop, resize, coordinate shift, changed pose, changed camera angle.

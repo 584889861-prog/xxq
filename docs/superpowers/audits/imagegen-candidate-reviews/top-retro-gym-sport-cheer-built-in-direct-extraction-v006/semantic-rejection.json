@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-07-04T20:45:30.000+08:00",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "cheer",
+  "status": "failed-semantic-review",
+  "productionCopyAllowed": false,
+  "sourceImage": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+  "requestedWorkflow": "image-edit-visible-garment-extraction",
+  "semanticErrorCodes": [
+    "standalone-empty-shirt",
+    "hidden-garment-reconstruction",
+    "not-pixel-preserving-extraction",
+    "missing-transparent-occlusion-holes",
+    "not-source-canvas-coordinate-preserving"
+  ],
+  "visualFindings": [
+    "candidate is a newly generated empty garment product view instead of source-visible shirt pixels extracted from the worn full-outfit source",
+    "candidate invents a complete rear collar rim, sleeve tube interiors, and reverse-side fabric that are not visible on the source pose",
+    "candidate scales and recenters the shirt instead of preserving the source full-canvas coordinates",
+    "candidate fills body, neck, arm, and hair occlusion holes with imagined fabric instead of preserving transparent cutouts"
+  ],
+  "requiredNextAction": "Use deterministic source-pixel extraction or true image-to-image editing with the full-outfit source as the edit target. Remove only character subject and non-target pixels, preserve visible garment pixels unchanged, keep occluded regions transparent, and reject any candidate that invents hidden collar, sleeve, or backside garment structure."
+}

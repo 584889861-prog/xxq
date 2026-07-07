@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-school-q-v005",
+  "slot": "top",
+  "itemId": "school-q",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v005",
+  "allowedBBoxes": {
+    "idle": "236,360,786,755",
+    "correct": "276,345,786,750",
+    "cheer": "162,330,788,752",
+    "thinking": "332,350,786,752"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "236,360,786,615",
+      "236,590,370,755",
+      "620,585,786,755"
+    ],
+    "correct": [
+      "276,345,786,610",
+      "276,585,370,750",
+      "625,580,786,750"
+    ],
+    "cheer": [
+      "162,330,788,610",
+      "245,585,350,752",
+      "610,575,788,752"
+    ],
+    "thinking": [
+      "332,350,786,610",
+      "332,585,430,752",
+      "615,575,786,752"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "300,480,395,600",
+      "360,400,622,570"
+    ],
+    "correct": [
+      "276,345,372,472",
+      "382,400,610,565",
+      "600,450,635,540"
+    ],
+    "cheer": [
+      "162,330,348,505",
+      "320,340,365,395",
+      "360,348,610,585"
+    ],
+    "thinking": [
+      "332,350,646,575"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "430,430,625,555",
+      "285,520,355,705",
+      "665,520,745,710"
+    ],
+    "correct": [
+      "410,430,620,555",
+      "300,430,365,690",
+      "650,500,735,700"
+    ],
+    "cheer": [
+      "365,395,635,555",
+      "210,385,365,510",
+      "650,450,735,690"
+    ],
+    "thinking": [
+      "405,395,630,555",
+      "350,500,415,690",
+      "650,460,735,690"
+    ]
+  },
+  "includeRgbRanges": [
+    "cardigan-burgundy:90,210,25,110,35,125",
+    "cardigan-dark-warm-line:96,145,20,75,30,95",
+    "white-shirt-collar:220,255,205,255,190,255",
+    "warm-shirt-shadow:205,255,175,225,145,205"
+  ],
+  "excludeRgbRanges": [
+    "pink-hair-notebook:218,255,90,190,125,225",
+    "dark-skirt-neutral:20,95,20,90,25,110"
+  ],
+  "sourceVisibleFragmentOptionalAnchors": {
+    "top": [
+      "neck",
+      "shoulderLeft",
+      "shoulderRight",
+      "waist"
+    ]
+  },
+  "semanticAllowedSkinLikeRegions": [
+    {
+      "code": "warm-white-shirt-visible-fragment",
+      "applicableSlots": [
+        "top"
+      ],
+      "regions": {
+        "idle": "405,405,610,590",
+        "correct": "390,395,620,585",
+        "cheer": "350,345,625,590",
+        "thinking": "390,350,650,585"
+      }
+    }
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "pink-hair-or-notebook-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "pink-contamination:218,255,90,190,125,225",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "236,330,786,610",
+        "correct": "276,320,786,610",
+        "cheer": "162,300,788,610",
+        "thinking": "332,330,786,610"
+      }
+    }
+  ]
+}

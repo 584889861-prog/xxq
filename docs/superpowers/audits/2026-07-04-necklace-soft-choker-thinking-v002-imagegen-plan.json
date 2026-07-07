@@ -1,0 +1,26 @@
+{
+  "batchId": "2026-07-04-necklace-soft-choker-thinking-v002",
+  "itemId": "soft-choker",
+  "slot": "necklace",
+  "pose": "thinking",
+  "generator": "built-in image_gen",
+  "sourceThread": "019f25af-7f56-7f73-bebf-a3e02ea35efb",
+  "requiredOutput": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "alpha": "required",
+    "canvasPolicy": "full 1024x1024 untrimmed canvas; no crop, resize, padding, CSS shift, or coordinate repair",
+    "layerPolicy": "necklace choker pixels only; body, neck skin, face, hands, hair, clothing, background, frame, shadow, and text must remain transparent"
+  },
+  "promptIntent": {
+    "style": "polished anime game wardrobe layer",
+    "item": "soft rose-pink plush choker with cream edging and a small centered heart bead",
+    "poseAlignment": "thinking pose, choker around neck anchor near x=512 y=370 and kept far from the hand near the chin",
+    "negativePrompt": "no body, neck skin, face, hands, fingers, hair, glasses, clothing, text, watermark, UI, frame, shadow, full character, or mannequin"
+  },
+  "acceptanceGate": {
+    "script": "scripts/companion-wardrobe/verify-companion-wardrobe-fit.mjs",
+    "requiredDecision": "Only copy to layers-imagegen after native dimensions, alpha, transparent-corner, bbox, anchor, and forbidden-region checks pass. Never copy this probe to layers-production."
+  }
+}

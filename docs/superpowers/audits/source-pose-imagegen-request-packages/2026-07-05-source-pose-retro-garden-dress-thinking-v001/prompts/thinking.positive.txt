@@ -1,0 +1,16 @@
+source-pose wardrobe layer image-to-image edit task.
+Source outfit: retro-garden-dress.
+Pose: thinking.
+Affected future extraction items: bottom/navy-dress, headwear/yellow-cloche, legwear/white-short-socks, shoes/loafers, top/retro-garden.
+Image 1 confirmed full dressed source image and edit target: apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png.
+Image 2 baseline geometry reference: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.
+Draft output path: docs/superpowers/audits/source-pose-wardrobe-layer-candidates/retro-garden-dress/q-companion-thinking.png.
+Use Image 1 as an already-confirmed character full outfit source; do not generate a new dressed character and do not reinterpret the design.
+Perform image-to-image edit only: remove the character subject, body, skin, hair, facial features, and anatomy from the output alpha.
+keep only the clothing and accessory layer that is already visible in Image 1, including outfit pieces, trims, bags, hats, bows, shoes, and carried accessories.
+do not repaint, reinterpret, redesign, or regenerate the outfit; preserve clothing texture, pose, perspective, folds, wrinkles, seams, trims, shadows, highlights, and accessories exactly.
+Keep Image 1 canvas, camera, scale, coordinates, pose, silhouette placement, and visible wardrobe geometry unchanged; Image 2 is only a baseline geometry reference if needed.
+Do not invent hidden or rear-facing garment details: no invented back collar, back sleeve opening, rear garment panel, or backside structure.
+Erase removed character areas to transparent alpha; do not fill them with imagined fabric, anatomy, background, shadow, white, checkerboard, or mask colors.
+Output a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.
+This is a draft audit wardrobe/accessory layer candidate only, not a production asset, manifest-approved asset, CSS repair preview, Photoshop transform preview, or layers-production file.

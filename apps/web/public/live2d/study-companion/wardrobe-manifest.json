@@ -30,12 +30,12 @@
         "y": 404
       },
       "waist": {
-        "x": 512,
-        "y": 585
+        "x": 526,
+        "y": 543
       },
       "hip": {
-        "x": 512,
-        "y": 665
+        "x": 526,
+        "y": 607
       },
       "handLeft": {
         "x": 332,
@@ -54,20 +54,20 @@
         "y": 792
       },
       "ankleLeft": {
-        "x": 430,
-        "y": 920
+        "x": 456,
+        "y": 927
       },
       "ankleRight": {
-        "x": 590,
-        "y": 920
+        "x": 553,
+        "y": 928
       },
       "footLeft": {
-        "x": 425,
-        "y": 970
+        "x": 466,
+        "y": 994
       },
       "footRight": {
-        "x": 595,
-        "y": 970
+        "x": 542,
+        "y": 994
       }
     },
     "correct": {
@@ -88,12 +88,12 @@
         "y": 402
       },
       "waist": {
-        "x": 512,
-        "y": 580
+        "x": 517,
+        "y": 520
       },
       "hip": {
-        "x": 512,
-        "y": 660
+        "x": 517,
+        "y": 584
       },
       "handLeft": {
         "x": 372,
@@ -112,20 +112,20 @@
         "y": 786
       },
       "ankleLeft": {
-        "x": 432,
-        "y": 920
+        "x": 444,
+        "y": 928
       },
       "ankleRight": {
-        "x": 642,
-        "y": 910
+        "x": 546,
+        "y": 928
       },
       "footLeft": {
-        "x": 430,
-        "y": 972
+        "x": 452,
+        "y": 994
       },
       "footRight": {
-        "x": 650,
-        "y": 942
+        "x": 534,
+        "y": 994
       }
     },
     "cheer": {
@@ -146,12 +146,12 @@
         "y": 404
       },
       "waist": {
-        "x": 514,
-        "y": 582
+        "x": 504,
+        "y": 530
       },
       "hip": {
-        "x": 514,
-        "y": 662
+        "x": 504,
+        "y": 592
       },
       "handLeft": {
         "x": 258,
@@ -170,20 +170,20 @@
         "y": 754
       },
       "ankleLeft": {
-        "x": 430,
-        "y": 918
+        "x": 420,
+        "y": 907
       },
       "ankleRight": {
-        "x": 638,
-        "y": 838
+        "x": 560,
+        "y": 915
       },
       "footLeft": {
-        "x": 430,
-        "y": 970
+        "x": 418,
+        "y": 994
       },
       "footRight": {
-        "x": 654,
-        "y": 858
+        "x": 550,
+        "y": 994
       }
     },
     "thinking": {
@@ -204,12 +204,12 @@
         "y": 402
       },
       "waist": {
-        "x": 512,
-        "y": 582
+        "x": 513,
+        "y": 539
       },
       "hip": {
-        "x": 512,
-        "y": 662
+        "x": 513,
+        "y": 598
       },
       "handLeft": {
         "x": 465,
@@ -228,12 +228,12 @@
         "y": 792
       },
       "ankleLeft": {
-        "x": 455,
-        "y": 920
+        "x": 462,
+        "y": 924
       },
       "ankleRight": {
-        "x": 606,
-        "y": 918
+        "x": 552,
+        "y": 924
       },
       "footLeft": {
         "x": 455,
@@ -253,10 +253,28 @@
   ],
   "items": [
     {
+      "id": "golden-placeholder-top",
+      "slot": "top",
+      "label": "金色占位上衣",
+      "sourceMode": "production-png",
+      "approvalStatus": "blocked",
+      "approvedForMixAndMatch": false,
+      "blockedReason": "missing-production-png",
+      "parts": [
+        {
+          "id": "top",
+          "drawOrder": 500,
+          "anchorSetId": "top-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-{pose}.png"
+        }
+      ]
+    },
+    {
       "id": "pink-sailor",
       "slot": "top",
       "label": "粉白水手",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -264,15 +282,29 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/pink-sailor/q-companion-{pose}.png",
+          "contentHash": "sha256:0a0b7e2952727857a7d8912442ba0377ea3b1ee7c425556ad31d770e09652787",
+          "poseContentHashes": {
+            "idle": "sha256:fa250737726011170654fb6eb9e07aefe7d86ee9819702de12e7eb0d7cf27221",
+            "correct": "sha256:7664f4ea33d4062fd899d5d091e7cc72a9938f5a65e33e24fe60067ba2918bba",
+            "cheer": "sha256:eb43d916a1048ac5568da3557293d7f05ad2d89aa44e05a040d901f886a8393f",
+            "thinking": "sha256:d93129c71c3c1e705291754e66bc2bced9afbe2d5d1e2df71587235eaec748d2"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "plaid-skirt",
+        "white-loose-socks",
+        "pink-sneakers"
       ]
     },
     {
       "id": "school-q",
       "slot": "top",
       "label": "校园 Q 版",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -280,8 +312,22 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/school-q/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/school-q/q-companion-{pose}.png",
+          "contentHash": "sha256:d1590a389a982ad142126816ddf5ef402686f439118b3535b406e1cdbb68c74e",
+          "poseContentHashes": {
+            "idle": "sha256:745051c0ea24bf20dad4858c4c01b12a42d8da6a267fbd706f516f2f8a1503ae",
+            "correct": "sha256:b8fde773e98acbbb82746ac1a8c3e71c9287f009bd980f606ed949c62c388bdb",
+            "cheer": "sha256:3dfceded7a10c453d096818f5e3afdaf4f95955433a891d88bca54745661763b",
+            "thinking": "sha256:861fac08d495a2a9481d30dd59a44d41a1226b47460efc88c88fe7a02975c97c"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/school-q/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "sport-buruma",
+        "white-sport-socks",
+        "uwabaki"
       ]
     },
     {
@@ -289,7 +335,7 @@
       "slot": "top",
       "label": "复古园游会",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "top",
@@ -298,14 +344,15 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/top/retro-garden/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "rabbit-sleepwear",
       "slot": "top",
       "label": "兔耳睡衣",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "top",
@@ -314,13 +361,14 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "retro-gym-sport",
       "slot": "top",
       "label": "复古运动服",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -328,8 +376,22 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/retro-gym-sport/q-companion-{pose}.png",
+          "contentHash": "sha256:30217567eb8bcc83c7c3c76b541cf25166be68e40f12f89bee5dbe8ead8484a0",
+          "poseContentHashes": {
+            "idle": "sha256:e9b44a191bad651e987ca086128dcad568c633a1ec1052f55d430b6666306a1d",
+            "correct": "sha256:b64663f5a210b8fabc73b8da71ce5463fdc3467b70fbb5fc886bedbed717eb1f",
+            "cheer": "sha256:e7fd5074fd792e0327383b54b6ec04c065f5809a32bc96ed7328e13a6d33b008",
+            "thinking": "sha256:d70cfc18fe027e143e08be8271a40653b2248478c5beaf6034a6f0892b754f93"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-shorts",
+        "navy-stripe-sport-socks",
+        "red-gym-shoes"
       ]
     },
     {
@@ -337,7 +399,7 @@
       "slot": "top",
       "label": "猫耳厨娘",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "top",
@@ -346,13 +408,14 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "hoodie-backpack",
       "slot": "top",
       "label": "卫衣书包",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -360,15 +423,30 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/hoodie-backpack/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/hoodie-backpack/q-companion-{pose}.png",
+          "contentHash": "sha256:ded7b1331c2012e7d1f4c110dfea956f000d1fc02f4b897f4440c305bc4b325e",
+          "poseContentHashes": {
+            "idle": "sha256:45ccac76e16905364ce57ead4d6e26f4f9217234340ce5db06d4cef304cf4e9f",
+            "correct": "sha256:76acfa085d426fbeb33b9561a6a785f9d1465c12ec7d2f9a11294d8dcf2a4fac",
+            "cheer": "sha256:9240cc6586f7c016d023123a3a76c20e4882dc904bd96c6c3e90cb9e5d95c56b",
+            "thinking": "sha256:8b9419ca8cd9f4b5cc608a3a636440e42745e7a2818fdabfcfd4d2b23eca1da3"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/hoodie-backpack/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "hoodie-plaid-skirt",
+        "red-socks",
+        "brown-boots",
+        "hoodie-school-bag"
       ]
     },
     {
       "id": "white-lolita",
       "slot": "top",
       "label": "白色洛丽塔",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -376,47 +454,79 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/white-lolita/q-companion-{pose}.png",
+          "contentHash": "sha256:ada5650df847c3764b42de5aac1ffa0d7fba32bd2ee04cc01a1f4bf6ec027b14",
+          "poseContentHashes": {
+            "idle": "sha256:3f9cb0c6a4f21d9ad5ac9b9c889e9c14e7f91ce086431da7023ea46477abff98",
+            "correct": "sha256:8f6ce1a7864a1ba2edcdbaf23f1e6be2015a4d6b6e43ce85b5358d70889f1ff2",
+            "cheer": "sha256:37a6a3ab0c140bd856ee9514e268405f87ae4b16e93afdd203b2a1de958ec656",
+            "thinking": "sha256:c8f886b3ef942ec06175c70215f3f0af094338f7d2bf91dd3581684cbaf28673"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "frilled-skirt",
+        "white-pantyhose",
+        "black-mary-janes"
       ]
     },
     {
       "id": "navy-pleated-skirt",
       "slot": "bottom",
       "label": "藏蓝百褶裙",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvalStatus": "blocked",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "bottom",
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/navy-pleated-skirt/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/navy-pleated-skirt/q-companion-{pose}.png",
+          "poseContentHashes": {
+            "idle": "sha256:ab2c9ca010cdfa59c0b5de3411c98dcb252c3f536c1c864031208b8802781b1d",
+            "correct": "sha256:ac6fce1c225e5269701d64cc640b34e9a4bdea92fe0624bb8914f1af27705f1c",
+            "cheer": "sha256:6b1de93738039e35c46fcb948e70f99b4c30a94f3f6295ba7f2043a11da0b97e",
+            "thinking": "sha256:e1be0591c271fdd234d02410307202cc391a938c746644899ed15d08ce538002"
+          },
+          "contentHash": "sha256:469aa21056f104a0ee0fb23f445f3f105188a3c423b9787753ba0ce04d1a66db"
         }
-      ]
+      ],
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "pink-skirt",
       "slot": "bottom",
       "label": "粉色短裙",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "bottom",
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/pink-skirt/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/pink-skirt/q-companion-{pose}.png",
+          "contentHash": "sha256:3eace205caf46f200562c143368f4acf594d8a02241b4c9cf589b9634ebd9f39",
+          "poseContentHashes": {
+            "idle": "sha256:2190af065e0827bb9160759e01e72f7bbf5516cf86cd78a85b44acb22b9db4c5",
+            "correct": "sha256:6201eaf2929f0215315e6b9f7f4a8033ca33a2e0827b5d7e926050e763cccaf2",
+            "cheer": "sha256:62d27fe29903a39fd631d33c3158b193e862fbc314db3e77962e41480eb13d79",
+            "thinking": "sha256:ab998c62ed4976a4da2c3ced89b04350ed43a204cbc4afc544a6e14556d65b47"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "plaid-skirt",
       "slot": "bottom",
       "label": "格纹短裙",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -424,47 +534,110 @@
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/plaid-skirt/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/plaid-skirt/q-companion-{pose}.png",
+          "contentHash": "sha256:56821b96e27d8197b8a55b9cd9af3355c61df6bb718a6566d9b60399edc3eb14",
+          "poseContentHashes": {
+            "idle": "sha256:25c2e3f2e8650eb42a5d8efe8825662a3c8d7be1fea5258becfa67bef7804627",
+            "correct": "sha256:7413d70a4fa5ae4dacc7ba938528fa8a1c6761d0ee7a8a7d5879b7a60f42a189",
+            "cheer": "sha256:e84aefa8255f59766f86a380561ff9ca2f4f74547ac5194e66f9897106cc8075",
+            "thinking": "sha256:5c0a7bd30a3df2c5471d9c74e776a1b012f93351cb2fe285f6340bc1af108ea4"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "white-loose-socks",
+        "pink-sneakers"
+      ]
+    },
+    {
+      "id": "hoodie-plaid-skirt",
+      "slot": "bottom",
+      "label": "红格纹短裙",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "parts": [
+        {
+          "id": "bottom",
+          "drawOrder": 600,
+          "anchorSetId": "bottom-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/hoodie-plaid-skirt/q-companion-{pose}.png",
+          "contentHash": "sha256:a0677909f2541e5b3eab7df863b6b397bb65cfbd32a00bba55a5497fd6da4afb",
+          "poseContentHashes": {
+            "idle": "sha256:c2791480647ef044efd1ae04265ea4a27d6c9342b9bc53446efbffa808c03bd3",
+            "correct": "sha256:9abf0a5e74e9abc7c7da09ce3397e1572cb99ec152a7d097440eebdf7ef17032",
+            "cheer": "sha256:877f687378faf3c6fd7fc207a184f1d583d4253b8d796008c88ad6c02f4ffcd8",
+            "thinking": "sha256:676c6540d7b959285716df06d7510ee810a6bad501ecaa6f9e59d31e4453edb3"
+          }
+        }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/hoodie-backpack/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "hoodie-backpack",
+        "red-socks",
+        "brown-boots",
+        "hoodie-school-bag"
       ]
     },
     {
       "id": "navy-dress",
       "slot": "bottom",
       "label": "深蓝连衣裙",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "bottom",
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/navy-dress/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/navy-dress/q-companion-{pose}.png",
+          "contentHash": "sha256:ed49c46f7072ceee221ee7dc382a26dd6f734f88e458b273af2bdda84db90b68",
+          "poseContentHashes": {
+            "idle": "sha256:a294858958c94ab4c2236e5ca2c75e0d7701a331c24a975a7ba3430478bd1724",
+            "correct": "sha256:3b0800f51150a2a1c0f1fa63712c6ce4d62ad9ab2e6bae60a0f0bbf28872ab96",
+            "cheer": "sha256:d08ce9b8fb3f2afe12f432d91672d03a5074917fe811654d892c699396215455",
+            "thinking": "sha256:43985cd74175a1777564b50e2529069f65ae9ca4c287dffdc4487d57fcf6fda7"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "rabbit-shorts",
       "slot": "bottom",
       "label": "粉色睡裤",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "bottom",
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/rabbit-shorts/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/rabbit-shorts/q-companion-{pose}.png",
+          "contentHash": "sha256:c40fffae0a3182c39f55c6d45effea91ff589503d4e96dfc553c14df1141df91",
+          "poseContentHashes": {
+            "idle": "sha256:ddc8811b2fe2939495eea8170b432757455a2af89011ad90a880c83c2aacacb3",
+            "correct": "sha256:9dfc28cb4f722b98c7ddaf92c08b2d1dd5d91804d000dad2e7c5f22fe8fefa91",
+            "cheer": "sha256:b89f9f921c717786efd0da9361cebe46c89413bc0b4fc7fddab627db5e60b57b",
+            "thinking": "sha256:97a3e74ab7d8ed1ac918636710a4b32453bb0ea6d3a54e03e76bdd6bc9cc8e52"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "sport-buruma",
       "slot": "bottom",
       "label": "复古运动短裤",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -472,8 +645,52 @@
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/sport-buruma/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png",
+          "contentHash": "sha256:abe5059a0bcfe6b060df1dd95132b0a27848d925d3579740930a7216aedcf468",
+          "poseContentHashes": {
+            "idle": "sha256:881ec9b5cea975f6be613a7547fab58d1969a9b2d7bdbee6bf0fb12d29e3718f",
+            "correct": "sha256:7ecc7305c262a4a7ea4b20364149b42d0d60d8c62b9ae70972106e69aa9e6271",
+            "cheer": "sha256:d85941c5fe7a47114323cd08514179c0d11fa9b37a692af0cef95a1526e234cf",
+            "thinking": "sha256:b979f627ac024fcb4ed3eed5775b452a3df2fa1ccce8d369c3f9f1f30187e4c5"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/school-q/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "school-q",
+        "white-sport-socks",
+        "uwabaki"
+      ]
+    },
+    {
+      "id": "retro-gym-shorts",
+      "slot": "bottom",
+      "label": "深蓝运动短裤",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "parts": [
+        {
+          "id": "bottom",
+          "drawOrder": 600,
+          "anchorSetId": "bottom-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-{pose}.png",
+          "contentHash": "sha256:dfa44187e1f783fafc01e32e1fdd8a9839951aedaebf41ef15f150287c1c7fe3",
+          "poseContentHashes": {
+            "idle": "sha256:d481d7df7c832f49c14cf0669ff907c035cb64fe589fb0a238bfe475707fc306",
+            "correct": "sha256:d859c690722f3c57ed3f9027dc38ef12a4e5a6e5ac91505190c27af76f3f4433",
+            "cheer": "sha256:e3115932a58fb3dd48d9e1e9e85e076f02e566351cf9126c007b563a71747299",
+            "thinking": "sha256:b360cf33ef223a55cff20995275df9f438f91bf7ca7f1631c1c4be5201a770c2"
+          }
+        }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-sport",
+        "navy-stripe-sport-socks",
+        "red-gym-shoes"
       ]
     },
     {
@@ -481,7 +698,7 @@
       "slot": "bottom",
       "label": "厨娘围裙裙",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "bottom",
@@ -490,13 +707,14 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "frilled-skirt",
       "slot": "bottom",
       "label": "荷叶边裙",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -504,15 +722,29 @@
           "drawOrder": 600,
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-{pose}.png",
+          "contentHash": "sha256:674ad49570e53ef2d944e8ca331534df9e30f75434ad883055410335681955a7",
+          "poseContentHashes": {
+            "idle": "sha256:c1b15cbf1b7b5cf96f58c12b0dd4af0b12e373f802520ea7f64ea50a5a26019c",
+            "correct": "sha256:8a817f7cdb22680dac13663e1c38f6e9f6ba4a64692e38d82ab5f64b993a6e16",
+            "cheer": "sha256:c5108b781e0d8c33d49127c957fb1f698b476af2df85a29cfbfe0dee99c557a0",
+            "thinking": "sha256:e280fc3c9aa09abdac9abca8e921d23dc197b8d9f75f603e853cd4e65230852c"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "white-pantyhose",
+        "black-mary-janes"
       ]
     },
     {
       "id": "white-loose-socks",
       "slot": "legwear",
       "label": "白色堆堆袜",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -520,32 +752,55 @@
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/white-loose-socks/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/white-loose-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:b22737ba588ec9a1463caf897986530b5cb8ba9d3487bfbfd7e6d9d4dc7934a1",
+          "poseContentHashes": {
+            "idle": "sha256:c702711ee41f621ce0a8860166c52595b3c3ccafa2a54fd593f16ea8c4f94433",
+            "correct": "sha256:079b2b021afda2d5ee52b1430c0d3f6de268a288e21fb286c003a2bba7ea2d01",
+            "cheer": "sha256:604ec093ec2fc1ab8a0261474175354337b69dca95d6bd5fc1672d6dad5982fd",
+            "thinking": "sha256:7419a699a005abe9f625d706f305d3c85c67f1328f7aadc940eb694dc5e9df20"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "plaid-skirt",
+        "pink-sneakers"
       ]
     },
     {
       "id": "dark-tights-white-socks",
       "slot": "legwear",
       "label": "深色裤袜叠白袜",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "legwear",
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/dark-tights-white-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:793bd49e26893dd72e63b3447722e51ca8e937452f303a01dce2d278cd62123e",
+          "poseContentHashes": {
+            "idle": "sha256:5fecd44ea19fe6b3c586523bd806e294b6f0326a088fa94e217a1e4b53e324d7",
+            "correct": "sha256:d7b416590cfddeda3e442640e41b3cf52a59829b35e4ba2d3991924274dc5235",
+            "cheer": "sha256:5b0f52077941bb0d33d183f4b3d86a326ae05f040038da200f3bbfdf64e88858",
+            "thinking": "sha256:b4e6d7d63a928526f4230a1e2f24ce90c47de9717529765f5f920a2f5c1d0e5d"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "clean-base-required"
     },
     {
       "id": "white-short-socks",
       "slot": "legwear",
       "label": "白色短袜",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "legwear",
@@ -554,13 +809,15 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/white-short-socks/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "white-sport-socks",
       "slot": "legwear",
       "label": "白色运动袜",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -568,8 +825,51 @@
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/white-sport-socks/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:3158fb88a62f3dec5d2a8aceaa5a0194f1b7d7a5585e45d81d4737d57533db81",
+          "poseContentHashes": {
+            "idle": "sha256:6aab32f0139c03113ed102a52e6d6dc0bc01276e006706e9a32e17747cf31634",
+            "correct": "sha256:6cef3273da282840cbc9a8ba62db96ea8105dfa0085d731625e2aab04de34345",
+            "cheer": "sha256:04a49cd5ee696396cc6fb2f84b3a588e201aca222af5eed462af6e24a2add809",
+            "thinking": "sha256:9bae5096e297009a1c27d6b4985f59f30af5c118b4a91ca2ec0c628e787fcc16"
+          }
         }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/school-q/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "school-q",
+        "sport-buruma",
+        "uwabaki"
+      ]
+    },
+    {
+      "id": "navy-stripe-sport-socks",
+      "slot": "legwear",
+      "label": "蓝边运动长袜",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "parts": [
+        {
+          "id": "legwear",
+          "drawOrder": 300,
+          "anchorSetId": "legwear-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:61c4d088ce2778c2a3e4c605418d3fff7e3ab4d23821cee1e3efdadcea1cf7b2",
+          "poseContentHashes": {
+            "idle": "sha256:6033d5d030d7c191abfeef27ec3322e87f3ac122e68e1ffa38fa976aa5c686ed",
+            "correct": "sha256:5247e796c8a5ce2bd7b3987ec56f83339257394599abc8ee79fa628472521b20",
+            "cheer": "sha256:08df2bf418e5feef61bd4ac489a40a154b0d45bbcec75613d62170571bf9a899",
+            "thinking": "sha256:0ceb3babf0b15c1ae36816030078c698ff000f89df6ce3f4be556c92aeb6b4ec"
+          }
+        }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-sport",
+        "retro-gym-shorts",
+        "red-gym-shoes"
       ]
     },
     {
@@ -577,7 +877,7 @@
       "slot": "legwear",
       "label": "黄白错落袜",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "legwear",
@@ -586,13 +886,14 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/yellow-mismatched-socks/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "red-socks",
       "slot": "legwear",
       "label": "红色短袜",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -600,15 +901,30 @@
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/red-socks/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/red-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:1db53e2eb3e2b502e407cff01ebdc38d97a92230e2aba7bef1b6a8053000782e",
+          "poseContentHashes": {
+            "idle": "sha256:5f5f7129cf3f51a0db4bf26b39eb1dd07846af6118ddb0d2a748197239b9462a",
+            "correct": "sha256:60061812ae1b402ed32bbc488bbf60126d5c5b6e5b220112571ea9f83bbc09bd",
+            "cheer": "sha256:80c5e183e687403b9c529cc970e3e4236516db01e1b4164168bec17a7d0f72bc",
+            "thinking": "sha256:927f1bd6c9a9bdb67818f71fd19680e4fc82d82f3d48f292b69c2594754ca374"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/hoodie-backpack/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "hoodie-backpack",
+        "hoodie-plaid-skirt",
+        "brown-boots",
+        "hoodie-school-bag"
       ]
     },
     {
       "id": "white-pantyhose",
       "slot": "legwear",
       "label": "白色连裤袜",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -616,15 +932,29 @@
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/white-pantyhose/q-companion-{pose}.png",
+          "contentHash": "sha256:987dacf7a2c567a0047fbf129b5e88f5aa4e764373abe600d902ae582d16ab89",
+          "poseContentHashes": {
+            "idle": "sha256:3e5bf87b6cc83d3b7a5a41842bad6c2ab6a32449cfbe7dfc39a70e28d6a68589",
+            "correct": "sha256:cd4fa1ed2f782ef961f0ebc487c0f8ce48185fe698a74f523bdebfe7a105dae9",
+            "cheer": "sha256:e0ae02a943c138ff9d1f9af9c5c199324fecf1cb32403181d97632bcf4baeb81",
+            "thinking": "sha256:6c5eff248464b37f30232af983002588860e9661e718ef7409212016c2405ece"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "frilled-skirt",
+        "black-mary-janes"
       ]
     },
     {
       "id": "pink-sneakers",
       "slot": "shoes",
       "label": "粉色球鞋",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -632,47 +962,79 @@
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/shoes/pink-sneakers/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/pink-sneakers/q-companion-{pose}.png",
+          "contentHash": "sha256:27a6ce6dd6cb0dd4cedfdea9336178b70f663fec71bb0ef7556a77d359930c74",
+          "poseContentHashes": {
+            "idle": "sha256:5709a091ea3294de45657babd2b22c13dd53fc4b8f1ece0f37114680bd8cb26c",
+            "correct": "sha256:8fc6e7c1685ec250cea853754dff2d80d018e6158f5f73d3679b0e3a767389c5",
+            "cheer": "sha256:8cb99e3254756c561e93d7e5c2ae63b32a1f6ee1b5081e62330fac9330e90429",
+            "thinking": "sha256:a0a3da23a0a9194b4704de2bf635e71b9cd914269a6b03ea8b7731d1350f8bb7"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/street-sailor-pink/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "pink-sailor",
+        "plaid-skirt",
+        "white-loose-socks"
       ]
     },
     {
       "id": "loafers",
       "slot": "shoes",
       "label": "棕色乐福鞋",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "shoes",
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/shoes/loafers/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/loafers/q-companion-{pose}.png",
+          "contentHash": "sha256:6c30a5ecd4a6b38d8568071de4176b0a05c649cd97ba57a59d0c437a86f937ce",
+          "poseContentHashes": {
+            "idle": "sha256:623abb84a7c56342f3ce60981a68f422da3c2f20930a01c6d6d09a305f34c252",
+            "correct": "sha256:e847bd2ccb5d4505cefaaa4f6bc904fb249bd61a79db25202cfc1e4be3934548",
+            "cheer": "sha256:cd3c99da86449318bed7bc203a61819110b90fb892213c012aed0bad3f91cdbd",
+            "thinking": "sha256:cd44a7335ee34c82c0e2b868f704dd34ed377bade0a9f035188a4cac0938b6df"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "pink-slippers",
       "slot": "shoes",
       "label": "粉白拖鞋",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "shoes",
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/shoes/pink-slippers/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-{pose}.png",
+          "contentHash": "sha256:f85a2aeddd466d754f225622f5ec6a508886e876477f79d4bce97f8435873eaa",
+          "poseContentHashes": {
+            "idle": "sha256:fc62e2ac272f468a819cfb8f321b141080f70ac0e7e8fea967a0594709a8f5f4",
+            "correct": "sha256:dfe5621e0395315a91c3c5f6553e234c1856f95e27d1a1ce2379242a7bab38ed",
+            "cheer": "sha256:c1dbd5edb4b8b403b492b542751988d9e63427ad3f8088307e34be4f9a4b5456",
+            "thinking": "sha256:b59a1d341cbd4f8e95c3920f7d695d1a4bf6cfc33e30a8571d416dfc502b7725"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "uwabaki",
       "slot": "shoes",
       "label": "白色室内鞋",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -680,15 +1042,59 @@
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/shoes/uwabaki/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-{pose}.png",
+          "contentHash": "sha256:f7f8bd4b1c2c6b3140c3f915c0de376a4798a6f9878ad83f4bd08acb5a1d36dc",
+          "poseContentHashes": {
+            "idle": "sha256:3d2907d584357089cf9df4b883a07e9a9a7aff4a94cd02760b6a7bdd92c88219",
+            "correct": "sha256:b4b567f2bf68398a624b2e5649a0ae635420101f44ed2b97fd690e00da5f494d",
+            "cheer": "sha256:1f38b3ab15dd2e1d3eb9d16229bd2587a9b69636a9a2c42bb3c7e86bb28ba1bc",
+            "thinking": "sha256:575954eed965ad66af84a3abd3a2dcae5ec36f7a28a27e4e8318cf5b6f2caabb"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/school-q/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "school-q",
+        "sport-buruma",
+        "white-sport-socks"
+      ]
+    },
+    {
+      "id": "red-gym-shoes",
+      "slot": "shoes",
+      "label": "红白运动鞋",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "parts": [
+        {
+          "id": "shoes",
+          "drawOrder": 700,
+          "anchorSetId": "shoes-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/red-gym-shoes/q-companion-{pose}.png",
+          "contentHash": "sha256:20f8beb5476f1e36650591a228d8c1f95a24b027145f7dfa511173f37e6021a1",
+          "poseContentHashes": {
+            "idle": "sha256:5ce79e35775936aef3f49fc25b50df40cfad1e73709cb363b29ffb444aa6108e",
+            "correct": "sha256:43f82bbccc265005ef64b2649e8176755a4c41c59e97b1d318f2f988e00b03bf",
+            "cheer": "sha256:554f9e49f6f7d433f4e4876ef5ec8fbf15b27f0e86a1e137a3ad1721c40ac979",
+            "thinking": "sha256:96413a9e3e60cff8e1d7124fffa776c4a6d76f8d86221a5630adb10444d9287a"
+          }
+        }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/retro-gym-sport/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "retro-gym-sport",
+        "retro-gym-shorts",
+        "navy-stripe-sport-socks"
       ]
     },
     {
       "id": "brown-boots",
       "slot": "shoes",
       "label": "棕色短靴",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -696,31 +1102,57 @@
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/shoes/brown-boots/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/brown-boots/q-companion-{pose}.png",
+          "contentHash": "sha256:c59c85eb1a5c3bd7f490ed657801bd21ae3c2c931b3791eb093cf00e2cfcdd33",
+          "poseContentHashes": {
+            "idle": "sha256:bc141c7b9964e4f59b5189e0b8cf76a825dcc8c76c51f96044e1ee0235e9c7fb",
+            "correct": "sha256:b9c61fbfb23ff3ed21c89632f9f3edb32462de1e8530d9f9ff400b421f5869e8",
+            "cheer": "sha256:5f3d1803e13d46e26db912315a7934a0a01ef9a613c7e02110c961b66124ea0b",
+            "thinking": "sha256:d7f0b21fde95c7b1c5a1a4d1ecc7bd67bfb4e8a9d2ae268a0cd63151a94c40aa"
+          }
         }
+      ],
+      "approvalStatus": "approved",
+      "blockedReason": "photoshop-comparison-required",
+      "baseImagePattern": "/live2d/study-companion/base-visible/hoodie-backpack/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "hoodie-backpack",
+        "hoodie-plaid-skirt",
+        "red-socks",
+        "hoodie-school-bag"
       ]
     },
     {
       "id": "yellow-flats",
       "slot": "shoes",
       "label": "黄色圆头鞋",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "shoes",
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/shoes/yellow-flats/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-{pose}.png",
+          "contentHash": "sha256:8cc4cb26e90b33cb88b057bb8fe764d293048807b8454b895faf0a417a362e95",
+          "poseContentHashes": {
+            "idle": "sha256:f1ea9047f7c6d4d4c0a45dd15223c7903568511ee881167594c4cb20124dad9d",
+            "correct": "sha256:0ed5791b1c3b39236e465757e200043663dca026d7da40dc75dab2a99aa93442",
+            "cheer": "sha256:a0bf90e118231914c50956279a3504b7a9291e50918456b17efcc7cae0d95cce",
+            "thinking": "sha256:7016bd9a51fc95ddf2c8f74f4f0c038fe5120b10ee59c85b0a436cacca68461a"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "black-mary-janes",
       "slot": "shoes",
       "label": "黑色圆头鞋",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -728,32 +1160,54 @@
           "drawOrder": 700,
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/shoes/black-mary-janes/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-{pose}.png",
+          "contentHash": "sha256:52c80e8ad2eed44615e960d8708bfcc9384d949a1c2d11209498c70dfd454e74",
+          "poseContentHashes": {
+            "idle": "sha256:5b3accb77c4769d6e533bf0178bb5632f75bc6bed712b3a6a42af28151394b7d",
+            "correct": "sha256:7f13ce112757184ebcda09e7085cd7200cd3046bcc6f5d92c360c260dc0cfd5f",
+            "cheer": "sha256:c3e7f710739332906d366663d1d2caf5917f422a540a84645a6e8472993ec420",
+            "thinking": "sha256:ee5565c42c646b90f380d2cc1b36199e03fee8125e452fc74f9492a87e39d775"
+          }
         }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "frilled-skirt",
+        "white-pantyhose"
       ]
     },
     {
       "id": "black-choker",
       "slot": "necklace",
       "label": "黑色颈圈",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvalStatus": "blocked",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "necklace",
           "drawOrder": 1000,
           "anchorSetId": "necklace-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/necklace/black-choker/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/necklace/black-choker/q-companion-{pose}.png",
+          "poseContentHashes": {
+            "idle": "sha256:327a94f903e32cd6c68396b86b028e8ebf856ae4a6a9f9f417d8b6af6ab46a5b",
+            "correct": "sha256:4fac38e058ca6b2efb40b2409b694d671fbc7a4904e2b4f1505b2f5381f24812",
+            "cheer": "sha256:9de954b76d80abd527b8a0ca8a1cb1ebcf5b8dc37470a7d45b5299131f869f37",
+            "thinking": "sha256:93be8e84cf0f325f120bd38311d837d4be9a22ed390924091ba260dc08a0bf69"
+          },
+          "contentHash": "sha256:89213564362f10226790eb610d6d832373acee8e6deb7052f98cd9ef02f9c66b"
         }
-      ]
+      ],
+      "blockedReason": "photoshop-comparison-required"
     },
     {
       "id": "soft-choker",
       "slot": "necklace",
       "label": "软绒颈饰",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "necklace",
@@ -762,14 +1216,15 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "frilled-choker",
       "slot": "necklace",
       "label": "荷叶颈饰",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "necklace",
@@ -778,14 +1233,15 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "tiny-bracelet",
       "slot": "jewelry",
       "label": "细手链",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "jewelry",
@@ -794,30 +1250,40 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "yellow-cloche",
       "slot": "headwear",
       "label": "黄色圆帽",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "headwear",
           "drawOrder": 1100,
           "anchorSetId": "headwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-{pose}.png",
+          "contentHash": "sha256:7b3a0802800c6f535dc74d10ff4ee84dc5f97669af08e148320bdb8f4b27853d",
+          "poseContentHashes": {
+            "idle": "sha256:ccb807737b6bc80a27dcab7346d8eea4cd944a967a13130a34f7b8a9c14612df",
+            "correct": "sha256:15c05767bef66462f0af23ebc990b2cbfb10b9de4d23657d2b24499318e2e87c",
+            "cheer": "sha256:d9635588996dc6878cc0d2cb6e0c83d2da62bc67ee9a83ee6458d6ad042d2cd6",
+            "thinking": "sha256:a8769d4103fcf7af1f942d4b6369a830a22c0bf66c444d799390b0cb49086cc6"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "clean-base-required"
     },
     {
       "id": "rabbit-hood",
       "slot": "headwear",
       "label": "兔耳兜帽",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "headwear",
@@ -826,14 +1292,15 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "chef-hat",
       "slot": "headwear",
       "label": "厨娘帽",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "headwear",
@@ -842,14 +1309,15 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "frilled-headband",
       "slot": "headwear",
       "label": "荷叶边发箍",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "headwear",
@@ -858,30 +1326,40 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "red-side-bow",
       "slot": "hairAccessory",
       "label": "红色侧蝴蝶结",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "hairAccessory",
           "drawOrder": 1110,
           "anchorSetId": "hairAccessory-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-{pose}.png",
+          "contentHash": "sha256:5f0c364e1cf82b50a5999a01b3365e645793c88dfb06502f38d3ca83433ede7a",
+          "poseContentHashes": {
+            "idle": "sha256:6183d85c9ede7d19e3bf7c41869de4803fa3ce4e89c254d899f63967c9d2c5b4",
+            "correct": "sha256:3c1fa25c078d07b18cbff44c1e205d04999463190f9854f7b911d1815ec77668",
+            "cheer": "sha256:05dc4654fce92781982a4d91aeefa3e802a0255e2cc8ce548690ffa1698a94d0",
+            "thinking": "sha256:f56c4fc64e43d1480b41e5e7171beb34e48191437b5faceb15df7879f0fe8949"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "manifest-approval-required"
     },
     {
       "id": "scrunchie",
       "slot": "hairAccessory",
       "label": "粉色发圈",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "hairAccessory",
@@ -890,14 +1368,15 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "hair-flower",
       "slot": "hairAccessory",
       "label": "小花发饰",
       "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "hairAccessory",
@@ -906,13 +1385,40 @@
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-{pose}.png"
         }
-      ]
+      ],
+      "approvalStatus": "draft"
     },
     {
       "id": "school-bag",
       "slot": "accessory",
       "label": "书包",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
+      "parts": [
+        {
+          "id": "accessory",
+          "drawOrder": 200,
+          "anchorSetId": "accessory-template",
+          "maskId": "body-front",
+          "imagePattern": "/live2d/study-companion/layers-production/accessory/school-bag/q-companion-{pose}.png",
+          "contentHash": "sha256:ca4a39ec9dfb7bccd92a9f6d23fbb2a3c9bd6b0cca7423a3d9842461fa920659",
+          "poseContentHashes": {
+            "idle": "sha256:c1c4590264d81b682cef40a564cb773446f4e416cb66654772c9834121ab5f94",
+            "correct": "sha256:db130ab8e41cbc0ff189662254b7b977f21f5bc2ccf715c0c308877eaf1508d8",
+            "cheer": "sha256:58cdfd7cd6da0fc67c50b4046d38651e7c92015b903bdc83e1ec2a789af442e3",
+            "thinking": "sha256:249a129962daa2f8db162a16c6142a2706e1e0bfad6ea8d1430fa0318969658f"
+          }
+        }
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
+    },
+    {
+      "id": "hoodie-school-bag",
+      "slot": "accessory",
+      "label": "红色书包",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
       "approvedForMixAndMatch": true,
       "parts": [
         {
@@ -920,25 +1426,48 @@
           "drawOrder": 200,
           "anchorSetId": "accessory-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/accessory/school-bag/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/accessory/hoodie-school-bag/q-companion-{pose}.png",
+          "contentHash": "sha256:0c6f9abe50aec87ce11db80bf2bf484dc9d3c5e8c203d4b44c862d7a602e464d",
+          "poseContentHashes": {
+            "idle": "sha256:96a19514ff631ae4b9563dcf62cfab9829cd5de49f490fe05bc09ec4dd425f73",
+            "correct": "sha256:b0cbbd0ee6dddfbfc7e346b80e5bec4f8a7da0f9a21ecfd3a94fc177b4882a1f",
+            "cheer": "sha256:9ac4e1bfb6f48f727e2b7923be9228d162da05a13e8dd5dd48c3ec972934b40b",
+            "thinking": "sha256:8586375ffbb36d82697d489183a6c37b0e2d53194112cdff5e889f6068cd7f2d"
+          }
         }
+      ],
+      "baseImagePattern": "/live2d/study-companion/base-visible/hoodie-backpack/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "hoodie-backpack",
+        "hoodie-plaid-skirt",
+        "red-socks",
+        "brown-boots"
       ]
     },
     {
       "id": "oven-mitt",
       "slot": "accessory",
       "label": "隔热手套",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": true,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "accessory",
           "drawOrder": 1200,
           "anchorSetId": "accessory-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/accessory/oven-mitt/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-{pose}.png",
+          "contentHash": "sha256:2dd46ef371cbd47b7f5710045d7a298ff39a7c5b026d72b3918d0226ed22a30d",
+          "poseContentHashes": {
+            "idle": "sha256:2429de2ed175df1009d4b47483b8afefdd42a3ab565962cb0830a8583e6be07f",
+            "correct": "sha256:bbf40eaf2f8b6e3d4d4bc93c7e8571821a835c228d60c02c7e5e3d3c58653e5c",
+            "cheer": "sha256:5290ad583f7ad3f34f2d8bc3dfde83da4c92815a035b81024cb4124a1ad6a611",
+            "thinking": "sha256:b219e209b0f019e5f13c218cd41fb72385299e4df9cd07a4f8bc3b8d54e8e691"
+          }
         }
-      ]
+      ],
+      "approvalStatus": "blocked",
+      "blockedReason": "photoshop-comparison-required"
     }
   ]
 }

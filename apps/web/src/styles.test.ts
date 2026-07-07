@@ -6,6 +6,110 @@ import { describe, expect, it } from 'vitest';
 const stylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles.css');
 const bootLoadingStylesPath = resolve(dirname(fileURLToPath(import.meta.url)), 'styles/boot-loading.css');
 
+type CssRule = {
+  selectors: string[];
+  declarationBlock: string;
+};
+
+const cssCommentPattern = /\/\*[\s\S]*?\*\//gu;
+const cssRulePattern = /([^{}]+)\{([^{}]*)\}/gu;
+const companionLayerDataSelectorPattern = /\[data-companion-layer-(?:item|option|part|slot)(?:[^\]]*)\]/u;
+const companionLayerForbiddenProperties = new Set([
+  'z-index',
+  'transform',
+  'translate',
+  'scale',
+  'rotate',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'inset',
+  'margin',
+  'padding',
+  'width',
+  'height',
+  'object-position',
+  'filter',
+  'opacity',
+  'clip-path',
+  'mask',
+]);
+
+const splitCssSelectorList = (selectorList: string) => {
+  const selectors: string[] = [];
+  let currentSelector = '';
+  let squareBracketDepth = 0;
+  let parenthesisDepth = 0;
+
+  for (const selectorCharacter of selectorList) {
+    if (selectorCharacter === '[') {
+      squareBracketDepth += 1;
+    } else if (selectorCharacter === ']') {
+      squareBracketDepth = Math.max(0, squareBracketDepth - 1);
+    } else if (selectorCharacter === '(') {
+      parenthesisDepth += 1;
+    } else if (selectorCharacter === ')') {
+      parenthesisDepth = Math.max(0, parenthesisDepth - 1);
+    }
+
+    if (selectorCharacter === ',' && squareBracketDepth === 0 && parenthesisDepth === 0) {
+      selectors.push(currentSelector.trim());
+      currentSelector = '';
+      continue;
+    }
+
+    currentSelector += selectorCharacter;
+  }
+
+  if (currentSelector.trim()) {
+    selectors.push(currentSelector.trim());
+  }
+
+  return selectors;
+};
+
+const extractCssRules = (styles: string): CssRule[] => {
+  const stylesWithoutComments = styles.replace(cssCommentPattern, '');
+  const cssRules: CssRule[] = [];
+
+  for (const ruleMatch of stylesWithoutComments.matchAll(cssRulePattern)) {
+    const rawSelectorList = ruleMatch[1]?.trim() ?? '';
+
+    if (!rawSelectorList || rawSelectorList.startsWith('@')) {
+      continue;
+    }
+
+    cssRules.push({
+      selectors: splitCssSelectorList(rawSelectorList),
+      declarationBlock: ruleMatch[2] ?? '',
+    });
+  }
+
+  return cssRules;
+};
+
+const extractCssDeclarations = (declarationBlock: string) => {
+  const declarations = new Map<string, string>();
+
+  for (const rawDeclaration of declarationBlock.split(';')) {
+    const propertyValueSeparatorIndex = rawDeclaration.indexOf(':');
+
+    if (propertyValueSeparatorIndex < 0) {
+      continue;
+    }
+
+    const property = rawDeclaration.slice(0, propertyValueSeparatorIndex).trim().toLowerCase();
+    const value = rawDeclaration.slice(propertyValueSeparatorIndex + 1).trim().toLowerCase();
+
+    if (property) {
+      declarations.set(property, value);
+    }
+  }
+
+  return declarations;
+};
+
 describe('global styles', () => {
   it('keeps stats focus primary button text white', () => {
     const styles = readFileSync(stylesPath, 'utf8');
@@ -191,8 +295,9 @@ describe('global styles', () => {
     expect(styles).toMatch(
       /\.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*animation:\s*live2dCompanionBreath/u,
     );
-    expect(styles).toMatch(/\.live2dStudyCompanionLayeredBase\s*\{[\s\S]*object-fit:\s*contain;/u);
-    expect(styles).toMatch(/\.live2dStudyCompanionWardrobeLayer\s*\{[\s\S]*object-fit:\s*contain;/u);
+    expect(styles).toMatch(
+      /\.live2dStudyCompanionLayeredBase,\s*\.live2dStudyCompanionWardrobeLayer\s*\{[\s\S]*object-fit:\s*contain;/u,
+    );
     expect(styles).toMatch(
       /\.live2dStudyCompanionWardrobeLayer\s*\{[\s\S]*pointer-events:\s*none;/u,
     );
@@ -267,6 +372,56 @@ describe('global styles', () => {
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionActionBadge\s*\{[\s\S]*animation:\s*none;/u,
     );
+  });
+
+  it('keeps wardrobe layers generically positioned and canvas-fitted', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+    const wardrobeLayerRules = extractCssRules(styles).filter(({ selectors }) =>
+      selectors.includes('.live2dStudyCompanionWardrobeLayer'),
+    );
+
+    const hasGenericWardrobeLayerRule = wardrobeLayerRules.some(({ declarationBlock }) => {
+      const declarations = extractCssDeclarations(declarationBlock);
+
+      return (
+        declarations.get('position') === 'absolute' &&
+        declarations.get('inset') === '0' &&
+        declarations.get('object-fit') === 'contain'
+      );
+    });
+
+    expect(hasGenericWardrobeLayerRule).toBe(true);
+  });
+
+  it('rejects item option part and slot companion layer CSS fixes', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+    const forbiddenLayerFixDeclarations = extractCssRules(styles).flatMap(
+      ({ selectors, declarationBlock }) => {
+        const forbiddenProperties = Array.from(extractCssDeclarations(declarationBlock).keys()).filter(
+          (property) => companionLayerForbiddenProperties.has(property),
+        );
+
+        if (forbiddenProperties.length === 0) {
+          return [];
+        }
+
+        return selectors
+          .filter((selector) => companionLayerDataSelectorPattern.test(selector))
+          .flatMap((selector) =>
+            forbiddenProperties.map((property) => ({
+              selector,
+              property,
+            })),
+          );
+      },
+    );
+
+    expect(
+      forbiddenLayerFixDeclarations,
+      forbiddenLayerFixDeclarations
+        .map(({ selector, property }) => `${selector} uses forbidden property ${property}`)
+        .join('\n'),
+    ).toEqual([]);
   });
 
   it('keeps practice question type colors as subtle corner badges', () => {

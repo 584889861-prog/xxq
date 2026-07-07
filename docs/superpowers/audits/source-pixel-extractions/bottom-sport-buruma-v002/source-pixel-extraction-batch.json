@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-04T17:19:35.751Z",
+  "batchId": "bottom-sport-buruma-v002",
+  "slot": "bottom",
+  "itemId": "sport-buruma",
+  "partRole": "base",
+  "status": "rejected-regenerate",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/fit-result.json",
+  "fitResult": {
+    "status": "fail",
+    "slot": "bottom",
+    "checkedPoseCount": 4,
+    "errors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-cheer.png bottom layer has no visible alpha near hip",
+        "anchorName": "hip"
+      }
+    ],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-idle.png",
+        "sha256": "sha256:ea97076e8c54551155204af521fd139b057d833683bb262fdc7957a0f2ab13ca",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 18092,
+        "partialAlphaPixels": 364,
+        "visibleBBox": {
+          "minimumX": 405,
+          "minimumY": 500,
+          "maximumX": 599,
+          "maximumY": 639
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "correct": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-correct.png",
+        "sha256": "sha256:85b48c0a041efbb78e55b7e76cd934fa11fd75d7f094322daa97f6df50e176fe",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 18056,
+        "partialAlphaPixels": 569,
+        "visibleBBox": {
+          "minimumX": 404,
+          "minimumY": 500,
+          "maximumX": 597,
+          "maximumY": 639
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-cheer.png",
+        "sha256": "sha256:f9afb723e28579ad9c7f58ac717346d2657429f34d774b13e04b648689c25ea3",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 17935,
+        "partialAlphaPixels": 561,
+        "visibleBBox": {
+          "minimumX": 404,
+          "minimumY": 500,
+          "maximumX": 603,
+          "maximumY": 639
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "missing-required-anchor-coverage",
+            "message": "cheer docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-cheer.png bottom layer has no visible alpha near hip",
+            "anchorName": "hip"
+          }
+        ],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-thinking.png",
+        "sha256": "sha256:a86db8f6a8c4a9b762d7c32c3fac53fbb12917a2f5c5e936e00ce75ce7d13a1e",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 17887,
+        "partialAlphaPixels": 438,
+        "visibleBBox": {
+          "minimumX": 411,
+          "minimumY": 500,
+          "maximumX": 605,
+          "maximumY": 629
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "sourceVisibleFragmentGate": {
+    "status": "fail",
+    "fitGateStatus": "fail",
+    "optionalAnchors": [],
+    "toleratedFitErrors": [],
+    "blockingFitErrors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/layers/q-companion-cheer.png bottom layer has no visible alpha near hip",
+        "anchorName": "hip"
+      }
+    ],
+    "warnings": []
+  },
+  "semanticGate": {
+    "status": "pass",
+    "errors": [],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 0,
+        "forbiddenColorRegions": [
+          {
+            "code": "top-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 330,
+              "minimumY": 500,
+              "maximumXExclusive": 705,
+              "maximumYExclusive": 545
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shirt-white",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "correct": {
+        "skinPixelCount": 0,
+        "forbiddenColorRegions": [
+          {
+            "code": "top-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 330,
+              "minimumY": 500,
+              "maximumXExclusive": 705,
+              "maximumYExclusive": 545
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shirt-white",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "cheer": {
+        "skinPixelCount": 0,
+        "forbiddenColorRegions": [
+          {
+            "code": "top-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 330,
+              "minimumY": 500,
+              "maximumXExclusive": 705,
+              "maximumYExclusive": 545
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shirt-white",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "thinking": {
+        "skinPixelCount": 0,
+        "forbiddenColorRegions": [
+          {
+            "code": "top-slot-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 330,
+              "minimumY": 500,
+              "maximumXExclusive": 705,
+              "maximumYExclusive": 545
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shirt-white",
+            "visiblePixelCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "reviewGate": {
+    "status": "rejected-regenerate",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "decision": {
+      "status": "rejected-regenerate",
+      "sourceVisibleFragmentAllowed": false,
+      "checkedPoseCount": 4,
+      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v002/contact-sheet.png"
+    },
+    "errors": []
+  },
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noTopSlotContamination",
+    "noLegwearContamination",
+    "noBodyLineArtRemnants",
+    "noInventedHiddenFabric"
+  ],
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": false
+}

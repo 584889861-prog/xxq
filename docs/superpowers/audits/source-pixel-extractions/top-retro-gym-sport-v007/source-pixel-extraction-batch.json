@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-04T14:07:02.426Z",
+  "batchId": "top-retro-gym-sport-v007",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "partRole": "base",
+  "status": "fail",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/fit-result.json",
+  "fitResult": {
+    "status": "pass",
+    "slot": "top",
+    "checkedPoseCount": 4,
+    "errors": [],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-idle.png",
+        "sha256": "sha256:b6355aeda1affcf3ac533b69ae6cec908e04cdb1a56006bdae968aaf16248d63",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 31080,
+        "partialAlphaPixels": 606,
+        "visibleBBox": {
+          "minimumX": 392,
+          "minimumY": 330,
+          "maximumX": 629,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "correct": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-correct.png",
+        "sha256": "sha256:55de7586518d382c036328a576376ad74e2edc2cf10367db3a42ce7743d218b4",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 32274,
+        "partialAlphaPixels": 701,
+        "visibleBBox": {
+          "minimumX": 416,
+          "minimumY": 330,
+          "maximumX": 629,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-cheer.png",
+        "sha256": "sha256:8e5c67393064c376ed3201a26f4058d6df10c681fbc2ac0841b3b816fa516174",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 34622,
+        "partialAlphaPixels": 754,
+        "visibleBBox": {
+          "minimumX": 396,
+          "minimumY": 330,
+          "maximumX": 629,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/layers/q-companion-thinking.png",
+        "sha256": "sha256:3aa435721ac2070697c6591ff27f3c33c284e404ebc48ef0c54f5c35ec0d7ee6",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 30713,
+        "partialAlphaPixels": 728,
+        "visibleBBox": {
+          "minimumX": 419,
+          "minimumY": 330,
+          "maximumX": 634,
+          "maximumY": 547
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "semanticGate": {
+    "status": "fail",
+    "errors": [
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "idle",
+        "message": "idle top source-pixel extraction contains 4484 skin-colored alpha pixels"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "correct",
+        "message": "correct top source-pixel extraction contains 4298 skin-colored alpha pixels"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "cheer",
+        "message": "cheer top source-pixel extraction contains 4557 skin-colored alpha pixels"
+      },
+      {
+        "code": "non-target-skin-pixels-visible",
+        "pose": "thinking",
+        "message": "thinking top source-pixel extraction contains 4637 skin-colored alpha pixels"
+      }
+    ],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 4484,
+        "forbiddenColorRegions": []
+      },
+      "correct": {
+        "skinPixelCount": 4298,
+        "forbiddenColorRegions": []
+      },
+      "cheer": {
+        "skinPixelCount": 4557,
+        "forbiddenColorRegions": []
+      },
+      "thinking": {
+        "skinPixelCount": 4637,
+        "forbiddenColorRegions": []
+      }
+    }
+  },
+  "reviewGate": {
+    "status": "fail",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v007/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "decision": {
+      "status": "rejected-regenerate",
+      "checkedPoseCount": 0,
+      "reviewedContactSheetPath": null
+    },
+    "errors": [
+      {
+        "code": "source-pixel-review-not-approved",
+        "message": "review status must be approved-for-production-copy"
+      },
+      {
+        "code": "source-pixel-review-production-copy-not-allowed",
+        "message": "review productionCopyAllowed must be true"
+      },
+      {
+        "code": "source-pixel-review-semantic-gate-mismatch",
+        "message": "review semanticGateStatus must be pass and match current semantic status fail"
+      },
+      {
+        "code": "source-pixel-review-poses-incomplete",
+        "message": "review checkedPoses missing: idle,correct,cheer,thinking"
+      },
+      {
+        "code": "source-pixel-review-contact-sheet-missing",
+        "message": "reviewedContactSheetPath is required"
+      },
+      {
+        "code": "source-pixel-review-semantic-checks-missing",
+        "message": "review semanticChecks object is required"
+      },
+      {
+        "code": "source-pixel-review-blocking-findings-present",
+        "message": "review has 3 blocking findings"
+      }
+    ]
+  },
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": false
+}

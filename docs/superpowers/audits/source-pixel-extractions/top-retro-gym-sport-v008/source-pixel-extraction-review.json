@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-retro-gym-sport-v008",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "fail",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v008/contact-sheet.png",
+  "semanticChecks": {
+    "frontFacingTop": "blocked",
+    "noBackCollarVisible": "blocked-by-source-contamination",
+    "noBackSleeveCuffVisible": "blocked-by-source-contamination",
+    "noSkinRemnants": "fail",
+    "noBottomSlotContamination": "fail"
+  },
+  "blockingFindings": [
+    {
+      "code": "non-target-skin-pixels-visible",
+      "severity": "P1",
+      "detail": "浅肤色手臂/脖颈残片仍保留在 top 源像素层内。"
+    },
+    {
+      "code": "bottom-slot-contamination",
+      "severity": "P1",
+      "detail": "深色短裤/腰头像素进入 top 层，idle 禁区统计为 4206 像素，阈值为 8。"
+    },
+    {
+      "code": "visual-fit-not-production-ready",
+      "severity": "P1",
+      "detail": "fit gate 虽通过，但 base + layer overlay 仍能看到非目标部件污染，不能作为生产衣物层。"
+    }
+  ]
+}

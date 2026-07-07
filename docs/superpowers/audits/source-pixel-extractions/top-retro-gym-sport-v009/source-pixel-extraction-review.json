@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-retro-gym-sport-v009",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "fail",
+  "semanticGateStatus": "fail",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v009/contact-sheet.png",
+  "semanticChecks": {
+    "frontFacingTop": "blocked",
+    "noBackCollarVisible": "blocked-by-source-limits",
+    "noBackSleeveCuffVisible": "blocked-by-source-limits",
+    "noSkinRemnants": "fail",
+    "noBottomSlotContamination": "pass"
+  },
+  "blockingFindings": [
+    {
+      "code": "non-target-skin-pixels-visible",
+      "severity": "P1",
+      "detail": "深色下装污染已剔除，但四个 pose 仍有浅肤色残片。"
+    },
+    {
+      "code": "missing-required-anchor-coverage",
+      "severity": "P1",
+      "detail": "剔除下装污染后，上衣 waist 锚点覆盖缺失，说明源图中可见上衣像素不足以独立形成可混搭 top 层。"
+    },
+    {
+      "code": "source-image-unsuitable-for-source-pixel-top",
+      "severity": "P1",
+      "detail": "该 full-outfit 源图的上衣下摆被短裤/身体遮挡；若强行补下摆会违反 source-pixel preserving。"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-retro-gym-sport-v006",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "sourcePixelPreserving": true,
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v006/fit-result.json",
+  "candidateLayerDirectory": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v006/layers",
+  "blockingFindings": [
+    {
+      "code": "missing-required-anchor-coverage",
+      "finding": "All four poses fail the top fit gate because the tightened lower extraction box removes visible alpha near the waist anchor."
+    },
+    {
+      "code": "over-tightened-hem-extraction",
+      "finding": "The recipe improves lower-body contamination risk but over-crops the shirt hem, proving this batch cannot be promoted or copied to production."
+    }
+  ],
+  "nextAction": "Regenerate the source-pixel extraction recipe with a separate hem-preservation region and explicit short/bottom exclusion. Do not use CSS offsets, runtime clipping, or production copy for this batch."
+}

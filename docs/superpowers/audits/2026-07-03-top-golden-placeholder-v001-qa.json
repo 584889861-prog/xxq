@@ -1,0 +1,133 @@
+{
+  "batchId": "2026-07-03-top-golden-placeholder-v001",
+  "createdAt": "2026-07-03T20:58:36+08:00",
+  "toolMode": "built-in-image-gen-plus-local-chroma-key-removal",
+  "slot": "top",
+  "item": "golden-placeholder-top",
+  "partRole": "top",
+  "candidateCountPerPose": 1,
+  "requestedCanvas": {
+    "width": 1024,
+    "height": 1024,
+    "background": "flat #00ff00 chroma key"
+  },
+  "localPostProcess": {
+    "script": "C:/Users/admin/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py",
+    "arguments": [
+      "--auto-key border",
+      "--soft-matte",
+      "--transparent-threshold 12",
+      "--opaque-threshold 220",
+      "--despill"
+    ]
+  },
+  "paths": {
+    "rawChromaDirectory": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/raw",
+    "alphaDirectory": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/alpha",
+    "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/top/golden-placeholder/top"
+  },
+  "poses": {
+    "idle": {
+      "rawChromaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/raw/q-companion-idle-chroma.png",
+      "rawChromaSha256": "sha256:46caa8c52dd763625daa5506afa705f3cfc21687fda14b8916ff7b88b4dfc4c4",
+      "alphaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/alpha/q-companion-idle-alpha.png",
+      "alphaSha256": "sha256:3fd25e07a34d970a85e574a7f722c7e85a98fb564e4e3d5b779a5b012a74f208",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "byteSize": 1026166,
+      "transparentCornerCheck": "pass",
+      "fitMaskCheck": "fail",
+      "forbiddenMaskCheck": "fail",
+      "seamCheck": "fail",
+      "edgeCheck": "pass",
+      "reviewDecision": "rejected-regenerate",
+      "issues": [
+        "actual canvas is 1254x1254 instead of required 1024x1024",
+        "torso scale is adult fashion-catalog scale rather than the Q-version template scale",
+        "shoulder and waist alignment do not match the idle base template"
+      ]
+    },
+    "correct": {
+      "rawChromaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/raw/q-companion-correct-chroma.png",
+      "rawChromaSha256": "sha256:b2495f41840bc4d99daf3790afa704f24bff8a974983db913cefa754a484f71f",
+      "alphaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/alpha/q-companion-correct-alpha.png",
+      "alphaSha256": "sha256:eae29e49732ac11d1341c097853d50a55abe532f2563d3a5b32e621c8ca52f1d",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "byteSize": 922470,
+      "transparentCornerCheck": "pass",
+      "fitMaskCheck": "fail",
+      "forbiddenMaskCheck": "fail",
+      "seamCheck": "fail",
+      "edgeCheck": "pass",
+      "reviewDecision": "rejected-regenerate",
+      "issues": [
+        "actual canvas is 1254x1254 instead of required 1024x1024",
+        "left fist and visible skin are included in the top layer, which violates forbidden body/skin pixels",
+        "raised arm sleeve alignment does not match the correct pose base template"
+      ]
+    },
+    "cheer": {
+      "rawChromaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/raw/q-companion-cheer-chroma.png",
+      "rawChromaSha256": "sha256:0b34773bff111c5aa01d40a932771b725f91c8d21b477fd560ca4372c47f3a7c",
+      "alphaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/alpha/q-companion-cheer-alpha.png",
+      "alphaSha256": "sha256:e1375d92e562b20fd30c3eee5b68a6cd998ecc95eeaaf3f9db5d36ed84dc718b",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "byteSize": 666238,
+      "transparentCornerCheck": "pass",
+      "fitMaskCheck": "fail",
+      "forbiddenMaskCheck": "pass",
+      "seamCheck": "fail",
+      "edgeCheck": "pass",
+      "reviewDecision": "rejected-regenerate",
+      "issues": [
+        "actual canvas is 1254x1254 instead of required 1024x1024",
+        "torso and sleeve scale are too large for the Q-version template",
+        "upper-left sleeve endpoint does not align with the cheer pose hand/shoulder anchors"
+      ]
+    },
+    "thinking": {
+      "rawChromaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/raw/q-companion-thinking-chroma.png",
+      "rawChromaSha256": "sha256:eabf98c180b3cbd4c53480cd0a02686199547363eceed54fd6c66d289d098711",
+      "alphaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v001/alpha/q-companion-thinking-alpha.png",
+      "alphaSha256": "sha256:2d71dc64d9ff581ffd2b227a6aa00bd486b8899d17fe9afa6435e4c494a71031",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "byteSize": 905337,
+      "transparentCornerCheck": "pass",
+      "fitMaskCheck": "fail",
+      "forbiddenMaskCheck": "pass",
+      "seamCheck": "fail",
+      "edgeCheck": "pass",
+      "reviewDecision": "rejected-regenerate",
+      "issues": [
+        "actual canvas is 1254x1254 instead of required 1024x1024",
+        "bent-arm sleeve shape does not match the thinking pose hand-near-chin anchor",
+        "torso scale and waist shape are not aligned to the Q-version base"
+      ]
+    }
+  },
+  "crossOutfitCombinationIds": [],
+  "viewportChecks": [],
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "finalDecision": "rejected-regenerate",
+  "blockingReasons": [
+    "canvas-size-mismatch",
+    "q-template-alignment-failed",
+    "correct-pose-contains-skin"
+  ],
+  "nextBatchPromptChanges": [
+    "request a Q-version paper-doll top silhouette with shoulders roughly x430-x590 and waist x512/y585, not adult catalog proportions",
+    "add stricter ban on visible hands/fists/skin inside sleeves",
+    "ask for a smaller torso footprint occupying only the base undershirt area",
+    "consider native transparent CLI fallback or a reference-guided edit workflow before production intake"
+  ],
+  "reviewer": "Codex",
+  "reviewedAt": "2026-07-03T21:05:00+08:00"
+}

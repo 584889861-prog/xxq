@@ -1,0 +1,151 @@
+{
+  "asset": "white-lolita",
+  "status": "pass",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "renderOrder": [
+    "base",
+    "legwear",
+    "top",
+    "bottom",
+    "shoes"
+  ],
+  "sourceMatchedItems": [
+    "white-lolita",
+    "frilled-skirt",
+    "white-pantyhose",
+    "black-mary-janes"
+  ],
+  "poseResults": [
+    {
+      "pose": "idle",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+      "reconstructedPath": "docs/superpowers/audits/white-lolita-source-matched-final/idle-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/white-lolita-source-matched-final/idle-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    },
+    {
+      "pose": "correct",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+      "reconstructedPath": "docs/superpowers/audits/white-lolita-source-matched-final/correct-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/white-lolita-source-matched-final/correct-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    },
+    {
+      "pose": "cheer",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+      "reconstructedPath": "docs/superpowers/audits/white-lolita-source-matched-final/cheer-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/white-lolita-source-matched-final/cheer-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    },
+    {
+      "pose": "thinking",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
+      "reconstructedPath": "docs/superpowers/audits/white-lolita-source-matched-final/thinking-reconstructed.png",
+      "diffPath": "docs/superpowers/audits/white-lolita-source-matched-final/thinking-diff.png",
+      "diffPixels": 0,
+      "maxChannelDelta": 0,
+      "sourceTransparentCorners": true,
+      "layerTransparentCorners": {
+        "base": true,
+        "legwear": true,
+        "top": true,
+        "bottom": true,
+        "shoes": true
+      }
+    }
+  ],
+  "manifestHashResults": [
+    {
+      "itemId": "white-lolita",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "frilled-skirt",
+        "white-pantyhose",
+        "black-mary-janes"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/top/white-lolita/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    },
+    {
+      "itemId": "frilled-skirt",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "white-pantyhose",
+        "black-mary-janes"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    },
+    {
+      "itemId": "white-pantyhose",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "frilled-skirt",
+        "black-mary-janes"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/legwear/white-pantyhose/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    },
+    {
+      "itemId": "black-mary-janes",
+      "sourceMode": "production-png",
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
+      "baseImagePattern": "/live2d/study-companion/base-visible/white-lolita/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "white-lolita",
+        "frilled-skirt",
+        "white-pantyhose"
+      ],
+      "imagePattern": "/live2d/study-companion/layers-production/shoes/black-mary-janes/q-companion-{pose}.png",
+      "contentHashMatches": true,
+      "poseContentHashesMatch": true
+    }
+  ],
+  "contactSheet": "docs/superpowers/audits/white-lolita-source-matched-final/white-lolita-production-layers-contact.png",
+  "comparisonSheet": "docs/superpowers/audits/white-lolita-source-matched-final/white-lolita-production-source-vs-reconstruction.png"
+}

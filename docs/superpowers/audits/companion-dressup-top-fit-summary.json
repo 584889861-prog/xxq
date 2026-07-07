@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-07-03T13:35:22.071Z",
+  "slot": "top",
+  "passCount": 2,
+  "failCount": 7,
+  "retryQueue": [
+    "cat-chef",
+    "golden-placeholder-top",
+    "pink-sailor",
+    "rabbit-sleepwear",
+    "retro-garden",
+    "retro-gym-sport",
+    "white-lolita"
+  ],
+  "productionEligibleQueue": [
+    "hoodie-backpack",
+    "school-q"
+  ],
+  "items": [
+    {
+      "itemId": "cat-chef",
+      "status": "fail",
+      "checkedPoseCount": 4,
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ],
+      "retryRequired": true
+    },
+    {
+      "itemId": "golden-placeholder-top",
+      "status": "fail",
+      "checkedPoseCount": 4,
+      "errorCodes": [
+        "image-read-failed"
+      ],
+      "retryRequired": true
+    },
+    {
+      "itemId": "hoodie-backpack",
+      "status": "pass",
+      "checkedPoseCount": 4,
+      "errorCodes": [],
+      "retryRequired": false
+    },
+    {
+      "itemId": "pink-sailor",
+      "status": "fail",
+      "checkedPoseCount": 4,
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ],
+      "retryRequired": true
+    },
+    {
+      "itemId": "rabbit-sleepwear",
+      "status": "fail",
+      "checkedPoseCount": 4,
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "forbidden-skin-pixels"
+      ],
+      "retryRequired": true
+    },
+    {
+      "itemId": "retro-garden",
+      "status": "fail",
+      "checkedPoseCount": 4,
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "forbidden-skin-pixels"
+      ],
+      "retryRequired": true
+    },
+    {
+      "itemId": "retro-gym-sport",
+      "status": "fail",
+      "checkedPoseCount": 4,
+      "errorCodes": [
+        "forbidden-skin-pixels"
+      ],
+      "retryRequired": true
+    },
+    {
+      "itemId": "school-q",
+      "status": "pass",
+      "checkedPoseCount": 4,
+      "errorCodes": [],
+      "retryRequired": false
+    },
+    {
+      "itemId": "white-lolita",
+      "status": "fail",
+      "checkedPoseCount": 4,
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "forbidden-skin-pixels"
+      ],
+      "retryRequired": true
+    }
+  ]
+}

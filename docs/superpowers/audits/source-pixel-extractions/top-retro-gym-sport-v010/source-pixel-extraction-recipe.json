@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-retro-gym-sport-v010",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v010",
+  "profile": "retro-gym-sport-top",
+  "allowedBBoxes": {
+    "idle": "250,330,790,556",
+    "correct": "250,330,790,556",
+    "cheer": "250,330,790,556",
+    "thinking": "250,330,790,556"
+  },
+  "includeBBoxes": [
+    "390,330,635,520",
+    "340,375,455,475",
+    "570,375,700,475",
+    "430,512,598,556"
+  ],
+  "excludeBBoxes": [
+    "330,445,420,556",
+    "630,445,710,556",
+    "360,548,690,556"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "dark-bottom-contamination:0,95,0,95,35,155@360,512,690,556"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "bottom-slot-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "dark-bottom:0,95,0,95,35,155",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "360,512,690,556",
+        "correct": "360,512,690,556",
+        "cheer": "360,512,690,556",
+        "thinking": "360,512,690,556"
+      }
+    }
+  ],
+  "sourceVisibleFragmentOptionalAnchors": [
+    "waist"
+  ]
+}

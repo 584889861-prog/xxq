@@ -1,0 +1,4762 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T04:56:52.639Z",
+  "sourceMapPath": "docs/superpowers/audits/companion-dressup-outfit-extraction-source-map.json",
+  "status": "blocked-source-pose-regeneration-required",
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "summary": {
+    "queueItemCount": 23,
+    "sourceOutfitCount": 8,
+    "affectedItemCount": 43,
+    "failedItemPoseCount": 121,
+    "passItemPoseCount": 51,
+    "notInspectedItemPoseCount": 4,
+    "skippedMissingSourceOutfitItemPoseCount": 0,
+    "sourceMapPoseGeometryCompatibilityPassCount": 51,
+    "sourceMapPoseGeometryCompatibilityFailCount": 121,
+    "sourceMapPoseGeometryCompatibilityNotInspectedCount": 4,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  },
+  "generationContract": {
+    "action": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+    "outputBoundary": "draft full-character source image candidate only",
+    "sourceImageRole": "style-texture-and-outfit-identity-reference",
+    "basePoseRole": "geometry-authority-safe-neutral-opaque-base",
+    "wardrobeLayerExtractionAllowed": false,
+    "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "outputHardSpec": {
+      "width": 1024,
+      "height": 1024,
+      "pngMode": "RGBA",
+      "colorSpace": "sRGB",
+      "background": "transparent",
+      "noTrim": true,
+      "noCrop": true,
+      "noResize": true,
+      "noCoordinateShift": true
+    },
+    "safetyPolicy": {
+      "nudeOrUndressedBaseGenerationAllowed": false,
+      "allowedGeometryReferences": [
+        "neutral opaque base",
+        "opaque bodysuit reference",
+        "existing base pose art"
+      ],
+      "forbiddenOutputs": [
+        "nude body",
+        "undressed body",
+        "underwear-only body",
+        "transparent anatomy-only body",
+        "skin-detail body reference",
+        "isolated wardrobe layer",
+        "CSS repair preview"
+      ]
+    }
+  },
+  "queueItems": [
+    {
+      "sourceOutfitId": "cat-chef",
+      "pose": "cheer",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-cheer.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "oven-mitt",
+          "label": "隔热手套",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "bottom",
+          "itemId": "chef-apron-skirt",
+          "label": "厨娘围裙裙",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "chef-hat",
+          "label": "厨娘帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "yellow-mismatched-socks",
+          "label": "黄白错落袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "yellow-flats",
+          "label": "黄色圆头鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "cat-chef",
+          "label": "猫耳厨娘",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -4
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 999
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: cat-chef. Pose: cheer.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "cat-chef",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "oven-mitt",
+          "label": "隔热手套",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "bottom",
+          "itemId": "chef-apron-skirt",
+          "label": "厨娘围裙裙",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "chef-hat",
+          "label": "厨娘帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "yellow-mismatched-socks",
+          "label": "黄白错落袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "yellow-flats",
+          "label": "黄色圆头鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "cat-chef",
+          "label": "猫耳厨娘",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -8,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 15,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: cat-chef. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "cat-chef",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "oven-mitt",
+          "label": "隔热手套",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "bottom",
+          "itemId": "chef-apron-skirt",
+          "label": "厨娘围裙裙",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "chef-hat",
+          "label": "厨娘帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "yellow-mismatched-socks",
+          "label": "黄白错落袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "yellow-flats",
+          "label": "黄色圆头鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "cat-chef",
+          "label": "猫耳厨娘",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": -38,
+              "minimumY": 12,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 292,
+              "minimumY": 28,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: cat-chef. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "cheer",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-cheer.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "school-bag",
+          "label": "书包",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "bottom",
+          "itemId": "plaid-skirt",
+          "label": "格纹短裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "red-socks",
+          "label": "红色短袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "brown-boots",
+          "label": "棕色短靴",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "hoodie-backpack",
+          "label": "卫衣书包",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: hoodie-backpack. Pose: cheer.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-cheer.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "school-bag",
+          "label": "书包",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": -16,
+              "maximumX": 206,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 7,
+              "maximumX": 898,
+              "maximumY": 1010
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "bottom",
+          "itemId": "plaid-skirt",
+          "label": "格纹短裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": -16,
+              "maximumX": 206,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 7,
+              "maximumX": 898,
+              "maximumY": 1010
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "red-socks",
+          "label": "红色短袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": -16,
+              "maximumX": 206,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 7,
+              "maximumX": 898,
+              "maximumY": 1010
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "brown-boots",
+          "label": "棕色短靴",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": -16,
+              "maximumX": 206,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 7,
+              "maximumX": 898,
+              "maximumY": 1010
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "hoodie-backpack",
+          "label": "卫衣书包",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": -16,
+              "maximumX": 206,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 7,
+              "maximumX": 898,
+              "maximumY": 1010
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: hoodie-backpack. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "school-bag",
+          "label": "书包",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -16,
+              "minimumY": 16,
+              "maximumX": 174,
+              "maximumY": 11
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 314,
+              "minimumY": 32,
+              "maximumX": 856,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "bottom",
+          "itemId": "plaid-skirt",
+          "label": "格纹短裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -16,
+              "minimumY": 16,
+              "maximumX": 174,
+              "maximumY": 11
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 314,
+              "minimumY": 32,
+              "maximumX": 856,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "red-socks",
+          "label": "红色短袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -16,
+              "minimumY": 16,
+              "maximumX": 174,
+              "maximumY": 11
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 314,
+              "minimumY": 32,
+              "maximumX": 856,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "brown-boots",
+          "label": "棕色短靴",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -16,
+              "minimumY": 16,
+              "maximumX": 174,
+              "maximumY": 11
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 314,
+              "minimumY": 32,
+              "maximumX": 856,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "hoodie-backpack",
+          "label": "卫衣书包",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -16,
+              "minimumY": 16,
+              "maximumX": 174,
+              "maximumY": 11
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 314,
+              "minimumY": 32,
+              "maximumX": 856,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: hoodie-backpack. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "cheer",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-cheer.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "rabbit-shorts",
+          "label": "粉色睡裤",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "rabbit-hood",
+          "label": "兔耳兜帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "soft-choker",
+          "label": "软绒颈饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-slippers",
+          "label": "粉白拖鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "rabbit-sleepwear",
+          "label": "兔耳睡衣",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -1
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1002
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: rabbit-sleepwear. Pose: cheer.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "rabbit-shorts",
+          "label": "粉色睡裤",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "rabbit-hood",
+          "label": "兔耳兜帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "soft-choker",
+          "label": "软绒颈饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-slippers",
+          "label": "粉白拖鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "rabbit-sleepwear",
+          "label": "兔耳睡衣",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -5,
+              "maximumX": 165,
+              "maximumY": 10
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 18,
+              "maximumX": 857,
+              "maximumY": 1005
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: rabbit-sleepwear. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "rabbit-shorts",
+          "label": "粉色睡裤",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "rabbit-hood",
+          "label": "兔耳兜帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "soft-choker",
+          "label": "软绒颈饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-slippers",
+          "label": "粉白拖鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "rabbit-sleepwear",
+          "label": "兔耳睡衣",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 3,
+              "minimumY": 16,
+              "maximumX": 162,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 333,
+              "minimumY": 32,
+              "maximumX": 844,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: rabbit-sleepwear. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "retro-garden-dress",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-garden-dress/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-dress",
+          "label": "深蓝连衣裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -44,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 13
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "yellow-cloche",
+          "label": "黄色圆帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -44,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 13
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-short-socks",
+          "label": "白色短袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -44,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 13
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "loafers",
+          "label": "棕色乐福鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -44,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 13
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-garden",
+          "label": "复古园游会",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -44,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 13
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 309,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: retro-garden-dress. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "retro-garden-dress",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-garden-dress/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-dress",
+          "label": "深蓝连衣裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -9,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 321,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "yellow-cloche",
+          "label": "黄色圆帽",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -9,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 321,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-short-socks",
+          "label": "白色短袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -9,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 321,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "loafers",
+          "label": "棕色乐福鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -9,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 321,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-garden",
+          "label": "复古园游会",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -9,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 321,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: retro-garden-dress. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "cheer",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-cheer.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "sport-buruma",
+          "label": "复古运动短裤",
+          "sourceMode": "production-png",
+          "approvalStatus": "approved",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1000
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "scrunchie",
+          "label": "粉色发圈",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1000
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-sport-socks",
+          "label": "白色运动袜",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1000
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "uwabaki",
+          "label": "白色室内鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1000
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-gym-sport",
+          "label": "复古运动服",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 118,
+            "bboxDelta": {
+              "minimumX": -48,
+              "minimumY": -19,
+              "maximumX": 118,
+              "maximumY": -3
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 168,
+              "minimumY": 0,
+              "maximumX": 845,
+              "maximumY": 1000
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: retro-gym-sport. Pose: cheer.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "sport-buruma",
+          "label": "复古运动短裤",
+          "sourceMode": "production-png",
+          "approvalStatus": "approved",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -10,
+              "maximumX": 165,
+              "maximumY": 9
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 13,
+              "maximumX": 857,
+              "maximumY": 1004
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "scrunchie",
+          "label": "粉色发圈",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -10,
+              "maximumX": 165,
+              "maximumY": 9
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 13,
+              "maximumX": 857,
+              "maximumY": 1004
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-sport-socks",
+          "label": "白色运动袜",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -10,
+              "maximumX": 165,
+              "maximumY": 9
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 13,
+              "maximumX": 857,
+              "maximumY": 1004
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "uwabaki",
+          "label": "白色室内鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -10,
+              "maximumX": 165,
+              "maximumY": 9
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 13,
+              "maximumX": 857,
+              "maximumY": 1004
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-gym-sport",
+          "label": "复古运动服",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 165,
+            "bboxDelta": {
+              "minimumX": -101,
+              "minimumY": -10,
+              "maximumX": 165,
+              "maximumY": 9
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 252,
+              "minimumY": 13,
+              "maximumX": 857,
+              "maximumY": 1004
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: retro-gym-sport. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "sport-buruma",
+          "label": "复古运动短裤",
+          "sourceMode": "production-png",
+          "approvalStatus": "approved",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 14,
+              "minimumY": 9,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 344,
+              "minimumY": 25,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "scrunchie",
+          "label": "粉色发圈",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 14,
+              "minimumY": 9,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 344,
+              "minimumY": 25,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-sport-socks",
+          "label": "白色运动袜",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 14,
+              "minimumY": 9,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 344,
+              "minimumY": 25,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "uwabaki",
+          "label": "白色室内鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 14,
+              "minimumY": 9,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 344,
+              "minimumY": 25,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-gym-sport",
+          "label": "复古运动服",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 162,
+            "bboxDelta": {
+              "minimumX": 14,
+              "minimumY": 9,
+              "maximumX": 162,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 344,
+              "minimumY": 25,
+              "maximumX": 844,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: retro-gym-sport. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "cheer",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 224,
+            "bboxDelta": {
+              "minimumX": -145,
+              "minimumY": -19,
+              "maximumX": 224,
+              "maximumY": 20
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 224,
+            "bboxDelta": {
+              "minimumX": -145,
+              "minimumY": -19,
+              "maximumX": 224,
+              "maximumY": 20
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 224,
+            "bboxDelta": {
+              "minimumX": -145,
+              "minimumY": -19,
+              "maximumX": 224,
+              "maximumY": 20
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: school-q. Pose: cheer.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 282,
+            "bboxDelta": {
+              "minimumX": -282,
+              "minimumY": -23,
+              "maximumX": 259,
+              "maximumY": 28
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 282,
+            "bboxDelta": {
+              "minimumX": -282,
+              "minimumY": -23,
+              "maximumX": 259,
+              "maximumY": 28
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 282,
+            "bboxDelta": {
+              "minimumX": -282,
+              "minimumY": -23,
+              "maximumX": 259,
+              "maximumY": 28
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: school-q. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "idle",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 241,
+            "bboxDelta": {
+              "minimumX": -241,
+              "minimumY": -14,
+              "maximumX": 227,
+              "maximumY": 29
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "idle",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 241,
+            "bboxDelta": {
+              "minimumX": -241,
+              "minimumY": -14,
+              "maximumX": 227,
+              "maximumY": 29
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "idle",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 241,
+            "bboxDelta": {
+              "minimumX": -241,
+              "minimumY": -14,
+              "maximumX": 227,
+              "maximumY": 29
+            },
+            "baseVisibleBBox": {
+              "minimumX": 312,
+              "minimumY": 14,
+              "maximumX": 724,
+              "maximumY": 994
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: school-q. Pose: idle.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-idle.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 269,
+            "bboxDelta": {
+              "minimumX": -259,
+              "minimumY": -16,
+              "maximumX": 269,
+              "maximumY": 25
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 269,
+            "bboxDelta": {
+              "minimumX": -259,
+              "minimumY": -16,
+              "maximumX": 269,
+              "maximumY": 25
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 269,
+            "bboxDelta": {
+              "minimumX": -259,
+              "minimumY": -16,
+              "maximumX": 269,
+              "maximumY": 25
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 71,
+              "minimumY": 0,
+              "maximumX": 951,
+              "maximumY": 1023
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: school-q. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "street-sailor-pink",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "pink-skirt",
+          "label": "粉色短裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "red-side-bow",
+          "label": "红色侧蝴蝶结",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-loose-socks",
+          "label": "白色堆堆袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "black-choker",
+          "label": "黑色颈圈",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-sneakers",
+          "label": "粉色球鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "pink-sailor",
+          "label": "粉白水手",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 137,
+            "bboxDelta": {
+              "minimumX": -57,
+              "minimumY": -14,
+              "maximumX": 137,
+              "maximumY": 14
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 296,
+              "minimumY": 9,
+              "maximumX": 829,
+              "maximumY": 1009
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: street-sailor-pink. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "street-sailor-pink",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "pink-skirt",
+          "label": "粉色短裙",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "red-side-bow",
+          "label": "红色侧蝴蝶结",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-loose-socks",
+          "label": "白色堆堆袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "black-choker",
+          "label": "黑色颈圈",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-sneakers",
+          "label": "粉色球鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "pink-sailor",
+          "label": "粉白水手",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 185,
+            "bboxDelta": {
+              "minimumX": -23,
+              "minimumY": 16,
+              "maximumX": 185,
+              "maximumY": 19
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 307,
+              "minimumY": 32,
+              "maximumX": 867,
+              "maximumY": 1017
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: street-sailor-pink. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "frilled-skirt",
+          "label": "荷叶边裙",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "hair-flower",
+          "label": "小花发饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "frilled-headband",
+          "label": "荷叶边发箍",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "jewelry",
+          "itemId": "tiny-bracelet",
+          "label": "细手链",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-pantyhose",
+          "label": "白色连裤袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "frilled-choker",
+          "label": "荷叶颈饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "black-mary-janes",
+          "label": "黑色圆头鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "white-lolita",
+          "label": "白色洛丽塔",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "cheer",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 170,
+            "bboxDelta": {
+              "minimumX": -86,
+              "minimumY": -19,
+              "maximumX": 170,
+              "maximumY": 5
+            },
+            "baseVisibleBBox": {
+              "minimumX": 216,
+              "minimumY": 19,
+              "maximumX": 727,
+              "maximumY": 1003
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 130,
+              "minimumY": 0,
+              "maximumX": 897,
+              "maximumY": 1008
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: white-lolita. Pose: cheer.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "pose": "correct",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-correct.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "frilled-skirt",
+          "label": "荷叶边裙",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "hair-flower",
+          "label": "小花发饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "frilled-headband",
+          "label": "荷叶边发箍",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "jewelry",
+          "itemId": "tiny-bracelet",
+          "label": "细手链",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-pantyhose",
+          "label": "白色连裤袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "frilled-choker",
+          "label": "荷叶颈饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "black-mary-janes",
+          "label": "黑色圆头鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "white-lolita",
+          "label": "白色洛丽塔",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "correct",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 206,
+            "bboxDelta": {
+              "minimumX": -60,
+              "minimumY": -17,
+              "maximumX": 206,
+              "maximumY": 17
+            },
+            "baseVisibleBBox": {
+              "minimumX": 353,
+              "minimumY": 23,
+              "maximumX": 692,
+              "maximumY": 995
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 293,
+              "minimumY": 6,
+              "maximumX": 898,
+              "maximumY": 1012
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: white-lolita. Pose: correct.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-correct.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "pose": "thinking",
+      "status": "needs-pose-matched-full-outfit-source",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-thinking.png",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "frilled-skirt",
+          "label": "荷叶边裙",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "hair-flower",
+          "label": "小花发饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "headwear",
+          "itemId": "frilled-headband",
+          "label": "荷叶边发箍",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "jewelry",
+          "itemId": "tiny-bracelet",
+          "label": "细手链",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-pantyhose",
+          "label": "白色连裤袜",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "necklace",
+          "itemId": "frilled-choker",
+          "label": "荷叶颈饰",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "shoes",
+          "itemId": "black-mary-janes",
+          "label": "黑色圆头鞋",
+          "sourceMode": "production-png",
+          "approvalStatus": "blocked",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        },
+        {
+          "slot": "top",
+          "itemId": "white-lolita",
+          "label": "白色洛丽塔",
+          "sourceMode": "imagegen-layer",
+          "approvalStatus": "draft",
+          "compatibility": {
+            "pose": "thinking",
+            "status": "fail",
+            "tolerancePx": 96,
+            "maximumAbsoluteDelta": 174,
+            "bboxDelta": {
+              "minimumX": -50,
+              "minimumY": 15,
+              "maximumX": 174,
+              "maximumY": 15
+            },
+            "baseVisibleBBox": {
+              "minimumX": 330,
+              "minimumY": 16,
+              "maximumX": 682,
+              "maximumY": 998
+            },
+            "fullOutfitVisibleBBox": {
+              "minimumX": 280,
+              "minimumY": 31,
+              "maximumX": 856,
+              "maximumY": 1013
+            },
+            "reason": "full-outfit-alpha-bbox-does-not-match-base-pose"
+          }
+        }
+      ],
+      "blockedExtractionAction": "source-pixel-extraction",
+      "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction",
+      "promptContract": {
+        "positivePrompt": "full outfit source pose regeneration task.\nSource outfit: white-lolita. Pose: thinking.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nGenerate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nDo not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.\nAfter this full outfit source passes pose geometry, run separate source-pixel extraction that removes the character and keeps only same-coordinate visible clothing pixels.",
+        "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, standalone garment, empty clothing product, wardrobe layer output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer"
+      },
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedActionAfterApproval": "run source-pixel extraction from this newly approved pose-matched full outfit source"
+    }
+  ],
+  "sourceOutfits": [
+    {
+      "sourceOutfitId": "cat-chef",
+      "queueItemCount": 3,
+      "failingPoses": [
+        "cheer",
+        "correct",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "cat-chef",
+        "chef-apron-skirt",
+        "chef-hat",
+        "oven-mitt",
+        "yellow-flats",
+        "yellow-mismatched-socks"
+      ]
+    },
+    {
+      "sourceOutfitId": "hoodie-backpack",
+      "queueItemCount": 3,
+      "failingPoses": [
+        "cheer",
+        "correct",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "brown-boots",
+        "hoodie-backpack",
+        "plaid-skirt",
+        "red-socks",
+        "school-bag"
+      ]
+    },
+    {
+      "sourceOutfitId": "rabbit-sleepwear",
+      "queueItemCount": 3,
+      "failingPoses": [
+        "cheer",
+        "correct",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "pink-slippers",
+        "rabbit-hood",
+        "rabbit-shorts",
+        "rabbit-sleepwear",
+        "soft-choker"
+      ]
+    },
+    {
+      "sourceOutfitId": "retro-garden-dress",
+      "queueItemCount": 2,
+      "failingPoses": [
+        "correct",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "loafers",
+        "navy-dress",
+        "retro-garden",
+        "white-short-socks",
+        "yellow-cloche"
+      ]
+    },
+    {
+      "sourceOutfitId": "retro-gym-sport",
+      "queueItemCount": 3,
+      "failingPoses": [
+        "cheer",
+        "correct",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "retro-gym-sport",
+        "scrunchie",
+        "sport-buruma",
+        "uwabaki",
+        "white-sport-socks"
+      ]
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "queueItemCount": 4,
+      "failingPoses": [
+        "cheer",
+        "correct",
+        "idle",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "dark-tights-white-socks",
+        "navy-pleated-skirt",
+        "school-q"
+      ]
+    },
+    {
+      "sourceOutfitId": "street-sailor-pink",
+      "queueItemCount": 2,
+      "failingPoses": [
+        "correct",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "black-choker",
+        "pink-sailor",
+        "pink-skirt",
+        "pink-sneakers",
+        "red-side-bow",
+        "white-loose-socks"
+      ]
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "queueItemCount": 3,
+      "failingPoses": [
+        "cheer",
+        "correct",
+        "thinking"
+      ],
+      "affectedItemIds": [
+        "black-mary-janes",
+        "frilled-choker",
+        "frilled-headband",
+        "frilled-skirt",
+        "hair-flower",
+        "tiny-bracelet",
+        "white-lolita",
+        "white-pantyhose"
+      ]
+    }
+  ],
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ]
+}

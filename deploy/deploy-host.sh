@@ -11,10 +11,19 @@ NODE_MODULES_NEW="${APP_DIR}/node_modules.new"
 NODE_MODULES_OLD="${APP_DIR}/node_modules.old"
 WEB_DIST_CURRENT="${APP_DIR}/apps/web/dist"
 WEB_DIST_NEW="${APP_DIR}/apps/web/dist.new"
+COMPANION_DIST_CURRENT="${WEB_DIST_CURRENT}/live2d/study-companion"
 CONNECTION_QUESTION_FIX_SCRIPT="${APP_DIR}/apps/server/dist/scripts/fix-connection-question-options.js"
 QUESTION_CLASSIFICATION_UPDATE_SCRIPT="${APP_DIR}/apps/server/dist/scripts/apply-question-classification.js"
 QUESTION_EXPLANATION_UPDATE_SCRIPT="${APP_DIR}/apps/server/dist/scripts/apply-question-explanations.js"
 QUESTION_EXPLANATION_UPDATE_FILE="${APP_DIR}/deploy/question-explanation-updates.json"
+FORBIDDEN_COMPANION_DIST_DIRECTORIES=(
+  "layers-imagegen"
+  "layers-canonical"
+  "layers"
+  "layers-photoshop"
+  "docs"
+  "audits"
+)
 BACKUP_DIR=""
 SWAP_STARTED="false"
 REUSE_CURRENT_NODE_MODULES="false"
@@ -112,7 +121,36 @@ publish_web_dist() {
     cp -a "${WEB_DIST_NEW}/index.html" "${WEB_DIST_CURRENT}/index.html"
   fi
 
+  prune_forbidden_companion_dist_assets
   rm -rf "${WEB_DIST_NEW}"
+}
+
+prune_forbidden_companion_dist_assets() {
+  if [ ! -d "${COMPANION_DIST_CURRENT}" ]; then
+    return
+  fi
+
+  case "${COMPANION_DIST_CURRENT}" in
+    "${WEB_DIST_CURRENT}/live2d/study-companion")
+      ;;
+    *)
+      fail "refusing to prune companion dist outside web dist: ${COMPANION_DIST_CURRENT}"
+      ;;
+  esac
+
+  local forbidden_directory
+  for forbidden_directory in "${FORBIDDEN_COMPANION_DIST_DIRECTORIES[@]}"; do
+    case "${forbidden_directory}" in
+      ''|*'/'*|*'..'*)
+        fail "invalid forbidden companion dist directory: ${forbidden_directory}"
+        ;;
+    esac
+
+    if [ -e "${COMPANION_DIST_CURRENT}/${forbidden_directory}" ]; then
+      rm -rf -- "${COMPANION_DIST_CURRENT}/${forbidden_directory}"
+      log "removed forbidden companion dist asset directory: live2d/study-companion/${forbidden_directory}"
+    fi
+  done
 }
 
 cleanup_old_web_assets() {

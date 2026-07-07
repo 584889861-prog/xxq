@@ -1,0 +1,517 @@
+{
+  "generatedAt": "2026-07-03T13:40:18.809Z",
+  "stateMachine": [
+    "candidate",
+    "generated",
+    "alpha-cleaned",
+    "fit-checked",
+    "visually-reviewed",
+    "production-approved",
+    "rejected-regenerate"
+  ],
+  "generatorModeStatus": {
+    "builtInImageGen": "blocked-by-generator-output-spec",
+    "blockerReason": "golden placeholder probes repeatedly produced non-1024 or non-RGBA outputs; failed candidates must not be resized, CSS-shifted, or moved to production.",
+    "requiredUserAuthorizationForNextGeneratorPath": "explicit CLI/API fallback authorization is required before using model-native 1024 transparent PNG generation outside the built-in tool path.",
+    "probes": [
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v001-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 4,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v002-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "canvas-size-mismatch"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v003-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "corner-alpha-visible",
+          "missing-alpha-channel"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v004-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "q-template-alignment-failed"
+        ]
+      },
+      {
+        "file": "docs/superpowers/audits/2026-07-03-top-golden-placeholder-v005-fit.json",
+        "status": "fail",
+        "checkedPoseCount": 1,
+        "errorCodes": [
+          "bbox-touches-canvas-edge",
+          "canvas-size-mismatch",
+          "forbidden-skin-pixels",
+          "missing-alpha-channel"
+        ]
+      }
+    ]
+  },
+  "totalRetryCount": 21,
+  "retryItems": [
+    {
+      "slot": "bottom",
+      "itemId": "chef-apron-skirt",
+      "sourceFitFile": "docs/superpowers/audits/fit-bottom-chef-apron-skirt.json",
+      "errorCodes": [
+        "forbidden-skin-pixels"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [],
+        "cheer": [
+          "forbidden-skin-pixels"
+        ],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference"
+    },
+    {
+      "slot": "bottom",
+      "itemId": "frilled-skirt",
+      "sourceFitFile": "docs/superpowers/audits/fit-bottom-frilled-skirt.json",
+      "errorCodes": [
+        "forbidden-skin-pixels"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [],
+        "cheer": [
+          "forbidden-skin-pixels"
+        ],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference"
+    },
+    {
+      "slot": "hairAccessory",
+      "itemId": "hair-flower",
+      "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-hair-flower.json",
+      "errorCodes": [
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "missing-required-anchor-coverage"
+        ],
+        "correct": [
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [
+          "missing-required-anchor-coverage"
+        ],
+        "thinking": [
+          "missing-required-anchor-coverage"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "hairAccessory",
+      "itemId": "red-side-bow",
+      "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-red-side-bow.json",
+      "errorCodes": [
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "missing-required-anchor-coverage"
+        ],
+        "correct": [
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [
+          "missing-required-anchor-coverage"
+        ],
+        "thinking": [
+          "missing-required-anchor-coverage"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "hairAccessory",
+      "itemId": "scrunchie",
+      "sourceFitFile": "docs/superpowers/audits/fit-hairAccessory-scrunchie.json",
+      "errorCodes": [
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "missing-required-anchor-coverage"
+        ],
+        "correct": [
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [
+          "missing-required-anchor-coverage"
+        ],
+        "thinking": [
+          "missing-required-anchor-coverage"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "headwear",
+      "itemId": "chef-hat",
+      "sourceFitFile": "docs/superpowers/audits/fit-headwear-chef-hat.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "bbox-outside-pose-fit"
+        ],
+        "correct": [
+          "bbox-outside-pose-fit"
+        ],
+        "cheer": [
+          "bbox-outside-pose-fit"
+        ],
+        "thinking": [
+          "bbox-outside-pose-fit"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-tighter-visible-range-and-current-pose-reference"
+    },
+    {
+      "slot": "headwear",
+      "itemId": "frilled-headband",
+      "sourceFitFile": "docs/superpowers/audits/fit-headwear-frilled-headband.json",
+      "errorCodes": [
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "missing-required-anchor-coverage"
+        ],
+        "correct": [
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [
+          "missing-required-anchor-coverage"
+        ],
+        "thinking": [
+          "missing-required-anchor-coverage"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "headwear",
+      "itemId": "rabbit-hood",
+      "sourceFitFile": "docs/superpowers/audits/fit-headwear-rabbit-hood.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "bbox-touches-canvas-edge",
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "bbox-outside-pose-fit",
+          "bbox-touches-canvas-edge",
+          "missing-required-anchor-coverage"
+        ],
+        "correct": [
+          "bbox-outside-pose-fit",
+          "bbox-touches-canvas-edge",
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [
+          "bbox-outside-pose-fit",
+          "bbox-touches-canvas-edge",
+          "missing-required-anchor-coverage"
+        ],
+        "thinking": [
+          "bbox-outside-pose-fit",
+          "bbox-touches-canvas-edge",
+          "missing-required-anchor-coverage"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "headwear",
+      "itemId": "yellow-cloche",
+      "sourceFitFile": "docs/superpowers/audits/fit-headwear-yellow-cloche.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "bbox-outside-pose-fit"
+        ],
+        "correct": [],
+        "cheer": [],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-tighter-visible-range-and-current-pose-reference"
+    },
+    {
+      "slot": "jewelry",
+      "itemId": "tiny-bracelet",
+      "sourceFitFile": "docs/superpowers/audits/fit-jewelry-tiny-bracelet.json",
+      "errorCodes": [
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "legwear",
+      "itemId": "dark-tights-white-socks",
+      "sourceFitFile": "docs/superpowers/audits/fit-legwear-dark-tights-white-socks.json",
+      "errorCodes": [
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "legwear",
+      "itemId": "white-pantyhose",
+      "sourceFitFile": "docs/superpowers/audits/fit-legwear-white-pantyhose.json",
+      "errorCodes": [
+        "missing-required-anchor-coverage"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [
+          "missing-required-anchor-coverage"
+        ],
+        "cheer": [],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-current-slot-pose-with-required-template-anchors-in-prompt"
+    },
+    {
+      "slot": "necklace",
+      "itemId": "frilled-choker",
+      "sourceFitFile": "docs/superpowers/audits/fit-necklace-frilled-choker.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [
+          "bbox-outside-pose-fit"
+        ],
+        "cheer": [],
+        "thinking": [
+          "bbox-outside-pose-fit"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-tighter-visible-range-and-current-pose-reference"
+    },
+    {
+      "slot": "necklace",
+      "itemId": "soft-choker",
+      "sourceFitFile": "docs/superpowers/audits/fit-necklace-soft-choker.json",
+      "errorCodes": [
+        "forbidden-skin-pixels"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [],
+        "cheer": [],
+        "thinking": [
+          "forbidden-skin-pixels"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference"
+    },
+    {
+      "slot": "top",
+      "itemId": "cat-chef",
+      "sourceFitFile": "docs/superpowers/audits/fit-top-cat-chef.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [],
+        "cheer": [],
+        "thinking": [
+          "bbox-outside-pose-fit"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-tighter-visible-range-and-current-pose-reference"
+    },
+    {
+      "slot": "top",
+      "itemId": "golden-placeholder-top",
+      "sourceFitFile": "docs/superpowers/audits/fit-top-golden-placeholder-top.json",
+      "errorCodes": [
+        "image-read-failed"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "image-read-failed"
+        ],
+        "correct": [
+          "image-read-failed"
+        ],
+        "cheer": [
+          "image-read-failed"
+        ],
+        "thinking": [
+          "image-read-failed"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "restore-or-regenerate-four-pose-png-set-before-fit-review"
+    },
+    {
+      "slot": "top",
+      "itemId": "pink-sailor",
+      "sourceFitFile": "docs/superpowers/audits/fit-top-pink-sailor.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [],
+        "cheer": [],
+        "thinking": [
+          "bbox-outside-pose-fit"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-tighter-visible-range-and-current-pose-reference"
+    },
+    {
+      "slot": "top",
+      "itemId": "rabbit-sleepwear",
+      "sourceFitFile": "docs/superpowers/audits/fit-top-rabbit-sleepwear.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "forbidden-skin-pixels"
+      ],
+      "errorsByPose": {
+        "idle": [
+          "forbidden-skin-pixels"
+        ],
+        "correct": [
+          "forbidden-skin-pixels"
+        ],
+        "cheer": [
+          "forbidden-skin-pixels"
+        ],
+        "thinking": [
+          "bbox-outside-pose-fit",
+          "forbidden-skin-pixels"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference"
+    },
+    {
+      "slot": "top",
+      "itemId": "retro-garden",
+      "sourceFitFile": "docs/superpowers/audits/fit-top-retro-garden.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "forbidden-skin-pixels"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [
+          "forbidden-skin-pixels"
+        ],
+        "cheer": [],
+        "thinking": [
+          "bbox-outside-pose-fit",
+          "forbidden-skin-pixels"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference"
+    },
+    {
+      "slot": "top",
+      "itemId": "retro-gym-sport",
+      "sourceFitFile": "docs/superpowers/audits/fit-top-retro-gym-sport.json",
+      "errorCodes": [
+        "forbidden-skin-pixels"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [
+          "forbidden-skin-pixels"
+        ],
+        "cheer": [],
+        "thinking": []
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference"
+    },
+    {
+      "slot": "top",
+      "itemId": "white-lolita",
+      "sourceFitFile": "docs/superpowers/audits/fit-top-white-lolita.json",
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "forbidden-skin-pixels"
+      ],
+      "errorsByPose": {
+        "idle": [],
+        "correct": [],
+        "cheer": [],
+        "thinking": [
+          "bbox-outside-pose-fit",
+          "forbidden-skin-pixels"
+        ]
+      },
+      "nextState": "rejected-regenerate",
+      "retryAction": "regenerate-with-forbidden-skin-negative-prompt-and-mask-reference"
+    }
+  ]
+}

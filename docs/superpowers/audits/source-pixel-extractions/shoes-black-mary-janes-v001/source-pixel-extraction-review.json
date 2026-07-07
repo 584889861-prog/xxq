@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-black-mary-janes-v001",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "fail",
+  "semanticGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/shoes-black-mary-janes-v001/contact-sheet.png",
+  "semanticChecks": {
+    "shoeOnlyPixels": "pass",
+    "noLegwearContamination": "pass",
+    "noSkinRemnants": "pass",
+    "noFloorShadow": "pass",
+    "noInventedHiddenShoeStructure": "pass"
+  },
+  "blockingFindings": [
+    {
+      "code": "source-outfit-pose-anchor-mismatch",
+      "severity": "P1",
+      "poses": [
+        "cheer"
+      ],
+      "message": "white-lolita cheer source keeps clean source shoe pixels, but the right shoe does not cover the current base cheer footRight anchor; this source outfit pose cannot produce production-fit black-mary-janes without a new pose-matched full-outfit source."
+    }
+  ]
+}

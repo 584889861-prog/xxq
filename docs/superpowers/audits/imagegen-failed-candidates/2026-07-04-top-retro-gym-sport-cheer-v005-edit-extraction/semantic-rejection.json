@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-07-04T10:27:00.000Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "cheer",
+  "status": "rejected-regenerate",
+  "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+  "candidateSourcePath": "docs/superpowers/audits/imagegen-failed-candidates/2026-07-04-top-retro-gym-sport-cheer-v005-edit-extraction/source.png",
+  "requestedWorkflow": "image-edit-visible-garment-extraction",
+  "blockingFindings": [
+    {
+      "severity": "P1",
+      "finding": "candidate redraws a standalone empty shirt instead of extracting the worn top pixels from the source character image"
+    },
+    {
+      "severity": "P1",
+      "finding": "candidate invents hidden inner garment structure, including back collar or sleeve interior that is not visible on the source pose"
+    },
+    {
+      "severity": "P1",
+      "finding": "candidate changes garment scale, canvas placement, and pose fit instead of preserving the source image coordinates"
+    }
+  ],
+  "nextAction": "Use Photoshop or deterministic pixel extraction from the full outfit source first; use image generation only for minimal edge cleanup after the source garment pixels have been preserved."
+}

@@ -1,0 +1,27 @@
+{
+  "batchId": "2026-07-04-top-golden-placeholder-top-v002",
+  "itemId": "golden-placeholder-top",
+  "slot": "top",
+  "partRole": "base",
+  "pose": "cheer",
+  "status": "blocked-by-generator-output-spec",
+  "failureCodes": [
+    "generator-size-mismatch",
+    "missing-alpha",
+    "style-scale-mismatch",
+    "not-aligned-to-template-coordinates"
+  ],
+  "expectedWidth": 1024,
+  "expectedHeight": 1024,
+  "actualWidth": 1254,
+  "actualHeight": 1254,
+  "hasAlpha": false,
+  "pngMode": "RGBA-preview-with-opaque-chroma-background",
+  "alphaExtractionRequired": true,
+  "chromaKeyColor": "#00FF00",
+  "samplePath": "docs/superpowers/audits/2026-07-04-top-golden-placeholder-top-v002-generator-failure-sample.png",
+  "sampleHash": "sha256:adbdbd5e9774b6fe16885e025889e17072f00890fcafd10fc8d241218b241591",
+  "promptSummary": "Built-in image_gen draft for golden top cheer pose with raised-left-arm sleeve guidance. Output followed sleeve direction but produced a large adult torso preview on chroma background rather than a 1024x1024 template-aligned Q-version layer.",
+  "decision": "Do not copy to layers-imagegen production candidate path and do not resize into production. Regenerate with stricter Q-version template references and native 1024x1024 transparent output requirements.",
+  "failedAt": "2026-07-03T17:37:40.761Z"
+}

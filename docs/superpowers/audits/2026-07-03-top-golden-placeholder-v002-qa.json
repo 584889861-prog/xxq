@@ -1,0 +1,51 @@
+{
+  "batchId": "2026-07-03-top-golden-placeholder-v002",
+  "createdAt": "2026-07-03T21:20:35+08:00",
+  "toolMode": "built-in-image-gen-plus-local-chroma-key-removal",
+  "slot": "top",
+  "item": "golden-placeholder-top",
+  "partRole": "top",
+  "candidateCountPerPose": 1,
+  "requestedCanvas": {
+    "width": 1024,
+    "height": 1024,
+    "background": "flat #00ff00 chroma key"
+  },
+  "poses": {
+    "idle": {
+      "rawChromaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v002/raw/q-companion-idle-chroma.png",
+      "rawChromaSha256": "sha256:8851d7692c2aafbbd375486b73669e0c9c4ff84387ab5ef5bc8399ac994a736f",
+      "alphaPath": "docs/superpowers/audits/generated-images/2026-07-03-top-golden-placeholder-v002/alpha/q-companion-idle-alpha.png",
+      "alphaSha256": "sha256:91424f8925313d4b6141848a3c69cc7cf9cf70016051dab8bbb08a2da5235b4b",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "byteSize": 515656,
+      "transparentCornerCheck": "pass",
+      "fitMaskCheck": "fail",
+      "forbiddenMaskCheck": "pass",
+      "seamCheck": "blocked",
+      "edgeCheck": "pass",
+      "reviewDecision": "rejected-regenerate",
+      "issues": [
+        "actual canvas is 1254x1254 instead of required 1024x1024",
+        "built-in image generation ignored the explicit 1024x1024 prompt constraint",
+        "single-pose probe failed, so correct, cheer, and thinking poses were not generated"
+      ]
+    }
+  },
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "finalDecision": "rejected-regenerate",
+  "blockingReasons": [
+    "canvas-size-mismatch",
+    "tool-output-size-not-controllable-in-built-in-mode"
+  ],
+  "nextBatchPromptChanges": [
+    "use a 1024x1024 edit target or explicit CLI/API image generation path that supports size control",
+    "keep the improved Q-version garment scale from v002",
+    "do not generate the other three poses until idle passes the size gate"
+  ],
+  "reviewer": "Codex",
+  "reviewedAt": "2026-07-03T21:24:00+08:00"
+}

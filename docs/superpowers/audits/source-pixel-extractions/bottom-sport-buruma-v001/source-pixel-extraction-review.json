@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-sport-buruma-v001",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v001/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noTopSlotContamination": "pass",
+    "noLegwearContamination": "pass",
+    "noBodyLineArtRemnants": "fail",
+    "noInventedHiddenFabric": "pass"
+  },
+  "blockingFindings": [
+    {
+      "code": "body-line-art-remnants",
+      "severity": "P1",
+      "poses": [
+        "idle",
+        "correct",
+        "cheer",
+        "thinking"
+      ],
+      "message": "The extracted bottom layer still keeps faint non-target body or hand line art around the shorts edge. This must not be accepted as a wardrobe layer."
+    }
+  ],
+  "reviewNotes": [
+    "The batch is useful as a source-pixel extraction pilot for non-top slots, but it is rejected for production and must return to recipe/profile refinement.",
+    "No CSS shift, resize, crop, Photoshop transform, or manifest approval is allowed for this batch.",
+    "Next retry should separate garment outline from body line art instead of widening dark-line RGB ranges."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-07-03T19:21:50.373Z",
+  "repairType": "fit-profile-contract-repair",
+  "slot": "hairAccessory",
+  "scope": {
+    "codeFiles": [
+      "scripts/companion-wardrobe/verify-companion-wardrobe-fit.mjs",
+      "scripts/companion-wardrobe/verify-companion-wardrobe-fit.test.mjs"
+    ],
+    "fitReports": [
+      "docs/superpowers/audits/fit-hairAccessory-hair-flower.json",
+      "docs/superpowers/audits/fit-hairAccessory-red-side-bow.json",
+      "docs/superpowers/audits/fit-hairAccessory-scrunchie.json"
+    ],
+    "evidenceReports": [
+      "docs/superpowers/audits/companion-dressup-fit-summary.json",
+      "docs/superpowers/audits/companion-dressup-production-readiness.json",
+      "docs/superpowers/audits/companion-dressup-visual-review-queue.json",
+      "docs/superpowers/audits/companion-dressup-candidate-visual-evidence.json"
+    ]
+  },
+  "rootCause": {
+    "summary": "The hairAccessory verifier reused the default 48px required-anchor radius for the head anchor. That was too narrow for valid side hair ornaments that sit on the side head silhouette instead of over the head center.",
+    "rejectedValidItems": [
+      "hair-flower",
+      "red-side-bow",
+      "scrunchie"
+    ],
+    "nonRootCauses": [
+      "No CSS runtime offset was added or required.",
+      "The layer PNG alpha remained inside the configured hairAccessory expected bounds.",
+      "The items still have no production-png files and no recorded visual review pass."
+    ]
+  },
+  "change": {
+    "previousRequiredAnchorRadius": 48,
+    "newHairAccessoryRequiredAnchorRadius": 112,
+    "requiredAnchorsPreserved": [
+      "head"
+    ],
+    "forbiddenSkinAnchorsPreserved": [
+      "handLeft",
+      "handRight",
+      "kneeLeft",
+      "kneeRight",
+      "ankleLeft",
+      "ankleRight"
+    ],
+    "expectedBoundsPreserved": [
+      205,
+      8,
+      576,
+      312
+    ]
+  },
+  "regressionCoverage": [
+    {
+      "test": "accepts side hair accessory layers near the head silhouette",
+      "purpose": "Valid side ornaments within the hair/head silhouette pass the required anchor coverage gate."
+    },
+    {
+      "test": "rejects hair accessory layers far from the head silhouette",
+      "purpose": "The wider radius does not allow unrelated pixels far away from the head region."
+    }
+  ],
+  "fitResult": {
+    "passCountBefore": 33,
+    "failCountBefore": 11,
+    "passCountAfter": 36,
+    "failCountAfter": 8,
+    "itemsMovedToFitPass": [
+      "hair-flower",
+      "red-side-bow",
+      "scrunchie"
+    ],
+    "remainingRetryItems": {
+      "top": [
+        "golden-placeholder-top",
+        "pink-sailor",
+        "retro-garden"
+      ],
+      "headwear": [
+        "chef-hat",
+        "frilled-headband",
+        "rabbit-hood"
+      ],
+      "legwear": [
+        "dark-tights-white-socks",
+        "white-pantyhose"
+      ]
+    }
+  },
+  "approvalBoundary": {
+    "candidateEvidenceAllowed": true,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "reason": "These imagegen-layer assets are fit-pass only. They still require visual review, production-png copy, and manifest approval before production mix-and-match approval."
+  }
+}

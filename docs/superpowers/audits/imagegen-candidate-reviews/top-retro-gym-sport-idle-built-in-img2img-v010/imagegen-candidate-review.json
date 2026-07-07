@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-07-04T14:26:50.121Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "idle",
+  "status": "failed-hard-gate",
+  "errorCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "semantic-imagegen-rejection"
+  ],
+  "productionCopyAllowed": false,
+  "sourceGeneratedPath": "D:\\IDEA\\xqq\\docs\\superpowers\\audits\\imagegen-candidate-reviews\\top-retro-gym-sport-idle-built-in-img2img-v010\\source.png",
+  "workspaceSourcePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-img2img-v010/source.png",
+  "requestPackagePath": null,
+  "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-img2img-v010/semantic-rejection.json",
+  "semanticRejection": {
+    "status": "failed-semantic-review",
+    "findingCount": 10
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "alpha": true
+  },
+  "actual": {
+    "width": 1254,
+    "height": 1254,
+    "bitDepth": 8,
+    "colorType": 2,
+    "hasAlpha": false
+  },
+  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate as not pixel-preserving image-edit extraction. Do not run PS layer comparison or production copy; rerun direct source-pixel extraction from the full-outfit edit target with transparent occlusion holes and no invented back collar, sleeve interior, or hidden garment reconstruction."
+}

@@ -1,0 +1,23 @@
+{
+  "batchId": "2026-07-04-hairAccessory-red-side-bow-idle-v002",
+  "itemId": "red-side-bow",
+  "slot": "hairAccessory",
+  "pose": "idle",
+  "generator": "built-in image_gen",
+  "sourcePath": "C:/Users/admin/.codex/generated_images/019f25af-7f56-7f73-bebf-a3e02ea35efb/ig_01e9ceaed43b83c5016a47fe86fa1c8191819705f5251cdd5d.png",
+  "samplePath": "docs/superpowers/audits/2026-07-04-hairAccessory-red-side-bow-idle-v002-generator-failure-sample.png",
+  "sampleSha256": "sha256:ece7fe58a0d04280af07d336d6124cc2bf7e81c1211476c793e3404e872abaf4",
+  "expectedWidth": 1024,
+  "expectedHeight": 1024,
+  "actualWidth": 1254,
+  "actualHeight": 1254,
+  "pngColorType": 2,
+  "hasAlpha": false,
+  "failureCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel"
+  ],
+  "generatedAt": "2026-07-04T02:28:56.5052252+08:00",
+  "promptSummary": "Built-in image_gen probe for a red-side-bow idle-pose hairAccessory layer. The existing draft fails because it sits too high and misses the head anchor; this retry requested full-canvas placement near the head anchor, but the output is a 1254x1254 RGB preview instead of a native 1024x1024 transparent PNG layer.",
+  "decision": "Do not copy to layers-imagegen or layers-production; do not resize, pad, chroma-repair, CSS-shift, or manually align this sample. Keep red-side-bow blocked until a generator path can return native 1024x1024 transparent PNG layers and the fit plus visual gates pass."
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-04T13:10:30.000Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "sourcePixelPreserving": true,
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v005/fit-result.json",
+  "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v005/contact-sheet.png",
+  "candidateLayerDirectory": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v005/layers",
+  "sourceDirectory": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport",
+  "blockingFindings": [
+    {
+      "pose": "all",
+      "severity": "P1",
+      "finding": "source-pixel extraction preserves full-outfit source pixels, but the full-outfit source geometry is not the base pose geometry authority"
+    },
+    {
+      "pose": "all",
+      "severity": "P1",
+      "finding": "base overlay contact sheet shows body/torso mismatch; extracted layer needs regeneration or PS cleanup against base anchors before production"
+    },
+    {
+      "pose": "all",
+      "severity": "P1",
+      "finding": "candidate still contains lower navy short/waistband pixels and hard rectangular cutouts from spatial masking"
+    },
+    {
+      "pose": "thinking",
+      "severity": "P1",
+      "finding": "source-visible dark chest mark is copied into the top layer and must be removed or isolated as a separate non-clothing effect before approval"
+    }
+  ],
+  "nextAction": "Use this deterministic extraction only as PS/reference input. Do not copy to layers-production. Regenerate or clean a base-anchor-aligned upper garment layer with transparent occlusion holes and no shorts, body, hands, skin, UI reaction marks, or CSS repair assumptions."
+}

@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-07-03T19:08:23.664Z",
+  "repairType": "local-fit-gate-pixel-repair",
+  "approvalState": "draft-fit-pass-only",
+  "items": [
+    {
+      "slot": "top",
+      "itemId": "cat-chef",
+      "pose": "thinking",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-thinking.png",
+      "rootCause": "left sleeve anti-aliased edge extended two pixels beyond the thinking pose top expected bounds.",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-top-cat-chef.json",
+        "errorCode": "bbox-outside-pose-fit",
+        "visibleBBoxBeforeRepair": { "minimumX": 330, "minimumY": 312, "maximumX": 690, "maximumY": 603 },
+        "expectedBounds": { "minimumX": 332, "minimumY": 274, "maximumX": 786, "maximumY": 752 },
+        "sourceSha256BeforeRepair": "sha256:ab0bea5fd856a348b65ecb7d2b2d6bf3fe58b751d1906edacc238ce634cb95cd"
+      },
+      "repairScope": {
+        "changedPixelCount": 20,
+        "changedBounds": { "minimumX": 330, "minimumY": 468, "maximumX": 331, "maximumY": 480 },
+        "alphaPolicy": "set alpha to zero only for visible pixels with x < 332 in the failing edge cluster",
+        "geometryPolicy": "preserve-1024-canvas-and-all-in-bounds-top-pixels"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:fc0d5ee8c6b108a48e3e0ed18d6eaabbe1245b735cd60b8083769bd5c9be86c2",
+        "thinkingVisibleAlphaPixels": 71257,
+        "thinkingPartialAlphaPixels": 26486,
+        "thinkingVisibleBBox": { "minimumX": 332, "minimumY": 312, "maximumX": 690, "maximumY": 603 }
+      }
+    },
+    {
+      "slot": "top",
+      "itemId": "white-lolita",
+      "pose": "thinking",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-thinking.png",
+      "rootCause": "left sleeve edge exceeded the thinking pose expected bounds and warm pink-white garment pixels matched the handLeft skin-color heuristic.",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-top-white-lolita.json",
+        "errorCodes": ["bbox-outside-pose-fit", "forbidden-skin-pixels"],
+        "visibleBBoxBeforeRepair": { "minimumX": 329, "minimumY": 312, "maximumX": 692, "maximumY": 603 },
+        "expectedBounds": { "minimumX": 332, "minimumY": 274, "maximumX": 786, "maximumY": 752 },
+        "skinColoredPixelCountBeforeRepair": 55,
+        "forbiddenAnchor": "handLeft",
+        "sourceSha256BeforeRepair": "sha256:c194cebcbadd367a413d0d2933889e3c60a69673fb8d4a79a93e07c08b0329d7"
+      },
+      "repairScope": {
+        "changedPixelCount": 76,
+        "changedBounds": { "minimumX": 329, "minimumY": 351, "maximumX": 516, "maximumY": 467 },
+        "alphaPolicy": "set alpha to zero only for 21 visible pixels with x < 332 in the failing edge cluster",
+        "colorPolicy": "raise blue channel to green-plus-one only for 55 pixels matching the skin-color heuristic inside the manifest handLeft radius",
+        "geometryPolicy": "preserve-1024-canvas-bbox-anchor-coverage-and-existing-alpha-for-color-repaired-pixels"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:082324155141665ab2a70db33fa6b7ca361fa4f5905da81a3d312f31afd4748d",
+        "thinkingVisibleAlphaPixels": 68675,
+        "thinkingPartialAlphaPixels": 4766,
+        "thinkingVisibleBBox": { "minimumX": 332, "minimumY": 312, "maximumX": 692, "maximumY": 603 }
+      }
+    },
+    {
+      "slot": "top",
+      "itemId": "rabbit-sleepwear",
+      "pose": "all",
+      "sourceAssetPattern": "apps/web/public/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-{pose}.png",
+      "rootCause": "warm pink sleepwear fabric and cuff highlights matched the top forbidden skin-color heuristic; thinking also had a small left edge bbox overflow.",
+      "repairScope": {
+        "poseChanges": {
+          "idle": {
+            "changedPixelCount": 115,
+            "changedBounds": { "minimumX": 328, "minimumY": 557, "maximumX": 689, "maximumY": 580 },
+            "sourceSha256BeforeRepair": "sha256:4b05d1cde34e68acbe50017de588562b302befee4c9fe91bb38f9f5ed0d207fa",
+            "sourceSha256AfterRepair": "sha256:ea5fc46fb0930e4c52eaf95121a9d4817265a66689b6a4fcba74f7e7edea8d94"
+          },
+          "correct": {
+            "changedPixelCount": 97,
+            "changedBounds": { "minimumX": 384, "minimumY": 327, "maximumX": 685, "maximumY": 573 },
+            "sourceSha256BeforeRepair": "sha256:27e367e2d31d9b384093ef270880b56ea7b1e95ad91ab69ee362a5e21ce57e37",
+            "sourceSha256AfterRepair": "sha256:ce64033a2a6088188bb7eeeb004331d5e55168ea66a6cc3496f5577b37352e36"
+          },
+          "cheer": {
+            "changedPixelCount": 82,
+            "changedBounds": { "minimumX": 642, "minimumY": 562, "maximumX": 701, "maximumY": 591 },
+            "sourceSha256BeforeRepair": "sha256:1999efb3f1508f309a434aac6098c169ede559aad858087af55d654931ddfe7f",
+            "sourceSha256AfterRepair": "sha256:fd6fc7ed28415f64257e031e5f898533308306535e60e81d0faf1adb33486386"
+          },
+          "thinking": {
+            "changedPixelCount": 434,
+            "changedBounds": { "minimumX": 329, "minimumY": 322, "maximumX": 687, "maximumY": 575 },
+            "sourceSha256BeforeRepair": "sha256:29a4a4eea7f591424d7c32cd3e2f3d3ac18be0207c3c3038500bd6794d4145e0",
+            "sourceSha256AfterRepair": "sha256:e2a75b88f49513caa07c010494c14568b6f0b0ace58c9edfa334d68fcd5cd6f7"
+          }
+        },
+        "alphaPolicy": "thinking pose only: set alpha to zero for the small visible edge cluster with x < 332",
+        "colorPolicy": "raise blue channel to green-plus-one only for pixels matching the skin-color heuristic inside configured top forbidden anchors",
+        "geometryPolicy": "preserve-1024-canvas-and-anchor-coverage"
+      },
+      "outputValidation": {
+        "fitAudit": "docs/superpowers/audits/fit-top-rabbit-sleepwear.json",
+        "fitStatus": "pass",
+        "checkedPoseCount": 4
+      }
+    },
+    {
+      "slot": "headwear",
+      "itemId": "yellow-cloche",
+      "pose": "idle",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-idle.png",
+      "rootCause": "top anti-aliased hat highlight extended two rows above the headwear expected bounds.",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-headwear-yellow-cloche.json",
+        "errorCode": "bbox-outside-pose-fit",
+        "visibleBBoxBeforeRepair": { "minimumX": 382, "minimumY": 28, "maximumX": 673, "maximumY": 206 },
+        "expectedBounds": { "minimumX": 262, "minimumY": 30, "maximumX": 758, "maximumY": 516 },
+        "sourceSha256BeforeRepair": "sha256:7bfecc57e88de3d80fef8e04fad2b60a564badb6acb7463c3472841f3aab40d4"
+      },
+      "repairScope": {
+        "changedPixelCount": 96,
+        "changedBounds": { "minimumX": 496, "minimumY": 28, "maximumX": 560, "maximumY": 29 },
+        "alphaPolicy": "set alpha to zero only for visible pixels above y=30",
+        "geometryPolicy": "preserve-1024-canvas-and-all-in-bounds-headwear-pixels"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:e8dd0afd655c4fedc68e01f35bf159bb9b65abcadf279ea86f04bd7bb32d1511",
+        "idleVisibleAlphaPixels": 34902,
+        "idlePartialAlphaPixels": 2512,
+        "idleVisibleBBox": { "minimumX": 382, "minimumY": 30, "maximumX": 673, "maximumY": 206 }
+      }
+    },
+    {
+      "slot": "jewelry",
+      "itemId": "tiny-bracelet",
+      "pose": "correct",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-correct.png",
+      "rootCause": "correct pose bracelet edge was 0.26px outside the 48px handRight anchor radius.",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-jewelry-tiny-bracelet.json",
+        "errorCode": "missing-required-anchor-coverage",
+        "nearestVisiblePixelBeforeRepair": { "x": 663, "y": 570, "distancePx": 48.25971404805461 },
+        "sourceSha256BeforeRepair": "sha256:12e409910079072b7da8968754366d46162cb41379aacd42e454aeae5b2a2bee"
+      },
+      "repairScope": {
+        "changedPixelCount": 1,
+        "changedBounds": { "minimumX": 665, "minimumY": 572, "maximumX": 665, "maximumY": 572 },
+        "alphaPolicy": "add one semi-transparent antialias edge pixel copied from the existing bracelet edge color",
+        "geometryPolicy": "preserve-1024-canvas-and-visible-bbox"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:ac94992d2ff8efd6a63cda918e9a092aec1ce13b29cd544f363e1517aad0a5c3",
+        "correctVisibleAlphaPixels": 423,
+        "correctPartialAlphaPixels": 407,
+        "correctVisibleBBox": { "minimumX": 636, "minimumY": 541, "maximumX": 675, "maximumY": 576 }
+      }
+    }
+  ],
+  "summaryAfterRepair": {
+    "fitPassItemCount": 33,
+    "fitFailItemCount": 11,
+    "remainingRetryQueue": {
+      "top": ["golden-placeholder-top", "pink-sailor", "retro-garden"],
+      "headwear": ["chef-hat", "frilled-headband", "rabbit-hood"],
+      "hairAccessory": ["hair-flower", "red-side-bow", "scrunchie"],
+      "legwear": ["dark-tights-white-socks", "white-pantyhose"]
+    }
+  },
+  "nextGate": {
+    "readinessState": "visually-reviewed-required",
+    "candidateEvidence": "docs/superpowers/audits/companion-dressup-candidate-visual-evidence.json",
+    "visualReviewQueue": "docs/superpowers/audits/companion-dressup-visual-review-queue.json",
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  }
+}

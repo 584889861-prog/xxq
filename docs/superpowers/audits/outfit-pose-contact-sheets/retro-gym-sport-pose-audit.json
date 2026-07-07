@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-07-04T10:35:00.000Z",
+  "itemId": "retro-gym-sport",
+  "sourceDirectory": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport",
+  "contactSheetPath": "docs/superpowers/audits/outfit-pose-contact-sheets/retro-gym-sport-contact.png",
+  "status": "pose-action-mismatch",
+  "productionExtractionAllowed": false,
+  "finding": "The existing full-outfit pose files mainly change feedback decorations while the body action remains a near-static standing pose, so they cannot be used as pose-matched garment extraction geometry for cheer or thinking layers.",
+  "requiredWorkflow": [
+    "create pose-matched full outfit drafts from the approved outfit identity and the target base pose",
+    "extract only visible worn garment pixels from the pose-matched full outfit draft",
+    "run Photoshop comparison against the target base pose before any production copy"
+  ]
+}

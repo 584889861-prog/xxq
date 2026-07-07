@@ -1,0 +1,23 @@
+{
+  "batchId": "2026-07-04-necklace-soft-choker-thinking-v002",
+  "itemId": "soft-choker",
+  "slot": "necklace",
+  "pose": "thinking",
+  "generator": "built-in image_gen",
+  "sourcePath": "C:/Users/admin/.codex/generated_images/019f25af-7f56-7f73-bebf-a3e02ea35efb/ig_0e90e3d851b238b8016a47fef7d3c88191a018a0e0fbe48e86.png",
+  "samplePath": "docs/superpowers/audits/2026-07-04-necklace-soft-choker-thinking-v002-generator-failure-sample.png",
+  "sampleSha256": "sha256:1480b1327ac8f04ea81cdc74eac4c579c889b212cf8efcdfc78b3f8ae7a4f21f",
+  "expectedWidth": 1024,
+  "expectedHeight": 1024,
+  "actualWidth": 1254,
+  "actualHeight": 1254,
+  "pngColorType": 2,
+  "hasAlpha": false,
+  "failureCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel"
+  ],
+  "generatedAt": "2026-07-04T02:28:56.5052252+08:00",
+  "promptSummary": "Built-in image_gen probe for a soft-choker thinking-pose necklace layer. The requested item scope was small and localized to the neck anchor, but the output is still a 1254x1254 RGB preview instead of a native 1024x1024 transparent PNG layer.",
+  "decision": "Do not copy to layers-imagegen or layers-production; do not resize, pad, chroma-repair, CSS-shift, or manually align this sample. Keep soft-choker blocked until a generator path can return native 1024x1024 transparent PNG layers and the fit plus visual gates pass."
+}

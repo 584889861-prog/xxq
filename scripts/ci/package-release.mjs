@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -15,6 +15,8 @@ const RELEASE_ARCHIVE_NAME_ENVIRONMENT_KEY = 'XQQ_STUDY_RELEASE_ARCHIVE_NAME';
 const RELEASE_STAGING_ROOT_DIRECTORY_NAME = '.release-staging';
 const RELEASE_MANIFEST_FILE_NAME = 'release-manifest.json';
 const DISABLED_FLAG = 'false';
+const SHELL_SCRIPT_EXTENSION = '.sh';
+const WINDOWS_LINE_ENDING_PATTERN = /\r\n/g;
 const REQUIRED_RELEASE_PATHS = [
   'package.json',
   'package-lock.json',
@@ -26,6 +28,15 @@ const REQUIRED_RELEASE_PATHS = [
   'packages/shared/package.json',
   'packages/shared/dist',
   'deploy',
+];
+const WEB_DIST_COMPANION_RELATIVE_PATH = path.join('apps', 'web', 'dist', 'live2d', 'study-companion');
+const FORBIDDEN_COMPANION_DIST_DIRECTORY_NAMES = [
+  'layers-imagegen',
+  'layers-canonical',
+  'layers',
+  'layers-photoshop',
+  'docs',
+  'audits',
 ];
 const IGNORED_DEPLOY_FILE_NAMES = new Set([
   RELEASE_STAGING_ROOT_DIRECTORY_NAME,
@@ -50,6 +61,7 @@ try {
   const archivePath = path.join(releaseOutputDirectory, archiveFileName);
 
   assertRequiredPaths(projectRoot);
+  assertNoForbiddenCompanionDistAssetDirectories(projectRoot);
 
   await rm(stagingDirectory, { force: true, recursive: true });
   await mkdir(stagingDirectory, { recursive: true });
@@ -120,6 +132,17 @@ function assertRequiredPaths(projectRoot) {
   }
 }
 
+function assertNoForbiddenCompanionDistAssetDirectories(projectRoot) {
+  const companionDistDirectory = path.join(projectRoot, WEB_DIST_COMPANION_RELATIVE_PATH);
+  const forbiddenDirectories = FORBIDDEN_COMPANION_DIST_DIRECTORY_NAMES
+    .map((directoryName) => path.join(companionDistDirectory, directoryName))
+    .filter((directoryPath) => existsSync(directoryPath));
+
+  if (forbiddenDirectories.length > 0) {
+    throw new Error(`release artifact contains forbidden companion dist asset directory: ${forbiddenDirectories.join(', ')}`);
+  }
+}
+
 async function copyReleasePaths(projectRoot, stagingDirectory) {
   for (const relativePath of REQUIRED_RELEASE_PATHS) {
     const sourcePath = path.join(projectRoot, relativePath);
@@ -144,11 +167,22 @@ async function copyDeployDirectory(sourceDirectory, destinationDirectory) {
       continue;
     }
 
-    await cp(
-      path.join(sourceDirectory, deployEntry.name),
-      path.join(destinationDirectory, deployEntry.name),
-      { recursive: deployEntry.isDirectory() },
-    );
+    const sourceEntryPath = path.join(sourceDirectory, deployEntry.name);
+    const destinationEntryPath = path.join(destinationDirectory, deployEntry.name);
+
+    await cp(sourceEntryPath, destinationEntryPath, { recursive: deployEntry.isDirectory() });
+
+    if (deployEntry.isFile() && deployEntry.name.endsWith(SHELL_SCRIPT_EXTENSION)) {
+      await normalizeShellScriptLineEndings(destinationEntryPath);
+    }
+  }
+}
+
+async function normalizeShellScriptLineEndings(scriptPath) {
+  const scriptContent = await readFile(scriptPath, 'utf8');
+  const normalizedScriptContent = scriptContent.replace(WINDOWS_LINE_ENDING_PATTERN, '\n');
+  if (normalizedScriptContent !== scriptContent) {
+    await writeFile(scriptPath, normalizedScriptContent);
   }
 }
 

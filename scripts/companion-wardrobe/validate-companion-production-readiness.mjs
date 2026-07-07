@@ -1,0 +1,866 @@
+import assert from 'node:assert/strict';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT_DIRECTORY = path.dirname(fileURLToPath(import.meta.url));
+const PROJECT_ROOT = path.resolve(SCRIPT_DIRECTORY, '..', '..');
+const DEFAULT_MANIFEST_PATH = path.join(
+  PROJECT_ROOT,
+  'apps',
+  'web',
+  'public',
+  'live2d',
+  'study-companion',
+  'wardrobe-manifest.json',
+);
+const DEFAULT_FIT_SUMMARY_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-fit-summary.json',
+);
+const DEFAULT_VISUAL_REVIEW_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-visual-review.json',
+);
+const DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-imagegen-candidate-reviews-summary.json',
+);
+const DEFAULT_SOURCE_PIXEL_EXTRACTION_DIRECTORY = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'source-pixel-extractions',
+);
+const DEFAULT_OUTPUT_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-production-readiness.json',
+);
+const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+const PRODUCTION_SOURCE_MODE = 'production-png';
+const APPROVED_STATUS = 'approved';
+const APPROVED_FOR_PRODUCTION_COPY_STATUS = 'approved-for-production-copy';
+const PASS_STATUS = 'pass';
+const READY_STATUS = 'ready';
+const BLOCKED_STATUS = 'blocked';
+const FAIL_STATUS = 'fail';
+const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
+const FAILED_HARD_GATE_STATUS = 'failed-hard-gate';
+const SEMANTIC_REJECTED_BLOCKER_PREFIX = 'imagegen-candidate-semantic-rejected:';
+const SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-mismatch:';
+const SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX = 'imagegen-candidate-source-edit-semantic-failed:';
+const SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-proof-missing:';
+const SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX = 'source-pixel-extraction-rejected-regenerate:';
+const SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX = 'source-pixel-extraction-not-production-copy-approved:';
+const SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER = 'source-pixel-extraction-approved-missing';
+const MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER = 'manifest-not-production-approved';
+const SOURCE_EDIT_SEMANTIC_ERROR_CODES = new Set([
+  'subject-removal-not-performed',
+  'missing-visible-target-pixels',
+  'visible-bbox-outside-allowed-bbox',
+]);
+const SUCCESS_EXIT_CODE = 0;
+const FAILURE_EXIT_CODE = 1;
+
+export async function loadJsonFileIfExists(filePath, fallbackValue) {
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8'));
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return fallbackValue;
+    }
+
+    throw error;
+  }
+}
+
+export function createCompanionProductionReadinessReport({
+  manifest,
+  fitSummary,
+  visualReview = { items: [] },
+  imagegenCandidateReviewSummary = { candidateReviews: [] },
+  sourcePixelExtractionBatches = [],
+  photoshopDecisionRecordsByItemId = {},
+  productionFilesByItemId = {},
+}) {
+  const fitItemsByItemId = createFitItemsByItemId(fitSummary);
+  const visualReviewItemsByItemId = new Map((visualReview.items ?? []).map((item) => [item.itemId, item]));
+  const items = (manifest.items ?? []).map((manifestItem) =>
+    validateProductionReadinessItem({
+      manifestItem,
+      fitItem: fitItemsByItemId.get(manifestItem.id),
+      visualReviewItem: visualReviewItemsByItemId.get(manifestItem.id),
+      productionFiles: productionFilesByItemId[manifestItem.id] ?? {},
+      imagegenCandidateReviews: imagegenCandidateReviewSummary.candidateReviews ?? [],
+      sourcePixelExtractionBatches,
+      photoshopDecisionRecord: photoshopDecisionRecordsByItemId[manifestItem.id],
+    }),
+  );
+
+  return {
+    generatedAt: new Date().toISOString(),
+    totalItemCount: items.length,
+    readyItemIds: items.filter((item) => item.readyForProductionApproval).map((item) => item.itemId),
+    blockedItemIds: items.filter((item) => !item.readyForProductionApproval).map((item) => item.itemId),
+    items,
+  };
+}
+
+export function validateProductionReadinessItem({
+  manifestItem,
+  fitItem,
+  visualReviewItem,
+  productionFiles,
+  imagegenCandidateReviews = [],
+  sourcePixelExtractionBatches = [],
+  photoshopDecisionRecord = null,
+}) {
+  const blockers = [];
+  const itemId = manifestItem.id;
+  const slot = manifestItem.slot;
+  const currentManifestState = {
+    sourceMode: manifestItem.sourceMode,
+    approvalStatus: manifestItem.approvalStatus,
+    approvedForMixAndMatch: manifestItem.approvedForMixAndMatch,
+  };
+  const sourcePixelExtraction = createSourcePixelExtractionReadinessState({
+    itemId,
+    slot,
+    sourcePixelExtractionBatches,
+  });
+
+  if (!fitItem) {
+    blockers.push('fit-summary-missing');
+  } else if (fitItem.status !== PASS_STATUS) {
+    blockers.push(`fit-status-${fitItem.status}`);
+  } else if (fitItem.checkedPoseCount !== REQUIRED_POSES.length) {
+    blockers.push('fit-four-pose-incomplete');
+  }
+
+  if (!visualReviewItem) {
+    blockers.push('visual-review-missing');
+  } else if (visualReviewItem.status !== PASS_STATUS) {
+    blockers.push(`visual-review-${visualReviewItem.status}`);
+  }
+
+  blockers.push(...createPhotoshopComparisonBlockers({
+    visualReviewItem,
+    photoshopDecisionRecord,
+  }));
+
+  const missingProductionPoses = REQUIRED_POSES.filter((pose) => !productionFiles[pose]);
+  if (missingProductionPoses.length > 0) {
+    blockers.push(`production-png-missing:${missingProductionPoses.join(',')}`);
+  }
+
+  if (!isManifestProductionApproved(manifestItem)) {
+    blockers.push(MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER);
+  }
+
+  blockers.push(...createImagegenCandidateReviewBlockers({
+    itemId,
+    slot,
+    imagegenCandidateReviews,
+    requireCompleteReviews:
+      fitItem?.status === PASS_STATUS &&
+      visualReviewItem?.status === PASS_STATUS &&
+      !hasBlockerPrefix(blockers, 'photoshop-comparison-') &&
+      !isSourcePixelExtractionReadinessProductionCopyApproved(sourcePixelExtraction),
+  }));
+  blockers.push(...createSourcePixelExtractionBatchBlockers({
+    requireProductionCopyApproved: hasNoBlockersExceptManifestApproval(blockers),
+    sourcePixelExtraction,
+  }));
+
+  const readyForProductionApproval = blockers.length === 0;
+
+  return {
+    itemId,
+    slot,
+    status: readyForProductionApproval ? READY_STATUS : BLOCKED_STATUS,
+    readyForProductionApproval,
+    nextState: resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles }),
+    blockers,
+    currentManifestState,
+    fitGateStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
+    pixelFitGateStatus: fitItem?.status ?? 'missing',
+    fitStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
+    visualReviewStatus: visualReviewItem?.status ?? 'missing',
+    photoshopComparisonStatus: resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }),
+    sourcePixelExtraction,
+    productionFiles,
+  };
+}
+
+export async function createPhotoshopDecisionRecordsByItemId({ visualReview, projectRoot = PROJECT_ROOT }) {
+  const photoshopDecisionRecordsByItemId = {};
+
+  for (const visualReviewItem of visualReview.items ?? []) {
+    const decisionPath = visualReviewItem?.evidence?.photoshopDecisionPath;
+    if (typeof decisionPath !== 'string' || decisionPath.trim().length === 0) {
+      continue;
+    }
+
+    photoshopDecisionRecordsByItemId[visualReviewItem.itemId] = await createPhotoshopDecisionRecord({
+      decisionPath,
+      projectRoot,
+    });
+  }
+
+  return photoshopDecisionRecordsByItemId;
+}
+
+export async function discoverProductionFilesByItemId({ manifest, projectRoot = PROJECT_ROOT }) {
+  const productionFilesByItemId = {};
+
+  for (const manifestItem of manifest.items ?? []) {
+    const itemProductionFiles = {};
+
+    for (const part of manifestItem.parts ?? []) {
+      if (typeof part.imagePattern !== 'string') {
+        continue;
+      }
+
+      for (const pose of REQUIRED_POSES) {
+        const publicPath = part.imagePattern.replace('{pose}', pose);
+
+        if (!publicPath.includes('/layers-production/')) {
+          continue;
+        }
+
+        const filePath = path.join(projectRoot, 'apps', 'web', 'public', publicPath.replace(/^\/+/u, ''));
+        if (await fileExists(filePath)) {
+          itemProductionFiles[pose] = publicPath;
+        }
+      }
+    }
+
+    productionFilesByItemId[manifestItem.id] = itemProductionFiles;
+  }
+
+  return productionFilesByItemId;
+}
+
+async function fileExists(filePath) {
+  try {
+    await access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function createFitItemsByItemId(fitSummary) {
+  const fitItemsByItemId = new Map();
+
+  for (const slotSummary of Object.values(fitSummary.slots ?? {})) {
+    for (const fitItem of slotSummary.items ?? []) {
+      fitItemsByItemId.set(fitItem.itemId, fitItem);
+    }
+  }
+
+  return fitItemsByItemId;
+}
+
+function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles }) {
+  if (!fitItem || fitItem.status !== PASS_STATUS) {
+    return 'rejected-regenerate';
+  }
+
+  if (visualReviewItem?.status === FAIL_STATUS || visualReviewItem?.status === REJECTED_REGENERATE_STATUS) {
+    return 'rejected-regenerate';
+  }
+
+  if (
+    hasBlockerPrefix(blockers, 'imagegen-candidate-failed-hard-gate:')
+    || hasBlockerPrefix(blockers, SEMANTIC_REJECTED_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX)
+  ) {
+    return 'rejected-regenerate';
+  }
+
+  if (
+    hasBlockerPrefix(blockers, 'photoshop-comparison-decision-rejected-regenerate')
+    || hasBlockerPrefix(blockers, 'photoshop-comparison-fit-')
+    || hasBlockerPrefix(blockers, 'photoshop-comparison-blocking-findings:')
+  ) {
+    return 'rejected-regenerate';
+  }
+
+  if (!visualReviewItem || visualReviewItem.status !== PASS_STATUS) {
+    return 'visually-reviewed-required';
+  }
+
+  if (hasBlockerPrefix(blockers, 'photoshop-comparison-')) {
+    return 'photoshop-comparison-required';
+  }
+
+  if (hasBlockerPrefix(blockers, 'imagegen-candidate-production-copy-blocked:')) {
+    return 'visually-reviewed-required';
+  }
+
+  if (
+    blockers.includes(SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER) ||
+    hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX)
+  ) {
+    return 'source-pixel-extraction-required';
+  }
+
+  if (REQUIRED_POSES.some((pose) => !productionFiles[pose])) {
+    return 'production-copy-required';
+  }
+
+  if (blockers.includes(MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER)) {
+    return 'manifest-approved-required';
+  }
+
+  return 'production-approved';
+}
+
+function resolveReportedFitStatus({ fitItem, visualReviewItem }) {
+  if (visualReviewItem?.status === FAIL_STATUS || visualReviewItem?.status === REJECTED_REGENERATE_STATUS) {
+    return visualReviewItem.status;
+  }
+
+  return fitItem?.status ?? 'missing';
+}
+
+function createImagegenCandidateReviewBlockers({
+  itemId,
+  slot,
+  imagegenCandidateReviews,
+  requireCompleteReviews = false,
+}) {
+  const blockers = [];
+  const latestReviewsByPose = createLatestImagegenCandidateReviewsByPose({
+    itemId,
+    slot,
+    imagegenCandidateReviews,
+  });
+
+  for (const [pose, candidateReview] of latestReviewsByPose) {
+    if (candidateReview.status === FAILED_HARD_GATE_STATUS) {
+      blockers.push(`imagegen-candidate-failed-hard-gate:${pose}`);
+    }
+
+    if (hasSemanticRejection(candidateReview)) {
+      blockers.push(`${SEMANTIC_REJECTED_BLOCKER_PREFIX}${pose}`);
+      for (const semanticErrorCode of normalizeSemanticErrorCodes(candidateReview.semanticErrorCodes)) {
+        blockers.push(`${SEMANTIC_REJECTED_BLOCKER_PREFIX}${pose}:${semanticErrorCode}`);
+      }
+    }
+
+    if (Array.isArray(candidateReview.errorCodes) && candidateReview.errorCodes.includes('source-pixel-mismatch')) {
+      blockers.push(`${SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX}${pose}`);
+    }
+
+    for (const errorCode of candidateReview.errorCodes ?? []) {
+      if (SOURCE_EDIT_SEMANTIC_ERROR_CODES.has(errorCode)) {
+        blockers.push(`${SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX}${pose}:${errorCode}`);
+      }
+    }
+
+    if (candidateReview.sourcePixelMatchRequired !== true || !candidateReview.sourcePixelMatch) {
+      blockers.push(`${SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX}${pose}`);
+    } else if (candidateReview.sourcePixelMatch.status !== PASS_STATUS) {
+      blockers.push(`${SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX}${pose}`);
+    }
+
+    if (candidateReview.productionCopyAllowed !== true) {
+      blockers.push(`imagegen-candidate-production-copy-blocked:${pose}`);
+    }
+  }
+
+  if (requireCompleteReviews) {
+    for (const pose of REQUIRED_POSES) {
+      if (!latestReviewsByPose.has(pose)) {
+        blockers.push(`imagegen-candidate-production-allowed-missing:${pose}`);
+      }
+    }
+  }
+
+  return blockers;
+}
+
+function createSourcePixelExtractionBatchBlockers({
+  requireProductionCopyApproved = false,
+  sourcePixelExtraction,
+}) {
+  if (sourcePixelExtraction.status === 'missing') {
+    return requireProductionCopyApproved ? [SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER] : [];
+  }
+
+  if (sourcePixelExtraction.status === REJECTED_REGENERATE_STATUS) {
+    return [`${SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
+  }
+
+  if (requireProductionCopyApproved && sourcePixelExtraction.productionCopyApproved !== true) {
+    return [`${SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
+  }
+
+  return [];
+}
+
+function createSourcePixelExtractionReadinessState({
+  itemId,
+  slot,
+  sourcePixelExtractionBatches,
+}) {
+  const latestBatch = createLatestSourcePixelExtractionBatch({
+    itemId,
+    slot,
+    sourcePixelExtractionBatches,
+  });
+
+  if (!latestBatch) {
+    return {
+      status: 'missing',
+      productionCopyAllowed: false,
+      productionCopyApproved: false,
+    };
+  }
+
+  return {
+    batchId: latestBatch.batchId,
+    fitStatus: latestBatch.fitResult?.status ?? 'missing',
+    productionCopyAllowed: latestBatch.productionCopyAllowed === true,
+    productionCopyApproved: isSourcePixelExtractionBatchProductionCopyApproved(latestBatch),
+    reviewDecisionStatus: latestBatch.reviewGate?.decision?.status ?? 'missing',
+    reviewProductionCopyAllowed: latestBatch.reviewGate?.productionCopyAllowed === true,
+    reviewStatus: latestBatch.reviewGate?.status ?? 'missing',
+    semanticStatus: latestBatch.semanticGate?.status ?? 'missing',
+    status: latestBatch.status ?? 'missing',
+  };
+}
+
+function hasNoBlockersExceptManifestApproval(blockers) {
+  return blockers.every((blocker) => blocker === MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER);
+}
+
+function isSourcePixelExtractionBatchProductionCopyApproved(batch) {
+  return (
+    batch.status === PASS_STATUS &&
+    batch.productionCopyAllowed === true &&
+    batch.fitResult?.status === PASS_STATUS &&
+    batch.semanticGate?.status === PASS_STATUS &&
+    batch.reviewGate?.status === PASS_STATUS &&
+    batch.reviewGate?.productionCopyAllowed === true &&
+    batch.reviewGate?.decision?.status === APPROVED_FOR_PRODUCTION_COPY_STATUS
+  );
+}
+
+function isSourcePixelExtractionReadinessProductionCopyApproved(sourcePixelExtraction) {
+  return (
+    sourcePixelExtraction.status === PASS_STATUS &&
+    sourcePixelExtraction.productionCopyApproved === true
+  );
+}
+
+function hasSemanticRejection(candidateReview) {
+  return typeof candidateReview.semanticRejectionPath === 'string'
+    && candidateReview.semanticRejectionPath.trim().length > 0;
+}
+
+function normalizeSemanticErrorCodes(rawSemanticErrorCodes) {
+  if (!Array.isArray(rawSemanticErrorCodes)) {
+    return [];
+  }
+
+  return rawSemanticErrorCodes
+    .filter((semanticErrorCode) => typeof semanticErrorCode === 'string')
+    .map((semanticErrorCode) => semanticErrorCode.trim().toLowerCase().replace(/[^a-z0-9-]+/gu, '-').replace(/^-|-$/gu, ''))
+    .filter((semanticErrorCode) => semanticErrorCode.length > 0);
+}
+
+function createPhotoshopComparisonBlockers({ visualReviewItem, photoshopDecisionRecord }) {
+  if (visualReviewItem?.status !== PASS_STATUS) {
+    return [];
+  }
+
+  const blockers = [];
+  const photoshopDecisionPath = visualReviewItem?.evidence?.photoshopDecisionPath;
+
+  if (typeof photoshopDecisionPath !== 'string' || photoshopDecisionPath.trim().length === 0) {
+    blockers.push('photoshop-comparison-decision-missing');
+    return blockers;
+  }
+
+  if (!photoshopDecisionRecord) {
+    blockers.push('photoshop-comparison-decision-record-missing');
+    return blockers;
+  }
+
+  if (photoshopDecisionRecord.status !== PASS_STATUS) {
+    blockers.push(`photoshop-comparison-${photoshopDecisionRecord.status}`);
+    return blockers;
+  }
+
+  const decision = photoshopDecisionRecord.decision;
+  const decisionStatus = normalizeStatusCode(decision?.decision ?? 'missing');
+  const fitGateStatus = normalizeStatusCode(decision?.fitGateStatus ?? 'missing');
+
+  if (decisionStatus !== PASS_STATUS) {
+    blockers.push(`photoshop-comparison-decision-${decisionStatus}`);
+  }
+
+  if (fitGateStatus !== PASS_STATUS) {
+    blockers.push(`photoshop-comparison-fit-${fitGateStatus}`);
+  }
+
+  const blockingFindingCount = Array.isArray(decision?.blockingFindings)
+    ? decision.blockingFindings.length
+    : 0;
+  if (blockingFindingCount > 0) {
+    blockers.push(`photoshop-comparison-blocking-findings:${blockingFindingCount}`);
+  }
+
+  if (photoshopDecisionRecord.missingReviewEvidencePoses.length > 0) {
+    blockers.push(`photoshop-comparison-overlay-missing:${photoshopDecisionRecord.missingReviewEvidencePoses.join(',')}`);
+  }
+
+  if (photoshopDecisionRecord.invalidReviewEvidencePoses.length > 0) {
+    blockers.push(`photoshop-comparison-overlay-path-invalid:${photoshopDecisionRecord.invalidReviewEvidencePoses.join(',')}`);
+  }
+
+  if (photoshopDecisionRecord.processedLayerDirectoryStatus === 'outside-workbench') {
+    blockers.push('photoshop-comparison-processed-layer-directory-outside-workbench');
+  } else if (photoshopDecisionRecord.processedLayerDirectoryStatus === 'runtime-public') {
+    blockers.push('photoshop-comparison-processed-layer-directory-runtime-public');
+  }
+
+  return blockers;
+}
+
+async function createPhotoshopDecisionRecord({ decisionPath, projectRoot }) {
+  const resolvedDecisionPath = tryResolveProjectPath(decisionPath, projectRoot);
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+
+  if (!resolvedDecisionPath || !isPathInsideDirectory(resolvedDecisionPath, photoshopWorkbenchRoot)) {
+    return {
+      status: 'decision-path-outside-workbench',
+      decisionPath,
+    };
+  }
+
+  const decision = await loadJsonFileIfExists(resolvedDecisionPath, null);
+  if (!decision) {
+    return {
+      status: 'decision-record-missing',
+      decisionPath: normalizeProjectRelativePath(resolvedDecisionPath),
+    };
+  }
+
+  return {
+    status: PASS_STATUS,
+    decisionPath: normalizeProjectRelativePath(resolvedDecisionPath),
+    decision,
+    missingReviewEvidencePoses: await findMissingReviewEvidencePoses({ decision, projectRoot }),
+    invalidReviewEvidencePoses: findInvalidReviewEvidencePoses({ decision, projectRoot }),
+    processedLayerDirectoryStatus: resolveProcessedLayerDirectoryStatus({ decision, projectRoot }),
+  };
+}
+
+async function findMissingReviewEvidencePoses({ decision, projectRoot }) {
+  const missingReviewEvidencePoses = [];
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    const reviewEvidencePath = decision?.reviewEvidence?.[pose];
+    const resolvedReviewEvidencePath = tryResolveProjectPath(reviewEvidencePath, projectRoot);
+
+    if (
+      typeof reviewEvidencePath !== 'string'
+      || reviewEvidencePath.trim().length === 0
+      || !resolvedReviewEvidencePath
+      || !isPathInsideDirectory(resolvedReviewEvidencePath, photoshopWorkbenchRoot)
+      || path.extname(resolvedReviewEvidencePath).toLowerCase() !== '.png'
+      || !(await fileExists(resolvedReviewEvidencePath))
+    ) {
+      missingReviewEvidencePoses.push(pose);
+    }
+  }
+
+  return missingReviewEvidencePoses;
+}
+
+function findInvalidReviewEvidencePoses({ decision, projectRoot }) {
+  const invalidReviewEvidencePoses = [];
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    const reviewEvidencePath = decision?.reviewEvidence?.[pose];
+    if (typeof reviewEvidencePath !== 'string' || reviewEvidencePath.trim().length === 0) {
+      continue;
+    }
+
+    const resolvedReviewEvidencePath = tryResolveProjectPath(reviewEvidencePath, projectRoot);
+    if (
+      !resolvedReviewEvidencePath
+      || !isPathInsideDirectory(resolvedReviewEvidencePath, photoshopWorkbenchRoot)
+      || path.extname(resolvedReviewEvidencePath).toLowerCase() !== '.png'
+    ) {
+      invalidReviewEvidencePoses.push(pose);
+    }
+  }
+
+  return invalidReviewEvidencePoses;
+}
+
+function resolveProcessedLayerDirectoryStatus({ decision, projectRoot }) {
+  if (typeof decision?.processedLayerDirectory !== 'string' || decision.processedLayerDirectory.trim().length === 0) {
+    return 'not-provided';
+  }
+
+  const resolvedProcessedLayerDirectory = tryResolveProjectPath(decision.processedLayerDirectory, projectRoot);
+  const photoshopWorkbenchRoot = resolvePhotoshopWorkbenchRoot(projectRoot);
+  if (!resolvedProcessedLayerDirectory || !isPathInsideDirectory(resolvedProcessedLayerDirectory, photoshopWorkbenchRoot)) {
+    return 'outside-workbench';
+  }
+
+  if (isPathInsideDirectory(resolvedProcessedLayerDirectory, path.join(projectRoot, 'apps', 'web', 'public'))) {
+    return 'runtime-public';
+  }
+
+  return PASS_STATUS;
+}
+
+function resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }) {
+  if (visualReviewItem?.status !== PASS_STATUS) {
+    return 'not-required';
+  }
+
+  return hasBlockerPrefix(blockers, 'photoshop-comparison-') ? 'missing-or-failed' : PASS_STATUS;
+}
+
+function createLatestSourcePixelExtractionBatch({
+  itemId,
+  slot,
+  sourcePixelExtractionBatches,
+}) {
+  let latestBatch = null;
+
+  for (const batch of sourcePixelExtractionBatches ?? []) {
+    if (!batch || batch.itemId !== itemId || batch.slot !== slot || typeof batch.batchId !== 'string') {
+      continue;
+    }
+
+    if (!latestBatch || compareSourcePixelExtractionBatchFreshness(latestBatch, batch) < 0) {
+      latestBatch = batch;
+    }
+  }
+
+  return latestBatch;
+}
+
+function compareSourcePixelExtractionBatchFreshness(leftBatch, rightBatch) {
+  const generatedAtComparison = String(leftBatch.generatedAt ?? '').localeCompare(String(rightBatch.generatedAt ?? ''));
+
+  if (generatedAtComparison !== 0) {
+    return generatedAtComparison;
+  }
+
+  return String(leftBatch.batchId ?? '').localeCompare(String(rightBatch.batchId ?? ''));
+}
+
+function createLatestImagegenCandidateReviewsByPose({ itemId, slot, imagegenCandidateReviews }) {
+  const latestReviewsByPose = new Map();
+
+  for (const candidateReview of imagegenCandidateReviews ?? []) {
+    if (
+      !candidateReview ||
+      candidateReview.itemId !== itemId ||
+      candidateReview.slot !== slot ||
+      typeof candidateReview.pose !== 'string'
+    ) {
+      continue;
+    }
+
+    const currentReview = latestReviewsByPose.get(candidateReview.pose);
+    if (!currentReview || compareCandidateReviewFreshness(currentReview, candidateReview) < 0) {
+      latestReviewsByPose.set(candidateReview.pose, candidateReview);
+    }
+  }
+
+  return latestReviewsByPose;
+}
+
+function compareCandidateReviewFreshness(leftReview, rightReview) {
+  const generatedAtComparison = String(leftReview.generatedAt ?? '').localeCompare(String(rightReview.generatedAt ?? ''));
+
+  if (generatedAtComparison !== 0) {
+    return generatedAtComparison;
+  }
+
+  return String(leftReview.reviewPath ?? '').localeCompare(String(rightReview.reviewPath ?? ''));
+}
+
+async function discoverSourcePixelExtractionBatches({
+  sourcePixelExtractionDirectory = DEFAULT_SOURCE_PIXEL_EXTRACTION_DIRECTORY,
+} = {}) {
+  const batches = [];
+
+  if (!(await fileExists(sourcePixelExtractionDirectory))) {
+    return batches;
+  }
+
+  const directoryEntries = await readdir(sourcePixelExtractionDirectory, { withFileTypes: true });
+
+  for (const directoryEntry of directoryEntries) {
+    if (!directoryEntry.isDirectory()) {
+      continue;
+    }
+
+    const batchPath = path.join(sourcePixelExtractionDirectory, directoryEntry.name, 'source-pixel-extraction-batch.json');
+    const batch = await loadJsonFileIfExists(batchPath, null);
+    if (batch) {
+      batches.push(batch);
+    }
+  }
+
+  return batches;
+}
+
+function normalizeStatusCode(value) {
+  return String(value).trim().toLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '') || 'missing';
+}
+
+function resolvePhotoshopWorkbenchRoot(projectRoot = PROJECT_ROOT) {
+  return path.join(projectRoot, 'docs', 'superpowers', 'audits', 'photoshop-fit-workbench');
+}
+
+function hasBlockerPrefix(blockers, blockerPrefix) {
+  return blockers.some((blocker) => blocker.startsWith(blockerPrefix));
+}
+
+function isManifestProductionApproved(manifestItem) {
+  return (
+    manifestItem.sourceMode === PRODUCTION_SOURCE_MODE &&
+    manifestItem.approvalStatus === APPROVED_STATUS &&
+    manifestItem.approvedForMixAndMatch === true
+  );
+}
+
+async function runCli() {
+  const cliOptions = parseCliOptions(process.argv.slice(2));
+  const manifest = await loadJsonFileIfExists(resolveProjectPath(cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH), { items: [] });
+  const fitSummary = await loadJsonFileIfExists(resolveProjectPath(cliOptions.fitSummaryPath ?? DEFAULT_FIT_SUMMARY_PATH), { slots: {} });
+  const visualReview = await loadJsonFileIfExists(resolveProjectPath(cliOptions.visualReviewPath ?? DEFAULT_VISUAL_REVIEW_PATH), { items: [] });
+  const imagegenCandidateReviewSummary = await loadJsonFileIfExists(
+    resolveProjectPath(cliOptions.imagegenCandidateReviewSummaryPath ?? DEFAULT_IMAGEGEN_CANDIDATE_REVIEW_SUMMARY_PATH),
+    { candidateReviews: [] },
+  );
+  const photoshopDecisionRecordsByItemId = await createPhotoshopDecisionRecordsByItemId({ visualReview });
+  const productionFilesByItemId = await discoverProductionFilesByItemId({ manifest });
+  const sourcePixelExtractionBatches = await discoverSourcePixelExtractionBatches();
+  const report = createCompanionProductionReadinessReport({
+    manifest,
+    fitSummary,
+    visualReview,
+    imagegenCandidateReviewSummary,
+    sourcePixelExtractionBatches,
+    photoshopDecisionRecordsByItemId,
+    productionFilesByItemId,
+  });
+  const outputPath = resolveProjectPath(cliOptions.outputPath ?? DEFAULT_OUTPUT_PATH);
+
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  console.log(JSON.stringify({
+    totalItemCount: report.totalItemCount,
+    readyCount: report.readyItemIds.length,
+    blockedCount: report.blockedItemIds.length,
+    outputPath: normalizeProjectRelativePath(outputPath),
+  }, null, 2));
+  process.exitCode = SUCCESS_EXIT_CODE;
+}
+
+function parseCliOptions(args) {
+  const cliOptions = {};
+
+  for (let index = 0; index < args.length; index += 1) {
+    const argumentName = args[index];
+    const argumentValue = args[index + 1];
+
+    if (typeof argumentValue !== 'string' || argumentValue.length === 0 || argumentValue.startsWith('--')) {
+      throw new Error(`${argumentName} requires a value`);
+    }
+
+    if (argumentName === '--manifest') {
+      cliOptions.manifestPath = argumentValue;
+    } else if (argumentName === '--fit-summary') {
+      cliOptions.fitSummaryPath = argumentValue;
+    } else if (argumentName === '--visual-review') {
+      cliOptions.visualReviewPath = argumentValue;
+    } else if (argumentName === '--imagegen-candidate-reviews') {
+      cliOptions.imagegenCandidateReviewSummaryPath = argumentValue;
+    } else if (argumentName === '--out') {
+      cliOptions.outputPath = argumentValue;
+    } else {
+      throw new Error(`unknown argument: ${argumentName}`);
+    }
+
+    index += 1;
+  }
+
+  return cliOptions;
+}
+
+function resolveProjectPath(inputPath) {
+  const resolvedPath = path.isAbsolute(inputPath)
+    ? path.resolve(inputPath)
+    : path.resolve(PROJECT_ROOT, inputPath);
+
+  if (!isPathInsideDirectory(resolvedPath, PROJECT_ROOT)) {
+    throw new Error('path resolves outside project root');
+  }
+
+  return resolvedPath;
+}
+
+function tryResolveProjectPath(inputPath, projectRoot = PROJECT_ROOT) {
+  if (typeof inputPath !== 'string' || inputPath.trim().length === 0) {
+    return null;
+  }
+
+  const resolvedProjectRoot = path.resolve(projectRoot);
+  const resolvedPath = path.isAbsolute(inputPath)
+    ? path.resolve(inputPath)
+    : path.resolve(resolvedProjectRoot, inputPath);
+
+  if (!isPathInsideDirectory(resolvedPath, resolvedProjectRoot)) {
+    return null;
+  }
+
+  return resolvedPath;
+}
+
+function normalizeProjectRelativePath(filePath) {
+  return path.relative(PROJECT_ROOT, filePath).split(path.sep).join('/');
+}
+
+function isPathInsideDirectory(filePath, directoryPath) {
+  return filePath === directoryPath || filePath.startsWith(directoryPath + path.sep);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  runCli().catch((error) => {
+    assert(error instanceof Error);
+    console.error(error.stack ?? error.message);
+    process.exitCode = FAILURE_EXIT_CODE;
+  });
+}

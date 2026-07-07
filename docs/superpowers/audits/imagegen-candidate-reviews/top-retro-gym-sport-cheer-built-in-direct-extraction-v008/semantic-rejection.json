@@ -1,0 +1,17 @@
+{
+  "status": "failed-semantic-review",
+  "semanticErrorCodes": [
+    "not-pixel-preserving-extraction",
+    "standalone-catalog-garment",
+    "checkerboard-preview-background",
+    "hidden-garment-reconstruction",
+    "backside-structure-visible"
+  ],
+  "blockingFindings": [
+    "The built-in edit output is a newly rendered standalone shirt instead of source pixels cut from the cheer full-character PNG.",
+    "The output shows a checkerboard preview background rather than trustworthy transparent alpha.",
+    "The neckline and sleeve openings are completed as an empty garment with visible rear/inside structure instead of transparent cutouts where the body was removed.",
+    "The shirt scale and canvas placement no longer match the source character coordinates, so it cannot be layered onto the existing base pose."
+  ],
+  "nextAction": "Do not run Photoshop fit comparison or production copy for this candidate. Use source-pixel extraction or true image-to-image editing that preserves visible source RGB pixels and deletes only character/non-target pixels to alpha."
+}

@@ -5156,6 +5156,9 @@ section {
 }
 
 .live2dStudyCompanionHost {
+  --live2d-companion-edge-offset: 18px;
+  --live2d-companion-dock-inline-size: min(260px, calc(100vw - 24px));
+  --live2d-companion-wardrobe-clearance: 16px;
   position: fixed;
   right: 18px;
   bottom: 18px;
@@ -5163,7 +5166,7 @@ section {
   display: grid;
   justify-items: end;
   gap: 8px;
-  width: min(260px, calc(100vw - 24px));
+  width: var(--live2d-companion-dock-inline-size);
   pointer-events: none;
 }
 
@@ -5211,7 +5214,7 @@ section {
   outline-offset: 4px;
 }
 
-.live2dStudyCompanionCanvas img {
+.live2dStudyCompanionStaticImage {
   width: min(184px, 42vw);
   max-height: 220px;
   object-fit: contain;
@@ -5220,20 +5223,20 @@ section {
   transition: transform 180ms ease, filter 180ms ease;
 }
 
-.live2dStudyCompanionCanvas.ant-btn:hover img,
-.live2dStudyCompanionCanvas.ant-btn:focus-visible img {
+.live2dStudyCompanionCanvas.ant-btn:hover .live2dStudyCompanionStaticImage,
+.live2dStudyCompanionCanvas.ant-btn:focus-visible .live2dStudyCompanionStaticImage {
   transform: translateY(-3px);
   filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.28));
 }
 
-.live2dStudyCompanionCanvas[data-companion-action='feed'] img,
-.live2dStudyCompanionCanvas[data-companion-action='pet'] img,
-.live2dStudyCompanionCanvas[data-companion-action='coax'] img,
-.live2dStudyCompanionCanvas[data-companion-action='encourage'] img {
+.live2dStudyCompanionCanvas[data-companion-action='feed'] .live2dStudyCompanionStaticImage,
+.live2dStudyCompanionCanvas[data-companion-action='pet'] .live2dStudyCompanionStaticImage,
+.live2dStudyCompanionCanvas[data-companion-action='coax'] .live2dStudyCompanionStaticImage,
+.live2dStudyCompanionCanvas[data-companion-action='encourage'] .live2dStudyCompanionStaticImage {
   transform: translateY(-4px) scale(1.02);
 }
 
-.live2dStudyCompanionCanvas[data-companion-action='sleep'] img {
+.live2dStudyCompanionCanvas[data-companion-action='sleep'] .live2dStudyCompanionStaticImage {
   opacity: 0.86;
   transform: translateY(3px) rotate(-1deg);
 }
@@ -5293,17 +5296,17 @@ section {
   color: #16736f;
 }
 
-.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] img,
+.live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionStaticImage,
 .live2dStudyCompanionCanvas[data-companion-motion='celebrate'] .live2dStudyCompanionLayeredAvatar {
   animation: live2dCompanionCelebrate 760ms cubic-bezier(0.2, 0.9, 0.2, 1) 1;
 }
 
-.live2dStudyCompanionCanvas[data-companion-motion='comfort'] img,
+.live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionStaticImage,
 .live2dStudyCompanionCanvas[data-companion-motion='comfort'] .live2dStudyCompanionLayeredAvatar {
   animation: live2dCompanionComfort 980ms ease-in-out 1;
 }
 
-.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] img {
+.live2dStudyCompanionCanvas[data-companion-motion-enabled='false'] .live2dStudyCompanionStaticImage {
   transform: none;
   transition: none;
   animation: none;
@@ -5329,48 +5332,6 @@ section {
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-}
-
-.live2dStudyCompanionLayeredBase {
-  z-index: 1;
-}
-
-.live2dStudyCompanionWardrobeLayer {
-  z-index: 5;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='accessory'] {
-  z-index: 2;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-option='oven-mitt'] {
-  z-index: 12;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='legwear'] {
-  z-index: 3;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='shoes'] {
-  z-index: 7;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='top'] {
-  z-index: 5;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='bottom'] {
-  z-index: 6;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='jewelry'],
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='necklace'] {
-  z-index: 10;
-}
-
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='headwear'],
-.live2dStudyCompanionWardrobeLayer[data-companion-layer-slot='hairAccessory'] {
-  z-index: 11;
 }
 
 .live2dStudyCompanionCanvas.ant-btn:hover .live2dStudyCompanionLayeredAvatar,
@@ -5518,8 +5479,12 @@ section {
   pointer-events: auto;
 }
 
-.live2dStudyCompanionTaskPanel,
+.live2dStudyCompanionTaskPanel {
+  justify-items: stretch;
+}
+
 .live2dStudyCompanionWardrobePanel {
+  width: 100%;
   justify-items: stretch;
 }
 
@@ -5698,6 +5663,31 @@ section {
   pointer-events: auto;
 }
 
+.live2dStudyCompanionWardrobeEditor {
+  position: fixed;
+  right: calc(
+    var(--live2d-companion-edge-offset)
+    + var(--live2d-companion-dock-inline-size)
+    + var(--live2d-companion-wardrobe-clearance)
+  );
+  bottom: var(--live2d-companion-edge-offset);
+  z-index: 1003;
+  min-width: 0;
+  width: min(420px, calc(100vw - 36px));
+  display: grid;
+  gap: 8px;
+  max-height: calc(100dvh - 58px);
+  border: 1px solid rgba(207, 230, 225, 0.92);
+  border-radius: 8px;
+  padding: 10px 2px 10px 10px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+
 .live2dStudyCompanionWardrobeControls {
   display: grid;
   gap: 6px;
@@ -5711,12 +5701,11 @@ section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
-  width: min(260px, calc(100vw - 24px));
-  border: 1px solid rgba(207, 230, 225, 0.92);
-  border-radius: 8px;
-  padding: 8px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
   pointer-events: auto;
 }
 
@@ -10262,9 +10251,11 @@ section {
 
 @media (max-width: 768px) {
   .live2dStudyCompanionHost {
+    --live2d-companion-edge-offset: 10px;
+    --live2d-companion-dock-inline-size: min(220px, calc(100vw - 20px));
     right: 10px;
     bottom: calc(168px + env(safe-area-inset-bottom));
-    width: min(220px, calc(100vw - 20px));
+    width: var(--live2d-companion-dock-inline-size);
   }
 
   .live2dStudyCompanionTip {
@@ -10285,7 +10276,7 @@ section {
     width: 132px;
   }
 
-  .live2dStudyCompanionCanvas img {
+  .live2dStudyCompanionStaticImage {
     width: min(132px, 36vw);
     max-height: 156px;
   }
@@ -10309,28 +10300,42 @@ section {
   }
 
   .live2dStudyCompanionWardrobe {
-    width: min(220px, calc(100vw - 20px));
+    width: 100%;
     grid-template-columns: 1fr;
+  }
+
+  .live2dStudyCompanionHost[data-companion-wardrobe-open='true'] {
+    pointer-events: none;
+  }
+
+  .live2dStudyCompanionHost[data-companion-wardrobe-open='true'] .live2dStudyCompanionWardrobeEditor {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: calc(100dvh - 56px - env(safe-area-inset-top));
+    border-radius: 14px 14px 0 0;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .live2dStudyCompanionCanvas img,
+  .live2dStudyCompanionStaticImage,
   .live2dStudyCompanionLayeredAvatar {
     transition: none;
     animation: none;
   }
 
-  .live2dStudyCompanionCanvas.ant-btn:hover img,
-  .live2dStudyCompanionCanvas.ant-btn:focus-visible img,
-  .live2dStudyCompanionCanvas[data-companion-action] img,
+  .live2dStudyCompanionCanvas.ant-btn:hover .live2dStudyCompanionStaticImage,
+  .live2dStudyCompanionCanvas.ant-btn:focus-visible .live2dStudyCompanionStaticImage,
+  .live2dStudyCompanionCanvas[data-companion-action] .live2dStudyCompanionStaticImage,
   .live2dStudyCompanionCanvas.ant-btn:hover .live2dStudyCompanionLayeredAvatar,
   .live2dStudyCompanionCanvas.ant-btn:focus-visible .live2dStudyCompanionLayeredAvatar,
   .live2dStudyCompanionCanvas[data-companion-action] .live2dStudyCompanionLayeredAvatar {
     transform: none;
   }
 
-  .live2dStudyCompanionCanvas[data-companion-motion] img,
+  .live2dStudyCompanionCanvas[data-companion-motion] .live2dStudyCompanionStaticImage,
   .live2dStudyCompanionCanvas[data-companion-motion] .live2dStudyCompanionLayeredAvatar {
     transform: none;
     animation: none;

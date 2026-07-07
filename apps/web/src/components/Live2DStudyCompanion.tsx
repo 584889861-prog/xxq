@@ -2,6 +2,27 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { EyeInvisibleOutlined, HeartOutlined, ProfileOutlined, SkinOutlined } from '@ant-design/icons';
 import { Button as AntdButton, Select, Switch } from 'antd';
 import type { Widget } from 'l2d-widget';
+import { CompanionLayeredAvatar as CompanionManifestLayeredAvatar } from './live2d-companion/CompanionLayeredAvatar';
+import {
+  CompanionWardrobePanel,
+  type CompanionWardrobePanelOption as ManifestWardrobePanelOption,
+  type CompanionWardrobePanelPreset as ManifestWardrobePanelPreset,
+  type CompanionWardrobePanelSlot as ManifestWardrobePanelSlot,
+} from './live2d-companion/CompanionWardrobePanel';
+import {
+  applyWardrobeSelectionChange,
+  type WardrobeSelectionCompatibilityConflict,
+  type WardrobeSelectionCompatibilityRule,
+} from './live2d-companion/wardrobe/compatibility';
+import { loadWardrobeManifest } from './live2d-companion/wardrobe/manifestLoader';
+import { createWardrobePanelOptions } from './live2d-companion/wardrobe/panelOptions';
+import { createWardrobePreloadQueue } from './live2d-companion/wardrobe/preload';
+import { createWardrobeRenderPlan } from './live2d-companion/wardrobe/renderPlan';
+import {
+  createNextWardrobeSelectionFromPanelSlots,
+  normalizeWardrobeSelectionFromPanelSlots,
+} from './live2d-companion/wardrobe/selection';
+import type { WardrobeManifest } from './live2d-companion/wardrobe/types';
 import {
   COMPANION_ACTIONS,
   COMPANION_RANDOM_MESSAGE_INTERVAL_MS,
@@ -103,11 +124,6 @@ type CompanionWardrobeRewardSummary = {
   unlockedRewardCount: number;
   totalRewardCount: number;
 };
-type CompanionWardrobeLayerDescriptor = {
-  slotId: CompanionWardrobeLayerSlotId;
-  optionId: string;
-  imagePath: string;
-};
 type Live2DWidgetWithCanvas = Widget & {
   l2d: {
     getCanvas?: () => HTMLCanvasElement | null;
@@ -130,11 +146,16 @@ const COMPANION_BOND_STORAGE_KEY = 'xqq-study.live2d-companion-bond';
 const COMPANION_SETTINGS_STORAGE_KEY = 'xqq-study.live2d-companion-settings';
 const LIVE2D_COMPANION_OUTFIT_ID = 'live2d-shizuku';
 const COMPANION_LAYERED_OUTFIT_ID = 'layered-wardrobe';
-const DEFAULT_COMPANION_OUTFIT_ID = COMPANION_LAYERED_OUTFIT_ID;
+const DEFAULT_COMPANION_OUTFIT_ID = 'street-sailor-pink';
 const CUSTOM_COMPANION_WARDROBE_PRESET_ID = 'custom';
 const POINTER_EVENTS_NONE = 'none';
 const COMPANION_BASE_LAYER_PATH_PREFIX = '/live2d/study-companion/base/q-companion-base';
-const COMPANION_WARDROBE_LAYER_ASSET_ROOT = '/live2d/study-companion/layers-imagegen';
+const COMPANION_WARDROBE_MANIFEST_URL = '/live2d/study-companion/wardrobe-manifest.json';
+const COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS: readonly CompanionWardrobeLayerSlotId[] = ['top', 'bottom', 'legwear', 'shoes'];
+const COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE = 'production-png';
+const COMPANION_WARDROBE_APPROVED_STATUS = 'approved';
+const COMPANION_WARDROBE_PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';
+const COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION = '套装分层素材还没有通过生产验收。';
 const COMPANION_STUDY_ELAPSED_UPDATE_MS = 30_000;
 const COMPANION_MILLISECONDS_PER_MINUTE = 60_000;
 const COMPANION_FEEDBACK_MOTION_DURATION_MS = 3_200;
@@ -179,7 +200,7 @@ const DEFAULT_COMPANION_WARDROBE_SELECTION: CompanionWardrobeSelection = {
   necklace: 'black-choker',
   earrings: 'none',
   top: 'pink-sailor',
-  bottom: 'pink-skirt',
+  bottom: 'plaid-skirt',
   jewelry: 'none',
   legwear: 'white-loose-socks',
   shoes: 'pink-sneakers',
@@ -196,9 +217,9 @@ const COMPANION_IDLE_ONLY_POSES: readonly CompanionPose[] = ['idle'];
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
   id: 'school-q',
   label: '校园 Q 版',
-  legwearLabel: '深色裤袜叠白袜',
+  legwearLabel: '白色运动袜',
   styleLabel: '经典校园',
-  legwearHint: '这张作为备用校园图保留深色裤袜；默认会优先使用更清爽的粉白水手套装。',
+  legwearHint: '这张作为备用校园图使用白色运动袜和室内鞋，比例更清爽。',
   pathPrefix: '/live2d/study-companion/outfits/school-q/q-companion',
   singleImagePath: '/live2d/study-companion/outfits/school-q/q-companion-idle.png',
   availablePoses: COMPANION_ALL_POSES,
@@ -350,7 +371,7 @@ const DEFAULT_COMPANION_WARDROBE_TOP_OPTION: CompanionWardrobeTopOption = {
   id: 'pink-sailor',
   label: '粉白水手',
   className: 'topPinkSailor',
-  defaultBottomId: 'pink-skirt',
+  defaultBottomId: 'plaid-skirt',
   defaultLegwearId: 'white-loose-socks',
   defaultShoesId: 'pink-sneakers',
 };
@@ -360,9 +381,9 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     id: 'school-q',
     label: '校园 Q 版',
     className: 'topSchoolQ',
-    defaultBottomId: 'navy-pleated-skirt',
-    defaultLegwearId: 'dark-tights-white-socks',
-    defaultShoesId: 'loafers',
+    defaultBottomId: 'sport-buruma',
+    defaultLegwearId: 'white-sport-socks',
+    defaultShoesId: 'uwabaki',
   },
   {
     id: 'retro-garden',
@@ -384,9 +405,9 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     id: 'retro-gym-sport',
     label: '复古运动服',
     className: 'topRetroGymSport',
-    defaultBottomId: 'sport-buruma',
-    defaultLegwearId: 'white-sport-socks',
-    defaultShoesId: 'uwabaki',
+    defaultBottomId: 'retro-gym-shorts',
+    defaultLegwearId: 'navy-stripe-sport-socks',
+    defaultShoesId: 'red-gym-shoes',
   },
   {
     id: 'cat-chef',
@@ -400,7 +421,7 @@ const COMPANION_WARDROBE_TOP_OPTIONS: readonly CompanionWardrobeTopOption[] = [
     id: 'hoodie-backpack',
     label: '卫衣书包',
     className: 'topHoodieBackpack',
-    defaultBottomId: 'plaid-skirt',
+    defaultBottomId: 'hoodie-plaid-skirt',
     defaultLegwearId: 'red-socks',
     defaultShoesId: 'brown-boots',
   },
@@ -417,9 +438,11 @@ const COMPANION_WARDROBE_BOTTOM_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'navy-pleated-skirt', label: '藏蓝百褶裙', className: 'bottomNavyPleated' },
   { id: 'pink-skirt', label: '粉色短裙', className: 'bottomPinkSkirt' },
   { id: 'plaid-skirt', label: '格纹短裙', className: 'bottomPlaidSkirt' },
+  { id: 'hoodie-plaid-skirt', label: '红格纹短裙', className: 'bottomHoodiePlaidSkirt' },
   { id: 'navy-dress', label: '深蓝连衣裙', className: 'bottomNavyDress' },
   { id: 'rabbit-shorts', label: '粉色睡裤', className: 'bottomRabbitShorts' },
   { id: 'sport-buruma', label: '复古运动短裤', className: 'bottomSportBuruma' },
+  { id: 'retro-gym-shorts', label: '深蓝运动短裤', className: 'bottomRetroGymShorts' },
   { id: 'chef-apron-skirt', label: '厨娘围裙裙', className: 'bottomChefApronSkirt' },
   { id: 'frilled-skirt', label: '荷叶边裙', className: 'bottomFrilledSkirt' },
 ];
@@ -434,6 +457,7 @@ const COMPANION_WARDROBE_LEGWEAR_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'no-legwear', label: '不穿裤袜', className: 'legwearNone' },
   { id: 'bare-legs', label: '居家光腿', className: 'legwearBare' },
   { id: 'white-sport-socks', label: '白色运动袜', className: 'legwearWhiteSport' },
+  { id: 'navy-stripe-sport-socks', label: '蓝边运动长袜', className: 'legwearNavyStripeSport' },
   { id: 'yellow-mismatched-socks', label: '黄白错落袜', className: 'legwearYellowMismatched' },
   { id: 'red-socks', label: '红色短袜', className: 'legwearRedSocks' },
   { id: 'white-pantyhose', label: '白色连裤袜', className: 'legwearWhitePantyhose' },
@@ -444,6 +468,7 @@ const COMPANION_WARDROBE_SHOE_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'loafers', label: '棕色乐福鞋', className: 'shoesLoafers' },
   { id: 'pink-slippers', label: '粉白拖鞋', className: 'shoesPinkSlippers' },
   { id: 'uwabaki', label: '白色室内鞋', className: 'shoesUwabaki' },
+  { id: 'red-gym-shoes', label: '红白运动鞋', className: 'shoesRedGym' },
   { id: 'brown-boots', label: '棕色短靴', className: 'shoesBrownBoots' },
   { id: 'yellow-flats', label: '黄色圆头鞋', className: 'shoesYellowFlats' },
   { id: 'black-mary-janes', label: '黑色圆头鞋', className: 'shoesBlackMaryJanes' },
@@ -451,6 +476,7 @@ const COMPANION_WARDROBE_SHOE_OPTIONS: readonly CompanionWardrobeOption[] = [
 const COMPANION_WARDROBE_ACCESSORY_OPTIONS: readonly CompanionWardrobeOption[] = [
   { id: 'none', label: '无配饰', className: 'accessoryNone' },
   { id: 'school-bag', label: '书包', className: 'accessorySchoolBag' },
+  { id: 'hoodie-school-bag', label: '红色书包', className: 'accessoryHoodieSchoolBag' },
   { id: 'oven-mitt', label: '隔热手套', className: 'accessoryOvenMitt' },
 ];
 const COMPANION_WARDROBE_SLOTS: readonly CompanionWardrobeSlot[] = [
@@ -469,44 +495,7 @@ const COMPANION_WARDROBE_SLOTS: readonly CompanionWardrobeSlot[] = [
   { id: 'shoes', label: '鞋', options: COMPANION_WARDROBE_SHOE_OPTIONS },
   { id: 'accessory', label: '配饰', options: COMPANION_WARDROBE_ACCESSORY_OPTIONS },
 ];
-const COMPANION_WARDROBE_LAYER_ASSETS: Record<CompanionWardrobeLayerSlotId, readonly string[]> = {
-  accessory: ['school-bag', 'oven-mitt'],
-  legwear: [
-    'white-loose-socks',
-    'dark-tights-white-socks',
-    'white-short-socks',
-    'white-sport-socks',
-    'yellow-mismatched-socks',
-    'red-socks',
-    'white-pantyhose',
-  ],
-  shoes: ['pink-sneakers', 'loafers', 'pink-slippers', 'uwabaki', 'brown-boots', 'yellow-flats', 'black-mary-janes'],
-  top: [
-    'pink-sailor',
-    'school-q',
-    'retro-garden',
-    'rabbit-sleepwear',
-    'retro-gym-sport',
-    'cat-chef',
-    'hoodie-backpack',
-    'white-lolita',
-  ],
-  bottom: [
-    'navy-pleated-skirt',
-    'pink-skirt',
-    'plaid-skirt',
-    'navy-dress',
-    'rabbit-shorts',
-    'sport-buruma',
-    'chef-apron-skirt',
-    'frilled-skirt',
-  ],
-  jewelry: ['tiny-bracelet'],
-  necklace: ['black-choker', 'soft-choker', 'frilled-choker'],
-  headwear: ['yellow-cloche', 'rabbit-hood', 'chef-hat', 'frilled-headband'],
-  hairAccessory: ['red-side-bow', 'scrunchie', 'hair-flower'],
-};
-const COMPANION_WARDROBE_LAYER_SEQUENCE: readonly CompanionWardrobeLayerSlotId[] = [
+const COMPANION_LAYERED_WARDROBE_SLOT_IDS: readonly CompanionWardrobeLayerSlotId[] = [
   'accessory',
   'legwear',
   'shoes',
@@ -524,9 +513,9 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
   {
     id: 'school-q',
     label: '校园 Q 版',
-    description: '深色裤袜叠白袜的经典校园套装，保留最初 Q 版形象。',
+    description: '白色运动袜配室内鞋的校园运动套装，比例轻快。',
     styleLabel: '经典校园',
-    legwearHint: '校园 Q 版保留深色裤袜叠白袜，和藏蓝裙、乐福鞋更统一。',
+    legwearHint: '校园 Q 版用白色运动袜和室内鞋，和红白运动服更统一。',
     unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
     unlockHint: '默认校园套装，随时可以换上。',
     selection: {
@@ -539,19 +528,19 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       necklace: 'black-choker',
       earrings: 'none',
       top: 'school-q',
-      bottom: 'navy-pleated-skirt',
+      bottom: 'sport-buruma',
       jewelry: 'none',
-      legwear: 'dark-tights-white-socks',
-      shoes: 'loafers',
+      legwear: 'white-sport-socks',
+      shoes: 'uwabaki',
       accessory: 'school-bag',
     },
   },
   {
     id: 'street-sailor-pink',
     label: '粉白水手',
-    description: '粉色短裙配白色堆堆袜，保持轻快明亮。',
+    description: '格纹短裙配白色堆堆袜，保持轻快明亮。',
     styleLabel: '清爽粉白',
-    legwearHint: '粉色短裙更适合白色堆堆袜，不压颜色。',
+    legwearHint: '格纹短裙更适合白色堆堆袜，和粉色球鞋更统一。',
     unlockLevel: WARDROBE_UNLOCK_LEVEL_OPEN,
     unlockHint: '默认套装，随时可以换上。',
     selection: {
@@ -564,7 +553,7 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       necklace: 'black-choker',
       earrings: 'none',
       top: 'pink-sailor',
-      bottom: 'pink-skirt',
+      bottom: 'plaid-skirt',
       jewelry: 'none',
       legwear: 'white-loose-socks',
       shoes: 'pink-sneakers',
@@ -624,9 +613,9 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
   {
     id: 'retro-gym-sport',
     label: '复古运动',
-    description: '运动服配白运动袜和室内鞋，像课后陪练。',
+    description: '运动服配蓝边长袜和红白运动鞋，像课后陪练。',
     styleLabel: '课后运动',
-    legwearHint: '运动服配白运动袜和室内鞋，比深色袜装更像课后陪练。',
+    legwearHint: '运动服配蓝边长袜和红白运动鞋，比混用其他鞋袜更像课后陪练。',
     unlockLevel: WARDROBE_UNLOCK_LEVEL_COZY,
     unlockHint: '羁绊 Lv.1 解锁课后陪练套装。',
     selection: {
@@ -639,10 +628,10 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       necklace: 'none',
       earrings: 'none',
       top: 'retro-gym-sport',
-      bottom: 'sport-buruma',
+      bottom: 'retro-gym-shorts',
       jewelry: 'none',
-      legwear: 'white-sport-socks',
-      shoes: 'uwabaki',
+      legwear: 'navy-stripe-sport-socks',
+      shoes: 'red-gym-shoes',
       accessory: 'none',
     },
   },
@@ -689,11 +678,11 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
       necklace: 'none',
       earrings: 'none',
       top: 'hoodie-backpack',
-      bottom: 'plaid-skirt',
+      bottom: 'hoodie-plaid-skirt',
       jewelry: 'none',
       legwear: 'red-socks',
       shoes: 'brown-boots',
-      accessory: 'school-bag',
+      accessory: 'hoodie-school-bag',
     },
   },
   {
@@ -722,10 +711,8 @@ const COMPANION_WARDROBE_PRESETS: readonly CompanionWardrobePreset[] = [
     },
   },
 ];
-const COMPANION_WARDROBE_PRESET_OPTIONS = [
-  { value: CUSTOM_COMPANION_WARDROBE_PRESET_ID, label: '自由搭配', title: '保留当前手动拆件搭配' },
-  ...COMPANION_WARDROBE_PRESETS.map(createCompanionWardrobePresetOption),
-];
+const COMPANION_EMPTY_LAYER_OPTION_IDS = new Set(['none', 'no-legwear', 'bare-legs', 'no-shoes']);
+const COMPANION_WARDROBE_OPTION_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const COMPANION_IMAGE_ALT = '原创 Q 版学习看板娘';
 
 export function Live2DStudyCompanion({
@@ -738,12 +725,14 @@ export function Live2DStudyCompanion({
   const [isVisible, setIsVisible] = useState(() => readBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, true));
   const [selectedOutfitId, setSelectedOutfitId] = useState(() => readOutfitStorage());
   const [selectedWardrobe, setSelectedWardrobe] = useState(() => readWardrobeStorage());
+  const [wardrobeManifest, setWardrobeManifest] = useState<WardrobeManifest | null>(null);
   const [companionBondState, setCompanionBondState] = useState(() => readBondStorage());
   const [companionSettings, setCompanionSettings] = useState(() => readCompanionSettings());
   const [expandedPanelId, setExpandedPanelId] = useState<CompanionPanelId | null>(null);
   const [elapsedStudyMinutes, setElapsedStudyMinutes] = useState(0);
   const [isLive2DReady, setIsLive2DReady] = useState(false);
   const [imageFallbackKey, setImageFallbackKey] = useState(0);
+  const [failedCompanionLayeredAvatarPlanKey, setFailedCompanionLayeredAvatarPlanKey] = useState<string | null>(null);
   const [transientDialog, setTransientDialog] = useState<{ id: number; text: string } | null>(null);
   const [companionActionState, setCompanionActionState] = useState(() => createInitialCompanionActionState());
   const [feedbackMotionState, setFeedbackMotionState] = useState<CompanionMotionStateId>('idle');
@@ -797,6 +786,40 @@ export function Live2DStudyCompanion({
     () => resolveCompanionWardrobePresetId(selectedWardrobe),
     [selectedWardrobe],
   );
+  const companionWardrobePanelPresets = useMemo(
+    () => createCompanionWardrobePanelPresets(companionBondState.affectionLevel, wardrobeManifest),
+    [companionBondState.affectionLevel, wardrobeManifest],
+  );
+  const companionWardrobePanelSlots = useMemo(
+    () => createCompanionWardrobePanelSlots(wardrobeManifest),
+    [wardrobeManifest],
+  );
+  useEffect(() => {
+    setSelectedWardrobe((currentSelection) => {
+      const normalizedSelection = normalizeWardrobeSelectionFromPanelSlots({
+        value: currentSelection,
+        panelSlots: companionWardrobePanelSlots,
+        fallbackSelection: createCompanionWardrobePanelFallbackSelection(
+          currentSelection,
+          companionWardrobePanelSlots,
+        ),
+      });
+      return isSameCompanionWardrobeSelection(currentSelection, normalizedSelection)
+        ? currentSelection
+        : normalizedSelection;
+    });
+  }, [companionWardrobePanelSlots]);
+  const companionWardrobeCompatibilityRules = useMemo(
+    () => createCompanionWardrobeCompatibilityRules(wardrobeManifest),
+    [wardrobeManifest],
+  );
+  const companionWardrobeCompatibilityConflicts = useMemo(
+    () => createCompanionWardrobeCompatibilityConflicts(
+      selectedWardrobe,
+      companionWardrobeCompatibilityRules,
+    ),
+    [companionWardrobeCompatibilityRules, selectedWardrobe],
+  );
   const companionPose = resolveCompanionPose(isActive, lastFeedback, correctStreak);
   const companionMotionState = companionSettings.motion
     ? resolveCompanionMotionState(companionActionState.activeActionId, feedbackMotionState)
@@ -809,24 +832,111 @@ export function Live2DStudyCompanion({
     : COMPANION_ACTION_VISUAL_LABELS[companionActionVisualState];
   const companionFallbackImagePath = createCompanionImagePath(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionBaseLayerImagePath = createCompanionBaseLayerImagePath(companionPose);
+  const companionManifestRenderPlan = useMemo(
+    () =>
+      wardrobeManifest
+        ? createWardrobeRenderPlan({
+          manifest: wardrobeManifest,
+          pose: companionPose,
+          selection: { ...selectedWardrobe },
+          baseImagePath: companionBaseLayerImagePath,
+        })
+        : null,
+    [companionBaseLayerImagePath, companionPose, selectedWardrobe, wardrobeManifest],
+  );
+  const shouldUseManifestWardrobeRenderPlan = Boolean(
+    hasCompleteCompanionWardrobeRenderPlan(companionManifestRenderPlan),
+  );
+  const companionManifestRenderPlanKey = useMemo(
+    () => createCompanionManifestRenderPlanKey(companionManifestRenderPlan),
+    [companionManifestRenderPlan],
+  );
+  const hasCompanionLayeredAvatarCriticalError = companionManifestRenderPlanKey !== ''
+    && failedCompanionLayeredAvatarPlanKey === companionManifestRenderPlanKey;
+  const hasCompanionWardrobeProductionReady = hasCompanionWardrobeCompleteProductionOptions(wardrobeManifest);
+  const isCompanionLayeredWardrobeReady = selectedOutfit.type === 'layered'
+    && hasCompanionWardrobeProductionReady
+    && shouldUseManifestWardrobeRenderPlan
+    && !hasCompanionLayeredAvatarCriticalError
+    && companionManifestRenderPlan !== null;
+  const companionManifestPreloadImagePaths = useMemo(
+    () =>
+      wardrobeManifest && shouldUseManifestWardrobeRenderPlan && companionManifestRenderPlan
+        ? Array.from(new Set([
+          ...companionManifestRenderPlan.layers.map((layer) => layer.imagePath),
+          ...createWardrobePreloadQueue({
+            currentPose: companionPose,
+            imagePatterns: createCompanionWardrobeManifestImagePatterns(wardrobeManifest, selectedWardrobe),
+          }),
+        ]))
+        : [],
+    [
+      companionManifestRenderPlan,
+      companionPose,
+      selectedWardrobe,
+      shouldUseManifestWardrobeRenderPlan,
+      wardrobeManifest,
+    ],
+  );
   const companionImagePath = selectedOutfit.type === 'static'
     ? createCompanionImagePath(selectedOutfit, companionPose)
-    : companionFallbackImagePath;
+    : isCompanionLayeredWardrobeReady
+      ? companionBaseLayerImagePath
+      : companionFallbackImagePath;
   const companionImageFallbackPaths = selectedOutfit.type === 'static'
     ? createCompanionImageFallbackPaths(selectedOutfit, companionPose)
-    : createCompanionImageFallbackPaths(DEFAULT_COMPANION_OUTFIT, companionPose);
+    : isCompanionLayeredWardrobeReady
+      ? [companionBaseLayerImagePath]
+      : createCompanionImageFallbackPaths(DEFAULT_COMPANION_OUTFIT, companionPose);
   const companionMessage = companionSettings.dialog
     ? transientDialog?.text ?? createCompanionMessage(dialogContext)
     : '';
   const shouldLoadLive2D = enabled
     && isVisible
     && selectedOutfit.id === LIVE2D_COMPANION_OUTFIT_ID;
-  const shouldRenderLayeredAvatar = selectedOutfit.type === 'layered';
-  const shouldRenderWardrobeControls = selectedOutfit.type !== 'live2d';
+  const shouldRenderLayeredAvatar = isCompanionLayeredWardrobeReady;
+  const shouldRenderWardrobeControls = selectedOutfit.type !== 'live2d' && hasCompanionWardrobeProductionReady;
 
   useEffect(() => {
     dialogContextRef.current = dialogContext;
   }, [dialogContext]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+
+    let isWardrobeManifestRequestActive = true;
+    loadWardrobeManifest({
+      manifestUrl: COMPANION_WARDROBE_MANIFEST_URL,
+      fetchImpl: window.fetch.bind(window),
+    })
+      .then((loadedWardrobeManifest) => {
+        if (isWardrobeManifestRequestActive) {
+          setWardrobeManifest(loadedWardrobeManifest);
+        }
+      })
+      .catch(() => {
+        if (isWardrobeManifestRequestActive) {
+          setWardrobeManifest(null);
+        }
+      });
+
+    return () => {
+      isWardrobeManifestRequestActive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || companionManifestPreloadImagePaths.length === 0) {
+      return;
+    }
+
+    for (const companionManifestPreloadImagePath of companionManifestPreloadImagePaths) {
+      const preloadImage = new window.Image();
+      preloadImage.src = companionManifestPreloadImagePath;
+    }
+  }, [companionManifestPreloadImagePaths]);
 
   useEffect(() => {
     writeBooleanStorage(COMPANION_VISIBLE_STORAGE_KEY, isVisible);
@@ -1111,8 +1221,49 @@ export function Live2DStudyCompanion({
   }
 
   function handleWardrobeSlotChange(slotId: CompanionWardrobeSlotId, optionId: string): void {
+    if (!hasCompanionWardrobeProductionReady) {
+      showCompanionDialogText(COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION);
+      return;
+    }
+
     setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
-    setSelectedWardrobe((currentSelection) => createNextWardrobeSelection(currentSelection, slotId, optionId));
+    setSelectedWardrobe((currentSelection) => {
+      const selectableSelection = createNextWardrobeSelectionFromPanelSlots({
+        currentSelection,
+        slotId,
+        optionId,
+        panelSlots: companionWardrobePanelSlots,
+      });
+      if (selectableSelection === currentSelection) {
+        return currentSelection;
+      }
+
+      const compatibilitySelectionResult = applyWardrobeSelectionChange({
+        currentSelection,
+        changedSlot: slotId,
+        changedItemId: optionId,
+        itemRules: companionWardrobeCompatibilityRules,
+      });
+      return createCompanionWardrobeRequiredSelection({
+        manifest: wardrobeManifest,
+        selection: {
+          ...currentSelection,
+          ...compatibilitySelectionResult.selection,
+        },
+      });
+    });
+  }
+
+  function handleWardrobePanelSlotChange(slotId: string, optionId: string): void {
+    if (!isCompanionWardrobeSelectionSlotId(slotId)) {
+      return;
+    }
+
+    handleWardrobeSlotChange(slotId, optionId);
+  }
+
+  function handleWardrobePanelPresetChange(presetId: string): void {
+    handleWardrobePresetChange(presetId);
   }
 
   function handleWardrobePresetChange(presetId: string): void {
@@ -1128,6 +1279,10 @@ export function Live2DStudyCompanion({
       showCompanionDialogText(createCompanionWardrobePresetUnlockMessage(wardrobePreset));
       return;
     }
+    if (!isCompanionWardrobePresetProductionReady(wardrobePreset, wardrobeManifest)) {
+      showCompanionDialogText(COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION);
+      return;
+    }
 
     setSelectedOutfitId(COMPANION_LAYERED_OUTFIT_ID);
     setSelectedWardrobe({ ...wardrobePreset.selection });
@@ -1135,9 +1290,23 @@ export function Live2DStudyCompanion({
   }
 
   function handleCompanionPanelToggle(panelId: CompanionPanelId): void {
+    if (panelId === 'wardrobe' && !hasCompanionWardrobeProductionReady) {
+      showCompanionDialogText(COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION);
+      setExpandedPanelId('wardrobe');
+      return;
+    }
+
     setExpandedPanelId((currentPanelId) => (
       currentPanelId === panelId ? null : panelId
     ));
+  }
+
+  function handleCompanionLayeredAvatarCriticalError(): void {
+    if (companionManifestRenderPlanKey === '') {
+      return;
+    }
+
+    setFailedCompanionLayeredAvatarPlanKey(companionManifestRenderPlanKey);
   }
 
   function handleCompanionSettingChange(settingId: CompanionSettingId, checked: boolean): void {
@@ -1174,7 +1343,11 @@ export function Live2DStudyCompanion({
   }
 
   return (
-    <aside className="live2dStudyCompanionHost" aria-label="学习看板娘">
+    <aside
+      className="live2dStudyCompanionHost"
+      aria-label="学习看板娘"
+      data-companion-wardrobe-open={expandedPanelId === 'wardrobe'}
+    >
       {companionSettings.dialog && <div className="live2dStudyCompanionTip">{companionMessage}</div>}
       <div className="live2dStudyCompanionCharacterRow">
         <div className="live2dStudyCompanionStage">
@@ -1192,14 +1365,14 @@ export function Live2DStudyCompanion({
                 {companionActionVisualLabel}
               </span>
             )}
-            {shouldRenderLayeredAvatar ? (
-              <CompanionLayeredAvatar
-                baseImagePath={companionBaseLayerImagePath}
-                pose={companionPose}
-                selection={selectedWardrobe}
+            {shouldRenderLayeredAvatar && companionManifestRenderPlan ? (
+              <CompanionManifestLayeredAvatar
+                renderPlan={companionManifestRenderPlan}
+                onCriticalLayerError={handleCompanionLayeredAvatarCriticalError}
               />
             ) : selectedOutfit.id !== LIVE2D_COMPANION_OUTFIT_ID || !isLive2DReady ? (
               <img
+                className="live2dStudyCompanionStaticImage"
                 key={`${selectedOutfit.id}-${companionPose}-${imageFallbackKey}`}
                 src={companionImagePath}
                 alt={COMPANION_IMAGE_ALT}
@@ -1293,7 +1466,8 @@ export function Live2DStudyCompanion({
             icon={<SkinOutlined />}
             aria-label="展开看板娘衣柜"
             aria-pressed={expandedPanelId === 'wardrobe'}
-            title="衣柜"
+            title={hasCompanionWardrobeProductionReady ? '衣柜' : COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION}
+            disabled={!hasCompanionWardrobeProductionReady}
             autoInsertSpace={false}
             onClick={() => handleCompanionPanelToggle('wardrobe')}
           />
@@ -1364,93 +1538,26 @@ export function Live2DStudyCompanion({
         </div>
       )}
       {expandedPanelId === 'wardrobe' && (
-        <div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel" aria-label="看板娘衣柜面板">
-          <div className="live2dStudyCompanionWardrobeControls">
-            <label className="live2dStudyCompanionWardrobeField">
-              <span>套装模板</span>
-              <Select
-                aria-label="套用看板娘拆件套装"
-                size="small"
-                value={selectedWardrobePresetId}
-                options={COMPANION_WARDROBE_PRESET_OPTIONS}
-                onChange={handleWardrobePresetChange}
-              />
-            </label>
-          </div>
-          {shouldRenderWardrobeControls && (
-            <div className="live2dStudyCompanionWardrobe" aria-label="分层换装">
-              <div className="live2dStudyCompanionWardrobePresets" aria-label="一键套装">
-                {COMPANION_WARDROBE_PRESETS.map((preset) => {
-                  const isPresetUnlocked = isCompanionWardrobePresetUnlocked(preset, companionBondState.affectionLevel);
-                  return (
-                    <AntdButton
-                      key={preset.id}
-                      size="small"
-                      title={isPresetUnlocked ? preset.description : preset.unlockHint}
-                      aria-label={isPresetUnlocked
-                        ? `套用看板娘${preset.label}套装`
-                        : `${preset.label}套装需要羁绊Lv.${preset.unlockLevel}解锁`}
-                      disabled={!isPresetUnlocked}
-                      onClick={() => handleWardrobePresetChange(preset.id)}
-                    >
-                      <span>{preset.label}</span>
-                      {preset.unlockLevel > WARDROBE_UNLOCK_LEVEL_OPEN && (
-                        <span className="live2dStudyCompanionWardrobeUnlockBadge">Lv.{preset.unlockLevel}</span>
-                      )}
-                    </AntdButton>
-                  );
-                })}
-              </div>
-              {COMPANION_LAYERED_WARDROBE_SLOTS.map((slot) => (
-                <label className="live2dStudyCompanionWardrobeField" key={slot.id}>
-                  <span>{slot.label}</span>
-                  <Select
-                    aria-label={`切换看板娘${slot.label}`}
-                    size="small"
-                    value={selectedWardrobe[slot.id]}
-                    options={slot.options.map(createCompanionWardrobeOption)}
-                    onChange={(optionId) => handleWardrobeSlotChange(slot.id, optionId)}
-                  />
-                </label>
-              ))}
+        <div className="live2dStudyCompanionWardrobeEditor">
+          {shouldRenderWardrobeControls ? (
+            <CompanionWardrobePanel
+              presets={companionWardrobePanelPresets}
+              slots={companionWardrobePanelSlots}
+              selection={selectedWardrobe}
+              conflicts={companionWardrobeCompatibilityConflicts}
+              selectedPresetId={selectedWardrobePresetId}
+              onPresetChange={handleWardrobePanelPresetChange}
+              onSlotChange={handleWardrobePanelSlotChange}
+            />
+          ) : (
+            <div className="live2dStudyCompanionPanel live2dStudyCompanionWardrobePanel" aria-label="看板娘衣柜审核状态">
+              <strong>衣柜审核中</strong>
+              <small>{COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION}</small>
             </div>
           )}
         </div>
       )}
     </aside>
-  );
-}
-
-function CompanionLayeredAvatar({
-  baseImagePath,
-  pose,
-  selection,
-}: {
-  baseImagePath: string;
-  pose: CompanionPose;
-  selection: CompanionWardrobeSelection;
-}) {
-  const wardrobeLayers = createCompanionWardrobeLayerDescriptors(selection, pose);
-
-  return (
-    <div
-      aria-hidden="true"
-      className="live2dStudyCompanionLayeredAvatar"
-      data-companion-pose={pose}
-      data-base-image-path={baseImagePath}
-    >
-      <img className="live2dStudyCompanionLayeredBase" src={baseImagePath} alt="" />
-      {wardrobeLayers.map((layer) => (
-        <img
-          key={`${layer.slotId}-${layer.optionId}`}
-          className="live2dStudyCompanionWardrobeLayer"
-          data-companion-layer-slot={layer.slotId}
-          data-companion-layer-option={layer.optionId}
-          src={layer.imagePath}
-          alt=""
-        />
-      ))}
-    </div>
   );
 }
 
@@ -1504,7 +1611,7 @@ function resolveCompanionOutfitWardrobePreset(outfit: CompanionOutfit): Companio
 }
 
 function isCompanionVisualOutfit(outfit: CompanionOutfit | undefined): outfit is CompanionOutfit {
-  return outfit?.type === 'layered' || outfit?.type === 'live2d';
+  return outfit?.type === 'static' || outfit?.type === 'layered' || outfit?.type === 'live2d';
 }
 
 function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
@@ -1519,40 +1626,77 @@ function createCompanionBaseLayerImagePath(pose: CompanionPose): string {
   return `${COMPANION_BASE_LAYER_PATH_PREFIX}-${pose}.png`;
 }
 
-function createCompanionWardrobeLayerImagePath(
-  slotId: CompanionWardrobeLayerSlotId,
-  optionId: string,
-  pose: CompanionPose,
-): string {
-  return `${COMPANION_WARDROBE_LAYER_ASSET_ROOT}/${slotId}/${optionId}/${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
+function createCompanionWardrobeManifestImagePatterns(
+  manifest: WardrobeManifest,
+  selection: CompanionWardrobeSelection,
+): string[] {
+  return Object.entries(selection).flatMap(([selectedSlot, selectedItemId]) => {
+    const selectedItem = manifest.items.find((wardrobeItem) =>
+      wardrobeItem.slot === selectedSlot && wardrobeItem.id === selectedItemId,
+    );
+    if (!isCompanionWardrobeProductionLayerItem(selectedItem)) {
+      return [];
+    }
+
+    return selectedItem.parts.flatMap((part) => (part.imagePattern ? [part.imagePattern] : []));
+  });
 }
 
-function createCompanionWardrobeLayerDescriptors(
-  selection: CompanionWardrobeSelection,
-  pose: CompanionPose,
-): CompanionWardrobeLayerDescriptor[] {
-  return COMPANION_WARDROBE_LAYER_SEQUENCE.reduce<CompanionWardrobeLayerDescriptor[]>((layers, slotId) => {
-    const optionId = selection[slotId];
-    if (!hasCompanionWardrobeLayerAsset(slotId, optionId)) {
-      return layers;
-    }
-    return [
-      ...layers,
-      {
-        slotId,
-        optionId,
-        imagePath: createCompanionWardrobeLayerImagePath(slotId, optionId, pose),
-      },
-    ];
-  }, []);
+function isCompanionWardrobeProductionLayerItem(
+  selectedItem: WardrobeManifest['items'][number] | undefined,
+): selectedItem is WardrobeManifest['items'][number] {
+  if (
+    !selectedItem
+    || selectedItem.sourceMode !== COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE
+    || selectedItem.approvalStatus !== COMPANION_WARDROBE_APPROVED_STATUS
+    || selectedItem.approvedForMixAndMatch !== true
+    || !hasOnlyCompanionWardrobeProductionLayerParts(selectedItem)
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
+function hasOnlyCompanionWardrobeProductionLayerParts(wardrobeItem: WardrobeManifest['items'][number]): boolean {
+  return (
+    wardrobeItem.parts.length > 0 &&
+    wardrobeItem.parts.every((part) =>
+      part.imagePattern?.startsWith(COMPANION_WARDROBE_PRODUCTION_LAYER_PATH_PREFIX) === true,
+    )
+  );
+}
+
+function hasCompleteCompanionWardrobeRenderPlan(
+  renderPlan: ReturnType<typeof createWardrobeRenderPlan> | null,
+): boolean {
+  if (!renderPlan) {
+    return false;
+  }
+
+  const renderedSlotIds = new Set(renderPlan.layers.map((layer) => layer.slot));
+
+  return COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS.every((requiredSlotId) => renderedSlotIds.has(requiredSlotId));
+}
+
+function createCompanionManifestRenderPlanKey(
+  renderPlan: ReturnType<typeof createWardrobeRenderPlan> | null,
+): string {
+  if (!renderPlan) {
+    return '';
+  }
+
+  return renderPlan.layers
+    .map((layer) => `${layer.key}:${layer.imagePath}`)
+    .join('|');
 }
 
 function isCompanionWardrobeLayerSlot(slotId: CompanionWardrobeSlotId): slotId is CompanionWardrobeLayerSlotId {
-  return Object.prototype.hasOwnProperty.call(COMPANION_WARDROBE_LAYER_ASSETS, slotId);
+  return (COMPANION_LAYERED_WARDROBE_SLOT_IDS as readonly CompanionWardrobeSlotId[]).includes(slotId);
 }
 
-function hasCompanionWardrobeLayerAsset(slotId: CompanionWardrobeLayerSlotId, optionId: string): boolean {
-  return COMPANION_WARDROBE_LAYER_ASSETS[slotId].includes(optionId);
+function isCompanionWardrobeSelectionSlotId(slotId: string): slotId is CompanionWardrobeSlotId {
+  return COMPANION_WARDROBE_SLOTS.some((slot) => slot.id === slotId);
 }
 
 function createCompanionOutfitPoseImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
@@ -1600,23 +1744,6 @@ function createCompanionOutfitPoseCoverageLabel(outfit: CompanionOutfit): string
     : `${poseCoverageLabel}，缺图自动回退`;
 }
 
-function createCompanionWardrobePresetOption(
-  preset: CompanionWardrobePreset,
-): { value: string; label: string; title: string } {
-  return {
-    value: preset.id,
-    label: preset.label,
-    title: preset.description,
-  };
-}
-
-function createCompanionWardrobeOption(option: CompanionWardrobeOption): { value: string; label: string } {
-  return {
-    value: option.id,
-    label: option.label,
-  };
-}
-
 function createCustomWardrobePreset(selection: CompanionWardrobeSelection): CompanionWardrobePreset {
   const topOption = resolveCompanionWardrobeTopOption(selection.top);
   const currentLegwearOption = resolveCompanionWardrobeOption('legwear', selection.legwear);
@@ -1641,6 +1768,271 @@ function resolveCompanionWardrobePresetId(selection: CompanionWardrobeSelection)
     isSameCompanionWardrobeSelection(selection, preset.selection),
   );
   return matchingPreset?.id ?? CUSTOM_COMPANION_WARDROBE_PRESET_ID;
+}
+
+function createCompanionWardrobePanelPresets(
+  affectionLevel: number,
+  manifest: WardrobeManifest | null,
+): ManifestWardrobePanelPreset[] {
+  const hasProductionReadyWardrobe = hasCompanionWardrobeCompleteProductionOptions(manifest);
+
+  return [
+    {
+      id: CUSTOM_COMPANION_WARDROBE_PRESET_ID,
+      label: '自由搭配',
+      description: hasProductionReadyWardrobe
+        ? '保留当前手动拆件搭配'
+        : COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION,
+      status: hasProductionReadyWardrobe ? 'approved' : 'blocked',
+    },
+    ...COMPANION_WARDROBE_PRESETS.map((preset) => {
+      const isUnlocked = isCompanionWardrobePresetUnlocked(preset, affectionLevel);
+      const isProductionReady = isCompanionWardrobePresetProductionReady(preset, manifest);
+      return {
+        id: preset.id,
+        label: preset.label,
+        description: !isUnlocked
+          ? preset.unlockHint
+          : isProductionReady
+            ? preset.description
+            : COMPANION_WARDROBE_PRODUCTION_PENDING_DESCRIPTION,
+        status: isUnlocked && isProductionReady ? 'approved' : 'blocked',
+        selection: preset.selection,
+      };
+    }),
+  ];
+}
+
+function hasCompanionWardrobeCompleteProductionOptions(manifest: WardrobeManifest | null): boolean {
+  if (!manifest) {
+    return false;
+  }
+
+  return COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS.every((requiredSlotId) =>
+    manifest.items.some((wardrobeItem) =>
+      wardrobeItem.slot === requiredSlotId && isCompanionWardrobeProductionLayerItem(wardrobeItem),
+    ),
+  );
+}
+
+function isCompanionWardrobePresetProductionReady(
+  preset: CompanionWardrobePreset,
+  manifest: WardrobeManifest | null,
+): boolean {
+  if (!manifest) {
+    return false;
+  }
+
+  return COMPANION_REQUIRED_MANIFEST_RENDER_SLOTS.every((requiredSlotId) => {
+    const selectedItemId = preset.selection[requiredSlotId];
+    const selectedItem = manifest.items.find((wardrobeItem) =>
+      wardrobeItem.slot === requiredSlotId && wardrobeItem.id === selectedItemId,
+    );
+    return isCompanionWardrobeProductionLayerItem(selectedItem);
+  });
+}
+
+function createCompanionWardrobePanelSlots(manifest: WardrobeManifest | null): ManifestWardrobePanelSlot[] {
+  if (!manifest) {
+    return COMPANION_LAYERED_WARDROBE_SLOTS.map((slot) => ({
+      id: slot.id,
+      label: slot.label,
+      options: slot.options.map((option) => createCompanionLegacyWardrobePanelOption(slot.id, option)),
+    }));
+  }
+
+  const manifestPanelSlotById = new Map(createWardrobePanelOptions(manifest).map((slotGroup) => [
+    slotGroup.slotId,
+    slotGroup,
+  ]));
+
+  return COMPANION_LAYERED_WARDROBE_SLOTS.map((slot) => {
+    const manifestPanelSlot = manifestPanelSlotById.get(slot.id);
+    return {
+      id: slot.id,
+      label: manifestPanelSlot?.displayName ?? slot.label,
+      options: mergeCompanionWardrobePanelOptions([
+        ...slot.options
+          .filter((option) => COMPANION_EMPTY_LAYER_OPTION_IDS.has(option.id))
+          .map((option) => createCompanionLegacyWardrobePanelOption(slot.id, option)),
+        ...(manifestPanelSlot?.options ?? []).map((option) => ({
+          id: option.id,
+          slot: option.slot,
+          label: option.displayName,
+          approvalStatus: option.approvalStatus,
+          approvedForMixAndMatch: option.approvedForMixAndMatch,
+          blockedReason: option.blockedReason,
+          disabledReason: option.disabledReason,
+        })),
+      ]),
+    };
+  });
+}
+
+function createCompanionLegacyWardrobePanelOption(
+  slotId: CompanionWardrobeSlotId,
+  option: CompanionWardrobeOption,
+): ManifestWardrobePanelOption {
+  return {
+    id: option.id,
+    slot: slotId,
+    label: option.label,
+    approvalStatus: 'approved',
+    approvedForMixAndMatch: true,
+  };
+}
+
+function mergeCompanionWardrobePanelOptions(
+  options: readonly ManifestWardrobePanelOption[],
+): ManifestWardrobePanelOption[] {
+  const seenOptionIds = new Set<string>();
+  return options.filter((option) => {
+    if (seenOptionIds.has(option.id)) {
+      return false;
+    }
+    seenOptionIds.add(option.id);
+    return true;
+  });
+}
+
+function createCompanionWardrobePanelFallbackSelection(
+  currentSelection: CompanionWardrobeSelection,
+  panelSlots: readonly ManifestWardrobePanelSlot[],
+): CompanionWardrobeSelection {
+  const fallbackSelection = { ...currentSelection };
+  for (const panelSlot of panelSlots) {
+    if (isCompanionWardrobeSelectionSlotId(panelSlot.id)) {
+      fallbackSelection[panelSlot.id] = DEFAULT_COMPANION_WARDROBE_SELECTION[panelSlot.id];
+    }
+  }
+  return fallbackSelection;
+}
+
+function createCompanionWardrobeCompatibilityRules(
+  manifest: WardrobeManifest | null,
+): Record<string, WardrobeSelectionCompatibilityRule> {
+  if (!manifest) {
+    return {};
+  }
+
+  return Object.fromEntries(manifest.items.map((item) => [
+    item.id,
+    {
+      conflicts: item.conflicts,
+      replacesSlots: item.replacesSlots,
+      requires: item.requires,
+    },
+  ]));
+}
+
+function createCompanionWardrobeRequiredSelection({
+  manifest,
+  selection,
+}: {
+  manifest: WardrobeManifest | null;
+  selection: CompanionWardrobeSelection;
+}): CompanionWardrobeSelection {
+  if (!manifest) {
+    return selection;
+  }
+
+  const itemById = new Map(manifest.items.map((item) => [item.id, item]));
+  const nextSelection = { ...selection };
+  const visitedItemIds = new Set<string>();
+  const pendingItemIds = Object.values(nextSelection).filter((itemId) =>
+    !COMPANION_EMPTY_LAYER_OPTION_IDS.has(itemId),
+  );
+
+  for (let pendingIndex = 0; pendingIndex < pendingItemIds.length; pendingIndex += 1) {
+    const selectedItemId = pendingItemIds[pendingIndex];
+    if (!selectedItemId || visitedItemIds.has(selectedItemId)) {
+      continue;
+    }
+
+    visitedItemIds.add(selectedItemId);
+    const selectedItem = itemById.get(selectedItemId);
+    if (!selectedItem) {
+      continue;
+    }
+
+    for (const requiredItemId of selectedItem.requires ?? []) {
+      const requiredItem = itemById.get(requiredItemId);
+      if (
+        !requiredItem
+        || !isCompanionWardrobeSelectionSlotId(requiredItem.slot)
+        || !isCompanionWardrobeProductionLayerItem(requiredItem)
+      ) {
+        continue;
+      }
+
+      if (nextSelection[requiredItem.slot] !== requiredItem.id) {
+        nextSelection[requiredItem.slot] = requiredItem.id;
+      }
+
+      if (!visitedItemIds.has(requiredItem.id)) {
+        pendingItemIds.push(requiredItem.id);
+      }
+    }
+  }
+
+  return nextSelection;
+}
+
+function createCompanionWardrobeCompatibilityConflicts(
+  selection: CompanionWardrobeSelection,
+  compatibilityRules: Readonly<Record<string, WardrobeSelectionCompatibilityRule>>,
+): WardrobeSelectionCompatibilityConflict[] {
+  const selectedItemIds = new Set(
+    Object.values(selection).filter((selectedItemId) => !COMPANION_EMPTY_LAYER_OPTION_IDS.has(selectedItemId)),
+  );
+  const conflicts: WardrobeSelectionCompatibilityConflict[] = [];
+  const seenConflictKeys = new Set<string>();
+
+  for (const itemId of selectedItemIds) {
+    const itemRules = compatibilityRules[itemId];
+    if (!itemRules) {
+      continue;
+    }
+
+    for (const requiredItemId of itemRules.requires ?? []) {
+      if (!selectedItemIds.has(requiredItemId)) {
+        pushUniqueCompanionWardrobeConflict({
+          conflicts,
+          seenConflictKeys,
+          conflict: { code: 'missing-required-item', itemId, relatedItemId: requiredItemId },
+        });
+      }
+    }
+
+    for (const conflictingItemId of itemRules.conflicts ?? []) {
+      if (selectedItemIds.has(conflictingItemId)) {
+        pushUniqueCompanionWardrobeConflict({
+          conflicts,
+          seenConflictKeys,
+          conflict: { code: 'conflicting-item-selected', itemId, relatedItemId: conflictingItemId },
+        });
+      }
+    }
+  }
+
+  return conflicts;
+}
+
+function pushUniqueCompanionWardrobeConflict({
+  conflicts,
+  seenConflictKeys,
+  conflict,
+}: {
+  conflicts: WardrobeSelectionCompatibilityConflict[];
+  seenConflictKeys: Set<string>;
+  conflict: WardrobeSelectionCompatibilityConflict;
+}): void {
+  const conflictKey = `${conflict.code}:${conflict.itemId}:${conflict.relatedItemId}`;
+  if (seenConflictKeys.has(conflictKey)) {
+    return;
+  }
+  seenConflictKeys.add(conflictKey);
+  conflicts.push(conflict);
 }
 
 function isCompanionWardrobePresetUnlocked(preset: CompanionWardrobePreset, affectionLevel: number): boolean {
@@ -1702,30 +2094,6 @@ function isSameCompanionWardrobeSelection(
   return COMPANION_WARDROBE_SLOTS.every((slot) => leftSelection[slot.id] === rightSelection[slot.id]);
 }
 
-function createNextWardrobeSelection(
-  currentSelection: CompanionWardrobeSelection,
-  slotId: CompanionWardrobeSlotId,
-  optionId: string,
-): CompanionWardrobeSelection {
-  if (!hasCompanionWardrobeOption(slotId, optionId)) {
-    return currentSelection;
-  }
-
-  if (slotId !== 'top') {
-    return {
-      ...currentSelection,
-      [slotId]: optionId,
-    };
-  }
-
-  const topOption = resolveCompanionWardrobeTopOption(optionId);
-
-  return {
-    ...currentSelection,
-    top: topOption.id,
-  };
-}
-
 function resolveCompanionWardrobeTopOption(optionId: string): CompanionWardrobeTopOption {
   return COMPANION_WARDROBE_TOP_OPTIONS.find((option) => option.id === optionId)
     ?? DEFAULT_COMPANION_WARDROBE_TOP_OPTION;
@@ -1742,11 +2110,6 @@ function resolveCompanionWardrobeOption(slotId: CompanionWardrobeSlotId, optionI
   return slot?.options.find((option) => option.id === optionId) ?? fallbackOption;
 }
 
-function hasCompanionWardrobeOption(slotId: CompanionWardrobeSlotId, optionId: string): boolean {
-  const slot = COMPANION_WARDROBE_SLOTS.find((candidateSlot) => candidateSlot.id === slotId);
-  return Boolean(slot?.options.some((option) => option.id === optionId));
-}
-
 function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeSelection {
   if (!value || typeof value !== 'object') {
     return DEFAULT_COMPANION_WARDROBE_SELECTION;
@@ -1755,7 +2118,7 @@ function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeS
   const storedSelection = value as Partial<Record<CompanionWardrobeSlotId, unknown>>;
   return COMPANION_WARDROBE_SLOTS.reduce<CompanionWardrobeSelection>((selection, slot) => {
     const optionId = storedSelection[slot.id];
-    if (typeof optionId === 'string' && hasCompanionWardrobeOption(slot.id, optionId)) {
+    if (isCompanionWardrobeStoredOptionId(optionId)) {
       return {
         ...selection,
         [slot.id]: optionId,
@@ -1763,6 +2126,10 @@ function normalizeCompanionWardrobeSelection(value: unknown): CompanionWardrobeS
     }
     return selection;
   }, DEFAULT_COMPANION_WARDROBE_SELECTION);
+}
+
+function isCompanionWardrobeStoredOptionId(value: unknown): value is string {
+  return typeof value === 'string' && COMPANION_WARDROBE_OPTION_ID_PATTERN.test(value);
 }
 
 function normalizeCompanionSettings(value: unknown): CompanionSettings {

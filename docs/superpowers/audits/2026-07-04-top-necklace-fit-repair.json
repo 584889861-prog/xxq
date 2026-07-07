@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-07-03T18:54:14.578Z",
+  "repairType": "local-fit-gate-pixel-repair",
+  "items": [
+    {
+      "slot": "top",
+      "itemId": "retro-gym-sport",
+      "pose": "correct",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/top/retro-gym-sport/q-companion-correct.png",
+      "rootCause": "red sport shirt trim and warm anti-aliased sleeve highlight pixels matched the forbidden skin-color heuristic inside the correct pose handLeft radius.",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-top-retro-gym-sport.json",
+        "errorCode": "forbidden-skin-pixels",
+        "forbiddenAnchor": "handLeft",
+        "skinColoredPixelCountBeforeRepair": 28,
+        "sourceSha256BeforeRepair": "sha256:39e51cda5490797e180a59c3d0d6aedf349210b69f612c4155157753e744059a"
+      },
+      "repairScope": {
+        "changedPixelCount": 28,
+        "changedBounds": {
+          "minimumX": 367,
+          "minimumY": 319,
+          "maximumX": 425,
+          "maximumY": 390
+        },
+        "alphaPolicy": "preserve-existing-alpha",
+        "geometryPolicy": "preserve-1024-canvas-bbox-anchor-coverage",
+        "colorPolicy": "raise blue channel to green-plus-one only for pixels matching the skin-color heuristic"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:36c140b1b720683e46f3b6212c5991aadb3ff3991e1f069fc71a4ecd3be29930",
+        "correctVisibleAlphaPixels": 66391,
+        "correctPartialAlphaPixels": 3918,
+        "correctVisibleBBox": {
+          "minimumX": 348,
+          "minimumY": 310,
+          "maximumX": 670,
+          "maximumY": 601
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      }
+    },
+    {
+      "slot": "necklace",
+      "itemId": "frilled-choker",
+      "pose": "correct",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-correct.png",
+      "rootCause": "top anti-aliased frill edge extended two transparent-edge rows above the necklace expected bounds without changing the necklace pose alignment.",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-necklace-frilled-choker.json",
+        "errorCode": "bbox-outside-pose-fit",
+        "visibleBBoxBeforeRepair": {
+          "minimumX": 439,
+          "minimumY": 296,
+          "maximumX": 559,
+          "maximumY": 336
+        },
+        "expectedBounds": {
+          "minimumX": 332,
+          "minimumY": 298,
+          "maximumX": 686,
+          "maximumY": 492
+        },
+        "sourceSha256BeforeRepair": "sha256:cf32039d106d4a8e6cbc760d68bfd5c2462049423640c45b637a2407a1348135"
+      },
+      "repairScope": {
+        "changedPixelCount": 40,
+        "changedBounds": {
+          "minimumX": 447,
+          "minimumY": 296,
+          "maximumX": 552,
+          "maximumY": 297
+        },
+        "alphaPolicy": "set alpha to zero only for visible pixels above y=298",
+        "geometryPolicy": "preserve-1024-canvas-and-all-in-bounds-necklace-pixels"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:6b58b5ffc3fdb10653ebdff4e668c7bc4b382ae3c5dd790a04cd8ee8a1e6d6db",
+        "correctVisibleAlphaPixels": 2785,
+        "correctPartialAlphaPixels": 874,
+        "correctVisibleBBox": {
+          "minimumX": 439,
+          "minimumY": 298,
+          "maximumX": 559,
+          "maximumY": 336
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      }
+    },
+    {
+      "slot": "necklace",
+      "itemId": "frilled-choker",
+      "pose": "thinking",
+      "sourceAsset": "apps/web/public/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-thinking.png",
+      "rootCause": "top anti-aliased frill edge extended one transparent-edge row above the necklace expected bounds without changing the necklace pose alignment.",
+      "inputFailure": {
+        "fitAudit": "docs/superpowers/audits/fit-necklace-frilled-choker.json",
+        "errorCode": "bbox-outside-pose-fit",
+        "visibleBBoxBeforeRepair": {
+          "minimumX": 438,
+          "minimumY": 297,
+          "maximumX": 561,
+          "maximumY": 339
+        },
+        "expectedBounds": {
+          "minimumX": 332,
+          "minimumY": 298,
+          "maximumX": 690,
+          "maximumY": 492
+        },
+        "sourceSha256BeforeRepair": "sha256:1c46df6483df303607649d991a3b194264517bfc26f7cc8a5e2c7c32dee8f3ba"
+      },
+      "repairScope": {
+        "changedPixelCount": 8,
+        "changedBounds": {
+          "minimumX": 446,
+          "minimumY": 297,
+          "maximumX": 535,
+          "maximumY": 297
+        },
+        "alphaPolicy": "set alpha to zero only for visible pixels above y=298",
+        "geometryPolicy": "preserve-1024-canvas-and-all-in-bounds-necklace-pixels"
+      },
+      "outputValidation": {
+        "fitStatus": "pass",
+        "checkedPoseCount": 4,
+        "sourceSha256AfterRepair": "sha256:d0c926174e16ca83f712bca273786158c1ceda60dd767972b1c69f5bc7d99c4b",
+        "thinkingVisibleAlphaPixels": 3006,
+        "thinkingPartialAlphaPixels": 949,
+        "thinkingVisibleBBox": {
+          "minimumX": 438,
+          "minimumY": 298,
+          "maximumX": 561,
+          "maximumY": 339
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      }
+    }
+  ],
+  "nextGate": {
+    "readinessState": "visually-reviewed-required",
+    "candidateEvidence": "docs/superpowers/audits/companion-dressup-candidate-visual-evidence.json",
+    "visualReviewQueue": "docs/superpowers/audits/companion-dressup-visual-review-queue.json",
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  }
+}

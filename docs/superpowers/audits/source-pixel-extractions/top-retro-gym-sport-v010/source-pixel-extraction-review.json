@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-retro-gym-sport-v010",
+  "status": "source-visible-fragment-pass",
+  "productionCopyAllowed": false,
+  "sourceVisibleFragmentAllowed": true,
+  "fitGateStatus": "fail",
+  "sourceVisibleFragmentGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v010/contact-sheet.png",
+  "semanticChecks": {
+    "frontFacingTop": "pass",
+    "noBackCollarVisible": "pass",
+    "noBackSleeveCuffVisible": "pass",
+    "noSkinRemnants": "pass",
+    "noBottomSlotContamination": "pass"
+  },
+  "blockingFindings": [],
+  "reviewNotes": [
+    "This is accepted only as a source-visible fragment: waist/lower hem remains transparent because those pixels are occluded in the full-outfit source.",
+    "Do not use this review for production copy or manifest approval; it is an input for later mask cleanup, Photoshop comparison, or a pose-matched source generation pass.",
+    "No standalone empty shirt, rear collar rim, rear sleeve cuff, sleeve tube interior, or inferred hidden fabric is visible in the reviewed contact sheet."
+  ]
+}

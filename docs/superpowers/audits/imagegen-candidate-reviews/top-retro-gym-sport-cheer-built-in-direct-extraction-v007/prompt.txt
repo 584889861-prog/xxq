@@ -1,0 +1,9 @@
+Edit the visible source image directly. Use the provided 1024x1024 full-outfit anime character PNG as the edit target, not as a style reference.
+
+Task: remove the character subject and every non-top region, leaving only the currently visible white retro gym ringer T-shirt top pixels from the exact source image. Keep those remaining top pixels in their original canvas coordinates and preserve their original line art, folds, navy collar, navy sleeve cuffs, shading, color, alpha edges, sleeve openings, neckline, and hem. Change nothing else.
+
+Delete to transparent alpha: face, head, hair, glasses, bow, neck skin, arms, hands, legs, shorts, socks, shoes, confetti, stars, background, shadows, and all pixels outside the top shirt layer.
+
+Do not generate new clothing. Do not redraw, repaint, recolor, resize, rotate, crop, shift, complete, smooth, stylize, or reinterpret the shirt. Do not infer hidden back collar, rear sleeve rims, inner cuff ellipses, underside cloth, sleeve interiors, garment backside, or fabric hidden by body, hair, hands, or camera angle. Any holes created by removing body, arms, skin, hair, shorts, or accessories must stay transparent alpha, not filled with guessed fabric.
+
+Output requirement: transparent PNG, same full 1024x1024 canvas, no trim, no crop, no coordinate shift, no white/black/checkerboard background, no character, no empty standalone catalog shirt, no mannequin, no full outfit.

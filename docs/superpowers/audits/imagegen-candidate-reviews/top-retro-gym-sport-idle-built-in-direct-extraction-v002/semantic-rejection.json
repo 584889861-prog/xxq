@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-07-04T12:36:23.503Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "idle",
+  "status": "failed-semantic-review",
+  "productionCopyAllowed": false,
+  "sourceImage": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-direct-extraction-v002/source.png",
+  "requestPackagePath": "docs/superpowers/audits/imagegen-request-packages/2026-07-04-top-retro-gym-sport-regenerate-v001/request-package.json",
+  "semanticErrorCodes": [
+    "standalone-empty-shirt",
+    "hidden-garment-reconstruction",
+    "not-pixel-preserving-extraction",
+    "missing-transparent-occlusion-holes",
+    "not-source-canvas-coordinate-preserving"
+  ],
+  "visualFindings": [
+    "candidate is a newly generated empty shirt instead of visible shirt pixels extracted from the worn full-outfit source",
+    "candidate creates a complete back neckline and sleeve tube geometry that is not visible in the source image",
+    "candidate fills the neck, body, arm, and hair occlusion holes with imagined fabric instead of transparent cutouts",
+    "candidate includes checkerboard preview/background pixels and has no reliable alpha channel",
+    "candidate fails the direct image-to-image extraction contract before Photoshop fit comparison"
+  ],
+  "requiredNextAction": "Use true image-to-image editing with the full-outfit source as the edit target; remove only character subject and non-target pixels, preserve visible garment pixels unchanged, keep occluded regions transparent, and reject any candidate that invents hidden collar, sleeve, or backside garment structure."
+}

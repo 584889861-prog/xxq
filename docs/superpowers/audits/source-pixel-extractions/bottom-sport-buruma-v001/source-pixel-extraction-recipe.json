@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-sport-buruma-v001",
+  "slot": "bottom",
+  "itemId": "sport-buruma",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v001",
+  "profile": null,
+  "allowedBBoxes": {
+    "idle": "375,500,670,675",
+    "correct": "375,500,670,675",
+    "cheer": "375,500,670,675",
+    "thinking": "375,500,670,675"
+  },
+  "includeBBoxes": [
+    "375,500,670,675"
+  ],
+  "includeRgbRanges": [
+    "retro-buruma-navy:0,110,0,120,35,180",
+    "retro-buruma-deep-line:0,55,0,65,0,95"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,95,190,130,215"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "leg-line-contamination:0,65,0,75,0,105@405,640,505,675",
+    "leg-line-contamination:0,65,0,75,0,105@520,640,625,675"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "top-slot-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "shirt-white:205,255,205,255,205,255",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "330,500,705,545",
+        "correct": "330,500,705,545",
+        "cheer": "330,500,705,545",
+        "thinking": "330,500,705,545"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noTopSlotContamination",
+    "noLegwearContamination",
+    "noBodyLineArtRemnants",
+    "noInventedHiddenFabric"
+  ]
+}

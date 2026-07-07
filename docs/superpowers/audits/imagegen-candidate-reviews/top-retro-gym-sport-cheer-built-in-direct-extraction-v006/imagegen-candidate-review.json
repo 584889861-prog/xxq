@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-07-04T12:48:34.975Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "cheer",
+  "status": "failed-hard-gate",
+  "errorCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "semantic-imagegen-rejection"
+  ],
+  "productionCopyAllowed": false,
+  "sourceGeneratedPath": "C:\\Users\\admin\\.codex\\generated_images\\019f25af-7f56-7f73-bebf-a3e02ea35efb\\ig_0a8d580f5c6cb61d016a48fffd76ec819199996edfd0afea09.png",
+  "workspaceSourcePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-cheer-built-in-direct-extraction-v006/source.png",
+  "requestPackagePath": "docs/superpowers/audits/imagegen-request-packages/2026-07-04-top-retro-gym-sport-regenerate-v001/request-package.json",
+  "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-cheer-built-in-direct-extraction-v006/semantic-rejection.json",
+  "semanticRejection": {
+    "status": "failed-semantic-review",
+    "findingCount": 9
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "alpha": true
+  },
+  "actual": {
+    "width": 1254,
+    "height": 1254,
+    "bitDepth": 8,
+    "colorType": 2,
+    "hasAlpha": false
+  },
+  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate as not pixel-preserving image-edit extraction. Do not run PS layer comparison or production copy; rerun direct source-pixel extraction from the full-outfit edit target with transparent occlusion holes and no invented back collar, sleeve interior, or hidden garment reconstruction."
+}

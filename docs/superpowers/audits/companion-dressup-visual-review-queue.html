@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>看板娘换装视觉验收队列</title>
+  <style>
+    body { margin: 24px; font-family: system-ui, sans-serif; background: #f7f7f5; color: #1f2933; }
+    h1, h2 { margin: 0 0 12px; }
+    .summary { margin-bottom: 24px; }
+    .item { border: 1px solid #d2d6dc; border-radius: 8px; background: #fff; padding: 16px; margin-bottom: 18px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 13px; }
+    .badge { border: 1px solid #b8c2cc; border-radius: 999px; padding: 2px 8px; background: #f2f4f7; }
+    .poses { display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 12px; }
+    figure { margin: 0; border: 1px solid #e1e5ea; border-radius: 6px; padding: 8px; background: #fbfbfa; }
+    img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: repeating-conic-gradient(#e9edf2 0 25%, #fff 0 50%) 50% / 18px 18px; }
+    figcaption { margin-top: 6px; font-size: 12px; word-break: break-all; }
+    ul { margin: 12px 0 0 18px; padding: 0; }
+    @media (max-width: 760px) { body { margin: 12px; } .poses { grid-template-columns: repeat(2, minmax(120px, 1fr)); } }
+  </style>
+</head>
+<body>
+  <h1>看板娘换装视觉验收队列</h1>
+  <div class="summary">
+    <span class="badge">status: pending</span>
+    <span class="badge">items: 18</span>
+    <span class="badge">poses: idle, correct, cheer, thinking</span>
+    <span class="badge">viewports: 1920x1080, 1366x768, 390x844, 414x896</span>
+  </div>
+  <section class="item" data-item-id="golden-placeholder-top" data-slot="top">
+    <h2>金色占位上衣 / golden-placeholder-top</h2>
+    <div class="meta">
+      <span class="badge">slot: top</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="golden-placeholder-top idle" src="/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="golden-placeholder-top correct" src="/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="golden-placeholder-top cheer" src="/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="golden-placeholder-top thinking" src="/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-production/top/golden-placeholder/top/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="rabbit-sleepwear" data-slot="top">
+    <h2>兔耳睡衣 / rabbit-sleepwear</h2>
+    <div class="meta">
+      <span class="badge">slot: top</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="rabbit-sleepwear idle" src="/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="rabbit-sleepwear correct" src="/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="rabbit-sleepwear cheer" src="/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="rabbit-sleepwear thinking" src="/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="cat-chef" data-slot="top">
+    <h2>猫耳厨娘 / cat-chef</h2>
+    <div class="meta">
+      <span class="badge">slot: top</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="cat-chef idle" src="/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="cat-chef correct" src="/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="cat-chef cheer" src="/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="cat-chef thinking" src="/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="white-lolita" data-slot="top">
+    <h2>白色洛丽塔 / white-lolita</h2>
+    <div class="meta">
+      <span class="badge">slot: top</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="white-lolita idle" src="/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="white-lolita correct" src="/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="white-lolita cheer" src="/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="white-lolita thinking" src="/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="chef-apron-skirt" data-slot="bottom">
+    <h2>厨娘围裙裙 / chef-apron-skirt</h2>
+    <div class="meta">
+      <span class="badge">slot: bottom</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="chef-apron-skirt idle" src="/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="chef-apron-skirt correct" src="/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="chef-apron-skirt cheer" src="/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="chef-apron-skirt thinking" src="/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/bottom/chef-apron-skirt/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="frilled-skirt" data-slot="bottom">
+    <h2>荷叶边裙 / frilled-skirt</h2>
+    <div class="meta">
+      <span class="badge">slot: bottom</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="frilled-skirt idle" src="/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-skirt correct" src="/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-skirt cheer" src="/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-skirt thinking" src="/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/bottom/frilled-skirt/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="dark-tights-white-socks" data-slot="legwear">
+    <h2>深色裤袜叠白袜 / dark-tights-white-socks</h2>
+    <div class="meta">
+      <span class="badge">slot: legwear</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="dark-tights-white-socks idle" src="/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="dark-tights-white-socks correct" src="/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="dark-tights-white-socks cheer" src="/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="dark-tights-white-socks thinking" src="/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/legwear/dark-tights-white-socks/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="white-pantyhose" data-slot="legwear">
+    <h2>白色连裤袜 / white-pantyhose</h2>
+    <div class="meta">
+      <span class="badge">slot: legwear</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="white-pantyhose idle" src="/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="white-pantyhose correct" src="/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="white-pantyhose cheer" src="/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="white-pantyhose thinking" src="/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/legwear/white-pantyhose/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="soft-choker" data-slot="necklace">
+    <h2>软绒颈饰 / soft-choker</h2>
+    <div class="meta">
+      <span class="badge">slot: necklace</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="soft-choker idle" src="/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="soft-choker correct" src="/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="soft-choker cheer" src="/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="soft-choker thinking" src="/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/necklace/soft-choker/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="frilled-choker" data-slot="necklace">
+    <h2>荷叶颈饰 / frilled-choker</h2>
+    <div class="meta">
+      <span class="badge">slot: necklace</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="frilled-choker idle" src="/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-choker correct" src="/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-choker cheer" src="/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-choker thinking" src="/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/necklace/frilled-choker/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="tiny-bracelet" data-slot="jewelry">
+    <h2>细手链 / tiny-bracelet</h2>
+    <div class="meta">
+      <span class="badge">slot: jewelry</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="tiny-bracelet idle" src="/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="tiny-bracelet correct" src="/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="tiny-bracelet cheer" src="/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="tiny-bracelet thinking" src="/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/jewelry/tiny-bracelet/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="yellow-cloche" data-slot="headwear">
+    <h2>黄色圆帽 / yellow-cloche</h2>
+    <div class="meta">
+      <span class="badge">slot: headwear</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="yellow-cloche idle" src="/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="yellow-cloche correct" src="/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="yellow-cloche cheer" src="/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="yellow-cloche thinking" src="/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/headwear/yellow-cloche/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="rabbit-hood" data-slot="headwear">
+    <h2>兔耳兜帽 / rabbit-hood</h2>
+    <div class="meta">
+      <span class="badge">slot: headwear</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="rabbit-hood idle" src="/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="rabbit-hood correct" src="/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="rabbit-hood cheer" src="/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="rabbit-hood thinking" src="/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/headwear/rabbit-hood/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="chef-hat" data-slot="headwear">
+    <h2>厨娘帽 / chef-hat</h2>
+    <div class="meta">
+      <span class="badge">slot: headwear</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="chef-hat idle" src="/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="chef-hat correct" src="/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="chef-hat cheer" src="/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="chef-hat thinking" src="/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/headwear/chef-hat/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="frilled-headband" data-slot="headwear">
+    <h2>荷叶边发箍 / frilled-headband</h2>
+    <div class="meta">
+      <span class="badge">slot: headwear</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="frilled-headband idle" src="/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-headband correct" src="/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-headband cheer" src="/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="frilled-headband thinking" src="/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="red-side-bow" data-slot="hairAccessory">
+    <h2>红色侧蝴蝶结 / red-side-bow</h2>
+    <div class="meta">
+      <span class="badge">slot: hairAccessory</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="red-side-bow idle" src="/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="red-side-bow correct" src="/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="red-side-bow cheer" src="/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="red-side-bow thinking" src="/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="scrunchie" data-slot="hairAccessory">
+    <h2>粉色发圈 / scrunchie</h2>
+    <div class="meta">
+      <span class="badge">slot: hairAccessory</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="scrunchie idle" src="/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="scrunchie correct" src="/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="scrunchie cheer" src="/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="scrunchie thinking" src="/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/hairAccessory/scrunchie/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+<section class="item" data-item-id="hair-flower" data-slot="hairAccessory">
+    <h2>小花发饰 / hair-flower</h2>
+    <div class="meta">
+      <span class="badge">slot: hairAccessory</span>
+      <span class="badge">status: pending</span>
+      <span class="badge">approvedForProduction: false</span>
+    </div>
+    <div class="poses"><figure>
+      <img alt="hair-flower idle" src="/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-idle.png" />
+      <figcaption>idle<br />/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-idle.png</figcaption>
+    </figure>
+<figure>
+      <img alt="hair-flower correct" src="/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-correct.png" />
+      <figcaption>correct<br />/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-correct.png</figcaption>
+    </figure>
+<figure>
+      <img alt="hair-flower cheer" src="/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-cheer.png" />
+      <figcaption>cheer<br />/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-cheer.png</figcaption>
+    </figure>
+<figure>
+      <img alt="hair-flower thinking" src="/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-thinking.png" />
+      <figcaption>thinking<br />/live2d/study-companion/layers-imagegen/hairAccessory/hair-flower/q-companion-thinking.png</figcaption>
+    </figure></div>
+    <ul><li>body-action-fit: four poses match the current body silhouette and action anchors</li>
+<li>slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels</li>
+<li>alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean</li>
+<li>layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking</li>
+<li>cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations</li>
+<li>viewport-readiness: no overlap with study UI at required desktop and mobile viewports</li>
+<li>no-production-approval: pending visual review cannot be copied to production or marked approved</li></ul>
+  </section>
+</body>
+</html>

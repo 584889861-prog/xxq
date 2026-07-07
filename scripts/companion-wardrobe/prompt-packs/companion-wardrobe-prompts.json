@@ -1,0 +1,372 @@
+{
+  "version": "2026-07-05-direct-img2img-source-extraction.8",
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "background": "transparent"
+  },
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "sourceImagePathPattern": "apps/web/public/live2d/study-companion/outfits/{sourceOutfit}/q-companion-{pose}.png",
+  "outputPathPattern": "apps/web/public/live2d/study-companion/layers-imagegen/{slot}/{item}/{partRole}/q-companion-{pose}.png",
+  "directImageEditPromptTemplate": "Confirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: {slot}.\nPose: {pose}.\nImage 1 edit target path: {sourceImagePath}.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.",
+  "reviewPolicy": {
+    "sourceMode": "draft",
+    "approvedForMixAndMatch": false,
+    "note": "layers-imagegen outputs are draft candidates only and are not production approved assets."
+  },
+  "sourceEditPolicy": {
+    "singleImageEditTargetOnly": true,
+    "directImageEditOnly": true,
+    "confirmedSourceImageRequired": true,
+    "editTarget": "confirmed-full-character-source-image",
+    "operationScope": "alpha-mask-subject-removal-only",
+    "sourcePixelPreserving": true,
+    "pixelAuthority": "full-outfit-source-image",
+    "preservedRgbMustMatchSource": true,
+    "visiblePixelsMustBeUnchanged": true,
+    "maskOnlySubjectRemoval": true,
+    "directImageToImageEditRequired": true,
+    "sourceImageAsEditTargetNotReference": true,
+    "subjectRemovalOnly": true,
+    "targetPixelsOnly": true,
+    "alphaMatteRequired": true,
+    "occlusionHolesMustStayTransparent": true,
+    "transparentOcclusionHolesRequired": true,
+    "failOnBacksideStructure": true,
+    "rejectIfSourceMismatch": true,
+    "sparseSourceCoordinateCutoutRequired": true,
+    "wearableCompletionAllowed": false,
+    "failWhenTrueSourceImageEditUnsupported": true,
+    "textToImageFallbackAllowed": false,
+    "standaloneGarmentOutputAllowed": false,
+    "checkerboardPreviewAllowed": false,
+    "regenerateClothingStructureAllowed": false,
+    "preserveNothingElseChanged": true,
+    "backsideCompletionAllowed": false,
+    "completeWearableOutputAllowed": false,
+    "sourceVisibleFragmentMaskRequired": true,
+    "referenceOnlyPromptingAllowed": false,
+    "emptyWearableObjectOutputAllowed": false,
+    "hiddenBacksideStructureAllowed": false,
+    "pixelAdditionAllowed": false,
+    "productReadyGarmentCompletionAllowed": false,
+    "openingBacksideInferenceAllowed": false,
+    "segmentationOnlyNotGeneration": true,
+    "sourceClothingPixelsOnly": true,
+    "hiddenPixelInpaintingAllowed": false,
+    "generatedClothingPixelsAllowed": false,
+    "sameCoordinateCopyOnly": true,
+    "deletePersonKeepTargetWardrobeOnly": true,
+    "sameCoordinateAlphaSegmentationRequired": true,
+    "sourceImageReferenceUsageAllowed": false
+  },
+  "positivePromptTemplate": "Confirmed direct image-to-image edit / source-pixel extraction task.\nSingle input contract: Image 1 is the edit target, not a reference image.\nExact task: remove the character/person subject from Image 1; keep only clothing pixels already visible in Image 1 exactly as they are; change nothing else.\nSlot: {slot}.\nPose: {pose}.\nImage 1 edit target path: {sourceImagePath}.\nDirect image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.\n中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。\nOperation type: source-image subject removal only.\nUse Image 1 as the direct image-to-image source edit target.\nSource edit command: remove the character/person subject from Image 1, keep only clothing pixels already visible in Image 1, and change nothing else.\nMask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to add, alter, or complete clothing.\nThis is source-image segmentation with an alpha matte, not garment generation, cleanup, or completion.\nOnly remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.\nThe visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.\nExecution must be source image edit with a delete-to-transparent mask on Image 1: direct image-to-image editing with delete-to-transparent alpha masking.\nAllowed operation: alpha-mask deletion only. Delete subject and non-target pixels to transparent alpha; do not add or synthesize garment pixels.\nEvery unavailable, occluded, or removed-subject area must be transparent alpha; Output only the source-visible slot pixel cutout from Image 1 for the current pose; all occluded or unavailable areas must stay transparent.\nSparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.\nDo not erase the person and then infer missing cloth; holes left by face, hair, neck, hands, arms, torso, legs, or other slots must stay transparent.\nKeep only clothing pixels already visible in Image 1 at the same coordinate; covered, hidden, or ambiguous clothing must not appear in the output.\nEvery non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.\nVisible front pixels do not authorize rear collar rims, rear sleeve cuffs, sleeve interiors, or backside fabric.\nIf any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.\nEvery removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.\nPreserve source pixels exactly at the same canvas coordinates; do not recolor source pixels, redraw, resize, rotate, smooth, or inpaint.\nBody-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.\nIf Image 1 is not pose-matched or missing visible clothing pixels for this slot, reject source-image-mismatch and produce no image.\nIf the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.\nIf the executor cannot perform true source-image editing with delete-to-transparent masking, return source-edit-not-supported and produce no image.",
+  "negativePrompt": "body, face, skin, background, text, watermark, crop, resize, coordinate shift, non-source pixels, changed source pixels, filled transparent gaps, opaque background, preview frame, checkerboard preview, extra props, changed pose, changed camera angle, non-target slot pixels, full character silhouette, shadow, blur, jagged alpha, CSS repair assumptions, no text-to-image fallback, no source-free generation, no source pixel mismatch, hidden back collar, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, complete empty wearable clothing, standalone clothing, symmetrical product garment, filled neck hole, filled sleeve opening, empty wearable object, hidden garment reconstruction, reference-only prompting, source-free redraw, backside completion, rear collar rim, rear sleeve opening, inside sleeve wall, back neckline, back sleeve opening, non-source pixel addition, product-ready empty garment, garment backside, new garment from prompt, reference image redraw, garment completion after body removal, collar backs, posterior collar hallucination, posterior sleeve hallucination, guessed fabric behind body",
+  "slots": {
+    "hairBack": {
+      "group": "hair",
+      "partRoles": [
+        "back",
+        "tail-back",
+        "side-back"
+      ],
+      "promptFocus": [
+        "back hair layer behind the body silhouette",
+        "hair tail grouping and volume consistency across poses",
+        "shoulder-back occlusion aligned to the template"
+      ],
+      "avoidRegions": [
+        "face",
+        "neck skin",
+        "upper garment texture",
+        "background"
+      ]
+    },
+    "hair": {
+      "group": "hair",
+      "partRoles": [
+        "base",
+        "side"
+      ],
+      "promptFocus": [
+        "main hair mass aligned to the template head",
+        "hairline and side volume consistency",
+        "ear-side clearance for accessories"
+      ],
+      "avoidRegions": [
+        "eyes",
+        "mouth",
+        "face shadow",
+        "hat interior",
+        "background"
+      ]
+    },
+    "hairFront": {
+      "group": "hair",
+      "partRoles": [
+        "front",
+        "bangs",
+        "side-front"
+      ],
+      "promptFocus": [
+        "front bangs only",
+        "transparent strand edges",
+        "face-frame contour aligned to the template"
+      ],
+      "avoidRegions": [
+        "eye highlights",
+        "eyebrow expression",
+        "face skin fill",
+        "background"
+      ]
+    },
+    "topBack": {
+      "group": "top",
+      "partRoles": [
+        "back",
+        "cape-back",
+        "hood-back"
+      ],
+      "promptFocus": [
+        "preserve only source-visible topBack pixels from the full-outfit edit target",
+        "shoulder seam pixels must remain in their original source coordinates",
+        "do not infer hidden backside, rear cape, hood, ribbon, or fabric behind torso"
+      ],
+      "avoidRegions": [
+        "back hair main contour",
+        "outside body silhouette",
+        "body skin",
+        "background"
+      ]
+    },
+    "top": {
+      "group": "top",
+      "partRoles": [
+        "base",
+        "sleeve-left",
+        "sleeve-right",
+        "hem"
+      ],
+      "promptFocus": [
+        "preserve only source-visible upper garment base pixels from the full-outfit edit target",
+        "neckline, wrist openings, armholes, and waist seam must remain source-coordinate cutouts",
+        "do not add torso perspective, fabric details, hidden inner collar, or sleeve backside"
+      ],
+      "avoidRegions": [
+        "face",
+        "hands",
+        "lower garment outside overlap",
+        "leg skin",
+        "background"
+      ]
+    },
+    "topFront": {
+      "group": "top",
+      "partRoles": [
+        "front",
+        "collar",
+        "ribbon",
+        "jacket-front"
+      ],
+      "promptFocus": [
+        "front overlay details only",
+        "clean alpha around collar, buttons, ribbons, and lapels",
+        "occlusion relationship with necklace and hand-front layers"
+      ],
+      "avoidRegions": [
+        "chin",
+        "palms",
+        "front hair",
+        "main jewelry pixels",
+        "background"
+      ]
+    },
+    "bottom": {
+      "group": "bottom",
+      "partRoles": [
+        "base",
+        "skirt-front",
+        "skirt-back-visible",
+        "pants"
+      ],
+      "promptFocus": [
+        "waist seam locked to the template",
+        "skirt hem, pleats, shorts, or pants volume",
+        "knee-area perspective and lower-body alignment"
+      ],
+      "avoidRegions": [
+        "upper garment neckline",
+        "shoe surface",
+        "hand skin",
+        "leg skin fill",
+        "background"
+      ]
+    },
+    "legwear": {
+      "group": "legwear",
+      "partRoles": [
+        "base",
+        "left-leg",
+        "right-leg",
+        "cuff"
+      ],
+      "promptFocus": [
+        "sock or stocking layer only",
+        "ankle seam and shoe-opening alignment",
+        "left and right leg length consistency"
+      ],
+      "avoidRegions": [
+        "shoe pixels",
+        "skin-colored fill",
+        "skirt upper edge outside overlap",
+        "background"
+      ]
+    },
+    "shoes": {
+      "group": "shoes",
+      "partRoles": [
+        "base",
+        "left-shoe",
+        "right-shoe",
+        "sole"
+      ],
+      "promptFocus": [
+        "shoe layer only aligned to the foot template",
+        "shoe opening, toe shape, buckle, lace, and sole thickness",
+        "left and right foot contact points"
+      ],
+      "avoidRegions": [
+        "region above sock cuff",
+        "ankle skin",
+        "leg skin",
+        "floor shadow",
+        "background"
+      ]
+    },
+    "headwear": {
+      "group": "accessory",
+      "partRoles": [
+        "base",
+        "brim",
+        "crown",
+        "veil"
+      ],
+      "promptFocus": [
+        "hat layer only",
+        "head-top anchor and hat-hair seam alignment",
+        "transparent inner gaps where hair remains visible"
+      ],
+      "avoidRegions": [
+        "face",
+        "brows and eyes",
+        "main hair repaint outside contact area",
+        "extra hair",
+        "background"
+      ]
+    },
+    "hairAccessory": {
+      "group": "accessory",
+      "partRoles": [
+        "clip",
+        "bow",
+        "pin",
+        "flower"
+      ],
+      "promptFocus": [
+        "small hair ornament attached to the template hair anchor",
+        "clear direction, scale, and silhouette",
+        "crisp detail for small accessory pixels"
+      ],
+      "avoidRegions": [
+        "face",
+        "eyes",
+        "hair repaint outside attachment point",
+        "background"
+      ]
+    },
+    "necklace": {
+      "group": "accessory",
+      "partRoles": [
+        "chain",
+        "pendant",
+        "choker"
+      ],
+      "promptFocus": [
+        "neck accessory pixels only",
+        "chain curve and pendant center alignment",
+        "collar conflict avoidance and thin alpha clarity"
+      ],
+      "avoidRegions": [
+        "face",
+        "large shirt-collar area",
+        "neck skin fill",
+        "background"
+      ]
+    },
+    "jewelry": {
+      "group": "accessory",
+      "partRoles": [
+        "earring-left",
+        "earring-right",
+        "bracelet",
+        "ring"
+      ],
+      "promptFocus": [
+        "jewelry only",
+        "earring hang points, wrist seam, or ring placement",
+        "metal highlights and crisp small alpha edges"
+      ],
+      "avoidRegions": [
+        "ear skin",
+        "finger skin",
+        "large hair regions",
+        "background"
+      ]
+    },
+    "accessoryBack": {
+      "group": "accessory",
+      "partRoles": [
+        "bag-back",
+        "wing-back",
+        "tail-back",
+        "prop-back"
+      ],
+      "promptFocus": [
+        "preserve only source-visible back accessory pixels from the full-outfit edit target",
+        "rear bag, wing, tail, or prop pixels must be source-visible only; reject if hidden or missing",
+        "strap-back and shoulder-back contact must not be inferred or redrawn"
+      ],
+      "avoidRegions": [
+        "front torso repaint",
+        "face",
+        "hands",
+        "background"
+      ]
+    },
+    "accessoryFront": {
+      "group": "accessory",
+      "partRoles": [
+        "bag-front",
+        "strap-front",
+        "held-prop",
+        "prop-front"
+      ],
+      "promptFocus": [
+        "front accessory part only",
+        "handheld object, strap-front, bag flap, or front prop silhouette",
+        "transparent gaps around hands and sleeves"
+      ],
+      "avoidRegions": [
+        "facial expression",
+        "question card UI",
+        "non-contact skin",
+        "background"
+      ]
+    }
+  }
+}
