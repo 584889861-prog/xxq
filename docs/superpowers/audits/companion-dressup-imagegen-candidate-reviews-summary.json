@@ -276,6 +276,91 @@
         "hidden-garment-reconstruction",
         "not-pixel-preserving-extraction"
       ]
+    },
+    {
+      "generatedAt": "2026-07-05T05:48:23.072Z",
+      "itemId": "retro-gym-sport",
+      "slot": "top",
+      "pose": "idle",
+      "status": "failed-hard-gate",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "semantic-imagegen-rejection",
+        "source-pixel-mismatch"
+      ],
+      "productionCopyAllowed": false,
+      "reviewPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-direct-img2img-v013/imagegen-candidate-review.json",
+      "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+      "sourcePixelMatchRequired": true,
+      "sourcePixelMatch": {
+        "status": "fail",
+        "visibleCandidatePixelCount": 1572516,
+        "sourceVisiblePixelCount": 182629,
+        "visibleCandidateBBox": {
+          "minimumX": 0,
+          "minimumY": 0,
+          "maximumX": 1253,
+          "maximumY": 1253
+        },
+        "matchingPixelCount": 0,
+        "mismatchedPixelCount": 1
+      },
+      "subjectRemovalRequired": true,
+      "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-direct-img2img-v013/semantic-rejection.json",
+      "semanticErrorCodes": [
+        "source-pixel-preservation-failed",
+        "standalone-empty-wearable-garment",
+        "hidden-backside-structure-generated",
+        "hidden-back-collar-visible",
+        "hidden-back-sleeve-cuff-visible",
+        "non-source-pixels-generated",
+        "generated-clothing-pixels",
+        "post-removal-cloth-inpainted",
+        "source-coordinate-drift"
+      ]
+    },
+    {
+      "generatedAt": "2026-07-05T07:05:49.727Z",
+      "itemId": "school-q",
+      "slot": "top",
+      "pose": "idle",
+      "status": "failed-hard-gate",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "semantic-imagegen-rejection",
+        "source-pixel-mismatch"
+      ],
+      "productionCopyAllowed": false,
+      "reviewPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-direct-img2img-v001/imagegen-candidate-review.json",
+      "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+      "sourcePixelMatchRequired": true,
+      "sourcePixelMatch": {
+        "status": "fail",
+        "visibleCandidatePixelCount": 1572516,
+        "sourceVisiblePixelCount": 506877,
+        "visibleCandidateBBox": {
+          "minimumX": 0,
+          "minimumY": 0,
+          "maximumX": 1253,
+          "maximumY": 1253
+        },
+        "matchingPixelCount": 0,
+        "mismatchedPixelCount": 1
+      },
+      "subjectRemovalRequired": true,
+      "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-direct-img2img-v001/semantic-rejection.json",
+      "semanticErrorCodes": [
+        "source-pixel-preservation-failed",
+        "standalone-empty-wearable-garment",
+        "hidden-back-collar-visible",
+        "rear-sleeve-cuff-visible",
+        "sleeve-tube-interior-visible",
+        "hidden-garment-reconstruction",
+        "non-source-pixels-generated",
+        "not-pixel-preserving-extraction"
+      ]
     }
   ]
 }

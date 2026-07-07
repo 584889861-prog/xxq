@@ -244,6 +244,45 @@ describe('createWardrobeRenderPlan', () => {
     expect(plan.layers[0]?.imagePath).toBe(ORDERING_GATE_BASE_IMAGE_PATH);
   });
 
+  it('skips an entire approved item when any part points outside production layers', () => {
+    const mixedRootManifest: WardrobeManifest = {
+      ...manifest,
+      items: [
+        {
+          id: 'mixed-root-top',
+          slot: 'top',
+          label: '混合路径上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          parts: [
+            {
+              id: 'front',
+              role: 'topFront',
+              drawOrder: GATED_TOP_DRAW_ORDER,
+              imagePattern: '/live2d/study-companion/layers-production/top/mixed-root/front/q-companion-{pose}.png',
+            },
+            {
+              id: 'trim',
+              role: 'topTrim',
+              drawOrder: GATED_TOP_DRAW_ORDER + 1,
+              imagePattern: '/live2d/study-companion/layers-imagegen/top/mixed-root/trim/q-companion-{pose}.png',
+            },
+          ],
+        },
+      ],
+    };
+
+    const plan = createWardrobeRenderPlan({
+      manifest: mixedRootManifest,
+      pose: 'idle',
+      selection: { top: 'mixed-root-top' },
+      baseImagePath: ORDERING_GATE_BASE_IMAGE_PATH,
+    });
+
+    expect(plan.layers.map((layer) => layer.key)).toEqual(['base:idle']);
+  });
+
   it('drawOrder is the only ordering source for selected item layers', () => {
     const drawOrderOnlyManifest: WardrobeManifest = {
       ...manifest,

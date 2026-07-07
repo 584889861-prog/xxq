@@ -220,6 +220,28 @@ test('accepts headwear layers that cover the head anchor without touching body z
   assert.equal(result.status, 'pass');
 });
 
+test('accepts broad brim headwear that sits above the head anchor', async () => {
+  const fixture = await createFitFixture({
+    width: CANONICAL_CANVAS_SIZE,
+    height: CANONICAL_CANVAS_SIZE,
+    visibleRect: [330, 22, 710, 168],
+    extraRects: [
+      { rect: [300, 150, 470, 294], color: BLUE_GARMENT_PIXEL },
+      { rect: [610, 150, 720, 300], color: BLUE_GARMENT_PIXEL },
+    ],
+  });
+
+  const result = await verifyWardrobeFitBatch({
+    manifest: createManifestFixture(),
+    slot: 'headwear',
+    imagePaths: { idle: fixture },
+    projectRoot: path.dirname(fixture),
+  });
+
+  assert.equal(formatErrors(result), '');
+  assert.equal(result.status, 'pass');
+});
+
 test('accepts side hair accessory layers near the head silhouette', async () => {
   const fixture = await createFitFixture({
     width: CANONICAL_CANVAS_SIZE,

@@ -84,6 +84,44 @@ test('keeps pass visual review pending without Photoshop decision evidence', () 
   assert.deepEqual(report.items[0].blockers, ['photoshop-decision-missing']);
 });
 
+test('accepts source-pixel production-copy evidence without Photoshop decision evidence', () => {
+  const queue = createQueueFixture();
+  const viewportCheckName = 'viewport-readiness: no overlap with study UI at required desktop and mobile viewports';
+  queue.items[0].checks.push(viewportCheckName);
+  const report = createCompanionVisualReviewReport({
+    queue,
+    evidence: {
+      items: [
+        {
+          ...createEvidenceFixture({ queue, finalDecision: 'pass' }),
+          reviewer: 'Codex Source-Pixel Workbench',
+          browserScreenshots: {},
+          psLayerComparison: null,
+          photoshopDecisionPath: null,
+          sourcePixelBatchPath:
+            'docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/source-pixel-extraction-batch.json',
+          sourcePixelReviewPath:
+            'docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/source-pixel-extraction-review.json',
+          fitResultPath: 'docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/fit-result.json',
+          checks: {
+            ...Object.fromEntries(queue.items[0].checks.map((checkName) => [checkName, 'pass'])),
+            [viewportCheckName]: 'not-browser-reviewed',
+          },
+        },
+      ],
+    },
+  });
+
+  assert.equal(report.status, 'pass');
+  assert.equal(report.items[0].status, 'pass');
+  assert.deepEqual(report.items[0].blockers, []);
+  assert.equal(
+    report.items[0].evidence.sourcePixelBatchPath,
+    'docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/source-pixel-extraction-batch.json',
+  );
+  assert.equal(report.items[0].evidence.photoshopDecisionPath, null);
+});
+
 test('keeps pass visual review pending when Photoshop decision evidence is blank', () => {
   const queue = createQueueFixture();
   const report = createCompanionVisualReviewReport({

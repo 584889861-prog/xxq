@@ -10,3 +10,65 @@
 | correct | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png |
+
+## 2026-07-05T09:14:01.298Z top/school-q
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png |
+
+## 2026-07-05T09:32:37.305Z legwear/white-sport-socks
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png |
+
+## 2026-07-05T11:28:33.229Z headwear/yellow-cloche
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-thinking.png |
+
+## 2026-07-05T12:12:43.119Z legwear/dark-tights-white-socks
+
+- Previous approval status: draft
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/legwear/dark-tights-white-socks/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/legwear/dark-tights-white-socks/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/legwear/dark-tights-white-socks/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/legwear/dark-tights-white-socks/q-companion-thinking.png |
+
+## 2026-07-07T00:39:23.410Z hairAccessory/red-side-bow
+
+- Previous approval status: blocked
+- Next approval status: approved
+- Fit evidence: docs/superpowers/audits/red-side-bow-production-fit-current.json
+- Source-pixel evidence: docs/superpowers/audits/source-pixel-extractions/hairAccessory-red-side-bow-v001/source-pixel-extraction-review.json
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png |

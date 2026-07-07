@@ -16,10 +16,20 @@ const DEFAULT_MANIFEST_PATH = path.join(
   'study-companion',
   'wardrobe-manifest.json',
 );
+const DEFAULT_PRODUCTION_READINESS_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-production-readiness-current.json',
+);
 const COMPANION_PUBLIC_ROOT = '/live2d/study-companion/';
 const PRODUCTION_LAYER_PATH_SEGMENT = '/live2d/study-companion/layers-production/';
 const IMAGEGEN_LAYER_PATH_SEGMENT = '/live2d/study-companion/layers-imagegen/';
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+const SOURCE_POSE_REGENERATION_CANDIDATE_DIRECTORY = 'docs/superpowers/audits/source-pose-regeneration-candidates';
+const CLEAN_BASE_EDIT_CANDIDATE_DIRECTORY = 'docs/superpowers/audits/clean-base-edit-candidates';
+const PUBLIC_IMAGEGEN_ORPHAN_ARCHIVE_DIRECTORY = 'docs/superpowers/audits/public-imagegen-orphan-archive';
 const PNG_SIGNATURE_HEX = '89504e470d0a1a0a';
 const PNG_IHDR_CHUNK_TYPE = 'IHDR';
 const PNG_COLOR_TYPES_WITH_ALPHA = new Set([4, 6]);
@@ -64,9 +74,27 @@ const ASSET_DIRECTORY_DEFINITIONS = [
     cleanupPolicy: 'archive-only',
   },
   {
+    id: 'candidateEvidence',
+    projectRelativePath: 'docs/superpowers/audits/candidate-evidence',
+    role: 'visual-candidate-review-evidence',
+    cleanupPolicy: 'archive-only',
+  },
+  {
     id: 'photoshopFitWorkbench',
     projectRelativePath: 'docs/superpowers/audits/photoshop-fit-workbench',
     role: 'photoshop-review-evidence',
+    cleanupPolicy: 'archive-only',
+  },
+  {
+    id: 'photoshopSourcePixelWorkbench',
+    projectRelativePath: 'docs/superpowers/audits/photoshop-source-pixel-workbench',
+    role: 'photoshop-source-pixel-mask-evidence',
+    cleanupPolicy: 'archive-only',
+  },
+  {
+    id: 'cleanBaseEditCandidates',
+    projectRelativePath: CLEAN_BASE_EDIT_CANDIDATE_DIRECTORY,
+    role: 'clean-base-candidate-and-failure-evidence',
     cleanupPolicy: 'archive-only',
   },
   {
@@ -81,21 +109,40 @@ const ASSET_DIRECTORY_DEFINITIONS = [
     role: 'intermediate-generated-images',
     cleanupPolicy: 'archive-only',
   },
+  {
+    id: 'sourcePoseGeometryDiagnostics',
+    projectRelativePath: 'docs/superpowers/audits/source-pose-geometry-diagnostics',
+    role: 'source-pose-geometry-diagnostic-evidence',
+    cleanupPolicy: 'archive-only',
+  },
+  {
+    id: 'sourcePoseRegenerationCandidates',
+    projectRelativePath: SOURCE_POSE_REGENERATION_CANDIDATE_DIRECTORY,
+    role: 'approved-source-pose-candidate-targets',
+    cleanupPolicy: 'report-only',
+  },
 ];
 
 export async function createCompanionAssetCleanupReport({
   projectRoot = PROJECT_ROOT,
   manifestPath = path.join(projectRoot, path.relative(PROJECT_ROOT, DEFAULT_MANIFEST_PATH)),
+  productionReadinessPath = path.join(projectRoot, path.relative(PROJECT_ROOT, DEFAULT_PRODUCTION_READINESS_PATH)),
   generatedAt = new Date().toISOString(),
 } = {}) {
   const resolvedProjectRoot = path.resolve(projectRoot);
   const resolvedManifestPath = resolveProjectInputPath(resolvedProjectRoot, manifestPath);
   const manifest = JSON.parse(await readFile(resolvedManifestPath, 'utf8'));
+  const productionReadiness = await loadJsonFileIfExists(
+    resolveProjectInputPath(resolvedProjectRoot, productionReadinessPath),
+    {},
+  );
   const manifestItems = Array.isArray(manifest.items) ? manifest.items.filter(isObjectRecord) : [];
   const runtimeRenderableItems = createRuntimeRenderableItems({
     manifestItems,
     projectRoot: resolvedProjectRoot,
   });
+  const productionReadyItemIds = createStringSet(productionReadiness.readyItemIds);
+  const productionBlockedItemIds = createStringSet(productionReadiness.blockedItemIds);
   const blockedProductionItems = createBlockedProductionItems({
     manifestItems,
     projectRoot: resolvedProjectRoot,
@@ -117,9 +164,16 @@ export async function createCompanionAssetCleanupReport({
     directoryPath: path.join(resolvedProjectRoot, 'apps/web/public/live2d/study-companion/layers-imagegen'),
     projectRoot: resolvedProjectRoot,
   });
+  const sourcePoseCandidateDirectoryUnexpectedPngs = await createSourcePoseCandidateDirectoryUnexpectedPngs({
+    projectRoot: resolvedProjectRoot,
+  });
+  const cleanBaseCandidateDirectoryCount = await countImmediateDirectories(
+    path.join(resolvedProjectRoot, CLEAN_BASE_EDIT_CANDIDATE_DIRECTORY),
+  );
   const orphanImagegenPngs = imagegenPngs
     .filter((pngRecord) => !manifestImagegenReferencePaths.has(pngRecord.projectRelativePath))
     .map(stripInternalFilePath);
+  const plannedFileOperations = orphanImagegenPngs.map(createOrphanImagegenArchiveOperation);
   const assetDirectories = await Promise.all(
     ASSET_DIRECTORY_DEFINITIONS.map((assetDirectoryDefinition) =>
       createAssetDirectoryReport({
@@ -135,13 +189,20 @@ export async function createCompanionAssetCleanupReport({
     generatedAt,
     mode: 'dry-run',
     destructiveActionsAllowed: false,
-    plannedFileOperations: [],
+    plannedFileOperations,
     summary: {
       runtimeRenderableItemCount: runtimeRenderableItems.length,
+      productionReadyItemCount: productionReadyItemIds.size,
+      readinessBlockedRuntimeRenderableItemCount: runtimeRenderableItems.filter((item) =>
+        productionBlockedItemIds.has(item.itemId),
+      ).length,
       productionPngCount: productionDirectory?.pngCount ?? 0,
       blockedProductionItemCount: blockedProductionItems.length,
       imagegenManifestReferenceCount: draftManifestReferences.length,
       orphanImagegenPngCount: orphanImagegenPngs.length,
+      sourcePoseCandidateUnexpectedPngCount: sourcePoseCandidateDirectoryUnexpectedPngs.length,
+      cleanBaseCandidateDirectoryCount,
+      plannedFileOperationCount: plannedFileOperations.length,
       evidenceDirectoryCount: assetDirectories.filter((assetDirectory) =>
         assetDirectory.cleanupPolicy === 'archive-only' && assetDirectory.exists,
       ).length,
@@ -150,9 +211,39 @@ export async function createCompanionAssetCleanupReport({
     blockedProductionItems,
     draftManifestReferences,
     orphanImagegenPngs,
+    sourcePoseCandidateDirectoryUnexpectedPngs,
     assetDirectories,
     cleanupClasses: createCleanupClasses(),
   };
+}
+
+function createOrphanImagegenArchiveOperation(orphanImagegenPng) {
+  return {
+    operation: 'move',
+    sourcePath: orphanImagegenPng.projectRelativePath,
+    targetPath: `${PUBLIC_IMAGEGEN_ORPHAN_ARCHIVE_DIRECTORY}/${orphanImagegenPng.projectRelativePath}`,
+    cleanupPolicy: 'archive-only',
+    reason: 'archive orphan imagegen draft PNG outside the public runtime asset tree',
+    sha256: orphanImagegenPng.sha256,
+    destructiveAction: false,
+    executeByDefault: false,
+  };
+}
+
+async function loadJsonFileIfExists(filePath, fallbackValue) {
+  if (!await existsAsync(filePath)) {
+    return fallbackValue;
+  }
+
+  return JSON.parse(await readFile(filePath, 'utf8'));
+}
+
+function createStringSet(value) {
+  if (!Array.isArray(value)) {
+    return new Set();
+  }
+
+  return new Set(value.filter((item) => typeof item === 'string' && item.length > 0));
 }
 
 function createRuntimeRenderableItems({ manifestItems, projectRoot }) {
@@ -232,6 +323,26 @@ async function createAssetDirectoryReport({ assetDirectoryDefinition, projectRoo
   };
 }
 
+async function createSourcePoseCandidateDirectoryUnexpectedPngs({ projectRoot }) {
+  const directoryPath = path.join(projectRoot, SOURCE_POSE_REGENERATION_CANDIDATE_DIRECTORY);
+  const pngRecords = await collectPngRecords({ directoryPath, projectRoot });
+
+  return pngRecords
+    .filter((pngRecord) => !isCanonicalSourcePoseCandidatePng(pngRecord.projectRelativePath))
+    .map((pngRecord) => ({
+      ...stripInternalFilePath(pngRecord),
+      cleanupPolicy: 'move-to-review-evidence-or-delete-after-source-copy',
+      reason: 'source-pose-regeneration-candidates should contain only canonical q-companion-<pose>.png target files',
+    }));
+}
+
+function isCanonicalSourcePoseCandidatePng(projectRelativePath) {
+  const normalizedPath = projectRelativePath.replace(/\\/gu, '/');
+  const fileName = path.posix.basename(normalizedPath);
+
+  return REQUIRED_POSES.some((pose) => fileName === `q-companion-${pose}.png`);
+}
+
 function createCleanupClasses() {
   return [
     {
@@ -245,14 +356,39 @@ function createCleanupClasses() {
       description: 'Generated draft candidates and rejected imagegen outputs are evidence, not runtime assets.',
     },
     {
+      classId: 'visual-candidate-review-evidence',
+      cleanupPolicy: 'archive-only',
+      description: 'Viewport screenshots, contact sheets, and visual candidate evidence are not runtime assets.',
+    },
+    {
       classId: 'photoshop-review',
       cleanupPolicy: 'archive-only',
       description: 'Photoshop workbench outputs preserve visual review decisions and regeneration evidence.',
     },
     {
+      classId: 'photoshop-source-pixel-mask',
+      cleanupPolicy: 'archive-only',
+      description: 'Photoshop source-pixel workbench files prove mask-based deletion evidence and are not runtime assets.',
+    },
+    {
+      classId: 'clean-base-candidate-evidence',
+      cleanupPolicy: 'archive-only',
+      description: 'Clean-base image edit candidates and failed Photoshop/native/local attempts are evidence, not runtime assets.',
+    },
+    {
       classId: 'legacy-reference',
       cleanupPolicy: 'report-only',
       description: 'Legacy or canonical layers need a separate reference audit before removal.',
+    },
+    {
+      classId: 'source-pose-regeneration-candidate-targets',
+      cleanupPolicy: 'report-only',
+      description: 'Only canonical q-companion-<pose>.png files belong in the source-pose candidate target root.',
+    },
+    {
+      classId: 'source-pose-geometry-diagnostic-evidence',
+      cleanupPolicy: 'archive-only',
+      description: 'Source-pose geometry diagnostic contact sheets and reports are review evidence, not candidate targets.',
     },
   ];
 }
@@ -293,6 +429,16 @@ async function collectPngRecords({ directoryPath, projectRoot }) {
   return records.sort((leftRecord, rightRecord) =>
     leftRecord.projectRelativePath.localeCompare(rightRecord.projectRelativePath),
   );
+}
+
+async function countImmediateDirectories(directoryPath) {
+  if (!await existsAsync(directoryPath)) {
+    return 0;
+  }
+
+  const directoryEntries = await readdir(directoryPath, { withFileTypes: true });
+
+  return directoryEntries.filter((directoryEntry) => directoryEntry.isDirectory()).length;
 }
 
 async function createPngRecord({ filePath, projectRoot }) {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-04T16:03:00.261Z",
+  "generatedAt": "2026-07-05T07:25:50.556Z",
   "batchId": "top-retro-gym-sport-v010",
   "slot": "top",
   "itemId": "retro-gym-sport",
@@ -234,6 +234,8 @@
     "poses": {
       "idle": {
         "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
         "forbiddenColorRegions": [
           {
             "code": "bottom-slot-contamination",
@@ -252,6 +254,8 @@
       },
       "correct": {
         "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
         "forbiddenColorRegions": [
           {
             "code": "bottom-slot-contamination",
@@ -270,6 +274,8 @@
       },
       "cheer": {
         "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
         "forbiddenColorRegions": [
           {
             "code": "bottom-slot-contamination",
@@ -288,6 +294,8 @@
       },
       "thinking": {
         "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
         "forbiddenColorRegions": [
           {
             "code": "bottom-slot-contamination",
@@ -306,6 +314,68 @@
       }
     }
   },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "checkedPoseCount": 4,
+    "visibleOutputPixelCount": 63912,
+    "matchingPixelCount": 63912,
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 16019,
+        "matchingPixelCount": 16019,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "correct": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 15521,
+        "matchingPixelCount": 15521,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "cheer": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 17271,
+        "matchingPixelCount": 17271,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "thinking": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 15101,
+        "matchingPixelCount": 15101,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      }
+    },
+    "errors": []
+  },
   "reviewGate": {
     "status": "pass",
     "reviewPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v010/source-pixel-extraction-review.json",
@@ -314,10 +384,25 @@
       "status": "source-visible-fragment-pass",
       "sourceVisibleFragmentAllowed": true,
       "checkedPoseCount": 4,
-      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v010/contact-sheet.png"
+      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-retro-gym-sport-v010/contact-sheet.png",
+      "sourcePixelDeletionGateStatus": "pass"
     },
     "errors": []
   },
+  "requiredReviewSemanticChecks": [
+    "sourceVisibleFragmentsOnly",
+    "noNonSourcePixelAddition",
+    "frontFacingTop",
+    "noBackNecklineVisible",
+    "noBackCollarVisible",
+    "noRearSleeveOpeningVisible",
+    "noBackSleeveCuffVisible",
+    "noGarmentBacksideCompletion",
+    "transparentOpeningCutouts",
+    "noInpaintedOpeningFabric",
+    "noSkinRemnants",
+    "noBottomSlotContamination"
+  ],
   "sourcePixelPreserving": true,
   "productionCopyAllowed": false
 }

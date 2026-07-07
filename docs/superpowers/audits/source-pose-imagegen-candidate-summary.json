@@ -1,20 +1,317 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-05T05:28:29.563Z",
-  "status": "blocked",
+  "generatedAt": "2026-07-05T21:14:46.122Z",
+  "status": "blocked-by-generator-output-spec",
   "productionCopyAllowed": false,
   "manifestApprovalAllowed": false,
   "summary": {
-    "candidateReviewCount": 1,
-    "blockedCandidateCount": 1,
-    "hardGatePassedCandidateCount": 0
+    "candidateReviewCount": 5,
+    "candidateReviewAttemptCount": 15,
+    "blockedCandidateCount": 2,
+    "blockedCandidateAttemptCount": 11,
+    "hardGatePassedCandidateCount": 3,
+    "generatorOutputSpecBlockedCandidateCount": 2,
+    "generatorOutputSpecBlockedAttemptCount": 11,
+    "requiredGeneratorModeNotHonoredCandidateCount": 2,
+    "requiredGeneratorModeNotHonoredAttemptCount": 2,
+    "sourcePoseGeometryBlockedCandidateCount": 0,
+    "sourcePoseGeometryBlockedAttemptCount": 0,
+    "repeatedGeneratorOutputSpecBlockedPoseCount": 2,
+    "generatorOutputSpecRetryLimit": 3
   },
   "candidateReviews": [
     {
-      "generatedAt": "2026-07-05T05:28:29.563Z",
+      "generatedAt": "2026-07-05T08:24:49.112Z",
+      "sourceOutfitId": "school-q",
+      "pose": "correct",
+      "status": "hard-gate-passed-awaiting-source-pose-review",
+      "errorCodes": [],
+      "candidateOutputWriteAllowed": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-correct-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png"
+    },
+    {
+      "generatedAt": "2026-07-05T08:26:39.059Z",
+      "sourceOutfitId": "school-q",
+      "pose": "cheer",
+      "status": "hard-gate-passed-awaiting-source-pose-review",
+      "errorCodes": [],
+      "candidateOutputWriteAllowed": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png"
+    },
+    {
+      "generatedAt": "2026-07-05T08:30:25.540Z",
+      "sourceOutfitId": "school-q",
+      "pose": "thinking",
+      "status": "hard-gate-passed-awaiting-source-pose-review",
+      "errorCodes": [],
+      "candidateOutputWriteAllowed": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-thinking-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png"
+    },
+    {
+      "generatedAt": "2026-07-05T14:36:37.921Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba",
+        "required-generator-mode-not-honored"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      },
+      "requiredGeneratorModeNotHonored": {
+        "status": "required-generator-mode-not-honored",
+        "requiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+        "blockingCategory": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "switchGeneratorExecutorRequired": true,
+        "resizeCropAlphaRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T21:14:46.122Z",
       "sourceOutfitId": "school-q",
       "pose": "idle",
       "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba",
+        "required-generator-mode-not-honored"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      },
+      "requiredGeneratorModeNotHonored": {
+        "status": "required-generator-mode-not-honored",
+        "requiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+        "blockingCategory": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "switchGeneratorExecutorRequired": true,
+        "resizeCropAlphaRepairAllowed": false
+      }
+    }
+  ],
+  "sourcePoseAttemptStats": [
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "cheer",
+      "attemptCount": 1,
+      "blockedAttemptCount": 0,
+      "generatorOutputSpecBlockedAttemptCount": 0,
+      "requiredGeneratorModeNotHonoredAttemptCount": 0,
+      "sourcePoseGeometryBlockedAttemptCount": 0,
+      "latestStatus": "hard-gate-passed-awaiting-source-pose-review",
+      "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "retrySameGeneratorWithoutNativeSpecChangeAllowed": true,
+      "nextRequiredGeneratorMode": null
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "correct",
+      "attemptCount": 1,
+      "blockedAttemptCount": 0,
+      "generatorOutputSpecBlockedAttemptCount": 0,
+      "requiredGeneratorModeNotHonoredAttemptCount": 0,
+      "sourcePoseGeometryBlockedAttemptCount": 0,
+      "latestStatus": "hard-gate-passed-awaiting-source-pose-review",
+      "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "retrySameGeneratorWithoutNativeSpecChangeAllowed": true,
+      "nextRequiredGeneratorMode": null
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "attemptCount": 5,
+      "blockedAttemptCount": 4,
+      "generatorOutputSpecBlockedAttemptCount": 4,
+      "requiredGeneratorModeNotHonoredAttemptCount": 1,
+      "sourcePoseGeometryBlockedAttemptCount": 0,
+      "latestStatus": "failed-hard-gate",
+      "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source-pose-imagegen-candidate-review.json",
+      "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+      "nextRequiredGeneratorMode": "native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "thinking",
+      "attemptCount": 1,
+      "blockedAttemptCount": 0,
+      "generatorOutputSpecBlockedAttemptCount": 0,
+      "requiredGeneratorModeNotHonoredAttemptCount": 0,
+      "sourcePoseGeometryBlockedAttemptCount": 0,
+      "latestStatus": "hard-gate-passed-awaiting-source-pose-review",
+      "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "retrySameGeneratorWithoutNativeSpecChangeAllowed": true,
+      "nextRequiredGeneratorMode": null
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "attemptCount": 7,
+      "blockedAttemptCount": 7,
+      "generatorOutputSpecBlockedAttemptCount": 7,
+      "requiredGeneratorModeNotHonoredAttemptCount": 1,
+      "sourcePoseGeometryBlockedAttemptCount": 0,
+      "latestStatus": "failed-hard-gate",
+      "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json",
+      "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+      "nextRequiredGeneratorMode": "native-1024x1024-transparent-png-rgba"
+    }
+  ],
+  "candidateReviewAttempts": [
+    {
+      "generatedAt": "2026-07-05T08:22:26.390Z",
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "status": "hard-gate-passed-awaiting-source-pose-review",
+      "errorCodes": [],
+      "candidateOutputWriteAllowed": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v004/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v004/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png"
+    },
+    {
+      "generatedAt": "2026-07-05T08:24:49.112Z",
+      "sourceOutfitId": "school-q",
+      "pose": "correct",
+      "status": "hard-gate-passed-awaiting-source-pose-review",
+      "errorCodes": [],
+      "candidateOutputWriteAllowed": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-correct-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png"
+    },
+    {
+      "generatedAt": "2026-07-05T08:26:39.059Z",
+      "sourceOutfitId": "school-q",
+      "pose": "cheer",
+      "status": "hard-gate-passed-awaiting-source-pose-review",
+      "errorCodes": [],
+      "candidateOutputWriteAllowed": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png"
+    },
+    {
+      "generatedAt": "2026-07-05T08:30:25.540Z",
+      "sourceOutfitId": "school-q",
+      "pose": "thinking",
+      "status": "hard-gate-passed-awaiting-source-pose-review",
+      "errorCodes": [],
+      "candidateOutputWriteAllowed": true,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-thinking-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png"
+    },
+    {
+      "generatedAt": "2026-07-05T14:06:03.432Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
       "errorCodes": [
         "canvas-size-mismatch",
         "missing-alpha-channel",
@@ -23,11 +320,411 @@
       "candidateOutputWriteAllowed": false,
       "productionCopyAllowed": false,
       "manifestApprovalAllowed": false,
-      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v001/source-pose-imagegen-candidate-review.json",
-      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v001/source.png",
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T14:06:03.724Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v002/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v002/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T14:06:04.047Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v003/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v003/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGBA",
+        "expectedAlpha": true,
+        "actualHasAlpha": true,
+        "failedChecks": [
+          "canvas-size-mismatch"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T14:06:04.370Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGBA",
+        "expectedAlpha": true,
+        "actualHasAlpha": true,
+        "failedChecks": [
+          "canvas-size-mismatch"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T14:06:04.712Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v005/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v005/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T14:06:05.047Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v006/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v006/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T14:36:37.921Z",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba",
+        "required-generator-mode-not-honored"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      },
+      "requiredGeneratorModeNotHonored": {
+        "status": "required-generator-mode-not-honored",
+        "requiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+        "blockingCategory": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "switchGeneratorExecutorRequired": true,
+        "resizeCropAlphaRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T16:04:09.319Z",
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v005/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v005/source.png",
       "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
       "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
-      "candidateOutputPath": "docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-idle.png"
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T16:14:23.778Z",
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v001/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v001/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGBA",
+        "expectedAlpha": true,
+        "actualHasAlpha": true,
+        "failedChecks": [
+          "canvas-size-mismatch"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T16:17:33.093Z",
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v002/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v002/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGBA",
+        "expectedAlpha": true,
+        "actualHasAlpha": true,
+        "failedChecks": [
+          "canvas-size-mismatch"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      }
+    },
+    {
+      "generatedAt": "2026-07-05T21:14:46.122Z",
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "status": "failed-hard-gate",
+      "blockingCategory": "blocked-by-generator-output-spec",
+      "errorCodes": [
+        "canvas-size-mismatch",
+        "missing-alpha-channel",
+        "png-mode-not-rgba",
+        "required-generator-mode-not-honored"
+      ],
+      "candidateOutputWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source-pose-imagegen-candidate-review.json",
+      "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source.png",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "generatorOutputSpecBlocker": {
+        "status": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "resizeCropOrTransformRepairAllowed": false
+      },
+      "requiredGeneratorModeNotHonored": {
+        "status": "required-generator-mode-not-honored",
+        "requiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+        "blockingCategory": "blocked-by-generator-output-spec",
+        "expectedCanvas": "1024x1024",
+        "actualCanvas": "1254x1254",
+        "expectedPngMode": "RGBA",
+        "actualPngMode": "RGB",
+        "expectedAlpha": true,
+        "actualHasAlpha": false,
+        "failedChecks": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba"
+        ],
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "switchGeneratorExecutorRequired": true,
+        "resizeCropAlphaRepairAllowed": false
+      }
     }
   ]
 }

@@ -36,6 +36,8 @@ const BOUNDING_BOX_VALUE_COUNT = 4;
 const MINIMUM_COLOR_CHANNEL_VALUE = 0;
 const MAXIMUM_COLOR_CHANNEL_VALUE = 255;
 const DEFAULT_SEMANTIC_COLOR_REGION_PIXEL_LIMIT = 8;
+const SOURCE_PIXEL_DELETION_ERROR_SAMPLE_LIMIT = 8;
+const DEFAULT_MINIMUM_CONNECTED_COMPONENT_ALPHA_PIXELS = 0;
 const SKIN_RED_MINIMUM = 205;
 const SKIN_GREEN_MINIMUM = 135;
 const SKIN_GREEN_MAXIMUM = 245;
@@ -46,6 +48,9 @@ const APPROVED_FOR_PRODUCTION_COPY_STATUS = 'approved-for-production-copy';
 const SOURCE_VISIBLE_FRAGMENT_PASS_STATUS = 'source-visible-fragment-pass';
 const REJECTED_REGENERATE_STATUS = 'rejected-regenerate';
 const MISSING_REQUIRED_ANCHOR_COVERAGE_CODE = 'missing-required-anchor-coverage';
+const SOURCE_PIXEL_PRESERVATION_FAILED_CODE = 'source-pixel-preservation-failed';
+const NON_SOURCE_PIXELS_GENERATED_CODE = 'non-source-pixels-generated';
+const TRANSPARENT_OPENING_FILLED_CODE = 'transparent-opening-filled';
 const SUCCESSFUL_BATCH_STATUSES = new Set(['pass', SOURCE_VISIBLE_FRAGMENT_PASS_STATUS, REJECTED_REGENERATE_STATUS]);
 const TOP_REVIEW_SEMANTIC_CHECKS = [
   'sourceVisibleFragmentsOnly',
@@ -144,12 +149,23 @@ export async function runCompanionSourcePixelExtractionBatch({
     recipe,
     slot: recipe.slot,
   });
+  const sourcePixelAnchorCoverageGate = createSourcePixelAnchorCoverageGateResult({
+    extractionReports,
+    fitResult,
+    outputLayers,
+    recipe,
+  });
   const requiredReviewSemanticChecks = resolveRequiredReviewSemanticChecks(recipe);
   const semanticGate = await createSemanticGateResult({
     outputLayers,
     projectRoot: resolvedProjectRoot,
     recipe,
     slot: recipe.slot,
+  });
+  const sourcePixelDeletionGate = await createSourcePixelDeletionGateResult({
+    outputLayers,
+    projectRoot: resolvedProjectRoot,
+    recipe,
   });
   const reviewGate = await createReviewGateResult({
     fitResult,
@@ -159,18 +175,23 @@ export async function runCompanionSourcePixelExtractionBatch({
     recipe,
     requiredReviewSemanticChecks,
     semanticGate,
+    sourcePixelAnchorCoverageGate,
+    sourcePixelDeletionGate,
     sourceVisibleFragmentGate,
   });
   const fitResultPath = path.join(outputDirectory, FIT_RESULT_FILE_NAME);
   const productionCopyReady = (
     fitResult.status === 'pass' &&
+    sourcePixelAnchorCoverageGate.status === 'pass' &&
     semanticGate.status === 'pass' &&
+    sourcePixelDeletionGate.status === 'pass' &&
     reviewGate.status === 'pass' &&
     reviewGate.decision?.status === APPROVED_FOR_PRODUCTION_COPY_STATUS
   );
   const sourceVisibleFragmentReady = (
     sourceVisibleFragmentGate.status === 'pass' &&
     semanticGate.status === 'pass' &&
+    sourcePixelDeletionGate.status === 'pass' &&
     reviewGate.status === 'pass' &&
     reviewGate.decision?.status === SOURCE_VISIBLE_FRAGMENT_PASS_STATUS
   );
@@ -194,7 +215,9 @@ export async function runCompanionSourcePixelExtractionBatch({
     fitResultPath: normalizeProjectRelativePath(resolvedProjectRoot, fitResultPath),
     fitResult,
     sourceVisibleFragmentGate,
+    sourcePixelAnchorCoverageGate,
     semanticGate,
+    sourcePixelDeletionGate,
     reviewGate,
     requiredReviewSemanticChecks,
     sourcePixelPreserving: true,
@@ -215,6 +238,8 @@ async function createReviewGateResult({
   recipe,
   requiredReviewSemanticChecks,
   semanticGate,
+  sourcePixelAnchorCoverageGate,
+  sourcePixelDeletionGate,
   sourceVisibleFragmentGate,
 }) {
   const reviewPath = resolveReviewPath({
@@ -248,6 +273,8 @@ async function createReviewGateResult({
     reviewDocument,
     requiredReviewSemanticChecks,
     semanticGate,
+    sourcePixelAnchorCoverageGate,
+    sourcePixelDeletionGate,
     sourceVisibleFragmentGate,
   });
 
@@ -264,6 +291,8 @@ async function createReviewGateResult({
       sourceVisibleFragmentAllowed: reviewDocument.sourceVisibleFragmentAllowed === true,
       checkedPoseCount: Array.isArray(reviewDocument.checkedPoses) ? reviewDocument.checkedPoses.length : 0,
       reviewedContactSheetPath: reviewDocument.reviewedContactSheetPath ?? null,
+      sourcePixelAnchorCoverageGateStatus: reviewDocument.sourcePixelAnchorCoverageGateStatus ?? null,
+      sourcePixelDeletionGateStatus: reviewDocument.sourcePixelDeletionGateStatus ?? null,
     },
     errors,
   };
@@ -306,6 +335,8 @@ async function validateReviewDocument({
   reviewDocument,
   requiredReviewSemanticChecks,
   semanticGate,
+  sourcePixelAnchorCoverageGate,
+  sourcePixelDeletionGate,
   sourceVisibleFragmentGate,
 }) {
   const errors = [];
@@ -334,6 +365,7 @@ async function validateReviewDocument({
       reviewDocument,
       requiredReviewSemanticChecks,
       semanticGate,
+      sourcePixelDeletionGate,
       sourceVisibleFragmentGate,
     });
   }
@@ -375,6 +407,23 @@ async function validateReviewDocument({
     errors.push({
       code: 'source-pixel-review-semantic-gate-mismatch',
       message: `review semanticGateStatus must be pass and match current semantic status ${semanticGate.status}`,
+    });
+  }
+
+  if (reviewDocument.sourcePixelDeletionGateStatus !== sourcePixelDeletionGate.status || reviewDocument.sourcePixelDeletionGateStatus !== 'pass') {
+    errors.push({
+      code: 'source-pixel-review-deletion-gate-mismatch',
+      message: `review sourcePixelDeletionGateStatus must be pass and match current source-pixel deletion status ${sourcePixelDeletionGate.status}`,
+    });
+  }
+
+  if (
+    reviewDocument.sourcePixelAnchorCoverageGateStatus !== sourcePixelAnchorCoverageGate.status ||
+    reviewDocument.sourcePixelAnchorCoverageGateStatus !== 'pass'
+  ) {
+    errors.push({
+      code: 'source-pixel-review-anchor-coverage-gate-mismatch',
+      message: `review sourcePixelAnchorCoverageGateStatus must be pass and match current source-pixel anchor coverage status ${sourcePixelAnchorCoverageGate.status}`,
     });
   }
 
@@ -485,6 +534,7 @@ async function validateSourceVisibleFragmentReviewDocument({
   reviewDocument,
   requiredReviewSemanticChecks,
   semanticGate,
+  sourcePixelDeletionGate,
   sourceVisibleFragmentGate,
 }) {
   const errors = [];
@@ -517,6 +567,13 @@ async function validateSourceVisibleFragmentReviewDocument({
     errors.push({
       code: 'source-visible-fragment-review-semantic-gate-mismatch',
       message: `review semanticGateStatus must be pass and match current semantic status ${semanticGate.status}`,
+    });
+  }
+
+  if (reviewDocument.sourcePixelDeletionGateStatus !== sourcePixelDeletionGate.status || reviewDocument.sourcePixelDeletionGateStatus !== 'pass') {
+    errors.push({
+      code: 'source-visible-fragment-review-deletion-gate-mismatch',
+      message: `review sourcePixelDeletionGateStatus must be pass and match current source-pixel deletion status ${sourcePixelDeletionGate.status}`,
     });
   }
 
@@ -592,6 +649,45 @@ function createSourceVisibleFragmentGateResult({
       anchorName: fitError.anchorName,
       message: `${fitError.anchorName} is transparent because source-visible extraction must not invent hidden garment pixels`,
     })),
+  };
+}
+
+function createSourcePixelAnchorCoverageGateResult({
+  extractionReports,
+  fitResult,
+  outputLayers,
+  recipe,
+}) {
+  const errors = [];
+
+  for (const [pose, poseFitResult] of Object.entries(fitResult.poses ?? {})) {
+    for (const fitError of poseFitResult.errors ?? []) {
+      if (fitError.code !== MISSING_REQUIRED_ANCHOR_COVERAGE_CODE) {
+        continue;
+      }
+
+      const anchorName = readFitErrorAnchorName(fitError);
+      errors.push({
+        code: 'source-pixel-source-anchor-missing',
+        pose,
+        slot: recipe.slot,
+        itemId: recipe.itemId,
+        anchorName,
+        anchorGroup: Array.isArray(fitError.anchorGroup) ? fitError.anchorGroup : null,
+        outputLayerPath: outputLayers[pose] ?? null,
+        extractionReportPath: extractionReports[pose] ?? null,
+        sourcePath: expandPosePattern(recipe.sourcePattern, pose),
+        sourcePattern: recipe.sourcePattern,
+        message: `${pose} ${recipe.slot} source-pixel extraction has no source-derived pixels near ${anchorName ?? 'required anchor'}`,
+      });
+    }
+  }
+
+  return {
+    status: errors.length === 0 ? 'pass' : 'fail',
+    fitGateStatus: fitResult.status,
+    missingAnchorCount: errors.length,
+    errors,
   };
 }
 
@@ -837,6 +933,216 @@ async function createSemanticGateResult({
     errors,
     poses: poseResults,
   };
+}
+
+async function createSourcePixelDeletionGateResult({
+  outputLayers,
+  projectRoot,
+  recipe,
+}) {
+  const errors = [];
+  const poseResults = {};
+  let visibleOutputPixelCount = 0;
+  let matchingPixelCount = 0;
+  let mismatchedPixelCount = 0;
+  let visibleWhereSourceTransparentPixelCount = 0;
+  const semanticErrorCodes = [];
+
+  for (const [pose, outputLayerPath] of Object.entries(outputLayers)) {
+    const resolvedOutputLayerPath = resolveProjectPath({
+      projectRoot,
+      inputPath: outputLayerPath,
+      fieldName: `outputLayer:${pose}`,
+    });
+    const resolvedSourcePath = resolveProjectPath({
+      projectRoot,
+      inputPath: expandPosePattern(recipe.sourcePattern, pose),
+      fieldName: `source:${pose}`,
+    });
+    const outputPixels = await readPngRgbaPixels(resolvedOutputLayerPath);
+    const sourcePixels = await readPngRgbaPixels(resolvedSourcePath);
+    const poseResult = compareSourcePixelDeletionForPose({
+      outputPixels,
+      pose,
+      sourcePixels,
+    });
+
+    poseResults[pose] = poseResult;
+    visibleOutputPixelCount += poseResult.visibleOutputPixelCount;
+    matchingPixelCount += poseResult.matchingPixelCount;
+    mismatchedPixelCount += poseResult.mismatchedPixelCount;
+    visibleWhereSourceTransparentPixelCount += poseResult.visibleWhereSourceTransparentPixelCount;
+    for (const semanticErrorCode of poseResult.semanticErrorCodes) {
+      pushUniqueString(semanticErrorCodes, semanticErrorCode);
+    }
+    errors.push(...poseResult.errors);
+  }
+
+  return {
+    status: errors.length === 0 ? 'pass' : 'fail',
+    checkedPoseCount: Object.keys(outputLayers).length,
+    visibleOutputPixelCount,
+    matchingPixelCount,
+    mismatchedPixelCount,
+    visibleWhereSourceTransparentPixelCount,
+    semanticErrorCodes,
+    repaintAllowed: false,
+    resizeAllowed: false,
+    coordinateShiftAllowed: false,
+    poses: poseResults,
+    errors,
+  };
+}
+
+function compareSourcePixelDeletionForPose({
+  outputPixels,
+  pose,
+  sourcePixels,
+}) {
+  const errors = [];
+  const semanticErrorCodes = [];
+  const mismatchedPixelSamples = [];
+  const visibleWhereSourceTransparentSamples = [];
+  let visibleOutputPixelCount = 0;
+  let matchingPixelCount = 0;
+  let mismatchedPixelCount = 0;
+  let visibleWhereSourceTransparentPixelCount = 0;
+
+  if (outputPixels.width !== sourcePixels.width || outputPixels.height !== sourcePixels.height) {
+    return {
+      status: 'fail',
+      width: outputPixels.width,
+      height: outputPixels.height,
+      sourceWidth: sourcePixels.width,
+      sourceHeight: sourcePixels.height,
+      visibleOutputPixelCount,
+      matchingPixelCount,
+      mismatchedPixelCount,
+      visibleWhereSourceTransparentPixelCount,
+      semanticErrorCodes: [SOURCE_PIXEL_PRESERVATION_FAILED_CODE],
+      errors: [
+        {
+          code: 'source-pixel-canvas-mismatch',
+          pose,
+          message: `${pose} source-pixel extraction canvas ${outputPixels.width}x${outputPixels.height} must match source ${sourcePixels.width}x${sourcePixels.height}`,
+        },
+      ],
+    };
+  }
+
+  for (let rgbaOffset = 0; rgbaOffset < outputPixels.rgba.length; rgbaOffset += RGBA_CHANNEL_COUNT) {
+    const outputAlpha = outputPixels.rgba[rgbaOffset + 3] ?? 0;
+    if (outputAlpha === 0) {
+      continue;
+    }
+
+    visibleOutputPixelCount += 1;
+    const sourceAlpha = sourcePixels.rgba[rgbaOffset + 3] ?? 0;
+    const pixelIndex = rgbaOffset / RGBA_CHANNEL_COUNT;
+    const x = pixelIndex % outputPixels.width;
+    const y = Math.floor(pixelIndex / outputPixels.width);
+
+    if (sourceAlpha === 0) {
+      visibleWhereSourceTransparentPixelCount += 1;
+      pushPixelSample(visibleWhereSourceTransparentSamples, {
+        x,
+        y,
+        source: readRgbaAtOffset(sourcePixels.rgba, rgbaOffset),
+        output: readRgbaAtOffset(outputPixels.rgba, rgbaOffset),
+      });
+      continue;
+    }
+
+    if (isSameRgbaAtOffset({
+      leftRgba: sourcePixels.rgba,
+      offset: rgbaOffset,
+      rightRgba: outputPixels.rgba,
+    })) {
+      matchingPixelCount += 1;
+      continue;
+    }
+
+    mismatchedPixelCount += 1;
+    pushPixelSample(mismatchedPixelSamples, {
+      x,
+      y,
+      source: readRgbaAtOffset(sourcePixels.rgba, rgbaOffset),
+      output: readRgbaAtOffset(outputPixels.rgba, rgbaOffset),
+    });
+  }
+
+  if (mismatchedPixelCount > 0) {
+    pushUniqueString(semanticErrorCodes, SOURCE_PIXEL_PRESERVATION_FAILED_CODE);
+    errors.push({
+      code: 'source-pixel-rgba-mismatch',
+      pose,
+      mismatchedPixelCount,
+      samples: mismatchedPixelSamples,
+      message: `${pose} output contains ${mismatchedPixelCount} visible pixels whose RGBA does not match the source at the same coordinates`,
+    });
+  }
+
+  if (visibleWhereSourceTransparentPixelCount > 0) {
+    pushUniqueString(semanticErrorCodes, SOURCE_PIXEL_PRESERVATION_FAILED_CODE);
+    pushUniqueString(semanticErrorCodes, NON_SOURCE_PIXELS_GENERATED_CODE);
+    pushUniqueString(semanticErrorCodes, TRANSPARENT_OPENING_FILLED_CODE);
+    errors.push({
+      code: 'candidate-visible-where-source-transparent',
+      pose,
+      visibleWhereSourceTransparentPixelCount,
+      samples: visibleWhereSourceTransparentSamples,
+      message: `${pose} output contains ${visibleWhereSourceTransparentPixelCount} visible pixels where the source is transparent`,
+    });
+  }
+
+  return {
+    status: errors.length === 0 ? 'pass' : 'fail',
+    width: outputPixels.width,
+    height: outputPixels.height,
+    sourceWidth: sourcePixels.width,
+    sourceHeight: sourcePixels.height,
+    visibleOutputPixelCount,
+    matchingPixelCount,
+    mismatchedPixelCount,
+    visibleWhereSourceTransparentPixelCount,
+    semanticErrorCodes,
+    errors,
+  };
+}
+
+function pushUniqueString(values, value) {
+  if (!values.includes(value)) {
+    values.push(value);
+  }
+}
+
+function pushPixelSample(samples, sample) {
+  if (samples.length < SOURCE_PIXEL_DELETION_ERROR_SAMPLE_LIMIT) {
+    samples.push(sample);
+  }
+}
+
+function isSameRgbaAtOffset({
+  leftRgba,
+  offset,
+  rightRgba,
+}) {
+  for (let channelIndex = 0; channelIndex < RGBA_CHANNEL_COUNT; channelIndex += 1) {
+    if (leftRgba[offset + channelIndex] !== rightRgba[offset + channelIndex]) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function readRgbaAtOffset(rgba, offset) {
+  return [
+    rgba[offset] ?? 0,
+    rgba[offset + 1] ?? 0,
+    rgba[offset + 2] ?? 0,
+    rgba[offset + 3] ?? 0,
+  ];
 }
 
 function resolveSemanticForbiddenColorRegions({
@@ -1127,6 +1433,17 @@ async function runExtractor({
     extractorArguments.push('--profile', recipe.profile);
   }
 
+  const minimumConnectedComponentAlphaPixels = readNonNegativeInteger(
+    recipe.minimumConnectedComponentAlphaPixels ?? DEFAULT_MINIMUM_CONNECTED_COMPONENT_ALPHA_PIXELS,
+    'recipe.minimumConnectedComponentAlphaPixels',
+  );
+  if (minimumConnectedComponentAlphaPixels > DEFAULT_MINIMUM_CONNECTED_COMPONENT_ALPHA_PIXELS) {
+    extractorArguments.push(
+      '--min-connected-component-alpha-pixels',
+      String(minimumConnectedComponentAlphaPixels),
+    );
+  }
+
   appendRepeatedArguments({
     args: extractorArguments,
     flag: '--include-bbox',
@@ -1136,6 +1453,16 @@ async function runExtractor({
     args: extractorArguments,
     flag: '--exclude-bbox',
     values: resolvePoseValues({ recipe, pose, fieldName: 'excludeBBoxes' }),
+  });
+  appendRepeatedArguments({
+    args: extractorArguments,
+    flag: '--include-polygon',
+    values: resolvePoseValues({ recipe, pose, fieldName: 'includePolygons' }),
+  });
+  appendRepeatedArguments({
+    args: extractorArguments,
+    flag: '--exclude-polygon',
+    values: resolvePoseValues({ recipe, pose, fieldName: 'excludePolygons' }),
   });
   appendRepeatedArguments({
     args: extractorArguments,

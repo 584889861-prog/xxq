@@ -20,16 +20,35 @@ test('creates a dry-run cleanup report without destructive actions', async () =>
 
   assert.equal(report.mode, 'dry-run');
   assert.equal(report.destructiveActionsAllowed, false);
-  assert.deepEqual(report.plannedFileOperations, []);
+  assert.deepEqual(report.plannedFileOperations.map((fileOperation) => ({
+    operation: fileOperation.operation,
+    sourcePath: fileOperation.sourcePath,
+    targetPath: fileOperation.targetPath,
+    cleanupPolicy: fileOperation.cleanupPolicy,
+  })), [
+    {
+      operation: 'move',
+      sourcePath: 'apps/web/public/live2d/study-companion/layers-imagegen/top/orphan/q-companion-idle.png',
+      targetPath: 'docs/superpowers/audits/public-imagegen-orphan-archive/apps/web/public/live2d/study-companion/layers-imagegen/top/orphan/q-companion-idle.png',
+      cleanupPolicy: 'archive-only',
+    },
+  ]);
   assert.equal(report.summary.runtimeRenderableItemCount, 1);
+  assert.equal(report.summary.productionReadyItemCount, 0);
+  assert.equal(report.summary.readinessBlockedRuntimeRenderableItemCount, 1);
   assert.equal(report.summary.productionPngCount, 4);
   assert.equal(report.summary.imagegenManifestReferenceCount, 1);
   assert.equal(report.summary.orphanImagegenPngCount, 1);
+  assert.equal(report.summary.sourcePoseCandidateUnexpectedPngCount, 1);
+  assert.equal(report.summary.cleanBaseCandidateDirectoryCount, 1);
   assert.deepEqual(report.runtimeRenderableItems.map((item) => item.itemId), ['approved-top']);
   assert.deepEqual(report.blockedProductionItems.map((item) => item.itemId), ['blocked-top']);
   assert.deepEqual(report.draftManifestReferences.map((item) => item.itemId), ['draft-top']);
   assert.deepEqual(report.orphanImagegenPngs.map((item) => item.projectRelativePath), [
     'apps/web/public/live2d/study-companion/layers-imagegen/top/orphan/q-companion-idle.png',
+  ]);
+  assert.deepEqual(report.sourcePoseCandidateDirectoryUnexpectedPngs.map((item) => item.projectRelativePath), [
+    'docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle-built-in-v001-alpha.png',
   ]);
   assert.equal(
     report.assetDirectories.find((assetDirectory) => assetDirectory.id === 'imagegenFailedCandidates')?.cleanupPolicy,
@@ -40,6 +59,30 @@ test('creates a dry-run cleanup report without destructive actions', async () =>
   );
   assert.equal(photoshopLayerDirectoryReport?.cleanupPolicy, 'archive-only');
   assert.equal(photoshopLayerDirectoryReport?.pngCount, 1);
+  const photoshopSourcePixelWorkbenchReport = report.assetDirectories.find((assetDirectory) =>
+    assetDirectory.id === 'photoshopSourcePixelWorkbench'
+  );
+  assert.equal(photoshopSourcePixelWorkbenchReport?.cleanupPolicy, 'archive-only');
+  assert.equal(photoshopSourcePixelWorkbenchReport?.role, 'photoshop-source-pixel-mask-evidence');
+  assert.equal(photoshopSourcePixelWorkbenchReport?.pngCount, 1);
+  const cleanBaseEditCandidatesReport = report.assetDirectories.find((assetDirectory) =>
+    assetDirectory.id === 'cleanBaseEditCandidates'
+  );
+  assert.equal(cleanBaseEditCandidatesReport?.cleanupPolicy, 'archive-only');
+  assert.equal(cleanBaseEditCandidatesReport?.role, 'clean-base-candidate-and-failure-evidence');
+  assert.equal(cleanBaseEditCandidatesReport?.pngCount, 1);
+  const sourcePoseGeometryDiagnosticsReport = report.assetDirectories.find((assetDirectory) =>
+    assetDirectory.id === 'sourcePoseGeometryDiagnostics'
+  );
+  assert.equal(sourcePoseGeometryDiagnosticsReport?.cleanupPolicy, 'archive-only');
+  assert.equal(sourcePoseGeometryDiagnosticsReport?.role, 'source-pose-geometry-diagnostic-evidence');
+  assert.equal(sourcePoseGeometryDiagnosticsReport?.pngCount, 1);
+  const candidateEvidenceReport = report.assetDirectories.find((assetDirectory) =>
+    assetDirectory.id === 'candidateEvidence'
+  );
+  assert.equal(candidateEvidenceReport?.cleanupPolicy, 'archive-only');
+  assert.equal(candidateEvidenceReport?.role, 'visual-candidate-review-evidence');
+  assert.equal(candidateEvidenceReport?.pngCount, 1);
 });
 
 async function createCleanupFixture() {
@@ -47,6 +90,10 @@ async function createCleanupFixture() {
   const manifestPath = path.join(
     projectRoot,
     'apps/web/public/live2d/study-companion/wardrobe-manifest.json',
+  );
+  const productionReadinessPath = path.join(
+    projectRoot,
+    'docs/superpowers/audits/companion-dressup-production-readiness-current.json',
   );
   const productionDirectory = path.join(
     projectRoot,
@@ -68,13 +115,42 @@ async function createCleanupFixture() {
     projectRoot,
     'docs/superpowers/audits/imagegen-failed-candidates/failed-top',
   );
+  const sourcePoseCandidateDirectory = path.join(
+    projectRoot,
+    'docs/superpowers/audits/source-pose-regeneration-candidates/school-q',
+  );
+  const photoshopSourcePixelWorkbenchDirectory = path.join(
+    projectRoot,
+    'docs/superpowers/audits/photoshop-source-pixel-workbench/top-school-q-v005/review',
+  );
+  const cleanBaseEditCandidateDirectory = path.join(
+    projectRoot,
+    'docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-local-v001',
+  );
+  const sourcePoseGeometryDiagnosticDirectory = path.join(
+    projectRoot,
+    'docs/superpowers/audits/source-pose-geometry-diagnostics',
+  );
+  const candidateEvidenceDirectory = path.join(
+    projectRoot,
+    'docs/superpowers/audits/candidate-evidence',
+  );
 
   await mkdir(productionDirectory, { recursive: true });
   await mkdir(referencedImagegenDirectory, { recursive: true });
   await mkdir(orphanImagegenDirectory, { recursive: true });
   await mkdir(photoshopLayerDirectory, { recursive: true });
   await mkdir(failedCandidateDirectory, { recursive: true });
+  await mkdir(sourcePoseCandidateDirectory, { recursive: true });
+  await mkdir(photoshopSourcePixelWorkbenchDirectory, { recursive: true });
+  await mkdir(cleanBaseEditCandidateDirectory, { recursive: true });
+  await mkdir(sourcePoseGeometryDiagnosticDirectory, { recursive: true });
+  await mkdir(candidateEvidenceDirectory, { recursive: true });
   await writeFile(manifestPath, `${JSON.stringify(createManifestFixture(), null, 2)}\n`, 'utf8');
+  await writeFile(productionReadinessPath, `${JSON.stringify({
+    readyItemIds: [],
+    blockedItemIds: ['approved-top'],
+  }, null, 2)}\n`, 'utf8');
 
   for (const pose of ['idle', 'correct', 'cheer', 'thinking']) {
     await writeFile(path.join(productionDirectory, `q-companion-${pose}.png`), createPngFixture());
@@ -84,6 +160,12 @@ async function createCleanupFixture() {
   await writeFile(path.join(orphanImagegenDirectory, 'q-companion-idle.png'), createPngFixture());
   await writeFile(path.join(photoshopLayerDirectory, 'q-companion-idle.png'), createPngFixture());
   await writeFile(path.join(failedCandidateDirectory, 'source.png'), createPngFixture());
+  await writeFile(path.join(sourcePoseCandidateDirectory, 'q-companion-idle.png'), createPngFixture());
+  await writeFile(path.join(sourcePoseCandidateDirectory, 'q-companion-idle-built-in-v001-alpha.png'), createPngFixture());
+  await writeFile(path.join(photoshopSourcePixelWorkbenchDirectory, 'q-companion-idle-source-mask-review.png'), createPngFixture());
+  await writeFile(path.join(cleanBaseEditCandidateDirectory, 'q-companion-base-idle.png'), createPngFixture());
+  await writeFile(path.join(sourcePoseGeometryDiagnosticDirectory, 'school-q-geometry-diagnostic-current.png'), createPngFixture());
+  await writeFile(path.join(candidateEvidenceDirectory, 'school-q-geometry-diagnostic-current.png'), createPngFixture());
 
   return { projectRoot };
 }

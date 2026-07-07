@@ -138,7 +138,7 @@ test('rejects executable tasks when prompt omits strict source-pixel cutout cons
         'Execution must be direct image-to-image source edit with a delete-to-transparent mask on the full-outfit source PNG.',
         'If the source image is not pose-matched, stop with rejection status source-image-mismatch and produce no image.',
         'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.',
-        'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
+        'Body, neck, arm, sleeve, waist, hair, hand, and body removal areas are alpha holes, not openings of a hollow garment.',
       ].join('\n'),
     },
   });
@@ -192,12 +192,14 @@ function createSourceImageEditPromptFixture(pose) {
     'Direct image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.',
     'Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.',
     'Execution must be direct image-to-image source edit with a delete-to-transparent mask on the full-outfit source PNG.',
+    'Executor action is mask-and-copy only: create an alpha matte from Image 1, copy allowed target-slot RGBA pixels from the exact same (x,y) coordinates, and set every other pixel to alpha 0.',
     'Every non-transparent output pixel must be sampled from the same coordinate of Image 1.',
-    'Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.',
+    'Sparse source-visible fragments with transparent holes are correct; do not close holes or polish fragments into a standalone product.',
     'If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.',
+    'Visible front pixels do not authorize hidden back collar, rear sleeve cuff, sleeve interiors, or backside fabric.',
     'If the source image is not pose-matched, stop with rejection status source-image-mismatch and produce no image.',
     'If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.',
-    'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.',
+    'Body, neck, arm, sleeve, waist, hair, hand, and body removal areas are alpha holes, not openings of a hollow garment.',
   ].join('\n');
 }
 

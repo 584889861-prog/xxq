@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-05T05:27:42.963Z",
+  "generatedAt": "2026-07-05T19:56:39.027Z",
   "batchId": "2026-07-05-source-pose-school-q-thinking-v001",
   "sourceOutfitId": "school-q",
   "pose": "thinking",
-  "operationType": "source-pose-wardrobe-layer-edit",
+  "operationType": "full-outfit-source-pose-regeneration",
   "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
   "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
   "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
-  "candidateOutputPath": "docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-thinking.png",
-  "outputPath": "docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-thinking.png",
+  "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+  "outputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
   "outputHardSpec": {
     "width": 1024,
     "height": 1024,
@@ -22,22 +22,26 @@
   },
   "modelConfig": {
     "mode": "pending-source-pose-image-edit-executor",
-    "requiredOutput": "1024x1024 transparent PNG RGBA sRGB wardrobe layer full canvas",
+    "requiredOutput": "1024x1024 transparent PNG RGBA sRGB pose-matched full-character dressed source full canvas",
     "imageInputRequired": true,
-    "sourceImageEditRequired": true,
+    "sourcePoseRegenerationRequired": true,
+    "sourceImageEditRequired": false,
     "productionWriteAllowed": false
   },
   "generationContract": {
-    "operationType": "source-pose-wardrobe-layer-edit",
-    "generationRole": "source-pose-wardrobe-layer-edit",
-    "outputBoundary": "draft transparent wardrobe and accessory layer candidate only",
-    "wardrobeLayerExtractionAllowed": true,
+    "operationType": "full-outfit-source-pose-regeneration",
+    "generationRole": "full-outfit-source-pose-regeneration",
+    "outputBoundary": "draft full-character dressed source pose candidate only",
+    "wardrobeLayerExtractionAllowed": false,
     "sourcePixelExtractionAllowed": true,
-    "sourcePixelExtractionAllowedAfterSourceApprovalOnly": false,
-    "sourceImageEditRequired": true,
-    "removeCharacterSubjectRequired": true,
-    "preserveSourceClothingPixelsRequired": true,
-    "backsideStructureHallucinationAllowed": false,
+    "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+    "sourcePoseRegenerationRequired": true,
+    "sourceImageEditRequired": false,
+    "removeCharacterSubjectRequired": false,
+    "preserveSourceClothingPixelsRequired": false,
+    "sourceFreeNonVisibleStructureAllowed": false,
+    "sourceFreeNonVisibleOpeningAllowed": false,
+    "occludedStructureVisibleWhileWornAllowed": false,
     "productionCopyAllowed": false,
     "manifestApprovalAllowed": false,
     "outputHardSpec": {
@@ -52,16 +56,20 @@
       "noCoordinateShift": true
     },
     "sourcePoseSafetyPolicy": {
-      "policyId": "source-pose-wardrobe-layer-edit-v1",
-      "outputBoundary": "draft transparent wardrobe and accessory layer only",
-      "fullOutfitSourceRole": "confirmed-dressed-source-edit-target",
-      "basePoseRole": "baseline-geometry-reference",
-      "wardrobeLayerOutputAllowed": true,
-      "sourcePixelExtractionAllowed": true,
-      "sourcePixelExtractionAllowedAfterSourceApprovalOnly": false,
-      "removeCharacterSubjectRequired": true,
-      "preserveSourceClothingPixelsRequired": true,
-      "backsideStructureHallucinationAllowed": false,
+      "policyId": "full-outfit-source-pose-regeneration-v1",
+      "outputBoundary": "draft full-character dressed source pose candidate only",
+      "fullOutfitSourceRole": "style-and-outfit-identity-reference",
+      "basePoseRole": "safe-neutral-opaque-geometry-authority",
+      "poseMatchedFullOutfitSourceOutputAllowed": true,
+      "fullCharacterDressedOutputRequired": true,
+      "wardrobeLayerOutputAllowed": false,
+      "sourcePixelExtractionAllowed": false,
+      "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+      "removeCharacterSubjectRequired": false,
+      "preserveSourceClothingPixelsRequired": false,
+      "sourceFreeNonVisibleStructureAllowed": false,
+      "sourceFreeNonVisibleOpeningAllowed": false,
+      "occludedStructureVisibleWhileWornAllowed": false,
       "productionCopyAllowed": false,
       "manifestApprovalAllowed": false,
       "nudeOrUndressedBaseGenerationAllowed": false,
@@ -76,31 +84,33 @@
         "underwear-only body",
         "transparent anatomy-only body",
         "skin-detail body reference",
-        "new full-character generation",
-        "redrawn outfit",
-        "changed clothing texture",
-        "changed pose",
+        "non-source material changes",
+        "changed visible outfit identity",
+        "pose drift",
+        "pose not matching base geometry",
         "changed perspective",
-        "changed folds",
-        "invented back collar",
-        "invented back sleeve opening",
-        "rear garment structure hallucination",
-        "CSS repair preview",
-        "Photoshop transform preview"
+        "changed naturally visible source surfaces",
+        "non-front-visible garment surface",
+        "invalid unavailable target area",
+        "layout workaround preview"
       ]
     }
   },
   "sourcePoseSafetyPolicy": {
-    "policyId": "source-pose-wardrobe-layer-edit-v1",
-    "outputBoundary": "draft transparent wardrobe and accessory layer only",
-    "fullOutfitSourceRole": "confirmed-dressed-source-edit-target",
-    "basePoseRole": "baseline-geometry-reference",
-    "wardrobeLayerOutputAllowed": true,
-    "sourcePixelExtractionAllowed": true,
-    "sourcePixelExtractionAllowedAfterSourceApprovalOnly": false,
-    "removeCharacterSubjectRequired": true,
-    "preserveSourceClothingPixelsRequired": true,
-    "backsideStructureHallucinationAllowed": false,
+    "policyId": "full-outfit-source-pose-regeneration-v1",
+    "outputBoundary": "draft full-character dressed source pose candidate only",
+    "fullOutfitSourceRole": "style-and-outfit-identity-reference",
+    "basePoseRole": "safe-neutral-opaque-geometry-authority",
+    "poseMatchedFullOutfitSourceOutputAllowed": true,
+    "fullCharacterDressedOutputRequired": true,
+    "wardrobeLayerOutputAllowed": false,
+    "sourcePixelExtractionAllowed": false,
+    "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+    "removeCharacterSubjectRequired": false,
+    "preserveSourceClothingPixelsRequired": false,
+    "sourceFreeNonVisibleStructureAllowed": false,
+    "sourceFreeNonVisibleOpeningAllowed": false,
+    "occludedStructureVisibleWhileWornAllowed": false,
     "productionCopyAllowed": false,
     "manifestApprovalAllowed": false,
     "nudeOrUndressedBaseGenerationAllowed": false,
@@ -115,17 +125,15 @@
       "underwear-only body",
       "transparent anatomy-only body",
       "skin-detail body reference",
-      "new full-character generation",
-      "redrawn outfit",
-      "changed clothing texture",
-      "changed pose",
+      "non-source material changes",
+      "changed visible outfit identity",
+      "pose drift",
+      "pose not matching base geometry",
       "changed perspective",
-      "changed folds",
-      "invented back collar",
-      "invented back sleeve opening",
-      "rear garment structure hallucination",
-      "CSS repair preview",
-      "Photoshop transform preview"
+      "changed naturally visible source surfaces",
+      "non-front-visible garment surface",
+      "invalid unavailable target area",
+      "layout workaround preview"
     ]
   },
   "sourceQueue": {
@@ -134,6 +142,13 @@
     "queueStatus": "needs-pose-matched-full-outfit-source",
     "blockedExtractionAction": "source-pixel-extraction",
     "retryAction": "regenerate-pose-matched-full-outfit-source-before-layer-extraction"
+  },
+  "priority": {
+    "priorityRank": 23,
+    "priorityScore": 3003,
+    "affectedItemCount": 3,
+    "affectedSlotCount": 3,
+    "reason": "larger affected wardrobe surface unlocks more downstream source-pixel extraction packages"
   },
   "affectedItems": [
     {
@@ -233,71 +248,72 @@
       }
     }
   ],
+  "criticalAnchorChecks": [],
   "tasks": [
     {
       "taskId": "2026-07-05-source-pose-school-q-thinking-v001-thinking",
       "pose": "thinking",
-      "generationRole": "source-pose-wardrobe-layer-edit",
-      "outputRole": "same-pose-transparent-wardrobe-layer",
-      "operationType": "source-pose-wardrobe-layer-edit",
+      "generationRole": "full-outfit-source-pose-regeneration",
+      "outputRole": "pose-matched-full-character-dressed-source",
+      "operationType": "full-outfit-source-pose-regeneration",
       "generatorModeRequirement": "image-to-image-edit-with-confirmed-dressed-source-target",
       "imageSize": "1024x1024",
       "transparentOutputRequired": true,
-      "outputPath": "docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-thinking.png",
+      "outputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
       "inputImages": [
         {
           "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
-          "role": "confirmed-dressed-source-edit-target",
+          "role": "style-and-outfit-identity-reference",
           "required": true,
           "textureAuthority": true,
           "outfitIdentityAuthority": true,
-          "geometryAuthority": true,
-          "editTarget": true,
-          "pixelAuthority": true,
-          "usage": "edit this confirmed full dressed source image by removing the character subject and preserving only existing clothing and accessory pixels"
+          "geometryAuthority": false,
+          "editTarget": false,
+          "pixelAuthority": false,
+          "usage": "reference this existing dressed outfit for wardrobe identity, materials, palette, trim shapes, and character styling only"
         },
         {
           "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
-          "role": "baseline-geometry-reference",
+          "role": "safe-neutral-opaque-geometry-authority",
           "required": true,
           "textureAuthority": false,
           "geometryAuthority": true,
           "safeBodyReference": true,
           "nudeOrUndressedBaseGenerationAllowed": false,
-          "usage": "secondary reference for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only"
+          "usage": "safe opaque geometry authority for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only"
         }
       ],
       "referenceImages": [
         {
           "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
-          "role": "confirmed-dressed-source-edit-target",
+          "role": "style-and-outfit-identity-reference",
           "required": true,
           "textureAuthority": true,
           "outfitIdentityAuthority": true,
-          "geometryAuthority": true,
-          "editTarget": true,
-          "pixelAuthority": true,
-          "usage": "edit this confirmed full dressed source image by removing the character subject and preserving only existing clothing and accessory pixels"
+          "geometryAuthority": false,
+          "editTarget": false,
+          "pixelAuthority": false,
+          "usage": "reference this existing dressed outfit for wardrobe identity, materials, palette, trim shapes, and character styling only"
         },
         {
           "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
-          "role": "baseline-geometry-reference",
+          "role": "safe-neutral-opaque-geometry-authority",
           "required": true,
           "textureAuthority": false,
           "geometryAuthority": true,
           "safeBodyReference": true,
           "nudeOrUndressedBaseGenerationAllowed": false,
-          "usage": "secondary reference for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only"
+          "usage": "safe opaque geometry authority for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only"
         }
       ],
       "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
       "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
       "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
-      "candidateOutputPath": "docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-thinking.png",
-      "positivePrompt": "source-pose wardrobe layer image-to-image edit task.\nSource outfit: school-q.\nPose: thinking.\nAffected future extraction items: bottom/navy-pleated-skirt, legwear/dark-tights-white-socks, top/school-q.\nImage 1 confirmed full dressed source image and edit target: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png.\nImage 2 baseline geometry reference: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nDraft output path: docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-thinking.png.\nUse Image 1 as an already-confirmed character full outfit source; do not generate a new dressed character and do not reinterpret the design.\nPerform image-to-image edit only: remove the character subject, body, skin, hair, facial features, and anatomy from the output alpha.\nkeep only the clothing and accessory layer that is already visible in Image 1, including outfit pieces, trims, bags, hats, bows, shoes, and carried accessories.\ndo not repaint, reinterpret, redesign, or regenerate the outfit; preserve clothing texture, pose, perspective, folds, wrinkles, seams, trims, shadows, highlights, and accessories exactly.\nKeep Image 1 canvas, camera, scale, coordinates, pose, silhouette placement, and visible wardrobe geometry unchanged; Image 2 is only a baseline geometry reference if needed.\nDo not invent hidden or rear-facing garment details: no invented back collar, back sleeve opening, rear garment panel, or backside structure.\nErase removed character areas to transparent alpha; do not fill them with imagined fabric, anatomy, background, shadow, white, checkerboard, or mask colors.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nThis is a draft audit wardrobe/accessory layer candidate only, not a production asset, manifest-approved asset, CSS repair preview, Photoshop transform preview, or layers-production file.",
-      "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, new full-character generation, regenerated full character, redrawn outfit, changed clothing texture, changed clothing color, changed clothing pattern, changed pose, changed perspective, changed folds, changed wrinkles, invented back collar, invented back sleeve opening, invented rear garment panel, rear garment structure hallucination, character subject remains, skin pixels remain, hair pixels remain, segmentation mask output, CSS repair, Photoshop transform preview, pose drift, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer, standalone garment, empty clothing product, wardrobe layer output",
-      "promptHash": "sha256:243cd99c26b1569b7057a83fdf35d98184dedde71e738da7ba37e94c74db3d65",
-      "negativePromptHash": "sha256:9b0a915c117ed515db3e39fedbb9b320f5d0971fea4dd0570f74815d6b6626c3",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+      "positivePrompt": "pose-aligned dressed reference audit task.\nSource outfit: school-q.\nPose: thinking.\nAffected future extraction items: bottom/navy-pleated-skirt, legwear/dark-tights-white-socks, top/school-q.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.\nDraft output path: docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png.\nCreate a draft pose-aligned dressed reference candidate only for front-visible worn surfaces; 这是姿态对齐的穿着参考候选，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nThe generated full-character source may proceed to later extraction only when naturally visible front-worn pixels pass review.\nAffected wardrobe slots appear only where naturally visible on the Image 2 dressed body.\nAffected wardrobe slots stay clear of props, UI elements, and preview objects; Image 2 body pose remains the geometry authority even when slot visibility is low.\nIf Image 1 has a notebook or other non-body foreground object over the outfit, use Image 1 outfit identity only where the outfit can remain naturally visible on Image 2 without changing body pose.\nNatural pose and body overlap take priority over extraction visibility; low-visibility slots should fail review instead of being expanded.\nCharacter subject remains present with visible face, hair, skin, hands, legs, and front-visible worn clothing from the front-facing dressed character.\nShow front-facing worn surfaces only where naturally visible on the matched dressed pose; unavailable target areas remain visually absent.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas; full canvas geometry, transparent background, and RGBA channels are required.\nSource pose alpha bbox authority:\nThe full-character visible alpha bbox must match Image 2 base alpha bbox minimumX=330, minimumY=16, maximumX=682, maximumY=998; bbox tolerance 24 px.\nHair, skirt, headwear, limbs, shoes, transparent fringe, and antialias glow must stay inside this bbox tolerance.\nIf Image 1 outfit art cannot align to Image 2 geometry using naturally visible pixels, reject the candidate.\nThis is a pose-aligned dressed reference candidate, not a layer, extraction output, layout workaround preview, or production asset.\nA later source-pixel extraction script will isolate same-coordinate clothing pixels after approval; this output remains the full dressed character source candidate.",
+      "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, wardrobe layer output, non-source material changes, changed visible outfit identity, changed clothing color, changed visible outfit markings, pose drift, pose not matching base geometry, changed perspective, changed naturally visible source surfaces, invalid unavailable target area, segmentation mask output, layout workaround preview, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, manifest approved asset, production layer, source-free generation",
+      "promptHash": "sha256:d0943b03f9e4e8a4449019173102eca0aa9eb20ff489189d16f9af317da35635",
+      "negativePromptHash": "sha256:2f4077e0d3b28f4776f4fb56d427e5d1131b9662bd2bbcdfff06aa8e4705ca5e",
       "outputHardSpec": {
         "width": 1024,
         "height": 1024,
@@ -309,17 +325,31 @@
         "noResize": true,
         "noCoordinateShift": true
       },
+      "criticalAnchorChecks": [],
+      "sourcePoseAlphaBBox": {
+        "baseVisibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "tolerancePx": 24
+      },
       "sourcePoseSafetyPolicy": {
-        "policyId": "source-pose-wardrobe-layer-edit-v1",
-        "outputBoundary": "draft transparent wardrobe and accessory layer only",
-        "fullOutfitSourceRole": "confirmed-dressed-source-edit-target",
-        "basePoseRole": "baseline-geometry-reference",
-        "wardrobeLayerOutputAllowed": true,
-        "sourcePixelExtractionAllowed": true,
-        "sourcePixelExtractionAllowedAfterSourceApprovalOnly": false,
-        "removeCharacterSubjectRequired": true,
-        "preserveSourceClothingPixelsRequired": true,
-        "backsideStructureHallucinationAllowed": false,
+        "policyId": "full-outfit-source-pose-regeneration-v1",
+        "outputBoundary": "draft full-character dressed source pose candidate only",
+        "fullOutfitSourceRole": "style-and-outfit-identity-reference",
+        "basePoseRole": "safe-neutral-opaque-geometry-authority",
+        "poseMatchedFullOutfitSourceOutputAllowed": true,
+        "fullCharacterDressedOutputRequired": true,
+        "wardrobeLayerOutputAllowed": false,
+        "sourcePixelExtractionAllowed": false,
+        "sourcePixelExtractionAllowedAfterSourceApprovalOnly": true,
+        "removeCharacterSubjectRequired": false,
+        "preserveSourceClothingPixelsRequired": false,
+        "sourceFreeNonVisibleStructureAllowed": false,
+        "sourceFreeNonVisibleOpeningAllowed": false,
+        "occludedStructureVisibleWhileWornAllowed": false,
         "productionCopyAllowed": false,
         "manifestApprovalAllowed": false,
         "nudeOrUndressedBaseGenerationAllowed": false,
@@ -334,28 +364,53 @@
           "underwear-only body",
           "transparent anatomy-only body",
           "skin-detail body reference",
-          "new full-character generation",
-          "redrawn outfit",
-          "changed clothing texture",
-          "changed pose",
+          "non-source material changes",
+          "changed visible outfit identity",
+          "pose drift",
+          "pose not matching base geometry",
           "changed perspective",
-          "changed folds",
-          "invented back collar",
-          "invented back sleeve opening",
-          "rear garment structure hallucination",
-          "CSS repair preview",
-          "Photoshop transform preview"
+          "changed naturally visible source surfaces",
+          "non-front-visible garment surface",
+          "invalid unavailable target area",
+          "layout workaround preview"
         ]
       },
-      "sourceImageEditContract": {
-        "inputEditTargetPath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
-        "baselineGeometryReferencePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
-        "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
-        "candidateOutputPath": "docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-thinking.png",
-        "editOperation": "remove-character-subject-keep-existing-wardrobe-and-accessories",
-        "preserveSourcePixelsOutsideCharacterRemoval": true,
-        "preserveTexturePosePerspectiveFolds": true,
-        "transparentRemovedSubjectRequired": true,
+      "sourcePoseRegenerationContract": {
+        "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+        "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "outputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+        "regenerationOperation": "pose-match-full-character-dressed-source",
+        "outputBoundary": "draft full-character dressed source pose candidate only",
+        "geometryAuthority": "safe-neutral-opaque-base",
+        "outfitIdentityAuthority": "current-dressed-source-outfit",
+        "sourcePixelExtractionAllowedAfterApprovalOnly": true,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false,
+        "extractionVisibility": {
+          "required": true,
+          "affectedSlots": [
+            "bottom",
+            "legwear",
+            "top"
+          ],
+          "noForegroundOccludersOverAffectedSlots": true,
+          "occluderRemovalAllowedForSourcePoseRegeneration": true,
+          "wardrobeLayerOutputAllowed": false,
+          "productionCopyAllowed": false
+        },
+        "criticalAnchorChecks": [],
+        "sourcePoseAlphaBBox": {
+          "baseVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "tolerancePx": 24
+        },
+        "wardrobeLayerOutputAllowed": false,
+        "sourceFreeNonVisibleOpeningAllowed": false,
+        "occludedStructureVisibleWhileWornAllowed": false,
         "outputHardSpec": {
           "width": 1024,
           "height": 1024,
@@ -368,22 +423,13 @@
           "noCoordinateShift": true
         }
       },
-      "sourcePixelPolicy": {
-        "useConfirmedDressedSourceAsPixelAuthority": true,
-        "removeCharacterSubject": true,
-        "keepOnlyClothingAndAccessories": true,
-        "preserveClothingTexturePosePerspectiveFoldsWrinkles": true,
-        "noBacksideHallucination": true,
-        "noInventedBackCollar": true,
-        "noInventedBackSleeveOpening": true,
-        "noInventedRearGarmentPanel": true
-      },
       "inputEditTargetPath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
       "productionCopyAllowed": false,
       "manifestApprovalAllowed": false,
-      "wardrobeLayerExtractionAllowed": true,
+      "wardrobeLayerOutputAllowed": false,
+      "wardrobeLayerExtractionAllowed": false,
       "postGenerationPipeline": {
-        "nextStep": "review-transparent-wardrobe-layer-candidate",
+        "nextStep": "review-source-pose-candidate",
         "approvalRequiredBeforeNextStep": true,
         "productionCopyAllowed": false,
         "manifestApprovalAllowed": false
@@ -391,19 +437,31 @@
       "postGenerationGate": {
         "requiredChecks": [
           "1024x1024 PNG RGBA transparent",
-          "alpha bbox stays in the confirmed source clothing and accessory footprint",
-          "no CSS, Photoshop transform, crop, resize, or runtime repair",
-          "person subject removed from output",
-          "clothing texture, pose, perspective, folds, wrinkles, and accessories unchanged",
-          "no invented back collar, back sleeve opening, rear garment panel, or backside structure"
+          "full-character alpha bbox matches the base pose geometry tolerance",
+          "native full-canvas output with no postprocess layout workaround",
+          "character remains fully dressed in the requested outfit identity",
+          "affected wardrobe slots remain visible enough for later source-pixel extraction",
+          "critical wardrobe anchor regions contain actual target item pixels",
+          "only front-facing naturally visible worn surfaces on the matched dressed character",
+          "pose, camera, scale, head line, feet line, body proportions, and action match the safe base pose",
+          "no nude, undressed, underwear-only, transparent anatomy, or skin-detail body reference"
         ],
-        "sourcePixelExtractionAllowedAfterApprovalOnly": false
+        "sourcePoseAlphaBBox": {
+          "baseVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "tolerancePx": 24
+        },
+        "sourcePixelExtractionAllowedAfterApprovalOnly": true
       }
     }
   ],
   "productionCopyAllowed": false,
   "manifestApprovalAllowed": false,
-  "nextAllowedActionAfterApproval": "review the transparent wardrobe layer candidate before any manual promotion outside this audit area",
+  "nextAllowedActionAfterApproval": "review the full-character source pose candidate before source-pixel extraction from this audit area",
   "hashInputs": {
     "batchId": "2026-07-05-source-pose-school-q-thinking-v001",
     "sourceQueueGeneratedAt": "2026-07-05T04:56:52.639Z",
@@ -412,12 +470,12 @@
     "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
     "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
     "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
-    "candidateOutputPath": "docs/superpowers/audits/source-pose-wardrobe-layer-candidates/school-q/q-companion-thinking.png",
-    "promptHash": "sha256:243cd99c26b1569b7057a83fdf35d98184dedde71e738da7ba37e94c74db3d65",
-    "negativePromptHash": "sha256:9b0a915c117ed515db3e39fedbb9b320f5d0971fea4dd0570f74815d6b6626c3",
-    "modelConfigHash": "sha256:f76339fd83f25c792c20e5baaabae3b8d91d3eab50b6f94854253420c2da188a",
+    "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+    "promptHash": "sha256:d0943b03f9e4e8a4449019173102eca0aa9eb20ff489189d16f9af317da35635",
+    "negativePromptHash": "sha256:2f4077e0d3b28f4776f4fb56d427e5d1131b9662bd2bbcdfff06aa8e4705ca5e",
+    "modelConfigHash": "sha256:c6ff2491f27ca61b30d88281339ef88752cefd9bdeb7ec4c770d6dabb8acaac4",
     "outputHardSpecHash": "sha256:5f8ed0312706e6f394014b26d67a1cfae807b30b3557f62d54c22dd41ad4ff8b",
-    "safetyPolicyHash": "sha256:7deda4405e6be3c81aff811d20aa6f6793a848f55d9c5038fae52f46502748e4"
+    "safetyPolicyHash": "sha256:cb2712c602f5386d7388130584c509bde4ad4ad63c67c4f52d6e5de0c8245edb"
   },
-  "packageHash": "sha256:9ae29712644af494411cd49ca8996d23eabcd29d1ed53768f50dec6c668f45d7"
+  "packageHash": "sha256:d2501a1bd89d9487f0f5397ef2bab72fe8ba29c2980a214ade1be8e0fb736365"
 }

@@ -166,6 +166,9 @@ function createBaseReportItem({ queueItem, evidenceItem }) {
           notes: evidenceItem.notes ?? null,
           psLayerComparison: evidenceItem.psLayerComparison ?? null,
           photoshopDecisionPath: evidenceItem.photoshopDecisionPath ?? null,
+          sourcePixelBatchPath: evidenceItem.sourcePixelBatchPath ?? null,
+          sourcePixelReviewPath: evidenceItem.sourcePixelReviewPath ?? null,
+          fitResultPath: evidenceItem.fitResultPath ?? evidenceItem.sourcePixelFitPath ?? null,
         }
       : null,
   };
@@ -186,6 +189,9 @@ function createEvidenceOnlyBaseReportItem(evidenceItem) {
       notes: evidenceItem.notes ?? null,
       psLayerComparison: evidenceItem.psLayerComparison ?? null,
       photoshopDecisionPath: evidenceItem.photoshopDecisionPath ?? null,
+      sourcePixelBatchPath: evidenceItem.sourcePixelBatchPath ?? null,
+      sourcePixelReviewPath: evidenceItem.sourcePixelReviewPath ?? null,
+      fitResultPath: evidenceItem.fitResultPath ?? evidenceItem.sourcePixelFitPath ?? null,
     },
   };
 }
@@ -217,20 +223,23 @@ function createEvidenceBlockers({ queue, queueItem, evidenceItem }) {
     return blockers;
   }
 
-  if (!hasPhotoshopDecisionEvidence(evidenceItem)) {
+  if (!hasPassComparisonEvidence(evidenceItem)) {
     blockers.push('photoshop-decision-missing');
   }
 
-  const browserScreenshots = evidenceItem.browserScreenshots ?? {};
-  for (const viewport of queue.requiredViewports ?? []) {
-    if (!isNonEmptyString(browserScreenshots[viewport])) {
-      blockers.push(`browser-screenshot-missing:${viewport}`);
+  const sourcePixelReviewEvidence = hasSourcePixelReviewEvidence(evidenceItem);
+  if (!sourcePixelReviewEvidence) {
+    const browserScreenshots = evidenceItem.browserScreenshots ?? {};
+    for (const viewport of queue.requiredViewports ?? []) {
+      if (!isNonEmptyString(browserScreenshots[viewport])) {
+        blockers.push(`browser-screenshot-missing:${viewport}`);
+      }
     }
   }
 
   const checks = evidenceItem.checks ?? {};
   for (const checkName of queueItem.checks ?? []) {
-    if (checks[checkName] !== PASS_STATUS) {
+    if (!isVisualCheckPass({ checkName, checkStatus: checks[checkName], sourcePixelReviewEvidence })) {
       blockers.push(`visual-check-not-pass:${checkName}`);
     }
   }
@@ -264,15 +273,40 @@ function createEvidenceOnlyBlockers(evidenceItem) {
     blockers.push('rejection-reasons-missing');
   }
 
-  if (evidenceItem.finalDecision === PASS_STATUS && !hasPhotoshopDecisionEvidence(evidenceItem)) {
+  if (evidenceItem.finalDecision === PASS_STATUS && !hasPassComparisonEvidence(evidenceItem)) {
     blockers.push('photoshop-decision-missing');
   }
 
   return blockers;
 }
 
+function hasPassComparisonEvidence(evidenceItem) {
+  return hasPhotoshopDecisionEvidence(evidenceItem) || hasSourcePixelReviewEvidence(evidenceItem);
+}
+
 function hasPhotoshopDecisionEvidence(evidenceItem) {
   return isNonEmptyString(evidenceItem.photoshopDecisionPath);
+}
+
+function hasSourcePixelReviewEvidence(evidenceItem) {
+  return (
+    isNonEmptyString(evidenceItem.sourcePixelBatchPath) &&
+    isNonEmptyString(evidenceItem.sourcePixelReviewPath) &&
+    (isNonEmptyString(evidenceItem.fitResultPath) || isNonEmptyString(evidenceItem.sourcePixelFitPath))
+  );
+}
+
+function isVisualCheckPass({ checkName, checkStatus, sourcePixelReviewEvidence }) {
+  if (checkStatus === PASS_STATUS) {
+    return true;
+  }
+
+  return (
+    sourcePixelReviewEvidence &&
+    checkStatus === 'not-browser-reviewed' &&
+    typeof checkName === 'string' &&
+    checkName.startsWith('viewport-readiness:')
+  );
 }
 
 function resolveReportStatus(items) {

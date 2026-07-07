@@ -406,6 +406,16 @@ function createPhotoshopLayerOutputPath({ layerOutputDirectory, pose }) {
 }
 
 function resolveSourceImagePattern({ manifestItem, selectedQueueItem }) {
+  const manifestImagePattern = manifestItem.parts?.map((part) => part.imagePattern).find((imagePattern) => typeof imagePattern === 'string');
+
+  if (manifestItem?.sourceMode === PRODUCTION_PNG_SOURCE_MODE) {
+    if (typeof manifestImagePattern !== 'string') {
+      throw new Error(`manifest item ${manifestItem.slot}/${manifestItem.id} has no imagePattern`);
+    }
+
+    return manifestImagePattern;
+  }
+
   const queueImagePaths = selectedQueueItem.imagePaths ?? {};
   const queueFirstImagePath = REQUIRED_POSES.map((pose) => queueImagePaths[pose]).find(Boolean);
 
@@ -413,13 +423,11 @@ function resolveSourceImagePattern({ manifestItem, selectedQueueItem }) {
     return queueFirstImagePath.replace(/q-companion-(idle|correct|cheer|thinking)\.png$/, 'q-companion-{pose}.png');
   }
 
-  const firstImagePattern = manifestItem.parts?.map((part) => part.imagePattern).find((imagePattern) => typeof imagePattern === 'string');
-
-  if (typeof firstImagePattern !== 'string') {
+  if (typeof manifestImagePattern !== 'string') {
     throw new Error(`manifest item ${manifestItem.slot}/${manifestItem.id} has no imagePattern`);
   }
 
-  return firstImagePattern;
+  return manifestImagePattern;
 }
 
 function createLayerTransform({ sourceBounds, targetBounds }) {
@@ -1050,6 +1058,7 @@ export {
   createPhotoshopReviewGeometry,
   createPhotoshopLayerOutputPath,
   resolvePhotoshopLayerOutputDirectory,
+  resolveSourceImagePattern,
   createTopTargetBounds,
   createPhotoshopJsx,
   selectVisualQueueItem,

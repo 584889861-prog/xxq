@@ -42,6 +42,26 @@ const DEFAULT_SOURCE_PIXEL_EXTRACTION_DIRECTORY = path.join(
   'audits',
   'source-pixel-extractions',
 );
+const DEFAULT_BASE_NEUTRALITY_AUDIT_DIRECTORY = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+);
+const DEFAULT_CLEAN_BASE_NATIVE_EXECUTION_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-clean-base-native-imagegen-execution-current.json',
+);
+const DEFAULT_CLEAN_BASE_CANDIDATE_GATE_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-clean-base-edit-candidate-gate-current.json',
+);
 const DEFAULT_OUTPUT_PATH = path.join(
   PROJECT_ROOT,
   'docs',
@@ -64,8 +84,18 @@ const SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-mi
 const SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX = 'imagegen-candidate-source-edit-semantic-failed:';
 const SOURCE_PIXEL_PROOF_MISSING_BLOCKER_PREFIX = 'imagegen-candidate-source-pixel-proof-missing:';
 const SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX = 'source-pixel-extraction-rejected-regenerate:';
+const SOURCE_PIXEL_EXTRACTION_SOURCE_ANCHOR_MISSING_BLOCKER_PREFIX = 'source-pixel-extraction-source-anchor-missing:';
+const SOURCE_PIXEL_EXTRACTION_ANCHOR_COVERAGE_GATE_MISSING_BLOCKER_PREFIX = 'source-pixel-extraction-anchor-coverage-gate-missing:';
 const SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX = 'source-pixel-extraction-not-production-copy-approved:';
 const SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER = 'source-pixel-extraction-approved-missing';
+const BASE_NEUTRALITY_FAILED_BLOCKER_PREFIX = 'base-neutrality-failed:';
+const BASE_NEUTRALITY_ITEM_MISMATCH_BLOCKER = 'base-neutrality-item-mismatch';
+const BASE_NEUTRALITY_SLOT_MISMATCH_BLOCKER = 'base-neutrality-slot-mismatch';
+const BASE_NEUTRALITY_AUDIT_FILE_PREFIX = 'companion-base-neutrality-';
+const BASE_NEUTRALITY_AUDIT_FILE_SUFFIX = '-current.json';
+const CLEAN_BASE_BLOCKER_PREFIX = 'clean-base-';
+const CLEAN_BASE_NATIVE_EDIT_NOT_VALIDATED_BLOCKER = 'clean-base-native-edit-not-validated';
+const CLEAN_BASE_CANDIDATE_GATE_NOT_PASSED_BLOCKER = 'clean-base-candidate-gate-not-passed';
 const MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER = 'manifest-not-production-approved';
 const SOURCE_EDIT_SEMANTIC_ERROR_CODES = new Set([
   'subject-removal-not-performed',
@@ -74,6 +104,9 @@ const SOURCE_EDIT_SEMANTIC_ERROR_CODES = new Set([
 ]);
 const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
+const STRICT_GATE_PASS_STATUS = 'pass';
+const STRICT_GATE_FAIL_STATUS = 'fail';
+const CLEAN_BASE_NATIVE_COMPLETED_STATUS = 'completed';
 
 export async function loadJsonFileIfExists(filePath, fallbackValue) {
   try {
@@ -95,9 +128,16 @@ export function createCompanionProductionReadinessReport({
   sourcePixelExtractionBatches = [],
   photoshopDecisionRecordsByItemId = {},
   productionFilesByItemId = {},
+  baseNeutralityAuditsByItemId = {},
+  cleanBaseNativeExecution = null,
+  cleanBaseCandidateGate = null,
 }) {
   const fitItemsByItemId = createFitItemsByItemId(fitSummary);
   const visualReviewItemsByItemId = new Map((visualReview.items ?? []).map((item) => [item.itemId, item]));
+  const cleanBaseReadiness = createCleanBaseReadinessState({
+    cleanBaseNativeExecution,
+    cleanBaseCandidateGate,
+  });
   const items = (manifest.items ?? []).map((manifestItem) =>
     validateProductionReadinessItem({
       manifestItem,
@@ -107,15 +147,61 @@ export function createCompanionProductionReadinessReport({
       imagegenCandidateReviews: imagegenCandidateReviewSummary.candidateReviews ?? [],
       sourcePixelExtractionBatches,
       photoshopDecisionRecord: photoshopDecisionRecordsByItemId[manifestItem.id],
+      baseNeutralityAudit: baseNeutralityAuditsByItemId[manifestItem.id],
+      cleanBaseReadiness,
     }),
   );
 
   return {
     generatedAt: new Date().toISOString(),
     totalItemCount: items.length,
+    cleanBaseReadiness,
     readyItemIds: items.filter((item) => item.readyForProductionApproval).map((item) => item.itemId),
     blockedItemIds: items.filter((item) => !item.readyForProductionApproval).map((item) => item.itemId),
     items,
+  };
+}
+
+export function createProductionReadinessGateResult(report) {
+  const totalItemCount = Number.isInteger(report?.totalItemCount) ? report.totalItemCount : 0;
+  const readyCount = Array.isArray(report?.readyItemIds) ? report.readyItemIds.length : 0;
+  const blockedCount = Array.isArray(report?.blockedItemIds) ? report.blockedItemIds.length : Math.max(totalItemCount - readyCount, 0);
+  const cleanBaseReadiness = report?.cleanBaseReadiness ?? {};
+  const cleanBaseStatus = normalizeStatusCode(cleanBaseReadiness.status ?? 'missing');
+  const cleanBaseNativeExecutionStatus = normalizeStatusCode(cleanBaseReadiness.nativeExecutionStatus ?? 'missing');
+  const cleanBaseCandidateGateStatus = normalizeStatusCode(cleanBaseReadiness.candidateGateStatus ?? 'missing');
+  const blockers = [];
+
+  if (totalItemCount <= 0) {
+    blockers.push('production-readiness-empty');
+  }
+
+  if (readyCount !== totalItemCount || blockedCount > 0) {
+    blockers.push('not-all-items-ready');
+  }
+
+  if (cleanBaseStatus !== READY_STATUS) {
+    blockers.push('clean-base-readiness-not-ready');
+  }
+
+  if (cleanBaseNativeExecutionStatus !== CLEAN_BASE_NATIVE_COMPLETED_STATUS) {
+    blockers.push('clean-base-native-edit-not-completed');
+  }
+
+  if (cleanBaseCandidateGateStatus !== PASS_STATUS) {
+    blockers.push(CLEAN_BASE_CANDIDATE_GATE_NOT_PASSED_BLOCKER);
+  }
+
+  return {
+    status: blockers.length === 0 ? STRICT_GATE_PASS_STATUS : STRICT_GATE_FAIL_STATUS,
+    exitCode: blockers.length === 0 ? SUCCESS_EXIT_CODE : FAILURE_EXIT_CODE,
+    totalItemCount,
+    readyCount,
+    blockedCount,
+    cleanBaseStatus,
+    cleanBaseNativeExecutionStatus,
+    cleanBaseCandidateGateStatus,
+    blockers,
   };
 }
 
@@ -127,10 +213,13 @@ export function validateProductionReadinessItem({
   imagegenCandidateReviews = [],
   sourcePixelExtractionBatches = [],
   photoshopDecisionRecord = null,
+  baseNeutralityAudit = null,
+  cleanBaseReadiness = createReadyCleanBaseReadinessState(),
 }) {
   const blockers = [];
   const itemId = manifestItem.id;
   const slot = manifestItem.slot;
+  const normalizedCleanBaseReadiness = normalizeCleanBaseReadinessState(cleanBaseReadiness);
   const currentManifestState = {
     sourceMode: manifestItem.sourceMode,
     approvalStatus: manifestItem.approvalStatus,
@@ -140,6 +229,11 @@ export function validateProductionReadinessItem({
     itemId,
     slot,
     sourcePixelExtractionBatches,
+  });
+  const baseNeutrality = createBaseNeutralityReadinessState({
+    baseNeutralityAudit,
+    itemId,
+    slot,
   });
 
   if (!fitItem) {
@@ -160,6 +254,8 @@ export function validateProductionReadinessItem({
     visualReviewItem,
     photoshopDecisionRecord,
   }));
+  blockers.push(...normalizedCleanBaseReadiness.blockers);
+  blockers.push(...createBaseNeutralityBlockers({ baseNeutrality }));
 
   const missingProductionPoses = REQUIRED_POSES.filter((pose) => !productionFiles[pose]);
   if (missingProductionPoses.length > 0) {
@@ -170,16 +266,18 @@ export function validateProductionReadinessItem({
     blockers.push(MANIFEST_NOT_PRODUCTION_APPROVED_BLOCKER);
   }
 
-  blockers.push(...createImagegenCandidateReviewBlockers({
-    itemId,
-    slot,
-    imagegenCandidateReviews,
-    requireCompleteReviews:
-      fitItem?.status === PASS_STATUS &&
-      visualReviewItem?.status === PASS_STATUS &&
-      !hasBlockerPrefix(blockers, 'photoshop-comparison-') &&
-      !isSourcePixelExtractionReadinessProductionCopyApproved(sourcePixelExtraction),
-  }));
+  if (!isSourcePixelExtractionReadinessProductionCopyApproved(sourcePixelExtraction)) {
+    blockers.push(...createImagegenCandidateReviewBlockers({
+      itemId,
+      slot,
+      imagegenCandidateReviews,
+      requireCompleteReviews:
+        fitItem?.status === PASS_STATUS &&
+        visualReviewItem?.status === PASS_STATUS &&
+        !hasBlockerPrefix(blockers, 'photoshop-comparison-') &&
+        sourcePixelExtraction.status === 'missing',
+    }));
+  }
   blockers.push(...createSourcePixelExtractionBatchBlockers({
     requireProductionCopyApproved: hasNoBlockersExceptManifestApproval(blockers),
     sourcePixelExtraction,
@@ -200,6 +298,8 @@ export function validateProductionReadinessItem({
     fitStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
     visualReviewStatus: visualReviewItem?.status ?? 'missing',
     photoshopComparisonStatus: resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }),
+    cleanBaseReadiness: normalizedCleanBaseReadiness,
+    baseNeutrality,
     sourcePixelExtraction,
     productionFiles,
   };
@@ -290,8 +390,16 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
     || hasBlockerPrefix(blockers, SOURCE_PIXEL_MISMATCH_BLOCKER_PREFIX)
     || hasBlockerPrefix(blockers, SOURCE_EDIT_SEMANTIC_BLOCKER_PREFIX)
     || hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_SOURCE_ANCHOR_MISSING_BLOCKER_PREFIX)
+    || hasBlockerPrefix(blockers, BASE_NEUTRALITY_FAILED_BLOCKER_PREFIX)
+    || blockers.includes(BASE_NEUTRALITY_ITEM_MISMATCH_BLOCKER)
+    || blockers.includes(BASE_NEUTRALITY_SLOT_MISMATCH_BLOCKER)
   ) {
     return 'rejected-regenerate';
+  }
+
+  if (hasBlockerPrefix(blockers, CLEAN_BASE_BLOCKER_PREFIX)) {
+    return 'clean-base-required';
   }
 
   if (
@@ -316,6 +424,7 @@ function resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles
 
   if (
     blockers.includes(SOURCE_PIXEL_EXTRACTION_APPROVED_MISSING_BLOCKER) ||
+    hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_ANCHOR_COVERAGE_GATE_MISSING_BLOCKER_PREFIX) ||
     hasBlockerPrefix(blockers, SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX)
   ) {
     return 'source-pixel-extraction-required';
@@ -409,11 +518,118 @@ function createSourcePixelExtractionBatchBlockers({
     return [`${SOURCE_PIXEL_EXTRACTION_REJECTED_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
   }
 
+  if (sourcePixelExtraction.sourcePixelAnchorCoverageGateStatus === FAIL_STATUS) {
+    return [`${SOURCE_PIXEL_EXTRACTION_SOURCE_ANCHOR_MISSING_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
+  }
+
+  if (sourcePixelExtraction.sourcePixelAnchorCoverageGateStatus === 'missing') {
+    return [`${SOURCE_PIXEL_EXTRACTION_ANCHOR_COVERAGE_GATE_MISSING_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
+  }
+
   if (requireProductionCopyApproved && sourcePixelExtraction.productionCopyApproved !== true) {
     return [`${SOURCE_PIXEL_EXTRACTION_NOT_APPROVED_BLOCKER_PREFIX}${sourcePixelExtraction.batchId}`];
   }
 
   return [];
+}
+
+function createBaseNeutralityBlockers({ baseNeutrality }) {
+  if (baseNeutrality.auditStatus === 'missing') {
+    return [];
+  }
+
+  const blockers = [];
+
+  if (baseNeutrality.auditItemIdMatches === false) {
+    blockers.push(BASE_NEUTRALITY_ITEM_MISMATCH_BLOCKER);
+  }
+
+  if (baseNeutrality.auditSlotMatches === false) {
+    blockers.push(BASE_NEUTRALITY_SLOT_MISMATCH_BLOCKER);
+  }
+
+  if (baseNeutrality.auditStatus === FAIL_STATUS || baseNeutrality.productionApprovalAllowed === false) {
+    const failedPoseSuffix = baseNeutrality.failedPoseIds.length > 0
+      ? baseNeutrality.failedPoseIds.join(',')
+      : 'unknown';
+    blockers.push(`${BASE_NEUTRALITY_FAILED_BLOCKER_PREFIX}${failedPoseSuffix}`);
+  }
+
+  return blockers;
+}
+
+function createCleanBaseReadinessState({ cleanBaseNativeExecution, cleanBaseCandidateGate }) {
+  const nativeExecutionStatus = normalizeStatusCode(cleanBaseNativeExecution?.status ?? 'missing');
+  const candidateGateStatus = normalizeStatusCode(cleanBaseCandidateGate?.status ?? 'missing');
+  const blockers = [];
+
+  if (nativeExecutionStatus !== 'completed') {
+    blockers.push(CLEAN_BASE_NATIVE_EDIT_NOT_VALIDATED_BLOCKER);
+  }
+
+  if (candidateGateStatus !== PASS_STATUS) {
+    blockers.push(CLEAN_BASE_CANDIDATE_GATE_NOT_PASSED_BLOCKER);
+  }
+
+  return {
+    status: blockers.length === 0 ? READY_STATUS : BLOCKED_STATUS,
+    nativeExecutionStatus,
+    candidateGateStatus,
+    dryRun: cleanBaseNativeExecution?.dryRun === true,
+    taskCount: Number.isInteger(cleanBaseNativeExecution?.taskCount) ? cleanBaseNativeExecution.taskCount : 0,
+    failedPoseCount: Number.isInteger(cleanBaseCandidateGate?.failedPoseCount)
+      ? cleanBaseCandidateGate.failedPoseCount
+      : 0,
+    blockers,
+  };
+}
+
+function createReadyCleanBaseReadinessState() {
+  return {
+    status: READY_STATUS,
+    nativeExecutionStatus: 'not-required',
+    candidateGateStatus: 'not-required',
+    dryRun: false,
+    taskCount: 0,
+    failedPoseCount: 0,
+    blockers: [],
+  };
+}
+
+function normalizeCleanBaseReadinessState(cleanBaseReadiness) {
+  if (!cleanBaseReadiness || typeof cleanBaseReadiness !== 'object') {
+    return createReadyCleanBaseReadinessState();
+  }
+
+  const blockers = Array.isArray(cleanBaseReadiness.blockers)
+    ? cleanBaseReadiness.blockers.filter((blocker) => typeof blocker === 'string' && blocker.trim().length > 0)
+    : [];
+
+  return {
+    ...cleanBaseReadiness,
+    status: blockers.length > 0 ? BLOCKED_STATUS : normalizeStatusCode(cleanBaseReadiness.status ?? READY_STATUS),
+    blockers,
+  };
+}
+
+function createBaseNeutralityReadinessState({ baseNeutralityAudit, itemId, slot }) {
+  if (!baseNeutralityAudit) {
+    return {
+      auditStatus: 'missing',
+      productionApprovalAllowed: false,
+      failedPoseIds: [],
+    };
+  }
+
+  return {
+    auditStatus: normalizeStatusCode(baseNeutralityAudit.status ?? 'missing'),
+    productionApprovalAllowed: baseNeutralityAudit.productionApprovalAllowed === true,
+    failedPoseIds: normalizePoseIds(baseNeutralityAudit.failedPoseIds),
+    auditItemId: baseNeutralityAudit.itemId,
+    auditSlot: baseNeutralityAudit.slot,
+    auditItemIdMatches: baseNeutralityAudit.itemId === itemId,
+    auditSlotMatches: baseNeutralityAudit.slot === slot,
+  };
 }
 
 function createSourcePixelExtractionReadinessState({
@@ -444,6 +660,8 @@ function createSourcePixelExtractionReadinessState({
     reviewProductionCopyAllowed: latestBatch.reviewGate?.productionCopyAllowed === true,
     reviewStatus: latestBatch.reviewGate?.status ?? 'missing',
     semanticStatus: latestBatch.semanticGate?.status ?? 'missing',
+    sourcePixelAnchorCoverageGateStatus: latestBatch.sourcePixelAnchorCoverageGate?.status ?? 'missing',
+    sourcePixelDeletionGateStatus: latestBatch.sourcePixelDeletionGate?.status ?? 'missing',
     status: latestBatch.status ?? 'missing',
   };
 }
@@ -458,6 +676,8 @@ function isSourcePixelExtractionBatchProductionCopyApproved(batch) {
     batch.productionCopyAllowed === true &&
     batch.fitResult?.status === PASS_STATUS &&
     batch.semanticGate?.status === PASS_STATUS &&
+    batch.sourcePixelAnchorCoverageGate?.status === PASS_STATUS &&
+    batch.sourcePixelDeletionGate?.status === PASS_STATUS &&
     batch.reviewGate?.status === PASS_STATUS &&
     batch.reviewGate?.productionCopyAllowed === true &&
     batch.reviewGate?.decision?.status === APPROVED_FOR_PRODUCTION_COPY_STATUS
@@ -487,9 +707,26 @@ function normalizeSemanticErrorCodes(rawSemanticErrorCodes) {
     .filter((semanticErrorCode) => semanticErrorCode.length > 0);
 }
 
+function normalizePoseIds(rawPoseIds) {
+  if (!Array.isArray(rawPoseIds)) {
+    return [];
+  }
+
+  return rawPoseIds
+    .filter((poseId) => typeof poseId === 'string')
+    .map((poseId) => poseId.trim())
+    .filter((poseId) => poseId.length > 0);
+}
+
 function createPhotoshopComparisonBlockers({ visualReviewItem, photoshopDecisionRecord }) {
   if (visualReviewItem?.status !== PASS_STATUS) {
     return [];
+  }
+
+  if (hasSourcePixelVisualReviewEvidence(visualReviewItem)) {
+    return hasSourcePixelPhotoshopValidationEvidence(visualReviewItem)
+      ? []
+      : ['photoshop-comparison-source-pixel-validation-missing'];
   }
 
   const blockers = [];
@@ -644,7 +881,29 @@ function resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }) {
     return 'not-required';
   }
 
+  if (hasSourcePixelVisualReviewEvidence(visualReviewItem) && hasSourcePixelPhotoshopValidationEvidence(visualReviewItem)) {
+    return 'not-required';
+  }
+
   return hasBlockerPrefix(blockers, 'photoshop-comparison-') ? 'missing-or-failed' : PASS_STATUS;
+}
+
+function hasSourcePixelVisualReviewEvidence(visualReviewItem) {
+  const evidence = visualReviewItem?.evidence;
+
+  return (
+    isNonEmptyString(evidence?.sourcePixelBatchPath) &&
+    isNonEmptyString(evidence?.sourcePixelReviewPath) &&
+    isNonEmptyString(evidence?.fitResultPath)
+  );
+}
+
+function hasSourcePixelPhotoshopValidationEvidence(visualReviewItem) {
+  return isNonEmptyString(visualReviewItem?.evidence?.photoshopSourcePixelValidationPath);
+}
+
+function isNonEmptyString(value) {
+  return typeof value === 'string' && value.trim().length > 0;
 }
 
 function createLatestSourcePixelExtractionBatch({
@@ -735,6 +994,41 @@ async function discoverSourcePixelExtractionBatches({
   return batches;
 }
 
+export async function discoverBaseNeutralityAuditsByItemId({
+  auditDirectory = DEFAULT_BASE_NEUTRALITY_AUDIT_DIRECTORY,
+} = {}) {
+  const auditsByItemId = {};
+
+  if (!(await fileExists(auditDirectory))) {
+    return auditsByItemId;
+  }
+
+  const directoryEntries = await readdir(auditDirectory, { withFileTypes: true });
+
+  for (const directoryEntry of directoryEntries) {
+    if (
+      !directoryEntry.isFile()
+      || !directoryEntry.name.startsWith(BASE_NEUTRALITY_AUDIT_FILE_PREFIX)
+      || !directoryEntry.name.endsWith(BASE_NEUTRALITY_AUDIT_FILE_SUFFIX)
+    ) {
+      continue;
+    }
+
+    const auditPath = path.join(auditDirectory, directoryEntry.name);
+    const audit = await loadJsonFileIfExists(auditPath, null);
+    if (!audit || typeof audit.itemId !== 'string' || audit.itemId.trim().length === 0) {
+      continue;
+    }
+
+    const currentAudit = auditsByItemId[audit.itemId];
+    if (!currentAudit || String(currentAudit.generatedAt ?? '').localeCompare(String(audit.generatedAt ?? '')) < 0) {
+      auditsByItemId[audit.itemId] = audit;
+    }
+  }
+
+  return auditsByItemId;
+}
+
 function normalizeStatusCode(value) {
   return String(value).trim().toLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '') || 'missing';
 }
@@ -767,6 +1061,17 @@ async function runCli() {
   const photoshopDecisionRecordsByItemId = await createPhotoshopDecisionRecordsByItemId({ visualReview });
   const productionFilesByItemId = await discoverProductionFilesByItemId({ manifest });
   const sourcePixelExtractionBatches = await discoverSourcePixelExtractionBatches();
+  const baseNeutralityAuditsByItemId = await discoverBaseNeutralityAuditsByItemId({
+    auditDirectory: resolveProjectPath(cliOptions.baseNeutralityAuditDirectory ?? DEFAULT_BASE_NEUTRALITY_AUDIT_DIRECTORY),
+  });
+  const cleanBaseNativeExecution = await loadJsonFileIfExists(
+    resolveProjectPath(cliOptions.cleanBaseNativeExecutionPath ?? DEFAULT_CLEAN_BASE_NATIVE_EXECUTION_PATH),
+    null,
+  );
+  const cleanBaseCandidateGate = await loadJsonFileIfExists(
+    resolveProjectPath(cliOptions.cleanBaseCandidateGatePath ?? DEFAULT_CLEAN_BASE_CANDIDATE_GATE_PATH),
+    null,
+  );
   const report = createCompanionProductionReadinessReport({
     manifest,
     fitSummary,
@@ -775,18 +1080,31 @@ async function runCli() {
     sourcePixelExtractionBatches,
     photoshopDecisionRecordsByItemId,
     productionFilesByItemId,
+    baseNeutralityAuditsByItemId,
+    cleanBaseNativeExecution,
+    cleanBaseCandidateGate,
   });
   const outputPath = resolveProjectPath(cliOptions.outputPath ?? DEFAULT_OUTPUT_PATH);
 
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  const productionReadinessGateResult = cliOptions.requireAllReady
+    ? createProductionReadinessGateResult(report)
+    : null;
   console.log(JSON.stringify({
     totalItemCount: report.totalItemCount,
     readyCount: report.readyItemIds.length,
     blockedCount: report.blockedItemIds.length,
+    cleanBaseStatus: report.cleanBaseReadiness.status,
+    ...(productionReadinessGateResult
+      ? {
+          productionReadinessGate: productionReadinessGateResult.status,
+          productionReadinessGateBlockers: productionReadinessGateResult.blockers,
+        }
+      : {}),
     outputPath: normalizeProjectRelativePath(outputPath),
   }, null, 2));
-  process.exitCode = SUCCESS_EXIT_CODE;
+  process.exitCode = productionReadinessGateResult?.exitCode ?? SUCCESS_EXIT_CODE;
 }
 
 function parseCliOptions(args) {
@@ -794,6 +1112,12 @@ function parseCliOptions(args) {
 
   for (let index = 0; index < args.length; index += 1) {
     const argumentName = args[index];
+
+    if (argumentName === '--require-all-ready') {
+      cliOptions.requireAllReady = true;
+      continue;
+    }
+
     const argumentValue = args[index + 1];
 
     if (typeof argumentValue !== 'string' || argumentValue.length === 0 || argumentValue.startsWith('--')) {
@@ -808,6 +1132,12 @@ function parseCliOptions(args) {
       cliOptions.visualReviewPath = argumentValue;
     } else if (argumentName === '--imagegen-candidate-reviews') {
       cliOptions.imagegenCandidateReviewSummaryPath = argumentValue;
+    } else if (argumentName === '--base-neutrality-audits') {
+      cliOptions.baseNeutralityAuditDirectory = argumentValue;
+    } else if (argumentName === '--clean-base-native-execution') {
+      cliOptions.cleanBaseNativeExecutionPath = argumentValue;
+    } else if (argumentName === '--clean-base-candidate-gate') {
+      cliOptions.cleanBaseCandidateGatePath = argumentValue;
     } else if (argumentName === '--out') {
       cliOptions.outputPath = argumentValue;
     } else {

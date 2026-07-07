@@ -237,6 +237,36 @@ test('rejects source-visible fragment batches for production copy', () => {
   );
 });
 
+test('rejects approved-looking source-pixel batches without a passing deletion gate', () => {
+  const batch = createApprovedSourcePixelBatchFixture({
+    sourcePixelDeletionGate: undefined,
+  });
+
+  assert.throws(
+    () =>
+      createSourcePixelPromotionPlan({
+        manifest: createManifestFixture(),
+        sourcePixelBatch: batch,
+      }),
+    /source-pixel batch must have a passing source-pixel deletion gate before promotion/u,
+  );
+});
+
+test('rejects approved-looking source-pixel batches without a passing anchor coverage gate', () => {
+  const batch = createApprovedSourcePixelBatchFixture({
+    sourcePixelAnchorCoverageGate: undefined,
+  });
+
+  assert.throws(
+    () =>
+      createSourcePixelPromotionPlan({
+        manifest: createManifestFixture(),
+        sourcePixelBatch: batch,
+      }),
+    /source-pixel batch must have a passing source-pixel anchor coverage gate before promotion/u,
+  );
+});
+
 test('rejects manifest slot mismatches', () => {
   assert.throws(
     () =>
@@ -310,6 +340,16 @@ function createApprovedSourcePixelBatchFixture(overrides = {}) {
     },
     semanticGate: {
       status: 'pass',
+    },
+    sourcePixelDeletionGate: {
+      status: 'pass',
+      mismatchedPixelCount: 0,
+      visibleWhereSourceTransparentPixelCount: 0,
+    },
+    sourcePixelAnchorCoverageGate: {
+      status: 'pass',
+      missingAnchorCount: 0,
+      errors: [],
     },
     reviewGate: {
       status: 'pass',

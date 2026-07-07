@@ -67,45 +67,47 @@ const SOURCE_EDIT_COMMAND =
 const CHINESE_SOURCE_IMAGE_EDIT_COMMAND =
   '中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。';
 const MASK_ONLY_EDIT_PROTOCOL_COMMAND =
-  'Mask-only edit protocol: build an alpha matte for removal and copy source pixels; do not ask the model to design, redraw, complete, or create clothing.';
+  'Mask-only edit protocol: build an alpha matte from Image 1 and keep exact same-coordinate source pixels only.';
 const TARGET_PIXELS_ONLY_COMMAND =
-  'The visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward from the full-outfit source image.';
+  'Visible clothing pixels in Image 1 are the only pixels copied forward from the full-outfit source image.';
 const TRUE_IMAGE_EDIT_EXECUTION_COMMAND =
-  'Execution must be source image edit with a delete-to-transparent mask on the full-outfit source PNG; inpainting, fill, completion, and using it only as a reference image are not allowed.';
+  'Execution must be source image edit with a delete-to-transparent mask on the full-outfit source PNG; if that endpoint is unavailable, reject.';
 const ALPHA_ONLY_SOURCE_PIXEL_COMMAND =
-  'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; do not create, complete, or synthesize garment pixels.';
+  'Allowed operation: alpha-mask deletion only. Delete the character subject and non-target pixels to transparency; valid output pixels must be exact same-coordinate source pixels.';
+const MASK_AND_COPY_ONLY_COMMAND =
+  'Executor action is mask-and-copy only: create an alpha matte from Image 1, copy allowed target-slot RGBA pixels from the exact same (x,y) coordinates, and set every other pixel to alpha 0.';
 const PRESERVED_RGB_SOURCE_MATCH_COMMAND =
-  'For every preserved clothing pixel, the RGB value and alpha edge must match Image 1; source-visible clothing pixels may only be copied, never repainted.';
+  'For every preserved clothing pixel, the RGB value and alpha edge must match Image 1; source-visible clothing pixels may only be copied.';
 const STANDALONE_GARMENT_SEMANTIC_FAILURE_COMMAND =
-  'A standalone catalog garment, floating empty shirt, symmetrical product render, or checkerboard preview is a semantic rejection.';
+  'Any output containing pixels unavailable at the same source coordinates is a semantic rejection.';
 const NO_INPAINT_BEHIND_BODY_COMMAND =
-  'Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.';
+  'Unavailable same-coordinate areas remain transparent after subject removal.';
 const TRANSPARENT_HOLE_OUTPUT_COMMAND =
-  'For neck holes, sleeve holes, armholes, and body-occluded gaps, output transparent alpha, not fabric.';
+  'Removed-subject and non-target gaps use transparent alpha only.';
 const BACKSIDE_STRUCTURE_HARD_FAILURE_COMMAND =
-  'Back neckline, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, and reverse-side fabric are hard semantic failures.';
+  'Any non-source pixel in unavailable same-coordinate areas is a hard semantic failure.';
 const BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND =
-  'Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.';
+  'Body-removal areas must stay transparent unless already occupied by valid same-coordinate source pixels.';
 const NO_NEW_GARMENT_PIXELS_COMMAND =
-  'No newly generated garment pixels are allowed; do not redraw, repaint, resize, rotate, re-pose, recolor, smooth, stylize, complete, reinterpret, or change the clothing structure.';
+  'Source pixels must not change color, size, rotation, pose, style, structure, or coordinates.';
 const SOURCE_PIXEL_CUTOUT_ONLY_COMMAND =
-  'Do not output a complete wearable garment after removing the character; output only a pixel cutout of the currently visible clothing fragments from the source pose.';
+  'Output only a pixel cutout of the currently visible clothing fragments from the source pose.';
 const ONLY_REMOVE_PIXELS_COMMAND =
-  'Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.';
+  'Output may contain only pixels copied from Image 1 at identical coordinates.';
 const SPARSE_SOURCE_FRAGMENT_FINAL_COMMAND =
-  'Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment.';
+  'Unavailable areas must remain transparent alpha.';
 const OPENING_BACKSIDE_REJECTION_COMMAND =
-  'If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject.';
+  'If any gap would need pixels unavailable at the same source coordinates, leave transparent alpha or reject.';
 const SAME_COORDINATE_PIXEL_COPY_COMMAND =
   'Every non-transparent output pixel must be sampled from the same coordinate of the source image. If a pixel cannot be copied exactly from the source image, make it transparent or reject with source-edit-not-supported.';
 const TRANSPARENT_OPENING_CUTOUT_COMMAND =
-  'All collar openings, sleeve openings, armholes, and neckline gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those openings.';
+  'All removed-subject and non-target gaps must stay transparent alpha cutouts where the character was removed; runtime body art must show through those gaps.';
 const NO_REVERSE_SIDE_OPENING_COMMAND =
-  'In every opening, never draw rear collar rims, rear sleeve rims, inner cuff ellipses, or reverse-side fabric visible through those openings; also no inner collar walls or underside cloth.';
+  'In every gap, never draw non-source pixels or source-free structure.';
 const SOURCE_IMAGE_MISMATCH_COMMAND =
   'If Image 1 is not pose-matched or does not already contain visible clothing pixels for this slot, stop with rejection status source-image-mismatch and produce no image. No replacement source may be created inside this garment extraction task.';
 const SOURCE_MISMATCH_FIT_REJECTION_NOTE =
-  'If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, sleeve direction, hem direction, or garment proportions.';
+  'If the full-outfit source image does not already match this pose action and garment proportion, source-image-mismatch must reject instead of fixing pose action, garment edge direction, or garment proportions.';
 const SOURCE_POSE_GEOMETRY_MISMATCH_RETRY_NOTE =
   'Source map pose geometry check failed for this full-outfit source; reject with source-image-mismatch and regenerate a pose-matched full-outfit source before source-pixel extraction.';
 const SAFE_BATCH_ID_PATTERN = /^[A-Za-z0-9-]+$/u;
@@ -157,7 +159,7 @@ const SLOT_FIT_MASK_IDS = {
 };
 
 const RETRY_NOTES_BY_ERROR_CODE = {
-  'bbox-outside-pose-fit': 'If source-visible target pixels fall outside the current slot bounds for this pose, reject as source-image-mismatch; do not tighten, shift, crop, resize, repaint, or CSS-repair the silhouette.',
+  'bbox-outside-pose-fit': 'If source-visible target pixels fall outside the current slot bounds for this pose, reject as source-image-mismatch; source pixels may not be shifted, cropped, resized, recolored, or remapped.',
   'bbox-touches-canvas-edge': 'Keep generous transparent padding around the canvas edges; do not touch or crop at any edge.',
   'canvas-size-mismatch': 'The extracted source-edit output must remain a native exact 1024x1024 full-canvas transparent PNG; do not resize, crop, pad, or re-sample after output.',
   'corner-alpha-visible': 'All four 16x16 corner samples must remain fully transparent with alpha 0.',
@@ -171,58 +173,50 @@ const RETRY_NOTES_BY_ERROR_CODE = {
 
 const SLOT_NEGATIVE_PROMPT_CONTRACTS = {
   top: [
-    'no shorts',
-    'no bottom',
-    'no pants',
-    'no skirt',
-    'no legwear',
-    'no socks',
-    'no shoes',
-    'no lower-body garment pixels',
+    'shorts',
+    'bottom garment',
+    'pants',
+    'skirt',
+    'legwear',
+    'socks',
+    'shoes',
+    'lower-body garment pixels',
   ],
 };
 const EXTRACTION_NEGATIVE_PROMPT_TERMS = [
-  'no standalone clothing',
-  'no empty shirt',
-  'no catalog clothing',
-  'no complete wearable garment after subject removal',
-  'no product-ready empty garment',
-  'no empty wearable shirt',
-  'no symmetrical product render',
-  'no product mockup',
-  'no pose-match draft',
-  'no completed clothing',
-  'no generated replacement clothing',
-  'no source pixel mismatch',
-  'no back collar',
-  'no back neckline',
-  'no back sleeve openings',
-  'no back sleeve opening',
-  'no rear collar rim',
-  'no rear sleeve rim',
-  'no rear sleeve cuff',
-  'no sleeve tube interior',
-  'no inner cuff ellipse',
-  'no inner collar wall',
-  'no inpainted collar interior',
-  'no underside cloth',
-  'no reverse-side fabric',
-  'no garment backside',
-  'no non-source pixel addition',
-  'no hidden garment reconstruction',
-  'no inferred clothing backside',
-  'no hallucinated cloth behind body',
-  'no invented occluded fabric',
-  'no inpainted garment holes',
-  'no filled occlusion holes',
-  'no checkerboard preview',
+  'invalid output',
+  'body',
+  'face',
+  'skin',
+  'background',
+  'text',
+  'watermark',
+  'crop',
+  'resize',
+  'coordinate shift',
+  'non-source pixels',
+  'changed source pixels',
+  'opaque background',
+  'preview frame',
+  'checkerboard preview',
+  'extra props',
+  'changed pose',
+  'changed camera angle',
+  'changed perspective',
+  'non-target slot pixels',
+  'full character silhouette',
+  'shadow',
+  'blur',
+  'jagged alpha',
+  'layout assumptions',
+  'source pixel mismatch',
 ];
 
 const ITEM_STYLE_CONTRACTS = {
   'retro-gym-sport': [
     'Item identity contract: white short-sleeve retro gym ringer T-shirt only; preserve the source-visible dark navy collar, sleeve cuffs, raglan seam lines, and garment shading.',
-    'The full-outfit source image remains the color and pixel authority; do not recolor navy trim to red, do not invent a different gym shirt, and do not override source-visible garment pixels with written color guesses.',
-    'Do not generate sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
+    'The full-outfit source image remains the color and pixel authority; navy trim and source-visible pixels must remain unchanged.',
+    'Invalid item output: sailor collar, long sleeves, hoodie, scarf, jacket, shorts, bloomers, socks, shoes, or a full sport outfit.',
   ],
 };
 const ITEM_FULL_OUTFIT_REFERENCE_IDS = {
@@ -1028,11 +1022,13 @@ function createItemStyleContractText(itemId) {
 function createDirectVisibleExtractionPromptText({ itemId, slot }) {
   return [
     'Visible worn garment extraction workflow:',
-    'Direct visible garment extraction from Image 1 only; Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.',
+    'Direct visible garment extraction from Image 1 only; output may contain only pixels copied from Image 1 at identical coordinates.',
     'Direct source image edit the full-outfit source image for this exact pose; reject source-image-mismatch if Image 1 lacks pose-matched visible clothing pixels for this slot.',
-    'Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it.',
-    'Do not create a standalone garment, empty clothing product, catalog item, pose-match draft, or replacement full-outfit source.',
-    'Do not draw or infer hidden back collar, back sleeve openings, sleeve interiors, backside fabric, or occluded cloth; keep them transparent or reject.',
+    MASK_AND_COPY_ONLY_COMMAND,
+    NO_INPAINT_BEHIND_BODY_COMMAND,
+    'A replacement full-outfit source cannot be created inside this extraction task.',
+    'Unavailable same-coordinate areas remain transparent or reject.',
+    BODY_REMOVAL_OPENING_TRANSPARENCY_COMMAND,
   ].join('\n');
 }
 
@@ -1067,7 +1063,7 @@ function createReferenceImages({ itemId, outputPaths, sourceImagePaths, slot, so
           inputRole: 'source-image-edit-input',
           maskPolicy: 'mask only character subject pixels, non-target wardrobe slots, background, preview frame, and shadows',
           preservePolicy: 'preserve every clothing pixel already visible in Image 1 unchanged in the original canvas coordinate',
-          occlusionPolicy: 'removed-subject occlusion holes must remain transparent instead of being filled with guessed garment fabric',
+          occlusionPolicy: 'removed-subject transparent alpha areas must remain transparent unless same-coordinate source pixels are valid',
           mustPreserveVisiblePixels: true,
           rejectIfPoseMismatched: true,
           extractionRole: 'image-edit-visible-garment-only',
@@ -1101,11 +1097,11 @@ function normalizePositivePromptForExtraction(positivePrompt) {
   const normalizedPrompt = normalizeExtractionPromptText(positivePrompt)
     .replace(
       /Regenerate the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
-      'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
+      'Use validation anchors only as rejection checks; source pixels may not be shifted, cropped, resized, recolored, or remapped.',
     )
     .replace(
       /Extract the current pose from the template; do not CSS-shift, crop, resize, pad, repaint body pixels, or reuse a different pose\./gu,
-      'Use the target pose template only as a geometry check; do not CSS-shift, crop, resize, pad, repaint body pixels, recolor source-visible garment trim, or reuse a different pose.',
+      'Use validation anchors only as rejection checks; source pixels may not be shifted, cropped, resized, recolored, or remapped.',
     );
   const retainedLines = normalizedPrompt
     .split('\n')

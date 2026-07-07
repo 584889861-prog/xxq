@@ -17,6 +17,8 @@
     "test:ci-scripts": "node --test scripts/ci/*.test.mjs",
     "test:companion-wardrobe-assets": "node --test scripts/companion-wardrobe/validate-companion-wardrobe-assets.test.mjs",
     "test:companion-wardrobe-imagegen": "python scripts/companion-wardrobe/validate-imagegen-wardrobe-layers.py",
+    "companion:dressup:readiness": "node scripts/companion-wardrobe/validate-companion-production-readiness.mjs --out docs/superpowers/audits/companion-dressup-production-readiness-current.json",
+    "companion:dressup:production-ready": "node scripts/companion-wardrobe/validate-companion-production-readiness.mjs --out docs/superpowers/audits/companion-dressup-production-readiness-current.json --require-all-ready",
     "dev:server": "npm run dev -w apps/server",
     "dev:server:log": "node scripts/run-with-log.mjs dev-server npm run dev:server",
     "dev:server:qa": "npm run dev:qa -w apps/server",

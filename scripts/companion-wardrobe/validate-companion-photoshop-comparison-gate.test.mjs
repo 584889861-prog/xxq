@@ -39,6 +39,36 @@ test('passes when pass evidence points at a complete Photoshop pass decision', a
   });
 });
 
+test('passes when pass evidence points at a complete Photoshop source-pixel validation', async () => {
+  const { validateCompanionPhotoshopComparisonGate } = await loadGateModule();
+  const projectRoot = await createTemporaryProjectRoot();
+  const sourcePixelValidationFixture = await writePhotoshopSourcePixelValidationFixture({
+    projectRoot,
+    batchId: 'legwear-white-sport-socks-v002',
+    itemId: 'white-sport-socks',
+    slot: 'legwear',
+  });
+  const evidencePath = await writeEvidenceFixture({
+    projectRoot,
+    items: [
+      {
+        itemId: 'white-sport-socks',
+        finalDecision: 'pass',
+        photoshopSourcePixelValidationPath: sourcePixelValidationFixture.validationRelativePath,
+      },
+    ],
+  });
+
+  const report = await validateCompanionPhotoshopComparisonGate({ evidencePath, projectRoot });
+
+  assert.deepEqual(report, {
+    status: 'pass',
+    checkedPassItemCount: 1,
+    violationCount: 0,
+    violations: [],
+  });
+});
+
 test('fails pass evidence without a Photoshop decision path', async () => {
   const { validateCompanionPhotoshopComparisonGate } = await loadGateModule();
   const projectRoot = await createTemporaryProjectRoot();
@@ -252,6 +282,44 @@ async function writePhotoshopDecisionFixture({
   return {
     decisionPath,
     decisionRelativePath: toProjectRelativePath(projectRoot, decisionPath),
+  };
+}
+
+async function writePhotoshopSourcePixelValidationFixture({
+  batchId,
+  itemId,
+  projectRoot,
+  slot,
+}) {
+  const validationDirectory = path.join(
+    projectRoot,
+    'docs',
+    'superpowers',
+    'audits',
+    'photoshop-source-pixel-workbench',
+    batchId,
+  );
+  const validationPath = path.join(validationDirectory, 'photoshop-source-pixel-validation.json');
+
+  await writeJsonFile(validationPath, {
+    status: 'pass',
+    itemId,
+    slot,
+    photoshopResultStatus: 'pass',
+    taskCount: REQUIRED_POSES.length,
+    errors: [],
+    poseReports: REQUIRED_POSES.map((pose) => ({
+      pose,
+      sourcePixelStatus: 'pass',
+      visibleLayerMatchStatus: 'pass',
+      sourcePixelErrors: [],
+      visibleLayerErrors: [],
+    })),
+  });
+
+  return {
+    validationPath,
+    validationRelativePath: toProjectRelativePath(projectRoot, validationPath),
   };
 }
 

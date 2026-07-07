@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,7 @@ import { readPngRgbaPixels } from './verify-companion-wardrobe-fit.mjs';
 
 const execFileAsync = promisify(execFile);
 const SCRIPT_PATH = fileURLToPath(new URL('./create-companion-source-pixel-extraction-batch.mjs', import.meta.url));
+const PROJECT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..', '..');
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const PNG_COLOR_TYPE_TRUECOLOR_ALPHA = 6;
@@ -84,6 +85,57 @@ test('fails an otherwise clean source-pixel extraction when the review decision 
   assert.deepEqual(savedSummary.outputLayers, summary.outputLayers);
 });
 
+test('removes tiny isolated connected fragments when the recipe sets a minimum component size', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-components-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-components');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      includeTinyIsolatedShirtFragment: true,
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'top-school-shirt-components',
+    slot: 'top',
+    itemId: 'school-shirt',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/top-school-shirt-components',
+    profile: null,
+    minimumConnectedComponentAlphaPixels: 32,
+    includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.fitResult.status, 'pass');
+  assert.equal(summary.semanticGate.status, 'pass');
+  assert.equal(summary.sourcePixelDeletionGate.status, 'pass');
+  assert.equal(summary.reviewGate.status, 'fail');
+
+  for (const pose of REQUIRED_POSES) {
+    const poseOutputPath = path.join(outputDirectory, 'layers', `q-companion-${pose}.png`);
+    const poseReportPath = path.join(outputDirectory, 'reports', `q-companion-${pose}.json`);
+    const poseOutput = await readPngRgbaPixels(poseOutputPath);
+    const poseReport = JSON.parse(await readFile(poseReportPath, 'utf8'));
+
+    assert.equal(poseReport.minimumConnectedComponentAlphaPixels, 32);
+    assert.equal(poseReport.removedSmallConnectedComponentAlphaPixels, 25);
+    assert.deepEqual(readPixelRgba(poseOutput, 366, 316), [0, 0, 0, 0]);
+    assert.deepEqual(readPixelRgba(poseOutput, 400, 340), [250, 250, 250, 255]);
+  }
+});
+
 test('passes only after a source-pixel extraction has a complete approved review decision', async () => {
   const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-approved-'));
   const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
@@ -113,6 +165,8 @@ test('passes only after a source-pixel extraction has a complete approved review
     productionCopyAllowed: true,
     fitGateStatus: 'pass',
     semanticGateStatus: 'pass',
+    sourcePixelDeletionGateStatus: 'pass',
+    sourcePixelAnchorCoverageGateStatus: 'pass',
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/top-school-shirt-approved/contact-sheet.png',
     semanticChecks: {
@@ -155,7 +209,186 @@ test('passes only after a source-pixel extraction has a complete approved review
   assert.equal(summary.semanticGate.status, 'pass');
   assert.equal(summary.reviewGate.status, 'pass');
   assert.equal(summary.reviewGate.reviewPath, 'audits/top-school-shirt-approved/source-pixel-extraction-review.json');
+  assert.equal(summary.sourcePixelDeletionGate.status, 'pass');
+  assert.equal(summary.sourcePixelDeletionGate.mismatchedPixelCount, 0);
+  assert.equal(summary.sourcePixelDeletionGate.visibleWhereSourceTransparentPixelCount, 0);
   assert.equal(summary.productionCopyAllowed, true);
+});
+
+test('fails an approved-looking source-pixel extraction when output pixels are repainted', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-repainted-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-repainted');
+  const temporaryExtractorDirectory = await mkdtemp(path.join(PROJECT_ROOT, '.tmp-companion-repainting-extractor-'));
+  const extractorPath = path.join(temporaryExtractorDirectory, 'repainting-extractor.py');
+
+  try {
+    await createManifestFixture(temporaryProjectRoot);
+    await createRepaintingExtractorFixture(extractorPath);
+
+    for (const pose of REQUIRED_POSES) {
+      await createSourceFixture({
+        filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      });
+    }
+
+    await mkdir(outputDirectory, { recursive: true });
+    await writeFile(
+      path.join(outputDirectory, 'contact-sheet.png'),
+      createPngBuffer({
+        width: 1,
+        height: 1,
+        pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+      }),
+    );
+    await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+      schemaVersion: 1,
+      batchId: 'top-school-shirt-repainted',
+      status: 'approved-for-production-copy',
+      productionCopyAllowed: true,
+      fitGateStatus: 'pass',
+      semanticGateStatus: 'pass',
+      sourcePixelDeletionGateStatus: 'pass',
+      sourcePixelAnchorCoverageGateStatus: 'pass',
+      checkedPoses: REQUIRED_POSES,
+      reviewedContactSheetPath: 'audits/top-school-shirt-repainted/contact-sheet.png',
+      semanticChecks: {
+        sourceVisibleFragmentsOnly: 'pass',
+        noNonSourcePixelAddition: 'pass',
+        frontFacingTop: 'pass',
+        noBackNecklineVisible: 'pass',
+        noBackCollarVisible: 'pass',
+        noRearSleeveOpeningVisible: 'pass',
+        noBackSleeveCuffVisible: 'pass',
+        noGarmentBacksideCompletion: 'pass',
+        transparentOpeningCutouts: 'pass',
+        noInpaintedOpeningFabric: 'pass',
+        noSkinRemnants: 'pass',
+        noBottomSlotContamination: 'pass',
+      },
+      blockingFindings: [],
+    });
+    await writeJsonFixture(recipePath, {
+      schemaVersion: 1,
+      batchId: 'top-school-shirt-repainted',
+      slot: 'top',
+      itemId: 'school-shirt',
+      partRole: 'base',
+      sourcePattern: 'sources/q-companion-{pose}.png',
+      outputDirectory: 'audits/top-school-shirt-repainted',
+      profile: null,
+      includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+      excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+      allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+    });
+
+    const summary = await runCompanionSourcePixelExtractionBatch({
+      projectRoot: temporaryProjectRoot,
+      recipePath,
+      extractorPath,
+    });
+
+    assert.equal(summary.status, 'fail');
+    assert.equal(summary.fitResult.status, 'pass');
+    assert.equal(summary.semanticGate.status, 'pass');
+    assert.equal(summary.sourcePixelDeletionGate.status, 'fail');
+    assert.equal(summary.sourcePixelDeletionGate.mismatchedPixelCount, REQUIRED_POSES.length);
+    assert.equal(summary.sourcePixelDeletionGate.errors[0].code, 'source-pixel-rgba-mismatch');
+    assert.equal(summary.reviewGate.status, 'fail');
+    assert.equal(summary.reviewGate.errors[0].code, 'source-pixel-review-deletion-gate-mismatch');
+    assert.equal(summary.productionCopyAllowed, false);
+  } finally {
+    await rm(temporaryExtractorDirectory, { recursive: true, force: true });
+  }
+});
+
+test('fails an approved-looking source-pixel extraction when transparent openings are filled with generated pixels', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-filled-opening-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'top-school-shirt-filled-opening');
+  const temporaryExtractorDirectory = await mkdtemp(path.join(PROJECT_ROOT, '.tmp-companion-filled-opening-extractor-'));
+  const extractorPath = path.join(temporaryExtractorDirectory, 'filled-opening-extractor.py');
+
+  try {
+    await createManifestFixture(temporaryProjectRoot);
+    await createTransparentOpeningFillExtractorFixture(extractorPath);
+
+    for (const pose of REQUIRED_POSES) {
+      await createSourceFixture({
+        filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      });
+    }
+
+    await mkdir(outputDirectory, { recursive: true });
+    await writeFile(
+      path.join(outputDirectory, 'contact-sheet.png'),
+      createPngBuffer({
+        width: 1,
+        height: 1,
+        pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+      }),
+    );
+    await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+      schemaVersion: 1,
+      batchId: 'top-school-shirt-filled-opening',
+      status: 'approved-for-production-copy',
+      productionCopyAllowed: true,
+      fitGateStatus: 'pass',
+      semanticGateStatus: 'pass',
+      sourcePixelDeletionGateStatus: 'pass',
+      sourcePixelAnchorCoverageGateStatus: 'pass',
+      checkedPoses: REQUIRED_POSES,
+      reviewedContactSheetPath: 'audits/top-school-shirt-filled-opening/contact-sheet.png',
+      semanticChecks: {
+        sourceVisibleFragmentsOnly: 'pass',
+        noNonSourcePixelAddition: 'pass',
+        frontFacingTop: 'pass',
+        noBackNecklineVisible: 'pass',
+        noBackCollarVisible: 'pass',
+        noRearSleeveOpeningVisible: 'pass',
+        noBackSleeveCuffVisible: 'pass',
+        noGarmentBacksideCompletion: 'pass',
+        transparentOpeningCutouts: 'pass',
+        noInpaintedOpeningFabric: 'pass',
+        noSkinRemnants: 'pass',
+        noBottomSlotContamination: 'pass',
+      },
+      blockingFindings: [],
+    });
+    await writeJsonFixture(recipePath, {
+      schemaVersion: 1,
+      batchId: 'top-school-shirt-filled-opening',
+      slot: 'top',
+      itemId: 'school-shirt',
+      partRole: 'base',
+      sourcePattern: 'sources/q-companion-{pose}.png',
+      outputDirectory: 'audits/top-school-shirt-filled-opening',
+      profile: null,
+      includeRgbRanges: ['white-shirt:240,255,240,255,240,255'],
+      excludeRgbRanges: ['skin:220,255,145,220,105,190'],
+      allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '360,310,660,650'])),
+    });
+
+    const summary = await runCompanionSourcePixelExtractionBatch({
+      projectRoot: temporaryProjectRoot,
+      recipePath,
+      extractorPath,
+    });
+
+    assert.equal(summary.status, 'fail');
+    assert.equal(summary.sourcePixelDeletionGate.status, 'fail');
+    assert.equal(summary.sourcePixelDeletionGate.visibleWhereSourceTransparentPixelCount, REQUIRED_POSES.length);
+    assert.deepEqual(summary.sourcePixelDeletionGate.semanticErrorCodes, [
+      'source-pixel-preservation-failed',
+      'non-source-pixels-generated',
+      'transparent-opening-filled',
+    ]);
+    assert.equal(summary.sourcePixelDeletionGate.errors[0].code, 'candidate-visible-where-source-transparent');
+    assert.equal(summary.reviewGate.errors[0].code, 'source-pixel-review-deletion-gate-mismatch');
+    assert.equal(summary.productionCopyAllowed, false);
+  } finally {
+    await rm(temporaryExtractorDirectory, { recursive: true, force: true });
+  }
 });
 
 test('fails a top source-pixel review that does not explicitly approve transparent garment openings', async () => {
@@ -187,6 +420,8 @@ test('fails a top source-pixel review that does not explicitly approve transpare
     productionCopyAllowed: true,
     fitGateStatus: 'pass',
     semanticGateStatus: 'pass',
+    sourcePixelDeletionGateStatus: 'pass',
+    sourcePixelAnchorCoverageGateStatus: 'pass',
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/top-school-shirt-openings/contact-sheet.png',
     semanticChecks: {
@@ -269,6 +504,8 @@ test('uses recipe-specific review semantic checks for non-top source-pixel extra
     productionCopyAllowed: true,
     fitGateStatus: 'pass',
     semanticGateStatus: 'pass',
+    sourcePixelDeletionGateStatus: 'pass',
+    sourcePixelAnchorCoverageGateStatus: 'pass',
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/shoes-white-sneakers-approved/contact-sheet.png',
     semanticChecks: {
@@ -504,6 +741,85 @@ test('keeps dark garment line pixels only inside include rgb range bboxes', asyn
   assert.equal(idleLayerPixels.rgba[outsideBodyLinePixelOffset + 3], 0);
 });
 
+test('passes per-pose include and exclude polygons from recipe to the extractor', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-polygon-batch-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'headwear-yellow-cloche.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'headwear-yellow-cloche');
+  const includePolygonByPose = Object.fromEntries(
+    REQUIRED_POSES.map((pose) => [
+      pose,
+      ['460,140 560,140 560,230 460,230'],
+    ]),
+  );
+  const excludePolygonByPose = Object.fromEntries(
+    REQUIRED_POSES.map((pose) => [
+      pose,
+      ['510,180 535,180 535,205 510,205'],
+    ]),
+  );
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createHeadwearSourceFixtureWithPolygonTargets({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+    });
+  }
+
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'headwear-yellow-cloche',
+    slot: 'headwear',
+    itemId: 'yellow-cloche',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/headwear-yellow-cloche',
+    profile: null,
+    includeRgbRanges: ['yellow-cloche:230,255,180,225,40,110'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '430,120,760,300'])),
+    includePolygons: includePolygonByPose,
+    excludePolygons: excludePolygonByPose,
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  const idleReport = JSON.parse(
+    await readFile(path.join(outputDirectory, 'reports', 'q-companion-idle.json'), 'utf8'),
+  );
+  const idleLayerPixels = await readPngRgbaPixels(path.join(outputDirectory, 'layers', 'q-companion-idle.png'));
+  const keptHatPixelOffset = (170 * CANVAS_SIZE + 500) * PNG_CHANNEL_COUNT;
+  const excludedHatPixelOffset = (190 * CANVAS_SIZE + 520) * PNG_CHANNEL_COUNT;
+  const outsideHatPixelOffset = (250 * CANVAS_SIZE + 700) * PNG_CHANNEL_COUNT;
+
+  assert.equal(summary.status, 'fail');
+  assert.deepEqual(idleReport.includePolygons, [
+    {
+      points: [
+        { x: 460, y: 140 },
+        { x: 560, y: 140 },
+        { x: 560, y: 230 },
+        { x: 460, y: 230 },
+      ],
+    },
+  ]);
+  assert.deepEqual(idleReport.excludePolygons, [
+    {
+      points: [
+        { x: 510, y: 180 },
+        { x: 535, y: 180 },
+        { x: 535, y: 205 },
+        { x: 510, y: 205 },
+      ],
+    },
+  ]);
+  assert.equal(idleLayerPixels.rgba[keptHatPixelOffset + 3], 255);
+  assert.equal(idleLayerPixels.rgba[excludedHatPixelOffset + 3], 0);
+  assert.equal(idleLayerPixels.rgba[outsideHatPixelOffset + 3], 0);
+});
+
 test('accepts a reviewed source-visible top fragment with an explicitly optional covered waist anchor', async () => {
   const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-fragment-'));
   const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-visible-fragment.json');
@@ -536,6 +852,7 @@ test('accepts a reviewed source-visible top fragment with an explicitly optional
     fitGateStatus: 'fail',
     sourceVisibleFragmentGateStatus: 'pass',
     semanticGateStatus: 'pass',
+    sourcePixelDeletionGateStatus: 'pass',
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/top-visible-fragment/contact-sheet.png',
     semanticChecks: {
@@ -592,6 +909,79 @@ test('accepts a reviewed source-visible top fragment with an explicitly optional
   assert.match(stdout, /"status": "source-visible-fragment-pass"/u);
 });
 
+test('rejects an approved-looking source-pixel extraction when required legwear anchors are missing', async () => {
+  const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-anchor-gate-'));
+  const recipePath = path.join(temporaryProjectRoot, 'recipes', 'legwear-left-only.json');
+  const outputDirectory = path.join(temporaryProjectRoot, 'audits', 'legwear-left-only');
+
+  await createManifestFixture(temporaryProjectRoot);
+
+  for (const pose of REQUIRED_POSES) {
+    await createLegwearSourceFixture({
+      filePath: path.join(temporaryProjectRoot, 'sources', `q-companion-${pose}.png`),
+      includeRightLeg: false,
+    });
+  }
+
+  await mkdir(outputDirectory, { recursive: true });
+  await writeFile(
+    path.join(outputDirectory, 'contact-sheet.png'),
+    createPngBuffer({
+      width: 1,
+      height: 1,
+      pixels: Buffer.alloc(PNG_CHANNEL_COUNT),
+    }),
+  );
+  await writeJsonFixture(path.join(outputDirectory, 'source-pixel-extraction-review.json'), {
+    schemaVersion: 1,
+    batchId: 'legwear-left-only',
+    status: 'approved-for-production-copy',
+    productionCopyAllowed: true,
+    fitGateStatus: 'fail',
+    semanticGateStatus: 'pass',
+    sourcePixelDeletionGateStatus: 'pass',
+    sourcePixelAnchorCoverageGateStatus: 'fail',
+    checkedPoses: REQUIRED_POSES,
+    reviewedContactSheetPath: 'audits/legwear-left-only/contact-sheet.png',
+    semanticChecks: {
+      noSkinRemnants: 'pass',
+      noNonTargetSlotContamination: 'pass',
+    },
+    blockingFindings: [],
+  });
+  await writeJsonFixture(recipePath, {
+    schemaVersion: 1,
+    batchId: 'legwear-left-only',
+    slot: 'legwear',
+    itemId: 'left-only-pantyhose',
+    partRole: 'base',
+    sourcePattern: 'sources/q-companion-{pose}.png',
+    outputDirectory: 'audits/legwear-left-only',
+    profile: null,
+    includeRgbRanges: ['white-legwear:240,255,240,255,240,255'],
+    allowedBBoxes: Object.fromEntries(REQUIRED_POSES.map((pose) => [pose, '410,800,475,930'])),
+  });
+
+  const summary = await runCompanionSourcePixelExtractionBatch({
+    projectRoot: temporaryProjectRoot,
+    recipePath,
+  });
+
+  assert.equal(summary.status, 'fail');
+  assert.equal(summary.fitResult.status, 'fail');
+  assert.equal(summary.sourcePixelDeletionGate.status, 'pass');
+  assert.equal(summary.sourcePixelAnchorCoverageGate.status, 'fail');
+  assert.equal(summary.sourcePixelAnchorCoverageGate.missingAnchorCount, REQUIRED_POSES.length);
+  assert.equal(summary.sourcePixelAnchorCoverageGate.errors[0].code, 'source-pixel-source-anchor-missing');
+  assert.equal(summary.sourcePixelAnchorCoverageGate.errors[0].anchorName, 'ankleRight');
+  assert.equal(summary.reviewGate.status, 'fail');
+  assert.equal(
+    summary.reviewGate.errors.some((error) => error.code === 'source-pixel-review-anchor-coverage-gate-mismatch'),
+    true,
+  );
+  assert.equal(summary.productionCopyAllowed, false);
+});
+
 test('fails an approved review decision when the reviewed contact sheet file is missing', async () => {
   const temporaryProjectRoot = await mkdtemp(path.join(tmpdir(), 'companion-source-pixel-batch-missing-contact-'));
   const recipePath = path.join(temporaryProjectRoot, 'recipes', 'top-school-shirt.json');
@@ -612,6 +1002,8 @@ test('fails an approved review decision when the reviewed contact sheet file is 
     productionCopyAllowed: true,
     fitGateStatus: 'pass',
     semanticGateStatus: 'pass',
+    sourcePixelDeletionGateStatus: 'pass',
+    sourcePixelAnchorCoverageGateStatus: 'pass',
     checkedPoses: REQUIRED_POSES,
     reviewedContactSheetPath: 'audits/top-school-shirt-missing-contact/contact-sheet.png',
     semanticChecks: {
@@ -840,6 +1232,7 @@ async function createSourceFixture({
   filePath,
   includeBottomContamination = false,
   includeSkinLeak = false,
+  includeTinyIsolatedShirtFragment = false,
   shirtRgba = [250, 250, 250, 255],
   shirtBottomExclusive = 620,
 }) {
@@ -865,6 +1258,17 @@ async function createSourceFixture({
     });
   }
 
+  if (includeTinyIsolatedShirtFragment) {
+    fillRectangle({
+      pixels,
+      left: 365,
+      top: 315,
+      rightExclusive: 370,
+      bottomExclusive: 320,
+      rgba: shirtRgba,
+    });
+  }
+
   if (includeBottomContamination) {
     fillRectangle({
       pixels,
@@ -882,6 +1286,62 @@ async function createSourceFixture({
     height: CANVAS_SIZE,
     pixels,
   }));
+}
+
+async function createRepaintingExtractorFixture(filePath) {
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, [
+    'import argparse',
+    'import json',
+    'from pathlib import Path',
+    'from PIL import Image',
+    '',
+    'parser = argparse.ArgumentParser()',
+    'parser.add_argument("--source", required=True)',
+    'parser.add_argument("--out", required=True)',
+    'parser.add_argument("--report-path", required=True)',
+    'args, _ = parser.parse_known_args()',
+    '',
+    'source_image = Image.open(args.source).convert("RGBA")',
+    'source_image.putpixel((400, 340), (245, 245, 245, 255))',
+    'Path(args.out).parent.mkdir(parents=True, exist_ok=True)',
+    'source_image.save(args.out)',
+    'Path(args.report_path).parent.mkdir(parents=True, exist_ok=True)',
+    'Path(args.report_path).write_text(json.dumps({',
+    '    "sourcePixelPreserving": False,',
+    '    "productionCopyAllowed": False,',
+    '    "outputPath": args.out,',
+    '}), encoding="utf8")',
+    '',
+  ].join('\n'), 'utf8');
+}
+
+async function createTransparentOpeningFillExtractorFixture(filePath) {
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, [
+    'import argparse',
+    'import json',
+    'from pathlib import Path',
+    'from PIL import Image',
+    '',
+    'parser = argparse.ArgumentParser()',
+    'parser.add_argument("--source", required=True)',
+    'parser.add_argument("--out", required=True)',
+    'parser.add_argument("--report-path", required=True)',
+    'args, _ = parser.parse_known_args()',
+    '',
+    'source_image = Image.open(args.source).convert("RGBA")',
+    'source_image.putpixel((370, 320), (250, 250, 250, 255))',
+    'Path(args.out).parent.mkdir(parents=True, exist_ok=True)',
+    'source_image.save(args.out)',
+    'Path(args.report_path).parent.mkdir(parents=True, exist_ok=True)',
+    'Path(args.report_path).write_text(json.dumps({',
+    '    "sourcePixelPreserving": False,',
+    '    "productionCopyAllowed": False,',
+    '    "outputPath": args.out,',
+    '}), encoding="utf8")',
+    '',
+  ].join('\n'), 'utf8');
 }
 
 async function createShoesSourceFixture({
@@ -905,6 +1365,41 @@ async function createShoesSourceFixture({
     bottomExclusive: 948,
     rgba: [246, 246, 246, 255],
   });
+
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, createPngBuffer({
+    width: CANVAS_SIZE,
+    height: CANVAS_SIZE,
+    pixels,
+  }));
+}
+
+async function createLegwearSourceFixture({
+  filePath,
+  includeRightLeg = true,
+}) {
+  const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
+  const legwearWhite = [248, 248, 248, 255];
+
+  fillRectangle({
+    pixels,
+    left: 420,
+    top: 820,
+    rightExclusive: 468,
+    bottomExclusive: 932,
+    rgba: legwearWhite,
+  });
+
+  if (includeRightLeg) {
+    fillRectangle({
+      pixels,
+      left: 552,
+      top: 820,
+      rightExclusive: 600,
+      bottomExclusive: 932,
+      rgba: legwearWhite,
+    });
+  }
 
   await mkdir(path.dirname(filePath), { recursive: true });
   await writeFile(filePath, createPngBuffer({
@@ -1033,6 +1528,45 @@ async function createBottomSourceFixtureWithLineBBoxes({
   }));
 }
 
+async function createHeadwearSourceFixtureWithPolygonTargets({
+  filePath,
+}) {
+  const pixels = Buffer.alloc(CANVAS_SIZE * CANVAS_SIZE * PNG_CHANNEL_COUNT);
+  const yellowCloche = [242, 202, 80, 255];
+
+  fillRectangle({
+    pixels,
+    left: 500,
+    top: 170,
+    rightExclusive: 501,
+    bottomExclusive: 171,
+    rgba: yellowCloche,
+  });
+  fillRectangle({
+    pixels,
+    left: 520,
+    top: 190,
+    rightExclusive: 521,
+    bottomExclusive: 191,
+    rgba: yellowCloche,
+  });
+  fillRectangle({
+    pixels,
+    left: 700,
+    top: 250,
+    rightExclusive: 701,
+    bottomExclusive: 251,
+    rgba: yellowCloche,
+  });
+
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, createPngBuffer({
+    width: CANVAS_SIZE,
+    height: CANVAS_SIZE,
+    pixels,
+  }));
+}
+
 function fillRectangle({
   pixels,
   left,
@@ -1049,6 +1583,11 @@ function fillRectangle({
       }
     }
   }
+}
+
+function readPixelRgba(pngPixels, x, y) {
+  const pixelOffset = (y * pngPixels.width + x) * PNG_CHANNEL_COUNT;
+  return Array.from(pngPixels.rgba.subarray(pixelOffset, pixelOffset + PNG_CHANNEL_COUNT));
 }
 
 function createPngBuffer({ width, height, pixels }) {
