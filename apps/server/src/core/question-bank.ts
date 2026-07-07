@@ -1,6 +1,7 @@
 import path from 'node:path';
 import sanitizeHtml from 'sanitize-html';
 import { readProjectTextFile } from './project-files.js';
+import { QUESTION_TYPES } from './types.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import { QUESTION_BANK_CONSTANTS, QUESTION_TYPE_COUNTS } from '../constants.js';
 import type {
@@ -21,15 +22,6 @@ type RawQuestionImageWithField = RawQuestionImage & { field: string; publicPath?
 
 
 
-const QUESTION_TYPE_COUNT_ENTRIES = [
-  ['判断', QUESTION_TYPE_COUNTS.判断],
-  ['单选', QUESTION_TYPE_COUNTS.单选],
-  ['多选', QUESTION_TYPE_COUNTS.多选],
-  ['填空', QUESTION_TYPE_COUNTS.填空],
-  ['拖拽', QUESTION_TYPE_COUNTS.拖拽],
-  ['连线', QUESTION_TYPE_COUNTS.连线],
-] as const satisfies readonly (readonly [QuestionType, number])[];
-
 const DEFAULT_BANK_META = {
   sourceUrl: QUESTION_BANK_CONSTANTS.SOURCE_URL,
   examId: QUESTION_BANK_CONSTANTS.EXAM_ID,
@@ -37,7 +29,6 @@ const DEFAULT_BANK_META = {
   total: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
   typeCounts: QUESTION_TYPE_COUNTS,
 };
-const EXPECTED_QUESTION_COUNT = QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
 const QUESTION_IMAGE_FIELD = 'questionHtml';
 const ANSWER_IMAGE_FIELD = 'answerHtml';
 const EXPLANATION_IMAGE_FIELD = 'explanationHtml';
@@ -52,10 +43,10 @@ export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionB
   const questions = rawQuestionBank.questions.map((rawQuestion) => normalizeQuestion(rawQuestion));
   const typeCounts = countQuestionTypes(questions);
 
-  validateTypeCounts(typeCounts);
+  validateTypeCounts(typeCounts, rawQuestionBank.meta.typeCounts);
 
-  if (questions.length !== rawQuestionBank.meta.total || questions.length !== EXPECTED_QUESTION_COUNT) {
-    throw new Error(`Question bank total mismatch: expected ${EXPECTED_QUESTION_COUNT}, received ${questions.length}`);
+  if (questions.length !== rawQuestionBank.meta.total) {
+    throw new Error(`Question bank total mismatch: expected ${rawQuestionBank.meta.total}, received ${questions.length}`);
   }
 
   return {
@@ -378,8 +369,9 @@ function extractAnswerConstraint(questionText: string): string | null {
   return match?.[1]?.trim() ?? null;
 }
 
-function validateTypeCounts(typeCounts: Record<QuestionType, number>): void {
-  for (const [questionType, expectedCount] of QUESTION_TYPE_COUNT_ENTRIES) {
+function validateTypeCounts(typeCounts: Record<QuestionType, number>, expectedTypeCounts: Record<QuestionType, number>): void {
+  for (const questionType of QUESTION_TYPES) {
+    const expectedCount = expectedTypeCounts[questionType];
     const actualCount = getQuestionTypeCount(typeCounts, questionType);
     if (actualCount !== expectedCount) {
       throw new Error(`Question type count mismatch for ${questionType}: expected ${expectedCount}, received ${actualCount}`);

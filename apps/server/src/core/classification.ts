@@ -320,10 +320,16 @@ export function buildHeuristicClassification(questions: Question[]): QuestionCla
   });
 }
 
+interface ValidateClassificationCoverageOptions {
+  validateChapter?: boolean;
+}
+
 export function validateClassificationCoverage(
   questions: Pick<Question, 'questionNumber'>[],
-  classificationItems: QuestionClassification[]
+  classificationItems: QuestionClassification[],
+  options: ValidateClassificationCoverageOptions = {},
 ): void {
+  const shouldValidateChapter = options.validateChapter ?? true;
   const expectedQuestionNumbers = new Set(questions.map((question) => question.questionNumber));
   const seenQuestionNumbers = new Set<number>();
 
@@ -334,7 +340,7 @@ export function validateClassificationCoverage(
     if (seenQuestionNumbers.has(classificationItem.questionNumber)) {
       throw new Error(`classification duplicates question ${classificationItem.questionNumber}`);
     }
-    if (!CHAPTERS.includes(classificationItem.chapter as ChapterName)) {
+    if (shouldValidateChapter && !CHAPTERS.includes(classificationItem.chapter as ChapterName)) {
       throw new Error(`classification uses invalid chapter for question ${classificationItem.questionNumber}`);
     }
     if (classificationItem.knowledgePoint.trim().length === 0) {

@@ -67,6 +67,9 @@ export type PracticeRunMode = 'normal' | 'memorize' | 'speed';
 export type QuestionScope = (typeof QUESTION_SCOPE_VALUES)[number];
 export type PracticeLimitKey = 'defaultBatchSize' | 'wrongFavoriteMax' | 'cramPackMax' | 'maxBatchSize' | 'totalQuestions';
 
+export const DEFAULT_QUESTION_BANK_EXAM_ID = 1337;
+export const AI_TRAINER_QUESTION_BANK_EXAM_ID = 2026070501;
+
 export const QUESTION_TYPE_VALUES = ['判断', '单选', '多选', '填空', '拖拽', '连线'] as const;
 export type QuestionType = (typeof QUESTION_TYPE_VALUES)[number];
 export const PRACTICE_QUESTION_TYPE_ORDER = ['单选', '多选', '填空', '判断', '拖拽', '连线'] as const satisfies readonly QuestionType[];
@@ -110,6 +113,7 @@ export interface PracticeLaunchProfile {
   allowSkipMastered: boolean;
   runMode?: PracticeRunMode;
   requiresDifficulty?: boolean;
+  questionBankExamId?: number;
 }
 
 export const PRACTICE_LAUNCH_PROFILES = [
@@ -164,6 +168,17 @@ export const PRACTICE_LAUNCH_PROFILES = [
     defaultSkipMastered: false,
     allowSkipMastered: true,
     runMode: 'memorize',
+  },
+  {
+    key: 'practice-ai-trainer',
+    title: '人工智能题库',
+    description: '刷人工智能训练师初赛理论 500 题，适合切换到 AI 方向专项练习。',
+    mode: 'sequential',
+    defaultLimitKey: 'defaultBatchSize',
+    maxLimitKey: 'totalQuestions',
+    defaultSkipMastered: false,
+    allowSkipMastered: true,
+    questionBankExamId: AI_TRAINER_QUESTION_BANK_EXAM_ID,
   },
   {
     key: 'practice-cram-pack',
@@ -293,9 +308,18 @@ export interface LearningCenterResponse {
   sourceSummary: LearningCenterSourceSummary;
 }
 
+export interface PublicQuestionBankOption {
+  id: number;
+  examId: number;
+  title: string;
+  totalQuestions: number;
+  description: string;
+}
+
 export interface PublicAppConfig {
   practice: {
     totalQuestions: number;
+    questionBanks: readonly PublicQuestionBankOption[];
     defaultBatchSize: number;
     wrongFavoriteMax: number;
     cramPackMax: number;

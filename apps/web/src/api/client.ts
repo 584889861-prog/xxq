@@ -62,6 +62,7 @@ export interface QuestionState {
 
 export interface StudyQuestion {
   id: number;
+  questionBankExamId?: number;
   questionNumber: number;
   type: string;
   question: string;

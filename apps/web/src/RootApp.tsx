@@ -190,6 +190,7 @@ function RootAppContent() {
       config.title,
       {
         ...(config.extra ?? {}),
+        ...(config.questionBankExamId ? { questionBankExamId: config.questionBankExamId } : {}),
         limit: values.limit,
         skipMastered: values.skipMastered,
         ...(values.difficulty ? { difficulty: values.difficulty } : {}),
@@ -587,10 +588,15 @@ function createPracticeLaunchConfig(
   if (!launchProfile) {
     return null;
   }
+  const questionBankExamId = 'questionBankExamId' in launchProfile ? launchProfile.questionBankExamId : undefined;
+  const questionBankLimit = publicConfig?.practice.questionBanks
+    .find((questionBank) => questionBank.examId === questionBankExamId)
+    ?.totalQuestions;
   return {
     ...launchProfile,
+    questionBankExamId,
     defaultLimit: getPracticeLimitValue(launchProfile.defaultLimitKey, publicConfig),
-    maxLimit: getPracticeLimitValue(launchProfile.maxLimitKey, publicConfig),
+    maxLimit: questionBankLimit ?? getPracticeLimitValue(launchProfile.maxLimitKey, publicConfig),
     difficultyOptions: (categories?.difficulties ?? []).map((item) => ({
       value: item.difficulty,
       label: `${item.difficulty}（${item.questionCount}）`,

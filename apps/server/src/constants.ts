@@ -8,6 +8,30 @@ export const QUESTION_BANK_CONSTANTS = {
   BANK_TITLE: '安全HCIP_V4.0（H12-725）练习题（2025）',
 } as const;
 
+export const AI_TRAINER_QUESTION_BANK_CONSTANTS = {
+  TOTAL_QUESTIONS: 500,
+  EXAM_ID: 2026070501,
+  SOURCE_URL: 'local-pdf:人工智能训练师初赛理论500题库.pdf',
+  BANK_TITLE: '人工智能训练师初赛理论500题库',
+} as const;
+
+export const QUESTION_BANK_OPTIONS = [
+  {
+    id: 1,
+    examId: QUESTION_BANK_CONSTANTS.EXAM_ID,
+    title: QUESTION_BANK_CONSTANTS.BANK_TITLE,
+    totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
+    description: '保留原有 HCIP Security 刷题题库。',
+  },
+  {
+    id: 2,
+    examId: AI_TRAINER_QUESTION_BANK_CONSTANTS.EXAM_ID,
+    title: AI_TRAINER_QUESTION_BANK_CONSTANTS.BANK_TITLE,
+    totalQuestions: AI_TRAINER_QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
+    description: '从人工智能训练师初赛理论 PDF 解析生成。',
+  },
+] as const;
+
 /**
  * 题型数量统计
  */
@@ -18,6 +42,15 @@ export const QUESTION_TYPE_COUNTS = {
   '填空': 50,
   '拖拽': 31,
   '连线': 14,
+} as const;
+
+export const AI_TRAINER_QUESTION_TYPE_COUNTS = {
+  '判断': 130,
+  '单选': 300,
+  '多选': 70,
+  '填空': 0,
+  '拖拽': 0,
+  '连线': 0,
 } as const;
 
 export const QUESTION_TYPE_VALUES = ['判断', '单选', '多选', '填空', '拖拽', '连线'] as const;

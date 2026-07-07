@@ -5,7 +5,7 @@ import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import { createJsonCache } from '../infra/cache.js';
 import {
   buildLearningCenterResponse,
@@ -641,12 +641,21 @@ class MySqlRepository implements StudyRepository {
     const rows = questionTypes.length > 0
       ? await queryRows(
         this.pool,
-        `SELECT id FROM questions WHERE type IN (${questionTypes.map(() => '?').join(',')}) ORDER BY id ASC`,
-        questionTypes
+        `SELECT q.id
+         FROM questions q
+         JOIN question_banks b ON b.id = q.bank_id
+         WHERE b.exam_id = ? AND q.type IN (${questionTypes.map(() => '?').join(',')})
+         ORDER BY q.id ASC`,
+        [QUESTION_BANK_CONSTANTS.EXAM_ID, ...questionTypes]
       )
       : await queryRows(
         this.pool,
-        'SELECT id FROM questions ORDER BY id ASC'
+        `SELECT q.id
+         FROM questions q
+         JOIN question_banks b ON b.id = q.bank_id
+         WHERE b.exam_id = ?
+         ORDER BY q.id ASC`,
+        [QUESTION_BANK_CONSTANTS.EXAM_ID]
       );
     if (rows.length === 0) {
       throw new BadRequestError('当前题型范围没有可用题目');
@@ -1847,8 +1856,9 @@ class MySqlRepository implements StudyRepository {
     const filters = this.buildQuestionFilterParts(input);
     return queryRows(
       this.pool,
-      `SELECT q.*, c.name AS chapter_name, kp.name AS knowledge_point_name
+      `SELECT q.*, b.exam_id AS bank_exam_id, c.name AS chapter_name, kp.name AS knowledge_point_name
        FROM questions q
+       JOIN question_banks b ON b.id = q.bank_id
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
@@ -1873,6 +1883,7 @@ class MySqlRepository implements StudyRepository {
       this.pool,
       `SELECT q.id
        FROM questions q
+       JOIN question_banks b ON b.id = q.bank_id
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
@@ -1910,6 +1921,7 @@ class MySqlRepository implements StudyRepository {
       this.pool,
       `SELECT q.id
        FROM questions q
+       JOIN question_banks b ON b.id = q.bank_id
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
@@ -1932,6 +1944,11 @@ class MySqlRepository implements StudyRepository {
     if ('questionNumber' in input && input.questionNumber) {
       whereClauses.push('q.question_number = ?');
       params.push(input.questionNumber);
+    }
+    const questionBankExamId = input.questionBankExamId ?? QUESTION_BANK_CONSTANTS.EXAM_ID;
+    if (questionBankExamId) {
+      whereClauses.push('q.bank_id = (SELECT id FROM question_banks WHERE exam_id = ? LIMIT 1)');
+      params.push(questionBankExamId);
     }
     if (input.chapter) {
       whereClauses.push('c.name = ?');
@@ -2076,8 +2093,9 @@ class MySqlRepository implements StudyRepository {
     const placeholders = questionIds.map(() => '?').join(',');
     const rows = await queryRows(
       this.pool,
-      `SELECT q.*, c.name AS chapter_name, kp.name AS knowledge_point_name
+      `SELECT q.*, b.exam_id AS bank_exam_id, c.name AS chapter_name, kp.name AS knowledge_point_name
        FROM questions q
+       JOIN question_banks b ON b.id = q.bank_id
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        WHERE q.id IN (${placeholders})`,
@@ -2090,11 +2108,12 @@ class MySqlRepository implements StudyRepository {
   private async loadTodayReviewPlanCandidates(userId: number): Promise<ReviewPlanQuestionCandidate[]> {
     const rows = await queryRows(
       this.pool,
-      `SELECT q.*, c.name AS chapter_name, kp.name AS knowledge_point_name,
+      `SELECT q.*, b.exam_id AS bank_exam_id, c.name AS chapter_name, kp.name AS knowledge_point_name,
               COALESCE(answer_stats.total_wrong_count, 0) AS total_wrong_count,
               answer_stats.last_wrong_at,
               answer_stats.last_correct_at
        FROM questions q
+       JOIN question_banks b ON b.id = q.bank_id
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
@@ -2138,9 +2157,10 @@ class MySqlRepository implements StudyRepository {
 
     return questionRows.map((row) => {
       const questionId = Number(row.id);
-      return {
-        id: questionId,
-        questionNumber: Number(row.question_number),
+        return {
+          id: questionId,
+          questionBankExamId: Number(row.bank_exam_id ?? 0),
+          questionNumber: Number(row.question_number),
         type: String(row.type) as Question['type'],
         question: String(row.question_text),
         questionHtml: String(row.question_html),
@@ -3075,6 +3095,7 @@ function mapWrongReasonRecord(row: DbRow): WrongReasonRecord {
 function createWrongBookStudyQuestion(row: DbRow, tags: string[], state: QuestionState): StudyQuestion {
   return {
     id: Number(row.question_id),
+    questionBankExamId: Number(row.bank_exam_id ?? 0),
     questionNumber: Number(row.question_number),
     type: String(row.type) as Question['type'],
     question: String(row.question_text),

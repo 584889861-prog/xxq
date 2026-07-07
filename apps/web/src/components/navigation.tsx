@@ -97,6 +97,7 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
         priority: 'primary',
         mobile: { label: '练习', icon: <ReadOutlined /> },
       },
+      { key: 'practice-ai-trainer', label: '人工智能题库', icon: <RobotOutlined />, actionKey: 'practice-ai-trainer' },
       { key: 'practice-random', label: '乱序刷题', icon: <SwapOutlined />, actionKey: 'practice-random' },
       { key: 'practice-unattempted', label: '未做题', icon: <UnorderedListOutlined />, actionKey: 'practice-unattempted' },
       { key: 'practice-high-frequency', label: '高频题', icon: <ThunderboltOutlined />, actionKey: 'practice-high-frequency' },

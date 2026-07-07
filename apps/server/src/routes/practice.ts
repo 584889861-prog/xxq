@@ -17,6 +17,7 @@ export function createPracticeRouter(input: RouteDependencies) {
       userId: request.user.id,
       mode: body.mode as PracticeMode,
       limit: body.limit,
+      questionBankExamId: body.questionBankExamId,
       questionId: body.questionId,
       questionNumber: body.questionNumber,
       questionIds: body.questionIds,
