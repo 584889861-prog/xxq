@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "school-q-idle-built-in-full-outfit-v006",
+  "itemId": "school-q",
+  "pose": "idle",
+  "status": "rejected-production-candidate",
+  "finalDecision": "keep-as-proportion-reference-only",
+  "generatedAt": "2026-07-07T04:25:00Z",
+  "promptPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v006/used-prompt.txt",
+  "sourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v006/source-built-in-original.png",
+  "alphaPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v006/source-alpha.png",
+  "inspectionPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v006/source-output-inspection.json",
+  "positiveFindings": [
+    "body proportions are visibly less compressed than the rejected top-school-q-v006 source-pose candidates",
+    "front shirt collar and sleeve cuffs do not show rear neckline, rear sleeve cuff, or tube-like backside fabric",
+    "green background can be removed locally with usable alpha for review"
+  ],
+  "blockingFindings": [
+    {
+      "code": "generator-output-size-not-canonical",
+      "severity": "P0",
+      "detail": "built-in image_gen returned 1254x1254, not the required 1024x1024 full canvas; do not resize this into production"
+    },
+    {
+      "code": "single-pose-source-only",
+      "severity": "P1",
+      "detail": "only idle pose exists; school-q requires idle, correct, cheer, and thinking before source-pixel extraction can restart"
+    },
+    {
+      "code": "full-character-not-slot-layer",
+      "severity": "P1",
+      "detail": "candidate is a full-character source image, not an isolated top clothing layer; it must feed a later extraction pipeline only after pose geometry passes"
+    }
+  ],
+  "nextAction": "Regenerate four pose-matched source images with canonical 1024 output or use an authorized edit path that preserves current template coordinates; then rerun school-q source-pixel extraction and Photoshop comparison before re-approving the manifest item."
+}
