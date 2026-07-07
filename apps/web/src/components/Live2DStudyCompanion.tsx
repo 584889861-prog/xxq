@@ -235,7 +235,7 @@ const COMPANION_OUTFITS: CompanionOutfit[] = [
     legwearHint: '这张作为备用校园图使用白色运动袜和室内鞋，比例更清爽。',
     pathPrefix: '/live2d/study-companion/outfits/school-q/q-companion',
     singleImagePath: '/live2d/study-companion/outfits/school-q/q-companion-idle.png',
-    availablePoses: COMPANION_IDLE_ONLY_POSES,
+    availablePoses: COMPANION_ALL_POSES,
     type: 'static',
   },
   {

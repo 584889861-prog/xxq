@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "batchId": "school-q-full-outfit-static-replacement-v007",
+  "itemId": "school-q",
+  "slot": "static-source-outfit",
+  "status": "accepted-static-source-replacement",
+  "productionCopyAllowed": true,
+  "productionScope": "static four-pose full outfit source only",
+  "replacementPaths": {
+    "idle": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+    "correct": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+    "cheer": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+    "thinking": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png"
+  },
+  "contactSheetPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-full-outfit-static-replacement-v007/static-source-four-pose-replacement-contact-sheet.png",
+  "photoshopComparisonPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-full-outfit-static-replacement-v007/photoshop-four-pose-static-replacement-compare.png",
+  "inspectionPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-full-outfit-static-replacement-v007/source-output-inspection.json",
+  "decisions": [
+    "All four replacement images are 1024x1024 RGBA full-canvas PNGs.",
+    "The three non-idle pose candidates were normalized with preserved aspect ratio against the old source canvas center and ground line.",
+    "Photoshop exported a four-pose old/new comparison for visual review.",
+    "The school-q static outfit may advertise four available poses again because all four static source PNGs exist."
+  ],
+  "remainingBlockers": [
+    {
+      "code": "not-layered-production-approved",
+      "detail": "The school-q layered top remains rejected for mix-and-match until source-pixel clothing extraction, Photoshop fit verification, visual review, and production readiness gates pass."
+    },
+    {
+      "code": "clean-base-readiness-blocked",
+      "detail": "Global production readiness is still blocked by clean-base candidate gates; this static source replacement does not close that global blocker."
+    }
+  ]
+}

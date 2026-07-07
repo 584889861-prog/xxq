@@ -251,10 +251,12 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('CompanionLayeredAvatar');
     expect(source).toContain('handleWardrobeSlotChange');
     expect(source).toContain('legwearLabel');
-    expect(source).toContain('createCompanionOutfitPoseImagePath(outfit, pose)');
+    expect(source).toContain('resolveCompanionOutfitImagePose(outfit, pose)');
+    expect(source).toContain("return outfit.availablePoses.includes(pose) ? pose : 'idle';");
+    expect(source).toContain('createCompanionOutfitPoseImagePath(outfit, imagePose)');
     expect(source).toContain('createCompanionImageFallbackPaths(selectedOutfit, companionPose)');
     expect(source).toContain('resolveNextCompanionImageFallback(event.currentTarget.src, companionImageFallbackPaths)');
-    expect(source).toMatch(/if \(pose === 'idle' && outfit\.singleImagePath\)[\s\S]*return outfit\.singleImagePath/u);
+    expect(source).toMatch(/if \(imagePose === 'idle' && outfit\.singleImagePath\)[\s\S]*return outfit\.singleImagePath/u);
     expect(dialogSource).toContain("id: 'feed'");
     expect(dialogSource).toContain("id: 'pet'");
     expect(dialogSource).toContain("id: 'sleep'");
@@ -686,7 +688,9 @@ describe('Live2DStudyCompanion source contracts', () => {
     expect(source).toContain('wardrobePresetId?: string;');
     expect(source).toContain('handleCompanionOutfitChange');
     expect(source).toContain('resolveCompanionOutfitWardrobePreset(selectedOutfit)');
-    expect(source).toContain('setSelectedWardrobe({ ...outfitWardrobePreset.selection })');
+    expect(source).toContain('normalizeWardrobeSelectionFromPanelSlots({');
+    expect(source).toContain('value: outfitWardrobePreset.selection');
+    expect(source).toContain('createCompanionWardrobePanelFallbackSelection(');
     expect(source).toContain('return isCompanionVisualOutfit(storedOutfit) ? storedOutfit.id : DEFAULT_COMPANION_OUTFIT_ID;');
     expect(source).not.toContain('function readWardrobeOutfitStorageFallback(): string');
     expect(source).not.toContain('resolveCompanionWardrobePresetOutfitId');
