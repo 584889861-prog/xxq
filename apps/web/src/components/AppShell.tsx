@@ -48,6 +48,7 @@ import { BuildVersion } from './BuildVersion';
 const DESKTOP_SIDER_WIDTH = 236;
 const DESKTOP_MENU_TOOLTIP_DELAY_SECONDS = 0.25;
 const PROFILE_SETTINGS_LABEL = '个人设置';
+const SIDEBAR_ACTION_PATH_PREFIX = '/menu-action/';
 
 export function DesktopAppShell({
   activeView,
@@ -245,7 +246,7 @@ function resolveDesktopMenuViewName(menuKey: string, menuPath: string): ViewName
 function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
   const childRoutes = item.children?.map(toProLayoutRoute);
   return {
-    path: item.viewName ? getViewPath(item.viewName) : undefined,
+    path: item.viewName ? getViewPath(item.viewName) : createSidebarActionPath(item.actionKey),
     key: item.key,
     name: item.label,
     icon: item.icon,
@@ -253,6 +254,10 @@ function toProLayoutRoute(item: SidebarNavigationItem): MenuDataItem {
     actionKey: item.actionKey,
     children: childRoutes,
   };
+}
+
+function createSidebarActionPath(actionKey: SidebarMenuActionKey | undefined): string | undefined {
+  return actionKey ? `${SIDEBAR_ACTION_PATH_PREFIX}${actionKey}` : undefined;
 }
 
 export function MobileAppShell({
