@@ -93,8 +93,8 @@ function validateReview(reviewFile, review, expectedQuestionNumber) {
   if (typeof review.revisedExplanation !== 'string' || review.revisedExplanation.trim().length < MIN_EXPLANATION_LENGTH) {
     throw new Error(`${reviewFile} explanation is too short`);
   }
-  if (!Array.isArray(review.ambiguityNotes)) {
-    throw new Error(`${reviewFile} ambiguityNotes must be an array`);
+  if (typeof review.ambiguityNotes !== 'string' && !Array.isArray(review.ambiguityNotes)) {
+    throw new Error(`${reviewFile} ambiguityNotes must be a string or an array`);
   }
   if (!Array.isArray(review.suggestedTags)) {
     throw new Error(`${reviewFile} suggestedTags must be an array`);
