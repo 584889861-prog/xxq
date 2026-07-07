@@ -156,6 +156,7 @@ export async function verifyWardrobeFitBatch({
   slot,
   imagePaths,
   projectRoot = PROJECT_ROOT,
+  templateAnchors = manifest?.templateAnchors,
 }) {
   const poseResults = {};
 
@@ -167,6 +168,7 @@ export async function verifyWardrobeFitBatch({
         slot,
         imagePath,
         projectRoot,
+        templateAnchors,
       });
     } catch (error) {
       poseResults[pose] = createFailedPoseReadResult({ imagePath, error });
@@ -217,13 +219,14 @@ export async function verifyWardrobeFitPose({
   slot,
   imagePath,
   projectRoot = PROJECT_ROOT,
+  templateAnchors = manifest?.templateAnchors,
 }) {
   const errors = [];
   const warnings = [];
   const resolvedImagePath = resolveProjectInputPath(projectRoot, imagePath);
   const pngPixels = await readPngRgbaPixels(resolvedImagePath);
   const pngAnalysis = analyzeRgbaPixels(pngPixels);
-  const poseAnchors = manifest?.templateAnchors?.[pose] ?? {};
+  const poseAnchors = templateAnchors?.[pose] ?? manifest?.templateAnchors?.[pose] ?? {};
 
   if (pngPixels.width !== CANONICAL_CANVAS_SIZE || pngPixels.height !== CANONICAL_CANVAS_SIZE) {
     errors.push(
@@ -995,6 +998,12 @@ function createImagePathsFromAssetDirectory(assetDirectory) {
 async function runCli() {
   const cliOptions = parseCliOptions(process.argv.slice(2));
   const manifest = await loadJsonFile(resolveProjectInputPath(PROJECT_ROOT, cliOptions.manifestPath ?? DEFAULT_MANIFEST_PATH));
+  const templateAnchors = cliOptions.anchorsPath
+    ? await loadTemplateAnchorsOverride({
+        anchorsPath: cliOptions.anchorsPath,
+        projectRoot: PROJECT_ROOT,
+      })
+    : manifest.templateAnchors;
   let slot = cliOptions.slot;
   let imagePaths;
   let batchId;
@@ -1016,6 +1025,7 @@ async function runCli() {
     slot,
     imagePaths,
     projectRoot: PROJECT_ROOT,
+    templateAnchors,
   });
   const output = {
     batchId,
@@ -1054,6 +1064,8 @@ function parseCliOptions(args) {
       options.assetDirectory = argumentValue;
     } else if (argumentName === '--out') {
       options.outputPath = argumentValue;
+    } else if (argumentName === '--anchors') {
+      options.anchorsPath = argumentValue;
     } else {
       throw new Error(`unknown argument: ${argumentName}`);
     }
@@ -1062,6 +1074,19 @@ function parseCliOptions(args) {
   }
 
   return options;
+}
+
+async function loadTemplateAnchorsOverride({ anchorsPath, projectRoot }) {
+  const anchorsDocument = await loadJsonFile(resolveProjectInputPath(projectRoot, anchorsPath));
+  if (isPlainObject(anchorsDocument.templateAnchors)) {
+    return anchorsDocument.templateAnchors;
+  }
+
+  throw new Error('--anchors must point to a JSON file with templateAnchors');
+}
+
+function isPlainObject(value) {
+  return Object.prototype.toString.call(value) === '[object Object]';
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
