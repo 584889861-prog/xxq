@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "school-q-idle-built-in-full-outfit-v007",
+  "itemId": "school-q",
+  "slot": "static-source-outfit",
+  "pose": "idle",
+  "status": "accepted-static-source-replacement",
+  "productionCopyAllowed": true,
+  "productionScope": "static idle outfit source only",
+  "sourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/source-built-in-original.png",
+  "alphaPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/source-alpha.png",
+  "normalizedPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/source-alpha-normalized-1024.png",
+  "replacementPath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+  "contactSheetPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/static-source-replacement-contact-sheet.png",
+  "inspectionPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/source-output-inspection.json",
+  "decisions": [
+    "The old school-q correct, cheer, and thinking source images were removed from the static outfit directory.",
+    "The replacement is limited to idle because the generated source does not provide pose-matched correct, cheer, and thinking images.",
+    "The image was normalized into a 1024x1024 transparent canvas with preserved aspect ratio instead of being stretched."
+  ],
+  "remainingBlockers": [
+    {
+      "code": "not-layered-production-approved",
+      "detail": "This replacement only fixes the static school-q source preview. The school-q top remains rejected for mix-and-match until source-pixel clothing extraction and Photoshop fit verification pass."
+    },
+    {
+      "code": "missing-generated-pose-set",
+      "detail": "Additional pose-matched generated sources are still required before school-q can recover full four-pose static coverage."
+    }
+  ]
+}

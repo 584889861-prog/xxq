@@ -215,27 +215,27 @@ const COMPANION_POSE_IMAGE_FILENAMES: Record<CompanionPose, string> = {
 const COMPANION_ALL_POSES: readonly CompanionPose[] = ['idle', 'correct', 'cheer', 'thinking'];
 const COMPANION_IDLE_ONLY_POSES: readonly CompanionPose[] = ['idle'];
 const DEFAULT_COMPANION_OUTFIT: CompanionOutfit = {
-  id: 'school-q',
-  label: '校园 Q 版',
-  legwearLabel: '白色运动袜',
-  styleLabel: '经典校园',
-  legwearHint: '这张作为备用校园图使用白色运动袜和室内鞋，比例更清爽。',
-  pathPrefix: '/live2d/study-companion/outfits/school-q/q-companion',
-  singleImagePath: '/live2d/study-companion/outfits/school-q/q-companion-idle.png',
+  id: 'street-sailor-pink',
+  label: '粉白水手',
+  legwearLabel: '白色堆堆袜',
+  styleLabel: '清爽粉白',
+  legwearHint: '粉色短裙配白色堆堆袜，颜色更干净，不让深色袜装抢视觉。',
+  pathPrefix: '/live2d/study-companion/outfits/street-sailor-pink/q-companion',
+  singleImagePath: '/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png',
   availablePoses: COMPANION_ALL_POSES,
   type: 'static',
 };
 const COMPANION_OUTFITS: CompanionOutfit[] = [
   DEFAULT_COMPANION_OUTFIT,
   {
-    id: 'street-sailor-pink',
-    label: '粉白水手',
-    legwearLabel: '白色堆堆袜',
-    styleLabel: '清爽粉白',
-    legwearHint: '粉色短裙配白色堆堆袜，颜色更干净，不让深色袜装抢视觉。',
-    pathPrefix: '/live2d/study-companion/outfits/street-sailor-pink/q-companion',
-    singleImagePath: '/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png',
-    availablePoses: COMPANION_ALL_POSES,
+    id: 'school-q',
+    label: '校园 Q 版',
+    legwearLabel: '白色运动袜',
+    styleLabel: '经典校园',
+    legwearHint: '这张作为备用校园图使用白色运动袜和室内鞋，比例更清爽。',
+    pathPrefix: '/live2d/study-companion/outfits/school-q/q-companion',
+    singleImagePath: '/live2d/study-companion/outfits/school-q/q-companion-idle.png',
+    availablePoses: COMPANION_IDLE_ONLY_POSES,
     type: 'static',
   },
   {
@@ -1216,7 +1216,14 @@ export function Live2DStudyCompanion({
     const outfitWardrobePreset = resolveCompanionOutfitWardrobePreset(nextOutfit);
     setSelectedOutfitId(nextOutfit.id);
     if (outfitWardrobePreset) {
-      setSelectedWardrobe({ ...outfitWardrobePreset.selection });
+      setSelectedWardrobe((currentSelection) => normalizeWardrobeSelectionFromPanelSlots({
+        value: outfitWardrobePreset.selection,
+        panelSlots: companionWardrobePanelSlots,
+        fallbackSelection: createCompanionWardrobePanelFallbackSelection(
+          currentSelection,
+          companionWardrobePanelSlots,
+        ),
+      }));
     }
   }
 
@@ -1615,11 +1622,12 @@ function isCompanionVisualOutfit(outfit: CompanionOutfit | undefined): outfit is
 }
 
 function createCompanionImagePath(outfit: CompanionOutfit, pose: CompanionPose): string {
-  if (pose === 'idle' && outfit.singleImagePath) {
+  const imagePose = resolveCompanionOutfitImagePose(outfit, pose);
+  if (imagePose === 'idle' && outfit.singleImagePath) {
     return outfit.singleImagePath;
   }
 
-  return createCompanionOutfitPoseImagePath(outfit, pose);
+  return createCompanionOutfitPoseImagePath(outfit, imagePose);
 }
 
 function createCompanionBaseLayerImagePath(pose: CompanionPose): string {
@@ -1706,9 +1714,15 @@ function createCompanionOutfitPoseImagePath(outfit: CompanionOutfit, pose: Compa
   return `${directoryPath}${COMPANION_POSE_IMAGE_FILENAMES[pose]}`;
 }
 
+function resolveCompanionOutfitImagePose(outfit: CompanionOutfit, pose: CompanionPose): CompanionPose {
+  return outfit.availablePoses.includes(pose) ? pose : 'idle';
+}
+
 function createCompanionImageFallbackPaths(outfit: CompanionOutfit, pose: CompanionPose): string[] {
+  const imagePose = resolveCompanionOutfitImagePose(outfit, pose);
   return [
     outfit.singleImagePath ?? createCompanionOutfitPoseImagePath(outfit, 'idle'),
+    createCompanionOutfitPoseImagePath(outfit, imagePose),
     createCompanionOutfitPoseImagePath(DEFAULT_COMPANION_OUTFIT, pose),
     createCompanionOutfitPoseImagePath(DEFAULT_COMPANION_OUTFIT, 'idle'),
   ].filter((imagePath, index, imagePaths) => imagePath && imagePaths.indexOf(imagePath) === index);
