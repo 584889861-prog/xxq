@@ -43,12 +43,3 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/layers/q-companion-correct.png | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-correct.png | sha256:15c05767bef66462f0af23ebc990b2cbfb10b9de4d23657d2b24499318e2e87c |
 | cheer | docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-cheer.png | sha256:d9635588996dc6878cc0d2cb6e0c83d2da62bc67ee9a83ee6458d6ad042d2cd6 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-thinking.png | sha256:a8769d4103fcf7af1f942d4b6369a830a22c0bf66c444d799390b0cb49086cc6 |
-
-## 2026-07-07T02:08:11.467Z source-pixel bottom/chef-apron-skirt
-
-| pose | source | target | checksum |
-| --- | --- | --- | --- |
-| idle | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-idle.png | sha256:73bbdff22dd5d0c2a3554f347e37c6301607629101c87e0de3e7c8f4ce1c63a3 |
-| correct | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-correct.png | sha256:8e003fa1dd5b9915d12c0c23eadd19fabcea7f1086a35c36f948c218ecce9463 |
-| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-cheer.png | sha256:52b0fa4c328bb930c2c03ce004dcb35725d7b08e524ac9353782611d7539f368 |
-| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-thinking.png | sha256:7fc210194e1594acc91565dffc79d8a549e5df439b96ad779609c51a9eac78aa |
