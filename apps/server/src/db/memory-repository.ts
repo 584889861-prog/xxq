@@ -5,7 +5,7 @@ import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import {
   buildLearningCenterResponse,
   createLearningQuestionSnapshot,
@@ -86,7 +86,11 @@ import {
 interface CreateMemoryRepositoryInput {
   username: string;
   password: string;
-  questions: Question[];
+  questions?: Question[];
+  questionBanks?: Array<{
+    examId: number;
+    questions: Question[];
+  }>;
 }
 
 interface InternalAnswerRecord {
@@ -123,19 +127,37 @@ const USER_PROFILE_PRACTICE_MODE_VALUES = new Set<UserProfilePracticeMode>(['seq
 const PRACTICE_RUN_MODE_VALUES = new Set<PracticeRunMode>(['normal', 'memorize', 'speed']);
 const REVIEW_TASK_INTENSITY_VALUES = new Set<ReviewTaskIntensity>(['quick', 'standard', 'complete']);
 const REVIEW_STUDY_MODE_VALUES = new Set<ReviewStudyMode>(['answer', 'memorize', 'mixed']);
+const ADDITIONAL_BANK_QUESTION_ID_OFFSET = 100_000;
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
-  const classifications = buildHeuristicClassification(input.questions);
-  const seedQuestions = input.questions.map<RepositorySeedQuestion>((question) => {
-    const classification = classifications.find((item) => item.questionNumber === question.questionNumber);
-    if (!classification) {
-      throw new Error(`Missing classification for question ${question.questionNumber}`);
-    }
-    return { question, classification };
-  });
+  const seedQuestions = createSeedQuestions(input);
 
   return new MemoryRepository(input.username, passwordHash, seedQuestions);
+}
+
+function createSeedQuestions(input: CreateMemoryRepositoryInput): RepositorySeedQuestion[] {
+  const questionBanks = input.questionBanks ?? [{
+    examId: QUESTION_BANK_CONSTANTS.EXAM_ID,
+    questions: input.questions ?? [],
+  }];
+
+  return questionBanks.flatMap((questionBank, questionBankIndex) => {
+    const classifications = buildHeuristicClassification(questionBank.questions);
+    const questionIdOffset = questionBankIndex === 0 ? 0 : questionBankIndex * ADDITIONAL_BANK_QUESTION_ID_OFFSET;
+    return questionBank.questions.map<RepositorySeedQuestion>((question) => {
+      const classification = classifications.find((item) => item.questionNumber === question.questionNumber);
+      if (!classification) {
+        throw new Error(`Missing classification for question ${question.questionNumber}`);
+      }
+      return {
+        question,
+        classification,
+        questionBankExamId: questionBank.examId,
+        questionId: question.questionNumber + questionIdOffset,
+      };
+    });
+  });
 }
 
 class MemoryRepository implements StudyRepository {
@@ -166,15 +188,17 @@ class MemoryRepository implements StudyRepository {
     this.user = { id: DEFAULT_USER_ID, username };
 
     for (const seedQuestion of seedQuestions) {
-      this.questions.set(seedQuestion.question.questionNumber, {
+      const questionId = seedQuestion.questionId ?? seedQuestion.question.questionNumber;
+      this.questions.set(questionId, {
         ...seedQuestion.question,
-        id: seedQuestion.question.questionNumber,
+        id: questionId,
+        questionBankExamId: seedQuestion.questionBankExamId ?? QUESTION_BANK_CONSTANTS.EXAM_ID,
         chapter: seedQuestion.classification.chapter,
         knowledgePoint: seedQuestion.classification.knowledgePoint,
         difficulty: seedQuestion.classification.difficulty,
         source: '章节题',
         tags: seedQuestion.classification.tags,
-        state: this.getOrCreateState(DEFAULT_USER_ID, seedQuestion.question.questionNumber),
+        state: this.getOrCreateState(DEFAULT_USER_ID, questionId),
       });
     }
   }
@@ -485,6 +509,7 @@ class MemoryRepository implements StudyRepository {
     const questionTypePoints = normalizeExamQuestionTypePoints(input.questionTypePoints);
     const questionTypeSet = new Set(questionTypes);
     const selectableQuestions = this.getAllQuestionsForUser(input.userId)
+      .filter((question) => question.questionBankExamId === QUESTION_BANK_CONSTANTS.EXAM_ID)
       .filter((question) => questionTypes.length === 0 || questionTypeSet.has(question.type));
     if (selectableQuestions.length === 0) {
       throw new BadRequestError('当前题型范围没有可用题目');
@@ -1417,6 +1442,10 @@ class MemoryRepository implements StudyRepository {
     }
     if ('questionNumber' in input && input.questionNumber) {
       filteredQuestions = filteredQuestions.filter((question) => question.questionNumber === input.questionNumber);
+    }
+    const questionBankExamId = input.questionBankExamId ?? QUESTION_BANK_CONSTANTS.EXAM_ID;
+    if (questionBankExamId) {
+      filteredQuestions = filteredQuestions.filter((question) => question.questionBankExamId === questionBankExamId);
     }
     if (input.chapter) {
       filteredQuestions = filteredQuestions.filter((question) => question.chapter === input.chapter);

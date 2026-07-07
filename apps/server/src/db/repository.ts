@@ -149,6 +149,7 @@ export interface MarkWrongReasonInput {
 
 export interface StudyQuestion extends Question {
   id: number;
+  questionBankExamId: number;
   chapter: string;
   knowledgePoint: string;
   difficulty: string;
@@ -283,6 +284,7 @@ export interface CreatePracticeInput {
   userId: number;
   mode: PracticeMode;
   limit?: number;
+  questionBankExamId?: number;
   questionId?: number;
   questionNumber?: number;
   questionIds?: number[];
@@ -297,6 +299,7 @@ export interface CreatePracticeInput {
 
 export interface SearchQuestionsInput {
   userId: number;
+  questionBankExamId?: number;
   keyword?: string;
   chapter?: string;
   knowledgePoint?: string;
@@ -695,4 +698,6 @@ export interface StudyRepository extends
 export interface RepositorySeedQuestion {
   question: Question;
   classification: QuestionClassification;
+  questionBankExamId?: number;
+  questionId?: number;
 }

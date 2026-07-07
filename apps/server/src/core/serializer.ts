@@ -3,6 +3,7 @@ import type { StudyQuestion } from '../db/repository.js';
 export function serializeQuestion(question: StudyQuestion, includeAnswer: boolean) {
   const baseQuestion = {
     id: question.id,
+    questionBankExamId: question.questionBankExamId,
     questionNumber: question.questionNumber,
     type: question.type,
     question: question.question,

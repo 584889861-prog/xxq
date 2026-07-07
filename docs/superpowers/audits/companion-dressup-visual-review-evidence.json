@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-07T00:54:14.139Z",
+  "generatedAt": "2026-07-07T04:16:26.440Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
   "totalEvidenceItemCount": 31,
@@ -128,9 +128,9 @@
         "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
       },
       "rejectionReasons": [],
-      "notes": "Source-pixel extraction review: bottom-chef-apron-skirt-v003 passed fit, semantic, review, sourcePixelDeletion, and Photoshop source-pixel validation gates. The production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used. Visible apron skirt pixels stay same-coordinate; skin, pink tail, side glove, and non-bottom slot pixels remain transparent.",
+      "notes": "Source-pixel extraction review: bottom-chef-apron-skirt-v003 passed fit, semantic, review, sourcePixelDeletion, and Photoshop source-pixel validation gates. The production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used. Visible apron skirt pixels stay same-coordinate; skin, pink tail, side glove, and non-bottom slot pixels remain transparent. Photoshop fit workbench evidence is also linked at docs/superpowers/audits/photoshop-fit-workbench/bottom-chef-apron-skirt/photoshop-visual-decision.json; it is review evidence only and does not introduce runtime transform, CSS offset, repaint, resize, or coordinate shift.",
       "psLayerComparison": null,
-      "photoshopDecisionPath": null,
+      "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-chef-apron-skirt/photoshop-visual-decision.json",
       "photoshopFitAfterPath": null,
       "photoshopProcessedLayerDirectory": null,
       "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-batch.json",
@@ -975,10 +975,11 @@
       "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer"
     }
   ],
-  "importedPhotoshopDecisionCount": 19,
+  "importedPhotoshopDecisionCount": 20,
   "importedPhotoshopDecisionPaths": [
     "docs/superpowers/audits/photoshop-fit-workbench/accessory-oven-mitt/photoshop-visual-decision.json",
     "docs/superpowers/audits/photoshop-fit-workbench/accessory-school-bag/photoshop-visual-decision.json",
+    "docs/superpowers/audits/photoshop-fit-workbench/bottom-chef-apron-skirt/photoshop-visual-decision.json",
     "docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-dress/photoshop-visual-decision.json",
     "docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-pleated-skirt/photoshop-visual-decision.json",
     "docs/superpowers/audits/photoshop-fit-workbench/bottom-pink-skirt/photoshop-visual-decision.json",

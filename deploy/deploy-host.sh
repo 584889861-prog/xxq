@@ -15,7 +15,10 @@ COMPANION_DIST_CURRENT="${WEB_DIST_CURRENT}/live2d/study-companion"
 CONNECTION_QUESTION_FIX_SCRIPT="${APP_DIR}/apps/server/dist/scripts/fix-connection-question-options.js"
 QUESTION_CLASSIFICATION_UPDATE_SCRIPT="${APP_DIR}/apps/server/dist/scripts/apply-question-classification.js"
 QUESTION_EXPLANATION_UPDATE_SCRIPT="${APP_DIR}/apps/server/dist/scripts/apply-question-explanations.js"
+AI_TRAINER_QUESTION_BANK_SYNC_SCRIPT="${APP_DIR}/apps/server/dist/scripts/sync-ai-trainer-question-bank.js"
 QUESTION_EXPLANATION_UPDATE_FILE="${APP_DIR}/deploy/question-explanation-updates.json"
+AI_TRAINER_RAW_BANK_FILE="${APP_DIR}/data/raw/ai_trainer_preliminary_500_questions.json"
+AI_TRAINER_CLASSIFICATION_FILE="${APP_DIR}/data/classified/ai-trainer-question-classification.json"
 FORBIDDEN_COMPANION_DIST_DIRECTORIES=(
   "layers-imagegen"
   "layers-canonical"
@@ -79,6 +82,8 @@ rollback() {
   restore_path "${BACKUP_DIR}/web-package.json" "${APP_DIR}/apps/web/package.json"
   restore_path "${BACKUP_DIR}/shared-package.json" "${APP_DIR}/packages/shared/package.json"
   restore_path "${BACKUP_DIR}/question-classification.json" "${APP_DIR}/data/classified/question-classification.json"
+  restore_path "${BACKUP_DIR}/ai-trainer-question-classification.json" "${AI_TRAINER_CLASSIFICATION_FILE}"
+  restore_path "${BACKUP_DIR}/ai_trainer_preliminary_500_questions.json" "${AI_TRAINER_RAW_BANK_FILE}"
   restore_path "${BACKUP_DIR}/server-dist" "${APP_DIR}/apps/server/dist"
   restore_path "${BACKUP_DIR}/web-dist" "${APP_DIR}/apps/web/dist"
   restore_path "${BACKUP_DIR}/shared-dist" "${APP_DIR}/packages/shared/dist"
@@ -193,6 +198,14 @@ apply_question_explanation_updates() {
   QUESTION_EXPLANATION_UPDATE_FILE="${QUESTION_EXPLANATION_UPDATE_FILE}" node "${QUESTION_EXPLANATION_UPDATE_SCRIPT}"
 }
 
+sync_ai_trainer_question_bank() {
+  test -f "${AI_TRAINER_QUESTION_BANK_SYNC_SCRIPT}" || fail "missing AI trainer question bank sync script: ${AI_TRAINER_QUESTION_BANK_SYNC_SCRIPT}"
+
+  log "sync AI trainer question bank"
+  cd "${APP_DIR}"
+  node "${AI_TRAINER_QUESTION_BANK_SYNC_SCRIPT}"
+}
+
 on_error() {
   local exit_code="$?"
   rollback
@@ -222,6 +235,8 @@ for path_to_check in \
   apps/web/package.json \
   apps/web/dist \
   data/classified/question-classification.json \
+  data/classified/ai-trainer-question-classification.json \
+  data/raw/ai_trainer_preliminary_500_questions.json \
   packages/shared/package.json \
   packages/shared/dist
 do
@@ -236,6 +251,7 @@ mkdir -p \
   "${APP_DIR}/apps/server" \
   "${APP_DIR}/apps/web" \
   "${APP_DIR}/data/classified" \
+  "${APP_DIR}/data/raw" \
   "${APP_DIR}/packages/shared" \
   "${BACKUP_ROOT}"
 
@@ -248,6 +264,8 @@ backup_path "${APP_DIR}/apps/server/package.json" "server-package.json"
 backup_path "${APP_DIR}/apps/web/package.json" "web-package.json"
 backup_path "${APP_DIR}/packages/shared/package.json" "shared-package.json"
 backup_path "${APP_DIR}/data/classified/question-classification.json" "question-classification.json"
+backup_path "${AI_TRAINER_CLASSIFICATION_FILE}" "ai-trainer-question-classification.json"
+backup_path "${AI_TRAINER_RAW_BANK_FILE}" "ai_trainer_preliminary_500_questions.json"
 backup_path "${APP_DIR}/apps/server/dist" "server-dist"
 backup_path "${APP_DIR}/apps/web/dist" "web-dist"
 backup_path "${APP_DIR}/packages/shared/dist" "shared-dist"
@@ -279,6 +297,8 @@ cp -a "${STAGING_DIR}/apps/server/package.json" "${APP_DIR}/apps/server/package.
 cp -a "${STAGING_DIR}/apps/web/package.json" "${APP_DIR}/apps/web/package.json"
 cp -a "${STAGING_DIR}/packages/shared/package.json" "${APP_DIR}/packages/shared/package.json"
 cp -a "${STAGING_DIR}/data/classified/question-classification.json" "${APP_DIR}/data/classified/question-classification.json"
+cp -a "${STAGING_DIR}/data/classified/ai-trainer-question-classification.json" "${AI_TRAINER_CLASSIFICATION_FILE}"
+cp -a "${STAGING_DIR}/data/raw/ai_trainer_preliminary_500_questions.json" "${AI_TRAINER_RAW_BANK_FILE}"
 
 rm -rf "${APP_DIR}/apps/server/dist" "${APP_DIR}/packages/shared/dist"
 mv "${APP_DIR}/apps/server/dist.new" "${APP_DIR}/apps/server/dist"
@@ -293,6 +313,7 @@ fi
 apply_connection_question_fix
 apply_question_classification_updates
 apply_question_explanation_updates
+sync_ai_trainer_question_bank
 
 log "restart service"
 systemctl start "${SERVICE_NAME}"
