@@ -13,7 +13,7 @@ const REAL_WARDROBE_MANIFEST_PATH = path.join(
 );
 const REAL_PRODUCTION_READINESS_PATH = path.join(
   process.cwd(),
-  'docs/superpowers/audits/companion-dressup-production-readiness.json',
+  'docs/superpowers/audits/companion-dressup-production-readiness-current.json',
 );
 
 const PANEL_SUPPORTED_SLOT_IDS = [

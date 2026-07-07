@@ -161,6 +161,96 @@ test('include bbox limits extraction to explicit garment regions', async () => {
   assert.equal(readPixel(outputPixels, 10, 10)[3], 0);
 });
 
+test('include polygon limits extraction to pixels inside the polygon mask', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(temporaryProjectRoot, 'source.png');
+  const outputPath = path.join(temporaryProjectRoot, 'out', 'layer.png');
+  const reportPath = path.join(temporaryProjectRoot, 'out', 'report.json');
+  const sourcePixels = createTransparentPixels({ width: 16, height: 16 });
+
+  setPixel(sourcePixels, 16, 3, 3, [250, 248, 245, 255]);
+  setPixel(sourcePixels, 16, 11, 11, [250, 248, 245, 255]);
+  await writeFile(sourcePath, createPngBuffer({ width: 16, height: 16, pixels: sourcePixels }));
+
+  await execFileAsync('python', [
+    fileUrlToPath(SCRIPT_PATH),
+    '--project-root',
+    temporaryProjectRoot,
+    '--source',
+    sourcePath,
+    '--out',
+    outputPath,
+    '--allowed-bbox',
+    '0,0,16,16',
+    '--include-polygon',
+    '1,1 8,1 1,8',
+    '--include-rgb-range',
+    'white:240,255,240,255,240,255',
+    '--report-path',
+    reportPath,
+  ]);
+
+  const outputPixels = await readPngRgbaPixels(outputPath);
+  assert.deepEqual(readPixel(outputPixels, 3, 3), [250, 248, 245, 255]);
+  assert.equal(readPixel(outputPixels, 11, 11)[3], 0);
+
+  const report = JSON.parse(await readFile(reportPath, 'utf8'));
+  assert.deepEqual(report.includePolygons, [
+    {
+      points: [
+        { x: 1, y: 1 },
+        { x: 8, y: 1 },
+        { x: 1, y: 8 },
+      ],
+    },
+  ]);
+});
+
+test('exclude polygon removes included pixels inside the polygon mask', async () => {
+  const temporaryProjectRoot = await createTemporaryProjectRoot();
+  const sourcePath = path.join(temporaryProjectRoot, 'source.png');
+  const outputPath = path.join(temporaryProjectRoot, 'out', 'layer.png');
+  const reportPath = path.join(temporaryProjectRoot, 'out', 'report.json');
+  const sourcePixels = createTransparentPixels({ width: 16, height: 16 });
+
+  setPixel(sourcePixels, 16, 3, 3, [250, 248, 245, 255]);
+  setPixel(sourcePixels, 16, 11, 11, [250, 248, 245, 255]);
+  await writeFile(sourcePath, createPngBuffer({ width: 16, height: 16, pixels: sourcePixels }));
+
+  await execFileAsync('python', [
+    fileUrlToPath(SCRIPT_PATH),
+    '--project-root',
+    temporaryProjectRoot,
+    '--source',
+    sourcePath,
+    '--out',
+    outputPath,
+    '--allowed-bbox',
+    '0,0,16,16',
+    '--exclude-polygon',
+    '1,1 8,1 1,8',
+    '--include-rgb-range',
+    'white:240,255,240,255,240,255',
+    '--report-path',
+    reportPath,
+  ]);
+
+  const outputPixels = await readPngRgbaPixels(outputPath);
+  assert.equal(readPixel(outputPixels, 3, 3)[3], 0);
+  assert.deepEqual(readPixel(outputPixels, 11, 11), [250, 248, 245, 255]);
+
+  const report = JSON.parse(await readFile(reportPath, 'utf8'));
+  assert.deepEqual(report.excludePolygons, [
+    {
+      points: [
+        { x: 1, y: 1 },
+        { x: 8, y: 1 },
+        { x: 1, y: 8 },
+      ],
+    },
+  ]);
+});
+
 test('exclude rgb range bbox removes matching contamination while preserving other pixels', async () => {
   const temporaryProjectRoot = await createTemporaryProjectRoot();
   const sourcePath = path.join(temporaryProjectRoot, 'source.png');

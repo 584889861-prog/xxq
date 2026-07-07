@@ -13,6 +13,25 @@ import {
 } from './create-companion-regeneration-batches.mjs';
 
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+const MAX_DIRECT_EXTRACTION_PROMPT_LENGTH = 6500;
+const SOURCE_EDIT_HALLUCINATION_TRIGGER_PATTERNS = [
+  /garment generation/iu,
+  /generation target/iu,
+  /garment completion/iu,
+  /\bcompletion\b/iu,
+  /\bfill(?:ed|s|ing)?\b/iu,
+  /close holes/iu,
+  /\bsmooth(?:ed|s|ing)?\b/iu,
+  /\bpolish(?:ed|es|ing)?\b/iu,
+  /\bredraw(?:n|s|ing)?\b/iu,
+  /\brepaint(?:ed|s|ing)?\b/iu,
+  /\binpaint(?:ed|s|ing)?\b/iu,
+  /\bsynthesize/iu,
+  /generated pixels/iu,
+  /source-free completion/iu,
+  /non-source pixel addition/iu,
+  /guessed/iu,
+];
 
 test('formats default batch date from the current generator date', () => {
   assert.equal(createDefaultBatchDate(new Date('2026-07-04T15:30:45.000Z')), '2026-07-04');
@@ -121,8 +140,10 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.deepEqual(result.generationLock.blockedActions, ['built-in-image-gen-retry', 'production-copy', 'manifest-approval']);
   assert.equal(result.batches[0].generationLock.locked, true);
   assert.equal(result.batches[0].regeneration.generationLock.locked, true);
-  assert.match(result.batches[0].negativePrompt, /no shorts/u);
-  assert.match(result.batches[0].negativePrompt, /no shoes/u);
+  assert.match(result.batches[0].negativePrompt, /shorts/u);
+  assert.match(result.batches[0].negativePrompt, /shoes/u);
+  assert.doesNotMatch(result.batches[0].negativePrompt, /no shorts/u);
+  assert.doesNotMatch(result.batches[0].negativePrompt, /no shoes/u);
   assert.deepEqual(result.batches[0].regeneration.previousErrorCodes, [
     'bbox-outside-pose-fit',
     'forbidden-skin-pixels',
@@ -134,11 +155,17 @@ test('creates draft regeneration batch plans from failed fit queue items', async
     'explicit native source-image edit authorization is required before using source-pixel extraction outside the built-in tool path.',
   );
   assert.deepEqual(result.batches[0].regeneration.poseRetryNotes.thinking, [
-    'If source-visible target pixels fall outside the current slot bounds for this pose, reject as source-image-mismatch; do not tighten, shift, crop, resize, repaint, or CSS-repair the silhouette.',
+    'If source-visible target pixels fall outside the current slot bounds for this pose, reject as source-image-mismatch; source pixels may not be shifted, cropped, resized, recolored, or remapped.',
     'Do not include skin, hands, fingers, face, neck, legs, or body-color pixels; leave those regions transparent.',
   ]);
   assert.equal(result.batches[0].inputImages.thinking.length, 1);
-  assert.equal(result.batches[0].positivePrompts.thinking.length < 4600, true);
+  assert.equal(result.batches[0].positivePrompts.thinking.length < MAX_DIRECT_EXTRACTION_PROMPT_LENGTH, true);
+  for (const hallucinationTriggerPattern of SOURCE_EDIT_HALLUCINATION_TRIGGER_PATTERNS) {
+    assert.doesNotMatch(
+      `${result.batches[0].positivePrompts.thinking}\n${result.batches[0].negativePrompt}`,
+      hallucinationTriggerPattern,
+    );
+  }
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Extraction correction:/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Previous verifier or visual errors/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Photoshop visual findings/u);
@@ -165,7 +192,7 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.match(result.batches[0].positivePrompts.thinking, /produce no image/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /new full-outfit source generation/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /create a new full-outfit source/u);
-  assert.match(result.batches[0].positivePrompts.thinking, /do not add or synthesize garment pixels/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /valid output pixels must be exact same-coordinate source pixels/u);
   assert.match(
     result.batches[0].positivePrompts.thinking,
     /Every non-transparent output pixel must be sampled from the same coordinate of Image 1/u,
@@ -174,33 +201,30 @@ test('creates draft regeneration batch plans from failed fit queue items', async
     result.batches[0].positivePrompts.thinking,
     /If a pixel cannot be copied exactly from Image 1, make it transparent or reject/u,
   );
+  assert.match(result.batches[0].positivePrompts.thinking, /Output may contain only pixels copied from Image 1 at identical coordinates/u);
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel/u,
+    /Unavailable areas must remain transparent alpha/u,
   );
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /Sparse, holey source-visible fragments are correct; do not make a complete or product-ready garment/u,
-  );
-  assert.match(
-    result.batches[0].positivePrompts.thinking,
-    /If any opening would need a hidden back rim, rear cuff, inner tube, collar interior, or backside pixel, leave transparent alpha or reject/u,
+    /Unavailable same-coordinate areas remain transparent or reject/u,
   );
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /extract the clothing structure/iu);
   assert.match(result.batches[0].positivePrompts.thinking, /Use Image 1 as the direct image-to-image source edit target/u);
   assert.match(result.batches[0].positivePrompts.thinking, /Mask-only edit protocol/u);
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /The visible clothing pixels in Image 1 are not a generation target; they are the only pixels copied forward/u,
+    /Visible clothing pixels in Image 1 are the only pixels copied forward/u,
   );
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /Do not remove the body first and then inpaint, hallucinate, complete, or synthesize cloth behind it/u,
+    /Unavailable same-coordinate areas remain transparent after subject removal/u,
   );
-  assert.match(result.batches[0].positivePrompts.thinking, /Do not draw or infer hidden back collar, back sleeve openings/u);
+  assert.match(result.batches[0].positivePrompts.thinking, /Unavailable same-coordinate areas remain transparent or reject/u);
   assert.match(
     result.batches[0].positivePrompts.thinking,
-    /Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing/u,
+    /Body-removal areas must stay transparent unless already occupied by valid same-coordinate source pixels/u,
   );
   assert.match(result.batches[0].positivePrompts.thinking, /Every unavailable, occluded, or removed-subject area must be transparent alpha/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Use the target pose template only as a geometry check/u);
@@ -212,26 +236,14 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Recover the missing/iu);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /Regeneration correction|Retry action|regenerated/u);
   assert.doesNotMatch(result.batches[0].positivePrompts.thinking, /regenerat/iu);
-  assert.match(result.batches[0].negativePrompt, /no empty shirt/u);
-  assert.match(result.batches[0].negativePrompt, /no back collar/u);
-  assert.match(result.batches[0].negativePrompt, /no back sleeve openings/u);
-  assert.match(result.batches[0].negativePrompt, /no rear collar rim/u);
-  assert.match(result.batches[0].negativePrompt, /no inner cuff ellipse/u);
-  assert.match(result.batches[0].negativePrompt, /no sleeve tube interior/u);
-  assert.match(result.batches[0].negativePrompt, /no inpainted collar interior/u);
-  assert.match(result.batches[0].negativePrompt, /no hallucinated cloth behind body/u);
-  assert.match(result.batches[0].negativePrompt, /no reverse-side fabric/u);
-  assert.match(result.batches[0].negativePrompt, /no invented occluded fabric/u);
-  assert.match(result.batches[0].negativePrompt, /no inpainted garment holes/u);
-  assert.match(result.batches[0].negativePrompt, /no filled occlusion holes/u);
-  assert.match(result.batches[0].negativePrompt, /no complete wearable garment after subject removal/u);
-  assert.match(result.batches[0].negativePrompt, /no product-ready empty garment/u);
-  assert.match(result.batches[0].negativePrompt, /no empty wearable shirt/u);
-  assert.match(result.batches[0].negativePrompt, /no back neckline/u);
-  assert.match(result.batches[0].negativePrompt, /no back sleeve opening/u);
-  assert.match(result.batches[0].negativePrompt, /no non-source pixel addition/u);
-  assert.match(result.batches[0].negativePrompt, /no garment backside/u);
-  assert.match(result.batches[0].negativePrompt, /no source pixel mismatch/u);
+  assert.match(result.batches[0].negativePrompt, /invalid output/u);
+  assert.match(result.batches[0].negativePrompt, /non-source pixels/u);
+  assert.match(result.batches[0].negativePrompt, /changed source pixels/u);
+  assert.match(result.batches[0].negativePrompt, /layout assumptions/u);
+  assert.match(result.batches[0].negativePrompt, /source pixel mismatch/u);
+  assert.doesNotMatch(result.batches[0].negativePrompt, /back collar|back neckline|back sleeve|rear collar|rear sleeve|sleeve tube|inner cuff|inner collar|reverse-side|garment backside|hallucinated cloth|hidden garment/iu);
+  assert.doesNotMatch(result.batches[0].negativePrompt, /no source pixel mismatch/u);
+  assert.doesNotMatch(result.batches[0].negativePrompt, /no product-ready empty garment/u);
   assert.equal(
     result.batches[0].promptHashes.positivePrompts.thinking,
     `sha256:${createHash('sha256').update(result.batches[0].positivePrompts.thinking).digest('hex')}`,
@@ -250,7 +262,10 @@ test('creates draft regeneration batch plans from failed fit queue items', async
   assert.equal(result.batches[0].referenceImages.thinking[1].inputRole, 'source-image-edit-input');
   assert.match(result.batches[0].referenceImages.thinking[1].maskPolicy, /mask only character subject pixels/u);
   assert.match(result.batches[0].referenceImages.thinking[1].preservePolicy, /preserve every clothing pixel already visible in Image 1 unchanged/u);
-  assert.match(result.batches[0].referenceImages.thinking[1].occlusionPolicy, /occlusion holes must remain transparent/u);
+  assert.match(
+    result.batches[0].referenceImages.thinking[1].occlusionPolicy,
+    /transparent alpha areas must remain transparent/u,
+  );
   assert.equal(
     result.batches[0].referenceImages.thinking[2].usage,
     'read-only rejected draft audit reference; do not use it as an edit target, visual source, or garment pixel source',

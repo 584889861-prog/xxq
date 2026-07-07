@@ -1,16 +1,26 @@
-source-pose wardrobe layer image-to-image edit task.
+pose-aligned dressed reference audit task.
 Source outfit: cat-chef.
 Pose: thinking.
 Affected future extraction items: accessory/oven-mitt, bottom/chef-apron-skirt, headwear/chef-hat, legwear/yellow-mismatched-socks, shoes/yellow-flats, top/cat-chef.
-Image 1 confirmed full dressed source image and edit target: apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png.
-Image 2 baseline geometry reference: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.
-Draft output path: docs/superpowers/audits/source-pose-wardrobe-layer-candidates/cat-chef/q-companion-thinking.png.
-Use Image 1 as an already-confirmed character full outfit source; do not generate a new dressed character and do not reinterpret the design.
-Perform image-to-image edit only: remove the character subject, body, skin, hair, facial features, and anatomy from the output alpha.
-keep only the clothing and accessory layer that is already visible in Image 1, including outfit pieces, trims, bags, hats, bows, shoes, and carried accessories.
-do not repaint, reinterpret, redesign, or regenerate the outfit; preserve clothing texture, pose, perspective, folds, wrinkles, seams, trims, shadows, highlights, and accessories exactly.
-Keep Image 1 canvas, camera, scale, coordinates, pose, silhouette placement, and visible wardrobe geometry unchanged; Image 2 is only a baseline geometry reference if needed.
-Do not invent hidden or rear-facing garment details: no invented back collar, back sleeve opening, rear garment panel, or backside structure.
-Erase removed character areas to transparent alpha; do not fill them with imagined fabric, anatomy, background, shadow, white, checkerboard, or mask colors.
-Output a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.
-This is a draft audit wardrobe/accessory layer candidate only, not a production asset, manifest-approved asset, CSS repair preview, Photoshop transform preview, or layers-production file.
+Image 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png.
+Image 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png.
+Draft output path: docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-thinking.png.
+Create a draft pose-aligned dressed reference candidate only for front-visible worn surfaces; 这是姿态对齐的穿着参考候选，不是衣物图层。
+Match Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.
+Use Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.
+The generated full-character source may proceed to later extraction only when naturally visible front-worn pixels pass review.
+Affected wardrobe slots appear only where naturally visible on the Image 2 dressed body.
+Affected wardrobe slots stay clear of props, UI elements, and preview objects; Image 2 body pose remains the geometry authority even when slot visibility is low.
+If Image 1 has a notebook or other non-body foreground object over the outfit, use Image 1 outfit identity only where the outfit can remain naturally visible on Image 2 without changing body pose.
+Natural pose and body overlap take priority over extraction visibility; low-visibility slots should fail review instead of being expanded.
+Character subject remains present with visible face, hair, skin, hands, legs, and front-visible worn clothing from the front-facing dressed character.
+Show front-facing worn surfaces only where naturally visible on the matched dressed pose; unavailable target areas remain visually absent.
+Keep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.
+Use only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.
+Output a native 1024x1024 transparent PNG RGBA sRGB full canvas; full canvas geometry, transparent background, and RGBA channels are required.
+Source pose alpha bbox authority:
+The full-character visible alpha bbox must match Image 2 base alpha bbox minimumX=330, minimumY=16, maximumX=682, maximumY=998; bbox tolerance 24 px.
+Hair, skirt, headwear, limbs, shoes, transparent fringe, and antialias glow must stay inside this bbox tolerance.
+If Image 1 outfit art cannot align to Image 2 geometry using naturally visible pixels, reject the candidate.
+This is a pose-aligned dressed reference candidate, not a layer, extraction output, layout workaround preview, or production asset.
+A later source-pixel extraction script will isolate same-coordinate clothing pixels after approval; this output remains the full dressed character source candidate.

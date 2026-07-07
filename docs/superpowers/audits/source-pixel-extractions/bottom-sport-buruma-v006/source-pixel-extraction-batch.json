@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-05T03:46:24.566Z",
+  "generatedAt": "2026-07-05T12:42:08.490Z",
   "batchId": "bottom-sport-buruma-v006",
   "slot": "bottom",
   "itemId": "sport-buruma",
@@ -138,6 +138,12 @@
     "toleratedFitErrors": [],
     "blockingFitErrors": [],
     "warnings": []
+  },
+  "sourcePixelAnchorCoverageGate": {
+    "status": "pass",
+    "fitGateStatus": "pass",
+    "missingAnchorCount": 0,
+    "errors": []
   },
   "semanticGate": {
     "status": "pass",
@@ -381,6 +387,68 @@
       }
     }
   },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "checkedPoseCount": 4,
+    "visibleOutputPixelCount": 71398,
+    "matchingPixelCount": 71398,
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 17826,
+        "matchingPixelCount": 17826,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "correct": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 17663,
+        "matchingPixelCount": 17663,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "cheer": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 17573,
+        "matchingPixelCount": 17573,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "thinking": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 18336,
+        "matchingPixelCount": 18336,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      }
+    },
+    "errors": []
+  },
   "reviewGate": {
     "status": "pass",
     "reviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/source-pixel-extraction-review.json",
@@ -389,7 +457,9 @@
       "status": "approved-for-production-copy",
       "sourceVisibleFragmentAllowed": false,
       "checkedPoseCount": 4,
-      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/contact-sheet.png"
+      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/contact-sheet.png",
+      "sourcePixelAnchorCoverageGateStatus": "pass",
+      "sourcePixelDeletionGateStatus": "pass"
     },
     "errors": []
   },

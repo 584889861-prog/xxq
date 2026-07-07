@@ -91,6 +91,142 @@ test('blocks source-pose review when the generated candidate is missing', async 
   assert.doesNotMatch(formatBlockers(report), /[A-Z]:\\/u);
 });
 
+test('surfaces the latest failed imagegen review when the canonical source-pose candidate is missing', async () => {
+  const projectRoot = await createTemporaryProject();
+  const queueDocument = createQueueFixture();
+  await writeBaseAndCurrentSourceImages({
+    projectRoot,
+    queueItem: queueDocument.queueItems[0],
+    baseRect: [330, 22, 682, 996],
+  });
+
+  const report = await createCompanionSourcePoseCandidateReview({
+    queueDocument,
+    projectRoot,
+    generatedAt: '2026-07-05T08:00:00.000Z',
+    candidateReviewSummaryDocument: {
+      sourcePoseAttemptStats: [
+        {
+          sourceOutfitId: 'school-q',
+          pose: 'idle',
+          attemptCount: 6,
+          blockedAttemptCount: 6,
+          generatorOutputSpecBlockedAttemptCount: 6,
+          requiredGeneratorModeNotHonoredAttemptCount: 1,
+          sourcePoseGeometryBlockedAttemptCount: 0,
+          latestStatus: 'failed-hard-gate',
+          latestReviewPath:
+            'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source-pose-imagegen-candidate-review.json',
+          retrySameGeneratorWithoutNativeSpecChangeAllowed: false,
+          nextRequiredGeneratorMode: 'native-1024x1024-transparent-png-rgba',
+        },
+      ],
+      candidateReviews: [
+        {
+          generatedAt: '2026-07-05T07:00:00.000Z',
+          sourceOutfitId: 'school-q',
+          pose: 'idle',
+          status: 'failed-hard-gate',
+          blockingCategory: 'source-pose-geometry-mismatch',
+          errorCodes: ['source-pose-bbox-mismatch'],
+          reviewPath:
+            'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v001/source-pose-imagegen-candidate-review.json',
+        },
+        {
+          generatedAt: '2026-07-05T07:30:00.000Z',
+          sourceOutfitId: 'school-q',
+          pose: 'idle',
+          status: 'failed-hard-gate',
+          blockingCategory: 'blocked-by-generator-output-spec',
+          errorCodes: [
+            'canvas-size-mismatch',
+            'missing-alpha-channel',
+            'png-mode-not-rgba',
+            'required-generator-mode-not-honored',
+          ],
+          reviewPath:
+            'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source-pose-imagegen-candidate-review.json',
+          workspaceSourcePath:
+            'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source.png',
+          generatorOutputSpecBlocker: {
+            status: 'blocked-by-generator-output-spec',
+            expectedCanvas: '1024x1024',
+            actualCanvas: '1254x1254',
+          },
+          requiredGeneratorModeNotHonored: {
+            status: 'required-generator-mode-not-honored',
+            requiredGeneratorMode: 'native-1024x1024-transparent-png-rgba',
+            switchGeneratorExecutorRequired: true,
+          },
+        },
+      ],
+    },
+  });
+
+  assert.equal(report.status, 'blocked');
+  assert.equal(report.summary.imagegenCandidateFailedCount, 1);
+  assert.equal(report.summary.generatorOutputSpecBlockedCandidateCount, 1);
+  assert.equal(report.summary.repeatedGeneratorOutputSpecBlockedPoseCount, 1);
+  assert.equal(report.summary.requiredGeneratorModeNotHonoredCandidateCount, 1);
+  assert.equal(report.summary.requiredGeneratorModeNotHonoredAttemptCount, 1);
+  assert.deepEqual(report.summary.requiredGeneratorModeChanges, [
+    {
+      sourceOutfitId: 'school-q',
+      pose: 'idle',
+      attemptCount: 6,
+      generatorOutputSpecBlockedAttemptCount: 6,
+      requiredGeneratorModeNotHonoredAttemptCount: 1,
+      switchGeneratorExecutorRequired: true,
+      nextRequiredGeneratorMode: 'native-1024x1024-transparent-png-rgba',
+      latestReviewPath:
+        'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source-pose-imagegen-candidate-review.json',
+    },
+  ]);
+  assert.match(formatBlockers(report), /candidate-imagegen-review-failed/u);
+  assert.match(formatBlockers(report), /blocked-by-generator-output-spec/u);
+  assert.deepEqual(report.candidates[0].imagegenCandidateAttemptStat, {
+    sourceOutfitId: 'school-q',
+    pose: 'idle',
+    attemptCount: 6,
+    blockedAttemptCount: 6,
+    generatorOutputSpecBlockedAttemptCount: 6,
+    requiredGeneratorModeNotHonoredAttemptCount: 1,
+    sourcePoseGeometryBlockedAttemptCount: 0,
+    latestStatus: 'failed-hard-gate',
+    latestReviewPath:
+      'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source-pose-imagegen-candidate-review.json',
+    retrySameGeneratorWithoutNativeSpecChangeAllowed: false,
+    nextRequiredGeneratorMode: 'native-1024x1024-transparent-png-rgba',
+  });
+  assert.deepEqual(report.candidates[0].latestImagegenCandidateReview, {
+    generatedAt: '2026-07-05T07:30:00.000Z',
+    sourceOutfitId: 'school-q',
+    pose: 'idle',
+    status: 'failed-hard-gate',
+    blockingCategory: 'blocked-by-generator-output-spec',
+    errorCodes: [
+      'canvas-size-mismatch',
+      'missing-alpha-channel',
+      'png-mode-not-rgba',
+      'required-generator-mode-not-honored',
+    ],
+    reviewPath:
+      'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source-pose-imagegen-candidate-review.json',
+    workspaceSourcePath:
+      'docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source.png',
+    generatorOutputSpecBlocker: {
+      status: 'blocked-by-generator-output-spec',
+      expectedCanvas: '1024x1024',
+      actualCanvas: '1254x1254',
+    },
+    requiredGeneratorModeNotHonored: {
+      status: 'required-generator-mode-not-honored',
+      requiredGeneratorMode: 'native-1024x1024-transparent-png-rgba',
+      switchGeneratorExecutorRequired: true,
+    },
+  });
+});
+
 test('blocks candidates that are not native 1024 RGBA transparent PNG files', async () => {
   const projectRoot = await createTemporaryProject();
   const queueDocument = createQueueFixture();

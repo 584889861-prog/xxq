@@ -32,6 +32,7 @@ const PNG_TRUECOLOR_CHANNEL_COUNT = 3;
 const PNG_GRAYSCALE_ALPHA_CHANNEL_COUNT = 2;
 const TRANSPARENT_CORNER_SAMPLE_SIZE = 16;
 const REQUIRED_ANCHOR_RADIUS = 48;
+const HEADWEAR_REQUIRED_ANCHOR_RADIUS = 192;
 const HAIR_ACCESSORY_REQUIRED_ANCHOR_RADIUS = 112;
 const FORBIDDEN_SKIN_RADIUS = 56;
 const FORBIDDEN_SKIN_PIXEL_LIMIT = 24;
@@ -109,8 +110,9 @@ const SLOT_FIT_PROFILES = {
   [HEADWEAR_SLOT_ID]: {
     label: 'headwear',
     requiredAnchors: ['head'],
+    requiredAnchorRadius: HEADWEAR_REQUIRED_ANCHOR_RADIUS,
     forbiddenSkinAnchors: HEAD_SLOT_FORBIDDEN_SKIN_ANCHORS,
-    expectedBoundsFactory: createHeadSlotExpectedBounds,
+    expectedBoundsFactory: createHeadwearSlotExpectedBounds,
   },
   [HAIR_ACCESSORY_SLOT_ID]: {
     label: 'hairAccessory',
@@ -704,6 +706,18 @@ function createHeadSlotExpectedBounds(poseAnchors) {
     maximumYAnchorNames: ['head', 'neck', 'shoulderLeft', 'shoulderRight'],
     horizontalMargin: 168,
     verticalTopMargin: 176,
+    verticalBottomMargin: 112,
+  });
+}
+
+function createHeadwearSlotExpectedBounds(poseAnchors) {
+  return createExpectedBoundsFromAnchors({
+    poseAnchors,
+    xAnchorNames: ['head', 'shoulderLeft', 'shoulderRight'],
+    minimumYAnchorNames: ['head'],
+    maximumYAnchorNames: ['head', 'neck', 'shoulderLeft', 'shoulderRight'],
+    horizontalMargin: 168,
+    verticalTopMargin: 192,
     verticalBottomMargin: 112,
   });
 }

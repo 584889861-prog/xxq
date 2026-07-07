@@ -15,6 +15,10 @@ SUCCESS_EXIT_CODE = 0
 CANVAS_SIZE = (1024, 1024)
 RGB_CHANNEL_COUNT = 3
 RGBA_CHANNEL_COUNT = 4
+POLYGON_POINT_COORDINATE_COUNT = 2
+MINIMUM_POLYGON_POINT_COUNT = 3
+PIXEL_CENTER_OFFSET = 0.5
+POINT_ON_EDGE_EPSILON = 1e-9
 EIGHT_CONNECTED_NEIGHBOR_OFFSETS = (
     (-1, -1),
     (0, -1),
@@ -25,6 +29,7 @@ EIGHT_CONNECTED_NEIGHBOR_OFFSETS = (
     (0, 1),
     (1, 1),
 )
+DEFAULT_MINIMUM_CONNECTED_COMPONENT_ALPHA_PIXELS = 0
 
 
 @dataclass(frozen=True)
@@ -88,6 +93,60 @@ class BoundingBox:
         }
 
 
+@dataclass(frozen=True)
+class PolygonPoint:
+    x: int
+    y: int
+
+    def to_json(self) -> dict:
+        return {
+            "x": self.x,
+            "y": self.y,
+        }
+
+
+@dataclass(frozen=True)
+class Polygon:
+    points: tuple[PolygonPoint, ...]
+    min_x: int
+    min_y: int
+    max_x: int
+    max_y: int
+
+    def contains(self, x: int, y: int) -> bool:
+        point_x = x + PIXEL_CENTER_OFFSET
+        point_y = y + PIXEL_CENTER_OFFSET
+
+        if point_x < self.min_x or point_x > self.max_x or point_y < self.min_y or point_y > self.max_y:
+            return False
+
+        previous_point = self.points[-1]
+        is_inside = False
+
+        for current_point in self.points:
+            if is_point_on_line_segment(point_x, point_y, previous_point, current_point):
+                return True
+
+            if (current_point.y > point_y) != (previous_point.y > point_y):
+                intersection_x = (
+                    (previous_point.x - current_point.x)
+                    * (point_y - current_point.y)
+                    / (previous_point.y - current_point.y)
+                    + current_point.x
+                )
+                if point_x < intersection_x:
+                    is_inside = not is_inside
+
+            previous_point = current_point
+
+        return is_inside
+
+    def to_json(self) -> dict:
+        return {
+            "points": [point.to_json() for point in self.points],
+        }
+
+
 PROFILE_RGB_RANGES: dict[str, dict[str, list[RgbRange]]] = {
     "retro-gym-sport-top": {
         "include": [
@@ -116,6 +175,8 @@ def main() -> int:
     allowed_bbox = parse_allowed_bbox(args.allowed_bbox)
     include_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.include_bbox]
     exclude_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.exclude_bbox]
+    include_polygons = [parse_polygon(raw_polygon) for raw_polygon in args.include_polygon]
+    exclude_polygons = [parse_polygon(raw_polygon) for raw_polygon in args.exclude_polygon]
     keep_connected_bboxes = [parse_allowed_bbox(raw_bbox) for raw_bbox in args.keep_connected_bbox]
     include_range_bbox_rules = [
         parse_rgb_range_bbox_rule(raw_rule)
@@ -129,10 +190,13 @@ def main() -> int:
     report = extract_source_pixel_layer(
         allowed_bbox=allowed_bbox,
         exclude_bboxes=exclude_bboxes,
+        exclude_polygons=exclude_polygons,
         exclude_range_bbox_rules=exclude_range_bbox_rules,
         include_bboxes=include_bboxes,
+        include_polygons=include_polygons,
         include_range_bbox_rules=include_range_bbox_rules,
         keep_connected_bboxes=keep_connected_bboxes,
+        minimum_connected_component_alpha_pixels=args.min_connected_component_alpha_pixels,
         exclude_ranges=exclude_ranges,
         include_ranges=include_ranges,
         item_id=args.item,
@@ -163,12 +227,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--allowed-bbox", required=True)
     parser.add_argument("--include-bbox", action="append", default=[])
     parser.add_argument("--exclude-bbox", action="append", default=[])
+    parser.add_argument("--include-polygon", action="append", default=[])
+    parser.add_argument("--exclude-polygon", action="append", default=[])
     parser.add_argument("--keep-connected-bbox", action="append", default=[])
     parser.add_argument("--profile", choices=sorted(PROFILE_RGB_RANGES), default=None)
     parser.add_argument("--include-rgb-range", action="append", default=[])
     parser.add_argument("--exclude-rgb-range", action="append", default=[])
     parser.add_argument("--include-rgb-range-bbox", action="append", default=[])
     parser.add_argument("--exclude-rgb-range-bbox", action="append", default=[])
+    parser.add_argument(
+        "--min-connected-component-alpha-pixels",
+        type=int,
+        default=DEFAULT_MINIMUM_CONNECTED_COMPONENT_ALPHA_PIXELS,
+    )
     parser.add_argument("--slot", default=None)
     parser.add_argument("--item", default=None)
     parser.add_argument("--pose", default=None)
@@ -181,10 +252,13 @@ def extract_source_pixel_layer(
     *,
     allowed_bbox: BoundingBox,
     exclude_bboxes: list[BoundingBox],
+    exclude_polygons: list[Polygon],
     exclude_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_bboxes: list[BoundingBox],
+    include_polygons: list[Polygon],
     include_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     keep_connected_bboxes: list[BoundingBox],
+    minimum_connected_component_alpha_pixels: int,
     exclude_ranges: list[RgbRange],
     include_ranges: list[RgbRange],
     item_id: str | None,
@@ -212,8 +286,10 @@ def extract_source_pixel_layer(
                 source_pixel,
                 allowed_bbox,
                 exclude_bboxes,
+                exclude_polygons,
                 exclude_range_bbox_rules,
                 include_bboxes,
+                include_polygons,
                 include_range_bbox_rules,
                 include_ranges,
                 exclude_ranges,
@@ -222,6 +298,9 @@ def extract_source_pixel_layer(
                 candidate_alpha_pixels += 1
 
     connected_seed_pixel_count = None
+    if minimum_connected_component_alpha_pixels < 0:
+        raise ValueError("--min-connected-component-alpha-pixels must be zero or greater")
+
     if keep_connected_bboxes:
         final_mask, connected_seed_pixel_count = keep_mask_pixels_connected_to_bboxes(
             candidate_mask,
@@ -231,6 +310,14 @@ def extract_source_pixel_layer(
         )
     else:
         final_mask = candidate_mask
+
+    connected_alpha_pixels_before_small_component_filter = sum(final_mask)
+    final_mask, removed_small_connected_component_alpha_pixels = remove_small_connected_components(
+        final_mask,
+        source_image.width,
+        source_image.height,
+        minimum_connected_component_alpha_pixels,
+    )
 
     for y in range(source_image.height):
         for x in range(source_image.width):
@@ -262,6 +349,8 @@ def extract_source_pixel_layer(
         "allowedBBox": allowed_bbox.to_json(),
         "includeBBoxes": [include_bbox.to_json() for include_bbox in include_bboxes],
         "excludeBBoxes": [exclude_bbox.to_json() for exclude_bbox in exclude_bboxes],
+        "includePolygons": [include_polygon.to_json() for include_polygon in include_polygons],
+        "excludePolygons": [exclude_polygon.to_json() for exclude_polygon in exclude_polygons],
         "keepConnectedBBoxes": [
             keep_connected_bbox.to_json()
             for keep_connected_bbox in keep_connected_bboxes
@@ -278,7 +367,9 @@ def extract_source_pixel_layer(
         "excludeRgbRangeNames": [rgb_range.name for rgb_range in exclude_ranges],
         "candidateAlphaPixels": candidate_alpha_pixels,
         "connectedSeedPixelCount": connected_seed_pixel_count,
-        "removedDisconnectedAlphaPixels": candidate_alpha_pixels - visible_alpha_pixels,
+        "removedDisconnectedAlphaPixels": candidate_alpha_pixels - connected_alpha_pixels_before_small_component_filter,
+        "minimumConnectedComponentAlphaPixels": minimum_connected_component_alpha_pixels,
+        "removedSmallConnectedComponentAlphaPixels": removed_small_connected_component_alpha_pixels,
         "visibleAlphaPixels": visible_alpha_pixels,
         "visibleBBox": visible_bbox,
         "sourcePixelPreserving": True,
@@ -295,8 +386,10 @@ def should_keep_pixel(
     pixel: tuple[int, int, int, int],
     allowed_bbox: BoundingBox,
     exclude_bboxes: list[BoundingBox],
+    exclude_polygons: list[Polygon],
     exclude_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_bboxes: list[BoundingBox],
+    include_polygons: list[Polygon],
     include_range_bbox_rules: list[RgbRangeBoundingBoxRule],
     include_ranges: list[RgbRange],
     exclude_ranges: list[RgbRange],
@@ -310,7 +403,13 @@ def should_keep_pixel(
     if include_bboxes and not any(include_bbox.contains(x, y) for include_bbox in include_bboxes):
         return False
 
+    if include_polygons and not any(include_polygon.contains(x, y) for include_polygon in include_polygons):
+        return False
+
     if any(exclude_bbox.contains(x, y) for exclude_bbox in exclude_bboxes):
+        return False
+
+    if any(exclude_polygon.contains(x, y) for exclude_polygon in exclude_polygons):
         return False
 
     if not (
@@ -371,6 +470,79 @@ def keep_mask_pixels_connected_to_bboxes(
     return connected_mask, connected_seed_pixel_count
 
 
+def remove_small_connected_components(
+    mask: bytearray,
+    width: int,
+    height: int,
+    minimum_connected_component_alpha_pixels: int,
+) -> tuple[bytearray, int]:
+    if minimum_connected_component_alpha_pixels <= 1:
+        return mask, 0
+
+    filtered_mask = bytearray(width * height)
+    visited_mask = bytearray(width * height)
+    removed_pixel_count = 0
+
+    for y in range(height):
+        for x in range(width):
+            pixel_index = y * width + x
+            if mask[pixel_index] == 0 or visited_mask[pixel_index] != 0:
+                continue
+
+            component_pixels = collect_connected_component_pixels(
+                mask,
+                visited_mask,
+                width,
+                height,
+                x,
+                y,
+            )
+
+            if len(component_pixels) < minimum_connected_component_alpha_pixels:
+                removed_pixel_count += len(component_pixels)
+                continue
+
+            for component_pixel_index in component_pixels:
+                filtered_mask[component_pixel_index] = 1
+
+    return filtered_mask, removed_pixel_count
+
+
+def collect_connected_component_pixels(
+    mask: bytearray,
+    visited_mask: bytearray,
+    width: int,
+    height: int,
+    start_x: int,
+    start_y: int,
+) -> list[int]:
+    pending_pixels: deque[tuple[int, int]] = deque([(start_x, start_y)])
+    component_pixels: list[int] = []
+    start_index = start_y * width + start_x
+    visited_mask[start_index] = 1
+
+    while pending_pixels:
+        x, y = pending_pixels.popleft()
+        pixel_index = y * width + x
+        component_pixels.append(pixel_index)
+
+        for offset_x, offset_y in EIGHT_CONNECTED_NEIGHBOR_OFFSETS:
+            neighbor_x = x + offset_x
+            neighbor_y = y + offset_y
+
+            if neighbor_x < 0 or neighbor_y < 0 or neighbor_x >= width or neighbor_y >= height:
+                continue
+
+            neighbor_index = neighbor_y * width + neighbor_x
+            if mask[neighbor_index] == 0 or visited_mask[neighbor_index] != 0:
+                continue
+
+            visited_mask[neighbor_index] = 1
+            pending_pixels.append((neighbor_x, neighbor_y))
+
+    return component_pixels
+
+
 def expand_visible_bbox(visible_bbox: dict | None, x: int, y: int) -> dict:
     if visible_bbox is None:
         return {"minX": x, "minY": y, "maxX": x, "maxY": y}
@@ -429,6 +601,59 @@ def parse_rgb_range_bbox_rule(raw_rule: str) -> RgbRangeBoundingBoxRule:
         rgb_range=parse_rgb_range(raw_range),
         bounding_box=parse_allowed_bbox(raw_bbox),
     )
+
+
+def parse_polygon(raw_polygon: str) -> Polygon:
+    raw_points = raw_polygon.split()
+    if len(raw_points) < MINIMUM_POLYGON_POINT_COUNT:
+        raise ValueError("polygon must include at least three x,y points")
+
+    points = []
+    for raw_point in raw_points:
+        values = [int(value) for value in raw_point.split(",")]
+        if len(values) != POLYGON_POINT_COORDINATE_COUNT:
+            raise ValueError("polygon points must use x,y")
+
+        x, y = values
+        if x < 0 or y < 0:
+            raise ValueError("polygon coordinates must be non-negative")
+
+        points.append(PolygonPoint(x, y))
+
+    return create_polygon(points)
+
+
+def create_polygon(points: list[PolygonPoint]) -> Polygon:
+    return Polygon(
+        points=tuple(points),
+        min_x=min(point.x for point in points),
+        min_y=min(point.y for point in points),
+        max_x=max(point.x for point in points),
+        max_y=max(point.y for point in points),
+    )
+
+
+def is_point_on_line_segment(
+    point_x: float,
+    point_y: float,
+    segment_start: PolygonPoint,
+    segment_end: PolygonPoint,
+) -> bool:
+    segment_delta_x = segment_end.x - segment_start.x
+    segment_delta_y = segment_end.y - segment_start.y
+    point_delta_x = point_x - segment_start.x
+    point_delta_y = point_y - segment_start.y
+    cross_product = point_delta_x * segment_delta_y - point_delta_y * segment_delta_x
+
+    if abs(cross_product) > POINT_ON_EDGE_EPSILON:
+        return False
+
+    dot_product = point_delta_x * segment_delta_x + point_delta_y * segment_delta_y
+    if dot_product < 0:
+        return False
+
+    squared_segment_length = segment_delta_x * segment_delta_x + segment_delta_y * segment_delta_y
+    return dot_product <= squared_segment_length
 
 
 def parse_allowed_bbox(raw_bbox: str) -> BoundingBox:

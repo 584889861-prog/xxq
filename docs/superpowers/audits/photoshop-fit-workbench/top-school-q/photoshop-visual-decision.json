@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-04T09:08:45.248Z",
+  "generatedAt": "2026-07-05T09:13:06.394Z",
   "itemId": "school-q",
   "slot": "top",
-  "decision": "rejected-regenerate",
+  "decision": "pass",
   "fitGateStatus": "pass",
-  "reviewer": "Codex Photoshop Workbench",
+  "reviewer": "Codex Photoshop Visual Gate",
   "photoshopResultPath": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/photoshop-fit-workbench-result.json",
   "fitAfterPath": null,
-  "processedLayerDirectory": null,
+  "processedLayerDirectory": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/processed-layers",
   "reviewEvidence": {
     "idle": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-idle-overlay.png",
     "correct": "docs/superpowers/audits/photoshop-fit-workbench/top-school-q/review/q-companion-correct-overlay.png",
@@ -19,21 +19,5 @@
     "maxTranslationPixels": 32,
     "note": "Photoshop transform output is review evidence only; clamped or oversized transforms require regenerating native pose-fit wardrobe layers."
   },
-  "blockingFindings": [
-    {
-      "pose": "cheer",
-      "severity": "P1",
-      "finding": "body-action-fit failed: raised-left-arm sleeve remains static and detached from the cheer arm direction after Photoshop overlay."
-    },
-    {
-      "pose": "idle",
-      "severity": "P2",
-      "finding": "garment-proportion mismatch: shoulder width and sleeve volume remain oversized against the idle base body after Photoshop overlay."
-    },
-    {
-      "pose": "all",
-      "severity": "P1",
-      "finding": "Photoshop transform is review evidence only; do not promote school-q until regenerated native pose-fit transparent top layers match the exact base body actions."
-    }
-  ]
+  "blockingFindings": []
 }

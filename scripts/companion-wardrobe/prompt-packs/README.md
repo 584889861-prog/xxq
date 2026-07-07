@@ -13,7 +13,7 @@
 - `reviewPolicy`：审核边界。`sourceMode` 固定为 `draft`，`layers-imagegen` 不等于 production approved，也不代表可进入正式混搭。
 - `sourceEditPolicy`：源图编辑硬约束。必须使用已确认 full-outfit 人物源图作为唯一 `Image 1` edit target，不是参考图；源图可见像素为唯一权威，要求 mask-only source-pixel preserving，遮挡洞保持透明，并且禁止 text-to-image/source-free fallback、reference-only prompting、先删身体再补布料、重新生成衣物结构、输出空衣服或补全后背结构。
 - `positivePromptTemplate`：兼容字段，内容必须与 `directImageEditPromptTemplate` 保持同一短图生图协议，不能再保留旧长模板。
-- `negativePrompt`：每次生成必须同时保存的负向提示词，用于禁止重新设计衣服、重绘衣服、身体、脸、背景、整身图、裁切、坐标漂移、棋盘格、空衣服、后领口、后袖口、背面衣物结构、袖筒内壁、领口内壁、额外身体/皮肤/手/腿/头发、下装污染、遮挡补布料、text-to-image fallback、source-free generation 和 CSS 修图假设。
+- `negativePrompt`：每次生成必须同时保存的负向提示词，用于禁止重新设计衣服、重绘衣服、身体、脸、背景、整身图、裁切、坐标漂移、棋盘格、非源像素、额外身体/皮肤/手/腿/头发、下装污染、遮挡补布料、text-to-image fallback、source-free generation 和 CSS 修图假设。
 - `slots`：按 slot 描述用户分组、允许的 `partRoles`、prompt 关注点和必须避开的区域。生成时先选 slot，再选该 slot 内的 part role。
 
 ## 完整生成样例
@@ -53,8 +53,10 @@ Image 1 edit target path: apps/web/public/live2d/study-companion/outfits/school-
 Direct image-to-image edit only: Remove the person subject from Image 1; keep only clothing pixels already visible in Image 1 at their original coordinates; change nothing else.
 中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。
 Every non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.
-Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.
-Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.
+Executor action is mask-and-copy only: create an alpha matte from Image 1, copy allowed target-slot RGBA pixels from the exact same (x,y) coordinates, and set every other pixel to alpha 0.
+Every removed body/person/non-target area must become transparent alpha, not filled with guessed or generated pixels.
+Body, neck, arm, sleeve, waist, hair, hand, and body removal areas are alpha holes.
+Body-removal areas must stay transparent: never draw any non-source material into those areas.
 ```
 
 兼容字段 `positivePromptTemplate` 必须保持同样的短协议，不允许保留旧长模板：
@@ -70,8 +72,10 @@ Use Image 1 as the direct image-to-image source edit target.
 中文硬约束：对已确定人物源图做图生图抠图，去除人物主体，只保留当前源图里已经可见的目标衣物像素，什么都不变。
 Only remove pixels from Image 1 or set them transparent; never add, fill, substitute, merge, or repaint a single pixel.
 Every non-transparent output pixel must be sampled from the same coordinate of Image 1. If a pixel cannot be copied exactly from Image 1, make it transparent or reject with source-edit-not-supported.
-Every removed body/person/non-target area must become transparent alpha, not filled with garment backside, collar backs, sleeve interiors, or guessed fabric.
-Body-removal openings must stay transparent: never draw hidden back collar, rear collar rim, rear sleeve cuff, sleeve tube interior, inside collar wall, reverse-side fabric, or complete empty wearable clothing.
+Executor action is mask-and-copy only: create an alpha matte from Image 1, copy allowed target-slot RGBA pixels from the exact same (x,y) coordinates, and set every other pixel to alpha 0.
+Every removed body/person/non-target area must become transparent alpha, not filled with guessed or generated pixels.
+Body, neck, arm, sleeve, waist, hair, hand, and body removal areas are alpha holes.
+Body-removal areas must stay transparent: never draw any non-source material into those areas.
 If Image 1 is not pose-matched or does not already contain the target wardrobe pixels, stop with rejection status source-image-mismatch and produce no image.
 If the executor only supports text-to-image, reference-image prompting, or source-free generation, return source-edit-not-supported and produce no image.
 If the image editor cannot preserve the visible source pixels in their original coordinates, stop with rejection status source-edit-not-supported instead of generating replacement clothing.
@@ -101,8 +105,8 @@ node scripts/companion-wardrobe/create-companion-imagegen-batch.mjs --source-out
 
 - 禁止在拆衣任务中生成整身图、完整人物、合并套装、空衣服、商品图或跨 slot 的单张大图。
 - 禁止生成身体、脸、皮肤、手指、背景、投影、题卡 UI、文字、水印、预览边框或棋盘格底。
-- 禁止重新设计衣服、重绘衣服、重新生成衣物结构，禁止补画后领口、后袖口、衣服内侧、背面结构或被身体/手/头发遮挡的布料；正面可见像素不能授权补画后背结构。
-- 禁止生成额外身体、皮肤、手、腿、头发、下装污染或正面衣服上的后领口/后袖口。
+- 禁止重新设计衣服、重绘衣服、重新生成衣物结构，禁止补画任何源图同坐标不可见的衣物像素；正面可见像素不能授权补画隐藏结构。
+- 禁止生成额外身体、皮肤、手、腿、头发、下装污染或任何非源像素衣物结构。
 - 禁止裁切、缩放、移动、重采样或导出非 transparent PNG。
 - 禁止用 CSS 位移、缩放、旋转、裁切、滤镜、z-index 特例或运行时 canvas 合成来修图。
 - 禁止把 `idle` 重命名冒充其他 pose。

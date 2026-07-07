@@ -192,8 +192,27 @@ function validateApprovedSourcePixelBatch(sourcePixelBatch) {
     throw new Error('source-pixel batch must be production-copy approved before promotion');
   }
 
+  const sourcePixelDeletionGate = sourcePixelBatch.sourcePixelDeletionGate;
+  if (
+    !isPlainObject(sourcePixelDeletionGate) ||
+    sourcePixelDeletionGate.status !== PASS_STATUS ||
+    sourcePixelDeletionGate.mismatchedPixelCount !== 0 ||
+    sourcePixelDeletionGate.visibleWhereSourceTransparentPixelCount !== 0
+  ) {
+    throw new Error('source-pixel batch must have a passing source-pixel deletion gate before promotion');
+  }
+
   if (!isPlainObject(sourcePixelBatch.outputLayers)) {
     throw new Error('source-pixel batch outputLayers must be an object');
+  }
+
+  const sourcePixelAnchorCoverageGate = sourcePixelBatch.sourcePixelAnchorCoverageGate;
+  if (
+    !isPlainObject(sourcePixelAnchorCoverageGate) ||
+    sourcePixelAnchorCoverageGate.status !== PASS_STATUS ||
+    sourcePixelAnchorCoverageGate.missingAnchorCount !== 0
+  ) {
+    throw new Error('source-pixel batch must have a passing source-pixel anchor coverage gate before promotion');
   }
 }
 

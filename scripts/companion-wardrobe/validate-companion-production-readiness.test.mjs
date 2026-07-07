@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   createCompanionProductionReadinessReport,
+  createProductionReadinessGateResult,
   validateProductionReadinessItem,
 } from './validate-companion-production-readiness.mjs';
 
@@ -204,6 +205,83 @@ test('blocks visual pass items until Photoshop comparison decision is present', 
   assert.deepEqual(result.blockers, ['photoshop-comparison-decision-missing']);
 });
 
+test('requires Photoshop source-pixel validation when visual pass is backed by source-pixel review evidence', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'yellow-cloche',
+      slot: 'headwear',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'yellow-cloche', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'yellow-cloche',
+      status: 'pass',
+      sourcePixelBatchPath:
+        'docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/source-pixel-extraction-batch.json',
+      sourcePixelReviewPath:
+        'docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/source-pixel-extraction-review.json',
+      fitResultPath: 'docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/fit-result.json',
+    }),
+    productionFiles: createProductionFilesFixture({ itemId: 'yellow-cloche', slot: 'headwear' }),
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'headwear-yellow-cloche-v010',
+        itemId: 'yellow-cloche',
+        slot: 'headwear',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'photoshop-comparison-required');
+  assert.deepEqual(result.blockers, ['photoshop-comparison-source-pixel-validation-missing']);
+  assert.equal(result.photoshopComparisonStatus, 'missing-or-failed');
+});
+
+test('does not require legacy Photoshop decision when source-pixel review evidence has Photoshop source-pixel validation', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'yellow-cloche',
+      slot: 'headwear',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'yellow-cloche', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'yellow-cloche',
+      status: 'pass',
+      sourcePixelBatchPath:
+        'docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/source-pixel-extraction-batch.json',
+      sourcePixelReviewPath:
+        'docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/source-pixel-extraction-review.json',
+      fitResultPath: 'docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/fit-result.json',
+      photoshopSourcePixelValidationPath:
+        'docs/superpowers/audits/photoshop-source-pixel-workbench/headwear-yellow-cloche-v010/photoshop-source-pixel-workbench-validation.json',
+    }),
+    productionFiles: createProductionFilesFixture({ itemId: 'yellow-cloche', slot: 'headwear' }),
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'headwear-yellow-cloche-v010',
+        itemId: 'yellow-cloche',
+        slot: 'headwear',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+  });
+
+  assert.equal(result.status, 'ready');
+  assert.deepEqual(result.blockers, []);
+  assert.equal(result.photoshopComparisonStatus, 'not-required');
+});
+
 test('routes rejected Photoshop comparison decisions back to regeneration', () => {
   const result = validateProductionReadinessItem({
     manifestItem: createManifestItemFixture({
@@ -278,12 +356,17 @@ test('blocks source-visible fragments from production approval', () => {
     productionFiles: createProductionFilesFixture({ itemId: 'school-q' }),
     imagegenCandidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'school-q' }),
     sourcePixelExtractionBatches: [
-      createSourcePixelExtractionBatchFixture({
-        batchId: 'top-school-q-v001',
-        itemId: 'school-q',
-        slot: 'top',
-        status: 'source-visible-fragment-pass',
-      }),
+      {
+        ...createSourcePixelExtractionBatchFixture({
+          batchId: 'top-school-q-v001',
+          itemId: 'school-q',
+          slot: 'top',
+          status: 'source-visible-fragment-pass',
+        }),
+        sourcePixelAnchorCoverageGate: {
+          status: 'pass',
+        },
+      },
     ],
   });
 
@@ -341,6 +424,16 @@ test('does not require imagegen candidates when source-pixel extraction is produ
     }),
     photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
     productionFiles: createProductionFilesFixture({ itemId: 'sport-buruma', slot: 'bottom' }),
+    imagegenCandidateReviews: [
+      createImagegenCandidateReviewFixture({
+        itemId: 'sport-buruma',
+        slot: 'bottom',
+        pose: 'idle',
+        status: 'failed-hard-gate',
+        productionCopyAllowed: false,
+        sourcePixelMatchRequired: false,
+      }),
+    ],
     sourcePixelExtractionBatches: [
       createSourcePixelExtractionBatchFixture({
         batchId: 'bottom-sport-buruma-v006',
@@ -356,6 +449,121 @@ test('does not require imagegen candidates when source-pixel extraction is produ
   assert.equal(result.nextState, 'manifest-approved-required');
   assert.deepEqual(result.blockers, ['manifest-not-production-approved']);
   assert.equal(result.sourcePixelExtraction.productionCopyApproved, true);
+});
+
+test('blocks production copy approval when source-pixel deletion gate is missing from the extraction batch', () => {
+  const approvedLookingBatch = createSourcePixelExtractionBatchFixture({
+    batchId: 'bottom-sport-buruma-v006',
+    itemId: 'sport-buruma',
+    slot: 'bottom',
+    status: 'pass',
+    productionCopyAllowed: true,
+  });
+  delete approvedLookingBatch.sourcePixelDeletionGate;
+
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'sport-buruma',
+      slot: 'bottom',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'sport-buruma', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'sport-buruma',
+      status: 'pass',
+      photoshopDecisionPath:
+        'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'sport-buruma', slot: 'bottom' }),
+    sourcePixelExtractionBatches: [approvedLookingBatch],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.sourcePixelExtraction.sourcePixelDeletionGateStatus, 'missing');
+  assert.equal(result.sourcePixelExtraction.productionCopyApproved, false);
+  assert.match(result.blockers.join('\n'), /source-pixel-extraction-not-production-copy-approved:bottom-sport-buruma-v006/u);
+});
+
+test('routes source-pixel anchor coverage gate failures back to regeneration', () => {
+  const approvedLookingBatch = createSourcePixelExtractionBatchFixture({
+    batchId: 'bottom-sport-buruma-v007',
+    itemId: 'sport-buruma',
+    slot: 'bottom',
+    status: 'pass',
+    productionCopyAllowed: true,
+  });
+  approvedLookingBatch.sourcePixelAnchorCoverageGate = {
+    status: 'fail',
+  };
+
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'sport-buruma',
+      slot: 'bottom',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'sport-buruma', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'sport-buruma',
+      status: 'pass',
+      photoshopDecisionPath:
+        'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'sport-buruma', slot: 'bottom' }),
+    sourcePixelExtractionBatches: [approvedLookingBatch],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.equal(result.sourcePixelExtraction.sourcePixelAnchorCoverageGateStatus, 'fail');
+  assert.equal(result.sourcePixelExtraction.productionCopyApproved, false);
+  assert.match(result.blockers.join('\n'), /source-pixel-extraction-source-anchor-missing:bottom-sport-buruma-v007/u);
+});
+
+test('blocks production copy approval when source-pixel anchor coverage gate is missing from the extraction batch', () => {
+  const approvedLookingBatch = createSourcePixelExtractionBatchFixture({
+    batchId: 'bottom-sport-buruma-v008',
+    itemId: 'sport-buruma',
+    slot: 'bottom',
+    status: 'pass',
+    productionCopyAllowed: true,
+  });
+  delete approvedLookingBatch.sourcePixelAnchorCoverageGate;
+
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'sport-buruma',
+      slot: 'bottom',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'sport-buruma', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'sport-buruma',
+      status: 'pass',
+      photoshopDecisionPath:
+        'docs/superpowers/audits/photoshop-fit-workbench/bottom-sport-buruma/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'sport-buruma', slot: 'bottom' }),
+    sourcePixelExtractionBatches: [approvedLookingBatch],
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'source-pixel-extraction-required');
+  assert.equal(result.sourcePixelExtraction.sourcePixelAnchorCoverageGateStatus, 'missing');
+  assert.equal(result.sourcePixelExtraction.productionCopyApproved, false);
+  assert.match(result.blockers.join('\n'), /source-pixel-extraction-anchor-coverage-gate-missing:bottom-sport-buruma-v008/u);
 });
 
 test('allows an item only when fit, visual review, Photoshop comparison, source-pixel extraction, production files, and manifest state agree', () => {
@@ -400,8 +608,58 @@ test('allows an item only when fit, visual review, Photoshop comparison, source-
     reviewProductionCopyAllowed: true,
     reviewStatus: 'pass',
     semanticStatus: 'pass',
+    sourcePixelAnchorCoverageGateStatus: 'pass',
+    sourcePixelDeletionGateStatus: 'pass',
     status: 'pass',
   });
+});
+
+test('routes base-neutrality failures back to regeneration before production approval', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'red-side-bow',
+      slot: 'hairAccessory',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: true,
+      imagePattern: '/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'red-side-bow', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'red-side-bow',
+      status: 'pass',
+      photoshopDecisionPath:
+        'docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/photoshop-visual-decision.json',
+    }),
+    photoshopDecisionRecord: createPhotoshopDecisionRecordFixture(),
+    productionFiles: createProductionFilesFixture({ itemId: 'red-side-bow', slot: 'hairAccessory' }),
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'hairAccessory-red-side-bow-v001',
+        itemId: 'red-side-bow',
+        slot: 'hairAccessory',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+    baseNeutralityAudit: createBaseNeutralityAuditFixture({
+      itemId: 'red-side-bow',
+      slot: 'hairAccessory',
+      status: 'fail',
+      failedPoseIds: ['idle', 'correct'],
+      productionApprovalAllowed: false,
+    }),
+  });
+
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.nextState, 'rejected-regenerate');
+  assert.equal(result.readyForProductionApproval, false);
+  assert.match(result.blockers.join('\n'), /base-neutrality-failed:idle,correct/u);
+  assert.equal(result.baseNeutrality.auditStatus, 'fail');
+  assert.equal(result.baseNeutrality.productionApprovalAllowed, false);
+  assert.deepEqual(result.baseNeutrality.failedPoseIds, ['idle', 'correct']);
+  assert.equal(result.baseNeutrality.auditItemIdMatches, true);
+  assert.equal(result.baseNeutrality.auditSlotMatches, true);
 });
 
 test('creates a report with retry, fit-pass-waiting-review, and ready buckets', () => {
@@ -457,12 +715,258 @@ test('creates a report with retry, fit-pass-waiting-review, and ready buckets', 
         productionCopyAllowed: true,
       }),
     ],
+    cleanBaseNativeExecution: createCleanBaseNativeExecutionFixture({ status: 'completed' }),
+    cleanBaseCandidateGate: createCleanBaseCandidateGateFixture({ status: 'pass' }),
   });
 
   assert.equal(report.totalItemCount, 3);
   assert.deepEqual(report.readyItemIds, ['approved-top']);
   assert.deepEqual(report.blockedItemIds.sort(), ['retry-top', 'school-q']);
   assert.equal(report.items.find((item) => item.itemId === 'school-q')?.nextState, 'visually-reviewed-required');
+});
+
+test('blocks all production approval while clean base native edit is not validated', () => {
+  const report = createCompanionProductionReadinessReport({
+    manifest: {
+      items: [
+        createManifestItemFixture({
+          id: 'approved-top',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          imagePattern: '/live2d/study-companion/layers-production/top/approved-top/base/q-companion-{pose}.png',
+        }),
+      ],
+    },
+    fitSummary: {
+      slots: {
+        top: {
+          items: [createFitItemFixture({ itemId: 'approved-top', status: 'pass' })],
+        },
+      },
+    },
+    visualReview: {
+      items: [
+        createVisualReviewItemFixture({
+          itemId: 'approved-top',
+          status: 'pass',
+          photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-approved-top/photoshop-visual-decision.json',
+        }),
+      ],
+    },
+    photoshopDecisionRecordsByItemId: {
+      'approved-top': createPhotoshopDecisionRecordFixture(),
+    },
+    productionFilesByItemId: {
+      'approved-top': createProductionFilesFixture({ itemId: 'approved-top' }),
+    },
+    imagegenCandidateReviewSummary: {
+      candidateReviews: createPassedImagegenCandidateReviewFixtures({ itemId: 'approved-top' }),
+    },
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'top-approved-top-v001',
+        itemId: 'approved-top',
+        slot: 'top',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+    cleanBaseNativeExecution: createCleanBaseNativeExecutionFixture({ status: 'dry-run' }),
+    cleanBaseCandidateGate: createCleanBaseCandidateGateFixture({ status: 'fail' }),
+  });
+
+  assert.equal(report.cleanBaseReadiness.status, 'blocked');
+  assert.deepEqual(report.cleanBaseReadiness.blockers, [
+    'clean-base-native-edit-not-validated',
+    'clean-base-candidate-gate-not-passed',
+  ]);
+  assert.deepEqual(report.readyItemIds, []);
+  assert.deepEqual(report.blockedItemIds, ['approved-top']);
+  assert.equal(report.items[0].status, 'blocked');
+  assert.equal(report.items[0].nextState, 'clean-base-required');
+  assert.match(report.items[0].blockers.join('\n'), /clean-base-native-edit-not-validated/u);
+  assert.match(report.items[0].blockers.join('\n'), /clean-base-candidate-gate-not-passed/u);
+});
+
+test('strict production gate fails when clean-base work is still dry-run or any item remains blocked', () => {
+  const report = createCompanionProductionReadinessReport({
+    manifest: {
+      items: [
+        createManifestItemFixture({
+          id: 'approved-top',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          imagePattern: '/live2d/study-companion/layers-production/top/approved-top/base/q-companion-{pose}.png',
+        }),
+      ],
+    },
+    fitSummary: {
+      slots: {
+        top: {
+          items: [createFitItemFixture({ itemId: 'approved-top', status: 'pass' })],
+        },
+      },
+    },
+    visualReview: {
+      items: [
+        createVisualReviewItemFixture({
+          itemId: 'approved-top',
+          status: 'pass',
+          photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-approved-top/photoshop-visual-decision.json',
+        }),
+      ],
+    },
+    photoshopDecisionRecordsByItemId: {
+      'approved-top': createPhotoshopDecisionRecordFixture(),
+    },
+    productionFilesByItemId: {
+      'approved-top': createProductionFilesFixture({ itemId: 'approved-top' }),
+    },
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'top-approved-top-v001',
+        itemId: 'approved-top',
+        slot: 'top',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+    cleanBaseNativeExecution: createCleanBaseNativeExecutionFixture({ status: 'dry-run' }),
+    cleanBaseCandidateGate: createCleanBaseCandidateGateFixture({ status: 'fail' }),
+  });
+
+  const gateResult = createProductionReadinessGateResult(report);
+
+  assert.equal(gateResult.status, 'fail');
+  assert.equal(gateResult.exitCode, 1);
+  assert.equal(gateResult.readyCount, 0);
+  assert.equal(gateResult.blockedCount, 1);
+  assert.match(gateResult.blockers.join('\n'), /not-all-items-ready/u);
+  assert.match(gateResult.blockers.join('\n'), /clean-base-native-edit-not-completed/u);
+  assert.match(gateResult.blockers.join('\n'), /clean-base-candidate-gate-not-passed/u);
+});
+
+test('strict production gate passes only when every item is ready and clean-base native edit completed', () => {
+  const report = createCompanionProductionReadinessReport({
+    manifest: {
+      items: [
+        createManifestItemFixture({
+          id: 'approved-top',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          imagePattern: '/live2d/study-companion/layers-production/top/approved-top/base/q-companion-{pose}.png',
+        }),
+      ],
+    },
+    fitSummary: {
+      slots: {
+        top: {
+          items: [createFitItemFixture({ itemId: 'approved-top', status: 'pass' })],
+        },
+      },
+    },
+    visualReview: {
+      items: [
+        createVisualReviewItemFixture({
+          itemId: 'approved-top',
+          status: 'pass',
+          photoshopDecisionPath: 'docs/superpowers/audits/photoshop-fit-workbench/top-approved-top/photoshop-visual-decision.json',
+        }),
+      ],
+    },
+    photoshopDecisionRecordsByItemId: {
+      'approved-top': createPhotoshopDecisionRecordFixture(),
+    },
+    productionFilesByItemId: {
+      'approved-top': createProductionFilesFixture({ itemId: 'approved-top' }),
+    },
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'top-approved-top-v001',
+        itemId: 'approved-top',
+        slot: 'top',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+    cleanBaseNativeExecution: createCleanBaseNativeExecutionFixture({ status: 'completed' }),
+    cleanBaseCandidateGate: createCleanBaseCandidateGateFixture({ status: 'pass' }),
+  });
+
+  const gateResult = createProductionReadinessGateResult(report);
+
+  assert.equal(gateResult.status, 'pass');
+  assert.equal(gateResult.exitCode, 0);
+  assert.equal(gateResult.readyCount, 1);
+  assert.equal(gateResult.blockedCount, 0);
+  assert.deepEqual(gateResult.blockers, []);
+});
+
+test('uses base-neutrality audits by item id when creating readiness reports', () => {
+  const report = createCompanionProductionReadinessReport({
+    manifest: {
+      items: [
+        createManifestItemFixture({
+          id: 'red-side-bow',
+          slot: 'hairAccessory',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: true,
+          imagePattern: '/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-{pose}.png',
+        }),
+      ],
+    },
+    fitSummary: {
+      slots: {
+        hairAccessory: {
+          items: [createFitItemFixture({ itemId: 'red-side-bow', status: 'pass' })],
+        },
+      },
+    },
+    visualReview: {
+      items: [
+        createVisualReviewItemFixture({
+          itemId: 'red-side-bow',
+          status: 'pass',
+          photoshopDecisionPath:
+            'docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/photoshop-visual-decision.json',
+        }),
+      ],
+    },
+    photoshopDecisionRecordsByItemId: {
+      'red-side-bow': createPhotoshopDecisionRecordFixture(),
+    },
+    productionFilesByItemId: {
+      'red-side-bow': createProductionFilesFixture({ itemId: 'red-side-bow', slot: 'hairAccessory' }),
+    },
+    sourcePixelExtractionBatches: [
+      createSourcePixelExtractionBatchFixture({
+        batchId: 'hairAccessory-red-side-bow-v001',
+        itemId: 'red-side-bow',
+        slot: 'hairAccessory',
+        status: 'pass',
+        productionCopyAllowed: true,
+      }),
+    ],
+    baseNeutralityAuditsByItemId: {
+      'red-side-bow': createBaseNeutralityAuditFixture({
+        itemId: 'red-side-bow',
+        slot: 'hairAccessory',
+        status: 'fail',
+        failedPoseIds: ['idle'],
+        productionApprovalAllowed: false,
+      }),
+    },
+    cleanBaseNativeExecution: createCleanBaseNativeExecutionFixture({ status: 'completed' }),
+    cleanBaseCandidateGate: createCleanBaseCandidateGateFixture({ status: 'pass' }),
+  });
+
+  assert.deepEqual(report.readyItemIds, []);
+  assert.deepEqual(report.blockedItemIds, ['red-side-bow']);
+  assert.match(report.items[0].blockers.join('\n'), /base-neutrality-failed:idle/u);
 });
 
 function createManifestItemFixture({
@@ -500,18 +1004,30 @@ function createFitItemFixture({ itemId, status }) {
   };
 }
 
-function createVisualReviewItemFixture({ itemId, status, photoshopDecisionPath = null }) {
+function createVisualReviewItemFixture({
+  itemId,
+  status,
+  photoshopDecisionPath = null,
+  photoshopSourcePixelValidationPath = null,
+  sourcePixelBatchPath = null,
+  sourcePixelReviewPath = null,
+  fitResultPath = null,
+}) {
   return {
     itemId,
     status,
     reviewedAt: '2026-07-03T00:00:00.000Z',
     reviewer: 'test',
     evidence: ['docs/superpowers/audits/contact-sheet.png'],
-    ...(photoshopDecisionPath
+    ...(photoshopDecisionPath || photoshopSourcePixelValidationPath || sourcePixelBatchPath || sourcePixelReviewPath || fitResultPath
       ? {
           evidence: {
             contactSheet: 'docs/superpowers/audits/contact-sheet.png',
             photoshopDecisionPath,
+            photoshopSourcePixelValidationPath,
+            sourcePixelBatchPath,
+            sourcePixelReviewPath,
+            fitResultPath,
           },
         }
       : {}),
@@ -591,6 +1107,14 @@ function createSourcePixelExtractionBatchFixture({
     semanticGate: {
       status: status === 'pass' ? 'pass' : 'missing',
     },
+    sourcePixelAnchorCoverageGate: {
+      status: status === 'pass' ? 'pass' : 'missing',
+    },
+    sourcePixelDeletionGate: {
+      status: status === 'pass' ? 'pass' : 'missing',
+      mismatchedPixelCount: 0,
+      visibleWhereSourceTransparentPixelCount: 0,
+    },
     reviewGate: {
       status: status === 'pass' ? 'pass' : status,
       productionCopyAllowed,
@@ -617,4 +1141,41 @@ function createProductionFilesFixture({ itemId, slot = 'top' }) {
       `/live2d/study-companion/layers-production/${slot}/${itemId}/base/q-companion-${pose}.png`,
     ]),
   );
+}
+
+function createBaseNeutralityAuditFixture({
+  itemId,
+  slot,
+  status,
+  failedPoseIds = [],
+  productionApprovalAllowed = status === 'pass',
+}) {
+  return {
+    schemaVersion: 1,
+    generatedAt: '2026-07-05T00:00:00.000Z',
+    status,
+    itemId,
+    slot,
+    productionApprovalAllowed,
+    failedPoseIds,
+  };
+}
+
+function createCleanBaseNativeExecutionFixture({ status }) {
+  return {
+    schemaVersion: 1,
+    generatedAt: '2026-07-06T00:00:00.000Z',
+    status,
+    dryRun: status !== 'completed',
+    taskCount: REQUIRED_POSES.length,
+  };
+}
+
+function createCleanBaseCandidateGateFixture({ status }) {
+  return {
+    schemaVersion: 1,
+    generatedAt: '2026-07-06T00:00:00.000Z',
+    status,
+    failedPoseCount: status === 'pass' ? 0 : 1,
+  };
 }

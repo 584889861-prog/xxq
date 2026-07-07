@@ -15,6 +15,15 @@ const cssCommentPattern = /\/\*[\s\S]*?\*\//gu;
 const cssRulePattern = /([^{}]+)\{([^{}]*)\}/gu;
 const companionLayerDataSelectorPattern = /\[data-companion-layer-(?:item|option|part|slot)(?:[^\]]*)\]/u;
 const companionLayerForbiddenProperties = new Set([
+  '-webkit-mask',
+  '-webkit-mask-composite',
+  '-webkit-mask-image',
+  '-webkit-mask-position',
+  '-webkit-mask-repeat',
+  '-webkit-mask-size',
+  'background',
+  'background-image',
+  'clip',
   'z-index',
   'transform',
   'translate',
@@ -33,7 +42,14 @@ const companionLayerForbiddenProperties = new Set([
   'filter',
   'opacity',
   'clip-path',
+  'content',
   'mask',
+  'mask-composite',
+  'mask-image',
+  'mask-mode',
+  'mask-position',
+  'mask-repeat',
+  'mask-size',
 ]);
 
 const splitCssSelectorList = (selectorList: string) => {
@@ -331,7 +347,7 @@ describe('global styles', () => {
     expect(styles).toMatch(/@keyframes live2dCompanionComfort/u);
     expect(styles).toMatch(/@keyframes live2dCompanionWave/u);
     expect(styles).toMatch(
-      /\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] img\s*\{[\s\S]*opacity:\s*0\.86;/u,
+      /\.live2dStudyCompanionCanvas\[data-companion-action='sleep'\] \.live2dStudyCompanionStaticImage\s*\{[\s\S]*opacity:\s*0\.86;/u,
     );
     expect(styles).toMatch(
       /\.live2dStudyCompanionActionBadge\s*\{[\s\S]*position:\s*absolute;[\s\S]*animation:\s*live2dCompanionActionBadge/u,
@@ -361,7 +377,7 @@ describe('global styles', () => {
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.practiceCelebrationPiece\s*\{[\s\S]*animation:\s*none;/u,
     );
     expect(styles).toMatch(
-      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:hover img,[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] img,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
+      /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:hover \.live2dStudyCompanionStaticImage,[\s\S]*\.live2dStudyCompanionCanvas\.ant-btn:focus-visible \.live2dStudyCompanionStaticImage,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionStaticImage,[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
     );
     expect(styles).toMatch(
       /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.live2dStudyCompanionCanvas\[data-companion-action\] \.live2dStudyCompanionLayeredAvatar\s*\{[\s\S]*transform:\s*none;/u,
@@ -391,6 +407,17 @@ describe('global styles', () => {
     });
 
     expect(hasGenericWardrobeLayerRule).toBe(true);
+  });
+
+  it('keeps companion canvas styles from targeting every descendant image', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+    const broadCanvasImageSelectors = extractCssRules(styles).flatMap(({ selectors }) =>
+      selectors.filter(
+        (selector) => /\.live2dStudyCompanionCanvas\b/u.test(selector) && /\bimg\b/u.test(selector),
+      ),
+    );
+
+    expect(broadCanvasImageSelectors, broadCanvasImageSelectors.join('\n')).toEqual([]);
   });
 
   it('rejects item option part and slot companion layer CSS fixes', () => {

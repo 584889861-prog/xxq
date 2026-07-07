@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-04T19:26:44.486Z",
+  "generatedAt": "2026-07-05T07:25:50.568Z",
   "batchId": "top-school-q-v005",
   "slot": "top",
   "itemId": "school-q",
@@ -465,6 +465,68 @@
       }
     }
   },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "checkedPoseCount": 4,
+    "visibleOutputPixelCount": 166700,
+    "matchingPixelCount": 166700,
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 55911,
+        "matchingPixelCount": 55911,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "correct": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 47493,
+        "matchingPixelCount": 47493,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "cheer": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 42614,
+        "matchingPixelCount": 42614,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "thinking": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 20682,
+        "matchingPixelCount": 20682,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      }
+    },
+    "errors": []
+  },
   "reviewGate": {
     "status": "pass",
     "reviewPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v005/source-pixel-extraction-review.json",
@@ -473,14 +535,20 @@
       "status": "source-visible-fragment-pass",
       "sourceVisibleFragmentAllowed": true,
       "checkedPoseCount": 4,
-      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v005/contact-sheet.png"
+      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v005/contact-sheet.png",
+      "sourcePixelDeletionGateStatus": "pass"
     },
     "errors": []
   },
   "requiredReviewSemanticChecks": [
+    "sourceVisibleFragmentsOnly",
+    "noNonSourcePixelAddition",
     "frontFacingTop",
+    "noBackNecklineVisible",
     "noBackCollarVisible",
+    "noRearSleeveOpeningVisible",
     "noBackSleeveCuffVisible",
+    "noGarmentBacksideCompletion",
     "transparentOpeningCutouts",
     "noInpaintedOpeningFabric",
     "noSkinRemnants",

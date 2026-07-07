@@ -7,6 +7,7 @@ import {
   createPhotoshopReviewGeometry,
   createPhotoshopLayerOutputPath,
   createTopTargetBounds,
+  resolveSourceImagePattern,
   resolvePhotoshopLayerOutputDirectory,
   selectVisualQueueItem,
 } from './create-companion-photoshop-fit-workbench.mjs';
@@ -86,6 +87,29 @@ test('keeps production-png layers in source coordinates for Photoshop visual evi
       clampedScale: false,
     },
   });
+});
+
+test('uses manifest production image pattern for production-png Photoshop evidence', () => {
+  const sourceImagePattern = resolveSourceImagePattern({
+    manifestItem: {
+      sourceMode: 'production-png',
+      parts: [
+        {
+          imagePattern: '/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-{pose}.png',
+        },
+      ],
+    },
+    selectedQueueItem: {
+      imagePaths: {
+        idle: '/live2d/study-companion/layers-imagegen/hairAccessory/red-side-bow/q-companion-idle.png',
+      },
+    },
+  });
+
+  assert.equal(
+    sourceImagePattern,
+    '/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-{pose}.png',
+  );
 });
 
 test('routes processed Photoshop layers to the audit batch directory by default', () => {

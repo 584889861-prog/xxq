@@ -27,8 +27,14 @@ const DEFAULT_SUMMARY_PATH = path.join(
   'audits',
   'companion-source-pose-imagegen-request-packages-summary.json',
 );
+const DEFAULT_CANDIDATE_REVIEW_SUMMARY_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-source-pose-candidate-review-current.json',
+);
 const SOURCE_POSE_CANDIDATE_ROOT = 'docs/superpowers/audits/source-pose-regeneration-candidates';
-const WARDROBE_LAYER_CANDIDATE_ROOT = 'docs/superpowers/audits/source-pose-wardrobe-layer-candidates';
 const OUTFIT_SOURCE_ROOT = 'apps/web/public/live2d/study-companion/outfits';
 const BASE_POSE_ROOT = 'apps/web/public/live2d/study-companion/base';
 const SAFE_PATH_SEGMENT_PATTERN = /^[A-Za-z0-9-]+$/u;
@@ -38,8 +44,48 @@ const SUCCESS_EXIT_CODE = 0;
 const FAILURE_EXIT_CODE = 1;
 const CANONICAL_IMAGE_SIZE = '1024x1024';
 const AUDIT_SCHEMA_VERSION = 1;
-const GENERATION_ROLE = 'source-pose-wardrobe-layer-edit';
-const OPERATION_TYPE = 'source-pose-wardrobe-layer-edit';
+const GENERATION_ROLE = 'full-outfit-source-pose-regeneration';
+const OPERATION_TYPE = 'full-outfit-source-pose-regeneration';
+const DEFAULT_GENERATOR_MODE_REQUIREMENT = 'image-to-image-edit-with-confirmed-dressed-source-target';
+const NATIVE_TRANSPARENT_GENERATOR_MODE_REQUIREMENT = 'native-1024x1024-transparent-png-rgba';
+const SOURCE_POSE_ALPHA_BBOX_TOLERANCE_PX = 24;
+const PRIORITY_SCORE_MULTIPLIER = 1000;
+const FULL_CHARACTER_SUBJECT_PRESERVATION_PROMPT =
+  'Character subject remains present with visible face, hair, skin, hands, legs, and front-visible worn clothing from the front-facing dressed character.';
+const SOURCE_FREE_TARGET_PIXEL_REJECTION_PROMPT =
+  'Show front-facing worn surfaces only where naturally visible on the matched dressed pose; unavailable target areas remain visually absent.';
+const NO_VISIBLE_REAR_STRUCTURE_POST_GENERATION_CHECK =
+  'only front-facing naturally visible worn surfaces on the matched dressed character';
+const CONTRADICTORY_FULL_CHARACTER_NEGATIVE_TERMS = new Set([
+  'character subject remains',
+  'skin pixels remain',
+  'hair pixels remain',
+]);
+const SOURCE_POSE_PROMPT_VISUAL_CONCEPT_FILTER_PATTERNS = [
+  /standalone garment/iu,
+  /empty clothing product/iu,
+  /Only draw/iu,
+  /draw front-facing/iu,
+  /do not add target pixels/iu,
+  /adding source-free target pixels/iu,
+  /source-free target pixels/iu,
+  /source-free region completion/iu,
+  /occluded-region fill/iu,
+  /CSS repair/iu,
+  /Photoshop transform/iu,
+  /runtime repair/iu,
+  /remove that occluder/iu,
+  /increase extraction visibility/iu,
+  /inventing or reshaping pixels/iu,
+  /synthetic source surface/iu,
+  /expos(?:e|ing) hidden cloth/iu,
+  /hidden fabric/iu,
+  /hidden cloth/iu,
+  /rear collar/iu,
+  /rear sleeve/iu,
+  /hidden backside/iu,
+  /back-facing garment structure/iu,
+];
 const OUTPUT_HARD_SPEC = {
   width: 1024,
   height: 1024,
@@ -51,24 +97,39 @@ const OUTPUT_HARD_SPEC = {
   noResize: true,
   noCoordinateShift: true,
 };
+const SOURCE_POSE_IMAGE_EDIT_ENDPOINT_CONTRACT = {
+  requiredEndpoint: '/v1/images/edits',
+  forbiddenEndpoint: '/v1/images/generations',
+  requiredInputImageCount: 2,
+  outputFormat: 'png',
+  outputCanvas: CANONICAL_IMAGE_SIZE,
+  transparentBackgroundRequired: true,
+  nativeTransparentRgbaRequired: true,
+  rejectWhenEndpointUnavailable: true,
+};
 const MODEL_CONFIG = {
   mode: 'pending-source-pose-image-edit-executor',
-  requiredOutput: '1024x1024 transparent PNG RGBA sRGB wardrobe layer full canvas',
+  requiredOutput: '1024x1024 transparent PNG RGBA sRGB pose-matched full-character dressed source full canvas',
   imageInputRequired: true,
-  sourceImageEditRequired: true,
+  sourcePoseRegenerationRequired: true,
+  sourceImageEditRequired: false,
   productionWriteAllowed: false,
 };
 const SOURCE_POSE_SAFETY_POLICY = {
-  policyId: 'source-pose-wardrobe-layer-edit-v1',
-  outputBoundary: 'draft transparent wardrobe and accessory layer only',
-  fullOutfitSourceRole: 'confirmed-dressed-source-edit-target',
-  basePoseRole: 'baseline-geometry-reference',
-  wardrobeLayerOutputAllowed: true,
-  sourcePixelExtractionAllowed: true,
-  sourcePixelExtractionAllowedAfterSourceApprovalOnly: false,
-  removeCharacterSubjectRequired: true,
-  preserveSourceClothingPixelsRequired: true,
-  backsideStructureHallucinationAllowed: false,
+  policyId: 'full-outfit-source-pose-regeneration-v1',
+  outputBoundary: 'draft full-character dressed source pose candidate only',
+  fullOutfitSourceRole: 'style-and-outfit-identity-reference',
+  basePoseRole: 'safe-neutral-opaque-geometry-authority',
+  poseMatchedFullOutfitSourceOutputAllowed: true,
+  fullCharacterDressedOutputRequired: true,
+  wardrobeLayerOutputAllowed: false,
+  sourcePixelExtractionAllowed: false,
+  sourcePixelExtractionAllowedAfterSourceApprovalOnly: true,
+  removeCharacterSubjectRequired: false,
+  preserveSourceClothingPixelsRequired: false,
+  sourceFreeNonVisibleStructureAllowed: false,
+  sourceFreeNonVisibleOpeningAllowed: false,
+  occludedStructureVisibleWhileWornAllowed: false,
   productionCopyAllowed: false,
   manifestApprovalAllowed: false,
   nudeOrUndressedBaseGenerationAllowed: false,
@@ -79,17 +140,15 @@ const SOURCE_POSE_SAFETY_POLICY = {
     'underwear-only body',
     'transparent anatomy-only body',
     'skin-detail body reference',
-    'new full-character generation',
-    'redrawn outfit',
-    'changed clothing texture',
-    'changed pose',
+    'non-source material changes',
+    'changed visible outfit identity',
+    'pose drift',
+    'pose not matching base geometry',
     'changed perspective',
-    'changed folds',
-    'invented back collar',
-    'invented back sleeve opening',
-    'rear garment structure hallucination',
-    'CSS repair preview',
-    'Photoshop transform preview',
+    'changed naturally visible source surfaces',
+    'non-front-visible garment surface',
+    'invalid unavailable target area',
+    'layout workaround preview',
   ],
 };
 const BASE_NEGATIVE_PROMPT_TERMS = [
@@ -98,26 +157,18 @@ const BASE_NEGATIVE_PROMPT_TERMS = [
   'underwear-only body',
   'transparent anatomy body',
   'skin detail reference body',
-  'new full-character generation',
-  'regenerated full character',
-  'redrawn outfit',
-  'changed clothing texture',
+  'wardrobe layer output',
+  'non-source material changes',
+  'changed visible outfit identity',
   'changed clothing color',
-  'changed clothing pattern',
-  'changed pose',
+  'changed visible outfit markings',
+  'pose drift',
+  'pose not matching base geometry',
   'changed perspective',
-  'changed folds',
-  'changed wrinkles',
-  'invented back collar',
-  'invented back sleeve opening',
-  'invented rear garment panel',
-  'rear garment structure hallucination',
-  'character subject remains',
-  'skin pixels remain',
-  'hair pixels remain',
+  'changed naturally visible source surfaces',
+  'invalid unavailable target area',
   'segmentation mask output',
-  'CSS repair',
-  'Photoshop transform preview',
+  'layout workaround preview',
   'pose drift',
   'changed camera angle',
   'changed character proportions',
@@ -128,7 +179,6 @@ const BASE_NEGATIVE_PROMPT_TERMS = [
   'shadow',
   'UI frame',
   'watermark',
-  'source-free generation',
   'manifest approved asset',
   'production layer',
 ];
@@ -140,15 +190,23 @@ export async function loadJsonFile(filePath) {
 export function createCompanionSourcePoseImagegenRequestPackages({
   queueDocument,
   batchDate = createDefaultBatchDate(),
+  candidateReviewSummaryDocument = null,
   generatedAt = new Date().toISOString(),
 } = {}) {
   validateQueueDocument(queueDocument);
   validateBatchDate(batchDate);
-  const packages = queueDocument.queueItems.map((queueItem) => createRequestPackage({
-    batchDate,
-    queueDocument,
-    queueItem,
-  }));
+  const requiredGeneratorModeChanges = createRequiredGeneratorModeChanges(candidateReviewSummaryDocument);
+  const packages = createPrioritizedQueueItems(queueDocument.queueItems)
+    .map(({ priority, queueItem }, queueItemIndex) => createRequestPackage({
+      batchDate,
+      priority: {
+        ...priority,
+        priorityRank: queueItemIndex + 1,
+      },
+      queueDocument,
+      queueItem,
+      requiredGeneratorModeChange: requiredGeneratorModeChanges.get(createQueueItemKey(queueItem)) ?? null,
+    }));
 
   return {
     schemaVersion: AUDIT_SCHEMA_VERSION,
@@ -158,6 +216,11 @@ export function createCompanionSourcePoseImagegenRequestPackages({
     status: packages.length > 0 ? 'ready' : 'empty',
     totalPackageCount: packages.length,
     totalTaskCount: packages.reduce((totalTaskCount, requestPackage) => totalTaskCount + requestPackage.tasks.length, 0),
+    summary: {
+      generatorModeUpgradeCount: packages.filter((requestPackage) => requestPackage.generatorModeUpgrade).length,
+      executorSwitchRequiredCount: packages.filter((requestPackage) =>
+        requestPackage.generatorModeUpgrade?.switchGeneratorExecutorRequired === true).length,
+    },
     generationContract: createGenerationContract(),
     productionCopyAllowed: false,
     manifestApprovalAllowed: false,
@@ -170,11 +233,13 @@ export async function writeCompanionSourcePoseImagegenRequestPackages({
   outputDirectory = DEFAULT_OUTPUT_DIRECTORY,
   summaryPath = DEFAULT_SUMMARY_PATH,
   batchDate = createDefaultBatchDate(),
+  candidateReviewSummaryDocument = null,
   generatedAt,
 } = {}) {
   const result = createCompanionSourcePoseImagegenRequestPackages({
     queueDocument,
     batchDate,
+    candidateReviewSummaryDocument,
     generatedAt,
   });
   const resolvedOutputDirectory = resolveProjectInputPath(outputDirectory);
@@ -228,21 +293,37 @@ export function createDefaultBatchDate(currentDate = new Date()) {
 
 function createRequestPackage({
   batchDate,
+  priority,
   queueDocument,
   queueItem,
+  requiredGeneratorModeChange,
 }) {
   validateQueueItem(queueItem);
   const batchId = createBatchId({ batchDate, queueItem });
-  const candidateOutputPath = createWardrobeLayerCandidateOutputPath(queueItem);
-  const positivePrompt = createPositivePrompt({ queueItem, candidateOutputPath });
+  const candidateOutputPath = readSourcePoseCandidateOutputPath(queueItem);
+  const criticalAnchorChecks = createCriticalAnchorChecks(queueItem);
+  const sourcePoseAlphaBBox = createSourcePoseAlphaBBoxContract(queueItem);
+  const positivePrompt = createPositivePrompt({
+    queueItem,
+    candidateOutputPath,
+    criticalAnchorChecks,
+    requiredGeneratorModeChange,
+    sourcePoseAlphaBBox,
+  });
   const negativePrompt = createNegativePrompt(queueItem);
+  const extractionVisibility = createExtractionVisibilityContract(queueItem);
   const task = createTask({
     batchId,
     candidateOutputPath,
+    criticalAnchorChecks,
+    extractionVisibility,
     negativePrompt,
     positivePrompt,
     queueItem,
+    requiredGeneratorModeChange,
+    sourcePoseAlphaBBox,
   });
+  const modelConfig = createModelConfig(requiredGeneratorModeChange);
   const hashInputs = {
     batchId,
     sourceQueueGeneratedAt: queueDocument.generatedAt ?? null,
@@ -254,7 +335,7 @@ function createRequestPackage({
     candidateOutputPath,
     promptHash: task.promptHash,
     negativePromptHash: task.negativePromptHash,
-    modelConfigHash: createSha256(JSON.stringify(MODEL_CONFIG)),
+    modelConfigHash: createSha256(JSON.stringify(modelConfig)),
     outputHardSpecHash: createSha256(JSON.stringify(OUTPUT_HARD_SPEC)),
     safetyPolicyHash: createSha256(JSON.stringify(SOURCE_POSE_SAFETY_POLICY)),
   };
@@ -271,7 +352,7 @@ function createRequestPackage({
     candidateOutputPath,
     outputPath: candidateOutputPath,
     outputHardSpec: structuredClone(queueItem.outputHardSpec ?? OUTPUT_HARD_SPEC),
-    modelConfig: structuredClone(MODEL_CONFIG),
+    modelConfig,
     generationContract: createGenerationContract(),
     sourcePoseSafetyPolicy: structuredClone(SOURCE_POSE_SAFETY_POLICY),
     sourceQueue: {
@@ -281,12 +362,17 @@ function createRequestPackage({
       blockedExtractionAction: queueItem.blockedExtractionAction ?? null,
       retryAction: queueItem.retryAction ?? null,
     },
+    priority,
     affectedItems: structuredClone(queueItem.affectedItems ?? []),
+    criticalAnchorChecks,
+    ...(requiredGeneratorModeChange
+      ? { generatorModeUpgrade: createGeneratorModeUpgrade(requiredGeneratorModeChange) }
+      : {}),
     tasks: [task],
     productionCopyAllowed: false,
     manifestApprovalAllowed: false,
     nextAllowedActionAfterApproval:
-      'review the transparent wardrobe layer candidate before any manual promotion outside this audit area',
+      'review the full-character source pose candidate before source-pixel extraction from this audit area',
     hashInputs,
     packageHash: createSha256(JSON.stringify(hashInputs)),
   };
@@ -295,9 +381,13 @@ function createRequestPackage({
 function createTask({
   batchId,
   candidateOutputPath,
+  criticalAnchorChecks,
+  extractionVisibility,
   negativePrompt,
   positivePrompt,
   queueItem,
+  requiredGeneratorModeChange,
+  sourcePoseAlphaBBox,
 }) {
   const promptHash = createSha256(positivePrompt);
   const negativePromptHash = createSha256(negativePrompt);
@@ -307,9 +397,9 @@ function createTask({
     taskId: `${batchId}-${queueItem.pose}`,
     pose: queueItem.pose,
     generationRole: GENERATION_ROLE,
-    outputRole: 'same-pose-transparent-wardrobe-layer',
+    outputRole: 'pose-matched-full-character-dressed-source',
     operationType: OPERATION_TYPE,
-    generatorModeRequirement: 'image-to-image-edit-with-confirmed-dressed-source-target',
+    generatorModeRequirement: requiredGeneratorModeChange?.nextRequiredGeneratorMode ?? DEFAULT_GENERATOR_MODE_REQUIREMENT,
     imageSize: CANONICAL_IMAGE_SIZE,
     transparentOutputRequired: true,
     outputPath: candidateOutputPath,
@@ -324,29 +414,47 @@ function createTask({
     promptHash,
     negativePromptHash,
     outputHardSpec: structuredClone(queueItem.outputHardSpec ?? OUTPUT_HARD_SPEC),
+    criticalAnchorChecks,
+    sourcePoseAlphaBBox,
+    ...(requiredGeneratorModeChange
+      ? { generatorModeUpgrade: createGeneratorModeUpgrade(requiredGeneratorModeChange) }
+      : {}),
+    ...(requiresSourcePoseImageEditEndpoint(requiredGeneratorModeChange)
+      ? { sourcePoseImageEditEndpointContract: structuredClone(SOURCE_POSE_IMAGE_EDIT_ENDPOINT_CONTRACT) }
+      : {}),
     sourcePoseSafetyPolicy: structuredClone(SOURCE_POSE_SAFETY_POLICY),
-    sourceImageEditContract: createSourceImageEditContract({ queueItem, candidateOutputPath }),
-    sourcePixelPolicy: createSourcePixelPolicy(),
+    sourcePoseRegenerationContract: createSourcePoseRegenerationContract({
+      candidateOutputPath,
+      criticalAnchorChecks,
+      extractionVisibility,
+      queueItem,
+      sourcePoseAlphaBBox,
+    }),
     inputEditTargetPath: queueItem.currentSourceImagePath,
     productionCopyAllowed: false,
     manifestApprovalAllowed: false,
-    wardrobeLayerExtractionAllowed: true,
+    wardrobeLayerOutputAllowed: false,
+    wardrobeLayerExtractionAllowed: false,
     postGenerationPipeline: {
-      nextStep: 'review-transparent-wardrobe-layer-candidate',
+      nextStep: 'review-source-pose-candidate',
       approvalRequiredBeforeNextStep: true,
       productionCopyAllowed: false,
       manifestApprovalAllowed: false,
     },
     postGenerationGate: {
       requiredChecks: [
-        '1024x1024 PNG RGBA transparent',
-        'alpha bbox stays in the confirmed source clothing and accessory footprint',
-        'no CSS, Photoshop transform, crop, resize, or runtime repair',
-        'person subject removed from output',
-        'clothing texture, pose, perspective, folds, wrinkles, and accessories unchanged',
-        'no invented back collar, back sleeve opening, rear garment panel, or backside structure',
+      '1024x1024 PNG RGBA transparent',
+      'full-character alpha bbox matches the base pose geometry tolerance',
+      'native full-canvas output with no postprocess layout workaround',
+      'character remains fully dressed in the requested outfit identity',
+      'affected wardrobe slots remain visible enough for later source-pixel extraction',
+      'critical wardrobe anchor regions contain actual target item pixels',
+      NO_VISIBLE_REAR_STRUCTURE_POST_GENERATION_CHECK,
+      'pose, camera, scale, head line, feet line, body proportions, and action match the safe base pose',
+      'no nude, undressed, underwear-only, transparent anatomy, or skin-detail body reference',
       ],
-      sourcePixelExtractionAllowedAfterApprovalOnly: false,
+      sourcePoseAlphaBBox,
+      sourcePixelExtractionAllowedAfterApprovalOnly: true,
     },
   };
 }
@@ -355,52 +463,115 @@ function createInputImages(queueItem) {
   return [
     {
       path: queueItem.currentSourceImagePath,
-      role: 'confirmed-dressed-source-edit-target',
+      role: 'style-and-outfit-identity-reference',
       required: true,
       textureAuthority: true,
       outfitIdentityAuthority: true,
-      geometryAuthority: true,
-      editTarget: true,
-      pixelAuthority: true,
-      usage: 'edit this confirmed full dressed source image by removing the character subject and preserving only existing clothing and accessory pixels',
+      geometryAuthority: false,
+      editTarget: false,
+      pixelAuthority: false,
+      usage: 'reference this existing dressed outfit for wardrobe identity, materials, palette, trim shapes, and character styling only',
     },
     {
       path: queueItem.basePosePath,
-      role: 'baseline-geometry-reference',
+      role: 'safe-neutral-opaque-geometry-authority',
       required: true,
       textureAuthority: false,
       geometryAuthority: true,
       safeBodyReference: true,
       nudeOrUndressedBaseGenerationAllowed: false,
-      usage: 'secondary reference for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only',
+      usage: 'safe opaque geometry authority for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only',
     },
   ];
 }
 
-function createPositivePrompt({ queueItem, candidateOutputPath }) {
+function createPositivePrompt({
+  queueItem,
+  candidateOutputPath,
+  criticalAnchorChecks,
+  requiredGeneratorModeChange,
+  sourcePoseAlphaBBox,
+}) {
   const affectedItemSummary = (queueItem.affectedItems ?? [])
     .map((affectedItem) => `${affectedItem.slot}/${affectedItem.itemId}`)
     .sort(compareAsciiStrings)
     .join(', ');
+  const criticalAnchorPromptLines = createCriticalAnchorPromptLines(criticalAnchorChecks);
+  const sourcePoseAlphaBBoxPromptLines = createSourcePoseAlphaBBoxPromptLines(sourcePoseAlphaBBox);
 
   return [
-    'source-pose wardrobe layer image-to-image edit task.',
+    'pose-aligned dressed reference audit task.',
     `Source outfit: ${queueItem.sourceOutfitId}.`,
     `Pose: ${queueItem.pose}.`,
     `Affected future extraction items: ${affectedItemSummary || 'none'}.`,
-    `Image 1 confirmed full dressed source image and edit target: ${queueItem.currentSourceImagePath}.`,
-    `Image 2 baseline geometry reference: ${queueItem.basePosePath}.`,
+    `Image 1 style and outfit identity reference: ${queueItem.currentSourceImagePath}.`,
+    `Image 2 geometry authority: ${queueItem.basePosePath}.`,
     `Draft output path: ${candidateOutputPath}.`,
-    'Use Image 1 as an already-confirmed character full outfit source; do not generate a new dressed character and do not reinterpret the design.',
-    'Perform image-to-image edit only: remove the character subject, body, skin, hair, facial features, and anatomy from the output alpha.',
-    'keep only the clothing and accessory layer that is already visible in Image 1, including outfit pieces, trims, bags, hats, bows, shoes, and carried accessories.',
-    'do not repaint, reinterpret, redesign, or regenerate the outfit; preserve clothing texture, pose, perspective, folds, wrinkles, seams, trims, shadows, highlights, and accessories exactly.',
-    'Keep Image 1 canvas, camera, scale, coordinates, pose, silhouette placement, and visible wardrobe geometry unchanged; Image 2 is only a baseline geometry reference if needed.',
-    'Do not invent hidden or rear-facing garment details: no invented back collar, back sleeve opening, rear garment panel, or backside structure.',
-    'Erase removed character areas to transparent alpha; do not fill them with imagined fabric, anatomy, background, shadow, white, checkerboard, or mask colors.',
-    'Output a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.',
-    'This is a draft audit wardrobe/accessory layer candidate only, not a production asset, manifest-approved asset, CSS repair preview, Photoshop transform preview, or layers-production file.',
+    'Create a draft pose-aligned dressed reference candidate only for front-visible worn surfaces; 这是姿态对齐的穿着参考候选，不是衣物图层。',
+    'Match Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.',
+    'Use Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.',
+    'The generated full-character source may proceed to later extraction only when naturally visible front-worn pixels pass review.',
+    'Affected wardrobe slots appear only where naturally visible on the Image 2 dressed body.',
+    'Affected wardrobe slots stay clear of props, UI elements, and preview objects; Image 2 body pose remains the geometry authority even when slot visibility is low.',
+    'If Image 1 has a notebook or other non-body foreground object over the outfit, use Image 1 outfit identity only where the outfit can remain naturally visible on Image 2 without changing body pose.',
+    'Natural pose and body overlap take priority over extraction visibility; low-visibility slots should fail review instead of being expanded.',
+    FULL_CHARACTER_SUBJECT_PRESERVATION_PROMPT,
+    SOURCE_FREE_TARGET_PIXEL_REJECTION_PROMPT,
+    'Keep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.',
+    'Use only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.',
+    'Output a native 1024x1024 transparent PNG RGBA sRGB full canvas; full canvas geometry, transparent background, and RGBA channels are required.',
+    ...createGeneratorModeUpgradePromptLines(requiredGeneratorModeChange),
+    ...sourcePoseAlphaBBoxPromptLines,
+    ...criticalAnchorPromptLines,
+    'This is a pose-aligned dressed reference candidate, not a layer, extraction output, layout workaround preview, or production asset.',
+    'A later source-pixel extraction script will isolate same-coordinate clothing pixels after approval; this output remains the full dressed character source candidate.',
   ].join('\n');
+}
+
+function createSourcePoseAlphaBBoxPromptLines(sourcePoseAlphaBBox) {
+  if (sourcePoseAlphaBBox === null) {
+    return [];
+  }
+
+  const { baseVisibleBBox, tolerancePx } = sourcePoseAlphaBBox;
+
+  return [
+    'Source pose alpha bbox authority:',
+    `The full-character visible alpha bbox must match Image 2 base alpha bbox minimumX=${baseVisibleBBox.minimumX}, minimumY=${baseVisibleBBox.minimumY}, maximumX=${baseVisibleBBox.maximumX}, maximumY=${baseVisibleBBox.maximumY}; bbox tolerance ${tolerancePx} px.`,
+    'Hair, skirt, headwear, limbs, shoes, transparent fringe, and antialias glow must stay inside this bbox tolerance.',
+    'If Image 1 outfit art cannot align to Image 2 geometry using naturally visible pixels, reject the candidate.',
+  ];
+}
+
+function createGeneratorModeUpgradePromptLines(requiredGeneratorModeChange) {
+  if (!requiredGeneratorModeChange) {
+    return [];
+  }
+
+  return [
+    `Required generator mode: ${requiredGeneratorModeChange.nextRequiredGeneratorMode}.`,
+    ...(requiresGeneratorExecutorSwitch(requiredGeneratorModeChange)
+      ? ['Switch generator executor before retrying; the previous executor already failed after this native transparent mode requirement was applied.']
+      : []),
+    'Previous non-native image output path, built-in preview export, resized bitmap, RGB-only PNG, or checkerboard-backed output is invalid as the next source candidate.',
+    'The next candidate must be emitted natively as a 1024x1024 transparent PNG with RGBA channels; outputs requiring postprocess layout changes are invalid.',
+  ];
+}
+
+function createCriticalAnchorPromptLines(criticalAnchorChecks) {
+  if (criticalAnchorChecks.length === 0) {
+    return [];
+  }
+
+  return [
+    'Critical wardrobe extraction anchors:',
+    ...criticalAnchorChecks.map((anchorCheck) =>
+      `${anchorCheck.code}: ${anchorCheck.slot}/${anchorCheck.itemId} ${anchorCheck.anchorId} approval check near canvas coordinate (${anchorCheck.x}, ${anchorCheck.y}) radius ${anchorCheck.radius}; naturally visible source-pose pixels should provide at least ${anchorCheck.minimumMatchingPixelCount} matching pixels.`),
+    'Anchors are validation-only checks; if naturally visible source pixels are insufficient, reject.',
+    'If an anchor cannot be satisfied by naturally visible target pixels while preserving Image 2 body pose and natural placement, reject the candidate.',
+    'These anchor regions must contain naturally visible target pixels, not background, legwear, skirt, hand, bow-only decoration, shadow, green-screen pixels, unrelated slot pixels, or invalid filler.',
+    'Outputs with target pixels outside these anchor radii must be rejected; postprocess layout changes cannot be used to reach the anchors.',
+  ];
 }
 
 function createNegativePrompt(queueItem) {
@@ -410,54 +581,322 @@ function createNegativePrompt(queueItem) {
     ...(typeof sourceNegativePrompt === 'string' && sourceNegativePrompt.length > 0
       ? sourceNegativePrompt.split(',').map((term) => term.trim()).filter(Boolean)
       : []),
-  ];
+  ].filter((term) =>
+    !CONTRADICTORY_FULL_CHARACTER_NEGATIVE_TERMS.has(term.toLowerCase())
+    && !isForbiddenSourcePosePromptVisualConcept(term)
+  );
 
   return [...new Set(negativePromptTerms)].join(', ');
 }
 
-function createSourceImageEditContract({ queueItem, candidateOutputPath }) {
+function isForbiddenSourcePosePromptVisualConcept(text) {
+  return SOURCE_POSE_PROMPT_VISUAL_CONCEPT_FILTER_PATTERNS.some((pattern) => pattern.test(text));
+}
+
+function createSourcePoseRegenerationContract({
+  queueItem,
+  candidateOutputPath,
+  criticalAnchorChecks,
+  extractionVisibility,
+  sourcePoseAlphaBBox,
+}) {
   return {
-    inputEditTargetPath: queueItem.currentSourceImagePath,
-    baselineGeometryReferencePath: queueItem.basePosePath,
-    sourcePoseCandidateOutputPath: queueItem.candidateOutputPath,
-    candidateOutputPath,
-    editOperation: 'remove-character-subject-keep-existing-wardrobe-and-accessories',
-    preserveSourcePixelsOutsideCharacterRemoval: true,
-    preserveTexturePosePerspectiveFolds: true,
-    transparentRemovedSubjectRequired: true,
+    currentSourceImagePath: queueItem.currentSourceImagePath,
+    basePosePath: queueItem.basePosePath,
+    outputPath: candidateOutputPath,
+    regenerationOperation: 'pose-match-full-character-dressed-source',
+    outputBoundary: 'draft full-character dressed source pose candidate only',
+    geometryAuthority: 'safe-neutral-opaque-base',
+    outfitIdentityAuthority: 'current-dressed-source-outfit',
+    sourcePixelExtractionAllowedAfterApprovalOnly: true,
+    productionCopyAllowed: false,
+    manifestApprovalAllowed: false,
+    extractionVisibility,
+    criticalAnchorChecks,
+    sourcePoseAlphaBBox,
+    wardrobeLayerOutputAllowed: false,
+    sourceFreeNonVisibleOpeningAllowed: false,
+    occludedStructureVisibleWhileWornAllowed: false,
     outputHardSpec: structuredClone(queueItem.outputHardSpec ?? OUTPUT_HARD_SPEC),
   };
 }
 
-function createWardrobeLayerCandidateOutputPath(queueItem) {
-  return `${WARDROBE_LAYER_CANDIDATE_ROOT}/${queueItem.sourceOutfitId}/q-companion-${queueItem.pose}.png`;
+function createSourcePoseAlphaBBoxContract(queueItem) {
+  const baseVisibleBBox = findFirstBaseVisibleBBox(queueItem);
+
+  if (baseVisibleBBox === null) {
+    return null;
+  }
+
+  return {
+    baseVisibleBBox,
+    tolerancePx: SOURCE_POSE_ALPHA_BBOX_TOLERANCE_PX,
+  };
 }
 
-function createSourcePixelPolicy() {
+function findFirstBaseVisibleBBox(queueItem) {
+  const affectedItems = Array.isArray(queueItem.affectedItems) ? queueItem.affectedItems : [];
+
+  for (const affectedItem of affectedItems) {
+    const baseVisibleBBox = affectedItem?.compatibility?.baseVisibleBBox;
+
+    if (isValidVisibleBBox(baseVisibleBBox)) {
+      return {
+        minimumX: baseVisibleBBox.minimumX,
+        minimumY: baseVisibleBBox.minimumY,
+        maximumX: baseVisibleBBox.maximumX,
+        maximumY: baseVisibleBBox.maximumY,
+      };
+    }
+  }
+
+  return null;
+}
+
+function isValidVisibleBBox(visibleBBox) {
+  if (!isPlainObject(visibleBBox)) {
+    return false;
+  }
+
+  return ['minimumX', 'minimumY', 'maximumX', 'maximumY'].every(
+    (coordinateName) => Number.isInteger(visibleBBox[coordinateName]) && visibleBBox[coordinateName] >= 0,
+  );
+}
+
+function createCriticalAnchorChecks(queueItem) {
+  const criticalAnchorChecks = queueItem.criticalAnchorChecks;
+
+  if (criticalAnchorChecks === undefined || criticalAnchorChecks === null) {
+    return [];
+  }
+
+  if (!Array.isArray(criticalAnchorChecks)) {
+    throw new Error('criticalAnchorChecks must be an array when present');
+  }
+
+  return criticalAnchorChecks.map((anchorCheck, anchorCheckIndex) =>
+    createCriticalAnchorCheck({
+      anchorCheck,
+      anchorCheckIndex,
+    }));
+}
+
+function createCriticalAnchorCheck({ anchorCheck, anchorCheckIndex }) {
+  if (!isPlainObject(anchorCheck)) {
+    throw new Error(`criticalAnchorChecks[${anchorCheckIndex}] must be an object`);
+  }
+
   return {
-    useConfirmedDressedSourceAsPixelAuthority: true,
-    removeCharacterSubject: true,
-    keepOnlyClothingAndAccessories: true,
-    preserveClothingTexturePosePerspectiveFoldsWrinkles: true,
-    noBacksideHallucination: true,
-    noInventedBackCollar: true,
-    noInventedBackSleeveOpening: true,
-    noInventedRearGarmentPanel: true,
+    code: validateCriticalAnchorString(anchorCheck.code, `criticalAnchorChecks[${anchorCheckIndex}].code`),
+    slot: validateCriticalAnchorString(anchorCheck.slot, `criticalAnchorChecks[${anchorCheckIndex}].slot`),
+    itemId: validateCriticalAnchorString(anchorCheck.itemId, `criticalAnchorChecks[${anchorCheckIndex}].itemId`),
+    anchorId: validateCriticalAnchorString(anchorCheck.anchorId, `criticalAnchorChecks[${anchorCheckIndex}].anchorId`),
+    x: validateNonNegativeInteger(anchorCheck.x, `criticalAnchorChecks[${anchorCheckIndex}].x`),
+    y: validateNonNegativeInteger(anchorCheck.y, `criticalAnchorChecks[${anchorCheckIndex}].y`),
+    radius: validatePositiveInteger(anchorCheck.radius, `criticalAnchorChecks[${anchorCheckIndex}].radius`),
+    minimumMatchingPixelCount: validatePositiveInteger(
+      anchorCheck.minimumMatchingPixelCount,
+      `criticalAnchorChecks[${anchorCheckIndex}].minimumMatchingPixelCount`,
+    ),
+    rgbMaximum: validateRgbTriplet(anchorCheck.rgbMaximum, `criticalAnchorChecks[${anchorCheckIndex}].rgbMaximum`),
+    alphaMinimum: validateAlphaMinimum(anchorCheck.alphaMinimum, `criticalAnchorChecks[${anchorCheckIndex}].alphaMinimum`),
   };
+}
+
+function createExtractionVisibilityContract(queueItem) {
+  const affectedSlots = Array.from(new Set(
+    (queueItem.affectedItems ?? [])
+      .map((affectedItem) => affectedItem?.slot)
+      .filter((slot) => typeof slot === 'string' && slot.length > 0),
+  )).sort(compareAsciiStrings);
+
+  return {
+    required: true,
+    affectedSlots,
+    noForegroundOccludersOverAffectedSlots: true,
+    occluderRemovalAllowedForSourcePoseRegeneration: true,
+    wardrobeLayerOutputAllowed: false,
+    productionCopyAllowed: false,
+  };
+}
+
+function createPrioritizedQueueItems(queueItems) {
+  return queueItems
+    .map((queueItem, originalIndex) => ({
+      originalIndex,
+      priority: createSourcePosePriority(queueItem),
+      queueItem,
+    }))
+    .sort(comparePrioritizedQueueItems);
+}
+
+function createSourcePosePriority(queueItem) {
+  const affectedItemCount = Array.isArray(queueItem.affectedItems) ? queueItem.affectedItems.length : 0;
+  const affectedSlotCount = new Set(
+    (queueItem.affectedItems ?? [])
+      .map((affectedItem) => affectedItem?.slot)
+      .filter((slot) => typeof slot === 'string' && slot.length > 0),
+  ).size;
+
+  return {
+    priorityRank: null,
+    priorityScore: affectedItemCount * PRIORITY_SCORE_MULTIPLIER + affectedSlotCount,
+    affectedItemCount,
+    affectedSlotCount,
+    reason: 'larger affected wardrobe surface unlocks more downstream source-pixel extraction packages',
+  };
+}
+
+function comparePrioritizedQueueItems(leftQueueItem, rightQueueItem) {
+  const scoreDelta = rightQueueItem.priority.priorityScore - leftQueueItem.priority.priorityScore;
+  if (scoreDelta !== 0) {
+    return scoreDelta;
+  }
+
+  const sourceOutfitDelta = compareAsciiStrings(
+    leftQueueItem.queueItem.sourceOutfitId,
+    rightQueueItem.queueItem.sourceOutfitId,
+  );
+  if (sourceOutfitDelta !== 0) {
+    return sourceOutfitDelta;
+  }
+
+  const poseDelta = compareAsciiStrings(leftQueueItem.queueItem.pose, rightQueueItem.queueItem.pose);
+  if (poseDelta !== 0) {
+    return poseDelta;
+  }
+
+  return leftQueueItem.originalIndex - rightQueueItem.originalIndex;
+}
+
+function readSourcePoseCandidateOutputPath(queueItem) {
+  return queueItem.candidateOutputPath;
+}
+
+function createModelConfig(requiredGeneratorModeChange) {
+  if (!requiredGeneratorModeChange) {
+    return structuredClone(MODEL_CONFIG);
+  }
+
+  const switchGeneratorExecutorRequired = requiresGeneratorExecutorSwitch(requiredGeneratorModeChange);
+
+  return {
+    ...structuredClone(MODEL_CONFIG),
+    mode: requiredGeneratorModeChange.nextRequiredGeneratorMode,
+    requiredNativeTransparentOutput: true,
+    previousGeneratorOutputSpecFailureCount: requiredGeneratorModeChange.generatorOutputSpecBlockedAttemptCount,
+    ...(switchGeneratorExecutorRequired ? { switchGeneratorExecutorRequired } : {}),
+  };
+}
+
+function createGeneratorModeUpgrade(requiredGeneratorModeChange) {
+  const switchGeneratorExecutorRequired = requiresGeneratorExecutorSwitch(requiredGeneratorModeChange);
+
+  return {
+    reason: 'repeated-generator-output-spec-failures',
+    attemptCount: requiredGeneratorModeChange.attemptCount,
+    generatorOutputSpecBlockedAttemptCount: requiredGeneratorModeChange.generatorOutputSpecBlockedAttemptCount,
+    requiredGeneratorModeNotHonoredAttemptCount: requiredGeneratorModeChange.requiredGeneratorModeNotHonoredAttemptCount,
+    switchGeneratorExecutorRequired,
+    latestReviewPath: requiredGeneratorModeChange.latestReviewPath,
+  };
+}
+
+function requiresGeneratorExecutorSwitch(requiredGeneratorModeChange) {
+  return requiredGeneratorModeChange.requiredGeneratorModeNotHonoredAttemptCount > 0;
+}
+
+function requiresSourcePoseImageEditEndpoint(requiredGeneratorModeChange) {
+  return requiredGeneratorModeChange !== null
+    && (
+      requiredGeneratorModeChange.nextRequiredGeneratorMode === NATIVE_TRANSPARENT_GENERATOR_MODE_REQUIREMENT
+      || requiresGeneratorExecutorSwitch(requiredGeneratorModeChange)
+    );
+}
+
+function createRequiredGeneratorModeChanges(candidateReviewSummaryDocument) {
+  const requiredGeneratorModeChanges = new Map();
+  const summaryChanges = candidateReviewSummaryDocument?.summary?.requiredGeneratorModeChanges;
+
+  if (!Array.isArray(summaryChanges)) {
+    return requiredGeneratorModeChanges;
+  }
+
+  for (const requiredGeneratorModeChange of summaryChanges) {
+    if (!isPlainObject(requiredGeneratorModeChange)) {
+      continue;
+    }
+
+    const normalizedRequiredGeneratorModeChange = normalizeRequiredGeneratorModeChange(requiredGeneratorModeChange);
+    if (!normalizedRequiredGeneratorModeChange) {
+      continue;
+    }
+
+    requiredGeneratorModeChanges.set(createQueueItemKey(normalizedRequiredGeneratorModeChange), normalizedRequiredGeneratorModeChange);
+  }
+
+  return requiredGeneratorModeChanges;
+}
+
+function normalizeRequiredGeneratorModeChange(requiredGeneratorModeChange) {
+  if (
+    typeof requiredGeneratorModeChange.sourceOutfitId !== 'string'
+    || !SAFE_PATH_SEGMENT_PATTERN.test(requiredGeneratorModeChange.sourceOutfitId)
+    || typeof requiredGeneratorModeChange.pose !== 'string'
+    || !SAFE_PATH_SEGMENT_PATTERN.test(requiredGeneratorModeChange.pose)
+    || typeof requiredGeneratorModeChange.nextRequiredGeneratorMode !== 'string'
+    || requiredGeneratorModeChange.nextRequiredGeneratorMode.length === 0
+  ) {
+    return null;
+  }
+
+  return {
+    sourceOutfitId: requiredGeneratorModeChange.sourceOutfitId,
+    pose: requiredGeneratorModeChange.pose,
+    attemptCount: normalizeNonNegativeInteger(requiredGeneratorModeChange.attemptCount),
+    generatorOutputSpecBlockedAttemptCount: normalizeNonNegativeInteger(
+      requiredGeneratorModeChange.generatorOutputSpecBlockedAttemptCount,
+    ),
+    requiredGeneratorModeNotHonoredAttemptCount: normalizeNonNegativeInteger(
+      requiredGeneratorModeChange.requiredGeneratorModeNotHonoredAttemptCount,
+    ),
+    nextRequiredGeneratorMode: requiredGeneratorModeChange.nextRequiredGeneratorMode,
+    latestReviewPath:
+      typeof requiredGeneratorModeChange.latestReviewPath === 'string'
+        ? requiredGeneratorModeChange.latestReviewPath
+        : null,
+  };
+}
+
+function normalizeNonNegativeInteger(value) {
+  const numericValue = Number(value);
+
+  if (!Number.isInteger(numericValue) || numericValue < 0) {
+    return 0;
+  }
+
+  return numericValue;
+}
+
+function createQueueItemKey(queueItem) {
+  return `${queueItem.sourceOutfitId}\u0000${queueItem.pose}`;
 }
 
 function createGenerationContract() {
   return {
     operationType: OPERATION_TYPE,
     generationRole: GENERATION_ROLE,
-    outputBoundary: 'draft transparent wardrobe and accessory layer candidate only',
-    wardrobeLayerExtractionAllowed: true,
+    outputBoundary: 'draft full-character dressed source pose candidate only',
+    wardrobeLayerExtractionAllowed: false,
     sourcePixelExtractionAllowed: true,
-    sourcePixelExtractionAllowedAfterSourceApprovalOnly: false,
-    sourceImageEditRequired: true,
-    removeCharacterSubjectRequired: true,
-    preserveSourceClothingPixelsRequired: true,
-    backsideStructureHallucinationAllowed: false,
+    sourcePixelExtractionAllowedAfterSourceApprovalOnly: true,
+    sourcePoseRegenerationRequired: true,
+    sourceImageEditRequired: false,
+    removeCharacterSubjectRequired: false,
+    preserveSourceClothingPixelsRequired: false,
+    sourceFreeNonVisibleStructureAllowed: false,
+    sourceFreeNonVisibleOpeningAllowed: false,
+    occludedStructureVisibleWhileWornAllowed: false,
     productionCopyAllowed: false,
     manifestApprovalAllowed: false,
     outputHardSpec: structuredClone(OUTPUT_HARD_SPEC),
@@ -469,7 +908,7 @@ function createJsonlRequest(task) {
   return {
     custom_id: task.taskId,
     method: 'POST',
-    url: '/v1/images/generations',
+    url: task.sourcePoseImageEditEndpointContract?.requiredEndpoint ?? '/v1/images/generations',
     body: {
       operationType: task.operationType,
       generationRole: task.generationRole,
@@ -479,7 +918,11 @@ function createJsonlRequest(task) {
       transparentBackground: task.transparentOutputRequired,
       outputPath: task.outputPath,
       inputImages: task.inputImages,
+      generatorModeRequirement: task.generatorModeRequirement,
+      generatorModeUpgrade: task.generatorModeUpgrade ?? null,
+      sourcePoseImageEditEndpointContract: task.sourcePoseImageEditEndpointContract ?? null,
       outputHardSpec: task.outputHardSpec,
+      criticalAnchorChecks: task.criticalAnchorChecks,
       sourcePoseSafetyPolicy: task.sourcePoseSafetyPolicy,
     },
   };
@@ -494,6 +937,7 @@ function createSummaryDocument({ packagePaths, result }) {
     status: result.status,
     totalPackageCount: result.totalPackageCount,
     totalTaskCount: result.totalTaskCount,
+    summary: result.summary,
     generationContract: result.generationContract,
     productionCopyAllowed: result.productionCopyAllowed,
     manifestApprovalAllowed: result.manifestApprovalAllowed,
@@ -501,6 +945,10 @@ function createSummaryDocument({ packagePaths, result }) {
       batchId: requestPackage.batchId,
       sourceOutfitId: requestPackage.sourceOutfitId,
       pose: requestPackage.pose,
+      priorityRank: requestPackage.priority.priorityRank,
+      priorityScore: requestPackage.priority.priorityScore,
+      affectedItemCount: requestPackage.priority.affectedItemCount,
+      affectedSlotCount: requestPackage.priority.affectedSlotCount,
       operationType: requestPackage.operationType,
       outputPath: requestPackage.outputPath,
       taskCount: requestPackage.tasks.length,
@@ -564,6 +1012,60 @@ function validateSafePathSegment(fieldName, value) {
   if (typeof value !== 'string' || value.length === 0 || !SAFE_PATH_SEGMENT_PATTERN.test(value)) {
     throw new Error(`${fieldName} must be a safe path segment`);
   }
+}
+
+function validateCriticalAnchorString(value, fieldName) {
+  if (typeof value !== 'string' || value.length === 0) {
+    throw new Error(`${fieldName} must be a non-empty string`);
+  }
+
+  return value;
+}
+
+function validateNonNegativeInteger(value, fieldName) {
+  const numericValue = Number(value);
+
+  if (!Number.isInteger(numericValue) || numericValue < 0) {
+    throw new Error(`${fieldName} must be a non-negative integer`);
+  }
+
+  return numericValue;
+}
+
+function validatePositiveInteger(value, fieldName) {
+  const numericValue = Number(value);
+
+  if (!Number.isInteger(numericValue) || numericValue < 1) {
+    throw new Error(`${fieldName} must be a positive integer`);
+  }
+
+  return numericValue;
+}
+
+function validateAlphaMinimum(value, fieldName) {
+  const numericValue = value === undefined ? 1 : Number(value);
+
+  if (!Number.isInteger(numericValue) || numericValue < 0 || numericValue > 255) {
+    throw new Error(`${fieldName} must be an integer from 0 to 255`);
+  }
+
+  return numericValue;
+}
+
+function validateRgbTriplet(value, fieldName) {
+  if (!Array.isArray(value) || value.length !== 3) {
+    throw new Error(`${fieldName} must be an RGB triplet`);
+  }
+
+  return value.map((channelValue, channelIndex) => {
+    const numericValue = Number(channelValue);
+
+    if (!Number.isInteger(numericValue) || numericValue < 0 || numericValue > 255) {
+      throw new Error(`${fieldName}[${channelIndex}] must be an integer from 0 to 255`);
+    }
+
+    return numericValue;
+  });
 }
 
 function validateProjectRelativePathUnderRoot({
@@ -665,6 +1167,8 @@ function parseCliOptions(args) {
       cliOptions.outputDirectory = argumentValue;
     } else if (argumentName === '--summary') {
       cliOptions.summaryPath = argumentValue;
+    } else if (argumentName === '--candidate-review-summary') {
+      cliOptions.candidateReviewSummaryPath = argumentValue;
     } else if (argumentName === '--batch-date') {
       cliOptions.batchDate = argumentValue;
     } else {
@@ -680,12 +1184,17 @@ function parseCliOptions(args) {
 async function runCli() {
   const cliOptions = parseCliOptions(process.argv.slice(2));
   const resolvedQueuePath = resolveProjectInputPath(cliOptions.queuePath ?? DEFAULT_QUEUE_PATH);
+  const resolvedCandidateReviewSummaryPath = resolveProjectInputPath(
+    cliOptions.candidateReviewSummaryPath ?? DEFAULT_CANDIDATE_REVIEW_SUMMARY_PATH,
+  );
   const queueDocument = await loadJsonFile(resolvedQueuePath);
+  const candidateReviewSummaryDocument = await loadOptionalJsonFile(resolvedCandidateReviewSummaryPath);
   const writeResult = await writeCompanionSourcePoseImagegenRequestPackages({
     queueDocument,
     outputDirectory: cliOptions.outputDirectory ?? DEFAULT_OUTPUT_DIRECTORY,
     summaryPath: cliOptions.summaryPath ?? DEFAULT_SUMMARY_PATH,
     batchDate: cliOptions.batchDate ?? createDefaultBatchDate(),
+    candidateReviewSummaryDocument,
   });
 
   console.log(JSON.stringify({
@@ -695,6 +1204,18 @@ async function runCli() {
     summaryPath: normalizeMaybeProjectRelativePath(writeResult.summaryPath),
   }, null, 2));
   process.exitCode = SUCCESS_EXIT_CODE;
+}
+
+async function loadOptionalJsonFile(filePath) {
+  try {
+    return await loadJsonFile(filePath);
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return null;
+    }
+
+    throw error;
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -17,6 +17,12 @@ const PHOTOSHOP_WORKBENCH_RELATIVE_PATH = path.join(
   'audits',
   'photoshop-fit-workbench',
 );
+const PHOTOSHOP_SOURCE_PIXEL_WORKBENCH_RELATIVE_PATH = path.join(
+  'docs',
+  'superpowers',
+  'audits',
+  'photoshop-source-pixel-workbench',
+);
 const PUBLIC_ROOT_RELATIVE_PATH = path.join('apps', 'web', 'public');
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PASS_STATUS = 'pass';
@@ -47,6 +53,10 @@ export async function validateCompanionPhotoshopComparisonGateEvidence({
 }) {
   const resolvedProjectRoot = path.resolve(projectRoot);
   const photoshopWorkbenchRoot = path.join(resolvedProjectRoot, PHOTOSHOP_WORKBENCH_RELATIVE_PATH);
+  const photoshopSourcePixelWorkbenchRoot = path.join(
+    resolvedProjectRoot,
+    PHOTOSHOP_SOURCE_PIXEL_WORKBENCH_RELATIVE_PATH,
+  );
   const publicRoot = path.join(resolvedProjectRoot, PUBLIC_ROOT_RELATIVE_PATH);
   const evidenceItems = Array.isArray(evidence?.items) ? evidence.items : [];
   const violations = [];
@@ -61,6 +71,14 @@ export async function validateCompanionPhotoshopComparisonGateEvidence({
       projectRoot: resolvedProjectRoot,
       photoshopWorkbenchRoot,
       publicRoot,
+      violations,
+    });
+    const photoshopSourcePixelValidationPathResult = validateOptionalSourcePixelWorkbenchPath({
+      itemId,
+      pathValue: evidenceItem?.photoshopSourcePixelValidationPath,
+      code: 'photoshop-source-pixel-validation-path-outside-workbench',
+      projectRoot: resolvedProjectRoot,
+      photoshopSourcePixelWorkbenchRoot,
       violations,
     });
 
@@ -90,6 +108,32 @@ export async function validateCompanionPhotoshopComparisonGateEvidence({
     checkedPassItemCount += 1;
 
     if (!isNonEmptyString(evidenceItem.photoshopDecisionPath)) {
+      if (isNonEmptyString(evidenceItem.photoshopSourcePixelValidationPath)) {
+        if (!photoshopSourcePixelValidationPathResult.isInsideWorkbench) {
+          continue;
+        }
+
+        let photoshopSourcePixelValidation;
+        try {
+          photoshopSourcePixelValidation = await readJsonFile(photoshopSourcePixelValidationPathResult.resolvedPath);
+        } catch {
+          violations.push({
+            itemId,
+            code: 'photoshop-source-pixel-validation-read-failed',
+            path: normalizeReportedPath(evidenceItem.photoshopSourcePixelValidationPath),
+          });
+          continue;
+        }
+
+        validatePassPhotoshopSourcePixelValidation({
+          itemId,
+          validationPath: evidenceItem.photoshopSourcePixelValidationPath,
+          photoshopSourcePixelValidation,
+          violations,
+        });
+        continue;
+      }
+
       violations.push({
         itemId,
         code: 'photoshop-decision-path-missing',
@@ -237,6 +281,120 @@ async function validateReviewEvidence({
   }
 }
 
+function validatePassPhotoshopSourcePixelValidation({
+  itemId,
+  photoshopSourcePixelValidation,
+  validationPath,
+  violations,
+}) {
+  const normalizedValidationPath = normalizeReportedPath(validationPath);
+
+  if (photoshopSourcePixelValidation?.status !== PASS_STATUS) {
+    violations.push({
+      itemId,
+      code: 'photoshop-source-pixel-validation-not-pass',
+      path: normalizedValidationPath,
+    });
+  }
+
+  if (photoshopSourcePixelValidation?.photoshopResultStatus !== PASS_STATUS) {
+    violations.push({
+      itemId,
+      code: 'photoshop-source-pixel-result-not-pass',
+      path: normalizedValidationPath,
+    });
+  }
+
+  if (photoshopSourcePixelValidation?.taskCount !== REQUIRED_POSES.length) {
+    violations.push({
+      itemId,
+      code: 'photoshop-source-pixel-task-count-mismatch',
+      path: normalizedValidationPath,
+    });
+  }
+
+  if (!Array.isArray(photoshopSourcePixelValidation?.errors) || photoshopSourcePixelValidation.errors.length > 0) {
+    violations.push({
+      itemId,
+      code: 'photoshop-source-pixel-errors-present',
+      path: normalizedValidationPath,
+    });
+  }
+
+  validatePhotoshopSourcePixelPoseReports({
+    itemId,
+    poseReports: photoshopSourcePixelValidation?.poseReports,
+    validationPath: normalizedValidationPath,
+    violations,
+  });
+}
+
+function validatePhotoshopSourcePixelPoseReports({
+  itemId,
+  poseReports,
+  validationPath,
+  violations,
+}) {
+  if (!Array.isArray(poseReports)) {
+    violations.push({
+      itemId,
+      code: 'photoshop-source-pixel-pose-reports-missing',
+      path: validationPath,
+    });
+    return;
+  }
+
+  for (const pose of REQUIRED_POSES) {
+    const poseReport = poseReports.find((candidatePoseReport) => candidatePoseReport?.pose === pose);
+
+    if (!poseReport) {
+      violations.push({
+        itemId,
+        code: 'photoshop-source-pixel-pose-report-missing',
+        path: validationPath,
+        pose,
+      });
+      continue;
+    }
+
+    if (poseReport.sourcePixelStatus !== PASS_STATUS) {
+      violations.push({
+        itemId,
+        code: 'photoshop-source-pixel-pose-source-pixel-not-pass',
+        path: validationPath,
+        pose,
+      });
+    }
+
+    if (poseReport.visibleLayerMatchStatus !== PASS_STATUS) {
+      violations.push({
+        itemId,
+        code: 'photoshop-source-pixel-pose-visible-layer-not-pass',
+        path: validationPath,
+        pose,
+      });
+    }
+
+    if (!Array.isArray(poseReport.sourcePixelErrors) || poseReport.sourcePixelErrors.length > 0) {
+      violations.push({
+        itemId,
+        code: 'photoshop-source-pixel-pose-source-errors-present',
+        path: validationPath,
+        pose,
+      });
+    }
+
+    if (!Array.isArray(poseReport.visibleLayerErrors) || poseReport.visibleLayerErrors.length > 0) {
+      violations.push({
+        itemId,
+        code: 'photoshop-source-pixel-pose-visible-errors-present',
+        path: validationPath,
+        pose,
+      });
+    }
+  }
+}
+
 function validateProcessedLayerDirectory({
   itemId,
   pathValue,
@@ -259,6 +417,46 @@ function validateProcessedLayerDirectory({
     publicRoot,
     violations,
   });
+}
+
+function validateOptionalSourcePixelWorkbenchPath({
+  itemId,
+  pathValue,
+  code,
+  projectRoot,
+  photoshopSourcePixelWorkbenchRoot,
+  violations,
+}) {
+  if (!isNonEmptyString(pathValue)) {
+    return {
+      isPresent: false,
+      isInsideWorkbench: false,
+      resolvedPath: null,
+    };
+  }
+
+  const resolvedPath = resolveCandidatePath({ projectRoot, inputPath: pathValue });
+  const normalizedPath = normalizeReportedPath(pathValue);
+
+  if (!isPathInsideDirectory(resolvedPath, photoshopSourcePixelWorkbenchRoot)) {
+    violations.push({
+      itemId,
+      code,
+      path: normalizedPath,
+    });
+
+    return {
+      isPresent: true,
+      isInsideWorkbench: false,
+      resolvedPath,
+    };
+  }
+
+  return {
+    isPresent: true,
+    isInsideWorkbench: true,
+    resolvedPath,
+  };
 }
 
 function validateOptionalWorkbenchPath({
