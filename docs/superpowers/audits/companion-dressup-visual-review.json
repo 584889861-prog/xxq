@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-05T12:58:19.137Z",
+  "generatedAt": "2026-07-07T04:05:35.269Z",
   "sourceQueueGeneratedAt": "2026-07-04T20:10:36.185Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 44,
-  "passItemCount": 4,
+  "passItemCount": 5,
   "rejectedRegenerateItemCount": 26,
-  "pendingItemCount": 14,
+  "pendingItemCount": 13,
   "productionApprovalAllowed": false,
   "items": [
     {
@@ -30,6 +30,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -5px x 61.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 13px x 79.5px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 9px x 70.5px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 13.5px x 77.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/necklace-black-choker/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -74,6 +75,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-black-mary-janes/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -116,6 +118,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 138% x 123.5294%.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 132.3024% x 121.374%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 131.8644% x 113.9303%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 123.1405%.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-brown-boots/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -152,14 +155,31 @@
       "slot": "bottom",
       "reviewId": "bottom-chef-apron-skirt-visual-review",
       "label": "厨娘围裙裙",
-      "reviewer": null,
-      "reviewedAt": null,
-      "evidence": null,
-      "status": "pending",
-      "finalDecision": "pending",
-      "blockers": [
-        "visual-review-evidence-missing"
-      ],
+      "reviewer": "Codex Source-Pixel Workbench",
+      "reviewedAt": "2026-07-07T00:54:14.139Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/contact-sheet.png",
+        "browserScreenshots": {},
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Source-pixel extraction review: bottom-chef-apron-skirt-v003 passed fit, semantic, review, sourcePixelDeletion, and Photoshop source-pixel validation gates. The production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used. Visible apron skirt pixels stay same-coordinate; skin, pink tail, side glove, and non-bottom slot pixels remain transparent.",
+        "psLayerComparison": null,
+        "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-chef-apron-skirt-v003/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/fit-result.json"
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
       "productionApprovalAllowed": false
     },
     {
@@ -199,10 +219,10 @@
         "notes": "Source-pixel extraction review: legwear-dark-tights-white-socks-v012 passed fit, semantic, review, and sourcePixelDeletion gates.\nThe production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used.\nVisible dark tights and white sock pixels stay same-coordinate; skirt, cardigan, shoes, skin, and hidden body pixels remain transparent.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-dark-tights-white-socks-v012/photoshop-source-pixel-workbench-validation.json",
         "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v012/source-pixel-extraction-batch.json",
         "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v012/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v012/fit-result.json",
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-dark-tights-white-socks-v012/photoshop-source-pixel-workbench-validation.json"
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v012/fit-result.json"
       },
       "status": "pass",
       "finalDecision": "pass",
@@ -306,6 +326,7 @@
         "notes": "Rejected during core outfit candidate review. The top layer fit gate passed, but visual review found a P1 body-action mismatch in the cheer pose. Keep the source draft under layers-imagegen and regenerate the top with pose-specific sleeve geometry before production intake.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -340,6 +361,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-loafers/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -382,6 +404,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 136.3636% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -7px x 50px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 2.5px x 53px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 12.5px x 51px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 133.2168% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -0.5px x 52px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-dress/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -426,6 +449,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 0px x 119.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 6.5px x 128.5px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 28.5px x 108px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 14.5px x 117.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-navy-pleated-skirt/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -470,6 +494,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 184.5px x 0.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 164.5px x 148.5px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 222.5px x 186px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 118px x 129.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/accessory-oven-mitt/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -514,6 +539,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -45.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -48px x -16px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-pink-sailor/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -550,6 +576,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 134.4828% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -7px x 46px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 2.5px x 49px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 12.5px x 47px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 131.3793% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -0.5px x 48px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-pink-skirt/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -594,6 +621,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-slippers/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -636,6 +664,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-sneakers/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -678,6 +707,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 134.4828% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -7px x 46px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 2.5px x 49px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 12.5px x 47px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 131.3793% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -0.5px x 48px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-plaid-skirt/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -737,6 +767,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -0.5px x 62px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate 10.5px x 63px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate 22.5px x 63px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 5.5px x 64px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/bottom-rabbit-shorts/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -796,6 +827,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 all: base-neutrality-blocker: current base body already contains the same red-side-bow pixels, so enabling this hairAccessory as mix-and-match would double-render the accessory; split or neutralize base hair accessory before production approval",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -834,6 +866,7 @@
         "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate reads as red shoes/boots, not socks-only layer",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -867,6 +900,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 129.304% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -4px x -46.5px.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 133.9623% x 127.5304%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate -9px x -35px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -15.5px x -45.5px.\nP1 idle: body-action-fit failed: shoulder width and neckline sit above the body; sleeve openings do not wrap the idle arms.\nP1 correct: body-action-fit failed: raised-arm sleeve and shoulder seam detach from the torso; cuff floats outside the arm anchor.\nP1 cheer: body-action-fit failed: raised-left-arm sleeve is detached; neckline and bodice flatten over the chest action.\nP1 thinking: body-action-fit failed: hand-to-mouth pose is hidden by an oversized collar and sleeve; right sleeve drifts from the arm.\nP1 all: source layer is extracted from a full outfit and requires coordinate repair; regenerate native slot-only layers from exact pose base references.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-garden/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -912,6 +946,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 correct: body-action-fit failed: raised sleeve cuff and shoulder are detached from the character arm pose; neckline floats above the torso.\nP1 cheer: body-action-fit failed: raised sleeve and garment body are oversized and do not follow the cheer arm direction.\nP1 thinking: body-action-fit failed: hand-to-mouth sleeve opening, neckline, and right sleeve drift away from the thinking body pose.\nP2 idle: garment-proportion mismatch: hem and shoulder fit are only usable as style reference; do not promote this top without regenerating all four pose-specific layers from exact body references.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/top-retro-gym-sport/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -948,6 +983,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate -225px x -69px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 correct: photoshop transform exceeds strict visual tolerance: translate -205px x -190px.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 cheer: photoshop transform exceeds strict visual tolerance: translate -263px x -231.5px.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 138% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate -158.5px x -171px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/accessory-school-bag/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -992,6 +1028,7 @@
         "notes": "Source-pixel extraction review: top-school-q-v006 now rejected after the strict source-pose review was rerun at 24px tolerance.\nThe retained top pixels are same-coordinate source pixels, but the upstream school-q full-character source poses are visually compressed/mismatched and no longer qualify as approved production-copy inputs.\nRegenerate the four full-character school-q source poses first, then rerun source-pixel extraction from those corrected sources.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/source-pixel-extraction-batch.json",
         "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/source-pixel-extraction-review.json",
         "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/fit-result.json"
@@ -1057,10 +1094,10 @@
         "notes": "Source-pixel extraction review: bottom-sport-buruma-v006 passed fit, semantic, review, and sourcePixelDeletion gates.\nThe production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used.\nVisible shorts pixels stay same-coordinate and body/leg occlusion holes remain transparent.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-sport-buruma-v006/photoshop-source-pixel-workbench-validation.json",
         "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/source-pixel-extraction-batch.json",
         "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/fit-result.json",
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-sport-buruma-v006/photoshop-source-pixel-workbench-validation.json"
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/fit-result.json"
       },
       "status": "pass",
       "finalDecision": "pass",
@@ -1104,6 +1141,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-uwabaki/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -1166,6 +1204,7 @@
         "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate includes bulky shoe or boot pixels, unsafe for mix-and-match with independent shoes",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -1199,6 +1238,7 @@
         "notes": "Source-pixel extraction review: legwear-white-pantyhose-v001 rejected for source-image-mismatch, not for a recipe-only miss.\nThe extraction preserves same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used.\nLatest white-lolita cheer source-pose candidate v004 failed hard gate because image_gen output was 1254x1254, so no approved pose-matched source exists yet.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-pantyhose-v001/source-pixel-extraction-batch.json",
         "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-pantyhose-v001/source-pixel-extraction-review.json",
         "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-pantyhose-v001/fit-result.json"
@@ -1239,6 +1279,7 @@
         "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate includes foot-covering shoe-like pixels instead of socks-only texture",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -1272,10 +1313,10 @@
         "notes": "Source-pixel extraction review: legwear-white-sport-socks-v002 passed fit, semantic, review, and sourcePixelDeletion gates.\nThe production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used.\nVisible sock pixels stay same-coordinate; shoe, skin, and hidden body pixels remain transparent.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-white-sport-socks-v002/photoshop-source-pixel-workbench-validation.json",
         "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v002/source-pixel-extraction-batch.json",
         "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v002/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v002/fit-result.json",
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-white-sport-socks-v002/photoshop-source-pixel-workbench-validation.json"
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v002/fit-result.json"
       },
       "status": "pass",
       "finalDecision": "pass",
@@ -1304,10 +1345,10 @@
         "notes": "Source-pixel extraction review: headwear-yellow-cloche-v010 passed fit, semantic, review, and sourcePixelDeletion gates.\nThe production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used.\nTransparent holes and sparse brim fragments are intentional source-visible pixels only; no hidden hat structure is reconstructed.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/headwear-yellow-cloche-v010/photoshop-source-pixel-workbench-validation.json",
         "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/source-pixel-extraction-batch.json",
         "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/fit-result.json",
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/headwear-yellow-cloche-v010/photoshop-source-pixel-workbench-validation.json"
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/fit-result.json"
       },
       "status": "pass",
       "finalDecision": "pass",
@@ -1336,6 +1377,7 @@
         "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
         "psLayerComparison": null,
         "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-yellow-flats/photoshop-visual-decision.json",
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null
@@ -1383,6 +1425,7 @@
         "notes": "Candidate evidence reviewed and rejected for regeneration. Do not copy this item to layers-production or mark it approved.\nP1 slot-only-pixels: legwear candidate bakes shoe/footwear silhouette into socks layer",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": null,
         "sourcePixelBatchPath": null,
         "sourcePixelReviewPath": null,
         "fitResultPath": null

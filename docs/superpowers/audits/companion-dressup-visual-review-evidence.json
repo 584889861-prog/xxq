@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-05T12:55:00.000Z",
+  "generatedAt": "2026-07-07T00:54:14.139Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
-  "totalEvidenceItemCount": 30,
+  "totalEvidenceItemCount": 31,
   "contactSheet": "docs/superpowers/audits/companion-dressup-visual-contact-sheet.html",
   "requiredViewports": [
     "1920x1080",
@@ -107,6 +107,36 @@
       "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-brown-boots/photoshop-visual-decision.json",
       "photoshopFitAfterPath": null,
       "photoshopProcessedLayerDirectory": null
+    },
+    {
+      "itemId": "chef-apron-skirt",
+      "slot": "bottom",
+      "reviewId": "bottom-chef-apron-skirt-bottom-chef-apron-skirt-v003-source-pixel-visual-review",
+      "label": "厨娘围裙裙",
+      "finalDecision": "pass",
+      "reviewer": "Codex Source-Pixel Workbench",
+      "reviewedAt": "2026-07-07T00:54:14.139Z",
+      "contactSheet": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/contact-sheet.png",
+      "browserScreenshots": {},
+      "checks": {
+        "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+      },
+      "rejectionReasons": [],
+      "notes": "Source-pixel extraction review: bottom-chef-apron-skirt-v003 passed fit, semantic, review, sourcePixelDeletion, and Photoshop source-pixel validation gates. The production layer uses same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden garment inference is used. Visible apron skirt pixels stay same-coordinate; skin, pink tail, side glove, and non-bottom slot pixels remain transparent.",
+      "psLayerComparison": null,
+      "photoshopDecisionPath": null,
+      "photoshopFitAfterPath": null,
+      "photoshopProcessedLayerDirectory": null,
+      "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-batch.json",
+      "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-review.json",
+      "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/fit-result.json",
+      "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-chef-apron-skirt-v003/photoshop-source-pixel-workbench-validation.json"
     },
     {
       "itemId": "dark-tights-white-socks",

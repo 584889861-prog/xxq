@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-06T13:51:51.207Z",
+  "generatedAt": "2026-07-07T04:05:58.456Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "blocked",
@@ -992,21 +992,18 @@
       "readyForProductionApproval": false,
       "nextState": "clean-base-required",
       "blockers": [
-        "visual-review-pending",
         "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
+        "clean-base-candidate-gate-not-passed"
       ],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "blocked",
@@ -1026,11 +1023,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "bottom-chef-apron-skirt-v003",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "frilled-skirt",
@@ -2334,13 +2344,12 @@
         "visual-review-rejected-regenerate",
         "clean-base-native-edit-not-validated",
         "clean-base-candidate-gate-not-passed",
-        "base-neutrality-failed:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
+        "base-neutrality-failed:idle,correct,cheer,thinking"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
