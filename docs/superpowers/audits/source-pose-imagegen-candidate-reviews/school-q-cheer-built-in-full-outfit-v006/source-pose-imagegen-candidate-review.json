@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "school-q-cheer-built-in-full-outfit-v006",
+  "batchId": "school-q-full-outfit-v006",
+  "itemId": "school-q",
+  "pose": "cheer",
+  "status": "rejected-production-candidate",
+  "finalDecision": "keep-as-source-pose-reference-only",
+  "generatedAt": "2026-07-07T04:41:57Z",
+  "promptPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-full-outfit-v006/used-prompt.txt",
+  "sourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-full-outfit-v006/source-built-in-original.png",
+  "alphaPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-full-outfit-v006/source-alpha.png",
+  "inspectionPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-full-outfit-v006/source-output-inspection.json",
+  "positiveFindings": [
+    "body proportions are visibly less compressed than the rejected top-school-q-v006 source-pose candidates",
+    "front PE shirt reads as worn on the body rather than a detached garment plate",
+    "green background was removed locally with usable alpha for review"
+  ],
+  "blockingFindings": [
+    {
+      "code": "generator-output-size-not-canonical",
+      "severity": "P0",
+      "detail": "built-in image_gen returned 1254x1254, not the required 1024x1024 full canvas; do not resize this into production"
+    },
+    {
+      "code": "full-character-not-slot-layer",
+      "severity": "P1",
+      "detail": "candidate is a full-character source image, not an isolated top clothing layer; it must feed a later extraction pipeline only after pose geometry passes"
+    },
+    {
+      "code": "not-current-template-coordinate-matched",
+      "severity": "P1",
+      "detail": "candidate was generated independently and is not guaranteed to preserve the current 1024x1024 template coordinates, anchors, or body silhouette"
+    }
+  ]
+}

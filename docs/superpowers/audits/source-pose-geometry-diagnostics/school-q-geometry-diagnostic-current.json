@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-06T00:00:00.000+08:00",
+  "sourceOutfitId": "school-q",
+  "diagnosticType": "source-pose-geometry-bbox-comparison",
+  "status": "fail",
+  "summary": {
+    "status": "fail",
+    "sourceStatus": "fail",
+    "candidateStatus": "fail",
+    "tolerancePx": 24,
+    "poseCount": 4,
+    "sourceMaxDeltaPx": 282,
+    "candidateMaxDeltaPx": 72,
+    "candidateFailPoseCount": 4,
+    "sourceFailPoseCount": 4
+  },
+  "interpretation": {
+    "rootCause": "original school-q full-outfit source images are not pose-geometry authorities; current regenerated candidates still miss the base alpha bbox tolerance",
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "nextAction": "regenerate native 1024x1024 transparent RGBA full-character dressed school-q source poses against the base pose geometry before source-pixel extraction or production copy"
+  },
+  "contactSheetPath": "docs/superpowers/audits/candidate-evidence/school-q-geometry-diagnostic-current.png",
+  "rows": [
+    {
+      "pose": "idle",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+      "candidatePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "baseBBox": {
+        "minimumX": 312,
+        "minimumY": 14,
+        "maximumX": 724,
+        "maximumY": 994,
+        "width": 413,
+        "height": 981,
+        "visibleAlphaPixels": 184639
+      },
+      "sourceBBox": {
+        "minimumX": 71,
+        "minimumY": 0,
+        "maximumX": 951,
+        "maximumY": 1023,
+        "width": 881,
+        "height": 1024,
+        "visibleAlphaPixels": 506877
+      },
+      "sourceVsBase": {
+        "minimumX": -241,
+        "minimumY": -14,
+        "maximumX": 227,
+        "maximumY": 29,
+        "maximumAbsoluteDelta": 241,
+        "widthDelta": 468,
+        "heightDelta": 43,
+        "status": "fail"
+      },
+      "candidateBBox": {
+        "minimumX": 309,
+        "minimumY": 33,
+        "maximumX": 709,
+        "maximumY": 934,
+        "width": 401,
+        "height": 902,
+        "visibleAlphaPixels": 188284
+      },
+      "candidateVsBase": {
+        "minimumX": -3,
+        "minimumY": 19,
+        "maximumX": -15,
+        "maximumY": -60,
+        "maximumAbsoluteDelta": 60,
+        "widthDelta": -12,
+        "heightDelta": -79,
+        "status": "fail"
+      },
+      "sourceFailureKind": "source-full-outfit-too-wide-for-base-pose",
+      "candidateFailureKind": "candidate-source-pose-geometry-mismatch"
+    },
+    {
+      "pose": "correct",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+      "candidatePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+      "baseBBox": {
+        "minimumX": 353,
+        "minimumY": 23,
+        "maximumX": 692,
+        "maximumY": 995,
+        "width": 340,
+        "height": 973,
+        "visibleAlphaPixels": 164261
+      },
+      "sourceBBox": {
+        "minimumX": 71,
+        "minimumY": 0,
+        "maximumX": 951,
+        "maximumY": 1023,
+        "width": 881,
+        "height": 1024,
+        "visibleAlphaPixels": 463325
+      },
+      "sourceVsBase": {
+        "minimumX": -282,
+        "minimumY": -23,
+        "maximumX": 259,
+        "maximumY": 28,
+        "maximumAbsoluteDelta": 282,
+        "widthDelta": 541,
+        "heightDelta": 51,
+        "status": "fail"
+      },
+      "candidateBBox": {
+        "minimumX": 281,
+        "minimumY": 9,
+        "maximumX": 736,
+        "maximumY": 985,
+        "width": 456,
+        "height": 977,
+        "visibleAlphaPixels": 223697
+      },
+      "candidateVsBase": {
+        "minimumX": -72,
+        "minimumY": -14,
+        "maximumX": 44,
+        "maximumY": -10,
+        "maximumAbsoluteDelta": 72,
+        "widthDelta": 116,
+        "heightDelta": 4,
+        "status": "fail"
+      },
+      "sourceFailureKind": "source-full-outfit-too-wide-for-base-pose",
+      "candidateFailureKind": "candidate-source-pose-geometry-mismatch"
+    },
+    {
+      "pose": "cheer",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+      "candidatePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+      "baseBBox": {
+        "minimumX": 216,
+        "minimumY": 19,
+        "maximumX": 727,
+        "maximumY": 1003,
+        "width": 512,
+        "height": 985,
+        "visibleAlphaPixels": 204403
+      },
+      "sourceBBox": {
+        "minimumX": 71,
+        "minimumY": 0,
+        "maximumX": 951,
+        "maximumY": 1023,
+        "width": 881,
+        "height": 1024,
+        "visibleAlphaPixels": 464958
+      },
+      "sourceVsBase": {
+        "minimumX": -145,
+        "minimumY": -19,
+        "maximumX": 224,
+        "maximumY": 20,
+        "maximumAbsoluteDelta": 224,
+        "widthDelta": 369,
+        "heightDelta": 39,
+        "status": "fail"
+      },
+      "candidateBBox": {
+        "minimumX": 252,
+        "minimumY": 37,
+        "maximumX": 766,
+        "maximumY": 963,
+        "width": 515,
+        "height": 927,
+        "visibleAlphaPixels": 198767
+      },
+      "candidateVsBase": {
+        "minimumX": 36,
+        "minimumY": 18,
+        "maximumX": 39,
+        "maximumY": -40,
+        "maximumAbsoluteDelta": 40,
+        "widthDelta": 3,
+        "heightDelta": -58,
+        "status": "fail"
+      },
+      "sourceFailureKind": "source-full-outfit-too-wide-for-base-pose",
+      "candidateFailureKind": "candidate-source-pose-geometry-mismatch"
+    },
+    {
+      "pose": "thinking",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "sourcePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+      "candidatePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+      "baseBBox": {
+        "minimumX": 330,
+        "minimumY": 16,
+        "maximumX": 682,
+        "maximumY": 998,
+        "width": 353,
+        "height": 983,
+        "visibleAlphaPixels": 175034
+      },
+      "sourceBBox": {
+        "minimumX": 71,
+        "minimumY": 0,
+        "maximumX": 951,
+        "maximumY": 1023,
+        "width": 881,
+        "height": 1024,
+        "visibleAlphaPixels": 483214
+      },
+      "sourceVsBase": {
+        "minimumX": -259,
+        "minimumY": -16,
+        "maximumX": 269,
+        "maximumY": 25,
+        "maximumAbsoluteDelta": 269,
+        "widthDelta": 528,
+        "heightDelta": 41,
+        "status": "fail"
+      },
+      "candidateBBox": {
+        "minimumX": 311,
+        "minimumY": 27,
+        "maximumX": 715,
+        "maximumY": 957,
+        "width": 405,
+        "height": 931,
+        "visibleAlphaPixels": 197949
+      },
+      "candidateVsBase": {
+        "minimumX": -19,
+        "minimumY": 11,
+        "maximumX": 33,
+        "maximumY": -41,
+        "maximumAbsoluteDelta": 41,
+        "widthDelta": 52,
+        "heightDelta": -52,
+        "status": "fail"
+      },
+      "sourceFailureKind": "source-full-outfit-too-wide-for-base-pose",
+      "candidateFailureKind": "candidate-source-pose-geometry-mismatch"
+    }
+  ]
+}

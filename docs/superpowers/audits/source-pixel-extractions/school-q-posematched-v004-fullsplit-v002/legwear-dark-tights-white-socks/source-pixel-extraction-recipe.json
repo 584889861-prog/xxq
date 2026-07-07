@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-dark-tights-white-socks",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-posematched-v004-fullsplit-v002/legwear-dark-tights-white-socks",
+  "slot": "legwear",
+  "itemId": "dark-tights-white-socks",
+  "includeRgbRanges": [
+    "tights-brown-dark:25,230,10,170,10,170",
+    "tights-highlight:75,210,45,165,45,165",
+    "sock-white:175,255,165,255,165,255",
+    "sock-shadow:135,235,125,230,130,235"
+  ],
+  "excludeRgbRanges": [
+    "skin-broad:205,255,120,245,90,235"
+  ],
+  "excludeRgbRangeBBoxes": {
+    "idle": [
+      "shoe-brown:65,230,20,165,0,140@395,895,645,1024"
+    ],
+    "correct": [
+      "shoe-brown:65,230,20,165,0,140@400,835,685,1024"
+    ],
+    "cheer": [
+      "shoe-brown:65,230,20,165,0,140@400,835,700,1024"
+    ],
+    "thinking": [
+      "shoe-brown:65,230,20,165,0,140@395,895,660,1024"
+    ]
+  },
+  "allowedBBoxes": {
+    "idle": "350,585,660,940",
+    "correct": "365,585,680,940",
+    "cheer": "370,580,720,940",
+    "thinking": "360,585,670,940"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "375,595,650,930"
+    ],
+    "correct": [
+      "385,595,665,930"
+    ],
+    "cheer": [
+      "390,590,705,930"
+    ],
+    "thinking": [
+      "380,595,655,930"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "410,650,620,850",
+      "405,850,635,925"
+    ],
+    "correct": [
+      "410,650,650,850",
+      "410,835,665,925"
+    ],
+    "cheer": [
+      "410,650,690,850",
+      "410,835,700,925"
+    ],
+    "thinking": [
+      "405,650,640,850",
+      "405,850,650,925"
+    ]
+  }
+}

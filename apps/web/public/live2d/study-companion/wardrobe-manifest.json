@@ -305,7 +305,7 @@
       "slot": "top",
       "label": "校园 Q 版",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
       "parts": [
         {
           "id": "top",
@@ -322,7 +322,9 @@
           }
         }
       ],
-      "approvalStatus": "approved",
+      "approvalStatus": "rejected",
+      "qualityGateStatus": "source-pose-proportion-mismatch",
+      "qualityGateNotes": "Blocked by top-school-q-v006 source-pixel review: current school-q source poses are visually compressed/mismatched and must be regenerated before this top can return to production mix-and-match.",
       "baseImagePattern": "/live2d/study-companion/base-visible/school-q/q-companion-base-visible-{pose}.png",
       "requires": [
         "sport-buruma",
@@ -1265,7 +1267,7 @@
       "slot": "headwear",
       "label": "黄色圆帽",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": false,
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "headwear",
@@ -1282,8 +1284,7 @@
           }
         }
       ],
-      "approvalStatus": "blocked",
-      "blockedReason": "clean-base-required"
+      "approvalStatus": "approved"
     },
     {
       "id": "rabbit-hood",

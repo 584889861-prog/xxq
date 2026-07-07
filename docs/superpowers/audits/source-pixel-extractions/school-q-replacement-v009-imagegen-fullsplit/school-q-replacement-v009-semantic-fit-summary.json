@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "status": "source-pixel-clean-old-anchor-fit-blocked",
+  "semanticChecks": {
+    "skinLikePixels": "pass",
+    "topLowRedContamination": "pass"
+  },
+  "fitGate": "old-base-anchor-incompatible",
+  "poses": {
+    "top-school-q": {
+      "idle": {
+        "visiblePixelCount": 42240,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "correct": {
+        "visiblePixelCount": 42266,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "cheer": {
+        "visiblePixelCount": 41389,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "thinking": {
+        "visiblePixelCount": 36290,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      }
+    },
+    "bottom-sport-buruma": {
+      "idle": {
+        "visiblePixelCount": 11267,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "correct": {
+        "visiblePixelCount": 13064,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "cheer": {
+        "visiblePixelCount": 11624,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "thinking": {
+        "visiblePixelCount": 12138,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      }
+    },
+    "legwear-white-sport-socks": {
+      "idle": {
+        "visiblePixelCount": 11621,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "correct": {
+        "visiblePixelCount": 9798,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "cheer": {
+        "visiblePixelCount": 10324,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "thinking": {
+        "visiblePixelCount": 9484,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      }
+    },
+    "shoes-uwabaki": {
+      "idle": {
+        "visiblePixelCount": 13618,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "correct": {
+        "visiblePixelCount": 14784,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "cheer": {
+        "visiblePixelCount": 11791,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      },
+      "thinking": {
+        "visiblePixelCount": 13922,
+        "skinLikePixelCount": 0,
+        "topLowRedPixelCount": 0
+      }
+    }
+  },
+  "fitResults": {
+    "top": {
+      "status": "fail",
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "bbox-outside-pose-fit",
+        "bbox-outside-pose-fit"
+      ]
+    },
+    "bottom": {
+      "status": "fail",
+      "errorCodes": [
+        "bbox-outside-pose-fit"
+      ]
+    },
+    "legwear": {
+      "status": "fail",
+      "errorCodes": [
+        "missing-required-anchor-coverage",
+        "missing-required-anchor-coverage"
+      ]
+    },
+    "shoes": {
+      "status": "fail",
+      "errorCodes": [
+        "bbox-outside-pose-fit",
+        "bbox-outside-pose-fit",
+        "missing-required-anchor-coverage"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+full outfit source pose regeneration task.
+Source outfit: white-lolita.
+Pose: cheer.
+Affected future extraction items: bottom/frilled-skirt, hairAccessory/hair-flower, headwear/frilled-headband, jewelry/tiny-bracelet, legwear/white-pantyhose, necklace/frilled-choker, shoes/black-mary-janes, top/white-lolita.
+Image 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png.
+Image 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.
+Draft output path: docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png.
+Generate a new pose-matched full-character dressed source PNG for later wardrobe extraction; 这是姿态匹配的整装人物源图，不是衣物图层。
+Match Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.
+Use Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.
+The generated full-character source may proceed to later extraction only when naturally visible front-worn pixels pass review.
+Keep affected wardrobe slots visible only where they would naturally be visible on the Image 2 dressed body; do not reveal fabric hidden by neck, hands, arms, hair, body, or camera angle.
+Do not add props, UI elements, or preview objects over affected wardrobe slots, and do not move body parts solely to increase extraction visibility.
+If Image 1 has a notebook or other non-body occluder covering the outfit, remove that occluder only when doing so does not create source-free target pixels or change the Image 2 body pose.
+Natural pose and body occlusion take priority over extraction visibility; reject the candidate instead of adding source-free target pixels.
+Do not remove the character subject. Keep visible face, hair, skin, hands, legs, and all front-visible worn clothing from the front-facing dressed character.
+Only front-facing worn surfaces naturally visible in the matched pose may appear; unavailable or occluded target areas must remain absent.
+Keep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.
+Use only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.
+Output a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.
+Required generator mode: native-1024x1024-transparent-png-rgba.
+Do not use the previous non-native image output path, built-in preview export, resized bitmap, RGB-only PNG, or checkerboard-backed output.
+The next candidate must be emitted natively as a 1024x1024 transparent PNG with RGBA channels; reject instead of repairing with crop, resize, alpha conversion, or Photoshop transform.
+Source pose alpha bbox authority:
+The full-character visible alpha bbox must match Image 2 base alpha bbox minimumX=216, minimumY=19, maximumX=727, maximumY=1003; bbox tolerance 24 px.
+Do not expand hair, skirt, headwear, limbs, shoes, transparent fringe, or antialias glow outside this bbox tolerance.
+If Image 1 outfit art is wider, taller, lower, or shifted compared with this bbox, regenerate it onto Image 2 geometry instead of preserving the old source silhouette.
+Critical wardrobe extraction anchors:
+black-mary-janes-footLeft: shoes/black-mary-janes footLeft approval check near canvas coordinate (430, 970) radius 48; naturally visible source-pose pixels should provide at least 24 matching pixels.
+black-mary-janes-footRight: shoes/black-mary-janes footRight approval check near canvas coordinate (654, 858) radius 48; naturally visible source-pose pixels should provide at least 24 matching pixels.
+Anchor regions are approval checks for naturally visible front-worn pixels only; never create, move, stretch, mirror, smooth, or complete pixels to satisfy anchors.
+If an anchor cannot be satisfied without adding source-free target pixels, moving Image 2 body pose, or changing natural foot/limb placement, reject the candidate instead of adding cloth.
+These anchor regions must contain naturally visible target pixels, not background, legwear, skirt, hand, bow-only decoration, shadow, green-screen pixels, unrelated slot pixels, or generated filler.
+Outputs with target pixels outside these anchor radii must be rejected; do not rely on resize, crop, Photoshop transform, or CSS repair to reach the anchors.
+This is not a wardrobe layer. Do not create an isolated garment, empty clothing product, source-pixel extraction layer, Photoshop transform preview, CSS repair, or production asset.
+A later non-generation source-pixel extraction script will isolate same-coordinate clothing pixels after approval. Do not perform that extraction in this output.

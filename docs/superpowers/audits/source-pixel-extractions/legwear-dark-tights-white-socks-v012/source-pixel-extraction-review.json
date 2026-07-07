@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-dark-tights-white-socks-v012",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v012/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noShoesContamination": "pass",
+    "noBottomSlotContamination": "pass",
+    "noInventedHiddenFabric": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden fabric inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v012/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v012/contact-sheet.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png"
+  },
+  "reviewNotes": [
+    "Approved as source-pixel production-copy legwear for dark tights with white socks using the already aligned school-q full-outfit source images.",
+    "The retained pixels are the visible dark tights and white sock fabric only; skirt hem, cardigan, shoes, hair, and inferred hidden fabric remain transparent.",
+    "The correct pose right ankle was cropped to keep ankle coverage while removing the visible brown shoe edge.",
+    "sourcePixelDeletionGate verifies every retained visible pixel matches the source image at the same coordinate."
+  ],
+  "blockingFindings": []
+}

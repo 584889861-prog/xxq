@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-07-05T07:05:49.727Z",
+  "itemId": "school-q",
+  "slot": "top",
+  "pose": "idle",
+  "status": "failed-hard-gate",
+  "errorCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "semantic-imagegen-rejection",
+    "source-pixel-mismatch"
+  ],
+  "productionCopyAllowed": false,
+  "sourceGeneratedPath": "ig_031bc488704545ee016a4a01d5156081918fda1a897c46f002.png",
+  "workspaceSourcePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-direct-img2img-v001/source.png",
+  "requestPackagePath": null,
+  "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+  "sourcePixelMatchRequired": true,
+  "sourcePixelMatch": {
+    "status": "fail",
+    "candidateSize": {
+      "width": 1254,
+      "height": 1254
+    },
+    "sourceEditTargetSize": {
+      "width": 1024,
+      "height": 1024
+    },
+    "visibleCandidatePixelCount": 1572516,
+    "sourceVisiblePixelCount": 506877,
+    "visibleCandidateBBox": {
+      "minimumX": 0,
+      "minimumY": 0,
+      "maximumX": 1253,
+      "maximumY": 1253
+    },
+    "sourceVisibleBBox": {
+      "minimumX": 71,
+      "minimumY": 0,
+      "maximumX": 951,
+      "maximumY": 1023
+    },
+    "matchingPixelCount": 0,
+    "mismatchedPixelCount": 1,
+    "mismatchSamples": [
+      {
+        "reason": "source-canvas-size-mismatch",
+        "candidateSize": "1254x1254",
+        "sourceEditTargetSize": "1024x1024"
+      }
+    ]
+  },
+  "subjectRemovalRequired": true,
+  "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-direct-img2img-v001/semantic-rejection.json",
+  "semanticRejection": {
+    "status": "failed-semantic-review",
+    "findingCount": 11,
+    "semanticErrorCodes": [
+      "source-pixel-preservation-failed",
+      "standalone-empty-wearable-garment",
+      "hidden-back-collar-visible",
+      "rear-sleeve-cuff-visible",
+      "sleeve-tube-interior-visible",
+      "hidden-garment-reconstruction",
+      "non-source-pixels-generated",
+      "not-pixel-preserving-extraction"
+    ]
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "alpha": true
+  },
+  "actual": {
+    "width": 1254,
+    "height": 1254,
+    "bitDepth": 8,
+    "colorType": 2,
+    "hasAlpha": false
+  },
+  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate because of source pixel mismatch: visible output pixels must be exact same-coordinate copies from the full-outfit edit target. Do not run PS layer comparison or production copy; rerun direct image-to-image subject-removal extraction, deterministic source-pixel masking, or Photoshop cleanup that deletes non-target pixels without redrawing clothing."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "failed-semantic-review",
+  "semanticErrorCodes": [
+    "source-pixel-preservation-failed",
+    "standalone-empty-wearable-garment",
+    "hidden-backside-structure-generated",
+    "hidden-back-collar-visible",
+    "hidden-back-sleeve-cuff-visible",
+    "non-source-pixels-generated",
+    "generated-clothing-pixels",
+    "post-removal-cloth-inpainted",
+    "source-coordinate-drift"
+  ],
+  "visualFindings": [
+    "The candidate redraws a complete empty outfit instead of preserving same-coordinate source-visible garment pixels.",
+    "The candidate invents collar and sleeve interiors that cannot exist in a front-facing worn-garment layer.",
+    "The candidate changes scale and layout, so it cannot be promoted or used for Photoshop production comparison."
+  ]
+}

@@ -1,0 +1,2052 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-06T00:57:05.334Z",
+  "sourceQueuePath": "docs/superpowers/audits/companion-source-pose-regeneration-queue.json",
+  "sourceQueueGeneratedAt": "2026-07-05T04:56:52.639Z",
+  "status": "blocked",
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "summary": {
+    "candidateCount": 23,
+    "readyCandidateCount": 0,
+    "blockedCandidateCount": 23,
+    "imagegenCandidateFailedCount": 2,
+    "generatorOutputSpecBlockedCandidateCount": 2,
+    "imagegenCandidateAttemptCount": 15,
+    "generatorOutputSpecBlockedAttemptCount": 11,
+    "requiredGeneratorModeNotHonoredCandidateCount": 2,
+    "requiredGeneratorModeNotHonoredAttemptCount": 2,
+    "repeatedGeneratorOutputSpecBlockedPoseCount": 2,
+    "requiredGeneratorModeChanges": [
+      {
+        "sourceOutfitId": "school-q",
+        "pose": "idle",
+        "attemptCount": 5,
+        "generatorOutputSpecBlockedAttemptCount": 4,
+        "requiredGeneratorModeNotHonoredAttemptCount": 1,
+        "switchGeneratorExecutorRequired": true,
+        "nextRequiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source-pose-imagegen-candidate-review.json"
+      },
+      {
+        "sourceOutfitId": "white-lolita",
+        "pose": "cheer",
+        "attemptCount": 7,
+        "generatorOutputSpecBlockedAttemptCount": 7,
+        "requiredGeneratorModeNotHonoredAttemptCount": 1,
+        "switchGeneratorExecutorRequired": true,
+        "nextRequiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json"
+      }
+    ],
+    "affectedItemCount": 43,
+    "tolerancePx": 24,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  },
+  "reviewContract": {
+    "inputBoundary": "draft full-character source-pose candidates only",
+    "outputBoundary": "review report only; no production copy and no manifest approval",
+    "candidateRoot": "docs/superpowers/audits/source-pose-regeneration-candidates",
+    "requiredCanvas": {
+      "width": 1024,
+      "height": 1024
+    },
+    "requiredPngMode": "RGBA",
+    "geometryAuthority": "base pose alpha bbox",
+    "tolerancePx": 24,
+    "wardrobeLayerExtractionAllowed": false,
+    "sourcePixelExtractionReviewCanBeQueuedAfterReady": true,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  },
+  "candidates": [
+    {
+      "sourceOutfitId": "cat-chef",
+      "pose": "cheer",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-cheer.png",
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "oven-mitt",
+          "label": "隔热手套"
+        },
+        {
+          "slot": "bottom",
+          "itemId": "chef-apron-skirt",
+          "label": "厨娘围裙裙"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "chef-hat",
+          "label": "厨娘帽"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "yellow-mismatched-socks",
+          "label": "黄白错落袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "yellow-flats",
+          "label": "黄色圆头鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "cat-chef",
+          "label": "猫耳厨娘"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "sha256": "sha256:ff53fe4a092bc8e67e253ff10f134f91257effab943e2a86b0c55089a919ad5d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 204403,
+        "partialAlphaPixels": 16819,
+        "visibleBBox": {
+          "minimumX": 216,
+          "minimumY": 19,
+          "maximumX": 727,
+          "maximumY": 1003
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-cheer.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "cat-chef",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "oven-mitt",
+          "label": "隔热手套"
+        },
+        {
+          "slot": "bottom",
+          "itemId": "chef-apron-skirt",
+          "label": "厨娘围裙裙"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "chef-hat",
+          "label": "厨娘帽"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "yellow-mismatched-socks",
+          "label": "黄白错落袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "yellow-flats",
+          "label": "黄色圆头鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "cat-chef",
+          "label": "猫耳厨娘"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-correct.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "cat-chef",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "oven-mitt",
+          "label": "隔热手套"
+        },
+        {
+          "slot": "bottom",
+          "itemId": "chef-apron-skirt",
+          "label": "厨娘围裙裙"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "chef-hat",
+          "label": "厨娘帽"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "yellow-mismatched-socks",
+          "label": "黄白错落袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "yellow-flats",
+          "label": "黄色圆头鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "cat-chef",
+          "label": "猫耳厨娘"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/cat-chef/q-companion-thinking.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "cheer",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-cheer.png",
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "school-bag",
+          "label": "书包"
+        },
+        {
+          "slot": "bottom",
+          "itemId": "plaid-skirt",
+          "label": "格纹短裙"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "red-socks",
+          "label": "红色短袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "brown-boots",
+          "label": "棕色短靴"
+        },
+        {
+          "slot": "top",
+          "itemId": "hoodie-backpack",
+          "label": "卫衣书包"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "sha256": "sha256:ff53fe4a092bc8e67e253ff10f134f91257effab943e2a86b0c55089a919ad5d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 204403,
+        "partialAlphaPixels": 16819,
+        "visibleBBox": {
+          "minimumX": 216,
+          "minimumY": 19,
+          "maximumX": 727,
+          "maximumY": 1003
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-cheer.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "school-bag",
+          "label": "书包"
+        },
+        {
+          "slot": "bottom",
+          "itemId": "plaid-skirt",
+          "label": "格纹短裙"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "red-socks",
+          "label": "红色短袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "brown-boots",
+          "label": "棕色短靴"
+        },
+        {
+          "slot": "top",
+          "itemId": "hoodie-backpack",
+          "label": "卫衣书包"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-correct.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "accessory",
+          "itemId": "school-bag",
+          "label": "书包"
+        },
+        {
+          "slot": "bottom",
+          "itemId": "plaid-skirt",
+          "label": "格纹短裙"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "red-socks",
+          "label": "红色短袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "brown-boots",
+          "label": "棕色短靴"
+        },
+        {
+          "slot": "top",
+          "itemId": "hoodie-backpack",
+          "label": "卫衣书包"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/hoodie-backpack/q-companion-thinking.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "cheer",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-cheer.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "rabbit-shorts",
+          "label": "粉色睡裤"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "rabbit-hood",
+          "label": "兔耳兜帽"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "soft-choker",
+          "label": "软绒颈饰"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-slippers",
+          "label": "粉白拖鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "rabbit-sleepwear",
+          "label": "兔耳睡衣"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "sha256": "sha256:ff53fe4a092bc8e67e253ff10f134f91257effab943e2a86b0c55089a919ad5d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 204403,
+        "partialAlphaPixels": 16819,
+        "visibleBBox": {
+          "minimumX": 216,
+          "minimumY": 19,
+          "maximumX": 727,
+          "maximumY": 1003
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-cheer.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "rabbit-shorts",
+          "label": "粉色睡裤"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "rabbit-hood",
+          "label": "兔耳兜帽"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "soft-choker",
+          "label": "软绒颈饰"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-slippers",
+          "label": "粉白拖鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "rabbit-sleepwear",
+          "label": "兔耳睡衣"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-correct.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "rabbit-shorts",
+          "label": "粉色睡裤"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "rabbit-hood",
+          "label": "兔耳兜帽"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "soft-choker",
+          "label": "软绒颈饰"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-slippers",
+          "label": "粉白拖鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "rabbit-sleepwear",
+          "label": "兔耳睡衣"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/rabbit-sleepwear/q-companion-thinking.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "retro-garden-dress",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-garden-dress/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-dress",
+          "label": "深蓝连衣裙"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "yellow-cloche",
+          "label": "黄色圆帽"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-short-socks",
+          "label": "白色短袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "loafers",
+          "label": "棕色乐福鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-garden",
+          "label": "复古园游会"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/retro-garden-dress/q-companion-correct.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "retro-garden-dress",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-garden-dress/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-dress",
+          "label": "深蓝连衣裙"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "yellow-cloche",
+          "label": "黄色圆帽"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-short-socks",
+          "label": "白色短袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "loafers",
+          "label": "棕色乐福鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-garden",
+          "label": "复古园游会"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/retro-garden-dress/q-companion-thinking.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "cheer",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-cheer.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "sport-buruma",
+          "label": "复古运动短裤"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "scrunchie",
+          "label": "粉色发圈"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-sport-socks",
+          "label": "白色运动袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "uwabaki",
+          "label": "白色室内鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-gym-sport",
+          "label": "复古运动服"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "sha256": "sha256:ff53fe4a092bc8e67e253ff10f134f91257effab943e2a86b0c55089a919ad5d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 204403,
+        "partialAlphaPixels": 16819,
+        "visibleBBox": {
+          "minimumX": 216,
+          "minimumY": 19,
+          "maximumX": 727,
+          "maximumY": 1003
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-cheer.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "sport-buruma",
+          "label": "复古运动短裤"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "scrunchie",
+          "label": "粉色发圈"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-sport-socks",
+          "label": "白色运动袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "uwabaki",
+          "label": "白色室内鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-gym-sport",
+          "label": "复古运动服"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-correct.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "sport-buruma",
+          "label": "复古运动短裤"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "scrunchie",
+          "label": "粉色发圈"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-sport-socks",
+          "label": "白色运动袜"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "uwabaki",
+          "label": "白色室内鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "retro-gym-sport",
+          "label": "复古运动服"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/retro-gym-sport/q-companion-thinking.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "cheer",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜"
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版"
+        }
+      ],
+      "imagegenCandidateAttemptStat": {
+        "sourceOutfitId": "school-q",
+        "pose": "cheer",
+        "attemptCount": 1,
+        "blockedAttemptCount": 0,
+        "generatorOutputSpecBlockedAttemptCount": 0,
+        "requiredGeneratorModeNotHonoredAttemptCount": 0,
+        "sourcePoseGeometryBlockedAttemptCount": 0,
+        "latestStatus": "hard-gate-passed-awaiting-source-pose-review",
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source-pose-imagegen-candidate-review.json",
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": true,
+        "nextRequiredGeneratorMode": null
+      },
+      "latestImagegenCandidateReview": {
+        "generatedAt": "2026-07-05T08:26:39.059Z",
+        "sourceOutfitId": "school-q",
+        "pose": "cheer",
+        "status": "hard-gate-passed-awaiting-source-pose-review",
+        "errorCodes": [],
+        "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source-pose-imagegen-candidate-review.json",
+        "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source.png",
+        "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-cheer-v001/request-package.json",
+        "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+        "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png"
+      },
+      "candidate": {
+        "imagePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+        "sha256": "sha256:7f845635ef4a4345be907fcccfcf5e8474cc648266e73da69092928e94845f2c",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 198767,
+        "partialAlphaPixels": 15745,
+        "visibleBBox": {
+          "minimumX": 252,
+          "minimumY": 37,
+          "maximumX": 766,
+          "maximumY": 963
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "bboxDelta": {
+          "minimumX": 36,
+          "minimumY": 18,
+          "maximumX": 39,
+          "maximumY": -40
+        },
+        "maximumAbsoluteDelta": 40,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "sha256": "sha256:ff53fe4a092bc8e67e253ff10f134f91257effab943e2a86b0c55089a919ad5d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 204403,
+        "partialAlphaPixels": 16819,
+        "visibleBBox": {
+          "minimumX": 216,
+          "minimumY": 19,
+          "maximumX": 727,
+          "maximumY": 1003
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "source-pose-bbox-mismatch",
+          "message": "candidate alpha bbox differs from base pose by 40px, tolerance is 24px",
+          "bboxDelta": {
+            "minimumX": 36,
+            "minimumY": 18,
+            "maximumX": 39,
+            "maximumY": -40
+          },
+          "maximumAbsoluteDelta": 40,
+          "tolerancePx": 24
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜"
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版"
+        }
+      ],
+      "imagegenCandidateAttemptStat": {
+        "sourceOutfitId": "school-q",
+        "pose": "correct",
+        "attemptCount": 1,
+        "blockedAttemptCount": 0,
+        "generatorOutputSpecBlockedAttemptCount": 0,
+        "requiredGeneratorModeNotHonoredAttemptCount": 0,
+        "sourcePoseGeometryBlockedAttemptCount": 0,
+        "latestStatus": "hard-gate-passed-awaiting-source-pose-review",
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source-pose-imagegen-candidate-review.json",
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": true,
+        "nextRequiredGeneratorMode": null
+      },
+      "latestImagegenCandidateReview": {
+        "generatedAt": "2026-07-05T08:24:49.112Z",
+        "sourceOutfitId": "school-q",
+        "pose": "correct",
+        "status": "hard-gate-passed-awaiting-source-pose-review",
+        "errorCodes": [],
+        "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source-pose-imagegen-candidate-review.json",
+        "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source.png",
+        "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-correct-v001/request-package.json",
+        "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+        "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png"
+      },
+      "candidate": {
+        "imagePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+        "sha256": "sha256:f3a43a9f0eaa4f0eb2b86f012040b3295283c2835c35e750c9c447594f709a87",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 223697,
+        "partialAlphaPixels": 15965,
+        "visibleBBox": {
+          "minimumX": 281,
+          "minimumY": 9,
+          "maximumX": 736,
+          "maximumY": 985
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "bboxDelta": {
+          "minimumX": -72,
+          "minimumY": -14,
+          "maximumX": 44,
+          "maximumY": -10
+        },
+        "maximumAbsoluteDelta": 72,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "source-pose-bbox-mismatch",
+          "message": "candidate alpha bbox differs from base pose by 72px, tolerance is 24px",
+          "bboxDelta": {
+            "minimumX": -72,
+            "minimumY": -14,
+            "maximumX": 44,
+            "maximumY": -10
+          },
+          "maximumAbsoluteDelta": 72,
+          "tolerancePx": 24
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜"
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版"
+        }
+      ],
+      "imagegenCandidateAttemptStat": {
+        "sourceOutfitId": "school-q",
+        "pose": "idle",
+        "attemptCount": 5,
+        "blockedAttemptCount": 4,
+        "generatorOutputSpecBlockedAttemptCount": 4,
+        "requiredGeneratorModeNotHonoredAttemptCount": 1,
+        "sourcePoseGeometryBlockedAttemptCount": 0,
+        "latestStatus": "failed-hard-gate",
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source-pose-imagegen-candidate-review.json",
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "nextRequiredGeneratorMode": "native-1024x1024-transparent-png-rgba"
+      },
+      "latestImagegenCandidateReview": {
+        "generatedAt": "2026-07-05T21:14:46.122Z",
+        "sourceOutfitId": "school-q",
+        "pose": "idle",
+        "status": "failed-hard-gate",
+        "blockingCategory": "blocked-by-generator-output-spec",
+        "errorCodes": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba",
+          "required-generator-mode-not-honored"
+        ],
+        "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source-pose-imagegen-candidate-review.json",
+        "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v003/source.png",
+        "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+        "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+        "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+        "generatorOutputSpecBlocker": {
+          "status": "blocked-by-generator-output-spec",
+          "expectedCanvas": "1024x1024",
+          "actualCanvas": "1254x1254",
+          "expectedPngMode": "RGBA",
+          "actualPngMode": "RGB",
+          "expectedAlpha": true,
+          "actualHasAlpha": false,
+          "failedChecks": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "png-mode-not-rgba"
+          ],
+          "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+          "resizeCropOrTransformRepairAllowed": false
+        },
+        "requiredGeneratorModeNotHonored": {
+          "status": "required-generator-mode-not-honored",
+          "requiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+          "blockingCategory": "blocked-by-generator-output-spec",
+          "expectedCanvas": "1024x1024",
+          "actualCanvas": "1254x1254",
+          "expectedPngMode": "RGBA",
+          "actualPngMode": "RGB",
+          "expectedAlpha": true,
+          "actualHasAlpha": false,
+          "failedChecks": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "png-mode-not-rgba"
+          ],
+          "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+          "switchGeneratorExecutorRequired": true,
+          "resizeCropAlphaRepairAllowed": false
+        }
+      },
+      "candidate": {
+        "imagePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+        "sha256": "sha256:6e3e32cdc07f88241d7f3fcaf112d02b751df10d18f67ca6f214cd5c6f8bae25",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 188284,
+        "partialAlphaPixels": 15884,
+        "visibleBBox": {
+          "minimumX": 309,
+          "minimumY": 33,
+          "maximumX": 709,
+          "maximumY": 934
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "bboxDelta": {
+          "minimumX": -3,
+          "minimumY": 19,
+          "maximumX": -15,
+          "maximumY": -60
+        },
+        "maximumAbsoluteDelta": 60,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+        "sha256": "sha256:82fe34f8f2c088552d1249d234245509efe267b9fa655961a39ff7f6d4dc7ad1",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 184639,
+        "partialAlphaPixels": 16690,
+        "visibleBBox": {
+          "minimumX": 312,
+          "minimumY": 14,
+          "maximumX": 724,
+          "maximumY": 994
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "source-pose-bbox-mismatch",
+          "message": "candidate alpha bbox differs from base pose by 60px, tolerance is 24px",
+          "bboxDelta": {
+            "minimumX": -3,
+            "minimumY": 19,
+            "maximumX": -15,
+            "maximumY": -60
+          },
+          "maximumAbsoluteDelta": 60,
+          "tolerancePx": 24
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "school-q",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "navy-pleated-skirt",
+          "label": "藏蓝百褶裙"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "dark-tights-white-socks",
+          "label": "深色裤袜叠白袜"
+        },
+        {
+          "slot": "top",
+          "itemId": "school-q",
+          "label": "校园 Q 版"
+        }
+      ],
+      "imagegenCandidateAttemptStat": {
+        "sourceOutfitId": "school-q",
+        "pose": "thinking",
+        "attemptCount": 1,
+        "blockedAttemptCount": 0,
+        "generatorOutputSpecBlockedAttemptCount": 0,
+        "requiredGeneratorModeNotHonoredAttemptCount": 0,
+        "sourcePoseGeometryBlockedAttemptCount": 0,
+        "latestStatus": "hard-gate-passed-awaiting-source-pose-review",
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source-pose-imagegen-candidate-review.json",
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": true,
+        "nextRequiredGeneratorMode": null
+      },
+      "latestImagegenCandidateReview": {
+        "generatedAt": "2026-07-05T08:30:25.540Z",
+        "sourceOutfitId": "school-q",
+        "pose": "thinking",
+        "status": "hard-gate-passed-awaiting-source-pose-review",
+        "errorCodes": [],
+        "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source-pose-imagegen-candidate-review.json",
+        "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source.png",
+        "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-thinking-v001/request-package.json",
+        "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+        "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png"
+      },
+      "candidate": {
+        "imagePath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+        "sha256": "sha256:5b0d3cc73f599598bad4e76cd720f0f7f819e3c53fc151267a257eadfa4e4603",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 197949,
+        "partialAlphaPixels": 15600,
+        "visibleBBox": {
+          "minimumX": 311,
+          "minimumY": 27,
+          "maximumX": 715,
+          "maximumY": 957
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "bboxDelta": {
+          "minimumX": -19,
+          "minimumY": 11,
+          "maximumX": 33,
+          "maximumY": -41
+        },
+        "maximumAbsoluteDelta": 41,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "source-pose-bbox-mismatch",
+          "message": "candidate alpha bbox differs from base pose by 41px, tolerance is 24px",
+          "bboxDelta": {
+            "minimumX": -19,
+            "minimumY": 11,
+            "maximumX": 33,
+            "maximumY": -41
+          },
+          "maximumAbsoluteDelta": 41,
+          "tolerancePx": 24
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "street-sailor-pink",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "pink-skirt",
+          "label": "粉色短裙"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "red-side-bow",
+          "label": "红色侧蝴蝶结"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-loose-socks",
+          "label": "白色堆堆袜"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "black-choker",
+          "label": "黑色颈圈"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-sneakers",
+          "label": "粉色球鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "pink-sailor",
+          "label": "粉白水手"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-correct.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "street-sailor-pink",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "pink-skirt",
+          "label": "粉色短裙"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "red-side-bow",
+          "label": "红色侧蝴蝶结"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-loose-socks",
+          "label": "白色堆堆袜"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "black-choker",
+          "label": "黑色颈圈"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "pink-sneakers",
+          "label": "粉色球鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "pink-sailor",
+          "label": "粉白水手"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/street-sailor-pink/q-companion-thinking.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "frilled-skirt",
+          "label": "荷叶边裙"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "hair-flower",
+          "label": "小花发饰"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "frilled-headband",
+          "label": "荷叶边发箍"
+        },
+        {
+          "slot": "jewelry",
+          "itemId": "tiny-bracelet",
+          "label": "细手链"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-pantyhose",
+          "label": "白色连裤袜"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "frilled-choker",
+          "label": "荷叶颈饰"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "black-mary-janes",
+          "label": "黑色圆头鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "white-lolita",
+          "label": "白色洛丽塔"
+        }
+      ],
+      "imagegenCandidateAttemptStat": {
+        "sourceOutfitId": "white-lolita",
+        "pose": "cheer",
+        "attemptCount": 7,
+        "blockedAttemptCount": 7,
+        "generatorOutputSpecBlockedAttemptCount": 7,
+        "requiredGeneratorModeNotHonoredAttemptCount": 1,
+        "sourcePoseGeometryBlockedAttemptCount": 0,
+        "latestStatus": "failed-hard-gate",
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json",
+        "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+        "nextRequiredGeneratorMode": "native-1024x1024-transparent-png-rgba"
+      },
+      "latestImagegenCandidateReview": {
+        "generatedAt": "2026-07-05T14:36:37.921Z",
+        "sourceOutfitId": "white-lolita",
+        "pose": "cheer",
+        "status": "failed-hard-gate",
+        "blockingCategory": "blocked-by-generator-output-spec",
+        "errorCodes": [
+          "canvas-size-mismatch",
+          "missing-alpha-channel",
+          "png-mode-not-rgba",
+          "required-generator-mode-not-honored"
+        ],
+        "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json",
+        "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source.png",
+        "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+        "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+        "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+        "generatorOutputSpecBlocker": {
+          "status": "blocked-by-generator-output-spec",
+          "expectedCanvas": "1024x1024",
+          "actualCanvas": "1254x1254",
+          "expectedPngMode": "RGBA",
+          "actualPngMode": "RGB",
+          "expectedAlpha": true,
+          "actualHasAlpha": false,
+          "failedChecks": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "png-mode-not-rgba"
+          ],
+          "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+          "resizeCropOrTransformRepairAllowed": false
+        },
+        "requiredGeneratorModeNotHonored": {
+          "status": "required-generator-mode-not-honored",
+          "requiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+          "blockingCategory": "blocked-by-generator-output-spec",
+          "expectedCanvas": "1024x1024",
+          "actualCanvas": "1254x1254",
+          "expectedPngMode": "RGBA",
+          "actualPngMode": "RGB",
+          "expectedAlpha": true,
+          "actualHasAlpha": false,
+          "failedChecks": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "png-mode-not-rgba"
+          ],
+          "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+          "switchGeneratorExecutorRequired": true,
+          "resizeCropAlphaRepairAllowed": false
+        }
+      },
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "sha256": "sha256:ff53fe4a092bc8e67e253ff10f134f91257effab943e2a86b0c55089a919ad5d",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 204403,
+        "partialAlphaPixels": 16819,
+        "visibleBBox": {
+          "minimumX": 216,
+          "minimumY": 19,
+          "maximumX": 727,
+          "maximumY": 1003
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png: ENOENT"
+        },
+        {
+          "code": "candidate-imagegen-review-failed",
+          "message": "latest source-pose imagegen candidate review failed; status=failed-hard-gate; blockingCategory=blocked-by-generator-output-spec; errorCodes=canvas-size-mismatch,missing-alpha-channel,png-mode-not-rgba,required-generator-mode-not-honored",
+          "latestImagegenCandidateReview": {
+            "generatedAt": "2026-07-05T14:36:37.921Z",
+            "sourceOutfitId": "white-lolita",
+            "pose": "cheer",
+            "status": "failed-hard-gate",
+            "blockingCategory": "blocked-by-generator-output-spec",
+            "errorCodes": [
+              "canvas-size-mismatch",
+              "missing-alpha-channel",
+              "png-mode-not-rgba",
+              "required-generator-mode-not-honored"
+            ],
+            "reviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json",
+            "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source.png",
+            "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+            "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+            "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+            "generatorOutputSpecBlocker": {
+              "status": "blocked-by-generator-output-spec",
+              "expectedCanvas": "1024x1024",
+              "actualCanvas": "1254x1254",
+              "expectedPngMode": "RGBA",
+              "actualPngMode": "RGB",
+              "expectedAlpha": true,
+              "actualHasAlpha": false,
+              "failedChecks": [
+                "canvas-size-mismatch",
+                "missing-alpha-channel",
+                "png-mode-not-rgba"
+              ],
+              "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+              "resizeCropOrTransformRepairAllowed": false
+            },
+            "requiredGeneratorModeNotHonored": {
+              "status": "required-generator-mode-not-honored",
+              "requiredGeneratorMode": "native-1024x1024-transparent-png-rgba",
+              "blockingCategory": "blocked-by-generator-output-spec",
+              "expectedCanvas": "1024x1024",
+              "actualCanvas": "1254x1254",
+              "expectedPngMode": "RGBA",
+              "actualPngMode": "RGB",
+              "expectedAlpha": true,
+              "actualHasAlpha": false,
+              "failedChecks": [
+                "canvas-size-mismatch",
+                "missing-alpha-channel",
+                "png-mode-not-rgba"
+              ],
+              "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+              "switchGeneratorExecutorRequired": true,
+              "resizeCropAlphaRepairAllowed": false
+            }
+          }
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "pose": "correct",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-correct.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "frilled-skirt",
+          "label": "荷叶边裙"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "hair-flower",
+          "label": "小花发饰"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "frilled-headband",
+          "label": "荷叶边发箍"
+        },
+        {
+          "slot": "jewelry",
+          "itemId": "tiny-bracelet",
+          "label": "细手链"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-pantyhose",
+          "label": "白色连裤袜"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "frilled-choker",
+          "label": "荷叶颈饰"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "black-mary-janes",
+          "label": "黑色圆头鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "white-lolita",
+          "label": "白色洛丽塔"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "sha256": "sha256:2157d2583f261eb4d234437afcc9fab90a67ff9db89fbe328910fc4ae1226644",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 164261,
+        "partialAlphaPixels": 15178,
+        "visibleBBox": {
+          "minimumX": 353,
+          "minimumY": 23,
+          "maximumX": 692,
+          "maximumY": 995
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-correct.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    },
+    {
+      "sourceOutfitId": "white-lolita",
+      "pose": "thinking",
+      "status": "blocked",
+      "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
+      "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-thinking.png",
+      "affectedItems": [
+        {
+          "slot": "bottom",
+          "itemId": "frilled-skirt",
+          "label": "荷叶边裙"
+        },
+        {
+          "slot": "hairAccessory",
+          "itemId": "hair-flower",
+          "label": "小花发饰"
+        },
+        {
+          "slot": "headwear",
+          "itemId": "frilled-headband",
+          "label": "荷叶边发箍"
+        },
+        {
+          "slot": "jewelry",
+          "itemId": "tiny-bracelet",
+          "label": "细手链"
+        },
+        {
+          "slot": "legwear",
+          "itemId": "white-pantyhose",
+          "label": "白色连裤袜"
+        },
+        {
+          "slot": "necklace",
+          "itemId": "frilled-choker",
+          "label": "荷叶颈饰"
+        },
+        {
+          "slot": "shoes",
+          "itemId": "black-mary-janes",
+          "label": "黑色圆头鞋"
+        },
+        {
+          "slot": "top",
+          "itemId": "white-lolita",
+          "label": "白色洛丽塔"
+        }
+      ],
+      "candidate": null,
+      "basePose": {
+        "imagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "sha256": "sha256:0cc7077d95694b4ced7a09fcbf354cfd0f0d04ca9ff086f61fab43f23d2ad7af",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 175034,
+        "partialAlphaPixels": 14405,
+        "visibleBBox": {
+          "minimumX": 330,
+          "minimumY": 16,
+          "maximumX": 682,
+          "maximumY": 998
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        }
+      },
+      "blockers": [
+        {
+          "code": "candidate-missing",
+          "message": "candidate image is missing or unreadable at docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-thinking.png: ENOENT"
+        }
+      ],
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "nextAllowedAction": "regenerate the full-character source pose candidate and review again"
+    }
+  ]
+}

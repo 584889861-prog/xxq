@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T06:50:31.635Z",
+  "sourceOutfitId": "school-q",
+  "pose": "idle",
+  "operationType": "full-outfit-source-pose-regeneration",
+  "status": "failed-hard-gate",
+  "errorCodes": [
+    "canvas-size-mismatch"
+  ],
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "candidateOutputWriteAllowed": false,
+  "wardrobeLayerExtractionAllowed": false,
+  "sourceGeneratedPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle-built-in-v001-alpha.png",
+  "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v001/source.png",
+  "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+  "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+  "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+  "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+  "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+  "generationContract": {
+    "outputBoundary": "draft full-character dressed source pose candidate only",
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "wardrobeLayerExtractionAllowed": false
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "pngMode": "RGBA",
+    "alpha": true,
+    "background": "transparent"
+  },
+  "actual": {
+    "width": 1254,
+    "height": 1254,
+    "bitDepth": 8,
+    "colorType": 6,
+    "hasAlpha": true
+  },
+  "chromaKeyEvidence": {
+    "keyColor": "#00ff00",
+    "borderPixelCount": 5012,
+    "matchingBorderPixelCount": 0,
+    "matchingBorderPixelRatio": 0,
+    "matchingVisiblePixelCount": 0,
+    "minimumBlockingBorderRatio": 0.75
+  },
+  "nextAction": "Reject this generated source-pose image. Do not copy to any candidate output path, do not run PS layer comparison, and do not copy to production or manifest. Rerun source-pose image generation as native 1024x1024 transparent PNG RGBA full canvas; chroma-key removal is only acceptable if the post-processed result remains 1024x1024 RGBA and later passes the matching candidate review."
+}

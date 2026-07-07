@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "school-q-idle-built-in-full-outfit-v007",
+  "generatedAt": "2026-07-07T04:54:59Z",
+  "mode": "built-in image_gen chroma-key generation plus local alpha cleanup and non-distorting 1024 canvas normalization",
+  "source": {
+    "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/source-built-in-original.png",
+    "sha256": "sha256:4e1e8dbe80ce16613140385db069d78997061bb8a2287b240fc18534c65a1219",
+    "mode": "RGBA",
+    "width": 976,
+    "height": 1611,
+    "hasAlpha": true,
+    "transparentPixels": 0,
+    "partialAlphaPixels": 0,
+    "visibleAlphaPixels": 1572336,
+    "visibleBBox": {
+      "minimumX": 0,
+      "minimumY": 0,
+      "maximumXExclusive": 976,
+      "maximumYExclusive": 1611
+    },
+    "visibleWidth": 976,
+    "visibleHeight": 1611,
+    "groundY": 1611,
+    "centerX": 488.0
+  },
+  "alpha": {
+    "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/source-alpha.png",
+    "sha256": "sha256:74a6ff0715423efdaad8a081d3adf305959e0eebfcc20176373ae2bc1933e91a",
+    "mode": "RGBA",
+    "width": 976,
+    "height": 1611,
+    "hasAlpha": true,
+    "transparentPixels": 1168734,
+    "partialAlphaPixels": 8077,
+    "visibleAlphaPixels": 403602,
+    "visibleBBox": {
+      "minimumX": 202,
+      "minimumY": 25,
+      "maximumXExclusive": 772,
+      "maximumYExclusive": 1510
+    },
+    "visibleWidth": 570,
+    "visibleHeight": 1485,
+    "groundY": 1510,
+    "centerX": 487.0
+  },
+  "normalized": {
+    "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v007/source-alpha-normalized-1024.png",
+    "sha256": "sha256:7110e3c8b65307d2a04ef245a79e7fd19d7a5017ee17035d563fdfe80fb6f73b",
+    "mode": "RGBA",
+    "width": 1024,
+    "height": 1024,
+    "hasAlpha": true,
+    "transparentPixels": 868603,
+    "partialAlphaPixels": 17216,
+    "visibleAlphaPixels": 179973,
+    "visibleBBox": {
+      "minimumX": 325,
+      "minimumY": 10,
+      "maximumXExclusive": 699,
+      "maximumYExclusive": 984
+    },
+    "visibleWidth": 374,
+    "visibleHeight": 974,
+    "groundY": 984,
+    "centerX": 512.0
+  },
+  "normalization": {
+    "targetCanvasSize": 1024,
+    "targetVisibleHeight": 974,
+    "targetGroundY": 984,
+    "targetCenterX": 512,
+    "scalingMode": "preserve-aspect-ratio-lanczos",
+    "sourceVisibleBBox": {
+      "minimumX": 202,
+      "minimumY": 25,
+      "maximumXExclusive": 772,
+      "maximumYExclusive": 1510
+    },
+    "normalizedPasteX": 325,
+    "normalizedPasteY": 10
+  },
+  "qualityGate": {
+    "productionReplacementAllowedForStaticIdleSourceOnly": true,
+    "reason": "new generated full source keeps aspect ratio, removes old compressed school-q source from static outfit paths, and is limited to idle until pose-matched source images are regenerated separately"
+  }
+}

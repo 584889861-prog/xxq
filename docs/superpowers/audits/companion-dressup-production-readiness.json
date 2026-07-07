@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-07-06T13:51:51.207Z",
+  "generatedAt": "2026-07-07T06:37:24.092Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
-    "status": "blocked",
-    "nativeExecutionStatus": "failed",
-    "candidateGateStatus": "fail",
+    "status": "ready",
+    "nativeExecutionStatus": "completed",
+    "candidateGateStatus": "pass",
     "dryRun": false,
     "taskCount": 4,
-    "failedPoseCount": 4,
-    "blockers": [
-      "clean-base-native-edit-not-validated",
-      "clean-base-candidate-gate-not-passed"
-    ]
+    "failedPoseCount": 0,
+    "blockers": []
   },
-  "readyItemIds": [],
+  "readyItemIds": [
+    "chef-apron-skirt",
+    "yellow-cloche"
+  ],
   "blockedItemIds": [
     "golden-placeholder-top",
     "pink-sailor",
@@ -32,7 +32,6 @@
     "rabbit-shorts",
     "sport-buruma",
     "retro-gym-shorts",
-    "chef-apron-skirt",
     "frilled-skirt",
     "white-loose-socks",
     "dark-tights-white-socks",
@@ -54,7 +53,6 @@
     "soft-choker",
     "frilled-choker",
     "tiny-bracelet",
-    "yellow-cloche",
     "rabbit-hood",
     "chef-hat",
     "frilled-headband",
@@ -71,11 +69,9 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -90,16 +86,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -120,9 +113,7 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-rejected-regenerate"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -135,16 +126,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -171,8 +159,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
+        "manifest-not-production-approved",
         "imagegen-candidate-failed-hard-gate:cheer",
         "imagegen-candidate-source-pixel-proof-missing:cheer",
         "imagegen-candidate-production-copy-blocked:cheer",
@@ -193,8 +180,8 @@
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "rejected",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -202,16 +189,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -246,8 +230,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved",
         "imagegen-candidate-failed-hard-gate:cheer",
@@ -265,16 +247,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -293,11 +272,9 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -312,16 +289,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -343,8 +317,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "imagegen-candidate-failed-hard-gate:cheer",
         "imagegen-candidate-semantic-rejected:cheer",
         "imagegen-candidate-source-pixel-mismatch:cheer",
@@ -380,16 +352,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -421,11 +390,9 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -440,16 +407,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -470,9 +434,7 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-rejected-regenerate"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -485,16 +447,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -518,11 +477,9 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-pending"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -535,16 +492,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -571,8 +525,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved",
         "source-pixel-extraction-anchor-coverage-gate-missing:bottom-navy-pleated-skirt-v001"
       ],
@@ -587,16 +539,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -631,8 +580,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -646,16 +593,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -681,9 +625,7 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-rejected-regenerate"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -696,16 +638,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -732,9 +671,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-missing"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -747,16 +684,13 @@
       "visualReviewStatus": "missing",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -783,8 +717,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -798,16 +730,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -834,8 +763,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -849,16 +776,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -882,10 +806,9 @@
       "slot": "bottom",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "source-pixel-extraction-required",
       "blockers": [
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "source-pixel-extraction-not-production-copy-approved:bottom-sport-buruma-fullsplit-v001"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -898,16 +821,13 @@
       "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -942,9 +862,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-missing"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -957,16 +875,13 @@
       "visualReviewStatus": "missing",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -988,37 +903,28 @@
     {
       "itemId": "chef-apron-skirt",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
-      "blockers": [
-        "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1026,22 +932,33 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "bottom-chef-apron-skirt-v003",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "frilled-skirt",
       "slot": "bottom",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-pending"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1054,16 +971,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1089,9 +1003,7 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-rejected-regenerate"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1104,16 +1016,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1137,10 +1046,9 @@
       "slot": "legwear",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
+        "fit-status-fail",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -1148,22 +1056,19 @@
         "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
-      "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
+      "fitGateStatus": "fail",
+      "pixelFitGateStatus": "fail",
+      "fitStatus": "fail",
       "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1198,8 +1103,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -1214,16 +1117,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1244,8 +1144,6 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "source-pixel-extraction-source-anchor-missing:legwear-white-sport-socks-fullsplit-v001"
       ],
       "currentManifestState": {
@@ -1259,16 +1157,13 @@
       "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1303,9 +1198,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-missing"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1318,16 +1211,13 @@
       "visualReviewStatus": "missing",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1354,8 +1244,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -1370,16 +1258,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1400,9 +1285,7 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-rejected-regenerate"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1415,16 +1298,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1451,8 +1331,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "source-pixel-extraction-rejected-regenerate:legwear-white-pantyhose-v001"
       ],
       "currentManifestState": {
@@ -1466,16 +1344,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1510,8 +1385,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "source-pixel-extraction-rejected-regenerate:shoes-pink-sneakers-v002"
       ],
       "currentManifestState": {
@@ -1525,16 +1398,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1569,8 +1439,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -1584,16 +1452,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1620,8 +1485,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -1635,16 +1498,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1671,8 +1531,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "source-pixel-extraction-source-anchor-missing:shoes-uwabaki-fullsplit-v001"
       ],
       "currentManifestState": {
@@ -1686,16 +1544,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1730,9 +1585,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-missing"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1745,16 +1598,13 @@
       "visualReviewStatus": "missing",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1780,9 +1630,7 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-rejected-regenerate"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1795,16 +1643,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1831,8 +1676,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -1846,16 +1689,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1882,8 +1722,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "source-pixel-extraction-rejected-regenerate:shoes-black-mary-janes-v001"
       ],
       "currentManifestState": {
@@ -1897,16 +1735,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1941,8 +1776,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -1956,16 +1789,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -1989,11 +1819,9 @@
       "slot": "necklace",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2008,16 +1836,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2036,11 +1861,9 @@
       "slot": "necklace",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2055,16 +1878,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2083,11 +1903,9 @@
       "slot": "jewelry",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2102,16 +1920,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2128,18 +1943,14 @@
     {
       "itemId": "yellow-cloche",
       "slot": "headwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
-      "blockers": [
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2147,16 +1958,13 @@
       "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2188,11 +1996,9 @@
       "slot": "headwear",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2207,16 +2013,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2235,11 +2038,9 @@
       "slot": "headwear",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2254,16 +2055,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2282,11 +2080,9 @@
       "slot": "headwear",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2301,16 +2097,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2332,15 +2125,12 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
-        "base-neutrality-failed:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
+        "base-neutrality-failed:idle,correct,cheer,thinking"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -2348,16 +2138,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "fail",
@@ -2398,11 +2185,9 @@
       "slot": "hairAccessory",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2417,16 +2202,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2445,11 +2227,9 @@
       "slot": "hairAccessory",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "clean-base-required",
+      "nextState": "visually-reviewed-required",
       "blockers": [
         "visual-review-pending",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
@@ -2464,16 +2244,13 @@
       "visualReviewStatus": "pending",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2495,8 +2272,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -2510,16 +2285,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2546,9 +2318,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed"
+        "visual-review-missing"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -2561,16 +2331,13 @@
       "visualReviewStatus": "missing",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",
@@ -2597,8 +2364,6 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "clean-base-native-edit-not-validated",
-        "clean-base-candidate-gate-not-passed",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
@@ -2612,16 +2377,13 @@
       "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
-        "status": "blocked",
-        "nativeExecutionStatus": "failed",
-        "candidateGateStatus": "fail",
+        "status": "ready",
+        "nativeExecutionStatus": "completed",
+        "candidateGateStatus": "pass",
         "dryRun": false,
         "taskCount": 4,
-        "failedPoseCount": 4,
-        "blockers": [
-          "clean-base-native-edit-not-validated",
-          "clean-base-candidate-gate-not-passed"
-        ]
+        "failedPoseCount": 0,
+        "blockers": []
       },
       "baseNeutrality": {
         "auditStatus": "missing",

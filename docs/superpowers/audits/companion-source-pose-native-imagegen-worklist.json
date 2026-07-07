@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T17:43:25.739Z",
+  "status": "ready",
+  "generatorModeRequirement": "native-1024x1024-transparent-png-rgba",
+  "requiredEndpoint": "/v1/images/edits",
+  "forbiddenEndpoint": "/v1/images/generations",
+  "nativeTaskCount": 2,
+  "skippedTaskCount": 21,
+  "summary": {
+    "executorSwitchRequiredCount": 1,
+    "directNativeModeCount": 1
+  },
+  "pathPolicy": {
+    "projectRelativePathsOnly": true,
+    "urlInputsAllowed": false,
+    "absoluteExternalPathsAllowed": false,
+    "outputRoot": "docs/superpowers/audits/source-pose-regeneration-candidates",
+    "reviewOutputRoot": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews"
+  },
+  "secretsPolicy": {
+    "containsSecrets": false,
+    "apiKeysAllowedInWorklist": false,
+    "credentialsSource": "execution-environment-only"
+  },
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "tasks": [
+    {
+      "taskId": "2026-07-05-source-pose-white-lolita-cheer-v001-cheer",
+      "batchId": "2026-07-05-source-pose-white-lolita-cheer-v001",
+      "sourceOutfitId": "white-lolita",
+      "pose": "cheer",
+      "priorityRank": 1,
+      "priorityScore": 8008,
+      "executorMode": "native-1024x1024-transparent-png-rgba",
+      "switchGeneratorExecutorRequired": true,
+      "requiredEndpoint": "/v1/images/edits",
+      "forbiddenEndpoint": "/v1/images/generations",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+      "requestJsonlPath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/requests.jsonl",
+      "outputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png",
+      "reviewOutputDirectory": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-native-transparent-v001",
+      "sourceImageOutputPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-native-transparent-v001/source.png",
+      "inputImages": [
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+          "role": "style-and-outfit-identity-reference",
+          "required": true,
+          "textureAuthority": true,
+          "outfitIdentityAuthority": true,
+          "geometryAuthority": false,
+          "editTarget": false,
+          "pixelAuthority": false,
+          "usage": "reference this existing dressed outfit for wardrobe identity, materials, palette, trim shapes, and character styling only"
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+          "role": "safe-neutral-opaque-geometry-authority",
+          "required": true,
+          "textureAuthority": false,
+          "geometryAuthority": true,
+          "safeBodyReference": true,
+          "nudeOrUndressedBaseGenerationAllowed": false,
+          "usage": "safe opaque geometry authority for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only"
+        }
+      ],
+      "positivePrompt": "pose-aligned dressed reference audit task.\nSource outfit: white-lolita.\nPose: cheer.\nAffected future extraction items: bottom/frilled-skirt, hairAccessory/hair-flower, headwear/frilled-headband, jewelry/tiny-bracelet, legwear/white-pantyhose, necklace/frilled-choker, shoes/black-mary-janes, top/white-lolita.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png.\nDraft output path: docs/superpowers/audits/source-pose-regeneration-candidates/white-lolita/q-companion-cheer.png.\nCreate a draft pose-aligned dressed reference candidate only for front-visible worn surfaces; 这是姿态对齐的穿着参考候选，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nThe generated full-character source may proceed to later extraction only when naturally visible front-worn pixels pass review.\nKeep affected wardrobe slots visible only where they would naturally be visible on the Image 2 dressed body; do not add target pixels that are not naturally visible in the matched dressed pose.\nDo not add props, UI elements, or preview objects over affected wardrobe slots, and do not move body parts solely to increase extraction visibility.\nIf Image 1 has a notebook or other non-body occluder covering the outfit, remove that occluder only when doing so does not create source-free target pixels or change the Image 2 body pose.\nNatural pose and body occlusion take priority over extraction visibility; reject the candidate instead of adding source-free target pixels.\nDo not remove the character subject. Keep visible face, hair, skin, hands, legs, and all front-visible worn clothing from the front-facing dressed character.\nOnly draw front-facing worn surfaces naturally visible on the matched dressed pose; all unavailable or occluded target areas must remain absent.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nRequired generator mode: native-1024x1024-transparent-png-rgba.\nSwitch generator executor before retrying; the previous executor already failed after this native transparent mode requirement was applied.\nDo not use the previous non-native image output path, built-in preview export, resized bitmap, RGB-only PNG, or checkerboard-backed output.\nThe next candidate must be emitted natively as a 1024x1024 transparent PNG with RGBA channels; reject instead of repairing with crop, resize, alpha conversion, or Photoshop transform.\nSource pose alpha bbox authority:\nThe full-character visible alpha bbox must match Image 2 base alpha bbox minimumX=216, minimumY=19, maximumX=727, maximumY=1003; bbox tolerance 24 px.\nDo not expand hair, skirt, headwear, limbs, shoes, transparent fringe, or antialias glow outside this bbox tolerance.\nIf Image 1 outfit art cannot align to Image 2 geometry without inventing or reshaping pixels, reject the candidate.\nCritical wardrobe extraction anchors:\nblack-mary-janes-footLeft: shoes/black-mary-janes footLeft approval check near canvas coordinate (430, 970) radius 48; naturally visible source-pose pixels should provide at least 24 matching pixels.\nblack-mary-janes-footRight: shoes/black-mary-janes footRight approval check near canvas coordinate (654, 858) radius 48; naturally visible source-pose pixels should provide at least 24 matching pixels.\nAnchors are validation-only checks; if naturally visible source pixels are insufficient, reject.\nIf an anchor cannot be satisfied without adding source-free target pixels, moving Image 2 body pose, or changing natural placement, reject the candidate.\nThese anchor regions must contain naturally visible target pixels, not background, legwear, skirt, hand, bow-only decoration, shadow, green-screen pixels, unrelated slot pixels, or generated filler.\nOutputs with target pixels outside these anchor radii must be rejected; do not rely on resize, crop, Photoshop transform, or CSS repair to reach the anchors.\nThis is a pose-aligned dressed reference candidate, not a layer, extraction output, transform preview, CSS repair, or production asset.\nA later non-generation source-pixel extraction script will isolate same-coordinate clothing pixels after approval. Do not perform that extraction in this output.",
+      "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, wardrobe layer output, non-source material changes, changed visible outfit identity, changed clothing color, changed visible outfit markings, pose drift, pose not matching base geometry, changed perspective, changed naturally visible source surfaces, synthetic source surface details, non-front-visible garment surface synthesis, occluded-region fill, source-free region completion, segmentation mask output, CSS repair, Photoshop transform preview, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "transparentOutputRequired": true,
+      "sourcePoseImageEditEndpointContract": {
+        "requiredEndpoint": "/v1/images/edits",
+        "forbiddenEndpoint": "/v1/images/generations",
+        "requiredInputImageCount": 2,
+        "outputFormat": "png",
+        "outputCanvas": "1024x1024",
+        "transparentBackgroundRequired": true,
+        "nativeTransparentRgbaRequired": true,
+        "rejectWhenEndpointUnavailable": true
+      },
+      "generatorModeUpgrade": {
+        "reason": "repeated-generator-output-spec-failures",
+        "attemptCount": 7,
+        "generatorOutputSpecBlockedAttemptCount": 7,
+        "requiredGeneratorModeNotHonoredAttemptCount": 1,
+        "switchGeneratorExecutorRequired": true,
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source-pose-imagegen-candidate-review.json"
+      },
+      "productionWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "retrySameBuiltInGeneratorAllowed": false,
+      "postGenerationValidation": {
+        "command": "node",
+        "argv": [
+          "node",
+          ".\\scripts\\companion-wardrobe\\record-companion-source-pose-imagegen-candidate.mjs",
+          "--source",
+          "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-native-transparent-v001\\source.png",
+          "--request-package",
+          "docs\\superpowers\\audits\\source-pose-imagegen-request-packages\\2026-07-05-source-pose-white-lolita-cheer-v001\\request-package.json",
+          "--out-dir",
+          "docs\\superpowers\\audits\\source-pose-imagegen-candidate-reviews\\white-lolita-cheer-native-transparent-v001",
+          "--summary",
+          "docs\\superpowers\\audits\\source-pose-imagegen-candidate-summary.json"
+        ],
+        "shellInterpolationAllowed": false
+      }
+    },
+    {
+      "taskId": "2026-07-05-source-pose-school-q-idle-v001-idle",
+      "batchId": "2026-07-05-source-pose-school-q-idle-v001",
+      "sourceOutfitId": "school-q",
+      "pose": "idle",
+      "priorityRank": 22,
+      "priorityScore": 3003,
+      "executorMode": "native-1024x1024-transparent-png-rgba",
+      "switchGeneratorExecutorRequired": false,
+      "requiredEndpoint": "/v1/images/edits",
+      "forbiddenEndpoint": "/v1/images/generations",
+      "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+      "requestJsonlPath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/requests.jsonl",
+      "outputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+      "reviewOutputDirectory": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-native-transparent-v001",
+      "sourceImageOutputPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-native-transparent-v001/source.png",
+      "inputImages": [
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+          "role": "style-and-outfit-identity-reference",
+          "required": true,
+          "textureAuthority": true,
+          "outfitIdentityAuthority": true,
+          "geometryAuthority": false,
+          "editTarget": false,
+          "pixelAuthority": false,
+          "usage": "reference this existing dressed outfit for wardrobe identity, materials, palette, trim shapes, and character styling only"
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+          "role": "safe-neutral-opaque-geometry-authority",
+          "required": true,
+          "textureAuthority": false,
+          "geometryAuthority": true,
+          "safeBodyReference": true,
+          "nudeOrUndressedBaseGenerationAllowed": false,
+          "usage": "safe opaque geometry authority for canvas, camera, scale, head line, feet line, body proportions, hand positions, and action only"
+        }
+      ],
+      "positivePrompt": "pose-aligned dressed reference audit task.\nSource outfit: school-q.\nPose: idle.\nAffected future extraction items: bottom/navy-pleated-skirt, legwear/dark-tights-white-socks, top/school-q.\nImage 1 style and outfit identity reference: apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png.\nImage 2 geometry authority: apps/web/public/live2d/study-companion/base/q-companion-base-idle.png.\nDraft output path: docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png.\nCreate a draft pose-aligned dressed reference candidate only for front-visible worn surfaces; 这是姿态对齐的穿着参考候选，不是衣物图层。\nMatch Image 2 canvas, camera, scale, head line, feet line, hand positions, body proportions, and action exactly.\nUse Image 1 only for outfit identity, visible fabric style, color palette, accessories, hair identity, and cute lively character expression.\nThe generated full-character source may proceed to later extraction only when naturally visible front-worn pixels pass review.\nKeep affected wardrobe slots visible only where they would naturally be visible on the Image 2 dressed body; do not add target pixels that are not naturally visible in the matched dressed pose.\nDo not add props, UI elements, or preview objects over affected wardrobe slots, and do not move body parts solely to increase extraction visibility.\nIf Image 1 has a notebook or other non-body occluder covering the outfit, remove that occluder only when doing so does not create source-free target pixels or change the Image 2 body pose.\nNatural pose and body occlusion take priority over extraction visibility; reject the candidate instead of adding source-free target pixels.\nDo not remove the character subject. Keep visible face, hair, skin, hands, legs, and all front-visible worn clothing from the front-facing dressed character.\nOnly draw front-facing worn surfaces naturally visible on the matched dressed pose; all unavailable or occluded target areas must remain absent.\nKeep the result cute, lively, playful, and clearly different for this pose while preserving the same Q-version character identity.\nUse only neutral opaque base or existing base pose art as geometry authority; never generate nude, undressed, underwear-only, transparent anatomy, or skin-detail body references.\nOutput a native 1024x1024 transparent PNG RGBA sRGB full canvas with no crop, resize, padding, white background, checkerboard, shadow, or UI frame.\nRequired generator mode: native-1024x1024-transparent-png-rgba.\nDo not use the previous non-native image output path, built-in preview export, resized bitmap, RGB-only PNG, or checkerboard-backed output.\nThe next candidate must be emitted natively as a 1024x1024 transparent PNG with RGBA channels; reject instead of repairing with crop, resize, alpha conversion, or Photoshop transform.\nSource pose alpha bbox authority:\nThe full-character visible alpha bbox must match Image 2 base alpha bbox minimumX=312, minimumY=14, maximumX=724, maximumY=994; bbox tolerance 24 px.\nDo not expand hair, skirt, headwear, limbs, shoes, transparent fringe, or antialias glow outside this bbox tolerance.\nIf Image 1 outfit art cannot align to Image 2 geometry without inventing or reshaping pixels, reject the candidate.\nThis is a pose-aligned dressed reference candidate, not a layer, extraction output, transform preview, CSS repair, or production asset.\nA later non-generation source-pixel extraction script will isolate same-coordinate clothing pixels after approval. Do not perform that extraction in this output.",
+      "negativePrompt": "nude body, undressed body, underwear-only body, transparent anatomy body, skin detail reference body, wardrobe layer output, non-source material changes, changed visible outfit identity, changed clothing color, changed visible outfit markings, pose drift, pose not matching base geometry, changed perspective, changed naturally visible source surfaces, synthetic source surface details, non-front-visible garment surface synthesis, occluded-region fill, source-free region completion, segmentation mask output, CSS repair, Photoshop transform preview, changed camera angle, changed character proportions, cropped canvas, resized canvas, white background, checkerboard background, shadow, UI frame, watermark, source-free generation, manifest approved asset, production layer",
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "transparentOutputRequired": true,
+      "sourcePoseImageEditEndpointContract": {
+        "requiredEndpoint": "/v1/images/edits",
+        "forbiddenEndpoint": "/v1/images/generations",
+        "requiredInputImageCount": 2,
+        "outputFormat": "png",
+        "outputCanvas": "1024x1024",
+        "transparentBackgroundRequired": true,
+        "nativeTransparentRgbaRequired": true,
+        "rejectWhenEndpointUnavailable": true
+      },
+      "generatorModeUpgrade": {
+        "reason": "repeated-generator-output-spec-failures",
+        "attemptCount": 4,
+        "generatorOutputSpecBlockedAttemptCount": 3,
+        "requiredGeneratorModeNotHonoredAttemptCount": 0,
+        "switchGeneratorExecutorRequired": false,
+        "latestReviewPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v002/source-pose-imagegen-candidate-review.json"
+      },
+      "productionWriteAllowed": false,
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "retrySameBuiltInGeneratorAllowed": false,
+      "postGenerationValidation": {
+        "command": "node",
+        "argv": [
+          "node",
+          ".\\scripts\\companion-wardrobe\\record-companion-source-pose-imagegen-candidate.mjs",
+          "--source",
+          "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-native-transparent-v001\\source.png",
+          "--request-package",
+          "docs\\superpowers\\audits\\source-pose-imagegen-request-packages\\2026-07-05-source-pose-school-q-idle-v001\\request-package.json",
+          "--out-dir",
+          "docs\\superpowers\\audits\\source-pose-imagegen-candidate-reviews\\school-q-idle-native-transparent-v001",
+          "--summary",
+          "docs\\superpowers\\audits\\source-pose-imagegen-candidate-summary.json"
+        ],
+        "shellInterpolationAllowed": false
+      }
+    }
+  ],
+  "skippedTasks": [
+    {
+      "taskId": "2026-07-05-source-pose-cat-chef-cheer-v001-cheer",
+      "sourceOutfitId": "cat-chef",
+      "pose": "cheer",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-cat-chef-correct-v001-correct",
+      "sourceOutfitId": "cat-chef",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-cat-chef-thinking-v001-thinking",
+      "sourceOutfitId": "cat-chef",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-hoodie-backpack-cheer-v001-cheer",
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "cheer",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-hoodie-backpack-correct-v001-correct",
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-hoodie-backpack-thinking-v001-thinking",
+      "sourceOutfitId": "hoodie-backpack",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-rabbit-sleepwear-cheer-v001-cheer",
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "cheer",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-rabbit-sleepwear-correct-v001-correct",
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-rabbit-sleepwear-thinking-v001-thinking",
+      "sourceOutfitId": "rabbit-sleepwear",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-retro-garden-dress-correct-v001-correct",
+      "sourceOutfitId": "retro-garden-dress",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-retro-garden-dress-thinking-v001-thinking",
+      "sourceOutfitId": "retro-garden-dress",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-retro-gym-sport-cheer-v001-cheer",
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "cheer",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-retro-gym-sport-correct-v001-correct",
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-retro-gym-sport-thinking-v001-thinking",
+      "sourceOutfitId": "retro-gym-sport",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-school-q-cheer-v001-cheer",
+      "sourceOutfitId": "school-q",
+      "pose": "cheer",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-school-q-correct-v001-correct",
+      "sourceOutfitId": "school-q",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-school-q-thinking-v001-thinking",
+      "sourceOutfitId": "school-q",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-street-sailor-pink-correct-v001-correct",
+      "sourceOutfitId": "street-sailor-pink",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-street-sailor-pink-thinking-v001-thinking",
+      "sourceOutfitId": "street-sailor-pink",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-white-lolita-correct-v001-correct",
+      "sourceOutfitId": "white-lolita",
+      "pose": "correct",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    },
+    {
+      "taskId": "2026-07-05-source-pose-white-lolita-thinking-v001-thinking",
+      "sourceOutfitId": "white-lolita",
+      "pose": "thinking",
+      "reason": "generator mode is not native-1024x1024-transparent-png-rgba"
+    }
+  ]
+}

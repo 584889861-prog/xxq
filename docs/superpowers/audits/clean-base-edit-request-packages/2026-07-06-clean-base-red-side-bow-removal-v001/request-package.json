@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T18:29:05.124Z",
+  "status": "ready",
+  "batchId": "2026-07-06-clean-base-red-side-bow-removal-v001",
+  "operationType": "clean-base-red-side-bow-removal",
+  "generationRole": "clean-neutral-base-precise-object-edit",
+  "generatorModeRequirement": "native-image-edit-clean-base-red-side-bow-removal",
+  "outputRole": "neutral-base-candidate-with-red-side-bow-removed",
+  "poseIds": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "imageSize": "1024x1024",
+  "maskDilationPx": 10,
+  "outputHardSpec": {
+    "width": 1024,
+    "height": 1024,
+    "pngMode": "RGBA",
+    "colorSpace": "sRGB",
+    "background": "transparent",
+    "noTrim": true,
+    "noCrop": true,
+    "noResize": true,
+    "noCoordinateShift": true
+  },
+  "editEndpointContract": {
+    "requiredEndpoint": "/v1/images/edits",
+    "forbiddenEndpoint": "/v1/images/generations",
+    "requiredInputImageCount": 1,
+    "editTargetRole": "edit-target-current-base",
+    "maskRequired": true,
+    "sameCoordinateMaskRequired": true,
+    "outputFormat": "png",
+    "transparentBackgroundRequired": true,
+    "nativeTransparentRgbaRequired": true,
+    "rejectWhenEndpointUnavailable": true,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  },
+  "safetyPolicy": {
+    "policyId": "clean-base-red-side-bow-removal-v1",
+    "outputBoundary": "draft neutral base candidate only",
+    "allowedEdit": "remove red side bow and reconstruct masked pink hair only",
+    "editTargetRequired": true,
+    "sameCoordinateMaskRequired": true,
+    "preserveOutsideMaskPixelIdentical": true,
+    "preserveFaceEyesGlassesBodyPoseClothingRequired": true,
+    "wardrobeLayerOutputAllowed": false,
+    "characterRemovalAllowed": false,
+    "nudeOrUndressedBaseGenerationAllowed": false,
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false
+  },
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "tasks": [
+    {
+      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-idle",
+      "pose": "idle",
+      "method": "POST",
+      "url": "/v1/images/edits",
+      "operationType": "clean-base-red-side-bow-removal",
+      "generationRole": "clean-neutral-base-precise-object-edit",
+      "generatorModeRequirement": "native-image-edit-clean-base-red-side-bow-removal",
+      "outputRole": "neutral-base-candidate-with-red-side-bow-removed",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+      "currentBaseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+      "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
+      "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-idle-red-side-bow-mask.png",
+      "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-idle.png",
+      "candidateOutputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-idle.png",
+      "inputImages": [
+        {
+          "role": "edit-target-current-base",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+          "editTarget": true,
+          "required": true,
+          "directImageEditTarget": true,
+          "geometryAuthority": true,
+          "pixelAuthority": true,
+          "pixelPreservationOutsideMaskRequired": true
+        },
+        {
+          "role": "same-coordinate-red-side-bow-alpha-mask-source",
+          "path": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
+          "editTarget": false,
+          "maskSource": true,
+          "alphaAuthority": true,
+          "sameCoordinateOnly": true
+        }
+      ],
+      "maskContract": {
+        "sourceLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
+        "sourceChannel": "alpha",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-idle-red-side-bow-mask.png",
+        "dilationPx": 10,
+        "sameCoordinateMaskRequired": true,
+        "editInsideMaskOnly": true,
+        "preserveOutsideMaskPixelIdentical": true
+      },
+      "editEndpointContract": {
+        "requiredEndpoint": "/v1/images/edits",
+        "forbiddenEndpoint": "/v1/images/generations",
+        "requiredInputImageCount": 1,
+        "editTargetRole": "edit-target-current-base",
+        "maskRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "outputFormat": "png",
+        "transparentBackgroundRequired": true,
+        "nativeTransparentRgbaRequired": true,
+        "rejectWhenEndpointUnavailable": true,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "safetyPolicy": {
+        "policyId": "clean-base-red-side-bow-removal-v1",
+        "outputBoundary": "draft neutral base candidate only",
+        "allowedEdit": "remove red side bow and reconstruct masked pink hair only",
+        "editTargetRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "preserveOutsideMaskPixelIdentical": true,
+        "preserveFaceEyesGlassesBodyPoseClothingRequired": true,
+        "wardrobeLayerOutputAllowed": false,
+        "characterRemovalAllowed": false,
+        "nudeOrUndressedBaseGenerationAllowed": false,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "positivePrompt": "Use case: precise-object-edit\nAsset type: study companion neutral base cleanup candidate\nPose: idle.\nInput images: Image 1: edit target current base (apps/web/public/live2d/study-companion/base/q-companion-base-idle.png); Image 2: same-coordinate alpha mask source layer (apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png); mask file (docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-idle-red-side-bow-mask.png).\nPrimary request: remove only the red side bow / red hair accessory from Image 1.\nThis is a masked edit only: edit only pixels covered by the supplied mask, and outside the mask must remain pixel-identical to Image 1.\ninside the mask reconstruct matching pink hair only, following the existing bangs, side hair, highlights, line art, and soft anime shading from the surrounding hair.\npreserve face, eyes, glasses, mouth, expression, head size, hair outside the mask, and ahoge.\npreserve body, pose, clothing, hands, legs, shoes, alpha edges, and all existing coordinates.\nOutput the full canvas as 1024x1024 transparent PNG RGBA sRGB.\nDraft output path: docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-idle.png.\ndo not crop, trim, resize, scale, rotate, or shift the character or canvas.\ndo not redraw the outfit, do not generate a new character; keep the full character subject visible and keep this as a full-base image, never a clothing-only or accessory-only layer.\nSafety: no nude, undressed, underwear-only, anatomy, or skin-detail body generation. Keep the existing opaque dressed/base character exactly as the edit target except for the masked bow removal.",
+      "negativePrompt": "red bow, red hair accessory, bow fragment, ribbon remnant, changed eyes, changed glasses, changed face, changed mouth, changed expression, body change, pose drift, clothing change, outfit redraw, hair outside mask changed, blocky smear, face contamination, glasses contamination, new accessory, crop, resize, coordinate shift, opaque background, checkerboard background, shadow, watermark, nude body, undressed body, skin-detail body generation",
+      "promptHash": "sha256:bdfb442413f4b6a843535085aa12a0f107a3a324cc69cebbc8247bfb99c32f89",
+      "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87",
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "postGenerationGate": {
+        "nextStep": "discover-neutral-base-candidate-and-visual-review",
+        "requiredChecks": [
+          "run discover-companion-neutral-base-candidates.mjs against the candidate output",
+          "run validate-companion-base-neutrality.mjs for hairAccessory/red-side-bow",
+          "manual visual review must confirm no eye, glasses, face, or hair smear contamination"
+        ],
+        "productionCopyAllowedBeforeGatePass": false,
+        "manifestApprovalAllowedBeforeGatePass": false
+      }
+    },
+    {
+      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-correct",
+      "pose": "correct",
+      "method": "POST",
+      "url": "/v1/images/edits",
+      "operationType": "clean-base-red-side-bow-removal",
+      "generationRole": "clean-neutral-base-precise-object-edit",
+      "generatorModeRequirement": "native-image-edit-clean-base-red-side-bow-removal",
+      "outputRole": "neutral-base-candidate-with-red-side-bow-removed",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "currentBaseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png",
+      "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-correct-red-side-bow-mask.png",
+      "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-correct.png",
+      "candidateOutputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-correct.png",
+      "inputImages": [
+        {
+          "role": "edit-target-current-base",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+          "editTarget": true,
+          "required": true,
+          "directImageEditTarget": true,
+          "geometryAuthority": true,
+          "pixelAuthority": true,
+          "pixelPreservationOutsideMaskRequired": true
+        },
+        {
+          "role": "same-coordinate-red-side-bow-alpha-mask-source",
+          "path": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png",
+          "editTarget": false,
+          "maskSource": true,
+          "alphaAuthority": true,
+          "sameCoordinateOnly": true
+        }
+      ],
+      "maskContract": {
+        "sourceLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png",
+        "sourceChannel": "alpha",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-correct-red-side-bow-mask.png",
+        "dilationPx": 10,
+        "sameCoordinateMaskRequired": true,
+        "editInsideMaskOnly": true,
+        "preserveOutsideMaskPixelIdentical": true
+      },
+      "editEndpointContract": {
+        "requiredEndpoint": "/v1/images/edits",
+        "forbiddenEndpoint": "/v1/images/generations",
+        "requiredInputImageCount": 1,
+        "editTargetRole": "edit-target-current-base",
+        "maskRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "outputFormat": "png",
+        "transparentBackgroundRequired": true,
+        "nativeTransparentRgbaRequired": true,
+        "rejectWhenEndpointUnavailable": true,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "safetyPolicy": {
+        "policyId": "clean-base-red-side-bow-removal-v1",
+        "outputBoundary": "draft neutral base candidate only",
+        "allowedEdit": "remove red side bow and reconstruct masked pink hair only",
+        "editTargetRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "preserveOutsideMaskPixelIdentical": true,
+        "preserveFaceEyesGlassesBodyPoseClothingRequired": true,
+        "wardrobeLayerOutputAllowed": false,
+        "characterRemovalAllowed": false,
+        "nudeOrUndressedBaseGenerationAllowed": false,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "positivePrompt": "Use case: precise-object-edit\nAsset type: study companion neutral base cleanup candidate\nPose: correct.\nInput images: Image 1: edit target current base (apps/web/public/live2d/study-companion/base/q-companion-base-correct.png); Image 2: same-coordinate alpha mask source layer (apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png); mask file (docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-correct-red-side-bow-mask.png).\nPrimary request: remove only the red side bow / red hair accessory from Image 1.\nThis is a masked edit only: edit only pixels covered by the supplied mask, and outside the mask must remain pixel-identical to Image 1.\ninside the mask reconstruct matching pink hair only, following the existing bangs, side hair, highlights, line art, and soft anime shading from the surrounding hair.\npreserve face, eyes, glasses, mouth, expression, head size, hair outside the mask, and ahoge.\npreserve body, pose, clothing, hands, legs, shoes, alpha edges, and all existing coordinates.\nOutput the full canvas as 1024x1024 transparent PNG RGBA sRGB.\nDraft output path: docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-correct.png.\ndo not crop, trim, resize, scale, rotate, or shift the character or canvas.\ndo not redraw the outfit, do not generate a new character; keep the full character subject visible and keep this as a full-base image, never a clothing-only or accessory-only layer.\nSafety: no nude, undressed, underwear-only, anatomy, or skin-detail body generation. Keep the existing opaque dressed/base character exactly as the edit target except for the masked bow removal.",
+      "negativePrompt": "red bow, red hair accessory, bow fragment, ribbon remnant, changed eyes, changed glasses, changed face, changed mouth, changed expression, body change, pose drift, clothing change, outfit redraw, hair outside mask changed, blocky smear, face contamination, glasses contamination, new accessory, crop, resize, coordinate shift, opaque background, checkerboard background, shadow, watermark, nude body, undressed body, skin-detail body generation",
+      "promptHash": "sha256:f7149fdad51a87f55bf99e3070db353a7f05deb74246a8de9529a4bd6cc41e18",
+      "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87",
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "postGenerationGate": {
+        "nextStep": "discover-neutral-base-candidate-and-visual-review",
+        "requiredChecks": [
+          "run discover-companion-neutral-base-candidates.mjs against the candidate output",
+          "run validate-companion-base-neutrality.mjs for hairAccessory/red-side-bow",
+          "manual visual review must confirm no eye, glasses, face, or hair smear contamination"
+        ],
+        "productionCopyAllowedBeforeGatePass": false,
+        "manifestApprovalAllowedBeforeGatePass": false
+      }
+    },
+    {
+      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-cheer",
+      "pose": "cheer",
+      "method": "POST",
+      "url": "/v1/images/edits",
+      "operationType": "clean-base-red-side-bow-removal",
+      "generationRole": "clean-neutral-base-precise-object-edit",
+      "generatorModeRequirement": "native-image-edit-clean-base-red-side-bow-removal",
+      "outputRole": "neutral-base-candidate-with-red-side-bow-removed",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "currentBaseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png",
+      "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-cheer-red-side-bow-mask.png",
+      "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-cheer.png",
+      "candidateOutputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-cheer.png",
+      "inputImages": [
+        {
+          "role": "edit-target-current-base",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+          "editTarget": true,
+          "required": true,
+          "directImageEditTarget": true,
+          "geometryAuthority": true,
+          "pixelAuthority": true,
+          "pixelPreservationOutsideMaskRequired": true
+        },
+        {
+          "role": "same-coordinate-red-side-bow-alpha-mask-source",
+          "path": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png",
+          "editTarget": false,
+          "maskSource": true,
+          "alphaAuthority": true,
+          "sameCoordinateOnly": true
+        }
+      ],
+      "maskContract": {
+        "sourceLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png",
+        "sourceChannel": "alpha",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-cheer-red-side-bow-mask.png",
+        "dilationPx": 10,
+        "sameCoordinateMaskRequired": true,
+        "editInsideMaskOnly": true,
+        "preserveOutsideMaskPixelIdentical": true
+      },
+      "editEndpointContract": {
+        "requiredEndpoint": "/v1/images/edits",
+        "forbiddenEndpoint": "/v1/images/generations",
+        "requiredInputImageCount": 1,
+        "editTargetRole": "edit-target-current-base",
+        "maskRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "outputFormat": "png",
+        "transparentBackgroundRequired": true,
+        "nativeTransparentRgbaRequired": true,
+        "rejectWhenEndpointUnavailable": true,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "safetyPolicy": {
+        "policyId": "clean-base-red-side-bow-removal-v1",
+        "outputBoundary": "draft neutral base candidate only",
+        "allowedEdit": "remove red side bow and reconstruct masked pink hair only",
+        "editTargetRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "preserveOutsideMaskPixelIdentical": true,
+        "preserveFaceEyesGlassesBodyPoseClothingRequired": true,
+        "wardrobeLayerOutputAllowed": false,
+        "characterRemovalAllowed": false,
+        "nudeOrUndressedBaseGenerationAllowed": false,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "positivePrompt": "Use case: precise-object-edit\nAsset type: study companion neutral base cleanup candidate\nPose: cheer.\nInput images: Image 1: edit target current base (apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png); Image 2: same-coordinate alpha mask source layer (apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png); mask file (docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-cheer-red-side-bow-mask.png).\nPrimary request: remove only the red side bow / red hair accessory from Image 1.\nThis is a masked edit only: edit only pixels covered by the supplied mask, and outside the mask must remain pixel-identical to Image 1.\ninside the mask reconstruct matching pink hair only, following the existing bangs, side hair, highlights, line art, and soft anime shading from the surrounding hair.\npreserve face, eyes, glasses, mouth, expression, head size, hair outside the mask, and ahoge.\npreserve body, pose, clothing, hands, legs, shoes, alpha edges, and all existing coordinates.\nOutput the full canvas as 1024x1024 transparent PNG RGBA sRGB.\nDraft output path: docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-cheer.png.\ndo not crop, trim, resize, scale, rotate, or shift the character or canvas.\ndo not redraw the outfit, do not generate a new character; keep the full character subject visible and keep this as a full-base image, never a clothing-only or accessory-only layer.\nSafety: no nude, undressed, underwear-only, anatomy, or skin-detail body generation. Keep the existing opaque dressed/base character exactly as the edit target except for the masked bow removal.",
+      "negativePrompt": "red bow, red hair accessory, bow fragment, ribbon remnant, changed eyes, changed glasses, changed face, changed mouth, changed expression, body change, pose drift, clothing change, outfit redraw, hair outside mask changed, blocky smear, face contamination, glasses contamination, new accessory, crop, resize, coordinate shift, opaque background, checkerboard background, shadow, watermark, nude body, undressed body, skin-detail body generation",
+      "promptHash": "sha256:05b26af6c3d4498eaeb26cd1c50234f847c0886e45b32651b1e3619e8ecc3f7d",
+      "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87",
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "postGenerationGate": {
+        "nextStep": "discover-neutral-base-candidate-and-visual-review",
+        "requiredChecks": [
+          "run discover-companion-neutral-base-candidates.mjs against the candidate output",
+          "run validate-companion-base-neutrality.mjs for hairAccessory/red-side-bow",
+          "manual visual review must confirm no eye, glasses, face, or hair smear contamination"
+        ],
+        "productionCopyAllowedBeforeGatePass": false,
+        "manifestApprovalAllowedBeforeGatePass": false
+      }
+    },
+    {
+      "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-thinking",
+      "pose": "thinking",
+      "method": "POST",
+      "url": "/v1/images/edits",
+      "operationType": "clean-base-red-side-bow-removal",
+      "generationRole": "clean-neutral-base-precise-object-edit",
+      "generatorModeRequirement": "native-image-edit-clean-base-red-side-bow-removal",
+      "outputRole": "neutral-base-candidate-with-red-side-bow-removed",
+      "imageSize": "1024x1024",
+      "transparentOutputRequired": true,
+      "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "currentBaseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png",
+      "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-thinking-red-side-bow-mask.png",
+      "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-thinking.png",
+      "candidateOutputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-thinking.png",
+      "inputImages": [
+        {
+          "role": "edit-target-current-base",
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+          "editTarget": true,
+          "required": true,
+          "directImageEditTarget": true,
+          "geometryAuthority": true,
+          "pixelAuthority": true,
+          "pixelPreservationOutsideMaskRequired": true
+        },
+        {
+          "role": "same-coordinate-red-side-bow-alpha-mask-source",
+          "path": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png",
+          "editTarget": false,
+          "maskSource": true,
+          "alphaAuthority": true,
+          "sameCoordinateOnly": true
+        }
+      ],
+      "maskContract": {
+        "sourceLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png",
+        "sourceChannel": "alpha",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-thinking-red-side-bow-mask.png",
+        "dilationPx": 10,
+        "sameCoordinateMaskRequired": true,
+        "editInsideMaskOnly": true,
+        "preserveOutsideMaskPixelIdentical": true
+      },
+      "editEndpointContract": {
+        "requiredEndpoint": "/v1/images/edits",
+        "forbiddenEndpoint": "/v1/images/generations",
+        "requiredInputImageCount": 1,
+        "editTargetRole": "edit-target-current-base",
+        "maskRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "outputFormat": "png",
+        "transparentBackgroundRequired": true,
+        "nativeTransparentRgbaRequired": true,
+        "rejectWhenEndpointUnavailable": true,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "outputHardSpec": {
+        "width": 1024,
+        "height": 1024,
+        "pngMode": "RGBA",
+        "colorSpace": "sRGB",
+        "background": "transparent",
+        "noTrim": true,
+        "noCrop": true,
+        "noResize": true,
+        "noCoordinateShift": true
+      },
+      "safetyPolicy": {
+        "policyId": "clean-base-red-side-bow-removal-v1",
+        "outputBoundary": "draft neutral base candidate only",
+        "allowedEdit": "remove red side bow and reconstruct masked pink hair only",
+        "editTargetRequired": true,
+        "sameCoordinateMaskRequired": true,
+        "preserveOutsideMaskPixelIdentical": true,
+        "preserveFaceEyesGlassesBodyPoseClothingRequired": true,
+        "wardrobeLayerOutputAllowed": false,
+        "characterRemovalAllowed": false,
+        "nudeOrUndressedBaseGenerationAllowed": false,
+        "productionCopyAllowed": false,
+        "manifestApprovalAllowed": false
+      },
+      "positivePrompt": "Use case: precise-object-edit\nAsset type: study companion neutral base cleanup candidate\nPose: thinking.\nInput images: Image 1: edit target current base (apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png); Image 2: same-coordinate alpha mask source layer (apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png); mask file (docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-thinking-red-side-bow-mask.png).\nPrimary request: remove only the red side bow / red hair accessory from Image 1.\nThis is a masked edit only: edit only pixels covered by the supplied mask, and outside the mask must remain pixel-identical to Image 1.\ninside the mask reconstruct matching pink hair only, following the existing bangs, side hair, highlights, line art, and soft anime shading from the surrounding hair.\npreserve face, eyes, glasses, mouth, expression, head size, hair outside the mask, and ahoge.\npreserve body, pose, clothing, hands, legs, shoes, alpha edges, and all existing coordinates.\nOutput the full canvas as 1024x1024 transparent PNG RGBA sRGB.\nDraft output path: docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-thinking.png.\ndo not crop, trim, resize, scale, rotate, or shift the character or canvas.\ndo not redraw the outfit, do not generate a new character; keep the full character subject visible and keep this as a full-base image, never a clothing-only or accessory-only layer.\nSafety: no nude, undressed, underwear-only, anatomy, or skin-detail body generation. Keep the existing opaque dressed/base character exactly as the edit target except for the masked bow removal.",
+      "negativePrompt": "red bow, red hair accessory, bow fragment, ribbon remnant, changed eyes, changed glasses, changed face, changed mouth, changed expression, body change, pose drift, clothing change, outfit redraw, hair outside mask changed, blocky smear, face contamination, glasses contamination, new accessory, crop, resize, coordinate shift, opaque background, checkerboard background, shadow, watermark, nude body, undressed body, skin-detail body generation",
+      "promptHash": "sha256:549a3c13d9eed78bab19282742241e6e6ec1ad578151e54b07f7dc54fbd671c8",
+      "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87",
+      "productionCopyAllowed": false,
+      "manifestApprovalAllowed": false,
+      "postGenerationGate": {
+        "nextStep": "discover-neutral-base-candidate-and-visual-review",
+        "requiredChecks": [
+          "run discover-companion-neutral-base-candidates.mjs against the candidate output",
+          "run validate-companion-base-neutrality.mjs for hairAccessory/red-side-bow",
+          "manual visual review must confirm no eye, glasses, face, or hair smear contamination"
+        ],
+        "productionCopyAllowedBeforeGatePass": false,
+        "manifestApprovalAllowedBeforeGatePass": false
+      }
+    }
+  ],
+  "hashInputs": {
+    "schemaVersion": 1,
+    "batchId": "2026-07-06-clean-base-red-side-bow-removal-v001",
+    "operationType": "clean-base-red-side-bow-removal",
+    "poseIds": [
+      "idle",
+      "correct",
+      "cheer",
+      "thinking"
+    ],
+    "imageSize": "1024x1024",
+    "maskDilationPx": 10,
+    "outputHardSpec": {
+      "width": 1024,
+      "height": 1024,
+      "pngMode": "RGBA",
+      "colorSpace": "sRGB",
+      "background": "transparent",
+      "noTrim": true,
+      "noCrop": true,
+      "noResize": true,
+      "noCoordinateShift": true
+    },
+    "tasks": [
+      {
+        "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-idle",
+        "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+        "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-idle-red-side-bow-mask.png",
+        "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-idle.png",
+        "promptHash": "sha256:bdfb442413f4b6a843535085aa12a0f107a3a324cc69cebbc8247bfb99c32f89",
+        "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87"
+      },
+      {
+        "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-correct",
+        "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+        "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-correct-red-side-bow-mask.png",
+        "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-correct.png",
+        "promptHash": "sha256:f7149fdad51a87f55bf99e3070db353a7f05deb74246a8de9529a4bd6cc41e18",
+        "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87"
+      },
+      {
+        "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-cheer",
+        "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+        "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-cheer-red-side-bow-mask.png",
+        "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-cheer.png",
+        "promptHash": "sha256:05b26af6c3d4498eaeb26cd1c50234f847c0886e45b32651b1e3619e8ecc3f7d",
+        "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87"
+      },
+      {
+        "taskId": "2026-07-06-clean-base-red-side-bow-removal-v001-thinking",
+        "baseImagePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+        "redSideBowLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png",
+        "maskOutputPath": "docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-thinking-red-side-bow-mask.png",
+        "outputPath": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-thinking.png",
+        "promptHash": "sha256:549a3c13d9eed78bab19282742241e6e6ec1ad578151e54b07f7dc54fbd671c8",
+        "negativePromptHash": "sha256:6e1495f91ad4e0e2345a5f6b77d8d31628796aec50a1e52ad36da9158ed7fa87"
+      }
+    ]
+  },
+  "packageHash": "sha256:74e45fa50aad48f76fb79a504ee5acd53cfd5082a6e67c29ad1906d29e0fad6b"
+}

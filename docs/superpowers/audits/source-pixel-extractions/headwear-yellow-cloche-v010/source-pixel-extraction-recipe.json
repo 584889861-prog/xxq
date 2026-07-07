@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "batchId": "headwear-yellow-cloche-v010",
+  "slot": "headwear",
+  "itemId": "yellow-cloche",
+  "partRole": "cloche",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010",
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "allowedBBoxes": {
+    "idle": "300,40,725,320",
+    "correct": "290,30,720,310",
+    "cheer": "300,15,740,300",
+    "thinking": "305,50,720,330"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "321,50,702,176",
+      "300,150,470,302",
+      "600,145,725,320"
+    ],
+    "correct": [
+      "311,40,697,165",
+      "290,140,460,290",
+      "590,135,720,310"
+    ],
+    "cheer": [
+      "329,20,717,146",
+      "300,125,475,286",
+      "610,115,740,300"
+    ],
+    "thinking": [
+      "326,60,705,190",
+      "305,160,475,323",
+      "590,155,720,330"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "321,57,702,301"
+    ],
+    "correct": [
+      "311,44,697,287"
+    ],
+    "cheer": [
+      "329,22,717,279"
+    ],
+    "thinking": [
+      "326,67,705,312"
+    ]
+  },
+  "includeRgbRanges": [
+    "straw-yellow:140,255,95,240,15,190",
+    "hat-navy:0,110,20,125,45,190"
+  ],
+  "includeRgbRangeBBoxes": {
+    "idle": [
+      "hat-dark-line:70,170,45,120,15,95@321,50,702,176",
+      "hat-dark-line:70,170,45,120,15,95@300,150,470,302",
+      "hat-dark-line:70,170,45,120,15,95@600,145,725,320"
+    ],
+    "correct": [
+      "hat-dark-line:70,170,45,120,15,95@311,40,697,165",
+      "hat-dark-line:70,170,45,120,15,95@290,140,460,290",
+      "hat-dark-line:70,170,45,120,15,95@590,135,720,310"
+    ],
+    "cheer": [
+      "hat-dark-line:70,170,45,120,15,95@329,20,717,146",
+      "hat-dark-line:70,170,45,120,15,95@300,125,475,286",
+      "hat-dark-line:70,170,45,120,15,95@610,115,740,300"
+    ],
+    "thinking": [
+      "hat-dark-line:70,170,45,120,15,95@326,60,705,190",
+      "hat-dark-line:70,170,45,120,15,95@305,160,475,323",
+      "hat-dark-line:70,170,45,120,15,95@590,155,720,330"
+    ]
+  },
+  "sourceVisibleFragmentOptionalAnchors": {
+    "headwear": [
+      "head"
+    ]
+  },
+  "excludeRgbRanges": [
+    "pink-hair:205,255,85,205,115,240",
+    "skin:210,255,125,235,85,220",
+    "red-bow:120,235,0,105,35,150"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "hair-contamination",
+      "rgbRange": "pink-hair:205,255,85,205,115,240",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "300,40,725,320",
+        "correct": "290,30,720,310",
+        "cheer": "300,15,740,300",
+        "thinking": "305,50,720,330"
+      }
+    },
+    {
+      "code": "skin-contamination",
+      "rgbRange": "skin:210,255,125,235,85,220",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "300,40,725,320",
+        "correct": "290,30,720,310",
+        "cheer": "300,15,740,300",
+        "thinking": "305,50,720,330"
+      }
+    },
+    {
+      "code": "red-bow-contamination",
+      "rgbRange": "red-bow:120,235,0,105,35,150",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "300,40,725,320",
+        "correct": "290,30,720,310",
+        "cheer": "300,15,740,300",
+        "thinking": "305,50,720,330"
+      }
+    }
+  ],
+  "minimumConnectedComponentAlphaPixels": 200
+}

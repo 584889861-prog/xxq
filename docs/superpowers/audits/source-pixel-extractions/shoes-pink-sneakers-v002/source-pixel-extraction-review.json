@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-pink-sneakers-v002",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "fail",
+  "semanticGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v002/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noNonTargetSlotContamination": "fail",
+    "shoeOnlyPixels": "fail",
+    "noLegwearContamination": "pass",
+    "noBagOrAccessoryContamination": "fail",
+    "noInventedHiddenShoeStructure": "pass"
+  },
+  "blockingFindings": [
+    {
+      "code": "non-target-accessory-contamination",
+      "severity": "P1",
+      "poses": [
+        "correct",
+        "cheer"
+      ],
+      "message": "The extracted pink-sneakers layer includes source pixels from the handheld bag or strap because those pixels share the pink/dark line ranges inside the expanded right-side search area."
+    },
+    {
+      "code": "source-outfit-pose-anchor-mismatch",
+      "severity": "P1",
+      "poses": [
+        "cheer"
+      ],
+      "message": "street-sailor-pink cheer keeps the real right shoe near the standing foot at the bottom of the source image, while the current base cheer footRight anchor is at x=654 y=858; passing this would require coordinate shift or non-shoe pixels."
+    }
+  ]
+}

@@ -124,3 +124,12 @@
 | correct | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-correct.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-correct.png | sha256:b9ac1807e9aa6cd07aca4880c85d1a57529bde581e176e772e5a577cb7496d5c |
 | cheer | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-cheer.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-cheer.png | sha256:9fa432b3c1cd617be3dbde46da69fb05f97d3cbb54178990ed23bed2c684c788 |
 | thinking | /live2d/study-companion/layers-imagegen/top/pink-sailor/q-companion-thinking.png | /live2d/study-companion/layers-production/top/pink-sailor/q-companion-thinking.png | sha256:f7d79983fd6361d519c67ee7298713e59da9c564a4554ed8632d4e592e2511ac |
+
+## 2026-07-07T00:54:14.139Z bottom/chef-apron-skirt
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-idle.png | sha256:73bbdff22dd5d0c2a3554f347e37c6301607629101c87e0de3e7c8f4ce1c63a3 |
+| correct | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-correct.png | sha256:8e003fa1dd5b9915d12c0c23eadd19fabcea7f1086a35c36f948c218ecce9463 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-cheer.png | sha256:52b0fa4c328bb930c2c03ce004dcb35725d7b08e524ac9353782611d7539f368 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-thinking.png | sha256:7fc210194e1594acc91565dffc79d8a549e5df439b96ad779609c51a9eac78aa |

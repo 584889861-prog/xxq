@@ -1,0 +1,3714 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T18:07:49.971Z",
+  "status": "fail",
+  "productionPromotionAllowed": false,
+  "manifestApprovalAllowed": false,
+  "reason": "neutral-base-candidate-discovery-is-audit-only",
+  "poseIds": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "scanRoots": [
+    "apps/web/public/live2d/study-companion/base",
+    "apps/web/public/live2d/study-companion/outfits",
+    "apps/web/public/live2d/study-companion/ai-beauty",
+    "apps/web/public/live2d/study-companion/ai-beauty-rig",
+    "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized",
+    "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v002",
+    "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003",
+    "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001",
+    "docs/superpowers/audits/source-pose-regeneration-candidates",
+    "docs/superpowers/audits/source-pose-imagegen-candidate-reviews"
+  ],
+  "referenceBasePaths": {
+    "idle": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+    "correct": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+    "cheer": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+    "thinking": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png"
+  },
+  "layerImagePaths": {
+    "idle": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
+    "correct": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png",
+    "cheer": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png",
+    "thinking": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png"
+  },
+  "canvasSize": 1024,
+  "maximumBBoxDriftPx": 24,
+  "maximumOverlapRatio": 0.002,
+  "colorDistanceThreshold": 42,
+  "candidateCount": 102,
+  "numericPassCandidateCount": 0,
+  "promotionCandidateCount": 0,
+  "poses": {
+    "idle": {
+      "candidateCount": 32,
+      "numericPassCandidateCount": 0,
+      "promotionCandidateCount": 0,
+      "candidates": [
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/q-companion-base-idle.png",
+          "status": "visual-decision-rejected",
+          "blockers": [
+            "visual-decision-rejected"
+          ],
+          "visualDecision": {
+            "status": "rejected-regenerate",
+            "decisionPath": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/base-neutrality-visual-decision.json",
+            "productionPromotionAllowed": false,
+            "rejectionReasons": [
+              "visual-patch-blocking-eye-and-glasses",
+              "blocky-hair-smear",
+              "face-region-contamination",
+              "not-production-quality-base-art"
+            ]
+          },
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 184639,
+          "visibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 5,
+          "bowOverlapRatio": 0.00163
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 184639,
+          "visibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 41,
+          "bowOverlapRatio": 0.013364
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 506877,
+          "visibleBBox": {
+            "minimumX": 71,
+            "minimumY": 0,
+            "maximumX": 951,
+            "maximumY": 1023
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 241,
+            "minimumY": 14,
+            "maximumX": 227,
+            "maximumY": 29
+          },
+          "maximumObservedBBoxDriftPx": 241,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 44,
+          "bowOverlapRatio": 0.014342
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v002/q-companion-base-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 184639,
+          "visibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 96,
+          "bowOverlapRatio": 0.031291
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 249631,
+          "visibleBBox": {
+            "minimumX": 309,
+            "minimumY": 22,
+            "maximumX": 714,
+            "maximumY": 1011
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 3,
+            "minimumY": 8,
+            "maximumX": 10,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 17,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 146,
+          "bowOverlapRatio": 0.047588
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 202074,
+          "visibleBBox": {
+            "minimumX": 347,
+            "minimumY": 22,
+            "maximumX": 676,
+            "maximumY": 1011
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 35,
+            "minimumY": 8,
+            "maximumX": 48,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 48,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 179,
+          "bowOverlapRatio": 0.058344
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 243615,
+          "visibleBBox": {
+            "minimumX": 294,
+            "minimumY": 22,
+            "maximumX": 729,
+            "maximumY": 1011
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 18,
+            "minimumY": 8,
+            "maximumX": 5,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 18,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 263,
+          "bowOverlapRatio": 0.085724
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 184639,
+          "visibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 302,
+          "bowOverlapRatio": 0.098435
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized/q-companion-base-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 184639,
+          "visibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 326,
+          "bowOverlapRatio": 0.106258
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 226796,
+          "visibleBBox": {
+            "minimumX": 320,
+            "minimumY": 22,
+            "maximumX": 702,
+            "maximumY": 1011
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 8,
+            "minimumY": 8,
+            "maximumX": 22,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 22,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 334,
+          "bowOverlapRatio": 0.108866
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 182629,
+          "visibleBBox": {
+            "minimumX": 338,
+            "minimumY": 22,
+            "maximumX": 684,
+            "maximumY": 1011
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 26,
+            "minimumY": 8,
+            "maximumX": 40,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 40,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 374,
+          "bowOverlapRatio": 0.121904
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 240425,
+          "visibleBBox": {
+            "minimumX": 270,
+            "minimumY": 22,
+            "maximumX": 753,
+            "maximumY": 1011
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 42,
+            "minimumY": 8,
+            "maximumX": 29,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 42,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 384,
+          "bowOverlapRatio": 0.125163
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v004/source.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 188284,
+          "visibleBBox": {
+            "minimumX": 309,
+            "minimumY": 33,
+            "maximumX": 709,
+            "maximumY": 934
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 3,
+            "minimumY": 19,
+            "maximumX": 15,
+            "maximumY": 60
+          },
+          "maximumObservedBBoxDriftPx": 60,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 385,
+          "bowOverlapRatio": 0.125489
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-idle-v004/school-q-idle-source-fullbody-v004-alpha-1024.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 188284,
+          "visibleBBox": {
+            "minimumX": 309,
+            "minimumY": 33,
+            "maximumX": 709,
+            "maximumY": 934
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 3,
+            "minimumY": 19,
+            "maximumX": 15,
+            "maximumY": 60
+          },
+          "maximumObservedBBoxDriftPx": 60,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 385,
+          "bowOverlapRatio": 0.125489
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 188284,
+          "visibleBBox": {
+            "minimumX": 309,
+            "minimumY": 33,
+            "maximumX": 709,
+            "maximumY": 934
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 3,
+            "minimumY": 19,
+            "maximumX": 15,
+            "maximumY": 60
+          },
+          "maximumObservedBBoxDriftPx": 60,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 385,
+          "bowOverlapRatio": 0.125489
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 245880,
+          "visibleBBox": {
+            "minimumX": 304,
+            "minimumY": 22,
+            "maximumX": 719,
+            "maximumY": 1011
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 8,
+            "minimumY": 8,
+            "maximumX": 5,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 17,
+          "bowVisiblePixelCount": 3068,
+          "bowOverlapPixelCount": 3068,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-idle-v004/school-q-idle-source-fullbody-v004-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 273762,
+          "visibleBBox": {
+            "minimumX": 382,
+            "minimumY": 43,
+            "maximumX": 866,
+            "maximumY": 1141
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 70,
+            "minimumY": 29,
+            "maximumX": 142,
+            "maximumY": 147
+          },
+          "maximumObservedBBoxDriftPx": 147,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v001/source-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 253836,
+          "visibleBBox": {
+            "minimumX": 424,
+            "minimumY": 9,
+            "maximumX": 824,
+            "maximumY": 1199
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 112,
+            "minimumY": 5,
+            "maximumX": 100,
+            "maximumY": 205
+          },
+          "maximumObservedBBoxDriftPx": 205,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v001/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 253836,
+          "visibleBBox": {
+            "minimumX": 424,
+            "minimumY": 9,
+            "maximumX": 824,
+            "maximumY": 1199
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 112,
+            "minimumY": 5,
+            "maximumX": 100,
+            "maximumY": 205
+          },
+          "maximumObservedBBoxDriftPx": 205,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v001/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 258447,
+          "visibleBBox": {
+            "minimumX": 404,
+            "minimumY": 8,
+            "maximumX": 875,
+            "maximumY": 1216
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 92,
+            "minimumY": 6,
+            "maximumX": 151,
+            "maximumY": 222
+          },
+          "maximumObservedBBoxDriftPx": 222,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 257692,
+          "visibleBBox": {
+            "minimumX": 443,
+            "minimumY": 27,
+            "maximumX": 850,
+            "maximumY": 1216
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 131,
+            "minimumY": 13,
+            "maximumX": 126,
+            "maximumY": 222
+          },
+          "maximumObservedBBoxDriftPx": 222,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 257692,
+          "visibleBBox": {
+            "minimumX": 443,
+            "minimumY": 27,
+            "maximumX": 850,
+            "maximumY": 1216
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 131,
+            "minimumY": 13,
+            "maximumX": 126,
+            "maximumY": 222
+          },
+          "maximumObservedBBoxDriftPx": 222,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v002/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 243887,
+          "visibleBBox": {
+            "minimumX": 400,
+            "minimumY": 9,
+            "maximumX": 867,
+            "maximumY": 1222
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 88,
+            "minimumY": 5,
+            "maximumX": 143,
+            "maximumY": 228
+          },
+          "maximumObservedBBoxDriftPx": 228,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/ai-beauty/q-companion-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 369,
+          "height": 820,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 94258,
+          "visibleBBox": {
+            "minimumX": 12,
+            "minimumY": 12,
+            "maximumX": 356,
+            "maximumY": 807
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 300,
+            "minimumY": 2,
+            "maximumX": 368,
+            "maximumY": 187
+          },
+          "maximumObservedBBoxDriftPx": 368,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v001/source-key.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v002/source-key.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v001/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-v005/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v001/source-chroma-key.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v002/source-chroma-key.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-idle-v003/school-q-idle-source-fullbody-v003.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-idle-v004/school-q-idle-source-fullbody-v004.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        }
+      ]
+    },
+    "correct": {
+      "candidateCount": 19,
+      "numericPassCandidateCount": 0,
+      "promotionCandidateCount": 0,
+      "candidates": [
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/q-companion-base-correct.png",
+          "status": "visual-decision-rejected",
+          "blockers": [
+            "visual-decision-rejected"
+          ],
+          "visualDecision": {
+            "status": "rejected-regenerate",
+            "decisionPath": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/base-neutrality-visual-decision.json",
+            "productionPromotionAllowed": false,
+            "rejectionReasons": [
+              "visual-patch-blocking-eye-and-glasses",
+              "blocky-hair-smear",
+              "face-region-contamination",
+              "not-production-quality-base-art"
+            ]
+          },
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 164261,
+          "visibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 6,
+          "bowOverlapRatio": 0.00198
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 463325,
+          "visibleBBox": {
+            "minimumX": 71,
+            "minimumY": 0,
+            "maximumX": 951,
+            "maximumY": 1023
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 282,
+            "minimumY": 23,
+            "maximumX": 259,
+            "maximumY": 28
+          },
+          "maximumObservedBBoxDriftPx": 282,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 45,
+          "bowOverlapRatio": 0.014847
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 260833,
+          "visibleBBox": {
+            "minimumX": 252,
+            "minimumY": 18,
+            "maximumX": 857,
+            "maximumY": 1005
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 101,
+            "minimumY": 5,
+            "maximumX": 165,
+            "maximumY": 10
+          },
+          "maximumObservedBBoxDriftPx": 165,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 61,
+          "bowOverlapRatio": 0.020125
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v002/q-companion-base-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 164261,
+          "visibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 88,
+          "bowOverlapRatio": 0.029033
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 232128,
+          "visibleBBox": {
+            "minimumX": 330,
+            "minimumY": 7,
+            "maximumX": 898,
+            "maximumY": 1010
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 23,
+            "minimumY": 16,
+            "maximumX": 206,
+            "maximumY": 15
+          },
+          "maximumObservedBBoxDriftPx": 206,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 92,
+          "bowOverlapRatio": 0.030353
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 164303,
+          "visibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 176,
+          "bowOverlapRatio": 0.058067
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized/q-companion-base-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 164261,
+          "visibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 214,
+          "bowOverlapRatio": 0.070604
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 164261,
+          "visibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 249,
+          "bowOverlapRatio": 0.082151
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 195811,
+          "visibleBBox": {
+            "minimumX": 252,
+            "minimumY": 13,
+            "maximumX": 857,
+            "maximumY": 1004
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 101,
+            "minimumY": 10,
+            "maximumX": 165,
+            "maximumY": 9
+          },
+          "maximumObservedBBoxDriftPx": 165,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 326,
+          "bowOverlapRatio": 0.107555
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 238042,
+          "visibleBBox": {
+            "minimumX": 309,
+            "minimumY": 9,
+            "maximumX": 829,
+            "maximumY": 1008
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 44,
+            "minimumY": 14,
+            "maximumX": 137,
+            "maximumY": 13
+          },
+          "maximumObservedBBoxDriftPx": 137,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 336,
+          "bowOverlapRatio": 0.110855
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 275655,
+          "visibleBBox": {
+            "minimumX": 293,
+            "minimumY": 6,
+            "maximumX": 898,
+            "maximumY": 1012
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 60,
+            "minimumY": 17,
+            "maximumX": 206,
+            "maximumY": 17
+          },
+          "maximumObservedBBoxDriftPx": 206,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 368,
+          "bowOverlapRatio": 0.121412
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 254988,
+          "visibleBBox": {
+            "minimumX": 252,
+            "minimumY": 15,
+            "maximumX": 857,
+            "maximumY": 1005
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 101,
+            "minimumY": 8,
+            "maximumX": 165,
+            "maximumY": 10
+          },
+          "maximumObservedBBoxDriftPx": 165,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 440,
+          "bowOverlapRatio": 0.145167
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-correct-built-in-v001/source.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 223697,
+          "visibleBBox": {
+            "minimumX": 281,
+            "minimumY": 9,
+            "maximumX": 736,
+            "maximumY": 985
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 72,
+            "minimumY": 14,
+            "maximumX": 44,
+            "maximumY": 10
+          },
+          "maximumObservedBBoxDriftPx": 72,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 760,
+          "bowOverlapRatio": 0.250742
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-correct-v001/school-q-correct-source-fullbody-v001-alpha-1024.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 223697,
+          "visibleBBox": {
+            "minimumX": 281,
+            "minimumY": 9,
+            "maximumX": 736,
+            "maximumY": 985
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 72,
+            "minimumY": 14,
+            "maximumX": 44,
+            "maximumY": 10
+          },
+          "maximumObservedBBoxDriftPx": 72,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 760,
+          "bowOverlapRatio": 0.250742
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 223697,
+          "visibleBBox": {
+            "minimumX": 281,
+            "minimumY": 9,
+            "maximumX": 736,
+            "maximumY": 985
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 72,
+            "minimumY": 14,
+            "maximumX": 44,
+            "maximumY": 10
+          },
+          "maximumObservedBBoxDriftPx": 72,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 760,
+          "bowOverlapRatio": 0.250742
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 257438,
+          "visibleBBox": {
+            "minimumX": 296,
+            "minimumY": 9,
+            "maximumX": 829,
+            "maximumY": 1009
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 57,
+            "minimumY": 14,
+            "maximumX": 137,
+            "maximumY": 14
+          },
+          "maximumObservedBBoxDriftPx": 137,
+          "bowVisiblePixelCount": 3031,
+          "bowOverlapPixelCount": 3031,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-correct-v001/school-q-correct-source-fullbody-v001-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 326065,
+          "visibleBBox": {
+            "minimumX": 347,
+            "minimumY": 14,
+            "maximumX": 899,
+            "maximumY": 1204
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 6,
+            "minimumY": 9,
+            "maximumX": 207,
+            "maximumY": 209
+          },
+          "maximumObservedBBoxDriftPx": 209,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/ai-beauty/q-companion-correct.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 369,
+          "height": 820,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 94258,
+          "visibleBBox": {
+            "minimumX": 12,
+            "minimumY": 12,
+            "maximumX": 356,
+            "maximumY": 807
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 341,
+            "minimumY": 11,
+            "maximumX": 336,
+            "maximumY": 188
+          },
+          "maximumObservedBBoxDriftPx": 341,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-correct-v001/school-q-correct-source-fullbody-v001.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 692,
+            "maximumY": 995
+          },
+          "bboxDriftPx": {
+            "minimumX": 353,
+            "minimumY": 23,
+            "maximumX": 561,
+            "maximumY": 258
+          },
+          "maximumObservedBBoxDriftPx": 561,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        }
+      ]
+    },
+    "cheer": {
+      "candidateCount": 32,
+      "numericPassCandidateCount": 0,
+      "promotionCandidateCount": 0,
+      "candidates": [
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/q-companion-base-cheer.png",
+          "status": "visual-decision-rejected",
+          "blockers": [
+            "visual-decision-rejected"
+          ],
+          "visualDecision": {
+            "status": "rejected-regenerate",
+            "decisionPath": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/base-neutrality-visual-decision.json",
+            "productionPromotionAllowed": false,
+            "rejectionReasons": [
+              "visual-patch-blocking-eye-and-glasses",
+              "blocky-hair-smear",
+              "face-region-contamination",
+              "not-production-quality-base-art"
+            ]
+          },
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 204403,
+          "visibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 1,
+          "bowOverlapRatio": 0.000337
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 265473,
+          "visibleBBox": {
+            "minimumX": 168,
+            "minimumY": 0,
+            "maximumX": 845,
+            "maximumY": 1002
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 48,
+            "minimumY": 19,
+            "maximumX": 118,
+            "maximumY": 1
+          },
+          "maximumObservedBBoxDriftPx": 118,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 0
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 258220,
+          "visibleBBox": {
+            "minimumX": 168,
+            "minimumY": 0,
+            "maximumX": 845,
+            "maximumY": 999
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 48,
+            "minimumY": 19,
+            "maximumX": 118,
+            "maximumY": 4
+          },
+          "maximumObservedBBoxDriftPx": 118,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 8,
+          "bowOverlapRatio": 0.002695
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 197678,
+          "visibleBBox": {
+            "minimumX": 168,
+            "minimumY": 0,
+            "maximumX": 845,
+            "maximumY": 1000
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 48,
+            "minimumY": 19,
+            "maximumX": 118,
+            "maximumY": 3
+          },
+          "maximumObservedBBoxDriftPx": 118,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 26,
+          "bowOverlapRatio": 0.00876
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v002/q-companion-base-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 204403,
+          "visibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 37,
+          "bowOverlapRatio": 0.012466
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 204455,
+          "visibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 44,
+          "bowOverlapRatio": 0.014825
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-cheer-built-in-v001/source.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 198767,
+          "visibleBBox": {
+            "minimumX": 252,
+            "minimumY": 37,
+            "maximumX": 766,
+            "maximumY": 963
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 36,
+            "minimumY": 18,
+            "maximumX": 39,
+            "maximumY": 40
+          },
+          "maximumObservedBBoxDriftPx": 40,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 162,
+          "bowOverlapRatio": 0.054582
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-cheer-v001/school-q-cheer-source-fullbody-v001-alpha-1024.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 198767,
+          "visibleBBox": {
+            "minimumX": 252,
+            "minimumY": 37,
+            "maximumX": 766,
+            "maximumY": 963
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 36,
+            "minimumY": 18,
+            "maximumX": 39,
+            "maximumY": 40
+          },
+          "maximumObservedBBoxDriftPx": 40,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 162,
+          "bowOverlapRatio": 0.054582
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 198767,
+          "visibleBBox": {
+            "minimumX": 252,
+            "minimumY": 37,
+            "maximumX": 766,
+            "maximumY": 963
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 36,
+            "minimumY": 18,
+            "maximumX": 39,
+            "maximumY": 40
+          },
+          "maximumObservedBBoxDriftPx": 40,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 162,
+          "bowOverlapRatio": 0.054582
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 229126,
+          "visibleBBox": {
+            "minimumX": 130,
+            "minimumY": 0,
+            "maximumX": 897,
+            "maximumY": 1008
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 86,
+            "minimumY": 19,
+            "maximumX": 170,
+            "maximumY": 5
+          },
+          "maximumObservedBBoxDriftPx": 170,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 185,
+          "bowOverlapRatio": 0.062332
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized/q-companion-base-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 204403,
+          "visibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 189,
+          "bowOverlapRatio": 0.063679
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 274491,
+          "visibleBBox": {
+            "minimumX": 130,
+            "minimumY": 0,
+            "maximumX": 897,
+            "maximumY": 1008
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 86,
+            "minimumY": 19,
+            "maximumX": 170,
+            "maximumY": 5
+          },
+          "maximumObservedBBoxDriftPx": 170,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 212,
+          "bowOverlapRatio": 0.071429
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004-normalized-analysis/source.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 230455,
+          "visibleBBox": {
+            "minimumX": 215,
+            "minimumY": 7,
+            "maximumX": 753,
+            "maximumY": 1005
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 1,
+            "minimumY": 12,
+            "maximumX": 26,
+            "maximumY": 2
+          },
+          "maximumObservedBBoxDriftPx": 26,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 241,
+          "bowOverlapRatio": 0.081199
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004/source-alpha-resized-1024-analysis.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 230455,
+          "visibleBBox": {
+            "minimumX": 215,
+            "minimumY": 7,
+            "maximumX": 753,
+            "maximumY": 1005
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 1,
+            "minimumY": 12,
+            "maximumX": 26,
+            "maximumY": 2
+          },
+          "maximumObservedBBoxDriftPx": 26,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 241,
+          "bowOverlapRatio": 0.081199
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 204403,
+          "visibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 301,
+          "bowOverlapRatio": 0.101415
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 239007,
+          "visibleBBox": {
+            "minimumX": 251,
+            "minimumY": 0,
+            "maximumX": 801,
+            "maximumY": 1000
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 35,
+            "minimumY": 19,
+            "maximumX": 74,
+            "maximumY": 3
+          },
+          "maximumObservedBBoxDriftPx": 74,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 336,
+          "bowOverlapRatio": 0.113208
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 464958,
+          "visibleBBox": {
+            "minimumX": 71,
+            "minimumY": 0,
+            "maximumX": 951,
+            "maximumY": 1023
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 145,
+            "minimumY": 19,
+            "maximumX": 224,
+            "maximumY": 20
+          },
+          "maximumObservedBBoxDriftPx": 224,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 375,
+          "bowOverlapRatio": 0.126348
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 259084,
+          "visibleBBox": {
+            "minimumX": 251,
+            "minimumY": 0,
+            "maximumX": 801,
+            "maximumY": 1001
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 35,
+            "minimumY": 19,
+            "maximumX": 74,
+            "maximumY": 2
+          },
+          "maximumObservedBBoxDriftPx": 74,
+          "bowVisiblePixelCount": 2968,
+          "bowOverlapPixelCount": 2968,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v003/source-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 310560,
+          "visibleBBox": {
+            "minimumX": 296,
+            "minimumY": 6,
+            "maximumX": 898,
+            "maximumY": 1211
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 80,
+            "minimumY": 13,
+            "maximumX": 171,
+            "maximumY": 208
+          },
+          "maximumObservedBBoxDriftPx": 208,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v003/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 310560,
+          "visibleBBox": {
+            "minimumX": 296,
+            "minimumY": 6,
+            "maximumX": 898,
+            "maximumY": 1211
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 80,
+            "minimumY": 13,
+            "maximumX": 171,
+            "maximumY": 208
+          },
+          "maximumObservedBBoxDriftPx": 208,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-cheer-v001/school-q-cheer-source-fullbody-v001-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 289351,
+          "visibleBBox": {
+            "minimumX": 311,
+            "minimumY": 48,
+            "maximumX": 936,
+            "maximumY": 1176
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 95,
+            "minimumY": 29,
+            "maximumX": 209,
+            "maximumY": 173
+          },
+          "maximumObservedBBoxDriftPx": 209,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004/source-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 337632,
+          "visibleBBox": {
+            "minimumX": 266,
+            "minimumY": 11,
+            "maximumX": 920,
+            "maximumY": 1228
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 50,
+            "minimumY": 8,
+            "maximumX": 193,
+            "maximumY": 225
+          },
+          "maximumObservedBBoxDriftPx": 225,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 337632,
+          "visibleBBox": {
+            "minimumX": 266,
+            "minimumY": 11,
+            "maximumX": 920,
+            "maximumY": 1228
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 50,
+            "minimumY": 8,
+            "maximumX": 193,
+            "maximumY": 225
+          },
+          "maximumObservedBBoxDriftPx": 225,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/ai-beauty/q-companion-cheer.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 369,
+          "height": 820,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 94258,
+          "visibleBBox": {
+            "minimumX": 12,
+            "minimumY": 12,
+            "maximumX": 356,
+            "maximumY": 807
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 204,
+            "minimumY": 7,
+            "maximumX": 371,
+            "maximumY": 196
+          },
+          "maximumObservedBBoxDriftPx": 371,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v001/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v002/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v003/source-built-in-original.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004/source-built-in-original.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v005/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v006/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v007/source.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-cheer-v001/school-q-cheer-source-fullbody-v001.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 727,
+            "maximumY": 1003
+          },
+          "bboxDriftPx": {
+            "minimumX": 216,
+            "minimumY": 19,
+            "maximumX": 526,
+            "maximumY": 250
+          },
+          "maximumObservedBBoxDriftPx": 526,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        }
+      ]
+    },
+    "thinking": {
+      "candidateCount": 19,
+      "numericPassCandidateCount": 0,
+      "promotionCandidateCount": 0,
+      "candidates": [
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/q-companion-base-thinking.png",
+          "status": "visual-decision-rejected",
+          "blockers": [
+            "visual-decision-rejected"
+          ],
+          "visualDecision": {
+            "status": "rejected-regenerate",
+            "decisionPath": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v003/base-neutrality-visual-decision.json",
+            "productionPromotionAllowed": false,
+            "rejectionReasons": [
+              "visual-patch-blocking-eye-and-glasses",
+              "blocky-hair-smear",
+              "face-region-contamination",
+              "not-production-quality-base-art"
+            ]
+          },
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 175034,
+          "visibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 0
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/hoodie-backpack/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 220135,
+          "visibleBBox": {
+            "minimumX": 314,
+            "minimumY": 32,
+            "maximumX": 856,
+            "maximumY": 1009
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 16,
+            "minimumY": 16,
+            "maximumX": 174,
+            "maximumY": 11
+          },
+          "maximumObservedBBoxDriftPx": 174,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 7,
+          "bowOverlapRatio": 0.002379
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 175774,
+          "visibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 9,
+          "bowOverlapRatio": 0.003059
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 483214,
+          "visibleBBox": {
+            "minimumX": 71,
+            "minimumY": 0,
+            "maximumX": 951,
+            "maximumY": 1023
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 259,
+            "minimumY": 16,
+            "maximumX": 269,
+            "maximumY": 25
+          },
+          "maximumObservedBBoxDriftPx": 269,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 37,
+          "bowOverlapRatio": 0.012576
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 267604,
+          "visibleBBox": {
+            "minimumX": 333,
+            "minimumY": 32,
+            "maximumX": 844,
+            "maximumY": 1013
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 3,
+            "minimumY": 16,
+            "maximumX": 162,
+            "maximumY": 15
+          },
+          "maximumObservedBBoxDriftPx": 162,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 72,
+          "bowOverlapRatio": 0.024473
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized-v002/q-companion-base-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 175034,
+          "visibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 96,
+          "bowOverlapRatio": 0.032631
+        },
+        {
+          "path": "docs/superpowers/audits/base-neutrality-red-side-bow-neutralized/q-companion-base-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 175034,
+          "visibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 96,
+          "bowOverlapRatio": 0.032631
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 175034,
+          "visibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 0,
+            "maximumY": 0
+          },
+          "maximumObservedBBoxDriftPx": 0,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 104,
+          "bowOverlapRatio": 0.03535
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 204052,
+          "visibleBBox": {
+            "minimumX": 344,
+            "minimumY": 25,
+            "maximumX": 844,
+            "maximumY": 1012
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 14,
+            "minimumY": 9,
+            "maximumX": 162,
+            "maximumY": 14
+          },
+          "maximumObservedBBoxDriftPx": 162,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 238,
+          "bowOverlapRatio": 0.080897
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-thinking-built-in-v001/source.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 197949,
+          "visibleBBox": {
+            "minimumX": 311,
+            "minimumY": 27,
+            "maximumX": 715,
+            "maximumY": 957
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 19,
+            "minimumY": 11,
+            "maximumX": 33,
+            "maximumY": 41
+          },
+          "maximumObservedBBoxDriftPx": 41,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 242,
+          "bowOverlapRatio": 0.082257
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-thinking-v001/school-q-thinking-source-fullbody-v001-alpha-1024.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 197949,
+          "visibleBBox": {
+            "minimumX": 311,
+            "minimumY": 27,
+            "maximumX": 715,
+            "maximumY": 957
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 19,
+            "minimumY": 11,
+            "maximumX": 33,
+            "maximumY": 41
+          },
+          "maximumObservedBBoxDriftPx": 41,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 242,
+          "bowOverlapRatio": 0.082257
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 197949,
+          "visibleBBox": {
+            "minimumX": 311,
+            "minimumY": 27,
+            "maximumX": 715,
+            "maximumY": 957
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 19,
+            "minimumY": 11,
+            "maximumX": 33,
+            "maximumY": 41
+          },
+          "maximumObservedBBoxDriftPx": 41,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 242,
+          "bowOverlapRatio": 0.082257
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 261292,
+          "visibleBBox": {
+            "minimumX": 280,
+            "minimumY": 31,
+            "maximumX": 856,
+            "maximumY": 1013
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 50,
+            "minimumY": 15,
+            "maximumX": 174,
+            "maximumY": 15
+          },
+          "maximumObservedBBoxDriftPx": 174,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 304,
+          "bowOverlapRatio": 0.103331
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 236059,
+          "visibleBBox": {
+            "minimumX": 321,
+            "minimumY": 32,
+            "maximumX": 867,
+            "maximumY": 1017
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 9,
+            "minimumY": 16,
+            "maximumX": 185,
+            "maximumY": 19
+          },
+          "maximumObservedBBoxDriftPx": 185,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 323,
+          "bowOverlapRatio": 0.109789
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 259469,
+          "visibleBBox": {
+            "minimumX": 292,
+            "minimumY": 28,
+            "maximumX": 844,
+            "maximumY": 1012
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 38,
+            "minimumY": 12,
+            "maximumX": 162,
+            "maximumY": 14
+          },
+          "maximumObservedBBoxDriftPx": 162,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 348,
+          "bowOverlapRatio": 0.118287
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 254946,
+          "visibleBBox": {
+            "minimumX": 307,
+            "minimumY": 32,
+            "maximumX": 867,
+            "maximumY": 1017
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 23,
+            "minimumY": 16,
+            "maximumX": 185,
+            "maximumY": 19
+          },
+          "maximumObservedBBoxDriftPx": 185,
+          "bowVisiblePixelCount": 2942,
+          "bowOverlapPixelCount": 2942,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-thinking-v001/school-q-thinking-source-fullbody-v001-alpha.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 288237,
+          "visibleBBox": {
+            "minimumX": 382,
+            "minimumY": 36,
+            "maximumX": 873,
+            "maximumY": 1169
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 52,
+            "minimumY": 20,
+            "maximumX": 191,
+            "maximumY": 171
+          },
+          "maximumObservedBBoxDriftPx": 191,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "apps/web/public/live2d/study-companion/ai-beauty/q-companion-thinking.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 369,
+          "height": 820,
+          "hasAlpha": true,
+          "visibleAlphaPixelCount": 94258,
+          "visibleBBox": {
+            "minimumX": 12,
+            "minimumY": 12,
+            "maximumX": 356,
+            "maximumY": 807
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 318,
+            "minimumY": 4,
+            "maximumX": 326,
+            "maximumY": 191
+          },
+          "maximumObservedBBoxDriftPx": 326,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        },
+        {
+          "path": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-thinking-v001/school-q-thinking-source-fullbody-v001.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 682,
+            "maximumY": 998
+          },
+          "bboxDriftPx": {
+            "minimumX": 330,
+            "minimumY": 16,
+            "maximumX": 571,
+            "maximumY": 255
+          },
+          "maximumObservedBBoxDriftPx": 571,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        }
+      ]
+    }
+  }
+}

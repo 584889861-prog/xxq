@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-dark-tights-white-socks-v001",
+  "slot": "legwear",
+  "itemId": "dark-tights-white-socks",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001",
+  "minimumConnectedComponentAlphaPixels": 48,
+  "allowedBBoxes": {
+    "idle": "320,650,670,925",
+    "correct": "360,650,765,925",
+    "cheer": "355,650,805,925",
+    "thinking": "320,650,675,925"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "335,665,505,890",
+      "505,660,660,890"
+    ],
+    "correct": [
+      "370,665,545,895",
+      "500,655,755,890"
+    ],
+    "cheer": [
+      "370,665,550,895",
+      "535,660,780,870"
+    ],
+    "thinking": [
+      "335,665,520,895",
+      "490,660,665,890"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "320,875,670,950"
+    ],
+    "correct": [
+      "360,880,765,950"
+    ],
+    "cheer": [
+      "355,880,805,950",
+      "635,805,805,925"
+    ],
+    "thinking": [
+      "320,875,675,950"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "370,700,470,835",
+      "540,700,635,835",
+      "370,815,485,880",
+      "530,815,645,880"
+    ],
+    "correct": [
+      "400,700,505,835",
+      "560,680,705,820",
+      "400,820,515,880",
+      "610,800,735,875"
+    ],
+    "cheer": [
+      "395,700,510,850",
+      "575,680,725,815",
+      "400,820,520,880",
+      "610,780,735,855"
+    ],
+    "thinking": [
+      "365,700,495,840",
+      "510,690,640,840",
+      "390,820,515,880",
+      "520,815,625,875"
+    ]
+  },
+  "includeRgbRanges": [
+    "dark-tights-fabric:35,150,20,120,20,120",
+    "dark-tights-soft-highlight:95,175,65,140,55,130",
+    "sock-white-fabric:185,255,165,255,160,255",
+    "sock-soft-shadow:150,235,135,225,140,235",
+    "legwear-deep-outline:0,95,0,90,0,100"
+  ],
+  "excludeRgbRanges": [
+    "skin:205,255,135,245,105,235",
+    "cardigan-red:110,230,15,105,35,125",
+    "hair-pink:210,255,80,190,120,225"
+  ],
+  "excludeRgbRangeBBoxes": {
+    "idle": [
+      "shoe-brown:75,210,25,145,0,105@320,845,670,950"
+    ],
+    "correct": [
+      "shoe-brown:75,210,25,145,0,105@360,840,765,950"
+    ],
+    "cheer": [
+      "shoe-brown:75,210,25,145,0,105@355,820,805,950"
+    ],
+    "thinking": [
+      "shoe-brown:75,210,25,145,0,105@320,840,675,950"
+    ]
+  },
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "skin-leg-contamination",
+      "applicableSlots": [
+        "legwear"
+      ],
+      "rgbRange": "skin:205,255,135,245,105,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "320,650,670,925",
+        "correct": "360,650,765,925",
+        "cheer": "355,650,805,925",
+        "thinking": "320,650,675,925"
+      }
+    },
+    {
+      "code": "shoe-brown-contamination",
+      "applicableSlots": [
+        "legwear"
+      ],
+      "rgbRange": "shoe-brown:75,210,25,145,0,105",
+      "maxVisiblePixels": 200,
+      "regions": {
+        "idle": "320,845,670,950",
+        "correct": "360,840,765,950",
+        "cheer": "355,820,805,950",
+        "thinking": "320,840,675,950"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noShoesContamination",
+    "noBottomSlotContamination",
+    "noInventedHiddenFabric"
+  ]
+}

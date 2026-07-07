@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-school-q-v006",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/contact-sheet.png",
+  "semanticChecks": {
+    "sourceVisibleFragmentsOnly": "pass",
+    "noNonSourcePixelAddition": "pass",
+    "frontFacingTop": "pass",
+    "noBackNecklineVisible": "pass",
+    "noBackCollarVisible": "pass",
+    "noRearSleeveOpeningVisible": "pass",
+    "noBackSleeveCuffVisible": "pass",
+    "noGarmentBacksideCompletion": "pass",
+    "transparentOpeningCutouts": "pass",
+    "noInpaintedOpeningFabric": "pass",
+    "noSkinRemnants": "pass",
+    "noBottomSlotContamination": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden fabric inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/contact-sheet.png",
+    "manualZoomEvidenceDirectory": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006/debug-crops-final",
+    "componentFilter": {
+      "minimumConnectedComponentAlphaPixels": 32,
+      "purpose": "remove tiny isolated body/hair line-art fragments while preserving source pixels in the retained clothing components"
+    }
+  },
+  "reviewNotes": [
+    "Approved as a source-pixel production-copy candidate for the current q school top after targeted removal of skin, hair, lower-body red, and tiny isolated line-art fragments.",
+    "Visible collar and sleeve openings are source-visible front garment pixels only; occluded back collar, rear sleeve cuff, sleeve interior, and hidden backside fabric remain transparent.",
+    "No AI-regenerated standalone garment pixels are present; sourcePixelDeletionGate verifies retained visible pixels match the source image at the same coordinates.",
+    "Rejected after source-pose review was rerun with the 24px geometry gate: the upstream school-q source-pose candidates are visually compressed/mismatched and no longer qualify as approved source-pose inputs for production-copy extraction."
+  ],
+  "blockingFindings": [
+    {
+      "code": "source-pose-proportion-mismatch-school-q",
+      "severity": "P1",
+      "detail": "school-q source-pose candidates fail the strict 24px source-pose geometry gate: idle maximum bbox delta 60px, correct 72px, cheer 40px, thinking 41px. The top layer must be regenerated from a non-compressed pose-matched full-character source before production copy."
+    }
+  ]
+}

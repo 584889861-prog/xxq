@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-navy-pleated-skirt-v001",
+  "slot": "bottom",
+  "itemId": "navy-pleated-skirt",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-navy-pleated-skirt-v001",
+  "profile": null,
+  "allowedBBoxes": {
+    "idle": "220,570,790,755",
+    "correct": "230,565,795,755",
+    "cheer": "235,570,790,755",
+    "thinking": "300,570,790,755"
+  },
+  "includeBBoxes": {
+    "idle": "230,590,770,742",
+    "correct": "240,585,775,742",
+    "cheer": "250,585,770,742",
+    "thinking": "318,590,770,742"
+  },
+  "keepConnectedBBoxes": {
+    "idle": "335,615,655,730",
+    "correct": "350,610,660,730",
+    "cheer": "350,610,660,730",
+    "thinking": "405,615,665,730"
+  },
+  "includeRgbRanges": [
+    "school-skirt-charcoal:25,100,25,95,30,115",
+    "school-skirt-blue-shadow:40,120,45,115,70,150",
+    "school-skirt-deep-line:0,70,0,75,0,95"
+  ],
+  "includeRgbRangeBBoxes": [
+    "school-belt-gold:135,225,85,175,25,95@430,585,610,635",
+    "school-belt-dark:0,85,0,85,0,95@410,585,635,640",
+    "skirt-edge-highlight:95,165,95,155,110,180@250,620,775,745"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "cardigan-red:110,230,20,105,35,125",
+    "notebook-pink:210,255,80,190,120,225",
+    "shirt-white:205,255,200,255,190,255",
+    "sock-white:205,255,200,255,190,255"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "legwear-brown-contamination:55,130,35,95,25,85@220,730,795,820",
+    "hand-line-contamination:0,85,0,85,0,95@220,560,355,630",
+    "cardigan-hem-red-contamination:110,230,20,105,35,125@220,565,795,650"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "top-slot-cardigan-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "cardigan-red:110,230,20,105,35,125",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "220,570,790,690",
+        "correct": "230,565,795,690",
+        "cheer": "235,570,790,690",
+        "thinking": "300,570,790,690"
+      }
+    },
+    {
+      "code": "legwear-slot-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "legwear-brown:55,130,35,95,25,85",
+      "maxVisiblePixels": 16,
+      "regions": {
+        "idle": "220,730,790,820",
+        "correct": "230,730,795,820",
+        "cheer": "235,730,790,820",
+        "thinking": "300,730,790,820"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noTopSlotContamination",
+    "noLegwearContamination",
+    "noBodyLineArtRemnants",
+    "noInventedHiddenFabric"
+  ]
+}

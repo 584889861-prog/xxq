@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-white-sport-socks-v002",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v002/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noShoesContamination": "pass",
+    "noBodyLineArtRemnants": "pass",
+    "noInventedHiddenFabric": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden fabric inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v002/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v002/contact-sheet.png",
+    "sourcePoseReviewPath": "docs/superpowers/audits/companion-source-pose-candidate-review-current.json"
+  },
+  "reviewNotes": [
+    "Approved as source-pixel production-copy legwear for white sport socks using the already pose-reviewed school-q source images.",
+    "The retained pixels are sparse front-visible sock fabric, red sock bands, and sock line art only; shoe soles, shoe red trim, skin, and hidden fabric remain transparent.",
+    "sourcePixelDeletionGate verifies every retained visible pixel matches the source image at the same coordinate."
+  ],
+  "blockingFindings": []
+}

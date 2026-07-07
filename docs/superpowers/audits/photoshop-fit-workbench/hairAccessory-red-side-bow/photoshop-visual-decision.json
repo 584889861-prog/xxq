@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-07-05T06:01:19.758Z",
+  "itemId": "red-side-bow",
+  "slot": "hairAccessory",
+  "decision": "rejected-regenerate",
+  "fitGateStatus": "pass",
+  "reviewer": "Codex Photoshop Visual Gate",
+  "photoshopResultPath": "docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/photoshop-fit-workbench-result.json",
+  "fitAfterPath": null,
+  "processedLayerDirectory": null,
+  "reviewEvidence": {
+    "idle": "docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/review/q-companion-idle-overlay.png",
+    "correct": "docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/review/q-companion-correct-overlay.png",
+    "cheer": "docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/review/q-companion-cheer-overlay.png",
+    "thinking": "docs/superpowers/audits/photoshop-fit-workbench/hairAccessory-red-side-bow/review/q-companion-thinking-overlay.png"
+  },
+  "strictVisualTransformTolerance": {
+    "maxScalePercent": 124,
+    "maxTranslationPixels": 32,
+    "note": "Photoshop transform output is review evidence only; clamped or oversized transforms require regenerating native pose-fit wardrobe layers."
+  },
+  "blockingFindings": [
+    {
+      "pose": "all",
+      "severity": "P1",
+      "finding": "base-neutrality-blocker: current base body already contains the same red-side-bow pixels, so enabling this hairAccessory as mix-and-match would double-render the accessory; split or neutralize base hair accessory before production approval"
+    }
+  ]
+}

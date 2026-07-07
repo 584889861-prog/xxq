@@ -6,33 +6,259 @@
   "itemId": "chef-apron-skirt",
   "partRole": "base",
   "status": "pass",
-  "productionCopyAllowed": true,
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003",
   "outputLayers": {
     "idle": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-idle.png",
     "correct": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-correct.png",
     "cheer": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-cheer.png",
     "thinking": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-thinking.png"
   },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/fit-result.json",
   "fitResult": {
-    "status": "pass"
-  },
-  "semanticGate": {
-    "status": "pass"
-  },
-  "sourcePixelDeletionGate": {
+    "generatedAt": "2026-07-07T00:54:14.139Z",
     "status": "pass",
-    "mismatchedPixelCount": 0,
-    "visibleWhereSourceTransparentPixelCount": 0
+    "slot": "bottom",
+    "checkedPoseCount": 4,
+    "errors": [],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-idle.png",
+        "sha256": "sha256:73bbdff22dd5d0c2a3554f347e37c6301607629101c87e0de3e7c8f4ce1c63a3",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 26465,
+        "partialAlphaPixels": 420,
+        "visibleBBox": {
+          "minimumX": 372,
+          "minimumY": 508,
+          "maximumX": 653,
+          "maximumY": 703
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "correct": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-correct.png",
+        "sha256": "sha256:8e003fa1dd5b9915d12c0c23eadd19fabcea7f1086a35c36f948c218ecce9463",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 25952,
+        "partialAlphaPixels": 673,
+        "visibleBBox": {
+          "minimumX": 372,
+          "minimumY": 500,
+          "maximumX": 653,
+          "maximumY": 695
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-cheer.png",
+        "sha256": "sha256:52b0fa4c328bb930c2c03ce004dcb35725d7b08e524ac9353782611d7539f368",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 25943,
+        "partialAlphaPixels": 595,
+        "visibleBBox": {
+          "minimumX": 370,
+          "minimumY": 508,
+          "maximumX": 668,
+          "maximumY": 699
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/layers/q-companion-thinking.png",
+        "sha256": "sha256:7fc210194e1594acc91565dffc79d8a549e5df439b96ad779609c51a9eac78aa",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 26136,
+        "partialAlphaPixels": 735,
+        "visibleBBox": {
+          "minimumX": 372,
+          "minimumY": 504,
+          "maximumX": 660,
+          "maximumY": 699
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "sourceVisibleFragmentGate": {
+    "status": "pass",
+    "fitGateStatus": "pass",
+    "optionalAnchors": [],
+    "toleratedFitErrors": [],
+    "blockingFitErrors": [],
+    "warnings": []
   },
   "sourcePixelAnchorCoverageGate": {
     "status": "pass",
-    "missingAnchorCount": 0
+    "fitGateStatus": "pass",
+    "missingAnchorCount": 0,
+    "errors": []
+  },
+  "semanticGate": {
+    "status": "pass",
+    "errors": [],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": []
+      },
+      "correct": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": []
+      },
+      "cheer": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": []
+      },
+      "thinking": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": []
+      }
+    }
+  },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "checkedPoseCount": 4,
+    "visibleOutputPixelCount": 104496,
+    "matchingPixelCount": 104496,
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 26465,
+        "matchingPixelCount": 26465,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "correct": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 25952,
+        "matchingPixelCount": 25952,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "cheer": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 25943,
+        "matchingPixelCount": 25943,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "thinking": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 26136,
+        "matchingPixelCount": 26136,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      }
+    },
+    "errors": []
   },
   "reviewGate": {
     "status": "pass",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-review.json",
     "productionCopyAllowed": true,
     "decision": {
-      "status": "approved-for-production-copy"
-    }
-  }
+      "status": "approved-for-production-copy",
+      "sourceVisibleFragmentAllowed": false,
+      "checkedPoseCount": 4,
+      "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/contact-sheet.png",
+      "sourcePixelAnchorCoverageGateStatus": "pass",
+      "sourcePixelDeletionGateStatus": "pass"
+    },
+    "errors": []
+  },
+  "requiredReviewSemanticChecks": [
+    "sourcePixelsOnly",
+    "noSkinRemnants",
+    "noPinkTailRemnants",
+    "noSideGloveRemnants",
+    "bottomSlotOnly"
+  ],
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": true
 }
