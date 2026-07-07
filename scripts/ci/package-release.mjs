@@ -25,6 +25,8 @@ const REQUIRED_RELEASE_PATHS = [
   'apps/web/package.json',
   'apps/web/dist',
   'data/classified/question-classification.json',
+  'data/classified/ai-trainer-question-classification.json',
+  'data/raw/ai_trainer_preliminary_500_questions.json',
   'packages/shared/package.json',
   'packages/shared/dist',
   'deploy',

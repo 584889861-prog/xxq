@@ -29,14 +29,18 @@ const questionBankImports = [
   {
     bank: loadQuestionBankFromFile(RAW_BANK_FILE),
     classificationFile: CLASSIFICATION_FILE,
+    validateChapter: true,
   },
   {
     bank: loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE),
     classificationFile: AI_TRAINER_CLASSIFICATION_FILE,
+    validateChapter: false,
   },
 ].map((item) => {
   const classification = loadOrGenerateClassification(item.bank, item.classificationFile);
-  validateClassificationCoverage(item.bank.questions, classification);
+  validateClassificationCoverage(item.bank.questions, classification, {
+    validateChapter: item.validateChapter,
+  });
   return { ...item, classification };
 });
 
