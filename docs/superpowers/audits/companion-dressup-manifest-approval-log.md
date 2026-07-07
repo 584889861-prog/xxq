@@ -72,19 +72,3 @@
 | correct | /live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png |
-
-## 2026-07-07T02:18:00.000Z bottom/chef-apron-skirt
-
-- Previous approval status: blocked
-- Next approval status: approved
-- Fit evidence: docs/superpowers/audits/chef-apron-skirt-production-fit-current.json
-- Source-pixel evidence: docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-review.json
-- Photoshop evidence: docs/superpowers/audits/photoshop-fit-workbench/bottom-chef-apron-skirt/photoshop-visual-decision.json
-- Source-pixel validation: docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-chef-apron-skirt-v003/photoshop-source-pixel-workbench-validation.json
-
-| pose | production PNG |
-| --- | --- |
-| idle | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-idle.png |
-| correct | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-correct.png |
-| cheer | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-cheer.png |
-| thinking | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-thinking.png |
