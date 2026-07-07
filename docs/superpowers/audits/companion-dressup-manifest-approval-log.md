@@ -86,3 +86,15 @@
 | correct | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-thinking.png |
+
+## 2026-07-07T06:33:22.710Z headwear/yellow-cloche
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/headwear/yellow-cloche/q-companion-thinking.png |

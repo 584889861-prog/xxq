@@ -238,11 +238,14 @@
         },
         {
           "itemId": "dark-tights-white-socks",
-          "status": "pass",
+          "status": "fail",
           "checkedPoseCount": 4,
-          "errorCodes": [],
+          "errorCodes": [
+            "bbox-outside-pose-fit"
+          ],
           "warningCodes": [],
-          "retryRequired": false
+          "retryRequired": true,
+          "fitResultPath": "docs/superpowers/audits/dark-tights-white-socks-current-fit.json"
         },
         {
           "itemId": "white-short-socks",
