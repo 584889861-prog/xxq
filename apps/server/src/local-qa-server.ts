@@ -7,7 +7,7 @@ import { PROJECT_ROOT_PATH } from './core/project-root.js';
 import { loadQuestionBankFromFile } from './core/question-bank.js';
 import { createMemoryRepository } from './db/memory-repository.js';
 import { logger } from './infra/logger.js';
-import { RAW_BANK_FILE } from './scripts/paths.js';
+import { AI_TRAINER_RAW_BANK_FILE, RAW_BANK_FILE } from './scripts/paths.js';
 
 const LOCAL_QA_HOST = '127.0.0.1';
 const LOCAL_QA_PORT = 3001;
@@ -32,11 +32,21 @@ interface LocalQaAppOptions {
 
 export async function createLocalQaApp(options: LocalQaAppOptions): Promise<Express> {
   const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
+  const aiTrainerQuestionBank = loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE);
   const runtimeConfig = resolveLocalQaRuntimeConfig(options);
   const repository = await createMemoryRepository({
     username: runtimeConfig.username,
     password: runtimeConfig.loginValue,
-    questions: questionBank.questions,
+    questionBanks: [
+      {
+        examId: questionBank.examId,
+        questions: questionBank.questions,
+      },
+      {
+        examId: aiTrainerQuestionBank.examId,
+        questions: aiTrainerQuestionBank.questions,
+      },
+    ],
   });
 
   return createApp({

@@ -16,12 +16,29 @@ import { loadQuestionBankFromFile } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
 import { loadConfig } from '../config.js';
 import { safeJsonParse } from '../utils/security-utils.js';
-import { CLASSIFICATION_FILE, RAW_BANK_FILE, SCHEMA_FILE } from './paths.js';
+import {
+  AI_TRAINER_CLASSIFICATION_FILE,
+  AI_TRAINER_RAW_BANK_FILE,
+  CLASSIFICATION_FILE,
+  RAW_BANK_FILE,
+  SCHEMA_FILE,
+} from './paths.js';
 
 const config = loadConfig();
-const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
-const classification = loadOrGenerateClassification();
-validateClassificationCoverage(questionBank.questions, classification);
+const questionBankImports = [
+  {
+    bank: loadQuestionBankFromFile(RAW_BANK_FILE),
+    classificationFile: CLASSIFICATION_FILE,
+  },
+  {
+    bank: loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE),
+    classificationFile: AI_TRAINER_CLASSIFICATION_FILE,
+  },
+].map((item) => {
+  const classification = loadOrGenerateClassification(item.bank, item.classificationFile);
+  validateClassificationCoverage(item.bank.questions, classification);
+  return { ...item, classification };
+});
 
 // ⚠️  警告: 此配置仅用于数据导入脚本
 // multipleStatements: true 会增加SQL注入风险,切勿在生产环境复用
@@ -40,21 +57,27 @@ try {
   await applySchema(pool);
   await resetQuestionData(pool);
   const userId = await upsertAdminUser(pool);
-  const bankId = await insertQuestionBank(pool);
-  await importQuestions(pool, bankId, classification);
+  for (const questionBankImport of questionBankImports) {
+    const bankId = await insertQuestionBank(pool, questionBankImport.bank);
+    await importQuestions(pool, bankId, questionBankImport.bank.questions, questionBankImport.classification);
+  }
   await verifyImport(pool, userId);
-  console.log(`import finished: ${questionBank.questions.length} questions, admin user id ${userId}`);
+  const importedQuestionCount = questionBankImports.reduce((totalCount, item) => totalCount + item.bank.questions.length, 0);
+  console.log(`import finished: ${importedQuestionCount} questions, admin user id ${userId}`);
 } finally {
   await pool.end();
 }
 
-function loadOrGenerateClassification(): QuestionClassification[] {
-  if (projectFileExists(CLASSIFICATION_FILE)) {
-    return safeJsonParse(readProjectTextFile(CLASSIFICATION_FILE)) as QuestionClassification[];
+function loadOrGenerateClassification(
+  questionBank: ReturnType<typeof loadQuestionBankFromFile>,
+  classificationFile: URL,
+): QuestionClassification[] {
+  if (projectFileExists(classificationFile)) {
+    return safeJsonParse(readProjectTextFile(classificationFile)) as QuestionClassification[];
   }
 
   const generatedClassification = buildHeuristicClassification(questionBank.questions);
-  writeProjectTextFile(CLASSIFICATION_FILE, `${JSON.stringify(generatedClassification, null, 2)}\n`);
+  writeProjectTextFile(classificationFile, `${JSON.stringify(generatedClassification, null, 2)}\n`);
   return generatedClassification;
 }
 
@@ -99,7 +122,7 @@ async function upsertAdminUser(pool: Pool): Promise<number> {
   return Number(userRow.id);
 }
 
-async function insertQuestionBank(pool: Pool): Promise<number> {
+async function insertQuestionBank(pool: Pool, questionBank: ReturnType<typeof loadQuestionBankFromFile>): Promise<number> {
   const [result] = await pool.execute<ResultSetHeader>(
     'INSERT INTO question_banks (exam_id, title, source_url) VALUES (?, ?, ?)',
     [questionBank.examId, questionBank.title, questionBank.sourceUrl]
@@ -107,10 +130,15 @@ async function insertQuestionBank(pool: Pool): Promise<number> {
   return Number(result.insertId);
 }
 
-async function importQuestions(pool: Pool, bankId: number, classificationItems: QuestionClassification[]): Promise<void> {
+async function importQuestions(
+  pool: Pool,
+  bankId: number,
+  questions: Question[],
+  classificationItems: QuestionClassification[],
+): Promise<void> {
   const classificationByQuestionNumber = new Map(classificationItems.map((item) => [item.questionNumber, item]));
 
-  for (const question of questionBank.questions) {
+  for (const question of questions) {
     const classification = classificationByQuestionNumber.get(question.questionNumber);
     if (!classification) {
       throw new Error(`Missing classification for question ${question.questionNumber}`);
@@ -205,10 +233,11 @@ async function insertQuestionTags(pool: Pool, questionId: number, tags: string[]
 }
 
 async function verifyImport(pool: Pool, userId: number): Promise<void> {
+  const expectedQuestionCount = questionBankImports.reduce((totalCount, item) => totalCount + item.bank.questions.length, 0);
   const [questionRows] = await pool.query('SELECT COUNT(*) AS count_value FROM questions');
   const questionCount = Number((questionRows as Array<{ count_value: number }>)[0]?.count_value);
-  if (questionCount !== 910) {
-    throw new Error(`Question import count mismatch: expected 910, received ${questionCount}`);
+  if (questionCount !== expectedQuestionCount) {
+    throw new Error(`Question import count mismatch: expected ${expectedQuestionCount}, received ${questionCount}`);
   }
 
   const [userRows] = await pool.query('SELECT COUNT(*) AS count_value FROM users WHERE id = ?', [userId]);
@@ -217,7 +246,10 @@ async function verifyImport(pool: Pool, userId: number): Promise<void> {
     throw new Error('Admin user import verification failed');
   }
 
-  const expectedImageCount = questionBank.questions.reduce((totalCount, question) => totalCount + question.images.length, 0);
+  const expectedImageCount = questionBankImports.reduce(
+    (totalCount, item) => totalCount + item.bank.questions.reduce((bankImageCount, question) => bankImageCount + question.images.length, 0),
+    0,
+  );
   const [imageRows] = await pool.query('SELECT COUNT(*) AS count_value FROM question_images');
   const imageCount = Number((imageRows as Array<{ count_value: number }>)[0]?.count_value);
   if (imageCount !== expectedImageCount) {

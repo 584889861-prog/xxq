@@ -13,6 +13,7 @@ export interface PracticeLaunchConfig {
   allowSkipMastered: boolean;
   runMode?: PracticeRunMode;
   requiresDifficulty?: boolean;
+  questionBankExamId?: number;
   difficultyOptions: Array<{ value: string; label: string }>;
   extra?: Record<string, unknown>;
 }

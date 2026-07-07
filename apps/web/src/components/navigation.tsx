@@ -102,6 +102,7 @@ const NAVIGATION_TREE: NavigationTreeItem[] = [
       { key: 'practice-high-frequency', label: '高频题', icon: <ThunderboltOutlined />, actionKey: 'practice-high-frequency' },
       { key: 'practice-difficulty', label: '按难度练习', icon: <LineChartOutlined />, actionKey: 'practice-difficulty' },
       { key: 'recite-memory', label: '背题模式', icon: <ReadOutlined />, actionKey: 'recite-memory' },
+      { key: 'practice-ai-trainer', label: '人工智能题库', icon: <RobotOutlined />, actionKey: 'practice-ai-trainer' },
       { key: 'practice-cram-pack', label: '必背题包', icon: <FireOutlined />, actionKey: 'practice-cram-pack' },
     ],
   },
