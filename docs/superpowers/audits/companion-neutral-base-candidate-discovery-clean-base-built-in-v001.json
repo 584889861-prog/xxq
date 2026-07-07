@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T18:25:32.210Z",
+  "status": "fail",
+  "productionPromotionAllowed": false,
+  "manifestApprovalAllowed": false,
+  "reason": "neutral-base-candidate-discovery-is-audit-only",
+  "poseIds": [
+    "idle"
+  ],
+  "scanRoots": [
+    "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-built-in-v001"
+  ],
+  "referenceBasePaths": {
+    "idle": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png"
+  },
+  "layerImagePaths": {
+    "idle": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png"
+  },
+  "canvasSize": 1024,
+  "maximumBBoxDriftPx": 24,
+  "maximumOverlapRatio": 0.002,
+  "colorDistanceThreshold": 42,
+  "candidateCount": 1,
+  "numericPassCandidateCount": 0,
+  "promotionCandidateCount": 0,
+  "poses": {
+    "idle": {
+      "candidateCount": 1,
+      "numericPassCandidateCount": 0,
+      "promotionCandidateCount": 0,
+      "candidates": [
+        {
+          "path": "docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-built-in-v001/q-companion-base-idle.png",
+          "status": "blocked",
+          "blockers": [
+            "canvas-size-mismatch",
+            "missing-alpha-channel",
+            "bbox-drift",
+            "red-side-bow-overlap"
+          ],
+          "visualDecision": null,
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": false,
+          "visibleAlphaPixelCount": 1572516,
+          "visibleBBox": {
+            "minimumX": 0,
+            "minimumY": 0,
+            "maximumX": 1253,
+            "maximumY": 1253
+          },
+          "referenceVisibleBBox": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 724,
+            "maximumY": 994
+          },
+          "bboxDriftPx": {
+            "minimumX": 312,
+            "minimumY": 14,
+            "maximumX": 529,
+            "maximumY": 259
+          },
+          "maximumObservedBBoxDriftPx": 529,
+          "bowVisiblePixelCount": 0,
+          "bowOverlapPixelCount": 0,
+          "bowOverlapRatio": 1
+        }
+      ]
+    }
+  }
+}

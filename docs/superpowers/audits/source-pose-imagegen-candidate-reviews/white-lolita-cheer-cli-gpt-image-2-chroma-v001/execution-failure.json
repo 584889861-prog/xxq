@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T10:12:00.000Z",
+  "sourceOutfitId": "white-lolita",
+  "pose": "cheer",
+  "executor": "image_gen.py edit",
+  "model": "gpt-image-2",
+  "mode": "chroma-key-source-pose-regeneration",
+  "status": "execution-failed",
+  "candidateOutputWriteAllowed": false,
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+  "promptPath": "tmp/imagegen/white-lolita-cheer-gpt-image-2-chroma-prompt.txt",
+  "intendedOutputPath": "output/imagegen/source-pose/white-lolita-cheer-gpt-image-2-chroma.png",
+  "inputImages": [
+    "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-cheer.png",
+    "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png"
+  ],
+  "error": {
+    "type": "permission_error",
+    "safeMessage": "Image generation is not enabled for this group"
+  },
+  "nextAction": "Do not create or promote a source-pose candidate from this failed CLI run. Use built-in image generation only as draft evidence until a 1024x1024 RGBA or valid chroma-key candidate passes hard gates, or run the CLI with an image-enabled provider configuration."
+}

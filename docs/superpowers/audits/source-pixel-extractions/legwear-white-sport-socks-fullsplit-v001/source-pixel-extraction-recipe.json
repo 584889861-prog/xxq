@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-white-sport-socks-fullsplit-v001",
+  "slot": "legwear",
+  "itemId": "white-sport-socks",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-fullsplit-v001",
+  "profile": null,
+  "allowedBBoxes": {
+    "idle": "380,735,625,965",
+    "correct": "380,735,665,965",
+    "cheer": "395,720,690,965",
+    "thinking": "405,735,640,965"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "392,750,495,958",
+      "520,750,615,958"
+    ],
+    "correct": [
+      "392,750,495,958",
+      "525,750,655,958"
+    ],
+    "cheer": [
+      "405,735,505,958",
+      "565,735,675,920"
+    ],
+    "thinking": [
+      "420,750,512,958",
+      "535,750,625,958"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "390,930,625,965"
+    ],
+    "correct": [
+      "390,930,665,965"
+    ],
+    "cheer": [
+      "400,925,690,965"
+    ],
+    "thinking": [
+      "410,930,640,965"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "420,790,470,900",
+      "545,790,595,900"
+    ],
+    "correct": [
+      "420,790,470,900",
+      "555,790,645,910"
+    ],
+    "cheer": [
+      "430,780,485,900",
+      "595,770,655,875"
+    ],
+    "thinking": [
+      "445,790,495,900",
+      "560,790,610,900"
+    ]
+  },
+  "includeRgbRanges": [
+    "sport-sock-white-fabric:210,255,205,255,200,255",
+    "sport-sock-soft-shadow:170,240,160,235,165,245",
+    "sport-sock-blue-trim:0,85,35,120,80,175"
+  ],
+  "includeRgbRangeBBoxes": [
+    "sport-sock-pink-edge-shadow:220,255,145,220,165,235@380,735,690,965",
+    "sport-sock-deep-outline:0,80,0,85,0,110@380,735,690,965"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "sport-shoe-red:130,255,0,95,0,95",
+    "hair-pink:210,255,80,190,120,225"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "shoe-red-contamination:130,255,0,95,0,95@380,900,690,965",
+    "leg-skin-contamination:205,255,135,245,105,235@380,700,690,965"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "shoes-slot-contamination",
+      "applicableSlots": [
+        "legwear"
+      ],
+      "rgbRange": "shoe-red:130,255,0,95,0,95",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "380,900,625,965",
+        "correct": "380,900,665,965",
+        "cheer": "395,890,690,965",
+        "thinking": "405,900,640,965"
+      }
+    },
+    {
+      "code": "skin-leg-contamination",
+      "applicableSlots": [
+        "legwear"
+      ],
+      "rgbRange": "skin:205,255,135,245,105,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "380,735,625,965",
+        "correct": "380,735,665,965",
+        "cheer": "395,720,690,965",
+        "thinking": "405,735,640,965"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noShoesContamination",
+    "noBodyLineArtRemnants",
+    "noInventedHiddenFabric"
+  ]
+}

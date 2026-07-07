@@ -1,0 +1,13 @@
+Use case: illustration-story
+Asset type: source-pose candidate for a Web layered avatar extraction pipeline
+Primary request: create one full-character dressed source candidate on a perfectly flat solid #00ff00 chroma-key background for later alpha removal. Use the visible Image 1 as the geometry authority and the visible Image 2 only as the school uniform outfit identity reference.
+
+Canvas and background: square 1024x1024 full canvas; perfectly flat solid #00ff00 background only, no shadows, no gradients, no texture, no checkerboard, no floor plane, no lighting variation. Do not use #00ff00 anywhere inside the character.
+
+Geometry authority: match Image 1 base idle pose and proportions as closely as possible: same camera, full body visible, same head top line, same foot bottom line, same centerline, same relaxed arms and hands, same leg stance, same overall chibi-but-not-squashed proportions. Target alpha bbox after key removal should be approximately minimumX=312 minimumY=14 maximumX=724 maximumY=994 on the 1024x1024 canvas, within 24 px.
+
+Outfit identity from Image 2: pink-haired girl with red glasses and red side hair bow, wearing a red cardigan over a white collared shirt, dark navy pleated skirt, dark tights, white slouch socks, and brown loafers. Keep the outfit cute, school-themed, and polished, but do not copy Image 2's compressed body shape or cropped/shorter proportions.
+
+Clothing visibility: draw only front-facing worn surfaces naturally visible on this matched idle pose. Hidden or occluded garment areas must remain absent. Do not draw rear collar, rear sleeve cuff, sleeve-tube interior, back neckline, garment backside, underside cloth, or invented hidden fabric. No notebook, no props, no UI, no text, no watermark.
+
+Style: crisp anime game asset, clean line art, soft shading, consistent with the visible base avatar. Generous transparent-safe padding via the green background; no crop, no resize, no frame.

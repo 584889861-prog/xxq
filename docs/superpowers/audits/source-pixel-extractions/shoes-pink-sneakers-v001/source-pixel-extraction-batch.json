@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T06:17:29.522Z",
+  "batchId": "shoes-pink-sneakers-v001",
+  "slot": "shoes",
+  "itemId": "pink-sneakers",
+  "partRole": "sneakers",
+  "status": "fail",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/fit-result.json",
+  "fitResult": {
+    "status": "fail",
+    "slot": "shoes",
+    "checkedPoseCount": 4,
+    "errors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-cheer.png shoes layer has no visible alpha near footRight",
+        "anchorName": "footRight"
+      }
+    ],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-idle.png",
+        "sha256": "sha256:dfe0627b4f42efc373af50052240417be299801ee6048b363e073254ebfe9741",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 9590,
+        "partialAlphaPixels": 465,
+        "visibleBBox": {
+          "minimumX": 410,
+          "minimumY": 890,
+          "maximumX": 608,
+          "maximumY": 1010
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "correct": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-correct.png",
+        "sha256": "sha256:a2f15e6a7c566b119b785c3668231444e871db6d0e5054060b21878fed7766bb",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 9707,
+        "partialAlphaPixels": 481,
+        "visibleBBox": {
+          "minimumX": 419,
+          "minimumY": 886,
+          "maximumX": 621,
+          "maximumY": 1006
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-cheer.png",
+        "sha256": "sha256:1929679b4ea0eeb0092d57a3a365d49aca21896588601fc41b0db83cc731803e",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 9425,
+        "partialAlphaPixels": 469,
+        "visibleBBox": {
+          "minimumX": 389,
+          "minimumY": 884,
+          "maximumX": 594,
+          "maximumY": 1000
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "missing-required-anchor-coverage",
+            "message": "cheer docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-cheer.png shoes layer has no visible alpha near footRight",
+            "anchorName": "footRight"
+          }
+        ],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-thinking.png",
+        "sha256": "sha256:03781a37b496ce065d27ed71b29402894c2ddfc80fecca29f8c3bac9f6c1858f",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 9395,
+        "partialAlphaPixels": 453,
+        "visibleBBox": {
+          "minimumX": 404,
+          "minimumY": 898,
+          "maximumX": 601,
+          "maximumY": 1016
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "sourceVisibleFragmentGate": {
+    "status": "fail",
+    "fitGateStatus": "fail",
+    "optionalAnchors": [],
+    "toleratedFitErrors": [],
+    "blockingFitErrors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/layers/q-companion-cheer.png shoes layer has no visible alpha near footRight",
+        "anchorName": "footRight"
+      }
+    ],
+    "warnings": []
+  },
+  "semanticGate": {
+    "status": "pass",
+    "errors": [],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 1394,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 380,
+              "minimumY": 880,
+              "maximumXExclusive": 635,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "correct": {
+        "skinPixelCount": 1400,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 390,
+              "minimumY": 875,
+              "maximumXExclusive": 645,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "cheer": {
+        "skinPixelCount": 1407,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 360,
+              "minimumY": 875,
+              "maximumXExclusive": 625,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "thinking": {
+        "skinPixelCount": 1368,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 375,
+              "minimumY": 890,
+              "maximumXExclusive": 630,
+              "maximumYExclusive": 1024
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "reviewGate": {
+    "status": "fail",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "errors": [
+      {
+        "code": "source-pixel-review-missing",
+        "message": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v001/source-pixel-extraction-review.json is required before a source-pixel extraction batch can pass"
+      }
+    ]
+  },
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noNonTargetSlotContamination"
+  ],
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": false
+}

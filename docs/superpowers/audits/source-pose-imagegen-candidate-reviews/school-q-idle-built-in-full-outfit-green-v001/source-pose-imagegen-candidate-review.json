@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T16:14:23.778Z",
+  "sourceOutfitId": "school-q",
+  "pose": "idle",
+  "operationType": "full-outfit-source-pose-regeneration",
+  "status": "failed-hard-gate",
+  "blockingCategory": "blocked-by-generator-output-spec",
+  "errorCodes": [
+    "canvas-size-mismatch"
+  ],
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "candidateOutputWriteAllowed": false,
+  "wardrobeLayerExtractionAllowed": false,
+  "sourceGeneratedPath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v001/source.png",
+  "workspaceSourcePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-full-outfit-green-v001/source.png",
+  "requestPackagePath": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-school-q-idle-v001/request-package.json",
+  "currentSourceImagePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+  "basePosePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+  "sourcePoseCandidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+  "candidateOutputPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-idle.png",
+  "generationContract": {
+    "outputBoundary": "draft full-character dressed source pose candidate only",
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "wardrobeLayerExtractionAllowed": false
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "pngMode": "RGBA",
+    "alpha": true,
+    "background": "transparent"
+  },
+  "actual": {
+    "width": 1254,
+    "height": 1254,
+    "bitDepth": 8,
+    "colorType": 6,
+    "hasAlpha": true
+  },
+  "outputHardSpecEvidence": {
+    "status": "fail",
+    "firstBlockingStage": "output-hard-spec",
+    "expectedCanvas": "1024x1024",
+    "actualCanvas": "1254x1254",
+    "expectedPngMode": "RGBA",
+    "actualPngMode": "RGBA",
+    "expectedAlpha": true,
+    "actualHasAlpha": true,
+    "resizeCropOrTransformRepairAllowed": false,
+    "retryRequired": true,
+    "candidateReviewMayContinue": false,
+    "failedChecks": [
+      "canvas-size-mismatch"
+    ]
+  },
+  "generatorOutputSpecBlocker": {
+    "status": "blocked-by-generator-output-spec",
+    "expectedCanvas": "1024x1024",
+    "actualCanvas": "1254x1254",
+    "expectedPngMode": "RGBA",
+    "actualPngMode": "RGBA",
+    "expectedAlpha": true,
+    "actualHasAlpha": true,
+    "failedChecks": [
+      "canvas-size-mismatch"
+    ],
+    "retrySameGeneratorWithoutNativeSpecChangeAllowed": false,
+    "resizeCropOrTransformRepairAllowed": false
+  },
+  "chromaKeyEvidence": {
+    "keyColor": "#00ff00",
+    "borderPixelCount": 5012,
+    "matchingBorderPixelCount": 0,
+    "matchingBorderPixelRatio": 0,
+    "matchingVisiblePixelCount": 0,
+    "minimumBlockingBorderRatio": 0.75
+  },
+  "criticalAnchorEvidence": [],
+  "sourcePoseGeometryEvidence": {
+    "status": "skipped",
+    "reason": "basic-source-pose-hard-gate-failed",
+    "tolerancePx": 24
+  },
+  "nextAction": "Reject this generated source-pose image as blocked-by-generator-output-spec. Do not copy to any candidate output path, do not resize, crop, transform, chroma-key-repair, run PS layer comparison, copy to production, or approve in manifest. Continue only with a generator path that can produce native 1024x1024 transparent PNG RGBA full canvas, or record the item as generator-output-spec blocked."
+}

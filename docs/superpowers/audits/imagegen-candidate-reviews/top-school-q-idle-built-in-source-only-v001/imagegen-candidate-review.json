@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "top-school-q-idle-built-in-source-only-v001",
+  "generatedAt": "2026-07-06T00:00:00.000Z",
+  "sourceImagePath": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/school-q-idle-built-in-v004/source.png",
+  "candidateImagePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-school-q-idle-built-in-source-only-v001/source-key.png",
+  "slot": "top",
+  "itemId": "school-q",
+  "pose": "idle",
+  "generatorPath": "built-in-image-gen",
+  "requestedMode": "direct-image-to-image-source-pixel-extraction",
+  "status": "rejected",
+  "productionCopyAllowed": false,
+  "manifestApprovalAllowed": false,
+  "failureCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "png-mode-not-rgba",
+    "source-pixel-mismatch",
+    "product-style-empty-garment-output",
+    "source-free-opening-fill"
+  ],
+  "observations": [
+    "Expected 1024x1024 RGBA transparent source-coordinate cutout.",
+    "Actual output is 1254x1254 RGB with a chroma-key background.",
+    "Actual output redraws a complete empty T-shirt instead of preserving same-coordinate source pixels.",
+    "Actual output synthesizes neckline and sleeve geometry, so it must not enter source-pixel extraction or production."
+  ],
+  "nextAction": "Use the native /v1/images/edits source-pixel path or Photoshop mask-and-copy extraction; do not retry this built-in prompt as a production path."
+}

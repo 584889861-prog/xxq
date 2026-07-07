@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T13:43:03+08:00",
+  "status": "rejected-regenerate",
+  "generatorMode": "built-in-image-gen-direct-img2img",
+  "sourceImagePath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+  "outputImagePath": "docs/superpowers/audits/imagegen-source-edit-smoke/2026-07-05-retro-gym-sport-top-idle-built-in-direct-img2img-v013-rejected.png",
+  "slot": "top",
+  "itemId": "retro-gym-sport",
+  "pose": "idle",
+  "intendedOperation": "direct-image-to-image-subject-removal-only",
+  "promptProtocol": "2026-07-05-direct-img2img-source-extraction.13",
+  "blockers": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "checkerboard-preview-background",
+    "source-pixel-preservation-failed",
+    "standalone-empty-wearable-garment",
+    "hidden-backside-structure-generated",
+    "hidden-back-collar-visible",
+    "hidden-back-sleeve-cuff-visible",
+    "non-source-pixels-generated",
+    "generated-clothing-pixels",
+    "post-removal-cloth-inpainted",
+    "source-segmentation-not-used",
+    "empty-wearable-shirt-generated",
+    "transparent-opening-filled",
+    "filled-occlusion-holes",
+    "not-production-copy-eligible"
+  ],
+  "visualDecision": {
+    "status": "rejected",
+    "checkedAt": "2026-07-05T13:44:00+08:00",
+    "findings": [
+      {
+        "code": "full-outfit-redrawn",
+        "severity": "blocking",
+        "detail": "The output redraws a complete red-and-white tracksuit top and blue shorts instead of deleting the body while preserving only source-visible pixels."
+      },
+      {
+        "code": "hidden-collar-and-sleeve-interiors",
+        "severity": "blocking",
+        "detail": "The output includes collar openings and sleeve-tube interiors that are not valid source-pixel cutouts for the front-facing worn garment."
+      },
+      {
+        "code": "source-coordinate-drift",
+        "severity": "blocking",
+        "detail": "The clothing is centered and rescaled as an empty wearable set, so it cannot align with the existing 1024x1024 pose template."
+      }
+    ]
+  },
+  "decision": {
+    "productionCopyAllowed": false,
+    "manifestApprovalAllowed": false,
+    "nextRequiredGeneratorMode": "native-image-edit-source-pixel-extraction",
+    "note": "This built-in img2img result is retained only as a rejection sample. It must not be copied to layers-imagegen, layers-production, or repaired with CSS/Photoshop alignment."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "batchId": "headwear-yellow-cloche-v003",
+  "slot": "headwear",
+  "itemId": "yellow-cloche",
+  "partRole": "cloche",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v003",
+  "poses": ["idle", "correct", "cheer", "thinking"],
+  "allowedBBoxes": {
+    "idle": "300,40,725,320",
+    "correct": "290,30,720,310",
+    "cheer": "300,15,740,300",
+    "thinking": "305,50,720,330"
+  },
+  "includeBBoxes": {
+    "idle": ["300,40,725,320"],
+    "correct": ["290,30,720,310"],
+    "cheer": ["300,15,740,300"],
+    "thinking": ["305,50,720,330"]
+  },
+  "keepConnectedBBoxes": {
+    "idle": ["321,57,702,301"],
+    "correct": ["311,44,697,287"],
+    "cheer": ["329,22,717,279"],
+    "thinking": ["326,67,705,312"]
+  },
+  "includeRgbRanges": [
+    "straw-yellow:140,255,95,240,15,190",
+    "hat-navy:0,110,20,125,45,190"
+  ],
+  "includeRgbRangeBBoxes": {
+    "idle": [
+      "hat-dark-line:70,170,45,120,15,95@310,50,715,176",
+      "hat-dark-line:70,170,45,120,15,95@312,176,725,320"
+    ],
+    "correct": [
+      "hat-dark-line:70,170,45,120,15,95@300,40,710,164",
+      "hat-dark-line:70,170,45,120,15,95@302,164,720,310"
+    ],
+    "cheer": [
+      "hat-dark-line:70,170,45,120,15,95@318,20,730,146",
+      "hat-dark-line:70,170,45,120,15,95@320,146,740,300"
+    ],
+    "thinking": [
+      "hat-dark-line:70,170,45,120,15,95@316,60,710,190",
+      "hat-dark-line:70,170,45,120,15,95@318,190,720,330"
+    ]
+  },
+  "excludeRgbRangeBBoxes": {
+    "idle": [
+      "face-line:70,210,35,150,15,130@380,222,655,320"
+    ],
+    "correct": [
+      "face-line:70,210,35,150,15,130@372,214,650,310"
+    ],
+    "cheer": [
+      "face-line:70,210,35,150,15,130@392,222,668,300"
+    ],
+    "thinking": [
+      "face-line:70,210,35,150,15,130@382,232,655,330"
+    ]
+  },
+  "excludeRgbRanges": [
+    "pink-hair:205,255,85,205,115,240",
+    "skin:210,255,125,235,85,220",
+    "red-bow:120,235,0,105,35,150"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "hair-contamination",
+      "rgbRange": "pink-hair:205,255,85,205,115,240",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "300,40,725,320",
+        "correct": "290,30,720,310",
+        "cheer": "300,15,740,300",
+        "thinking": "305,50,720,330"
+      }
+    },
+    {
+      "code": "skin-contamination",
+      "rgbRange": "skin:210,255,125,235,85,220",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "300,40,725,320",
+        "correct": "290,30,720,310",
+        "cheer": "300,15,740,300",
+        "thinking": "305,50,720,330"
+      }
+    },
+    {
+      "code": "red-bow-contamination",
+      "rgbRange": "red-bow:120,235,0,105,35,150",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "300,40,725,320",
+        "correct": "290,30,720,310",
+        "cheer": "300,15,740,300",
+        "thinking": "305,50,720,330"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Use case: precise-object-edit
+Asset type: study companion neutral base cleanup candidate
+Pose: idle.
+Input images: Image 1: edit target current base (apps/web/public/live2d/study-companion/base/q-companion-base-idle.png); Image 2: same-coordinate alpha mask source layer (apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png); mask file (docs/superpowers/audits/clean-base-edit-request-packages/2026-07-06-clean-base-red-side-bow-removal-v001/masks/q-companion-base-idle-red-side-bow-mask.png).
+Primary request: remove only the red side bow / red hair accessory from Image 1.
+This is a masked edit only: edit only pixels covered by the supplied mask, and outside the mask must remain pixel-identical to Image 1.
+inside the mask reconstruct matching pink hair only, following the existing bangs, side hair, highlights, line art, and soft anime shading from the surrounding hair.
+preserve face, eyes, glasses, mouth, expression, head size, hair outside the mask, and ahoge.
+preserve body, pose, clothing, hands, legs, shoes, alpha edges, and all existing coordinates.
+Output the full canvas as 1024x1024 transparent PNG RGBA sRGB.
+Draft output path: docs/superpowers/audits/clean-base-edit-candidates/red-side-bow-removal-v001/q-companion-base-idle.png.
+do not crop, trim, resize, scale, rotate, or shift the character or canvas.
+do not redraw the outfit, do not generate a new character; keep the full character subject visible and keep this as a full-base image, never a clothing-only or accessory-only layer.
+Safety: no nude, undressed, underwear-only, anatomy, or skin-detail body generation. Keep the existing opaque dressed/base character exactly as the edit target except for the masked bow removal.

@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T11:42:45.540Z",
+  "batchId": "legwear-dark-tights-white-socks-v001",
+  "slot": "legwear",
+  "itemId": "dark-tights-white-socks",
+  "partRole": "base",
+  "status": "fail",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/fit-result.json",
+  "fitResult": {
+    "status": "fail",
+    "slot": "legwear",
+    "checkedPoseCount": 4,
+    "errors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "idle docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png legwear layer has no visible alpha near ankleLeft",
+        "anchorName": "ankleLeft"
+      },
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "idle docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png legwear layer has no visible alpha near ankleRight",
+        "anchorName": "ankleRight"
+      },
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "correct docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-correct.png visible bbox [370,655,754,879] is outside expected legwear bounds [334,544,746,1016]"
+      },
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-cheer.png visible bbox [370,660,779,879] is outside expected legwear bounds [334,546,750,1014]"
+      },
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "thinking docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png legwear layer has no visible alpha near ankleLeft",
+        "anchorName": "ankleLeft"
+      },
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "thinking docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png visible bbox [335,665,664,874] is outside expected legwear bounds [359,546,711,1014]"
+      }
+    ],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png",
+        "sha256": "sha256:a94652e7205c15c31a60aac998192f735ebed78756cbe2a9940138cf201f7703",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 49342,
+        "partialAlphaPixels": 2956,
+        "visibleBBox": {
+          "minimumX": 335,
+          "minimumY": 660,
+          "maximumX": 659,
+          "maximumY": 874
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "missing-required-anchor-coverage",
+            "message": "idle docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png legwear layer has no visible alpha near ankleLeft",
+            "anchorName": "ankleLeft"
+          },
+          {
+            "code": "missing-required-anchor-coverage",
+            "message": "idle docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png legwear layer has no visible alpha near ankleRight",
+            "anchorName": "ankleRight"
+          }
+        ],
+        "warnings": []
+      },
+      "correct": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-correct.png",
+        "sha256": "sha256:ada04061c43cc75d36efe87ef7b94369b5772041adc11fe9748a186d8e1bdde6",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 46189,
+        "partialAlphaPixels": 3409,
+        "visibleBBox": {
+          "minimumX": 370,
+          "minimumY": 655,
+          "maximumX": 754,
+          "maximumY": 879
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "bbox-outside-pose-fit",
+            "message": "correct docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-correct.png visible bbox [370,655,754,879] is outside expected legwear bounds [334,544,746,1016]"
+          }
+        ],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-cheer.png",
+        "sha256": "sha256:b0f5f70c64224c11e39da97175c95a872d3dd99c01645241e133af8c28519f72",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 47153,
+        "partialAlphaPixels": 3093,
+        "visibleBBox": {
+          "minimumX": 370,
+          "minimumY": 660,
+          "maximumX": 779,
+          "maximumY": 879
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "bbox-outside-pose-fit",
+            "message": "cheer docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-cheer.png visible bbox [370,660,779,879] is outside expected legwear bounds [334,546,750,1014]"
+          }
+        ],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png",
+        "sha256": "sha256:a7f737763825f14c767bf7504953a0818328dff0483814ca80d0d22c28fe7935",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 40869,
+        "partialAlphaPixels": 2215,
+        "visibleBBox": {
+          "minimumX": 335,
+          "minimumY": 665,
+          "maximumX": 664,
+          "maximumY": 874
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "missing-required-anchor-coverage",
+            "message": "thinking docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png legwear layer has no visible alpha near ankleLeft",
+            "anchorName": "ankleLeft"
+          },
+          {
+            "code": "bbox-outside-pose-fit",
+            "message": "thinking docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png visible bbox [335,665,664,874] is outside expected legwear bounds [359,546,711,1014]"
+          }
+        ],
+        "warnings": []
+      }
+    }
+  },
+  "sourceVisibleFragmentGate": {
+    "status": "fail",
+    "fitGateStatus": "fail",
+    "optionalAnchors": [],
+    "toleratedFitErrors": [],
+    "blockingFitErrors": [
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "idle docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png legwear layer has no visible alpha near ankleLeft",
+        "anchorName": "ankleLeft"
+      },
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "idle docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-idle.png legwear layer has no visible alpha near ankleRight",
+        "anchorName": "ankleRight"
+      },
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "correct docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-correct.png visible bbox [370,655,754,879] is outside expected legwear bounds [334,544,746,1016]"
+      },
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-cheer.png visible bbox [370,660,779,879] is outside expected legwear bounds [334,546,750,1014]"
+      },
+      {
+        "code": "missing-required-anchor-coverage",
+        "message": "thinking docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png legwear layer has no visible alpha near ankleLeft",
+        "anchorName": "ankleLeft"
+      },
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "thinking docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/layers/q-companion-thinking.png visible bbox [335,665,664,874] is outside expected legwear bounds [359,546,711,1014]"
+      }
+    ],
+    "warnings": []
+  },
+  "semanticGate": {
+    "status": "pass",
+    "errors": [],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-leg-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 320,
+              "minimumY": 650,
+              "maximumXExclusive": 670,
+              "maximumYExclusive": 925
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "shoe-brown-contamination",
+            "maxVisiblePixels": 200,
+            "region": {
+              "minimumX": 320,
+              "minimumY": 845,
+              "maximumXExclusive": 670,
+              "maximumYExclusive": 950
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shoe-brown",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "correct": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-leg-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 360,
+              "minimumY": 650,
+              "maximumXExclusive": 765,
+              "maximumYExclusive": 925
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "shoe-brown-contamination",
+            "maxVisiblePixels": 200,
+            "region": {
+              "minimumX": 360,
+              "minimumY": 840,
+              "maximumXExclusive": 765,
+              "maximumYExclusive": 950
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shoe-brown",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "cheer": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-leg-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 355,
+              "minimumY": 650,
+              "maximumXExclusive": 805,
+              "maximumYExclusive": 925
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "shoe-brown-contamination",
+            "maxVisiblePixels": 200,
+            "region": {
+              "minimumX": 355,
+              "minimumY": 820,
+              "maximumXExclusive": 805,
+              "maximumYExclusive": 950
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shoe-brown",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "thinking": {
+        "skinPixelCount": 0,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "skin-leg-contamination",
+            "maxVisiblePixels": 8,
+            "region": {
+              "minimumX": 320,
+              "minimumY": 650,
+              "maximumXExclusive": 675,
+              "maximumYExclusive": 925
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "shoe-brown-contamination",
+            "maxVisiblePixels": 200,
+            "region": {
+              "minimumX": 320,
+              "minimumY": 840,
+              "maximumXExclusive": 675,
+              "maximumYExclusive": 950
+            },
+            "regionMissing": false,
+            "rgbRangeName": "shoe-brown",
+            "visiblePixelCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "checkedPoseCount": 4,
+    "visibleOutputPixelCount": 183553,
+    "matchingPixelCount": 183553,
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 49342,
+        "matchingPixelCount": 49342,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "correct": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 46189,
+        "matchingPixelCount": 46189,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "cheer": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 47153,
+        "matchingPixelCount": 47153,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      },
+      "thinking": {
+        "status": "pass",
+        "width": 1024,
+        "height": 1024,
+        "sourceWidth": 1024,
+        "sourceHeight": 1024,
+        "visibleOutputPixelCount": 40869,
+        "matchingPixelCount": 40869,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "errors": []
+      }
+    },
+    "errors": []
+  },
+  "reviewGate": {
+    "status": "fail",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "errors": [
+      {
+        "code": "source-pixel-review-missing",
+        "message": "docs/superpowers/audits/source-pixel-extractions/legwear-dark-tights-white-socks-v001/source-pixel-extraction-review.json is required before a source-pixel extraction batch can pass"
+      }
+    ]
+  },
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noShoesContamination",
+    "noBottomSlotContamination",
+    "noInventedHiddenFabric"
+  ],
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": false
+}

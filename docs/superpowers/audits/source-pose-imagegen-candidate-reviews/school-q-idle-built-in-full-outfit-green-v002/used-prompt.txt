@@ -1,0 +1,13 @@
+Use case: illustration-story
+Asset type: source-pose candidate for a Web layered avatar extraction pipeline
+Primary request: generate one exact 1024 x 1024 pixel full-canvas image for a source-pose candidate. Use the visible base-body Image 1 as the only geometry authority and use the visible school uniform Image 2 only for outfit identity.
+
+Hard output composition: exact square 1024x1024 canvas, full body visible, no crop, no frame, no margins added beyond the requested 1024 canvas. Perfectly flat solid #00ff00 chroma-key background only. The entire background must be one uniform #00ff00 color, with no shadows, gradients, texture, checkerboard, floor plane, lighting variation, or contact shadow. Do not use #00ff00 anywhere in the character.
+
+Pose and proportions: match Image 1 idle base pose, proportions, camera, and canvas placement. Keep the same head top line, foot bottom line, body centerline, relaxed arms, hand positions, leg stance, and non-compressed chibi proportions. Target post-alpha bbox: minimumX 312, minimumY 14, maximumX 724, maximumY 994, tolerance 24 px.
+
+Outfit: red cardigan over white collared shirt, dark navy pleated skirt, dark tights, white slouch socks, brown loafers, red side hair bow, red glasses, pink hair. Cute polished schoolgirl style, consistent with the base avatar.
+
+Clothing visibility rules: only front-facing worn surfaces visible on this idle pose. No back neckline, no rear collar rim, no rear sleeve cuff, no sleeve interior tube, no garment backside, no underside cloth, no invented hidden fabric. No notebook, no props, no UI, no text, no watermark.
+
+Style: crisp anime game asset, clean line art, soft shading, transparent-cutout-friendly edges.

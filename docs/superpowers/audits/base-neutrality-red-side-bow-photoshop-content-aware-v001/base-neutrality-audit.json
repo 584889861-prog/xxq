@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T15:37:13.948Z",
+  "status": "fail",
+  "itemId": "red-side-bow",
+  "slot": "hairAccessory",
+  "productionApprovalAllowed": false,
+  "maximumOverlapRatio": 0.02,
+  "colorDistanceThreshold": 42,
+  "failedPoseIds": [
+    "correct"
+  ],
+  "poses": {
+    "idle": {
+      "status": "pass",
+      "baseImagePath": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-idle.png",
+      "layerImagePath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
+      "layerVisiblePixelCount": 3068,
+      "baseOverlapPixelCount": 41,
+      "overlapRatio": 0.013364,
+      "message": "base does not contain enough same-coordinate wardrobe pixels to block this item"
+    },
+    "correct": {
+      "status": "fail",
+      "baseImagePath": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-correct.png",
+      "layerImagePath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-correct.png",
+      "layerVisiblePixelCount": 3031,
+      "baseOverlapPixelCount": 176,
+      "overlapRatio": 0.058067,
+      "message": "base already contains 176 same-coordinate pixels from the compared wardrobe layer"
+    },
+    "cheer": {
+      "status": "pass",
+      "baseImagePath": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-cheer.png",
+      "layerImagePath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-cheer.png",
+      "layerVisiblePixelCount": 2968,
+      "baseOverlapPixelCount": 44,
+      "overlapRatio": 0.014825,
+      "message": "base does not contain enough same-coordinate wardrobe pixels to block this item"
+    },
+    "thinking": {
+      "status": "pass",
+      "baseImagePath": "docs/superpowers/audits/base-neutrality-red-side-bow-photoshop-content-aware-v001/q-companion-base-thinking.png",
+      "layerImagePath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-thinking.png",
+      "layerVisiblePixelCount": 2942,
+      "baseOverlapPixelCount": 9,
+      "overlapRatio": 0.003059,
+      "message": "base does not contain enough same-coordinate wardrobe pixels to block this item"
+    }
+  }
+}

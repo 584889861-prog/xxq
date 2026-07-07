@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-pink-sneakers-v002",
+  "slot": "shoes",
+  "itemId": "pink-sneakers",
+  "partRole": "sneakers",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/shoes-pink-sneakers-v002",
+  "poses": ["idle", "correct", "cheer", "thinking"],
+  "allowedBBoxes": {
+    "idle": "297,824,723,1018",
+    "correct": "302,814,778,1020",
+    "cheer": "302,742,782,1018",
+    "thinking": "327,822,743,1018"
+  },
+  "includeBBoxes": {
+    "idle": ["392,930,500,1015", "515,930,625,1015"],
+    "correct": ["395,925,505,1015", "545,885,650,990"],
+    "cheer": ["390,925,505,1015", "575,815,705,915"],
+    "thinking": ["415,930,530,1015", "545,925,650,1015"]
+  },
+  "keepConnectedBBoxes": {
+    "idle": ["410,950,480,1000", "540,950,610,1000"],
+    "correct": ["415,945,490,1000", "565,900,635,965"],
+    "cheer": ["410,950,485,1000", "595,835,680,895"],
+    "thinking": ["430,950,505,1000", "565,945,635,1000"]
+  },
+  "includeRgbRanges": [
+    "sneaker-pink-upper:185,255,55,190,90,235",
+    "sneaker-dark-outline:0,110,0,100,0,120",
+    "sneaker-pale-pink-shadow:220,255,130,225,150,245"
+  ],
+  "excludeRgbRanges": [
+    "leg-skin-broad:205,255,130,245,95,235",
+    "sock-white-broad:220,255,210,255,200,255"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "skin-contamination",
+      "rgbRange": "skin:205,255,130,245,95,235",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "297,824,723,1018",
+        "correct": "302,814,778,1020",
+        "cheer": "302,742,782,1018",
+        "thinking": "327,822,743,1018"
+      }
+    },
+    {
+      "code": "sock-contamination",
+      "rgbRange": "sock-white:220,255,210,255,200,255",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "297,824,723,1018",
+        "correct": "302,814,778,1020",
+        "cheer": "302,742,782,1018",
+        "thinking": "327,822,743,1018"
+      }
+    }
+  ]
+}

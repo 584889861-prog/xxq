@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "batchId": "hairAccessory-red-side-bow-v001",
+  "slot": "hairAccessory",
+  "itemId": "red-side-bow",
+  "partRole": "bow",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/street-sailor-pink/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/hairAccessory-red-side-bow-v001",
+  "allowedBBoxes": {
+    "idle": "565,145,665,255",
+    "correct": "555,135,660,245",
+    "cheer": "585,125,680,230",
+    "thinking": "570,160,670,265"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "565,145,665,255"
+    ],
+    "correct": [
+      "555,135,660,245"
+    ],
+    "cheer": [
+      "585,125,680,230"
+    ],
+    "thinking": [
+      "570,160,670,265"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "585,145,610,178"
+    ],
+    "correct": [
+      "575,135,602,168"
+    ],
+    "cheer": [
+      "598,125,628,158"
+    ],
+    "thinking": [
+      "587,160,615,193"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "584,176,618,212",
+      "618,166,646,208",
+      "600,198,635,238"
+    ],
+    "correct": [
+      "574,162,608,198",
+      "608,150,638,194",
+      "590,184,626,224"
+    ],
+    "cheer": [
+      "602,147,636,184",
+      "636,136,666,180",
+      "618,170,654,212"
+    ],
+    "thinking": [
+      "588,187,622,223",
+      "622,176,650,218",
+      "604,208,640,250"
+    ]
+  },
+  "includeRgbRanges": [
+    "bow-red-main:120,245,0,110,35,160",
+    "bow-red-dark-line:45,165,0,75,20,110",
+    "bow-red-highlight:180,255,50,135,75,180"
+  ],
+  "excludeRgbRanges": [
+    "skin-broad:205,255,135,245,105,235"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "skin-contamination",
+      "applicableSlots": [
+        "hairAccessory"
+      ],
+      "rgbRange": "skin-broad:205,255,135,245,105,235",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "565,145,665,255",
+        "correct": "555,135,660,245",
+        "cheer": "585,125,680,230",
+        "thinking": "570,160,670,265"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "bowOnlyPixels",
+    "noHairContamination",
+    "noSkinRemnants",
+    "noFaceOrGlassesContamination",
+    "noInventedHiddenAccessory"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "batchId": "hairAccessory-red-side-bow-v001",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/hairAccessory-red-side-bow-v001/contact-sheet.png",
+  "semanticChecks": {
+    "bowOnlyPixels": "pass",
+    "noHairContamination": "pass",
+    "noSkinRemnants": "pass",
+    "noFaceOrGlassesContamination": "pass",
+    "noInventedHiddenAccessory": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden accessory inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/hairAccessory-red-side-bow-v001/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/hairAccessory-red-side-bow-v001/contact-sheet.png",
+    "cleanupPolicy": "Coordinate exclusion only deleted non-target hairline pixels from the same source canvas; no pixels were repainted or shifted."
+  },
+  "blockingFindings": []
+}

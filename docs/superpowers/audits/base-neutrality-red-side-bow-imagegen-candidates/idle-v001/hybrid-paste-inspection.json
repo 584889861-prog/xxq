@@ -1,0 +1,38 @@
+{
+  "sourceBasePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+  "sourceLayerPath": "apps/web/public/live2d/study-companion/layers-production/hairAccessory/red-side-bow/q-companion-idle.png",
+  "imagegenPath": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/idle-v001/built-in-imagegen-output-v002.png",
+  "imagegenOriginalSize": [
+    1187,
+    1325
+  ],
+  "resizedTo": [
+    204,
+    228
+  ],
+  "cropBox": [
+    520,
+    96,
+    724,
+    324
+  ],
+  "maskNonZeroPixelCount": 6724,
+  "candidatePath": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/idle-v001/hybrid-paste-candidate.png",
+  "maskPath": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/idle-v001/hybrid-paste-mask.png",
+  "contactPath": "docs/superpowers/audits/base-neutrality-red-side-bow-imagegen-candidates/idle-v001/hybrid-paste-contact.png",
+  "productionCopyAllowed": false,
+  "decision": "rejected-regenerate",
+  "visualReviewStatus": "rejected-regenerate",
+  "visualReviewFindings": [
+    {
+      "code": "red-bow-artifact-remains",
+      "severity": "P1",
+      "detail": "Hybrid paste leaves red bow-colored smear/hard edge in the hair region; numeric base-neutrality pass is not visually acceptable."
+    },
+    {
+      "code": "imagegen-redraw-source-mismatch",
+      "severity": "P1",
+      "detail": "Built-in image edit output redraws the crop at a different size and loses transparent alpha, so it cannot be used as production source."
+    }
+  ]
+}

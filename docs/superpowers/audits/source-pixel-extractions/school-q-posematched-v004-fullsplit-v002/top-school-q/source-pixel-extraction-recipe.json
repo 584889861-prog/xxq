@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-school-q",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-posematched-v004-fullsplit-v002/top-school-q",
+  "slot": "top",
+  "itemId": "school-q",
+  "includeRgbRanges": [
+    "all-visible:0,255,0,255,0,255"
+  ],
+  "excludeRgbRanges": [
+    "skin-broad:205,255,120,245,90,235",
+    "pink-hair:210,255,80,205,115,235"
+  ],
+  "allowedBBoxes": {
+    "idle": "285,270,735,575",
+    "correct": "330,270,710,575",
+    "cheer": "210,270,735,575",
+    "thinking": "330,270,710,575"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "360,285,665,545",
+      "285,405,435,575",
+      "590,395,735,575"
+    ],
+    "correct": [
+      "365,285,665,545",
+      "330,295,455,445",
+      "590,395,710,575"
+    ],
+    "cheer": [
+      "240,295,435,440",
+      "365,285,665,545",
+      "590,395,735,575"
+    ],
+    "thinking": [
+      "365,285,665,545",
+      "340,305,505,455",
+      "590,395,710,575"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "285,0,735,275"
+    ],
+    "correct": [
+      "330,0,710,275"
+    ],
+    "cheer": [
+      "210,0,735,275"
+    ],
+    "thinking": [
+      "330,0,710,275"
+    ]
+  },
+  "excludeRgbRangeBBoxes": {
+    "idle": [
+      "skirt-dark:0,145,0,145,0,175@300,515,720,660"
+    ],
+    "correct": [
+      "skirt-dark:0,145,0,145,0,175@330,515,710,660"
+    ],
+    "cheer": [
+      "skirt-dark:0,145,0,145,0,175@330,515,710,660"
+    ],
+    "thinking": [
+      "skirt-dark:0,145,0,145,0,175@330,515,710,660"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "390,310,640,520"
+    ],
+    "correct": [
+      "390,310,640,520"
+    ],
+    "cheer": [
+      "390,310,640,520",
+      "270,315,410,410"
+    ],
+    "thinking": [
+      "390,310,640,520"
+    ]
+  }
+}

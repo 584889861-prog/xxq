@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-sport-buruma-fullsplit-v001",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noTopSlotContamination": "pass",
+    "noLegwearContamination": "pass",
+    "noBodyLineArtRemnants": "pass",
+    "noInventedHiddenFabric": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden fabric inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v006/fit-result.json",
+    "manualZoomEvidencePath": "tmp/companion-source-pixel-trials/bottom-sport-buruma-v006/right-side-zoom.png",
+    "pollutionProbe": {
+      "right-body-line": {
+        "rgbRange": "0,95,0,105,0,145",
+        "regions": "604,500,670,675",
+        "visiblePixelCountByPose": {
+          "idle": 0,
+          "correct": 0,
+          "cheer": 0,
+          "thinking": 0
+        }
+      },
+      "left-leg-line": {
+        "rgbRange": "0,75,0,90,0,135",
+        "regions": "405,642,500,675",
+        "visiblePixelCountByPose": {
+          "idle": 0,
+          "correct": 0,
+          "cheer": 0,
+          "thinking": 0
+        }
+      },
+      "right-leg-line": {
+        "rgbRange": "0,75,0,90,0,135",
+        "regions": "525,642,625,675",
+        "visiblePixelCountByPose": {
+          "idle": 0,
+          "correct": 0,
+          "cheer": 0,
+          "thinking": 0
+        }
+      },
+      "top-slot-white": {
+        "rgbRange": "205,255,205,255,205,255",
+        "regions": "330,500,585,545",
+        "visiblePixelCountByPose": {
+          "idle": 0,
+          "correct": 0,
+          "cheer": 0,
+          "thinking": 0
+        }
+      }
+    }
+  },
+  "blockingFindings": [
+    {
+      "code": "fullsplit-review-required",
+      "severity": "P2",
+      "message": "fresh fullsplit extraction requires visual review before production copy"
+    }
+  ]
+}

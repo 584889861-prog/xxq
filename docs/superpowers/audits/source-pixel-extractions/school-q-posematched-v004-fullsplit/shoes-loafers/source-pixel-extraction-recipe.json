@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-loafers",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-posematched-v004-fullsplit/shoes-loafers",
+  "slot": "shoes",
+  "itemId": "loafers",
+  "partRole": "shoes",
+  "includeRgbRanges": [
+    "loafers-brown:65,230,20,165,0,140",
+    "loafers-highlight:115,245,55,185,25,150",
+    "loafers-dark-line:0,100,0,90,0,100"
+  ],
+  "excludeRgbRanges": [
+    "skin-broad:205,255,120,245,90,235",
+    "sock-white:190,255,180,255,180,255"
+  ],
+  "allowedBBoxes": {
+    "idle": "395,875,645,1024",
+    "correct": "400,835,685,1024",
+    "cheer": "400,830,700,1024",
+    "thinking": "395,875,660,1024"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "410,895,535,1010",
+      "525,895,640,1010"
+    ],
+    "correct": [
+      "415,895,535,1010",
+      "590,835,675,940"
+    ],
+    "cheer": [
+      "410,895,535,1010",
+      "600,835,690,940"
+    ],
+    "thinking": [
+      "410,895,535,1010",
+      "525,895,655,1010"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "430,930,520,1000",
+      "545,930,630,1000"
+    ],
+    "correct": [
+      "430,930,520,1000",
+      "610,855,670,930"
+    ],
+    "cheer": [
+      "430,930,520,1000",
+      "620,855,685,930"
+    ],
+    "thinking": [
+      "430,930,520,1000",
+      "545,930,640,1000"
+    ]
+  }
+}

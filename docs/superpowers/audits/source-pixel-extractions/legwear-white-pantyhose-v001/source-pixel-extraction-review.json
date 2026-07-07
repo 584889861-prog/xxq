@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-white-pantyhose-v001",
+  "status": "rejected-regenerate",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "fail",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "fail",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-pantyhose-v001/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "blocked-by-source-pose-mismatch",
+    "noShoesContamination": "pass",
+    "noBottomSlotContamination": "pass",
+    "noInventedHiddenFabric": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden fabric inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-pantyhose-v001/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-white-pantyhose-v001/contact-sheet.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-{pose}.png",
+    "sourcePoseRegenerationRequestPackage": "docs/superpowers/audits/source-pose-imagegen-request-packages/2026-07-05-source-pose-white-lolita-cheer-v001/request-package.json",
+    "latestSourcePoseCandidateReview": "docs/superpowers/audits/source-pose-imagegen-candidate-reviews/white-lolita-cheer-built-in-full-outfit-v004/source-pose-imagegen-candidate-review.json"
+  },
+  "reviewNotes": [
+    "Rejected as source-image-mismatch. The extracted pixels preserve same-coordinate source pixels, but the white-lolita cheer source itself is not pose-matched to the current template legwear anchors.",
+    "For cheer, the target template ankleRight anchor is (638, 838) and footRight is (654, 858). The source image has 0 visible and 0 pantyhose-like pixels within radius 48 around both points.",
+    "The visible cheer pantyhose source/layer pixels stop near x=566; forcing coverage at x=638 would require coordinate shift, resize, repaint, or regenerated pixels.",
+    "Do not promote this batch. Regenerate a pose-matched full-character white-lolita cheer source at native 1024x1024 PNG RGBA, approve that source, then rerun source-pixel extraction."
+  ],
+  "blockingFindings": [
+    {
+      "code": "source-image-mismatch-cheer-ankleRight",
+      "severity": "P1",
+      "detail": "cheer pose source image has no visible white-pantyhose source pixels within 48px of template ankleRight (638,838), so the legwear layer cannot satisfy the current pose anchor without forbidden shift, resize, repaint, or CSS repair."
+    },
+    {
+      "code": "source-image-mismatch-cheer-footRight",
+      "severity": "P1",
+      "detail": "cheer pose source image has no visible white-pantyhose source pixels within 48px of template footRight (654,858); source-pixel extraction correctly leaves the area transparent."
+    },
+    {
+      "code": "pose-matched-source-required-before-extraction",
+      "severity": "P1",
+      "detail": "The latest white-lolita cheer source-pose candidate review failed hard gate with canvas-size-mismatch 1254x1254, so there is not yet an approved 1024x1024 pose-matched source for white-pantyhose extraction."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-07-05T05:48:23.072Z",
+  "itemId": "retro-gym-sport",
+  "slot": "top",
+  "pose": "idle",
+  "status": "failed-hard-gate",
+  "errorCodes": [
+    "canvas-size-mismatch",
+    "missing-alpha-channel",
+    "semantic-imagegen-rejection",
+    "source-pixel-mismatch"
+  ],
+  "productionCopyAllowed": false,
+  "sourceGeneratedPath": "ig_02d2c52a9f44543f016a49eeb49b288191a0332f6f4bc15ab5.png",
+  "workspaceSourcePath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-direct-img2img-v013/source.png",
+  "requestPackagePath": null,
+  "sourceEditTargetPath": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-idle.png",
+  "sourcePixelMatchRequired": true,
+  "sourcePixelMatch": {
+    "status": "fail",
+    "candidateSize": {
+      "width": 1254,
+      "height": 1254
+    },
+    "sourceEditTargetSize": {
+      "width": 1024,
+      "height": 1024
+    },
+    "visibleCandidatePixelCount": 1572516,
+    "sourceVisiblePixelCount": 182629,
+    "visibleCandidateBBox": {
+      "minimumX": 0,
+      "minimumY": 0,
+      "maximumX": 1253,
+      "maximumY": 1253
+    },
+    "sourceVisibleBBox": {
+      "minimumX": 338,
+      "minimumY": 22,
+      "maximumX": 684,
+      "maximumY": 1011
+    },
+    "matchingPixelCount": 0,
+    "mismatchedPixelCount": 1,
+    "mismatchSamples": [
+      {
+        "reason": "source-canvas-size-mismatch",
+        "candidateSize": "1254x1254",
+        "sourceEditTargetSize": "1024x1024"
+      }
+    ]
+  },
+  "subjectRemovalRequired": true,
+  "semanticRejectionPath": "docs/superpowers/audits/imagegen-candidate-reviews/top-retro-gym-sport-idle-built-in-direct-img2img-v013/semantic-rejection.json",
+  "semanticRejection": {
+    "status": "failed-semantic-review",
+    "findingCount": 12,
+    "semanticErrorCodes": [
+      "source-pixel-preservation-failed",
+      "standalone-empty-wearable-garment",
+      "hidden-backside-structure-generated",
+      "hidden-back-collar-visible",
+      "hidden-back-sleeve-cuff-visible",
+      "non-source-pixels-generated",
+      "generated-clothing-pixels",
+      "post-removal-cloth-inpainted",
+      "source-coordinate-drift"
+    ]
+  },
+  "expected": {
+    "width": 1024,
+    "height": 1024,
+    "alpha": true
+  },
+  "actual": {
+    "width": 1254,
+    "height": 1254,
+    "bitDepth": 8,
+    "colorType": 2,
+    "hasAlpha": false
+  },
+  "nextAction": "Also fix the native 1024x1024 RGBA output requirements. Reject this candidate because of source pixel mismatch: visible output pixels must be exact same-coordinate copies from the full-outfit edit target. Do not run PS layer comparison or production copy; rerun direct image-to-image subject-removal extraction, deterministic source-pixel masking, or Photoshop cleanup that deletes non-target pixels without redrawing clothing."
+}

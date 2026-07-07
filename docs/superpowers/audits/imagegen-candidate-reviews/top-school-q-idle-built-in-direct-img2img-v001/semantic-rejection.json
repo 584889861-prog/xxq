@@ -1,0 +1,27 @@
+{
+  "status": "failed-semantic-review",
+  "semanticErrorCodes": [
+    "source-pixel-preservation-failed",
+    "standalone-empty-wearable-garment",
+    "hidden-back-collar-visible",
+    "rear-sleeve-cuff-visible",
+    "sleeve-tube-interior-visible",
+    "hidden-garment-reconstruction",
+    "non-source-pixels-generated",
+    "not-pixel-preserving-extraction"
+  ],
+  "blockingFindings": [
+    {
+      "severity": "P0",
+      "finding": "The built-in edit output generated a complete empty cardigan/blouse structure instead of deleting the character and preserving only same-coordinate source pixels."
+    },
+    {
+      "severity": "P0",
+      "finding": "The output invents rear collar and sleeve interior/backside structure that is not visible source clothing in the full outfit image."
+    },
+    {
+      "severity": "P0",
+      "finding": "The output changes clothing geometry and fills occlusion holes that should remain transparent after removing the face, hair, hands, notebook, and body."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-white-pantyhose-v001",
+  "slot": "legwear",
+  "itemId": "white-pantyhose",
+  "partRole": "base",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/white-lolita/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/legwear-white-pantyhose-v001",
+  "minimumConnectedComponentAlphaPixels": 48,
+  "allowedBBoxes": {
+    "idle": "410,750,605,960",
+    "correct": "420,750,625,960",
+    "cheer": "390,735,590,960",
+    "thinking": "415,760,620,960"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "425,760,500,950",
+      "515,760,590,950"
+    ],
+    "correct": [
+      "435,760,515,950",
+      "525,760,610,950"
+    ],
+    "cheer": [
+      "405,750,490,950",
+      "500,750,580,950"
+    ],
+    "thinking": [
+      "430,770,520,950",
+      "525,770,610,950"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "445,790,485,880",
+      "535,790,575,880",
+      "445,875,490,935",
+      "535,875,580,935"
+    ],
+    "correct": [
+      "455,790,500,880",
+      "545,790,595,880",
+      "455,875,505,935",
+      "550,875,600,935"
+    ],
+    "cheer": [
+      "425,780,475,880",
+      "515,780,565,880",
+      "425,870,480,935",
+      "510,870,565,935"
+    ],
+    "thinking": [
+      "450,800,505,880",
+      "545,800,595,880",
+      "455,880,505,935",
+      "545,880,600,935"
+    ]
+  },
+  "includeRgbRanges": [
+    "pantyhose-white:220,255,198,255,190,255",
+    "pantyhose-soft-shadow:205,255,185,245,175,245",
+    "pantyhose-warm-shadow:180,245,155,225,150,230"
+  ],
+  "includeRgbRangeBBoxes": {
+    "idle": [
+      "pantyhose-edge-line:70,190,45,155,40,155@425,780,500,940",
+      "pantyhose-edge-line:70,190,45,155,40,155@515,780,590,940"
+    ],
+    "correct": [
+      "pantyhose-edge-line:70,190,45,155,40,155@435,780,515,940",
+      "pantyhose-edge-line:70,190,45,155,40,155@525,780,610,940"
+    ],
+    "cheer": [
+      "pantyhose-edge-line:70,190,45,155,40,155@405,770,490,940",
+      "pantyhose-edge-line:70,190,45,155,40,155@500,770,580,940"
+    ],
+    "thinking": [
+      "pantyhose-edge-line:70,190,45,155,40,155@430,790,520,940",
+      "pantyhose-edge-line:70,190,45,155,40,155@525,790,610,940"
+    ]
+  },
+  "excludeRgbRanges": [
+    "hair-pink:210,255,80,190,120,225"
+  ],
+  "excludeRgbRangeBBoxes": {
+    "idle": [
+      "shoe-dark:0,135,0,115,0,115@430,885,605,960"
+    ],
+    "correct": [
+      "shoe-dark:0,135,0,115,0,115@455,890,625,960"
+    ],
+    "cheer": [
+      "shoe-dark:0,135,0,115,0,115@400,865,590,960"
+    ],
+    "thinking": [
+      "shoe-dark:0,135,0,115,0,115@455,895,620,960"
+    ]
+  },
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "shoe-dark-contamination",
+      "applicableSlots": [
+        "legwear"
+      ],
+      "rgbRange": "shoe-dark:0,135,0,115,0,115",
+      "maxVisiblePixels": 18,
+      "regions": {
+        "idle": "430,885,605,960",
+        "correct": "455,890,625,960",
+        "cheer": "400,865,590,960",
+        "thinking": "455,895,620,960"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noShoesContamination",
+    "noBottomSlotContamination",
+    "noInventedHiddenFabric"
+  ]
+}

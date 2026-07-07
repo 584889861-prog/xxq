@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-05T06:09:38.941Z",
+  "batchId": "headwear-yellow-cloche-v007",
+  "slot": "headwear",
+  "itemId": "yellow-cloche",
+  "partRole": "cloche",
+  "status": "fail",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-garden-dress/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/fit-result.json",
+  "fitResult": {
+    "status": "fail",
+    "slot": "headwear",
+    "checkedPoseCount": 4,
+    "errors": [
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-cheer.png visible bbox [329,21,716,294] is outside expected headwear bounds [244,30,772,516]"
+      }
+    ],
+    "warnings": [],
+    "poses": {
+      "idle": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-idle.png",
+        "sha256": "sha256:dac838157a0519512d06d2df3a1a1ba9fdd3114a89b75fc5153948432e6a5aff",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 13873,
+        "partialAlphaPixels": 248,
+        "visibleBBox": {
+          "minimumX": 321,
+          "minimumY": 56,
+          "maximumX": 701,
+          "maximumY": 317
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "correct": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-correct.png",
+        "sha256": "sha256:ac16571c9037deb571f94e4f14f1eab7aa07f18bc1e3079c34afd4968cc1fa4a",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 13812,
+        "partialAlphaPixels": 231,
+        "visibleBBox": {
+          "minimumX": 311,
+          "minimumY": 44,
+          "maximumX": 696,
+          "maximumY": 303
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "cheer": {
+        "status": "fail",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-cheer.png",
+        "sha256": "sha256:4a0e733225fea21a9b63dc95f398538a9bdd1f2764ce171c35e340418619a69f",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 13607,
+        "partialAlphaPixels": 258,
+        "visibleBBox": {
+          "minimumX": 329,
+          "minimumY": 21,
+          "maximumX": 716,
+          "maximumY": 294
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [
+          {
+            "code": "bbox-outside-pose-fit",
+            "message": "cheer docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-cheer.png visible bbox [329,21,716,294] is outside expected headwear bounds [244,30,772,516]"
+          }
+        ],
+        "warnings": []
+      },
+      "thinking": {
+        "status": "pass",
+        "imagePath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-thinking.png",
+        "sha256": "sha256:e39bd6c58ba57cc7d86f5b02c3d8feeacc3b1bfc4c439dd6d88bcebb2a90b99c",
+        "width": 1024,
+        "height": 1024,
+        "colorType": 6,
+        "hasAlpha": true,
+        "visibleAlphaPixels": 13679,
+        "partialAlphaPixels": 249,
+        "visibleBBox": {
+          "minimumX": 326,
+          "minimumY": 66,
+          "maximumX": 704,
+          "maximumY": 328
+        },
+        "cornerVisibleAlphaPixels": {
+          "topLeft": 0,
+          "topRight": 0,
+          "bottomLeft": 0,
+          "bottomRight": 0
+        },
+        "errors": [],
+        "warnings": []
+      }
+    }
+  },
+  "sourceVisibleFragmentGate": {
+    "status": "fail",
+    "fitGateStatus": "fail",
+    "optionalAnchors": [],
+    "toleratedFitErrors": [],
+    "blockingFitErrors": [
+      {
+        "code": "bbox-outside-pose-fit",
+        "message": "cheer docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/layers/q-companion-cheer.png visible bbox [329,21,716,294] is outside expected headwear bounds [244,30,772,516]"
+      }
+    ],
+    "warnings": []
+  },
+  "semanticGate": {
+    "status": "pass",
+    "errors": [],
+    "poses": {
+      "idle": {
+        "skinPixelCount": 67,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "hair-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 300,
+              "minimumY": 40,
+              "maximumXExclusive": 725,
+              "maximumYExclusive": 320
+            },
+            "regionMissing": false,
+            "rgbRangeName": "pink-hair",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 300,
+              "minimumY": 40,
+              "maximumXExclusive": 725,
+              "maximumYExclusive": 320
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "red-bow-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 300,
+              "minimumY": 40,
+              "maximumXExclusive": 725,
+              "maximumYExclusive": 320
+            },
+            "regionMissing": false,
+            "rgbRangeName": "red-bow",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "correct": {
+        "skinPixelCount": 68,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "hair-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 290,
+              "minimumY": 30,
+              "maximumXExclusive": 720,
+              "maximumYExclusive": 310
+            },
+            "regionMissing": false,
+            "rgbRangeName": "pink-hair",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 290,
+              "minimumY": 30,
+              "maximumXExclusive": 720,
+              "maximumYExclusive": 310
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "red-bow-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 290,
+              "minimumY": 30,
+              "maximumXExclusive": 720,
+              "maximumYExclusive": 310
+            },
+            "regionMissing": false,
+            "rgbRangeName": "red-bow",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "cheer": {
+        "skinPixelCount": 62,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "hair-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 300,
+              "minimumY": 15,
+              "maximumXExclusive": 740,
+              "maximumYExclusive": 300
+            },
+            "regionMissing": false,
+            "rgbRangeName": "pink-hair",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 300,
+              "minimumY": 15,
+              "maximumXExclusive": 740,
+              "maximumYExclusive": 300
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "red-bow-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 300,
+              "minimumY": 15,
+              "maximumXExclusive": 740,
+              "maximumYExclusive": 300
+            },
+            "regionMissing": false,
+            "rgbRangeName": "red-bow",
+            "visiblePixelCount": 0
+          }
+        ]
+      },
+      "thinking": {
+        "skinPixelCount": 67,
+        "allowedSkinLikePixelCount": 0,
+        "allowedSkinLikeRegions": [],
+        "forbiddenColorRegions": [
+          {
+            "code": "hair-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 305,
+              "minimumY": 50,
+              "maximumXExclusive": 720,
+              "maximumYExclusive": 330
+            },
+            "regionMissing": false,
+            "rgbRangeName": "pink-hair",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "skin-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 305,
+              "minimumY": 50,
+              "maximumXExclusive": 720,
+              "maximumYExclusive": 330
+            },
+            "regionMissing": false,
+            "rgbRangeName": "skin",
+            "visiblePixelCount": 0
+          },
+          {
+            "code": "red-bow-contamination",
+            "maxVisiblePixels": 0,
+            "region": {
+              "minimumX": 305,
+              "minimumY": 50,
+              "maximumXExclusive": 720,
+              "maximumYExclusive": 330
+            },
+            "regionMissing": false,
+            "rgbRangeName": "red-bow",
+            "visiblePixelCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "reviewGate": {
+    "status": "fail",
+    "reviewPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/source-pixel-extraction-review.json",
+    "productionCopyAllowed": false,
+    "errors": [
+      {
+        "code": "source-pixel-review-missing",
+        "message": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v007/source-pixel-extraction-review.json is required before a source-pixel extraction batch can pass"
+      }
+    ]
+  },
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noNonTargetSlotContamination"
+  ],
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": false
+}

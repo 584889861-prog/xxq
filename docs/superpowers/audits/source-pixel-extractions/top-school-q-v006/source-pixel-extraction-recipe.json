@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-school-q-v006",
+  "slot": "top",
+  "itemId": "school-q",
+  "partRole": "base",
+  "sourcePattern": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v006",
+  "minimumConnectedComponentAlphaPixels": 32,
+  "allowedBBoxes": {
+    "idle": "310,335,710,615",
+    "correct": "285,320,736,615",
+    "cheer": "300,260,768,615",
+    "thinking": "315,320,716,615"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "365,340,660,585",
+      "318,395,428,500",
+      "592,395,705,505"
+    ],
+    "correct": [
+      "360,330,665,585",
+      "285,330,430,505",
+      "610,395,736,510"
+    ],
+    "cheer": [
+      "360,330,665,585",
+      "300,260,438,425",
+      "615,395,768,510"
+    ],
+    "thinking": [
+      "365,330,665,585",
+      "335,330,458,505",
+      "610,395,716,510"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "300,250,724,345",
+      "300,585,724,720",
+      "300,500,390,640",
+      "635,500,724,640"
+    ],
+    "correct": [
+      "275,250,748,330",
+      "300,300,480,380",
+      "555,300,650,380",
+      "275,585,748,720",
+      "285,300,380,430",
+      "650,510,736,650"
+    ],
+    "cheer": [
+      "250,210,790,330",
+      "300,260,360,330",
+      "430,260,660,330",
+      "560,330,660,390",
+      "300,585,790,720",
+      "245,245,340,365",
+      "650,510,768,650"
+    ],
+    "thinking": [
+      "300,250,730,330",
+      "315,300,455,410",
+      "500,300,600,370",
+      "315,585,730,720",
+      "430,330,510,440",
+      "650,510,716,650"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "420,370,625,560",
+      "345,410,420,480",
+      "615,410,690,480"
+    ],
+    "correct": [
+      "415,365,625,560",
+      "320,350,420,470",
+      "630,410,710,485"
+    ],
+    "cheer": [
+      "410,365,635,560",
+      "320,285,420,405",
+      "640,410,730,485"
+    ],
+    "thinking": [
+      "415,365,630,560",
+      "350,350,445,470",
+      "630,410,700,485"
+    ]
+  },
+  "includeRgbRanges": [
+    "school-shirt-white:214,255,205,255,198,255",
+    "school-shirt-shadow:185,255,160,225,150,215",
+    "school-trim-red:120,240,0,115,0,120",
+    "school-trim-dark-red:70,170,0,80,0,90",
+    "shirt-line-soft-gray:115,210,105,205,105,205"
+  ],
+  "excludeRgbRanges": [
+    "pink-hair:214,255,80,198,118,230"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "idle-neck-skin:205,255,135,245,105,235@430,330,560,370",
+    "idle-left-arm-skin:205,255,135,245,105,235@300,430,430,600",
+    "idle-right-arm-skin:205,255,135,245,105,235@590,430,720,600",
+    "correct-raised-arm-skin:205,255,135,245,105,235@285,300,420,505",
+    "correct-face-neck-skin:205,255,135,245,105,235@360,300,585,370",
+    "correct-right-arm-skin:205,255,135,245,105,235@630,470,740,635",
+    "cheer-raised-arm-skin:205,255,135,245,105,235@245,245,360,425",
+    "cheer-neck-skin:205,255,135,245,105,235@340,300,590,370",
+    "cheer-right-arm-skin:205,255,135,245,105,235@640,470,760,635",
+    "thinking-raised-arm-skin:205,255,135,245,105,235@315,300,430,505",
+    "thinking-face-neck-skin:205,255,135,245,105,235@390,300,560,465",
+    "thinking-right-arm-skin:205,255,135,245,105,235@630,470,720,635",
+    "correct-left-hair-muted:130,240,45,190,65,210@300,300,500,405",
+    "correct-right-hair-muted:130,240,45,190,65,210@555,300,650,405",
+    "cheer-left-hair-muted:130,240,45,190,65,210@300,260,430,405",
+    "cheer-right-hair-muted:130,240,45,190,65,210@510,260,660,405",
+    "thinking-left-hair-muted:130,240,45,190,65,210@315,300,455,465",
+    "thinking-right-hair-muted:130,240,45,190,65,210@500,300,600,430",
+    "idle-shorts-red:135,255,0,95,0,95@360,560,670,720",
+    "correct-shorts-red:135,255,0,95,0,95@360,555,675,720",
+    "cheer-shorts-red:135,255,0,95,0,95@360,555,690,720",
+    "thinking-shorts-red:135,255,0,95,0,95@360,555,675,720"
+  ],
+  "semanticAllowedSkinLikeRegions": [
+    {
+      "code": "warm-white-shirt-source-pixels",
+      "applicableSlots": [
+        "top"
+      ],
+      "regions": {
+        "idle": "365,350,660,585",
+        "correct": "360,340,665,585",
+        "cheer": "360,330,665,585",
+        "thinking": "365,340,665,585"
+      }
+    }
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "pink-hair-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "pink-contamination:214,255,80,198,118,230",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "300,250,724,430",
+        "correct": "275,250,748,430",
+        "cheer": "245,210,790,430",
+        "thinking": "300,250,730,430"
+      }
+    },
+    {
+      "code": "lower-body-red-shorts-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "shorts-red:135,255,0,95,0,95",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "350,560,690,720",
+        "correct": "350,555,700,720",
+        "cheer": "350,555,710,720",
+        "thinking": "350,555,700,720"
+      }
+    }
+  ]
+}

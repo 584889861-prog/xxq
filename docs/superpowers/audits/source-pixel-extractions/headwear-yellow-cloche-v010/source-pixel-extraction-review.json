@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "batchId": "headwear-yellow-cloche-v010",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noNonTargetSlotContamination": "pass",
+    "noHairContamination": "pass",
+    "noFaceOrGlassesContamination": "pass",
+    "noRedSideBowContamination": "pass",
+    "noInventedHiddenHatStructure": "pass",
+    "sourcePixelsOnly": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden hat inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/headwear-yellow-cloche-v010/contact-sheet.png",
+    "cleanupPolicy": "minimumConnectedComponentAlphaPixels=200 removes detached hair, face, and accessory line fragments while preserving the connected source hat components."
+  },
+  "blockingFindings": []
+}
