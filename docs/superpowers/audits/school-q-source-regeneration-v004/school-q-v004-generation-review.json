@@ -1,0 +1,39 @@
+{
+  "itemId": "school-q",
+  "slot": "top",
+  "acceptedBatchId": "school-q-source-regeneration-v004",
+  "mode": "built-in image_gen chroma-key generation plus local alpha cleanup",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "acceptedReason": [
+    "production top layers use generated front-facing PE shirt fabric, not old full-body source pixels",
+    "incorrect rear/inner sleeve rings from generated raised-arm candidates were removed before promotion",
+    "neck opening was filled with front shirt fabric to avoid transparent or rear-collar-looking holes",
+    "old outfits/school-q source images were overwritten by regenerated pose-matched composites"
+  ],
+  "rejectedCandidates": [
+    {
+      "batchId": "school-q-source-regeneration-v001",
+      "reason": "initial idle-only garment still had inner collar/back-collar-looking opening"
+    },
+    {
+      "batchId": "school-q-source-regeneration-v002",
+      "reason": "raised-arm poses contained detached red sleeve-hole rings"
+    },
+    {
+      "batchId": "school-q-source-regeneration-v003",
+      "reason": "sleeve rings were removed, but collar alpha left a visible transparent hole"
+    },
+    {
+      "batchId": "school-q-source-regeneration-v005",
+      "reason": "body restoration duplicated arms/hair and was not promoted"
+    }
+  ],
+  "promotedProductionLayerPattern": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-{pose}.png",
+  "replacedSourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "fitResultPath": "docs/superpowers/audits/school-q-production-fit-current.json",
+  "photoshopEvidencePng": "docs/superpowers/audits/school-q-source-regeneration-v004/school-q-v004-photoshop-contact.png",
+  "photoshopTrace": "docs/superpowers/audits/school-q-source-regeneration-v004/school-q-photoshop-contact-trace.txt"
+}
