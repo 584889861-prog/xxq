@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-08T17:04:07.108Z",
+  "batchId": "headwear-chef-hat-v001",
+  "itemId": "chef-hat",
+  "slot": "headwear",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "sourceVisibleFragmentAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/contact-sheet-dark.png",
+  "semanticChecks": {
+    "noHumanBodyRemnants": "pass",
+    "noFaceOrHairRemnants": "pass",
+    "noCatEarContamination": "pass",
+    "noThinkingBubble": "pass",
+    "noConfettiOrStatusMarks": "pass",
+    "sourcePixelsOnly": "pass",
+    "noCssRepair": "pass"
+  },
+  "blockingFindings": [],
+  "reviewer": "codex-source-pixel-visual-audit",
+  "reviewNotes": "Approved as a same-coordinate source-pixel extraction from outfits/cat-chef. The visible layer keeps the chef hat body plus attached black hat band, black bow, and gold heart from the source image only. Pink hair, cat ears, skin, face, red hair bow, thinking bubble, green check, and confetti/status marks are excluded. Occluded hat regions remain transparent; no repaint, resize, coordinate shift, CSS repair, or hidden hat completion is used."
+}

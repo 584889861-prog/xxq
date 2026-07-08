@@ -169,3 +169,12 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-correct.png | sha256:e887396b3fba720006b0f442282ccb107d6f2fe8b8bd7670960c47f84bdc28ba |
 | cheer | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-cheer.png | sha256:6398b6f5a8b95cd37e318970e82f4c990dfcaf15388dc9087e33811f43c2975c |
 | thinking | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-thinking.png | sha256:3b3e66324943e898c3e874c0712f2237815490f7f9db5c9103bbd25084d9470d |
+
+## 2026-07-08T17:05:45.785Z source-pixel headwear/chef-hat
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/layers/q-companion-idle.png | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-idle.png | sha256:89bb0ca2aa44bca877fc232c34b1a248eb1e7f7f056ea092152eecb88d858125 |
+| correct | docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/layers/q-companion-correct.png | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-correct.png | sha256:86925e608855c5c9d3a16665de21d5fa911c1eeaa0902c8547eb5628c09f990b |
+| cheer | docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-cheer.png | sha256:e658906e32dc7ce50a87c9006ba2eb183273334481baac8411cef7b3da7e568f |
+| thinking | docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-thinking.png | sha256:492875118051fc953c6d54a371f0f72dcc54d374476757df70a6303c84ec5a9a |

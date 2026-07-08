@@ -314,3 +314,15 @@
 | correct | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-thinking.png |
+
+## 2026-07-08T17:06:26.570Z headwear/chef-hat
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-thinking.png |

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-08T16:56:52.496Z",
+  "generatedAt": "2026-07-08T17:06:39.335Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -19,6 +19,7 @@
     "white-sport-socks",
     "uwabaki",
     "yellow-cloche",
+    "chef-hat",
     "oven-mitt"
   ],
   "blockedItemIds": [
@@ -55,7 +56,6 @@
     "frilled-choker",
     "tiny-bracelet",
     "rabbit-hood",
-    "chef-hat",
     "frilled-headband",
     "red-side-bow",
     "scrunchie",
@@ -2039,23 +2039,19 @@
     {
       "itemId": "chef-hat",
       "slot": "headwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -2072,11 +2068,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "headwear-chef-hat-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "frilled-headband",

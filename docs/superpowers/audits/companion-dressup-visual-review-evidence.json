@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-08T16:54:11.999Z",
+  "generatedAt": "2026-07-08T17:05:26.596Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
-  "totalEvidenceItemCount": 34,
+  "totalEvidenceItemCount": 35,
   "contactSheet": "docs/superpowers/audits/companion-dressup-visual-contact-sheet.html",
   "requiredViewports": [
     "1920x1080",
@@ -137,6 +137,36 @@
       "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/source-pixel-extraction-review.json",
       "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-chef-apron-skirt-v003/fit-result.json",
       "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-chef-apron-skirt-v003/photoshop-source-pixel-workbench-validation.json"
+    },
+    {
+      "itemId": "chef-hat",
+      "slot": "headwear",
+      "reviewId": "headwear-chef-hat-headwear-chef-hat-v001-source-pixel-visual-review",
+      "label": "厨娘帽",
+      "finalDecision": "pass",
+      "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
+      "reviewedAt": "2026-07-08T17:05:26.596Z",
+      "contactSheet": "docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/contact-sheet-dark.png",
+      "browserScreenshots": {},
+      "checks": {
+        "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+      },
+      "rejectionReasons": [],
+      "notes": "Source-pixel extraction review: headwear-chef-hat-v001 passed fit, semantic, review, sourcePixelAnchorCoverage, sourcePixelDeletion, and Photoshop 2026 source-pixel validation gates. The layer is copied from outfits/cat-chef same-coordinate source pixels only: chef hat body plus attached black hat band, black bow, and gold heart. Pink hair, cat ears, skin, face, red hair bow, thinking bubble, green check, and confetti/status marks are excluded. Occluded hat areas remain transparent; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden hat completion is used.",
+      "psLayerComparison": null,
+      "photoshopDecisionPath": null,
+      "photoshopFitAfterPath": null,
+      "photoshopProcessedLayerDirectory": null,
+      "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/source-pixel-extraction-batch.json",
+      "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/source-pixel-extraction-review.json",
+      "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/fit-result.json",
+      "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/headwear-chef-hat-v001/photoshop-source-pixel-workbench-validation.json"
     },
     {
       "itemId": "dark-tights-white-socks",
