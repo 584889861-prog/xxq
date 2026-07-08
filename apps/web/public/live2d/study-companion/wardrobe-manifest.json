@@ -864,8 +864,8 @@
       "slot": "legwear",
       "label": "蓝边运动长袜",
       "sourceMode": "production-png",
-      "approvalStatus": "blocked",
-      "approvedForMixAndMatch": false,
+      "approvalStatus": "approved",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "legwear",
@@ -887,8 +887,7 @@
         "retro-gym-sport",
         "retro-gym-shorts",
         "red-gym-shoes"
-      ],
-      "blockedReason": "fit-summary-missing"
+      ]
     },
     {
       "id": "yellow-mismatched-socks",
@@ -1346,18 +1345,25 @@
       "id": "frilled-headband",
       "slot": "headwear",
       "label": "荷叶边发箍",
-      "sourceMode": "imagegen-layer",
-      "approvedForMixAndMatch": false,
+      "sourceMode": "production-png",
+      "approvedForMixAndMatch": true,
       "parts": [
         {
           "id": "headwear",
           "drawOrder": 1100,
           "anchorSetId": "headwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/headwear/frilled-headband/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-{pose}.png",
+          "contentHash": "sha256:2b8cf08323ce174b9c8241932187cbc7b39c5aa787677f9d0f1e8ce6c7e9511e",
+          "poseContentHashes": {
+            "idle": "sha256:86dc1a83925cdff2efbb01356982b5bb0fdc1245a1d15ab5a227e451bc453326",
+            "correct": "sha256:c0a133154055d65b1766f68550823559a5501fe57fac0486c4d93c96a7a03098",
+            "cheer": "sha256:f382e96f64bab139f6ac3bc468cc4bd18f521a5b30774d46e02fd26eb68b5475",
+            "thinking": "sha256:a213234814f09ba8aa38a594ab46d76d603488584f073a2c674894bbbca431ef"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "approved"
     },
     {
       "id": "red-side-bow",

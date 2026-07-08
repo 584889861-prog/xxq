@@ -178,3 +178,21 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/layers/q-companion-correct.png | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-correct.png | sha256:86925e608855c5c9d3a16665de21d5fa911c1eeaa0902c8547eb5628c09f990b |
 | cheer | docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-cheer.png | sha256:e658906e32dc7ce50a87c9006ba2eb183273334481baac8411cef7b3da7e568f |
 | thinking | docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-thinking.png | sha256:492875118051fc953c6d54a371f0f72dcc54d374476757df70a6303c84ec5a9a |
+
+## 2026-07-08T18:18:38.739Z source-pixel headwear/frilled-headband
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/layers/q-companion-idle.png | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-idle.png | sha256:86dc1a83925cdff2efbb01356982b5bb0fdc1245a1d15ab5a227e451bc453326 |
+| correct | docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/layers/q-companion-correct.png | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-correct.png | sha256:c0a133154055d65b1766f68550823559a5501fe57fac0486c4d93c96a7a03098 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-cheer.png | sha256:f382e96f64bab139f6ac3bc468cc4bd18f521a5b30774d46e02fd26eb68b5475 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-thinking.png | sha256:a213234814f09ba8aa38a594ab46d76d603488584f073a2c674894bbbca431ef |
+
+## 2026-07-08T18:21:58.419Z source-pixel legwear/navy-stripe-sport-socks
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/layers/q-companion-idle.png | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-idle.png | sha256:6033d5d030d7c191abfeef27ec3322e87f3ac122e68e1ffa38fa976aa5c686ed |
+| correct | docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/layers/q-companion-correct.png | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-correct.png | sha256:5247e796c8a5ce2bd7b3987ec56f83339257394599abc8ee79fa628472521b20 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-cheer.png | sha256:08df2bf418e5feef61bd4ac489a40a154b0d45bbcec75613d62170571bf9a899 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-thinking.png | sha256:0ceb3babf0b15c1ae36816030078c698ff000f89df6ce3f4be556c92aeb6b4ec |

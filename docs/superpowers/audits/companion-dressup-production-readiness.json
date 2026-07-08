@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-08T18:02:31.781Z",
+  "generatedAt": "2026-07-08T18:24:02.539Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -17,9 +17,11 @@
     "chef-apron-skirt",
     "frilled-skirt",
     "white-sport-socks",
+    "navy-stripe-sport-socks",
     "uwabaki",
     "yellow-cloche",
     "chef-hat",
+    "frilled-headband",
     "oven-mitt"
   ],
   "blockedItemIds": [
@@ -40,7 +42,6 @@
     "white-loose-socks",
     "dark-tights-white-socks",
     "white-short-socks",
-    "navy-stripe-sport-socks",
     "yellow-mismatched-socks",
     "red-socks",
     "white-pantyhose",
@@ -56,7 +57,6 @@
     "frilled-choker",
     "tiny-bracelet",
     "rabbit-hood",
-    "frilled-headband",
     "red-side-bow",
     "scrunchie",
     "hair-flower",
@@ -1192,23 +1192,19 @@
     {
       "itemId": "navy-stripe-sport-socks",
       "slot": "legwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "fit-summary-missing",
-        "visual-review-missing",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "missing",
-      "pixelFitGateStatus": "missing",
-      "fitStatus": "missing",
-      "visualReviewStatus": "missing",
+      "fitGateStatus": "pass",
+      "pixelFitGateStatus": "pass",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1225,9 +1221,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "legwear-navy-stripe-sport-socks-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-idle.png",
@@ -2090,23 +2094,19 @@
     {
       "itemId": "frilled-headband",
       "slot": "headwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -2123,11 +2123,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "headwear-frilled-headband-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "red-side-bow",

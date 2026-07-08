@@ -326,3 +326,27 @@
 | correct | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/headwear/chef-hat/q-companion-thinking.png |
+
+## 2026-07-08T18:19:22.015Z headwear/frilled-headband
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-thinking.png |
+
+## 2026-07-08T18:22:58.160Z legwear/navy-stripe-sport-socks
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-thinking.png |

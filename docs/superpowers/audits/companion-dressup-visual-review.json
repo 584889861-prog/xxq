@@ -2,10 +2,10 @@
   "generatedAt": "2026-07-08T17:05:35.388Z",
   "sourceQueueGeneratedAt": "2026-07-04T20:10:36.185Z",
   "status": "rejected-regenerate",
-  "totalReviewItemCount": 45,
-  "passItemCount": 11,
+  "totalReviewItemCount": 46,
+  "passItemCount": 13,
   "rejectedRegenerateItemCount": 24,
-  "pendingItemCount": 10,
+  "pendingItemCount": 9,
   "productionApprovalAllowed": false,
   "items": [
     {
@@ -264,17 +264,35 @@
     {
       "itemId": "frilled-headband",
       "slot": "headwear",
-      "reviewId": "headwear-frilled-headband-visual-review",
+      "reviewId": "headwear-frilled-headband-source-pixel-v001-visual-review",
       "label": "荷叶边发箍",
-      "reviewer": null,
-      "reviewedAt": null,
-      "evidence": null,
-      "status": "pending",
-      "finalDecision": "pending",
-      "blockers": [
-        "visual-review-evidence-missing"
-      ],
-      "productionApprovalAllowed": false
+      "reviewer": "Codex Source Pixel + Photoshop Workbench",
+      "reviewedAt": "2026-07-09T00:00:00.000Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/contact-sheet.png",
+        "browserScreenshots": {},
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "source-pixel-only: output preserves original white-lolita source pixels at identical coordinates": "pass",
+          "photoshop-source-pixel-validation: Photoshop 2026 workbench confirms no repaint, resize, or coordinate shift": "pass"
+        },
+        "notes": "Approved from headwear-frilled-headband-v001 source-pixel extraction. The layer uses white-lolita source pixels only, with the existing full headband alpha used only as a deletion guide. Contact sheet and Photoshop 2026 source-pixel workbench show no body, face, skin, garment, status icon, repaint, resize, coordinate shift, or CSS repair.",
+        "psLayerComparison": null,
+        "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/headwear-frilled-headband-v001/headwear-frilled-headband-v001/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/headwear-frilled-headband-v001/fit-result.json"
+      },
+      "status": "pass",
+      "finalDecision": "approved-for-production-copy",
+      "blockers": [],
+      "productionApprovalAllowed": true
     },
     {
       "itemId": "frilled-skirt",
@@ -505,6 +523,39 @@
         "thinking:photoshop transform exceeds strict visual tolerance: translate 14.5px x 117.5px."
       ],
       "productionApprovalAllowed": false
+    },
+    {
+      "itemId": "navy-stripe-sport-socks",
+      "slot": "legwear",
+      "reviewId": "legwear-navy-stripe-sport-socks-source-pixel-v001-visual-review",
+      "label": "蓝边运动长袜",
+      "reviewer": "Codex Source Pixel + Photoshop Workbench",
+      "reviewedAt": "2026-07-09T00:00:00.000Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/contact-sheet.png",
+        "browserScreenshots": {},
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg outside sock silhouettes, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "pass",
+          "source-pixel-only: output preserves original retro-gym-sport source pixels at identical coordinates": "pass",
+          "photoshop-source-pixel-validation: Photoshop 2026 workbench confirms no repaint, resize, or coordinate shift": "pass"
+        },
+        "notes": "Approved from legwear-navy-stripe-sport-socks-v001 source-pixel extraction. The current production alpha was used only as a deletion guide; color comes from retro-gym-sport full source at identical coordinates. Contact sheet and Photoshop 2026 source-pixel workbench show no red shoe, hand, accessory, background, status icon, repaint, resize, coordinate shift, or CSS repair.",
+        "psLayerComparison": null,
+        "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-navy-stripe-sport-socks-v001/legwear-navy-stripe-sport-socks-v001/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/fit-result.json"
+      },
+      "status": "pass",
+      "finalDecision": "approved-for-production-copy",
+      "blockers": [],
+      "productionApprovalAllowed": true
     },
     {
       "itemId": "oven-mitt",
