@@ -7,6 +7,7 @@ const RENDERABLE_SOURCE_MODE = 'production-png';
 const RENDERABLE_APPROVAL_STATUS = 'approved';
 const PRODUCTION_LAYER_PATH_PREFIX = '/live2d/study-companion/layers-production/';
 const SOURCE_MATCHED_BASE_REQUIRED_SLOTS: readonly string[] = ['top', 'bottom', 'legwear', 'shoes'];
+const WARDROBE_ASSET_VERSION_QUERY_KEY = 'v';
 
 export type WardrobeSelection = Record<string, string>;
 
@@ -109,8 +110,17 @@ function resolveSourceMatchedBaseImagePath({
   selectedRenderableItems: readonly WardrobeItemDefinition[];
 }): string | undefined {
   const sourceMatchedBaseImagePattern = resolveSourceMatchedBaseImagePattern(selectedRenderableItems);
+  const sourceMatchedBaseImageVersion = createSourceMatchedBaseImageVersion({
+    pose,
+    selectedRenderableItems,
+  });
 
-  return sourceMatchedBaseImagePattern ? resolveWardrobeImagePath(sourceMatchedBaseImagePattern, pose) : undefined;
+  return sourceMatchedBaseImagePattern
+    ? appendWardrobeAssetVersion({
+        imagePath: resolveWardrobeImagePath(sourceMatchedBaseImagePattern, pose),
+        version: sourceMatchedBaseImageVersion,
+      })
+    : undefined;
 }
 
 function resolveSourceMatchedBaseImagePattern(
@@ -143,6 +153,25 @@ function resolveSourceMatchedBaseImagePattern(
   }
 
   return sharedBaseImagePattern;
+}
+
+function createSourceMatchedBaseImageVersion({
+  pose,
+  selectedRenderableItems,
+}: {
+  pose: CompanionPose;
+  selectedRenderableItems: readonly WardrobeItemDefinition[];
+}): string | undefined {
+  const requiredBaseItems = SOURCE_MATCHED_BASE_REQUIRED_SLOTS
+    .map((requiredSlot) => selectedRenderableItems.find((selectedItem) => selectedItem.slot === requiredSlot))
+    .filter((requiredBaseItem): requiredBaseItem is WardrobeItemDefinition => Boolean(requiredBaseItem));
+  const requiredBaseVersions = requiredBaseItems
+    .map((requiredBaseItem) => createWardrobeItemAssetVersion(requiredBaseItem, pose))
+    .filter((requiredBaseVersion): requiredBaseVersion is string => Boolean(requiredBaseVersion));
+
+  return requiredBaseVersions.length === SOURCE_MATCHED_BASE_REQUIRED_SLOTS.length
+    ? requiredBaseVersions.join(':')
+    : undefined;
 }
 
 function createBaseLayer(pose: CompanionPose, baseImagePath: string): WardrobeRenderLayer {
@@ -183,7 +212,10 @@ function createWardrobePartLayer({
     slot,
     role: part.role,
     drawOrder: part.drawOrder,
-    imagePath: resolveWardrobeImagePath(part.imagePattern, pose),
+    imagePath: appendWardrobeAssetVersion({
+      imagePath: resolveWardrobeImagePath(part.imagePattern, pose),
+      version: createWardrobePartAssetVersion(part, pose),
+    }),
   }];
 }
 
@@ -192,4 +224,36 @@ function hasOnlyProductionLayerParts(parts: readonly WardrobePartDefinition[]): 
     parts.length > 0 &&
     parts.every((part) => part.imagePattern?.startsWith(PRODUCTION_LAYER_PATH_PREFIX) === true)
   );
+}
+
+function createWardrobeItemAssetVersion(
+  wardrobeItem: WardrobeItemDefinition,
+  pose: CompanionPose,
+): string | undefined {
+  const itemPartVersions = wardrobeItem.parts
+    .map((part) => createWardrobePartAssetVersion(part, pose))
+    .filter((partVersion): partVersion is string => Boolean(partVersion));
+
+  return itemPartVersions.length > 0 ? itemPartVersions.join(':') : undefined;
+}
+
+function createWardrobePartAssetVersion(
+  part: WardrobePartDefinition,
+  pose: CompanionPose,
+): string | undefined {
+  return part.poseContentHashes?.[pose] ?? part.contentHash;
+}
+
+function appendWardrobeAssetVersion({
+  imagePath,
+  version,
+}: {
+  imagePath: string;
+  version: string | undefined;
+}): string {
+  if (!version) {
+    return imagePath;
+  }
+
+  return `${imagePath}?${WARDROBE_ASSET_VERSION_QUERY_KEY}=${encodeURIComponent(version)}`;
 }

@@ -29,6 +29,7 @@ export type WardrobePartDefinition = {
   alphaCoverage?: number;
   imagePattern?: string;
   contentHash?: string;
+  poseContentHashes?: Partial<Record<CompanionPose, string>>;
   cubismPartName?: string;
 };
 
