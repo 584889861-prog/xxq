@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-08T16:52:17.477Z",
+  "batchId": "bottom-frilled-skirt-v003-generated-source",
+  "itemId": "frilled-skirt",
+  "slot": "bottom",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "sourceVisibleFragmentAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/contact-sheet-dark.png",
+  "semanticChecks": {
+    "noHumanBodyRemnants": "pass",
+    "noTopSlotContamination": "pass",
+    "noLegwearContamination": "pass",
+    "sourcePixelsOnly": "pass",
+    "nativeImagegenSourceFitPass": "pass",
+    "noCssRepair": "pass",
+    "baseNeutralityColorwayAvoidsWhiteBodysuit": "pass"
+  },
+  "blockingFindings": [],
+  "reviewer": "codex-source-pixel-visual-audit",
+  "reviewNotes": "Approved as a regenerated rose-red native imagegen garment-source split. The white v002 skirt was visually cleaner than the original source extraction but failed base-neutrality because the current neutral base contains a white bodysuit/underwear area. v003 uses a rose-red/burgundy skirt source to avoid that white base overlap, then performs same-coordinate delete-only source-pixel extraction. Production copy must preserve these 1024x1024 RGBA source pixels exactly with no CSS repair, no repaint during split, no human body remnants, no top-slot sleeve/bodice fragments, no legwear contamination, no rear collar, and no rear sleeve."
+}

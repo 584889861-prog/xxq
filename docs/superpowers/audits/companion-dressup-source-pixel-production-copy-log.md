@@ -151,3 +151,21 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/layers/q-companion-correct.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-correct.png | sha256:c77a2b0905cdf3800dc09782a306090bfee2613a5740a7f8dff8ab47757e4d7e |
 | cheer | docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-cheer.png | sha256:0ec60f7f034bdd59192e5c1137e95acd2c347eb25bd3428d8a14643eee58b52e |
 | thinking | docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-thinking.png | sha256:1f888f6374bcdf844ac6c46420cab58e08893f5e0cca523e905099d317c0ba5e |
+
+## 2026-07-08T16:46:37.234Z source-pixel bottom/frilled-skirt
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v002-generated-source/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-idle.png | sha256:5eaf24c68818ccb13e22a45dffc3894e5ec7699ea405928c6a52b33c93902f59 |
+| correct | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v002-generated-source/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-correct.png | sha256:498eb0acc054b79f669ebba43f666bb05b368d51514e85086028e7816049fe62 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v002-generated-source/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-cheer.png | sha256:a847ec03fe96130e4c6501b3937ab2c1f68e913fafc68b99281882999ba51c7f |
+| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v002-generated-source/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-thinking.png | sha256:a22b9c4e0af41024dc0003a7f19c3bfae011eacf61eedf0c00f3ebb650feb0a4 |
+
+## 2026-07-08T16:54:27.818Z source-pixel bottom/frilled-skirt
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-idle.png | sha256:ad50d92a375cda43daee951f5bbc598b018c0d37c036bdbf4cf9b72b99c79546 |
+| correct | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-correct.png | sha256:e887396b3fba720006b0f442282ccb107d6f2fe8b8bd7670960c47f84bdc28ba |
+| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-cheer.png | sha256:6398b6f5a8b95cd37e318970e82f4c990dfcaf15388dc9087e33811f43c2975c |
+| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-thinking.png | sha256:3b3e66324943e898c3e874c0712f2237815490f7f9db5c9103bbd25084d9470d |

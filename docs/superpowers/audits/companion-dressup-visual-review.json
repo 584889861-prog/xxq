@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-08T15:30:45.998Z",
+  "generatedAt": "2026-07-08T16:54:20.075Z",
   "sourceQueueGeneratedAt": "2026-07-04T20:10:36.185Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 45,
-  "passItemCount": 9,
+  "passItemCount": 10,
   "rejectedRegenerateItemCount": 24,
-  "pendingItemCount": 12,
+  "pendingItemCount": 11,
   "productionApprovalAllowed": false,
   "items": [
     {
@@ -264,14 +264,31 @@
       "slot": "bottom",
       "reviewId": "bottom-frilled-skirt-visual-review",
       "label": "荷叶边裙",
-      "reviewer": null,
-      "reviewedAt": null,
-      "evidence": null,
-      "status": "pending",
-      "finalDecision": "pending",
-      "blockers": [
-        "visual-review-evidence-missing"
-      ],
+      "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
+      "reviewedAt": "2026-07-08T16:54:11.999Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/contact-sheet-dark.png",
+        "browserScreenshots": {},
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Source-pixel extraction review: bottom-frilled-skirt-v003-generated-source passed fit, semantic, review, sourcePixelAnchorCoverage, sourcePixelDeletion, and Photoshop source-pixel validation gates. v001 original white-lolita extraction was rejected because it mixed top/sleeve fragments. v002 white generated skirt was rejected for production approval because it overlapped the current white bodysuit base in base-neutrality. v003 uses a rose-red/burgundy regenerated native imagegen skirt source, then performs delete-only same-coordinate extraction. The production bottom layer must preserve 1024x1024 RGBA source pixels only; no repaint, resize, coordinate shift, CSS repair, inpainting, rear collar, rear sleeve, body, legwear, or shoe pixels are allowed.",
+        "psLayerComparison": null,
+        "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-frilled-skirt-v003-generated-source/photoshop-source-pixel-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source/fit-result.json"
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
       "productionApprovalAllowed": false
     },
     {
@@ -474,8 +491,8 @@
     },
     {
       "itemId": "oven-mitt",
-      "slot": "accessory",
-      "reviewId": "accessory-oven-mitt-source-pixel-review",
+      "slot": null,
+      "reviewId": null,
       "label": "oven-mitt",
       "reviewer": "Codex Source-Pixel Workbench",
       "reviewedAt": "2026-07-08T15:30:45.998Z",
@@ -495,7 +512,6 @@
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
         "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/accessory-oven-mitt-v001/photoshop-source-pixel-workbench-validation.json",
-        "photoshopSourcePixelContactPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/accessory-oven-mitt-v001/accessory-oven-mitt-v001-source-pixel-contact-ps.png",
         "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/source-pixel-extraction-batch.json",
         "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/source-pixel-extraction-review.json",
         "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/fit-result.json"

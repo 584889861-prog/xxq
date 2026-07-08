@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-frilled-skirt-v003-generated-source",
+  "slot": "bottom",
+  "itemId": "frilled-skirt",
+  "partRole": "native-imagegen-rose-frilled-skirt",
+  "sourcePattern": "docs/superpowers/audits/source-pose-regeneration-candidates/frilled-skirt-v003/layers/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-frilled-skirt-v003-generated-source",
+  "minimumConnectedComponentAlphaPixels": 32,
+  "allowedBBoxes": {
+    "idle": "358,532,665,732",
+    "correct": "363,532,656,728",
+    "cheer": "371,527,715,737",
+    "thinking": "381,532,673,729"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "358,532,665,732"
+    ],
+    "correct": [
+      "363,532,656,728"
+    ],
+    "cheer": [
+      "371,527,715,737"
+    ],
+    "thinking": [
+      "381,532,673,729"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "390,575,635,732"
+    ],
+    "correct": [
+      "388,575,628,728"
+    ],
+    "cheer": [
+      "419,574,676,737"
+    ],
+    "thinking": [
+      "408,575,649,729"
+    ]
+  },
+  "includeRgbRanges": [
+    "source-visible-nontransparent:0,255,0,255,0,255"
+  ],
+  "semanticAllowedSkinLikeRegions": [
+    {
+      "code": "rose-garment-highlight",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "regions": {
+        "idle": "358,532,665,732",
+        "correct": "363,532,656,728",
+        "cheer": "371,527,715,737",
+        "thinking": "381,532,673,729"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noHumanBodyRemnants",
+    "noTopSlotContamination",
+    "noLegwearContamination",
+    "sourcePixelsOnly",
+    "nativeImagegenSourceFitPass",
+    "noCssRepair",
+    "baseNeutralityColorwayAvoidsWhiteBodysuit"
+  ]
+}

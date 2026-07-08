@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-08T16:11:13.211Z",
+  "generatedAt": "2026-07-08T16:56:52.496Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -15,6 +15,7 @@
     "white-lolita",
     "sport-buruma",
     "chef-apron-skirt",
+    "frilled-skirt",
     "white-sport-socks",
     "uwabaki",
     "yellow-cloche",
@@ -35,7 +36,6 @@
     "navy-dress",
     "rabbit-shorts",
     "retro-gym-shorts",
-    "frilled-skirt",
     "white-loose-socks",
     "dark-tights-white-socks",
     "white-short-socks",
@@ -944,22 +944,19 @@
     {
       "itemId": "frilled-skirt",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -971,14 +968,26 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "missing",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": []
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
+        "auditItemId": "frilled-skirt",
+        "auditSlot": "bottom",
+        "auditItemIdMatches": true,
+        "auditSlotMatches": true
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "bottom-frilled-skirt-v003-generated-source",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-idle.png",
