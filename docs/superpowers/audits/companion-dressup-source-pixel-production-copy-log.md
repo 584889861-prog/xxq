@@ -196,3 +196,12 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/layers/q-companion-correct.png | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-correct.png | sha256:5247e796c8a5ce2bd7b3987ec56f83339257394599abc8ee79fa628472521b20 |
 | cheer | docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-cheer.png | sha256:08df2bf418e5feef61bd4ac489a40a154b0d45bbcec75613d62170571bf9a899 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-thinking.png | sha256:0ceb3babf0b15c1ae36816030078c698ff000f89df6ce3f4be556c92aeb6b4ec |
+
+## 2026-07-08T19:05:13.929Z source-pixel bottom/retro-gym-shorts
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-idle.png | sha256:9cd28e6bbcbbfdd70ebf56e1e912bae8fd324de5d0c1a68aca97ad6bb2506496 |
+| correct | docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-correct.png | sha256:d08cd2f3fe84cc1f039c0618a80407c9587f083a8323944007412285d46bcac7 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-cheer.png | sha256:03393e3fc424dcdfea29ab6c4c4b2cf8c64bf3d54e3e37586cf5788a38e11eb8 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-thinking.png | sha256:658134d2d81c024788ce9758839c5e3c80f375e5e1908bd939cbd9ea3997fe93 |

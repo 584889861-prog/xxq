@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-retro-gym-shorts-v005",
+  "slot": "bottom",
+  "itemId": "retro-gym-shorts",
+  "partRole": "retro-gym-navy-shorts-source-visible",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005",
+  "guideAlphaMaskPattern": "docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/guide-alpha-masks/q-companion-{pose}.png",
+  "guideAlphaThreshold": 1,
+  "minimumConnectedComponentAlphaPixels": 24,
+  "allowedBBoxes": {
+    "idle": "375,500,595,642",
+    "correct": "375,500,595,642",
+    "cheer": "375,500,595,637",
+    "thinking": "375,500,595,642"
+  },
+  "includeBBoxes": [
+    "375,500,595,642"
+  ],
+  "keepConnectedBBoxes": {
+    "idle": "425,520,585,625",
+    "correct": "425,520,585,625",
+    "cheer": "425,520,585,625",
+    "thinking": "425,520,585,625"
+  },
+  "includeRgbRanges": [
+    "source-visible-colors:0,255,0,255,0,255"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,95,190,130,215"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "top-slot-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "shirt-white:205,255,205,255,205,255",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "330,500,585,545",
+        "correct": "330,500,585,545",
+        "cheer": "330,500,585,545",
+        "thinking": "330,500,585,545"
+      }
+    },
+    {
+      "code": "leg-skin-contamination",
+      "applicableSlots": [
+        "bottom"
+      ],
+      "rgbRange": "skin:205,255,135,245,105,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "375,620,595,642",
+        "correct": "375,620,595,642",
+        "cheer": "375,615,595,637",
+        "thinking": "375,620,595,642"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noTopSlotContamination",
+    "noLegwearContamination",
+    "noBodyLineArtRemnants",
+    "sourcePixelsOnly",
+    "noCssRepair"
+  ]
+}

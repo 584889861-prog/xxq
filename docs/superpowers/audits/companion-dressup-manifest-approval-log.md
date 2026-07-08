@@ -350,3 +350,15 @@
 | correct | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-thinking.png |
+
+## 2026-07-08T19:34:07.806Z bottom/retro-gym-shorts
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-thinking.png |
