@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-08T14:34:00.000Z",
+  "batchId": "top-school-q-v022",
+  "itemId": "school-q",
+  "slot": "top",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "sourceVisibleFragmentAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v022/contact-sheet.png",
+  "darkContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v022/contact-sheet-dark.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noNonTargetSlotContamination": "pass",
+    "frontFacingTop": "pass",
+    "noBackNecklineVisible": "pass",
+    "noRearSleeveOpeningVisible": "pass"
+  },
+  "blockingFindings": [],
+  "reviewer": "codex-source-pixel-audit",
+  "reviewNotes": "Approved after replacing the compressed school-q source poses with regenerated full-character source art and retrying cheer until the template left-shoulder anchor was covered by source-visible shirt pixels. Layers contain source pixels only, with no CSS repair, no body/skin/hair contamination, and no impossible rear collar or rear sleeve structure."
+}

@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-school-q-v022",
+  "slot": "top",
+  "itemId": "school-q",
+  "partRole": "school-gym-shirt",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/top-school-q-v022",
+  "minimumConnectedComponentAlphaPixels": 32,
+  "allowedBBoxes": {
+    "idle": "320,280,705,595",
+    "correct": "330,280,710,595",
+    "cheer": "300,255,760,590",
+    "thinking": "350,285,700,590"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "350,320,665,560",
+      "320,395,440,545",
+      "585,395,705,545"
+    ],
+    "correct": [
+      "360,315,675,560",
+      "330,330,470,520",
+      "610,390,710,550"
+    ],
+    "cheer": [
+      "380,300,690,560",
+      "355,255,520,410",
+      "625,390,760,550"
+    ],
+    "thinking": [
+      "375,315,675,560",
+      "350,330,500,520",
+      "610,390,700,550"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "300,60,730,330",
+      "345,540,700,690"
+    ],
+    "correct": [
+      "300,60,735,330",
+      "345,540,705,690"
+    ],
+    "cheer": [
+      "300,60,760,290",
+      "345,540,735,690"
+    ],
+    "thinking": [
+      "330,60,700,330",
+      "350,540,700,690"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "410,350,620,540",
+      "350,420,430,520",
+      "610,420,690,520"
+    ],
+    "correct": [
+      "410,350,625,540",
+      "355,355,455,500",
+      "630,420,700,530"
+    ],
+    "cheer": [
+      "415,340,640,540",
+      "390,285,500,390",
+      "650,420,735,530"
+    ],
+    "thinking": [
+      "410,350,635,540",
+      "380,355,485,500",
+      "625,420,690,530"
+    ]
+  },
+  "includeRgbRanges": [
+    "school-shirt-white:214,255,205,255,198,255",
+    "school-shirt-shadow:170,255,150,235,150,230",
+    "school-trim-red:120,255,0,125,0,130",
+    "school-trim-dark-red:70,180,0,95,0,100",
+    "shirt-line-soft-gray:100,215,95,210,95,210"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,80,205,110,235"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "idle-neck-skin:205,255,135,245,105,235@410,300,590,370",
+    "idle-left-arm-skin:205,255,135,245,105,235@300,420,445,590",
+    "idle-right-arm-skin:205,255,135,245,105,235@580,420,725,590",
+    "correct-face-neck-skin:205,255,135,245,105,235@400,300,590,370",
+    "correct-raised-arm-skin:205,255,135,245,105,235@330,320,470,530",
+    "correct-right-arm-skin:205,255,135,245,105,235@610,420,730,590",
+    "cheer-neck-skin:205,255,135,245,105,235@405,285,610,365",
+    "cheer-raised-arm-skin:205,255,135,245,105,235@300,150,520,370",
+    "cheer-right-arm-skin:205,255,135,245,105,235@625,420,770,590",
+    "thinking-face-neck-hand-skin:205,255,135,245,105,235@350,280,610,460",
+    "thinking-right-arm-skin:205,255,135,245,105,235@610,420,710,590",
+    "idle-shorts-red:125,255,0,125,0,130@360,520,675,700",
+    "correct-shorts-red:125,255,0,125,0,130@360,520,690,700",
+    "cheer-shorts-red:125,255,0,125,0,130@350,520,730,700",
+    "thinking-shorts-red:125,255,0,125,0,130@360,520,700,700"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "pink-hair-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "pink-contamination:210,255,80,205,110,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "300,60,730,360",
+        "correct": "300,60,735,360",
+        "cheer": "300,60,760,330",
+        "thinking": "330,60,700,360"
+      }
+    },
+    {
+      "code": "bottom-slot-red-shorts-contamination",
+      "applicableSlots": [
+        "top"
+      ],
+      "rgbRange": "shorts-red:125,255,0,125,0,130",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "350,520,700,700",
+        "correct": "350,520,705,700",
+        "cheer": "345,520,735,700",
+        "thinking": "350,520,700,700"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "noSkinRemnants",
+    "noNonTargetSlotContamination",
+    "frontFacingTop",
+    "noBackNecklineVisible",
+    "noRearSleeveOpeningVisible"
+  ]
+}
