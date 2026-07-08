@@ -79,3 +79,57 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v019/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png | sha256:f34ed3a5caa9e400f9131293c9d9a862fbd5de86e6c3e34b6b48b5c9648fde4e |
 | cheer | docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v019/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png | sha256:e31ca2d54449d2c4a9129b9213495d7d027c0b688189c6099a2ebb5c243cf4c7 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v019/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png | sha256:5b547409365066af363d5352c079eb9084c45ff84a1cf4885839e5561021f4a3 |
+
+## 2026-07-08T12:56:02.635Z source-pixel top/school-q
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/top-school-q-v021/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png | sha256:0e5e8a978ca49ad99801e827254c73a2bcd9eca89f07d83c151c47e427a68763 |
+| correct | docs/superpowers/audits/source-pixel-extractions/top-school-q-v021/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png | sha256:c611856301e8cefcb8167bcbe35e34cf5ba1fad78d4510a4c1fb32208e0aaf05 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/top-school-q-v021/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png | sha256:9a5dd225efc78c0d1c9b9c10dcf5f8fca85189e25123c1272c5fe985c23af553 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/top-school-q-v021/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png | sha256:bd3d9598e8d386dec0e8116a8d26b1c56a4c180738ff0704c40d93a166a6f40b |
+
+## 2026-07-08T12:56:02.860Z source-pixel bottom/sport-buruma
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v021/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png | sha256:35649246ec09cd35b4b1d8ae7c9e9f8ffeb6c341c8bc5dca6f20e6c2b6ad2520 |
+| correct | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v021/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:cf6b7fc8e9d7411df7665c95f7ab1a128d9aa769be5a9401564e19fbadf0b401 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v021/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:ebef83616499d90111e784b42470d5360afe2894cd6f3be3fba95570ec31c4c1 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v021/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:5389bcb21f123820ebcaa5d9c52493877e12b9d5345e3e8b4ed5b799c93ccb1a |
+
+## 2026-07-08T12:56:03.163Z source-pixel legwear/white-sport-socks
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v021/layers/q-companion-idle.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png | sha256:f4f7c2b66b6171cf99218d3ff05f73c9a5cbaac4708c969932cb7bf0153d0cef |
+| correct | docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v021/layers/q-companion-correct.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png | sha256:d42fc36e961693c7ebdd5d475e97c9b1f38ce073db36d8aac4e3861162c16880 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v021/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png | sha256:4e4c99c7b6b7c9c7b68da14c5cfce7268edb678f489b145d3a552c7e9c00ea5f |
+| thinking | docs/superpowers/audits/source-pixel-extractions/legwear-white-sport-socks-v021/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png | sha256:1a6c79942f6e2219f2de1ac789817b301e0c492005d35c298cdd19d06d64f362 |
+
+## 2026-07-08T12:56:05.149Z source-pixel shoes/uwabaki
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v021/layers/q-companion-idle.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png | sha256:842c3d16ab52230ba69c87af1af707811427f5f98fef7911c66341b91d9c54b5 |
+| correct | docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v021/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png | sha256:6eeae31494396aeb8261cf2c5e84d4d13159f31b1d70a015093b8a9c146fc3d2 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v021/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png | sha256:701f5b4854f9853605027b651483110d639c36746851cef9167d21e1e99b3ff5 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v021/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png | sha256:69ed82f3755125dd50deb0b586f3b80b206b5a214a3b6b640017e1c2b9dcc03f |
+
+## 2026-07-08T13:08:24.706Z source-pixel bottom/sport-buruma
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v022/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png | sha256:35649246ec09cd35b4b1d8ae7c9e9f8ffeb6c341c8bc5dca6f20e6c2b6ad2520 |
+| correct | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v022/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:cf6b7fc8e9d7411df7665c95f7ab1a128d9aa769be5a9401564e19fbadf0b401 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v022/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:93fa22f84009e8b07c0d15d60d2c9fd3684e5ae5a58481b756eb8e1a76fd365a |
+| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v022/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:5389bcb21f123820ebcaa5d9c52493877e12b9d5345e3e8b4ed5b799c93ccb1a |
+
+## 2026-07-08T13:11:33.598Z source-pixel bottom/sport-buruma
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png | sha256:84e7e064e503d8affffdad6aa8c09613c887ab02f84684198a255b0b0e805324 |
+| correct | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:276f81e17250b596c440840ce71cd8c740e003ccd01be46729f2801a5f2d06ad |
+| cheer | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:fdaf635493c857f6f2dda5f2ed9bcf0935344ac4a4362c32d2e5691a0bbfdaa4 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:abb273f791ef9cfa8ea54438c4001ed11720689ff8b3ebe7d6e32362f77908ba |
