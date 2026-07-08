@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-07T12:44:23.557Z",
+  "generatedAt": "2026-07-08T02:20:55.471Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -113,12 +113,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -297,6 +298,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "imagegen-candidate-failed-hard-gate:cheer",
         "imagegen-candidate-semantic-rejected:cheer",
         "imagegen-candidate-source-pixel-mismatch:cheer",
@@ -323,8 +325,8 @@
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -414,12 +416,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -459,12 +462,13 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-pending"
+        "visual-review-pending",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -605,12 +609,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -651,12 +656,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -840,12 +846,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -936,12 +943,13 @@
       "readyForProductionApproval": false,
       "nextState": "visually-reviewed-required",
       "blockers": [
-        "visual-review-pending"
+        "visual-review-pending",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -981,12 +989,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1174,12 +1183,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -1261,12 +1271,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1307,12 +1318,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "source-pixel-extraction-rejected-regenerate:legwear-white-pantyhose-v001"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1361,12 +1373,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "source-pixel-extraction-rejected-regenerate:shoes-pink-sneakers-v002"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1558,12 +1571,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -1603,12 +1617,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1695,12 +1710,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "source-pixel-extraction-rejected-regenerate:shoes-black-mary-janes-v001"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -2098,12 +2114,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "base-neutrality-failed:idle,correct,cheer,thinking"
+        "base-neutrality-failed:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -2291,12 +2308,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",

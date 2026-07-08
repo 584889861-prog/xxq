@@ -69,6 +69,13 @@ const DEFAULT_OUTPUT_PATH = path.join(
   'audits',
   'companion-dressup-production-readiness.json',
 );
+const DEFAULT_CURRENT_OUTPUT_PATH = path.join(
+  PROJECT_ROOT,
+  'docs',
+  'superpowers',
+  'audits',
+  'companion-dressup-production-readiness-current.json',
+);
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
@@ -160,6 +167,14 @@ export function createCompanionProductionReadinessReport({
     blockedItemIds: items.filter((item) => !item.readyForProductionApproval).map((item) => item.itemId),
     items,
   };
+}
+
+export function createProductionReadinessOutputPaths({ outputPath } = {}) {
+  if (outputPath) {
+    return [resolveProjectPath(outputPath)];
+  }
+
+  return [DEFAULT_OUTPUT_PATH, DEFAULT_CURRENT_OUTPUT_PATH].map((defaultOutputPath) => resolveProjectPath(defaultOutputPath));
 }
 
 export function createProductionReadinessGateResult(report) {
@@ -1084,10 +1099,12 @@ async function runCli() {
     cleanBaseNativeExecution,
     cleanBaseCandidateGate,
   });
-  const outputPath = resolveProjectPath(cliOptions.outputPath ?? DEFAULT_OUTPUT_PATH);
+  const outputPaths = createProductionReadinessOutputPaths({ outputPath: cliOptions.outputPath });
 
-  await mkdir(path.dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  for (const outputPath of outputPaths) {
+    await mkdir(path.dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  }
   const productionReadinessGateResult = cliOptions.requireAllReady
     ? createProductionReadinessGateResult(report)
     : null;
@@ -1102,7 +1119,10 @@ async function runCli() {
           productionReadinessGateBlockers: productionReadinessGateResult.blockers,
         }
       : {}),
-    outputPath: normalizeProjectRelativePath(outputPath),
+    outputPath: normalizeProjectRelativePath(outputPaths[0]),
+    ...(outputPaths.length > 1
+      ? { syncedOutputPaths: outputPaths.slice(1).map((outputPath) => normalizeProjectRelativePath(outputPath)) }
+      : {}),
   }, null, 2));
   process.exitCode = productionReadinessGateResult?.exitCode ?? SUCCESS_EXIT_CODE;
 }

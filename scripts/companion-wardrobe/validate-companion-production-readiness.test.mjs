@@ -3,11 +3,30 @@ import assert from 'node:assert/strict';
 
 import {
   createCompanionProductionReadinessReport,
+  createProductionReadinessOutputPaths,
   createProductionReadinessGateResult,
   validateProductionReadinessItem,
 } from './validate-companion-production-readiness.mjs';
 
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
+
+test('writes both canonical and current readiness reports by default', () => {
+  const outputPaths = createProductionReadinessOutputPaths()
+    .map((outputPath) => outputPath.replaceAll('\\', '/'));
+
+  assert.equal(outputPaths.length, 2);
+  assert.equal(outputPaths.some((outputPath) => outputPath.endsWith('/docs/superpowers/audits/companion-dressup-production-readiness.json')), true);
+  assert.equal(outputPaths.some((outputPath) => outputPath.endsWith('/docs/superpowers/audits/companion-dressup-production-readiness-current.json')), true);
+});
+
+test('writes only the requested readiness report for explicit output paths', () => {
+  const outputPaths = createProductionReadinessOutputPaths({
+    outputPath: 'tmp/companion-readiness-current.json',
+  });
+
+  assert.equal(outputPaths.length, 1);
+  assert.match(outputPaths[0].replaceAll('\\', '/'), /\/tmp\/companion-readiness-current\.json$/u);
+});
 
 test('blocks retry items even when other evidence is present', () => {
   const result = validateProductionReadinessItem({
