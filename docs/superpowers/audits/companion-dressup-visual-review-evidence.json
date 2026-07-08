@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-07T11:58:00.000000+00:00",
+  "generatedAt": "2026-07-08T21:59:00.000Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
-  "totalEvidenceItemCount": 32,
+  "totalEvidenceItemCount": 33,
   "contactSheet": "docs/superpowers/audits/companion-dressup-visual-contact-sheet.html",
   "requiredViewports": [
     "1920x1080",
@@ -1008,6 +1008,36 @@
       "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v019/fit-result.json",
       "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-uwabaki-v019/photoshop-source-pixel-workbench-validation.json",
       "runtimeCompositeReportPath": "docs/superpowers/audits/runtime-composites/school-q-v019/school-q-v019-runtime-composite-report.json"
+    },
+    {
+      "itemId": "white-lolita",
+      "slot": "top",
+      "reviewId": "top-white-lolita-top-white-lolita-v003-source-pixel-visual-review",
+      "label": "白色洛丽塔",
+      "finalDecision": "pass",
+      "reviewer": "Codex Source-Pixel Workbench",
+      "reviewedAt": "2026-07-08T21:59:00.000Z",
+      "contactSheet": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/contact-sheet.png",
+      "browserScreenshots": {},
+      "checks": {
+        "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass"
+      },
+      "rejectionReasons": [],
+      "notes": "Source-pixel extraction review: top-white-lolita-v003 passed fit, semantic, review, sourcePixelAnchorCoverage, and sourcePixelDeletion gates. The production top layer uses same-coordinate source pixels from outfits/white-lolita only; guide alpha masks only constrain deletion and never supply color. No repaint, resize, coordinate shift, CSS repair, inpainting, or hidden rear garment inference is used. Full white-lolita outfit approval remains separate because frilled-skirt/white-pantyhose/black-mary-janes and base-visible still require their own current source-pixel/composite gates.",
+      "psLayerComparison": null,
+      "photoshopDecisionPath": null,
+      "photoshopFitAfterPath": null,
+      "photoshopProcessedLayerDirectory": null,
+      "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/source-pixel-extraction-batch.json",
+      "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/source-pixel-extraction-review.json",
+      "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/fit-result.json",
+      "photoshopSourcePixelValidationPath": "docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/contact-sheet.png"
     }
   ],
   "importedPhotoshopDecisionCount": 20,

@@ -278,3 +278,15 @@
 | correct | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png |
+
+## 2026-07-08T13:44:35.771Z top/white-lolita
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/white-lolita/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/white-lolita/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/white-lolita/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/white-lolita/q-companion-thinking.png |

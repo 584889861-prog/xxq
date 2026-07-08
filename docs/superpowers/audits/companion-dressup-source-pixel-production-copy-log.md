@@ -133,3 +133,12 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:276f81e17250b596c440840ce71cd8c740e003ccd01be46729f2801a5f2d06ad |
 | cheer | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:fdaf635493c857f6f2dda5f2ed9bcf0935344ac4a4362c32d2e5691a0bbfdaa4 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/bottom-sport-buruma-v023/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:abb273f791ef9cfa8ea54438c4001ed11720689ff8b3ebe7d6e32362f77908ba |
+
+## 2026-07-08T13:42:25.858Z source-pixel top/white-lolita
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/white-lolita/q-companion-idle.png | sha256:78e5676609ef691f308d1a7943e5ec6cde08a564436d3dc3bdbb31977a57cd6b |
+| correct | docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/white-lolita/q-companion-correct.png | sha256:5d8766abc427a2619c060852a84709c3f6cb879f0d6680507a81215008fcf955 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/white-lolita/q-companion-cheer.png | sha256:bebdbfb290febcbba14b7d62ad067bcd7225fae18dd5e62509bab826a60ccf73 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/white-lolita/q-companion-thinking.png | sha256:bfc787df31d588841bcc28781c7da93fce77daa27167ebf6f2857cd64f7bcd7a |
