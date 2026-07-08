@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "batchId": "accessory-oven-mitt-v001",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/contact-sheet.png",
+  "semanticChecks": {
+    "sourcePixelsOnly": "pass",
+    "noSkinRemnants": "pass",
+    "noCakeOrPlateRemnants": "pass",
+    "noApronOrLegwearContamination": "pass",
+    "bothVisibleMittsPreserved": "pass",
+    "noNonTargetSlotContamination": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only from cat-chef full outfit source; no repaint, resize, coordinate shift, CSS repair, inpainting, garment completion, or non-source color fill",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/contact-sheet.png",
+    "visualDecision": "contact sheet shows only the two source-visible yellow oven mitts per pose; cake, plate, apron, socks, shoes, skin, hair, and outfit body pixels are transparent"
+  },
+  "blockingFindings": []
+}

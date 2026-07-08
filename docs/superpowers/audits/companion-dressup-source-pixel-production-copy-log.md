@@ -142,3 +142,12 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/white-lolita/q-companion-correct.png | sha256:5d8766abc427a2619c060852a84709c3f6cb879f0d6680507a81215008fcf955 |
 | cheer | docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/white-lolita/q-companion-cheer.png | sha256:bebdbfb290febcbba14b7d62ad067bcd7225fae18dd5e62509bab826a60ccf73 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/top-white-lolita-v003/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/white-lolita/q-companion-thinking.png | sha256:bfc787df31d588841bcc28781c7da93fce77daa27167ebf6f2857cd64f7bcd7a |
+
+## 2026-07-08T15:27:08.303Z source-pixel accessory/oven-mitt
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/layers/q-companion-idle.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-idle.png | sha256:efac7e3c099d0af5a6e366dc31f7f0e235d3e05f7e36b311a6424207766f3109 |
+| correct | docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/layers/q-companion-correct.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-correct.png | sha256:c77a2b0905cdf3800dc09782a306090bfee2613a5740a7f8dff8ab47757e4d7e |
+| cheer | docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-cheer.png | sha256:0ec60f7f034bdd59192e5c1137e95acd2c347eb25bd3428d8a14643eee58b52e |
+| thinking | docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-thinking.png | sha256:1f888f6374bcdf844ac6c46420cab58e08893f5e0cca523e905099d317c0ba5e |

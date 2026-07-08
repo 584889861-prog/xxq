@@ -290,3 +290,15 @@
 | correct | /live2d/study-companion/layers-production/top/white-lolita/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/top/white-lolita/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/top/white-lolita/q-companion-thinking.png |
+
+## 2026-07-08T15:31:20.883Z accessory/oven-mitt
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-thinking.png |

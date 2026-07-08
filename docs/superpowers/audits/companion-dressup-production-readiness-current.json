@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-08T15:14:02.633Z",
+  "generatedAt": "2026-07-08T15:33:17.774Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -17,7 +17,8 @@
     "chef-apron-skirt",
     "white-sport-socks",
     "uwabaki",
-    "yellow-cloche"
+    "yellow-cloche",
+    "oven-mitt"
   ],
   "blockedItemIds": [
     "golden-placeholder-top",
@@ -60,8 +61,7 @@
     "scrunchie",
     "hair-flower",
     "school-bag",
-    "hoodie-school-bag",
-    "oven-mitt"
+    "hoodie-school-bag"
   ],
   "items": [
     {
@@ -2355,22 +2355,19 @@
     {
       "itemId": "oven-mitt",
       "slot": "accessory",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -2387,9 +2384,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "accessory-oven-mitt-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-idle.png",
