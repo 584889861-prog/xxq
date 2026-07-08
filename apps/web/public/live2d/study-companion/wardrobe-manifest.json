@@ -314,17 +314,17 @@
           "anchorSetId": "top-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/top/school-q/q-companion-{pose}.png",
-          "contentHash": "sha256:ae220f8d5e15bb554f85953906098aaa85a79e74a92595d6085cd7e4c56f6287",
+          "contentHash": "sha256:ae36b71565b937abe3def3f89e7e728666d424e31d6098f1be2ed4bebb8ebea5",
           "poseContentHashes": {
-            "idle": "sha256:767ba8b4b0ecd32afb2003603460a43aa7267bf335ddb0249564284890d01eb0",
-            "correct": "sha256:c9bd1ce292ff492a383037a859a4cd2263d12d6f6f8a3f0255a5f212fa1532db",
-            "cheer": "sha256:637f6a9ef3caea955ca1233e92a19d4e52b4e060a964cc707778809df16b5a0e",
-            "thinking": "sha256:817e8ed29e3161caaa064d7352d4590e145ec6c74cfc4fe89a85b913d8ccc041"
+            "idle": "sha256:5d8091bfe1bfe3e3073d99b6a3f3999a2425d0f7a17a009dedad99b98fcfdee4",
+            "correct": "sha256:582cacea1691b3f54d178d4bec21e750a947d7d2673765b7bd9cde0048e3c2af",
+            "cheer": "sha256:7c8def6dbfafd5c711515c8a2ec1da5ae69eca0a7e149251003749b539819b64",
+            "thinking": "sha256:ed78a4662971e696deef0d9aba9b2d1a634fcf29e5ea10a8a33661fbfcbd3368"
           }
         }
       ],
       "approvalStatus": "approved",
-      "qualityGateNotes": "Regenerated on 2026-07-08 from built-in imagegen school PE source poses v006 after deleting the compressed school-q source images. Cheer was retried until shoulder and foot anchors matched; top, bottom, legwear, and shoes use source-pixel production layers from the regenerated source, with base-visible rebuilt from the same source-minus-layer pixels.",
+      "qualityGateNotes": "Regenerated on 2026-07-08 from built-in imagegen school PE source poses v010 after deleting the previous school-q source images. Four normalized 1024x1024 poses passed visual ratio review; top, bottom, legwear, and shoes were rebuilt as same-coordinate source-pixel layers with 0 recomposition mismatch, 0 layer overlap, and 0 non-source pixels. Photoshop 2026 source-pixel workbench passed for top-school-q-v010, bottom-sport-buruma-v010, legwear-white-sport-socks-v010, and shoes-uwabaki-v010. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v010, docs/superpowers/audits/source-pixel-extractions/school-q-v010-fullsplit, docs/superpowers/audits/photoshop-source-pixel-workbench/*-v010.",
       "baseImagePattern": "/live2d/study-companion/base-visible/school-q/q-companion-base-visible-{pose}.png",
       "requires": [
         "sport-buruma",
@@ -652,12 +652,12 @@
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png",
-          "contentHash": "sha256:0eec1e7abeb60b22e1a603be7dce4d2a12752f7201f223775ee84c23c0c68eb6",
+          "contentHash": "sha256:e9beca5d4b673e332cb5d5f931ec3524904f56014b0d65681c78f3fae05bda65",
           "poseContentHashes": {
-            "idle": "sha256:a7181eafa8c480729176c2126b987f099c17401fe8d858269e0942f356bf006a",
-            "correct": "sha256:223676a5158e128b1fe0abd30ed7327be14cf9d31a0971477780fa95afa12928",
-            "cheer": "sha256:3c810d2a0ad02d11ab1cc91b66bb823636fe6e19d3afff654bc981a14db32ec9",
-            "thinking": "sha256:4042ba3b101e3471eec391ea711491865e8389c81c39ad74e8e125cc4f0d8e89"
+            "idle": "sha256:5c540754a05023ae69d5b1c980859f41f97fe992124440e82c2140486c5eb21d",
+            "correct": "sha256:6ee497be334ed1cfc7e3f5e1f65f23a14e76b55dc0b1984e787f4059f85e697c",
+            "cheer": "sha256:683d55540e11cb55601da865cff946d62fe5e209753e3e28ef021b9ac6bc7b83",
+            "thinking": "sha256:e35afaa3830466fd3597b3d0a8d6f8de5195ad97bd034d3267b38553d1f73999"
           }
         }
       ],
@@ -842,12 +842,12 @@
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-{pose}.png",
-          "contentHash": "sha256:87ed19d293f3cc9be3ded934b170164152f3e078ad594b641cb865488c5f10d2",
+          "contentHash": "sha256:c3c15611d68a3ef45801ab8ddf668bb79d3e0619fcca57836605ccc9119ae36a",
           "poseContentHashes": {
-            "idle": "sha256:7fd34001d3e6660d80aac5573601abce54be6639bb996271c5c2297d4389e6e8",
-            "correct": "sha256:049cb5bdca519c68a36b8f86b3c628e2c3ea81a9587c0261b3d27df7a9ca2d7b",
-            "cheer": "sha256:977df9e2e233d293b536d522943143a612621da564f45799109270dce0dcc74f",
-            "thinking": "sha256:55a8421176d953a2c70d7800836eecb582e91808eb6abd4b2f09e292df013d5c"
+            "idle": "sha256:bcfd6fd552cd2905632b3999d937ac4e4a9c664f64bd6162977a8dedd4613de0",
+            "correct": "sha256:5966595d2134c0fa9aac79d654e7041c0cd8a98db6c7c9632b1cfc9fc6c91063",
+            "cheer": "sha256:fca647b053f3e774cbc3c2a80cf9ae02202c53d3d06f6c3cdc5f88b6f0797ffc",
+            "thinking": "sha256:9fe8fb4a05709c65a9ef7f4418964f77f6015072ecb5e94a66626937bdc10921"
           }
         }
       ],
@@ -1063,12 +1063,12 @@
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-{pose}.png",
-          "contentHash": "sha256:a8cbc76805f5449a3bdb8f56eaf4d705fafc4f02265bb891cb23e092da3cd0c0",
+          "contentHash": "sha256:6e61727c27b83099d9440b8a4554720a2dbf7321b593d329537a77be3ba6c413",
           "poseContentHashes": {
-            "idle": "sha256:1bb061549085b70487df4c4f81895650e88453bb6fdbe10e2b3b74e9755bc8b6",
-            "correct": "sha256:2ecdda81a3d74207ae976a53041a4bad90898bf72c1d6c266753db975cd1a30c",
-            "cheer": "sha256:45a0a059860ddc40b874d957caba0b5e2c82379c71507cc8fd06543337fcd063",
-            "thinking": "sha256:4f82d36299bd4bd14cb47d1c8b561fd05e9e787f728a2d33cdfe5fc0e1f68782"
+            "idle": "sha256:548c8c6b1ac9636e97f5bfca3e6546390097a644c14e331191679fe76d10c3c7",
+            "correct": "sha256:abe51e8ed0b26c50fa41ae6b40bad0535df44fa22dd16edc6970386febf53bdd",
+            "cheer": "sha256:21419f7763678de75c91d776a10c32f0c4d00917dac11479b201f348a4839f9d",
+            "thinking": "sha256:c5c55b9ae1069e4ba38c364bdd9b33a158da5b7813d5578e6243485748890098"
           }
         }
       ],
