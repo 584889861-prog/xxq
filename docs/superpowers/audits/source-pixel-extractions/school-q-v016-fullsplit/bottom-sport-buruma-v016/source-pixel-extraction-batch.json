@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-08T17:31:17.921Z",
+  "batchId": "bottom-sport-buruma-v016",
+  "slot": "bottom",
+  "itemId": "sport-buruma",
+  "partRole": "red-sport-buruma",
+  "status": "pass",
+  "poseCount": 4,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-thinking.json"
+  },
+  "reviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/source-pixel-extraction-review.json",
+  "sourcePixelPreserving": true,
+  "productionCopyAllowed": true,
+  "fitResult": {
+    "status": "pass",
+    "visibleBBoxes": {
+      "idle": {
+        "minX": 412,
+        "minY": 545,
+        "maxX": 610,
+        "maxY": 621
+      },
+      "correct": {
+        "minX": 390,
+        "minY": 545,
+        "maxX": 579,
+        "maxY": 604
+      },
+      "cheer": {
+        "minX": 433,
+        "minY": 545,
+        "maxX": 628,
+        "maxY": 617
+      },
+      "thinking": {
+        "minX": 401,
+        "minY": 545,
+        "maxX": 596,
+        "maxY": 637
+      }
+    },
+    "visibleAlphaPixels": {
+      "idle": 12151,
+      "correct": 9372,
+      "cheer": 11697,
+      "thinking": 12491
+    }
+  },
+  "semanticGate": {
+    "status": "pass",
+    "checks": {
+      "visualRatioReview": "pass",
+      "alphaChromaResidue": "pass",
+      "noCssRepair": "pass",
+      "sourcePixelsOnly": "pass",
+      "noGeneratedLayerPixels": "pass",
+      "noVisibleBackCollarOrBackSleeve": "pass",
+      "targetSlotOnly": "pass"
+    }
+  },
+  "reviewGate": {
+    "status": "pass",
+    "productionCopyAllowed": true,
+    "decision": {
+      "status": "approved-for-production-copy",
+      "reason": "school-q source image was regenerated with corrected proportions; visible green chroma remnants were removed; layer keeps only same-coordinate source pixels and removes non-target body/person pixels."
+    }
+  },
+  "sourcePixelDeletionGate": {
+    "status": "pass",
+    "mismatchedPixelCount": 0,
+    "visibleWhereSourceTransparentPixelCount": 0,
+    "matchReports": {
+      "idle": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-idle-source-pixel-match.json",
+      "correct": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-correct-source-pixel-match.json",
+      "cheer": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-cheer-source-pixel-match.json",
+      "thinking": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/bottom-sport-buruma-v016/reports/q-companion-thinking-source-pixel-match.json"
+    }
+  },
+  "sourcePixelAnchorCoverageGate": {
+    "status": "pass",
+    "missingAnchorCount": 0
+  },
+  "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v016-fullsplit/school-q-v016-fullsplit-contact.png"
+}
