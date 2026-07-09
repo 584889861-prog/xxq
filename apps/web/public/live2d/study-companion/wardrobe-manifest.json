@@ -63,11 +63,11 @@
       },
       "footLeft": {
         "x": 470,
-        "y": 923
+        "y": 952
       },
       "footRight": {
         "x": 552,
-        "y": 924
+        "y": 952
       }
     },
     "correct": {
@@ -117,15 +117,15 @@
       },
       "ankleRight": {
         "x": 543,
-        "y": 885
+        "y": 834
       },
       "footLeft": {
         "x": 475,
-        "y": 924
+        "y": 952
       },
       "footRight": {
         "x": 543,
-        "y": 920
+        "y": 880
       }
     },
     "cheer": {
@@ -179,7 +179,7 @@
       },
       "footLeft": {
         "x": 483,
-        "y": 922
+        "y": 952
       },
       "footRight": {
         "x": 627,
@@ -237,11 +237,11 @@
       },
       "footLeft": {
         "x": 493,
-        "y": 923
+        "y": 952
       },
       "footRight": {
         "x": 560,
-        "y": 911
+        "y": 952
       }
     }
   },
@@ -314,17 +314,17 @@
           "anchorSetId": "top-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/top/school-q/q-companion-{pose}.png",
-          "contentHash": "sha256:b3e5531fb87c9b7aff723d1042450439d2398ff3f29fd181ae050ee2335ab18e",
+          "contentHash": "sha256:3e2b737cf3130b87a2033ca73e2e2c9b77e8c882fd446ff1ab781d95e2567c83",
           "poseContentHashes": {
-            "idle": "sha256:6bbc0c1dfd879ed8af1b259e02cd40a9bb21d08cfd9248152724e1ac78137cf6",
-            "correct": "sha256:3e272bab858cb8a73e6e306f1b4790b7c0fa3f9015b5b8da4a856d459d0e7b64",
-            "cheer": "sha256:3349fe952d303474c6f4338a54e536325ae3dd5676ae2019d524c782a6443a97",
-            "thinking": "sha256:f2813df9692b693f2273a7b12ed44df79ba43fc56bff5225e772f18d3d25ead9"
+            "idle": "sha256:0658936a837dca3e46d8c003020983a5ca918aea7f72eaefec3a18c9e66ed671",
+            "correct": "sha256:f168f603177b6d4a4e6acd5e5d4305fb83ae2549ea850ca60a773ff45175d41c",
+            "cheer": "sha256:897aa89a021995c3a0938db4d79c37a4fa156511b2abc4123fc69806c0076af2",
+            "thinking": "sha256:7a323254732e64e11c95d8d45117819ea90ef8ba3857eb4348bca420de9c6329"
           }
         }
       ],
       "approvalStatus": "approved",
-      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v030 after deleting and replacing the prior school-q source PNGs with built-in imagegen single-pose 1024x1024 transparent full-outfit sources. Top, bottom, legwear, shoes, and base-visible were rebuilt only by source-pixel deletion from the worn full-outfit source; no standalone clothing redraw, no CSS alignment repair, no hidden back collar, no rear sleeve opening, and no garment backside completion. Head, face, hands, arms, skin, and non-target slot pixels are excluded from clothing layers and remain in base-visible. Runtime recomposition check passes with 0 mismatch pixels for idle/correct/cheer/thinking. Photoshop 2026 source-pixel workbench passes for top-school-q-v030, bottom-sport-buruma-v030, legwear-white-sport-socks-v030, and shoes-uwabaki-v030 with no errorCodes. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v030, docs/superpowers/audits/source-pixel-extractions/school-q-v030-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v030.",
+      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v031 after deleting and replacing the compressed school-q source PNGs with built-in imagegen chroma-key full-outfit sources, normalized to base-pose 1024x1024 proportions. Correct/thinking source poses were adjusted only by whole-canvas pixel shifts to satisfy pose anchors; no content repaint, CSS repair, standalone garment redraw, back collar, rear neckline, rear sleeve opening, or hidden garment backside completion. Top, bottom, legwear, shoes, and base-visible were rebuilt by source-pixel deletion from the worn full-outfit source. Photoshop 2026 source-pixel workbench passes for top-school-q-v031, bottom-sport-buruma-v031, legwear-white-sport-socks-v031, and shoes-uwabaki-v031. Production recomposition from base-visible plus four production layers has 0 mismatch pixels for idle/correct/cheer/thinking. Foot anchors were recalibrated for the corrected source proportions. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031, docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v031.",
       "baseImagePattern": "/live2d/study-companion/base-visible/school-q/q-companion-base-visible-{pose}.png",
       "requires": [
         "sport-buruma",
@@ -675,12 +675,12 @@
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-{pose}.png",
-          "contentHash": "sha256:1e31db3f2732ac79df207956e0db5cea33b8ebf14912eb1057b73181cb72134b",
+          "contentHash": "sha256:ff890a6af8016daae595866582c6f88b843c5e9fbde3b8df2298d4265262cf0f",
           "poseContentHashes": {
-            "idle": "sha256:889de5183152581ccd4aeb6b84cb9e94c609a69f6f3fb03381ee0616aac1eb64",
-            "correct": "sha256:db6e933c96c1d713d523a5c5c8b852f9eb5d2ad9d915f1499c8ac1d25f6b164b",
-            "cheer": "sha256:500f9d6345f58e6c32a5606bcb8b1f39716eb85b45b47edef578002cbe125d1e",
-            "thinking": "sha256:801bc2998be5e3d3cf677f7b38f1ed741da52c922468d658cbf0b95ba7a24562"
+            "idle": "sha256:37ced0be6fb53cae1a087106dec7cd0439eb4dd4320a4f732c9c83f671c21a80",
+            "correct": "sha256:b56d931f782e3711e4e599ec8e6dad33dc33a9776ffd448e692e09f16f3e81c0",
+            "cheer": "sha256:a994e50b81f446f5f63f396b593df7e3ee1f0ac2ce0d5f50ca9b9e7799bc862a",
+            "thinking": "sha256:dc27530b6c0af53caf250479ec452103aa577abadef7bb407980d35222b8397c"
           }
         }
       ],
@@ -691,7 +691,7 @@
         "white-sport-socks",
         "uwabaki"
       ],
-      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v030 after deleting and replacing the prior school-q source PNGs with built-in imagegen single-pose 1024x1024 transparent full-outfit sources. Top, bottom, legwear, shoes, and base-visible were rebuilt only by source-pixel deletion from the worn full-outfit source; no standalone clothing redraw, no CSS alignment repair, no hidden back collar, no rear sleeve opening, and no garment backside completion. Head, face, hands, arms, skin, and non-target slot pixels are excluded from clothing layers and remain in base-visible. Runtime recomposition check passes with 0 mismatch pixels for idle/correct/cheer/thinking. Photoshop 2026 source-pixel workbench passes for top-school-q-v030, bottom-sport-buruma-v030, legwear-white-sport-socks-v030, and shoes-uwabaki-v030 with no errorCodes. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v030, docs/superpowers/audits/source-pixel-extractions/school-q-v030-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v030."
+      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v031 after deleting and replacing the compressed school-q source PNGs with built-in imagegen chroma-key full-outfit sources, normalized to base-pose 1024x1024 proportions. Correct/thinking source poses were adjusted only by whole-canvas pixel shifts to satisfy pose anchors; no content repaint, CSS repair, standalone garment redraw, back collar, rear neckline, rear sleeve opening, or hidden garment backside completion. Top, bottom, legwear, shoes, and base-visible were rebuilt by source-pixel deletion from the worn full-outfit source. Photoshop 2026 source-pixel workbench passes for top-school-q-v031, bottom-sport-buruma-v031, legwear-white-sport-socks-v031, and shoes-uwabaki-v031. Production recomposition from base-visible plus four production layers has 0 mismatch pixels for idle/correct/cheer/thinking. Foot anchors were recalibrated for the corrected source proportions. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031, docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v031."
     },
     {
       "id": "retro-gym-shorts",
@@ -873,12 +873,12 @@
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-{pose}.png",
-          "contentHash": "sha256:296221cf0a11e2f7ac71a32e4fef20bdc675ad677fafccdea66c251b9079bf8d",
+          "contentHash": "sha256:75133cc462f97fac9c8beea12021697680663af3993b60e8a255140dfe2d5331",
           "poseContentHashes": {
-            "idle": "sha256:92a579c20e78a088de82187333452a945cb820bc42dd7acaee37496835805081",
-            "correct": "sha256:c3ed03a8edc0e5df2709c4b70a83f3a3e235dd9dcae59b0f73ac50c2b43cd9a0",
-            "cheer": "sha256:0f503b9095136c16e6b24308d04ca2690eac804f4e1ad1092c3a033ad88f23b2",
-            "thinking": "sha256:8fb925ccadf0c6621709cd6e4de68a8b94fed1e105c99570b32f9912dc068ca8"
+            "idle": "sha256:c8ef310bf7f1bc83d04550220e2383e124ee362c7e5c07b020414a0a93fc64bc",
+            "correct": "sha256:65df1353b278b99d6c89f51c01540557703cf65a8c1c205c133f28f98273d075",
+            "cheer": "sha256:1a8bc01c1a37840fd7454fd318e54238d6318dd421e1684586a8db8d2b5f4300",
+            "thinking": "sha256:3a8a5ba1145b2024d8ea397e5b17d751cf56bd215f31a8a05a929ba84727c6de"
           }
         }
       ],
@@ -888,7 +888,7 @@
         "sport-buruma",
         "uwabaki"
       ],
-      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v030 after deleting and replacing the prior school-q source PNGs with built-in imagegen single-pose 1024x1024 transparent full-outfit sources. Top, bottom, legwear, shoes, and base-visible were rebuilt only by source-pixel deletion from the worn full-outfit source; no standalone clothing redraw, no CSS alignment repair, no hidden back collar, no rear sleeve opening, and no garment backside completion. Head, face, hands, arms, skin, and non-target slot pixels are excluded from clothing layers and remain in base-visible. Runtime recomposition check passes with 0 mismatch pixels for idle/correct/cheer/thinking. Photoshop 2026 source-pixel workbench passes for top-school-q-v030, bottom-sport-buruma-v030, legwear-white-sport-socks-v030, and shoes-uwabaki-v030 with no errorCodes. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v030, docs/superpowers/audits/source-pixel-extractions/school-q-v030-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v030."
+      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v031 after deleting and replacing the compressed school-q source PNGs with built-in imagegen chroma-key full-outfit sources, normalized to base-pose 1024x1024 proportions. Correct/thinking source poses were adjusted only by whole-canvas pixel shifts to satisfy pose anchors; no content repaint, CSS repair, standalone garment redraw, back collar, rear neckline, rear sleeve opening, or hidden garment backside completion. Top, bottom, legwear, shoes, and base-visible were rebuilt by source-pixel deletion from the worn full-outfit source. Photoshop 2026 source-pixel workbench passes for top-school-q-v031, bottom-sport-buruma-v031, legwear-white-sport-socks-v031, and shoes-uwabaki-v031. Production recomposition from base-visible plus four production layers has 0 mismatch pixels for idle/correct/cheer/thinking. Foot anchors were recalibrated for the corrected source proportions. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031, docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v031."
     },
     {
       "id": "navy-stripe-sport-socks",
@@ -1109,12 +1109,12 @@
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-{pose}.png",
-          "contentHash": "sha256:5a7989850d0a8193957c3332a9d38899e5f94f03a89743f1c5fc43e6b0e8629e",
+          "contentHash": "sha256:cb3edb5bf1246a0fb9dcc4bad630c4f71cb89d368471227efc362d76ed7c9692",
           "poseContentHashes": {
-            "idle": "sha256:65e3586ede97e5ff49fa7616b4b7c2d16d9aeca7e3429c00f04c52e3f4e013b1",
-            "correct": "sha256:6192abada37702c2ef684fd574aa5572812cf86b923b0484cfe1ac9a2ad9f9ce",
-            "cheer": "sha256:455995df7d6be7aa5e4da2e44c715bce1ea3a5aeaaa03c8a395919d744465c66",
-            "thinking": "sha256:3431cfabd1d328220f03fbfb9a5d9bddae06bc51bbce1297d610eb4c3cc54df9"
+            "idle": "sha256:0bd4f011aaf666ad7b4a85a4e7dcc0677b95e7063fa89e806e6bb8eb69794b56",
+            "correct": "sha256:ab8dbfba7db96dc7e3e8d6321c8f60aa7c5d3b6171d51bcb4b74584e15b1319d",
+            "cheer": "sha256:6468d3f8a3df2050564feb46d7db7c62574e7c58817d20b9cc796e3263c858ea",
+            "thinking": "sha256:6ee319a7bf29ec91d026d1c4d0b136849b1c759147acf7e203c62670b16a045e"
           }
         }
       ],
@@ -1125,7 +1125,7 @@
         "sport-buruma",
         "white-sport-socks"
       ],
-      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v030 after deleting and replacing the prior school-q source PNGs with built-in imagegen single-pose 1024x1024 transparent full-outfit sources. Top, bottom, legwear, shoes, and base-visible were rebuilt only by source-pixel deletion from the worn full-outfit source; no standalone clothing redraw, no CSS alignment repair, no hidden back collar, no rear sleeve opening, and no garment backside completion. Head, face, hands, arms, skin, and non-target slot pixels are excluded from clothing layers and remain in base-visible. Runtime recomposition check passes with 0 mismatch pixels for idle/correct/cheer/thinking. Photoshop 2026 source-pixel workbench passes for top-school-q-v030, bottom-sport-buruma-v030, legwear-white-sport-socks-v030, and shoes-uwabaki-v030 with no errorCodes. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v030, docs/superpowers/audits/source-pixel-extractions/school-q-v030-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v030."
+      "qualityGateNotes": "Regenerated on 2026-07-09 as school-q v031 after deleting and replacing the compressed school-q source PNGs with built-in imagegen chroma-key full-outfit sources, normalized to base-pose 1024x1024 proportions. Correct/thinking source poses were adjusted only by whole-canvas pixel shifts to satisfy pose anchors; no content repaint, CSS repair, standalone garment redraw, back collar, rear neckline, rear sleeve opening, or hidden garment backside completion. Top, bottom, legwear, shoes, and base-visible were rebuilt by source-pixel deletion from the worn full-outfit source. Photoshop 2026 source-pixel workbench passes for top-school-q-v031, bottom-sport-buruma-v031, legwear-white-sport-socks-v031, and shoes-uwabaki-v031. Production recomposition from base-visible plus four production layers has 0 mismatch pixels for idle/correct/cheer/thinking. Foot anchors were recalibrated for the corrected source proportions. Evidence: docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031, docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit, and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v031."
     },
     {
       "id": "red-gym-shoes",

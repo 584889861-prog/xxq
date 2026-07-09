@@ -279,3 +279,147 @@
 | correct | sha256:0308703a7fc1197bc6f36a84510aa8a46dbb09be37c617e8ebb399e2d150e5be |
 | cheer | sha256:71599e45d690302b817d291d6035ce8d0ddf8e636d8cfecba2ff790a7933874f |
 | thinking | sha256:b7b2ae66a815e434ffff69f0df592a2129427a1f545e43624e4215221a2fa0ae |
+
+## 2026-07-09T09:18:50.234Z source-pixel top/school-q
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png | sha256:0658936a837dca3e46d8c003020983a5ca918aea7f72eaefec3a18c9e66ed671 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png | sha256:19130111b8902c19fd1a5d98cef26ed690999e4956a28c321a13196bdbbb6771 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png | sha256:897aa89a021995c3a0938db4d79c37a4fa156511b2abc4123fc69806c0076af2 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png | sha256:0cecf9a2825d2b31e9f6a238cfd1bbaa4e1e0ef1634c91cc2a53b01e5a11c018 |
+
+## 2026-07-09T09:18:50.525Z source-pixel bottom/sport-buruma
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png | sha256:37ced0be6fb53cae1a087106dec7cd0439eb4dd4320a4f732c9c83f671c21a80 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:7458aaf256383f9b51fea67d0c34f4f94428ccebbcf49cdd9707faad052fd161 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:a994e50b81f446f5f63f396b593df7e3ee1f0ac2ce0d5f50ca9b9e7799bc862a |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:bb7c8279cc66ef09a61f520f8cde0ebe028413cfce342a64d991b8e0f8148e8e |
+
+## 2026-07-09T09:18:50.831Z source-pixel legwear/white-sport-socks
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png | sha256:c8ef310bf7f1bc83d04550220e2383e124ee362c7e5c07b020414a0a93fc64bc |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png | sha256:74d230a4f19adfe97374193873e8fe63c01b114c3061fa1893845941a8d42a96 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png | sha256:1a8bc01c1a37840fd7454fd318e54238d6318dd421e1684586a8db8d2b5f4300 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png | sha256:6c3dd84ce28e49bbd05a11bab227c2d1aa7671d8feb543890ad55cbd2dcf3791 |
+
+## 2026-07-09T09:18:51.134Z source-pixel shoes/uwabaki
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png | sha256:0bd4f011aaf666ad7b4a85a4e7dcc0677b95e7063fa89e806e6bb8eb69794b56 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png | sha256:8368692c44f8c4b5b2149cb99f73e7c12f0268c371aaf3b5847d98a0bf9e3a66 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png | sha256:6468d3f8a3df2050564feb46d7db7c62574e7c58817d20b9cc796e3263c858ea |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png | sha256:e92dfa8c357203bdca627795035f65d1dadc1f913168d67f5988f1b89b24c4a2 |
+
+## 2026-07-09T09:26:17.809Z source-pixel top/school-q
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png | sha256:0658936a837dca3e46d8c003020983a5ca918aea7f72eaefec3a18c9e66ed671 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png | sha256:19130111b8902c19fd1a5d98cef26ed690999e4956a28c321a13196bdbbb6771 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png | sha256:897aa89a021995c3a0938db4d79c37a4fa156511b2abc4123fc69806c0076af2 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png | sha256:bce939b33e69b80059ccba3e5492bfc627f7b86444bb6960e60274841770854d |
+
+## 2026-07-09T09:26:17.996Z source-pixel bottom/sport-buruma
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png | sha256:37ced0be6fb53cae1a087106dec7cd0439eb4dd4320a4f732c9c83f671c21a80 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:7458aaf256383f9b51fea67d0c34f4f94428ccebbcf49cdd9707faad052fd161 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:a994e50b81f446f5f63f396b593df7e3ee1f0ac2ce0d5f50ca9b9e7799bc862a |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:f449fde976a479770dde9b72db25d6cea9134ca3822afa558381eb13df7e33b6 |
+
+## 2026-07-09T09:26:18.164Z source-pixel legwear/white-sport-socks
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png | sha256:c8ef310bf7f1bc83d04550220e2383e124ee362c7e5c07b020414a0a93fc64bc |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png | sha256:74d230a4f19adfe97374193873e8fe63c01b114c3061fa1893845941a8d42a96 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png | sha256:1a8bc01c1a37840fd7454fd318e54238d6318dd421e1684586a8db8d2b5f4300 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png | sha256:e8aed5846ee45f3bf8e61fa9764e0962df77fba7735a0b92ce43c26784d023ef |
+
+## 2026-07-09T09:26:18.342Z source-pixel shoes/uwabaki
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png | sha256:0bd4f011aaf666ad7b4a85a4e7dcc0677b95e7063fa89e806e6bb8eb69794b56 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png | sha256:8368692c44f8c4b5b2149cb99f73e7c12f0268c371aaf3b5847d98a0bf9e3a66 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png | sha256:6468d3f8a3df2050564feb46d7db7c62574e7c58817d20b9cc796e3263c858ea |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png | sha256:77dfc50a7214896a2303e7841d82a7c5809e83f423aa6d788becbe124716fec1 |
+
+## 2026-07-09T09:30:14.974Z source-pixel top/school-q
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png | sha256:0658936a837dca3e46d8c003020983a5ca918aea7f72eaefec3a18c9e66ed671 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png | sha256:f168f603177b6d4a4e6acd5e5d4305fb83ae2549ea850ca60a773ff45175d41c |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png | sha256:897aa89a021995c3a0938db4d79c37a4fa156511b2abc4123fc69806c0076af2 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png | sha256:7a323254732e64e11c95d8d45117819ea90ef8ba3857eb4348bca420de9c6329 |
+
+## 2026-07-09T09:30:15.184Z source-pixel bottom/sport-buruma
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png | sha256:37ced0be6fb53cae1a087106dec7cd0439eb4dd4320a4f732c9c83f671c21a80 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:b56d931f782e3711e4e599ec8e6dad33dc33a9776ffd448e692e09f16f3e81c0 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:a994e50b81f446f5f63f396b593df7e3ee1f0ac2ce0d5f50ca9b9e7799bc862a |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:dc27530b6c0af53caf250479ec452103aa577abadef7bb407980d35222b8397c |
+
+## 2026-07-09T09:30:15.393Z source-pixel legwear/white-sport-socks
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png | sha256:c8ef310bf7f1bc83d04550220e2383e124ee362c7e5c07b020414a0a93fc64bc |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png | sha256:eb60cb3cbb0e5edd5ee2d5f0f15300d79584dc1d5d8f378d0ad4f566947baee3 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png | sha256:1a8bc01c1a37840fd7454fd318e54238d6318dd421e1684586a8db8d2b5f4300 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png | sha256:37fa54563f33cd07327894eb2ee0750f0cb5305bf9252d8c1bf23711e1d060cf |
+
+## 2026-07-09T09:30:15.611Z source-pixel shoes/uwabaki
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png | sha256:0bd4f011aaf666ad7b4a85a4e7dcc0677b95e7063fa89e806e6bb8eb69794b56 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png | sha256:fa51a59139c2e2b475c2000a5a08fdeb6be8a78245b30cb3341e50a8355a1823 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png | sha256:6468d3f8a3df2050564feb46d7db7c62574e7c58817d20b9cc796e3263c858ea |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png | sha256:8c09a0e1356af24a005c5bf8bb2910373ba001d9bde0c426d93c0bf1db271b2f |
+
+## 2026-07-09T09:34:41.573Z source-pixel top/school-q
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png | sha256:0658936a837dca3e46d8c003020983a5ca918aea7f72eaefec3a18c9e66ed671 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png | sha256:f168f603177b6d4a4e6acd5e5d4305fb83ae2549ea850ca60a773ff45175d41c |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png | sha256:897aa89a021995c3a0938db4d79c37a4fa156511b2abc4123fc69806c0076af2 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/top-school-q-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png | sha256:7a323254732e64e11c95d8d45117819ea90ef8ba3857eb4348bca420de9c6329 |
+
+## 2026-07-09T09:34:41.797Z source-pixel bottom/sport-buruma
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png | sha256:37ced0be6fb53cae1a087106dec7cd0439eb4dd4320a4f732c9c83f671c21a80 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png | sha256:b56d931f782e3711e4e599ec8e6dad33dc33a9776ffd448e692e09f16f3e81c0 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png | sha256:a994e50b81f446f5f63f396b593df7e3ee1f0ac2ce0d5f50ca9b9e7799bc862a |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/bottom-sport-buruma-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png | sha256:dc27530b6c0af53caf250479ec452103aa577abadef7bb407980d35222b8397c |
+
+## 2026-07-09T09:34:42.015Z source-pixel legwear/white-sport-socks
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png | sha256:c8ef310bf7f1bc83d04550220e2383e124ee362c7e5c07b020414a0a93fc64bc |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png | sha256:65df1353b278b99d6c89f51c01540557703cf65a8c1c205c133f28f98273d075 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png | sha256:1a8bc01c1a37840fd7454fd318e54238d6318dd421e1684586a8db8d2b5f4300 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/legwear-white-sport-socks-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png | sha256:3a8a5ba1145b2024d8ea397e5b17d751cf56bd215f31a8a05a929ba84727c6de |
+
+## 2026-07-09T09:34:42.234Z source-pixel shoes/uwabaki
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-idle.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png | sha256:0bd4f011aaf666ad7b4a85a4e7dcc0677b95e7063fa89e806e6bb8eb69794b56 |
+| correct | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png | sha256:ab8dbfba7db96dc7e3e8d6321c8f60aa7c5d3b6171d51bcb4b74584e15b1319d |
+| cheer | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png | sha256:6468d3f8a3df2050564feb46d7db7c62574e7c58817d20b9cc796e3263c858ea |
+| thinking | docs/superpowers/audits/source-pixel-extractions/school-q-v031-fullsplit/shoes-uwabaki-v031/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png | sha256:6ee319a7bf29ec91d026d1c4d0b136849b1c759147acf7e203c62670b16a045e |

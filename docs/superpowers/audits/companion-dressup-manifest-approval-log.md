@@ -406,3 +406,111 @@
 | correct | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-thinking.png |
+
+## 2026-07-09T09:20:15.797Z top/school-q
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png |
+
+## 2026-07-09T09:26:18.921Z top/school-q
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png |
+
+## 2026-07-09T09:26:19.249Z bottom/sport-buruma
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png |
+
+## 2026-07-09T09:30:16.426Z top/school-q
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png |
+
+## 2026-07-09T09:30:16.821Z bottom/sport-buruma
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png |
+
+## 2026-07-09T09:34:43.014Z top/school-q
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/school-q/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/school-q/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png |
+
+## 2026-07-09T09:34:43.391Z bottom/sport-buruma
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-thinking.png |
+
+## 2026-07-09T09:34:43.740Z legwear/white-sport-socks
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-thinking.png |
+
+## 2026-07-09T09:34:44.105Z shoes/uwabaki
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/shoes/uwabaki/q-companion-thinking.png |
