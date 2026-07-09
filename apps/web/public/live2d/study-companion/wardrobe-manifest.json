@@ -353,7 +353,7 @@
       "id": "rabbit-sleepwear",
       "slot": "top",
       "label": "兔耳睡衣",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": false,
       "parts": [
         {
@@ -361,10 +361,18 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/rabbit-sleepwear/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-{pose}.png",
+          "contentHash": "sha256:e7184fbd47f53175d7b804e9c4ff2271cd775f9f22f600f58951b4583bf22d45",
+          "poseContentHashes": {
+            "idle": "sha256:bfce7aa3d9d7fd58c4d12bb252e974d2aa5ffd7848c1a0ec17df9170c7bd5b5e",
+            "correct": "sha256:c41006ee987a7772c7095807b2cbf84cc75f9d49363cc2109b167a931193fe54",
+            "cheer": "sha256:6028da986352c1f0d06fa01797ee46ed71fa7457f0e55a7ff3b4ee1214283073",
+            "thinking": "sha256:d4859561c962098edb93ea84e71a0ede238c8b59317fa357fa5d9b15249639d9"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "blocked",
+      "blockedReason": "manifest-approval-required"
     },
     {
       "id": "retro-gym-sport",

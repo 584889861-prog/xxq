@@ -205,3 +205,12 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/layers/q-companion-correct.png | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-correct.png | sha256:d08cd2f3fe84cc1f039c0618a80407c9587f083a8323944007412285d46bcac7 |
 | cheer | docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-cheer.png | sha256:03393e3fc424dcdfea29ab6c4c4b2cf8c64bf3d54e3e37586cf5788a38e11eb8 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-thinking.png | sha256:658134d2d81c024788ce9758839c5e3c80f375e5e1908bd939cbd9ea3997fe93 |
+
+## 2026-07-09T01:51:32.558Z source-pixel top/rabbit-sleepwear
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-idle.png | sha256:bfce7aa3d9d7fd58c4d12bb252e974d2aa5ffd7848c1a0ec17df9170c7bd5b5e |
+| correct | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-correct.png | sha256:c41006ee987a7772c7095807b2cbf84cc75f9d49363cc2109b167a931193fe54 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-cheer.png | sha256:6028da986352c1f0d06fa01797ee46ed71fa7457f0e55a7ff3b4ee1214283073 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-thinking.png | sha256:d4859561c962098edb93ea84e71a0ede238c8b59317fa357fa5d9b15249639d9 |
