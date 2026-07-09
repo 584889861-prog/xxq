@@ -232,3 +232,50 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-correct.png | sha256:d9c1d228dd7f29c1367e75732eaf78310ed5be5c5c4beb0d5439b0b344b341fe |
 | cheer | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-cheer.png | sha256:fe6551289f86a15539bf8ad1df1a6ee40839d927b3213826d21a617b339af8e0 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-thinking.png | sha256:727e6a7ec379518794a3a79d2bb0cb1b3986f4a07226d038cca0a25e01a69367 |
+
+## 2026-07-09T08:36:01.918Z source-pixel school-q-v030 production replacement
+
+### top/school-q
+
+| pose | checksum |
+| --- | --- |
+| idle | sha256:6bbc0c1dfd879ed8af1b259e02cd40a9bb21d08cfd9248152724e1ac78137cf6 |
+| correct | sha256:3e272bab858cb8a73e6e306f1b4790b7c0fa3f9015b5b8da4a856d459d0e7b64 |
+| cheer | sha256:3349fe952d303474c6f4338a54e536325ae3dd5676ae2019d524c782a6443a97 |
+| thinking | sha256:f2813df9692b693f2273a7b12ed44df79ba43fc56bff5225e772f18d3d25ead9 |
+
+### bottom/sport-buruma
+
+| pose | checksum |
+| --- | --- |
+| idle | sha256:889de5183152581ccd4aeb6b84cb9e94c609a69f6f3fb03381ee0616aac1eb64 |
+| correct | sha256:db6e933c96c1d713d523a5c5c8b852f9eb5d2ad9d915f1499c8ac1d25f6b164b |
+| cheer | sha256:500f9d6345f58e6c32a5606bcb8b1f39716eb85b45b47edef578002cbe125d1e |
+| thinking | sha256:801bc2998be5e3d3cf677f7b38f1ed741da52c922468d658cbf0b95ba7a24562 |
+
+### legwear/white-sport-socks
+
+| pose | checksum |
+| --- | --- |
+| idle | sha256:92a579c20e78a088de82187333452a945cb820bc42dd7acaee37496835805081 |
+| correct | sha256:c3ed03a8edc0e5df2709c4b70a83f3a3e235dd9dcae59b0f73ac50c2b43cd9a0 |
+| cheer | sha256:0f503b9095136c16e6b24308d04ca2690eac804f4e1ad1092c3a033ad88f23b2 |
+| thinking | sha256:8fb925ccadf0c6621709cd6e4de68a8b94fed1e105c99570b32f9912dc068ca8 |
+
+### shoes/uwabaki
+
+| pose | checksum |
+| --- | --- |
+| idle | sha256:65e3586ede97e5ff49fa7616b4b7c2d16d9aeca7e3429c00f04c52e3f4e013b1 |
+| correct | sha256:6192abada37702c2ef684fd574aa5572812cf86b923b0484cfe1ac9a2ad9f9ce |
+| cheer | sha256:455995df7d6be7aa5e4da2e44c715bce1ea3a5aeaaa03c8a395919d744465c66 |
+| thinking | sha256:3431cfabd1d328220f03fbfb9a5d9bddae06bc51bbce1297d610eb4c3cc54df9 |
+
+### base-visible/school-q
+
+| pose | checksum |
+| --- | --- |
+| idle | sha256:dcc985e2d0c3c4a2c8d47b38c08269f9646a99f5225e68001ced32cbf5192ce8 |
+| correct | sha256:0308703a7fc1197bc6f36a84510aa8a46dbb09be37c617e8ebb399e2d150e5be |
+| cheer | sha256:71599e45d690302b817d291d6035ce8d0ddf8e636d8cfecba2ff790a7933874f |
+| thinking | sha256:b7b2ae66a815e434ffff69f0df592a2129427a1f545e43624e4215221a2fa0ae |
