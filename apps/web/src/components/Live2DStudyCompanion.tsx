@@ -796,6 +796,10 @@ export function Live2DStudyCompanion({
   );
   useEffect(() => {
     setSelectedWardrobe((currentSelection) => {
+      if (isCompanionWardrobePresetSelectionProductionReady(currentSelection, wardrobeManifest)) {
+        return currentSelection;
+      }
+
       const normalizedSelection = normalizeWardrobeSelectionFromPanelSlots({
         value: currentSelection,
         panelSlots: companionWardrobePanelSlots,
@@ -808,7 +812,7 @@ export function Live2DStudyCompanion({
         ? currentSelection
         : normalizedSelection;
     });
-  }, [companionWardrobePanelSlots]);
+  }, [companionWardrobePanelSlots, wardrobeManifest]);
   const companionWardrobeCompatibilityRules = useMemo(
     () => createCompanionWardrobeCompatibilityRules(wardrobeManifest),
     [wardrobeManifest],
@@ -1642,7 +1646,7 @@ function createCompanionWardrobeManifestImagePatterns(
     const selectedItem = manifest.items.find((wardrobeItem) =>
       wardrobeItem.slot === selectedSlot && wardrobeItem.id === selectedItemId,
     );
-    if (!isCompanionWardrobeProductionLayerItem(selectedItem)) {
+    if (!isCompanionWardrobeRenderableProductionLayerItem(selectedItem)) {
       return [];
     }
 
@@ -1650,14 +1654,33 @@ function createCompanionWardrobeManifestImagePatterns(
   });
 }
 
+function isCompanionWardrobeRenderableProductionLayerItem(
+  selectedItem: WardrobeManifest['items'][number] | undefined,
+): selectedItem is WardrobeManifest['items'][number] {
+  if (!isCompanionWardrobeApprovedProductionLayerItem(selectedItem)) {
+    return false;
+  }
+
+  return selectedItem.approvedForMixAndMatch === true || selectedItem.approvedForLockedOutfit === true;
+}
+
 function isCompanionWardrobeProductionLayerItem(
+  selectedItem: WardrobeManifest['items'][number] | undefined,
+): selectedItem is WardrobeManifest['items'][number] {
+  if (!isCompanionWardrobeApprovedProductionLayerItem(selectedItem)) {
+    return false;
+  }
+
+  return selectedItem.approvedForMixAndMatch === true;
+}
+
+function isCompanionWardrobeApprovedProductionLayerItem(
   selectedItem: WardrobeManifest['items'][number] | undefined,
 ): selectedItem is WardrobeManifest['items'][number] {
   if (
     !selectedItem
     || selectedItem.sourceMode !== COMPANION_WARDROBE_PRODUCTION_SOURCE_MODE
     || selectedItem.approvalStatus !== COMPANION_WARDROBE_APPROVED_STATUS
-    || selectedItem.approvedForMixAndMatch !== true
     || !hasOnlyCompanionWardrobeProductionLayerParts(selectedItem)
   ) {
     return false;
@@ -1842,8 +1865,19 @@ function isCompanionWardrobePresetProductionReady(
     const selectedItem = manifest.items.find((wardrobeItem) =>
       wardrobeItem.slot === requiredSlotId && wardrobeItem.id === selectedItemId,
     );
-    return isCompanionWardrobeProductionLayerItem(selectedItem);
+    return isCompanionWardrobeRenderableProductionLayerItem(selectedItem);
   });
+}
+
+function isCompanionWardrobePresetSelectionProductionReady(
+  selection: CompanionWardrobeSelection,
+  manifest: WardrobeManifest | null,
+): boolean {
+  const matchingPreset = COMPANION_WARDROBE_PRESETS.find((preset) =>
+    isSameCompanionWardrobeSelection(selection, preset.selection),
+  );
+
+  return Boolean(matchingPreset && isCompanionWardrobePresetProductionReady(matchingPreset, manifest));
 }
 
 function createCompanionWardrobePanelSlots(manifest: WardrobeManifest | null): ManifestWardrobePanelSlot[] {
@@ -1974,7 +2008,7 @@ function createCompanionWardrobeRequiredSelection({
       if (
         !requiredItem
         || !isCompanionWardrobeSelectionSlotId(requiredItem.slot)
-        || !isCompanionWardrobeProductionLayerItem(requiredItem)
+        || !isCompanionWardrobeRenderableProductionLayerItem(requiredItem)
       ) {
         continue;
       }

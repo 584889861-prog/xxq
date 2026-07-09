@@ -288,6 +288,26 @@ describe('createWardrobePanelOptions', () => {
           approvedForMixAndMatch: false,
           parts: [],
         },
+        {
+          id: 'locked-top',
+          slot: 'top',
+          label: '套装限定上衣',
+          sourceMode: 'production-png',
+          approvalStatus: 'approved',
+          approvedForMixAndMatch: false,
+          approvedForLockedOutfit: true,
+          sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+          parts: [
+            {
+              id: 'front',
+              role: 'front',
+              drawOrder: 500,
+              anchorSetId: 'top-template',
+              fitMaskId: 'top-fit',
+              imagePattern: PRODUCTION_LAYER_PATH_PREFIX + 'top/locked-top/q-companion-{pose}.png',
+            },
+          ],
+        },
       ],
     };
 
@@ -308,6 +328,11 @@ describe('createWardrobePanelOptions', () => {
         id: 'preview-top',
         disabled: true,
         disabledReason: 'not-mix-ready',
+      }),
+      expect.objectContaining({
+        id: 'locked-top',
+        disabled: true,
+        disabledReason: 'locked-outfit-only',
       }),
     ]);
   });

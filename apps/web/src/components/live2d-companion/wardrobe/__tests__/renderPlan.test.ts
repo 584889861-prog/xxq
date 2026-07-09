@@ -97,6 +97,34 @@ const createApprovedWardrobeItem = ({
   ],
 });
 
+const createLockedSourceMatchedWardrobeItem = ({
+  id,
+  slot,
+  drawOrder,
+}: {
+  id: string;
+  slot: string;
+  drawOrder: number;
+}): WardrobeManifest['items'][number] => ({
+  id,
+  slot,
+  label: id,
+  sourceMode: 'production-png',
+  approvalStatus: 'approved',
+  approvedForMixAndMatch: false,
+  approvedForLockedOutfit: true,
+  sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+  baseImagePattern: '/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png',
+  parts: [
+    {
+      id: slot,
+      role: slot,
+      drawOrder,
+      imagePattern: `/live2d/study-companion/layers-production/${slot}/${id}/q-companion-{pose}.png`,
+    },
+  ],
+});
+
 const createTopGateWardrobeItem = ({
   id,
   sourceMode,
@@ -281,6 +309,45 @@ describe('createWardrobeRenderPlan', () => {
     });
 
     expect(plan.layers.map((layer) => layer.key)).toEqual(['base:idle']);
+  });
+
+  it('renders approved source-matched locked outfit items only when the required base set is complete', () => {
+    const sourceMatchedManifest: WardrobeManifest = {
+      ...manifest,
+      items: [
+        createLockedSourceMatchedWardrobeItem({ id: 'cat-chef', slot: 'top', drawOrder: 500 }),
+        createLockedSourceMatchedWardrobeItem({ id: 'chef-apron-skirt', slot: 'bottom', drawOrder: 600 }),
+        createLockedSourceMatchedWardrobeItem({
+          id: 'yellow-mismatched-socks',
+          slot: 'legwear',
+          drawOrder: 300,
+        }),
+        createLockedSourceMatchedWardrobeItem({ id: 'yellow-flats', slot: 'shoes', drawOrder: 700 }),
+      ],
+    };
+
+    const plan = createWardrobeRenderPlan({
+      manifest: sourceMatchedManifest,
+      pose: 'cheer',
+      selection: {
+        top: 'cat-chef',
+        bottom: 'chef-apron-skirt',
+        legwear: 'yellow-mismatched-socks',
+        shoes: 'yellow-flats',
+      },
+      baseImagePath: '/live2d/study-companion/base/q-companion-base-cheer.png',
+    });
+
+    expect(plan.layers.map((layer) => layer.key)).toEqual([
+      'base:cheer',
+      'yellow-mismatched-socks:legwear:cheer',
+      'cat-chef:top:cheer',
+      'chef-apron-skirt:bottom:cheer',
+      'yellow-flats:shoes:cheer',
+    ]);
+    expect(plan.layers[0]?.imagePath).toBe(
+      '/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-cheer.png',
+    );
   });
 
   it('drawOrder is the only ordering source for selected item layers', () => {

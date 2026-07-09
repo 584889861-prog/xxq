@@ -97,7 +97,10 @@ function isRenderableWardrobeItem(
     selectedItem
     && selectedItem.sourceMode === RENDERABLE_SOURCE_MODE
     && selectedItem.approvalStatus === RENDERABLE_APPROVAL_STATUS
-    && selectedItem.approvedForMixAndMatch === true
+    && (
+      selectedItem.approvedForMixAndMatch === true
+      || selectedItem.approvedForLockedOutfit === true
+    )
     && hasOnlyProductionLayerParts(selectedItem.parts),
   );
 }

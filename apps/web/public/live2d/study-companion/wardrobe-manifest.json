@@ -410,6 +410,8 @@
       "label": "猫耳厨娘",
       "sourceMode": "production-png",
       "approvedForMixAndMatch": false,
+      "approvedForLockedOutfit": true,
+      "sourceMatchedSetId": "cat-chef-v011-fullsplit",
       "parts": [
         {
           "id": "top",
@@ -417,18 +419,23 @@
           "anchorSetId": "top-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-{pose}.png",
-          "contentHash": "sha256:1750361a2a4500a9d0e5bcbed812c53411ed5fe75d8deec90150f3e698dcebde",
+          "contentHash": "sha256:b9023342f2c944adc92ee998e7001f44ee8d90e52d851070341cb5ecc748bcb5",
           "poseContentHashes": {
-            "idle": "sha256:207d6bb3f5d504a6c0f4afc368401e68382e3d84caff3deaba4606a63bd76042",
-            "correct": "sha256:37c5ab768b5006df32725264746fec126d9a11eb25939cf0e93cd7c2ea85a1b0",
-            "cheer": "sha256:a04e0b92d851800fb860dee9401b940f0e97f607d2a82e383d4a4175ae604405",
-            "thinking": "sha256:4b1bcaa05a88abcdfae6e3bbe6e66953d48486634334f54e9ab9dba4e3fbffa9"
+            "idle": "sha256:83dfe0744f72146a9eaed2e5faaf41a7f9ac821e65cddcc648e6172f9bab83a4",
+            "correct": "sha256:9cae2d63a865f72b0bb92b27404b0a317b22b6cbb70fca7739645594e0764daa",
+            "cheer": "sha256:4580d469d9f8a2bd60ee0a73e23d88a47d8222a04015253115f9dae2c78b01fe",
+            "thinking": "sha256:e48b769d7a034fbb5bb7a7a73ceeb4e1b14005b661a01af9f34f112c6e6e505a"
           }
         }
       ],
-      "approvalStatus": "blocked",
-      "blockedReason": "source-matched-anchor-policy-required",
-      "qualityGateNotes": "Blocked after cat-chef v011 source-pixel split on 2026-07-09: top, bottom, legwear, shoes, headwear, accessory, and base-visible were extracted from the existing cat-chef full source with same-coordinate source pixels only. Reconstructed visible mismatch is 0 for idle/correct/cheer/thinking, and Photoshop 2026 source-pixel workbench passes for top cat-chef, bottom chef-apron-skirt, legwear yellow-mismatched-socks, and shoes yellow-flats. Do not approve yet: the source-matched cat-chef action and shoe/skirt extents do not fit the generic template anchors for bottom/legwear/shoes, so this set needs a dedicated source-matched anchor/base policy before runtime production enablement. Evidence: docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v011."
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "chef-apron-skirt",
+        "yellow-mismatched-socks",
+        "yellow-flats"
+      ],
+      "qualityGateNotes": "Approved for locked source-matched outfit only on 2026-07-09 after cat-chef v011 source-pixel split: top, bottom, legwear, shoes and base-visible were extracted from the existing cat-chef full source with same-coordinate source pixels only. Reconstructed visible mismatch is 0 for idle/correct/cheer/thinking, and Photoshop 2026 source-pixel workbench passes for top cat-chef, bottom chef-apron-skirt, legwear yellow-mismatched-socks, and shoes yellow-flats. Keep approvedForMixAndMatch false because this pose/action set fails generic bottom/legwear/shoes template bounds and must render only with the matching base-visible set. Evidence: docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v011."
     },
     {
       "id": "hoodie-backpack",
@@ -721,7 +728,9 @@
       "slot": "bottom",
       "label": "厨娘围裙裙",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
+      "approvedForLockedOutfit": true,
+      "sourceMatchedSetId": "cat-chef-v011-fullsplit",
       "parts": [
         {
           "id": "bottom",
@@ -729,16 +738,23 @@
           "anchorSetId": "bottom-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/bottom/chef-apron-skirt/q-companion-{pose}.png",
-          "contentHash": "sha256:d3c4b77ebfd68cea4d5b0c81907082252ba87ec738a51a3ee529f42a117f6016",
+          "contentHash": "sha256:14430115eb07443a2e1e8e0ab04a77359d8ad00545ea562919a3caf307b33a44",
           "poseContentHashes": {
-            "idle": "sha256:73bbdff22dd5d0c2a3554f347e37c6301607629101c87e0de3e7c8f4ce1c63a3",
-            "correct": "sha256:8e003fa1dd5b9915d12c0c23eadd19fabcea7f1086a35c36f948c218ecce9463",
-            "cheer": "sha256:52b0fa4c328bb930c2c03ce004dcb35725d7b08e524ac9353782611d7539f368",
-            "thinking": "sha256:7fc210194e1594acc91565dffc79d8a549e5df439b96ad779609c51a9eac78aa"
+            "idle": "sha256:16f161c5af38d5aa3e13457bc900b99f7eb597d1320097fc57b8537fe9788454",
+            "correct": "sha256:2abb0b0af76b334411926e5ec24da00e5f71f3c56d550ee53e4a1d930b9b2a7e",
+            "cheer": "sha256:13025feaf2fa356ae05fa8e753cfdc1717d004a0f2203c17230a56b364860f9e",
+            "thinking": "sha256:38a1dabd5235ab5a760d2a7ac8d66cc798554a8e71e105388a16862a601c12de"
           }
         }
       ],
-      "approvalStatus": "approved"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "cat-chef",
+        "yellow-mismatched-socks",
+        "yellow-flats"
+      ],
+      "qualityGateNotes": "Approved for locked source-matched outfit only on 2026-07-09 after cat-chef v011 source-pixel split and Photoshop 2026 source-pixel workbench pass. Keep approvedForMixAndMatch false because the layer is source-matched to the cat-chef action and must render only with cat-chef top, yellow-mismatched-socks, yellow-flats and the matching base-visible set."
     },
     {
       "id": "frilled-skirt",
@@ -908,20 +924,34 @@
       "id": "yellow-mismatched-socks",
       "slot": "legwear",
       "label": "黄白错落袜",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": false,
+      "approvedForLockedOutfit": true,
+      "sourceMatchedSetId": "cat-chef-v011-fullsplit",
       "parts": [
         {
           "id": "legwear",
           "drawOrder": 300,
           "anchorSetId": "legwear-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/yellow-mismatched-socks/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-{pose}.png",
+          "contentHash": "sha256:bcb089ccc3081fbc8bf5b7f3359eec2b5b3ca63864a58f2b4acf15ec43b62664",
+          "poseContentHashes": {
+            "idle": "sha256:53b899400b04df3b52f38634a229cb6d9941d05a5ffd53386fa9113249dd365d",
+            "correct": "sha256:666530120aaaea530ccd8810318f94e44ac65beaed9ef9fe02b082b59c4da778",
+            "cheer": "sha256:a5c5ec89e44d69cd6dd9c8f73aed538c7177662b8ee123213ef29d06374a81d4",
+            "thinking": "sha256:af279b2f90b96029bbeae50ddcb2a703185b341c3f7700420f04d305d4cf2e39"
+          }
         }
       ],
-      "approvalStatus": "draft",
-      "blockedReason": "source-matched-anchor-policy-required",
-      "qualityGateNotes": "cat-chef v011 produced a same-coordinate source-pixel legwear layer from the cat-chef full outfit source and Photoshop 2026 source-pixel workbench passed, but the layer is source-matched to the cat-chef pose and fails the generic legwear fit bounds. Keep draft until the cat-chef top/bottom/legwear/shoes set has a dedicated source-matched anchor/base policy. Evidence: docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit and docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-yellow-mismatched-socks-v011."
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "cat-chef",
+        "chef-apron-skirt",
+        "yellow-flats"
+      ],
+      "qualityGateNotes": "Approved for locked source-matched outfit only on 2026-07-09 after cat-chef v011 source-pixel split and Photoshop 2026 source-pixel workbench pass. Keep approvedForMixAndMatch false because this legwear layer is source-matched to the cat-chef action and fails generic legwear fit bounds outside the matching base-visible set."
     },
     {
       "id": "red-socks",
@@ -1167,6 +1197,8 @@
       "label": "黄色圆头鞋",
       "sourceMode": "production-png",
       "approvedForMixAndMatch": false,
+      "approvedForLockedOutfit": true,
+      "sourceMatchedSetId": "cat-chef-v011-fullsplit",
       "parts": [
         {
           "id": "shoes",
@@ -1174,18 +1206,23 @@
           "anchorSetId": "shoes-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/shoes/yellow-flats/q-companion-{pose}.png",
-          "contentHash": "sha256:8cc4cb26e90b33cb88b057bb8fe764d293048807b8454b895faf0a417a362e95",
+          "contentHash": "sha256:0d083e40e67d5fafa8157fbd87c56e21a3a97a3282099ffb30b9e8b09bded30c",
           "poseContentHashes": {
-            "idle": "sha256:f1ea9047f7c6d4d4c0a45dd15223c7903568511ee881167594c4cb20124dad9d",
-            "correct": "sha256:0ed5791b1c3b39236e465757e200043663dca026d7da40dc75dab2a99aa93442",
-            "cheer": "sha256:a0bf90e118231914c50956279a3504b7a9291e50918456b17efcc7cae0d95cce",
-            "thinking": "sha256:7016bd9a51fc95ddf2c8f74f4f0c038fe5120b10ee59c85b0a436cacca68461a"
+            "idle": "sha256:d8b38b047d85a52bf17b045c661f4d31ec185cdc0fd5a6499e3bf6788fd2f8f1",
+            "correct": "sha256:e12c2cfead10792dd546990079c98ce57a43ba728a3afda54edd87a5efd2154d",
+            "cheer": "sha256:932f67611f5d66a783884922aae4b796496562b98bd71b13ab82d7b5f1e565f0",
+            "thinking": "sha256:45a91174b9250a4b58aba59d0a38e57700ea1c5cd5bd0b7e310e16eb0fa1fdac"
           }
         }
       ],
-      "approvalStatus": "blocked",
-      "blockedReason": "source-matched-anchor-policy-required",
-      "qualityGateNotes": "cat-chef v011 replaced the prior bad cheer guide logic with same-coordinate source-pixel footwear extracted directly from the cat-chef full outfit source; Photoshop 2026 source-pixel workbench passed. Do not approve yet: the shoes are visually correct for cat-chef but extend below the generic shoes fit bounds, so this set needs a dedicated source-matched anchor/base policy before runtime production enablement. Evidence: docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit and docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-yellow-flats-v011."
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "cat-chef",
+        "chef-apron-skirt",
+        "yellow-mismatched-socks"
+      ],
+      "qualityGateNotes": "Approved for locked source-matched outfit only on 2026-07-09 after cat-chef v011 source-pixel split and Photoshop 2026 source-pixel workbench pass. Keep approvedForMixAndMatch false because the shoes are visually correct for cat-chef but extend below generic shoes fit bounds and must render only with the matching base-visible set."
     },
     {
       "id": "black-mary-janes",
@@ -1340,7 +1377,9 @@
       "slot": "headwear",
       "label": "厨娘帽",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
+      "approvedForLockedOutfit": true,
+      "sourceMatchedSetId": "cat-chef-v011-fullsplit",
       "parts": [
         {
           "id": "headwear",
@@ -1348,16 +1387,24 @@
           "anchorSetId": "headwear-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-{pose}.png",
-          "contentHash": "sha256:0548d3b8b4b8e95526585ab1893578cde0526fa28cccfc1c13b15a1529eca8d8",
+          "contentHash": "sha256:86cdd95c87e68aee60639eadefab09f98a56cbe2d47854eb9d0d2ce0266fe0c1",
           "poseContentHashes": {
-            "idle": "sha256:89bb0ca2aa44bca877fc232c34b1a248eb1e7f7f056ea092152eecb88d858125",
-            "correct": "sha256:86925e608855c5c9d3a16665de21d5fa911c1eeaa0902c8547eb5628c09f990b",
-            "cheer": "sha256:e658906e32dc7ce50a87c9006ba2eb183273334481baac8411cef7b3da7e568f",
-            "thinking": "sha256:492875118051fc953c6d54a371f0f72dcc54d374476757df70a6303c84ec5a9a"
+            "idle": "sha256:3e35762d537f0ba386b61169ca042e4b7679e2b5aceba87cea1654620c2e7e62",
+            "correct": "sha256:1f2133028e3767d91bbeef330b2cc4efe2c6cb1b0a5181fddfc5bc982020e969",
+            "cheer": "sha256:e743e35acf5de2673be2a56d27f4b32fd1f71aaccbe98e8e60626283fe722135",
+            "thinking": "sha256:cc654073f44fcf2b2f3b50ccdf2ce5e294e7f2bb509653539f2c77a594d4ca38"
           }
         }
       ],
-      "approvalStatus": "approved"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "cat-chef",
+        "chef-apron-skirt",
+        "yellow-mismatched-socks",
+        "yellow-flats"
+      ],
+      "qualityGateNotes": "Approved for locked source-matched cat-chef outfit only on 2026-07-09 after v011 source-pixel split and Photoshop 2026 source-pixel workbench pass. Keep approvedForMixAndMatch false because this headwear layer is extracted from the cat-chef full source and must render with the matching cat-chef base-visible set."
     },
     {
       "id": "frilled-headband",
@@ -1504,7 +1551,9 @@
       "slot": "accessory",
       "label": "隔热手套",
       "sourceMode": "production-png",
-      "approvedForMixAndMatch": true,
+      "approvedForMixAndMatch": false,
+      "approvedForLockedOutfit": true,
+      "sourceMatchedSetId": "cat-chef-v011-fullsplit",
       "parts": [
         {
           "id": "accessory",
@@ -1512,16 +1561,24 @@
           "anchorSetId": "accessory-template",
           "maskId": "body-front",
           "imagePattern": "/live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-{pose}.png",
-          "contentHash": "sha256:081592a4c8b16a04e1c48b89fe896fc3ac3a024d20839e2ac4a02d571eccab37",
+          "contentHash": "sha256:5f530318783ac24bffba7099951549f06db0876f39088b3617939261f413feb7",
           "poseContentHashes": {
-            "idle": "sha256:efac7e3c099d0af5a6e366dc31f7f0e235d3e05f7e36b311a6424207766f3109",
-            "correct": "sha256:c77a2b0905cdf3800dc09782a306090bfee2613a5740a7f8dff8ab47757e4d7e",
-            "cheer": "sha256:0ec60f7f034bdd59192e5c1137e95acd2c347eb25bd3428d8a14643eee58b52e",
-            "thinking": "sha256:1f888f6374bcdf844ac6c46420cab58e08893f5e0cca523e905099d317c0ba5e"
+            "idle": "sha256:202206011630c83157f8c6c96a0fee083f526e891c263fb7cdb7f6d41aa390ae",
+            "correct": "sha256:c6121de9473b46805afca20117ff1275cb4c660fee06b74078b90f6c1601ec19",
+            "cheer": "sha256:df761601217287c162f2f80cb2ddde818985996e6c5e928ed7107ffdf84fb9a0",
+            "thinking": "sha256:af161c50ba90fadc54c2344605106d79b7a44eba800716c7e7bd4ce73bf17709"
           }
         }
       ],
-      "approvalStatus": "approved"
+      "approvalStatus": "approved",
+      "baseImagePattern": "/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png",
+      "requires": [
+        "cat-chef",
+        "chef-apron-skirt",
+        "yellow-mismatched-socks",
+        "yellow-flats"
+      ],
+      "qualityGateNotes": "Approved for locked source-matched cat-chef outfit only on 2026-07-09 after v011 source-pixel split and Photoshop 2026 source-pixel workbench pass. Keep approvedForMixAndMatch false because this accessory layer is extracted from the cat-chef full source and must render with the matching cat-chef base-visible set."
     }
   ]
 }

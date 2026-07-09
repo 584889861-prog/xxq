@@ -1,6 +1,6 @@
 export type CompanionPose = 'idle' | 'correct' | 'cheer' | 'thinking';
 
-export type WardrobeSourceMode = 'draft' | 'production-png' | 'cubism-source';
+export type WardrobeSourceMode = 'draft' | 'imagegen-layer' | 'production-png' | 'cubism-source';
 
 export type WardrobeApprovalStatus = 'draft' | 'reviewing' | 'approved' | 'rejected' | 'blocked';
 
@@ -40,6 +40,8 @@ export type WardrobeItemDefinition = {
   sourceMode: WardrobeSourceMode;
   approvalStatus: WardrobeApprovalStatus;
   approvedForMixAndMatch: boolean;
+  approvedForLockedOutfit?: boolean;
+  sourceMatchedSetId?: string;
   baseImagePattern?: string;
   blockedReason?: string;
   requires?: readonly string[];

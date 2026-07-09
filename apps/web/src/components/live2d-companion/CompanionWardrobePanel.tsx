@@ -45,6 +45,7 @@ const UNAVAILABLE_STATUS_LABELS: Readonly<Record<string, string>> = {
   blocked: '不可用',
   draft: '草稿',
   'draft-source': '草稿',
+  'locked-outfit-only': '套装限定',
   'not-mix-ready': '未验收',
   'not-production-png': '非正式',
   reviewing: '审核中',
