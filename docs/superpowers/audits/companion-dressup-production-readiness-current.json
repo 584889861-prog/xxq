@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-09T02:57:27.162Z",
+  "generatedAt": "2026-07-09T03:57:01.852Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -381,21 +381,20 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
+        "sourceMode": "production-png",
+        "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -412,11 +411,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "top-cat-chef-v005",
+        "fitStatus": "pass",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "fail",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "fail"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "hoodie-backpack",

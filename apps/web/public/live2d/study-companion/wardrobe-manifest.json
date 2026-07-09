@@ -408,7 +408,7 @@
       "id": "cat-chef",
       "slot": "top",
       "label": "猫耳厨娘",
-      "sourceMode": "imagegen-layer",
+      "sourceMode": "production-png",
       "approvedForMixAndMatch": false,
       "parts": [
         {
@@ -416,10 +416,19 @@
           "drawOrder": 500,
           "anchorSetId": "top-template",
           "maskId": "body-front",
-          "imagePattern": "/live2d/study-companion/layers-imagegen/top/cat-chef/q-companion-{pose}.png"
+          "imagePattern": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-{pose}.png",
+          "contentHash": "sha256:1750361a2a4500a9d0e5bcbed812c53411ed5fe75d8deec90150f3e698dcebde",
+          "poseContentHashes": {
+            "idle": "sha256:207d6bb3f5d504a6c0f4afc368401e68382e3d84caff3deaba4606a63bd76042",
+            "correct": "sha256:37c5ab768b5006df32725264746fec126d9a11eb25939cf0e93cd7c2ea85a1b0",
+            "cheer": "sha256:a04e0b92d851800fb860dee9401b940f0e97f607d2a82e383d4a4175ae604405",
+            "thinking": "sha256:4b1bcaa05a88abcdfae6e3bbe6e66953d48486634334f54e9ab9dba4e3fbffa9"
+          }
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "blocked",
+      "blockedReason": "source-matched-base-required",
+      "qualityGateNotes": "Blocked after clean-base overlay review on 2026-07-09: source-pixel top extraction can preserve cat-chef clothing pixels, but the cat-chef source action does not match the generic base arm pose. Regenerate a safe same-pose base-visible/cat-chef body and approve the full cat-chef top/bottom/legwear/shoes set together with one shared baseImagePattern before enabling mix-and-match."
     },
     {
       "id": "hoodie-backpack",

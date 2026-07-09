@@ -4,8 +4,8 @@
   "status": "rejected-regenerate",
   "totalReviewItemCount": 47,
   "passItemCount": 16,
-  "rejectedRegenerateItemCount": 23,
-  "pendingItemCount": 8,
+  "rejectedRegenerateItemCount": 24,
+  "pendingItemCount": 7,
   "productionApprovalAllowed": false,
   "items": [
     {
@@ -140,13 +140,35 @@
       "slot": "top",
       "reviewId": "top-cat-chef-visual-review",
       "label": "猫耳厨娘",
-      "reviewer": null,
-      "reviewedAt": null,
-      "evidence": null,
-      "status": "pending",
-      "finalDecision": "pending",
+      "reviewer": "Codex Source-Pixel Workbench",
+      "reviewedAt": "2026-07-09T03:52:00.000Z",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v005/production-fit-over-clean-base-contact-sheet.png",
+        "browserScreenshots": {},
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "partial",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "fail",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "fail"
+        },
+        "notes": "Rejected after source-pixel extraction and clean-base overlay review. top-cat-chef-v004 passed same-coordinate source-pixel and Photoshop workbench validation, but overlaying the production layer on the current clean base showed visible action mismatch and incomplete sleeve/shoulder coverage. top-cat-chef-v005 kept more source clothing pixels and passed fit, semantic, sourcePixelDeletion, and sourcePixelAnchorCoverage gates, but still does not visually fit the current generic base because the cat-chef source pose uses a different cake/mitten arm action. This item must not be approved as a standalone mix-and-match top. Required retry path: generate a source-matched base-visible/cat-chef body for the same cat-chef poses, then split and approve cat-chef top, bottom, legwear, and shoes together with the same baseImagePattern.",
+        "psLayerComparison": null,
+        "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/top-cat-chef-v004/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/fit-result.json"
+      },
+      "status": "rejected-regenerate",
+      "finalDecision": "rejected-regenerate",
       "blockers": [
-        "visual-review-evidence-missing"
+        "source-matched-base-visible/cat-chef-missing",
+        "cat-chef source pose does not match generic base arm action",
+        "top-only approval would render as detached sleeves and incomplete shoulder coverage",
+        "must regenerate safe same-pose base and approve full cat-chef set together"
       ],
       "productionApprovalAllowed": false
     },

@@ -374,3 +374,23 @@
 | correct | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-thinking.png |
+
+## 2026-07-09T03:36:50.853Z top/cat-chef
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/cat-chef/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/cat-chef/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/cat-chef/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/cat-chef/q-companion-thinking.png |
+
+## 2026-07-09T03:52:00.000Z top/cat-chef approval revoked
+
+- Previous approval status: approved
+- Next approval status: blocked
+- Reason: source-matched-base-required
+- Evidence: `docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v005/production-fit-over-clean-base-contact-sheet.png`
+- Decision: source-pixel extraction preserves clothing pixels, but the cat-chef action does not match the generic base arm pose. Do not approve this item as a standalone mix-and-match top until a same-pose `base-visible/cat-chef` body and the full cat-chef top/bottom/legwear/shoes set share one `baseImagePattern`.

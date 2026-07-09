@@ -214,3 +214,12 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-correct.png | sha256:c41006ee987a7772c7095807b2cbf84cc75f9d49363cc2109b167a931193fe54 |
 | cheer | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-cheer.png | sha256:6028da986352c1f0d06fa01797ee46ed71fa7457f0e55a7ff3b4ee1214283073 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-thinking.png | sha256:d4859561c962098edb93ea84e71a0ede238c8b59317fa357fa5d9b15249639d9 |
+
+## 2026-07-09T03:32:42.586Z source-pixel top/cat-chef
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/layers/q-companion-idle.png | /live2d/study-companion/layers-production/top/cat-chef/q-companion-idle.png | sha256:207d6bb3f5d504a6c0f4afc368401e68382e3d84caff3deaba4606a63bd76042 |
+| correct | docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/cat-chef/q-companion-correct.png | sha256:37c5ab768b5006df32725264746fec126d9a11eb25939cf0e93cd7c2ea85a1b0 |
+| cheer | docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/cat-chef/q-companion-cheer.png | sha256:a04e0b92d851800fb860dee9401b940f0e97f607d2a82e383d4a4175ae604405 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/cat-chef/q-companion-thinking.png | sha256:4b1bcaa05a88abcdfae6e3bbe6e66953d48486634334f54e9ab9dba4e3fbffa9 |
