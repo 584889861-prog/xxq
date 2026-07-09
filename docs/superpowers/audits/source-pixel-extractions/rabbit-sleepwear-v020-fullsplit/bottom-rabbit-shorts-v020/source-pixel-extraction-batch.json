@@ -7,61 +7,86 @@
     "idle": {
       "layerPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-idle.png",
       "reportPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-idle.json",
-      "sha256": "sha256:012da1ca6a83d4fa46256046973cd5362f69d817bca3fb76d4dcadaee04c1d8a",
+      "sha256": "sha256:0f4fc8f3b410b789da0dbb8feff1f112aab981015be969b141b830c8fa2b0619",
       "visibleBBox": [
-        335,
+        406,
         610,
-        719,
+        632,
         690
       ],
-      "visibleAlphaPixels": 17425,
+      "visibleAlphaPixels": 16382,
       "mismatchedPixelCount": 0,
       "visibleWhereSourceTransparentPixelCount": 0
     },
     "correct": {
       "layerPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-correct.png",
       "reportPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-correct.json",
-      "sha256": "sha256:e682fe7fbfb552ba2b3fa473da3db6a360965a2b770fca6d23250899378efd6b",
+      "sha256": "sha256:8c20e753195fd775ef789839b30bc52e1c919cb144d1d46f79a7162a1ee3a3c3",
       "visibleBBox": [
         392,
         610,
-        695,
+        663,
         690
       ],
-      "visibleAlphaPixels": 16923,
+      "visibleAlphaPixels": 16765,
       "mismatchedPixelCount": 0,
       "visibleWhereSourceTransparentPixelCount": 0
     },
     "cheer": {
       "layerPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-cheer.png",
       "reportPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-cheer.json",
-      "sha256": "sha256:f6a4e326d4a8c9692c34bae61d768be24a283d03c532edf428f3363decaa22ac",
+      "sha256": "sha256:d1759752fa01a6f1b5a82b641dea0297345f32634845b73c5087fcc0b26a0832",
       "visibleBBox": [
         389,
         610,
-        710,
+        613,
         690
       ],
-      "visibleAlphaPixels": 15808,
+      "visibleAlphaPixels": 15510,
       "mismatchedPixelCount": 0,
       "visibleWhereSourceTransparentPixelCount": 0
     },
     "thinking": {
       "layerPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-thinking.png",
       "reportPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-thinking.json",
-      "sha256": "sha256:2cdfd7b5ab456e35942eb1670417991989dcd309e4f6aecad7230c3dfd20ac9d",
+      "sha256": "sha256:2676d226701065621b32f077084660775c92be853beb0c44942815b92cfb9ef7",
       "visibleBBox": [
         413,
         610,
-        698,
+        636,
         689
       ],
-      "visibleAlphaPixels": 15451,
+      "visibleAlphaPixels": 15215,
       "mismatchedPixelCount": 0,
       "visibleWhereSourceTransparentPixelCount": 0
     }
   },
-  "status": "candidate",
+  "status": "ps-source-pixel-pass-candidate",
   "productionCopyAllowed": false,
-  "sourcePixelPreserving": true
+  "sourcePixelPreserving": true,
+  "schemaVersion": 1,
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020",
+  "outputLayers": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-idle.png",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-correct.png",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-cheer.png",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/layers/q-companion-thinking.png"
+  },
+  "extractionReports": {
+    "idle": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-idle.json",
+    "correct": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-correct.json",
+    "cheer": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-cheer.json",
+    "thinking": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/reports/q-companion-thinking.json"
+  },
+  "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/fit-result.json",
+  "operation": "source-pixel-mask-delete-from-v020-generated-source",
+  "sourcePixelPolicy": {
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "cssRepairAllowed": false
+  },
+  "reviewPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/bottom-rabbit-shorts-v020/source-pixel-extraction-review.json",
+  "photoshopValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-rabbit-shorts-v020/photoshop-source-pixel-workbench-validation.json"
 }
