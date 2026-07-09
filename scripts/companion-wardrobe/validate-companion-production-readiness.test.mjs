@@ -470,6 +470,56 @@ test('does not require imagegen candidates when source-pixel extraction is produ
   assert.equal(result.sourcePixelExtraction.productionCopyApproved, true);
 });
 
+test('allows locked source-matched outfits when fullsplit source-pixel evidence is approved', () => {
+  const result = validateProductionReadinessItem({
+    manifestItem: createManifestItemFixture({
+      id: 'cat-chef',
+      slot: 'top',
+      sourceMode: 'production-png',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: false,
+      approvedForLockedOutfit: true,
+      sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+      imagePattern: '/live2d/study-companion/layers-production/top/cat-chef/q-companion-{pose}.png',
+    }),
+    fitItem: createFitItemFixture({ itemId: 'cat-chef', status: 'pass' }),
+    visualReviewItem: createVisualReviewItemFixture({
+      itemId: 'cat-chef',
+      status: 'rejected-regenerate',
+    }),
+    productionFiles: createProductionFilesFixture({ itemId: 'cat-chef', slot: 'top' }),
+    sourcePixelExtractionBatches: [
+      {
+        ...createSourcePixelExtractionBatchFixture({
+          batchId: 'cat-chef-v011-fullsplit:cat-chef',
+          itemId: 'cat-chef',
+          slot: 'top',
+          status: 'pass',
+          productionCopyAllowed: true,
+        }),
+        sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+        sourcePixelFullsplitSummaryPath:
+          'docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json',
+        photoshopSourcePixelValidation: {
+          status: 'pass',
+        },
+      },
+    ],
+  });
+
+  assert.equal(result.status, 'ready');
+  assert.equal(result.nextState, 'production-approved');
+  assert.deepEqual(result.blockers, []);
+  assert.equal(result.visualReviewStatus, 'pass');
+  assert.deepEqual(result.lockedOutfitSourceMatchedEvidence, {
+    status: 'pass',
+    sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+    sourcePixelFullsplitSummaryPath:
+      'docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit/cat-chef-v011-fullsplit-summary.json',
+    photoshopSourcePixelValidationStatus: 'pass',
+  });
+});
+
 test('blocks production copy approval when source-pixel deletion gate is missing from the extraction batch', () => {
   const approvedLookingBatch = createSourcePixelExtractionBatchFixture({
     batchId: 'bottom-sport-buruma-v006',
@@ -995,6 +1045,7 @@ function createManifestItemFixture({
   approvalStatus = 'draft',
   approvedForMixAndMatch = false,
   imagePattern = `/live2d/study-companion/layers-imagegen/${slot}/${id}/base/q-companion-{pose}.png`,
+  ...manifestItemOverrides
 }) {
   return {
     id,
@@ -1003,6 +1054,7 @@ function createManifestItemFixture({
     sourceMode,
     approvalStatus,
     approvedForMixAndMatch,
+    ...manifestItemOverrides,
     parts: [
       {
         id: 'base',

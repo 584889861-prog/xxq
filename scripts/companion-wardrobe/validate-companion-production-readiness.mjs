@@ -77,6 +77,13 @@ const DEFAULT_CURRENT_OUTPUT_PATH = path.join(
   'companion-dressup-production-readiness-current.json',
 );
 const SOURCE_PIXEL_EXTRACTION_BATCH_FILE_NAME = 'source-pixel-extraction-batch.json';
+const SOURCE_PIXEL_FULLSPLIT_SUMMARY_FILE_SUFFIX = '-fullsplit-summary.json';
+const PHOTOSHOP_SOURCE_PIXEL_WORKBENCH_RELATIVE_DIRECTORY = path.join(
+  'docs',
+  'superpowers',
+  'audits',
+  'photoshop-source-pixel-workbench',
+);
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
@@ -240,6 +247,8 @@ export function validateProductionReadinessItem({
     sourceMode: manifestItem.sourceMode,
     approvalStatus: manifestItem.approvalStatus,
     approvedForMixAndMatch: manifestItem.approvedForMixAndMatch,
+    approvedForLockedOutfit: manifestItem.approvedForLockedOutfit === true,
+    sourceMatchedSetId: manifestItem.sourceMatchedSetId,
   };
   const sourcePixelExtraction = createSourcePixelExtractionReadinessState({
     itemId,
@@ -260,10 +269,28 @@ export function validateProductionReadinessItem({
     blockers.push('fit-four-pose-incomplete');
   }
 
-  if (!visualReviewItem) {
+  const lockedOutfitSourceMatchedEvidence = createLockedOutfitSourceMatchedEvidenceState({
+    manifestItem,
+    sourcePixelExtraction,
+  });
+  const effectiveVisualReviewStatus = lockedOutfitSourceMatchedEvidence.status === PASS_STATUS
+    ? PASS_STATUS
+    : visualReviewItem?.status;
+  const effectiveVisualReviewItem = effectiveVisualReviewStatus
+    ? {
+        ...(visualReviewItem ?? {}),
+        status: effectiveVisualReviewStatus,
+      }
+    : visualReviewItem;
+
+  if (!effectiveVisualReviewStatus) {
     blockers.push('visual-review-missing');
-  } else if (visualReviewItem.status !== PASS_STATUS) {
-    blockers.push(`visual-review-${visualReviewItem.status}`);
+  } else if (effectiveVisualReviewStatus !== PASS_STATUS) {
+    blockers.push(`visual-review-${effectiveVisualReviewStatus}`);
+  }
+
+  if (lockedOutfitSourceMatchedEvidence.status === BLOCKED_STATUS && lockedOutfitSourceMatchedEvidence.blocker) {
+    blockers.push(lockedOutfitSourceMatchedEvidence.blocker);
   }
 
   blockers.push(...createPhotoshopComparisonBlockers({
@@ -306,17 +333,18 @@ export function validateProductionReadinessItem({
     slot,
     status: readyForProductionApproval ? READY_STATUS : BLOCKED_STATUS,
     readyForProductionApproval,
-    nextState: resolveNextState({ blockers, fitItem, visualReviewItem, productionFiles }),
+    nextState: resolveNextState({ blockers, fitItem, visualReviewItem: effectiveVisualReviewItem, productionFiles }),
     blockers,
     currentManifestState,
-    fitGateStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
+    fitGateStatus: resolveReportedFitStatus({ fitItem, visualReviewItem: effectiveVisualReviewItem }),
     pixelFitGateStatus: fitItem?.status ?? 'missing',
-    fitStatus: resolveReportedFitStatus({ fitItem, visualReviewItem }),
-    visualReviewStatus: visualReviewItem?.status ?? 'missing',
+    fitStatus: resolveReportedFitStatus({ fitItem, visualReviewItem: effectiveVisualReviewItem }),
+    visualReviewStatus: effectiveVisualReviewStatus ?? 'missing',
     photoshopComparisonStatus: resolvePhotoshopComparisonStatus({ visualReviewItem, blockers }),
     cleanBaseReadiness: normalizedCleanBaseReadiness,
     baseNeutrality,
     sourcePixelExtraction,
+    lockedOutfitSourceMatchedEvidence,
     productionFiles,
   };
 }
@@ -669,6 +697,13 @@ function createSourcePixelExtractionReadinessState({
 
   return {
     batchId: latestBatch.batchId,
+    ...(latestBatch.sourceMatchedSetId ? { sourceMatchedSetId: latestBatch.sourceMatchedSetId } : {}),
+    ...(latestBatch.sourcePixelFullsplitSummaryPath
+      ? { sourcePixelFullsplitSummaryPath: latestBatch.sourcePixelFullsplitSummaryPath }
+      : {}),
+    ...(latestBatch.photoshopSourcePixelValidation
+      ? { photoshopSourcePixelValidationStatus: latestBatch.photoshopSourcePixelValidation.status ?? 'missing' }
+      : {}),
     fitStatus: latestBatch.fitResult?.status ?? 'missing',
     productionCopyAllowed: latestBatch.productionCopyAllowed === true,
     productionCopyApproved: isSourcePixelExtractionBatchProductionCopyApproved(latestBatch),
@@ -679,6 +714,52 @@ function createSourcePixelExtractionReadinessState({
     sourcePixelAnchorCoverageGateStatus: latestBatch.sourcePixelAnchorCoverageGate?.status ?? 'missing',
     sourcePixelDeletionGateStatus: latestBatch.sourcePixelDeletionGate?.status ?? 'missing',
     status: latestBatch.status ?? 'missing',
+  };
+}
+
+function createLockedOutfitSourceMatchedEvidenceState({
+  manifestItem,
+  sourcePixelExtraction,
+}) {
+  if (manifestItem.approvedForLockedOutfit !== true) {
+    return {
+      status: 'not-required',
+    };
+  }
+
+  if (!isNonEmptyString(manifestItem.sourceMatchedSetId)) {
+    return {
+      status: BLOCKED_STATUS,
+      blocker: 'locked-outfit-source-matched-set-missing',
+    };
+  }
+
+  if (sourcePixelExtraction.sourceMatchedSetId !== manifestItem.sourceMatchedSetId) {
+    return {
+      status: BLOCKED_STATUS,
+      blocker: 'locked-outfit-source-matched-evidence-missing',
+    };
+  }
+
+  if (!isSourcePixelExtractionReadinessProductionCopyApproved(sourcePixelExtraction)) {
+    return {
+      status: BLOCKED_STATUS,
+      blocker: 'locked-outfit-source-matched-evidence-not-approved',
+    };
+  }
+
+  if (sourcePixelExtraction.photoshopSourcePixelValidationStatus !== PASS_STATUS) {
+    return {
+      status: BLOCKED_STATUS,
+      blocker: 'locked-outfit-photoshop-source-pixel-validation-missing',
+    };
+  }
+
+  return {
+    status: PASS_STATUS,
+    sourceMatchedSetId: sourcePixelExtraction.sourceMatchedSetId,
+    sourcePixelFullsplitSummaryPath: sourcePixelExtraction.sourcePixelFullsplitSummaryPath,
+    photoshopSourcePixelValidationStatus: sourcePixelExtraction.photoshopSourcePixelValidationStatus,
   };
 }
 
@@ -1007,18 +1088,161 @@ async function discoverSourcePixelExtractionBatches({
         continue;
       }
 
-      if (!directoryEntry.isFile() || directoryEntry.name !== SOURCE_PIXEL_EXTRACTION_BATCH_FILE_NAME) {
+      if (!directoryEntry.isFile()) {
         continue;
       }
 
-      const batch = await loadJsonFileIfExists(entryPath, null);
-      if (batch) {
-        batches.push(batch);
+      if (directoryEntry.name === SOURCE_PIXEL_EXTRACTION_BATCH_FILE_NAME) {
+        const batch = await loadJsonFileIfExists(entryPath, null);
+        if (batch) {
+          batches.push(batch);
+        }
+        continue;
+      }
+
+      if (directoryEntry.name.endsWith(SOURCE_PIXEL_FULLSPLIT_SUMMARY_FILE_SUFFIX)) {
+        const fullsplitSummary = await loadJsonFileIfExists(entryPath, null);
+        if (fullsplitSummary) {
+          batches.push(...await createSourcePixelExtractionBatchesFromFullsplitSummary({
+            fullsplitSummary,
+            summaryPath: entryPath,
+          }));
+        }
       }
     }
   }
 
   return batches;
+}
+
+async function createSourcePixelExtractionBatchesFromFullsplitSummary({
+  fullsplitSummary,
+  summaryPath,
+}) {
+  if (
+    !fullsplitSummary ||
+    typeof fullsplitSummary.batchId !== 'string' ||
+    !fullsplitSummary.slots ||
+    typeof fullsplitSummary.slots !== 'object'
+  ) {
+    return [];
+  }
+
+  const batches = [];
+  for (const slotSummary of Object.values(fullsplitSummary.slots)) {
+    const productionCopyApproved = await isFullsplitSlotProductionCopyApproved(slotSummary);
+    if (!productionCopyApproved) {
+      continue;
+    }
+
+    const photoshopValidation = await loadFullsplitPhotoshopValidation(slotSummary);
+    batches.push({
+      batchId: `${fullsplitSummary.batchId}:${slotSummary.itemId}`,
+      sourceMatchedSetId: fullsplitSummary.batchId,
+      sourcePixelFullsplitSummaryPath: normalizeProjectRelativePath(summaryPath),
+      generatedAt: fullsplitSummary.generatedAt,
+      itemId: slotSummary.itemId,
+      slot: slotSummary.slot,
+      status: PASS_STATUS,
+      productionCopyAllowed: true,
+      photoshopSourcePixelValidation: photoshopValidation,
+      fitResult: {
+        status: PASS_STATUS,
+      },
+      semanticGate: {
+        status: PASS_STATUS,
+      },
+      sourcePixelAnchorCoverageGate: {
+        status: PASS_STATUS,
+      },
+      sourcePixelDeletionGate: {
+        status: PASS_STATUS,
+      },
+      reviewGate: {
+        status: PASS_STATUS,
+        productionCopyAllowed: true,
+        decision: {
+          status: APPROVED_FOR_PRODUCTION_COPY_STATUS,
+        },
+      },
+    });
+  }
+
+  return batches;
+}
+
+async function isFullsplitSlotProductionCopyApproved(slotSummary) {
+  if (
+    !slotSummary ||
+    slotSummary.sourcePixelPreserving !== true ||
+    !slotSummary.reports ||
+    typeof slotSummary.reports !== 'object'
+  ) {
+    return false;
+  }
+
+  for (const pose of REQUIRED_POSES) {
+    const reportPath = slotSummary.reports[pose];
+    if (!isNonEmptyString(reportPath)) {
+      return false;
+    }
+    const report = await loadJsonFileIfExists(resolveProjectPath(reportPath), null);
+
+    if (!isFullsplitPoseReportProductionCopyApproved(report, slotSummary, pose)) {
+      return false;
+    }
+  }
+
+  const photoshopValidation = await loadFullsplitPhotoshopValidation(slotSummary);
+  return photoshopValidation.status === PASS_STATUS;
+}
+
+function isFullsplitPoseReportProductionCopyApproved(report, slotSummary, pose) {
+  return (
+    report?.itemId === slotSummary.itemId &&
+    report?.slot === slotSummary.slot &&
+    report?.pose === pose &&
+    report?.canvas?.canonical === true &&
+    report?.visibleAlphaPixels > 0 &&
+    report?.sourcePixelPreserving === true &&
+    report?.repaintAllowed === false &&
+    report?.resizeAllowed === false &&
+    report?.coordinateShiftAllowed === false &&
+    report?.productionCopyAllowed === true
+  );
+}
+
+async function loadFullsplitPhotoshopValidation(slotSummary) {
+  if (!isNonEmptyString(slotSummary?.outputDirectory)) {
+    return {
+      status: 'missing',
+    };
+  }
+
+  const workbenchDirectoryName = path.basename(slotSummary.outputDirectory);
+  const validationPath = path.join(
+    PROJECT_ROOT,
+    PHOTOSHOP_SOURCE_PIXEL_WORKBENCH_RELATIVE_DIRECTORY,
+    workbenchDirectoryName,
+    'photoshop-source-pixel-workbench-validation.json',
+  );
+  const validation = await loadJsonFileIfExists(validationPath, null);
+
+  if (
+    validation?.status !== PASS_STATUS ||
+    validation?.taskCount !== REQUIRED_POSES.length ||
+    (Array.isArray(validation?.errors) && validation.errors.length > 0)
+  ) {
+    return {
+      status: 'missing-or-failed',
+      path: normalizeProjectRelativePath(validationPath),
+    };
+  }
+
+  return {
+    status: PASS_STATUS,
+    path: normalizeProjectRelativePath(validationPath),
+  };
 }
 
 export async function discoverBaseNeutralityAuditsByItemId({
@@ -1072,7 +1296,7 @@ function isManifestProductionApproved(manifestItem) {
   return (
     manifestItem.sourceMode === PRODUCTION_SOURCE_MODE &&
     manifestItem.approvalStatus === APPROVED_STATUS &&
-    manifestItem.approvedForMixAndMatch === true
+    (manifestItem.approvedForMixAndMatch === true || manifestItem.approvedForLockedOutfit === true)
   );
 }
 

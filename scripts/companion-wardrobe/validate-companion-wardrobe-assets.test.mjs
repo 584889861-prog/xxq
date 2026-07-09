@@ -9,10 +9,9 @@ import {
 const CANONICAL_CANVAS_SIZE = 1024;
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const IMAGEGEN_LAYER_PATTERN =
-  '/live2d/study-companion/layers-imagegen/top/white-lolita/q-companion-{pose}.png';
+  '/live2d/study-companion/layers-imagegen/legwear/white-short-socks/q-companion-{pose}.png';
 const PRODUCTION_LAYER_PATTERN =
   '/live2d/study-companion/layers-production/top/white-lolita/q-companion-{pose}.png';
-const PRODUCTION_LAYER_ASSET_ROOT_OVERRIDE = '/live2d/study-companion/layers-imagegen';
 const PRODUCTION_LAYER_PREFIX_ERROR =
   /production-png must use \/live2d\/study-companion\/layers-production\//u;
 
@@ -139,9 +138,7 @@ test('rejects imagegen draft items marked as mix-and-match approved', async () =
     },
   });
 
-  const validationResult = await validateCompanionWardrobeManifest(manifest, {
-    assetRootOverride: PRODUCTION_LAYER_ASSET_ROOT_OVERRIDE,
-  });
+  const validationResult = await validateCompanionWardrobeManifest(manifest);
   const errorOutput = validationResult.errors.join('\n');
 
   assert.match(errorOutput, /imagegen-layer items must set approvedForMixAndMatch to false/u);
@@ -160,9 +157,7 @@ test('rejects imagegen draft items with approved status', async () => {
     },
   });
 
-  const validationResult = await validateCompanionWardrobeManifest(manifest, {
-    assetRootOverride: PRODUCTION_LAYER_ASSET_ROOT_OVERRIDE,
-  });
+  const validationResult = await validateCompanionWardrobeManifest(manifest);
   const errorOutput = validationResult.errors.join('\n');
 
   assert.match(errorOutput, /imagegen-layer items must not use approved approvalStatus/u);
@@ -212,13 +207,53 @@ test('counts draft items separately from approved production items', async () =>
     ],
   });
 
-  const validationResult = await validateCompanionWardrobeManifest(manifest, {
-    assetRootOverride: PRODUCTION_LAYER_ASSET_ROOT_OVERRIDE,
-  });
+  const validationResult = await validateCompanionWardrobeManifest(manifest);
 
   assert.deepEqual(validationResult.errors, []);
   assert.equal(validationResult.summary.draftItemCount, 1);
   assert.equal(validationResult.summary.approvedItemCount, 1);
+  assert.equal(validationResult.summary.approvedMixAndMatchItemCount, 1);
+  assert.equal(validationResult.summary.approvedLockedOutfitItemCount, 0);
+});
+
+test('counts approved locked outfit production items without treating them as drafts', async () => {
+  const manifest = createApprovedV2ProductionManifest({
+    item: {
+      id: 'locked-cat-chef',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: false,
+      approvedForLockedOutfit: true,
+      sourceMatchedSetId: 'cat-chef-v011-fullsplit',
+      baseImagePattern: '/live2d/study-companion/base-visible/cat-chef/q-companion-base-visible-{pose}.png',
+      requires: ['locked-cat-bottom'],
+    },
+  });
+
+  const validationResult = await validateCompanionWardrobeManifest(manifest);
+
+  assert.deepEqual(validationResult.errors, []);
+  assert.equal(validationResult.summary.draftItemCount, 0);
+  assert.equal(validationResult.summary.approvedItemCount, 1);
+  assert.equal(validationResult.summary.approvedMixAndMatchItemCount, 0);
+  assert.equal(validationResult.summary.approvedLockedOutfitItemCount, 1);
+});
+
+test('rejects locked outfit production items without source-matched evidence fields', async () => {
+  const manifest = createApprovedV2ProductionManifest({
+    item: {
+      id: 'bad-locked-cat-chef',
+      approvalStatus: 'approved',
+      approvedForMixAndMatch: false,
+      approvedForLockedOutfit: true,
+    },
+  });
+
+  const validationResult = await validateCompanionWardrobeManifest(manifest);
+  const errorOutput = validationResult.errors.join('\n');
+
+  assert.match(errorOutput, /sourceMatchedSetId/u);
+  assert.match(errorOutput, /baseImagePattern/u);
+  assert.match(errorOutput, /requires/u);
 });
 
 test('rejects asset paths that escape the study companion public root', async () => {
@@ -336,9 +371,7 @@ test('accepts approved v2 production parts with fitMaskId', async () => {
     ],
   };
 
-  const validationResult = await validateCompanionWardrobeManifest(manifest, {
-    assetRootOverride: PRODUCTION_LAYER_ASSET_ROOT_OVERRIDE,
-  });
+  const validationResult = await validateCompanionWardrobeManifest(manifest);
 
   assert.deepEqual(validationResult.errors, []);
 });
