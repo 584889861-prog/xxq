@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-09T04:17:55.368Z",
+  "generatedAt": "2026-07-09T06:22:30.824Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -16,15 +16,12 @@
     "white-lolita",
     "sport-buruma",
     "retro-gym-shorts",
-    "chef-apron-skirt",
     "frilled-skirt",
     "white-sport-socks",
     "navy-stripe-sport-socks",
     "uwabaki",
     "yellow-cloche",
-    "chef-hat",
-    "frilled-headband",
-    "oven-mitt"
+    "frilled-headband"
   ],
   "blockedItemIds": [
     "golden-placeholder-top",
@@ -39,6 +36,7 @@
     "hoodie-plaid-skirt",
     "navy-dress",
     "rabbit-shorts",
+    "chef-apron-skirt",
     "white-loose-socks",
     "dark-tights-white-socks",
     "white-short-socks",
@@ -57,11 +55,13 @@
     "frilled-choker",
     "tiny-bracelet",
     "rabbit-hood",
+    "chef-hat",
     "red-side-bow",
     "scrunchie",
     "hair-flower",
     "school-bag",
-    "hoodie-school-bag"
+    "hoodie-school-bag",
+    "oven-mitt"
   ],
   "items": [
     {
@@ -388,7 +388,7 @@
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
@@ -927,14 +927,16 @@
     {
       "itemId": "chef-apron-skirt",
       "slot": "bottom",
-      "status": "ready",
-      "readyForProductionApproval": true,
-      "nextState": "production-approved",
-      "blockers": [],
+      "status": "blocked",
+      "readyForProductionApproval": false,
+      "nextState": "manifest-approved-required",
+      "blockers": [
+        "manifest-not-production-approved"
+      ],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -1282,12 +1284,11 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "production-png-missing:idle,correct,cheer,thinking",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
@@ -1314,7 +1315,12 @@
         "productionCopyAllowed": false,
         "productionCopyApproved": false
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/legwear/yellow-mismatched-socks/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "red-socks",
@@ -1729,7 +1735,7 @@
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
+        "approvalStatus": "approved",
         "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
@@ -2095,14 +2101,16 @@
     {
       "itemId": "chef-hat",
       "slot": "headwear",
-      "status": "ready",
-      "readyForProductionApproval": true,
-      "nextState": "production-approved",
-      "blockers": [],
+      "status": "blocked",
+      "readyForProductionApproval": false,
+      "nextState": "manifest-approved-required",
+      "blockers": [
+        "manifest-not-production-approved"
+      ],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
@@ -2438,14 +2446,16 @@
     {
       "itemId": "oven-mitt",
       "slot": "accessory",
-      "status": "ready",
-      "readyForProductionApproval": true,
-      "nextState": "production-approved",
-      "blockers": [],
+      "status": "blocked",
+      "readyForProductionApproval": false,
+      "nextState": "manifest-approved-required",
+      "blockers": [
+        "manifest-not-production-approved"
+      ],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
