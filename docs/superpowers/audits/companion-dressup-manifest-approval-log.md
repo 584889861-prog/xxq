@@ -394,3 +394,15 @@
 - Reason: source-matched-base-required
 - Evidence: `docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v005/production-fit-over-clean-base-contact-sheet.png`
 - Decision: source-pixel extraction preserves clothing pixels, but the cat-chef action does not match the generic base arm pose. Do not approve this item as a standalone mix-and-match top until a same-pose `base-visible/cat-chef` body and the full cat-chef top/bottom/legwear/shoes set share one `baseImagePattern`.
+
+## 2026-07-09T07:25:47.836Z shoes/pink-slippers
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-thinking.png |

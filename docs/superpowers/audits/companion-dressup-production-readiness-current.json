@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-09T06:43:34.048Z",
+  "generatedAt": "2026-07-09T07:26:11.148Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -22,6 +22,7 @@
     "white-sport-socks",
     "navy-stripe-sport-socks",
     "yellow-mismatched-socks",
+    "pink-slippers",
     "uwabaki",
     "yellow-flats",
     "yellow-cloche",
@@ -48,7 +49,6 @@
     "white-pantyhose",
     "pink-sneakers",
     "loafers",
-    "pink-slippers",
     "red-gym-shoes",
     "brown-boots",
     "black-mary-janes",
@@ -1664,24 +1664,20 @@
     {
       "itemId": "pink-slippers",
       "slot": "shoes",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved",
-        "source-pixel-extraction-anchor-coverage-gate-missing:shoes-pink-slippers-v020"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false,
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true,
         "approvedForLockedOutfit": false
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1699,16 +1695,16 @@
       },
       "sourcePixelExtraction": {
         "batchId": "shoes-pink-slippers-v020",
-        "fitStatus": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "missing",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "missing",
-        "semanticStatus": "missing",
-        "sourcePixelAnchorCoverageGateStatus": "missing",
-        "sourcePixelDeletionGateStatus": "missing",
-        "status": "ps-source-pixel-pass-candidate"
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "lockedOutfitSourceMatchedEvidence": {
         "status": "not-required"

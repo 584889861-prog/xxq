@@ -223,3 +223,12 @@
 | correct | docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/layers/q-companion-correct.png | /live2d/study-companion/layers-production/top/cat-chef/q-companion-correct.png | sha256:37c5ab768b5006df32725264746fec126d9a11eb25939cf0e93cd7c2ea85a1b0 |
 | cheer | docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/top/cat-chef/q-companion-cheer.png | sha256:a04e0b92d851800fb860dee9401b940f0e97f607d2a82e383d4a4175ae604405 |
 | thinking | docs/superpowers/audits/source-pixel-extractions/top-cat-chef-v004/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/top/cat-chef/q-companion-thinking.png | sha256:4b1bcaa05a88abcdfae6e3bbe6e66953d48486634334f54e9ab9dba4e3fbffa9 |
+
+## 2026-07-09T07:18:28.364Z source-pixel shoes/pink-slippers
+
+| pose | source | target | checksum |
+| --- | --- | --- | --- |
+| idle | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/layers/q-companion-idle.png | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-idle.png | sha256:be044b6b3db334d89640f993c21f03d76a97100ea7f90876e83f5e16222dedd6 |
+| correct | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/layers/q-companion-correct.png | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-correct.png | sha256:d9c1d228dd7f29c1367e75732eaf78310ed5be5c5c4beb0d5439b0b344b341fe |
+| cheer | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/layers/q-companion-cheer.png | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-cheer.png | sha256:fe6551289f86a15539bf8ad1df1a6ee40839d927b3213826d21a617b339af8e0 |
+| thinking | docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/layers/q-companion-thinking.png | /live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-thinking.png | sha256:727e6a7ec379518794a3a79d2bb0cb1b3986f4a07226d038cca0a25e01a69367 |

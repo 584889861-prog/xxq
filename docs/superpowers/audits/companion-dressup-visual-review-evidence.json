@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-09T10:50:37.1305769+08:00",
+  "generatedAt": "2026-07-09T07:19:52.560Z",
   "status": "rejected-regenerate",
   "sourceQueueGeneratedAt": "2026-07-03T14:01:57.268Z",
   "totalEvidenceItemCount": 39,
@@ -502,37 +502,32 @@
       "photoshopProcessedLayerDirectory": null
     },
     {
+      "reviewId": "shoes-pink-slippers-shoes-pink-slippers-v020-source-pixel-visual-review",
       "itemId": "pink-slippers",
-      "finalDecision": "rejected-regenerate",
-      "reviewer": "Codex Photoshop Workbench",
-      "reviewedAt": "2026-07-04T18:36:20.497Z",
-      "contactSheet": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-slippers/review/q-companion-cheer-overlay.png",
+      "slot": "shoes",
+      "finalDecision": "pass",
+      "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
+      "reviewedAt": "2026-07-09T07:19:52.560Z",
+      "contactSheet": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/shoes-pink-slippers-v020-source-pixel-contact.png",
       "browserScreenshots": {},
       "checks": {
-        "body-action-fit: four poses match the current body silhouette and action anchors": "fail",
-        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "not-reviewed-after-rejection",
-        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "not-reviewed-after-rejection",
-        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "not-reviewed-after-rejection",
-        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "not-reviewed-after-rejection",
-        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-reviewed-after-rejection",
-        "no-production-approval: pending visual review cannot be copied to production or marked approved": "not-reviewed-after-rejection"
+        "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+        "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+        "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+        "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+        "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+        "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+        "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
       },
-      "rejectionReasons": [
-        "idle:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
-        "idle:photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.",
-        "idle:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
-        "correct:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
-        "correct:photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.",
-        "cheer:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
-        "cheer:photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.",
-        "thinking:photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.",
-        "thinking:photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.",
-        "thinking:photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px."
-      ],
-      "notes": "Photoshop workbench decision: rejected-regenerate; automated pixel fit gate: pass; not a visual approval.\nP1 idle: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 idle: photoshop transform exceeds strict visual tolerance: scale 135.6275% x 138%.\nP1 idle: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.\nP1 correct: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 correct: photoshop transform exceeds strict visual tolerance: scale 129.6296% x 138%.\nP1 cheer: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 cheer: photoshop transform exceeds strict visual tolerance: scale 129.2359% x 138%.\nP1 thinking: photoshop transform uses clamped scale; this is coordinate repair evidence, not a production-fit layer.\nP1 thinking: photoshop transform exceeds strict visual tolerance: scale 137.1308% x 138%.\nP1 thinking: photoshop transform exceeds strict visual tolerance: translate 1px x -34.5px.",
-      "photoshopDecisionPath": "docs/superpowers/audits/photoshop-fit-workbench/shoes-pink-slippers/photoshop-visual-decision.json",
+      "rejectionReasons": [],
+      "notes": "Source-pixel extraction review: shoes-pink-slippers-v020 passed fit, semantic, sourcePixelAnchorCoverage, sourcePixelDeletion, visual review, and Photoshop 2026 source-pixel validation gates. The production layer uses same-coordinate visible bunny slipper pixels copied from rabbit-sleepwear full outfit sources only; no repaint, resize, coordinate shift, CSS repair, inpainting, hidden shoe inference, skin, socks, legs, hair, outfit body pixels, or production-template pink slipper pixels are used. Previous Photoshop fit workbench rejection for the old production pink slipper layer is superseded by this source-pixel extraction and does not introduce runtime transform, CSS offset, repaint, resize, or coordinate shift.",
+      "photoshopDecisionPath": null,
       "photoshopFitAfterPath": null,
-      "photoshopProcessedLayerDirectory": null
+      "photoshopProcessedLayerDirectory": null,
+      "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/source-pixel-extraction-batch.json",
+      "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/source-pixel-extraction-review.json",
+      "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/fit-result.json",
+      "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-pink-slippers-v020/photoshop-source-pixel-workbench-validation.json"
     },
     {
       "itemId": "pink-sneakers",

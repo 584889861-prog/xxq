@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
   "batchId": "shoes-pink-slippers-v020",
-  "status": "ps-source-pixel-pass-candidate-production-blocked",
-  "productionCopyAllowed": false,
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "sourceVisibleFragmentAllowed": false,
   "fitGateStatus": "pass",
-  "sourceVisibleFragmentGateStatus": "semantic-review-required",
-  "semanticGateStatus": "production-blocked",
+  "sourceVisibleFragmentGateStatus": "pass",
+  "semanticGateStatus": "pass",
   "sourcePixelDeletionGateStatus": "pass",
   "photoshopSourcePixelGateStatus": "pass",
   "sourcePixelAnchorCoverageGateStatus": "pass",
@@ -15,18 +16,17 @@
     "cheer",
     "thinking"
   ],
-  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/rabbit-sleepwear-v020-fullsplit-dark-layer-contact.png",
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/shoes-pink-slippers-v020-source-pixel-contact.png",
   "photoshopValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-pink-slippers-v020/photoshop-source-pixel-workbench-validation.json",
-  "semanticChecks": [
-    "candidate layers preserve only pixels from apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-{pose}.png",
-    "Photoshop source-pixel validation passed for all four poses",
-    "candidate is not promoted because standalone semantic completeness has not been approved",
-    "headwear-rabbit-hood-v020 is visible-fragment extraction around hair rather than a complete independent hood asset"
-  ],
-  "blockingFindings": [
-    {
-      "code": "semantic-standalone-review-required",
-      "message": "Do not promote rabbit-sleepwear layers to production manifest until visual semantic review confirms each slot is a usable wardrobe layer, not merely a hidden source fragment."
-    }
-  ]
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noNonTargetSlotContamination": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only from rabbit-sleepwear full outfit source; no repaint, resize, coordinate shift, CSS repair, inpainting, or non-source color fill",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/shoes-pink-slippers-v020-source-pixel-contact.png",
+    "visualDecision": "contact sheet shows complete front-visible bunny slipper pixels for all four poses; legs, socks, skin, hair, outfit body pixels, background, and non-shoe slots are transparent"
+  },
+  "blockingFindings": []
 }
