@@ -427,8 +427,8 @@
         }
       ],
       "approvalStatus": "blocked",
-      "blockedReason": "source-matched-base-required",
-      "qualityGateNotes": "Blocked after clean-base overlay review on 2026-07-09: source-pixel top extraction can preserve cat-chef clothing pixels, but the cat-chef source action does not match the generic base arm pose. Regenerate a safe same-pose base-visible/cat-chef body and approve the full cat-chef top/bottom/legwear/shoes set together with one shared baseImagePattern before enabling mix-and-match."
+      "blockedReason": "source-matched-anchor-policy-required",
+      "qualityGateNotes": "Blocked after cat-chef v011 source-pixel split on 2026-07-09: top, bottom, legwear, shoes, headwear, accessory, and base-visible were extracted from the existing cat-chef full source with same-coordinate source pixels only. Reconstructed visible mismatch is 0 for idle/correct/cheer/thinking, and Photoshop 2026 source-pixel workbench passes for top cat-chef, bottom chef-apron-skirt, legwear yellow-mismatched-socks, and shoes yellow-flats. Do not approve yet: the source-matched cat-chef action and shoe/skirt extents do not fit the generic template anchors for bottom/legwear/shoes, so this set needs a dedicated source-matched anchor/base policy before runtime production enablement. Evidence: docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit and docs/superpowers/audits/photoshop-source-pixel-workbench/*-v011."
     },
     {
       "id": "hoodie-backpack",
@@ -919,7 +919,9 @@
           "imagePattern": "/live2d/study-companion/layers-imagegen/legwear/yellow-mismatched-socks/q-companion-{pose}.png"
         }
       ],
-      "approvalStatus": "draft"
+      "approvalStatus": "draft",
+      "blockedReason": "source-matched-anchor-policy-required",
+      "qualityGateNotes": "cat-chef v011 produced a same-coordinate source-pixel legwear layer from the cat-chef full outfit source and Photoshop 2026 source-pixel workbench passed, but the layer is source-matched to the cat-chef pose and fails the generic legwear fit bounds. Keep draft until the cat-chef top/bottom/legwear/shoes set has a dedicated source-matched anchor/base policy. Evidence: docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit and docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-yellow-mismatched-socks-v011."
     },
     {
       "id": "red-socks",
@@ -1182,7 +1184,8 @@
         }
       ],
       "approvalStatus": "blocked",
-      "blockedReason": "photoshop-comparison-required"
+      "blockedReason": "source-matched-anchor-policy-required",
+      "qualityGateNotes": "cat-chef v011 replaced the prior bad cheer guide logic with same-coordinate source-pixel footwear extracted directly from the cat-chef full outfit source; Photoshop 2026 source-pixel workbench passed. Do not approve yet: the shoes are visually correct for cat-chef but extend below the generic shoes fit bounds, so this set needs a dedicated source-matched anchor/base policy before runtime production enablement. Evidence: docs/superpowers/audits/source-pixel-extractions/cat-chef-v011-fullsplit and docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-yellow-flats-v011."
     },
     {
       "id": "black-mary-janes",
