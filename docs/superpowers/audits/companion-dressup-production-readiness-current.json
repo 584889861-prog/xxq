@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-08T19:51:35.737Z",
+  "generatedAt": "2026-07-09T02:57:27.162Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -12,6 +12,7 @@
   },
   "readyItemIds": [
     "school-q",
+    "rabbit-sleepwear",
     "white-lolita",
     "sport-buruma",
     "retro-gym-shorts",
@@ -29,7 +30,6 @@
     "golden-placeholder-top",
     "pink-sailor",
     "retro-garden",
-    "rabbit-sleepwear",
     "retro-gym-sport",
     "cat-chef",
     "hoodie-backpack",
@@ -184,7 +184,7 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "top-school-q-v024",
+        "batchId": "top-school-q-v025",
         "fitStatus": "pass",
         "productionCopyAllowed": true,
         "productionCopyApproved": true,
@@ -251,23 +251,19 @@
     {
       "itemId": "rabbit-sleepwear",
       "slot": "top",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -284,11 +280,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "top-rabbit-sleepwear-v023",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "retro-gym-sport",
@@ -754,7 +763,8 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
+        "manifest-not-production-approved",
+        "source-pixel-extraction-anchor-coverage-gate-missing:bottom-rabbit-shorts-v020"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -781,9 +791,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "bottom-rabbit-shorts-v020",
+        "fitStatus": "missing",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "missing",
+        "semanticStatus": "missing",
+        "sourcePixelAnchorCoverageGateStatus": "missing",
+        "sourcePixelDeletionGateStatus": "missing",
+        "status": "ps-source-pixel-pass-candidate"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/rabbit-shorts/q-companion-idle.png",
@@ -824,7 +842,7 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "bottom-sport-buruma-v024",
+        "batchId": "bottom-sport-buruma-v025",
         "fitStatus": "pass",
         "productionCopyAllowed": true,
         "productionCopyApproved": true,
@@ -1174,7 +1192,7 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "legwear-white-sport-socks-v022",
+        "batchId": "legwear-white-sport-socks-v025",
         "fitStatus": "pass",
         "productionCopyAllowed": true,
         "productionCopyApproved": true,
@@ -1496,7 +1514,8 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
+        "manifest-not-production-approved",
+        "source-pixel-extraction-anchor-coverage-gate-missing:shoes-pink-slippers-v020"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1523,9 +1542,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "shoes-pink-slippers-v020",
+        "fitStatus": "missing",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "missing",
+        "semanticStatus": "missing",
+        "sourcePixelAnchorCoverageGateStatus": "missing",
+        "sourcePixelDeletionGateStatus": "missing",
+        "status": "ps-source-pixel-pass-candidate"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-idle.png",
@@ -1566,7 +1593,7 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "shoes-uwabaki-v022",
+        "batchId": "shoes-uwabaki-v025",
         "fitStatus": "pass",
         "productionCopyAllowed": true,
         "productionCopyApproved": true,
@@ -2011,7 +2038,8 @@
       "blockers": [
         "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
+        "manifest-not-production-approved",
+        "source-pixel-extraction-anchor-coverage-gate-missing:headwear-rabbit-hood-v020"
       ],
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
@@ -2038,9 +2066,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "headwear-rabbit-hood-v020",
+        "fitStatus": "missing",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "missing",
+        "semanticStatus": "missing",
+        "sourcePixelAnchorCoverageGateStatus": "missing",
+        "sourcePixelDeletionGateStatus": "missing",
+        "status": "ps-source-pixel-pass-candidate"
       },
       "productionFiles": {}
     },

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-uwabaki-v025",
+  "slot": "shoes",
+  "itemId": "uwabaki",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025",
+  "operation": "source-pixel-mask-delete-from-v025-generated-source-with-v021-alpha-guide-and-v025-anchor-repair",
+  "sourcePixelPolicy": {
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "cssRepairAllowed": false,
+    "guideAlphaFrom": "school-q-v021-fullsplit",
+    "topFilter": "remove broad skin and pink hair pixels only",
+    "anchorRepair": "same-coordinate v025 source clothing pixels copied only near failed fit anchors; base-visible deducted to preserve exact recomposition"
+  },
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ]
+}

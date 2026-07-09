@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-08T19:33:46.288Z",
+  "generatedAt": "2026-07-09T02:57:26.906Z",
   "sourceQueueGeneratedAt": "2026-07-04T20:10:36.185Z",
   "status": "rejected-regenerate",
   "totalReviewItemCount": 47,
-  "passItemCount": 15,
+  "passItemCount": 16,
   "rejectedRegenerateItemCount": 23,
-  "pendingItemCount": 9,
+  "pendingItemCount": 8,
   "productionApprovalAllowed": false,
   "items": [
     {
@@ -868,14 +868,31 @@
       "slot": "top",
       "reviewId": "top-rabbit-sleepwear-visual-review",
       "label": "兔耳睡衣",
-      "reviewer": null,
-      "reviewedAt": null,
-      "evidence": null,
-      "status": "pending",
-      "finalDecision": "pending",
-      "blockers": [
-        "visual-review-evidence-missing"
-      ],
+      "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
+      "reviewedAt": "2026-07-09T10:50:37.1305769+08:00",
+      "evidence": {
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/rabbit-sleepwear-v023-top-dark-contact.png",
+        "browserScreenshots": {},
+        "checks": {
+          "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
+          "slot-only-pixels: no body, face, skin, hand, leg, background, text, watermark, or merged outfit pixels": "pass",
+          "alpha-edge-clean: transparent holes, anti-aliased edges, and corners remain clean": "pass",
+          "layering-fit: item does not rely on CSS shift, crop, z-index exception, or runtime masking": "pass",
+          "cross-outfit-readiness: compatible with unrelated top/bottom/legwear/shoes/accessory combinations": "pass",
+          "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
+          "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
+        },
+        "notes": "Source-pixel extraction review: top-rabbit-sleepwear-v023 passed fit, semantic, review, sourcePixelAnchorCoverage, sourcePixelDeletion, and Photoshop source-pixel validation gates. The production top layer uses same-coordinate source pixels from the v023 dressed source only; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden rear garment inference is used. The visible hoodie, sleeves, collar, drawstrings, and pocket remain front-facing worn surfaces from the source image.",
+        "psLayerComparison": null,
+        "photoshopDecisionPath": null,
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/top-rabbit-sleepwear-v023/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v023-top/top-rabbit-sleepwear-v023/fit-result.json"
+      },
+      "status": "pass",
+      "finalDecision": "pass",
+      "blockers": [],
       "productionApprovalAllowed": false
     },
     {
@@ -1115,12 +1132,12 @@
     {
       "itemId": "school-q",
       "slot": "top",
-      "reviewId": "top-school-q-top-school-q-v020-source-pixel-visual-review",
+      "reviewId": "top-school-q-top-school-q-v025-source-pixel-visual-review",
       "label": "校园 Q 版",
       "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
-      "reviewedAt": "2026-07-09T03:58:00.000+08:00",
+      "reviewedAt": "2026-07-09T10:50:37.1305769+08:00",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-checker-contact.png",
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/school-q-v025-fullsplit-contact.png",
         "browserScreenshots": {},
         "checks": {
           "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
@@ -1132,13 +1149,13 @@
           "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
           "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
         },
-        "notes": "top-school-q-v020 uses the newly generated school-q v020 full-outfit source. The current source PNGs were deleted and replaced, then top was rebuilt by same-coordinate source-pixel deletion only. Photoshop 2026 source-pixel workbench passed for all four poses; no repaint, resize, coordinate shift, CSS repair, visible back collar, or rear sleeve opening is used.",
+        "notes": "top-school-q-v025 uses the regenerated school-q v025 full-outfit source after deleting the prior school-q source PNGs. The layer was rebuilt by same-coordinate source-pixel deletion only; anchor repair copied only same-coordinate v025 source clothing pixels and recomposition mismatch is 0. No repaint, resize, coordinate shift, CSS repair, visible back collar, rear sleeve opening, or hidden garment inference is used.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/top-school-q-v020/photoshop-source-pixel-workbench-validation.json",
-        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/top-school-q-v020/source-pixel-extraction-batch.json",
-        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/top-school-q-v020/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-summary.json"
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/top-school-q-v025/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/fit-production-top-school-q-v025.json"
       },
       "status": "pass",
       "finalDecision": "pass",
@@ -1178,12 +1195,12 @@
     {
       "itemId": "sport-buruma",
       "slot": "bottom",
-      "reviewId": "bottom-sport-buruma-bottom-sport-buruma-v020-source-pixel-visual-review",
+      "reviewId": "bottom-sport-buruma-bottom-sport-buruma-v025-source-pixel-visual-review",
       "label": "复古运动短裤",
       "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
-      "reviewedAt": "2026-07-09T03:58:00.000+08:00",
+      "reviewedAt": "2026-07-09T10:50:37.1305769+08:00",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-checker-contact.png",
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/school-q-v025-fullsplit-contact.png",
         "browserScreenshots": {},
         "checks": {
           "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
@@ -1195,13 +1212,13 @@
           "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
           "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
         },
-        "notes": "bottom-sport-buruma-v020 uses the newly generated school-q v020 full-outfit source. The current source PNGs were deleted and replaced, then bottom was rebuilt by same-coordinate source-pixel deletion only. Photoshop 2026 source-pixel workbench passed for all four poses; no repaint, resize, coordinate shift, CSS repair, visible back collar, or rear sleeve opening is used.",
+        "notes": "bottom-sport-buruma-v025 uses the regenerated school-q v025 full-outfit source after deleting the prior school-q source PNGs. The layer was rebuilt by same-coordinate source-pixel deletion only; anchor repair copied only same-coordinate v025 source clothing pixels and recomposition mismatch is 0. No repaint, resize, coordinate shift, CSS repair, visible back collar, rear sleeve opening, or hidden garment inference is used.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-sport-buruma-v020/photoshop-source-pixel-workbench-validation.json",
-        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/bottom-sport-buruma-v020/source-pixel-extraction-batch.json",
-        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/bottom-sport-buruma-v020/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-summary.json"
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-sport-buruma-v025/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/bottom-sport-buruma-v025/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/bottom-sport-buruma-v025/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/bottom-sport-buruma-v025/fit-production-bottom-sport-buruma-v025.json"
       },
       "status": "pass",
       "finalDecision": "pass",
@@ -1226,12 +1243,12 @@
     {
       "itemId": "uwabaki",
       "slot": "shoes",
-      "reviewId": "shoes-uwabaki-shoes-uwabaki-v020-source-pixel-visual-review",
+      "reviewId": "shoes-uwabaki-shoes-uwabaki-v025-source-pixel-visual-review",
       "label": "白色室内鞋",
       "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
-      "reviewedAt": "2026-07-09T03:58:00.000+08:00",
+      "reviewedAt": "2026-07-09T10:50:37.1305769+08:00",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-checker-contact.png",
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/school-q-v025-fullsplit-contact.png",
         "browserScreenshots": {},
         "checks": {
           "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
@@ -1243,13 +1260,13 @@
           "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
           "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
         },
-        "notes": "shoes-uwabaki-v020 uses the newly generated school-q v020 full-outfit source. The current source PNGs were deleted and replaced, then shoes was rebuilt by same-coordinate source-pixel deletion only. Photoshop 2026 source-pixel workbench passed for all four poses; no repaint, resize, coordinate shift, CSS repair, visible back collar, or rear sleeve opening is used.",
+        "notes": "shoes-uwabaki-v025 uses the regenerated school-q v025 full-outfit source after deleting the prior school-q source PNGs. The layer was rebuilt by same-coordinate source-pixel deletion only; anchor repair copied only same-coordinate v025 source clothing pixels and recomposition mismatch is 0. No repaint, resize, coordinate shift, CSS repair, visible back collar, rear sleeve opening, or hidden garment inference is used.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-uwabaki-v020/photoshop-source-pixel-workbench-validation.json",
-        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/source-pixel-extraction-batch.json",
-        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/shoes-uwabaki-v020/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-summary.json"
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-uwabaki-v025/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/shoes-uwabaki-v025/fit-production-shoes-uwabaki-v025.json"
       },
       "status": "pass",
       "finalDecision": "pass",
@@ -1438,12 +1455,12 @@
     {
       "itemId": "white-sport-socks",
       "slot": "legwear",
-      "reviewId": "legwear-white-sport-socks-legwear-white-sport-socks-v020-source-pixel-visual-review",
+      "reviewId": "legwear-white-sport-socks-legwear-white-sport-socks-v025-source-pixel-visual-review",
       "label": "白色运动袜",
       "reviewer": "Codex Source-Pixel Workbench + Photoshop Source-Pixel Workbench",
-      "reviewedAt": "2026-07-09T03:58:00.000+08:00",
+      "reviewedAt": "2026-07-09T10:50:37.1305769+08:00",
       "evidence": {
-        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-checker-contact.png",
+        "contactSheet": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/school-q-v025-fullsplit-contact.png",
         "browserScreenshots": {},
         "checks": {
           "body-action-fit: four poses match the current body silhouette and action anchors": "pass",
@@ -1455,13 +1472,13 @@
           "viewport-readiness: no overlap with study UI at required desktop and mobile viewports": "not-browser-reviewed",
           "no-production-approval: pending visual review cannot be copied to production or marked approved": "pass"
         },
-        "notes": "legwear-white-sport-socks-v020 uses the newly generated school-q v020 full-outfit source. The current source PNGs were deleted and replaced, then legwear was rebuilt by same-coordinate source-pixel deletion only. Photoshop 2026 source-pixel workbench passed for all four poses; no repaint, resize, coordinate shift, CSS repair, visible back collar, or rear sleeve opening is used.",
+        "notes": "legwear-white-sport-socks-v025 uses the regenerated school-q v025 full-outfit source after deleting the prior school-q source PNGs. The layer was rebuilt by same-coordinate source-pixel deletion only; anchor repair copied only same-coordinate v025 source clothing pixels and recomposition mismatch is 0. No repaint, resize, coordinate shift, CSS repair, visible back collar, rear sleeve opening, or hidden garment inference is used.",
         "psLayerComparison": null,
         "photoshopDecisionPath": null,
-        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-white-sport-socks-v020/photoshop-source-pixel-workbench-validation.json",
-        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/legwear-white-sport-socks-v020/source-pixel-extraction-batch.json",
-        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/legwear-white-sport-socks-v020/source-pixel-extraction-review.json",
-        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v020-fullsplit/school-q-v020-fullsplit-summary.json"
+        "photoshopSourcePixelValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/legwear-white-sport-socks-v025/photoshop-source-pixel-workbench-validation.json",
+        "sourcePixelBatchPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/legwear-white-sport-socks-v025/source-pixel-extraction-batch.json",
+        "sourcePixelReviewPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/legwear-white-sport-socks-v025/source-pixel-extraction-review.json",
+        "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/legwear-white-sport-socks-v025/fit-production-legwear-white-sport-socks-v025.json"
       },
       "status": "pass",
       "finalDecision": "pass",

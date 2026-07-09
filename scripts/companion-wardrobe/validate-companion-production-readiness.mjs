@@ -76,6 +76,7 @@ const DEFAULT_CURRENT_OUTPUT_PATH = path.join(
   'audits',
   'companion-dressup-production-readiness-current.json',
 );
+const SOURCE_PIXEL_EXTRACTION_BATCH_FILE_NAME = 'source-pixel-extraction-batch.json';
 const REQUIRED_POSES = ['idle', 'correct', 'cheer', 'thinking'];
 const PRODUCTION_SOURCE_MODE = 'production-png';
 const APPROVED_STATUS = 'approved';
@@ -992,17 +993,28 @@ async function discoverSourcePixelExtractionBatches({
     return batches;
   }
 
-  const directoryEntries = await readdir(sourcePixelExtractionDirectory, { withFileTypes: true });
+  const directoriesToScan = [sourcePixelExtractionDirectory];
 
-  for (const directoryEntry of directoryEntries) {
-    if (!directoryEntry.isDirectory()) {
-      continue;
-    }
+  while (directoriesToScan.length > 0) {
+    const currentDirectory = directoriesToScan.pop();
+    const directoryEntries = await readdir(currentDirectory, { withFileTypes: true });
 
-    const batchPath = path.join(sourcePixelExtractionDirectory, directoryEntry.name, 'source-pixel-extraction-batch.json');
-    const batch = await loadJsonFileIfExists(batchPath, null);
-    if (batch) {
-      batches.push(batch);
+    for (const directoryEntry of directoryEntries) {
+      const entryPath = path.join(currentDirectory, directoryEntry.name);
+
+      if (directoryEntry.isDirectory()) {
+        directoriesToScan.push(entryPath);
+        continue;
+      }
+
+      if (!directoryEntry.isFile() || directoryEntry.name !== SOURCE_PIXEL_EXTRACTION_BATCH_FILE_NAME) {
+        continue;
+      }
+
+      const batch = await loadJsonFileIfExists(entryPath, null);
+      if (batch) {
+        batches.push(batch);
+      }
     }
   }
 

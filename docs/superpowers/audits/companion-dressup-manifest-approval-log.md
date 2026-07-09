@@ -362,3 +362,15 @@
 | correct | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-correct.png |
 | cheer | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-cheer.png |
 | thinking | /live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-thinking.png |
+
+## 2026-07-09T02:52:24.562Z top/rabbit-sleepwear
+
+- Previous approval status: blocked
+- Next approval status: approved
+
+| pose | production PNG |
+| --- | --- |
+| idle | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-idle.png |
+| correct | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-correct.png |
+| cheer | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-cheer.png |
+| thinking | /live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-thinking.png |

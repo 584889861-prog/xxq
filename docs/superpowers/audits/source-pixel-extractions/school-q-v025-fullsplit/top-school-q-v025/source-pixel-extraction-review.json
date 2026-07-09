@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "batchId": "top-school-q-v025",
+  "slot": "top",
+  "itemId": "school-q",
+  "status": "approved-for-production-copy",
+  "reviewedAt": "2026-07-09T10:50:37.1305769+08:00",
+  "reviewer": "codex-local-source-pixel-split + Photoshop Source-Pixel Workbench",
+  "visualEvidence": {
+    "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/school-q-v025-fullsplit-contact.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+    "anchorRepairReportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/source-pixel-anchor-repair-v025/source-pixel-anchor-repair-report.json"
+  },
+  "semanticChecks": {
+    "sourceVisibleFragmentsOnly": true,
+    "noNonSourcePixelAddition": true,
+    "frontFacingTop": true,
+    "noBackNecklineVisible": true,
+    "noBackCollarVisible": true,
+    "noRearSleeveOpeningVisible": true,
+    "noBackSleeveCuffVisible": true,
+    "noGarmentBacksideCompletion": true,
+    "transparentOpeningCutouts": true,
+    "noInpaintedOpeningFabric": true,
+    "noSkinRemnants": true,
+    "noBottomSlotContamination": true,
+    "noNonTargetSlotContamination": true
+  },
+  "decision": {
+    "productionCopyAllowed": true,
+    "reason": "v025 layer is copied from regenerated school-q source pixels at identical coordinates; no repaint, resize, coordinate shift, CSS repair, inpainting, or hidden rear garment inference."
+  },
+  "summary": {
+    "batchId": "top-school-q-v025",
+    "slot": "top",
+    "itemId": "school-q",
+    "auditDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025",
+    "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/top/school-q",
+    "poses": {
+      "idle": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/layers/q-companion-idle.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-idle.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/reports/q-companion-idle.json",
+        "visibleBBox": [
+          377,
+          309,
+          649,
+          586
+        ],
+        "visibleAlphaPixels": 39359,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 38
+      },
+      "correct": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/layers/q-companion-correct.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-correct.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/reports/q-companion-correct.json",
+        "visibleBBox": [
+          377,
+          352,
+          647,
+          587
+        ],
+        "visibleAlphaPixels": 36995,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 14
+      },
+      "cheer": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/layers/q-companion-cheer.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-cheer.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/reports/q-companion-cheer.json",
+        "visibleBBox": [
+          394,
+          309,
+          665,
+          623
+        ],
+        "visibleAlphaPixels": 35107,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 26
+      },
+      "thinking": {
+        "layerPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/layers/q-companion-thinking.png",
+        "productionPath": "apps/web/public/live2d/study-companion/layers-production/top/school-q/q-companion-thinking.png",
+        "reportPath": "docs/superpowers/audits/source-pixel-extractions/school-q-v025-fullsplit/top-school-q-v025/reports/q-companion-thinking.json",
+        "visibleBBox": [
+          414,
+          341,
+          639,
+          568
+        ],
+        "visibleAlphaPixels": 25071,
+        "mismatchedPixelCount": 0,
+        "visibleWhereSourceTransparentPixelCount": 0,
+        "remainingDominantGreenPixels": 11
+      }
+    }
+  }
+}
