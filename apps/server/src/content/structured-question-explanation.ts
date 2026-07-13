@@ -59,6 +59,8 @@ interface IndexedStructuredQuestionExplanation {
   publicExplanation: PublicStructuredQuestionExplanation;
 }
 
+type StructuredQuestionPublicationState = 'publishable' | 'ambiguous';
+
 let activeStructuredQuestionExplanationIndex: StructuredQuestionExplanationIndex | undefined;
 
 export function setActiveStructuredQuestionExplanationIndex(
@@ -203,7 +205,7 @@ function buildIndexedExplanations(
   const indexedExplanations = new Map<number, IndexedStructuredQuestionExplanation>();
   const verifiedImageHashesByPublicPath = new Map<string, string>();
   for (const compiledQuestion of compiledIndex.questions) {
-    assertApprovedQuestion(compiledQuestion);
+    const publicationState = assertQuestionPublicationState(compiledQuestion);
     assertOptionAnalysisKeys(compiledQuestion);
     verifyQuestionImage({
       publicPath: compiledQuestion.visualExplanation.assetPublicPath,
@@ -219,6 +221,9 @@ function buildIndexedExplanations(
           verifiedImageHashesByPublicPath,
         });
       }
+    }
+    if (publicationState === 'ambiguous') {
+      continue;
     }
     indexedExplanations.set(compiledQuestion.questionNumber, Object.freeze({
       inputContentHash: compiledQuestion.inputContentHash,
@@ -240,15 +245,19 @@ function resolveQuestionImageDirectory(questionImageDirectory: string): string {
   }
 }
 
-function assertApprovedQuestion(compiledQuestion: CompiledStructuredQuestionExplanation): void {
+function assertQuestionPublicationState(
+  compiledQuestion: CompiledStructuredQuestionExplanation,
+): StructuredQuestionPublicationState {
   const answerDecision = compiledQuestion.answerDecision;
   const review = compiledQuestion.review;
-  const hasApprovedReview = review.verdict === 'approved'
-    && review.answerConsistent
-    && review.optionCoverageComplete
+  const hasVerifiedReviewGates = review.optionCoverageComplete
     && review.termDefinitionsVerified
     && review.evidenceVerified
-    && review.visualSemanticsVerified;
+    && review.visualSemanticsVerified
+    && review.authorAgent !== review.reviewerAgent;
+  const hasApprovedReview = review.verdict === 'approved'
+    && review.answerConsistent
+    && hasVerifiedReviewGates;
   const hasPublishableAnswerDecision = answerDecision.status === 'confirmed'
     ? answerDecision.sourceAnswer === answerDecision.independentAnswer
       && answerDecision.sourceAnswer === answerDecision.gradingAnswer
@@ -257,12 +266,25 @@ function assertApprovedQuestion(compiledQuestion: CompiledStructuredQuestionExpl
       && answerDecision.gradingAnswer !== answerDecision.sourceAnswer
       && review.adjudicatorAgent !== null
       : false;
-  if (!compiledQuestion.gradingEligible
-    || !hasPublishableAnswerDecision
-    || !hasApprovedReview
-    || review.authorAgent === review.reviewerAgent) {
-    throw new Error('Structured explanation is not approved');
+  if (compiledQuestion.gradingEligible
+    && hasPublishableAnswerDecision
+    && hasApprovedReview) {
+    return 'publishable';
   }
+
+  const hasAmbiguousAnswerDecision = !compiledQuestion.gradingEligible
+    && answerDecision.status === 'ambiguous'
+    && answerDecision.independentAnswer === null
+    && answerDecision.gradingAnswer === null;
+  const hasAmbiguousReview = review.verdict === 'needs-adjudication'
+    && !review.answerConsistent
+    && review.adjudicatorAgent !== null
+    && hasVerifiedReviewGates;
+  if (hasAmbiguousAnswerDecision && hasAmbiguousReview) {
+    return 'ambiguous';
+  }
+
+  throw new Error('Structured explanation is not approved');
 }
 
 function assertOptionAnalysisKeys(compiledQuestion: CompiledStructuredQuestionExplanation): void {

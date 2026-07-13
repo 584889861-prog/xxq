@@ -8,6 +8,9 @@ import { logger as defaultLogger } from '../infra/logger.js';
 
 const STRUCTURED_EXPLANATION_HASH_MISMATCH_MESSAGE = 'structured question explanation input hash mismatch';
 const STRUCTURED_EXPLANATION_OPTION_COVERAGE_MISMATCH_MESSAGE = 'structured question explanation option coverage mismatch';
+const STRUCTURED_EXPLANATION_REFERENCE_OPTION_MISMATCH_MESSAGE = 'structured question explanation reference option mismatch';
+const QUESTION_IMAGE_FIELD = 'questionHtml';
+const OPTION_IMAGE_FIELD_PREFIX = 'option:';
 
 interface QuestionSerializerLogger {
   error(
@@ -26,6 +29,12 @@ export function serializeQuestion(
   includeAnswer: boolean,
   dependencies: QuestionSerializerDependencies = {},
 ) {
+  const serializedOptions = includeAnswer
+    ? question.options
+    : createUnansweredQuestionOptions(question);
+  const serializedImages = includeAnswer
+    ? question.images
+    : filterUnansweredQuestionImages(question);
   const baseQuestion = {
     id: question.id,
     questionBankExamId: question.questionBankExamId,
@@ -33,9 +42,9 @@ export function serializeQuestion(
     type: question.type,
     question: question.question,
     questionHtml: question.questionHtml,
-    options: question.options,
+    options: serializedOptions,
     answerConstraint: question.answerConstraint,
-    images: question.images,
+    images: serializedImages,
     chapter: question.chapter,
     knowledgePoint: question.knowledgePoint,
     difficulty: question.difficulty,
@@ -70,32 +79,89 @@ export function serializeQuestion(
     (optionAnalysis) => optionAnalysis.optionKey,
   );
   if (questionOptionKeys.length !== analyzedOptionKeys.length
-    || questionOptionKeys.some((optionKey) => !analyzedOptionKeys.includes(optionKey))) {
-    const serializerLogger = dependencies.logger ?? defaultLogger;
-    serializerLogger.error({
-      questionBankExamId: question.questionBankExamId,
-      questionNumber: question.questionNumber,
-    }, STRUCTURED_EXPLANATION_OPTION_COVERAGE_MISMATCH_MESSAGE);
+    || new Set(questionOptionKeys).size !== questionOptionKeys.length
+    || questionOptionKeys.some((optionKey) => !analyzedOptionKeys.includes(optionKey))
+    || analyzedOptionKeys.some((optionKey) => !questionOptionKeys.includes(optionKey))) {
+    logStructuredExplanationMismatch(
+      question,
+      dependencies,
+      STRUCTURED_EXPLANATION_OPTION_COVERAGE_MISMATCH_MESSAGE,
+    );
     return answeredQuestion;
   }
-  const currentInputContentHash = computeStructuredQuestionInputHash(
+
+  const gradingAnswer = structuredExplanation.answerDecision.gradingAnswer;
+  if (gradingAnswer === null
+    || computeStructuredQuestionInputHash(question) !== computeStructuredQuestionInputHash(question, gradingAnswer)) {
+    logStructuredExplanationMismatch(
+      question,
+      dependencies,
+      STRUCTURED_EXPLANATION_HASH_MISMATCH_MESSAGE,
+    );
+    return answeredQuestion;
+  }
+
+  const auditedSourceInputContentHash = computeStructuredQuestionInputHash(
     question,
     structuredExplanation.answerDecision.sourceAnswer,
   );
   if (structuredQuestionExplanationIndex?.matchesInputContentHash?.(
     question.questionBankExamId,
     question.questionNumber,
-    currentInputContentHash,
+    auditedSourceInputContentHash,
   ) !== true) {
-    const serializerLogger = dependencies.logger ?? defaultLogger;
-    serializerLogger.error({
-      questionBankExamId: question.questionBankExamId,
-      questionNumber: question.questionNumber,
-    }, STRUCTURED_EXPLANATION_HASH_MISMATCH_MESSAGE);
+    logStructuredExplanationMismatch(
+      question,
+      dependencies,
+      STRUCTURED_EXPLANATION_HASH_MISMATCH_MESSAGE,
+    );
+    return answeredQuestion;
+  }
+
+  const gradingOptionKeys = new Set(gradingAnswer);
+  if (question.options.some((option) => (
+    option.isReference !== gradingOptionKeys.has(option.key)
+  ))) {
+    logStructuredExplanationMismatch(
+      question,
+      dependencies,
+      STRUCTURED_EXPLANATION_REFERENCE_OPTION_MISMATCH_MESSAGE,
+    );
     return answeredQuestion;
   }
   return {
     ...answeredQuestion,
     structuredExplanation,
   };
+}
+
+function createUnansweredQuestionOptions(question: StudyQuestion): Array<Omit<StudyQuestion['options'][number], 'isReference'>> {
+  return question.options.map((option) => {
+    const { isReference: _isReference, ...unansweredOption } = option;
+    const optionImageField = `${OPTION_IMAGE_FIELD_PREFIX}${option.key}`;
+    return {
+      ...unansweredOption,
+      images: option.images.filter((image) => image.field === optionImageField),
+    };
+  });
+}
+
+function filterUnansweredQuestionImages(question: StudyQuestion): StudyQuestion['images'] {
+  const allowedImageFields = new Set([
+    QUESTION_IMAGE_FIELD,
+    ...question.options.map((option) => `${OPTION_IMAGE_FIELD_PREFIX}${option.key}`),
+  ]);
+  return question.images.filter((image) => allowedImageFields.has(image.field));
+}
+
+function logStructuredExplanationMismatch(
+  question: StudyQuestion,
+  dependencies: QuestionSerializerDependencies,
+  message: string,
+): void {
+  const serializerLogger = dependencies.logger ?? defaultLogger;
+  serializerLogger.error({
+    questionBankExamId: question.questionBankExamId,
+    questionNumber: question.questionNumber,
+  }, message);
 }

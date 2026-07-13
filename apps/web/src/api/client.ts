@@ -34,7 +34,7 @@ export interface QuestionOption {
   key: string;
   text: string;
   html: string;
-  isReference: boolean;
+  isReference?: boolean;
   /**
    * 选项专属图片列表,正常由后端填充,前端渲染时保留字段回退
    */

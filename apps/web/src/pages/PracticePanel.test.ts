@@ -56,6 +56,25 @@ describe('PracticePanel source contracts', () => {
     expect(source).not.toContain('skipMastered: true }, \'memorize\'');
   });
 
+  it('loads answer detail only from explicit reveal actions, never from nearby prefetch', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+    const warmQuestionSideDataSource = source.match(
+      /function warmQuestionSideData\(anchorIndex: number\)[\s\S]*?function loadQuestionInteractions/u,
+    )?.[0];
+    const warmNearbyQuestionImagesSource = source.match(
+      /function warmNearbyQuestionImages\(anchorIndex: number\)[\s\S]*?function getNearbyQuestionsForImagePrefetch/u,
+    )?.[0];
+
+    expect(warmQuestionSideDataSource).toBeDefined();
+    expect(warmQuestionSideDataSource).not.toContain('ensureQuestionDetail');
+    expect(warmQuestionSideDataSource).not.toContain('loadQuestionDetail');
+    expect(warmNearbyQuestionImagesSource).toBeDefined();
+    expect(warmNearbyQuestionImagesSource).not.toContain('ensureQuestionDetail');
+    expect(source).not.toContain('MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD');
+    expect(source).not.toContain('function loadQuestionDetail');
+    expect(source).toMatch(/async function revealCurrentAnswer\(\)[\s\S]*?await ensureQuestionDetail\(targetQuestion\)/u);
+  });
+
   it('keeps the approved filters, jump controls and answer card navigation together', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 

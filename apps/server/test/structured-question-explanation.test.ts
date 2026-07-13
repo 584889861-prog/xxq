@@ -95,6 +95,16 @@ function createQuestion(): StudyQuestion {
   };
 }
 
+function createQuestionImage(field: string, fileName: string): StudyQuestion['images'][number] {
+  return {
+    field,
+    url: `https://example.com/${fileName}`,
+    relativePath: `images/${fileName}`,
+    localPath: `C:\\question-images\\${fileName}`,
+    publicPath: `/question-images/${fileName}`,
+  };
+}
+
 function createCompiledQuestion(
   question: StudyQuestion,
   imageSha256: string,
@@ -329,21 +339,107 @@ describe('structured question explanation index', () => {
       status: 'corrected',
     }));
   });
+
+  it('validates but does not publish a well-formed ambiguous question', () => {
+    const fixture = createFixture();
+    const compiledQuestion = fixture.document.questions[0]!;
+    compiledQuestion.gradingEligible = false;
+    compiledQuestion.answerDecision = {
+      sourceAnswer: 'A',
+      independentAnswer: null,
+      gradingAnswer: null,
+      status: 'ambiguous',
+      reason: '现有证据不足以形成唯一答案，等待进一步裁决。',
+    };
+    compiledQuestion.review.adjudicatorAgent = 'adjudicator:q001-final';
+    compiledQuestion.review.verdict = 'needs-adjudication';
+    compiledQuestion.review.answerConsistent = false;
+    fixture.writeDocument();
+
+    const index = loadFixtureIndex(fixture);
+
+    expect(index.get(EXPECTED_EXAM_ID, 1)).toBeUndefined();
+  });
+
+  it('still rejects malformed or unsafe ambiguous content before excluding it from publication', () => {
+    const malformedFixture = createFixture();
+    const malformedQuestion = malformedFixture.document.questions[0]!;
+    malformedQuestion.answerDecision = {
+      sourceAnswer: 'A',
+      independentAnswer: null,
+      gradingAnswer: null,
+      status: 'ambiguous',
+      reason: '现有证据不足以形成唯一答案，等待进一步裁决。',
+    };
+    malformedQuestion.review.adjudicatorAgent = 'adjudicator:q001-final';
+    malformedQuestion.review.verdict = 'needs-adjudication';
+    malformedQuestion.review.answerConsistent = false;
+    malformedFixture.writeDocument();
+    expect(() => loadFixtureIndex(malformedFixture)).toThrow(/not approved/u);
+
+    const unsafeFixture = createFixture();
+    const unsafeQuestion = unsafeFixture.document.questions[0]!;
+    unsafeQuestion.gradingEligible = false;
+    unsafeQuestion.answerDecision = {
+      sourceAnswer: 'A',
+      independentAnswer: null,
+      gradingAnswer: null,
+      status: 'ambiguous',
+      reason: '现有证据不足以形成唯一答案，等待进一步裁决。',
+    };
+    unsafeQuestion.review.adjudicatorAgent = 'adjudicator:q001-final';
+    unsafeQuestion.review.verdict = 'needs-adjudication';
+    unsafeQuestion.review.answerConsistent = false;
+    unsafeQuestion.visualExplanation.assetPublicPath = '/question-images/../secret.webp';
+    unsafeFixture.writeDocument();
+    expect(() => loadFixtureIndex(unsafeFixture)).toThrow(/unsafe teaching image path/u);
+  });
 });
 
 describe('structured explanation serialization', () => {
   it('never exposes the reviewed explanation before the answer is visible', () => {
     const fixture = createFixture();
+    const questionImage = createQuestionImage('questionHtml', 'question.webp');
+    const optionImage = createQuestionImage('option:A', 'option-a.webp');
+    const answerImage = createQuestionImage('answerHtml', 'answer.webp');
+    const explanationImage = createQuestionImage('explanationHtml', 'explanation.webp');
+    const structuredTeachingImage = createQuestionImage('structuredExplanation', 'teaching.webp');
+    const questionWithPrivateAnswerMetadata: StudyQuestion = {
+      ...fixture.question,
+      options: fixture.question.options.map((option, optionIndex) => ({
+        ...option,
+        images: optionIndex === 0
+          ? [optionImage, answerImage]
+          : [],
+      })),
+      images: [
+        questionImage,
+        optionImage,
+        answerImage,
+        explanationImage,
+        structuredTeachingImage,
+      ],
+    };
     const loadedIndex = loadFixtureIndex(fixture);
     const getExplanation = vi.fn(loadedIndex.get.bind(loadedIndex));
     const index: StructuredQuestionExplanationIndex = { get: getExplanation };
 
-    const serializedQuestion = serializeQuestion(fixture.question, false, {
+    const serializedQuestion = serializeQuestion(questionWithPrivateAnswerMetadata, false, {
       structuredQuestionExplanationIndex: index,
     });
 
     expect(serializedQuestion).not.toHaveProperty('structuredExplanation');
+    expect(serializedQuestion.options.every((option) => !Object.hasOwn(option, 'isReference'))).toBe(true);
+    expect(serializedQuestion.options[0]?.images).toEqual([optionImage]);
+    expect(serializedQuestion.images).toEqual([questionImage, optionImage]);
     expect(getExplanation).not.toHaveBeenCalled();
+
+    const answeredQuestion = serializeQuestion(questionWithPrivateAnswerMetadata, true, {
+      structuredQuestionExplanationIndex: index,
+    });
+    expect(answeredQuestion.options.map((option) => option.isReference)).toEqual([true, false]);
+    expect(answeredQuestion.options[0]?.images).toEqual([optionImage, answerImage]);
+    expect(answeredQuestion.images).toEqual(questionWithPrivateAnswerMetadata.images);
   });
 
   it('attaches only the safe public explanation after the answer is visible', () => {
@@ -375,6 +471,10 @@ describe('structured explanation serialization', () => {
     const correctedQuestion: StudyQuestion = {
       ...fixture.question,
       referenceAnswer: 'B',
+      options: fixture.question.options.map((option) => ({
+        ...option,
+        isReference: option.key === 'B',
+      })),
     };
 
     const serializedQuestion = serializeQuestion(correctedQuestion, true, {
@@ -385,6 +485,55 @@ describe('structured explanation serialization', () => {
       sourceAnswer: 'A',
       gradingAnswer: 'B',
     }));
+  });
+
+  it('refuses a structured explanation when the current database answer drifted from the grading answer', () => {
+    const fixture = createFixture();
+    const index = loadFixtureIndex(fixture);
+    const driftedQuestion: StudyQuestion = {
+      ...fixture.question,
+      referenceAnswer: 'B',
+      options: fixture.question.options.map((option) => ({
+        ...option,
+        isReference: option.key === 'B',
+      })),
+    };
+    const errorLogger = vi.fn();
+
+    const serializedQuestion = serializeQuestion(driftedQuestion, true, {
+      structuredQuestionExplanationIndex: index,
+      logger: { error: errorLogger },
+    });
+
+    expect(serializedQuestion).not.toHaveProperty('structuredExplanation');
+    expect(errorLogger).toHaveBeenCalledWith(
+      { questionBankExamId: EXPECTED_EXAM_ID, questionNumber: 1 },
+      'structured question explanation input hash mismatch',
+    );
+  });
+
+  it('refuses a structured explanation when option reference flags disagree with the grading answer', () => {
+    const fixture = createFixture();
+    const index = loadFixtureIndex(fixture);
+    const inconsistentQuestion: StudyQuestion = {
+      ...fixture.question,
+      options: fixture.question.options.map((option) => ({
+        ...option,
+        isReference: option.key === 'B',
+      })),
+    };
+    const errorLogger = vi.fn();
+
+    const serializedQuestion = serializeQuestion(inconsistentQuestion, true, {
+      structuredQuestionExplanationIndex: index,
+      logger: { error: errorLogger },
+    });
+
+    expect(serializedQuestion).not.toHaveProperty('structuredExplanation');
+    expect(errorLogger).toHaveBeenCalledWith(
+      { questionBankExamId: EXPECTED_EXAM_ID, questionNumber: 1 },
+      'structured question explanation reference option mismatch',
+    );
   });
 
   it('refuses a stale question hash and logs identifiers without question or answer content', () => {

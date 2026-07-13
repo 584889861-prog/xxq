@@ -214,7 +214,6 @@ const PRACTICE_STATUS_FILTER_LABELS: Record<PracticeStatusFilter, string> = PRAC
   {} as Record<PracticeStatusFilter, string>,
 );
 const PERCENT_DENOMINATOR = 100;
-const MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD = 2;
 const QUESTION_IMAGE_PREFETCH_LOOKAHEAD = 2;
 const QUESTION_IMAGE_PREFETCH_LOOKBEHIND = 1;
 const QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION = 8;
@@ -1099,17 +1098,6 @@ export function PracticePanel({
     if (currentTargetQuestion) {
       loadQuestionInteractions(currentTargetQuestion);
     }
-
-    if (!isMemorizeMode) {
-      return;
-    }
-
-    for (let offset = 0; offset <= MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD; offset += 1) {
-      const targetQuestion = practiceState.questions[anchorIndex + offset];
-      if (targetQuestion) {
-        loadQuestionDetail(targetQuestion);
-      }
-    }
   }
 
   function loadQuestionInteractions(targetQuestion: StudyQuestion) {
@@ -1134,10 +1122,6 @@ export function PracticePanel({
       });
   }
 
-  function loadQuestionDetail(targetQuestion: StudyQuestion) {
-    void ensureQuestionDetail(targetQuestion).catch(() => undefined);
-  }
-
   function warmNearbyQuestionImages(anchorIndex: number) {
     const nearbyQuestions = getNearbyQuestionsForImagePrefetch(anchorIndex);
     if (nearbyQuestions.length === 0) {
@@ -1147,14 +1131,6 @@ export function PracticePanel({
     scheduleQuestionImagePrefetch(nearbyQuestions, {
       maxImagesPerQuestion: QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION,
       maxTotalImages: QUESTION_IMAGE_PREFETCH_MAX_TOTAL_IMAGES,
-    });
-
-    const nearbyDetailRequests = nearbyQuestions.map((targetQuestion) => ensureQuestionDetail(targetQuestion).catch(() => targetQuestion));
-    void Promise.all(nearbyDetailRequests).then((detailedQuestions) => {
-      scheduleQuestionImagePrefetch(detailedQuestions, {
-        maxImagesPerQuestion: QUESTION_IMAGE_PREFETCH_MAX_IMAGES_PER_QUESTION,
-        maxTotalImages: QUESTION_IMAGE_PREFETCH_MAX_TOTAL_IMAGES,
-      });
     });
   }
 
