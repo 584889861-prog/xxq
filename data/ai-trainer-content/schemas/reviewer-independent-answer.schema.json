@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvzhu.cn/schemas/ai-trainer-content/v1/reviewer-independent-answer.schema.json",
+  "title": "AI Trainer Blind Independent Answer",
+  "description": "The reviewer answers from the immutable question input before seeing author output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "questionNumber",
+    "inputContentHash",
+    "reviewerAgent",
+    "reviewStage",
+    "independentAnswer",
+    "confidence",
+    "rationale",
+    "uncertaintyReasons",
+    "blindReviewDeclaration",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "questionNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "inputContentHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "reviewerAgent": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/agentIdentity"
+        },
+        {
+          "pattern": "^reviewer:"
+        }
+      ]
+    },
+    "reviewStage": {
+      "const": "blind-independent-answer"
+    },
+    "independentAnswer": {
+      "$ref": "#/$defs/nullableAnswerValue"
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "rationale": {
+      "$ref": "#/$defs/plainText"
+    },
+    "uncertaintyReasons": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/plainText"
+      }
+    },
+    "blindReviewDeclaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorAnalysisRead",
+        "authorIdentityKnown",
+        "allowedInputs"
+      ],
+      "properties": {
+        "authorAnalysisRead": {
+          "const": false
+        },
+        "authorIdentityKnown": {
+          "const": false
+        },
+        "allowedInputs": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "question",
+              "questionType",
+              "options"
+            ]
+          }
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "agentIdentity": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 160,
+      "pattern": "^[a-z]+:[a-z0-9][a-z0-9._/-]*$"
+    },
+    "answerValue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "pattern": "^[A-Z]+$"
+    },
+    "nullableAnswerValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/answerValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plainText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^(?![\\s\\S]*<[^>]+>)[\\s\\S]+$"
+    }
+  }
+}

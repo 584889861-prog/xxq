@@ -1,0 +1,84 @@
+# 人工智能训练师逐题内容审计目录
+
+本目录保存 500 道题从输入快照到正式解析的可审计内容。原始题库仍由 `data/raw/ai_trainer_preliminary_500_questions.json` 管理；这里不复制历史 HCIP 数据，也不把旧解析草稿直接提升为正式内容。
+
+## 目录
+
+```text
+data/ai-trainer-content/
+├── schemas/                         五个 schemaVersion 1 契约
+├── prompts/                         单题作者、盲审、复核、裁决提示词
+├── questions/qNNN/
+│   ├── input.json                   只读输入快照
+│   ├── analysis.json                作者解析
+│   ├── reviewer-independent-answer.json
+│   ├── review.json
+│   ├── adjudication.json            仅分歧题需要
+│   ├── content.json                 最终可编译内容
+│   ├── evidence/                    证据审计文件
+│   └── visuals/                     原图、提示词和视觉审计记录
+├── reports/                         校验、纠错、疑义和编译清单
+├── pilot-question-numbers.json      固定 15 题 pilot
+└── source-catalog.json              官方资料与原题来源状态
+```
+
+正式教学图只发布到 `data/raw/images/ai-trainer-qNNN-teaching.webp`。单题证据文件只能位于 `data/ai-trainer-content/questions/qNNN/evidence/`，不得写盘符路径、绝对路径、父目录跳转或仓库外路径。
+
+## 状态机与代理隔离
+
+固定状态机是：`prepared → authored → blind-answered → reviewed → adjudicated → compiled`。
+
+- prepared：准备器从原题、全部选项和原答案生成不可变输入快照。
+- authored：作者只处理一题，生成考点、术语、选项区别、证据和教学图。
+- blind-answered：复核代理在看不到作者身份、答案、analysis、证据和图片时独立作答。
+- reviewed：同一复核代理第二阶段读取作者产物，逐项完成质量门禁并记录 `reviewedContentHash`。
+- adjudicated：只有存在答案分歧、证据冲突、题干不唯一或纠错时，由第三代理裁决。
+- compiled：编译器只接收身份、哈希、证据、视觉、答案和门禁全部一致的 `content.json`。
+
+每道题使用不同代理：作者、复核者和裁决者必须是不同的真实代理实例；作者不能复核自己。一次代理任务只允许一个题号和一个独占输出目录，禁止批量生成共享解析模板。
+
+## 哈希规则
+
+- `inputContentHash`：原始题干、题型、按键排序的全部选项和原答案的确定性 SHA-256；任一输入变化都会使旧产物失效。
+- `analysisContentHash`、`independentAnswerContentHash`、`reviewContentHash`、`adjudicationContentHash`：对应 JSON 的规范化内容哈希。
+- `reviewedContentHash`：复核者实际读取的作者内容哈希，必须与待编译分析一致。
+- `excerptSha256`：证据短摘录的哈希；`sourceArtifactSha256` 只在真实取得二进制并计算后填写。
+- 原图与正式 WebP 分别记录 SHA-256。正式文件名与题号必须一致，图片内容变化必须使 manifest 失效。
+
+所有哈希使用小写 `sha256:` 前缀和 64 位十六进制。不得给未取得的原题、网页或课件补写假哈希。
+
+## 证据与来源状态
+
+证据优先级依次为：可核验原始题源、本地合法课件、人工智能训练师国家职业技能标准、官方职业培训包或课程、官方竞赛技术文件、国家标准或官方技术文档。生图只能帮助理解，不能作为事实证据。
+
+`source-catalog.json` 使用以下状态：
+
+- `available`：官方 URL 和元数据已核验；若是下载文件，已实际计算 SHA-256。
+- `unverified`：存在来源线索，但无法建立到当前题库或文件的完整来源链。
+- `unavailable`：已知资料当前无法取得，必须记录原因，URL、路径和哈希不得伪造。
+
+每条单题证据必须有稳定 `sourceId`、HTTPS URL、页码或章节、短摘录、摘录哈希、获取时间、使用边界和支持的具体结论。保存在仓库内的证据二进制必须同时提供受限相对路径和真实文件哈希；未保存时两者都为 `null`。
+
+## 视觉解析
+
+每题至少一张有效教学图。先检索课件或官方图并记录候选、采用或淘汰原因；没有合适图时使用 `ai-board-v1` 生图。板书图必须把专业概念绑定到可见实体，包含流程、结构、层级、对比或数据关系，并有明确箭头；纯文字海报、装饰图、无关系框图、水印和与答案无关的插图不通过。
+
+生成源图、提示词版本、提示词文件、正式 WebP 及两份哈希都必须登记。图片只能作教学表达；事实判断仍需回到证据条目。
+
+## 答案纠错与疑义
+
+修正答案时必须同时记录原答案、新答案、修正原因和证据 ID，并由不同复核代理确认；编译器随后同步题库所有答案表现。不能形成唯一结论或证据不足的题进入 `ambiguous`，其 `finalAnswer` 和 `gradingAnswer=null`，不进入普通计分练习。
+
+## 隐私与安全
+
+- 只接受 HTTPS 证据 URL；拒绝 `file:`、`javascript:`、数据 URL 和明文 HTTP。
+- 不在 JSON、提示词、日志或报告中写入本机绝对路径、用户名、Cookie、密钥、内部地址或完整上游凭据。
+- 代理只能提交纯文本结构化 JSON，不提交 HTML；展示层统一转义文本。
+- 外部文件必须先核对发布者、内容类型、大小和哈希，不执行文档宏、脚本或嵌入对象。
+- 短摘录只服务于定位和教学，不复制或重新发布完整受保护资料。
+
+## 编译门禁
+
+编译门禁逐题检查：题号和 `inputContentHash`、全部选项覆盖、术语四要素及关联知识点、证据可追溯和结论支撑、视觉概念绑定和两份资产哈希、作者与复核者身份隔离、`reviewedContentHash`、答案表现一致、纠错审计、分歧裁决、相对路径和安全文本。
+
+任一门禁失败都只返回明确错误码和题号，不写正式题库。全量编译必须覆盖 500 题，先原子生成候选产物，再写结构化解析索引、纠错报告、疑义报告和 manifest；`--check` 模式不得修改正式数据。
