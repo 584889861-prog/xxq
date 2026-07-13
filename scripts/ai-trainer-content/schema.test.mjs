@@ -50,6 +50,11 @@ const EXPECTED_GATE_IDS = [
   'correctionAuditComplete',
   'noUnsafeContent',
 ];
+const ALLOWED_EVIDENCE_USES = new Set([
+  'answer-fact',
+  'question-provenance',
+  'curriculum-scope',
+]);
 
 async function readJson(relativeUrl) {
   return JSON.parse(await readFile(new URL(relativeUrl, CONTENT_ROOT), 'utf8'));
@@ -836,6 +841,21 @@ test('rejects unsafe evidence URLs and absolute or traversing local paths', asyn
   }
 });
 
+test('evidence declares a machine-readable use without accepting arbitrary purposes', async () => {
+  const schemaRegistry = await loadSchemaRegistry();
+  const answerFactAnalysis = clone(validAnalysis);
+  answerFactAnalysis.evidence[0].evidenceUse = 'answer-fact';
+  assert.deepEqual(validateDocument('analysis', answerFactAnalysis, schemaRegistry), []);
+
+  const provenanceAnalysis = clone(validAnalysis);
+  provenanceAnalysis.evidence[0].evidenceUse = 'question-provenance';
+  assert.deepEqual(validateDocument('analysis', provenanceAnalysis, schemaRegistry), []);
+
+  const invalidUseAnalysis = clone(validAnalysis);
+  invalidUseAnalysis.evidence[0].evidenceUse = 'marketing-claim';
+  assert.notDeepEqual(validateDocument('analysis', invalidUseAnalysis, schemaRegistry), []);
+});
+
 test('enforces confirmed, corrected, and ambiguous author answer states', async () => {
   const schemaRegistry = await loadSchemaRegistry();
 
@@ -1078,6 +1098,12 @@ test('catalogs verifiable official sources without inventing question-bank prove
     }
     assert.ok(source.authorizationOrUseBoundary.length >= 20);
     assert.ok(source.verification.reason.length >= 10);
+    assert.ok(Array.isArray(source.allowedEvidenceUses));
+    assert.equal(new Set(source.allowedEvidenceUses).size, source.allowedEvidenceUses.length);
+    assert.ok(source.allowedEvidenceUses.every((evidenceUse) => ALLOWED_EVIDENCE_USES.has(evidenceUse)));
+    if (source.status !== 'available') {
+      assert.ok(!source.allowedEvidenceUses.includes('answer-fact'));
+    }
   }
   assert.doesNotMatch(JSON.stringify(sourceCatalog), /(?:^|["'\s])(?:[A-Za-z]:[\\/]|\/(?!\/))/u);
 
@@ -1085,6 +1111,7 @@ test('catalogs verifiable official sources without inventing question-bank prove
   assert.equal(originalQuestionSource?.status, 'unverified');
   assert.equal(originalQuestionSource?.artifactUrl, null);
   assert.equal(originalQuestionSource?.artifactSha256, null);
+  assert.deepEqual(originalQuestionSource?.allowedEvidenceUses, ['question-provenance']);
   assert.match(originalQuestionSource?.verification.reason ?? '', /未取得.*原始.*题库/u);
 
   const nationalStandard = sourceCatalog.sources.find((source) => source.sourceId === 'mohrss-ai-trainer-standard-2021');
@@ -1104,11 +1131,29 @@ test('catalogs verifiable official sources without inventing question-bank prove
   assert.equal(mohrssOpenCourse?.artifactUrl, null);
   assert.equal(mohrssOpenCourse?.artifactSha256, null);
   assert.equal(mohrssOpenCourse?.localRelativePath, null);
+  assert.deepEqual(mohrssOpenCourse?.allowedEvidenceUses, ['curriculum-scope']);
 
   const shenzhenTechnicalFile = sourceCatalog.sources.find((source) => source.sourceId === 'shenzhen-2026-ai-trainer-technical-file');
   assert.equal(shenzhenTechnicalFile?.status, 'available');
   assert.equal(shenzhenTechnicalFile?.artifactUrl, 'https://hrss.sz.gov.cn/attachment/1/1725/1725162/12861257.docx');
   assert.equal(shenzhenTechnicalFile?.artifactSha256, 'sha256:bfb00f8324846988bb80fa74bcd9a34f0734d37ee8ef814bc404c860df64791d');
+  assert.ok(!shenzhenTechnicalFile?.allowedEvidenceUses.includes('answer-fact'));
+
+  for (const answerFactSourceId of [
+    'mohrss-ai-trainer-standard-2021',
+    'mof-accounting-ethics-syllabus-2014',
+    'chinajob-university-career-adaptation-courseware-2020',
+    'intel-sdm-volume-1-2025',
+    'amd-software-optimization-guide-40546',
+    'mit-15-097-naive-bayes-lecture-2012',
+    'neurips-ng-jordan-discriminative-generative-2001',
+    'scikit-learn-naive-bayes-user-guide',
+    'stanford-cs229-generative-learning-notes',
+  ]) {
+    const answerFactSource = sourceCatalog.sources.find((source) => source.sourceId === answerFactSourceId);
+    assert.equal(answerFactSource?.status, 'available');
+    assert.ok(answerFactSource?.allowedEvidenceUses.includes('answer-fact'), answerFactSourceId);
+  }
 });
 
 test('prompts enforce one-question agents, blind two-stage review, evidence priority, and non-decorative board diagrams', async () => {
@@ -1172,6 +1217,8 @@ test('README documents the auditable state machine, hashes, privacy, assets, and
     'approved verdict',
     '隐私与安全',
     '编译门禁',
+    'allowedEvidenceUses',
+    'answer-fact',
   ]) {
     assert.ok(readme.includes(requiredText), `README missing: ${requiredText}`);
   }

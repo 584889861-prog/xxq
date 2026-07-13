@@ -11,6 +11,7 @@ import {
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import {
   computeInputContentHash,
@@ -25,6 +26,7 @@ import {
 const FIXTURE_ROOT = new URL('__fixtures__/', import.meta.url);
 const VALID_TEMPLATE_URL = new URL('valid/q001/fixture-template.json', FIXTURE_ROOT);
 const SOURCE_CATALOG_URL = new URL('../../data/ai-trainer-content/source-catalog.json', import.meta.url);
+const PROJECT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const INVALID_SCENARIOS = [
   'hash-mismatch',
   'stale-review',
@@ -362,6 +364,98 @@ test('evidence and generated-visual business gates validate catalog, excerpt has
     'FILE_UNAVAILABLE',
   ]) {
     assert.ok(issues.some((issue) => issue.code === expectedCode), `${expectedCode}: ${JSON.stringify(issues)}`);
+  }
+});
+
+test('answer-fact evidence requires both an available source and an explicit catalog allowlist', async (testContext) => {
+  await testContext.test('rejects the canonical unverified question-bank lead as answer-fact', async () => {
+    const invalidInput = await createValidFixture();
+    const catalogSource = invalidInput.sourceCatalog.sources.find((source) => (
+      source.sourceId === 'shenzhen-2026-theory-question-bank-500'
+    ));
+    invalidInput.analysisDocument.evidence[0].sourceId = catalogSource.sourceId;
+    invalidInput.analysisDocument.evidence[0].sourceUrl = catalogSource.landingPageUrl;
+    const issues = validateQuestionContent({ ...invalidInput, stage: 'analysis' });
+    assert.ok(
+      issues.some((issue) => issue.code === 'SOURCE_NOT_AVAILABLE_FOR_ANSWER_FACT'),
+      JSON.stringify(issues),
+    );
+    assert.ok(
+      issues.some((issue) => issue.code === 'SOURCE_EVIDENCE_USE_NOT_ALLOWED'),
+      JSON.stringify(issues),
+    );
+  });
+
+  await testContext.test('rejects an available course landing page without answer-fact in its allowlist', async () => {
+    const invalidInput = await createValidFixture();
+    const catalogSource = invalidInput.sourceCatalog.sources.find((source) => (
+      source.sourceId === 'mohrss-ai-trainer-open-course-167'
+    ));
+    invalidInput.analysisDocument.evidence[0].sourceId = catalogSource.sourceId;
+    invalidInput.analysisDocument.evidence[0].sourceUrl = catalogSource.landingPageUrl;
+    const issues = validateQuestionContent({ ...invalidInput, stage: 'analysis' });
+    assert.ok(
+      issues.some((issue) => issue.code === 'SOURCE_EVIDENCE_USE_NOT_ALLOWED'),
+      JSON.stringify(issues),
+    );
+  });
+
+  await testContext.test('accepts provenance evidence only within its declared catalog use but does not count it as answer-fact', async () => {
+    const validationInput = await createValidFixture();
+    const provenanceSource = validationInput.sourceCatalog.sources.find((source) => (
+      source.sourceId === 'shenzhen-2026-theory-question-bank-500'
+    ));
+    const provenanceEvidence = {
+      ...clone(validationInput.analysisDocument.evidence[0]),
+      evidenceId: 'q001-evidence-02',
+      sourceId: provenanceSource.sourceId,
+      sourceUrl: provenanceSource.landingPageUrl,
+      evidenceUse: 'question-provenance',
+      excerpt: '官方通知说明题库在报名开始后公布，但当前未取得原始题库文件。',
+      sourceArtifactSha256: null,
+      localRelativePath: null,
+      supportsClaims: ['当前来源仅用于记录题库发布线索。'],
+    };
+    provenanceEvidence.excerptSha256 = computeSha256(provenanceEvidence.excerpt);
+    validationInput.analysisDocument.evidence.push(provenanceEvidence);
+
+    const mixedIssues = validateQuestionContent({ ...validationInput, stage: 'analysis' });
+    assert.ok(!mixedIssues.some((issue) => [
+      'SOURCE_NOT_AVAILABLE_FOR_ANSWER_FACT',
+      'SOURCE_EVIDENCE_USE_NOT_ALLOWED',
+      'MISSING_ANSWER_FACT_EVIDENCE',
+    ].includes(issue.code)), JSON.stringify(mixedIssues));
+
+    validationInput.analysisDocument.evidence = [provenanceEvidence];
+    const provenanceOnlyIssues = validateQuestionContent({ ...validationInput, stage: 'analysis' });
+    assert.ok(
+      provenanceOnlyIssues.some((issue) => issue.code === 'MISSING_ANSWER_FACT_EVIDENCE'),
+      JSON.stringify(provenanceOnlyIssues),
+    );
+    assert.ok(!provenanceOnlyIssues.some((issue) => [
+      'SOURCE_NOT_AVAILABLE_FOR_ANSWER_FACT',
+      'SOURCE_EVIDENCE_USE_NOT_ALLOWED',
+    ].includes(issue.code)), JSON.stringify(provenanceOnlyIssues));
+  });
+});
+
+test('canonical answer-fact allowlists accept the authored q001, q039, and q098 packages', async () => {
+  const sourceCatalog = JSON.parse(await readFile(SOURCE_CATALOG_URL, 'utf8'));
+  for (const questionNumber of [1, 39, 98]) {
+    const questionDirectory = `q${String(questionNumber).padStart(3, '0')}`;
+    const [questionInput, analysisDocument] = await Promise.all([
+      readFile(path.join(PROJECT_ROOT, 'tmp', 'ai-trainer-content-work', questionDirectory, 'input.json'), 'utf8').then(JSON.parse),
+      readFile(path.join(PROJECT_ROOT, 'data', 'ai-trainer-content', 'questions', questionDirectory, 'analysis.json'), 'utf8').then(JSON.parse),
+    ]);
+    const issues = validateQuestionContent({
+      stage: 'analysis',
+      projectRoot: PROJECT_ROOT,
+      questionInput,
+      analysisDocument,
+      sourceCatalog,
+      requireAssets: true,
+    });
+    assert.deepEqual(issues, [], `${questionDirectory}: ${JSON.stringify(issues)}`);
   }
 });
 

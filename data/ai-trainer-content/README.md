@@ -57,7 +57,9 @@ data/ai-trainer-content/
 - `unverified`：存在来源线索，但无法建立到当前题库或文件的完整来源链。
 - `unavailable`：已知资料当前无法取得，必须记录原因，URL、路径和哈希不得伪造。
 
-每条单题证据必须有稳定 `sourceId`、HTTPS URL、页码或章节、短摘录、摘录哈希、获取时间、使用边界和支持的具体结论。保存在仓库内的证据二进制必须同时提供受限相对路径和真实文件哈希；未保存时两者都为 `null`。
+状态本身不授予用途。每个目录项必须用 `allowedEvidenceUses` 明确声明机器可判定的用途：`answer-fact` 可支撑答案、定义和专业事实，且仅允许 `status=available` 的来源声明；`question-provenance` 只追溯原题或发布链；`curriculum-scope` 只证明课程或竞赛覆盖范围。题库线索、通知、技术文件或课程入口不能因“官方”二字自动成为答案证据。
+
+每条单题证据必须有稳定 `sourceId`、HTTPS URL、页码或章节、短摘录、摘录哈希、获取时间、使用边界和支持的具体结论。`evidenceUse` 可显式声明用途并且必须落在来源的 `allowedEvidenceUses` 内；为兼容已写解析，缺少该字段时按最严格的 `answer-fact` 处理。正式解析至少要有一条有效的 `answer-fact`，来源追溯或课程范围证据不能替代专业事实证据。保存在仓库内的证据二进制必须同时提供受限相对路径和真实文件哈希；未保存时两者都为 `null`。
 
 ## 视觉解析
 

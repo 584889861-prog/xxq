@@ -570,6 +570,13 @@
         "sourceId": {
           "$ref": "#/$defs/sourceId"
         },
+        "evidenceUse": {
+          "enum": [
+            "answer-fact",
+            "question-provenance",
+            "curriculum-scope"
+          ]
+        },
         "sourceUrl": {
           "$ref": "#/$defs/httpsUrl"
         },

@@ -25,6 +25,12 @@ const STAGE_ORDER = new Map([
 ]);
 const MINIMUM_QUESTION_NUMBER = 1;
 const MAXIMUM_QUESTION_NUMBER = 500;
+const DEFAULT_EVIDENCE_USE = 'answer-fact';
+const ALLOWED_EVIDENCE_USES = new Set([
+  'answer-fact',
+  'question-provenance',
+  'curriculum-scope',
+]);
 const REQUIRED_QUALITY_GATE_IDS = [
   'inputHashMatches',
   'questionNumberMatches',
@@ -449,11 +455,23 @@ function validateEvidence({
   issues,
 }) {
   if (!Array.isArray(analysisDocument?.evidence)) return;
-  const catalogSources = new Map((sourceCatalog?.sources ?? []).map((source) => [source.sourceId, source]));
+  const catalogSources = new Map((Array.isArray(sourceCatalog?.sources)
+    ? sourceCatalog.sources
+    : [])
+    .filter(isRecord)
+    .map((source) => [source.sourceId, source]));
   const evidenceIds = new Set();
+  let answerFactEvidenceCount = 0;
   analysisDocument.evidence.forEach((evidence, evidenceIndex) => {
     const fieldRoot = `analysisDocument.evidence[${evidenceIndex}]`;
     if (!isRecord(evidence)) return;
+    const evidenceUse = evidence.evidenceUse ?? DEFAULT_EVIDENCE_USE;
+    const evidenceUseIsValid = ALLOWED_EVIDENCE_USES.has(evidenceUse);
+    if (!evidenceUseIsValid) {
+      addIssue(issues, 'INVALID_EVIDENCE_USE', questionNumber, `${fieldRoot}.evidenceUse`, '证据用途必须使用受支持的机器可判定枚举。');
+    } else if (evidenceUse === 'answer-fact') {
+      answerFactEvidenceCount += 1;
+    }
     if (typeof evidence.evidenceId === 'string') {
       if (evidenceIds.has(evidence.evidenceId)) {
         addIssue(issues, 'DUPLICATE_EVIDENCE_ID', questionNumber, `${fieldRoot}.evidenceId`, '证据 ID 重复。');
@@ -475,6 +493,29 @@ function validateEvidence({
       const catalogUrls = [catalogSource.landingPageUrl, catalogSource.artifactUrl].filter(Boolean);
       if (!catalogUrls.includes(evidence.sourceUrl)) {
         addIssue(issues, 'SOURCE_URL_CATALOG_MISMATCH', questionNumber, `${fieldRoot}.sourceUrl`, '证据 URL 与来源目录登记地址不一致。');
+      }
+    }
+    if (catalogSource && evidenceUseIsValid) {
+      const allowedEvidenceUses = Array.isArray(catalogSource.allowedEvidenceUses)
+        ? catalogSource.allowedEvidenceUses
+        : [];
+      if (!allowedEvidenceUses.includes(evidenceUse)) {
+        addIssue(
+          issues,
+          'SOURCE_EVIDENCE_USE_NOT_ALLOWED',
+          questionNumber,
+          `${fieldRoot}.evidenceUse`,
+          '来源目录未明确允许该证据用途。',
+        );
+      }
+      if (evidenceUse === 'answer-fact' && catalogSource.status !== 'available') {
+        addIssue(
+          issues,
+          'SOURCE_NOT_AVAILABLE_FOR_ANSWER_FACT',
+          questionNumber,
+          `${fieldRoot}.sourceId`,
+          '支撑答案或专业事实的来源必须处于 available 状态。',
+        );
       }
     }
     if (typeof evidence.excerpt === 'string'
@@ -508,6 +549,15 @@ function validateEvidence({
       }
     }
   });
+  if (analysisDocument.evidence.length > 0 && answerFactEvidenceCount === 0) {
+    addIssue(
+      issues,
+      'MISSING_ANSWER_FACT_EVIDENCE',
+      questionNumber,
+      'analysisDocument.evidence',
+      '正式解析至少需要一条声明为 answer-fact 的专业事实证据。',
+    );
+  }
 }
 
 function validateVisualAssets({
