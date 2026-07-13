@@ -1,3 +1,13 @@
+import { AI_TRAINER_QUESTION_BANK_EXAM_ID } from './product-context.js';
+import type { ProductContext } from './product-context.js';
+
+export {
+  ACTIVE_PRODUCT_CONTEXT,
+  AI_TRAINER_QUESTION_BANK_EXAM_ID,
+  resolveActiveQuestionBankId,
+} from './product-context.js';
+export type { ProductContext } from './product-context.js';
+
 export const AI_MEMORY_KINDS = ['mnemonic', 'analogy', 'speed', 'knowledgeSummary', 'cheatSheet'] as const;
 export const MEMORY_AID_KINDS = AI_MEMORY_KINDS;
 
@@ -68,7 +78,6 @@ export type QuestionScope = (typeof QUESTION_SCOPE_VALUES)[number];
 export type PracticeLimitKey = 'defaultBatchSize' | 'wrongFavoriteMax' | 'cramPackMax' | 'maxBatchSize' | 'totalQuestions';
 
 export const DEFAULT_QUESTION_BANK_EXAM_ID = 1337;
-export const AI_TRAINER_QUESTION_BANK_EXAM_ID = 2026070501;
 
 export const QUESTION_TYPE_VALUES = ['判断', '单选', '多选', '填空', '拖拽', '连线'] as const;
 export type QuestionType = (typeof QUESTION_TYPE_VALUES)[number];
@@ -317,6 +326,7 @@ export interface PublicQuestionBankOption {
 }
 
 export interface PublicAppConfig {
+  product: ProductContext;
   practice: {
     totalQuestions: number;
     questionBanks: readonly PublicQuestionBankOption[];

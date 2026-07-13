@@ -109,8 +109,17 @@ describe('api', () => {
     const response = await request(app).get('/api/config').expect(200);
 
     expect(response.body.questionBank).toBeUndefined();
-    expect(response.body.practice.totalQuestions).toBe(910);
-    expect(response.body.practice.maxBatchSize).toBe(910);
+    expect(response.body.product).toEqual({
+      key: 'ai-trainer',
+      brandName: '人工智能训练师刷题',
+      shortName: '人工智能训练师',
+      examName: '人工智能训练师初赛理论',
+      questionBankExamId: 2026070501,
+      totalQuestions: 500,
+    });
+    expect(response.body.practice.totalQuestions).toBe(500);
+    expect(response.body.practice.maxBatchSize).toBe(500);
+    expect(response.body.practice.questionBanks.map((questionBank: { examId: number }) => questionBank.examId)).toEqual([2026070501]);
     expect(response.body.practice.modes.map((mode: { mode: string }) => mode.mode)).toContain('cramPack');
     expect(response.body.practice.modes.find((mode: { key: string }) => mode.key === 'recite-memory')).toEqual(expect.objectContaining({
       mode: 'sequential',
@@ -121,7 +130,10 @@ describe('api', () => {
     expect(response.body.exam.maxDurationMinutes).toBe(600);
     expect(response.body.studyPlan.defaultDailyGoal).toBe(60);
     expect(response.body.ai.memoryAidKinds).toEqual(expect.arrayContaining(['mnemonic', 'cheatSheet']));
-    expect(JSON.stringify(response.body)).not.toContain('secret');
+    const serializedPublicConfig = JSON.stringify(response.body);
+    expect(serializedPublicConfig).not.toContain('secret');
+    expect(serializedPublicConfig).not.toMatch(/910|1337|HCIP/iu);
+    expect(serializedPublicConfig).not.toMatch(/model|api[_-]?key|base[_-]?url|upstream|token|password|credential|endpoint|provider|internalHost/iu);
   });
 
   it('returns a courseware-backed learning center for targeted memorization', async () => {
@@ -875,7 +887,7 @@ describe('api', () => {
     const todayResponse = await agent.get('/api/study-plan/today').expect(200);
 
     expect(planResponse.body.plan.dailyGoal).toBe(60);
-    expect(planResponse.body.plan.examName).toBe('HCIP-Security');
+    expect(planResponse.body.plan.examName).toBe('人工智能训练师初赛理论');
     expect(planResponse.body.plan.totalQuestions).toBe(TEST_QUESTIONS.length);
     expect(planResponse.body.plan.generatedPlan.dailyNewQuestions).toBeGreaterThan(0);
     expect(planResponse.body.plan.targetScore).toBe(88);
@@ -897,7 +909,7 @@ describe('api', () => {
     expect(todayResponse.body.task.cramPackCount).toBeGreaterThanOrEqual(0);
     expect(todayResponse.body.task.todayAnsweredCount).toBe(0);
     expect(todayResponse.body.task.yesterdayAnsweredCount).toBe(0);
-    expect(todayResponse.body.task.examName).toBe('HCIP-Security');
+    expect(todayResponse.body.task.examName).toBe('人工智能训练师初赛理论');
     expect(todayResponse.body.task.targetScore).toBe(88);
     expect(todayResponse.body.task.dailyTasks.map((item: { taskType: string }) => item.taskType)).toEqual([
       'REVIEW',
