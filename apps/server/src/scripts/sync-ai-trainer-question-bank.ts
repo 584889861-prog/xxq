@@ -1,58 +1,76 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import mysql, { type PoolConnection, type ResultSetHeader } from 'mysql2/promise';
+import {
+  assertAiTrainerCompiledArtifactsCurrent,
+  type AiTrainerCompiledArtifactPaths,
+} from '../core/ai-trainer-content-manifest.js';
 import { validateClassificationCoverage } from '../core/classification.js';
 import { loadQuestionBankFromFile } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
 import { readProjectTextFile } from '../core/project-files.js';
 import { loadConfig } from '../config.js';
 import { safeJsonParse } from '../utils/security-utils.js';
-import { AI_TRAINER_CLASSIFICATION_FILE, AI_TRAINER_RAW_BANK_FILE } from './paths.js';
+import {
+  AI_TRAINER_CLASSIFICATION_FILE,
+  AI_TRAINER_COMPILED_ARTIFACT_PATHS,
+  AI_TRAINER_RAW_BANK_FILE,
+} from './paths.js';
 
-const config = loadConfig();
 const AI_TRAINER_SOURCE_TYPE = '章节题';
 const DATABASE_CONNECTION_LIMIT = 2;
 
-const questionBank = loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE);
-const classificationItems = safeJsonParse(
-  readProjectTextFile(AI_TRAINER_CLASSIFICATION_FILE),
-) as QuestionClassification[];
-
-validateClassificationCoverage(questionBank.questions, classificationItems, {
-  validateChapter: false,
-});
-
-const pool = mysql.createPool({
-  ...config.database,
-  charset: 'utf8mb4',
-  waitForConnections: true,
-  connectionLimit: DATABASE_CONNECTION_LIMIT,
-  multipleStatements: false,
-});
-
-let connection: PoolConnection | null = null;
-
-try {
-  connection = await pool.getConnection();
-  await connection.beginTransaction();
-
-  const bankId = await upsertQuestionBank(connection);
-  await syncQuestions(connection, bankId, questionBank.questions, classificationItems);
-  await verifyQuestionBank(connection, bankId, questionBank.questions.length);
-
-  await connection.commit();
-  console.log(`AI trainer question bank synced: ${questionBank.questions.length} questions`);
-} catch (error) {
-  if (connection) {
-    await connection.rollback();
-  }
-  const errorMessage = error instanceof Error ? error.message : String(error);
-  console.error(`AI trainer question bank sync failed: ${errorMessage}`);
-  process.exitCode = 1;
-} finally {
-  connection?.release();
-  await pool.end();
+export interface AiTrainerQuestionBankSyncDependencies {
+  artifactPaths?: AiTrainerCompiledArtifactPaths;
+  assertArtifactsCurrent?: typeof assertAiTrainerCompiledArtifactsCurrent;
+  loadRuntimeConfig?: typeof loadConfig;
+  createPool?: typeof mysql.createPool;
 }
 
-async function upsertQuestionBank(connection: PoolConnection): Promise<number> {
+export async function runAiTrainerQuestionBankSync({
+  artifactPaths = AI_TRAINER_COMPILED_ARTIFACT_PATHS,
+  assertArtifactsCurrent = assertAiTrainerCompiledArtifactsCurrent,
+  loadRuntimeConfig = loadConfig,
+  createPool = mysql.createPool,
+}: AiTrainerQuestionBankSyncDependencies = {}): Promise<void> {
+  assertArtifactsCurrent(artifactPaths);
+  const questionBank = loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE);
+  const classificationItems = safeJsonParse(
+    readProjectTextFile(AI_TRAINER_CLASSIFICATION_FILE),
+  ) as QuestionClassification[];
+  validateClassificationCoverage(questionBank.questions, classificationItems, {
+    validateChapter: false,
+  });
+  const config = loadRuntimeConfig();
+  const pool = createPool({
+    ...config.database,
+    charset: 'utf8mb4',
+    waitForConnections: true,
+    connectionLimit: DATABASE_CONNECTION_LIMIT,
+    multipleStatements: false,
+  });
+  let connection: PoolConnection | null = null;
+  try {
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
+    const bankId = await upsertQuestionBank(connection, questionBank);
+    await syncQuestions(connection, bankId, questionBank.questions, classificationItems);
+    await verifyQuestionBank(connection, bankId, questionBank.questions.length);
+    await connection.commit();
+    console.log(`AI trainer question bank synced: ${questionBank.questions.length} questions`);
+  } catch (error) {
+    await connection?.rollback();
+    throw error;
+  } finally {
+    connection?.release();
+    await pool.end();
+  }
+}
+
+async function upsertQuestionBank(
+  connection: PoolConnection,
+  questionBank: ReturnType<typeof loadQuestionBankFromFile>,
+): Promise<number> {
   const [result] = await connection.execute<ResultSetHeader>(
     `INSERT INTO question_banks (exam_id, title, source_url)
      VALUES (?, ?, ?)
@@ -64,6 +82,21 @@ async function upsertQuestionBank(connection: PoolConnection): Promise<number> {
   );
 
   return Number(result.insertId);
+}
+
+function isDirectExecution(): boolean {
+  return typeof process.argv[1] === 'string'
+    && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+}
+
+if (isDirectExecution()) {
+  try {
+    await runAiTrainerQuestionBankSync();
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error(`AI trainer question bank sync failed: ${errorMessage}`);
+    process.exitCode = 1;
+  }
 }
 
 async function syncQuestions(
