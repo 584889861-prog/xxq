@@ -16,6 +16,15 @@ const TOTAL_QUESTION_COUNT = 500;
 const MINIMUM_OPTION_COUNT = 2;
 const MAXIMUM_OPTION_COUNT = 10;
 const MAXIMUM_TEXT_LENGTH = 20_000;
+const MAXIMUM_CLASSIFICATION_TEXT_LENGTH = 320;
+const MINIMUM_CLASSIFICATION_TAG_COUNT = 1;
+const MAXIMUM_CLASSIFICATION_TAG_COUNT = 12;
+const CANONICAL_DIFFICULTY_BY_SOURCE_VALUE = new Map([
+  ['容易', '容易'],
+  ['简单', '容易'],
+  ['中等', '中等'],
+  ['困难', '困难'],
+]);
 const RAW_BANK_RELATIVE_PATH = path.join('data', 'raw', 'ai_trainer_preliminary_500_questions.json');
 const CLASSIFICATION_RELATIVE_PATH = path.join('data', 'classified', 'ai-trainer-question-classification.json');
 const WORK_ROOT_RELATIVE_PATH = path.join('tmp', 'ai-trainer-content-work');
@@ -83,7 +92,15 @@ function validateRawQuestionBank(rawQuestionBank) {
       optionKeys.add(optionCandidate.key);
       normalizedOptions.push({ key: optionCandidate.key, text: optionCandidate.text });
     }
-    if ([...questionCandidate.referenceAnswer].some((answerKey) => !optionKeys.has(answerKey))) {
+    const answerKeys = [...questionCandidate.referenceAnswer];
+    const uniqueAnswerKeys = new Set(answerKeys);
+    const canonicalAnswer = normalizedOptions
+      .map(({ key }) => key)
+      .filter((optionKey) => uniqueAnswerKeys.has(optionKey))
+      .join('');
+    if (uniqueAnswerKeys.size !== answerKeys.length
+      || answerKeys.some((answerKey) => !optionKeys.has(answerKey))
+      || canonicalAnswer !== questionCandidate.referenceAnswer) {
       throw createPreparationError('INVALID_RAW_QUESTION_BANK', 'The complete raw question bank is invalid.');
     }
     questionsByNumber.set(questionCandidate.questionNumber, {
@@ -105,21 +122,35 @@ function validateClassificationItems(classificationItems) {
   }
   const classificationsByNumber = new Map();
   for (const classificationCandidate of classificationItems) {
+    const canonicalDifficulty = isRecord(classificationCandidate)
+      ? CANONICAL_DIFFICULTY_BY_SOURCE_VALUE.get(classificationCandidate.difficulty)
+      : undefined;
     if (!isRecord(classificationCandidate)
       || !Number.isInteger(classificationCandidate.questionNumber)
       || classificationCandidate.questionNumber < 1
       || classificationCandidate.questionNumber > TOTAL_QUESTION_COUNT
       || classificationsByNumber.has(classificationCandidate.questionNumber)
-      || !isNonEmptyText(classificationCandidate.chapter, 200)
-      || !isNonEmptyText(classificationCandidate.knowledgePoint, 200)
-      || !isNonEmptyText(classificationCandidate.difficulty, 32)
+      || !isNonEmptyText(classificationCandidate.chapter, MAXIMUM_CLASSIFICATION_TEXT_LENGTH)
+      || !isNonEmptyText(classificationCandidate.knowledgePoint, MAXIMUM_CLASSIFICATION_TEXT_LENGTH)
+      || canonicalDifficulty === undefined
       || !Array.isArray(classificationCandidate.tags)
-      || classificationCandidate.tags.some((tag) => !isNonEmptyText(tag, 200))
+      || classificationCandidate.tags.length < MINIMUM_CLASSIFICATION_TAG_COUNT
+      || classificationCandidate.tags.length > MAXIMUM_CLASSIFICATION_TAG_COUNT
+      || new Set(classificationCandidate.tags).size !== classificationCandidate.tags.length
+      || classificationCandidate.tags.some((tag) => (
+        !isNonEmptyText(tag, MAXIMUM_CLASSIFICATION_TEXT_LENGTH)
+      ))
       || (classificationCandidate.secondaryChapter !== null
-        && !isNonEmptyText(classificationCandidate.secondaryChapter, 200))) {
+        && !isNonEmptyText(
+          classificationCandidate.secondaryChapter,
+          MAXIMUM_CLASSIFICATION_TEXT_LENGTH,
+        ))) {
       throw createPreparationError('INVALID_CLASSIFICATION_ITEM', 'The complete classification index is invalid.');
     }
-    classificationsByNumber.set(classificationCandidate.questionNumber, classificationCandidate);
+    classificationsByNumber.set(classificationCandidate.questionNumber, {
+      ...classificationCandidate,
+      difficulty: canonicalDifficulty,
+    });
   }
   for (let questionNumber = 1; questionNumber <= TOTAL_QUESTION_COUNT; questionNumber += 1) {
     if (!classificationsByNumber.has(questionNumber)) {

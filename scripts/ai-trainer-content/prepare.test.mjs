@@ -196,6 +196,21 @@ test('prepares only the requested sorted subset after validating the full inputs
   assert.equal(await pathExists(path.join(fixture.workRoot, 'q002', 'input.json')), false);
 });
 
+test('canonicalizes the historical simple difficulty alias to the schema enum', async (testContext) => {
+  const fixture = await createFixtureProject(testContext);
+  fixture.classificationItems[0].difficulty = '简单';
+  await writeJson(fixture.classificationPath, fixture.classificationItems);
+
+  await prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [1] });
+
+  const inputDocument = JSON.parse(await readFile(
+    path.join(fixture.workRoot, 'q001', 'input.json'),
+    'utf8',
+  ));
+  assert.equal(inputDocument.classification.difficulty, '容易');
+  assert.equal(fixture.classificationItems[0].difficulty, '简单');
+});
+
 test('rejects a bad classification outside the subset before replacing any input', async (testContext) => {
   const fixture = await createFixtureProject(testContext);
   await prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] });
@@ -240,6 +255,71 @@ test('validates the complete raw bank and rejects out-of-range subset selections
   }
 });
 
+test('rejects polluted answer keys anywhere in the complete raw bank before subset writes', async (testContext) => {
+  const invalidReferenceAnswers = [
+    { label: 'duplicate key', value: 'AA' },
+    { label: 'unknown key', value: 'Z' },
+    { label: 'noncanonical option order', value: 'BA' },
+  ];
+
+  for (const invalidReferenceAnswer of invalidReferenceAnswers) {
+    const fixture = await createFixtureProject(testContext);
+    fixture.rawQuestionBank.questions[499].referenceAnswer = invalidReferenceAnswer.value;
+    await writeJson(fixture.rawQuestionBankPath, fixture.rawQuestionBank);
+
+    await assertRejectsWithCode(
+      () => prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] }),
+      'INVALID_RAW_QUESTION_BANK',
+      [fixture.projectRoot],
+    );
+    assert.equal(
+      await pathExists(fixture.workRoot),
+      false,
+      `${invalidReferenceAnswer.label} must fail before creating the subset work root`,
+    );
+  }
+});
+
+test('rejects invalid difficulty and tag boundaries anywhere before subset writes', async (testContext) => {
+  const invalidClassificationMutations = [
+    {
+      label: 'unknown difficulty',
+      mutate: (classificationItem) => { classificationItem.difficulty = '未知'; },
+    },
+    {
+      label: 'empty tags',
+      mutate: (classificationItem) => { classificationItem.tags = []; },
+    },
+    {
+      label: 'duplicate tags',
+      mutate: (classificationItem) => { classificationItem.tags = ['重复标签', '重复标签']; },
+    },
+    {
+      label: 'too many tags',
+      mutate: (classificationItem) => {
+        classificationItem.tags = Array.from({ length: 13 }, (_, tagIndex) => `标签${tagIndex + 1}`);
+      },
+    },
+  ];
+
+  for (const invalidClassificationMutation of invalidClassificationMutations) {
+    const fixture = await createFixtureProject(testContext);
+    invalidClassificationMutation.mutate(fixture.classificationItems[499]);
+    await writeJson(fixture.classificationPath, fixture.classificationItems);
+
+    await assertRejectsWithCode(
+      () => prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] }),
+      'INVALID_CLASSIFICATION_ITEM',
+      [fixture.projectRoot],
+    );
+    assert.equal(
+      await pathExists(fixture.workRoot),
+      false,
+      `${invalidClassificationMutation.label} must fail before creating the subset work root`,
+    );
+  }
+});
+
 test('imports an explicitly rooted legacy review only as an unverified draft', async (testContext) => {
   const fixture = await createFixtureProject(testContext);
   await prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] });
@@ -280,6 +360,106 @@ test('imports an explicitly rooted legacy review only as an unverified draft', a
     assert.equal(await pathExists(path.join(questionWorkRoot, formalStageFileName)), false);
   }
   assert.equal(await pathExists(path.join(fixture.projectRoot, 'data', 'ai-trainer-content', 'questions')), false);
+});
+
+test('sanitizes active markup, entities, absolute paths, and traversal in legacy plain text', async (testContext) => {
+  const fixture = await createFixtureProject(testContext);
+  await prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] });
+  const legacyReviewRoot = path.join(fixture.projectRoot, 'unsafe-text-legacy-reviews');
+  const legacyReviewPath = path.join(legacyReviewRoot, 'q039.json');
+  const unsafeTextCases = [
+    {
+      label: 'POSIX absolute path',
+      value: '课件位于 /etc/passwd，禁止写入草稿。',
+      forbiddenText: '/etc/passwd',
+      auditCode: 'ABSOLUTE_PATH_REDACTED',
+    },
+    {
+      label: 'POSIX absolute directory with trailing slash',
+      value: '示例 URL 路径为 /news/，禁止写入草稿。',
+      forbiddenText: '/news/',
+      auditCode: 'ABSOLUTE_PATH_REDACTED',
+    },
+    {
+      label: 'Windows absolute path',
+      value: '课件位于 C:\\private\\source.pdf，禁止写入草稿。',
+      forbiddenText: 'C:\\private\\source.pdf',
+      auditCode: 'ABSOLUTE_PATH_REDACTED',
+    },
+    {
+      label: 'UNC path',
+      value: '课件位于 \\\\server\\share\\source.pdf，禁止写入草稿。',
+      forbiddenText: '\\\\server\\share\\source.pdf',
+      auditCode: 'ABSOLUTE_PATH_REDACTED',
+    },
+    {
+      label: 'file URL',
+      value: '课件位于 file:///C:/private/source.pdf，禁止写入草稿。',
+      forbiddenText: 'file://',
+      auditCode: 'FILE_URL_REDACTED',
+    },
+    {
+      label: 'SVG active markup',
+      value: '图示 <svg onload="alert(1)"><circle /></svg> 禁止写入草稿。',
+      forbiddenText: '<svg',
+      auditCode: 'MARKUP_REDACTED',
+    },
+    {
+      label: 'HTML entity',
+      value: '实体 &lt;script&gt; 禁止写入草稿。',
+      forbiddenText: '&lt;',
+      auditCode: 'HTML_ENTITY_REDACTED',
+    },
+    {
+      label: 'relative traversal',
+      value: '课件位于 ../outside/source.pdf，禁止写入草稿。',
+      forbiddenText: '../outside',
+      auditCode: 'PATH_TRAVERSAL_REDACTED',
+    },
+    {
+      label: 'encoded traversal',
+      value: '课件位于 %252e%252e%252foutside/source.pdf，禁止写入草稿。',
+      forbiddenText: '%252e%252e%252f',
+      auditCode: 'PATH_TRAVERSAL_REDACTED',
+    },
+    {
+      label: 'control character',
+      value: '解析包含\u0000隐藏控制字符。',
+      forbiddenText: '\u0000',
+      auditCode: 'CONTROL_CHARACTER_REDACTED',
+    },
+  ];
+
+  for (const unsafeTextCase of unsafeTextCases) {
+    await writeJson(legacyReviewPath, {
+      questionNumber: 39,
+      revisedExplanation: unsafeTextCase.value,
+      ambiguityNotes: [],
+    });
+    await importLegacyAiTrainerReviews({
+      projectRoot: fixture.projectRoot,
+      legacyReviewRoot,
+      questionNumbers: [39],
+    });
+
+    const importedDraft = JSON.parse(await readFile(
+      path.join(fixture.workRoot, 'q039', 'legacy-draft.json'),
+      'utf8',
+    ));
+    const serializedDraft = JSON.stringify(importedDraft);
+    assert.equal(
+      serializedDraft.toLowerCase().includes(unsafeTextCase.forbiddenText.toLowerCase()),
+      false,
+      `${unsafeTextCase.label} must not survive in the imported draft`,
+    );
+    assert.equal(
+      importedDraft.sanitizationNotes.includes(`revisedExplanation:${unsafeTextCase.auditCode}`),
+      true,
+      `${unsafeTextCase.label} must leave a stable audit note`,
+    );
+    assert.equal(serializedDraft.includes(fixture.projectRoot), false);
+    assert.equal(/<[^>]*>/u.test(importedDraft.revisedExplanation), false);
+  }
 });
 
 test('requires an explicit legacy root and rejects a filename-question mismatch without path disclosure', async (testContext) => {

@@ -20,6 +20,16 @@ const MAXIMUM_LEGACY_FILE_SIZE_BYTES = 2 * 1024 * 1024;
 const MAXIMUM_TEXT_LENGTH = 20_000;
 const MAXIMUM_LIST_ITEM_COUNT = 128;
 const LEGACY_FILE_NAME_PATTERN = /^q([0-9]{3})\.json$/u;
+const LEGACY_REDACTION_TEXT = '[已移除不安全旧内容]';
+const CONTROL_CHARACTER_PATTERN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/gu;
+const MARKUP_PATTERN = /<[^>\r\n]*>/gu;
+const HTML_ENTITY_PATTERN = /&(?:#[0-9]+|#x[a-f0-9]+|[a-z][a-z0-9]+);/giu;
+const FILE_URL_PATTERN = /\bfile:(?:\/\/|\\\\)[^\s<>"'，。；：、)）\]}】]+/giu;
+const UNC_ABSOLUTE_PATH_PATTERN = /(?<!\\)\\\\[^\\\s<>"']+\\[^\s<>"'，。；：、)）\]}】]+/gu;
+const WINDOWS_ABSOLUTE_PATH_PATTERN = /(?<![A-Za-z0-9+.-])[A-Za-z]:[\\/][^\s<>"'，。；：、)）\]}】]+/gu;
+const POSIX_ABSOLUTE_PATH_PATTERN = /(^|[\s"'([{（【=:：])\/(?!\/)[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*\/?(?=$|[\s"',;，。；：、)）\]}】])/gu;
+const PATH_TRAVERSAL_PATTERN = /\.\.[\\/][^\s<>"'，。；：、)）\]}】]*/gu;
+const PERCENT_ENCODED_TOKEN_PATTERN = /[^\s<>"']*%[0-9a-f]{2}[^\s<>"']*/giu;
 
 function createLegacyImportError(code, message) {
   const error = new Error(message);
@@ -51,31 +61,157 @@ function normalizeQuestionNumbers(questionNumbers) {
   ));
 }
 
-function isSafeLegacyText(value) {
-  return typeof value === 'string'
-    && value.trim().length > 0
-    && value.length <= MAXIMUM_TEXT_LENGTH
-    && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(value)
-    && !/<\/?(?:script|style|iframe|object|embed|img|a|p|div|span|br|html|body)\b[^>]*>/iu.test(value)
-    && !/(?:^|[\s"'])(?:[A-Za-z]:[\\/]|\\\\[^\\\s]+\\[^\\\s]+)/u.test(value);
-}
-
-function normalizeOptionalText(value, fieldName) {
-  if (value === undefined || value === null || value === '') return null;
-  if (!isSafeLegacyText(value)) {
-    throw createLegacyImportError('INVALID_LEGACY_REVIEW', `${fieldName} must be safe plain text.`);
+function replaceWithAudit(value, pattern, auditCode, sanitizationNotes, fieldName, replacer) {
+  let replacedUnsafeContent = false;
+  const sanitizedValue = value.replace(pattern, (...replacementArguments) => {
+    replacedUnsafeContent = true;
+    if (replacer) return replacer(...replacementArguments);
+    return LEGACY_REDACTION_TEXT;
+  });
+  if (replacedUnsafeContent) {
+    sanitizationNotes.add(fieldName + ':' + auditCode);
   }
-  return value.trim();
+  return sanitizedValue;
 }
 
-function normalizeTextList(value, fieldName) {
+function decodeRepeatedly(value) {
+  let decodedValue = value;
+  for (let decodeAttempt = 0; decodeAttempt < 3; decodeAttempt += 1) {
+    try {
+      const nextDecodedValue = decodeURIComponent(decodedValue);
+      if (nextDecodedValue === decodedValue) break;
+      decodedValue = nextDecodedValue;
+    } catch {
+      break;
+    }
+  }
+  return decodedValue;
+}
+
+function classifyUnsafeDecodedToken(decodedToken) {
+  if (/\.\.[\\/]/u.test(decodedToken)) return 'PATH_TRAVERSAL_REDACTED';
+  if (/\bfile:(?:\/\/|\\\\)/iu.test(decodedToken)) return 'FILE_URL_REDACTED';
+  if (/<[^>\r\n]*>/u.test(decodedToken)) return 'MARKUP_REDACTED';
+  if (/&(?:#[0-9]+|#x[a-f0-9]+|[a-z][a-z0-9]+);/iu.test(decodedToken)) {
+    return 'HTML_ENTITY_REDACTED';
+  }
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(decodedToken)) {
+    return 'CONTROL_CHARACTER_REDACTED';
+  }
+  if (/(?<![A-Za-z0-9+.-])[A-Za-z]:[\\/]/u.test(decodedToken)
+    || /(?<!\\)\\\\[^\\\s]+\\[^\s]+/u.test(decodedToken)
+    || /(?:^|[\s"'([{（【=:：])\/(?!\/)[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*/u.test(decodedToken)) {
+    return 'ABSOLUTE_PATH_REDACTED';
+  }
+  return null;
+}
+
+function sanitizePercentEncodedTokens(value, sanitizationNotes, fieldName) {
+  return value.replace(PERCENT_ENCODED_TOKEN_PATTERN, (encodedToken) => {
+    const auditCode = classifyUnsafeDecodedToken(decodeRepeatedly(encodedToken));
+    if (!auditCode) return encodedToken;
+    sanitizationNotes.add(fieldName + ':' + auditCode);
+    return LEGACY_REDACTION_TEXT;
+  });
+}
+
+function sanitizeLegacyText(value, fieldName, sanitizationNotes) {
+  if (typeof value !== 'string'
+    || value.trim().length === 0
+    || value.length > MAXIMUM_TEXT_LENGTH) {
+    throw createLegacyImportError(
+      'INVALID_LEGACY_REVIEW',
+      fieldName + ' must be safe plain text.',
+    );
+  }
+
+  let sanitizedValue = sanitizePercentEncodedTokens(value.trim(), sanitizationNotes, fieldName);
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    CONTROL_CHARACTER_PATTERN,
+    'CONTROL_CHARACTER_REDACTED',
+    sanitizationNotes,
+    fieldName,
+  );
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    MARKUP_PATTERN,
+    'MARKUP_REDACTED',
+    sanitizationNotes,
+    fieldName,
+  );
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    HTML_ENTITY_PATTERN,
+    'HTML_ENTITY_REDACTED',
+    sanitizationNotes,
+    fieldName,
+  );
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    FILE_URL_PATTERN,
+    'FILE_URL_REDACTED',
+    sanitizationNotes,
+    fieldName,
+  );
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    UNC_ABSOLUTE_PATH_PATTERN,
+    'ABSOLUTE_PATH_REDACTED',
+    sanitizationNotes,
+    fieldName,
+  );
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    WINDOWS_ABSOLUTE_PATH_PATTERN,
+    'ABSOLUTE_PATH_REDACTED',
+    sanitizationNotes,
+    fieldName,
+  );
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    PATH_TRAVERSAL_PATTERN,
+    'PATH_TRAVERSAL_REDACTED',
+    sanitizationNotes,
+    fieldName,
+  );
+  sanitizedValue = replaceWithAudit(
+    sanitizedValue,
+    POSIX_ABSOLUTE_PATH_PATTERN,
+    'ABSOLUTE_PATH_REDACTED',
+    sanitizationNotes,
+    fieldName,
+    (matchedPath, pathPrefix) => pathPrefix + LEGACY_REDACTION_TEXT,
+  );
+
+  if (classifyUnsafeDecodedToken(sanitizedValue) !== null) {
+    throw createLegacyImportError(
+      'INVALID_LEGACY_REVIEW',
+      fieldName + ' must be safe plain text.',
+    );
+  }
+  return sanitizedValue.trim();
+}
+
+function normalizeOptionalText(value, fieldName, sanitizationNotes) {
+  if (value === undefined || value === null || value === '') return null;
+  return sanitizeLegacyText(value, fieldName, sanitizationNotes);
+}
+
+function normalizeTextList(value, fieldName, sanitizationNotes) {
   if (value === undefined || value === null || value === '') return [];
   const candidateItems = Array.isArray(value) ? value : [value];
-  if (candidateItems.length > MAXIMUM_LIST_ITEM_COUNT
-    || candidateItems.some((candidateItem) => !isSafeLegacyText(candidateItem))) {
-    throw createLegacyImportError('INVALID_LEGACY_REVIEW', `${fieldName} must contain safe plain text.`);
+  if (candidateItems.length > MAXIMUM_LIST_ITEM_COUNT) {
+    throw createLegacyImportError(
+      'INVALID_LEGACY_REVIEW',
+      fieldName + ' must contain safe plain text.',
+    );
   }
-  return [...new Set(candidateItems.map((candidateItem) => candidateItem.trim()))];
+  return [...new Set(candidateItems.map((candidateItem, itemIndex) => sanitizeLegacyText(
+    candidateItem,
+    fieldName + '[' + itemIndex + ']',
+    sanitizationNotes,
+  )))];
 }
 
 function normalizeLegacyDraft(legacyReview, questionNumber, sourceFile) {
@@ -87,11 +223,13 @@ function normalizeLegacyDraft(legacyReview, questionNumber, sourceFile) {
       'Legacy review question number does not match its qNNN filename.',
     );
   }
+  const sanitizationNotes = new Set();
   const revisedExplanation = normalizeOptionalText(
     legacyReview.revisedExplanation
       ?? legacyReview.explanation
       ?? legacyReview.analysis,
     'revisedExplanation',
+    sanitizationNotes,
   );
   if (revisedExplanation === null) {
     throw createLegacyImportError('INVALID_LEGACY_REVIEW', 'Legacy review does not contain a usable explanation.');
@@ -99,14 +237,17 @@ function normalizeLegacyDraft(legacyReview, questionNumber, sourceFile) {
   const legacyReferenceAnswer = normalizeOptionalText(
     legacyReview.referenceAnswer ?? legacyReview.proposedAnswer ?? legacyReview.answer,
     'referenceAnswer',
+    sanitizationNotes,
   );
   const ambiguityNotes = normalizeTextList(
     legacyReview.ambiguityNotes ?? legacyReview.ambiguities ?? legacyReview.warnings,
     'ambiguityNotes',
+    sanitizationNotes,
   );
   const suggestedTags = normalizeTextList(
     legacyReview.suggestedTags ?? legacyReview.tags,
     'suggestedTags',
+    sanitizationNotes,
   );
   const confidence = typeof legacyReview.confidence === 'number'
     && Number.isFinite(legacyReview.confidence)
@@ -126,6 +267,7 @@ function normalizeLegacyDraft(legacyReview, questionNumber, sourceFile) {
     ambiguityNotes,
     suggestedTags,
     confidence,
+    sanitizationNotes: [...sanitizationNotes],
     useBoundary: '仅作为未核验写作线索；不得直接生成 analysis、review、adjudication、content 或计分答案。',
   };
 }
