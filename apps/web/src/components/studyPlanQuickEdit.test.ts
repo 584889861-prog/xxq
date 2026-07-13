@@ -1,6 +1,7 @@
 import { ACTIVE_PRODUCT_CONTEXT, type PublicAppConfig } from '@xqq-study/shared';
 import { describe, expect, it, vi } from 'vitest';
-import type { StudyPlan, UserProfileSettings } from '../api/client';
+import type { StudyPlan, TodayStudyTask, UserProfileSettings } from '../api/client';
+import * as studyPlanPanelModule from '../pages/StudyPlanPanel';
 import * as studyPlanQuickEditModule from '../utils/studyPlanQuickEdit';
 
 interface StudyPlanQuickFormValues {
@@ -40,6 +41,33 @@ type StudyPlanQuickEditModule = typeof studyPlanQuickEditModule & {
   ) => number;
 };
 
+type StudyPlanPanelModule = typeof studyPlanPanelModule & {
+  validateStudyPlanReminderTime?: (rule: unknown, reminderTime: unknown) => Promise<void>;
+  createStudyPlanPanelDerivedState?: (input: {
+    currentPlan: StudyPlan | null;
+    publicConfig: PublicAppConfig;
+    task: TodayStudyTask | null;
+    previewInput: {
+      examDate: string;
+      totalQuestions: number;
+      dailyMinutesWeekday: number;
+      dailyMinutesWeekend: number;
+      baseLevel: StudyPlan['baseLevel'];
+      planIntensity: StudyPlan['planIntensity'];
+      secondRound: boolean;
+      mockExamEnabled: boolean;
+    };
+  }) => {
+    maximumEditableTotalQuestions: number;
+    generatedPlanPreview: { totalQuestions: number };
+    planProgressView: {
+      totalQuestions: number;
+      remainingQuestionCount: number;
+      estimatedCompletionDays: number;
+    } | null;
+  };
+};
+
 const {
   createStudyPlanQuickEditFormValues,
   createStudyPlanQuickEditPayload,
@@ -47,6 +75,11 @@ const {
   canSaveStudyPlan,
   resolveStudyPlanMaximumTotalQuestions,
 } = studyPlanQuickEditModule as StudyPlanQuickEditModule;
+
+const {
+  validateStudyPlanReminderTime,
+  createStudyPlanPanelDerivedState,
+} = studyPlanPanelModule as StudyPlanPanelModule;
 
 function createPublicConfig(): PublicAppConfig {
   return {
@@ -149,7 +182,84 @@ function createProfileSettings(): UserProfileSettings {
   };
 }
 
+function createTodayStudyTask(): TodayStudyTask {
+  return {
+    dailyQuestionGoal: 4,
+    unattemptedCount: 300,
+    goalProgress: {
+      totalQuestions: 487,
+      answeredQuestionCount: 187,
+      masteredQuestionCount: 120,
+    },
+    sprintPlan: {
+      cramPackGoal: 100,
+    },
+  } as TodayStudyTask;
+}
+
+const STUDY_PLAN_PREVIEW_INPUT = {
+  examDate: '2999-12-31',
+  totalQuestions: 487,
+  dailyMinutesWeekday: 95,
+  dailyMinutesWeekend: 155,
+  baseLevel: 'basic' as const,
+  planIntensity: 'sprint' as const,
+  secondRound: true,
+  mockExamEnabled: false,
+};
+
 describe('study plan quick edit behavior', () => {
+  it('accepts a cleared reminder in the actual form validator and keeps null in the payload', async () => {
+    expect(validateStudyPlanReminderTime).toBeTypeOf('function');
+    expect(createStudyPlanQuickEditPayload).toBeTypeOf('function');
+    if (!validateStudyPlanReminderTime || !createStudyPlanQuickEditPayload) {
+      return;
+    }
+    const currentPlan = createExistingStudyPlan();
+
+    await expect(validateStudyPlanReminderTime({}, null)).resolves.toBeUndefined();
+    const payload = createStudyPlanQuickEditPayload({ reminderTime: null }, currentPlan, createPublicConfig());
+
+    expect(payload.reminderTime).toBeNull();
+  });
+
+  it('uses the existing 487-question plan for preview, overview progress and daily cadence inputs', () => {
+    expect(createStudyPlanPanelDerivedState).toBeTypeOf('function');
+    if (!createStudyPlanPanelDerivedState) {
+      return;
+    }
+    const publicConfig = createPublicConfig();
+    const task = createTodayStudyTask();
+
+    const existingPlanState = createStudyPlanPanelDerivedState({
+      currentPlan: createExistingStudyPlan(),
+      publicConfig,
+      task,
+      previewInput: STUDY_PLAN_PREVIEW_INPUT,
+    });
+    const newPlanState = createStudyPlanPanelDerivedState({
+      currentPlan: null,
+      publicConfig,
+      task,
+      previewInput: STUDY_PLAN_PREVIEW_INPUT,
+    });
+
+    expect(existingPlanState.maximumEditableTotalQuestions).toBe(487);
+    expect(existingPlanState.generatedPlanPreview.totalQuestions).toBe(487);
+    expect(existingPlanState.planProgressView).toEqual(expect.objectContaining({
+      totalQuestions: 487,
+      remainingQuestionCount: 300,
+      estimatedCompletionDays: 75,
+    }));
+    expect(newPlanState.maximumEditableTotalQuestions).toBe(300);
+    expect(newPlanState.generatedPlanPreview.totalQuestions).toBe(300);
+    expect(newPlanState.planProgressView).toEqual(expect.objectContaining({
+      totalQuestions: 300,
+      remainingQuestionCount: 113,
+      estimatedCompletionDays: 29,
+    }));
+  });
+
   it('uses an existing plan verbatim when filling the quick form', () => {
     expect(createStudyPlanQuickEditFormValues).toBeTypeOf('function');
     if (!createStudyPlanQuickEditFormValues) {
