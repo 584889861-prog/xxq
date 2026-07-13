@@ -61,13 +61,19 @@ data/ai-trainer-content/
 
 ## 视觉解析
 
-每题至少一张有效教学图。先检索课件或官方图并记录候选、采用或淘汰原因；没有合适图时使用 `ai-board-v1` 生图。板书图必须把专业概念绑定到可见实体，包含流程、结构、层级、对比或数据关系，并有明确箭头；纯文字海报、装饰图、无关系框图、水印和与答案无关的插图不通过。
+每题至少一张有效教学图。先检索课件或官方图并记录候选、采用或淘汰原因；没有合适图时使用 `ai-board-v1` 生图。视觉来源严格区分 `official-diagram`、`courseware-crop`、`generated-board` 和 `hybrid`。
 
-生成源图、提示词版本、提示词文件、正式 WebP 及两份哈希都必须登记。图片只能作教学表达；事实判断仍需回到证据条目。
+- 纯官方图或课件裁剪图必须登记证据 ID、`sourceId`、页码、裁剪源路径和真实哈希，不要求也不允许伪造生图提示词。
+- 生成板书图必须登记提示词版本、提示词文件、PNG 源图和哈希；`requiredStructures` 必须包含箭头及至少两种非箭头实质结构，例如流程、过程、层级、对比、实体或关系，`[flow, arrows]` 不能通过。
+- 混合图必须同时登记课件来源和生成来源，不能用最终合成图哈希替代任一上游来源链。
+
+板书图必须把专业概念绑定到可见实体；纯文字海报、装饰图、无关系框图、水印和与答案无关的插图不通过。正式 WebP 及其哈希始终登记。图片只能作教学表达；事实判断仍需回到证据条目。
 
 ## 答案纠错与疑义
 
-修正答案时必须同时记录原答案、新答案、修正原因和证据 ID，并由不同复核代理确认；编译器随后同步题库所有答案表现。不能形成唯一结论或证据不足的题进入 `ambiguous`，其 `finalAnswer` 和 `gradingAnswer=null`，不进入普通计分练习。
+作者确认原答案时，`confirmed` 的 proposed/grading 必须都等于原答案，`correction.required=false`；作者纠错时，`corrected` 的两份新答案必须相同且不同于原答案，`correction.required=true` 并记录原因和证据 ID；疑义题的 proposed/grading 和 `correction.newAnswer` 均为 `null`，不得伪装成已批准纠错。
+
+裁决和最终内容不能依赖状态名静默改答案：只要 final 与 original 不同，即使状态为 `approved`，也必须完整记录 `correction.required=true`、原答案、新答案、原因和证据；两者相同时必须 `required=false` 且原因、证据为空。复核者不得在 approved verdict 中把作者答案换成另一答案。不能形成唯一结论或证据不足的题进入 `ambiguous`，其 `finalAnswer` 和 `gradingAnswer=null`，不进入普通计分练习。
 
 ## 隐私与安全
 

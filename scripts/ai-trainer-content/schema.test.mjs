@@ -75,7 +75,7 @@ function validateDocument(schemaName, document, schemaRegistry) {
     schemaRegistry,
     issues,
   });
-  validateContractKeywords(schema, document, issues);
+  validateContractSemantics(schemaName, schema, document, issues);
   return issues;
 }
 
@@ -101,6 +101,28 @@ function validateSchemaNode({ schema, value, path, rootSchema, schemaRegistry, i
   if (schema.allOf) {
     for (const childSchema of schema.allOf) {
       validateSchemaNode({ schema: childSchema, value, path, rootSchema, schemaRegistry, issues });
+    }
+  }
+  if (schema.if) {
+    const conditionalIssues = [];
+    validateSchemaNode({
+      schema: schema.if,
+      value,
+      path,
+      rootSchema,
+      schemaRegistry,
+      issues: conditionalIssues,
+    });
+    const selectedConditionalSchema = conditionalIssues.length === 0 ? schema.then : schema.else;
+    if (selectedConditionalSchema) {
+      validateSchemaNode({
+        schema: selectedConditionalSchema,
+        value,
+        path,
+        rootSchema,
+        schemaRegistry,
+        issues,
+      });
     }
   }
   if (schema.anyOf) {
@@ -213,6 +235,9 @@ function validateArray(schema, value, path, rootSchema, schemaRegistry, issues) 
   if (schema.maxItems !== undefined && value.length > schema.maxItems) {
     issues.push(`${path}: more than ${schema.maxItems} items`);
   }
+  if (schema.maxItems !== undefined && value.length > schema.maxItems) {
+    issues.push(`${path}: more than ${schema.maxItems} items`);
+  }
   if (schema.uniqueItems) {
     const uniqueItemCount = new Set(value.map((item) => JSON.stringify(item))).size;
     if (uniqueItemCount !== value.length) {
@@ -283,7 +308,7 @@ function validateObject(schema, value, path, rootSchema, schemaRegistry, issues)
   }
 }
 
-function validateContractKeywords(schema, document, issues) {
+function validateContractSemantics(schemaName, schema, document, issues) {
   for (const distinctPropertyGroup of schema['x-distinctProperties'] ?? []) {
     const propertyValues = distinctPropertyGroup
       .map((propertyName) => document[propertyName])
@@ -292,13 +317,16 @@ function validateContractKeywords(schema, document, issues) {
       issues.push(`$: properties must identify distinct agents: ${distinctPropertyGroup.join(', ')}`);
     }
   }
-  if (schema['x-answerDecisionConsistency']) {
+  if (schemaName === 'analysis') {
     validateAnswerDecisionConsistency(document.answerDecision, issues);
   }
-  if (schema['x-adjudicationDecisionConsistency']) {
+  if (schemaName === 'review') {
+    validateReviewAnswerConsistency(document, issues);
+  }
+  if (schemaName === 'adjudication') {
     validateAdjudicationDecisionConsistency(document.decision, issues);
   }
-  if (schema['x-finalAnswerConsistency']) {
+  if (schemaName === 'content') {
     validateFinalAnswerConsistency(document, issues);
   }
 }
@@ -307,19 +335,43 @@ function validateAnswerDecisionConsistency(answerDecision, issues) {
   if (!isRecord(answerDecision)) {
     return;
   }
-  if (answerDecision.status === 'ambiguous' && answerDecision.gradingAnswer !== null) {
-    issues.push('$.answerDecision.gradingAnswer: ambiguous questions must not be graded');
+  if (answerDecision.status === 'confirmed'
+    && (answerDecision.proposedAnswer !== answerDecision.originalAnswer
+      || answerDecision.gradingAnswer !== answerDecision.originalAnswer)) {
+    issues.push('$.answerDecision: confirmed answers must equal originalAnswer');
   }
-  if (answerDecision.status === 'corrected') {
-    if (answerDecision.originalAnswer === answerDecision.proposedAnswer) {
-      issues.push('$.answerDecision.proposedAnswer: corrected answer must differ from original answer');
-    }
-    if (answerDecision.gradingAnswer !== answerDecision.proposedAnswer) {
-      issues.push('$.answerDecision.gradingAnswer: must equal corrected proposed answer');
-    }
-    if (!answerDecision.correctionReason || answerDecision.correctionEvidenceIds.length === 0) {
-      issues.push('$.answerDecision: correction requires reason and evidence');
-    }
+  if (answerDecision.status === 'corrected'
+    && (answerDecision.proposedAnswer === null
+      || answerDecision.proposedAnswer === answerDecision.originalAnswer
+      || answerDecision.gradingAnswer !== answerDecision.proposedAnswer)) {
+    issues.push('$.answerDecision: corrected proposed and grading answers must be equal and differ from originalAnswer');
+  }
+  if (answerDecision.status === 'ambiguous'
+    && (answerDecision.proposedAnswer !== null || answerDecision.gradingAnswer !== null)) {
+    issues.push('$.answerDecision: ambiguous proposed and grading answers must be null');
+  }
+  validateCorrectionAudit({
+    correction: answerDecision.correction,
+    originalAnswer: answerDecision.originalAnswer,
+    finalAnswer: answerDecision.proposedAnswer,
+    path: '$.answerDecision.correction',
+    issues,
+  });
+}
+
+function validateReviewAnswerConsistency(document, issues) {
+  if (!isRecord(document) || !isRecord(document.verdict)) {
+    return;
+  }
+  if (document.verdict.status === 'approved'
+    && (document.answerComparison !== 'agrees'
+      || document.independentAnswer === null
+      || document.independentAnswer !== document.authorProposedAnswer
+      || document.verdict.gradingAnswer !== document.authorProposedAnswer)) {
+    issues.push('$.verdict: approved review cannot silently change the author answer');
+  }
+  if (document.verdict.status === 'ambiguous' && document.verdict.gradingAnswer !== null) {
+    issues.push('$.verdict.gradingAnswer: ambiguous review must not grade the question');
   }
 }
 
@@ -327,17 +379,23 @@ function validateAdjudicationDecisionConsistency(decision, issues) {
   if (!isRecord(decision)) {
     return;
   }
-  if (decision.status === 'ambiguous' && (decision.finalAnswer !== null || decision.gradingAnswer !== null)) {
-    issues.push('$.decision: ambiguous adjudication must have null final and grading answers');
-  }
-  if (decision.status === 'corrected') {
-    if (decision.originalAnswer === decision.finalAnswer || decision.finalAnswer !== decision.gradingAnswer) {
-      issues.push('$.decision: corrected adjudication answer values are inconsistent');
+  if (decision.status === 'ambiguous') {
+    if (decision.finalAnswer !== null || decision.gradingAnswer !== null) {
+      issues.push('$.decision: ambiguous adjudication must have null final and grading answers');
     }
-    if (!decision.correctionReason || decision.correctionEvidenceIds.length === 0) {
-      issues.push('$.decision: correction requires reason and evidence');
-    }
+  } else if (decision.finalAnswer === null || decision.finalAnswer !== decision.gradingAnswer) {
+    issues.push('$.decision: resolved adjudication must have equal non-null final and grading answers');
   }
+  if (decision.status === 'corrected' && decision.finalAnswer === decision.originalAnswer) {
+    issues.push('$.decision: corrected adjudication must change the original answer');
+  }
+  validateCorrectionAudit({
+    correction: decision.correction,
+    originalAnswer: decision.originalAnswer,
+    finalAnswer: decision.finalAnswer,
+    path: '$.decision.correction',
+    issues,
+  });
 }
 
 function validateFinalAnswerConsistency(document, issues) {
@@ -345,23 +403,37 @@ function validateFinalAnswerConsistency(document, issues) {
     if (document.finalAnswer !== null || document.gradingAnswer !== null) {
       issues.push('$: ambiguous content must have null finalAnswer and gradingAnswer');
     }
+  } else if (document.finalAnswer === null || document.finalAnswer !== document.gradingAnswer) {
+    issues.push('$.gradingAnswer: gradable content must have equal non-null final and grading answers');
+  }
+  if (document.status === 'corrected' && document.finalAnswer === document.originalAnswer) {
+    issues.push('$: corrected content must change the original answer');
+  }
+  validateCorrectionAudit({
+    correction: document.correction,
+    originalAnswer: document.originalAnswer,
+    finalAnswer: document.finalAnswer,
+    path: '$.correction',
+    issues,
+  });
+}
+
+function validateCorrectionAudit({ correction, originalAnswer, finalAnswer, path, issues }) {
+  if (!isRecord(correction)) {
     return;
   }
-  if (document.finalAnswer !== document.gradingAnswer) {
-    issues.push('$.gradingAnswer: must equal finalAnswer for gradable content');
+  if (correction.originalAnswer !== originalAnswer || correction.newAnswer !== finalAnswer) {
+    issues.push(`${path}: must preserve the original and final answer values`);
   }
-  if (!isRecord(document.correction)) {
-    return;
+  const answerChanged = finalAnswer !== null && finalAnswer !== originalAnswer;
+  if (correction.required !== answerChanged) {
+    issues.push(`${path}.required: must equal whether the final answer differs from originalAnswer`);
   }
-  if (document.status === 'corrected') {
-    if (!document.correction.required
-      || document.originalAnswer === document.finalAnswer
-      || document.correction.originalAnswer !== document.originalAnswer
-      || document.correction.newAnswer !== document.finalAnswer
-      || !document.correction.reason
-      || document.correction.evidenceIds.length === 0) {
-      issues.push('$.correction: corrected content must preserve before/after answer, reason, and evidence');
-    }
+  if (answerChanged && (!correction.reason || correction.evidenceIds.length === 0)) {
+    issues.push(`${path}: changed answer requires reason and evidence`);
+  }
+  if (!answerChanged && (correction.reason !== null || correction.evidenceIds.length !== 0)) {
+    issues.push(`${path}: unchanged or ambiguous answer cannot claim correction approval`);
   }
 }
 
@@ -414,7 +486,7 @@ const validEvidence = {
   supportsClaims: ['诚实守信属于职业道德考查范围'],
 };
 
-const validVisualExplanation = {
+const validGeneratedBoardVisualExplanation = {
   sourceType: 'generated-board',
   conceptBindings: [
     {
@@ -434,15 +506,53 @@ const validVisualExplanation = {
     ],
     rejectionSummary: '未找到兼具定义、选项对比和关系箭头的官方教学图，改用板书图。',
   },
-  promptVersion: 'ai-board-v1',
-  promptRelativePath: 'data/ai-trainer-content/questions/q001/visuals/prompt-v1.txt',
-  sourceAssetPath: 'data/ai-trainer-content/questions/q001/visuals/teaching-source.png',
-  sourceAssetSha256: HASH_VALUE,
+  coursewareSource: null,
+  generatedSource: {
+    promptVersion: 'ai-board-v1',
+    promptRelativePath: 'data/ai-trainer-content/questions/q001/visuals/prompt-v1.txt',
+    sourceAssetPath: 'data/ai-trainer-content/questions/q001/visuals/teaching-source.png',
+    sourceAssetSha256: HASH_VALUE,
+    requiredStructures: ['flow', 'comparison', 'arrows'],
+  },
   publishedWebpPath: 'data/raw/images/ai-trainer-q001-teaching.webp',
   publishedWebpSha256: SECOND_HASH_VALUE,
-  diagramElements: ['flow', 'comparison', 'arrows'],
   instructionalSummary: '用定义、行为表现、选项差异和方向箭头说明诚实守信。',
 };
+
+const validCoursewareVisualExplanation = {
+  sourceType: 'courseware-crop',
+  conceptBindings: [
+    {
+      concept: '诚实守信',
+      teachingPurpose: '用职业标准原页标注职业道德的知识边界。',
+      visualElement: '页内职业道德条目与高亮标注框。',
+    },
+  ],
+  retrievalDecision: {
+    searched: true,
+    candidates: [
+      {
+        sourceUrl: 'https://www.mohrss.gov.cn/example.pdf',
+        decision: 'selected',
+        reason: '官方课件原页包含可直接标注的定义和知识范围。',
+      },
+    ],
+    rejectionSummary: null,
+  },
+  coursewareSource: {
+    evidenceId: 'q001-evidence-01',
+    sourceId: 'mohrss-ai-trainer-standard-2021',
+    pageNumber: 7,
+    cropSourcePath: 'data/ai-trainer-content/questions/q001/visuals/courseware-page-007.png',
+    cropSourceSha256: HASH_VALUE,
+  },
+  generatedSource: null,
+  publishedWebpPath: 'data/raw/images/ai-trainer-q001-teaching.webp',
+  publishedWebpSha256: SECOND_HASH_VALUE,
+  instructionalSummary: '通过官方课件第 7 页裁剪和标注解释职业道德知识边界。',
+};
+
+const validVisualExplanation = validGeneratedBoardVisualExplanation;
 
 const validExplanation = {
   examPoint: '职业道德中诚实守信的内涵与行为表现',
@@ -488,8 +598,13 @@ const validAnalysis = {
     gradingAnswer: 'B',
     status: 'confirmed',
     reason: '题干的言行一致与履行规范直接对应诚实守信。',
-    correctionReason: null,
-    correctionEvidenceIds: [],
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: 'B',
+      reason: null,
+      evidenceIds: [],
+    },
   },
   explanation: validExplanation,
   evidence: [validEvidence],
@@ -574,8 +689,13 @@ const validAdjudication = {
     originalAnswer: 'B',
     finalAnswer: 'B',
     gradingAnswer: 'B',
-    correctionReason: null,
-    correctionEvidenceIds: [],
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: 'B',
+      reason: null,
+      evidenceIds: [],
+    },
     rationale: '权威标准和题干判别词共同支持 B，答案具有唯一性。',
   },
   adjudicationGates: {
@@ -632,6 +752,28 @@ test('defines five strict versioned schemas with stable ids', async () => {
     assert.equal(schema.additionalProperties, false);
     assert.ok(schema.required.includes('schemaVersion'));
     assert.equal(schema.properties.schemaVersion.const, 1);
+  }
+
+  const analysisSchema = schemaRegistry.get('analysis');
+  const reviewSchema = schemaRegistry.get('review');
+  const adjudicationSchema = schemaRegistry.get('adjudication');
+  const contentSchema = schemaRegistry.get('content');
+  assert.equal(analysisSchema['x-answerDecisionConsistency'], undefined);
+  assert.equal(adjudicationSchema['x-adjudicationDecisionConsistency'], undefined);
+  assert.equal(contentSchema['x-finalAnswerConsistency'], undefined);
+  for (const conditionalSchema of [
+    analysisSchema.$defs.answerDecision.allOf[0],
+    analysisSchema.$defs.correctionAudit.allOf[0],
+    reviewSchema.allOf[0],
+    adjudicationSchema.$defs.decision.allOf[0],
+    adjudicationSchema.$defs.correctionAudit.allOf[0],
+    contentSchema.allOf[0],
+    contentSchema.$defs.correctionAudit.allOf[0],
+    analysisSchema.$defs.visualExplanation.allOf[0],
+  ]) {
+    assert.ok(conditionalSchema.if, 'conditional schema must define if');
+    assert.ok(conditionalSchema.then, 'conditional schema must define then');
+    assert.ok(conditionalSchema.else, 'conditional schema must define else');
   }
 });
 
@@ -697,16 +839,137 @@ test('rejects unsafe evidence URLs and absolute or traversing local paths', asyn
   }
 });
 
-test('requires ambiguous questions to have gradingAnswer null', async () => {
+test('enforces confirmed, corrected, and ambiguous author answer states', async () => {
   const schemaRegistry = await loadSchemaRegistry();
-  const invalidContent = clone(validContent);
-  invalidContent.status = 'ambiguous';
-  invalidContent.gradingAnswer = 'B';
-  assert.ok(validateDocument('content', invalidContent, schemaRegistry).some((issue) => issue.includes('must have null')));
+
+  const correctedAnalysis = clone(validAnalysis);
+  correctedAnalysis.answerDecision = {
+    originalAnswer: 'B',
+    proposedAnswer: 'A',
+    gradingAnswer: 'A',
+    status: 'corrected',
+    reason: '权威证据支持 A。',
+    correction: {
+      required: true,
+      originalAnswer: 'B',
+      newAnswer: 'A',
+      reason: '原答案与权威定义冲突。',
+      evidenceIds: ['q001-evidence-01'],
+    },
+  };
+  assert.deepEqual(validateDocument('analysis', correctedAnalysis, schemaRegistry), []);
+
+  const ambiguousAnalysis = clone(validAnalysis);
+  ambiguousAnalysis.answerDecision = {
+    originalAnswer: 'B',
+    proposedAnswer: null,
+    gradingAnswer: null,
+    status: 'ambiguous',
+    reason: '题干缺少形成唯一答案的条件。',
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: null,
+      reason: null,
+      evidenceIds: [],
+    },
+  };
+  assert.deepEqual(validateDocument('analysis', ambiguousAnalysis, schemaRegistry), []);
+
+  const invalidConfirmed = clone(validAnalysis);
+  invalidConfirmed.answerDecision.proposedAnswer = 'A';
+  assert.ok(validateDocument('analysis', invalidConfirmed, schemaRegistry).some((issue) => issue.includes('confirmed')));
+
+  const invalidConfirmedCorrection = clone(validAnalysis);
+  invalidConfirmedCorrection.answerDecision.correction = correctedAnalysis.answerDecision.correction;
+  assert.notDeepEqual(validateDocument('analysis', invalidConfirmedCorrection, schemaRegistry), []);
+
+  const invalidCorrected = clone(correctedAnalysis);
+  invalidCorrected.answerDecision.proposedAnswer = 'B';
+  invalidCorrected.answerDecision.gradingAnswer = 'B';
+  invalidCorrected.answerDecision.correction.newAnswer = 'B';
+  assert.ok(validateDocument('analysis', invalidCorrected, schemaRegistry).some((issue) => issue.includes('corrected')));
+
+  const invalidCorrectedAudit = clone(correctedAnalysis);
+  invalidCorrectedAudit.answerDecision.correction.required = false;
+  invalidCorrectedAudit.answerDecision.correction.reason = null;
+  invalidCorrectedAudit.answerDecision.correction.evidenceIds = [];
+  assert.notDeepEqual(validateDocument('analysis', invalidCorrectedAudit, schemaRegistry), []);
+
+  const invalidAmbiguous = clone(ambiguousAnalysis);
+  invalidAmbiguous.answerDecision.proposedAnswer = 'B';
+  assert.ok(validateDocument('analysis', invalidAmbiguous, schemaRegistry).some((issue) => issue.includes('ambiguous')));
+
+  const disguisedAmbiguousCorrection = clone(ambiguousAnalysis);
+  disguisedAmbiguousCorrection.answerDecision.correction = correctedAnalysis.answerDecision.correction;
+  assert.notDeepEqual(validateDocument('analysis', disguisedAmbiguousCorrection, schemaRegistry), []);
 });
 
-test('requires corrected content to preserve original answer, new answer, reason, and evidence', async () => {
+test('prevents reviewers from silently approving a changed answer', async () => {
   const schemaRegistry = await loadSchemaRegistry();
+  const silentlyChangedReview = clone(validReview);
+  silentlyChangedReview.verdict.gradingAnswer = 'A';
+  assert.ok(validateDocument('review', silentlyChangedReview, schemaRegistry).some((issue) => issue.includes('silently change')));
+});
+
+test('enforces adjudication correction audits for every resolved answer state', async () => {
+  const schemaRegistry = await loadSchemaRegistry();
+
+  const approvedCorrection = clone(validAdjudication);
+  approvedCorrection.decision.finalAnswer = 'A';
+  approvedCorrection.decision.gradingAnswer = 'A';
+  approvedCorrection.decision.correction = {
+    required: true,
+    originalAnswer: 'B',
+    newAnswer: 'A',
+    reason: '原答案与权威证据冲突。',
+    evidenceIds: ['q001-evidence-01'],
+  };
+  assert.deepEqual(validateDocument('adjudication', approvedCorrection, schemaRegistry), []);
+
+  const correctedAdjudication = clone(approvedCorrection);
+  correctedAdjudication.decision.status = 'corrected';
+  assert.deepEqual(validateDocument('adjudication', correctedAdjudication, schemaRegistry), []);
+
+  const ambiguousAdjudication = clone(validAdjudication);
+  ambiguousAdjudication.decision.status = 'ambiguous';
+  ambiguousAdjudication.decision.finalAnswer = null;
+  ambiguousAdjudication.decision.gradingAnswer = null;
+  ambiguousAdjudication.decision.correction.newAnswer = null;
+  ambiguousAdjudication.adjudicationGates.questionHasUniqueAnswer = false;
+  assert.deepEqual(validateDocument('adjudication', ambiguousAdjudication, schemaRegistry), []);
+
+  const silentAdjudicationCorrection = clone(approvedCorrection);
+  silentAdjudicationCorrection.decision.correction = clone(validAdjudication.decision.correction);
+  silentAdjudicationCorrection.decision.correction.newAnswer = 'A';
+  assert.notDeepEqual(validateDocument('adjudication', silentAdjudicationCorrection, schemaRegistry), []);
+
+  const falseAdjudicationCorrection = clone(validAdjudication);
+  falseAdjudicationCorrection.decision.correction = clone(approvedCorrection.decision.correction);
+  falseAdjudicationCorrection.decision.correction.newAnswer = 'B';
+  assert.notDeepEqual(validateDocument('adjudication', falseAdjudicationCorrection, schemaRegistry), []);
+
+  const invalidAmbiguousAdjudication = clone(ambiguousAdjudication);
+  invalidAmbiguousAdjudication.decision.gradingAnswer = 'B';
+  assert.notDeepEqual(validateDocument('adjudication', invalidAmbiguousAdjudication, schemaRegistry), []);
+});
+
+test('enforces final content correction audits for approved, corrected, and ambiguous states', async () => {
+  const schemaRegistry = await loadSchemaRegistry();
+  assert.deepEqual(validateDocument('content', validContent, schemaRegistry), []);
+
+  const approvedCorrection = clone(validContent);
+  approvedCorrection.finalAnswer = 'A';
+  approvedCorrection.gradingAnswer = 'A';
+  approvedCorrection.correction = {
+    required: true,
+    originalAnswer: 'B',
+    newAnswer: 'A',
+    reason: '原答案与权威定义冲突。',
+    evidenceIds: ['q001-evidence-01'],
+  };
+  assert.deepEqual(validateDocument('content', approvedCorrection, schemaRegistry), []);
+
   const correctedContent = clone(validContent);
   correctedContent.status = 'corrected';
   correctedContent.finalAnswer = 'A';
@@ -720,9 +983,72 @@ test('requires corrected content to preserve original answer, new answer, reason
   };
   assert.deepEqual(validateDocument('content', correctedContent, schemaRegistry), []);
 
-  const invalidCorrection = clone(correctedContent);
-  invalidCorrection.correction.reason = null;
-  assert.ok(validateDocument('content', invalidCorrection, schemaRegistry).some((issue) => issue.includes('correction')));
+  const ambiguousContent = clone(validContent);
+  ambiguousContent.status = 'ambiguous';
+  ambiguousContent.finalAnswer = null;
+  ambiguousContent.gradingAnswer = null;
+  ambiguousContent.correction.newAnswer = null;
+  assert.deepEqual(validateDocument('content', ambiguousContent, schemaRegistry), []);
+
+  const silentApprovedCorrection = clone(approvedCorrection);
+  silentApprovedCorrection.correction = clone(validContent.correction);
+  silentApprovedCorrection.correction.newAnswer = 'A';
+  assert.notDeepEqual(validateDocument('content', silentApprovedCorrection, schemaRegistry), []);
+
+  const falseApprovedCorrection = clone(validContent);
+  falseApprovedCorrection.correction = clone(approvedCorrection.correction);
+  falseApprovedCorrection.correction.newAnswer = 'B';
+  assert.notDeepEqual(validateDocument('content', falseApprovedCorrection, schemaRegistry), []);
+
+  const invalidCorrectedContent = clone(correctedContent);
+  invalidCorrectedContent.correction.reason = null;
+  assert.notDeepEqual(validateDocument('content', invalidCorrectedContent, schemaRegistry), []);
+
+  const invalidAmbiguousContent = clone(ambiguousContent);
+  invalidAmbiguousContent.gradingAnswer = 'B';
+  assert.notDeepEqual(validateDocument('content', invalidAmbiguousContent, schemaRegistry), []);
+});
+
+test('distinguishes pure courseware, generated boards, and generated hybrids', async () => {
+  const schemaRegistry = await loadSchemaRegistry();
+
+  const coursewareAnalysis = clone(validAnalysis);
+  coursewareAnalysis.visualExplanation = clone(validCoursewareVisualExplanation);
+  assert.deepEqual(validateDocument('analysis', coursewareAnalysis, schemaRegistry), []);
+
+  const officialDiagramAnalysis = clone(coursewareAnalysis);
+  officialDiagramAnalysis.visualExplanation.sourceType = 'official-diagram';
+  assert.deepEqual(validateDocument('analysis', officialDiagramAnalysis, schemaRegistry), []);
+
+  const hybridAnalysis = clone(validAnalysis);
+  hybridAnalysis.visualExplanation = {
+    ...clone(validGeneratedBoardVisualExplanation),
+    sourceType: 'hybrid',
+    coursewareSource: clone(validCoursewareVisualExplanation.coursewareSource),
+  };
+  assert.deepEqual(validateDocument('analysis', hybridAnalysis, schemaRegistry), []);
+
+  const fakePromptCourseware = clone(coursewareAnalysis);
+  fakePromptCourseware.visualExplanation.generatedSource = clone(validGeneratedBoardVisualExplanation.generatedSource);
+  assert.notDeepEqual(validateDocument('analysis', fakePromptCourseware, schemaRegistry), []);
+
+  for (const missingField of ['sourceId', 'pageNumber', 'cropSourcePath', 'cropSourceSha256']) {
+    const invalidCourseware = clone(coursewareAnalysis);
+    delete invalidCourseware.visualExplanation.coursewareSource[missingField];
+    assert.ok(validateDocument('analysis', invalidCourseware, schemaRegistry).some((issue) => issue.includes(missingField)));
+  }
+
+  const missingHybridGenerationAudit = clone(hybridAnalysis);
+  missingHybridGenerationAudit.visualExplanation.generatedSource = null;
+  assert.notDeepEqual(validateDocument('analysis', missingHybridGenerationAudit, schemaRegistry), []);
+
+  const weakGeneratedBoard = clone(validAnalysis);
+  weakGeneratedBoard.visualExplanation.generatedSource.requiredStructures = ['flow', 'arrows'];
+  assert.notDeepEqual(validateDocument('analysis', weakGeneratedBoard, schemaRegistry), []);
+
+  const nonPngGeneratedSource = clone(validAnalysis);
+  nonPngGeneratedSource.visualExplanation.generatedSource.sourceAssetPath = 'data/ai-trainer-content/questions/q001/visuals/teaching-source.jpg';
+  assert.notDeepEqual(validateDocument('analysis', nonPngGeneratedSource, schemaRegistry), []);
 });
 
 test('defines the exact fixed fifteen-question pilot', async () => {
@@ -773,6 +1099,15 @@ test('catalogs verifiable official sources without inventing question-bank prove
   assert.equal(trainingPackage?.status, 'available');
   assert.equal(trainingPackage?.artifactSha256, 'sha256:bd965b6a5b5c2b0b333374b652682a39a475e774069c6d0d59de20d230f17768');
 
+  const mohrssOpenCourse = sourceCatalog.sources.find((source) => source.sourceId === 'mohrss-ai-trainer-open-course-167');
+  assert.equal(mohrssOpenCourse?.title, '人工智能训练师');
+  assert.equal(mohrssOpenCourse?.landingPageUrl, 'https://xzy.mohrss.gov.cn/lesson/167');
+  assert.equal(mohrssOpenCourse?.verification.httpStatus, 200);
+  assert.equal(mohrssOpenCourse?.verification.verifiedTitle, '人工智能训练师');
+  assert.equal(mohrssOpenCourse?.artifactUrl, null);
+  assert.equal(mohrssOpenCourse?.artifactSha256, null);
+  assert.equal(mohrssOpenCourse?.localRelativePath, null);
+
   const shenzhenTechnicalFile = sourceCatalog.sources.find((source) => source.sourceId === 'shenzhen-2026-ai-trainer-technical-file');
   assert.equal(shenzhenTechnicalFile?.status, 'available');
   assert.equal(shenzhenTechnicalFile?.artifactUrl, 'https://hrss.sz.gov.cn/attachment/1/1725/1725162/12861257.docx');
@@ -798,6 +1133,12 @@ test('prompts enforce one-question agents, blind two-stage review, evidence prio
   assert.match(authorPrompt, /流程.*结构.*层级.*对比.*箭头/su);
   assert.match(authorPrompt, /禁止.*纯文字海报/su);
   assert.match(authorPrompt, /原答案.*新答案.*修正原因.*依据/su);
+  assert.match(authorPrompt, /requiredStructures.*arrows.*至少.*两种非箭头/su);
+  assert.match(authorPrompt, /\[flow, arrows\].*不合格/su);
+  assert.match(authorPrompt, /课件图.*不得.*伪造提示词/su);
+  assert.match(authorPrompt, /generated-board.*PNG/su);
+  assert.match(authorPrompt, /confirmed.*correction\.required=false/su);
+  assert.match(authorPrompt, /corrected.*correction\.required=true/su);
 
   const independentAnswerPrompt = promptContents[1];
   assert.match(independentAnswerPrompt, /不得读取.*analysis/u);
@@ -807,10 +1148,12 @@ test('prompts enforce one-question agents, blind two-stage review, evidence prio
   assert.match(reviewerPrompt, /第一阶段.*盲审.*第二阶段/su);
   assert.match(reviewerPrompt, /不能复核自己/u);
   assert.match(reviewerPrompt, /reviewedContentHash/u);
+  assert.match(reviewerPrompt, /approved.*禁止.*静默改答案/su);
 
   const adjudicatorPrompt = promptContents[3];
   assert.match(adjudicatorPrompt, /作者、复核者和裁决者.*不同/u);
   assert.match(adjudicatorPrompt, /疑义.*不得计分/su);
+  assert.match(adjudicatorPrompt, /approved.*correction\.required=true/su);
 });
 
 test('README documents the auditable state machine, hashes, privacy, assets, and compile gates', async () => {
@@ -823,6 +1166,13 @@ test('README documents the auditable state machine, hashes, privacy, assets, and
     'gradingAnswer=null',
     'data/ai-trainer-content/questions/qNNN/evidence/',
     'data/raw/images/ai-trainer-qNNN-teaching.webp',
+    'official-diagram',
+    'courseware-crop',
+    'generated-board',
+    'hybrid',
+    'requiredStructures',
+    '[flow, arrows]',
+    'approved verdict',
     '隐私与安全',
     '编译门禁',
   ]) {

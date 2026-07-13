@@ -12,6 +12,6 @@
 4. 检查题干是否有唯一答案、选项是否完整、专业名词边界是否足够区分选项。
 5. 对 `approved`、`corrected` 或 `ambiguous` 作出裁决，并逐项填写裁决门禁。
 
-若修正答案，必须保留原答案、最终新答案、修正原因和证据 ID；最终答案与计分答案必须同步。若仍为疑义、证据不足或无法形成唯一答案，`finalAnswer` 与 `gradingAnswer` 均写 `null`，疑义题不得计分，也不得混入普通练习。
+若最终答案与原答案不同，不论裁决状态写为 `approved` 还是 `corrected`，都必须令 `correction.required=true`，保留原答案、最终新答案、修正原因和证据 ID；最终答案与计分答案必须同步。最终答案与原答案相同时 `correction.required=false`，不得留下伪纠错原因或证据。若仍为疑义、证据不足或无法形成唯一答案，`finalAnswer`、`gradingAnswer` 和 `correction.newAnswer` 均写 `null`，`correction.required=false`，疑义题不得计分，也不得混入普通练习。
 
 裁决说明要回应作者与复核者的关键论点、证据强弱和选项边界，不能用“综合判断”“更合理”等空话结束。

@@ -96,6 +96,83 @@
       "format": "date-time"
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "independentAnswer": {
+            "$ref": "#/$defs/answerValue"
+          },
+          "authorProposedAnswer": {
+            "$ref": "#/$defs/answerValue"
+          },
+          "answerComparison": {
+            "const": "agrees"
+          },
+          "verdict": {
+            "properties": {
+              "gradingAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "requiredActions": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "verdict": {
+              "properties": {
+                "status": {
+                  "const": "ambiguous"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          },
+          "required": [
+            "verdict"
+          ]
+        },
+        "then": {
+          "properties": {
+            "answerComparison": {
+              "const": "ambiguous"
+            },
+            "verdict": {
+              "properties": {
+                "gradingAnswer": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "sha256": {
       "type": "string",

@@ -12,7 +12,6 @@
       "adjudicatorAgent"
     ]
   ],
-  "x-adjudicationDecisionConsistency": true,
   "required": [
     "schemaVersion",
     "questionNumber",
@@ -167,8 +166,7 @@
         "originalAnswer",
         "finalAnswer",
         "gradingAnswer",
-        "correctionReason",
-        "correctionEvidenceIds",
+        "correction",
         "rationale"
       ],
       "properties": {
@@ -188,7 +186,100 @@
         "gradingAnswer": {
           "$ref": "#/$defs/nullableAnswerValue"
         },
-        "correctionReason": {
+        "correction": {
+          "$ref": "#/$defs/correctionAudit"
+        },
+        "rationale": {
+          "$ref": "#/$defs/plainText"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ambiguous"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finalAnswer": {
+                "type": "null"
+              },
+              "gradingAnswer": {
+                "type": "null"
+              },
+              "correction": {
+                "properties": {
+                  "required": {
+                    "const": false
+                  },
+                  "newAnswer": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "finalAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "gradingAnswer": {
+                "$ref": "#/$defs/answerValue"
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "corrected"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "correction": {
+                  "properties": {
+                    "required": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "correctionAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "originalAnswer",
+        "newAnswer",
+        "reason",
+        "evidenceIds"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "originalAnswer": {
+          "$ref": "#/$defs/answerValue"
+        },
+        "newAnswer": {
+          "$ref": "#/$defs/nullableAnswerValue"
+        },
+        "reason": {
           "oneOf": [
             {
               "$ref": "#/$defs/plainText"
@@ -198,18 +289,52 @@
             }
           ]
         },
-        "correctionEvidenceIds": {
+        "evidenceIds": {
           "type": "array",
           "maxItems": 12,
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/evidenceId"
           }
-        },
-        "rationale": {
-          "$ref": "#/$defs/plainText"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "then": {
+            "properties": {
+              "newAnswer": {
+                "$ref": "#/$defs/answerValue"
+              },
+              "reason": {
+                "$ref": "#/$defs/plainText"
+              },
+              "evidenceIds": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              },
+              "evidenceIds": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
     },
     "adjudicationGates": {
       "type": "object",

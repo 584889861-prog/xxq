@@ -23,18 +23,20 @@
 
 ## 教学图要求
 
-优先复用能够直接讲清考点的官方课件图，并记录检索候选与淘汰原因。若没有合适课件图，使用 `ai-board-v1` 生成板书式教学图。图中必须具备流程、结构、层级、对比、数据关系中的至少两类，并用箭头明确实体之间的方向和因果或顺序。
+优先复用能够直接讲清考点的官方课件图，并记录检索候选与淘汰原因。若没有合适课件图，使用 `ai-board-v1` 生成板书式教学图。可用教学结构包括流程、结构、层级、对比和箭头等。`generatedSource.requiredStructures` 必须包含 `arrows`，并至少再包含两种非箭头的实质结构，例如流程、过程、层级、对比、实体或关系；`[flow, arrows]` 不合格。箭头必须明确实体之间的方向、因果或顺序。
+
+纯 `official-diagram` 或 `courseware-crop` 只登记 `coursewareSource`：必须包含对应证据 ID、稳定 `sourceId`、页码、裁剪源路径和真实 SHA-256，`generatedSource=null`，不得为课件图伪造提示词。`generated-board` 必须登记 `generatedSource` 的提示词版本、提示词路径、PNG 源图路径、源图哈希和 `requiredStructures`。`hybrid` 同时登记课件来源与生成来源，不能省略其中任一条来源链。
 
 禁止纯文字海报、装饰背景、无关系的图标堆砌、只有标题和段落的卡片、水印、不可辨认小字。板书提示词必须列出定义框、实体、关系、箭头方向、流程步骤、选项差异、正确与错误边界；图中每个元素都要能绑定到 `conceptBindings`。
 
 ## 纠错规则
 
-若认为参考答案错误，必须明确写出原答案、新答案、修正原因和依据的证据 ID，并说明为什么其他选项不能成立。证据不足、题干缺条件、存在两个合理答案或选项不完整时，状态设为 `ambiguous`，`proposedAnswer` 和 `gradingAnswer` 均为 `null`；不得为了完成任务强行给唯一答案。
+若认为参考答案错误，状态设为 `corrected`，`correction.required=true`，并明确写出原答案、新答案、修正原因和依据的证据 ID；`proposedAnswer` 与 `gradingAnswer` 必须相同且不同于原答案。确认原答案时状态为 `confirmed`，两份答案都必须等于原答案且 `correction.required=false`。证据不足、题干缺条件、存在两个合理答案或选项不完整时，状态设为 `ambiguous`，`proposedAnswer`、`gradingAnswer` 和 `correction.newAnswer` 均为 `null`，`correction.required=false`；不得用纠错记录伪装成已批准答案，也不得为了完成任务强行给唯一答案。
 
 ## 输出自检
 
 - 题号、哈希、作者身份和分类字段完整。
 - 术语四要素及关联概念完整；全部选项逐项覆盖。
 - 每条证据可由 `sourceId` 和 HTTPS URL 回溯，页码或章节明确。
-- 原图、正式 WebP、promptVersion、路径和 SHA-256 完整且题号一致。
+- 纯课件图的证据来源、页码、裁剪源和哈希完整；生图或混合图的提示词、PNG 源图、三类以上结构和哈希完整；正式 WebP 的题号与哈希一致。
 - 没有 HTML、隐私数据、绝对路径、模板句或未经证据支持的权威断言。
