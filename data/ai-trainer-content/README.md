@@ -69,6 +69,14 @@ data/ai-trainer-content/
 
 板书图必须把专业概念绑定到可见实体；纯文字海报、装饰图、无关系框图、水印和与答案无关的插图不通过。正式 WebP 及其哈希始终登记。图片只能作教学表达；事实判断仍需回到证据条目。
 
+生图完成后使用统一入库命令保留原始 PNG、复制提示词并生成正式 WebP：
+
+```powershell
+npm run ai-trainer:stage-image -- --question-number 39 --source-image <generated.png> --prompt-file tmp/ai-trainer-content-work/q039/prompt-v1.txt
+```
+
+命令输出两份真实哈希和固定相对路径，默认拒绝覆盖已存在的题图。只有经视觉复核确认需要返工时才增加 `--replace`；三个正式产物使用同一事务发布，失败时保留原文件。
+
 ## 答案纠错与疑义
 
 作者确认原答案时，`confirmed` 的 proposed/grading 必须都等于原答案，`correction.required=false`；作者纠错时，`corrected` 的两份新答案必须相同且不同于原答案，`correction.required=true` 并记录原因和证据 ID；疑义题的 proposed/grading 和 `correction.newAnswer` 均为 `null`，不得伪装成已批准纠错。

@@ -19,6 +19,7 @@
     "ai-trainer:prepare": "node scripts/prepare-ai-trainer-content-work.mjs",
     "ai-trainer:validate": "node scripts/validate-ai-trainer-content.mjs",
     "ai-trainer:compile": "node scripts/compile-ai-trainer-content.mjs",
+    "ai-trainer:stage-image": "node scripts/stage-ai-trainer-teaching-image.mjs",
     "test:companion-wardrobe-assets": "node --test scripts/companion-wardrobe/validate-companion-wardrobe-assets.test.mjs",
     "test:companion-wardrobe-imagegen": "python scripts/companion-wardrobe/validate-imagegen-wardrobe-layers.py",
     "companion:dressup:readiness": "node scripts/companion-wardrobe/validate-companion-production-readiness.mjs --out docs/superpowers/audits/companion-dressup-production-readiness-current.json",
@@ -46,5 +47,9 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "proper-lockfile": "4.1.2",
+    "sharp": "^0.32.6"
+  }
 }
