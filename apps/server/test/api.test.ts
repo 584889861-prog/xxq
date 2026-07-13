@@ -9,6 +9,10 @@ import type { Question } from '../src/core/types.js';
 const ACTIVE_AI_QUESTION_BANK_EXAM_ID = 2026070501;
 const ACTIVE_AI_QUESTION_BANK_DATABASE_ID = 2;
 const HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID = 1337;
+const HISTORICAL_HCIP_QUESTION_BANK_DATABASE_ID = 1;
+const ACTIVE_AI_QUESTION_BANK_SCOPE = {
+  questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+} as const;
 
 const TEST_QUESTIONS: Question[] = [
   {
@@ -184,6 +188,7 @@ describe('api', () => {
       questionId: 1,
       answers: ['A'],
       elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
     });
     await repository.recordPracticeAnswer({
       userId: 1,
@@ -191,6 +196,7 @@ describe('api', () => {
       questionId: 1,
       answers: ['B'],
       elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
     });
     await repository.recordPracticeAnswer({
       userId: 1,
@@ -198,6 +204,7 @@ describe('api', () => {
       questionId: 2,
       answers: ['C'],
       elapsedSeconds: 9,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
     });
     await repository.updateQuestionState({
       userId: 1,
@@ -219,6 +226,7 @@ describe('api', () => {
       questionId: historicalQuestionId,
       answers: ['B'],
       elapsedSeconds: 10,
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
     });
     await repository.updateQuestionState({
       userId: 1,
@@ -300,6 +308,78 @@ describe('api', () => {
       .expect(400);
   });
 
+  it('does not expose HCIP-only or legacy mixed practice sessions through the active AI API', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const mixedPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    mixedPracticeSession.questionIds.push(historicalPracticeSession.questionIds[0]!);
+
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.get(`/api/practice/sessions/${historicalPracticeSession.id}/questions`).expect(404);
+    await agent.get(`/api/practice/sessions/${mixedPracticeSession.id}/questions`).expect(404);
+
+    expect(await repository.getPracticeSession(1, historicalPracticeSession.id, ACTIVE_AI_QUESTION_BANK_SCOPE)).toBeNull();
+    expect(await repository.getPracticeQuestions(1, mixedPracticeSession.id, ACTIVE_AI_QUESTION_BANK_SCOPE)).toEqual([]);
+  });
+
+  it('does not record answers for HCIP-only or legacy mixed sessions through the active AI API', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const mixedPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    mixedPracticeSession.questionIds.push(historicalPracticeSession.questionIds[0]!);
+
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent
+      .post(`/api/practice/sessions/${historicalPracticeSession.id}/answers`)
+      .send({ questionId: historicalPracticeSession.questionIds[0], answers: ['A'], elapsedSeconds: 8 })
+      .expect(400);
+    await agent
+      .post(`/api/practice/sessions/${mixedPracticeSession.id}/answers`)
+      .send({ questionId: mixedPracticeSession.questionIds[0], answers: ['A'], elapsedSeconds: 8 })
+      .expect(400);
+
+    await expect(repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: historicalPracticeSession.id,
+      questionId: historicalPracticeSession.questionIds[0]!,
+      answers: ['A'],
+      elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    })).rejects.toThrow('Question is not part of this practice session');
+    await expect(repository.recordPracticeAnswer({
+      userId: 1,
+      sessionId: mixedPracticeSession.id,
+      questionId: mixedPracticeSession.questionIds[0]!,
+      answers: ['A'],
+      elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
+    })).rejects.toThrow('Question is not part of this practice session');
+  });
+
   it('resets only active AI practice progress and preserves HCIP history', async () => {
     const activePracticeSession = await repository.createPracticeSession({
       userId: 1,
@@ -313,6 +393,7 @@ describe('api', () => {
       questionId: activePracticeSession.questionIds[0]!,
       answers: ['__wrong__'],
       elapsedSeconds: 8,
+      ...ACTIVE_AI_QUESTION_BANK_SCOPE,
     });
 
     const historicalPracticeSession = await repository.createPracticeSession({
@@ -328,6 +409,7 @@ describe('api', () => {
       questionId: historicalQuestionId,
       answers: ['__wrong__'],
       elapsedSeconds: 9,
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
     });
     await repository.updateQuestionState({
       userId: 1,
@@ -341,8 +423,10 @@ describe('api', () => {
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
     await agent.delete('/api/practice/progress').expect(200);
 
-    expect(await repository.getPracticeSession(1, activePracticeSession.id)).toBeNull();
-    expect(await repository.getPracticeSession(1, historicalPracticeSession.id)).not.toBeNull();
+    expect(await repository.getPracticeSession(1, activePracticeSession.id, ACTIVE_AI_QUESTION_BANK_SCOPE)).toBeNull();
+    expect(await repository.getPracticeSession(1, historicalPracticeSession.id, {
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    })).not.toBeNull();
     const historicalStats = await repository.getStats(1, {
       questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
     });
@@ -352,6 +436,41 @@ describe('api', () => {
       unresolvedWrongCount: 1,
       favoriteCount: 1,
     }));
+  });
+
+  it('removes only AI questions from legacy mixed practice sessions during reset', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestionId = historicalPracticeSession.questionIds[0]!;
+    const mixedPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'random',
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+      limit: 2,
+    });
+    mixedPracticeSession.questionIds.push(historicalQuestionId);
+    const originalMixedSessionMetadata = {
+      id: mixedPracticeSession.id,
+      mode: mixedPracticeSession.mode,
+      createdAt: mixedPracticeSession.createdAt,
+    };
+
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    await agent.delete('/api/practice/progress').expect(200);
+
+    const preservedMixedSession = await repository.getPracticeSession(1, mixedPracticeSession.id, {
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    });
+    expect(preservedMixedSession).toEqual({
+      ...originalMixedSessionMetadata,
+      questionIds: [historicalQuestionId],
+    });
   });
 
   it('excludes both ambiguity labels from scored practice and exams', async () => {
@@ -864,11 +983,10 @@ describe('api', () => {
 
     await agent.delete('/api/practice/progress').expect(200);
 
-    const clearedPracticeQuestionsResponse = await agent.get(`/api/practice/sessions/${practiceSessionId}/questions`).expect(200);
+    await agent.get(`/api/practice/sessions/${practiceSessionId}/questions`).expect(404);
     const statsAfterResetResponse = await agent.get('/api/stats/overview').expect(200);
     const wrongSessionResponse = await agent.post('/api/practice/sessions').send({ mode: 'wrong', limit: 10 }).expect(200);
 
-    expect(clearedPracticeQuestionsResponse.body.questions).toHaveLength(0);
     expect(statsAfterResetResponse.body.totalAnswered).toBe(1);
     expect(statsAfterResetResponse.body.correctAnswerCount).toBe(0);
     expect(statsAfterResetResponse.body.historicalWrongAnswerCount).toBe(1);
@@ -1178,6 +1296,42 @@ describe('api', () => {
     expect(todayResponse.body.task.catchUpPlan.adjustedNewQuestionGoal).toBe(2);
   });
 
+  it('scopes study plans away from historical HCIP data', async () => {
+    await repository.upsertStudyPlan(1, {
+      examName: 'HCIP-Security',
+      questionBankId: HISTORICAL_HCIP_QUESTION_BANK_DATABASE_ID,
+      examDate: createDateKeyFromToday(30),
+      dailyGoal: 30,
+      targetScore: 85,
+    }, {
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+    });
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    const response = await agent.get('/api/study-plan').expect(200);
+
+    expect(response.body.plan).toBeNull();
+  });
+
+  it('scopes study plans by rejecting cross-bank upserts', async () => {
+    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent
+      .put('/api/study-plan')
+      .send({
+        examName: 'HCIP-Security',
+        questionBankId: HISTORICAL_HCIP_QUESTION_BANK_DATABASE_ID,
+        examDate: createDateKeyFromToday(30),
+        dailyGoal: 30,
+        targetScore: 85,
+      })
+      .expect(400);
+  });
+
   it('generates a structured exam goal plan from target settings', async () => {
     const app = createApp({ repository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
@@ -1187,7 +1341,7 @@ describe('api', () => {
       .put('/api/study-plan')
       .send({
         examName: 'HCIP-Security',
-        questionBankId: 1,
+        questionBankId: ACTIVE_AI_QUESTION_BANK_DATABASE_ID,
         examDate: createDateKeyFromToday(30),
         totalQuestions: 900,
         targetScore: 85,

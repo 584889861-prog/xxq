@@ -52,7 +52,11 @@ export function createPracticeRouter(input: RouteDependencies) {
 
   router.post('/practice/sessions/:id/answers', auth, validateParams(ID_PARAM_SCHEMA), validateBody(SUBMIT_ANSWER_SCHEMA), async (request, response) => {
     const body = request.body;
-    const questions = await getActivePracticeQuestions(input, request.user.id, response.locals.params.id);
+    const questions = await input.repository.getPracticeQuestions(
+      request.user.id,
+      response.locals.params.id,
+      ACTIVE_QUESTION_BANK_SCOPE
+    );
     if (!questions.some((question) => question.id === body.questionId)) {
       throw new BadRequestError(QUESTION_NOT_IN_PRACTICE_ERROR_MESSAGE);
     }
@@ -62,6 +66,7 @@ export function createPracticeRouter(input: RouteDependencies) {
       questionId: body.questionId,
       answers: body.answers,
       elapsedSeconds: body.elapsedSeconds,
+      ...ACTIVE_QUESTION_BANK_SCOPE,
     });
 
     response.json({
@@ -90,7 +95,11 @@ async function getActivePracticeQuestions(
   userId: number,
   sessionId: number
 ): Promise<StudyQuestion[]> {
-  const questions = await input.repository.getPracticeQuestions(userId, sessionId);
+  const session = await input.repository.getPracticeSession(userId, sessionId, ACTIVE_QUESTION_BANK_SCOPE);
+  if (!session) {
+    throw new NotFoundError('练习不存在');
+  }
+  const questions = await input.repository.getPracticeQuestions(userId, sessionId, ACTIVE_QUESTION_BANK_SCOPE);
   if (questions.some((question) => question.questionBankExamId !== ACTIVE_QUESTION_BANK_SCOPE.questionBankExamId)) {
     throw new NotFoundError('练习不存在');
   }

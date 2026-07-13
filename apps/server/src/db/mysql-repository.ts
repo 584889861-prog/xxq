@@ -130,6 +130,8 @@ const COURSEWARE_CHAPTER_ORDER_PLACEHOLDERS = COURSEWARE_CHAPTERS.map(() => '?')
 const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
 const SQL_SEQUENTIAL_PRACTICE_QUESTION_ORDER = createSequentialPracticeQuestionOrderSql('q.type', 'q.question_number');
 const EXCLUDED_SCORED_QUESTION_TAGS = ['疑义待确认', '疑义待裁决'] as const;
+const QUESTION_BANK_NOT_FOUND_ERROR_MESSAGE = '题库不存在';
+const STUDY_PLAN_QUESTION_BANK_MISMATCH_ERROR_MESSAGE = '学习计划题库与当前题库不匹配';
 const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
 const SQL_CRAM_PACK_PRIORITY_ORDER = `
   (
@@ -507,11 +509,25 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
-  async getPracticeSession(userId: number, sessionId: number): Promise<PracticeSession | null> {
+  async getPracticeSession(userId: number, sessionId: number, scope: QuestionBankScope): Promise<PracticeSession | null> {
     const rows = await queryRows(
       this.pool,
-      'SELECT id, mode, question_ids, created_at FROM practice_sessions WHERE id = ? AND user_id = ? LIMIT 1',
-      [sessionId, userId]
+      `SELECT ps.id, ps.mode, ps.question_ids, ps.created_at
+       FROM practice_sessions ps
+       WHERE ps.id = ?
+         AND ps.user_id = ?
+         AND NOT EXISTS (
+           SELECT 1
+           FROM JSON_TABLE(
+             ps.question_ids,
+             '$[*]' COLUMNS (question_id BIGINT PATH '$')
+           ) session_question
+           LEFT JOIN questions q ON q.id = session_question.question_id
+           LEFT JOIN question_banks qb ON qb.id = q.bank_id
+           WHERE q.id IS NULL OR qb.id IS NULL OR qb.exam_id <> ?
+         )
+       LIMIT 1`,
+      [sessionId, userId, scope.questionBankExamId]
     );
     const sessionRow = rows[0];
     if (!sessionRow) {
@@ -526,8 +542,8 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
-  async getPracticeQuestions(userId: number, sessionId: number): Promise<StudyQuestion[]> {
-    const session = await this.getPracticeSession(userId, sessionId);
+  async getPracticeQuestions(userId: number, sessionId: number, scope: QuestionBankScope): Promise<StudyQuestion[]> {
+    const session = await this.getPracticeSession(userId, sessionId, scope);
     if (!session) {
       return [];
     }
@@ -542,8 +558,8 @@ class MySqlRepository implements StudyRepository {
     questionId: number;
     answers: string[];
     elapsedSeconds: number;
-  }): Promise<AnswerRecordResult> {
-    const session = await this.getPracticeSession(input.userId, input.sessionId);
+  } & QuestionBankScope): Promise<AnswerRecordResult> {
+    const session = await this.getPracticeSession(input.userId, input.sessionId, input);
     if (!session || !session.questionIds.includes(input.questionId)) {
       throw new BadRequestError('Question is not part of this practice session');
     }
@@ -560,25 +576,55 @@ class MySqlRepository implements StudyRepository {
 
   async resetPracticeProgress(userId: number, scope: QuestionBankScope): Promise<void> {
     await withTransaction(this.pool, async (connection) => {
-      const scopedSessionRows = await queryRows(
+      const practiceSessionRows = await queryRows(
         connection,
-        `SELECT DISTINCT ps.id
+        `SELECT ps.id, ps.question_ids
+         FROM practice_sessions ps
+         WHERE ps.user_id = ?
+         FOR UPDATE`,
+        [userId]
+      );
+      const scopedQuestionRows = await queryRows(
+        connection,
+        `SELECT DISTINCT session_question.question_id
          FROM practice_sessions ps
          JOIN JSON_TABLE(
            ps.question_ids,
            '$[*]' COLUMNS (question_id BIGINT PATH '$')
-         ) scoped_session_question
-         JOIN questions q ON q.id = scoped_session_question.question_id
+         ) session_question
+         JOIN questions q ON q.id = session_question.question_id
          JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
          WHERE ps.user_id = ?`,
         [scope.questionBankExamId, userId]
       );
-      const scopedSessionIds = scopedSessionRows.map((row) => Number(row.id));
-      if (scopedSessionIds.length > 0) {
+      const scopedQuestionIds = new Set(scopedQuestionRows.map((row) => Number(row.question_id)));
+      const sessionIdsToDelete: number[] = [];
+      const mixedSessionUpdates: Array<{ sessionId: number; retainedQuestionIds: number[] }> = [];
+      for (const sessionRow of practiceSessionRows) {
+        const sessionQuestionIds = parseJsonNumberArray(sessionRow.question_ids);
+        const retainedQuestionIds = sessionQuestionIds.filter((questionId) => !scopedQuestionIds.has(questionId));
+        if (retainedQuestionIds.length === sessionQuestionIds.length) {
+          continue;
+        }
+        const sessionId = Number(sessionRow.id);
+        if (retainedQuestionIds.length === 0) {
+          sessionIdsToDelete.push(sessionId);
+          continue;
+        }
+        mixedSessionUpdates.push({ sessionId, retainedQuestionIds });
+      }
+      if (sessionIdsToDelete.length > 0) {
         await executeStatement(
           connection,
-          `DELETE FROM practice_sessions WHERE user_id = ? AND id IN (${scopedSessionIds.map(() => '?').join(',')})`,
-          [userId, ...scopedSessionIds]
+          `DELETE FROM practice_sessions WHERE user_id = ? AND id IN (${sessionIdsToDelete.map(() => '?').join(',')})`,
+          [userId, ...sessionIdsToDelete]
+        );
+      }
+      for (const mixedSessionUpdate of mixedSessionUpdates) {
+        await executeStatement(
+          connection,
+          'UPDATE practice_sessions SET question_ids = ? WHERE user_id = ? AND id = ?',
+          [JSON.stringify(mixedSessionUpdate.retainedQuestionIds), userId, mixedSessionUpdate.sessionId]
         );
       }
       await executeStatement(
@@ -986,9 +1032,12 @@ class MySqlRepository implements StudyRepository {
   }
 
   async upsertStudyPlan(userId: number, input: UpsertStudyPlanInput, scope: QuestionBankScope): Promise<StudyPlan> {
+    const questionBankId = await this.resolveQuestionBankId(scope);
+    if (input.questionBankId !== undefined && input.questionBankId !== questionBankId) {
+      throw new BadRequestError(STUDY_PLAN_QUESTION_BANK_MISMATCH_ERROR_MESSAGE);
+    }
     const totalQuestions = input.totalQuestions ?? await this.getTotalQuestionCount(scope);
     const examName = input.examName?.trim() || STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME;
-    const questionBankId = input.questionBankId ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID;
     const targetScore = input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE;
     const dailyMinutesWeekday = input.dailyMinutesWeekday ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY;
     const dailyMinutesWeekend = input.dailyMinutesWeekend ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND;
@@ -1083,10 +1132,11 @@ class MySqlRepository implements StudyRepository {
          second_round,
          mock_exam_enabled,
          updated_at
-       FROM study_plans
-       WHERE user_id = ?
+       FROM study_plans sp
+       JOIN question_banks qb ON qb.id = sp.question_bank_id AND qb.exam_id = ?
+       WHERE sp.user_id = ?
        LIMIT 1`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
     const row = rows[0];
     if (!row) {
@@ -2825,6 +2875,19 @@ class MySqlRepository implements StudyRepository {
       [scope.questionBankExamId]
     );
     return Math.max(1, Number(rows[0]?.count_value ?? 0));
+  }
+
+  private async resolveQuestionBankId(scope: QuestionBankScope): Promise<number> {
+    const rows = await queryRows(
+      this.pool,
+      'SELECT id FROM question_banks WHERE exam_id = ? LIMIT 1',
+      [scope.questionBankExamId]
+    );
+    const questionBankId = Number(rows[0]?.id);
+    if (!Number.isSafeInteger(questionBankId) || questionBankId <= 0) {
+      throw new BadRequestError(QUESTION_BANK_NOT_FOUND_ERROR_MESSAGE);
+    }
+    return questionBankId;
   }
 }
 

@@ -130,13 +130,18 @@ const PRACTICE_RUN_MODE_VALUES = new Set<PracticeRunMode>(['normal', 'memorize',
 const REVIEW_TASK_INTENSITY_VALUES = new Set<ReviewTaskIntensity>(['quick', 'standard', 'complete']);
 const REVIEW_STUDY_MODE_VALUES = new Set<ReviewStudyMode>(['answer', 'memorize', 'mixed']);
 const ADDITIONAL_BANK_QUESTION_ID_OFFSET = 100_000;
+const FIRST_MEMORY_QUESTION_BANK_DATABASE_ID = 1;
+const QUESTION_BANK_NOT_FOUND_ERROR_MESSAGE = '题库不存在';
+const STUDY_PLAN_QUESTION_BANK_MISMATCH_ERROR_MESSAGE = '学习计划题库与当前题库不匹配';
 const EXCLUDED_SCORED_QUESTION_TAGS = new Set(['疑义待确认', '疑义待裁决']);
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
   const seedQuestions = createSeedQuestions(input);
+  const questionBankExamIds = input.questionBanks?.map((questionBank) => questionBank.examId)
+    ?? [ACTIVE_PRODUCT_CONTEXT.questionBankExamId];
 
-  return new MemoryRepository(input.username, passwordHash, seedQuestions);
+  return new MemoryRepository(input.username, passwordHash, seedQuestions, questionBankExamIds);
 }
 
 function createSeedQuestions(input: CreateMemoryRepositoryInput): RepositorySeedQuestion[] {
@@ -169,7 +174,7 @@ class MemoryRepository implements StudyRepository {
   private readonly questionStates = new Map<string, QuestionState>();
   private readonly practiceSessions = new Map<number, PracticeSession>();
   private readonly practiceSessionOwners = new Map<number, number>();
-  private readonly practiceSessionQuestionBankExamIds = new Map<number, number>();
+  private readonly questionBankDatabaseIdsByExamId = new Map<number, number>();
   private readonly examSessions = new Map<number, InternalExamSession>();
   private readonly notes: QuestionInteraction[] = [];
   private readonly feedback: QuestionInteraction[] = [];
@@ -178,6 +183,8 @@ class MemoryRepository implements StudyRepository {
   private readonly wrongReasonRecords: InternalWrongReasonRecord[] = [];
   private profileSettings = createDefaultUserProfileSettings();
   private studyPlan: StudyPlan | null = null;
+  private studyPlanUserId: number | null = null;
+  private studyPlanQuestionBankExamId: number | null = null;
   private nextPracticeSessionId = 1;
   private nextExamSessionId = 1;
   private nextInteractionId = 1;
@@ -187,9 +194,24 @@ class MemoryRepository implements StudyRepository {
   constructor(
     username: string,
     private readonly passwordHash: string,
-    seedQuestions: RepositorySeedQuestion[]
+    seedQuestions: RepositorySeedQuestion[],
+    questionBankExamIds: number[]
   ) {
     this.user = { id: DEFAULT_USER_ID, username };
+    const assignedQuestionBankDatabaseIds = new Set<number>([STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID]);
+    let nextQuestionBankDatabaseId = FIRST_MEMORY_QUESTION_BANK_DATABASE_ID;
+    for (const questionBankExamId of new Set(questionBankExamIds)) {
+      if (questionBankExamId === ACTIVE_PRODUCT_CONTEXT.questionBankExamId) {
+        this.questionBankDatabaseIdsByExamId.set(questionBankExamId, STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID);
+        continue;
+      }
+      while (assignedQuestionBankDatabaseIds.has(nextQuestionBankDatabaseId)) {
+        nextQuestionBankDatabaseId += 1;
+      }
+      this.questionBankDatabaseIdsByExamId.set(questionBankExamId, nextQuestionBankDatabaseId);
+      assignedQuestionBankDatabaseIds.add(nextQuestionBankDatabaseId);
+      nextQuestionBankDatabaseId += 1;
+    }
 
     for (const seedQuestion of seedQuestions) {
       const questionId = seedQuestion.questionId ?? seedQuestion.question.questionNumber;
@@ -398,20 +420,25 @@ class MemoryRepository implements StudyRepository {
     this.nextPracticeSessionId += 1;
     this.practiceSessions.set(session.id, session);
     this.practiceSessionOwners.set(session.id, input.userId);
-    this.practiceSessionQuestionBankExamIds.set(session.id, input.questionBankExamId);
 
     return session;
   }
 
-  async getPracticeSession(userId: number, sessionId: number): Promise<PracticeSession | null> {
+  async getPracticeSession(userId: number, sessionId: number, scope: QuestionBankScope): Promise<PracticeSession | null> {
     if (this.practiceSessionOwners.get(sessionId) !== userId) {
       return null;
     }
-    return this.practiceSessions.get(sessionId) ?? null;
+    const session = this.practiceSessions.get(sessionId);
+    if (!session || session.questionIds.some((questionId) => (
+      this.questions.get(questionId)?.questionBankExamId !== scope.questionBankExamId
+    ))) {
+      return null;
+    }
+    return session;
   }
 
-  async getPracticeQuestions(userId: number, sessionId: number): Promise<StudyQuestion[]> {
-    const session = await this.getPracticeSession(userId, sessionId);
+  async getPracticeQuestions(userId: number, sessionId: number, scope: QuestionBankScope): Promise<StudyQuestion[]> {
+    const session = await this.getPracticeSession(userId, sessionId, scope);
     if (!session) {
       return [];
     }
@@ -425,8 +452,8 @@ class MemoryRepository implements StudyRepository {
     questionId: number;
     answers: string[];
     elapsedSeconds: number;
-  }): Promise<AnswerRecordResult> {
-    const session = await this.getPracticeSession(input.userId, input.sessionId);
+  } & QuestionBankScope): Promise<AnswerRecordResult> {
+    const session = await this.getPracticeSession(input.userId, input.sessionId, input);
     if (!session || !session.questionIds.includes(input.questionId)) {
       throw new BadRequestError('Question is not part of this practice session');
     }
@@ -454,15 +481,28 @@ class MemoryRepository implements StudyRepository {
       }
     }
     for (const [sessionId, sessionUserId] of this.practiceSessionOwners) {
-      if (
-        sessionUserId !== userId
-        || this.practiceSessionQuestionBankExamIds.get(sessionId) !== scope.questionBankExamId
-      ) {
+      if (sessionUserId !== userId) {
         continue;
       }
-      this.practiceSessions.delete(sessionId);
-      this.practiceSessionOwners.delete(sessionId);
-      this.practiceSessionQuestionBankExamIds.delete(sessionId);
+      const session = this.practiceSessions.get(sessionId);
+      if (!session) {
+        continue;
+      }
+      const retainedQuestionIds = session.questionIds.filter((questionId) => (
+        this.questions.get(questionId)?.questionBankExamId !== scope.questionBankExamId
+      ));
+      if (retainedQuestionIds.length === session.questionIds.length) {
+        continue;
+      }
+      if (retainedQuestionIds.length === 0) {
+        this.practiceSessions.delete(sessionId);
+        this.practiceSessionOwners.delete(sessionId);
+        continue;
+      }
+      this.practiceSessions.set(sessionId, {
+        ...session,
+        questionIds: retainedQuestionIds,
+      });
     }
     for (const [stateKey, state] of this.questionStates) {
       if (!stateKey.startsWith(`${userId}:`)) {
@@ -671,9 +711,15 @@ class MemoryRepository implements StudyRepository {
   }
 
   async upsertStudyPlan(userId: number, input: UpsertStudyPlanInput, scope: QuestionBankScope): Promise<StudyPlan> {
+    const scopedQuestionBankId = this.questionBankDatabaseIdsByExamId.get(scope.questionBankExamId);
+    if (scopedQuestionBankId === undefined) {
+      throw new BadRequestError(QUESTION_BANK_NOT_FOUND_ERROR_MESSAGE);
+    }
+    if (input.questionBankId !== undefined && input.questionBankId !== scopedQuestionBankId) {
+      throw new BadRequestError(STUDY_PLAN_QUESTION_BANK_MISMATCH_ERROR_MESSAGE);
+    }
     const totalQuestions = input.totalQuestions ?? this.getQuestionsForUserInScope(userId, scope).length;
     const examName = input.examName?.trim() || STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME;
-    const questionBankId = input.questionBankId ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID;
     const dailyMinutesWeekday = input.dailyMinutesWeekday ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY;
     const dailyMinutesWeekend = input.dailyMinutesWeekend ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND;
     const baseLevel = parseStudyBaseLevel(input.baseLevel);
@@ -693,7 +739,7 @@ class MemoryRepository implements StudyRepository {
 
     this.studyPlan = {
       examName,
-      questionBankId,
+      questionBankId: scopedQuestionBankId,
       examDate: input.examDate,
       dailyGoal: input.dailyGoal ?? generatedPlan.dailyNewQuestions + generatedPlan.dailyReviewQuestions + generatedPlan.dailyWrongQuestions,
       targetScore: input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
@@ -708,16 +754,21 @@ class MemoryRepository implements StudyRepository {
       generatedPlan,
       updatedAt: new Date().toISOString()
     };
+    this.studyPlanUserId = userId;
+    this.studyPlanQuestionBankExamId = scope.questionBankExamId;
     return this.studyPlan;
   }
 
-  async getStudyPlan(_userId: number, _scope: QuestionBankScope): Promise<StudyPlan | null> {
+  async getStudyPlan(userId: number, scope: QuestionBankScope): Promise<StudyPlan | null> {
+    if (this.studyPlanUserId !== userId || this.studyPlanQuestionBankExamId !== scope.questionBankExamId) {
+      return null;
+    }
     return this.studyPlan;
   }
 
   async getTodayStudyTask(userId: number, scope: QuestionBankScope): Promise<TodayStudyTask> {
     const questions = this.getQuestionsForUserInScope(userId, scope);
-    const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
+    const plan = await this.getStudyPlan(userId, scope) ?? createDefaultStudyPlan(questions.length);
     const scopedQuestionIds = new Set(questions.map((question) => question.id));
     const remainingDays = calculateRemainingDays(plan.examDate);
     const todayDueCount = questions.filter((question) => isReviewDue(question.state)).length;
@@ -855,7 +906,7 @@ class MemoryRepository implements StudyRepository {
 
   async getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan> {
     const questions = this.getQuestionsForUserInScope(input.userId, input);
-    const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
+    const plan = await this.getStudyPlan(input.userId, input) ?? createDefaultStudyPlan(questions.length);
     const remainingDays = calculateRemainingDays(plan.examDate);
     return buildTodayReviewPlan({
       plan,
