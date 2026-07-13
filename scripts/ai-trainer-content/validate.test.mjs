@@ -777,6 +777,67 @@ test('accepts a compiled ambiguous question only after every answer representati
   );
 });
 
+test('rejects ambiguous compiled output with answer residue or non-exact option coverage', async (testContext) => {
+  const createAmbiguousValidationInput = async () => {
+    const input = await createValidFixture();
+    input.contentDocument.status = 'ambiguous';
+    input.contentDocument.authorAnswer = null;
+    input.contentDocument.reviewerAnswer = null;
+    input.contentDocument.finalAnswer = null;
+    input.contentDocument.gradingAnswer = null;
+    input.contentDocument.correction = {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: null,
+      reason: null,
+      evidenceIds: [],
+    };
+    input.compiledQuestion = {
+      referenceAnswer: null,
+      gradingEligible: false,
+      answerText: '暂不计分：本题存在尚未解决的疑义。',
+      answerHtml: '<p>暂不计分：本题存在尚未解决的疑义。</p>',
+      options: input.questionInput.options.map((option) => ({ ...option, isReference: false })),
+    };
+    return input;
+  };
+  const probes = [
+    [
+      'neutral text containing an answer leak',
+      (input) => {
+        input.compiledQuestion.answerText = '暂不计分；参考答案B';
+        input.compiledQuestion.answerHtml = '<p>暂不计分；参考答案B</p>';
+      },
+    ],
+    [
+      'an extra option',
+      (input) => {
+        input.compiledQuestion.options.push({ key: 'C', text: '额外选项', isReference: false });
+      },
+    ],
+    [
+      'a duplicate option retaining a true reference flag',
+      (input) => {
+        input.compiledQuestion.options.push({
+          ...input.compiledQuestion.options[0],
+          isReference: true,
+        });
+      },
+    ],
+  ];
+  for (const [probeName, mutate] of probes) {
+    await testContext.test(probeName, async () => {
+      const input = await createAmbiguousValidationInput();
+      mutate(input);
+      const issues = validateQuestionContent({ ...input, stage: 'content' });
+      assert.ok(
+        issues.some((issue) => issue.code === 'AMBIGUOUS_COMPILED_CONTENT_PRESENT'),
+        JSON.stringify(issues),
+      );
+    });
+  }
+});
+
 test('adjudication cannot publish unresolved important review findings or failed gates', async () => {
   const input = attachApprovedAdjudication(await createValidFixture());
   input.reviewDocument.findings = [{

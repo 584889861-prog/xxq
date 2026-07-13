@@ -8,6 +8,10 @@ import {
   verifyRepositoryFile,
 } from './assets.mjs';
 import {
+  AMBIGUOUS_ANSWER_HTML,
+  AMBIGUOUS_ANSWER_TEXT,
+} from './answer-representations.mjs';
+import {
   computeInputContentHash,
   computeReviewedContentHash,
   computeSha256,
@@ -959,20 +963,25 @@ function validateCompiledAnswerRepresentations(compiledQuestion, finalAnswer, op
   if (finalAnswer === null) {
     if (compiledQuestion === undefined) return;
     const compiledOptions = Array.isArray(compiledQuestion?.options) ? compiledQuestion.options : [];
+    const optionCoverageIsExact = compiledOptions.length === optionKeys.length
+      && compiledOptions.every((compiledOption, optionIndex) => (
+        compiledOption?.key === optionKeys[optionIndex]
+          && compiledOption?.isReference === false
+      ));
     const ambiguityRepresentationsAreNeutral = isRecord(compiledQuestion)
       && compiledQuestion.referenceAnswer === null
       && compiledQuestion.gradingEligible === false
-      && typeof compiledQuestion.answerText === 'string'
-      && compiledQuestion.answerText.includes('暂不计分')
-      && typeof compiledQuestion.answerHtml === 'string'
-      && compiledQuestion.answerHtml.includes('暂不计分')
-      && !/<script|\son[a-z]+\s*=/iu.test(compiledQuestion.answerHtml)
-      && optionKeys.every((optionKey) => {
-        const compiledOption = compiledOptions.find((option) => option?.key === optionKey);
-        return compiledOption?.isReference === false;
-      });
+      && compiledQuestion.answerText === AMBIGUOUS_ANSWER_TEXT
+      && compiledQuestion.answerHtml === AMBIGUOUS_ANSWER_HTML
+      && optionCoverageIsExact;
     if (!ambiguityRepresentationsAreNeutral) {
-      addIssue(issues, 'AMBIGUOUS_COMPILED_CONTENT_PRESENT', questionNumber, 'compiledQuestion', '最终答案为空的疑义题不得生成编译答案记录。');
+      addIssue(
+        issues,
+        'AMBIGUOUS_COMPILED_CONTENT_PRESENT',
+        questionNumber,
+        'compiledQuestion',
+        '疑义题编译记录必须使用精确的暂不计分文案、完整原选项和全 false 答案标记。',
+      );
     }
     return;
   }

@@ -4,6 +4,10 @@ import {
   inspectSourceUrl,
   verifyRepositoryFile,
 } from './assets.mjs';
+import {
+  AMBIGUOUS_ANSWER_HTML,
+  AMBIGUOUS_ANSWER_TEXT,
+} from './answer-representations.mjs';
 import { buildAnswerCorrectionReports } from './correction-report.mjs';
 import {
   computeInputContentHash,
@@ -13,7 +17,6 @@ import { validateWorkflowDocumentSchema } from './validate.mjs';
 
 const FORMAL_IMAGE_PATH_PATTERN = /^data\/raw\/images\/ai-trainer-q([0-9]{3})-teaching\.webp$/u;
 const QUESTION_IMAGE_PUBLIC_PATH_PREFIX = '/question-images/';
-const AMBIGUOUS_ANSWER_TEXT = '暂不计分：本题存在尚未解决的疑义。';
 const AMBIGUOUS_TAG = '疑义待确认';
 const LEGACY_AMBIGUOUS_TAGS = new Set([AMBIGUOUS_TAG, '疑义待裁决']);
 const HASH_PATTERN = /^sha256:[a-f0-9]{64}$/u;
@@ -170,6 +173,9 @@ export function compileQuestion({ rawQuestion, contentDocument }) {
   const gradingEligible = contentDocument.gradingAnswer !== null;
   const finalAnswer = gradingEligible ? contentDocument.gradingAnswer : null;
   const answerText = gradingEligible ? `参考答案：${finalAnswer}` : AMBIGUOUS_ANSWER_TEXT;
+  const answerHtml = gradingEligible
+    ? `<p>${escapeHtml(answerText)}</p>`
+    : AMBIGUOUS_ANSWER_HTML;
   const teachingImageRecord = {
     field: 'explanationHtml',
     url: rendered.teachingImage.publicPath,
@@ -180,9 +186,11 @@ export function compileQuestion({ rawQuestion, contentDocument }) {
   const existingImages = Array.isArray(rawQuestion.images) ? rawQuestion.images : [];
   return {
     ...structuredClone(rawQuestion),
+    sourceAnswer: contentDocument.originalAnswer,
+    sourceInputContentHash: contentDocument.inputContentHash,
     referenceAnswer: finalAnswer,
     answerText,
-    answerHtml: `<p>${escapeHtml(answerText)}</p>`,
+    answerHtml,
     explanation: rendered.explanation,
     explanationHtml: rendered.explanationHtml,
     options: (rawQuestion.options ?? []).map((option) => ({
@@ -190,11 +198,7 @@ export function compileQuestion({ rawQuestion, contentDocument }) {
       isReference: gradingEligible && finalAnswer.includes(option.key),
     })),
     images: [
-      ...existingImages.filter((image) => (
-        image?.field !== 'explanationHtml'
-          || ![rendered.teachingImage.fileName, rendered.teachingImage.publicPath]
-            .includes(image?.relativePath)
-      )),
+      ...existingImages.filter((image) => image?.field !== 'explanationHtml'),
       teachingImageRecord,
     ],
     gradingEligible,
@@ -261,6 +265,75 @@ function assertCanonicalAnswer(answer, optionKeys, nullable = false) {
     || answerKeys.some((answerKey) => !optionKeys.includes(answerKey))
     || canonicalAnswer !== answer) {
     throw createCompileError('INVALID_ANSWER_OPTION_SET', 'Answers must be unique and canonical.');
+  }
+}
+
+function validateSourceInputAnchor({ rawQuestion, contentDocument, optionKeys }) {
+  const hasCompiledContentMarker = Object.hasOwn(rawQuestion, 'compiledContentHash');
+  const hasSourceAnswerAnchor = Object.hasOwn(rawQuestion, 'sourceAnswer');
+  const hasSourceInputHashAnchor = Object.hasOwn(rawQuestion, 'sourceInputContentHash');
+  const isCompiledQuestion = hasCompiledContentMarker
+    || hasSourceAnswerAnchor
+    || hasSourceInputHashAnchor;
+  if (!isCompiledQuestion) {
+    if (rawQuestion.referenceAnswer !== contentDocument.originalAnswer) {
+      throw createCompileError(
+        'ORIGINAL_ANSWER_MISMATCH',
+        'Content original answer differs from the raw question.',
+      );
+    }
+    const expectedInputContentHash = computeInputContentHash({
+      question: rawQuestion.question,
+      options: rawQuestion.options,
+      sourceAnswer: contentDocument.originalAnswer,
+    });
+    if (contentDocument.inputContentHash !== expectedInputContentHash) {
+      throw createCompileError('INPUT_HASH_MISMATCH', 'Content input hash is stale.');
+    }
+    return expectedInputContentHash;
+  }
+  if (hasCompiledContentMarker && !hasSourceAnswerAnchor && !hasSourceInputHashAnchor) {
+    const expectedLegacySourceInputContentHash = computeInputContentHash({
+      question: rawQuestion.question,
+      options: rawQuestion.options,
+      sourceAnswer: contentDocument.originalAnswer,
+    });
+    if (contentDocument.inputContentHash !== expectedLegacySourceInputContentHash) {
+      throw createCompileError(
+        'COMPILED_SOURCE_INPUT_MISMATCH',
+        'Previously compiled question source input differs from audited immutable input.',
+      );
+    }
+    return expectedLegacySourceInputContentHash;
+  }
+  if (!hasSourceAnswerAnchor || !hasSourceInputHashAnchor) {
+    throw createCompileError(
+      'COMPILED_SOURCE_INPUT_MISMATCH',
+      'Compiled question is missing its immutable source input anchor.',
+    );
+  }
+  try {
+    assertCanonicalAnswer(rawQuestion.sourceAnswer, optionKeys);
+    const expectedSourceInputContentHash = computeInputContentHash({
+      question: rawQuestion.question,
+      options: rawQuestion.options,
+      sourceAnswer: rawQuestion.sourceAnswer,
+    });
+    if (rawQuestion.sourceInputContentHash !== expectedSourceInputContentHash
+      || contentDocument.originalAnswer !== rawQuestion.sourceAnswer
+      || contentDocument.inputContentHash !== expectedSourceInputContentHash) {
+      throw createCompileError(
+        'COMPILED_SOURCE_INPUT_MISMATCH',
+        'Compiled question source input differs from its immutable anchor.',
+      );
+    }
+    return expectedSourceInputContentHash;
+  } catch (error) {
+    if (error?.code === 'COMPILED_SOURCE_INPUT_MISMATCH') throw error;
+    throw createCompileError(
+      'COMPILED_SOURCE_INPUT_MISMATCH',
+      'Compiled question source input differs from its immutable anchor.',
+    );
   }
 }
 
@@ -370,21 +443,11 @@ function validateContentDocument({
     assertCanonicalAnswer(answer, optionKeys, true);
   }
   const contentHash = computeSha256(contentDocument);
-  if (rawQuestion.compiledContentHash === undefined) {
-    if (rawQuestion.referenceAnswer !== contentDocument.originalAnswer) {
-      throw createCompileError('ORIGINAL_ANSWER_MISMATCH', 'Content original answer differs from the raw question.');
-    }
-  } else if (rawQuestion.compiledContentHash !== contentHash) {
-    throw createCompileError('STALE_COMPILED_QUESTION', 'Raw question was compiled from different content.');
-  }
-  const expectedInputContentHash = computeInputContentHash({
-    question: rawQuestion.question,
-    options: rawQuestion.options,
-    sourceAnswer: contentDocument.originalAnswer,
+  const expectedInputContentHash = validateSourceInputAnchor({
+    rawQuestion,
+    contentDocument,
+    optionKeys,
   });
-  if (contentDocument.inputContentHash !== expectedInputContentHash) {
-    throw createCompileError('INPUT_HASH_MISMATCH', 'Content input hash is stale.');
-  }
   const correction = requireRecord(
     contentDocument.correction,
     'INVALID_CONTENT_DOCUMENT',

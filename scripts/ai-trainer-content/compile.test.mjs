@@ -362,6 +362,76 @@ test('compiles confirmed, corrected, and ambiguous outcomes into synchronized de
   assert.equal(firstArtifacts.ambiguousQuestionsReport.count, 1);
 });
 
+test('recompiles updated audited content from compiled outputs without trusting prior generated fields', async (testContext) => {
+  const fixture = await createCompileFixture(testContext);
+  const initialArtifacts = compileAiTrainerContent({
+    ...fixture,
+    expectedQuestionNumbers: [1, 2, 3],
+  });
+  const updatedContentDocuments = structuredClone(fixture.contentDocuments);
+  updatedContentDocuments[0].explanation.examPoint = '第 1 题更新后的正式考点';
+  updatedContentDocuments[0].resolvedAt = '2026-07-13T12:00:00.000+08:00';
+  const previouslyCompiledRawQuestionBank = structuredClone(initialArtifacts.rawQuestionBank);
+  for (const previouslyCompiledQuestion of previouslyCompiledRawQuestionBank.questions) {
+    delete previouslyCompiledQuestion.sourceAnswer;
+    delete previouslyCompiledQuestion.sourceInputContentHash;
+  }
+  const recompilationInput = {
+    ...fixture,
+    rawQuestionBank: previouslyCompiledRawQuestionBank,
+    classificationItems: initialArtifacts.classificationItems,
+    contentDocuments: updatedContentDocuments,
+    expectedQuestionNumbers: [1, 2, 3],
+  };
+
+  const firstRecompilation = compileAiTrainerContent(recompilationInput);
+  const secondRecompilation = compileAiTrainerContent(recompilationInput);
+
+  assert.deepEqual(secondRecompilation, firstRecompilation);
+  assert.notEqual(
+    firstRecompilation.rawQuestionBank.questions[0].compiledContentHash,
+    initialArtifacts.rawQuestionBank.questions[0].compiledContentHash,
+  );
+  assert.match(
+    firstRecompilation.rawQuestionBank.questions[0].explanation,
+    /更新后的正式考点/u,
+  );
+  assert.equal(
+    firstRecompilation.rawQuestionBank.questions[0].sourceAnswer,
+    fixture.contentDocuments[0].originalAnswer,
+  );
+  assert.equal(
+    firstRecompilation.rawQuestionBank.questions[0].sourceInputContentHash,
+    fixture.contentDocuments[0].inputContentHash,
+  );
+});
+
+test('rejects tampering with an immutable compiled question, option, or source answer', async (testContext) => {
+  const fixture = await createCompileFixture(testContext);
+  const initialArtifacts = compileAiTrainerContent({
+    ...fixture,
+    expectedQuestionNumbers: [1, 2, 3],
+  });
+  const tamperingProbes = [
+    (rawQuestion) => { rawQuestion.question = '被篡改的题干'; },
+    (rawQuestion) => { rawQuestion.options[0].text = '被篡改的选项'; },
+    (rawQuestion) => { rawQuestion.sourceAnswer = 'B'; },
+  ];
+  for (const tamper of tamperingProbes) {
+    const tamperedRawQuestionBank = structuredClone(initialArtifacts.rawQuestionBank);
+    tamper(tamperedRawQuestionBank.questions[0]);
+    assert.throws(
+      () => compileAiTrainerContent({
+        ...fixture,
+        rawQuestionBank: tamperedRawQuestionBank,
+        classificationItems: initialArtifacts.classificationItems,
+        expectedQuestionNumbers: [1, 2, 3],
+      }),
+      (error) => error?.code === 'COMPILED_SOURCE_INPUT_MISMATCH',
+    );
+  }
+});
+
 test('rejects unsafe agent content, noncanonical teaching paths, and incorrect actual image hashes', async (testContext) => {
   const fixture = await createCompileFixture(testContext);
 
