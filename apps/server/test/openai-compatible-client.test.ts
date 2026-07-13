@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ACTIVE_PRODUCT_CONTEXT } from '@xqq-study/shared';
 import type { StudyQuestion } from '../src/db/repository.js';
 import {
+  AI_TUTOR_PROMPT_CONTEXT_LIMITS,
   type MistakeAnalysisInput,
   openAiCompatibleTestInternals,
   resolveAiTutorRole,
@@ -178,6 +179,18 @@ describe('openai-compatible-client', () => {
     )).toThrow('AI 助手拒绝处理非活动题库');
   });
 
+  it('rejects a non-active study-plan scope before reading plan context fields', () => {
+    const input = createStudyPlanGenerationInput(HISTORICAL_QUESTION_BANK_EXAM_ID);
+    Object.defineProperty(input.todayTask, 'phases', {
+      get() {
+        throw new Error('plan context was read before scope validation');
+      },
+    });
+
+    expect(() => openAiCompatibleTestInternals.buildStudyPlanMessages(input))
+      .toThrow('AI 助手拒绝处理非活动题库');
+  });
+
   it('bounds question options and every question text field in provider context', () => {
     const question = createAiTrainerQuestion();
     question.type = '题型'.repeat(1_000);
@@ -197,6 +210,64 @@ describe('openai-compatible-client', () => {
     expect(context.length).toBeLessThan(15_000);
     expect(context).toContain('L. 选项-11');
     expect(context).not.toContain('M. 选项-12');
+  });
+
+  it('bounds mistake-analysis collections, fields, and the complete user message', () => {
+    const input = createMistakeAnalysisInput();
+    input.stats.weakKnowledgePoints = Array.from({ length: 100 }, (_, knowledgePointIndex) => ({
+      knowledgePoint: `薄弱-${knowledgePointIndex}-开始-${'知识'.repeat(2_000)}-结尾`,
+      wrongCount: knowledgePointIndex + 1,
+      answered: knowledgePointIndex + 2,
+    }));
+    input.wrongQuestions = Array.from({ length: 100 }, (_, questionIndex) => ({
+      ...createAiTrainerQuestion(),
+      id: questionIndex + 1,
+      questionNumber: questionIndex + 1,
+      type: `题型-${questionIndex}-开始-${'类型'.repeat(2_000)}-结尾`,
+      knowledgePoint: `错题知识点-${questionIndex}-开始-${'内容'.repeat(2_000)}-结尾`,
+    }));
+
+    const userMessage = openAiCompatibleTestInternals.buildMistakeAnalysisMessages(input)[1]?.content ?? '';
+
+    expect(userMessage.length).toBeLessThanOrEqual(
+      AI_TUTOR_PROMPT_CONTEXT_LIMITS.MISTAKE_USER_MESSAGE_MAX_CHARACTERS,
+    );
+    expect(userMessage).toContain('累计答题：10');
+    expect(userMessage).toContain('薄弱知识点：');
+    expect(userMessage).toContain('薄弱-0-开始');
+    expect(userMessage).not.toContain('薄弱-0-开始-' + '知识'.repeat(2_000) + '-结尾');
+    expect(userMessage).not.toContain(
+      `薄弱-${AI_TUTOR_PROMPT_CONTEXT_LIMITS.MISTAKE_WEAK_KNOWLEDGE_POINT_MAX_ITEMS}-开始`,
+    );
+    expect(userMessage).toContain('错题样本：');
+    expect(userMessage).toContain('#1 题型-0-开始');
+    expect(userMessage).toContain('待攻克连续错0次 历史答对0次');
+    expect(userMessage).not.toContain('错题知识点-0-开始-' + '内容'.repeat(2_000) + '-结尾');
+    expect(userMessage).not.toContain(
+      `#${AI_TUTOR_PROMPT_CONTEXT_LIMITS.MISTAKE_QUESTION_MAX_ITEMS + 1} `,
+    );
+  });
+
+  it('bounds study-plan phases and the complete user message without losing plan fields', () => {
+    const input = createStudyPlanGenerationInput();
+    input.todayTask.phases = Array.from({ length: 100 }, (_, phaseIndex) => (
+      `阶段-${phaseIndex}-开始-${'计划'.repeat(2_000)}-结尾`
+    ));
+
+    const userMessage = openAiCompatibleTestInternals.buildStudyPlanMessages(input)[1]?.content ?? '';
+
+    expect(userMessage.length).toBeLessThanOrEqual(
+      AI_TUTOR_PROMPT_CONTEXT_LIMITS.STUDY_PLAN_USER_MESSAGE_MAX_CHARACTERS,
+    );
+    expect(userMessage).toContain('还有 30 天考试');
+    expect(userMessage).toContain('目标 85 分');
+    expect(userMessage).toContain('已有阶段建议：');
+    expect(userMessage).toContain('阶段-0-开始');
+    expect(userMessage).not.toContain('阶段-0-开始-' + '计划'.repeat(2_000) + '-结尾');
+    expect(userMessage).not.toContain(
+      `阶段-${AI_TUTOR_PROMPT_CONTEXT_LIMITS.STUDY_PLAN_PHASE_MAX_ITEMS}-开始`,
+    );
+    expect(userMessage).toContain('请输出：每日任务、每周目标、模拟考试安排、错题复习安排、考前冲刺安排。');
   });
 
   it('uses low reasoning effort for GPT-5 chat completion requests', () => {

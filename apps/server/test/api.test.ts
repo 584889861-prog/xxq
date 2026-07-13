@@ -1746,20 +1746,26 @@ describe('api', () => {
 
   it('injects the active AI question bank scope into collection and planning assistants', async () => {
     const summaryScopes: Array<number | undefined> = [];
+    const summaryQuestionCounts: number[] = [];
     const mistakeScopes: Array<number | undefined> = [];
     const studyPlanScopes: Array<number | undefined> = [];
+    vi.spyOn(repository, 'searchQuestions')
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([]);
     const app = createApp({
       repository,
       sessionSecret: 'test-session-secret',
       aiAssistant: {
         explainQuestion: async () => '讲解',
         createSimilarQuestion: async () => ({ question: '类似题', referenceAnswer: 'A', explanation: '解析' }),
-        async summarizeChapter(_chapter, _questions, questionBankExamId) {
+        async summarizeChapter(_chapter, questions, questionBankExamId) {
           summaryScopes.push(questionBankExamId);
+          summaryQuestionCounts.push(questions.length);
           return '章节总结';
         },
-        async *streamSummarizeChapter(_chapter, _questions, questionBankExamId) {
+        async *streamSummarizeChapter(_chapter, questions, questionBankExamId) {
           summaryScopes.push(questionBankExamId);
+          summaryQuestionCounts.push(questions.length);
           yield '流式章节总结';
         },
         async analyzeMistakes(input) {
@@ -1792,8 +1798,36 @@ describe('api', () => {
     await agent.post('/api/ai/study-plan/stream').send(planInput).expect(200);
 
     expect(summaryScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
+    expect(summaryQuestionCounts).toEqual([0, 0]);
     expect(mistakeScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
     expect(studyPlanScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
+  });
+
+  it('rejects historical and unknown summary chapters before repository, assistant, or fallback selection', async () => {
+    const searchQuestions = vi.spyOn(repository, 'searchQuestions');
+    const summarizeChapter = vi.fn(async () => '不应调用');
+    const streamSummarizeChapter = vi.fn(async function* () {
+      yield '不应调用';
+    });
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion: async () => '讲解',
+        createSimilarQuestion: async () => ({ question: '类似题', referenceAnswer: 'A', explanation: '解析' }),
+        summarizeChapter,
+        streamSummarizeChapter,
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(400);
+    await agent.post('/api/ai/summary/stream').send({ chapter: '不存在的人工智能章节' }).expect(400);
+
+    expect(searchQuestions).not.toHaveBeenCalled();
+    expect(summarizeChapter).not.toHaveBeenCalled();
+    expect(streamSummarizeChapter).not.toHaveBeenCalled();
   });
 
   it('returns local AI study assistance without external credentials', async () => {
@@ -1803,7 +1837,7 @@ describe('api', () => {
 
     const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1, prompt: '为什么选 B？' }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
-    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(200);
     const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
     const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
     const planResponse = await agent
@@ -1878,7 +1912,7 @@ describe('api', () => {
 
     const explainResponse = await agent.post('/api/ai/explain').send({ questionId: 1 }).expect(200);
     const similarResponse = await agent.post('/api/ai/similar').send({ questionId: 1 }).expect(200);
-    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: 'IPSec VPN 技术与应用' }).expect(200);
+    const summaryResponse = await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(200);
     const memoryResponse = await agent.post('/api/ai/memory').send({ questionId: 1, kind: 'mnemonic' }).expect(200);
     const mistakesResponse = await agent.post('/api/ai/mistakes').send({}).expect(200);
     const planResponse = await agent

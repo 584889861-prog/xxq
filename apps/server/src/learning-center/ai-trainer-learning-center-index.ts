@@ -139,6 +139,14 @@ export const AI_TRAINER_LEARNING_TOPIC_DEFINITIONS: AiTrainerLearningTopicDefini
     matchTerms: [topicInput.topicName, ...topicInput.matchTerms],
   }));
 
+const AI_TRAINER_LEARNING_CHAPTER_NAME_SET = new Set(
+  AI_TRAINER_LEARNING_TOPIC_DEFINITIONS.map((topicDefinition) => topicDefinition.topicName),
+);
+
+export function isAiTrainerLearningChapterName(chapterName: string): boolean {
+  return AI_TRAINER_LEARNING_CHAPTER_NAME_SET.has(chapterName);
+}
+
 const FALLBACK_AI_TRAINER_TOPIC = AI_TRAINER_LEARNING_TOPIC_DEFINITIONS[1]!;
 
 export function resolveAiTrainerLearningTopic(
