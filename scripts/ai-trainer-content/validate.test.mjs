@@ -1,0 +1,614 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+import {
+  computeInputContentHash,
+  computeReviewedContentHash,
+  computeSha256,
+} from './hash.mjs';
+import {
+  validateQuestionCollection,
+  validateQuestionContent,
+} from './validate.mjs';
+
+const FIXTURE_ROOT = new URL('__fixtures__/', import.meta.url);
+const VALID_TEMPLATE_URL = new URL('valid/q001/fixture-template.json', FIXTURE_ROOT);
+const SOURCE_CATALOG_URL = new URL('../../data/ai-trainer-content/source-catalog.json', import.meta.url);
+const INVALID_SCENARIOS = [
+  'hash-mismatch',
+  'stale-review',
+  'same-agent',
+  'missing-option',
+  'path-traversal',
+  'unsafe-url',
+  'missing-visual',
+  'partial-answer-correction',
+  'duplicate-option',
+  'unc-path',
+  'encoded-traversal',
+  'agent-conflict',
+];
+const TINY_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Z7Y4AAAAASUVORK5CYII=',
+  'base64',
+);
+const TINY_WEBP = Buffer.from(
+  'UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEAAUAmJQBOgCHwAP7+4AAAAA==',
+  'base64',
+);
+const PROMPT_TEXT = '板书图：定义框 → 行为表现；A/B/C/D 选项对比；流程与箭头方向清晰。';
+const ZERO_HASH = `sha256:${'0'.repeat(64)}`;
+
+function clone(value) {
+  return structuredClone(value);
+}
+
+function hashBuffer(buffer) {
+  return `sha256:${createHash('sha256').update(buffer).digest('hex')}`;
+}
+
+function replaceExactTokens(value, tokenValues) {
+  if (typeof value === 'string' && Object.hasOwn(tokenValues, value)) {
+    return clone(tokenValues[value]);
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => replaceExactTokens(item, tokenValues));
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, childValue]) => [
+      key,
+      replaceExactTokens(childValue, tokenValues),
+    ]));
+  }
+  return value;
+}
+
+async function writeFixtureAssets(projectRoot) {
+  const assetFiles = new Map([
+    ['data/ai-trainer-content/questions/q001/evidence/page-007.png', TINY_PNG],
+    ['data/ai-trainer-content/questions/q001/visuals/prompt-v1.txt', Buffer.from(PROMPT_TEXT, 'utf8')],
+    ['data/ai-trainer-content/questions/q001/visuals/teaching-source.png', TINY_PNG],
+    ['data/raw/images/ai-trainer-q001-teaching.webp', TINY_WEBP],
+  ]);
+  for (const [relativePath, fileBuffer] of assetFiles) {
+    const absolutePath = path.join(projectRoot, ...relativePath.split('/'));
+    await mkdir(path.dirname(absolutePath), { recursive: true });
+    await writeFile(absolutePath, fileBuffer);
+  }
+}
+
+async function createValidFixture() {
+  const [fixtureTemplate, sourceCatalog] = await Promise.all([
+    readFile(VALID_TEMPLATE_URL, 'utf8').then(JSON.parse),
+    readFile(SOURCE_CATALOG_URL, 'utf8').then(JSON.parse),
+  ]);
+  const projectRoot = await mkdtemp(path.join(tmpdir(), 'ai-content-valid-'));
+  await writeFixtureAssets(projectRoot);
+
+  const inputContentHash = computeInputContentHash(fixtureTemplate.questionInput);
+  let fixture = replaceExactTokens(fixtureTemplate, {
+    __INPUT_HASH__: inputContentHash,
+    __EXCERPT_HASH__: computeSha256(fixtureTemplate.analysisDocument.evidence[0].excerpt),
+    __EVIDENCE_ASSET_HASH__: hashBuffer(TINY_PNG),
+    __SOURCE_IMAGE_HASH__: hashBuffer(TINY_PNG),
+    __PUBLISHED_IMAGE_HASH__: hashBuffer(TINY_WEBP),
+  });
+  fixture.contentDocument.classification = clone(fixture.analysisDocument.classification);
+  fixture.contentDocument.explanation = clone(fixture.analysisDocument.explanation);
+  fixture.contentDocument.evidence = clone(fixture.analysisDocument.evidence);
+  fixture.contentDocument.visualExplanation = clone(fixture.analysisDocument.visualExplanation);
+  fixture.contentDocument.qualityGates = clone(fixture.reviewDocument.qualityGates);
+
+  const analysisContentHash = computeReviewedContentHash(fixture.analysisDocument);
+  const independentAnswerContentHash = computeReviewedContentHash(fixture.independentAnswerDocument);
+  fixture = replaceExactTokens(fixture, {
+    __ANALYSIS_HASH__: analysisContentHash,
+    __INDEPENDENT_HASH__: independentAnswerContentHash,
+  });
+  const reviewContentHash = computeReviewedContentHash(fixture.reviewDocument);
+  fixture = replaceExactTokens(fixture, { __REVIEW_HASH__: reviewContentHash });
+
+  return {
+    ...fixture,
+    projectRoot,
+    sourceCatalog,
+    requireAssets: true,
+  };
+}
+
+async function loadScenario(scenarioName) {
+  return JSON.parse(await readFile(new URL(`invalid/${scenarioName}/scenario.json`, FIXTURE_ROOT), 'utf8'));
+}
+
+async function applyScenario(validationInput, scenarioName) {
+  const mutatedInput = clone(validationInput);
+  if (scenarioName === 'hash-mismatch') {
+    mutatedInput.questionInput.inputContentHash = ZERO_HASH;
+  } else if (scenarioName === 'stale-review') {
+    mutatedInput.reviewDocument.reviewedContentHash = ZERO_HASH;
+  } else if (scenarioName === 'same-agent') {
+    const authorAgent = mutatedInput.analysisDocument.authorAgent;
+    mutatedInput.independentAnswerDocument.reviewerAgent = authorAgent;
+    mutatedInput.reviewDocument.reviewerAgent = authorAgent;
+    mutatedInput.contentDocument.reviewerAgent = authorAgent;
+  } else if (scenarioName === 'missing-option') {
+    mutatedInput.analysisDocument.explanation.optionAnalyses.pop();
+  } else if (scenarioName === 'path-traversal') {
+    mutatedInput.analysisDocument.evidence[0].localRelativePath = 'data/ai-trainer-content/questions/q001/evidence/../../outside.png';
+  } else if (scenarioName === 'unsafe-url') {
+    mutatedInput.analysisDocument.evidence[0].sourceUrl = 'http://127.0.0.1/private';
+  } else if (scenarioName === 'missing-visual') {
+    await rm(path.join(mutatedInput.projectRoot, 'data', 'raw', 'images', 'ai-trainer-q001-teaching.webp'));
+  } else if (scenarioName === 'partial-answer-correction') {
+    Object.assign(mutatedInput.contentDocument, {
+      status: 'corrected',
+      finalAnswer: 'A',
+      gradingAnswer: 'A',
+    });
+    Object.assign(mutatedInput.contentDocument.correction, {
+      required: true,
+      newAnswer: 'A',
+      reason: null,
+      evidenceIds: [],
+    });
+  } else if (scenarioName === 'duplicate-option') {
+    mutatedInput.analysisDocument.explanation.optionAnalyses[3].optionKey = 'A';
+  } else if (scenarioName === 'unc-path') {
+    mutatedInput.analysisDocument.evidence[0].localRelativePath = '\\\\server\\share\\q001.png';
+  } else if (scenarioName === 'encoded-traversal') {
+    mutatedInput.analysisDocument.evidence[0].localRelativePath = 'data/ai-trainer-content/questions/q001/evidence/%2e%2e/outside.png';
+  } else if (scenarioName === 'agent-conflict') {
+    mutatedInput.contentDocument.adjudicatorAgent = mutatedInput.contentDocument.reviewerAgent;
+  } else {
+    throw new Error(`Unknown fixture scenario: ${scenarioName}`);
+  }
+  return mutatedInput;
+}
+
+function recomputeWorkflowHashes(validationInput) {
+  validationInput.reviewDocument.reviewedContentHash = computeReviewedContentHash(validationInput.analysisDocument);
+  validationInput.reviewDocument.independentAnswerDocumentHash = computeReviewedContentHash(validationInput.independentAnswerDocument);
+  if (validationInput.adjudicationDocument) {
+    validationInput.adjudicationDocument.analysisContentHash = computeReviewedContentHash(validationInput.analysisDocument);
+    validationInput.adjudicationDocument.reviewContentHash = computeReviewedContentHash(validationInput.reviewDocument);
+  }
+  validationInput.contentDocument.provenance = {
+    analysisContentHash: computeReviewedContentHash(validationInput.analysisDocument),
+    independentAnswerContentHash: computeReviewedContentHash(validationInput.independentAnswerDocument),
+    reviewContentHash: computeReviewedContentHash(validationInput.reviewDocument),
+    reviewedContentHash: computeReviewedContentHash(validationInput.analysisDocument),
+    adjudicationContentHash: validationInput.adjudicationDocument
+      ? computeReviewedContentHash(validationInput.adjudicationDocument)
+      : null,
+  };
+}
+
+function makeAdjudication(validationInput, decision) {
+  return {
+    schemaVersion: 1,
+    questionNumber: 1,
+    inputContentHash: validationInput.questionInput.inputContentHash,
+    authorAgent: validationInput.analysisDocument.authorAgent,
+    reviewerAgent: validationInput.reviewDocument.reviewerAgent,
+    adjudicatorAgent: 'adjudicator:fixture-charlie',
+    analysisContentHash: ZERO_HASH,
+    reviewContentHash: ZERO_HASH,
+    issueSummary: '原答案、作者答案或独立答案存在差异，需要第三方核验证据。',
+    competingAnswers: [
+      { role: 'source', answer: validationInput.questionInput.sourceAnswer, rationale: '原题快照答案。' },
+      { role: 'author', answer: validationInput.analysisDocument.answerDecision.proposedAnswer, rationale: '作者依据证据给出的答案。' },
+      { role: 'reviewer', answer: validationInput.independentAnswerDocument.independentAnswer, rationale: '复核者盲审答案。' },
+    ],
+    decision,
+    adjudicationGates: {
+      agentIdentitySeparated: true,
+      evidenceSufficient: decision.status !== 'ambiguous',
+      questionHasUniqueAnswer: decision.status !== 'ambiguous',
+      correctionAuditComplete: true,
+    },
+    resolvedAt: '2026-07-13T10:25:00.000+08:00',
+  };
+}
+
+test('accepts the fully materialized q001 package with real tiny PNG, WebP, prompt, and hashes', async () => {
+  const validationInput = await createValidFixture();
+  assert.deepEqual(validateQuestionContent({ ...validationInput, stage: 'content' }), []);
+});
+
+test('analysis and review stages require only documents that can exist at that stage', async () => {
+  const validationInput = await createValidFixture();
+  validationInput.reviewDocument.reviewedContentHash = ZERO_HASH;
+  assert.deepEqual(validateQuestionContent({
+    ...validationInput,
+    stage: 'analysis',
+    independentAnswerDocument: undefined,
+    reviewDocument: undefined,
+    contentDocument: undefined,
+  }), []);
+  validationInput.reviewDocument.reviewedContentHash = computeReviewedContentHash(validationInput.analysisDocument);
+  assert.deepEqual(validateQuestionContent({
+    ...validationInput,
+    stage: 'review',
+    contentDocument: undefined,
+  }), []);
+});
+
+test('evidence and generated-visual business gates validate catalog, excerpt hash, concept binding, and source assets', async () => {
+  const invalidInput = await createValidFixture();
+  invalidInput.analysisDocument.evidence[0].sourceId = 'unknown-official-source';
+  invalidInput.analysisDocument.evidence[0].excerptSha256 = ZERO_HASH;
+  invalidInput.analysisDocument.visualExplanation.conceptBindings = [];
+  await rm(path.join(
+    invalidInput.projectRoot,
+    'data',
+    'ai-trainer-content',
+    'questions',
+    'q001',
+    'visuals',
+    'teaching-source.png',
+  ));
+
+  const issues = validateQuestionContent({ ...invalidInput, stage: 'analysis' });
+  for (const expectedCode of [
+    'UNKNOWN_SOURCE_ID',
+    'EXCERPT_HASH_MISMATCH',
+    'MISSING_VISUAL_CONCEPT_BINDING',
+    'FILE_UNAVAILABLE',
+  ]) {
+    assert.ok(issues.some((issue) => issue.code === expectedCode), `${expectedCode}: ${JSON.stringify(issues)}`);
+  }
+});
+
+test('every declared invalid fixture produces its stable expected code', async (testContext) => {
+  for (const scenarioName of INVALID_SCENARIOS) {
+    await testContext.test(scenarioName, async () => {
+      const [scenario, validInput] = await Promise.all([
+        loadScenario(scenarioName),
+        createValidFixture(),
+      ]);
+      const invalidInput = await applyScenario(validInput, scenarioName);
+      const issues = validateQuestionContent({ ...invalidInput, stage: 'content' });
+      for (const expectedCode of scenario.expectedCodes) {
+        assert.ok(issues.some((issue) => issue.code === expectedCode), `${scenarioName}: ${JSON.stringify(issues)}`);
+      }
+      assert.ok(issues.every((issue) => issue.questionNumber === 1));
+      assert.ok(issues.every((issue) => issue.fileField && !path.isAbsolute(issue.fileField)));
+      assert.doesNotMatch(JSON.stringify(issues), /[A-Za-z]:[\\/]|\\\\[^\\]+\\|\/Users\//u);
+    });
+  }
+});
+
+test('review stage detects sealed blind-answer drift and an unadjudicated answer difference', async () => {
+  const staleBlindAnswerInput = await createValidFixture();
+  staleBlindAnswerInput.reviewDocument.independentAnswerDocumentHash = ZERO_HASH;
+  assert.ok(validateQuestionContent({ ...staleBlindAnswerInput, stage: 'review' })
+    .some((issue) => issue.code === 'STALE_INDEPENDENT_ANSWER_HASH'));
+
+  const disputedInput = await createValidFixture();
+  disputedInput.independentAnswerDocument.independentAnswer = 'A';
+  disputedInput.reviewDocument.independentAnswer = 'A';
+  disputedInput.reviewDocument.answerComparison = 'disagrees';
+  disputedInput.reviewDocument.verdict = {
+    status: 'needs-adjudication',
+    gradingAnswer: null,
+    reason: '独立答案与作者答案不同，需要裁决。',
+    requiredActions: ['交给第三方裁决。'],
+  };
+  recomputeWorkflowHashes(disputedInput);
+  assert.ok(validateQuestionContent({ ...disputedInput, stage: 'review' })
+    .some((issue) => issue.code === 'NEEDS_ADJUDICATION'));
+});
+
+test('production semantics reject the four answer-state violations ignored by ordinary schema validators', async () => {
+  const inconsistentAuthorInput = await createValidFixture();
+  inconsistentAuthorInput.analysisDocument.answerDecision.proposedAnswer = 'A';
+  inconsistentAuthorInput.analysisDocument.answerDecision.gradingAnswer = 'A';
+  assert.ok(validateQuestionContent({ ...inconsistentAuthorInput, stage: 'analysis' })
+    .some((issue) => issue.code === 'ANSWER_DECISION_INCONSISTENT'));
+
+  const silentReviewInput = await createValidFixture();
+  silentReviewInput.independentAnswerDocument.independentAnswer = 'A';
+  Object.assign(silentReviewInput.reviewDocument, {
+    independentAnswer: 'A',
+    answerComparison: 'disagrees',
+    verdict: {
+      status: 'approved',
+      gradingAnswer: 'A',
+      reason: '错误地批准不同答案。',
+      requiredActions: [],
+    },
+  });
+  recomputeWorkflowHashes(silentReviewInput);
+  assert.ok(validateQuestionContent({ ...silentReviewInput, stage: 'review' })
+    .some((issue) => issue.code === 'SILENT_REVIEW_ANSWER_CHANGE'));
+
+  const unauditedCorrectionInput = await createValidFixture();
+  unauditedCorrectionInput.analysisDocument.answerDecision = {
+    originalAnswer: 'B',
+    proposedAnswer: 'A',
+    gradingAnswer: 'A',
+    status: 'corrected',
+    reason: '作者提出修正。',
+    correction: {
+      required: true,
+      originalAnswer: 'B',
+      newAnswer: 'A',
+      reason: '证据支持 A。',
+      evidenceIds: ['q001-evidence-01'],
+    },
+  };
+  unauditedCorrectionInput.independentAnswerDocument.independentAnswer = 'A';
+  Object.assign(unauditedCorrectionInput.reviewDocument, {
+    independentAnswer: 'A',
+    authorProposedAnswer: 'A',
+    answerComparison: 'agrees',
+    verdict: {
+      status: 'needs-adjudication',
+      gradingAnswer: null,
+      reason: '原答案发生变化，交第三方裁决。',
+      requiredActions: ['第三方裁决。'],
+    },
+  });
+  unauditedCorrectionInput.adjudicationDocument = makeAdjudication(unauditedCorrectionInput, {
+    status: 'approved',
+    originalAnswer: 'B',
+    finalAnswer: 'A',
+    gradingAnswer: 'A',
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: 'B',
+      reason: null,
+      evidenceIds: [],
+    },
+    rationale: '错误地在未留纠错审计时批准新答案。',
+  });
+  Object.assign(unauditedCorrectionInput.contentDocument, {
+    adjudicatorAgent: 'adjudicator:fixture-charlie',
+    status: 'approved',
+    authorAnswer: 'A',
+    reviewerAnswer: 'A',
+    finalAnswer: 'A',
+    gradingAnswer: 'A',
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: 'B',
+      reason: null,
+      evidenceIds: [],
+    },
+  });
+  recomputeWorkflowHashes(unauditedCorrectionInput);
+  const unauditedIssues = validateQuestionContent({ ...unauditedCorrectionInput, stage: 'content' });
+  assert.ok(unauditedIssues.some((issue) => (
+    issue.code === 'CORRECTION_AUDIT_REQUIRED'
+      && issue.fileField === 'adjudicationDocument.decision.correction'
+  )));
+  assert.ok(unauditedIssues.some((issue) => (
+    issue.code === 'CORRECTION_AUDIT_REQUIRED'
+      && issue.fileField === 'contentDocument.correction'
+  )));
+});
+
+test('accepts a fully adjudicated correction and rejects any unsynchronized compiled answer representation', async () => {
+  const correctedInput = await createValidFixture();
+  correctedInput.analysisDocument.answerDecision = {
+    originalAnswer: 'B',
+    proposedAnswer: 'A',
+    gradingAnswer: 'A',
+    status: 'corrected',
+    reason: '权威证据支持 A，原答案 B 需要修正。',
+    correction: {
+      required: true,
+      originalAnswer: 'B',
+      newAnswer: 'A',
+      reason: '原答案与权威定义不一致。',
+      evidenceIds: ['q001-evidence-01'],
+    },
+  };
+  correctedInput.independentAnswerDocument.independentAnswer = 'A';
+  Object.assign(correctedInput.reviewDocument, {
+    independentAnswer: 'A',
+    authorProposedAnswer: 'A',
+    answerComparison: 'agrees',
+    verdict: {
+      status: 'needs-adjudication',
+      gradingAnswer: null,
+      reason: '作者和复核者均要求修正原答案，仍需第三方裁决。',
+      requiredActions: ['完成第三方裁决。'],
+    },
+  });
+  correctedInput.adjudicationDocument = makeAdjudication(correctedInput, {
+    status: 'corrected',
+    originalAnswer: 'B',
+    finalAnswer: 'A',
+    gradingAnswer: 'A',
+    correction: {
+      required: true,
+      originalAnswer: 'B',
+      newAnswer: 'A',
+      reason: '原答案与权威定义不一致。',
+      evidenceIds: ['q001-evidence-01'],
+    },
+    rationale: '作者与独立复核意见一致，证据足以支持修正。',
+  });
+  Object.assign(correctedInput.contentDocument, {
+    adjudicatorAgent: 'adjudicator:fixture-charlie',
+    status: 'corrected',
+    authorAnswer: 'A',
+    reviewerAnswer: 'A',
+    finalAnswer: 'A',
+    gradingAnswer: 'A',
+    correction: {
+      required: true,
+      originalAnswer: 'B',
+      newAnswer: 'A',
+      reason: '原答案与权威定义不一致。',
+      evidenceIds: ['q001-evidence-01'],
+    },
+  });
+  recomputeWorkflowHashes(correctedInput);
+  const compiledQuestion = {
+    referenceAnswer: 'A',
+    answerText: '参考答案：A',
+    answerHtml: '<p>参考答案：A</p>',
+    options: correctedInput.questionInput.options.map((option) => ({
+      ...option,
+      isReference: option.key === 'A',
+    })),
+  };
+  assert.deepEqual(validateQuestionContent({
+    ...correctedInput,
+    stage: 'content',
+    compiledQuestion,
+  }), []);
+
+  compiledQuestion.options[0].isReference = false;
+  assert.ok(validateQuestionContent({
+    ...correctedInput,
+    stage: 'content',
+    compiledQuestion,
+  }).some((issue) => issue.code === 'ANSWER_REPRESENTATION_MISMATCH'));
+});
+
+test('accepts adjudicated ambiguity only with all grading answers null', async () => {
+  const ambiguousInput = await createValidFixture();
+  ambiguousInput.analysisDocument.answerDecision = {
+    originalAnswer: 'B',
+    proposedAnswer: null,
+    gradingAnswer: null,
+    status: 'ambiguous',
+    reason: '题干缺少形成唯一答案的条件。',
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: null,
+      reason: null,
+      evidenceIds: [],
+    },
+  };
+  ambiguousInput.independentAnswerDocument.independentAnswer = null;
+  ambiguousInput.independentAnswerDocument.confidence = 'low';
+  ambiguousInput.independentAnswerDocument.uncertaintyReasons = ['题干条件不足。'];
+  Object.assign(ambiguousInput.reviewDocument, {
+    independentAnswer: null,
+    authorProposedAnswer: null,
+    answerComparison: 'ambiguous',
+    verdict: {
+      status: 'ambiguous',
+      gradingAnswer: null,
+      reason: '作者与盲审均无法形成唯一答案。',
+      requiredActions: ['第三方裁决是否暂不计分。'],
+    },
+  });
+  ambiguousInput.adjudicationDocument = makeAdjudication(ambiguousInput, {
+    status: 'ambiguous',
+    originalAnswer: 'B',
+    finalAnswer: null,
+    gradingAnswer: null,
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: null,
+      reason: null,
+      evidenceIds: [],
+    },
+    rationale: '现有证据不能消除题干歧义，暂不计分。',
+  });
+  Object.assign(ambiguousInput.contentDocument, {
+    adjudicatorAgent: 'adjudicator:fixture-charlie',
+    status: 'ambiguous',
+    authorAnswer: null,
+    reviewerAnswer: null,
+    finalAnswer: null,
+    gradingAnswer: null,
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: null,
+      reason: null,
+      evidenceIds: [],
+    },
+  });
+  recomputeWorkflowHashes(ambiguousInput);
+  assert.deepEqual(validateQuestionContent({ ...ambiguousInput, stage: 'content' }), []);
+
+  ambiguousInput.contentDocument.gradingAnswer = 'B';
+  assert.ok(validateQuestionContent({ ...ambiguousInput, stage: 'content' })
+    .some((issue) => ['AMBIGUOUS_QUESTION_GRADED', 'SCHEMA_VIOLATION'].includes(issue.code)));
+});
+
+test('collection rejects cross-question evidence and images but permits a shared official source URL', async () => {
+  const firstQuestion = await createValidFixture();
+  const secondQuestion = clone(firstQuestion);
+  secondQuestion.questionInput.questionNumber = 2;
+  secondQuestion.analysisDocument.questionNumber = 2;
+  secondQuestion.contentDocument.questionNumber = 2;
+
+  const report = validateQuestionCollection({
+    stage: 'analysis',
+    questionItems: [firstQuestion, secondQuestion],
+    expectedQuestionNumbers: [1, 2],
+  });
+  assert.ok(report.issues.some((issue) => issue.code === 'CROSS_QUESTION_EVIDENCE_REUSE'));
+  assert.ok(report.issues.some((issue) => issue.code === 'CROSS_QUESTION_PUBLISHED_IMAGE_REUSE'));
+  assert.ok(report.issues.some((issue) => issue.code === 'CROSS_QUESTION_SOURCE_IMAGE_REUSE'));
+  assert.equal(report.issues.some((issue) => issue.code === 'CROSS_QUESTION_SOURCE_URL_REUSE'), false);
+});
+
+test('collection reports duplicate, missing, and extra question numbers deterministically', () => {
+  const report = validateQuestionCollection({
+    stage: 'analysis',
+    questionItems: [
+      { questionInput: { questionNumber: 1 } },
+      { questionInput: { questionNumber: 1 } },
+      { questionInput: { questionNumber: 3 } },
+    ],
+    expectedQuestionNumbers: [1, 2],
+    validateItems: false,
+  });
+
+  assert.equal(report.valid, false);
+  assert.deepEqual(report.issues.map(({ code, questionNumber }) => ({ code, questionNumber })), [
+    { code: 'DUPLICATE_QUESTION_NUMBER', questionNumber: 1 },
+    { code: 'MISSING_QUESTION_NUMBER', questionNumber: 2 },
+    { code: 'UNEXPECTED_QUESTION_NUMBER', questionNumber: 3 },
+  ]);
+});
+
+test('question validation rejects a real junction escape as SYMLINK_ESCAPE', async (testContext) => {
+  const validationInput = await createValidFixture();
+  const evidenceDirectory = path.join(
+    validationInput.projectRoot,
+    'data',
+    'ai-trainer-content',
+    'questions',
+    'q001',
+    'evidence',
+  );
+  const outsideDirectory = await mkdtemp(path.join(tmpdir(), 'ai-content-evidence-outside-'));
+  await rm(evidenceDirectory, { recursive: true });
+  await writeFile(path.join(outsideDirectory, 'page-007.png'), TINY_PNG);
+  try {
+    await symlink(outsideDirectory, evidenceDirectory, process.platform === 'win32' ? 'junction' : 'dir');
+  } catch (error) {
+    if (error?.code === 'EPERM') {
+      testContext.skip('当前 Windows 权限不允许创建测试 junction');
+      return;
+    }
+    throw error;
+  }
+  const issues = validateQuestionContent({ ...validationInput, stage: 'analysis' });
+  assert.ok(issues.some((issue) => issue.code === 'SYMLINK_ESCAPE'));
+});
