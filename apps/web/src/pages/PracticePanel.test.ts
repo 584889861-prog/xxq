@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { createPracticeAiPresentation, focusStructuredExplanationContainer } from './PracticePanel';
+import { createPracticeAiPresentation, focusExplanationContainer } from './PracticePanel';
 
 const practicePanelPath = resolve(dirname(fileURLToPath(import.meta.url)), 'PracticePanel.tsx');
 const questionViewerPath = resolve(dirname(fileURLToPath(import.meta.url)), '../components/QuestionViewer.tsx');
@@ -40,7 +40,7 @@ describe('PracticePanel source contracts', () => {
 
     expect(source).toContain("structuredExplanationPlacement={isMobile ? 'answer-panel' : 'side'}");
     expect(source.match(/<StructuredExplanationCard/gu) ?? []).toHaveLength(0);
-    expect(source).toContain('structuredExplanationContainerRef={structuredExplanationFocusRef}');
+    expect(source).toContain('explanationFocusTargetRef={desktopExplanationFocusTargetRef}');
     expect(source).toMatch(/\{isMobile && \(\s*<Drawer\s+className="mobileAnswerSheet"/u);
   });
 
@@ -52,24 +52,30 @@ describe('PracticePanel source contracts', () => {
 
     expect(openAnswerReviewSource).toBeDefined();
     expect(openAnswerReviewSource).toMatch(/if \(isMobile\) \{\s*setIsAnswerDrawerOpen\(true\);\s*return;\s*\}/u);
-    expect(openAnswerReviewSource).toContain('focusDesktopStructuredExplanation();');
+    expect(openAnswerReviewSource).toContain('focusDesktopExplanation();');
     expect(openAnswerReviewSource).not.toMatch(/\}\s*setIsAnswerDrawerOpen\(true\);\s*\}/u);
   });
 
-  it('scrolls and focuses the desktop explanation without a second scroll jump', () => {
-    const events: string[] = [];
-    const target = {
-      scrollIntoView: (options: ScrollIntoViewOptions) => events.push(`scroll:${JSON.stringify(options)}`),
-      focus: (options: FocusOptions) => events.push(`focus:${JSON.stringify(options)}`),
-    } as unknown as HTMLDivElement;
+  it.each([
+    { prefersReducedMotion: false, expectedScrollBehavior: 'smooth' },
+    { prefersReducedMotion: true, expectedScrollBehavior: 'auto' },
+  ])(
+    'scrolls and focuses the desktop explanation with $expectedScrollBehavior behavior',
+    ({ prefersReducedMotion, expectedScrollBehavior }) => {
+      const events: string[] = [];
+      const target = {
+        scrollIntoView: (options: ScrollIntoViewOptions) => events.push(`scroll:${JSON.stringify(options)}`),
+        focus: (options: FocusOptions) => events.push(`focus:${JSON.stringify(options)}`),
+      } as unknown as HTMLDivElement;
 
-    expect(focusStructuredExplanationContainer(target)).toBe(true);
-    expect(events).toEqual([
-      'scroll:{"block":"start","inline":"nearest","behavior":"smooth"}',
-      'focus:{"preventScroll":true}',
-    ]);
-    expect(focusStructuredExplanationContainer(null)).toBe(false);
-  });
+      expect(focusExplanationContainer(target, prefersReducedMotion)).toBe(true);
+      expect(events).toEqual([
+        `scroll:{"block":"start","inline":"nearest","behavior":"${expectedScrollBehavior}"}`,
+        'focus:{"preventScroll":true}',
+      ]);
+      expect(focusExplanationContainer(null, prefersReducedMotion)).toBe(false);
+    },
+  );
 
   it('keeps chapter, type and difficulty filters independent', () => {
     const source = readFileSync(practicePanelPath, 'utf8');

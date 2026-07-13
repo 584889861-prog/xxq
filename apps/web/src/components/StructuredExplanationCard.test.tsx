@@ -2,9 +2,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createStructuredExplanation } from '../testFixtures/structuredExplanation';
 import { StructuredExplanationCard } from './StructuredExplanationCard';
+
+const motionPreferenceState = vi.hoisted(() => ({ prefersReducedMotion: false }));
 
 vi.mock('@ant-design/icons', () => ({
   CheckCircleOutlined: () => <span aria-hidden="true" />,
@@ -54,7 +56,9 @@ vi.mock('antd', () => ({
     </span>
   ),
   Skeleton: {
-    Image: () => <span className="ant-skeleton-image" aria-hidden="true" />,
+    Image: ({ active }: { active: boolean }) => (
+      <span className="ant-skeleton-image" data-active={String(active)} aria-hidden="true" />
+    ),
   },
   Tag: ({ children }: { children: React.ReactNode }) => <span className="ant-tag">{children}</span>,
   Typography: {
@@ -68,6 +72,7 @@ vi.mock('../motion', () => ({
   MotionList: ({ children, className }: { children: React.ReactNode; className: string }) => (
     <div className={className}>{children}</div>
   ),
+  usePrefersReducedMotion: () => motionPreferenceState.prefersReducedMotion,
 }));
 
 const structuredExplanationCardPath = resolve(
@@ -76,6 +81,10 @@ const structuredExplanationCardPath = resolve(
 );
 
 describe('StructuredExplanationCard', () => {
+  afterEach(() => {
+    motionPreferenceState.prefersReducedMotion = false;
+  });
+
   it('renders nothing before answer and explanation reveal', () => {
     const html = renderToStaticMarkup(
       <StructuredExplanationCard explanation={createStructuredExplanation()} isRevealed={false} />,
@@ -107,6 +116,7 @@ describe('StructuredExplanationCard', () => {
     expect(html).toContain('aria-label="打开第 1 题板书教学图大图"');
     expect(html).toContain('放大板书');
     expect(html).toContain('ant-skeleton-image');
+    expect(html).toContain('data-active="true"');
     expect(html).toContain('alt="第 1 题板书教学图：区分职业伦理原则"');
     expect(html).toContain('class="ant-image');
     expect(html).toContain('target="_blank"');
@@ -145,5 +155,15 @@ describe('StructuredExplanationCard', () => {
     expect(source).toContain('onVisibleChange: setIsVisualPreviewOpen');
     expect(source).toContain('onClick={() => setIsVisualPreviewOpen(true)}');
     expect(source).toContain('<Button');
+  });
+
+  it('disables the board image skeleton animation when reduced motion is preferred', () => {
+    motionPreferenceState.prefersReducedMotion = true;
+
+    const html = renderToStaticMarkup(
+      <StructuredExplanationCard explanation={createStructuredExplanation()} isRevealed />,
+    );
+
+    expect(html).toContain('data-active="false"');
   });
 });

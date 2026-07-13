@@ -57,6 +57,7 @@ import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewe
 import { Segmented } from '../components/Segmented';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { useWindowEvent } from '../hooks/useWindowEvent';
+import { usePrefersReducedMotion } from '../motion';
 import { useIsMobile } from '../responsive';
 import type { AiSimilarQuestionDraft, MemorizeDisplayMode, PracticeMode, PracticeRunMode, PracticeState } from '../types';
 import {
@@ -241,12 +242,17 @@ const GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS: ScrollIntoViewOptions = {
   inline: 'nearest',
   behavior: 'smooth',
 };
-const STRUCTURED_EXPLANATION_SCROLL_OPTIONS: ScrollIntoViewOptions = {
+const EXPLANATION_SMOOTH_SCROLL_OPTIONS: ScrollIntoViewOptions = {
   block: 'start',
   inline: 'nearest',
   behavior: 'smooth',
 };
-const STRUCTURED_EXPLANATION_FOCUS_OPTIONS: FocusOptions = { preventScroll: true };
+const EXPLANATION_REDUCED_MOTION_SCROLL_OPTIONS: ScrollIntoViewOptions = {
+  block: 'start',
+  inline: 'nearest',
+  behavior: 'auto',
+};
+const EXPLANATION_FOCUS_OPTIONS: FocusOptions = { preventScroll: true };
 const AUTO_ADVANCE_REVIEW_NOTICE_DISMISS_DELAY_MS = 5000;
 const ANSWER_STATUS_NOTICE_DISMISS_DELAY_MS = 5000;
 const AUTO_READ_QUESTION_DELAY_MS = 180;
@@ -293,6 +299,7 @@ export function PracticePanel({
 }) {
   const { message, notification } = useAppFeedback();
   const isMobile = useIsMobile();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeChapterFilter, setActiveChapterFilter] = useState(PRACTICE_FILTER_ALL_VALUE);
   const [activeTypeFilters, setActiveTypeFilters] = useState<string[]>([]);
@@ -351,7 +358,7 @@ export function PracticePanel({
   const practiceQuestionColumnRef = useRef<HTMLDivElement | null>(null);
   const groupAnswerOverviewRef = useRef<HTMLDivElement | null>(null);
   const assistPanelRef = useRef<HTMLDivElement | null>(null);
-  const structuredExplanationFocusRef = useRef<HTMLDivElement | null>(null);
+  const desktopExplanationFocusTargetRef = useRef<HTMLDivElement | null>(null);
   const scheduleMobileQuestionBarVisibilityUpdateRef = useRef<(() => void) | null>(null);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
@@ -817,7 +824,7 @@ export function PracticePanel({
       setIsAnswerDrawerOpen(true);
       return;
     }
-    focusDesktopStructuredExplanation();
+    focusDesktopExplanation();
   }
 
   function updatePracticeSetting(settingKey: PracticeBooleanSettingKey, value: boolean) {
@@ -1215,7 +1222,7 @@ export function PracticePanel({
         setIsAnswerDrawerOpen(true);
       } else {
         setIsAnswerDrawerOpen(false);
-        focusDesktopStructuredExplanation();
+        focusDesktopExplanation();
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '加载答案失败';
@@ -1631,12 +1638,12 @@ export function PracticePanel({
       return;
     }
     setIsAnswerDrawerOpen(false);
-    focusDesktopStructuredExplanation();
+    focusDesktopExplanation();
   }
 
-  function focusDesktopStructuredExplanation(): void {
+  function focusDesktopExplanation(): void {
     window.requestAnimationFrame(() => {
-      focusStructuredExplanationContainer(structuredExplanationFocusRef.current);
+      focusExplanationContainer(desktopExplanationFocusTargetRef.current, prefersReducedMotion);
     });
   }
 
@@ -1967,7 +1974,7 @@ export function PracticePanel({
             })}
             answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
             structuredExplanationPlacement={isMobile ? 'answer-panel' : 'side'}
-            structuredExplanationContainerRef={structuredExplanationFocusRef}
+            explanationFocusTargetRef={desktopExplanationFocusTargetRef}
             explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
             emptyExplanationAction={(
               <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
@@ -3577,12 +3584,19 @@ function isAutoSubmitQuestion(question: StudyQuestion): boolean {
   return question.type === '单选' || question.type === '判断';
 }
 
-export function focusStructuredExplanationContainer(target: HTMLDivElement | null): boolean {
+export function focusExplanationContainer(
+  target: HTMLDivElement | null,
+  prefersReducedMotion: boolean,
+): boolean {
   if (!target) {
     return false;
   }
-  target.scrollIntoView(STRUCTURED_EXPLANATION_SCROLL_OPTIONS);
-  target.focus(STRUCTURED_EXPLANATION_FOCUS_OPTIONS);
+  target.scrollIntoView(
+    prefersReducedMotion
+      ? EXPLANATION_REDUCED_MOTION_SCROLL_OPTIONS
+      : EXPLANATION_SMOOTH_SCROLL_OPTIONS,
+  );
+  target.focus(EXPLANATION_FOCUS_OPTIONS);
   return true;
 }
 

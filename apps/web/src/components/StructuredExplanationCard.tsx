@@ -3,7 +3,7 @@ import { ProCard } from '@ant-design/pro-components';
 import { Alert, Button, Image, Skeleton, Tag, Typography } from 'antd';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import type { PublicStructuredQuestionExplanation } from '@xqq-study/shared';
-import { MotionList } from '../motion';
+import { MotionList, usePrefersReducedMotion } from '../motion';
 import {
   createStructuredExplanationDisplayModel,
   type StructuredExplanationDisplayModel,
@@ -102,6 +102,7 @@ function CoreConclusionSection({ displayModel }: { displayModel: StructuredExpla
 
 function TeachingVisualSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
   const [isVisualPreviewOpen, setIsVisualPreviewOpen] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const imageAlt = `第 ${displayModel.questionNumber} 题板书教学图：${displayModel.examPoint}`;
   const previewActionAriaLabel = `打开第 ${displayModel.questionNumber} 题板书教学图大图`;
 
@@ -115,7 +116,7 @@ function TeachingVisualSection({ displayModel }: { displayModel: StructuredExpla
               loading="lazy"
               placeholder={(
                 <div className="structuredExplanationVisualPlaceholder" aria-hidden="true">
-                  <Skeleton.Image active />
+                  <Skeleton.Image active={!prefersReducedMotion} />
                 </div>
               )}
               preview={{

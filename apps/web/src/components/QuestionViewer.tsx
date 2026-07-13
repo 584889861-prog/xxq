@@ -58,7 +58,7 @@ export function QuestionViewer({
   explanationLabel,
   answerPresentation = 'referencePanel',
   structuredExplanationPlacement = 'answer-panel',
-  structuredExplanationContainerRef,
+  explanationFocusTargetRef,
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
@@ -75,7 +75,7 @@ export function QuestionViewer({
   explanationLabel?: string;
   answerPresentation?: 'referencePanel' | 'optionHighlight';
   structuredExplanationPlacement?: 'side' | 'answer-panel';
-  structuredExplanationContainerRef?: Ref<HTMLDivElement>;
+  explanationFocusTargetRef?: Ref<HTMLDivElement>;
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
@@ -94,12 +94,14 @@ export function QuestionViewer({
     || displayMode === 'answerMasked'
     || displayMode === 'explanationMasked'
   );
-  const shouldShowSideStructuredExplanation = Boolean(
-    shouldShowAnswerBox
-    && shouldShowExplanationContent
-    && question.structuredExplanation
-    && structuredExplanationPlacement === 'side'
-  );
+  const explanationFocusTarget = resolveQuestionExplanationFocusTarget({
+    hasStructuredExplanation: Boolean(question.structuredExplanation),
+    shouldShowAnswerBox,
+    shouldShowExplanationContent,
+    structuredExplanationPlacement,
+  });
+  const shouldShowSideStructuredExplanation = explanationFocusTarget === 'structured';
+  const shouldShowSideFallbackExplanation = explanationFocusTarget === 'fallback';
   const questionMetaItems = [
     { key: 'number', label: '题号', children: <Tag color="default">#{question.questionNumber}</Tag> },
     { key: 'type', label: '题型', children: <Tag color="processing">{question.type}</Tag> },
@@ -152,13 +154,14 @@ export function QuestionViewer({
               explanationLabel={explanationLabel}
               hideAnswerSection={Boolean(answerOptionReview)}
               hideExplanationSection={shouldShowSideStructuredExplanation}
+              explanationFocusTargetRef={shouldShowSideFallbackExplanation ? explanationFocusTargetRef : undefined}
             />
           )}
         </div>
         {shouldShowSideStructuredExplanation && (
           <div
             className="structuredExplanationFocusTarget"
-            ref={structuredExplanationContainerRef}
+            ref={explanationFocusTargetRef}
             role="region"
             tabIndex={-1}
             aria-label="正式解析区域"
@@ -172,6 +175,28 @@ export function QuestionViewer({
       </div>
     </article>
   );
+}
+
+export function resolveQuestionExplanationFocusTarget({
+  hasStructuredExplanation,
+  shouldShowAnswerBox,
+  shouldShowExplanationContent,
+  structuredExplanationPlacement,
+}: {
+  hasStructuredExplanation: boolean;
+  shouldShowAnswerBox: boolean;
+  shouldShowExplanationContent: boolean;
+  structuredExplanationPlacement: 'side' | 'answer-panel';
+}): 'structured' | 'fallback' | null {
+  if (
+    structuredExplanationPlacement !== 'side'
+    || !shouldShowAnswerBox
+    || !shouldShowExplanationContent
+  ) {
+    return null;
+  }
+
+  return hasStructuredExplanation ? 'structured' : 'fallback';
 }
 
 export function stripQuestionStemTrailingMetadata(
@@ -254,6 +279,7 @@ export function QuestionAnswerPanel({
   explanationLabel = '答案解析',
   hideAnswerSection = false,
   hideExplanationSection = false,
+  explanationFocusTargetRef,
 }: {
   question: StudyQuestion;
   selectedAnswers?: string[];
@@ -264,6 +290,7 @@ export function QuestionAnswerPanel({
   explanationLabel?: string;
   hideAnswerSection?: boolean;
   hideExplanationSection?: boolean;
+  explanationFocusTargetRef?: Ref<HTMLDivElement>;
 }) {
   const explanationText = question.explanation?.trim() ?? '';
   const explanationHtml = question.explanationHtml?.trim() ?? '';
@@ -281,7 +308,7 @@ export function QuestionAnswerPanel({
         </div>
       )
     : <div className="maskedBlock">答案已遮挡</div>;
-  const explanationContent = showExplanation ? (
+  const revealedExplanationContent = (
     <>
       {hasStructuredExplanation ? (
         <StructuredExplanationCard explanation={question.structuredExplanation} isRevealed={showExplanation} />
@@ -302,9 +329,20 @@ export function QuestionAnswerPanel({
         />
       )}
     </>
-  ) : (
-    <div className="maskedBlock">解析已遮挡</div>
   );
+  const explanationContent = showExplanation
+    ? explanationFocusTargetRef ? (
+        <div
+          className="structuredExplanationFocusTarget fallbackExplanationFocusTarget"
+          ref={explanationFocusTargetRef}
+          role="region"
+          tabIndex={-1}
+          aria-label="题库解析区域"
+        >
+          {revealedExplanationContent}
+        </div>
+      ) : revealedExplanationContent
+    : <div className="maskedBlock">解析已遮挡</div>;
 
   const answerPanelItems = [
     hideAnswerSection ? null : { key: 'answer', label: '参考答案', children: answerContent },
