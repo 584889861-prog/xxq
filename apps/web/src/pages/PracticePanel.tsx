@@ -51,7 +51,6 @@ import { QUESTION_BANK_CONSTANTS } from '../constants';
 import { EmptyPanel } from '../components/EmptyPanel';
 import { AiResult } from '../components/AiResult';
 import { IconButton } from '../components/IconButton';
-import { Live2DStudyCompanion } from '../components/Live2DStudyCompanion';
 import { PageHeader } from '../components/PageHeader';
 import { ProgressPill } from '../components/ProgressPill';
 import { QuestionAnswerPanel, QuestionViewer } from '../components/QuestionViewer';
@@ -146,8 +145,6 @@ type PracticeStatusNotice = {
   source?: PracticeStatusNoticeSource;
   targetQuestionNumber?: number;
 };
-type Live2DPracticeFeedback = 'correct' | 'wrong' | 'idle';
-
 const INTERACTION_TYPE_LABELS: Record<InteractionType, string> = {
   notes: '笔记',
   feedback: '纠错',
@@ -334,8 +331,6 @@ export function PracticePanel({
   const [shouldShowMobileQuestionBar, setShouldShowMobileQuestionBar] = useState(false);
   const [mobileQuestionSheetPageIndex, setMobileQuestionSheetPageIndex] = useState(0);
   const [currentQuestionElapsedSeconds, setCurrentQuestionElapsedSeconds] = useState(0);
-  const [correctAnswerStreak, setCorrectAnswerStreak] = useState(0);
-  const [live2dPracticeFeedback, setLive2dPracticeFeedback] = useState<Live2DPracticeFeedback>('idle');
   const [practiceCelebrationKey, setPracticeCelebrationKey] = useState(0);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
@@ -394,8 +389,6 @@ export function PracticePanel({
     setIsMobilePracticeToolsOpen(false);
     setAnswerDetailLoadingQuestionId(null);
     setCurrentQuestionElapsedSeconds(0);
-    setCorrectAnswerStreak(0);
-    setLive2dPracticeFeedback('idle');
     setPracticeCelebrationKey(0);
     initialQuestionPositionedSessionIdRef.current = null;
     activeFilterSignatureRef.current = '';
@@ -923,17 +916,13 @@ export function PracticePanel({
         questionId: response.question.id,
         source: 'answer',
       });
-      setLive2dPracticeFeedback(response.result.isCorrect ? 'correct' : 'wrong');
       if (response.result.isCorrect) {
-        setCorrectAnswerStreak((currentStreak) => currentStreak + 1);
         if (practiceSettings.celebrationEffectsEnabled) {
           setPracticeCelebrationKey((currentKey) => currentKey + 1);
         }
         if (practiceSettings.successSoundEnabled) {
           playPracticeVictorySound();
         }
-      } else {
-        setCorrectAnswerStreak(0);
       }
       if (response.result.isCorrect && WRONG_QUEUE_REFRESH_MODES.has(practiceState.session.mode as PracticeMode)) {
         await refreshCurrentPracticeQueue(WRONG_QUEUE_ANSWER_REFRESH_MESSAGE, {
@@ -1840,13 +1829,6 @@ export function PracticePanel({
       <Spin fullscreen spinning={isAiLoading} tip="AI 生成中" />
       <Spin fullscreen spinning={isRefreshingPracticeQueue} tip="正在刷新练习队列" />
       <PracticeCelebrationEffect celebrationKey={practiceCelebrationKey} />
-      <Live2DStudyCompanion
-        enabled={practiceSettings.live2dCompanionEnabled}
-        isActive={Boolean(currentQuestion)}
-        answeredCount={answeredInCurrentGroupCount}
-        correctStreak={correctAnswerStreak}
-        lastFeedback={live2dPracticeFeedback}
-      />
       <PageHeader
         title={practiceState.title}
         subtitle={`题号 #${displayQuestion.questionNumber} · 位置 ${currentDisplayPosition || currentIndex + 1}/${displayTotalCount || practiceState.questions.length}`}
@@ -3135,16 +3117,9 @@ function PracticeSettingsPanel({
           <section className="practiceSettingsModalSection">
             <div className="practiceSettingsSectionHeader">
               <strong>正向反馈</strong>
-              <span>让答题过程更轻一点，保留陪伴、庆祝和提示音。</span>
+              <span>让答题过程更轻一点，保留庆祝和提示音。</span>
             </div>
             <div className="practiceSwitchGrid practiceRewardSwitchGrid">
-              <label>
-                <span>看板娘鼓励</span>
-                <Switch
-                  checked={practiceSettings.live2dCompanionEnabled}
-                  onChange={(checked) => onSettingChange('live2dCompanionEnabled', checked)}
-                />
-              </label>
               <label>
                 <span>答对烟花</span>
                 <Switch

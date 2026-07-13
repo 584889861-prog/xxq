@@ -8,6 +8,17 @@ const practicePanelPath = resolve(dirname(fileURLToPath(import.meta.url)), 'Prac
 const questionViewerPath = resolve(dirname(fileURLToPath(import.meta.url)), '../components/QuestionViewer.tsx');
 
 describe('PracticePanel source contracts', () => {
+  it('does not import or mount the study companion while keeping practice progress', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source.toLowerCase()).not.toContain('live2d');
+    expect(source).not.toContain('看板娘');
+    expect(source).not.toContain('陪伴');
+    expect(source).not.toContain('correctAnswerStreak');
+    expect(source).toContain('const answeredInCurrentGroupCount =');
+    expect(source).toContain('answeredCount={answeredInCurrentGroupCount}');
+  });
+
   it('separates formal explanations from AI supplemental content without write-back', () => {
     const explainPresentation = createPracticeAiPresentation('explain');
 
