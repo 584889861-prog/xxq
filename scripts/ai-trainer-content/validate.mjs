@@ -19,6 +19,23 @@ const STAGE_ORDER = new Map([
   ['review', 2],
   ['content', 3],
 ]);
+const MINIMUM_QUESTION_NUMBER = 1;
+const MAXIMUM_QUESTION_NUMBER = 500;
+const REQUIRED_QUALITY_GATE_IDS = [
+  'inputHashMatches',
+  'questionNumberMatches',
+  'agentIdentitySeparated',
+  'optionCoverageComplete',
+  'terminologyComplete',
+  'evidenceTraceable',
+  'evidenceSupportsClaims',
+  'visualConceptBound',
+  'visualAssetIntegrity',
+  'visualSemanticsAccurate',
+  'answerRepresentationsConsistent',
+  'correctionAuditComplete',
+  'noUnsafeContent',
+];
 const DOCUMENT_SCHEMAS = new Map([
   ['analysisDocument', 'analysis'],
   ['independentAnswerDocument', 'reviewer-independent-answer'],
@@ -252,6 +269,11 @@ function validateQuestionInput(questionInput, questionNumber, issues) {
     addIssue(issues, 'MISSING_QUESTION_INPUT', questionNumber, 'questionInput', '缺少不可变题目输入。');
     return null;
   }
+  if (!Number.isInteger(questionInput.questionNumber)
+    || questionInput.questionNumber < MINIMUM_QUESTION_NUMBER
+    || questionInput.questionNumber > MAXIMUM_QUESTION_NUMBER) {
+    addIssue(issues, 'INVALID_QUESTION_NUMBER', questionNumber, 'questionInput.questionNumber', '输入题号必须是 1 到 500 的整数。');
+  }
   let computedInputContentHash;
   try {
     computedInputContentHash = computeInputContentHash(questionInput);
@@ -276,6 +298,75 @@ function validateQuestionInput(questionInput, questionNumber, issues) {
     }
   }
   return { computedInputContentHash, optionKeys };
+}
+
+function validateAnswerOptionSet(answer, optionKeys, questionNumber, fileField, issues, { nullable = true } = {}) {
+  if (answer === null && nullable) return;
+  if (typeof answer !== 'string' || answer.length === 0) {
+    addIssue(issues, 'INVALID_ANSWER_OPTION_SET', questionNumber, fileField, '答案必须由原选项键组成。');
+    return;
+  }
+  const answerKeys = [...answer];
+  const uniqueAnswerKeys = new Set(answerKeys);
+  const canonicalAnswer = optionKeys.filter((optionKey) => uniqueAnswerKeys.has(optionKey)).join('');
+  if (uniqueAnswerKeys.size !== answerKeys.length
+    || answerKeys.some((answerKey) => !optionKeys.includes(answerKey))
+    || canonicalAnswer !== answer) {
+    addIssue(issues, 'INVALID_ANSWER_OPTION_SET', questionNumber, fileField, '答案含未知或重复选项，或未按原选项顺序规范。');
+  }
+}
+
+function validateAllAnswerOptionSets({
+  questionInput,
+  analysisDocument,
+  independentAnswerDocument,
+  reviewDocument,
+  adjudicationDocument,
+  contentDocument,
+  compiledQuestion,
+  optionKeys,
+  questionNumber,
+  issues,
+}) {
+  const answerFields = [
+    [questionInput?.sourceAnswer, 'questionInput.sourceAnswer', false],
+    [analysisDocument?.answerDecision?.originalAnswer, 'analysisDocument.answerDecision.originalAnswer', false],
+    [analysisDocument?.answerDecision?.proposedAnswer, 'analysisDocument.answerDecision.proposedAnswer', true],
+    [analysisDocument?.answerDecision?.gradingAnswer, 'analysisDocument.answerDecision.gradingAnswer', true],
+    [analysisDocument?.answerDecision?.correction?.originalAnswer, 'analysisDocument.answerDecision.correction.originalAnswer', false],
+    [analysisDocument?.answerDecision?.correction?.newAnswer, 'analysisDocument.answerDecision.correction.newAnswer', true],
+    [independentAnswerDocument?.independentAnswer, 'independentAnswerDocument.independentAnswer', true],
+    [reviewDocument?.independentAnswer, 'reviewDocument.independentAnswer', true],
+    [reviewDocument?.authorProposedAnswer, 'reviewDocument.authorProposedAnswer', true],
+    [reviewDocument?.verdict?.gradingAnswer, 'reviewDocument.verdict.gradingAnswer', true],
+    [adjudicationDocument?.decision?.originalAnswer, 'adjudicationDocument.decision.originalAnswer', false],
+    [adjudicationDocument?.decision?.finalAnswer, 'adjudicationDocument.decision.finalAnswer', true],
+    [adjudicationDocument?.decision?.gradingAnswer, 'adjudicationDocument.decision.gradingAnswer', true],
+    [adjudicationDocument?.decision?.correction?.originalAnswer, 'adjudicationDocument.decision.correction.originalAnswer', false],
+    [adjudicationDocument?.decision?.correction?.newAnswer, 'adjudicationDocument.decision.correction.newAnswer', true],
+    [contentDocument?.originalAnswer, 'contentDocument.originalAnswer', false],
+    [contentDocument?.authorAnswer, 'contentDocument.authorAnswer', true],
+    [contentDocument?.reviewerAnswer, 'contentDocument.reviewerAnswer', true],
+    [contentDocument?.finalAnswer, 'contentDocument.finalAnswer', true],
+    [contentDocument?.gradingAnswer, 'contentDocument.gradingAnswer', true],
+    [contentDocument?.correction?.originalAnswer, 'contentDocument.correction.originalAnswer', false],
+    [contentDocument?.correction?.newAnswer, 'contentDocument.correction.newAnswer', true],
+    [compiledQuestion?.referenceAnswer, 'compiledQuestion.referenceAnswer', true],
+  ];
+  for (const [answer, fileField, nullable] of answerFields) {
+    if (answer !== undefined) {
+      validateAnswerOptionSet(answer, optionKeys, questionNumber, fileField, issues, { nullable });
+    }
+  }
+  for (const [competingAnswerIndex, competingAnswer] of (adjudicationDocument?.competingAnswers ?? []).entries()) {
+    validateAnswerOptionSet(
+      competingAnswer?.answer,
+      optionKeys,
+      questionNumber,
+      `adjudicationDocument.competingAnswers[${competingAnswerIndex}].answer`,
+      issues,
+    );
+  }
 }
 
 function validateDocumentIdentity(document, documentField, questionNumber, expectedInputHash, issues) {
@@ -746,8 +837,38 @@ function validateContentProjection(analysisDocument, reviewDocument, contentDocu
   }
 }
 
+function validatePublicationGates(reviewDocument, adjudicationDocument, contentDocument, questionNumber, issues) {
+  if (!isRecord(contentDocument) || !isRecord(reviewDocument)) return;
+  if (!Array.isArray(reviewDocument.findings)
+    || reviewDocument.findings.some((finding) => ['critical', 'important'].includes(finding?.severity))) {
+    addIssue(issues, 'UNRESOLVED_REVIEW_FINDING', questionNumber, 'reviewDocument.findings', '正式发布前必须关闭全部严重或重要复核问题。');
+  }
+  if (!isRecord(reviewDocument.qualityGates)
+    || REQUIRED_QUALITY_GATE_IDS.some((qualityGateId) => reviewDocument.qualityGates[qualityGateId]?.passed !== true)) {
+    addIssue(issues, 'UNRESOLVED_QUALITY_GATE', questionNumber, 'reviewDocument.qualityGates', '正式发布前全部必要质量门禁必须通过。');
+  }
+  if (!isRecord(adjudicationDocument)) return;
+  const adjudicationGates = adjudicationDocument.adjudicationGates;
+  const isAmbiguousDecision = adjudicationDocument.decision?.status === 'ambiguous';
+  const commonGatesPass = adjudicationGates?.agentIdentitySeparated === true
+    && adjudicationGates?.correctionAuditComplete === true;
+  const decisionSpecificGatesPass = isAmbiguousDecision
+    ? adjudicationGates?.questionHasUniqueAnswer === false
+    : adjudicationGates?.evidenceSufficient === true
+      && adjudicationGates?.questionHasUniqueAnswer === true;
+  if (!commonGatesPass || !decisionSpecificGatesPass) {
+    addIssue(issues, 'INVALID_ADJUDICATION_GATES', questionNumber, 'adjudicationDocument.adjudicationGates', '非疑义裁决必须通过全部门禁；疑义裁决必须明确答案不唯一并完成身份与纠错审计。');
+  }
+}
+
 function validateCompiledAnswerRepresentations(compiledQuestion, finalAnswer, optionKeys, questionNumber, issues) {
-  if (!isRecord(compiledQuestion) || finalAnswer === null) return;
+  if (finalAnswer === null) {
+    if (compiledQuestion !== undefined) {
+      addIssue(issues, 'AMBIGUOUS_COMPILED_CONTENT_PRESENT', questionNumber, 'compiledQuestion', '最终答案为空的疑义题不得生成编译答案记录。');
+    }
+    return;
+  }
+  if (!isRecord(compiledQuestion)) return;
   const expectedAnswerText = `参考答案：${finalAnswer}`;
   const compiledOptions = Array.isArray(compiledQuestion.options) ? compiledQuestion.options : [];
   const representationsMatch = compiledQuestion.referenceAnswer === finalAnswer
@@ -877,6 +998,27 @@ export function validateQuestionContent({
     questionNumber,
     issues,
   );
+  validateAllAnswerOptionSets({
+    questionInput,
+    analysisDocument,
+    independentAnswerDocument: stageDocuments.independentAnswerDocument,
+    reviewDocument: stageDocuments.reviewDocument,
+    adjudicationDocument: stageDocuments.adjudicationDocument,
+    contentDocument: stageDocuments.contentDocument,
+    compiledQuestion: includesContentDocument ? compiledQuestion : undefined,
+    optionKeys: inputValidation?.optionKeys ?? [],
+    questionNumber,
+    issues,
+  });
+  if (includesContentDocument) {
+    validatePublicationGates(
+      stageDocuments.reviewDocument,
+      stageDocuments.adjudicationDocument,
+      stageDocuments.contentDocument,
+      questionNumber,
+      issues,
+    );
+  }
   validateCompiledAnswerRepresentations(
     includesContentDocument ? compiledQuestion : undefined,
     stageDocuments.contentDocument?.finalAnswer,
@@ -893,10 +1035,67 @@ function extractQuestionNumber(questionItem) {
     ?? null;
 }
 
+function createAssetContentReuseTracker() {
+  return {
+    declaredHashes: new Map(),
+    actualHashes: new Map(),
+  };
+}
+
+function registerAssetHashReuse(hashMap, sha256, questionNumber, issues, issueCode, fileField) {
+  if (typeof sha256 !== 'string') return;
+  const previousQuestionNumber = hashMap.get(sha256);
+  if (previousQuestionNumber !== undefined && previousQuestionNumber !== questionNumber) {
+    addIssue(issues, issueCode, questionNumber, fileField, '不同题号不得复用相同教学图片内容。');
+  } else if (previousQuestionNumber === undefined) {
+    hashMap.set(sha256, questionNumber);
+  }
+}
+
+function registerAssetContentReuse({
+  tracker,
+  declaredSha256,
+  relativePath,
+  pathKind,
+  questionItem,
+  questionNumber,
+  issues,
+  issueCode,
+  fileField,
+}) {
+  registerAssetHashReuse(
+    tracker.declaredHashes,
+    declaredSha256,
+    questionNumber,
+    issues,
+    issueCode,
+    fileField,
+  );
+  if (questionItem.requireAssets === false || typeof relativePath !== 'string') return;
+  const fileInspection = verifyRepositoryFile({
+    projectRoot: questionItem.projectRoot ?? DEFAULT_PROJECT_ROOT,
+    relativePath,
+    pathKind,
+    questionNumber,
+  });
+  if (fileInspection.valid) {
+    registerAssetHashReuse(
+      tracker.actualHashes,
+      fileInspection.sha256,
+      questionNumber,
+      issues,
+      issueCode,
+      fileField,
+    );
+  }
+}
+
 function addReuseIssues(questionItems, issues) {
   const usageByEvidencePath = new Map();
   const usageByPublishedImage = new Map();
   const usageBySourceImage = new Map();
+  const publishedContentReuse = createAssetContentReuseTracker();
+  const sourceContentReuse = createAssetContentReuseTracker();
   for (const questionItem of questionItems) {
     const questionNumber = extractQuestionNumber(questionItem);
     for (const evidence of questionItem?.analysisDocument?.evidence ?? []) {
@@ -922,6 +1121,41 @@ function addReuseIssues(questionItems, issues) {
       } else {
         usageMap.set(assetPath, questionNumber);
       }
+    }
+    registerAssetContentReuse({
+      tracker: publishedContentReuse,
+      declaredSha256: visualExplanation?.publishedWebpSha256,
+      relativePath: visualExplanation?.publishedWebpPath,
+      pathKind: 'published-image',
+      questionItem,
+      questionNumber,
+      issues,
+      issueCode: 'CROSS_QUESTION_PUBLISHED_IMAGE_CONTENT_REUSE',
+      fileField: 'analysisDocument.visualExplanation.publishedWebpPath',
+    });
+    for (const [sourcePath, sourceSha256, fileField] of [
+      [
+        visualExplanation?.generatedSource?.sourceAssetPath,
+        visualExplanation?.generatedSource?.sourceAssetSha256,
+        'analysisDocument.visualExplanation.generatedSource.sourceAssetPath',
+      ],
+      [
+        visualExplanation?.coursewareSource?.cropSourcePath,
+        visualExplanation?.coursewareSource?.cropSourceSha256,
+        'analysisDocument.visualExplanation.coursewareSource.cropSourcePath',
+      ],
+    ]) {
+      registerAssetContentReuse({
+        tracker: sourceContentReuse,
+        declaredSha256: sourceSha256,
+        relativePath: sourcePath,
+        pathKind: 'source-image',
+        questionItem,
+        questionNumber,
+        issues,
+        issueCode: 'CROSS_QUESTION_SOURCE_IMAGE_CONTENT_REUSE',
+        fileField,
+      });
     }
   }
 }

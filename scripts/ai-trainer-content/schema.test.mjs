@@ -235,9 +235,6 @@ function validateArray(schema, value, path, rootSchema, schemaRegistry, issues) 
   if (schema.maxItems !== undefined && value.length > schema.maxItems) {
     issues.push(`${path}: more than ${schema.maxItems} items`);
   }
-  if (schema.maxItems !== undefined && value.length > schema.maxItems) {
-    issues.push(`${path}: more than ${schema.maxItems} items`);
-  }
   if (schema.uniqueItems) {
     const uniqueItemCount = new Set(value.map((item) => JSON.stringify(item))).size;
     if (uniqueItemCount !== value.length) {

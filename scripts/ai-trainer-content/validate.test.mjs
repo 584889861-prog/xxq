@@ -221,6 +221,101 @@ function makeAdjudication(validationInput, decision) {
   };
 }
 
+function attachApprovedAdjudication(validationInput) {
+  validationInput.adjudicationDocument = makeAdjudication(validationInput, {
+    status: 'approved',
+    originalAnswer: 'B',
+    finalAnswer: 'B',
+    gradingAnswer: 'B',
+    correction: {
+      required: false,
+      originalAnswer: 'B',
+      newAnswer: 'B',
+      reason: null,
+      evidenceIds: [],
+    },
+    rationale: '第三方核对后确认原答案 B。',
+  });
+  validationInput.contentDocument.adjudicatorAgent = 'adjudicator:fixture-charlie';
+  recomputeWorkflowHashes(validationInput);
+  return validationInput;
+}
+
+function setConsistentAnswer(validationInput, answer) {
+  validationInput.questionInput.sourceAnswer = answer;
+  validationInput.questionInput.inputContentHash = computeInputContentHash(validationInput.questionInput);
+  validationInput.analysisDocument.inputContentHash = validationInput.questionInput.inputContentHash;
+  Object.assign(validationInput.analysisDocument.answerDecision, {
+    originalAnswer: answer,
+    proposedAnswer: answer,
+    gradingAnswer: answer,
+    status: 'confirmed',
+    correction: {
+      required: false,
+      originalAnswer: answer,
+      newAnswer: answer,
+      reason: null,
+      evidenceIds: [],
+    },
+  });
+  validationInput.independentAnswerDocument.inputContentHash = validationInput.questionInput.inputContentHash;
+  validationInput.independentAnswerDocument.independentAnswer = answer;
+  Object.assign(validationInput.reviewDocument, {
+    inputContentHash: validationInput.questionInput.inputContentHash,
+    independentAnswer: answer,
+    authorProposedAnswer: answer,
+    answerComparison: 'agrees',
+    verdict: {
+      status: 'approved',
+      gradingAnswer: answer,
+      reason: '盲审与作者答案一致。',
+      requiredActions: [],
+    },
+  });
+  Object.assign(validationInput.contentDocument, {
+    inputContentHash: validationInput.questionInput.inputContentHash,
+    originalAnswer: answer,
+    authorAnswer: answer,
+    reviewerAnswer: answer,
+    finalAnswer: answer,
+    gradingAnswer: answer,
+    correction: {
+      required: false,
+      originalAnswer: answer,
+      newAnswer: answer,
+      reason: null,
+      evidenceIds: [],
+    },
+  });
+  recomputeWorkflowHashes(validationInput);
+  return validationInput;
+}
+
+async function createSecondQuestionWithSameAssetBytes(firstQuestion) {
+  const secondQuestion = clone(firstQuestion);
+  secondQuestion.projectRoot = firstQuestion.projectRoot;
+  secondQuestion.sourceCatalog = firstQuestion.sourceCatalog;
+  secondQuestion.questionInput.questionNumber = 2;
+  secondQuestion.analysisDocument.questionNumber = 2;
+  secondQuestion.analysisDocument.evidence[0].evidenceId = 'q002-evidence-01';
+  secondQuestion.analysisDocument.evidence[0].localRelativePath = 'data/ai-trainer-content/questions/q002/evidence/page-007.png';
+  secondQuestion.analysisDocument.visualExplanation.generatedSource.promptRelativePath = 'data/ai-trainer-content/questions/q002/visuals/prompt-v1.txt';
+  secondQuestion.analysisDocument.visualExplanation.generatedSource.sourceAssetPath = 'data/ai-trainer-content/questions/q002/visuals/teaching-source.png';
+  secondQuestion.analysisDocument.visualExplanation.publishedWebpPath = 'data/raw/images/ai-trainer-q002-teaching.webp';
+  const secondQuestionFiles = new Map([
+    ['data/ai-trainer-content/questions/q002/evidence/page-007.png', TINY_PNG],
+    ['data/ai-trainer-content/questions/q002/visuals/prompt-v1.txt', Buffer.from(PROMPT_TEXT, 'utf8')],
+    ['data/ai-trainer-content/questions/q002/visuals/teaching-source.png', TINY_PNG],
+    ['data/raw/images/ai-trainer-q002-teaching.webp', TINY_WEBP],
+  ]);
+  for (const [relativePath, fileBuffer] of secondQuestionFiles) {
+    const absolutePath = path.join(secondQuestion.projectRoot, ...relativePath.split('/'));
+    await mkdir(path.dirname(absolutePath), { recursive: true });
+    await writeFile(absolutePath, fileBuffer);
+  }
+  return secondQuestion;
+}
+
 test('accepts the fully materialized q001 package with real tiny PNG, WebP, prompt, and hashes', async () => {
   const validationInput = await createValidFixture();
   assert.deepEqual(validateQuestionContent({ ...validationInput, stage: 'content' }), []);
@@ -547,6 +642,146 @@ test('accepts adjudicated ambiguity only with all grading answers null', async (
   ambiguousInput.contentDocument.gradingAnswer = 'B';
   assert.ok(validateQuestionContent({ ...ambiguousInput, stage: 'content' })
     .some((issue) => ['AMBIGUOUS_QUESTION_GRADED', 'SCHEMA_VIOLATION'].includes(issue.code)));
+});
+
+test('rejects unknown, duplicate, and non-canonical option sets in every answer-bearing stage', async (testContext) => {
+  const canonicalMultiAnswerInput = setConsistentAnswer(await createValidFixture(), 'AC');
+  const canonicalCompiledQuestion = {
+    referenceAnswer: 'AC',
+    answerText: '参考答案：AC',
+    answerHtml: '<p>参考答案：AC</p>',
+    options: canonicalMultiAnswerInput.questionInput.options.map((option) => ({
+      ...option,
+      isReference: ['A', 'C'].includes(option.key),
+    })),
+  };
+  assert.deepEqual(validateQuestionContent({
+    ...canonicalMultiAnswerInput,
+    stage: 'content',
+    compiledQuestion: canonicalCompiledQuestion,
+  }), []);
+
+  const answerProbes = [
+    ['author proposed unknown', 'analysis', (input) => { input.analysisDocument.answerDecision.proposedAnswer = 'Z'; }],
+    ['author grading duplicate', 'analysis', (input) => { input.analysisDocument.answerDecision.gradingAnswer = 'BB'; }],
+    ['blind answer unknown', 'review', (input) => { input.independentAnswerDocument.independentAnswer = 'Z'; }],
+    ['review grading unknown', 'review', (input) => { input.reviewDocument.verdict.gradingAnswer = 'Z'; }],
+    ['adjudication final unknown', 'content', (input) => { attachApprovedAdjudication(input).adjudicationDocument.decision.finalAnswer = 'Z'; }],
+    ['adjudication grading duplicate', 'content', (input) => { attachApprovedAdjudication(input).adjudicationDocument.decision.gradingAnswer = 'BB'; }],
+    ['content final unknown', 'content', (input) => { input.contentDocument.finalAnswer = 'Z'; }],
+    ['content grading duplicate', 'content', (input) => { input.contentDocument.gradingAnswer = 'BB'; }],
+    ['compiled reference unknown', 'content', (input) => {
+      input.compiledQuestion = {
+        referenceAnswer: 'Z',
+        answerText: '参考答案：Z',
+        answerHtml: '<p>参考答案：Z</p>',
+        options: input.questionInput.options.map((option) => ({ ...option, isReference: false })),
+      };
+    }],
+    ['source answer non-canonical order', 'analysis', (input) => {
+      input.questionInput.sourceAnswer = 'BA';
+      input.questionInput.inputContentHash = computeInputContentHash(input.questionInput);
+      input.analysisDocument.inputContentHash = input.questionInput.inputContentHash;
+    }],
+  ];
+  for (const [name, stage, mutate] of answerProbes) {
+    await testContext.test(name, async () => {
+      const input = await createValidFixture();
+      mutate(input);
+      const issues = validateQuestionContent({ ...input, stage, compiledQuestion: input.compiledQuestion });
+      assert.ok(issues.some((issue) => issue.code === 'INVALID_ANSWER_OPTION_SET'), JSON.stringify(issues));
+    });
+  }
+});
+
+test('rejects any compiled answer residue when finalAnswer is null', async () => {
+  const input = await createValidFixture();
+  input.contentDocument.finalAnswer = null;
+  input.contentDocument.gradingAnswer = null;
+  const compiledQuestion = {
+    referenceAnswer: 'B',
+    answerText: '参考答案：B',
+    answerHtml: '<p>参考答案：B</p>',
+    options: input.questionInput.options.map((option) => ({ ...option, isReference: option.key === 'B' })),
+  };
+  const issues = validateQuestionContent({ ...input, stage: 'content', compiledQuestion });
+  assert.ok(issues.some((issue) => issue.code === 'AMBIGUOUS_COMPILED_CONTENT_PRESENT'));
+});
+
+test('adjudication cannot publish unresolved important review findings or failed gates', async () => {
+  const input = attachApprovedAdjudication(await createValidFixture());
+  input.reviewDocument.findings = [{
+    severity: 'important',
+    code: 'EVIDENCE_GAP',
+    message: '关键证据仍缺失。',
+    requiredAction: '补齐证据后重新复核。',
+  }];
+  input.reviewDocument.qualityGates.evidenceSupportsClaims.passed = false;
+  input.contentDocument.qualityGates = clone(input.reviewDocument.qualityGates);
+  input.adjudicationDocument.adjudicationGates.evidenceSufficient = false;
+  recomputeWorkflowHashes(input);
+
+  const issues = validateQuestionContent({ ...input, stage: 'content' });
+  assert.ok(issues.some((issue) => issue.code === 'UNRESOLVED_REVIEW_FINDING'));
+  assert.ok(issues.some((issue) => issue.code === 'UNRESOLVED_QUALITY_GATE'));
+  assert.ok(issues.some((issue) => issue.code === 'INVALID_ADJUDICATION_GATES'));
+});
+
+test('collection rejects equal generated and published image bytes under different valid question paths', async () => {
+  const firstQuestion = await createValidFixture();
+  const secondQuestion = await createSecondQuestionWithSameAssetBytes(firstQuestion);
+  secondQuestion.analysisDocument.visualExplanation.publishedWebpSha256 = ZERO_HASH;
+  const report = validateQuestionCollection({
+    stage: 'analysis',
+    questionItems: [firstQuestion, secondQuestion],
+    expectedQuestionNumbers: [1, 2],
+  });
+  assert.ok(report.issues.some((issue) => issue.code === 'ASSET_HASH_MISMATCH'));
+  assert.ok(report.issues.some((issue) => issue.code === 'CROSS_QUESTION_SOURCE_IMAGE_CONTENT_REUSE'));
+  assert.ok(report.issues.some((issue) => issue.code === 'CROSS_QUESTION_PUBLISHED_IMAGE_CONTENT_REUSE'));
+  assert.equal(report.issues.some((issue) => issue.code === 'CROSS_QUESTION_SOURCE_URL_REUSE'), false);
+});
+
+test('requires questionInput.questionNumber in range and immutable across every workflow stage', async () => {
+  for (const invalidQuestionNumber of [undefined, 0, 501]) {
+    const input = await createValidFixture();
+    if (invalidQuestionNumber === undefined) delete input.questionInput.questionNumber;
+    else input.questionInput.questionNumber = invalidQuestionNumber;
+    assert.ok(validateQuestionContent({ ...input, stage: 'analysis' })
+      .some((issue) => issue.code === 'INVALID_QUESTION_NUMBER'));
+  }
+
+  const input = attachApprovedAdjudication(await createValidFixture());
+  for (const documentField of [
+    'analysisDocument',
+    'independentAnswerDocument',
+    'reviewDocument',
+    'adjudicationDocument',
+    'contentDocument',
+  ]) {
+    const probe = clone(input);
+    probe[documentField].questionNumber = 2;
+    assert.ok(validateQuestionContent({ ...probe, stage: 'content' })
+      .some((issue) => issue.code === 'QUESTION_NUMBER_MISMATCH'), documentField);
+  }
+});
+
+test('collection numbering remains linear for the full 500-question scope', () => {
+  const questionItems = Array.from({ length: 500 }, (_, questionIndex) => ({
+    questionInput: { questionNumber: questionIndex + 1 },
+  }));
+  const expectedQuestionNumbers = questionItems.map((item) => item.questionInput.questionNumber);
+  const startedAt = performance.now();
+  const report = validateQuestionCollection({
+    stage: 'analysis',
+    questionItems,
+    expectedQuestionNumbers,
+    expectedCount: 500,
+    validateItems: false,
+  });
+  const elapsedMilliseconds = performance.now() - startedAt;
+  assert.equal(report.valid, true);
+  assert.ok(elapsedMilliseconds < 1_000, `500-question collection took ${elapsedMilliseconds}ms`);
 });
 
 test('collection rejects cross-question evidence and images but permits a shared official source URL', async () => {
