@@ -35,6 +35,13 @@ describe('PracticePanel source contracts', () => {
     expect(questionViewerSource).toContain('可生成 AI 补充讲解');
   });
 
+  it('uses one responsive structured explanation placement without duplicate rendering', () => {
+    const source = readFileSync(practicePanelPath, 'utf8');
+
+    expect(source).toContain("structuredExplanationPlacement={isMobile ? 'answer-panel' : 'side'}");
+    expect(source.match(/<StructuredExplanationCard/gu) ?? []).toHaveLength(0);
+  });
+
   it('keeps chapter, type and difficulty filters independent', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 

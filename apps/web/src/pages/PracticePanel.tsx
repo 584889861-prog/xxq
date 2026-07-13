@@ -223,6 +223,7 @@ const QUESTION_SWIPE_MAX_VERTICAL_DISTANCE_PX = 96;
 const QUESTION_SWIPE_DIRECTION_RATIO = 1.35;
 const MOBILE_ACTION_VISIBILITY_BOTTOM_GUTTER_PX = 84;
 const MOBILE_QUESTION_BAR_ACTIVATION_OFFSET_PX = 72;
+const MOBILE_ANSWER_SHEET_HEIGHT = '86vh';
 const MOBILE_QUESTION_SHEET_PAGE_SIZE = 120;
 const QUESTION_NUMBER_INPUT_MAX = QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
 const PRACTICE_VIEWPORT_SCROLL_RESET_POSITION = 0;
@@ -1921,7 +1922,7 @@ export function PracticePanel({
             selectedAnswers={displaySelectedAnswers}
             answered={shouldDisableAnswerControl}
             showMeta={false}
-            showAnswerPanel={shouldShowViewerAnswer}
+            showAnswerPanel={shouldShowViewerAnswer && !isMobile}
             displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
             revealAnswer={shouldRevealAnswer}
             revealExplanation={shouldRevealExplanation}
@@ -1932,6 +1933,7 @@ export function PracticePanel({
               shouldRevealExplanation,
             })}
             answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
+            structuredExplanationPlacement={isMobile ? 'answer-panel' : 'side'}
             explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
             emptyExplanationAction={(
               <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
@@ -2303,7 +2305,7 @@ export function PracticePanel({
         className="mobileAnswerSheet"
         title="答案与解析"
         placement="bottom"
-        height="54vh"
+        height={MOBILE_ANSWER_SHEET_HEIGHT}
         open={isAnswerDrawerOpen}
         onClose={() => setIsAnswerDrawerOpen(false)}
         footer={(

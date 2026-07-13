@@ -8,6 +8,14 @@ import { stripQuestionStemTrailingMetadata } from './QuestionViewer';
 const questionViewerPath = resolve(dirname(fileURLToPath(import.meta.url)), 'QuestionViewer.tsx');
 
 describe('QuestionViewer source contracts', () => {
+  it('gates structured explanations behind the explanation reveal state', () => {
+    const source = readFileSync(questionViewerPath, 'utf8');
+
+    expect(source).toContain('isRevealed={shouldShowExplanationContent}');
+    expect(source).toContain("structuredExplanationPlacement = 'answer-panel'");
+    expect(source).toContain("structuredExplanationPlacement === 'side'");
+  });
+
   it('uses one controlled image preview configuration for inline and gallery images', () => {
     const source = readFileSync(questionViewerPath, 'utf8');
 

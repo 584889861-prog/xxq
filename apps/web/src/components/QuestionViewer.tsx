@@ -5,6 +5,7 @@ import type { QuestionImage, StudyQuestion } from '../api/client';
 import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
 import type { MemorizeDisplayMode } from '../types';
+import { StructuredExplanationCard } from './StructuredExplanationCard';
 import {
   createAnswerOptionReview,
   createQuestionAnswerKeyPointItems,
@@ -56,6 +57,7 @@ export function QuestionViewer({
   emptyExplanationAction,
   explanationLabel,
   answerPresentation = 'referencePanel',
+  structuredExplanationPlacement = 'answer-panel',
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
@@ -71,6 +73,7 @@ export function QuestionViewer({
   emptyExplanationAction?: ReactNode;
   explanationLabel?: string;
   answerPresentation?: 'referencePanel' | 'optionHighlight';
+  structuredExplanationPlacement?: 'side' | 'answer-panel';
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
@@ -89,6 +92,12 @@ export function QuestionViewer({
     || displayMode === 'answerMasked'
     || displayMode === 'explanationMasked'
   );
+  const shouldShowSideStructuredExplanation = Boolean(
+    shouldShowAnswerBox
+    && shouldShowExplanationContent
+    && question.structuredExplanation
+    && structuredExplanationPlacement === 'side'
+  );
   const questionMetaItems = [
     { key: 'number', label: '题号', children: <Tag color="default">#{question.questionNumber}</Tag> },
     { key: 'type', label: '题型', children: <Tag color="processing">{question.type}</Tag> },
@@ -98,48 +107,59 @@ export function QuestionViewer({
 
   return (
     <article className="questionPanel">
-      {showMeta && <Descriptions className="questionMeta" size="small" column={QUESTION_META_COLUMN} items={questionMetaItems} />}
-      {shouldShowQuestionContent ? (
-        <HtmlContentWithImages
-          className="questionText"
-          html={questionStemHtml}
-          images={question.images.filter((image) => image.field === 'questionHtml')}
-        />
-      ) : (
-        <div className="reversePrompt">
-          <span>参考答案</span>
-          <strong>{referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</strong>
-          <ReferenceAnswerOptionList summaries={referenceAnswerOptionSummaries} />
+      <div className={shouldShowSideStructuredExplanation ? 'questionLearningLayout hasStructuredExplanation' : 'questionLearningLayout'}>
+        <div className="questionInteractionColumn">
+          {showMeta && <Descriptions className="questionMeta" size="small" column={QUESTION_META_COLUMN} items={questionMetaItems} />}
+          {shouldShowQuestionContent ? (
+            <HtmlContentWithImages
+              className="questionText"
+              html={questionStemHtml}
+              images={question.images.filter((image) => image.field === 'questionHtml')}
+            />
+          ) : (
+            <div className="reversePrompt">
+              <span>参考答案</span>
+              <strong>{referenceAnswer || EMPTY_SELECTED_ANSWER_LABEL}</strong>
+              <ReferenceAnswerOptionList summaries={referenceAnswerOptionSummaries} />
+            </div>
+          )}
+          {revealOptions ? (
+            <AnswerControl
+              question={question}
+              selectedAnswers={selectedAnswers}
+              disabled={answered}
+              answerOptionReview={answerOptionReview}
+              onChange={onSelectedAnswersChange}
+            />
+          ) : (
+            <div className="maskedBlock">选项已遮挡</div>
+          )}
+          {visibleQuestionTags.length > 0 && (
+            <div className="tagLine">
+              {visibleQuestionTags.map((tag) => <em key={tag}>{tag}</em>)}
+            </div>
+          )}
+          {shouldShowAnswerBox && (
+            <QuestionAnswerPanel
+              question={question}
+              selectedAnswers={selectedAnswers}
+              showAnswer={shouldShowAnswerContent}
+              showExplanation={shouldShowExplanationContent}
+              defaultActiveKeys={answerPanelDefaultActiveKeys}
+              emptyExplanationAction={emptyExplanationAction}
+              explanationLabel={explanationLabel}
+              hideAnswerSection={Boolean(answerOptionReview)}
+              hideExplanationSection={shouldShowSideStructuredExplanation}
+            />
+          )}
         </div>
-      )}
-      {revealOptions ? (
-        <AnswerControl
-          question={question}
-          selectedAnswers={selectedAnswers}
-          disabled={answered}
-          answerOptionReview={answerOptionReview}
-          onChange={onSelectedAnswersChange}
-        />
-      ) : (
-        <div className="maskedBlock">选项已遮挡</div>
-      )}
-      {visibleQuestionTags.length > 0 && (
-        <div className="tagLine">
-          {visibleQuestionTags.map((tag) => <em key={tag}>{tag}</em>)}
-        </div>
-      )}
-      {shouldShowAnswerBox && (
-        <QuestionAnswerPanel
-          question={question}
-          selectedAnswers={selectedAnswers}
-          showAnswer={shouldShowAnswerContent}
-          showExplanation={shouldShowExplanationContent}
-          defaultActiveKeys={answerPanelDefaultActiveKeys}
-          emptyExplanationAction={emptyExplanationAction}
-          explanationLabel={explanationLabel}
-          hideAnswerSection={Boolean(answerOptionReview)}
-        />
-      )}
+        {shouldShowSideStructuredExplanation && (
+          <StructuredExplanationCard
+            explanation={question.structuredExplanation}
+            isRevealed={shouldShowExplanationContent}
+          />
+        )}
+      </div>
     </article>
   );
 }
@@ -223,6 +243,7 @@ export function QuestionAnswerPanel({
   emptyExplanationAction,
   explanationLabel = '答案解析',
   hideAnswerSection = false,
+  hideExplanationSection = false,
 }: {
   question: StudyQuestion;
   selectedAnswers?: string[];
@@ -232,12 +253,14 @@ export function QuestionAnswerPanel({
   emptyExplanationAction?: ReactNode;
   explanationLabel?: string;
   hideAnswerSection?: boolean;
+  hideExplanationSection?: boolean;
 }) {
   const explanationText = question.explanation?.trim() ?? '';
   const explanationHtml = question.explanationHtml?.trim() ?? '';
   const explanationImages = question.images.filter((image) => image.field === 'explanationHtml');
   const hasTextExplanationContent = Boolean(explanationText) || hasDisplayableHtml(explanationHtml);
   const hasImageOnlyExplanationContent = !hasTextExplanationContent && explanationImages.length > 0;
+  const hasStructuredExplanation = Boolean(question.structuredExplanation);
   const referenceAnswer = resolveQuestionReferenceAnswer(question);
   const answerKeyPointItems = createQuestionAnswerKeyPointItems(question);
   const answerContent = showAnswer
@@ -250,7 +273,9 @@ export function QuestionAnswerPanel({
     : <div className="maskedBlock">答案已遮挡</div>;
   const explanationContent = showExplanation ? (
     <>
-      {hasTextExplanationContent ? (
+      {hasStructuredExplanation ? (
+        <StructuredExplanationCard explanation={question.structuredExplanation} isRevealed={showExplanation} />
+      ) : hasTextExplanationContent ? (
         <div className="answerExplanationContent">
           <HtmlContentWithImages html={explanationHtml} images={explanationImages} />
           {explanationText && <StructuredExplanationText text={explanationText} />}
@@ -271,15 +296,21 @@ export function QuestionAnswerPanel({
     <div className="maskedBlock">解析已遮挡</div>
   );
 
+  const answerPanelItems = [
+    hideAnswerSection ? null : { key: 'answer', label: '参考答案', children: answerContent },
+    hideExplanationSection ? null : { key: 'explanation', label: explanationLabel, children: explanationContent },
+  ].filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  if (answerPanelItems.length === 0) {
+    return null;
+  }
+
   return (
     <Collapse
       className="answerBox"
       bordered={false}
       defaultActiveKey={defaultActiveKeys}
-      items={[
-        hideAnswerSection ? null : { key: 'answer', label: '参考答案', children: answerContent },
-        { key: 'explanation', label: explanationLabel, children: explanationContent },
-      ].filter((item): item is NonNullable<typeof item> => Boolean(item))}
+      items={answerPanelItems}
     />
   );
 }

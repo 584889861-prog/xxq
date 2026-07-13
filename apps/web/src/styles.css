@@ -3784,7 +3784,7 @@ section {
   box-shadow: none;
 }
 
-.examWrongReviewList .questionPanel > .answerBox {
+.examWrongReviewList .questionPanel .questionInteractionColumn > .answerBox {
   display: block;
 }
 
@@ -4677,6 +4677,532 @@ section {
 .answerExplanationLine b {
   color: #101820;
   font-weight: 800;
+}
+
+.questionLearningLayout,
+.questionInteractionColumn,
+.structuredExplanationMotion,
+.structuredExplanationArticle {
+  min-width: 0;
+}
+
+.questionLearningLayout.hasStructuredExplanation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.structuredExplanationCard.ant-pro-card {
+  overflow: hidden;
+  border-color: #d7e2e8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(20, 50, 67, 0.08);
+}
+
+.structuredExplanationCard .ant-pro-card-header {
+  min-height: 74px;
+  padding-inline: clamp(14px, 2.4vw, 20px);
+  border-bottom: 1px solid #d7e2e8;
+  background: linear-gradient(120deg, #f4f9fb 0%, #ffffff 68%);
+}
+
+.structuredExplanationCard .ant-pro-card-title {
+  width: 100%;
+}
+
+.structuredExplanationCard .ant-pro-card-body {
+  padding: 0 clamp(14px, 2.4vw, 20px) 20px;
+}
+
+.structuredExplanationHeader {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.structuredExplanationHeader > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.structuredExplanationHeader h2,
+.structuredExplanationSection h3,
+.structuredExplanationTerm h4 {
+  margin: 0;
+  color: #17212b;
+  overflow-wrap: anywhere;
+}
+
+.structuredExplanationHeader h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.structuredExplanationEyebrow,
+.structuredExplanationSection > header > span {
+  color: #547084;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+}
+
+.structuredExplanationHeader .ant-tag,
+.structuredExplanationSection .ant-tag {
+  margin-inline-end: 0;
+}
+
+.structuredExplanationSection {
+  display: grid;
+  gap: 10px;
+  padding: 18px 0;
+  border-top: 1px solid #e3eaee;
+}
+
+.structuredExplanationSection:first-child {
+  border-top: 0;
+}
+
+.structuredExplanationSection > header {
+  display: grid;
+  gap: 3px;
+}
+
+.structuredExplanationSection h3 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.structuredExplanationSectionBody,
+.structuredExplanationSectionBody > div {
+  min-width: 0;
+}
+
+.structuredExplanationSectionBody p {
+  margin: 0;
+  color: #34485a;
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+
+.structuredExplanationConclusion {
+  margin: 16px 0 0;
+  padding: 16px;
+  border: 1px solid #c8dfe4;
+  border-radius: 8px;
+  background: #edf7f8;
+}
+
+.structuredExplanationConclusion .structuredExplanationSectionBody {
+  display: grid;
+  gap: 8px;
+}
+
+.structuredExplanationClassification,
+.structuredExplanationTermIndex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.structuredExplanationClassification .ant-tag,
+.structuredExplanationTermIndex .ant-tag {
+  white-space: normal;
+}
+
+.structuredExplanationConclusion .structuredExplanationSectionBody > p {
+  color: #0f3d4b;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.structuredExplanationExamPoint {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #d9ecef;
+  color: #20596a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.structuredExplanationVisual figure {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.structuredExplanationVisual .ant-image {
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #cbd8de;
+  border-radius: 8px;
+  background: #10242f;
+}
+
+.structuredExplanationVisual .ant-image-img {
+  width: 100%;
+  display: block;
+  max-height: min(68vh, 720px);
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.structuredExplanationVisual figcaption {
+  display: grid;
+  gap: 8px;
+  color: #617083;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.structuredExplanationVisual figcaption > span {
+  font-weight: 700;
+}
+
+.structuredExplanationVisual figcaption > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.structuredExplanationTermList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.structuredExplanationTermIndex {
+  margin-bottom: 10px;
+}
+
+.structuredExplanationTerm {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+  border: 1px solid #dbe5ea;
+  border-radius: 8px;
+  padding: 12px;
+  background: #f8fafb;
+}
+
+.structuredExplanationTerm h4 {
+  font-size: 15px;
+}
+
+.structuredExplanationTerm dl,
+.structuredExplanationDecision {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.structuredExplanationTerm dl > div {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.structuredExplanationTerm dt,
+.structuredExplanationDecision dt {
+  color: #547084;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.structuredExplanationTerm dd,
+.structuredExplanationDecision dd {
+  min-width: 0;
+  margin: 0;
+  color: #34485a;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.structuredExplanationOptions ul,
+.structuredExplanationReasoning ol,
+.structuredExplanationEvidence ol,
+.structuredExplanationKnowledgeList {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.structuredExplanationOptions li {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  border: 1px solid #dbe5ea;
+  border-left: 4px solid #8ba0ae;
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.structuredExplanationOptions li[data-option-conclusion='success'] {
+  border-left-color: #2b8a62;
+  background: #f2faf6;
+}
+
+.structuredExplanationOptions li[data-option-conclusion='warning'] {
+  border-left-color: #bf7b20;
+  background: #fff9ef;
+}
+
+.structuredExplanationOptions li[data-option-conclusion='error'] {
+  border-left-color: #c25662;
+  background: #fff7f7;
+}
+
+.structuredExplanationOptions li > div,
+.structuredExplanationReviewStatus,
+.structuredExplanationEvidenceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.structuredExplanationOptions strong {
+  color: #17212b;
+}
+
+.structuredExplanationReasoning ol {
+  counter-reset: reasoning-step;
+}
+
+.structuredExplanationReasoning li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.structuredExplanationReasoning li > span {
+  min-height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #bdd4da;
+  border-radius: 6px;
+  background: #eef6f7;
+  color: #20596a;
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.structuredExplanationReasoning li > p {
+  padding-top: 3px;
+}
+
+.structuredExplanationKnowledgeList li {
+  position: relative;
+  padding-left: 18px;
+  color: #34485a;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.structuredExplanationKnowledgeList li::before {
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2f7a86;
+  content: '';
+}
+
+.structuredExplanationMemoryAid .structuredExplanationSectionBody {
+  border-left: 3px solid #bd7b2b;
+  padding: 9px 12px;
+  background: #fff9ee;
+}
+
+.structuredExplanationReview .structuredExplanationSectionBody {
+  display: grid;
+  gap: 10px;
+}
+
+.structuredExplanationReviewStatus {
+  justify-content: flex-start;
+}
+
+.structuredExplanationReviewStatus strong {
+  color: #17212b;
+}
+
+.structuredExplanationDecision {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.structuredExplanationDecision > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  border: 1px solid #dbe5ea;
+  border-radius: 7px;
+  padding: 9px 10px;
+  background: #f8fafb;
+}
+
+.structuredExplanationDecision dd {
+  color: #17212b;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.structuredExplanationDecisionReason,
+.structuredExplanationAgents {
+  color: #617083 !important;
+  font-size: 12px;
+}
+
+.structuredExplanationEvidence li {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  border: 1px solid #dbe5ea;
+  border-radius: 7px;
+  padding: 11px 12px;
+  background: #f8fafb;
+}
+
+.structuredExplanationEvidenceHeader {
+  justify-content: flex-start;
+}
+
+.structuredExplanationEvidence li > strong,
+.structuredExplanationEvidence li > span {
+  overflow-wrap: anywhere;
+}
+
+.structuredExplanationEvidence li > span {
+  color: #617083;
+  font-size: 12px;
+}
+
+.answerBox .structuredExplanationMotion {
+  margin: -4px 0 -10px;
+}
+
+.answerBox .structuredExplanationCard.ant-pro-card {
+  box-shadow: none;
+}
+
+.mobileAnswerSheet .structuredExplanationHeader {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.mobileAnswerSheet .structuredExplanationHeader .ant-tag {
+  white-space: normal;
+}
+
+.mobileAnswerSheet .structuredExplanationCard .ant-pro-card-header,
+.mobileAnswerSheet .structuredExplanationCard .ant-pro-card-body {
+  padding-inline: 12px;
+}
+
+.mobileAnswerSheet .structuredExplanationDecision {
+  grid-template-columns: 1fr;
+}
+
+.dark .structuredExplanationCard.ant-pro-card,
+.dark .structuredExplanationOptions li,
+.dark .structuredExplanationTerm,
+.dark .structuredExplanationEvidence li,
+.dark .structuredExplanationDecision > div {
+  border-color: #2d3b48;
+  background: #111820;
+}
+
+.dark .structuredExplanationCard .ant-pro-card-header {
+  border-bottom-color: #2d3b48;
+  background: linear-gradient(120deg, #14242d 0%, #111820 68%);
+}
+
+.dark .structuredExplanationHeader h2,
+.dark .structuredExplanationSection h3,
+.dark .structuredExplanationTerm h4,
+.dark .structuredExplanationOptions strong,
+.dark .structuredExplanationReviewStatus strong,
+.dark .structuredExplanationDecision dd {
+  color: #e6edf3;
+}
+
+.dark .structuredExplanationEyebrow,
+.dark .structuredExplanationSection > header > span,
+.dark .structuredExplanationVisual figcaption,
+.dark .structuredExplanationTerm dt,
+.dark .structuredExplanationDecision dt,
+.dark .structuredExplanationDecisionReason,
+.dark .structuredExplanationAgents,
+.dark .structuredExplanationEvidence li > span {
+  color: #9fb1c3 !important;
+}
+
+.dark .structuredExplanationSection {
+  border-top-color: #2d3b48;
+}
+
+.dark .structuredExplanationSectionBody p,
+.dark .structuredExplanationTerm dd,
+.dark .structuredExplanationKnowledgeList li {
+  color: #d7e1ea;
+}
+
+.dark .structuredExplanationConclusion {
+  border-color: #2f5962;
+  background: #132b32;
+}
+
+.dark .structuredExplanationConclusion .structuredExplanationSectionBody > p {
+  color: #d9f2f0;
+}
+
+.dark .structuredExplanationExamPoint {
+  background: #1d4249;
+  color: #9fe0d9;
+}
+
+.dark .structuredExplanationOptions li[data-option-conclusion='success'] {
+  border-left-color: #4ade80;
+  background: #102219;
+}
+
+.dark .structuredExplanationOptions li[data-option-conclusion='warning'],
+.dark .structuredExplanationMemoryAid .structuredExplanationSectionBody {
+  border-left-color: #f2b35f;
+  background: #2b2112;
+}
+
+.dark .structuredExplanationOptions li[data-option-conclusion='error'] {
+  border-left-color: #fb7185;
+  background: #2a1418;
+}
+
+.dark .structuredExplanationReasoning li > span {
+  border-color: #355460;
+  background: #172b35;
+  color: #9fe0d9;
 }
 
 .answerKeyPoints {
@@ -9768,7 +10294,7 @@ section {
     touch-action: pan-y;
   }
 
-  .questionPanel > .answerBox {
+  .questionPanel .questionInteractionColumn > .answerBox {
     display: none;
   }
 
