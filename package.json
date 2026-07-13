@@ -17,6 +17,8 @@
     "test:ci-scripts": "node --test scripts/ci/*.test.mjs",
     "test:ai-trainer-content": "node --test scripts/ai-trainer-content/*.test.mjs",
     "ai-trainer:prepare": "node scripts/prepare-ai-trainer-content-work.mjs",
+    "ai-trainer:blind-input": "node scripts/print-ai-trainer-blind-input.mjs",
+    "ai-trainer:seal-blind": "node scripts/seal-ai-trainer-blind-answer.mjs",
     "ai-trainer:validate": "node scripts/validate-ai-trainer-content.mjs",
     "ai-trainer:compile": "node scripts/compile-ai-trainer-content.mjs",
     "ai-trainer:finalize": "node scripts/finalize-ai-trainer-question-content.mjs",

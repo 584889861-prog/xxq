@@ -37,6 +37,20 @@ data/ai-trainer-content/
 
 每道题使用不同代理：作者、复核者和裁决者必须是不同的真实代理实例；作者不能复核自己。一次代理任务只允许一个题号和一个独占输出目录，禁止批量生成共享解析模板。
 
+盲审者不得直接读取原始题库或带 `sourceAnswer`的 `input.json`。准备器完成后，只能通过受限命令取得题干、题型和选项：
+
+```powershell
+npm run ai-trainer:blind-input -- --question-number 5
+```
+
+该命令不输出原答案、`isReference`、旧解析、分类或可用于穷举答案的输入哈希。复核者将不含 `inputContentHash` 的草稿写入固定临时路径后，使用封存命令从封存输入内部注入承诺哈希：
+
+```powershell
+npm run ai-trainer:seal-blind -- --question-number 5
+```
+
+封存命令只读取固定的 `tmp/ai-trainer-content-work/qNNN/reviewer-independent-answer.draft.json`，只写入固定的正式盲答路径，并拒绝哈希已被手工填入的草稿、题号不一致、非法选项和未授权覆盖。盲答文件封存后，同一复核者才能进入第二阶段读取作者产物。
+
 ## 哈希规则
 
 - `inputContentHash`：原始题干、题型、按键排序的全部选项和原答案的确定性 SHA-256；任一输入变化都会使旧产物失效。

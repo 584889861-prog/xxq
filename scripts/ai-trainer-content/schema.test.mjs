@@ -1091,7 +1091,11 @@ test('catalogs verifiable official sources without inventing question-bank prove
     }
     if (source.artifactSha256 !== null) {
       assert.match(source.artifactSha256, /^sha256:[a-f0-9]{64}$/u);
-      assert.match(source.retrievedAt, /^2026-07-13T/u);
+      assert.equal(
+        Number.isNaN(Date.parse(source.retrievedAt)),
+        false,
+        `${source.sourceId}: artifact retrieval must include a valid date-time`,
+      );
     }
     if (source.localRelativePath !== null) {
       assert.match(source.localRelativePath, /^data\/ai-trainer-content\/sources\//u);
@@ -1185,6 +1189,9 @@ test('prompts enforce one-question agents, blind two-stage review, evidence prio
   const independentAnswerPrompt = promptContents[1];
   assert.match(independentAnswerPrompt, /不得读取.*analysis/u);
   assert.match(independentAnswerPrompt, /不得读取.*作者/u);
+  assert.match(independentAnswerPrompt, /ai-trainer:blind-input/u);
+  assert.match(independentAnswerPrompt, /ai-trainer:seal-blind/u);
+  assert.match(independentAnswerPrompt, /不得直接读取.*raw.*input\.json/su);
 
   const reviewerPrompt = promptContents[2];
   assert.match(reviewerPrompt, /第一阶段.*盲审.*第二阶段/su);
@@ -1229,6 +1236,8 @@ test('package scripts expose only the planned content pipeline commands', async 
   const packageJson = JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8'));
   assert.equal(packageJson.scripts['test:ai-trainer-content'], 'node --test scripts/ai-trainer-content/*.test.mjs');
   assert.equal(packageJson.scripts['ai-trainer:prepare'], 'node scripts/prepare-ai-trainer-content-work.mjs');
+  assert.equal(packageJson.scripts['ai-trainer:blind-input'], 'node scripts/print-ai-trainer-blind-input.mjs');
+  assert.equal(packageJson.scripts['ai-trainer:seal-blind'], 'node scripts/seal-ai-trainer-blind-answer.mjs');
   assert.equal(packageJson.scripts['ai-trainer:validate'], 'node scripts/validate-ai-trainer-content.mjs');
   assert.equal(packageJson.scripts['ai-trainer:compile'], 'node scripts/compile-ai-trainer-content.mjs');
 });
