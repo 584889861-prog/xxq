@@ -6,12 +6,11 @@ import type {
 } from '@xqq-study/shared';
 import type { MasteryState } from '../db/repository.js';
 import {
-  AI_TRAINER_LEARNING_CENTER_SOURCE_SUMMARY,
   AI_TRAINER_LEARNING_PRACTICE_LIMIT,
   AI_TRAINER_LEARNING_TOPIC_DEFINITIONS,
+  createAiTrainerLearningCenterSourceSummary,
   resolveAiTrainerEvidence,
   resolveAiTrainerLearningTopic,
-  type AiTrainerCompiledEvidenceSummary,
 } from './ai-trainer-learning-center-index.js';
 
 export interface LearningQuestionSnapshot {
@@ -52,7 +51,7 @@ const NOT_STARTED_STATUS_PRIORITY_BONUS = 80;
 
 export function buildLearningCenterResponse(
   questions: LearningQuestionSnapshot[],
-  compiledEvidenceSummaries: readonly AiTrainerCompiledEvidenceSummary[] = []
+  compiledEvidenceSummaries: unknown = []
 ): LearningCenterResponse {
   const knowledgePointMap = new Map<string, KnowledgePointAccumulator>();
   for (const question of questions) {
@@ -170,7 +169,9 @@ export function buildLearningCenterResponse(
     },
     topics,
     knowledgePoints,
-    sourceSummary: AI_TRAINER_LEARNING_CENTER_SOURCE_SUMMARY,
+    sourceSummary: createAiTrainerLearningCenterSourceSummary(
+      knowledgePoints.flatMap((knowledgePoint) => knowledgePoint.coursewareEvidence)
+    ),
   };
 }
 

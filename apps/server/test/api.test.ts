@@ -557,8 +557,8 @@ describe('api', () => {
       totalKnowledgePointCount: AI_TRAINER_LEARNING_TOPIC_FIXTURES.length,
     }));
     expect(response.body.sourceSummary).toEqual(expect.objectContaining({
-      coursewareDocumentCount: expect.any(Number),
-      coursewareUnitCount: expect.any(Number),
+      coursewareDocumentCount: 1,
+      coursewareUnitCount: 5,
       versionSourceName: '人工智能训练师国家职业技能标准（2021年版）',
     }));
     expect(response.body.topics.map((topic: { topicName: string }) => topic.topicName)).toEqual(
@@ -591,6 +591,10 @@ describe('api', () => {
     expect(response.knowledgePoints[0]?.coursewareEvidence).toEqual(
       COMPILED_AI_TRAINER_EVIDENCE_SUMMARY_FIXTURE[0].evidence
     );
+    expect(response.sourceSummary).toEqual(expect.objectContaining({
+      coursewareDocumentCount: 1,
+      coursewareUnitCount: 1,
+    }));
   });
 
   it('returns chapter categories in courseware order', async () => {
