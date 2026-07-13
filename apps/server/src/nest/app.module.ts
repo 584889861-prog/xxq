@@ -1,9 +1,16 @@
 import { Inject, MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
+import { ACTIVE_PRODUCT_CONTEXT } from '@xqq-study/shared';
 import type { Express, NextFunction, Request, Response } from 'express';
 import type { Pool } from 'mysql2/promise';
+import path from 'node:path';
 import { createApp } from '../app.js';
 import { createOpenAiCompatibleAssistant, type StudyAiAssistant } from '../ai/openai-compatible-client.js';
 import { loadConfig, type AppConfig } from '../config.js';
+import {
+  loadStructuredQuestionExplanationIndex,
+  setActiveStructuredQuestionExplanationIndex,
+} from '../content/structured-question-explanation.js';
+import { assertAiTrainerCompiledArtifactsCurrent } from '../core/ai-trainer-content-manifest.js';
 import {
   createMySqlPool,
   createMySqlSessionStore,
@@ -14,6 +21,7 @@ import { createMySqlRepository } from '../db/mysql-repository.js';
 import type { StudyRepository } from '../db/repository.js';
 import { SESSION_COOKIE_MAX_AGE_MS } from '../middleware/auth.js';
 import type { HealthCheckResult } from '../routes/types.js';
+import { AI_TRAINER_COMPILED_ARTIFACT_PATHS } from '../scripts/paths.js';
 import { InfrastructureLifecycleService } from './infrastructure-lifecycle.service.js';
 import {
   AI_ASSISTANT,
@@ -31,11 +39,27 @@ const PRODUCTION_ENVIRONMENT = 'production';
 
 type HealthCheckProvider = () => Promise<HealthCheckResult | void>;
 
+function loadApplicationConfig(): AppConfig {
+  const config = loadConfig();
+  const questionImageDirectory = path.resolve(config.questionImagesDir);
+  const verifiedArtifacts = assertAiTrainerCompiledArtifactsCurrent({
+    ...AI_TRAINER_COMPILED_ARTIFACT_PATHS,
+    structuredExplanationPath: config.structuredQuestionExplanationFilePath,
+    imageRootPath: questionImageDirectory,
+  });
+  setActiveStructuredQuestionExplanationIndex(loadStructuredQuestionExplanationIndex({
+    compiledSnapshot: verifiedArtifacts.structuredIndex,
+    expectedExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+    questionImageDirectory,
+  }));
+  return config;
+}
+
 @Module({
   providers: [
     {
       provide: APP_CONFIG,
-      useFactory: loadConfig,
+      useFactory: loadApplicationConfig,
     },
     {
       provide: MYSQL_POOL,

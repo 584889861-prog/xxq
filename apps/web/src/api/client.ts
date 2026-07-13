@@ -1,4 +1,9 @@
-import type { PracticeMode, PracticeRunMode, PublicAppConfig } from '@xqq-study/shared';
+import type {
+  PracticeMode,
+  PracticeRunMode,
+  PublicAppConfig,
+  PublicStructuredQuestionExplanation,
+} from '@xqq-study/shared';
 
 export interface User {
   id: number;
@@ -81,6 +86,7 @@ export interface StudyQuestion {
   answerHtml?: string;
   explanation?: string;
   explanationHtml?: string;
+  structuredExplanation?: PublicStructuredQuestionExplanation;
 }
 
 export type WrongBookCategory = 'all' | 'today' | 'repeated' | 'dueReview' | 'mastered' | 'highFrequency';

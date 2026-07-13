@@ -1,5 +1,11 @@
 import type { ProductContext } from './product-context.js';
 
+export type {
+  PublicStructuredQuestionExplanation,
+  StructuredQuestionAnswerStatus,
+  StructuredQuestionOptionConclusion,
+} from './question-explanation.js';
+
 export {
   ACTIVE_PRODUCT_CONTEXT,
   AI_TRAINER_QUESTION_BANK_EXAM_ID,
