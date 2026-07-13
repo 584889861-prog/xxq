@@ -15,23 +15,28 @@ import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import {
   assertAiTrainerCompiledArtifactsCurrent,
   type AiTrainerCompiledArtifactPaths,
+  type VerifiedAiTrainerCompiledArtifacts,
 } from '../core/ai-trainer-content-manifest.js';
 import { buildHeuristicClassification, validateClassificationCoverage } from '../core/classification.js';
 import { projectFileExists, readProjectTextFile, writeProjectTextFile } from '../core/project-files.js';
-import { loadQuestionBankFromFile } from '../core/question-bank.js';
+import { loadQuestionBankFromFile, loadQuestionBankFromText } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
-import { loadConfig } from '../config.js';
+import type { AppConfig } from '../config.js';
 import { safeJsonParse } from '../utils/security-utils.js';
 import {
   AI_TRAINER_CLASSIFICATION_FILE,
   AI_TRAINER_COMPILED_ARTIFACT_PATHS,
-  AI_TRAINER_RAW_BANK_FILE,
   CLASSIFICATION_FILE,
   RAW_BANK_FILE,
   SCHEMA_FILE,
 } from './paths.js';
 
 type LoadedQuestionBank = ReturnType<typeof loadQuestionBankFromFile>;
+type RuntimeConfigLoader = () => AppConfig | Promise<AppConfig>;
+type AiQuestionBankParser = (
+  rawBankText: string,
+  classificationItems: readonly unknown[],
+) => LoadedQuestionBank;
 
 interface QuestionBankImport {
   bank: LoadedQuestionBank;
@@ -43,40 +48,70 @@ interface QuestionBankImport {
 export interface QuestionBankImportDependencies {
   artifactPaths?: AiTrainerCompiledArtifactPaths;
   assertArtifactsCurrent?: typeof assertAiTrainerCompiledArtifactsCurrent;
-  loadRuntimeConfig?: typeof loadConfig;
+  afterGate?: (snapshot: VerifiedAiTrainerCompiledArtifacts) => void | Promise<void>;
+  parseAiQuestionBank?: AiQuestionBankParser;
+  loadRuntimeConfig?: RuntimeConfigLoader;
   createPool?: typeof mysql.createPool;
 }
 
-function loadQuestionBankImports(): QuestionBankImport[] {
+async function loadRuntimeConfigAfterGate(): Promise<AppConfig> {
+  const { loadConfig } = await import('../config.js');
+  return loadConfig();
+}
+
+function parseVerifiedAiQuestionBank(rawBankText: string): LoadedQuestionBank {
+  return loadQuestionBankFromText(rawBankText);
+}
+
+function loadQuestionBankImports(
+  verifiedSnapshot: VerifiedAiTrainerCompiledArtifacts,
+  parseAiQuestionBank: AiQuestionBankParser,
+): QuestionBankImport[] {
+  const aiQuestionBank = parseAiQuestionBank(
+    verifiedSnapshot.rawBank.text,
+    verifiedSnapshot.classification.value,
+  );
+  const aiClassification = verifiedSnapshot.classification.value as unknown as QuestionClassification[];
+  validateClassificationCoverage(aiQuestionBank.questions, aiClassification, {
+    validateChapter: false,
+  });
+
+  const historicalQuestionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
+  const historicalClassification = loadOrGenerateClassification(
+    historicalQuestionBank,
+    CLASSIFICATION_FILE,
+  );
+  validateClassificationCoverage(historicalQuestionBank.questions, historicalClassification, {
+    validateChapter: true,
+  });
   return [
     {
-      bank: loadQuestionBankFromFile(RAW_BANK_FILE),
+      bank: historicalQuestionBank,
       classificationFile: CLASSIFICATION_FILE,
       validateChapter: true,
+      classification: historicalClassification,
     },
     {
-      bank: loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE),
+      bank: aiQuestionBank,
       classificationFile: AI_TRAINER_CLASSIFICATION_FILE,
       validateChapter: false,
+      classification: aiClassification,
     },
-  ].map((item) => {
-    const classification = loadOrGenerateClassification(item.bank, item.classificationFile);
-    validateClassificationCoverage(item.bank.questions, classification, {
-      validateChapter: item.validateChapter,
-    });
-    return { ...item, classification };
-  });
+  ];
 }
 
 export async function runQuestionBankImport({
   artifactPaths = AI_TRAINER_COMPILED_ARTIFACT_PATHS,
   assertArtifactsCurrent = assertAiTrainerCompiledArtifactsCurrent,
-  loadRuntimeConfig = loadConfig,
+  afterGate,
+  parseAiQuestionBank = parseVerifiedAiQuestionBank,
+  loadRuntimeConfig = loadRuntimeConfigAfterGate,
   createPool = mysql.createPool,
 }: QuestionBankImportDependencies = {}): Promise<void> {
-  assertArtifactsCurrent(artifactPaths);
-  const questionBankImports = loadQuestionBankImports();
-  const config = loadRuntimeConfig();
+  const verifiedSnapshot = assertArtifactsCurrent(artifactPaths);
+  await afterGate?.(verifiedSnapshot);
+  const questionBankImports = loadQuestionBankImports(verifiedSnapshot, parseAiQuestionBank);
+  const config = await loadRuntimeConfig();
   // ⚠️ 此连接仅用于受信任的本地全量导入，生产请求链路禁止 multipleStatements。
   const pool = createPool({
     ...config.database,
@@ -145,7 +180,7 @@ async function resetQuestionData(pool: Pool): Promise<void> {
 
 async function upsertAdminUser(
   pool: Pool,
-  adminConfig: ReturnType<typeof loadConfig>['admin'],
+  adminConfig: AppConfig['admin'],
 ): Promise<number> {
   const passwordHash = await bcrypt.hash(adminConfig.password, 12);
   await pool.execute(

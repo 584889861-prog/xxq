@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import {
   appendFileSync,
   mkdirSync,
@@ -11,6 +12,7 @@ import {
 } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { assertAiTrainerCompiledArtifactsCurrent } from '../src/core/ai-trainer-content-manifest.js';
 import { runQuestionBankImport } from '../src/scripts/import-question-bank.js';
@@ -196,15 +198,58 @@ function createFixture(): ManifestFixture {
   };
 }
 
-function assertFixture(fixture: ManifestFixture): void {
-  assertAiTrainerCompiledArtifactsCurrent(fixture);
+function assertFixture(fixture: ManifestFixture) {
+  return assertAiTrainerCompiledArtifactsCurrent(fixture);
 }
 
 describe('AI trainer compiled content manifest gate', () => {
   it('accepts a current 500-question compiled package', () => {
     const fixture = createFixture();
 
-    expect(() => assertFixture(fixture)).not.toThrow();
+    const verifiedSnapshot = assertFixture(fixture);
+    expect(verifiedSnapshot.rawBank.sha256).toBe(fixture.manifest.files[0]!.sha256);
+    expect(verifiedSnapshot.rawBank.bytes).toEqual(readFileSync(fixture.rawBankPath));
+    expect(verifiedSnapshot.rawBank.value).toMatchObject({
+      meta: { examId: EXPECTED_EXAM_ID, total: EXPECTED_QUESTION_COUNT },
+    });
+    expect(verifiedSnapshot.classification.value).toHaveLength(EXPECTED_QUESTION_COUNT);
+    expect(Object.isFrozen(verifiedSnapshot)).toBe(true);
+  });
+
+  it('does not load dotenv through either runner import or failed gate', () => {
+    const probeRootPath = mkdtempSync(path.join(os.tmpdir(), 'ai-trainer-static-import-'));
+    temporaryRoots.push(probeRootPath);
+    const environmentMarkerName = 'AI_TRAINER_STATIC_IMPORT_MARKER';
+    writeFileSync(path.join(probeRootPath, '.env'), `${environmentMarkerName}=loaded-from-dotenv\n`);
+    const projectRootPath = fileURLToPath(new URL('../../../', import.meta.url));
+    const tsxCliPath = path.join(projectRootPath, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+    const syncModuleUrl = pathToFileURL(path.join(
+      projectRootPath,
+      'apps',
+      'server',
+      'src',
+      'scripts',
+      'sync-ai-trainer-question-bank.ts',
+    )).href;
+    const importModuleUrl = pathToFileURL(path.join(
+      projectRootPath,
+      'apps',
+      'server',
+      'src',
+      'scripts',
+      'import-question-bank.ts',
+    )).href;
+    const childEnvironment = { ...process.env };
+    delete childEnvironment[environmentMarkerName];
+    const probeScript = `Promise.all([import(${JSON.stringify(syncModuleUrl)}),import(${JSON.stringify(importModuleUrl)})]).then(async ([syncModule,importModule])=>{const gate=()=>{throw new Error('blocked')};for(const runner of [syncModule.runAiTrainerQuestionBankSync,importModule.runQuestionBankImport]){try{await runner({assertArtifactsCurrent:gate})}catch{}}console.log(process.env.${environmentMarkerName} ?? 'UNSET')})`;
+
+    const probeResult = spawnSync(process.execPath, [tsxCliPath, '--eval', probeScript], {
+      cwd: probeRootPath,
+      encoding: 'utf8',
+      env: childEnvironment,
+    });
+    expect(probeResult.status, probeResult.stderr).toBe(0);
+    expect(probeResult.stdout.trim()).toBe('UNSET');
   });
 
   it.each([
@@ -337,6 +382,43 @@ describe('AI trainer compiled content manifest gate', () => {
       loadRuntimeConfig: loadRuntimeConfig as never,
       createPool: createPool as never,
     })).rejects.toThrow(/raw bank hash mismatch/iu);
+    expect(loadRuntimeConfig).not.toHaveBeenCalled();
+    expect(createPool).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['AI-only sync', runAiTrainerQuestionBankSync],
+    ['combined HCIP and AI import', runQuestionBankImport],
+  ])('consumes the verified %s snapshot after on-disk AI files are atomically replaced', async (_name, runner) => {
+    const fixture = createFixture();
+    const originalRawBankText = readFileSync(fixture.rawBankPath, 'utf8');
+    const originalClassification = JSON.parse(readFileSync(fixture.classificationPath, 'utf8')) as unknown[];
+    const replaceAtomically = (targetPath: string, nextContent: string) => {
+      const replacementPath = `${targetPath}.replacement`;
+      writeFileSync(replacementPath, nextContent);
+      renameSync(replacementPath, targetPath);
+    };
+    const afterGate = vi.fn(() => {
+      replaceAtomically(fixture.rawBankPath, serializeJson({ malicious: true }));
+      replaceAtomically(fixture.classificationPath, serializeJson([{ questionNumber: 999 }]));
+    });
+    const parseAiQuestionBank = vi.fn((rawBankText: string, classificationItems: readonly unknown[]) => {
+      expect(rawBankText).toBe(originalRawBankText);
+      expect(classificationItems).toEqual(originalClassification);
+      throw new Error('verified snapshot consumed');
+    });
+    const loadRuntimeConfig = vi.fn();
+    const createPool = vi.fn();
+
+    await expect(runner({
+      artifactPaths: fixture,
+      afterGate: afterGate as never,
+      parseAiQuestionBank: parseAiQuestionBank as never,
+      loadRuntimeConfig: loadRuntimeConfig as never,
+      createPool: createPool as never,
+    })).rejects.toThrow(/verified snapshot consumed/iu);
+    expect(afterGate).toHaveBeenCalledOnce();
+    expect(parseAiQuestionBank).toHaveBeenCalledOnce();
     expect(loadRuntimeConfig).not.toHaveBeenCalled();
     expect(createPool).not.toHaveBeenCalled();
   });

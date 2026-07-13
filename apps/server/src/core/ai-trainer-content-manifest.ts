@@ -44,6 +44,28 @@ export interface AiTrainerCompiledArtifactPaths {
   imageRootPath: string;
 }
 
+export interface VerifiedAiTrainerArtifact<T> {
+  readonly bytes: Buffer;
+  readonly text: string;
+  readonly sha256: string;
+  readonly byteLength: number;
+  readonly value: T;
+}
+
+export interface VerifiedAiTrainerCompiledArtifacts {
+  readonly rawBank: VerifiedAiTrainerArtifact<JsonRecord>;
+  readonly classification: VerifiedAiTrainerArtifact<readonly JsonRecord[]>;
+  readonly structuredIndex: VerifiedAiTrainerArtifact<JsonRecord>;
+  readonly contentAggregateHash: string;
+}
+
+interface CoreArtifactRead {
+  category: string;
+  relativePath: string;
+  bytes: Buffer;
+  sha256: string;
+}
+
 function isRecord(value: unknown): value is JsonRecord {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -62,6 +84,22 @@ function parseJsonFile(filePath: string, category: string): unknown {
   } catch {
     return fail(`${category} malformed`);
   }
+}
+
+function parseJsonBytes(fileBytes: Buffer, category: string): unknown {
+  try {
+    return JSON.parse(fileBytes.toString('utf8')) as unknown;
+  } catch {
+    return fail(`${category} malformed`);
+  }
+}
+
+function deepFreezeJson<T>(value: T): T {
+  if ((Array.isArray(value) || isRecord(value)) && !Object.isFrozen(value)) {
+    for (const nestedValue of Object.values(value)) deepFreezeJson(nestedValue);
+    Object.freeze(value);
+  }
+  return value;
 }
 
 function assertSafeRelativePath(relativePath: unknown): asserts relativePath is string {
@@ -154,7 +192,7 @@ function readManifest(manifestPath: string): CompiledManifest {
 function assertCoreFileHashes(
   manifest: CompiledManifest,
   artifactPaths: AiTrainerCompiledArtifactPaths,
-): void {
+): Map<string, CoreArtifactRead> {
   const actualPathByRelativePath = new Map<string, string>([
     [CORE_ARTIFACTS[0][1], artifactPaths.rawBankPath],
     [CORE_ARTIFACTS[1][1], artifactPaths.classificationPath],
@@ -173,20 +211,42 @@ function assertCoreFileHashes(
     }
     manifestFilesByPath.set(manifestFile.relativePath, manifestFile as unknown as ManifestFileEntry);
   }
+  const verifiedArtifactByRelativePath = new Map<string, CoreArtifactRead>();
   for (const [category, relativePath] of CORE_ARTIFACTS) {
     const manifestFile = manifestFilesByPath.get(relativePath);
     const actualPath = actualPathByRelativePath.get(relativePath);
     if (!manifestFile || !actualPath) fail(`manifest ${category} entry missing`);
     assertSafeArtifactPath(artifactPaths.projectRootPath, actualPath);
     const fileBytes = readFileSync(actualPath);
-    if (manifestFile.sha256 !== sha256(fileBytes) || manifestFile.byteLength !== fileBytes.byteLength) {
+    const actualSha256 = sha256(fileBytes);
+    if (manifestFile.sha256 !== actualSha256 || manifestFile.byteLength !== fileBytes.byteLength) {
       fail(`${category} hash mismatch`);
     }
+    verifiedArtifactByRelativePath.set(relativePath, {
+      category,
+      relativePath,
+      bytes: fileBytes,
+      sha256: actualSha256,
+    });
   }
+  return verifiedArtifactByRelativePath;
 }
 
-function assertDocumentsAndAggregate(artifactPaths: AiTrainerCompiledArtifactPaths, manifest: CompiledManifest): void {
-  const rawBank = parseJsonFile(artifactPaths.rawBankPath, 'raw bank');
+function assertDocumentsAndAggregate(
+  verifiedArtifactByRelativePath: Map<string, CoreArtifactRead>,
+  manifest: CompiledManifest,
+): {
+  rawBank: JsonRecord;
+  classificationItems: JsonRecord[];
+  structuredIndex: JsonRecord;
+} {
+  const rawBankArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[0][1]);
+  const classificationArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[1][1]);
+  const structuredIndexArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[2][1]);
+  if (!rawBankArtifact || !classificationArtifact || !structuredIndexArtifact) {
+    fail('manifest core artifact entry missing');
+  }
+  const rawBank = parseJsonBytes(rawBankArtifact.bytes, 'raw bank');
   if (!isRecord(rawBank) || !isRecord(rawBank.meta)
     || rawBank.meta.examId !== EXPECTED_EXAM_ID
     || rawBank.meta.total !== EXPECTED_QUESTION_COUNT) {
@@ -194,10 +254,10 @@ function assertDocumentsAndAggregate(artifactPaths: AiTrainerCompiledArtifactPat
   }
   assertQuestionCoverage(rawBank.questions, 'raw bank');
 
-  const classificationItems = parseJsonFile(artifactPaths.classificationPath, 'classification');
+  const classificationItems = parseJsonBytes(classificationArtifact.bytes, 'classification');
   assertQuestionCoverage(classificationItems, 'classification');
 
-  const structuredIndex = parseJsonFile(artifactPaths.structuredExplanationPath, 'structured index');
+  const structuredIndex = parseJsonBytes(structuredIndexArtifact.bytes, 'structured index');
   if (!isRecord(structuredIndex)
     || structuredIndex.schemaVersion !== EXPECTED_SCHEMA_VERSION
     || structuredIndex.examId !== EXPECTED_EXAM_ID
@@ -214,6 +274,7 @@ function assertDocumentsAndAggregate(artifactPaths: AiTrainerCompiledArtifactPat
     || sha256(JSON.stringify(aggregateItems)) !== manifest.contentAggregateHash) {
     fail('content aggregate hash mismatch');
   }
+  return { rawBank, classificationItems, structuredIndex };
 }
 
 function assertTeachingImages(artifactPaths: AiTrainerCompiledArtifactPaths, manifest: CompiledManifest): void {
@@ -270,12 +331,43 @@ function assertTeachingImages(artifactPaths: AiTrainerCompiledArtifactPaths, man
   }
 }
 
+function createVerifiedArtifact<T>(
+  artifactRead: CoreArtifactRead,
+  value: T,
+): VerifiedAiTrainerArtifact<T> {
+  return Object.freeze({
+    bytes: artifactRead.bytes,
+    text: artifactRead.bytes.toString('utf8'),
+    sha256: artifactRead.sha256,
+    byteLength: artifactRead.bytes.byteLength,
+    value: deepFreezeJson(value),
+  });
+}
+
 export function assertAiTrainerCompiledArtifactsCurrent(
   artifactPaths: AiTrainerCompiledArtifactPaths,
-): void {
+): VerifiedAiTrainerCompiledArtifacts {
   assertSafeArtifactPath(artifactPaths.projectRootPath, artifactPaths.manifestPath);
   const manifest = readManifest(artifactPaths.manifestPath);
-  assertCoreFileHashes(manifest, artifactPaths);
-  assertDocumentsAndAggregate(artifactPaths, manifest);
+  const verifiedArtifactByRelativePath = assertCoreFileHashes(manifest, artifactPaths);
+  const verifiedDocuments = assertDocumentsAndAggregate(verifiedArtifactByRelativePath, manifest);
   assertTeachingImages(artifactPaths, manifest);
+  const rawBankArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[0][1]);
+  const classificationArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[1][1]);
+  const structuredIndexArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[2][1]);
+  if (!rawBankArtifact || !classificationArtifact || !structuredIndexArtifact) {
+    return fail('manifest core artifact entry missing');
+  }
+  return Object.freeze({
+    rawBank: createVerifiedArtifact(rawBankArtifact, verifiedDocuments.rawBank),
+    classification: createVerifiedArtifact(
+      classificationArtifact,
+      verifiedDocuments.classificationItems,
+    ),
+    structuredIndex: createVerifiedArtifact(
+      structuredIndexArtifact,
+      verifiedDocuments.structuredIndex,
+    ),
+    contentAggregateHash: manifest.contentAggregateHash,
+  });
 }

@@ -4,44 +4,63 @@ import mysql, { type PoolConnection, type ResultSetHeader } from 'mysql2/promise
 import {
   assertAiTrainerCompiledArtifactsCurrent,
   type AiTrainerCompiledArtifactPaths,
+  type VerifiedAiTrainerCompiledArtifacts,
 } from '../core/ai-trainer-content-manifest.js';
 import { validateClassificationCoverage } from '../core/classification.js';
-import { loadQuestionBankFromFile } from '../core/question-bank.js';
+import { loadQuestionBankFromText } from '../core/question-bank.js';
 import type { Question, QuestionClassification } from '../core/types.js';
-import { readProjectTextFile } from '../core/project-files.js';
-import { loadConfig } from '../config.js';
-import { safeJsonParse } from '../utils/security-utils.js';
+import type { AppConfig } from '../config.js';
 import {
-  AI_TRAINER_CLASSIFICATION_FILE,
   AI_TRAINER_COMPILED_ARTIFACT_PATHS,
-  AI_TRAINER_RAW_BANK_FILE,
 } from './paths.js';
 
 const AI_TRAINER_SOURCE_TYPE = '章节题';
 const DATABASE_CONNECTION_LIMIT = 2;
 
+type LoadedQuestionBank = ReturnType<typeof loadQuestionBankFromText>;
+type RuntimeConfigLoader = () => AppConfig | Promise<AppConfig>;
+type AiQuestionBankParser = (
+  rawBankText: string,
+  classificationItems: readonly unknown[],
+) => LoadedQuestionBank;
+
+async function loadRuntimeConfigAfterGate(): Promise<AppConfig> {
+  const { loadConfig } = await import('../config.js');
+  return loadConfig();
+}
+
+function parseVerifiedAiQuestionBank(rawBankText: string): LoadedQuestionBank {
+  return loadQuestionBankFromText(rawBankText);
+}
+
 export interface AiTrainerQuestionBankSyncDependencies {
   artifactPaths?: AiTrainerCompiledArtifactPaths;
   assertArtifactsCurrent?: typeof assertAiTrainerCompiledArtifactsCurrent;
-  loadRuntimeConfig?: typeof loadConfig;
+  afterGate?: (snapshot: VerifiedAiTrainerCompiledArtifacts) => void | Promise<void>;
+  parseAiQuestionBank?: AiQuestionBankParser;
+  loadRuntimeConfig?: RuntimeConfigLoader;
   createPool?: typeof mysql.createPool;
 }
 
 export async function runAiTrainerQuestionBankSync({
   artifactPaths = AI_TRAINER_COMPILED_ARTIFACT_PATHS,
   assertArtifactsCurrent = assertAiTrainerCompiledArtifactsCurrent,
-  loadRuntimeConfig = loadConfig,
+  afterGate,
+  parseAiQuestionBank = parseVerifiedAiQuestionBank,
+  loadRuntimeConfig = loadRuntimeConfigAfterGate,
   createPool = mysql.createPool,
 }: AiTrainerQuestionBankSyncDependencies = {}): Promise<void> {
-  assertArtifactsCurrent(artifactPaths);
-  const questionBank = loadQuestionBankFromFile(AI_TRAINER_RAW_BANK_FILE);
-  const classificationItems = safeJsonParse(
-    readProjectTextFile(AI_TRAINER_CLASSIFICATION_FILE),
-  ) as QuestionClassification[];
+  const verifiedSnapshot = assertArtifactsCurrent(artifactPaths);
+  await afterGate?.(verifiedSnapshot);
+  const questionBank = parseAiQuestionBank(
+    verifiedSnapshot.rawBank.text,
+    verifiedSnapshot.classification.value,
+  );
+  const classificationItems = verifiedSnapshot.classification.value as unknown as QuestionClassification[];
   validateClassificationCoverage(questionBank.questions, classificationItems, {
     validateChapter: false,
   });
-  const config = loadRuntimeConfig();
+  const config = await loadRuntimeConfig();
   const pool = createPool({
     ...config.database,
     charset: 'utf8mb4',
@@ -69,7 +88,7 @@ export async function runAiTrainerQuestionBankSync({
 
 async function upsertQuestionBank(
   connection: PoolConnection,
-  questionBank: ReturnType<typeof loadQuestionBankFromFile>,
+  questionBank: LoadedQuestionBank,
 ): Promise<number> {
   const [result] = await connection.execute<ResultSetHeader>(
     `INSERT INTO question_banks (exam_id, title, source_url)

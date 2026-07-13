@@ -39,6 +39,10 @@ const REFERENCE_ANSWER_PATTERN = /参考答案[：:]\s*([^<\r\n]+)/u;
 
 export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionBank {
   const rawContent = readProjectTextFile(fileUrlOrPath);
+  return loadQuestionBankFromText(rawContent);
+}
+
+export function loadQuestionBankFromText(rawContent: string): QuestionBank {
   const rawQuestionBank = normalizeRawQuestionBankPayload(safeJsonParse(rawContent) as RawQuestionBankPayload);
   const questions = rawQuestionBank.questions.map((rawQuestion) => normalizeQuestion(rawQuestion));
   const typeCounts = countQuestionTypes(questions);
