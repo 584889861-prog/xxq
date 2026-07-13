@@ -197,6 +197,18 @@ describe('AI trainer learning center index', () => {
     }]))).toEqual(MATCHING_FALLBACK_EVIDENCE);
   });
 
+  it.each([
+    ['snippet at line start', 'snippet', '/data/private/source.pdf'],
+    ['snippet after whitespace', 'snippet', '读取 /app/secrets/key.txt 失败'],
+    ['unitTitle after English punctuation', 'unitTitle', '来源(/tmp)'],
+    ['unitTitle after Chinese punctuation', 'unitTitle', '路径：/opt/xqq/.env'],
+  ] as const)('rejects a general POSIX path from %s', (_caseName, fieldName, fieldValue) => {
+    expect(resolveMatchingEvidence(createCompiledEvidenceSummary([{
+      ...VALID_PDF_EVIDENCE,
+      [fieldName]: fieldValue,
+    }]))).toEqual(MATCHING_FALLBACK_EVIDENCE);
+  });
+
   it('allows API route names and ordinary slash-delimited text', () => {
     const evidenceWithApiRouteText = {
       ...VALID_PDF_EVIDENCE,
@@ -210,6 +222,21 @@ describe('AI trainer learning center index', () => {
       ...evidence,
       snippet: evidenceWithApiRouteText.snippet,
     })));
+  });
+
+  it('allows HTTPS URLs without treating their path as a POSIX file path', () => {
+    const evidenceWithUrlText = {
+      ...VALID_PDF_EVIDENCE,
+      snippet: '公开来源 https://example.com/docs/source.pdf 可供核验。',
+      unitTitle: 'https://example.com/docs',
+    };
+
+    expect(resolveMatchingEvidence(createCompiledEvidenceSummary([
+      evidenceWithUrlText,
+    ]))).toEqual([{
+      ...VALID_PDF_EVIDENCE,
+      snippet: evidenceWithUrlText.snippet,
+    }]);
   });
 
   it('enforces the per-snippet and per-summary evidence limits', () => {

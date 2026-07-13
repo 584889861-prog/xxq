@@ -46,9 +46,12 @@ const CONTROL_CHARACTER_PATTERN = /[\u0000-\u001f\u007f-\u009f]/u;
 const HTML_TAG_PATTERN = /<[^>]+>/u;
 const FILE_PATH_SEPARATOR_PATTERN = /[\\/]/u;
 const WINDOWS_DRIVE_PREFIX_PATTERN = /^[a-z]:/iu;
-const WINDOWS_ABSOLUTE_FILE_PATH_PATTERN = /[a-z]:[\\/](?:[^\\/\s]+[\\/])*[^\\/\s]*/iu;
+const WINDOWS_ABSOLUTE_FILE_PATH_PREFIX_PATTERN = /[a-z]:[\\/]/giu;
 const UNC_FILE_PATH_PATTERN = /\\\\[^\\\s]+\\[^\\\s]+/u;
-const POSIX_ABSOLUTE_FILE_PATH_PATTERN = /(?:^|[\s("'`])\/(?:home|root|users|tmp|var|etc|opt|srv|mnt|workspace|run|usr)(?:\/[^\s<>"'`]+)+/iu;
+const POSIX_PATH_START_PATTERN = /\//gu;
+const HTTP_URL_SCHEME_AT_END_PATTERN = /(?:^|[^\p{L}\p{N}+.-])https?:$/iu;
+const PATH_TOKEN_BOUNDARY_PATTERN = /[^\p{L}\p{N}_\\/]/u;
+const PUBLIC_BUSINESS_ROUTE_PREFIXES = ['/api/'] as const;
 
 interface CompiledEvidenceValidationBudget {
   totalEvidenceCount: number;
@@ -354,9 +357,44 @@ function isPathLikeDocumentName(documentName: string): boolean {
 }
 
 function containsAbsoluteFilePath(value: string): boolean {
-  return WINDOWS_ABSOLUTE_FILE_PATH_PATTERN.test(value)
+  return containsWindowsAbsoluteFilePath(value)
     || UNC_FILE_PATH_PATTERN.test(value)
-    || POSIX_ABSOLUTE_FILE_PATH_PATTERN.test(value);
+    || containsPosixAbsoluteFilePath(value);
+}
+
+function containsWindowsAbsoluteFilePath(value: string): boolean {
+  for (const pathPrefixMatch of value.matchAll(WINDOWS_ABSOLUTE_FILE_PATH_PREFIX_PATTERN)) {
+    const matchIndex = pathPrefixMatch.index;
+    if (matchIndex === undefined || !isHttpUrlSchemeAt(value, matchIndex + 2)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function containsPosixAbsoluteFilePath(value: string): boolean {
+  for (const pathStartMatch of value.matchAll(POSIX_PATH_START_PATTERN)) {
+    const pathStartIndex = pathStartMatch.index;
+    if (pathStartIndex === undefined
+      || !isPathTokenBoundary(value, pathStartIndex)
+      || isHttpUrlSchemeAt(value, pathStartIndex)
+      || PUBLIC_BUSINESS_ROUTE_PREFIXES.some((routePrefix) => (
+        value.startsWith(routePrefix, pathStartIndex)
+      ))) {
+      continue;
+    }
+    return true;
+  }
+  return false;
+}
+
+function isPathTokenBoundary(value: string, pathStartIndex: number): boolean {
+  return pathStartIndex === 0
+    || PATH_TOKEN_BOUNDARY_PATTERN.test(value[pathStartIndex - 1]!);
+}
+
+function isHttpUrlSchemeAt(value: string, schemeEndIndex: number): boolean {
+  return HTTP_URL_SCHEME_AT_END_PATTERN.test(value.slice(0, schemeEndIndex));
 }
 
 function addTextToValidationBudget(
