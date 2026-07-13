@@ -14,6 +14,11 @@ export interface AiTrainerCompiledEvidenceSummary {
   evidence: readonly LearningCoursewareEvidence[];
 }
 
+export type AiTrainerEvidenceResolver = (
+  chapter: string,
+  knowledgePoint: string
+) => LearningCoursewareEvidence[];
+
 interface AiTrainerLearningTopicInput {
   topicName: string;
   questionCount: number;
@@ -27,17 +32,29 @@ const AI_TRAINER_STANDARD_SOURCE = {
   sourceUrl: 'https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf',
 } as const;
 const MAX_COMPILED_EVIDENCE_SUMMARY_COUNT = 500;
-const MAX_EVIDENCE_COUNT_PER_SUMMARY = 20;
+const MAX_EVIDENCE_COUNT_PER_SUMMARY = 2;
+const MAX_TOTAL_COMPILED_EVIDENCE_COUNT = 500;
+const MAX_TOTAL_COMPILED_TEXT_CHARACTER_COUNT = 512_000;
 const MAX_CHAPTER_TEXT_LENGTH = 200;
 const MAX_KNOWLEDGE_POINT_TEXT_LENGTH = 200;
 const MAX_DOCUMENT_NAME_LENGTH = 200;
-const MAX_EVIDENCE_SNIPPET_LENGTH = 2_000;
+const MAX_OPTIONAL_OUTPUT_TEXT_LENGTH = 200;
+const MAX_EVIDENCE_SNIPPET_LENGTH = 768;
 const MAX_EVIDENCE_UNIT_NUMBER = 10_000;
 const HISTORICAL_PRODUCT_MARKER_PATTERN = /HCIP|1337|防火墙|USG/iu;
 const CONTROL_CHARACTER_PATTERN = /[\u0000-\u001f\u007f-\u009f]/u;
 const HTML_TAG_PATTERN = /<[^>]+>/u;
 const FILE_PATH_SEPARATOR_PATTERN = /[\\/]/u;
 const WINDOWS_DRIVE_PREFIX_PATTERN = /^[a-z]:/iu;
+const WINDOWS_ABSOLUTE_FILE_PATH_PATTERN = /[a-z]:[\\/](?:[^\\/\s]+[\\/])*[^\\/\s]*/iu;
+const UNC_FILE_PATH_PATTERN = /\\\\[^\\\s]+\\[^\\\s]+/u;
+const POSIX_ABSOLUTE_FILE_PATH_PATTERN = /(?:^|[\s("'`])\/(?:home|root|users|tmp|var|etc|opt|srv|mnt|workspace|run|usr)(?:\/[^\s<>"'`]+)+/iu;
+
+interface CompiledEvidenceValidationBudget {
+  totalEvidenceCount: number;
+  totalTextCharacterCount: number;
+  isLimitExceeded: boolean;
+}
 
 const AI_TRAINER_LEARNING_TOPIC_INPUTS: readonly AiTrainerLearningTopicInput[] = [
   {
@@ -144,21 +161,19 @@ export function resolveAiTrainerEvidence(
   knowledgePoint: string,
   compiledEvidenceSummaries: unknown = []
 ): LearningCoursewareEvidence[] {
-  const normalizedChapter = normalizeMatchingText(chapter);
-  const normalizedKnowledgePoint = normalizeMatchingText(knowledgePoint);
-  const validatedCompiledEvidence = findValidatedCompiledEvidence(
-    normalizedChapter,
-    normalizedKnowledgePoint,
-    compiledEvidenceSummaries
-  );
-  if (validatedCompiledEvidence.length > 0) {
-    return validatedCompiledEvidence;
-  }
+  return createAiTrainerEvidenceResolver(compiledEvidenceSummaries)(chapter, knowledgePoint);
+}
 
-  const fallbackTopic = resolveAiTrainerLearningTopic(chapter, knowledgePoint);
-  const fallbackEvidence = AI_TRAINER_OFFICIAL_FALLBACK_EVIDENCE_BY_TOPIC_KEY[fallbackTopic.topicKey]
-    ?? AI_TRAINER_OFFICIAL_FALLBACK_EVIDENCE_BY_TOPIC_KEY[FALLBACK_AI_TRAINER_TOPIC.topicKey]!;
-  return [{ ...fallbackEvidence }];
+export function createAiTrainerEvidenceResolver(
+  compiledEvidenceSummaries: unknown = []
+): AiTrainerEvidenceResolver {
+  const compiledEvidenceIndex = createValidatedCompiledEvidenceIndex(compiledEvidenceSummaries);
+  return (chapter, knowledgePoint) => {
+    const compiledEvidence = compiledEvidenceIndex.get(createCompiledEvidenceKey(chapter, knowledgePoint));
+    return compiledEvidence && compiledEvidence.length > 0
+      ? compiledEvidence.map((evidence) => ({ ...evidence }))
+      : resolveAiTrainerFallbackEvidence(chapter, knowledgePoint);
+  };
 }
 
 export function createAiTrainerLearningCenterSourceSummary(
@@ -184,31 +199,40 @@ export function createAiTrainerLearningCenterSourceSummary(
   };
 }
 
-function findValidatedCompiledEvidence(
-  normalizedChapter: string,
-  normalizedKnowledgePoint: string,
+function createValidatedCompiledEvidenceIndex(
   compiledEvidenceSummaries: unknown
-): LearningCoursewareEvidence[] {
+): ReadonlyMap<string, readonly LearningCoursewareEvidence[]> {
   if (!Array.isArray(compiledEvidenceSummaries)
     || compiledEvidenceSummaries.length > MAX_COMPILED_EVIDENCE_SUMMARY_COUNT) {
-    return [];
+    return new Map();
   }
 
+  const compiledEvidenceIndex = new Map<string, readonly LearningCoursewareEvidence[]>();
+  const validationBudget: CompiledEvidenceValidationBudget = {
+    totalEvidenceCount: 0,
+    totalTextCharacterCount: 0,
+    isLimitExceeded: false,
+  };
   for (const summaryCandidate of compiledEvidenceSummaries) {
-    const parsedSummary = parseCompiledEvidenceSummary(summaryCandidate);
-    if (!parsedSummary
-      || normalizeMatchingText(parsedSummary.chapter) !== normalizedChapter
-      || normalizeMatchingText(parsedSummary.knowledgePoint) !== normalizedKnowledgePoint) {
+    const parsedSummary = parseCompiledEvidenceSummary(summaryCandidate, validationBudget);
+    if (validationBudget.isLimitExceeded) {
+      return new Map();
+    }
+    if (!parsedSummary || parsedSummary.evidence.length === 0) {
       continue;
     }
-    if (parsedSummary.evidence.length > 0) {
-      return [...parsedSummary.evidence];
+    const evidenceKey = createCompiledEvidenceKey(parsedSummary.chapter, parsedSummary.knowledgePoint);
+    if (!compiledEvidenceIndex.has(evidenceKey)) {
+      compiledEvidenceIndex.set(evidenceKey, parsedSummary.evidence);
     }
   }
-  return [];
+  return compiledEvidenceIndex;
 }
 
-function parseCompiledEvidenceSummary(summaryCandidate: unknown): AiTrainerCompiledEvidenceSummary | null {
+function parseCompiledEvidenceSummary(
+  summaryCandidate: unknown,
+  validationBudget: CompiledEvidenceValidationBudget
+): AiTrainerCompiledEvidenceSummary | null {
   try {
     if (!isUnknownRecord(summaryCandidate)) {
       return null;
@@ -216,6 +240,18 @@ function parseCompiledEvidenceSummary(summaryCandidate: unknown): AiTrainerCompi
     const chapter = summaryCandidate.chapter;
     const knowledgePoint = summaryCandidate.knowledgePoint;
     const evidenceCandidates = summaryCandidate.evidence;
+    addTextToValidationBudget(chapter, validationBudget);
+    addTextToValidationBudget(knowledgePoint, validationBudget);
+    if (validationBudget.isLimitExceeded) {
+      return null;
+    }
+    if (Array.isArray(evidenceCandidates)) {
+      validationBudget.totalEvidenceCount += evidenceCandidates.length;
+      if (validationBudget.totalEvidenceCount > MAX_TOTAL_COMPILED_EVIDENCE_COUNT) {
+        validationBudget.isLimitExceeded = true;
+        return null;
+      }
+    }
     if (!isSafeMatchingText(chapter, MAX_CHAPTER_TEXT_LENGTH)
       || !isSafeMatchingText(knowledgePoint, MAX_KNOWLEDGE_POINT_TEXT_LENGTH)
       || !Array.isArray(evidenceCandidates)
@@ -224,9 +260,12 @@ function parseCompiledEvidenceSummary(summaryCandidate: unknown): AiTrainerCompi
     }
 
     const validatedEvidence = evidenceCandidates.flatMap((evidenceCandidate) => {
-      const parsedEvidence = parseCompiledEvidence(evidenceCandidate);
+      const parsedEvidence = parseCompiledEvidence(evidenceCandidate, validationBudget);
       return parsedEvidence ? [parsedEvidence] : [];
     });
+    if (validationBudget.isLimitExceeded) {
+      return null;
+    }
     return {
       chapter: chapter.trim(),
       knowledgePoint: knowledgePoint.trim(),
@@ -237,7 +276,10 @@ function parseCompiledEvidenceSummary(summaryCandidate: unknown): AiTrainerCompi
   }
 }
 
-function parseCompiledEvidence(evidenceCandidate: unknown): LearningCoursewareEvidence | null {
+function parseCompiledEvidence(
+  evidenceCandidate: unknown,
+  validationBudget: CompiledEvidenceValidationBudget
+): LearningCoursewareEvidence | null {
   if (!isUnknownRecord(evidenceCandidate)) {
     return null;
   }
@@ -247,10 +289,19 @@ function parseCompiledEvidence(evidenceCandidate: unknown): LearningCoursewareEv
   const unitType = evidenceCandidate.unitType;
   const unitNumber = evidenceCandidate.unitNumber;
   const snippet = evidenceCandidate.snippet;
+  const unitTitle = evidenceCandidate.unitTitle;
+  addTextToValidationBudget(documentName, validationBudget);
+  addTextToValidationBudget(snippet, validationBudget);
+  addTextToValidationBudget(unitTitle, validationBudget);
+  if (validationBudget.isLimitExceeded) {
+    return null;
+  }
   const evidenceLocator = parseEvidenceLocator(sourceType, unitType);
   if (!isSafeEvidenceText(documentName, MAX_DOCUMENT_NAME_LENGTH)
     || !isSafeEvidenceText(snippet, MAX_EVIDENCE_SNIPPET_LENGTH)
     || isPathLikeDocumentName(documentName)
+    || containsAbsoluteFilePath(snippet)
+    || !isSafeOptionalOutputText(unitTitle)
     || !evidenceLocator
     || typeof unitNumber !== 'number'
     || !Number.isInteger(unitNumber)
@@ -281,6 +332,11 @@ function isSafeEvidenceText(value: unknown, maximumLength: number): value is str
   return isSafeText(value, maximumLength);
 }
 
+function isSafeOptionalOutputText(value: unknown): boolean {
+  return value === undefined
+    || (isSafeText(value, MAX_OPTIONAL_OUTPUT_TEXT_LENGTH) && !containsAbsoluteFilePath(value));
+}
+
 function isSafeText(value: unknown, maximumLength: number): value is string {
   return typeof value === 'string'
     && value.trim().length > 0
@@ -295,6 +351,42 @@ function isPathLikeDocumentName(documentName: string): boolean {
     || WINDOWS_DRIVE_PREFIX_PATTERN.test(trimmedDocumentName)
     || trimmedDocumentName === '.'
     || trimmedDocumentName === '..';
+}
+
+function containsAbsoluteFilePath(value: string): boolean {
+  return WINDOWS_ABSOLUTE_FILE_PATH_PATTERN.test(value)
+    || UNC_FILE_PATH_PATTERN.test(value)
+    || POSIX_ABSOLUTE_FILE_PATH_PATTERN.test(value);
+}
+
+function addTextToValidationBudget(
+  value: unknown,
+  validationBudget: CompiledEvidenceValidationBudget
+): void {
+  if (typeof value !== 'string' || validationBudget.isLimitExceeded) {
+    return;
+  }
+  validationBudget.totalTextCharacterCount += value.length;
+  if (validationBudget.totalTextCharacterCount > MAX_TOTAL_COMPILED_TEXT_CHARACTER_COUNT) {
+    validationBudget.isLimitExceeded = true;
+  }
+}
+
+function createCompiledEvidenceKey(chapter: string, knowledgePoint: string): string {
+  return JSON.stringify([
+    normalizeMatchingText(chapter),
+    normalizeMatchingText(knowledgePoint),
+  ]);
+}
+
+function resolveAiTrainerFallbackEvidence(
+  chapter: string,
+  knowledgePoint: string
+): LearningCoursewareEvidence[] {
+  const fallbackTopic = resolveAiTrainerLearningTopic(chapter, knowledgePoint);
+  const fallbackEvidence = AI_TRAINER_OFFICIAL_FALLBACK_EVIDENCE_BY_TOPIC_KEY[fallbackTopic.topicKey]
+    ?? AI_TRAINER_OFFICIAL_FALLBACK_EVIDENCE_BY_TOPIC_KEY[FALLBACK_AI_TRAINER_TOPIC.topicKey]!;
+  return [{ ...fallbackEvidence }];
 }
 
 function parseEvidenceLocator(

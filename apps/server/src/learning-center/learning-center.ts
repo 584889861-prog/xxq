@@ -8,8 +8,8 @@ import type { MasteryState } from '../db/repository.js';
 import {
   AI_TRAINER_LEARNING_PRACTICE_LIMIT,
   AI_TRAINER_LEARNING_TOPIC_DEFINITIONS,
+  createAiTrainerEvidenceResolver,
   createAiTrainerLearningCenterSourceSummary,
-  resolveAiTrainerEvidence,
   resolveAiTrainerLearningTopic,
 } from './ai-trainer-learning-center-index.js';
 
@@ -53,6 +53,7 @@ export function buildLearningCenterResponse(
   questions: LearningQuestionSnapshot[],
   compiledEvidenceSummaries: unknown = []
 ): LearningCenterResponse {
+  const resolveCoursewareEvidence = createAiTrainerEvidenceResolver(compiledEvidenceSummaries);
   const knowledgePointMap = new Map<string, KnowledgePointAccumulator>();
   for (const question of questions) {
     const knowledgePointKey = createKnowledgePointKey(question.chapter, question.knowledgePoint);
@@ -119,10 +120,9 @@ export function buildLearningCenterResponse(
       priorityScore: calculatePriorityScore(accumulator, topic.examWeightPercent, status),
       status,
       sampleQuestionNumbers: accumulator.sampleQuestionNumbers,
-      coursewareEvidence: resolveAiTrainerEvidence(
+      coursewareEvidence: resolveCoursewareEvidence(
         accumulator.chapter,
-        accumulator.knowledgePoint,
-        compiledEvidenceSummaries
+        accumulator.knowledgePoint
       ),
       action: {
         mode: 'knowledge',
