@@ -180,6 +180,7 @@ describe('api', () => {
     expect(response.body.practice.totalQuestions).toBe(500);
     expect(response.body.practice.maxBatchSize).toBe(500);
     expect(response.body.practice.questionBanks.map((questionBank: { examId: number }) => questionBank.examId)).toEqual([2026070501]);
+    expect(response.body.practice.modes.map((mode: { key: string }) => mode.key)).not.toContain('practice-ai-trainer');
     expect(response.body.practice.modes.map((mode: { mode: string }) => mode.mode)).toContain('cramPack');
     expect(response.body.practice.modes.find((mode: { key: string }) => mode.key === 'recite-memory')).toEqual(expect.objectContaining({
       mode: 'sequential',

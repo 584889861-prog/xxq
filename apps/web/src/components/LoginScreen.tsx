@@ -7,6 +7,7 @@ import { Button as MobileButton, Card as MobileCard, Form as MobileForm, Input a
 import type { PublicAppConfig } from '../api/client';
 import { useIsMobile } from '../responsive';
 import type { LoginFormValues } from '../types';
+import { resolveProductConfig } from '../utils/productConfig';
 import { BuildVersion } from './BuildVersion';
 
 const DEFAULT_PRODUCT_SHORT_NAME = '人工智能训练师';
@@ -174,9 +175,7 @@ export function LoginScreen({
 }
 
 function createLoginOperationStats(publicConfig: PublicAppConfig | null) {
-  const activeQuestionBank = publicConfig?.practice.questionBanks.find((questionBank) => (
-    questionBank.examId === publicConfig.product.questionBankExamId
-  ));
+  const activeQuestionBank = publicConfig ? resolveProductConfig(publicConfig).activeQuestionBank : null;
   const defaultPracticeBatchSize = publicConfig?.practice.defaultBatchSize;
   const defaultExamQuestionCount = publicConfig?.exam.defaultQuestionCount;
   if (!activeQuestionBank || !defaultPracticeBatchSize || !defaultExamQuestionCount) {

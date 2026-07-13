@@ -12,6 +12,7 @@ import {
   LogoutOutlined,
   MoonOutlined,
   PlayCircleOutlined,
+  ReloadOutlined,
   SafetyCertificateOutlined,
   SaveOutlined,
   SettingOutlined,
@@ -24,16 +25,21 @@ import { Button as MobileButton, Dialog, NavBar, TabBar, Toast } from 'antd-mobi
 import {
   apiRequest,
   type PublicAppConfig,
-  type StudyBaseLevel,
   type StudyPlan,
-  type StudyPlanIntensity,
   type User,
   type UserProfileSettings,
 } from '../api/client';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants';
 import type { ViewName } from '../types';
-import { resolveDefaultQuestionBank, resolveDefaultQuestionBankId } from '../hooks/useAppController';
 import { loadPracticeSettings, savePracticeSettings } from '../utils/practiceSettings';
+import {
+  canSaveStudyPlan,
+  createStudyPlanQuickEditFormValues,
+  createStudyPlanQuickEditPayload,
+  loadProfileSettingsContent,
+  type StudyPlanLoadState,
+  type StudyPlanQuickFormValues,
+} from '../utils/studyPlanQuickEdit';
 import {
   findViewNameByPathname,
   getNavigationLabel,
@@ -426,6 +432,8 @@ function ProfileSettingsContent({
   const [studyPlanForm] = Form.useForm<StudyPlanQuickFormValues>();
   const [profileSettings, setProfileSettings] = useState<UserProfileSettings | null>(null);
   const [studyPlan, setStudyPlan] = useState<StudyPlan | null>(null);
+  const [studyPlanLoadState, setStudyPlanLoadState] = useState<StudyPlanLoadState>({ status: 'loading' });
+  const [settingsLoadRequestId, setSettingsLoadRequestId] = useState(0);
   const [isLoadingSettings, setIsLoadingSettings] = useState(true);
   const [isSavingProfileSettings, setIsSavingProfileSettings] = useState(false);
   const [isSavingStudyPlan, setIsSavingStudyPlan] = useState(false);
@@ -437,25 +445,37 @@ function ProfileSettingsContent({
     async function loadProfileSettings() {
       setIsLoadingSettings(true);
       setSettingsErrorMessage('');
+      setStudyPlanLoadState({ status: 'loading' });
       try {
-        const [profileResponse, studyPlanResponse] = await Promise.all([
-          apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings'),
-          apiRequest<{ plan: StudyPlan | null }>('/api/study-plan'),
-        ]);
+        const loadResult = await loadProfileSettingsContent({
+          loadProfileSettings: () => apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings'),
+          loadStudyPlan: () => apiRequest<{ plan: StudyPlan | null }>('/api/study-plan'),
+        });
         if (isDisposed) {
           return;
         }
-        setProfileSettings(profileResponse.settings);
-        setStudyPlan(studyPlanResponse.plan);
-        profileForm.setFieldsValue(toProfileSettingsFormValues(profileResponse.settings));
-        studyPlanForm.setFieldsValue(toStudyPlanQuickFormValues(studyPlanResponse.plan, publicConfig));
-      } catch (error) {
-        console.error('Load profile settings failed', error);
-        if (!isDisposed) {
-          setSettingsErrorMessage(error instanceof Error ? error.message : '个人设置加载失败');
-          setStudyPlan(null);
+        if (loadResult.profileSettings.status === 'ready') {
+          setProfileSettings(loadResult.profileSettings.settings);
+          profileForm.setFieldsValue(toProfileSettingsFormValues(loadResult.profileSettings.settings));
+        } else {
+          console.error('Load profile settings failed', loadResult.profileSettings.errorMessage);
+          setSettingsErrorMessage(loadResult.profileSettings.errorMessage);
           profileForm.setFieldsValue(createDefaultProfileSettingsFormValues());
-          studyPlanForm.setFieldsValue(createDefaultStudyPlanQuickFormValues(publicConfig));
+        }
+        if (loadResult.studyPlan.status === 'ready') {
+          setStudyPlan(loadResult.studyPlan.plan);
+          setStudyPlanLoadState(loadResult.studyPlan);
+          studyPlanForm.setFieldsValue(createStudyPlanQuickEditFormValues(loadResult.studyPlan.plan, publicConfig));
+        } else {
+          console.error('Load study plan from profile settings failed', loadResult.studyPlan.errorMessage);
+          setStudyPlanLoadState(loadResult.studyPlan);
+        }
+      } catch (error) {
+        console.error('Load profile settings content failed', error);
+        if (!isDisposed) {
+          const errorMessage = error instanceof Error ? error.message : '个人设置加载失败';
+          setSettingsErrorMessage(errorMessage);
+          setStudyPlanLoadState({ status: 'error', errorMessage });
         }
       } finally {
         if (!isDisposed) {
@@ -469,7 +489,7 @@ function ProfileSettingsContent({
     return () => {
       isDisposed = true;
     };
-  }, [profileForm, publicConfig, studyPlanForm]);
+  }, [profileForm, publicConfig, settingsLoadRequestId, studyPlanForm]);
 
   function navigateFromProfile(viewName: ViewName) {
     onClose();
@@ -516,15 +536,20 @@ function ProfileSettingsContent({
   }
 
   async function saveStudyPlan(values: StudyPlanQuickFormValues) {
+    if (!canSaveStudyPlan(studyPlanLoadState)) {
+      message.error('学习计划尚未加载完成，请重新加载后再保存');
+      return;
+    }
     setIsSavingStudyPlan(true);
     setSettingsErrorMessage('');
     try {
       const response = await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
         method: 'PUT',
-        body: JSON.stringify(toStudyPlanPayload(values, studyPlan, publicConfig)),
+        body: JSON.stringify(createStudyPlanQuickEditPayload(values, studyPlan, publicConfig)),
       });
       setStudyPlan(response.plan);
-      studyPlanForm.setFieldsValue(toStudyPlanQuickFormValues(response.plan, publicConfig));
+      setStudyPlanLoadState({ status: 'ready', plan: response.plan });
+      studyPlanForm.setFieldsValue(createStudyPlanQuickEditFormValues(response.plan, publicConfig));
       message.success('学习计划已保存');
     } catch (error) {
       console.error('Save study plan from profile settings failed', error);
@@ -648,11 +673,27 @@ function ProfileSettingsContent({
             form={studyPlanForm}
             layout="vertical"
             className="profileSettingsForm"
-            initialValues={createDefaultStudyPlanQuickFormValues(publicConfig)}
             onFinish={(values) => void saveStudyPlan(values)}
           >
             <section className="profileSettingsSection">
               <h3><BookOutlined />学习计划</h3>
+              {studyPlanLoadState.status === 'error' && (
+                <Alert
+                  type="error"
+                  showIcon
+                  message="学习计划加载失败"
+                  description={studyPlanLoadState.errorMessage}
+                  action={(
+                    <AntdButton
+                      size="small"
+                      icon={<ReloadOutlined />}
+                      onClick={() => setSettingsLoadRequestId((currentRequestId) => currentRequestId + 1)}
+                    >
+                      重新加载
+                    </AntdButton>
+                  )}
+                />
+              )}
               <Form.Item name="examName" label="考试名称">
                 <Input maxLength={120} />
               </Form.Item>
@@ -688,7 +729,14 @@ function ProfileSettingsContent({
                 </Form.Item>
               </div>
               <Space direction="vertical" className="profileFormActions">
-                <AntdButton block type="primary" icon={<SaveOutlined />} htmlType="submit" loading={isSavingStudyPlan}>
+                <AntdButton
+                  block
+                  type="primary"
+                  icon={<SaveOutlined />}
+                  htmlType="submit"
+                  loading={isSavingStudyPlan}
+                  disabled={!canSaveStudyPlan(studyPlanLoadState)}
+                >
                   保存学习计划
                 </AntdButton>
                 <AntdButton block icon={<CalendarOutlined />} onClick={() => navigateFromProfile('plan')}>
@@ -738,19 +786,6 @@ function ProfileSettingsContent({
 }
 
 type ProfileSettingsFormValues = Omit<UserProfileSettings, 'updatedAt'>;
-
-interface StudyPlanQuickFormValues {
-  examName: string;
-  examDate: string;
-  targetScore: number;
-  reminderTime: string | null;
-  dailyMinutesWeekday: number;
-  dailyMinutesWeekend: number;
-  baseLevel: StudyBaseLevel;
-  planIntensity: StudyPlanIntensity;
-  secondRound: boolean;
-  mockExamEnabled: boolean;
-}
 
 const PROFILE_PRACTICE_MODE_OPTIONS = [
   { label: '顺序刷题', value: 'sequential' },
@@ -826,80 +861,10 @@ function normalizeProfileSettingsFormValues(values: ProfileSettingsFormValues): 
   };
 }
 
-function createDefaultStudyPlanQuickFormValues(publicConfig: PublicAppConfig): StudyPlanQuickFormValues {
-  return {
-    examName: publicConfig.product.examName,
-    examDate: createFutureDateValue(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_DATE_OFFSET_DAYS),
-    targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
-    reminderTime: STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME,
-    dailyMinutesWeekday: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY,
-    dailyMinutesWeekend: STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND,
-    baseLevel: 'zero',
-    planIntensity: 'standard',
-    secondRound: false,
-    mockExamEnabled: true,
-  };
-}
-
-function toStudyPlanQuickFormValues(plan: StudyPlan | null, publicConfig: PublicAppConfig): StudyPlanQuickFormValues {
-  if (!plan) {
-    return createDefaultStudyPlanQuickFormValues(publicConfig);
-  }
-  return {
-    examName: plan.examName.trim() || publicConfig.product.examName,
-    examDate: plan.examDate,
-    targetScore: plan.targetScore,
-    reminderTime: plan.reminderTime ?? '',
-    dailyMinutesWeekday: plan.dailyMinutesWeekday,
-    dailyMinutesWeekend: plan.dailyMinutesWeekend,
-    baseLevel: plan.baseLevel,
-    planIntensity: plan.planIntensity,
-    secondRound: plan.secondRound,
-    mockExamEnabled: plan.mockExamEnabled,
-  };
-}
-
-function toStudyPlanPayload(
-  values: StudyPlanQuickFormValues,
-  currentPlan: StudyPlan | null,
-  publicConfig: PublicAppConfig,
-) {
-  const activeQuestionBank = resolveDefaultQuestionBank(publicConfig);
-  const totalQuestions = normalizeFormInteger(
-    currentPlan?.totalQuestions ?? activeQuestionBank.totalQuestions,
-    1,
-    activeQuestionBank.totalQuestions,
-    activeQuestionBank.totalQuestions,
-  );
-  return {
-    examName: values.examName.trim() || publicConfig.product.examName,
-    questionBankId: resolveDefaultQuestionBankId(publicConfig),
-    examDate: values.examDate || createFutureDateValue(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_DATE_OFFSET_DAYS),
-    targetScore: normalizeFormInteger(values.targetScore, 1, STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE, STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE),
-    reminderTime: values.reminderTime || null,
-    totalQuestions,
-    dailyMinutesWeekday: normalizeFormInteger(values.dailyMinutesWeekday, STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY),
-    dailyMinutesWeekend: normalizeFormInteger(values.dailyMinutesWeekend, STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND),
-    baseLevel: values.baseLevel,
-    planIntensity: values.planIntensity,
-    secondRound: values.secondRound,
-    mockExamEnabled: values.mockExamEnabled,
-  };
-}
-
 function normalizeFormInteger(value: unknown, minimum: number, maximum: number, fallback: number): number {
   const numericValue = Number(value);
   if (!Number.isFinite(numericValue)) {
     return fallback;
   }
   return Math.min(maximum, Math.max(minimum, Math.trunc(numericValue)));
-}
-
-function createFutureDateValue(offsetDays: number): string {
-  const date = new Date();
-  date.setDate(date.getDate() + offsetDays);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
 }

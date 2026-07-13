@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ACTIVE_PRODUCT_CONTEXT, resolveActiveQuestionBankId } from '@xqq-study/shared';
+import { ACTIVE_PRODUCT_CONTEXT, PRACTICE_LAUNCH_PROFILES, resolveActiveQuestionBankId } from '@xqq-study/shared';
 import { QUESTION_BANK_OPTIONS } from '../src/constants.js';
 
 describe('active product context', () => {
@@ -12,6 +12,7 @@ describe('active product context', () => {
     }));
     expect(QUESTION_BANK_OPTIONS).toHaveLength(1);
     expect(QUESTION_BANK_OPTIONS[0]?.examId).toBe(2026070501);
+    expect(PRACTICE_LAUNCH_PROFILES.map((profile) => profile.key)).not.toContain('practice-ai-trainer');
   });
 
   it('resolves the active database question bank id by exam id', () => {

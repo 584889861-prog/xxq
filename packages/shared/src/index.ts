@@ -1,4 +1,3 @@
-import { AI_TRAINER_QUESTION_BANK_EXAM_ID } from './product-context.js';
 import type { ProductContext } from './product-context.js';
 
 export {
@@ -177,17 +176,6 @@ export const PRACTICE_LAUNCH_PROFILES = [
     defaultSkipMastered: false,
     allowSkipMastered: true,
     runMode: 'memorize',
-  },
-  {
-    key: 'practice-ai-trainer',
-    title: '人工智能题库',
-    description: '刷人工智能训练师初赛理论 500 题，适合切换到 AI 方向专项练习。',
-    mode: 'sequential',
-    defaultLimitKey: 'defaultBatchSize',
-    maxLimitKey: 'totalQuestions',
-    defaultSkipMastered: false,
-    allowSkipMastered: true,
-    questionBankExamId: AI_TRAINER_QUESTION_BANK_EXAM_ID,
   },
   {
     key: 'practice-cram-pack',

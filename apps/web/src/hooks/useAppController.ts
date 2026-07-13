@@ -18,7 +18,13 @@ import { AUTH_EXPIRED_MESSAGE_DURATION_SECONDS, AUTH_EXPIRED_MESSAGE_KEY } from 
 import { EXAM_CONSTANTS, PRACTICE_LIMITS } from '../constants';
 import type { ExamStartOptions, ExamState, PracticeMode, PracticeRunMode, PracticeState, ViewName } from '../types';
 import { loadSavedPracticeSettings } from '../utils/practiceSettings';
+import {
+  resolveDefaultQuestionBankId,
+  resolveProductConfig,
+} from '../utils/productConfig';
 import { useAppFeedback } from './useAppFeedback';
+
+export { resolveDefaultQuestionBank, resolveDefaultQuestionBankId } from '../utils/productConfig';
 
 interface UseAppControllerOptions {
   onViewChange?: (viewName: ViewName) => void;
@@ -33,8 +39,15 @@ interface DashboardRefreshOptions {
   force?: boolean;
 }
 
+interface AuthenticatedAppSnapshot extends DashboardSnapshot {
+  publicConfig: PublicAppConfig;
+  profileSettings: UserProfileSettings | null;
+  user: User;
+}
+
 interface BootstrapAppSnapshot {
   publicConfig: PublicAppConfig | null;
+  publicConfigErrorMessage: string;
   profileSettings: UserProfileSettings | null;
   user: User | null;
   stats: StatsOverview | null;
@@ -46,22 +59,6 @@ interface BootstrapAppRuntimeCache {
   snapshot: BootstrapAppSnapshot | null;
   fetchedAt: number;
   requestedAt: number;
-}
-
-type PublicQuestionBank = PublicAppConfig['practice']['questionBanks'][number];
-
-export function resolveDefaultQuestionBank(config: PublicAppConfig): PublicQuestionBank {
-  const activeQuestionBank = config.practice.questionBanks.find((questionBank) => (
-    questionBank.examId === config.product.questionBankExamId
-  ));
-  if (!activeQuestionBank) {
-    throw new Error('活动人工智能题库未出现在公开配置中');
-  }
-  return activeQuestionBank;
-}
-
-export function resolveDefaultQuestionBankId(config: PublicAppConfig): number {
-  return resolveDefaultQuestionBank(config).id;
 }
 
 interface DashboardSnapshotRuntimeCache {
@@ -99,6 +96,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [categories, setCategories] = useState<CategoryResponse | null>(null);
   const [publicConfig, setPublicConfig] = useState<PublicAppConfig | null>(null);
+  const [publicConfigErrorMessage, setPublicConfigErrorMessage] = useState('');
   const [profileSettings, setProfileSettings] = useState<UserProfileSettings | null>(null);
   const [practiceState, setPracticeState] = useState<PracticeState | null>(null);
   const [examState, setExamState] = useState<ExamState | null>(null);
@@ -127,6 +125,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         const snapshot = await getBootstrapAppSnapshot();
         if (!isDisposed) {
           setPublicConfig(snapshot.publicConfig);
+          setPublicConfigErrorMessage(snapshot.publicConfigErrorMessage);
           setProfileSettings(snapshot.profileSettings);
           setUser(snapshot.user);
           setStats(snapshot.stats);
@@ -152,8 +151,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   }, []);
 
   async function refreshDashboard(options: DashboardRefreshOptions = { force: true }) {
-    const resolvedPublicConfig = publicConfig ?? await apiRequest<PublicAppConfig>('/api/config');
-    resolveDefaultQuestionBankId(resolvedPublicConfig);
+    const resolvedPublicConfig = publicConfig ?? resolveProductConfig(await apiRequest<unknown>('/api/config')).config;
     if (!publicConfig) {
       setPublicConfig(resolvedPublicConfig);
     }
@@ -167,21 +165,53 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setIsLoading(true);
     resetBootstrapAppSnapshot();
     try {
-      const response = await apiRequest<{ user: User }>('/api/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ username, password }),
+      await completeLoginSession({
+        authenticate: () => apiRequest<{ user: User }>('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ username, password }),
+        }),
+        loadPublicConfig: () => apiRequest<unknown>('/api/config'),
+        loadProfileSettings: () => apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings'),
+        loadDashboard: (resolvedPublicConfig) => getDashboardSnapshot({ force: true }, resolvedPublicConfig),
+        publish: (snapshot) => {
+          setPublicConfig(snapshot.publicConfig);
+          setPublicConfigErrorMessage('');
+          setProfileSettings(snapshot.profileSettings);
+          setStats(snapshot.stats);
+          setCategories(snapshot.categories);
+          setUser(snapshot.user);
+        },
       });
-      const [resolvedPublicConfig, profileSettingsResponse] = await Promise.all([
-        apiRequest<PublicAppConfig>('/api/config'),
-        apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings').catch(() => null),
-      ]);
-      resolveDefaultQuestionBankId(resolvedPublicConfig);
-      const dashboardSnapshot = await getDashboardSnapshot({ force: true }, resolvedPublicConfig);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function retryPublicConfig() {
+    setIsLoading(true);
+    clearClientJsonRequestCache();
+    try {
+      const resolvedPublicConfig = resolveProductConfig(await apiRequest<unknown>('/api/config')).config;
       setPublicConfig(resolvedPublicConfig);
-      setProfileSettings(profileSettingsResponse?.settings ?? null);
-      setStats(dashboardSnapshot.stats);
-      setCategories(dashboardSnapshot.categories);
-      setUser(response.user);
+      setPublicConfigErrorMessage('');
+      if (user) {
+        const [profileSettingsResult, dashboardResult] = await Promise.allSettled([
+          apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings'),
+          getDashboardSnapshot({ force: true }, resolvedPublicConfig),
+        ]);
+        if (profileSettingsResult.status === 'fulfilled') {
+          setProfileSettings(profileSettingsResult.value.settings);
+        }
+        if (dashboardResult.status === 'fulfilled') {
+          setStats(dashboardResult.value.stats);
+          setCategories(dashboardResult.value.categories);
+        } else {
+          setErrorMessage(getErrorMessage(dashboardResult.reason, '工作台数据加载失败'));
+        }
+      }
+    } catch (error) {
+      setPublicConfig(null);
+      setPublicConfigErrorMessage(getErrorMessage(error, '人工智能训练师题库配置加载失败'));
     } finally {
       setIsLoading(false);
     }
@@ -313,6 +343,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     stats,
     categories,
     publicConfig,
+    publicConfigErrorMessage,
     profileSettings,
     practiceState,
     examState,
@@ -326,6 +357,7 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
     setExamState,
     setErrorMessage,
     refreshDashboard,
+    retryPublicConfig,
     setProfileSettings,
     handleLogin,
     handleLogout,
@@ -363,31 +395,90 @@ function getBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
 }
 
 async function fetchBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
+  return loadBootstrapAppSnapshot({
+    loadPublicConfig: () => apiRequest<unknown>('/api/config'),
+    loadSession: () => apiRequest<{ user: User | null }>('/api/auth/me'),
+    loadProfileSettings: () => apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings'),
+    loadDashboard: (resolvedPublicConfig) => getDashboardSnapshot({ force: false }, resolvedPublicConfig),
+  });
+}
+
+export async function loadBootstrapAppSnapshot(input: {
+  loadPublicConfig: () => Promise<unknown>;
+  loadSession: () => Promise<{ user: User | null }>;
+  loadProfileSettings: () => Promise<{ settings: UserProfileSettings }>;
+  loadDashboard: (publicConfig: PublicAppConfig) => Promise<DashboardSnapshot>;
+}): Promise<BootstrapAppSnapshot> {
   const [publicConfigResult, sessionResult] = await Promise.allSettled([
-    apiRequest<PublicAppConfig>('/api/config'),
-    apiRequest<{ user: User | null }>('/api/auth/me'),
+    input.loadPublicConfig(),
+    input.loadSession(),
   ]);
-  const publicConfig = publicConfigResult.status === 'fulfilled' ? publicConfigResult.value : null;
   const user = sessionResult.status === 'fulfilled' ? sessionResult.value.user : null;
+  if (publicConfigResult.status === 'rejected') {
+    return createPublicConfigFailureSnapshot(user, publicConfigResult.reason);
+  }
+
+  let publicConfig: PublicAppConfig;
+  try {
+    publicConfig = resolveProductConfig(publicConfigResult.value).config;
+  } catch (error) {
+    return createPublicConfigFailureSnapshot(user, error);
+  }
   if (!user) {
     return {
       publicConfig,
+      publicConfigErrorMessage: '',
       profileSettings: null,
       user: null,
       stats: null,
       categories: null,
     };
   }
-  const [profileSettingsResult, dashboardSnapshot] = await Promise.all([
-    apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings').catch(() => null),
-    publicConfig ? getDashboardSnapshot({ force: false }, publicConfig).catch(() => null) : Promise.resolve(null),
+
+  const [profileSettingsResult, dashboardResult] = await Promise.allSettled([
+    input.loadProfileSettings(),
+    input.loadDashboard(publicConfig),
   ]);
   return {
     publicConfig,
-    profileSettings: profileSettingsResult?.settings ?? null,
+    publicConfigErrorMessage: '',
+    profileSettings: profileSettingsResult.status === 'fulfilled' ? profileSettingsResult.value.settings : null,
     user,
-    stats: dashboardSnapshot?.stats ?? null,
-    categories: dashboardSnapshot?.categories ?? null,
+    stats: dashboardResult.status === 'fulfilled' ? dashboardResult.value.stats : null,
+    categories: dashboardResult.status === 'fulfilled' ? dashboardResult.value.categories : null,
+  };
+}
+
+export async function completeLoginSession(input: {
+  authenticate: () => Promise<{ user: User }>;
+  loadPublicConfig: () => Promise<unknown>;
+  loadProfileSettings: () => Promise<{ settings: UserProfileSettings }>;
+  loadDashboard: (publicConfig: PublicAppConfig) => Promise<DashboardSnapshot>;
+  publish: (snapshot: AuthenticatedAppSnapshot) => void;
+}): Promise<void> {
+  const authenticationResponse = await input.authenticate();
+  const publicConfig = resolveProductConfig(await input.loadPublicConfig()).config;
+  const [profileSettingsResponse, dashboardSnapshot] = await Promise.all([
+    input.loadProfileSettings().catch(() => null),
+    input.loadDashboard(publicConfig),
+  ]);
+  input.publish({
+    publicConfig,
+    profileSettings: profileSettingsResponse?.settings ?? null,
+    user: authenticationResponse.user,
+    stats: dashboardSnapshot.stats,
+    categories: dashboardSnapshot.categories,
+  });
+}
+
+function createPublicConfigFailureSnapshot(user: User | null, error: unknown): BootstrapAppSnapshot {
+  return {
+    publicConfig: null,
+    publicConfigErrorMessage: getErrorMessage(error, '人工智能训练师题库配置加载失败'),
+    profileSettings: null,
+    user,
+    stats: null,
+    categories: null,
   };
 }
 
@@ -507,4 +598,8 @@ function getProfilePracticeTitle(mode: PracticeMode): string {
     return '智能重复';
   }
   return '顺序刷题';
+}
+
+function getErrorMessage(error: unknown, fallbackMessage: string): string {
+  return error instanceof Error && error.message ? error.message : fallbackMessage;
 }

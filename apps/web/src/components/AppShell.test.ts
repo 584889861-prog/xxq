@@ -30,35 +30,25 @@ describe('DesktopAppShell source contracts', () => {
     expect(source).not.toMatch(/Pro 工作台/u);
   });
 
-  it('uses the AI trainer identity for desktop, mobile, and quick plan defaults', () => {
+  it('uses the AI trainer identity and delegates quick-plan behavior to the tested helper', () => {
     const source = readFileSync(appShellPath, 'utf8');
-    const quickPlanDefaultsStart = source.indexOf('function createDefaultStudyPlanQuickFormValues');
-    const quickPlanDefaultsEnd = source.indexOf('function normalizeFormInteger');
-    const quickPlanDefaultsSource = source.slice(quickPlanDefaultsStart, quickPlanDefaultsEnd);
 
     expect(source).not.toContain('HCIP 安全刷题');
     expect(source.match(/publicConfig\.product\.shortName/gu)?.length ?? 0).toBeGreaterThanOrEqual(2);
-    expect(quickPlanDefaultsSource).toContain('publicConfig.product.examName');
-    expect(quickPlanDefaultsSource).toContain('resolveDefaultQuestionBankId(publicConfig)');
-    expect(quickPlanDefaultsSource).toContain('activeQuestionBank.totalQuestions');
-    expect(quickPlanDefaultsSource).not.toContain('STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME');
-    expect(quickPlanDefaultsSource).not.toContain('STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID');
-    expect(quickPlanDefaultsSource).not.toContain('QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS');
+    expect(source).toContain('createStudyPlanQuickEditFormValues');
+    expect(source).toContain('createStudyPlanQuickEditPayload(values, studyPlan, publicConfig)');
+    expect(source).not.toContain('function toStudyPlanPayload');
   });
 
-  it('uses config only for new plan defaults and preserves an existing plan on quick edits', () => {
+  it('keeps plan request failure explicit, retryable, and unable to save', () => {
     const source = readFileSync(appShellPath, 'utf8');
-    const quickPlanValuesStart = source.indexOf('function toStudyPlanQuickFormValues');
-    const quickPlanPayloadStart = source.indexOf('function toStudyPlanPayload');
-    const normalizeIntegerStart = source.indexOf('function normalizeFormInteger');
-    const quickPlanValuesSource = source.slice(quickPlanValuesStart, quickPlanPayloadStart);
-    const quickPlanPayloadSource = source.slice(quickPlanPayloadStart, normalizeIntegerStart);
 
-    expect(source).toContain('const [studyPlan, setStudyPlan] = useState<StudyPlan | null>(null);');
-    expect(quickPlanValuesSource).toContain('examName: plan.examName.trim() || publicConfig.product.examName');
-    expect(quickPlanPayloadSource).toContain('currentPlan?.totalQuestions ?? activeQuestionBank.totalQuestions');
-    expect(quickPlanPayloadSource).toContain('questionBankId: resolveDefaultQuestionBankId(publicConfig)');
-    expect(quickPlanPayloadSource).not.toContain('totalQuestions: activeQuestionBank.totalQuestions,');
+    expect(source).toContain("useState<StudyPlanLoadState>({ status: 'loading' })");
+    expect(source).toContain('loadProfileSettingsContent');
+    expect(source).toContain('message="学习计划加载失败"');
+    expect(source).toContain('setSettingsLoadRequestId((currentRequestId) => currentRequestId + 1)');
+    expect(source).toContain('disabled={!canSaveStudyPlan(studyPlanLoadState)}');
+    expect(source).not.toContain('setStudyPlan(null);');
   });
 
   it('keeps the long mobile AI trainer label readable on narrow viewports', () => {

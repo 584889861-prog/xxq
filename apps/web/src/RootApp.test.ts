@@ -74,47 +74,38 @@ describe('active question bank configuration', () => {
     expect(source).toContain('resolveDefaultQuestionBankId(publicConfig)');
   });
 
-  it('preserves a successful session when bootstrap receives malformed public config', () => {
-    const controllerSource = readFileSync(appControllerPath, 'utf8');
-    const bootstrapStart = controllerSource.indexOf('async function fetchBootstrapAppSnapshot');
-    const bootstrapEnd = controllerSource.indexOf('function getDashboardSnapshot');
-    const bootstrapSource = controllerSource.slice(bootstrapStart, bootstrapEnd);
+  it('routes automatic practice startup through the tested configuration boundary', () => {
     const rootSource = readFileSync(rootAppPath, 'utf8');
-    const malformedConfigGuardIndex = rootSource.indexOf('if (publicConfig && !hasActiveQuestionBank)');
-    const anonymousUserGuardIndex = rootSource.indexOf('if (!user)');
 
-    expect(bootstrapSource).not.toContain('resolveDefaultQuestionBankId(publicConfig);');
-    expect(malformedConfigGuardIndex).toBeGreaterThanOrEqual(0);
-    expect(anonymousUserGuardIndex).toBeGreaterThan(malformedConfigGuardIndex);
+    expect(rootSource).toContain('void runAutomaticPracticeStart({');
+    expect(rootSource).toContain('activateNavigation: async (viewName) => {');
+    expect(rootSource).not.toContain('void activateNavigation(activeView)');
   });
 
-  it('validates a refreshed config before publishing it and guards malformed config at the root', () => {
+  it('uses the single runtime config resolver before publishing refreshed config', () => {
     const controllerSource = readFileSync(appControllerPath, 'utf8');
     const refreshStart = controllerSource.indexOf('async function refreshDashboard');
     const refreshEnd = controllerSource.indexOf('async function handleLogin');
     const refreshSource = controllerSource.slice(refreshStart, refreshEnd);
-    const validationIndex = refreshSource.indexOf('resolveDefaultQuestionBankId(resolvedPublicConfig);');
+    const validationIndex = refreshSource.indexOf('resolveProductConfig(');
     const publishIndex = refreshSource.indexOf('setPublicConfig(resolvedPublicConfig);');
     const rootSource = readFileSync(rootAppPath, 'utf8');
 
     expect(validationIndex).toBeGreaterThanOrEqual(0);
     expect(publishIndex).toBeGreaterThan(validationIndex);
-    expect(rootSource).toContain('const hasActiveQuestionBank = Boolean(publicConfig?.practice.questionBanks.some');
+    expect(rootSource).toContain('if (publicConfigErrorMessage)');
     expect(rootSource).toContain('if (!publicConfig)');
   });
 
-  it('loads and validates the latest config before publishing a new login session', () => {
+  it('publishes login state only through the transactional session loader', () => {
     const controllerSource = readFileSync(appControllerPath, 'utf8');
     const loginStart = controllerSource.indexOf('async function handleLogin');
     const loginEnd = controllerSource.indexOf('async function handleLogout');
     const loginSource = controllerSource.slice(loginStart, loginEnd);
-    const configFetchIndex = loginSource.indexOf("apiRequest<PublicAppConfig>('/api/config')");
-    const validationIndex = loginSource.indexOf('resolveDefaultQuestionBankId(resolvedPublicConfig);');
-    const publishSessionIndex = loginSource.indexOf('setUser(response.user);');
 
-    expect(configFetchIndex).toBeGreaterThanOrEqual(0);
-    expect(validationIndex).toBeGreaterThan(configFetchIndex);
-    expect(publishSessionIndex).toBeGreaterThan(validationIndex);
+    expect(loginSource).toContain('await completeLoginSession({');
+    expect(loginSource).toContain('setUser(snapshot.user);');
+    expect(loginSource).not.toContain('setUser(response.user);');
     expect(loginSource).not.toContain('await refreshDashboard({ force: true });');
   });
 
@@ -124,10 +115,27 @@ describe('active question bank configuration', () => {
     expect(source).toContain('publicConfig.product.examName');
     expect(source).toContain('resolveDefaultQuestionBankId(publicConfig)');
     expect(source).toContain('activeQuestionBank.totalQuestions');
-    expect(source).toContain('plan.examName.trim() || publicConfig.product.examName');
-    expect(source).not.toContain('setExamName(publicConfig.product.examName);');
+    expect(source).toContain('setExamName(planResponse.plan.examName);');
+    expect(source).toContain('setQuestionBankId(planResponse.plan.questionBankId);');
+    expect(source).toContain('setTotalQuestions(planResponse.plan.totalQuestions);');
+    expect(source).toContain('createStudyPlanQuickEditPayload');
     expect(source).not.toContain('DEFAULT_AI_PLAN_TOTAL_QUESTIONS');
     expect(source).not.toContain('STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID');
     expect(source).not.toContain('placeholder="HCIP-Security"');
+  });
+
+  it('blocks full-page plan saves until the existing plan request succeeds', () => {
+    const source = readFileSync(studyPlanPanelPath, 'utf8');
+
+    expect(source).toContain('if (!canSaveStudyPlan(studyPlanLoadState))');
+    expect(source).toContain('disabled={!canSaveStudyPlan(studyPlanLoadState)}');
+  });
+
+  it('keeps a disabled existing reminder disabled when the full-page plan is saved', () => {
+    const source = readFileSync(studyPlanPanelPath, 'utf8');
+
+    expect(source).toContain('setReminderTime(planResponse.plan.reminderTime);');
+    expect(source).toContain('values.reminderTime?.format(TIME_FORMAT) ?? null');
+    expect(source).toContain('function parseReminderTime(reminderTime: string | null)');
   });
 });

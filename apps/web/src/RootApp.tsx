@@ -31,6 +31,7 @@ import { useIsMobile } from './responsive';
 import type { ExamState, PracticeState, ViewName } from './types';
 import { PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS } from './constants';
 import type { CategoryResponse } from './api/client';
+import { resolveProductConfig, runAutomaticPracticeStart } from './utils/productConfig';
 
 const Dashboard = lazyRoute(() => import('./pages/Dashboard'), (module) => ({ default: module.Dashboard }));
 const DesktopAppShell = lazyRoute(() => import('./components/AppShell'), (module) => ({ default: module.DesktopAppShell }));
@@ -97,6 +98,7 @@ function RootAppContent() {
     stats,
     categories,
     publicConfig,
+    publicConfigErrorMessage,
     profileSettings,
     practiceState,
     examState,
@@ -111,6 +113,7 @@ function RootAppContent() {
     setProfileSettings,
     clearPracticeState,
     refreshDashboard,
+    retryPublicConfig,
     handleLogin,
     handleLogout,
     startPractice,
@@ -160,22 +163,25 @@ function RootAppContent() {
   }, [activeView, isLoading, location.pathname, user]);
 
   useEffect(() => {
-    if (!user || isLoading) {
-      return;
-    }
-    if (activeView === 'practice' && !practiceState) {
-      if (autoStartViewRef.current === activeView) {
-        return;
-      }
-      autoStartViewRef.current = activeView;
-      void activateNavigation(activeView)
-        .catch((error: unknown) => setErrorMessage(error instanceof Error ? error.message : '创建练习失败'))
-        .finally(() => {
+    void runAutomaticPracticeStart({
+      activeView,
+      isLoading,
+      user,
+      practiceState,
+      publicConfig,
+      activateNavigation: async (viewName) => {
+        if (autoStartViewRef.current === viewName) {
+          return;
+        }
+        autoStartViewRef.current = viewName;
+        try {
+          await activateNavigation(viewName);
+        } finally {
           autoStartViewRef.current = null;
-        });
-      return;
-    }
-  }, [activeView, examState, isLoading, practiceState, user]);
+        }
+      },
+    }).catch((error: unknown) => setErrorMessage(error instanceof Error ? error.message : '创建练习失败'));
+  }, [activateNavigation, activeView, isLoading, practiceState, publicConfig, setErrorMessage, user]);
 
   const handleSidebarMenuAction = useCallback(async (actionKey: SidebarMenuActionKey) => {
     const launchConfig = createPracticeLaunchConfig(actionKey, publicConfig, categories);
@@ -205,9 +211,6 @@ function RootAppContent() {
     ? pendingPracticeTitle
     : getRuntimePageTitle(activeView, { practiceState });
   const productBrandName = publicConfig?.product.brandName ?? DEFAULT_PRODUCT_BRAND_NAME;
-  const hasActiveQuestionBank = Boolean(publicConfig?.practice.questionBanks.some((questionBank) => (
-    questionBank.examId === publicConfig.product.questionBankExamId
-  )));
   const hasActiveExam = Boolean(examState && !examState.report);
 
   const guardedActivateNavigation = useCallback(async (viewName: ViewName) => {
@@ -387,16 +390,16 @@ function RootAppContent() {
   const publicConfigFailureView = (
     <BootLoading
       progress={BOOT_LOADING_PROGRESS.bootstrapData}
-      text="人工智能训练师题库配置加载失败"
+      text={publicConfigErrorMessage || '人工智能训练师题库配置加载失败'}
       action={(
-        <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
+        <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => void retryPublicConfig()}>
           重新加载
         </AntdButton>
       )}
     />
   );
 
-  if (publicConfig && !hasActiveQuestionBank) {
+  if (publicConfigErrorMessage) {
     return publicConfigFailureView;
   }
 
@@ -611,14 +614,17 @@ function createPracticeLaunchConfig(
   publicConfig: PublicAppConfig | null,
   categories: CategoryResponse | null,
 ): PracticeLaunchConfig | null {
-  const launchProfile = (publicConfig?.practice.modes ?? PRACTICE_LAUNCH_PROFILES).find((item) => item.key === actionKey);
+  const productConfigResolution = publicConfig ? resolveProductConfig(publicConfig) : null;
+  const launchProfile = (productConfigResolution?.config.practice.modes ?? PRACTICE_LAUNCH_PROFILES)
+    .find((item) => item.key === actionKey);
   if (!launchProfile) {
     return null;
   }
   const questionBankExamId = 'questionBankExamId' in launchProfile ? launchProfile.questionBankExamId : undefined;
-  const questionBankLimit = publicConfig?.practice.questionBanks
-    .find((questionBank) => questionBank.examId === questionBankExamId)
-    ?.totalQuestions;
+  const activeQuestionBank = productConfigResolution?.activeQuestionBank;
+  const questionBankLimit = activeQuestionBank && questionBankExamId === activeQuestionBank.examId
+    ? activeQuestionBank.totalQuestions
+    : undefined;
   return {
     ...launchProfile,
     questionBankExamId,
