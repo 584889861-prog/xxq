@@ -1,5 +1,5 @@
 import { Router, type Response } from 'express';
-import type { MemoryAidKind } from '@xqq-study/shared';
+import { ACTIVE_PRODUCT_CONTEXT, type MemoryAidKind } from '@xqq-study/shared';
 import type { StudyPlanGenerationInput } from '../ai/openai-compatible-client.js';
 import {
   buildAiStudyPlan,
@@ -11,6 +11,7 @@ import {
   runAiAssistant,
 } from '../ai/fallbacks.js';
 import { NotFoundError } from '../core/errors.js';
+import type { QuestionBankScope } from '../db/repository.js';
 import { logger } from '../infra/logger.js';
 import { requireAuth } from '../middleware/auth.js';
 import { aiRateLimiter } from '../middleware/rate-limiters.js';
@@ -30,6 +31,9 @@ const SSE_DONE_EVENT = 'done';
 const SSE_CHUNK_EVENT = 'chunk';
 const SSE_ERROR_EVENT = 'error';
 const SSE_CONTENT_TYPE = 'text/event-stream; charset=utf-8';
+const ACTIVE_QUESTION_BANK_SCOPE = {
+  questionBankExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
+} satisfies QuestionBankScope;
 
 export function createAiRouter(input: RouteDependencies) {
   const router = Router();
@@ -40,7 +44,7 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/explain', validateBody(AI_EXPLAIN_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
@@ -55,7 +59,7 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/explain/stream', validateBody(AI_EXPLAIN_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
@@ -70,7 +74,7 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/similar', validateBody(AI_QUESTION_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
@@ -85,7 +89,7 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/memory', validateBody(AI_MEMORY_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
@@ -101,7 +105,7 @@ export function createAiRouter(input: RouteDependencies) {
 
   router.post('/memory/stream', validateBody(AI_MEMORY_SCHEMA), async (request, response) => {
     const body = request.body;
-    const question = await input.repository.getQuestion(request.user.id, body.questionId);
+    const question = await input.repository.getQuestion(request.user.id, body.questionId, ACTIVE_QUESTION_BANK_SCOPE);
     if (!question) {
       throw new NotFoundError('题目不存在');
     }
@@ -119,6 +123,7 @@ export function createAiRouter(input: RouteDependencies) {
     const body = request.body;
     const questions = await input.repository.searchQuestions({
       userId: request.user.id,
+      ...ACTIVE_QUESTION_BANK_SCOPE,
       chapter: body.chapter,
       limit: AI_CONTEXT_LIMITS.SUMMARY_QUESTIONS,
     });
@@ -134,6 +139,7 @@ export function createAiRouter(input: RouteDependencies) {
     const body = request.body;
     const questions = await input.repository.searchQuestions({
       userId: request.user.id,
+      ...ACTIVE_QUESTION_BANK_SCOPE,
       chapter: body.chapter,
       limit: AI_CONTEXT_LIMITS.SUMMARY_QUESTIONS,
     });
@@ -148,8 +154,8 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/mistakes', async (request, response) => {
     const userId = request.user.id;
     const [stats, wrongQuestions] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.searchQuestions({ userId, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.searchQuestions({ userId, ...ACTIVE_QUESTION_BANK_SCOPE, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
     ]);
     const content = await runAiAssistant(
       () => input.aiAssistant?.analyzeMistakes?.({ stats, wrongQuestions }),
@@ -162,8 +168,8 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/mistakes/stream', async (request, response) => {
     const userId = request.user.id;
     const [stats, wrongQuestions] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.searchQuestions({ userId, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.searchQuestions({ userId, ...ACTIVE_QUESTION_BANK_SCOPE, scope: 'wrong', limit: AI_CONTEXT_LIMITS.WRONG_QUESTIONS }),
     ]);
     await streamAiTextResponse(response, {
       taskName: 'stream analyze mistakes',
@@ -176,8 +182,8 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/study-plan', validateBody(AI_STUDY_PLAN_SCHEMA), async (request, response) => {
     const userId = request.user.id;
     const [stats, todayTask] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.getTodayStudyTask(userId),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.getTodayStudyTask(userId, ACTIVE_QUESTION_BANK_SCOPE),
     ]);
     const planInput: StudyPlanGenerationInput = {
       ...request.body,
@@ -195,8 +201,8 @@ export function createAiRouter(input: RouteDependencies) {
   router.post('/study-plan/stream', validateBody(AI_STUDY_PLAN_SCHEMA), async (request, response) => {
     const userId = request.user.id;
     const [stats, todayTask] = await Promise.all([
-      input.repository.getStats(userId),
-      input.repository.getTodayStudyTask(userId),
+      input.repository.getStats(userId, ACTIVE_QUESTION_BANK_SCOPE),
+      input.repository.getTodayStudyTask(userId, ACTIVE_QUESTION_BANK_SCOPE),
     ]);
     const planInput: StudyPlanGenerationInput = {
       ...request.body,

@@ -2,6 +2,7 @@ import type {
   AnswerRecordResult,
   CreatePracticeInput,
   PracticeSession,
+  QuestionBankScope,
   StudyQuestion,
 } from '../repository.js';
 
@@ -16,5 +17,5 @@ export interface PracticeRepository {
     answers: string[];
     elapsedSeconds: number;
   }): Promise<AnswerRecordResult>;
-  resetPracticeProgress(userId: number): Promise<void>;
+  resetPracticeProgress(userId: number, scope: QuestionBankScope): Promise<void>;
 }

@@ -1,11 +1,11 @@
 import bcrypt from 'bcryptjs';
-import { compareCoursewareChapterNames, comparePracticeQuestionTypes } from '@xqq-study/shared';
+import { ACTIVE_PRODUCT_CONTEXT, compareCoursewareChapterNames, comparePracticeQuestionTypes } from '@xqq-study/shared';
 import { buildHeuristicClassification } from '../core/classification.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question } from '../core/types.js';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import {
   buildLearningCenterResponse,
   createLearningQuestionSnapshot,
@@ -27,6 +27,7 @@ import type {
   MasteryState,
   PracticeRunMode,
   PracticeSession,
+  QuestionBankScope,
   QuestionInteraction,
   QuestionInteractions,
   QuestionState,
@@ -110,6 +111,7 @@ interface InternalWrongReasonRecord extends WrongReasonRecord {
 
 interface InternalExamSession extends ExamSession {
   userId: number;
+  questionBankExamId: number;
   reports: ExamReport | null;
 }
 
@@ -128,6 +130,7 @@ const PRACTICE_RUN_MODE_VALUES = new Set<PracticeRunMode>(['normal', 'memorize',
 const REVIEW_TASK_INTENSITY_VALUES = new Set<ReviewTaskIntensity>(['quick', 'standard', 'complete']);
 const REVIEW_STUDY_MODE_VALUES = new Set<ReviewStudyMode>(['answer', 'memorize', 'mixed']);
 const ADDITIONAL_BANK_QUESTION_ID_OFFSET = 100_000;
+const EXCLUDED_SCORED_QUESTION_TAGS = new Set(['疑义待确认', '疑义待裁决']);
 
 export async function createMemoryRepository(input: CreateMemoryRepositoryInput): Promise<StudyRepository> {
   const passwordHash = await bcrypt.hash(input.password, 10);
@@ -138,7 +141,7 @@ export async function createMemoryRepository(input: CreateMemoryRepositoryInput)
 
 function createSeedQuestions(input: CreateMemoryRepositoryInput): RepositorySeedQuestion[] {
   const questionBanks = input.questionBanks ?? [{
-    examId: QUESTION_BANK_CONSTANTS.EXAM_ID,
+    examId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
     questions: input.questions ?? [],
   }];
 
@@ -166,6 +169,7 @@ class MemoryRepository implements StudyRepository {
   private readonly questionStates = new Map<string, QuestionState>();
   private readonly practiceSessions = new Map<number, PracticeSession>();
   private readonly practiceSessionOwners = new Map<number, number>();
+  private readonly practiceSessionQuestionBankExamIds = new Map<number, number>();
   private readonly examSessions = new Map<number, InternalExamSession>();
   private readonly notes: QuestionInteraction[] = [];
   private readonly feedback: QuestionInteraction[] = [];
@@ -192,7 +196,7 @@ class MemoryRepository implements StudyRepository {
       this.questions.set(questionId, {
         ...seedQuestion.question,
         id: questionId,
-        questionBankExamId: seedQuestion.questionBankExamId ?? QUESTION_BANK_CONSTANTS.EXAM_ID,
+        questionBankExamId: seedQuestion.questionBankExamId ?? ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
         chapter: seedQuestion.classification.chapter,
         knowledgePoint: seedQuestion.classification.knowledgePoint,
         difficulty: seedQuestion.classification.difficulty,
@@ -228,8 +232,8 @@ class MemoryRepository implements StudyRepository {
     return { ...this.profileSettings };
   }
 
-  async getCategories(userId: number) {
-    const questions = this.getAllQuestionsForUser(userId);
+  async getCategories(userId: number, scope: QuestionBankScope) {
+    const questions = this.getQuestionsForUserInScope(userId, scope);
     const chapterMap = new Map<string, { name: string; questionCount: number; answered: number; correct: number }>();
     const typeMap = new Map<string, number>();
     const difficultyMap = new Map<string, number>();
@@ -258,8 +262,8 @@ class MemoryRepository implements StudyRepository {
     };
   }
 
-  async getLearningCenter(userId: number) {
-    const questionSnapshots = this.getAllQuestionsForUser(userId).map(createLearningQuestionSnapshot);
+  async getLearningCenter(userId: number, scope: QuestionBankScope) {
+    const questionSnapshots = this.getQuestionsForUserInScope(userId, scope).map(createLearningQuestionSnapshot);
     return buildLearningCenterResponse(questionSnapshots);
   }
 
@@ -269,8 +273,9 @@ class MemoryRepository implements StudyRepository {
       .slice(offset, offset + (input.limit ?? 100));
   }
 
-  async getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null> {
-    return this.getQuestionForUser(userId, questionId);
+  async getQuestion(userId: number, questionId: number, scope: QuestionBankScope): Promise<StudyQuestion | null> {
+    const question = this.getQuestionForUser(userId, questionId);
+    return question?.questionBankExamId === scope.questionBankExamId ? question : null;
   }
 
   async updateQuestion(input: UpdateQuestionInput): Promise<StudyQuestion> {
@@ -311,7 +316,8 @@ class MemoryRepository implements StudyRepository {
   }
 
   async createPracticeSession(input: CreatePracticeInput): Promise<PracticeSession> {
-    let selectedQuestions = this.getAllQuestionsForUser(input.userId);
+    let selectedQuestions = this.getQuestionsForUserInScope(input.userId, input)
+      .filter(isEligibleForScoredWorkflow);
 
     if (input.questionIds && input.questionIds.length > 0) {
       const explicitQuestionOrder = new Map(input.questionIds.map((questionId, index) => [questionId, index]));
@@ -392,6 +398,7 @@ class MemoryRepository implements StudyRepository {
     this.nextPracticeSessionId += 1;
     this.practiceSessions.set(session.id, session);
     this.practiceSessionOwners.set(session.id, input.userId);
+    this.practiceSessionQuestionBankExamIds.set(session.id, input.questionBankExamId);
 
     return session;
   }
@@ -427,11 +434,15 @@ class MemoryRepository implements StudyRepository {
     return this.recordAnswer(input.userId, input.questionId, input.answers, input.elapsedSeconds, ANSWER_SOURCE_PRACTICE);
   }
 
-  async resetPracticeProgress(userId: number): Promise<void> {
+  async resetPracticeProgress(userId: number, scope: QuestionBankScope): Promise<void> {
     const removedAnswerRecordIds = new Set<number>();
     for (let index = this.answerRecords.length - 1; index >= 0; index -= 1) {
       const answerRecord = this.answerRecords[index];
-      if (answerRecord?.userId === userId && answerRecord.source === ANSWER_SOURCE_PRACTICE) {
+      if (
+        answerRecord?.userId === userId
+        && answerRecord.source === ANSWER_SOURCE_PRACTICE
+        && this.questions.get(answerRecord.questionId)?.questionBankExamId === scope.questionBankExamId
+      ) {
         removedAnswerRecordIds.add(answerRecord.id);
         this.answerRecords.splice(index, 1);
       }
@@ -443,14 +454,22 @@ class MemoryRepository implements StudyRepository {
       }
     }
     for (const [sessionId, sessionUserId] of this.practiceSessionOwners) {
-      if (sessionUserId !== userId) {
+      if (
+        sessionUserId !== userId
+        || this.practiceSessionQuestionBankExamIds.get(sessionId) !== scope.questionBankExamId
+      ) {
         continue;
       }
       this.practiceSessions.delete(sessionId);
       this.practiceSessionOwners.delete(sessionId);
+      this.practiceSessionQuestionBankExamIds.delete(sessionId);
     }
     for (const [stateKey, state] of this.questionStates) {
       if (!stateKey.startsWith(`${userId}:`)) {
+        continue;
+      }
+      const questionId = Number(stateKey.slice(stateKey.indexOf(':') + 1));
+      if (this.questions.get(questionId)?.questionBankExamId !== scope.questionBankExamId) {
         continue;
       }
       Object.assign(state, {
@@ -463,19 +482,20 @@ class MemoryRepository implements StudyRepository {
         lastAnsweredAt: null,
       });
     }
-    this.rebuildQuestionStatesFromAnswerHistory(userId);
+    this.rebuildQuestionStatesFromAnswerHistory(userId, scope);
   }
 
   async updateQuestionState(input: {
     userId: number;
     questionId: number;
+    questionBankExamId: number;
     isFavorite?: boolean;
     isImportant?: boolean;
     mastery?: MasteryState | null;
     reviewLevel?: number;
     nextReviewAt?: string | null;
   }): Promise<QuestionState> {
-    if (!this.questions.has(input.questionId)) {
+    if (this.questions.get(input.questionId)?.questionBankExamId !== input.questionBankExamId) {
       throw new NotFoundError('题目不存在');
     }
 
@@ -500,6 +520,7 @@ class MemoryRepository implements StudyRepository {
 
   async createExam(input: {
     userId: number;
+    questionBankExamId: number;
     questionCount: number;
     durationMinutes: number;
     questionTypes?: string[];
@@ -508,8 +529,8 @@ class MemoryRepository implements StudyRepository {
     const questionTypes = normalizeExamQuestionTypes(input.questionTypes);
     const questionTypePoints = normalizeExamQuestionTypePoints(input.questionTypePoints);
     const questionTypeSet = new Set(questionTypes);
-    const selectableQuestions = this.getAllQuestionsForUser(input.userId)
-      .filter((question) => question.questionBankExamId === QUESTION_BANK_CONSTANTS.EXAM_ID)
+    const selectableQuestions = this.getQuestionsForUserInScope(input.userId, input)
+      .filter(isEligibleForScoredWorkflow)
       .filter((question) => questionTypes.length === 0 || questionTypeSet.has(question.type));
     if (selectableQuestions.length === 0) {
       throw new BadRequestError('当前题型范围没有可用题目');
@@ -520,6 +541,7 @@ class MemoryRepository implements StudyRepository {
     const examSession: InternalExamSession = {
       id: this.nextExamSessionId,
       userId: input.userId,
+      questionBankExamId: input.questionBankExamId,
       questionIds,
       questionTypes,
       questionTypePoints,
@@ -533,18 +555,18 @@ class MemoryRepository implements StudyRepository {
     return examSession;
   }
 
-  async getExamQuestions(userId: number, examId: number): Promise<StudyQuestion[]> {
+  async getExamQuestions(userId: number, examId: number, scope: QuestionBankScope): Promise<StudyQuestion[]> {
     const examSession = this.examSessions.get(examId);
-    if (!examSession) {
+    if (!examSession || examSession.questionBankExamId !== scope.questionBankExamId) {
       return [];
     }
 
     return examSession.questionIds.map((questionId) => this.getQuestionForUser(userId, questionId)).filter(isStudyQuestion);
   }
 
-  async submitExam(input: { userId: number; examId: number; answers: ExamAnswerInput[] }): Promise<ExamReport> {
+  async submitExam(input: { userId: number; examId: number; questionBankExamId: number; answers: ExamAnswerInput[] }): Promise<ExamReport> {
     const examSession = this.examSessions.get(input.examId);
-    if (!examSession) {
+    if (!examSession || examSession.questionBankExamId !== input.questionBankExamId) {
       throw new NotFoundError('Exam not found');
     }
     if (examSession.submittedAt) {
@@ -584,12 +606,17 @@ class MemoryRepository implements StudyRepository {
       ...reportBase,
       ...createDefaultExamRanking(),
     };
-    Object.assign(examSession.reports, this.buildExamRanking(input.userId, reportBase.score, reportBase.elapsedSeconds));
+    Object.assign(
+      examSession.reports,
+      this.buildExamRanking(input.userId, input.questionBankExamId, reportBase.score, reportBase.elapsedSeconds)
+    );
 
     return examSession.reports;
   }
 
-  async getStats(userId: number): Promise<StudyStats> {
+  async getStats(userId: number, scope: QuestionBankScope): Promise<StudyStats> {
+    const questions = this.getQuestionsForUserInScope(userId, scope);
+    const scopedQuestionIds = new Set(questions.map((question) => question.id));
     const userAnswerRecords: InternalAnswerRecord[] = [];
     const answeredQuestionIds = new Set<number>();
     const todayKey = new Date().toISOString().slice(0, 10);
@@ -598,7 +625,7 @@ class MemoryRepository implements StudyRepository {
     let elapsedTotal = 0;
 
     for (const answerRecord of this.answerRecords) {
-      if (answerRecord.userId !== userId) {
+      if (answerRecord.userId !== userId || !scopedQuestionIds.has(answerRecord.questionId)) {
         continue;
       }
       userAnswerRecords.push(answerRecord);
@@ -615,10 +642,9 @@ class MemoryRepository implements StudyRepository {
     const totalAnswered = userAnswerRecords.length;
     const historicalWrongAnswerCount = totalAnswered - correctCount;
     const answeredQuestionCount = answeredQuestionIds.size;
-    const questions = this.getAllQuestionsForUser(userId);
     const unresolvedWrongCount = questions.filter((question) => question.state.wrongCount > 0).length;
     const favoriteCount = questions.filter((question) => question.state.isFavorite).length;
-    const examTrend = this.buildExamTrend(userId);
+    const examTrend = this.buildExamTrend(userId, scope.questionBankExamId);
 
     return {
       totalAnswered,
@@ -632,10 +658,10 @@ class MemoryRepository implements StudyRepository {
       todayAnswered,
       averageElapsedSeconds: totalAnswered === 0 ? 0 : Math.round(elapsedTotal / totalAnswered),
       dailyAnswerTrend: buildDailyAnswerTrend(userAnswerRecords, DAILY_ANSWER_TREND_DAYS),
-      chapterAccuracy: this.buildChapterAccuracy(userId),
-      knowledgePointMastery: this.buildKnowledgePointMastery(userId),
-      weakKnowledgePoints: this.buildWeakKnowledgePoints(userId),
-      weakTrainingRecommendations: this.buildWeakTrainingRecommendations(userId),
+      chapterAccuracy: this.buildChapterAccuracy(userId, scopedQuestionIds),
+      knowledgePointMastery: this.buildKnowledgePointMastery(questions),
+      weakKnowledgePoints: this.buildWeakKnowledgePoints(userId, scopedQuestionIds),
+      weakTrainingRecommendations: this.buildWeakTrainingRecommendations(userId, questions, scopedQuestionIds),
       examTrend,
       examRankingSummary: buildExamRankingSummary(examTrend),
       highFrequencyWrongCount: questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount > 0).length,
@@ -644,8 +670,8 @@ class MemoryRepository implements StudyRepository {
     };
   }
 
-  async upsertStudyPlan(_userId: number, input: UpsertStudyPlanInput): Promise<StudyPlan> {
-    const totalQuestions = input.totalQuestions ?? this.questions.size;
+  async upsertStudyPlan(userId: number, input: UpsertStudyPlanInput, scope: QuestionBankScope): Promise<StudyPlan> {
+    const totalQuestions = input.totalQuestions ?? this.getQuestionsForUserInScope(userId, scope).length;
     const examName = input.examName?.trim() || STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME;
     const questionBankId = input.questionBankId ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID;
     const dailyMinutesWeekday = input.dailyMinutesWeekday ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY;
@@ -685,13 +711,14 @@ class MemoryRepository implements StudyRepository {
     return this.studyPlan;
   }
 
-  async getStudyPlan(_userId: number): Promise<StudyPlan | null> {
+  async getStudyPlan(_userId: number, _scope: QuestionBankScope): Promise<StudyPlan | null> {
     return this.studyPlan;
   }
 
-  async getTodayStudyTask(userId: number): Promise<TodayStudyTask> {
-    const questions = this.getAllQuestionsForUser(userId);
+  async getTodayStudyTask(userId: number, scope: QuestionBankScope): Promise<TodayStudyTask> {
+    const questions = this.getQuestionsForUserInScope(userId, scope);
     const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
+    const scopedQuestionIds = new Set(questions.map((question) => question.id));
     const remainingDays = calculateRemainingDays(plan.examDate);
     const todayDueCount = questions.filter((question) => isReviewDue(question.state)).length;
     const soonForgetCount = questions.filter((question) => isReviewSoon(question.state)).length;
@@ -702,26 +729,26 @@ class MemoryRepository implements StudyRepository {
     const highFrequencyWrongStreakCount = questions.filter((question) => question.tags.includes('高频') && question.state.wrongCount >= 3).length;
     const cramPackCount = Math.min(questions.filter(isCramPackQuestion).length, plan.totalQuestions);
     const examCount = [...this.examSessions.values()]
-      .filter((examSession) => examSession.userId === userId && examSession.submittedAt)
+      .filter((examSession) => examSession.userId === userId && examSession.questionBankExamId === scope.questionBankExamId && examSession.submittedAt)
       .length;
     const todayKey = createRelativeDateKey(0);
     const todayExamCount = [...this.examSessions.values()]
-      .filter((examSession) => examSession.userId === userId && examSession.submittedAt?.slice(0, 10) === todayKey)
+      .filter((examSession) => examSession.userId === userId && examSession.questionBankExamId === scope.questionBankExamId && examSession.submittedAt?.slice(0, 10) === todayKey)
       .length;
     const latestExamSession = [...this.examSessions.values()]
-      .filter((examSession) => examSession.userId === userId && examSession.submittedAt && examSession.reports)
+      .filter((examSession) => examSession.userId === userId && examSession.questionBankExamId === scope.questionBankExamId && examSession.submittedAt && examSession.reports)
       .sort((leftExam, rightExam) => Date.parse(rightExam.submittedAt ?? '') - Date.parse(leftExam.submittedAt ?? ''))
       .at(0);
     const latestExamScore = latestExamSession?.reports?.score ?? null;
     const submittedExamScores = [...this.examSessions.values()]
-      .filter((examSession) => examSession.userId === userId && examSession.submittedAt && examSession.reports)
+      .filter((examSession) => examSession.userId === userId && examSession.questionBankExamId === scope.questionBankExamId && examSession.submittedAt && examSession.reports)
       .map((examSession) => examSession.reports?.score ?? 0);
     const averageExamScore = submittedExamScores.length > 0
       ? Math.round(submittedExamScores.reduce((sum, score) => sum + score, 0) / submittedExamScores.length)
       : null;
     const daysSinceLastExam = latestExamSession?.submittedAt ? calculateDaysSinceDateKey(latestExamSession.submittedAt.slice(0, 10)) : null;
     const yesterdayKey = createRelativeDateKey(1);
-    const dailyProgressByDate = this.buildRecentAnswerProgress(userId, [todayKey, yesterdayKey]);
+    const dailyProgressByDate = this.buildRecentAnswerProgress(userId, [todayKey, yesterdayKey], scopedQuestionIds);
     const todayAnsweredCount = dailyProgressByDate.get(todayKey) ?? 0;
     const yesterdayAnsweredCount = dailyProgressByDate.get(yesterdayKey) ?? 0;
     const catchUpYesterdayAnsweredCount = isPlanActiveBeforeToday(plan.updatedAt) ? yesterdayAnsweredCount : plan.dailyGoal;
@@ -767,10 +794,10 @@ class MemoryRepository implements StudyRepository {
       sprintPlan,
       catchUpPlan,
     });
-    const stats = await this.getStats(userId);
+    const stats = await this.getStats(userId, scope);
     const historicalWrongQuestionIds = new Set(
       this.answerRecords
-        .filter((record) => record.userId === userId && !record.isCorrect)
+        .filter((record) => record.userId === userId && scopedQuestionIds.has(record.questionId) && !record.isCorrect)
         .map((record) => record.questionId)
     );
     const masteredWrongQuestionCount = questions.filter((question) => (
@@ -827,7 +854,7 @@ class MemoryRepository implements StudyRepository {
   }
 
   async getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan> {
-    const questions = this.getAllQuestionsForUser(input.userId);
+    const questions = this.getQuestionsForUserInScope(input.userId, input);
     const plan = this.studyPlan ?? createDefaultStudyPlan(questions.length);
     const remainingDays = calculateRemainingDays(plan.examDate);
     return buildTodayReviewPlan({
@@ -859,10 +886,10 @@ class MemoryRepository implements StudyRepository {
     };
   }
 
-  async getWrongBookSummary(userId: number): Promise<WrongBookSummary> {
+  async getWrongBookSummary(userId: number, scope: QuestionBankScope): Promise<WrongBookSummary> {
     const todayKey = createLocalDateKey(new Date());
-    const questionsById = new Map(this.getAllQuestionsForUser(userId).map((question) => [question.id, question]));
-    const wrongQuestionCards = this.buildWrongBookCards(userId);
+    const questionsById = new Map(this.getQuestionsForUserInScope(userId, scope).map((question) => [question.id, question]));
+    const wrongQuestionCards = this.buildWrongBookCards(userId, scope);
     return createWrongBookSummary({
       totalWrongCount: wrongQuestionCards.length,
       todayWrongCount: wrongQuestionCards.filter((card) => card.lastWrongAt?.startsWith(todayKey)).length,
@@ -898,8 +925,8 @@ class MemoryRepository implements StudyRepository {
     const limit = normalizeWrongBookLimit(input.limit);
     const offset = normalizeWrongBookOffset(input.offset);
     const todayKey = createLocalDateKey(new Date());
-    const questionsById = new Map(this.getAllQuestionsForUser(input.userId).map((question) => [question.id, question]));
-    return this.buildWrongBookCards(input.userId)
+    const questionsById = new Map(this.getQuestionsForUserInScope(input.userId, input).map((question) => [question.id, question]));
+    return this.buildWrongBookCards(input.userId, input)
       .filter((card) => {
         const question = questionsById.get(card.questionId);
         return Boolean(question && isWrongBookQuestionInCategory({
@@ -914,9 +941,13 @@ class MemoryRepository implements StudyRepository {
       .slice(offset, offset + limit);
   }
 
-  async getWrongBookQuestionDetail(userId: number, questionId: number): Promise<WrongBookQuestionDetail | null> {
+  async getWrongBookQuestionDetail(
+    userId: number,
+    questionId: number,
+    scope: QuestionBankScope
+  ): Promise<WrongBookQuestionDetail | null> {
     const question = this.getQuestionForUser(userId, questionId);
-    if (!question) {
+    if (!question || question.questionBankExamId !== scope.questionBankExamId) {
       return null;
     }
 
@@ -952,7 +983,7 @@ class MemoryRepository implements StudyRepository {
 
   async markWrongReason(input: MarkWrongReasonInput): Promise<WrongReasonRecord> {
     const question = this.getQuestionForUser(input.userId, input.questionId);
-    if (!question) {
+    if (!question || question.questionBankExamId !== input.questionBankExamId) {
       throw new NotFoundError('题目不存在');
     }
 
@@ -1068,8 +1099,8 @@ class MemoryRepository implements StudyRepository {
     this.nextWrongReasonRecordId += 1;
   }
 
-  private buildWrongBookCards(userId: number): WrongQuestionCard[] {
-    return this.getAllQuestionsForUser(userId)
+  private buildWrongBookCards(userId: number, scope: QuestionBankScope): WrongQuestionCard[] {
+    return this.getQuestionsForUserInScope(userId, scope)
       .map((question) => this.buildWrongQuestionCard(userId, question))
       .filter((card): card is WrongQuestionCard => Boolean(card))
       .sort((leftCard, rightCard) => (
@@ -1136,9 +1167,12 @@ class MemoryRepository implements StudyRepository {
       ));
   }
 
-  private rebuildQuestionStatesFromAnswerHistory(userId: number): void {
+  private rebuildQuestionStatesFromAnswerHistory(userId: number, scope: QuestionBankScope): void {
     const answerRecordsByQuestion = new Map<number, InternalAnswerRecord[]>();
-    for (const answerRecord of this.answerRecords.filter((record) => record.userId === userId)) {
+    for (const answerRecord of this.answerRecords.filter((record) => (
+      record.userId === userId
+      && this.questions.get(record.questionId)?.questionBankExamId === scope.questionBankExamId
+    ))) {
       const questionAnswerRecords = answerRecordsByQuestion.get(answerRecord.questionId) ?? [];
       questionAnswerRecords.push(answerRecord);
       answerRecordsByQuestion.set(answerRecord.questionId, questionAnswerRecords);
@@ -1173,6 +1207,11 @@ class MemoryRepository implements StudyRepository {
         ...question,
         state: this.getOrCreateState(userId, question.id)
       }));
+  }
+
+  private getQuestionsForUserInScope(userId: number, scope: QuestionBankScope): StudyQuestion[] {
+    return this.getAllQuestionsForUser(userId)
+      .filter((question) => question.questionBankExamId === scope.questionBankExamId);
   }
 
   private getQuestionForUser(userId: number, questionId: number): StudyQuestion | null {
@@ -1210,10 +1249,10 @@ class MemoryRepository implements StudyRepository {
     return state;
   }
 
-  private buildChapterAccuracy(userId: number): StudyStats['chapterAccuracy'] {
+  private buildChapterAccuracy(userId: number, scopedQuestionIds: ReadonlySet<number>): StudyStats['chapterAccuracy'] {
     const chapterStats = new Map<string, { answered: number; correct: number }>();
 
-    for (const record of this.answerRecords.filter((item) => item.userId === userId)) {
+    for (const record of this.answerRecords.filter((item) => item.userId === userId && scopedQuestionIds.has(item.questionId))) {
       const question = this.questions.get(record.questionId);
       if (!question) {
         continue;
@@ -1233,10 +1272,10 @@ class MemoryRepository implements StudyRepository {
     }));
   }
 
-  private buildWeakKnowledgePoints(userId: number): StudyStats['weakKnowledgePoints'] {
+  private buildWeakKnowledgePoints(userId: number, scopedQuestionIds: ReadonlySet<number>): StudyStats['weakKnowledgePoints'] {
     const knowledgeStats = new Map<string, { wrongCount: number; answered: number }>();
 
-    for (const record of this.answerRecords.filter((item) => item.userId === userId)) {
+    for (const record of this.answerRecords.filter((item) => item.userId === userId && scopedQuestionIds.has(item.questionId))) {
       const question = this.questions.get(record.questionId);
       if (!question) {
         continue;
@@ -1260,13 +1299,16 @@ class MemoryRepository implements StudyRepository {
       }));
   }
 
-  private buildWeakTrainingRecommendations(userId: number): StudyStats['weakTrainingRecommendations'] {
+  private buildWeakTrainingRecommendations(
+    userId: number,
+    questions: StudyQuestion[],
+    scopedQuestionIds: ReadonlySet<number>
+  ): StudyStats['weakTrainingRecommendations'] {
     const sourceStats = [
-      ...this.buildWeakTrainingSourceStats(userId, 'chapter'),
-      ...this.buildWeakTrainingSourceStats(userId, 'type'),
-      ...this.buildWeakTrainingSourceStats(userId, 'knowledgePoint'),
+      ...this.buildWeakTrainingSourceStats(userId, 'chapter', scopedQuestionIds),
+      ...this.buildWeakTrainingSourceStats(userId, 'type', scopedQuestionIds),
+      ...this.buildWeakTrainingSourceStats(userId, 'knowledgePoint', scopedQuestionIds),
     ];
-    const questions = this.getAllQuestionsForUser(userId);
     const unresolvedWrongQuestions = questions.filter((question) => question.state.wrongCount > 0);
     sourceStats.push({
       kind: 'wrongReview',
@@ -1282,11 +1324,12 @@ class MemoryRepository implements StudyRepository {
 
   private buildWeakTrainingSourceStats(
     userId: number,
-    kind: Exclude<WeakTrainingSourceStats['kind'], 'wrongReview'>
+    kind: Exclude<WeakTrainingSourceStats['kind'], 'wrongReview'>,
+    scopedQuestionIds: ReadonlySet<number>
   ): WeakTrainingSourceStats[] {
     const sourceStatsByTarget = new Map<string, WeakTrainingSourceStats>();
 
-    for (const record of this.answerRecords.filter((item) => item.userId === userId)) {
+    for (const record of this.answerRecords.filter((item) => item.userId === userId && scopedQuestionIds.has(item.questionId))) {
       const question = this.questions.get(record.questionId);
       if (!question) {
         continue;
@@ -1310,7 +1353,9 @@ class MemoryRepository implements StudyRepository {
     }
 
     const wrongQuestionIdsByTarget = new Map<string, Set<number>>();
-    for (const record of this.answerRecords.filter((item) => item.userId === userId && !item.isCorrect)) {
+    for (const record of this.answerRecords.filter((item) => (
+      item.userId === userId && scopedQuestionIds.has(item.questionId) && !item.isCorrect
+    ))) {
       const question = this.questions.get(record.questionId);
       if (!question) {
         continue;
@@ -1327,7 +1372,7 @@ class MemoryRepository implements StudyRepository {
     }));
   }
 
-  private buildKnowledgePointMastery(userId: number): StudyStats['knowledgePointMastery'] {
+  private buildKnowledgePointMastery(questions: StudyQuestion[]): StudyStats['knowledgePointMastery'] {
     const knowledgeStats = new Map<string, {
       totalCount: number;
       answeredQuestionCount: number;
@@ -1337,7 +1382,7 @@ class MemoryRepository implements StudyRepository {
       weakCount: number;
     }>();
 
-    for (const question of this.getAllQuestionsForUser(userId)) {
+    for (const question of questions) {
       const stats = knowledgeStats.get(question.knowledgePoint) ?? {
         totalCount: 0,
         answeredQuestionCount: 0,
@@ -1376,9 +1421,14 @@ class MemoryRepository implements StudyRepository {
       }));
   }
 
-  private buildExamTrend(userId: number): StudyStats['examTrend'] {
+  private buildExamTrend(userId: number, questionBankExamId: number): StudyStats['examTrend'] {
     const submittedExamSessions = [...this.examSessions.values()]
-      .filter((examSession) => examSession.userId === userId && examSession.reports && examSession.submittedAt)
+      .filter((examSession) => (
+        examSession.userId === userId
+        && examSession.questionBankExamId === questionBankExamId
+        && examSession.reports
+        && examSession.submittedAt
+      ))
       .sort((leftExam, rightExam) => Date.parse(leftExam.submittedAt ?? '') - Date.parse(rightExam.submittedAt ?? ''));
 
     return submittedExamSessions.map((examSession) => {
@@ -1393,11 +1443,15 @@ class MemoryRepository implements StudyRepository {
     });
   }
 
-  private buildRecentAnswerProgress(userId: number, dateKeys: string[]): Map<string, number> {
+  private buildRecentAnswerProgress(
+    userId: number,
+    dateKeys: string[],
+    scopedQuestionIds: ReadonlySet<number>
+  ): Map<string, number> {
     const dateKeySet = new Set(dateKeys);
     const progressByDate = new Map<string, number>();
     for (const answerRecord of this.answerRecords) {
-      if (answerRecord.userId !== userId) {
+      if (answerRecord.userId !== userId || !scopedQuestionIds.has(answerRecord.questionId)) {
         continue;
       }
       const dateKey = formatDateKey(answerRecord.answeredAt);
@@ -1409,9 +1463,19 @@ class MemoryRepository implements StudyRepository {
     return progressByDate;
   }
 
-  private buildExamRanking(userId: number, score: number, elapsedSeconds: number): Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> {
+  private buildExamRanking(
+    userId: number,
+    questionBankExamId: number,
+    score: number,
+    elapsedSeconds: number
+  ): Pick<ExamReport, 'rank' | 'totalAttempts' | 'percentile'> {
     const submittedExamSessions = [...this.examSessions.values()]
-      .filter((examSession) => examSession.userId === userId && examSession.submittedAt && examSession.reports);
+      .filter((examSession) => (
+        examSession.userId === userId
+        && examSession.questionBankExamId === questionBankExamId
+        && examSession.submittedAt
+        && examSession.reports
+      ));
     const totalAttempts = submittedExamSessions.length;
     if (totalAttempts === 0) {
       return createDefaultExamRanking();
@@ -1443,10 +1507,7 @@ class MemoryRepository implements StudyRepository {
     if ('questionNumber' in input && input.questionNumber) {
       filteredQuestions = filteredQuestions.filter((question) => question.questionNumber === input.questionNumber);
     }
-    const questionBankExamId = input.questionBankExamId ?? QUESTION_BANK_CONSTANTS.EXAM_ID;
-    if (questionBankExamId) {
-      filteredQuestions = filteredQuestions.filter((question) => question.questionBankExamId === questionBankExamId);
-    }
+    filteredQuestions = filteredQuestions.filter((question) => question.questionBankExamId === input.questionBankExamId);
     if (input.chapter) {
       filteredQuestions = filteredQuestions.filter((question) => question.chapter === input.chapter);
     }
@@ -1748,6 +1809,10 @@ function calculateStreakDays(answeredDates: Date[]): number {
 
 function isStudyQuestion(question: StudyQuestion | null): question is StudyQuestion {
   return question !== null;
+}
+
+function isEligibleForScoredWorkflow(question: StudyQuestion): boolean {
+  return !question.tags.some((tag) => EXCLUDED_SCORED_QUESTION_TAGS.has(tag));
 }
 
 function createDefaultUserProfileSettings(): UserProfileSettings {

@@ -10,6 +10,10 @@ import type { UserRepository } from './repositories/user-repository.js';
 
 export type { PracticeMode, PracticeRunMode, QuestionScope } from '@xqq-study/shared';
 
+export interface QuestionBankScope {
+  questionBankExamId: number;
+}
+
 export type MasteryState = '掌握' | '模糊' | '不会';
 
 export interface AppUser {
@@ -133,14 +137,14 @@ export interface WrongBookQuestionDetail extends WrongQuestionCard {
   recommendation: string;
 }
 
-export interface ListWrongBookQuestionsInput {
+export interface ListWrongBookQuestionsInput extends QuestionBankScope {
   userId: number;
   category?: WrongBookCategory;
   limit?: number;
   offset?: number;
 }
 
-export interface MarkWrongReasonInput {
+export interface MarkWrongReasonInput extends QuestionBankScope {
   userId: number;
   questionId: number;
   attemptId?: number | null;
@@ -280,11 +284,10 @@ export interface StudyStats {
   progressPercent: number;
 }
 
-export interface CreatePracticeInput {
+export interface CreatePracticeInput extends QuestionBankScope {
   userId: number;
   mode: PracticeMode;
   limit?: number;
-  questionBankExamId?: number;
   questionId?: number;
   questionNumber?: number;
   questionIds?: number[];
@@ -297,9 +300,8 @@ export interface CreatePracticeInput {
   skipMastered?: boolean;
 }
 
-export interface SearchQuestionsInput {
+export interface SearchQuestionsInput extends QuestionBankScope {
   userId: number;
-  questionBankExamId?: number;
   keyword?: string;
   chapter?: string;
   knowledgePoint?: string;
@@ -503,7 +505,7 @@ export type ReviewTaskPackKey = 'highRisk' | 'overdue' | 'dueToday' | 'masteredC
 
 export type ReviewQuestionStatus = 'high_risk' | 'overdue' | 'due_today' | 'mastered_check';
 
-export interface GetTodayReviewPlanInput {
+export interface GetTodayReviewPlanInput extends QuestionBankScope {
   userId: number;
   intensity?: ReviewTaskIntensity;
   mode?: ReviewStudyMode;
@@ -687,12 +689,12 @@ export interface StudyRepository extends
   StatsRepository,
   StudyPlanRepository,
   InteractionRepository {
-  getWrongBookSummary(userId: number): Promise<WrongBookSummary>;
+  getWrongBookSummary(userId: number, scope: QuestionBankScope): Promise<WrongBookSummary>;
   listWrongBookQuestions(input: ListWrongBookQuestionsInput): Promise<WrongQuestionCard[]>;
-  getWrongBookQuestionDetail(userId: number, questionId: number): Promise<WrongBookQuestionDetail | null>;
+  getWrongBookQuestionDetail(userId: number, questionId: number, scope: QuestionBankScope): Promise<WrongBookQuestionDetail | null>;
   markWrongReason(input: MarkWrongReasonInput): Promise<WrongReasonRecord>;
   getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan>;
-  getLearningCenter(userId: number): Promise<LearningCenterResponse>;
+  getLearningCenter(userId: number, scope: QuestionBankScope): Promise<LearningCenterResponse>;
 }
 
 export interface RepositorySeedQuestion {

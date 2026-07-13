@@ -1,11 +1,11 @@
 import bcrypt from 'bcryptjs';
-import { COURSEWARE_CHAPTERS, PRACTICE_QUESTION_TYPE_ORDER } from '@xqq-study/shared';
+import { ACTIVE_PRODUCT_CONTEXT, COURSEWARE_CHAPTERS, PRACTICE_QUESTION_TYPE_ORDER } from '@xqq-study/shared';
 import { type Pool, type PoolConnection, type ResultSetHeader } from 'mysql2/promise';
 import { normalizeQuestionImagesForStorage } from '../core/question-bank.js';
 import { BadRequestError, ConflictError, NotFoundError } from '../core/errors.js';
 import { judgeAnswer, normalizeReferenceAnswer } from '../core/scoring.js';
 import type { Question, QuestionImage, QuestionOption } from '../core/types.js';
-import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
+import { EXAM_CONSTANTS, PRACTICE_LIMITS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants.js';
 import { createJsonCache } from '../infra/cache.js';
 import {
   buildLearningCenterResponse,
@@ -38,6 +38,7 @@ import type {
   PracticeSession,
   PracticeMode,
   PracticeRunMode,
+  QuestionBankScope,
   ReviewStudyMode,
   ReviewTaskIntensity,
   QuestionInteraction,
@@ -128,6 +129,7 @@ const WEAK_TRAINING_SOURCE_LIMIT = 8;
 const COURSEWARE_CHAPTER_ORDER_PLACEHOLDERS = COURSEWARE_CHAPTERS.map(() => '?').join(', ');
 const SQL_ASCENDING_QUESTION_ORDER = 'q.question_number ASC';
 const SQL_SEQUENTIAL_PRACTICE_QUESTION_ORDER = createSequentialPracticeQuestionOrderSql('q.type', 'q.question_number');
+const EXCLUDED_SCORED_QUESTION_TAGS = ['疑义待确认', '疑义待裁决'] as const;
 const SQL_RANDOM_QUESTION_ORDER = 'RAND()';
 const SQL_CRAM_PACK_PRIORITY_ORDER = `
   (
@@ -285,8 +287,8 @@ class MySqlRepository implements StudyRepository {
     return this.getUserProfileSettings(userId);
   }
 
-  async getCategories(userId: number) {
-    const cacheKey = getUserCacheKey('categories', userId);
+  async getCategories(userId: number, scope: QuestionBankScope) {
+    const cacheKey = getUserCacheKey('categories', userId, scope.questionBankExamId);
     const cachedCategories = this.categoriesCache.get(cacheKey);
     if (cachedCategories) {
       return cachedCategories;
@@ -299,25 +301,30 @@ class MySqlRepository implements StudyRepository {
                 COALESCE(SUM(uqs.answered_count), 0) AS answered,
                 COALESCE(SUM(uqs.correct_count), 0) AS correct
          FROM questions q
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
          JOIN chapters c ON c.id = q.chapter_id
          LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
          GROUP BY c.id, c.name
          ORDER BY COALESCE(NULLIF(FIELD(c.name, ${COURSEWARE_CHAPTER_ORDER_PLACEHOLDERS}), 0), 999999), c.name ASC`,
-        [userId, ...COURSEWARE_CHAPTERS]
+        [scope.questionBankExamId, userId, ...COURSEWARE_CHAPTERS]
       ),
       queryRows(
         this.pool,
-        `SELECT type, COUNT(*) AS question_count
-         FROM questions
+        `SELECT q.type, COUNT(*) AS question_count
+         FROM questions q
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
          GROUP BY type
-         ORDER BY type ASC`
+         ORDER BY type ASC`,
+        [scope.questionBankExamId]
       ),
       queryRows(
         this.pool,
-        `SELECT difficulty, COUNT(*) AS question_count
-         FROM questions
+        `SELECT q.difficulty, COUNT(*) AS question_count
+         FROM questions q
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
          GROUP BY difficulty
-         ORDER BY difficulty ASC`
+         ORDER BY difficulty ASC`,
+        [scope.questionBankExamId]
       ),
     ]);
 
@@ -341,7 +348,7 @@ class MySqlRepository implements StudyRepository {
     return categories;
   }
 
-  async getLearningCenter(userId: number) {
+  async getLearningCenter(userId: number, scope: QuestionBankScope) {
     const rows = await queryRows(
       this.pool,
       `SELECT c.name AS chapter_name,
@@ -352,11 +359,12 @@ class MySqlRepository implements StudyRepository {
               uqs.mastery,
               COALESCE(uqs.wrong_count, 0) AS wrong_count
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        ORDER BY q.question_number ASC`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
 
     const questionSnapshots = rows.map<LearningQuestionSnapshot>((row) => ({
@@ -381,8 +389,8 @@ class MySqlRepository implements StudyRepository {
     return this.hydrateQuestions(input.userId, rows);
   }
 
-  async getQuestion(userId: number, questionId: number): Promise<StudyQuestion | null> {
-    const questionMap = await this.getQuestionsByIdsForUser(userId, [questionId]);
+  async getQuestion(userId: number, questionId: number, scope: QuestionBankScope): Promise<StudyQuestion | null> {
+    const questionMap = await this.getQuestionsByIdsForUser(userId, [questionId], scope);
     return questionMap.get(questionId) ?? null;
   }
 
@@ -474,7 +482,7 @@ class MySqlRepository implements StudyRepository {
     });
     this.clearUserCaches();
 
-    const updatedQuestion = await this.getQuestion(1, input.questionId);
+    const updatedQuestion = (await this.getQuestionsByIdsForUser(1, [input.questionId])).get(input.questionId);
     if (!updatedQuestion) {
       throw new NotFoundError(`Question ${input.questionId} not found after update`);
     }
@@ -550,28 +558,54 @@ class MySqlRepository implements StudyRepository {
     });
   }
 
-  async resetPracticeProgress(userId: number): Promise<void> {
+  async resetPracticeProgress(userId: number, scope: QuestionBankScope): Promise<void> {
     await withTransaction(this.pool, async (connection) => {
-      await executeStatement(
+      const scopedSessionRows = await queryRows(
         connection,
-        'DELETE FROM answer_records WHERE user_id = ? AND source = ?',
-        [userId, ANSWER_SOURCE_PRACTICE]
+        `SELECT DISTINCT ps.id
+         FROM practice_sessions ps
+         JOIN JSON_TABLE(
+           ps.question_ids,
+           '$[*]' COLUMNS (question_id BIGINT PATH '$')
+         ) scoped_session_question
+         JOIN questions q ON q.id = scoped_session_question.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE ps.user_id = ?`,
+        [scope.questionBankExamId, userId]
       );
-      await executeStatement(connection, 'DELETE FROM practice_sessions WHERE user_id = ?', [userId]);
+      const scopedSessionIds = scopedSessionRows.map((row) => Number(row.id));
+      if (scopedSessionIds.length > 0) {
+        await executeStatement(
+          connection,
+          `DELETE FROM practice_sessions WHERE user_id = ? AND id IN (${scopedSessionIds.map(() => '?').join(',')})`,
+          [userId, ...scopedSessionIds]
+        );
+      }
       await executeStatement(
         connection,
-        `UPDATE user_question_state
-         SET mastery = NULL,
+        `DELETE ar
+         FROM answer_records ar
+         JOIN questions q ON q.id = ar.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE ar.user_id = ? AND ar.source = ?`,
+        [scope.questionBankExamId, userId, ANSWER_SOURCE_PRACTICE]
+      );
+      await executeStatement(
+        connection,
+        `UPDATE user_question_state uqs
+         JOIN questions q ON q.id = uqs.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         SET uqs.mastery = NULL,
              review_level = 0,
              next_review_at = NULL,
              wrong_count = 0,
              correct_count = 0,
              answered_count = 0,
              last_answered_at = NULL
-         WHERE user_id = ?`,
-        [userId]
+         WHERE uqs.user_id = ?`,
+        [scope.questionBankExamId, userId]
       );
-      await this.rebuildQuestionStatesFromAnswerHistory(userId, connection);
+      await this.rebuildQuestionStatesFromAnswerHistory(userId, scope, connection);
     });
     this.invalidateUserCaches(userId);
   }
@@ -579,6 +613,7 @@ class MySqlRepository implements StudyRepository {
   async updateQuestionState(input: {
     userId: number;
     questionId: number;
+    questionBankExamId: number;
     isFavorite?: boolean;
     isImportant?: boolean;
     mastery?: MasteryState | null;
@@ -586,7 +621,15 @@ class MySqlRepository implements StudyRepository {
     nextReviewAt?: string | null;
   }): Promise<QuestionState> {
     await withTransaction(this.pool, async (connection) => {
-      const existingQuestionRows = await queryRows(connection, 'SELECT id FROM questions WHERE id = ? LIMIT 1', [input.questionId]);
+      const existingQuestionRows = await queryRows(
+        connection,
+        `SELECT q.id
+         FROM questions q
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE q.id = ?
+         LIMIT 1`,
+        [input.questionBankExamId, input.questionId]
+      );
       if (existingQuestionRows.length === 0) {
         throw new NotFoundError('题目不存在');
       }
@@ -631,6 +674,7 @@ class MySqlRepository implements StudyRepository {
 
   async createExam(input: {
     userId: number;
+    questionBankExamId: number;
     questionCount: number;
     durationMinutes: number;
     questionTypes?: string[];
@@ -645,8 +689,9 @@ class MySqlRepository implements StudyRepository {
          FROM questions q
          JOIN question_banks b ON b.id = q.bank_id
          WHERE b.exam_id = ? AND q.type IN (${questionTypes.map(() => '?').join(',')})
+           AND ${scoredQuestionEligibilitySql()}
          ORDER BY q.id ASC`,
-        [QUESTION_BANK_CONSTANTS.EXAM_ID, ...questionTypes]
+        [input.questionBankExamId, ...questionTypes, ...EXCLUDED_SCORED_QUESTION_TAGS]
       )
       : await queryRows(
         this.pool,
@@ -654,8 +699,9 @@ class MySqlRepository implements StudyRepository {
          FROM questions q
          JOIN question_banks b ON b.id = q.bank_id
          WHERE b.exam_id = ?
+           AND ${scoredQuestionEligibilitySql()}
          ORDER BY q.id ASC`,
-        [QUESTION_BANK_CONSTANTS.EXAM_ID]
+        [input.questionBankExamId, ...EXCLUDED_SCORED_QUESTION_TAGS]
       );
     if (rows.length === 0) {
       throw new BadRequestError('当前题型范围没有可用题目');
@@ -686,11 +732,15 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
-  async getExamQuestions(userId: number, examId: number): Promise<StudyQuestion[]> {
+  async getExamQuestions(userId: number, examId: number, scope: QuestionBankScope): Promise<StudyQuestion[]> {
     const rows = await queryRows(
       this.pool,
-      'SELECT question_ids FROM exam_sessions WHERE id = ? AND user_id = ? LIMIT 1',
-      [examId, userId]
+      `SELECT es.question_ids
+       FROM exam_sessions es
+       WHERE es.id = ? AND es.user_id = ?
+         AND ${examSessionQuestionBankScopeSql('es')}
+       LIMIT 1`,
+      [examId, userId, scope.questionBankExamId, scope.questionBankExamId]
     );
     const examRow = rows[0];
     if (!examRow) {
@@ -698,15 +748,22 @@ class MySqlRepository implements StudyRepository {
     }
 
     const questionIds = parseJsonNumberArray(examRow.question_ids);
-    const questionMap = await this.getQuestionsByIdsForUser(userId, questionIds);
+    const questionMap = await this.getQuestionsByIdsForUser(userId, questionIds, scope);
+    if (questionMap.size !== new Set(questionIds).size) {
+      return [];
+    }
     return questionIds.map((questionId) => questionMap.get(questionId)).filter(isStudyQuestion);
   }
 
-  async submitExam(input: { userId: number; examId: number; answers: ExamAnswerInput[] }): Promise<ExamReport> {
+  async submitExam(input: { userId: number; examId: number; questionBankExamId: number; answers: ExamAnswerInput[] }): Promise<ExamReport> {
     const rows = await queryRows(
       this.pool,
-      'SELECT id, question_ids, question_type_points, submitted_at FROM exam_sessions WHERE id = ? AND user_id = ? LIMIT 1',
-      [input.examId, input.userId]
+      `SELECT es.id, es.question_ids, es.question_type_points, es.submitted_at
+       FROM exam_sessions es
+       WHERE es.id = ? AND es.user_id = ?
+         AND ${examSessionQuestionBankScopeSql('es')}
+       LIMIT 1`,
+      [input.examId, input.userId, input.questionBankExamId, input.questionBankExamId]
     );
     const examRow = rows[0];
     if (!examRow) {
@@ -718,7 +775,10 @@ class MySqlRepository implements StudyRepository {
 
     const questionIds = parseJsonNumberArray(examRow.question_ids);
     const questionTypePoints = parseJsonNumberMap(examRow.question_type_points);
-    const questionMap = await this.getQuestionsByIdsForUser(input.userId, questionIds);
+    const questionMap = await this.getQuestionsByIdsForUser(input.userId, questionIds, input);
+    if (questionMap.size !== new Set(questionIds).size) {
+      throw new NotFoundError('Exam not found');
+    }
     const answersByQuestion = new Map(input.answers.map((answer) => [answer.questionId, answer]));
     const answerJudgements = questionIds.map<ExamAnswerJudgement>((questionId) => {
       const question = questionMap.get(questionId);
@@ -758,8 +818,12 @@ class MySqlRepository implements StudyRepository {
     await withTransaction(this.pool, async (connection) => {
       const lockRows = await queryRows(
         connection,
-        'SELECT submitted_at FROM exam_sessions WHERE id = ? AND user_id = ? LIMIT 1 FOR UPDATE',
-        [input.examId, input.userId]
+        `SELECT es.submitted_at
+         FROM exam_sessions es
+         WHERE es.id = ? AND es.user_id = ?
+           AND ${examSessionQuestionBankScopeSql('es')}
+         LIMIT 1 FOR UPDATE`,
+        [input.examId, input.userId, input.questionBankExamId, input.questionBankExamId]
       );
       const lockedExamRow = lockRows[0];
       if (!lockedExamRow) {
@@ -783,7 +847,13 @@ class MySqlRepository implements StudyRepository {
         'UPDATE exam_sessions SET submitted_at = NOW(), score = ?, correct_count = ?, elapsed_seconds = ?, wrong_question_ids = ? WHERE id = ? AND user_id = ?',
         [reportBase.score, reportBase.correctCount, reportBase.elapsedSeconds, JSON.stringify(wrongQuestionIds), input.examId, input.userId]
       );
-      examRanking = await this.buildExamRanking(input.userId, reportBase.score, reportBase.elapsedSeconds, connection);
+      examRanking = await this.buildExamRanking(
+        input.userId,
+        input.questionBankExamId,
+        reportBase.score,
+        reportBase.elapsedSeconds,
+        connection
+      );
     });
     this.invalidateUserCaches(input.userId);
 
@@ -793,8 +863,8 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
-  async getStats(userId: number): Promise<StudyStats> {
-    const cacheKey = getUserCacheKey('stats', userId);
+  async getStats(userId: number, scope: QuestionBankScope): Promise<StudyStats> {
+    const cacheKey = getUserCacheKey('stats', userId, scope.questionBankExamId);
     const cachedStats = this.statsCache.get(cacheKey);
     if (cachedStats) {
       return cachedStats;
@@ -817,48 +887,69 @@ class MySqlRepository implements StudyRepository {
       queryRows(
         this.pool,
         `SELECT COUNT(*) AS total_answered,
-                COALESCE(SUM(CASE WHEN is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
-                COALESCE(SUM(CASE WHEN is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_answer_count,
-                COALESCE(SUM(CASE WHEN DATE(answered_at) = CURRENT_DATE THEN 1 ELSE 0 END), 0) AS today_answered,
-                COALESCE(ROUND(AVG(elapsed_seconds)), 0) AS average_elapsed_seconds
-         FROM answer_records
-         WHERE user_id = ?`,
-        [userId]
+                COALESCE(SUM(CASE WHEN ar.is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count,
+                COALESCE(SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END), 0) AS wrong_answer_count,
+                COALESCE(SUM(CASE WHEN DATE(ar.answered_at) = CURRENT_DATE THEN 1 ELSE 0 END), 0) AS today_answered,
+                COALESCE(ROUND(AVG(ar.elapsed_seconds)), 0) AS average_elapsed_seconds
+         FROM answer_records ar
+         JOIN questions q ON q.id = ar.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE ar.user_id = ?`,
+        [scope.questionBankExamId, userId]
       ),
       queryRows(
         this.pool,
         `SELECT COALESCE(SUM(CASE WHEN wrong_count > 0 THEN 1 ELSE 0 END), 0) AS wrong_count,
                 COALESCE(SUM(CASE WHEN is_favorite = 1 THEN 1 ELSE 0 END), 0) AS favorite_count
-         FROM user_question_state
-         WHERE user_id = ?`,
-        [userId]
+         FROM user_question_state uqs
+         JOIN questions q ON q.id = uqs.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE uqs.user_id = ?`,
+        [scope.questionBankExamId, userId]
       ),
       queryRows(
         this.pool,
         `SELECT COUNT(DISTINCT q.id) AS count_value
          FROM questions q
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
          JOIN question_tag_map qtm ON qtm.question_id = q.id
          JOIN question_tags qt ON qt.id = qtm.tag_id
          JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
          WHERE qt.name = ? AND uqs.wrong_count > 0`,
-        [userId, HIGH_FREQUENCY_TAG]
+        [scope.questionBankExamId, userId, HIGH_FREQUENCY_TAG]
       ),
-      queryRows(this.pool, 'SELECT COUNT(*) AS count_value FROM questions'),
-      queryRows(this.pool, 'SELECT COUNT(DISTINCT question_id) AS count_value FROM answer_records WHERE user_id = ?', [userId]),
       queryRows(
         this.pool,
-        `SELECT DISTINCT DATE(answered_at) AS answered_date
-         FROM answer_records
-         WHERE user_id = ?
-         ORDER BY answered_date DESC`,
-        [userId]
+        `SELECT COUNT(*) AS count_value
+         FROM questions q
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?`,
+        [scope.questionBankExamId]
       ),
-      this.buildDailyAnswerTrend(userId),
-      this.buildChapterAccuracy(userId),
-      this.buildKnowledgePointMastery(userId),
-      this.buildWeakKnowledgePoints(userId),
-      this.buildWeakTrainingRecommendations(userId),
-      this.buildExamTrend(userId),
+      queryRows(
+        this.pool,
+        `SELECT COUNT(DISTINCT ar.question_id) AS count_value
+         FROM answer_records ar
+         JOIN questions q ON q.id = ar.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE ar.user_id = ?`,
+        [scope.questionBankExamId, userId]
+      ),
+      queryRows(
+        this.pool,
+        `SELECT DISTINCT DATE(ar.answered_at) AS answered_date
+         FROM answer_records ar
+         JOIN questions q ON q.id = ar.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE ar.user_id = ?
+         ORDER BY answered_date DESC`,
+        [scope.questionBankExamId, userId]
+      ),
+      this.buildDailyAnswerTrend(userId, scope),
+      this.buildChapterAccuracy(userId, scope),
+      this.buildKnowledgePointMastery(userId, scope),
+      this.buildWeakKnowledgePoints(userId, scope),
+      this.buildWeakTrainingRecommendations(userId, scope),
+      this.buildExamTrend(userId, scope),
     ]);
     const answerSummary = answerSummaryRows[0] ?? {};
     const stateSummary = stateSummaryRows[0] ?? {};
@@ -894,8 +985,8 @@ class MySqlRepository implements StudyRepository {
     return stats;
   }
 
-  async upsertStudyPlan(userId: number, input: UpsertStudyPlanInput): Promise<StudyPlan> {
-    const totalQuestions = input.totalQuestions ?? await this.getTotalQuestionCount();
+  async upsertStudyPlan(userId: number, input: UpsertStudyPlanInput, scope: QuestionBankScope): Promise<StudyPlan> {
+    const totalQuestions = input.totalQuestions ?? await this.getTotalQuestionCount(scope);
     const examName = input.examName?.trim() || STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME;
     const questionBankId = input.questionBankId ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID;
     const targetScore = input.targetScore ?? STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE;
@@ -967,14 +1058,14 @@ class MySqlRepository implements StudyRepository {
         mockExamEnabled ? 1 : 0,
       ]
     );
-    const plan = await this.getStudyPlan(userId);
+    const plan = await this.getStudyPlan(userId, scope);
     if (!plan) {
       throw new Error('Study plan was not saved');
     }
     return plan;
   }
 
-  async getStudyPlan(userId: number): Promise<StudyPlan | null> {
+  async getStudyPlan(userId: number, scope: QuestionBankScope): Promise<StudyPlan | null> {
     const rows = await queryRows(
       this.pool,
       `SELECT
@@ -1002,7 +1093,7 @@ class MySqlRepository implements StudyRepository {
       return null;
     }
     const examDate = dateToIso(row.exam_date).slice(0, 10);
-    const totalQuestions = Number(row.total_questions ?? await this.getTotalQuestionCount());
+    const totalQuestions = Number(row.total_questions ?? await this.getTotalQuestionCount(scope));
     const dailyMinutesWeekday = Number(row.daily_minutes_weekday ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY);
     const dailyMinutesWeekend = Number(row.daily_minutes_weekend ?? STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND);
     const baseLevel = parseStudyBaseLevel(row.base_level);
@@ -1039,17 +1130,18 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
-  async getTodayStudyTask(userId: number): Promise<TodayStudyTask> {
-    const savedPlan = await this.getStudyPlan(userId);
-    const plan = savedPlan ?? createDefaultStudyPlan(await this.getTotalQuestionCount());
+  async getTodayStudyTask(userId: number, scope: QuestionBankScope): Promise<TodayStudyTask> {
+    const savedPlan = await this.getStudyPlan(userId, scope);
+    const plan = savedPlan ?? createDefaultStudyPlan(await this.getTotalQuestionCount(scope));
     const rows = await queryRows(
       this.pool,
       `SELECT
          SUM(CASE WHEN uqs.answered_count IS NULL OR uqs.answered_count = 0 THEN 1 ELSE 0 END) AS unattempted_count,
          SUM(CASE WHEN uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW() THEN 1 ELSE 0 END) AS due_count
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
     const row = rows[0] ?? {};
     const remainingDays = calculateRemainingDays(plan.examDate);
@@ -1059,6 +1151,7 @@ class MySqlRepository implements StudyRepository {
       this.pool,
       `SELECT COUNT(DISTINCT q.id) AS count_value
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        LEFT JOIN question_tag_map qtm ON qtm.question_id = q.id
        LEFT JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = '高频'
@@ -1067,81 +1160,97 @@ class MySqlRepository implements StudyRepository {
           OR uqs.mastery IN ('不会', '模糊')
           OR qt.id IS NOT NULL
           OR (uqs.next_review_at IS NOT NULL AND uqs.next_review_at <= NOW())`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
     const wrongCountRows = await queryRows(
       this.pool,
       `SELECT COALESCE(SUM(CASE WHEN wrong_count > 0 THEN 1 ELSE 0 END), 0) AS wrong_count
-       FROM user_question_state
-       WHERE user_id = ?`,
-      [userId]
+       FROM user_question_state uqs
+       JOIN questions q ON q.id = uqs.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+       WHERE uqs.user_id = ?`,
+      [scope.questionBankExamId, userId]
     );
     const highFrequencyWrongRows = await queryRows(
       this.pool,
       `SELECT COUNT(DISTINCT q.id) AS count_value
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN question_tag_map qtm ON qtm.question_id = q.id
        JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = ?
        JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        WHERE uqs.wrong_count > 0`,
-      [HIGH_FREQUENCY_TAG, userId]
+      [scope.questionBankExamId, HIGH_FREQUENCY_TAG, userId]
     );
     const highFrequencyWrongStreakRows = await queryRows(
       this.pool,
       `SELECT COUNT(DISTINCT q.id) AS count_value
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN question_tag_map qtm ON qtm.question_id = q.id
        JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = ?
        JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        WHERE uqs.wrong_count >= 3`,
-      [HIGH_FREQUENCY_TAG, userId]
+      [scope.questionBankExamId, HIGH_FREQUENCY_TAG, userId]
     );
     const highFrequencyRows = await queryRows(
       this.pool,
       `SELECT COUNT(DISTINCT q.id) AS count_value
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN question_tag_map qtm ON qtm.question_id = q.id
        JOIN question_tags qt ON qt.id = qtm.tag_id AND qt.name = ?`,
-      [HIGH_FREQUENCY_TAG]
+      [scope.questionBankExamId, HIGH_FREQUENCY_TAG]
     );
     const examCountRows = await queryRows(
       this.pool,
-      'SELECT COUNT(*) AS count_value FROM exam_sessions WHERE user_id = ? AND submitted_at IS NOT NULL',
-      [userId]
+      `SELECT COUNT(*) AS count_value
+       FROM exam_sessions es
+       WHERE es.user_id = ? AND es.submitted_at IS NOT NULL
+         AND ${examSessionQuestionBankScopeSql('es')}`,
+      [userId, scope.questionBankExamId, scope.questionBankExamId]
     );
     const todayExamCountRows = await queryRows(
       this.pool,
-      'SELECT COUNT(*) AS count_value FROM exam_sessions WHERE user_id = ? AND submitted_at IS NOT NULL AND DATE(submitted_at) = CURRENT_DATE',
-      [userId]
+      `SELECT COUNT(*) AS count_value
+       FROM exam_sessions es
+       WHERE es.user_id = ? AND es.submitted_at IS NOT NULL AND DATE(es.submitted_at) = CURRENT_DATE
+         AND ${examSessionQuestionBankScopeSql('es')}`,
+      [userId, scope.questionBankExamId, scope.questionBankExamId]
     );
     const latestExamRows = await queryRows(
       this.pool,
       `SELECT score, submitted_at
-       FROM exam_sessions
-       WHERE user_id = ? AND submitted_at IS NOT NULL
-       ORDER BY submitted_at DESC
+       FROM exam_sessions es
+       WHERE es.user_id = ? AND es.submitted_at IS NOT NULL
+         AND ${examSessionQuestionBankScopeSql('es')}
+       ORDER BY es.submitted_at DESC
        LIMIT 1`,
-      [userId]
+      [userId, scope.questionBankExamId, scope.questionBankExamId]
     );
     const soonForgetRows = await queryRows(
       this.pool,
       `SELECT COUNT(*) AS count_value
-       FROM user_question_state
-       WHERE user_id = ?
-         AND next_review_at IS NOT NULL
-         AND next_review_at > NOW()
-         AND next_review_at <= DATE_ADD(NOW(), INTERVAL 1 DAY)`,
-      [userId]
+       FROM user_question_state uqs
+       JOIN questions q ON q.id = uqs.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+       WHERE uqs.user_id = ?
+         AND uqs.next_review_at IS NOT NULL
+         AND uqs.next_review_at > NOW()
+         AND uqs.next_review_at <= DATE_ADD(NOW(), INTERVAL 1 DAY)`,
+      [scope.questionBankExamId, userId]
     );
     const todayKey = createRelativeDateKey(0);
     const yesterdayKey = createRelativeDateKey(1);
     const dailyProgressRows = await queryRows(
       this.pool,
-      `SELECT DATE(answered_at) AS answer_date, COUNT(*) AS answered_count
-       FROM answer_records
-       WHERE user_id = ? AND DATE(answered_at) IN (?, ?)
-       GROUP BY DATE(answered_at)`,
-      [userId, todayKey, yesterdayKey]
+      `SELECT DATE(ar.answered_at) AS answer_date, COUNT(*) AS answered_count
+       FROM answer_records ar
+       JOIN questions q ON q.id = ar.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+       WHERE ar.user_id = ? AND DATE(ar.answered_at) IN (?, ?)
+       GROUP BY DATE(ar.answered_at)`,
+      [scope.questionBankExamId, userId, todayKey, yesterdayKey]
     );
     const dailyProgressByDate = new Map(
       dailyProgressRows.map((progressRow) => [formatDateKey(progressRow.answer_date), Number(progressRow.answered_count ?? 0)])
@@ -1210,12 +1319,14 @@ class MySqlRepository implements StudyRepository {
                 ELSE NULL
               END) AS mastered_wrong_question_count
        FROM answer_records ar
+       JOIN questions q ON q.id = ar.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        LEFT JOIN user_question_state uqs ON uqs.user_id = ar.user_id AND uqs.question_id = ar.question_id
        WHERE ar.user_id = ? AND ar.is_correct = 0`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
     const wrongQuestionProgressRow = wrongQuestionProgressRows[0] ?? {};
-    const stats = await this.getStats(userId);
+    const stats = await this.getStats(userId, scope);
     const goalInsights = buildStudyGoalInsights({
       plan,
       stats,
@@ -1264,13 +1375,13 @@ class MySqlRepository implements StudyRepository {
   }
 
   async getTodayReviewPlan(input: GetTodayReviewPlanInput): Promise<TodayReviewPlan> {
-    const savedPlan = await this.getStudyPlan(input.userId);
-    const plan = savedPlan ?? createDefaultStudyPlan(await this.getTotalQuestionCount());
+    const savedPlan = await this.getStudyPlan(input.userId, input);
+    const plan = savedPlan ?? createDefaultStudyPlan(await this.getTotalQuestionCount(input));
     const remainingDays = calculateRemainingDays(plan.examDate);
     return buildTodayReviewPlan({
       plan,
       remainingDays,
-      candidates: await this.loadTodayReviewPlanCandidates(input.userId),
+      candidates: await this.loadTodayReviewPlanCandidates(input.userId, input),
       intensity: input.intensity,
       mode: input.mode,
     });
@@ -1297,7 +1408,7 @@ class MySqlRepository implements StudyRepository {
     return { notes, feedback, comments };
   }
 
-  async getWrongBookSummary(userId: number): Promise<WrongBookSummary> {
+  async getWrongBookSummary(userId: number, scope: QuestionBankScope): Promise<WrongBookSummary> {
     const rows = await queryRows(
       this.pool,
       `SELECT COUNT(*) AS total_wrong_count,
@@ -1307,6 +1418,7 @@ class MySqlRepository implements StudyRepository {
               COALESCE(SUM(CASE WHEN uqs.mastery = '掌握' AND COALESCE(uqs.wrong_count, 0) = 0 THEN 1 ELSE 0 END), 0) AS mastered_count,
               COALESCE(SUM(CASE WHEN ${highFrequencyExistsSql()} THEN 1 ELSE 0 END), 0) AS high_frequency_wrong_count
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        JOIN (
          SELECT question_id,
@@ -1317,7 +1429,7 @@ class MySqlRepository implements StudyRepository {
          GROUP BY question_id
        ) answer_stats ON answer_stats.question_id = q.id
        WHERE answer_stats.total_wrong_count > 0`,
-      [userId, userId]
+      [scope.questionBankExamId, userId, userId]
     );
     const row = rows[0] ?? {};
     return createWrongBookSummary({
@@ -1333,6 +1445,7 @@ class MySqlRepository implements StudyRepository {
   async listWrongBookQuestions(input: ListWrongBookQuestionsInput): Promise<WrongQuestionCard[]> {
     const rows = await this.queryWrongBookRows({
       userId: input.userId,
+      questionBankExamId: input.questionBankExamId,
       category: input.category ?? 'all',
       limit: normalizeWrongBookLimit(input.limit),
       offset: normalizeWrongBookOffset(input.offset),
@@ -1340,9 +1453,14 @@ class MySqlRepository implements StudyRepository {
     return this.mapWrongBookRows(input.userId, rows);
   }
 
-  async getWrongBookQuestionDetail(userId: number, questionId: number): Promise<WrongBookQuestionDetail | null> {
+  async getWrongBookQuestionDetail(
+    userId: number,
+    questionId: number,
+    scope: QuestionBankScope
+  ): Promise<WrongBookQuestionDetail | null> {
     const rows = await this.queryWrongBookRows({
       userId,
+      questionBankExamId: scope.questionBankExamId,
       category: 'all',
       limit: 1,
       offset: 0,
@@ -1353,7 +1471,7 @@ class MySqlRepository implements StudyRepository {
       return null;
     }
 
-    const question = await this.getQuestion(userId, questionId);
+    const question = await this.getQuestion(userId, questionId, scope);
     if (!question) {
       return null;
     }
@@ -1397,7 +1515,15 @@ class MySqlRepository implements StudyRepository {
   }
 
   async markWrongReason(input: MarkWrongReasonInput): Promise<WrongReasonRecord> {
-    const questionRows = await queryRows(this.pool, 'SELECT id FROM questions WHERE id = ? LIMIT 1', [input.questionId]);
+    const questionRows = await queryRows(
+      this.pool,
+      `SELECT q.id
+       FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+       WHERE q.id = ?
+       LIMIT 1`,
+      [input.questionBankExamId, input.questionId]
+    );
     if (!questionRows[0]) {
       throw new NotFoundError('题目不存在');
     }
@@ -1431,13 +1557,14 @@ class MySqlRepository implements StudyRepository {
 
   private async queryWrongBookRows(input: {
     userId: number;
+    questionBankExamId: number;
     category: NonNullable<ListWrongBookQuestionsInput['category']>;
     limit: number;
     offset: number;
     questionId?: number;
   }): Promise<DbRow[]> {
     const whereClauses = ['answer_stats.total_wrong_count > 0'];
-    const params: unknown[] = [input.userId, input.userId];
+    const params: unknown[] = [input.questionBankExamId, input.userId, input.userId];
     if (input.questionId) {
       whereClauses.push('q.id = ?');
       params.push(input.questionId);
@@ -1478,6 +1605,7 @@ class MySqlRepository implements StudyRepository {
               answer_stats.last_wrong_at,
               answer_stats.last_correct_at
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
@@ -1782,14 +1910,20 @@ class MySqlRepository implements StudyRepository {
     );
   }
 
-  private async rebuildQuestionStatesFromAnswerHistory(userId: number, executor: DbExecutor = this.pool): Promise<void> {
+  private async rebuildQuestionStatesFromAnswerHistory(
+    userId: number,
+    scope: QuestionBankScope,
+    executor: DbExecutor = this.pool
+  ): Promise<void> {
     const rows = await queryRows(
       executor,
-      `SELECT question_id, is_correct, answered_at
-       FROM answer_records
-       WHERE user_id = ?
-       ORDER BY question_id ASC, answered_at ASC, id ASC`,
-      [userId]
+      `SELECT ar.question_id, ar.is_correct, ar.answered_at
+       FROM answer_records ar
+       JOIN questions q ON q.id = ar.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+       WHERE ar.user_id = ?
+       ORDER BY ar.question_id ASC, ar.answered_at ASC, ar.id ASC`,
+      [scope.questionBankExamId, userId]
     );
     const answerRowsByQuestion = new Map<number, AnswerHistoryRow[]>();
     for (const row of rows) {
@@ -1871,7 +2005,7 @@ class MySqlRepository implements StudyRepository {
 
   private async selectPracticeQuestionIds(input: CreatePracticeInput, limit: number): Promise<number[]> {
     if (input.questionIds && input.questionIds.length > 0) {
-      return this.selectExplicitPracticeQuestionIds(input.questionIds, limit);
+      return this.selectExplicitPracticeQuestionIds(input, limit);
     }
     if (input.mode === 'sequential') {
       return this.selectSequentialPracticeQuestionIds(input, limit);
@@ -1895,21 +2029,27 @@ class MySqlRepository implements StudyRepository {
     return rows.map((row) => Number(row.id));
   }
 
-  private async selectExplicitPracticeQuestionIds(questionIds: number[], limit: number): Promise<number[]> {
-    const uniqueQuestionIds = [...new Set(questionIds)].filter((questionId) => Number.isFinite(questionId));
+  private async selectExplicitPracticeQuestionIds(input: CreatePracticeInput, limit: number): Promise<number[]> {
+    const uniqueQuestionIds = [...new Set(input.questionIds ?? [])].filter((questionId) => Number.isFinite(questionId));
     if (uniqueQuestionIds.length === 0) {
       return [];
     }
     const normalizedLimit = limitSqlNumber(limit);
     const placeholders = uniqueQuestionIds.map(() => '?').join(',');
+    const filters = this.buildQuestionFilterParts(input);
     const rows = await queryRows(
       this.pool,
       `SELECT q.id
        FROM questions q
-       WHERE q.id IN (${placeholders})
+       JOIN question_banks b ON b.id = q.bank_id
+       JOIN chapters c ON c.id = q.chapter_id
+       JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
+       LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
+       ${filters.whereSql}
+       ${filters.whereSql ? 'AND' : 'WHERE'} q.id IN (${placeholders})
        ORDER BY FIELD(q.id, ${placeholders})
        LIMIT ?`,
-      [...uniqueQuestionIds, ...uniqueQuestionIds, normalizedLimit]
+      [input.userId, ...filters.params, ...uniqueQuestionIds, ...uniqueQuestionIds, normalizedLimit]
     );
     return rows.map((row) => Number(row.id));
   }
@@ -1945,11 +2085,8 @@ class MySqlRepository implements StudyRepository {
       whereClauses.push('q.question_number = ?');
       params.push(input.questionNumber);
     }
-    const questionBankExamId = input.questionBankExamId ?? QUESTION_BANK_CONSTANTS.EXAM_ID;
-    if (questionBankExamId) {
-      whereClauses.push('q.bank_id = (SELECT id FROM question_banks WHERE exam_id = ? LIMIT 1)');
-      params.push(questionBankExamId);
-    }
+    whereClauses.push('b.exam_id = ?');
+    params.push(input.questionBankExamId);
     if (input.chapter) {
       whereClauses.push('c.name = ?');
       params.push(input.chapter);
@@ -1997,6 +2134,8 @@ class MySqlRepository implements StudyRepository {
       this.addQuestionScopeFilter(input.scope, whereClauses);
     }
     if ('mode' in input) {
+      whereClauses.push(scoredQuestionEligibilitySql());
+      params.push(...EXCLUDED_SCORED_QUESTION_TAGS);
       this.addPracticeModeFilter(input, whereClauses);
     }
     if ('skipMastered' in input && input.skipMastered) {
@@ -2077,8 +2216,8 @@ class MySqlRepository implements StudyRepository {
   }
 
   private invalidateUserCaches(userId: number): void {
-    this.categoriesCache.delete(getUserCacheKey('categories', userId));
-    this.statsCache.delete(getUserCacheKey('stats', userId));
+    this.categoriesCache.delete(getUserCacheKey('categories', userId, ACTIVE_PRODUCT_CONTEXT.questionBankExamId));
+    this.statsCache.delete(getUserCacheKey('stats', userId, ACTIVE_PRODUCT_CONTEXT.questionBankExamId));
   }
 
   private clearUserCaches(): void {
@@ -2086,7 +2225,11 @@ class MySqlRepository implements StudyRepository {
     this.statsCache.clear();
   }
 
-  private async getQuestionsByIdsForUser(userId: number, questionIds: number[]): Promise<Map<number, StudyQuestion>> {
+  private async getQuestionsByIdsForUser(
+    userId: number,
+    questionIds: number[],
+    scope?: QuestionBankScope
+  ): Promise<Map<number, StudyQuestion>> {
     if (questionIds.length === 0) {
       return new Map();
     }
@@ -2098,14 +2241,18 @@ class MySqlRepository implements StudyRepository {
        JOIN question_banks b ON b.id = q.bank_id
        JOIN chapters c ON c.id = q.chapter_id
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
-       WHERE q.id IN (${placeholders})`,
-      questionIds
+       WHERE q.id IN (${placeholders})
+       ${scope ? 'AND b.exam_id = ?' : ''}`,
+      scope ? [...questionIds, scope.questionBankExamId] : questionIds
     );
     const hydratedQuestions = await this.hydrateQuestions(userId, rows);
     return new Map(hydratedQuestions.map((question) => [question.id, question]));
   }
 
-  private async loadTodayReviewPlanCandidates(userId: number): Promise<ReviewPlanQuestionCandidate[]> {
+  private async loadTodayReviewPlanCandidates(
+    userId: number,
+    scope: QuestionBankScope
+  ): Promise<ReviewPlanQuestionCandidate[]> {
     const rows = await queryRows(
       this.pool,
       `SELECT q.*, b.exam_id AS bank_exam_id, c.name AS chapter_name, kp.name AS knowledge_point_name,
@@ -2126,14 +2273,15 @@ class MySqlRepository implements StudyRepository {
          WHERE user_id = ?
          GROUP BY question_id
        ) answer_stats ON answer_stats.question_id = q.id
-       WHERE COALESCE(answer_stats.total_wrong_count, 0) > 0
+       WHERE b.exam_id = ?
+         AND (COALESCE(answer_stats.total_wrong_count, 0) > 0
           OR COALESCE(uqs.wrong_count, 0) > 0
           OR COALESCE(uqs.is_important, 0) = 1
           OR uqs.mastery IN ('不会', '模糊', '掌握')
           OR uqs.next_review_at IS NOT NULL
-          OR ${highFrequencyExistsSql()}
+          OR ${highFrequencyExistsSql()})
        ORDER BY q.question_number ASC`,
-      [userId, userId]
+      [userId, userId, scope.questionBankExamId]
     );
     const rowsByQuestionId = new Map(rows.map((row) => [Number(row.id), row]));
     const questions = await this.hydrateQuestions(userId, rows);
@@ -2332,17 +2480,18 @@ class MySqlRepository implements StudyRepository {
     };
   }
 
-  private async buildChapterAccuracy(userId: number): Promise<StudyStats['chapterAccuracy']> {
+  private async buildChapterAccuracy(userId: number, scope: QuestionBankScope): Promise<StudyStats['chapterAccuracy']> {
     const rows = await queryRows(
       this.pool,
       `SELECT c.name AS chapter, COUNT(*) AS answered, SUM(ar.is_correct) AS correct_count
        FROM answer_records ar
        JOIN questions q ON q.id = ar.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN chapters c ON c.id = q.chapter_id
        WHERE ar.user_id = ?
        GROUP BY c.name
        ORDER BY answered DESC`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
 
     return rows.map((row) => ({
@@ -2352,17 +2501,19 @@ class MySqlRepository implements StudyRepository {
     }));
   }
 
-  private async buildDailyAnswerTrend(userId: number): Promise<StudyStats['dailyAnswerTrend']> {
+  private async buildDailyAnswerTrend(userId: number, scope: QuestionBankScope): Promise<StudyStats['dailyAnswerTrend']> {
     const rows = await queryRows(
       this.pool,
       `SELECT DATE(answered_at) AS answer_date,
               COUNT(*) AS answered,
               COALESCE(SUM(CASE WHEN is_correct = 1 THEN 1 ELSE 0 END), 0) AS correct_count
-       FROM answer_records
-       WHERE user_id = ? AND answered_at >= DATE_SUB(CURRENT_DATE, INTERVAL ${DAILY_ANSWER_TREND_DAYS - 1} DAY)
-       GROUP BY DATE(answered_at)
+       FROM answer_records ar
+       JOIN questions q ON q.id = ar.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+       WHERE ar.user_id = ? AND ar.answered_at >= DATE_SUB(CURRENT_DATE, INTERVAL ${DAILY_ANSWER_TREND_DAYS - 1} DAY)
+       GROUP BY DATE(ar.answered_at)
        ORDER BY answer_date ASC`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
     const answerCountByDate = new Map(
       rows.map((row) => [
@@ -2385,7 +2536,7 @@ class MySqlRepository implements StudyRepository {
     });
   }
 
-  private async buildKnowledgePointMastery(userId: number): Promise<StudyStats['knowledgePointMastery']> {
+  private async buildKnowledgePointMastery(userId: number, scope: QuestionBankScope): Promise<StudyStats['knowledgePointMastery']> {
     const rows = await queryRows(
       this.pool,
       `SELECT kp.name AS knowledge_point,
@@ -2396,12 +2547,13 @@ class MySqlRepository implements StudyRepository {
               COALESCE(SUM(CASE WHEN uqs.mastery = '掌握' THEN 1 ELSE 0 END), 0) AS mastered_count,
               COALESCE(SUM(CASE WHEN COALESCE(uqs.wrong_count, 0) > 0 OR uqs.mastery = '不会' THEN 1 ELSE 0 END), 0) AS weak_count
        FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        LEFT JOIN user_question_state uqs ON uqs.question_id = q.id AND uqs.user_id = ?
        GROUP BY kp.id, kp.name
        ORDER BY weak_count DESC, answered_question_count DESC, kp.name ASC
        LIMIT ${KNOWLEDGE_MASTERY_LIMIT}`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
 
     return rows.map((row) => {
@@ -2422,19 +2574,20 @@ class MySqlRepository implements StudyRepository {
     });
   }
 
-  private async buildWeakKnowledgePoints(userId: number): Promise<StudyStats['weakKnowledgePoints']> {
+  private async buildWeakKnowledgePoints(userId: number, scope: QuestionBankScope): Promise<StudyStats['weakKnowledgePoints']> {
     const rows = await queryRows(
       this.pool,
       `SELECT kp.name AS knowledge_point, COUNT(*) AS answered, SUM(CASE WHEN ar.is_correct = 0 THEN 1 ELSE 0 END) AS wrong_count
        FROM answer_records ar
        JOIN questions q ON q.id = ar.question_id
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
        JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
        WHERE ar.user_id = ?
        GROUP BY kp.name
        HAVING wrong_count > 0
        ORDER BY wrong_count DESC, answered DESC
        LIMIT 8`,
-      [userId]
+      [scope.questionBankExamId, userId]
     );
 
     return rows.map((row) => ({
@@ -2444,7 +2597,10 @@ class MySqlRepository implements StudyRepository {
     }));
   }
 
-  private async buildWeakTrainingRecommendations(userId: number): Promise<StudyStats['weakTrainingRecommendations']> {
+  private async buildWeakTrainingRecommendations(
+    userId: number,
+    scope: QuestionBankScope
+  ): Promise<StudyStats['weakTrainingRecommendations']> {
     const [chapterRows, typeRows, knowledgePointRows, wrongReviewRows] = await Promise.all([
       queryRows(
         this.pool,
@@ -2457,6 +2613,7 @@ class MySqlRepository implements StudyRepository {
                   COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
            FROM answer_records ar
            JOIN questions q ON q.id = ar.question_id
+           JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
            JOIN chapters c ON c.id = q.chapter_id
            WHERE ar.user_id = ?
            GROUP BY c.name
@@ -2464,7 +2621,7 @@ class MySqlRepository implements StudyRepository {
          WHERE wrong_count > 0
          ORDER BY (wrong_count / NULLIF(answered_count, 0)) DESC, wrong_count DESC, answered_count DESC
          LIMIT ${WEAK_TRAINING_SOURCE_LIMIT}`,
-        [userId]
+        [scope.questionBankExamId, userId]
       ),
       queryRows(
         this.pool,
@@ -2477,13 +2634,14 @@ class MySqlRepository implements StudyRepository {
                   COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
            FROM answer_records ar
            JOIN questions q ON q.id = ar.question_id
+           JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
            WHERE ar.user_id = ?
            GROUP BY q.type
          ) source_stats
          WHERE wrong_count > 0
          ORDER BY (wrong_count / NULLIF(answered_count, 0)) DESC, wrong_count DESC, answered_count DESC
          LIMIT ${WEAK_TRAINING_SOURCE_LIMIT}`,
-        [userId]
+        [scope.questionBankExamId, userId]
       ),
       queryRows(
         this.pool,
@@ -2496,6 +2654,7 @@ class MySqlRepository implements StudyRepository {
                   COUNT(DISTINCT CASE WHEN ar.is_correct = 0 THEN q.id END) AS wrong_question_count
            FROM answer_records ar
            JOIN questions q ON q.id = ar.question_id
+           JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
            JOIN knowledge_points kp ON kp.id = q.knowledge_point_id
            WHERE ar.user_id = ?
            GROUP BY kp.name
@@ -2503,16 +2662,18 @@ class MySqlRepository implements StudyRepository {
          WHERE wrong_count > 0
          ORDER BY (wrong_count / NULLIF(answered_count, 0)) DESC, wrong_count DESC, answered_count DESC
          LIMIT ${WEAK_TRAINING_SOURCE_LIMIT}`,
-        [userId]
+        [scope.questionBankExamId, userId]
       ),
       queryRows(
         this.pool,
         `SELECT COUNT(*) AS wrong_question_count,
                 COALESCE(SUM(wrong_count), 0) AS wrong_count,
                 COALESCE(SUM(answered_count), 0) AS answered_count
-         FROM user_question_state
-         WHERE user_id = ? AND wrong_count > 0`,
-        [userId]
+         FROM user_question_state uqs
+         JOIN questions q ON q.id = uqs.question_id
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
+         WHERE uqs.user_id = ? AND uqs.wrong_count > 0`,
+        [scope.questionBankExamId, userId]
       ),
     ]);
     const sourceStats: WeakTrainingSourceStats[] = [
@@ -2535,14 +2696,15 @@ class MySqlRepository implements StudyRepository {
     return buildWeakTrainingRecommendations(sourceStats);
   }
 
-  private async buildExamTrend(userId: number): Promise<StudyStats['examTrend']> {
+  private async buildExamTrend(userId: number, scope: QuestionBankScope): Promise<StudyStats['examTrend']> {
     const rows = await queryRows(
       this.pool,
       `SELECT id, score, elapsed_seconds, submitted_at
-       FROM exam_sessions
-       WHERE user_id = ? AND submitted_at IS NOT NULL
-       ORDER BY submitted_at ASC`,
-      [userId]
+       FROM exam_sessions es
+       WHERE es.user_id = ? AND es.submitted_at IS NOT NULL
+         AND ${examSessionQuestionBankScopeSql('es')}
+       ORDER BY es.submitted_at ASC`,
+      [userId, scope.questionBankExamId, scope.questionBankExamId]
     );
 
     return rows.map((row) => ({
@@ -2556,6 +2718,7 @@ class MySqlRepository implements StudyRepository {
 
   private async buildExamRanking(
     userId: number,
+    questionBankExamId: number,
     score: number,
     elapsedSeconds: number,
     executor: DbExecutor = this.pool
@@ -2564,9 +2727,10 @@ class MySqlRepository implements StudyRepository {
       executor,
       `SELECT COUNT(*) AS total_attempts,
               COALESCE(SUM(CASE WHEN score > ? OR (score = ? AND elapsed_seconds > 0 AND elapsed_seconds < ?) THEN 1 ELSE 0 END), 0) AS better_attempts
-       FROM exam_sessions
-       WHERE user_id = ? AND submitted_at IS NOT NULL`,
-      [score, score, elapsedSeconds, userId]
+       FROM exam_sessions es
+       WHERE es.user_id = ? AND es.submitted_at IS NOT NULL
+         AND ${examSessionQuestionBankScopeSql('es')}`,
+      [score, score, elapsedSeconds, userId, questionBankExamId, questionBankExamId]
     );
     const rankingRow = rows[0];
     const totalAttempts = Math.max(0, Number(rankingRow?.total_attempts ?? 0));
@@ -2652,8 +2816,14 @@ class MySqlRepository implements StudyRepository {
     return rows.map(mapInteraction);
   }
 
-  private async getTotalQuestionCount(): Promise<number> {
-    const rows = await queryRows(this.pool, 'SELECT COUNT(*) AS count_value FROM questions');
+  private async getTotalQuestionCount(scope: QuestionBankScope): Promise<number> {
+    const rows = await queryRows(
+      this.pool,
+      `SELECT COUNT(*) AS count_value
+       FROM questions q
+       JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?`,
+      [scope.questionBankExamId]
+    );
     return Math.max(1, Number(rows[0]?.count_value ?? 0));
   }
 }
@@ -2817,6 +2987,37 @@ function tagExistsSql(): string {
   )`;
 }
 
+function scoredQuestionEligibilitySql(): string {
+  return `NOT EXISTS (
+    SELECT 1
+    FROM question_tag_map scored_qtm
+    JOIN question_tags scored_qt ON scored_qt.id = scored_qtm.tag_id
+    WHERE scored_qtm.question_id = q.id
+      AND scored_qt.name IN (${EXCLUDED_SCORED_QUESTION_TAGS.map(() => '?').join(', ')})
+  )`;
+}
+
+function examSessionQuestionBankScopeSql(examSessionAlias: 'es'): string {
+  return `EXISTS (
+    SELECT 1
+    FROM JSON_TABLE(
+      ${examSessionAlias}.question_ids,
+      '$[*]' COLUMNS (question_id BIGINT PATH '$')
+    ) scoped_exam_question
+    JOIN questions scoped_q ON scoped_q.id = scoped_exam_question.question_id
+    JOIN question_banks scoped_qb ON scoped_qb.id = scoped_q.bank_id AND scoped_qb.exam_id = ?
+  ) AND NOT EXISTS (
+    SELECT 1
+    FROM JSON_TABLE(
+      ${examSessionAlias}.question_ids,
+      '$[*]' COLUMNS (question_id BIGINT PATH '$')
+    ) other_exam_question
+    JOIN questions other_q ON other_q.id = other_exam_question.question_id
+    JOIN question_banks other_qb ON other_qb.id = other_q.bank_id
+    WHERE other_qb.exam_id <> ?
+  )`;
+}
+
 function highFrequencyExistsSql(): string {
   return `EXISTS (
     SELECT 1
@@ -2877,8 +3078,8 @@ function shuffleNumbers(values: number[]): number[] {
   return shuffledValues;
 }
 
-function getUserCacheKey(namespace: string, userId: number): string {
-  return `${namespace}:${userId}`;
+function getUserCacheKey(namespace: string, userId: number, questionBankExamId: number): string {
+  return `${namespace}:${userId}:${questionBankExamId}`;
 }
 
 function parseJsonNumberArray(value: unknown): number[] {
