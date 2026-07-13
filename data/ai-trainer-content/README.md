@@ -97,4 +97,18 @@ npm run ai-trainer:stage-image -- --question-number 39 --source-image <generated
 
 编译门禁逐题检查：题号和 `inputContentHash`、全部选项覆盖、术语四要素及关联知识点、证据可追溯和结论支撑、视觉概念绑定和两份资产哈希、作者与复核者身份隔离、`reviewedContentHash`、答案表现一致、纠错审计、分歧裁决、相对路径和安全文本。
 
+单题作者、盲审、复核和必要裁决全部完成后，使用固定仓库路径生成正式 `content.json`：
+
+```powershell
+npm run ai-trainer:finalize -- --question-number 39
+```
+
+默认只在正式内容不存在时原子创建；相同字节重复执行不会改写文件。`--check` 只核验现有文件与确定性结果逐字节一致，绝不写盘；`--replace` 仅在现有文件的题号和 `inputContentHash` 与本题相同时原子替换漂移内容。命令不接受项目根目录、来源目录或自定义输出路径参数。
+
+同一题号的恢复、读取、定稿、发布和写后复核受跨进程题级锁保护；锁使用心跳续租，并可在异常退出后的 stale 周期恢复。替换不会先移走可见的 `content.json`：事务先为旧 inode 创建同目录硬链接备份，再通过同目录 `rename` 原子替换候选文件，因此读者不会观察到路径缺口。锁内随后重新从磁盘读取全部工作流文件、再次执行完整定稿门禁并逐字节读取正式内容。
+
+事务在发布前写入 `pending` journal，完整复核后写入并同步 commit 临时文件，紧接着再次确认锁心跳健康，才原子创建 commit marker；commit marker 是明确且不可逆的提交点。提交点之前发生错误、锁心跳损坏或 Node.js 进程崩溃时，本轮立即回滚，或由下次取得同题锁的进程根据候选/原内容哈希恢复原始状态并清理孤儿 `.tmp`、`.backup`。恢复过程的每次状态读取和文件变更前后也检查当前 lease；一旦失锁立即停止后续恢复变更，并保留足够事务元数据供新持锁进程继续处理。
+
+提交点之后内容已成功提交；如果事务残留清理或锁释放仍报告异常，命令返回成功结果并在 `warnings` 中记录 `CONTENT_TRANSACTION_CLEANUP_FAILED`、`FINALIZATION_LOCK_RELEASE_FAILED` 或 `FINALIZATION_LOCK_COMPROMISED`，而不是抛出“失败但保留新内容”。未产生提交的 `--check` 和 `unchanged` 结果遇到锁释放失败仍返回失败。残留 journal、commit marker 或备份由下次锁内恢复安全清理。当前协议只保证 Node.js 进程异常退出后的恢复；因为没有对父目录执行 `fsync`，不承诺断电、操作系统或内核崩溃后的持久性。
+
 任一门禁失败都只返回明确错误码和题号，不写正式题库。全量编译必须覆盖 500 题，先原子生成候选产物，再写结构化解析索引、纠错报告、疑义报告和 manifest；`--check` 模式不得修改正式数据。
