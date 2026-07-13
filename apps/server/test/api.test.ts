@@ -4,6 +4,7 @@ import { COURSEWARE_CHAPTERS } from '@xqq-study/shared';
 import { createApp } from '../src/app.js';
 import { createMemoryRepository } from '../src/db/memory-repository.js';
 import { buildForgettingReminderPlan, buildGeneratedStudyPlanPreview, buildStudyCatchUpPlan, buildStudySprintPlan, createFutureLocalDateKey } from '../src/db/study-loop.js';
+import { buildLearningCenterResponse } from '../src/learning-center/learning-center.js';
 import type { Question } from '../src/core/types.js';
 
 const ACTIVE_AI_QUESTION_BANK_EXAM_ID = 2026070501;
@@ -13,6 +14,26 @@ const HISTORICAL_HCIP_QUESTION_BANK_DATABASE_ID = 1;
 const ACTIVE_AI_QUESTION_BANK_SCOPE = {
   questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
 } as const;
+const AI_TRAINER_LEARNING_TOPIC_FIXTURES = [
+  { topicName: '职业道德与法律法规', knowledgePoint: '职业道德' },
+  { topicName: '人工智能训练师综合知识', knowledgePoint: '人工智能基础' },
+  { topicName: '计算机与网络基础', knowledgePoint: '计算机基础' },
+  { topicName: '机器学习与深度学习', knowledgePoint: '监督学习' },
+  { topicName: '数据采集清洗与标注', knowledgePoint: '数据清洗' },
+  { topicName: 'AI 产品运营与培训', knowledgePoint: '产品运营' },
+  { topicName: '大模型与智能体应用', knowledgePoint: '智能体应用' },
+] as const;
+const COMPILED_AI_TRAINER_EVIDENCE_SUMMARY_FIXTURE = [{
+  chapter: '机器学习与深度学习',
+  knowledgePoint: '监督学习',
+  evidence: [{
+    documentName: 'AI 内容编译证据摘要 q098',
+    sourceType: 'pdf' as const,
+    unitType: 'page' as const,
+    unitNumber: 98,
+    snippet: '编译后的已复核证据摘要。',
+  }],
+}] as const;
 
 const TEST_QUESTIONS: Question[] = [
   {
@@ -498,61 +519,78 @@ describe('api', () => {
     expect(adjudicationResponse.body.questions.map((question: { questionNumber: number }) => question.questionNumber)).toEqual([12]);
   });
 
-  it('returns a courseware-backed learning center for targeted memorization', async () => {
-    const app = createApp({ repository, sessionSecret: 'test-session-secret' });
+  it('returns an AI trainer learning center without historical courseware', async () => {
+    const learningCenterRepository = await createMemoryRepository({
+      username: 'admin',
+      password: 'secret-pass',
+      questionBanks: [
+        {
+          examId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+          questions: AI_TRAINER_LEARNING_TOPIC_FIXTURES.map((_, topicIndex) => createTestQuestion({
+            questionNumber: topicIndex + 1,
+            type: '单选',
+          })),
+        },
+        {
+          examId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+          questions: HISTORICAL_HCIP_TEST_QUESTIONS,
+        },
+      ],
+    });
+    for (const [topicIndex, topicFixture] of AI_TRAINER_LEARNING_TOPIC_FIXTURES.entries()) {
+      await learningCenterRepository.updateQuestion({
+        questionId: topicIndex + 1,
+        chapter: topicFixture.topicName,
+        knowledgePoint: topicFixture.knowledgePoint,
+      });
+    }
+
+    const app = createApp({ repository: learningCenterRepository, sessionSecret: 'test-session-secret' });
     const agent = request.agent(app);
     await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
 
-    await agent
-      .post('/api/practice/sessions')
-      .send({ mode: 'knowledge', knowledgePoint: 'IPSec核心概念', limit: 1 })
-      .expect(200);
-    await agent
-      .post('/api/practice/sessions/1/answers')
-      .send({ questionId: 1, answers: ['A'], elapsedSeconds: 8 })
-      .expect(200);
-    await agent
-      .patch('/api/questions/2/state')
-      .send({ mastery: '掌握' })
-      .expect(200);
-
     const response = await agent.get('/api/learning-center').expect(200);
+    const serializedLearningCenter = JSON.stringify(response.body);
 
     expect(response.body.overview).toEqual(expect.objectContaining({
-      totalQuestionCount: 2,
-      totalKnowledgePointCount: 2,
-      weakKnowledgePointCount: 1,
-      masteredKnowledgePointCount: 1,
+      totalQuestionCount: AI_TRAINER_LEARNING_TOPIC_FIXTURES.length,
+      totalKnowledgePointCount: AI_TRAINER_LEARNING_TOPIC_FIXTURES.length,
     }));
     expect(response.body.sourceSummary).toEqual(expect.objectContaining({
       coursewareDocumentCount: expect.any(Number),
       coursewareUnitCount: expect.any(Number),
-      versionSourceName: 'HCIP-Security V4.0 版本说明.pdf',
+      versionSourceName: '人工智能训练师国家职业技能标准（2021年版）',
     }));
-    expect(response.body.topics).toEqual(expect.arrayContaining([
-      expect.objectContaining({
-        topicName: 'IPSec VPN 技术与应用',
-        examWeightPercent: 13,
-      }),
-    ]));
-    expect(response.body.knowledgePoints[0]).toEqual(expect.objectContaining({
-      knowledgePoint: 'IPSec核心概念',
-      chapter: 'IPSec VPN 技术与应用',
-      examWeightPercent: 13,
-      questionCount: 1,
-      weakQuestionCount: 1,
-      action: {
-        mode: 'knowledge',
-        runMode: 'memorize',
-        extra: { knowledgePoint: 'IPSec核心概念', skipMastered: true, limit: 20 },
-      },
-    }));
+    expect(response.body.topics.map((topic: { topicName: string }) => topic.topicName)).toEqual(
+      AI_TRAINER_LEARNING_TOPIC_FIXTURES.map((topic) => topic.topicName)
+    );
+    expect(response.body.knowledgePoints).toHaveLength(AI_TRAINER_LEARNING_TOPIC_FIXTURES.length);
+    expect(response.body.knowledgePoints.every((knowledgePoint: { coursewareEvidence: unknown[] }) => (
+      knowledgePoint.coursewareEvidence.length > 0
+    ))).toBe(true);
     expect(response.body.knowledgePoints[0].coursewareEvidence[0]).toEqual(expect.objectContaining({
-      documentName: expect.any(String),
+      documentName: expect.stringContaining('人工智能训练师国家职业技能标准'),
       unitType: expect.stringMatching(/slide|page/),
       snippet: expect.any(String),
     }));
-    expect(JSON.stringify(response.body)).not.toContain('D:\\');
+    expect(serializedLearningCenter).not.toMatch(/HCIP|1337|防火墙|USG/iu);
+    expect(serializedLearningCenter).not.toContain('D:\\');
+  });
+
+  it('prefers compiled AI evidence summaries when they are available', () => {
+    const response = buildLearningCenterResponse([{
+      chapter: '机器学习与深度学习',
+      knowledgePoint: '监督学习',
+      questionNumber: 98,
+      answeredCount: 0,
+      correctCount: 0,
+      mastery: null,
+      wrongCount: 0,
+    }], COMPILED_AI_TRAINER_EVIDENCE_SUMMARY_FIXTURE);
+
+    expect(response.knowledgePoints[0]?.coursewareEvidence).toEqual(
+      COMPILED_AI_TRAINER_EVIDENCE_SUMMARY_FIXTURE[0].evidence
+    );
   });
 
   it('returns chapter categories in courseware order', async () => {
