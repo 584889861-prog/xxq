@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { COURSEWARE_CHAPTERS } from '@xqq-study/shared';
 import { createApp } from '../src/app.js';
 import { createMemoryRepository } from '../src/db/memory-repository.js';
@@ -1657,6 +1657,143 @@ describe('api', () => {
     expect(interactionResponse.body.notes[0].content).toContain('IKE');
     expect(interactionResponse.body.feedback[0].content).toContain('清晰');
     expect(interactionResponse.body.comments[0].content).toContain('VRRP');
+  });
+
+  it('rejects historical question IDs before invoking any AI question assistant', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestionId = historicalPracticeSession.questionIds[0]!;
+    const explainQuestion = vi.fn(async () => '不应调用');
+    const createSimilarQuestion = vi.fn(async () => ({
+      question: '不应调用',
+      referenceAnswer: 'A',
+      explanation: '不应调用',
+    }));
+    const createMemoryAid = vi.fn(async () => '不应调用');
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion,
+        createSimilarQuestion,
+        summarizeChapter: async () => '章节总结',
+        createMemoryAid,
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.post('/api/ai/explain').send({ questionId: historicalQuestionId }).expect(404);
+    await agent.post('/api/ai/similar').send({ questionId: historicalQuestionId }).expect(404);
+    await agent.post('/api/ai/memory').send({ questionId: historicalQuestionId, kind: 'mnemonic' }).expect(404);
+
+    expect(explainQuestion).not.toHaveBeenCalled();
+    expect(createSimilarQuestion).not.toHaveBeenCalled();
+    expect(createMemoryAid).not.toHaveBeenCalled();
+  });
+
+  it('rejects polluted chapter and mistake collections before provider or streaming fallback selection', async () => {
+    const historicalPracticeSession = await repository.createPracticeSession({
+      userId: 1,
+      mode: 'sequential',
+      questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID,
+      limit: 1,
+    });
+    const historicalQuestion = await repository.getQuestion(
+      1,
+      historicalPracticeSession.questionIds[0]!,
+      { questionBankExamId: HISTORICAL_HCIP_QUESTION_BANK_EXAM_ID },
+    );
+    expect(historicalQuestion).not.toBeNull();
+    vi.spyOn(repository, 'searchQuestions').mockResolvedValue([historicalQuestion!]);
+    const summarizeChapter = vi.fn(async () => '不应调用');
+    const streamSummarizeChapter = vi.fn(async function* () {
+      yield '不应调用';
+    });
+    const analyzeMistakes = vi.fn(async () => '不应调用');
+    const streamAnalyzeMistakes = vi.fn(async function* () {
+      yield '不应调用';
+    });
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion: async () => '讲解',
+        createSimilarQuestion: async () => ({ question: '类似题', referenceAnswer: 'A', explanation: '解析' }),
+        summarizeChapter,
+        streamSummarizeChapter,
+        analyzeMistakes,
+        streamAnalyzeMistakes,
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+
+    await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(404);
+    await agent.post('/api/ai/summary/stream').send({ chapter: '机器学习与深度学习' }).expect(404);
+    await agent.post('/api/ai/mistakes').send({}).expect(404);
+    await agent.post('/api/ai/mistakes/stream').send({}).expect(404);
+
+    expect(summarizeChapter).not.toHaveBeenCalled();
+    expect(streamSummarizeChapter).not.toHaveBeenCalled();
+    expect(analyzeMistakes).not.toHaveBeenCalled();
+    expect(streamAnalyzeMistakes).not.toHaveBeenCalled();
+  });
+
+  it('injects the active AI question bank scope into collection and planning assistants', async () => {
+    const summaryScopes: Array<number | undefined> = [];
+    const mistakeScopes: Array<number | undefined> = [];
+    const studyPlanScopes: Array<number | undefined> = [];
+    const app = createApp({
+      repository,
+      sessionSecret: 'test-session-secret',
+      aiAssistant: {
+        explainQuestion: async () => '讲解',
+        createSimilarQuestion: async () => ({ question: '类似题', referenceAnswer: 'A', explanation: '解析' }),
+        async summarizeChapter(_chapter, _questions, questionBankExamId) {
+          summaryScopes.push(questionBankExamId);
+          return '章节总结';
+        },
+        async *streamSummarizeChapter(_chapter, _questions, questionBankExamId) {
+          summaryScopes.push(questionBankExamId);
+          yield '流式章节总结';
+        },
+        async analyzeMistakes(input) {
+          mistakeScopes.push(input.questionBankExamId);
+          return '错因分析';
+        },
+        async *streamAnalyzeMistakes(input) {
+          mistakeScopes.push(input.questionBankExamId);
+          yield '流式错因分析';
+        },
+        async generateStudyPlan(input) {
+          studyPlanScopes.push(input.questionBankExamId);
+          return '学习计划';
+        },
+        async *streamGenerateStudyPlan(input) {
+          studyPlanScopes.push(input.questionBankExamId);
+          yield '流式学习计划';
+        },
+      },
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({ username: 'admin', password: 'secret-pass' }).expect(200);
+    const planInput = { remainingDays: 20, dailyHours: 2, totalQuestions: 500, targetScore: 85 };
+
+    await agent.post('/api/ai/summary').send({ chapter: '机器学习与深度学习' }).expect(200);
+    await agent.post('/api/ai/summary/stream').send({ chapter: '机器学习与深度学习' }).expect(200);
+    await agent.post('/api/ai/mistakes').send({}).expect(200);
+    await agent.post('/api/ai/mistakes/stream').send({}).expect(200);
+    await agent.post('/api/ai/study-plan').send(planInput).expect(200);
+    await agent.post('/api/ai/study-plan/stream').send(planInput).expect(200);
+
+    expect(summaryScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
+    expect(mistakeScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
+    expect(studyPlanScopes).toEqual([ACTIVE_AI_QUESTION_BANK_EXAM_ID, ACTIVE_AI_QUESTION_BANK_EXAM_ID]);
   });
 
   it('returns local AI study assistance without external credentials', async () => {

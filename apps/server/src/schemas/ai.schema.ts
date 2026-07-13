@@ -3,6 +3,8 @@ import { MEMORY_AID_KINDS } from '@xqq-study/shared';
 import { AI_USER_PROMPT_MAX_LENGTH, isSafeAiUserPrompt, sanitizeAiUserPrompt } from '../ai/prompt-security.js';
 
 const AI_VARIANT_SEED_MAX_LENGTH = 80;
+const AI_CHAPTER_MAX_LENGTH = 160;
+const AI_CONTEXT_INSTRUCTION_ERROR_MESSAGE = 'AI 学习上下文包含不支持的指令';
 
 export const AI_CONTEXT_LIMITS = {
   SUMMARY_QUESTIONS: 20,
@@ -23,7 +25,16 @@ const AI_VARIANT_SEED_SCHEMA = z.preprocess(
   z.string()
     .min(1)
     .max(AI_VARIANT_SEED_MAX_LENGTH)
+    .refine(isSafeAiUserPrompt, { message: AI_CONTEXT_INSTRUCTION_ERROR_MESSAGE })
     .optional()
+);
+
+const AI_CHAPTER_SCHEMA = z.preprocess(
+  (value) => typeof value === 'string' ? sanitizeAiUserPrompt(value, AI_CHAPTER_MAX_LENGTH) : value,
+  z.string()
+    .min(1)
+    .max(AI_CHAPTER_MAX_LENGTH)
+    .refine(isSafeAiUserPrompt, { message: AI_CONTEXT_INSTRUCTION_ERROR_MESSAGE })
 );
 
 export const AI_QUESTION_SCHEMA = z.object({
@@ -40,5 +51,5 @@ export const AI_MEMORY_SCHEMA = AI_QUESTION_SCHEMA.extend({
 });
 
 export const AI_SUMMARY_SCHEMA = z.object({
-  chapter: z.string().min(1),
+  chapter: AI_CHAPTER_SCHEMA,
 });

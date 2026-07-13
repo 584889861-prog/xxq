@@ -54,6 +54,7 @@ export function QuestionViewer({
   showAnswerPanel,
   answerPanelDefaultActiveKeys,
   emptyExplanationAction,
+  explanationLabel,
   answerPresentation = 'referencePanel',
   onSelectedAnswersChange
 }: {
@@ -68,6 +69,7 @@ export function QuestionViewer({
   showAnswerPanel?: boolean;
   answerPanelDefaultActiveKeys?: string[];
   emptyExplanationAction?: ReactNode;
+  explanationLabel?: string;
   answerPresentation?: 'referencePanel' | 'optionHighlight';
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
@@ -134,6 +136,7 @@ export function QuestionViewer({
           showExplanation={shouldShowExplanationContent}
           defaultActiveKeys={answerPanelDefaultActiveKeys}
           emptyExplanationAction={emptyExplanationAction}
+          explanationLabel={explanationLabel}
           hideAnswerSection={Boolean(answerOptionReview)}
         />
       )}
@@ -218,6 +221,7 @@ export function QuestionAnswerPanel({
   showExplanation,
   defaultActiveKeys = QUESTION_ANSWER_COLLAPSE_KEYS,
   emptyExplanationAction,
+  explanationLabel = '答案解析',
   hideAnswerSection = false,
 }: {
   question: StudyQuestion;
@@ -226,6 +230,7 @@ export function QuestionAnswerPanel({
   showExplanation: boolean;
   defaultActiveKeys?: string[];
   emptyExplanationAction?: ReactNode;
+  explanationLabel?: string;
   hideAnswerSection?: boolean;
 }) {
   const explanationText = question.explanation?.trim() ?? '';
@@ -273,7 +278,7 @@ export function QuestionAnswerPanel({
       defaultActiveKey={defaultActiveKeys}
       items={[
         hideAnswerSection ? null : { key: 'answer', label: '参考答案', children: answerContent },
-        { key: 'explanation', label: '答案解析', children: explanationContent },
+        { key: 'explanation', label: explanationLabel, children: explanationContent },
       ].filter((item): item is NonNullable<typeof item> => Boolean(item))}
     />
   );
@@ -443,7 +448,7 @@ function FallbackExplanation({
       {emptyExplanationAction && (
         <div className="answerAiHint">
           {emptyExplanationAction}
-          <span>需要更细的推理时，可生成 AI 讲解；生成中会在助手面板显示等待状态。</span>
+          <span>需要更细的推理时，可生成 AI 补充讲解；生成中会在助手面板显示等待状态。</span>
         </div>
       )}
       {hasImageReference && (

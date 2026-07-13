@@ -110,7 +110,7 @@ import {
 } from '../utils/practiceSettings';
 
 type InteractionType = 'notes' | 'feedback' | 'comments';
-type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
+export type AiToolType = 'explain' | 'similar' | 'summary' | 'memory';
 type PracticeStatusFilter = 'all' | 'unanswered' | 'answered' | 'wrong' | 'favorite';
 type PracticeBooleanSettingKey = {
   [SettingKey in keyof PracticeSettings]: PracticeSettings[SettingKey] extends boolean ? SettingKey : never;
@@ -158,12 +158,21 @@ const INTERACTION_TAB_ITEMS = Object.entries(INTERACTION_TYPE_LABELS).map(([key,
   key,
   label,
 }));
+const AI_TOOL_RESULT_TITLES: Record<AiToolType, string> = {
+  explain: 'AI 补充讲解',
+  similar: '类似题',
+  summary: '章节总结',
+  memory: '记忆辅助',
+};
 const AI_TOOL_NOTIFICATION_TITLES: Record<AiToolType, string> = {
-  explain: 'AI 讲题已生成',
+  explain: 'AI 补充讲解已生成',
   similar: '类似题已生成',
   summary: '章节总结已生成',
   memory: '记忆内容已生成',
 };
+const PRACTICE_FORMAL_EXPLANATION_LABEL = '正式解析';
+const PRACTICE_AI_EXPLANATION_ACTION_LABEL = 'AI 补充讲解';
+const PRACTICE_AI_CONTENT_DISCLAIMER = 'AI 生成内容仅用于辅助理解，不写回题库、不覆盖正式解析';
 const WRONG_BASIC_MASTERED_CORRECT_STREAK = 2;
 const WRONG_MASTERED_CORRECT_STREAK = 3;
 const WRONG_HIGH_RISK_THRESHOLD = 3;
@@ -187,7 +196,6 @@ const DEFAULT_MEMORIZE_DISPLAY_MODE: MemorizeDisplayMode = 'questionFirst';
 const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
 const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '直接跳到';
 const PRACTICE_JUMP_FOCUSED_GROUP_TITLE = '题号专项';
-const PRACTICE_AI_EXPLANATION_ACTION_LABEL = '生成 AI 讲解';
 const WRONG_QUEUE_MASTERED_REFRESH_MESSAGE = '已标记掌握，当前错题队列已刷新';
 const WRONG_QUEUE_ANSWER_REFRESH_MESSAGE = '已答对并移出当前错题队列，队列已刷新';
 const GROUP_ANSWER_OVERVIEW_TITLE = '本组答案速览';
@@ -259,6 +267,16 @@ const PRACTICE_VICTORY_SOUND_NOTE_GAP_SECONDS = 0.075;
 const PRACTICE_VICTORY_SOUND_VOLUME = 0.08;
 const PRACTICE_CELEBRATION_PIECE_COUNT = 24;
 
+export function createPracticeAiPresentation(tool: AiToolType) {
+  return {
+    formalExplanationLabel: PRACTICE_FORMAL_EXPLANATION_LABEL,
+    actionLabel: tool === 'explain' ? PRACTICE_AI_EXPLANATION_ACTION_LABEL : AI_TOOL_RESULT_TITLES[tool],
+    resultTitle: AI_TOOL_RESULT_TITLES[tool],
+    disclaimer: PRACTICE_AI_CONTENT_DISCLAIMER,
+    writesBackToQuestionBank: false as const,
+  };
+}
+
 export function PracticePanel({
   practiceState,
   onStartPractice,
@@ -295,6 +313,7 @@ export function PracticePanel({
   const [interactionCache, setInteractionCache] = useState<Record<number, QuestionInteractions>>({});
   const [questionDetailCache, setQuestionDetailCache] = useState<Record<number, StudyQuestion>>({});
   const [aiContent, setAiContent] = useState('');
+  const [activeAiTool, setActiveAiTool] = useState<AiToolType>('explain');
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [isAssistPanelOpen, setIsAssistPanelOpen] = useState(false);
   const [isAnswerDrawerOpen, setIsAnswerDrawerOpen] = useState(false);
@@ -1283,6 +1302,7 @@ export function PracticePanel({
       return;
     }
     openAssistPanel();
+    setActiveAiTool(tool);
     setIsAiLoading(true);
     setAiContent('');
     try {
@@ -1954,6 +1974,7 @@ export function PracticePanel({
               shouldRevealExplanation,
             })}
             answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
+            explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
             emptyExplanationAction={(
               <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
                 {PRACTICE_AI_EXPLANATION_ACTION_LABEL}
@@ -2162,7 +2183,7 @@ export function PracticePanel({
                 children: (
                   <>
                     <div className="assistActions">
-                      <IconButton label="AI 讲题" icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
+                      <IconButton label={createPracticeAiPresentation('explain').actionLabel} icon={<RobotOutlined />} onClick={() => runAiTool('explain')} />
                       <IconButton label="生成类似题" icon={<ReloadOutlined />} onClick={() => runAiTool('similar')} />
                       <IconButton label="总结章节" icon={<FormOutlined />} onClick={() => runAiTool('summary')} />
                     </div>
@@ -2179,7 +2200,13 @@ export function PracticePanel({
                         <AntdButton key={item.kind} onClick={() => runAiTool('memory', { kind: item.kind })}>{item.label}</AntdButton>
                       ))}
                     </div>
-                    <AiResult content={aiContent} isLoading={isAiLoading} />
+                    <div className="aiSupplementalContent">
+                      <strong>{createPracticeAiPresentation(activeAiTool).resultTitle}</strong>
+                      <AiResult content={aiContent} isLoading={isAiLoading} />
+                      {!createPracticeAiPresentation(activeAiTool).writesBackToQuestionBank && (
+                        <small>{createPracticeAiPresentation(activeAiTool).disclaimer}</small>
+                      )}
+                    </div>
                     <Tabs
                       className="interactionTabs"
                       activeKey={interactionType}
@@ -2344,6 +2371,7 @@ export function PracticePanel({
           selectedAnswers={displaySelectedAnswers}
           showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
           showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
+          explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
           emptyExplanationAction={(
             <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
               {PRACTICE_AI_EXPLANATION_ACTION_LABEL}

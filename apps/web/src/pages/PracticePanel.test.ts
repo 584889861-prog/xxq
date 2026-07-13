@@ -2,10 +2,28 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { createPracticeAiPresentation } from './PracticePanel';
 
 const practicePanelPath = resolve(dirname(fileURLToPath(import.meta.url)), 'PracticePanel.tsx');
+const questionViewerPath = resolve(dirname(fileURLToPath(import.meta.url)), '../components/QuestionViewer.tsx');
 
 describe('PracticePanel source contracts', () => {
+  it('separates formal explanations from AI supplemental content without write-back', () => {
+    const explainPresentation = createPracticeAiPresentation('explain');
+
+    expect(explainPresentation.formalExplanationLabel).toBe('正式解析');
+    expect(explainPresentation.actionLabel).toBe('AI 补充讲解');
+    expect(explainPresentation.resultTitle).toBe('AI 补充讲解');
+    expect(explainPresentation.disclaimer).toBe('AI 生成内容仅用于辅助理解，不写回题库、不覆盖正式解析');
+    expect(explainPresentation.writesBackToQuestionBank).toBe(false);
+    expect(createPracticeAiPresentation('similar').resultTitle).toBe('类似题');
+    expect(createPracticeAiPresentation('summary').resultTitle).toBe('章节总结');
+    expect(createPracticeAiPresentation('memory').resultTitle).toBe('记忆辅助');
+
+    const questionViewerSource = readFileSync(questionViewerPath, 'utf8');
+    expect(questionViewerSource).toContain('可生成 AI 补充讲解');
+  });
+
   it('keeps chapter, type and difficulty filters independent', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
@@ -27,22 +45,21 @@ describe('PracticePanel source contracts', () => {
     expect(source).not.toContain('skipMastered: true }, \'memorize\'');
   });
 
-  it('keeps filtered practice navigation focused on filters and the answer card', () => {
+  it('keeps the approved filters, jump controls and answer card navigation together', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
-    expect(source).toContain("const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选';");
+    expect(source).toContain("const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选与跳题';");
     expect(source).toContain('aria-label="题号导航答题卡"');
     expect(source).toContain('aria-label="移动端题号导航答题卡"');
-    expect(source).not.toContain("const PRACTICE_JUMP_SECTION_TITLE = '跳题';");
-    expect(source).not.toContain('practiceJumpGrid');
-    expect(source).not.toContain('practiceJumpControl');
-    expect(source).not.toContain('jumpGroupPosition');
-    expect(source).not.toContain('jumpQuestionNumber');
-    expect(source).not.toContain('onJumpGroupPosition');
-    expect(source).not.toContain('onJumpQuestionNumber');
-    expect(source).not.toContain('按序号');
-    expect(source).not.toContain('按题号');
-    expect(source).not.toContain('筛选与跳题');
+    expect(source).toContain("const PRACTICE_JUMP_SECTION_TITLE = '跳题';");
+    expect(source).toContain('practiceJumpGrid');
+    expect(source).toContain('practiceJumpControl');
+    expect(source).toContain('jumpGroupPosition');
+    expect(source).toContain('jumpQuestionNumber');
+    expect(source).toContain('onJumpGroupPosition');
+    expect(source).toContain('onJumpQuestionNumber');
+    expect(source).toContain('按序号');
+    expect(source).toContain('按题号');
   });
 
   it('auto-dismisses transient answer notices and auto-advance review notices', () => {
