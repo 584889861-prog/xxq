@@ -672,6 +672,71 @@ function correctionAuditIsComplete(correction, originalAnswer, finalAnswer, evid
     && correction.evidenceIds.length === 0;
 }
 
+function validateAdjudicationAnswerProvenance({
+  sourceAnswer,
+  authorAnswer,
+  reviewerAnswer,
+  adjudicationDocument,
+  questionNumber,
+  issues,
+}) {
+  if (!isRecord(adjudicationDocument)) return;
+  const decision = adjudicationDocument.decision;
+  if (isRecord(decision) && decision.originalAnswer !== sourceAnswer) {
+    addIssue(
+      issues,
+      'ADJUDICATION_ORIGINAL_ANSWER_MISMATCH',
+      questionNumber,
+      'adjudicationDocument.decision.originalAnswer',
+      '裁决记录的原答案与输入快照不一致。',
+    );
+  }
+  if (isRecord(decision?.correction) && decision.correction.originalAnswer !== sourceAnswer) {
+    addIssue(
+      issues,
+      'ADJUDICATION_ORIGINAL_ANSWER_MISMATCH',
+      questionNumber,
+      'adjudicationDocument.decision.correction.originalAnswer',
+      '裁决纠错审计的原答案与输入快照不一致。',
+    );
+  }
+
+  const expectedAnswerByRole = new Map([
+    ['source', sourceAnswer],
+    ['author', authorAnswer],
+    ['reviewer', reviewerAnswer],
+  ]);
+  const observedRoles = new Set();
+  const competingAnswers = Array.isArray(adjudicationDocument.competingAnswers)
+    ? adjudicationDocument.competingAnswers
+    : [];
+  for (const [competingAnswerIndex, competingAnswer] of competingAnswers.entries()) {
+    const roleField = `adjudicationDocument.competingAnswers[${competingAnswerIndex}].role`;
+    const answerField = `adjudicationDocument.competingAnswers[${competingAnswerIndex}].answer`;
+    if (observedRoles.has(competingAnswer?.role)) {
+      addIssue(
+        issues,
+        'DUPLICATE_COMPETING_ANSWER_ROLE',
+        questionNumber,
+        roleField,
+        '裁决竞争答案中的角色不得重复。',
+      );
+    } else {
+      observedRoles.add(competingAnswer?.role);
+    }
+    if (expectedAnswerByRole.has(competingAnswer?.role)
+      && competingAnswer.answer !== expectedAnswerByRole.get(competingAnswer.role)) {
+      addIssue(
+        issues,
+        'COMPETING_ANSWER_PROVENANCE_MISMATCH',
+        questionNumber,
+        answerField,
+        '裁决竞争答案与该角色已封存的答案不一致。',
+      );
+    }
+  }
+}
+
 function validateAnswerSemantics({
   stage,
   questionInput,
@@ -762,6 +827,14 @@ function validateAnswerSemantics({
       '答案差异、纠错或疑义必须由第三代理裁决。',
     );
   }
+  validateAdjudicationAnswerProvenance({
+    sourceAnswer,
+    authorAnswer,
+    reviewerAnswer,
+    adjudicationDocument,
+    questionNumber,
+    issues,
+  });
   if (isRecord(adjudicationDocument?.decision)) {
     const decision = adjudicationDocument.decision;
     const validDecisionState = decision.status === 'ambiguous'

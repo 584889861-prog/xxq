@@ -694,6 +694,46 @@ test('rejects unknown, duplicate, and non-canonical option sets in every answer-
   }
 });
 
+test('adjudication preserves source provenance and unique competing-answer roles', async (testContext) => {
+  const provenanceProbes = [
+    [
+      'decision original answer drift',
+      'ADJUDICATION_ORIGINAL_ANSWER_MISMATCH',
+      (input) => { input.adjudicationDocument.decision.originalAnswer = 'A'; },
+    ],
+    [
+      'correction original answer drift',
+      'ADJUDICATION_ORIGINAL_ANSWER_MISMATCH',
+      (input) => { input.adjudicationDocument.decision.correction.originalAnswer = 'A'; },
+    ],
+    [
+      'duplicate competing role',
+      'DUPLICATE_COMPETING_ANSWER_ROLE',
+      (input) => { input.adjudicationDocument.competingAnswers[2].role = 'author'; },
+    ],
+    [
+      'author answer mapped to wrong value',
+      'COMPETING_ANSWER_PROVENANCE_MISMATCH',
+      (input) => { input.adjudicationDocument.competingAnswers[1].answer = 'A'; },
+    ],
+    [
+      'reviewer answer mapped to wrong value',
+      'COMPETING_ANSWER_PROVENANCE_MISMATCH',
+      (input) => { input.adjudicationDocument.competingAnswers[2].answer = 'A'; },
+    ],
+  ];
+
+  for (const [name, expectedCode, mutate] of provenanceProbes) {
+    await testContext.test(name, async () => {
+      const input = attachApprovedAdjudication(await createValidFixture());
+      mutate(input);
+      recomputeWorkflowHashes(input);
+      const issues = validateQuestionContent({ ...input, stage: 'content' });
+      assert.ok(issues.some((issue) => issue.code === expectedCode), JSON.stringify(issues));
+    });
+  }
+});
+
 test('rejects any compiled answer residue when finalAnswer is null', async () => {
   const input = await createValidFixture();
   input.contentDocument.finalAnswer = null;
