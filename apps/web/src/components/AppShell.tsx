@@ -23,6 +23,7 @@ import { PageContainer, ProLayout, type MenuDataItem } from '@ant-design/pro-com
 import { Button as MobileButton, Dialog, NavBar, TabBar, Toast } from 'antd-mobile';
 import {
   apiRequest,
+  type PublicAppConfig,
   type StudyBaseLevel,
   type StudyPlan,
   type StudyPlanIntensity,
@@ -31,6 +32,7 @@ import {
 } from '../api/client';
 import { EXAM_CONSTANTS, PRACTICE_LIMITS, QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS, USER_PROFILE_CONSTANTS } from '../constants';
 import type { ViewName } from '../types';
+import { resolveDefaultQuestionBank, resolveDefaultQuestionBankId } from '../hooks/useAppController';
 import { loadPracticeSettings, savePracticeSettings } from '../utils/practiceSettings';
 import {
   findViewNameByPathname,
@@ -54,6 +56,7 @@ export function DesktopAppShell({
   activeView,
   darkMode,
   profileSettings,
+  publicConfig,
   user,
   children,
   onLogout,
@@ -65,6 +68,7 @@ export function DesktopAppShell({
   activeView: ViewName;
   darkMode: boolean;
   profileSettings: UserProfileSettings | null;
+  publicConfig: PublicAppConfig;
   user: User;
   children: ReactNode;
   onLogout: () => Promise<void>;
@@ -88,7 +92,7 @@ export function DesktopAppShell({
   return (
     <div className={desktopShellClassName}>
       <ProLayout
-        title="HCIP 安全刷题"
+        title={publicConfig.product.shortName}
         logo={<SafetyCertificateOutlined style={{ fontSize: 24 }} />}
         route={route}
         location={{ pathname: getViewPath(activeView) }}
@@ -183,6 +187,7 @@ export function DesktopAppShell({
       >
         <ProfileSettingsContent
           darkMode={darkMode}
+          publicConfig={publicConfig}
           user={user}
           onClose={() => setIsProfileDrawerOpen(false)}
           onLogoutAction={onLogout}
@@ -264,6 +269,7 @@ export function MobileAppShell({
   activeView,
   darkMode,
   hideBottomNavigation,
+  publicConfig,
   user,
   children,
   onLogout,
@@ -274,6 +280,7 @@ export function MobileAppShell({
   activeView: ViewName;
   darkMode: boolean;
   hideBottomNavigation: boolean;
+  publicConfig: PublicAppConfig;
   user: User;
   children: ReactNode;
   onLogout: () => Promise<void>;
@@ -360,7 +367,7 @@ export function MobileAppShell({
           </div>
         )}
       >
-        <span className="mobileShellTitle">HCIP 安全刷题</span>
+        <span className="mobileShellTitle">{publicConfig.product.shortName}</span>
       </NavBar>
       <main className="mobileAppContent">
         {children}
@@ -383,6 +390,7 @@ export function MobileAppShell({
       >
         <ProfileSettingsContent
           darkMode={darkMode}
+          publicConfig={publicConfig}
           user={user}
           onClose={() => setIsProfileDrawerOpen(false)}
           onLogoutAction={confirmMobileLogout}
@@ -397,6 +405,7 @@ export function MobileAppShell({
 
 function ProfileSettingsContent({
   darkMode,
+  publicConfig,
   user,
   onClose,
   onLogoutAction,
@@ -405,6 +414,7 @@ function ProfileSettingsContent({
   onToggleDarkMode,
 }: {
   darkMode: boolean;
+  publicConfig: PublicAppConfig;
   user: User;
   onClose: () => void;
   onLogoutAction: () => Promise<boolean | void>;
@@ -438,13 +448,14 @@ function ProfileSettingsContent({
         setProfileSettings(profileResponse.settings);
         setStudyPlan(studyPlanResponse.plan);
         profileForm.setFieldsValue(toProfileSettingsFormValues(profileResponse.settings));
-        studyPlanForm.setFieldsValue(toStudyPlanQuickFormValues(studyPlanResponse.plan));
+        studyPlanForm.setFieldsValue(toStudyPlanQuickFormValues(studyPlanResponse.plan, publicConfig));
       } catch (error) {
         console.error('Load profile settings failed', error);
         if (!isDisposed) {
           setSettingsErrorMessage(error instanceof Error ? error.message : '个人设置加载失败');
+          setStudyPlan(null);
           profileForm.setFieldsValue(createDefaultProfileSettingsFormValues());
-          studyPlanForm.setFieldsValue(createDefaultStudyPlanQuickFormValues());
+          studyPlanForm.setFieldsValue(createDefaultStudyPlanQuickFormValues(publicConfig));
         }
       } finally {
         if (!isDisposed) {
@@ -458,7 +469,7 @@ function ProfileSettingsContent({
     return () => {
       isDisposed = true;
     };
-  }, [profileForm, studyPlanForm]);
+  }, [profileForm, publicConfig, studyPlanForm]);
 
   function navigateFromProfile(viewName: ViewName) {
     onClose();
@@ -510,10 +521,10 @@ function ProfileSettingsContent({
     try {
       const response = await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
         method: 'PUT',
-        body: JSON.stringify(toStudyPlanPayload(values, studyPlan)),
+        body: JSON.stringify(toStudyPlanPayload(values, studyPlan, publicConfig)),
       });
       setStudyPlan(response.plan);
-      studyPlanForm.setFieldsValue(toStudyPlanQuickFormValues(response.plan));
+      studyPlanForm.setFieldsValue(toStudyPlanQuickFormValues(response.plan, publicConfig));
       message.success('学习计划已保存');
     } catch (error) {
       console.error('Save study plan from profile settings failed', error);
@@ -637,7 +648,7 @@ function ProfileSettingsContent({
             form={studyPlanForm}
             layout="vertical"
             className="profileSettingsForm"
-            initialValues={createDefaultStudyPlanQuickFormValues()}
+            initialValues={createDefaultStudyPlanQuickFormValues(publicConfig)}
             onFinish={(values) => void saveStudyPlan(values)}
           >
             <section className="profileSettingsSection">
@@ -815,9 +826,9 @@ function normalizeProfileSettingsFormValues(values: ProfileSettingsFormValues): 
   };
 }
 
-function createDefaultStudyPlanQuickFormValues(): StudyPlanQuickFormValues {
+function createDefaultStudyPlanQuickFormValues(publicConfig: PublicAppConfig): StudyPlanQuickFormValues {
   return {
-    examName: STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME,
+    examName: publicConfig.product.examName,
     examDate: createFutureDateValue(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_DATE_OFFSET_DAYS),
     targetScore: STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE,
     reminderTime: STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME,
@@ -830,12 +841,12 @@ function createDefaultStudyPlanQuickFormValues(): StudyPlanQuickFormValues {
   };
 }
 
-function toStudyPlanQuickFormValues(plan: StudyPlan | null): StudyPlanQuickFormValues {
+function toStudyPlanQuickFormValues(plan: StudyPlan | null, publicConfig: PublicAppConfig): StudyPlanQuickFormValues {
   if (!plan) {
-    return createDefaultStudyPlanQuickFormValues();
+    return createDefaultStudyPlanQuickFormValues(publicConfig);
   }
   return {
-    examName: plan.examName,
+    examName: plan.examName.trim() || publicConfig.product.examName,
     examDate: plan.examDate,
     targetScore: plan.targetScore,
     reminderTime: plan.reminderTime ?? '',
@@ -848,14 +859,25 @@ function toStudyPlanQuickFormValues(plan: StudyPlan | null): StudyPlanQuickFormV
   };
 }
 
-function toStudyPlanPayload(values: StudyPlanQuickFormValues, currentPlan: StudyPlan | null) {
+function toStudyPlanPayload(
+  values: StudyPlanQuickFormValues,
+  currentPlan: StudyPlan | null,
+  publicConfig: PublicAppConfig,
+) {
+  const activeQuestionBank = resolveDefaultQuestionBank(publicConfig);
+  const totalQuestions = normalizeFormInteger(
+    currentPlan?.totalQuestions ?? activeQuestionBank.totalQuestions,
+    1,
+    activeQuestionBank.totalQuestions,
+    activeQuestionBank.totalQuestions,
+  );
   return {
-    examName: values.examName.trim() || STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME,
-    questionBankId: currentPlan?.questionBankId ?? STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID,
+    examName: values.examName.trim() || publicConfig.product.examName,
+    questionBankId: resolveDefaultQuestionBankId(publicConfig),
     examDate: values.examDate || createFutureDateValue(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_DATE_OFFSET_DAYS),
     targetScore: normalizeFormInteger(values.targetScore, 1, STUDY_PLAN_CONSTANTS.MAX_TARGET_SCORE, STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE),
     reminderTime: values.reminderTime || null,
-    totalQuestions: currentPlan?.totalQuestions ?? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
+    totalQuestions,
     dailyMinutesWeekday: normalizeFormInteger(values.dailyMinutesWeekday, STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY),
     dailyMinutesWeekend: normalizeFormInteger(values.dailyMinutesWeekend, STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.MAX_DAILY_MINUTES, STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND),
     baseLevel: values.baseLevel,

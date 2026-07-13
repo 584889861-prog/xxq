@@ -4,15 +4,12 @@ import { BarChartOutlined, CheckCircleOutlined, SafetyCertificateOutlined, Thund
 import { Alert } from 'antd';
 import { ProCard, ProForm, ProFormText } from '@ant-design/pro-components';
 import { Button as MobileButton, Card as MobileCard, Form as MobileForm, Input as MobileInput, NoticeBar } from 'antd-mobile';
+import type { PublicAppConfig } from '../api/client';
 import { useIsMobile } from '../responsive';
 import type { LoginFormValues } from '../types';
 import { BuildVersion } from './BuildVersion';
 
-const LOGIN_OPERATION_STATS = [
-  { label: '题库覆盖', value: '910', suffix: '题' },
-  { label: '章节拆解', value: '14', suffix: '章' },
-  { label: '知识点', value: '250', suffix: '个' },
-] as const;
+const DEFAULT_PRODUCT_SHORT_NAME = '人工智能训练师';
 const LOGIN_SIGNAL_ITEMS = [
   { icon: <BarChartOutlined />, title: '数据驾驶舱', text: '正确率 / 进度 / 错题压力' },
   { icon: <ThunderboltOutlined />, title: '强化队列', text: '高频题 / 错题 / 待复习' },
@@ -21,15 +18,21 @@ const LOGIN_SIGNAL_ITEMS = [
 
 export function LoginScreen({
   errorMessage,
+  publicConfig,
   onLogin,
   onError
 }: {
   errorMessage: string;
+  publicConfig: PublicAppConfig | null;
   onLogin: (username: string, password: string) => Promise<void>;
   onError: (message: string) => void;
 }) {
   const isMobile = useIsMobile();
   const [submitting, setSubmitting] = useState(false);
+  const productShortName = publicConfig?.product.shortName ?? DEFAULT_PRODUCT_SHORT_NAME;
+  const productBrandName = publicConfig?.product.brandName ?? `${DEFAULT_PRODUCT_SHORT_NAME}刷题`;
+  const productExamName = publicConfig?.product.examName ?? `${DEFAULT_PRODUCT_SHORT_NAME}初赛理论`;
+  const loginOperationStats = createLoginOperationStats(publicConfig);
 
   async function submitLogin(values: LoginFormValues): Promise<boolean> {
     setSubmitting(true);
@@ -51,7 +54,7 @@ export function LoginScreen({
           <div className="loginMark">
             <SafetyCertificateOutlined style={{ fontSize: 34 }} />
           </div>
-          <h1>HCIP 安全刷题</h1>
+          <h1>{productBrandName}</h1>
           {errorMessage && <NoticeBar color="alert" content={errorMessage} className="loginAlert" />}
           <MobileForm
             layout="vertical"
@@ -95,23 +98,25 @@ export function LoginScreen({
               <SafetyCertificateOutlined style={{ fontSize: 34 }} />
             </span>
             <div>
-              <strong>HCIP 安全刷题</strong>
-              <span>安全题库训练系统</span>
+              <strong>{productBrandName}</strong>
+              <span>{productExamName}</span>
             </div>
           </div>
           <div className="loginHeroCopy">
-            <h1>HCIP 安全题库训练台</h1>
+            <h1>{productShortName}训练台</h1>
             <p>题库态势 / 练习节奏 / 考试记录</p>
           </div>
-          <div className="loginStatGrid">
-            {LOGIN_OPERATION_STATS.map((item) => (
-              <span key={item.label}>
-                <strong>{item.value}</strong>
-                <em>{item.suffix}</em>
-                <small>{item.label}</small>
-              </span>
-            ))}
-          </div>
+          {loginOperationStats.length > 0 && (
+            <div className="loginStatGrid">
+              {loginOperationStats.map((item) => (
+                <span key={item.label}>
+                  <strong>{item.value}</strong>
+                  <em>{item.suffix}</em>
+                  <small>{item.label}</small>
+                </span>
+              ))}
+            </div>
+          )}
           <div className="loginSignalList">
             {LOGIN_SIGNAL_ITEMS.map((item) => (
               <span key={item.title}>
@@ -166,4 +171,21 @@ export function LoginScreen({
       <BuildVersion className="loginBuildVersion" />
     </div>
   );
+}
+
+function createLoginOperationStats(publicConfig: PublicAppConfig | null) {
+  const activeQuestionBank = publicConfig?.practice.questionBanks.find((questionBank) => (
+    questionBank.examId === publicConfig.product.questionBankExamId
+  ));
+  const defaultPracticeBatchSize = publicConfig?.practice.defaultBatchSize;
+  const defaultExamQuestionCount = publicConfig?.exam.defaultQuestionCount;
+  if (!activeQuestionBank || !defaultPracticeBatchSize || !defaultExamQuestionCount) {
+    return [];
+  }
+
+  return [
+    { label: '题库题量', value: String(activeQuestionBank.totalQuestions), suffix: '题' },
+    { label: '默认练习', value: String(defaultPracticeBatchSize), suffix: '题' },
+    { label: '默认模考', value: String(defaultExamQuestionCount), suffix: '题' },
+  ];
 }

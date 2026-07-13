@@ -61,6 +61,7 @@ const PAGE_SCROLL_CONTAINER_SELECTORS = [
   MOBILE_APP_CONTENT_SELECTOR,
 ] as const;
 const GLOBAL_ERROR_AUTO_CLEAR_DELAY_MS = 8_000;
+const DEFAULT_PRODUCT_BRAND_NAME = '人工智能训练师刷题';
 
 const PRACTICE_LIMIT_FALLBACKS: Record<PracticeLimitKey, number> = {
   totalQuestions: QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS,
@@ -203,6 +204,10 @@ function RootAppContent() {
   const currentPageTitle = isStartingPractice && pendingPracticeView === activeView && pendingPracticeTitle
     ? pendingPracticeTitle
     : getRuntimePageTitle(activeView, { practiceState });
+  const productBrandName = publicConfig?.product.brandName ?? DEFAULT_PRODUCT_BRAND_NAME;
+  const hasActiveQuestionBank = Boolean(publicConfig?.practice.questionBanks.some((questionBank) => (
+    questionBank.examId === publicConfig.product.questionBankExamId
+  )));
   const hasActiveExam = Boolean(examState && !examState.report);
 
   const guardedActivateNavigation = useCallback(async (viewName: ViewName) => {
@@ -215,11 +220,11 @@ function RootAppContent() {
 
   useEffect(() => {
     if (isLoading) {
-      document.title = '加载中 - HCIP 安全刷题';
+      document.title = `加载中 - ${productBrandName}`;
       return;
     }
-    document.title = user ? `${currentPageTitle} - HCIP 安全刷题` : '登录 - HCIP 安全刷题';
-  }, [currentPageTitle, isLoading, user]);
+    document.title = user ? `${currentPageTitle} - ${productBrandName}` : `登录 - ${productBrandName}`;
+  }, [currentPageTitle, isLoading, productBrandName, user]);
 
   useEffect(() => {
     if (!user || isLoading) {
@@ -292,7 +297,7 @@ function RootAppContent() {
         {activeView === 'exam' && renderExamView()}
         {activeView === 'stats' && <StatsPanel stats={stats} categories={categories} onRefresh={refreshDashboard} onStartPractice={startPractice} />}
         {activeView === 'bank' && <QuestionBankPanel categories={categories} onStartPractice={startPractice} onError={setErrorMessage} />}
-        {activeView === 'plan' && <StudyPlanPanel onStartPractice={startPractice} onStartExam={() => guardedActivateNavigation('exam')} onError={setErrorMessage} />}
+        {activeView === 'plan' && publicConfig && <StudyPlanPanel publicConfig={publicConfig} onStartPractice={startPractice} onStartExam={() => guardedActivateNavigation('exam')} onError={setErrorMessage} />}
         {activeView === 'updates' && <ReleaseNotesPanel />}
       </Suspense>
     );
@@ -379,12 +384,32 @@ function RootAppContent() {
     return <BootLoading progress={BOOT_LOADING_PROGRESS.bootstrapData} />;
   }
 
+  const publicConfigFailureView = (
+    <BootLoading
+      progress={BOOT_LOADING_PROGRESS.bootstrapData}
+      text="人工智能训练师题库配置加载失败"
+      action={(
+        <AntdButton type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
+          重新加载
+        </AntdButton>
+      )}
+    />
+  );
+
+  if (publicConfig && !hasActiveQuestionBank) {
+    return publicConfigFailureView;
+  }
+
   if (!user) {
     return (
       <Suspense fallback={<BootLoading progress={BOOT_LOADING_PROGRESS.routeAssets} />}>
-        <LoginScreen errorMessage={errorMessage} onLogin={handleLogin} onError={setErrorMessage} />
+        <LoginScreen errorMessage={errorMessage} publicConfig={publicConfig} onLogin={handleLogin} onError={setErrorMessage} />
       </Suspense>
     );
+  }
+
+  if (!publicConfig) {
+    return publicConfigFailureView;
   }
 
   return (
@@ -396,6 +421,7 @@ function RootAppContent() {
               activeView={activeView}
               darkMode={darkMode}
               hideBottomNavigation={shouldHideMobileBottomNavigation(activeView, practiceState, examState)}
+              publicConfig={publicConfig}
               user={user}
               onLogout={handleLogoutAndRedirectToLogin}
               onNavigate={guardedActivateNavigation}
@@ -409,6 +435,7 @@ function RootAppContent() {
               activeView={activeView}
               darkMode={darkMode}
               profileSettings={profileSettings}
+              publicConfig={publicConfig}
               user={user}
               onLogout={handleLogoutAndRedirectToLogin}
               onMenuAction={handleSidebarMenuAction}

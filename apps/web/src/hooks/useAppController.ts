@@ -48,6 +48,22 @@ interface BootstrapAppRuntimeCache {
   requestedAt: number;
 }
 
+type PublicQuestionBank = PublicAppConfig['practice']['questionBanks'][number];
+
+export function resolveDefaultQuestionBank(config: PublicAppConfig): PublicQuestionBank {
+  const activeQuestionBank = config.practice.questionBanks.find((questionBank) => (
+    questionBank.examId === config.product.questionBankExamId
+  ));
+  if (!activeQuestionBank) {
+    throw new Error('活动人工智能题库未出现在公开配置中');
+  }
+  return activeQuestionBank;
+}
+
+export function resolveDefaultQuestionBankId(config: PublicAppConfig): number {
+  return resolveDefaultQuestionBank(config).id;
+}
+
 interface DashboardSnapshotRuntimeCache {
   promise: Promise<DashboardSnapshot> | null;
   snapshot: DashboardSnapshot | null;
@@ -136,7 +152,12 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
   }, []);
 
   async function refreshDashboard(options: DashboardRefreshOptions = { force: true }) {
-    const dashboardSnapshot = await getDashboardSnapshot(options);
+    const resolvedPublicConfig = publicConfig ?? await apiRequest<PublicAppConfig>('/api/config');
+    resolveDefaultQuestionBankId(resolvedPublicConfig);
+    if (!publicConfig) {
+      setPublicConfig(resolvedPublicConfig);
+    }
+    const dashboardSnapshot = await getDashboardSnapshot(options, resolvedPublicConfig);
     setStats(dashboardSnapshot.stats);
     setCategories(dashboardSnapshot.categories);
   }
@@ -150,10 +171,17 @@ export function useAppController({ onViewChange }: UseAppControllerOptions = {})
         method: 'POST',
         body: JSON.stringify({ username, password }),
       });
-      setUser(response.user);
-      const profileSettingsResponse = await apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings').catch(() => null);
+      const [resolvedPublicConfig, profileSettingsResponse] = await Promise.all([
+        apiRequest<PublicAppConfig>('/api/config'),
+        apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings').catch(() => null),
+      ]);
+      resolveDefaultQuestionBankId(resolvedPublicConfig);
+      const dashboardSnapshot = await getDashboardSnapshot({ force: true }, resolvedPublicConfig);
+      setPublicConfig(resolvedPublicConfig);
       setProfileSettings(profileSettingsResponse?.settings ?? null);
-      await refreshDashboard({ force: true });
+      setStats(dashboardSnapshot.stats);
+      setCategories(dashboardSnapshot.categories);
+      setUser(response.user);
     } finally {
       setIsLoading(false);
     }
@@ -352,7 +380,7 @@ async function fetchBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
   }
   const [profileSettingsResult, dashboardSnapshot] = await Promise.all([
     apiRequest<{ settings: UserProfileSettings }>('/api/profile/settings').catch(() => null),
-    getDashboardSnapshot({ force: false }).catch(() => null),
+    publicConfig ? getDashboardSnapshot({ force: false }, publicConfig).catch(() => null) : Promise.resolve(null),
   ]);
   return {
     publicConfig,
@@ -363,7 +391,10 @@ async function fetchBootstrapAppSnapshot(): Promise<BootstrapAppSnapshot> {
   };
 }
 
-function getDashboardSnapshot(options: DashboardRefreshOptions = {}): Promise<DashboardSnapshot> {
+function getDashboardSnapshot(
+  options: DashboardRefreshOptions,
+  publicConfig: PublicAppConfig,
+): Promise<DashboardSnapshot> {
   const cache = getDashboardCache();
   const now = Date.now();
   if (!options.force && cache.snapshot && now - cache.fetchedAt < DASHBOARD_SNAPSHOT_STALE_MS) {
@@ -373,7 +404,7 @@ function getDashboardSnapshot(options: DashboardRefreshOptions = {}): Promise<Da
     return cache.promise;
   }
 
-  cache.promise = fetchDashboardSnapshotFromApi()
+  cache.promise = fetchDashboardSnapshotFromApi(publicConfig)
     .then((snapshot) => {
       cache.snapshot = snapshot;
       cache.fetchedAt = Date.now();
@@ -385,10 +416,11 @@ function getDashboardSnapshot(options: DashboardRefreshOptions = {}): Promise<Da
   return cache.promise;
 }
 
-async function fetchDashboardSnapshotFromApi(): Promise<DashboardSnapshot> {
+async function fetchDashboardSnapshotFromApi(publicConfig: PublicAppConfig): Promise<DashboardSnapshot> {
+  const defaultQuestionBankId = resolveDefaultQuestionBankId(publicConfig);
   const [stats, categories] = await Promise.all([
     apiRequest<StatsOverview>('/api/stats/overview'),
-    apiRequest<CategoryResponse>('/api/banks/1/categories'),
+    apiRequest<CategoryResponse>(`/api/banks/${defaultQuestionBankId}/categories`),
   ]);
   return { stats, categories };
 }

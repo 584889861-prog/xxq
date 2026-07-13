@@ -14,19 +14,19 @@ import {
 } from '@ant-design/icons';
 import { Button as AntdButton, Collapse, DatePicker, Form, Input, InputNumber, List, Progress, Radio, Segmented, Spin, Switch, Tag, TimePicker, Tooltip } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { apiRequest, apiStreamText, type DailyTaskItem, type ForgettingReminderItem, type GeneratedStudyPlanPreview, type StudyBaseLevel, type StudyGoalAdviceItem, type StudyLoopStep, type StudyPlan, type StudyPlanIntensity, type StudySprintPlanItem, type TodayStudyTask } from '../api/client';
+import { apiRequest, apiStreamText, type DailyTaskItem, type ForgettingReminderItem, type GeneratedStudyPlanPreview, type PublicAppConfig, type StudyBaseLevel, type StudyGoalAdviceItem, type StudyLoopStep, type StudyPlan, type StudyPlanIntensity, type StudySprintPlanItem, type TodayStudyTask } from '../api/client';
 import {
   DATE_FORMAT,
   DEFAULT_AI_PLAN_DAILY_HOURS,
   DEFAULT_AI_PLAN_REMAINING_DAYS,
-  DEFAULT_AI_PLAN_TOTAL_QUESTIONS,
   DEFAULT_STUDY_PLAN_EXAM_DATE,
   TIME_FORMAT,
   TIME_PICKER_BASE_DATE,
 } from '../appConstants';
-import { QUESTION_BANK_CONSTANTS, STUDY_PLAN_CONSTANTS } from '../constants';
+import { STUDY_PLAN_CONSTANTS } from '../constants';
 import { AiResult } from '../components/AiResult';
 import { PageHeader } from '../components/PageHeader';
+import { resolveDefaultQuestionBank, resolveDefaultQuestionBankId } from '../hooks/useAppController';
 import { useAppFeedback } from '../hooks/useAppFeedback';
 import { MotionList } from '../motion';
 import type { PracticeMode, PracticeRunMode } from '../types';
@@ -142,23 +142,28 @@ const PLAN_INTENSITY_LABELS: Record<StudyPlanIntensity, string> = {
 };
 
 export function StudyPlanPanel({
+  publicConfig,
   onStartPractice,
   onStartExam,
   onError
 }: {
+  publicConfig: PublicAppConfig;
   onStartPractice: (mode: PracticeMode, title: string, extra?: Record<string, unknown>, runMode?: PracticeRunMode) => Promise<void>;
   onStartExam: () => Promise<void>;
   onError: (message: string) => void;
 }) {
+  const activeQuestionBank = resolveDefaultQuestionBank(publicConfig);
+  const defaultQuestionBankId = resolveDefaultQuestionBankId(publicConfig);
+  const questionBankTotalQuestions = activeQuestionBank.totalQuestions;
   const { message, notification } = useAppFeedback();
   const [planForm] = Form.useForm<StudyPlanFormValues>();
   const [aiPlanForm] = Form.useForm<AiStudyPlanFormValues>();
   const [task, setTask] = useState<TodayStudyTask | null>(null);
   const [goalStep, setGoalStep] = useState(0);
-  const [examName, setExamName] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_EXAM_NAME);
-  const [questionBankId, setQuestionBankId] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_QUESTION_BANK_ID);
+  const [examName, setExamName] = useState<string>(publicConfig.product.examName);
+  const [questionBankId, setQuestionBankId] = useState<number>(defaultQuestionBankId);
   const [examDate, setExamDate] = useState(DEFAULT_STUDY_PLAN_EXAM_DATE);
-  const [totalQuestions, setTotalQuestions] = useState(DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
+  const [totalQuestions, setTotalQuestions] = useState(questionBankTotalQuestions);
   const [targetScore, setTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [dailyMinutesWeekday, setDailyMinutesWeekday] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKDAY);
   const [dailyMinutesWeekend, setDailyMinutesWeekend] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_DAILY_MINUTES_WEEKEND);
@@ -169,7 +174,7 @@ export function StudyPlanPanel({
   const [reminderTime, setReminderTime] = useState<string>(STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
   const [aiRemainingDays, setAiRemainingDays] = useState(DEFAULT_AI_PLAN_REMAINING_DAYS);
   const [aiDailyHours, setAiDailyHours] = useState(DEFAULT_AI_PLAN_DAILY_HOURS);
-  const [aiTotalQuestions, setAiTotalQuestions] = useState(DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
+  const [aiTotalQuestions, setAiTotalQuestions] = useState(questionBankTotalQuestions);
   const [aiTargetScore, setAiTargetScore] = useState<number>(STUDY_PLAN_CONSTANTS.DEFAULT_TARGET_SCORE);
   const [aiPlanContent, setAiPlanContent] = useState('');
   const [isAiPlanLoading, setIsAiPlanLoading] = useState(false);
@@ -179,6 +184,7 @@ export function StudyPlanPanel({
   const generatedPlanPreview = buildLocalGeneratedPlanPreview({
     examDate,
     totalQuestions,
+    maximumTotalQuestions: questionBankTotalQuestions,
     dailyMinutesWeekday,
     dailyMinutesWeekend,
     baseLevel,
@@ -190,7 +196,7 @@ export function StudyPlanPanel({
   const adjustedNewQuestionGoal = task?.sprintPlan.isActive
     ? task.sprintPlan.adjustedNewQuestionGoal
     : task?.catchUpPlan.adjustedNewQuestionGoal ?? generatedDailyGoal;
-  const planProgressView = task ? createStudyPlanProgressView(task) : null;
+  const planProgressView = task ? createStudyPlanProgressView(task, questionBankTotalQuestions) : null;
   const dailyTaskWorkloadPlan = task ? createDailyTaskWorkloadPlan(task.dailyTasks) : null;
 
   async function loadPlan(): Promise<boolean> {
@@ -202,7 +208,10 @@ export function StudyPlanPanel({
         apiRequest<{ task: TodayStudyTask }>('/api/study-plan/today'),
       ]);
       const nextRemainingDays = taskResponse.task.remainingDays || DEFAULT_AI_PLAN_REMAINING_DAYS;
-      const nextTotalQuestions = normalizeStudyPlanTotalQuestions(planResponse.plan?.totalQuestions ?? DEFAULT_AI_PLAN_TOTAL_QUESTIONS);
+      const nextTotalQuestions = normalizeStudyPlanTotalQuestions(
+        planResponse.plan?.totalQuestions ?? questionBankTotalQuestions,
+        questionBankTotalQuestions,
+      );
       setTask(taskResponse.task);
       setAiRemainingDays(nextRemainingDays);
       setAiTotalQuestions(nextTotalQuestions);
@@ -215,10 +224,10 @@ export function StudyPlanPanel({
         });
       }
       if (planResponse.plan) {
-        setExamName(planResponse.plan.examName);
-        setQuestionBankId(planResponse.plan.questionBankId);
+        setExamName(planResponse.plan.examName.trim() || publicConfig.product.examName);
+        setQuestionBankId(defaultQuestionBankId);
         setExamDate(planResponse.plan.examDate);
-        setTotalQuestions(normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions));
+        setTotalQuestions(normalizeStudyPlanTotalQuestions(planResponse.plan.totalQuestions, questionBankTotalQuestions));
         setTargetScore(planResponse.plan.targetScore);
         setDailyMinutesWeekday(planResponse.plan.dailyMinutesWeekday);
         setDailyMinutesWeekend(planResponse.plan.dailyMinutesWeekend);
@@ -229,7 +238,7 @@ export function StudyPlanPanel({
         setAiTargetScore(planResponse.plan.targetScore);
         setReminderTime(planResponse.plan.reminderTime ?? STUDY_PLAN_CONSTANTS.DEFAULT_REMINDER_TIME);
         if (planMode === 'goal') {
-          planForm.setFieldsValue(createStudyPlanFormValues(planResponse.plan));
+          planForm.setFieldsValue(createStudyPlanFormValues(planResponse.plan, publicConfig));
         }
         if (planMode === 'generate') {
           aiPlanForm.setFieldValue('targetScore', planResponse.plan.targetScore);
@@ -254,10 +263,10 @@ export function StudyPlanPanel({
       await apiRequest<{ plan: StudyPlan }>('/api/study-plan', {
         method: 'PUT',
         body: JSON.stringify({
-          examName: values.examName,
-          questionBankId: values.questionBankId,
+          examName: values.examName.trim() || publicConfig.product.examName,
+          questionBankId: defaultQuestionBankId,
           examDate: nextExamDate,
-          totalQuestions: normalizeStudyPlanTotalQuestions(values.totalQuestions),
+          totalQuestions: normalizeStudyPlanTotalQuestions(values.totalQuestions, questionBankTotalQuestions),
           targetScore: values.targetScore,
           dailyMinutesWeekday: values.dailyMinutesWeekday,
           dailyMinutesWeekend: values.dailyMinutesWeekend,
@@ -290,7 +299,7 @@ export function StudyPlanPanel({
         body: JSON.stringify({
           remainingDays: values.remainingDays,
           dailyHours: values.dailyHours,
-          totalQuestions: normalizeStudyPlanTotalQuestions(values.totalQuestions),
+          totalQuestions: normalizeStudyPlanTotalQuestions(values.totalQuestions, questionBankTotalQuestions),
           targetScore: values.targetScore,
         }),
       }, setAiPlanContent);
@@ -320,7 +329,7 @@ export function StudyPlanPanel({
       setExamDate(values.examDate.format(DATE_FORMAT));
     }
     if (typeof values.totalQuestions === 'number') {
-      setTotalQuestions(normalizeStudyPlanTotalQuestions(values.totalQuestions));
+      setTotalQuestions(normalizeStudyPlanTotalQuestions(values.totalQuestions, questionBankTotalQuestions));
     }
     if (typeof values.targetScore === 'number') {
       setTargetScore(values.targetScore);
@@ -356,7 +365,7 @@ export function StudyPlanPanel({
       setAiDailyHours(values.dailyHours);
     }
     if (typeof values.totalQuestions === 'number') {
-      setAiTotalQuestions(normalizeStudyPlanTotalQuestions(values.totalQuestions));
+      setAiTotalQuestions(normalizeStudyPlanTotalQuestions(values.totalQuestions, questionBankTotalQuestions));
     }
     if (typeof values.targetScore === 'number') {
       setAiTargetScore(values.targetScore);
@@ -401,7 +410,16 @@ export function StudyPlanPanel({
       }
 
       if (item.actionMode) {
-        await onStartPractice(item.actionMode, item.title, getSprintActionExtra(item, task?.sprintPlan.adjustedNewQuestionGoal ?? generatedDailyGoal), item.actionRunMode);
+        await onStartPractice(
+          item.actionMode,
+          item.title,
+          getSprintActionExtra(
+            item,
+            task?.sprintPlan.adjustedNewQuestionGoal ?? generatedDailyGoal,
+            questionBankTotalQuestions,
+          ),
+          item.actionRunMode,
+        );
       }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '启动冲刺任务失败';
@@ -654,7 +672,7 @@ export function StudyPlanPanel({
                 label="考试名称"
                 rules={[{ required: true, message: '请输入考试名称' }]}
               >
-                <Input maxLength={120} placeholder="HCIP-Security" />
+                <Input maxLength={120} placeholder={publicConfig.product.examName} />
               </Form.Item>
               <Form.Item
                 name="examDate"
@@ -675,7 +693,7 @@ export function StudyPlanPanel({
                 label="题库总量"
                 rules={[{ required: true, message: '请输入题库题数' }]}
               >
-                <InputNumber min={1} max={QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS} />
+                <InputNumber min={1} max={questionBankTotalQuestions} />
               </Form.Item>
             </div>
           )}
@@ -824,7 +842,7 @@ export function StudyPlanPanel({
               label="剩余天数"
               rules={[{ required: true, message: '请输入剩余天数' }]}
             >
-              <InputNumber min={1} max={QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS} />
+              <InputNumber min={1} max={questionBankTotalQuestions} />
             </Form.Item>
             <Form.Item
               name="dailyHours"
@@ -1121,7 +1139,7 @@ function SprintPlanPanel({
               <span>{item.description}</span>
             </div>
             <div className="sprintItemAction">
-              <b>{getStudyPlanDisplayCount(item.count, progressView?.totalQuestions ?? QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS)}</b>
+              <b>{getStudyPlanDisplayCount(item.count, progressView?.totalQuestions ?? task.goalProgress.totalQuestions)}</b>
               <AntdButton
                 size="small"
                 disabled={(!item.actionMode && !item.actionTarget) || item.count <= 0}
@@ -1596,8 +1614,17 @@ function createZeroDailyTaskReason(taskItem: DailyTaskItem): string {
   return '当前没有可练题目，题库、错题或复习计划更新后会重新生成。';
 }
 
-function createStudyPlanProgressView(task: TodayStudyTask): StudyPlanProgressView {
-  const totalQuestions = Math.max(1, Math.min(task.goalProgress.totalQuestions || QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
+function createStudyPlanProgressView(
+  task: TodayStudyTask,
+  configuredTotalQuestions = task.goalProgress.totalQuestions || task.goalProgress.answeredQuestionCount + task.unattemptedCount,
+): StudyPlanProgressView {
+  const normalizedConfiguredTotalQuestions = Number.isFinite(configuredTotalQuestions)
+    ? Math.max(1, Math.trunc(configuredTotalQuestions))
+    : 1;
+  const totalQuestions = Math.max(
+    1,
+    Math.min(task.goalProgress.totalQuestions || normalizedConfiguredTotalQuestions, normalizedConfiguredTotalQuestions),
+  );
   const answeredQuestionCount = Math.max(0, Math.min(task.goalProgress.answeredQuestionCount, totalQuestions));
   const remainingQuestionCount = Math.max(0, Math.min(task.unattemptedCount, totalQuestions - answeredQuestionCount));
   const dailyQuestionGoal = Math.max(1, Math.min(task.dailyQuestionGoal, totalQuestions));
@@ -1621,11 +1648,14 @@ function getStudyPlanDisplayCount(count: number, totalQuestions: number): number
   return Math.max(0, Math.min(count, totalQuestions));
 }
 
-function normalizeStudyPlanTotalQuestions(value: number): number {
+function normalizeStudyPlanTotalQuestions(value: number, maximumTotalQuestions: number): number {
+  const normalizedMaximumTotalQuestions = Number.isFinite(maximumTotalQuestions)
+    ? Math.max(1, Math.trunc(maximumTotalQuestions))
+    : 1;
   if (!Number.isFinite(value)) {
-    return QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS;
+    return normalizedMaximumTotalQuestions;
   }
-  return Math.max(1, Math.min(Math.trunc(value), QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS));
+  return Math.max(1, Math.min(Math.trunc(value), normalizedMaximumTotalQuestions));
 }
 
 function createSprintPlanSummary(task: TodayStudyTask, progressView: StudyPlanProgressView | null): string {
@@ -1637,12 +1667,13 @@ function parseReminderTime(reminderTime: string) {
   return dayjs(`${TIME_PICKER_BASE_DATE}T${reminderTime}:00`);
 }
 
-function createStudyPlanFormValues(plan: StudyPlan): StudyPlanFormValues {
+function createStudyPlanFormValues(plan: StudyPlan, publicConfig: PublicAppConfig): StudyPlanFormValues {
+  const activeQuestionBank = resolveDefaultQuestionBank(publicConfig);
   return {
-    examName: plan.examName,
-    questionBankId: plan.questionBankId,
+    examName: plan.examName.trim() || publicConfig.product.examName,
+    questionBankId: resolveDefaultQuestionBankId(publicConfig),
     examDate: dayjs(plan.examDate),
-    totalQuestions: normalizeStudyPlanTotalQuestions(plan.totalQuestions),
+    totalQuestions: normalizeStudyPlanTotalQuestions(plan.totalQuestions, activeQuestionBank.totalQuestions),
     targetScore: plan.targetScore,
     dailyMinutesWeekday: plan.dailyMinutesWeekday,
     dailyMinutesWeekend: plan.dailyMinutesWeekend,
@@ -1657,6 +1688,7 @@ function createStudyPlanFormValues(plan: StudyPlan): StudyPlanFormValues {
 function buildLocalGeneratedPlanPreview(input: {
   examDate: string;
   totalQuestions: number;
+  maximumTotalQuestions: number;
   dailyMinutesWeekday: number;
   dailyMinutesWeekend: number;
   baseLevel: StudyBaseLevel;
@@ -1665,7 +1697,7 @@ function buildLocalGeneratedPlanPreview(input: {
   mockExamEnabled: boolean;
 }): GeneratedStudyPlanPreview {
   const remainingDays = calculateRemainingDays(input.examDate);
-  const totalQuestions = normalizeStudyPlanTotalQuestions(input.totalQuestions);
+  const totalQuestions = normalizeStudyPlanTotalQuestions(input.totalQuestions, input.maximumTotalQuestions);
   const effectiveQuestionTotal = input.secondRound ? totalQuestions * 2 : totalQuestions;
   const averageDailyMinutes = Math.max(
     STUDY_PLAN_CONSTANTS.MIN_DAILY_MINUTES,
@@ -1797,10 +1829,14 @@ function getCatchUpActionExtra(actionMode: PracticeMode, adjustedNewQuestionGoal
   return {};
 }
 
-function getSprintActionExtra(item: StudySprintPlanItem, adjustedNewQuestionGoal: number): Record<string, unknown> {
-  const normalizedItemCount = getStudyPlanDisplayCount(item.count, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS);
+function getSprintActionExtra(
+  item: StudySprintPlanItem,
+  adjustedNewQuestionGoal: number,
+  totalQuestions: number,
+): Record<string, unknown> {
+  const normalizedItemCount = getStudyPlanDisplayCount(item.count, totalQuestions);
   if (item.actionMode === 'unattempted') {
-    return { limit: getStudyPlanDisplayCount(adjustedNewQuestionGoal, QUESTION_BANK_CONSTANTS.TOTAL_QUESTIONS) };
+    return { limit: getStudyPlanDisplayCount(adjustedNewQuestionGoal, totalQuestions) };
   }
   if (item.actionMode === 'cramPack') {
     return { limit: normalizedItemCount, skipMastered: true };
