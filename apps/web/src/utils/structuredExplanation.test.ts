@@ -65,4 +65,12 @@ describe('structuredExplanation display model', () => {
       tone: 'warning',
     });
   });
+
+  it('keeps raw agent identities out of the product display model', () => {
+    const displayModel = createStructuredExplanationDisplayModel(createStructuredExplanation(), true);
+
+    expect(displayModel?.review).not.toHaveProperty('authorAgent');
+    expect(displayModel?.review).not.toHaveProperty('reviewerAgent');
+    expect(displayModel?.review.label).toBe('独立复核通过');
+  });
 });

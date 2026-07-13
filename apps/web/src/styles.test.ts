@@ -224,6 +224,19 @@ describe('global styles', () => {
     );
   });
 
+  it('keeps structured explanation tags and lazy board visuals stable on narrow screens', () => {
+    const styles = readFileSync(stylesPath, 'utf8');
+
+    expect(styles).toMatch(
+      /\.structuredExplanationCard \.ant-tag\s*\{[\s\S]*max-width:\s*100%;[\s\S]*white-space:\s*normal;[\s\S]*overflow-wrap:\s*anywhere;/u,
+    );
+    expect(styles).toMatch(
+      /\.structuredExplanationVisualCanvas\s*\{[\s\S]*--structured-board-aspect-ratio:\s*16 \/ 9;[\s\S]*aspect-ratio:\s*var\(--structured-board-aspect-ratio\);/u,
+    );
+    expect(styles).toMatch(/\.structuredExplanationVisualPlaceholder/u);
+    expect(styles).toMatch(/\.structuredExplanationPreviewButton\.ant-btn:focus-visible/u);
+  });
+
   it('preserves explicit line breaks in question stems', () => {
     const styles = readFileSync(stylesPath, 'utf8');
 

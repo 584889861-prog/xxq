@@ -4682,8 +4682,19 @@ section {
 .questionLearningLayout,
 .questionInteractionColumn,
 .structuredExplanationMotion,
-.structuredExplanationArticle {
+.structuredExplanationArticle,
+.structuredExplanationFocusTarget {
   min-width: 0;
+}
+
+.structuredExplanationFocusTarget {
+  border-radius: 8px;
+  scroll-margin-top: 88px;
+}
+
+.structuredExplanationFocusTarget:focus {
+  outline: 3px solid rgba(22, 115, 111, 0.38);
+  outline-offset: 4px;
 }
 
 .questionLearningLayout.hasStructuredExplanation {
@@ -4757,6 +4768,16 @@ section {
 .structuredExplanationHeader .ant-tag,
 .structuredExplanationSection .ant-tag {
   margin-inline-end: 0;
+}
+
+.structuredExplanationCard .ant-tag {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .structuredExplanationSection {
@@ -4843,21 +4864,77 @@ section {
   margin: 0;
 }
 
-.structuredExplanationVisual .ant-image {
+.structuredExplanationVisualCanvas {
+  --structured-board-aspect-ratio: 16 / 9;
+  position: relative;
   width: 100%;
-  display: block;
+  aspect-ratio: var(--structured-board-aspect-ratio);
+  display: grid;
+  place-items: center;
   overflow: hidden;
   border: 1px solid #cbd8de;
   border-radius: 8px;
+  background: #e8eef1;
+}
+
+.structuredExplanationVisualCanvas .ant-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
   background: #10242f;
 }
 
-.structuredExplanationVisual .ant-image-img {
+.structuredExplanationVisualCanvas .ant-image-img {
   width: 100%;
+  height: 100%;
   display: block;
-  max-height: min(68vh, 720px);
   object-fit: contain;
   cursor: zoom-in;
+}
+
+.structuredExplanationVisualCanvas .ant-image-placeholder {
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.structuredExplanationVisualPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg, #e7edf0, #f5f8f9 52%, #e7edf0);
+}
+
+.structuredExplanationVisualPlaceholder .ant-skeleton-image {
+  width: min(38%, 168px);
+  height: min(46%, 116px);
+}
+
+.structuredExplanationPreviewButton.ant-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  min-height: 36px;
+  border-color: rgba(255, 255, 255, 0.68);
+  background: rgba(17, 33, 43, 0.86);
+  color: #ffffff;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.structuredExplanationPreviewButton.ant-btn:hover,
+.structuredExplanationPreviewButton.ant-btn:focus-visible {
+  border-color: #ffffff;
+  background: #153f4d;
+  color: #ffffff;
+}
+
+.structuredExplanationPreviewButton.ant-btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.88);
+  outline-offset: 2px;
 }
 
 .structuredExplanationVisual figcaption {
@@ -5069,8 +5146,7 @@ section {
   font-weight: 800;
 }
 
-.structuredExplanationDecisionReason,
-.structuredExplanationAgents {
+.structuredExplanationDecisionReason {
   color: #617083 !important;
   font-size: 12px;
 }
@@ -5154,9 +5230,17 @@ section {
 .dark .structuredExplanationTerm dt,
 .dark .structuredExplanationDecision dt,
 .dark .structuredExplanationDecisionReason,
-.dark .structuredExplanationAgents,
 .dark .structuredExplanationEvidence li > span {
   color: #9fb1c3 !important;
+}
+
+.dark .structuredExplanationVisualCanvas {
+  border-color: #2d3b48;
+  background: #0b1118;
+}
+
+.dark .structuredExplanationVisualPlaceholder {
+  background: linear-gradient(120deg, #17212b, #22313d 52%, #17212b);
 }
 
 .dark .structuredExplanationSection {

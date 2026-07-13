@@ -1,7 +1,7 @@
-import { CheckCircleOutlined, LinkOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
+import { CheckCircleOutlined, LinkOutlined, SafetyCertificateOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { ProCard } from '@ant-design/pro-components';
-import { Alert, Image, Tag, Typography } from 'antd';
-import { useId, useMemo, type ReactNode } from 'react';
+import { Alert, Button, Image, Skeleton, Tag, Typography } from 'antd';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import type { PublicStructuredQuestionExplanation } from '@xqq-study/shared';
 import { MotionList } from '../motion';
 import {
@@ -13,6 +13,7 @@ import {
 const EMPTY_SECTION_TEXT = '本解析未提供该部分内容。';
 const STRUCTURED_EXPLANATION_CARD_TITLE = '正式解析';
 const STRUCTURED_EXPLANATION_EYEBROW = '审定版教学讲义';
+const BOARD_PREVIEW_ACTION_LABEL = '放大板书';
 
 const TAG_COLORS_BY_TONE: Record<StructuredExplanationTone, string> = {
   success: 'success',
@@ -100,18 +101,39 @@ function CoreConclusionSection({ displayModel }: { displayModel: StructuredExpla
 }
 
 function TeachingVisualSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
+  const [isVisualPreviewOpen, setIsVisualPreviewOpen] = useState(false);
   const imageAlt = `第 ${displayModel.questionNumber} 题板书教学图：${displayModel.examPoint}`;
+  const previewActionAriaLabel = `打开第 ${displayModel.questionNumber} 题板书教学图大图`;
 
   return (
     <ExplanationSection eyebrow="图解" title="板书教学图" className="structuredExplanationVisual">
       {displayModel.visual.assetPublicPath ? (
         <figure>
-          <Image
-            alt={imageAlt}
-            loading="lazy"
-            preview={{ mask: '放大板书' }}
-            src={displayModel.visual.assetPublicPath}
-          />
+          <div className="structuredExplanationVisualCanvas">
+            <Image
+              alt={imageAlt}
+              loading="lazy"
+              placeholder={(
+                <div className="structuredExplanationVisualPlaceholder" aria-hidden="true">
+                  <Skeleton.Image active />
+                </div>
+              )}
+              preview={{
+                mask: BOARD_PREVIEW_ACTION_LABEL,
+                visible: isVisualPreviewOpen,
+                onVisibleChange: setIsVisualPreviewOpen,
+              }}
+              src={displayModel.visual.assetPublicPath}
+            />
+            <Button
+              className="structuredExplanationPreviewButton"
+              icon={<ZoomInOutlined />}
+              aria-label={previewActionAriaLabel}
+              onClick={() => setIsVisualPreviewOpen(true)}
+            >
+              {BOARD_PREVIEW_ACTION_LABEL}
+            </Button>
+          </div>
           <figcaption>
             <span>{displayModel.visual.generated ? 'AI 绘制并经复核' : '课件图示并经复核'}</span>
             <div aria-label="板书覆盖概念">
@@ -215,7 +237,7 @@ function KnowledgeListSection({
 
 function ReviewSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
   return (
-    <ExplanationSection eyebrow="双代理复核" title="独立复核" className="structuredExplanationReview">
+    <ExplanationSection eyebrow="复核记录" title="独立复核" className="structuredExplanationReview">
       <div className="structuredExplanationReviewStatus">
         <Tag color={TAG_COLORS_BY_TONE[displayModel.review.tone]} icon={<CheckCircleOutlined />}>
           {displayModel.review.label}
@@ -228,9 +250,6 @@ function ReviewSection({ displayModel }: { displayModel: StructuredExplanationDi
         <div><dt>审定答案</dt><dd>{displayModel.answerDecision.gradingAnswer ?? '不作为评分题'}</dd></div>
       </dl>
       <p className="structuredExplanationDecisionReason">判定依据：{displayModel.answerDecision.reason}</p>
-      <p className="structuredExplanationAgents">
-        {displayModel.review.authorAgent} 撰写 · {displayModel.review.reviewerAgent} 独立复核
-      </p>
     </ExplanationSection>
   );
 }

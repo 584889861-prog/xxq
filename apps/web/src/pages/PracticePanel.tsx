@@ -241,6 +241,12 @@ const GROUP_ANSWER_OVERVIEW_SCROLL_OPTIONS: ScrollIntoViewOptions = {
   inline: 'nearest',
   behavior: 'smooth',
 };
+const STRUCTURED_EXPLANATION_SCROLL_OPTIONS: ScrollIntoViewOptions = {
+  block: 'start',
+  inline: 'nearest',
+  behavior: 'smooth',
+};
+const STRUCTURED_EXPLANATION_FOCUS_OPTIONS: FocusOptions = { preventScroll: true };
 const AUTO_ADVANCE_REVIEW_NOTICE_DISMISS_DELAY_MS = 5000;
 const ANSWER_STATUS_NOTICE_DISMISS_DELAY_MS = 5000;
 const AUTO_READ_QUESTION_DELAY_MS = 180;
@@ -345,6 +351,7 @@ export function PracticePanel({
   const practiceQuestionColumnRef = useRef<HTMLDivElement | null>(null);
   const groupAnswerOverviewRef = useRef<HTMLDivElement | null>(null);
   const assistPanelRef = useRef<HTMLDivElement | null>(null);
+  const structuredExplanationFocusRef = useRef<HTMLDivElement | null>(null);
   const scheduleMobileQuestionBarVisibilityUpdateRef = useRef<(() => void) | null>(null);
   const currentQuestion = practiceState.questions[currentIndex];
   const answeredQuestion = currentQuestion ? answeredQuestions[currentQuestion.id] : null;
@@ -402,6 +409,12 @@ export function PracticePanel({
     const animationFrameId = window.requestAnimationFrame(resetPracticeViewportScrollPosition);
     return () => window.cancelAnimationFrame(animationFrameId);
   }, [practiceState.session.id]);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setIsAnswerDrawerOpen(false);
+    }
+  }, [isMobile]);
 
   useEffect(() => {
     savePracticeSettings(practiceSettings);
@@ -800,7 +813,11 @@ export function PracticePanel({
     goToQuestion(reviewEntry.index);
     setIsAnswerRevealed(true);
     setIsExplanationRevealed(true);
-    setIsAnswerDrawerOpen(isMobile);
+    if (isMobile) {
+      setIsAnswerDrawerOpen(true);
+      return;
+    }
+    focusDesktopStructuredExplanation();
   }
 
   function updatePracticeSetting(settingKey: PracticeBooleanSettingKey, value: boolean) {
@@ -1194,7 +1211,12 @@ export function PracticePanel({
       }
       setIsAnswerRevealed(true);
       setIsExplanationRevealed(true);
-      setIsAnswerDrawerOpen(isMobile);
+      if (isMobile) {
+        setIsAnswerDrawerOpen(true);
+      } else {
+        setIsAnswerDrawerOpen(false);
+        focusDesktopStructuredExplanation();
+      }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : '加载答案失败';
       message.error(errorMessage);
@@ -1604,7 +1626,18 @@ export function PracticePanel({
       setIsAnswerRevealed(true);
       setIsExplanationRevealed(true);
     }
-    setIsAnswerDrawerOpen(true);
+    if (isMobile) {
+      setIsAnswerDrawerOpen(true);
+      return;
+    }
+    setIsAnswerDrawerOpen(false);
+    focusDesktopStructuredExplanation();
+  }
+
+  function focusDesktopStructuredExplanation(): void {
+    window.requestAnimationFrame(() => {
+      focusStructuredExplanationContainer(structuredExplanationFocusRef.current);
+    });
   }
 
   function handleAnswerResultFinishAction() {
@@ -1934,6 +1967,7 @@ export function PracticePanel({
             })}
             answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
             structuredExplanationPlacement={isMobile ? 'answer-panel' : 'side'}
+            structuredExplanationContainerRef={structuredExplanationFocusRef}
             explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
             emptyExplanationAction={(
               <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
@@ -2301,44 +2335,46 @@ export function PracticePanel({
           />
         </div>
       </Drawer>
-      <Drawer
-        className="mobileAnswerSheet"
-        title="答案与解析"
-        placement="bottom"
-        height={MOBILE_ANSWER_SHEET_HEIGHT}
-        open={isAnswerDrawerOpen}
-        onClose={() => setIsAnswerDrawerOpen(false)}
-        footer={(
-          <div className="mobileAnswerSheetFooter">
-            <AntdButton onClick={() => setIsAnswerDrawerOpen(false)}>关闭</AntdButton>
-            <AntdButton type="primary" icon={<RightOutlined />} onClick={goToNextQuestionOrFinish}>
-              {nextQuestionIndex === null ? '完成' : '下一题'}
-            </AntdButton>
-          </div>
-        )}
-      >
-        <QuestionContextBar
-          question={displayQuestion}
-          currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
-          displayTotalCount={displayTotalCount || practiceState.questions.length}
-          timerLabel={timerLabel}
-          progressLabel={positivePracticeProgressLabel}
-          compact
-          showTimer={false}
-        />
-        <QuestionAnswerPanel
-          question={displayQuestion}
-          selectedAnswers={displaySelectedAnswers}
-          showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
-          showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
-          explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
-          emptyExplanationAction={(
-            <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
-              {PRACTICE_AI_EXPLANATION_ACTION_LABEL}
-            </AntdButton>
+      {isMobile && (
+        <Drawer
+          className="mobileAnswerSheet"
+          title="答案与解析"
+          placement="bottom"
+          height={MOBILE_ANSWER_SHEET_HEIGHT}
+          open={isAnswerDrawerOpen}
+          onClose={() => setIsAnswerDrawerOpen(false)}
+          footer={(
+            <div className="mobileAnswerSheetFooter">
+              <AntdButton onClick={() => setIsAnswerDrawerOpen(false)}>关闭</AntdButton>
+              <AntdButton type="primary" icon={<RightOutlined />} onClick={goToNextQuestionOrFinish}>
+                {nextQuestionIndex === null ? '完成' : '下一题'}
+              </AntdButton>
+            </div>
           )}
-        />
-      </Drawer>
+        >
+          <QuestionContextBar
+            question={displayQuestion}
+            currentDisplayPosition={currentDisplayPosition || currentIndex + 1}
+            displayTotalCount={displayTotalCount || practiceState.questions.length}
+            timerLabel={timerLabel}
+            progressLabel={positivePracticeProgressLabel}
+            compact
+            showTimer={false}
+          />
+          <QuestionAnswerPanel
+            question={displayQuestion}
+            selectedAnswers={displaySelectedAnswers}
+            showAnswer={shouldRevealAnswer || isAnswerDrawerOpen}
+            showExplanation={shouldRevealExplanation || isAnswerDrawerOpen}
+            explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
+            emptyExplanationAction={(
+              <AntdButton size="small" icon={<RobotOutlined />} onClick={() => void runAiTool('explain')}>
+                {PRACTICE_AI_EXPLANATION_ACTION_LABEL}
+              </AntdButton>
+            )}
+          />
+        </Drawer>
+      )}
       <Drawer
         className="mobileQuestionSheet"
         title="题号导航"
@@ -3539,6 +3575,15 @@ function clampQuestionSheetPageIndex(value: number, itemCount: number): number {
 
 function isAutoSubmitQuestion(question: StudyQuestion): boolean {
   return question.type === '单选' || question.type === '判断';
+}
+
+export function focusStructuredExplanationContainer(target: HTMLDivElement | null): boolean {
+  if (!target) {
+    return false;
+  }
+  target.scrollIntoView(STRUCTURED_EXPLANATION_SCROLL_OPTIONS);
+  target.focus(STRUCTURED_EXPLANATION_FOCUS_OPTIONS);
+  return true;
 }
 
 function stripHtml(html: string): string {

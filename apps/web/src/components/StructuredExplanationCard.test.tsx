@@ -10,6 +10,7 @@ vi.mock('@ant-design/icons', () => ({
   CheckCircleOutlined: () => <span aria-hidden="true" />,
   LinkOutlined: () => <span aria-hidden="true" />,
   SafetyCertificateOutlined: () => <span aria-hidden="true" />,
+  ZoomInOutlined: () => <span aria-hidden="true" />,
 }));
 
 vi.mock('@ant-design/pro-components', () => ({
@@ -26,10 +27,36 @@ vi.mock('@ant-design/pro-components', () => ({
 
 vi.mock('antd', () => ({
   Alert: ({ message }: { message: string }) => <div role="alert">{message}</div>,
-  Image: ({ alt, loading, src }: { alt: string; loading: 'lazy'; src: string }) => (
-    <span className="ant-image"><img alt={alt} loading={loading} src={src} /></span>
+  Button: ({
+    'aria-label': ariaLabel,
+    children,
+    className,
+    icon,
+  }: React.ButtonHTMLAttributes<HTMLButtonElement> & { icon?: React.ReactNode }) => (
+    <span aria-label={ariaLabel} className={className} role="button" tabIndex={0}>{icon}{children}</span>
   ),
-  Tag: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
+  Image: ({
+    alt,
+    loading,
+    placeholder,
+    preview,
+    src,
+  }: {
+    alt: string;
+    loading: 'lazy';
+    placeholder: React.ReactNode;
+    preview: { visible: boolean; onVisibleChange: (visible: boolean) => void };
+    src: string;
+  }) => (
+    <span className="ant-image" data-preview-controlled={String('visible' in preview)}>
+      {placeholder}
+      <img alt={alt} loading={loading} src={src} />
+    </span>
+  ),
+  Skeleton: {
+    Image: () => <span className="ant-skeleton-image" aria-hidden="true" />,
+  },
+  Tag: ({ children }: { children: React.ReactNode }) => <span className="ant-tag">{children}</span>,
   Typography: {
     Link: ({ children, ...linkProps }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a {...linkProps}>{children}</a>
@@ -76,19 +103,25 @@ describe('StructuredExplanationCard', () => {
 
     expect(html).toContain('正式解析');
     expect(html).toContain('loading="lazy"');
+    expect(html).toContain('data-preview-controlled="true"');
+    expect(html).toContain('aria-label="打开第 1 题板书教学图大图"');
+    expect(html).toContain('放大板书');
+    expect(html).toContain('ant-skeleton-image');
     expect(html).toContain('alt="第 1 题板书教学图：区分职业伦理原则"');
     expect(html).toContain('class="ant-image');
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
 
     for (let headingIndex = 1; headingIndex < sectionHeadings.length; headingIndex += 1) {
-      expect(html.indexOf(sectionHeadings[headingIndex - 1] ?? '')).toBeLessThan(
-        html.indexOf(sectionHeadings[headingIndex] ?? ''),
+      expect(html.indexOf(`>${sectionHeadings[headingIndex - 1] ?? ''}</h3>`)).toBeLessThan(
+        html.indexOf(`>${sectionHeadings[headingIndex] ?? ''}</h3>`),
       );
     }
     expect(html.indexOf('A ·')).toBeLessThan(html.indexOf('B ·'));
     expect(html.indexOf('B ·')).toBeLessThan(html.indexOf('C ·'));
     expect(html.indexOf('C ·')).toBeLessThan(html.indexOf('D ·'));
+    expect(html).not.toContain('author-q001');
+    expect(html).not.toContain('reviewer-q001');
   });
 
   it('renders supplied text as escaped text and never uses HTML injection', () => {
@@ -102,5 +135,15 @@ describe('StructuredExplanationCard', () => {
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).not.toContain('<script>alert(1)</script>');
     expect(source).not.toContain('dangerouslySetInnerHTML');
+  });
+
+  it('uses a controlled preview and an Ant Design keyboard-operable trigger', () => {
+    const source = readFileSync(structuredExplanationCardPath, 'utf8');
+
+    expect(source).toContain('const [isVisualPreviewOpen, setIsVisualPreviewOpen] = useState(false);');
+    expect(source).toContain('visible: isVisualPreviewOpen');
+    expect(source).toContain('onVisibleChange: setIsVisualPreviewOpen');
+    expect(source).toContain('onClick={() => setIsVisualPreviewOpen(true)}');
+    expect(source).toContain('<Button');
   });
 });

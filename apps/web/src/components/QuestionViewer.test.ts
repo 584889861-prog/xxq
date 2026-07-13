@@ -14,6 +14,11 @@ describe('QuestionViewer source contracts', () => {
     expect(source).toContain('isRevealed={shouldShowExplanationContent}');
     expect(source).toContain("structuredExplanationPlacement = 'answer-panel'");
     expect(source).toContain("structuredExplanationPlacement === 'side'");
+    expect(source).toContain('structuredExplanationContainerRef?: Ref<HTMLDivElement>;');
+    expect(source).toContain('ref={structuredExplanationContainerRef}');
+    expect(source).toContain('role="region"');
+    expect(source).toContain('tabIndex={-1}');
+    expect(source).toContain('aria-label="正式解析区域"');
   });
 
   it('uses one controlled image preview configuration for inline and gallery images', () => {

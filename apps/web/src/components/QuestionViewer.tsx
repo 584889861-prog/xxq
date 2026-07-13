@@ -1,6 +1,6 @@
 
 import { Button, Checkbox, Collapse, Descriptions, Image, Input, Radio, Tag } from 'antd';
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactElement, type ReactNode, type WheelEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactElement, type ReactNode, type Ref, type WheelEvent } from 'react';
 import type { QuestionImage, StudyQuestion } from '../api/client';
 import { OPTION_IMAGE_FIELD_PREFIX } from '../appConstants';
 import { MotionList } from '../motion';
@@ -58,6 +58,7 @@ export function QuestionViewer({
   explanationLabel,
   answerPresentation = 'referencePanel',
   structuredExplanationPlacement = 'answer-panel',
+  structuredExplanationContainerRef,
   onSelectedAnswersChange
 }: {
   question: StudyQuestion;
@@ -74,6 +75,7 @@ export function QuestionViewer({
   explanationLabel?: string;
   answerPresentation?: 'referencePanel' | 'optionHighlight';
   structuredExplanationPlacement?: 'side' | 'answer-panel';
+  structuredExplanationContainerRef?: Ref<HTMLDivElement>;
   onSelectedAnswersChange: (answers: string[]) => void;
 }) {
   const shouldShowQuestionContent = displayMode !== 'answerFirst' || revealAnswer;
@@ -154,10 +156,18 @@ export function QuestionViewer({
           )}
         </div>
         {shouldShowSideStructuredExplanation && (
-          <StructuredExplanationCard
-            explanation={question.structuredExplanation}
-            isRevealed={shouldShowExplanationContent}
-          />
+          <div
+            className="structuredExplanationFocusTarget"
+            ref={structuredExplanationContainerRef}
+            role="region"
+            tabIndex={-1}
+            aria-label="正式解析区域"
+          >
+            <StructuredExplanationCard
+              explanation={question.structuredExplanation}
+              isRevealed={shouldShowExplanationContent}
+            />
+          </div>
         )}
       </div>
     </article>

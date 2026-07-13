@@ -73,10 +73,7 @@ export interface StructuredExplanationDisplayModel {
     conceptBindings: string[];
     generated: boolean;
   };
-  review: StructuredExplanationReviewPresentation & {
-    authorAgent: string;
-    reviewerAgent: string;
-  };
+  review: StructuredExplanationReviewPresentation;
   evidence: Array<{
     sourceType: string;
     title: string;
@@ -129,11 +126,7 @@ export function createStructuredExplanationDisplayModel(
       conceptBindings: normalizeDisplayList(explanation.visualExplanation.conceptBindings),
       generated: explanation.visualExplanation.generated,
     },
-    review: {
-      ...createStructuredExplanationReviewPresentation(explanation),
-      authorAgent: normalizeDisplayText(explanation.review.authorAgent),
-      reviewerAgent: normalizeDisplayText(explanation.review.reviewerAgent),
-    },
+    review: createStructuredExplanationReviewPresentation(explanation),
     evidence: explanation.evidence.map((evidenceEntry) => {
       const sourceUrl = createSafeHttpsSourceUrl(evidenceEntry.sourceUrl);
       return {
@@ -165,7 +158,7 @@ export function createStructuredExplanationReviewPresentation(
     return {
       answerStatusLabel,
       detail: '答案、选项、术语、证据与教学图均已完成独立复核。',
-      label: '双代理复核通过',
+      label: '独立复核通过',
       tone: 'success',
     };
   }
