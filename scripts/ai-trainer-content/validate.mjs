@@ -253,6 +253,27 @@ function validateSchemaDocument(schemaName, document, documentField, questionNum
   }
 }
 
+export function validateWorkflowDocumentSchema({
+  schemaName,
+  document,
+  documentField = `${schemaName}Document`,
+  questionNumber = document?.questionNumber,
+} = {}) {
+  const issues = [];
+  if (!SCHEMA_REGISTRY.has(schemaName)) {
+    addIssue(
+      issues,
+      'UNKNOWN_DOCUMENT_SCHEMA',
+      questionNumber,
+      documentField,
+      '请求的工作流文档契约不存在。',
+    );
+    return issues;
+  }
+  validateSchemaDocument(schemaName, document, documentField, questionNumber, issues);
+  return issues;
+}
+
 function normalizeQuestionInput(questionInput) {
   if (!isRecord(questionInput)) return null;
   return {
@@ -936,7 +957,21 @@ function validatePublicationGates(reviewDocument, adjudicationDocument, contentD
 
 function validateCompiledAnswerRepresentations(compiledQuestion, finalAnswer, optionKeys, questionNumber, issues) {
   if (finalAnswer === null) {
-    if (compiledQuestion !== undefined) {
+    if (compiledQuestion === undefined) return;
+    const compiledOptions = Array.isArray(compiledQuestion?.options) ? compiledQuestion.options : [];
+    const ambiguityRepresentationsAreNeutral = isRecord(compiledQuestion)
+      && compiledQuestion.referenceAnswer === null
+      && compiledQuestion.gradingEligible === false
+      && typeof compiledQuestion.answerText === 'string'
+      && compiledQuestion.answerText.includes('暂不计分')
+      && typeof compiledQuestion.answerHtml === 'string'
+      && compiledQuestion.answerHtml.includes('暂不计分')
+      && !/<script|\son[a-z]+\s*=/iu.test(compiledQuestion.answerHtml)
+      && optionKeys.every((optionKey) => {
+        const compiledOption = compiledOptions.find((option) => option?.key === optionKey);
+        return compiledOption?.isReference === false;
+      });
+    if (!ambiguityRepresentationsAreNeutral) {
       addIssue(issues, 'AMBIGUOUS_COMPILED_CONTENT_PRESENT', questionNumber, 'compiledQuestion', '最终答案为空的疑义题不得生成编译答案记录。');
     }
     return;

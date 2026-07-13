@@ -748,6 +748,35 @@ test('rejects any compiled answer residue when finalAnswer is null', async () =>
   assert.ok(issues.some((issue) => issue.code === 'AMBIGUOUS_COMPILED_CONTENT_PRESENT'));
 });
 
+test('accepts a compiled ambiguous question only after every answer representation is neutralized', async () => {
+  const input = await createValidFixture();
+  input.contentDocument.status = 'ambiguous';
+  input.contentDocument.authorAnswer = null;
+  input.contentDocument.reviewerAnswer = null;
+  input.contentDocument.finalAnswer = null;
+  input.contentDocument.gradingAnswer = null;
+  input.contentDocument.correction = {
+    required: false,
+    originalAnswer: 'B',
+    newAnswer: null,
+    reason: null,
+    evidenceIds: [],
+  };
+  const compiledQuestion = {
+    referenceAnswer: null,
+    gradingEligible: false,
+    answerText: '暂不计分：本题存在尚未解决的疑义。',
+    answerHtml: '<p>暂不计分：本题存在尚未解决的疑义。</p>',
+    options: input.questionInput.options.map((option) => ({ ...option, isReference: false })),
+  };
+  const issues = validateQuestionContent({ ...input, stage: 'content', compiledQuestion });
+  assert.equal(
+    issues.some((issue) => issue.code === 'AMBIGUOUS_COMPILED_CONTENT_PRESENT'),
+    false,
+    JSON.stringify(issues),
+  );
+});
+
 test('adjudication cannot publish unresolved important review findings or failed gates', async () => {
   const input = attachApprovedAdjudication(await createValidFixture());
   input.reviewDocument.findings = [{
