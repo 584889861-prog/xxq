@@ -19,10 +19,11 @@ const MAXIMUM_QUESTION_NUMBER = 500;
 const MAXIMUM_LEGACY_FILE_SIZE_BYTES = 2 * 1024 * 1024;
 const MAXIMUM_TEXT_LENGTH = 20_000;
 const MAXIMUM_LIST_ITEM_COUNT = 128;
+const MAXIMUM_PERCENT_DECODE_ROUNDS = 10;
 const LEGACY_FILE_NAME_PATTERN = /^q([0-9]{3})\.json$/u;
 const LEGACY_REDACTION_TEXT = '[已移除不安全旧内容]';
 const CONTROL_CHARACTER_PATTERN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/gu;
-const MARKUP_PATTERN = /<[^>\r\n]*>/gu;
+const MARKUP_PATTERN = /<[^>]*>/gu;
 const HTML_ENTITY_PATTERN = /&(?:#[0-9]+|#x[a-f0-9]+|[a-z][a-z0-9]+);/giu;
 const FILE_URL_PATTERN = /\bfile:(?:\/\/|\\\\)[^\s<>"'，。；：、)）\]}】]+/giu;
 const UNC_ABSOLUTE_PATH_PATTERN = /(?<!\\)\\\\[^\\\s<>"']+\\[^\s<>"'，。；：、)）\]}】]+/gu;
@@ -30,6 +31,7 @@ const WINDOWS_ABSOLUTE_PATH_PATTERN = /(?<![A-Za-z0-9+.-])[A-Za-z]:[\\/][^\s<>"'
 const POSIX_ABSOLUTE_PATH_PATTERN = /(^|[\s"'([{（【=:：])\/(?!\/)[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*\/?(?=$|[\s"',;，。；：、)）\]}】])/gu;
 const PATH_TRAVERSAL_PATTERN = /\.\.[\\/][^\s<>"'，。；：、)）\]}】]*/gu;
 const PERCENT_ENCODED_TOKEN_PATTERN = /[^\s<>"']*%[0-9a-f]{2}[^\s<>"']*/giu;
+const PERCENT_ENCODED_SEQUENCE_PATTERN = /%[0-9a-f]{2}/iu;
 
 function createLegacyImportError(code, message) {
   const error = new Error(message);
@@ -76,22 +78,33 @@ function replaceWithAudit(value, pattern, auditCode, sanitizationNotes, fieldNam
 
 function decodeRepeatedly(value) {
   let decodedValue = value;
-  for (let decodeAttempt = 0; decodeAttempt < 3; decodeAttempt += 1) {
+  for (let decodeAttempt = 0; decodeAttempt < MAXIMUM_PERCENT_DECODE_ROUNDS; decodeAttempt += 1) {
+    if (!PERCENT_ENCODED_SEQUENCE_PATTERN.test(decodedValue)) {
+      return { decodedValue, fullyDecoded: true };
+    }
     try {
       const nextDecodedValue = decodeURIComponent(decodedValue);
-      if (nextDecodedValue === decodedValue) break;
+      if (nextDecodedValue === decodedValue) {
+        return {
+          decodedValue,
+          fullyDecoded: !PERCENT_ENCODED_SEQUENCE_PATTERN.test(decodedValue),
+        };
+      }
       decodedValue = nextDecodedValue;
     } catch {
-      break;
+      return { decodedValue, fullyDecoded: false };
     }
   }
-  return decodedValue;
+  return {
+    decodedValue,
+    fullyDecoded: !PERCENT_ENCODED_SEQUENCE_PATTERN.test(decodedValue),
+  };
 }
 
 function classifyUnsafeDecodedToken(decodedToken) {
   if (/\.\.[\\/]/u.test(decodedToken)) return 'PATH_TRAVERSAL_REDACTED';
   if (/\bfile:(?:\/\/|\\\\)/iu.test(decodedToken)) return 'FILE_URL_REDACTED';
-  if (/<[^>\r\n]*>/u.test(decodedToken)) return 'MARKUP_REDACTED';
+  if (/<[^>]*>/u.test(decodedToken)) return 'MARKUP_REDACTED';
   if (/&(?:#[0-9]+|#x[a-f0-9]+|[a-z][a-z0-9]+);/iu.test(decodedToken)) {
     return 'HTML_ENTITY_REDACTED';
   }
@@ -108,8 +121,10 @@ function classifyUnsafeDecodedToken(decodedToken) {
 
 function sanitizePercentEncodedTokens(value, sanitizationNotes, fieldName) {
   return value.replace(PERCENT_ENCODED_TOKEN_PATTERN, (encodedToken) => {
-    const auditCode = classifyUnsafeDecodedToken(decodeRepeatedly(encodedToken));
-    if (!auditCode) return encodedToken;
+    const decodeResult = decodeRepeatedly(encodedToken);
+    const auditCode = classifyUnsafeDecodedToken(decodeResult.decodedValue)
+      ?? (decodeResult.fullyDecoded ? null : 'PERCENT_ENCODING_REDACTED');
+    if (auditCode === null) return encodedToken;
     sanitizationNotes.add(fieldName + ':' + auditCode);
     return LEGACY_REDACTION_TEXT;
   });

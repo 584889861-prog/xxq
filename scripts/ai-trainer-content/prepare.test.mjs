@@ -31,6 +31,14 @@ function formatQuestionDirectoryName(questionNumber) {
   return `q${String(questionNumber).padStart(3, '0')}`;
 }
 
+function createNestedEncodedTraversal(encodingDepth) {
+  let encodedTraversal = '%2e%2e%2foutside/source.pdf';
+  for (let encodingLayer = 1; encodingLayer < encodingDepth; encodingLayer += 1) {
+    encodedTraversal = encodedTraversal.replaceAll('%', '%25');
+  }
+  return encodedTraversal;
+}
+
 function createRawQuestion(questionNumber) {
   const optionKeys = ['A', 'B', 'C', 'D'];
   const referenceAnswer = questionNumber === 39
@@ -367,6 +375,8 @@ test('sanitizes active markup, entities, absolute paths, and traversal in legacy
   await prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] });
   const legacyReviewRoot = path.join(fixture.projectRoot, 'unsafe-text-legacy-reviews');
   const legacyReviewPath = path.join(legacyReviewRoot, 'q039.json');
+  const fourLayerEncodedTraversal = createNestedEncodedTraversal(4);
+  const overLimitEncodedTraversal = createNestedEncodedTraversal(18);
   const unsafeTextCases = [
     {
       label: 'POSIX absolute path',
@@ -405,6 +415,12 @@ test('sanitizes active markup, entities, absolute paths, and traversal in legacy
       auditCode: 'MARKUP_REDACTED',
     },
     {
+      label: 'multiline SVG active markup',
+      value: '图示 <svg\nonload="alert(1)"><circle /></svg> 禁止写入草稿。',
+      forbiddenText: '<svg',
+      auditCode: 'MARKUP_REDACTED',
+    },
+    {
       label: 'HTML entity',
       value: '实体 &lt;script&gt; 禁止写入草稿。',
       forbiddenText: '&lt;',
@@ -421,6 +437,18 @@ test('sanitizes active markup, entities, absolute paths, and traversal in legacy
       value: '课件位于 %252e%252e%252foutside/source.pdf，禁止写入草稿。',
       forbiddenText: '%252e%252e%252f',
       auditCode: 'PATH_TRAVERSAL_REDACTED',
+    },
+    {
+      label: 'four-layer encoded traversal',
+      value: `课件位于 ${fourLayerEncodedTraversal}，禁止写入草稿。`,
+      forbiddenText: fourLayerEncodedTraversal,
+      auditCode: 'PATH_TRAVERSAL_REDACTED',
+    },
+    {
+      label: 'over-limit encoded traversal',
+      value: `课件位于 ${overLimitEncodedTraversal}，禁止写入草稿。`,
+      forbiddenText: overLimitEncodedTraversal,
+      auditCode: 'PERCENT_ENCODING_REDACTED',
     },
     {
       label: 'control character',
