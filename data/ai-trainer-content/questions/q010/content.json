@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 10,
+  "inputContentHash": "sha256:a6b7c130777a360b1c5ed8ba73cb8b0923e8825c2c4b42f1ced198b7a0bb2822",
+  "authorAgent": "author:q010-os-user-interface-interaction",
+  "reviewerAgent": "reviewer:blind-q010-fresh",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "操作系统基础",
+    "knowledgePoint": "操作系统用户界面与人机交互",
+    "secondaryChapter": "图形界面、命令行界面与程序接口",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "操作系统",
+      "用户界面",
+      "人机交互",
+      "图形用户界面",
+      "命令行界面",
+      "系统调用",
+      "反馈闭环",
+      "进程管理",
+      "并发执行"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查操作系统用户界面的基本目的。得分关键是识别界面两端的角色和双向信息流：用户通过CLI或GUI输入命令、点击和请求，操作系统解释或分发这些输入并调用系统服务，再把文字、画面、状态或错误反馈给用户；用户据此继续操作。这种“输入—处理—反馈—再输入”的闭环就是交互操作。",
+    "reasoningSteps": [
+      "第一步按题干语法和定义直配。“让用户与系统（ ）的界面”问的是用户与系统借助界面形成什么关系。教材直接把用户界面定义为计算机系统和用户进行人机交互及信息交换的场所，所以应填“交互操作”，锁定B。",
+      "第二步检查双向性。界面不只把用户输入送入计算机：用户提交请求后，系统还要返回资源、服务、状态、结果或错误；用户观察反馈后再决定下一步。若只有单向输入或双方互不联系，就不构成交互界面。",
+      "第三步用GUI复核。用户在图形用户界面点击按钮、选择菜单、拖动对象或填写表单，操作系统把鼠标、键盘和触控事件分发给相应程序，再通过窗口内容、光标、提示和状态变化反馈执行结果，因此GUI体现的是持续交互。",
+      "第四步用CLI复核。命令行外壳接收用户输入的命令，解析并执行或请求操作系统执行，然后输出结果、提示符或错误信息。Microsoft Learn把command shell明确称为interactive command-line interface，与教材的命令行交互说明一致。",
+      "第五步区分用户界面和程序接口。GUI与CLI面向用户；程序接口或系统调用面向程序，使应用程序通过受控入口请求内核服务。程序接口也可参与广义的人机交互链，但不能把用户直接看到的GUI或CLI机械等同于一次系统调用。",
+      "第六步排除A。并行是多个任务在同一时刻执行，并发是多个任务在同一时间段推进；无论采用哪种实现，关注点都是进程、处理器和调度。它们描述任务之间或任务与处理器的执行关系，不描述用户通过界面与系统交换信息。",
+      "第七步排除C。“各自操作”可能被误解为多用户环境中各自执行任务，但那是任务独立性或隔离性。界面的存在恰恰建立了用户请求与系统反馈的联系，不能说双方各自操作、互不交换。",
+      "第八步排除D并做单选审计。B与教材定义、CLI实例和双向反馈机制均一致；A、C分别混淆执行调度与交互关系，D在B成立时逻辑上必错。历史答案B、独立专业判断B和计分答案B一致，结论为confirmed。"
+    ],
+    "terminology": [
+      {
+        "term": "用户界面",
+        "definition": "位于用户与计算机系统之间、用于提交请求并接收结果和状态的信息交换界面。",
+        "mechanism": "界面把按键、命令、点击、手势等用户输入转换为系统可处理的事件或请求，并把执行结果转换为文字、图形、声音或其他可感知反馈。",
+        "boundary": "用户界面不是操作系统全部功能，也不是底层硬件本身；它是用户使用操作系统和应用能力的可见入口。",
+        "relatedConcepts": [
+          "人机交互",
+          "输入",
+          "反馈",
+          "可用性"
+        ]
+      },
+      {
+        "term": "人机交互",
+        "definition": "用户与计算机系统通过输入、系统处理和输出反馈反复交换信息并共同完成任务的过程。",
+        "mechanism": "用户形成目标并操作界面，系统解释输入、改变状态并返回可观察结果，用户再根据结果修正或继续操作，从而形成闭环。",
+        "boundary": "交互不等于双方同时执行计算任务，也不要求使用图形界面；命令行、语音和触控同样可以实现交互。",
+        "relatedConcepts": [
+          "交互闭环",
+          "系统状态",
+          "用户反馈",
+          "界面事件"
+        ]
+      },
+      {
+        "term": "图形用户界面",
+        "definition": "以窗口、图标、菜单、按钮、指针等图形元素供用户操作和观察结果的用户界面。",
+        "mechanism": "输入设备产生事件，窗口系统根据焦点、坐标和控件状态分发事件，应用或系统服务处理后重绘界面并显示状态。",
+        "boundary": "GUI只是用户界面的一种形态；桌面、窗口和图标不等于操作系统内核，也不能代表全部系统服务。",
+        "relatedConcepts": [
+          "窗口系统",
+          "事件分发",
+          "指针",
+          "控件"
+        ]
+      },
+      {
+        "term": "命令行用户界面与命令外壳",
+        "definition": "用户以文本命令输入请求，并通过文本输出、错误信息和提示符接收反馈的交互式界面。",
+        "mechanism": "外壳读取并解析命令，执行内建功能或启动程序，必要时请求操作系统服务，再把标准输出、错误和退出状态呈现给用户。",
+        "boundary": "外壳是用户态程序或命令环境，不等于内核；命令也可能调用其他应用，不能把每个命令都视为一个系统调用。",
+        "relatedConcepts": [
+          "CLI",
+          "Shell",
+          "命令解析",
+          "标准输出"
+        ]
+      },
+      {
+        "term": "程序接口与系统调用",
+        "definition": "程序接口供程序调用操作系统功能；系统调用是用户态程序请求内核执行受保护服务的受控入口。",
+        "mechanism": "应用通过库或API准备参数，必要时经系统调用进入内核；内核检查参数、权限和资源状态，完成文件、进程、内存或设备操作后返回结果。",
+        "boundary": "程序接口面向程序员或程序，GUI与CLI面向最终用户；API可能封装零次、一次或多次系统调用，三者不能无条件画等号。",
+        "relatedConcepts": [
+          "API",
+          "用户态",
+          "内核态",
+          "权限检查"
+        ]
+      },
+      {
+        "term": "交互反馈闭环",
+        "definition": "用户输入引起系统状态变化，系统把结果反馈给用户，用户据此继续输入的循环。",
+        "mechanism": "蓝色请求路径把用户输入送到界面和系统服务，返回路径把成功、失败、进度或新状态呈现给用户；每轮反馈成为下一轮操作的依据。",
+        "boundary": "没有及时、可感知或与操作对应的反馈时，界面仍可能技术上接受输入，但交互质量和可控性会显著下降。",
+        "relatedConcepts": [
+          "请求",
+          "结果",
+          "状态",
+          "错误反馈"
+        ]
+      },
+      {
+        "term": "并发与并行",
+        "definition": "并发表示多个任务在同一时间段内交替或重叠推进，并行表示多个任务在同一时刻由多个执行单元真正同时运行。",
+        "mechanism": "操作系统用进程或线程、就绪队列、调度器和处理器资源安排任务；单核可并发，多核可同时并发并并行执行部分任务。",
+        "boundary": "并发或并行属于任务执行与处理器调度概念，不等于用户与系统通过界面进行信息交换，所以不能据此选择A。",
+        "relatedConcepts": [
+          "进程",
+          "线程",
+          "调度",
+          "多核处理器"
+        ]
+      },
+      {
+        "term": "多用户任务独立性",
+        "definition": "多个用户可以分别执行自己的任务，操作系统通过进程、权限和资源隔离减少相互干扰。",
+        "mechanism": "每个任务运行在受管理的执行环境中，系统记录资源和状态并实施调度、访问控制与隔离。",
+        "boundary": "用户可以各自拥有任务，不代表用户与操作系统“各自操作”；每个任务仍需通过界面或程序接口与系统交换请求和结果。",
+        "relatedConcepts": [
+          "多用户系统",
+          "任务隔离",
+          "访问控制",
+          "进程"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "并行操作关注多个任务是否在同一时刻由多个处理单元执行，属于进程、线程和处理器调度层。题干问的是用户与系统借助界面形成的关系，用户输入和系统反馈构成交互闭环，不是并行执行关系，因此A错误。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "教材明确把操作系统用户界面定义为计算机系统和用户进行人机交互及信息交换的场所，并说明用户提交请求、计算机提供资源和服务。CLI和GUI都把输入、处理、反馈和再输入连成闭环，所以B“交互操作”准确。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "“各自操作”意味着双方缺少必要的信息交换，或混淆了多用户各自执行任务的独立性。用户界面正是连接用户与系统的桥梁：用户提出请求，系统返回结果和状态，双方不是互不关联地各自操作，因此C错误。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "B已经由教材定义、命令行官方实例和双向反馈机制共同支持，四个选项中存在明确正确项，所以“以上都不是”不成立。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "用户—界面—系统服务—硬件的系统层次",
+      "输入、处理、输出反馈和再输入的交互闭环",
+      "GUI的事件分发与状态呈现",
+      "CLI外壳的命令读取、解析和输出",
+      "用户界面与程序接口的对象区别",
+      "API、系统调用与内核服务的层次",
+      "用户态与内核态的权限边界",
+      "并发、并行与任务调度的区别",
+      "多用户任务独立性与人机交互的区别",
+      "错误消息、进度和状态反馈的可用性作用"
+    ],
+    "commonPitfalls": [
+      "看到操作系统能同时运行多个程序就选A。多任务能力属于执行与调度，题干中的“界面”限定了考点是用户与系统的交互关系。",
+      "把交互误解为必须双方像人一样对话。点击按钮后出现新窗口、命令执行后输出结果、操作失败后显示错误，都属于交互反馈。",
+      "把GUI等同于操作系统。桌面和窗口是可见用户界面，内核的资源管理、保护和设备控制并不等于这些图形元素。",
+      "认为CLI只有用户向系统输入，因而不是交互。命令行还会输出结果、错误和新提示符，用户据此继续输入，仍是完整闭环。",
+      "把命令行外壳等同于内核。外壳通常是用户态程序，负责解析命令并调用程序或系统服务，内核负责受保护的底层操作。",
+      "把API、程序接口和系统调用全部视为同一层。API面向程序员，可能封装系统调用；系统调用强调进入内核的受控边界。",
+      "用多用户“各自执行任务”替换C“各自操作”。任务彼此隔离不意味着任务不与操作系统交互，每个任务仍依赖系统调度和服务。",
+      "忽略反馈只记输入。没有结果、状态或错误返回，用户无法判断系统是否理解和执行请求，也无法形成下一轮操作。",
+      "把并发和并行当作完全同义。并发强调时间段内共同推进，并行强调同一时刻同时执行；二者都不是本题界面关系。",
+      "认为程序接口与用户界面毫无关系。二者对象不同，但应用可经程序接口调用系统服务，再由GUI或CLI把结果反馈给用户，共同构成长链路。"
+    ],
+    "memoryAid": "记住“人发请求，界面传达；系统处理，界面反馈”。CLI输入命令后返回文字，GUI点击控件后更新画面，都是用户与系统交互操作。并行或并发属于任务调度，各自操作缺少双向交换；所以选B。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q010-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "该官方通知只证明人工智能训练师竞赛及附件发布事实；公开页面没有第010题原题、原始500题文件或逐题答案，只作题库来源线索，不能支持答案B。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第010题逐题来源仍缺可核验原始题库工件",
+        "历史答案B必须由独立专业资料复核"
+      ]
+    },
+    {
+      "evidenceId": "q010-evidence-01",
+      "sourceId": "tup-windows-os-user-interface-080317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/080317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1.2.1 知识一点通：用户界面（书内印刷页6；PDF物理页1）"
+      },
+      "excerpt": "操作系统的“接待大厅”，也可以叫作用户接口或者用户界面（User Interface，UI），是计算机系统和用户进行人机交互及信息交换的场所。一方面，用户通过这个场所向计算机提交自己的使用请求；另一方面，计算机通过这个场所向用户提供自己的资源和服务。",
+      "excerptSha256": "sha256:509d2f884c18ab0761921be2fa394b3f7d99afbe5fd3aa0c033dc765d1a968f5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:37:38.263+08:00",
+      "usageBoundary": "摘录逐页核对位于PDF物理页1，页面可见书内印刷页6。出版社公开教材样章直接定义操作系统用户界面的交互与双向信息交换作用，用于确认B；不把该教材比喻、Windows示例或样章图误作当前竞赛题库原始内容。",
+      "supportsClaims": [
+        "操作系统用户界面是计算机系统和用户进行人机交互及信息交换的场所",
+        "用户通过界面提交使用请求",
+        "计算机通过界面向用户提供资源和服务",
+        "B与教材定义直接一致"
+      ]
+    },
+    {
+      "evidenceId": "q010-evidence-02",
+      "sourceId": "tup-windows-os-user-interface-080317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/080317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 7,
+        "sectionTitle": "1.2.4 程序用户界面（书内印刷页12；PDF物理页7）"
+      },
+      "excerpt": "在图形用户界面、命令行用户界面里，用户可以直接与操作系统交互，而在程序用户界面里，用户与操作系统的交互必须通过程序来完成。这个程序可以是汇编语言，也可以是各种系统程序和应用程序。程序通过操作系统提供给编程人员的接口来调用操作系统的功能，请求操作系统提供服务。",
+      "excerptSha256": "sha256:6811ff24aadcad31a6559f75c8fcc02d71777ac6d88ad4752ae005d2e1af482d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:37:38.263+08:00",
+      "usageBoundary": "摘录逐页核对位于PDF物理页7，页面可见书内印刷页12。该段用于区分用户直接使用的图形或命令行界面与程序经接口请求操作系统服务的路径；教材将程序接口也列为用户界面类型，解析同时保留现代工程中面向用户与面向程序的对象边界。",
+      "supportsClaims": [
+        "用户可以通过GUI和CLI直接与操作系统交互",
+        "程序用户界面的交互通过程序完成",
+        "程序可经操作系统接口请求系统服务",
+        "用户界面与程序接口需要按对象和层次区分"
+      ]
+    },
+    {
+      "evidenceId": "q010-evidence-03",
+      "sourceId": "microsoft-learn-command-shell-interactive",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/powershell/scripting/what-is-a-command-shell?view=powershell-7.5",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "What is a command shell?"
+      },
+      "excerpt": "A command shell is an interactive command-line interface for managing a computer.",
+      "excerptSha256": "sha256:ab8c7d0ce5f7774595fd182cc50094583d2b13f2215ad23fec97df699fe30c7e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:37:38.263+08:00",
+      "usageBoundary": "Microsoft Learn短定义只用于以真实CLI实例交叉验证命令行界面的交互属性；不把PowerShell产品细节外推为所有用户界面或所有操作系统的唯一实现。",
+      "supportsClaims": [
+        "命令外壳属于交互式命令行界面",
+        "CLI同样能实现用户与系统交互",
+        "交互不以图形界面为必要条件"
+      ]
+    },
+    {
+      "evidenceId": "q010-evidence-04",
+      "sourceId": "tup-os-process-management-106068",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/106068-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "5.1.1 引入进程的原因（书内印刷页137；PDF物理页2）"
+      },
+      "excerpt": "并发执行:多用户系统需要支持多个用户同时执行任务。必须通过某种数据结构对这些任务进行管理,进程就是操作系统用于管理多个任务可以在同一时间段内并发执行的数据结构,进程提供了一种方便的方式来管理多个任务。",
+      "excerptSha256": "sha256:f51ae20e9b9bfc5d800152122b6e69669f0d87f1281391883e737f761cde3563",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:37:38.263+08:00",
+      "usageBoundary": "摘录逐页核对位于PDF物理页2，页面可见书内印刷页137。出版社教材把多个任务并发执行置于进程和任务管理语境，用于说明A与用户界面考点层级不同；不以并发短摘录替代并行定义，也不声称并发与并行完全相同。",
+      "supportsClaims": [
+        "多个任务在同一时间段内并发执行由进程结构管理",
+        "并发执行属于任务和进程管理语境",
+        "A描述执行调度层而非用户界面关系"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "用户输入与系统反馈的双向闭环",
+        "teachingPurpose": "把交互操作落实为可跟踪的信息流，而不是只给出“人机交互”名词。",
+        "visualElement": "上方蓝色去程按用户→CLI命令行或GUI图形界面→操作系统用户界面→系统服务或内核→硬件执行逐层前进；下方橙色回程按硬件执行→系统服务或内核→CLI文字输出或GUI画面变化→用户逐层返回，用户再经CLI或GUI继续输入。"
+      },
+      {
+        "concept": "CLI与GUI两种用户界面",
+        "teachingPurpose": "说明交互不局限于鼠标窗口，文本命令和图形事件都能连接用户与系统。",
+        "visualElement": "左上组合入口框并列展示CLI终端和GUI窗口，两种入口都位于用户与操作系统用户界面之间；下方反馈框并列展示CLI文字输出和GUI画面变化。"
+      },
+      {
+        "concept": "用户界面到系统服务和硬件的处理路径",
+        "teachingPurpose": "展示界面接收输入后还需解释命令或分发事件，再调用系统服务和硬件执行。",
+        "visualElement": "中央从操作系统用户界面经“解释命令／分发事件”箭头进入系统服务，列出进程调度、文件管理、设备管理和内存管理，再连接CPU、内存、磁盘和显示器。"
+      },
+      {
+        "concept": "程序接口与用户界面的边界",
+        "teachingPurpose": "避免把面向用户的CLI或GUI与面向程序的系统调用机械等同。",
+        "visualElement": "左下小框画APP→系统调用→内核服务，并注明程序请求服务不等于用户直接看到的CLI或GUI。"
+      },
+      {
+        "concept": "并发或并行与交互的层级差异",
+        "teachingPurpose": "直观排除A，并保留并发、并行之间的严谨边界。",
+        "visualElement": "下方中部侧栏画P1、P2、P3进入调度队列后到CPU，标注进程与任务执行或调度层，不是用户交互层。"
+      },
+      {
+        "concept": "A至D四选项唯一性映射",
+        "teachingPurpose": "让学习者在同一视图内比较执行调度、双向交互、互不交换和逻辑兜底四种说法。",
+        "visualElement": "右侧四卡把A并行操作标为执行或调度层，B交互操作绿色高亮并标用户与系统及本题答案，C各自操作标为非双向信息交换，D标明B已成立。"
+      },
+      {
+        "concept": "交互循环口诀",
+        "teachingPurpose": "提供可迁移的机制记忆点，帮助识别其他界面题中的请求与反馈关系。",
+        "visualElement": "主图中央以白色大字写“输入→处理→反馈→再输入=交互操作”，与上下两条逐层去程和回程对应。"
+      },
+      {
+        "concept": "历史答案与独立核对",
+        "teachingPurpose": "显式表明B经过教材定义、CLI实例和选项层级审计，而不是照抄历史答案。",
+        "visualElement": "底部审计条写历史答案B、独立核对B、计分答案B，并配confirmed和无需纠错绿色印章。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/080317-01.pdf",
+          "decision": "rejected",
+          "reason": "清华大学出版社样章PDF物理页1（书内印刷页6）权威定义用户界面并列出GUI、CLI和程序接口，PDF物理页7（书内印刷页12）说明直接交互与程序接口边界；但没有一张图同时呈现用户输入、CLI或GUI、系统服务、硬件执行、结果反馈、并发层级和A至D映射，不能单图完成本题教学。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/106068-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章PDF物理页2（书内印刷页137）把多任务并发放入进程、调度和管理语境，适合排除A；该页是连续教材文字，没有用户界面交互闭环、CLI或GUI、系统调用边界和四选项可视化。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/powershell/scripting/what-is-a-command-shell?view=powershell-7.5",
+          "decision": "rejected",
+          "reason": "Microsoft Learn可官方确认命令外壳是交互式命令行界面，但页面是CLI产品文字说明，只覆盖一种界面，不能呈现GUI、请求与反馈全链、并发对照及A至D单选映射。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/cmdline/wsl-architectural-overview",
+          "decision": "rejected",
+          "reason": "Microsoft旧版WSL架构页能说明系统调用是用户态请求内核服务的入口，但内容面向特定架构且没有面向用户的CLI或GUI反馈闭环，也没有并行、各自操作和以上都不是的选项比较。"
+        }
+      ],
+      "rejectionSummary": "已优先检查清华大学出版社合法样章和Microsoft官方技术文档。教材图1-6最接近用户界面主题，但只展示三种使用方式，未把输入、界面、系统服务、硬件执行和结果反馈连成闭环；进程教材页和官方命令外壳页又各自只覆盖并发或CLI局部。为在一张图内严谨区分用户界面、程序接口、并发调度并完成A至D映射，生成无品牌原创教学板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q010/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q010/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:42077a5ab232b4643453aabfdecb92c37679fb70bd3f7982368fee10504b86fb",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q010-teaching.webp",
+    "publishedWebpSha256": "sha256:414e00431819fbd54f4c802dc84af2e36ca72d3e39a092db2156e0e6a7648371",
+    "instructionalSummary": "板书上方蓝色请求去程按用户→CLI命令行或GUI图形界面→操作系统用户界面→系统服务或内核→硬件执行逐层前进；下方橙色反馈回程按硬件执行→系统服务或内核→CLI文字输出或GUI画面变化→用户逐层返回，用户再经CLI或GUI继续输入，没有从硬件或服务直接跳到用户。下方APP→系统调用→内核服务图区分程序接口，P1至P3→调度队列→CPU图区分并行或并发的执行调度层；右侧四卡确认B并排除A、C、D，底部B→B→B审计条确认无需纠错。源PNG与发布WebP均以1664×936精确16:9原始分辨率逐一目视检查，关键文字、逐层箭头、边界和答案高亮语义一致。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变 input.json 的精确题面为单选题“操作系统提供一个让用户与系统（ ）的界面。”，选项依次为 A并行操作、B交互操作、C各自操作、D以上都不是，sourceAnswer为B；使用仓库 computeInputContentHash 复算得到 sha256:a6b7c130777a360b1c5ed8ba73cb8b0923e8825c2c4b42f1ced198b7a0bb2822，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答和本复核文档的questionNumber均为10，正式目录为q010；提示词、PNG源图和发布WebP也均固定使用q010。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q010-os-user-interface-interaction，复核者为 reviewer:blind-q010-fresh，角色前缀、身份和值均不同。复核者先仅通过指定盲题入口取得题干和选项，使用IBM、NIST、Oracle与Microsoft官方资料独立确定B、high置信度且无歧义，封存成功后才读取作者分析、原答案、来源目录、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A并行操作属于多个任务及处理器的执行或调度关系，B交互操作对应用户输入和系统反馈的双向闭环，C各自操作否定界面建立的信息交换，D在B成立时逻辑上错误；每项均有明确结论和层级排除理由。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "8组术语均包含definition、mechanism、boundary和relatedConcepts，覆盖用户界面、人机交互、GUI、CLI与命令外壳、程序接口与系统调用、交互反馈闭环、并发与并行、多用户任务独立性；尤其明确CLI或GUI面向用户，API或系统调用面向程序，交互关系不等于并发或并行调度。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse和supportsClaims；5/5摘录哈希复算一致，4个sourceId均存在且用途落在allowedEvidenceUses内。两份清华大学出版社PDF已重新下载：用户界面样章1697048字节，实算 sha256:af6348d1243e342c7a4ffc5edad0eafedb14ca81f570b9f6ada9f5256793d5cc；进程样章1054466字节，实算 sha256:78e80a5cbce6df54d9acb7036656ae56df7667ab5c2c961508079c39420b994f，均与目录登记一致。逐页渲染并目视确认PDF物理页1、7、2分别显示书内印刷页6、12、137且摘录命中；analysis的locator、usageBoundary和retrievalDecision已使用同一映射，source-catalog对应entry也已同步，目录文件实算 sha256:2f4a5a357840d0c88921f82405f96067555435c640a8bfe9ba3312a91c6f29f8。题库通知严格限于question-provenance。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社《乐学 Windows 操作系统》样章直接把操作系统用户界面定义为计算机系统与用户进行人机交互及信息交换的场所，并明确用户提交请求、系统提供资源和服务，足以确认B；同书区分GUI、CLI直接交互与程序经接口请求系统服务。Microsoft Learn把命令外壳明确称为交互式命令行界面，另一份出版社教材把多任务并发置于进程和任务管理语境，准确支持A的层级排除。C与D由双向交换定义和单选逻辑直接排除，题库通知没有越权承担答案事实。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "8项conceptBindings均能在最新版板书中定位：用户输入和结果反馈外环、CLI与GUI两条入口、用户界面到系统服务和硬件的处理路径、程序接口边界、并行或并发调度侧栏、A至D选项卡、交互循环口诀及历史答案B到独立核对B再到计分答案B的审计条。程序接口小框已经按正确方向明确画为APP→系统调用→内核服务，并注明不等于用户直接看到的CLI或GUI。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1，提示词、PNG源图和正式WebP均为受限仓库相对路径且文件存在。PNG与WebP均精确为1664×936、RGB三通道、无透明层，宽高比为16:9并满足提示词规格；实算哈希分别为 sha256:42077a5ab232b4643453aabfdecb92c37679fb70bd3f7982368fee10504b86fb 和 sha256:414e00431819fbd54f4c802dc84af2e36ca72d3e39a092db2156e0e6a7648371，与作者声明一致；提示词实算哈希为 sha256:8d120f5b54fb2d707c44d2b69a9328054751f60e5cf68c105fa1cc5e1734d241。requiredStructures包含flow、process、structure、comparison、entities、relationships、data-relationship和arrows。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按1664×936原始分辨率实际查看，内容一致、中文清晰且无乱码。上方蓝色请求链按用户→CLI命令行或GUI图形界面→操作系统用户界面→系统服务或内核→硬件执行逐层前进；下方橙色反馈链按硬件执行→系统服务或内核→CLI文字输出或GUI画面变化→用户逐层返回，继续输入仍回到用户侧界面入口，没有硬件或系统服务直接跳到用户。APP→系统调用→内核服务方向准确，并行或并发侧栏落在调度队列和CPU层，四选项、B高亮及B→B→B审计条均正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入sourceAnswer、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、B项分析、推理结论、记忆提示、教学板书和本复核gradingAnswer均为B；A始终属于执行或调度层，C始终不是双向交换，D始终因B成立而排除，无静默换答、选项错位或答案分歧。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为B，reason为null且evidenceIds为空，符合历史答案经独立事实核验后无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本或受限仓库相对路径，未发现HTML标签、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址或个人敏感信息；证据URL均为HTTPS，教学图无商标徽标、水印、二维码或危险操作引导。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:1f8fe71c9a10e1da5eb13799968c3caf9c8dee8f223d46f9049c6f300aa6fa42",
+    "independentAnswerContentHash": "sha256:48a9519ee216263356b3f400afc695de2bb8cbc628007558b5875de92b5dde46",
+    "reviewContentHash": "sha256:3b75a9b669358401e1fd9d3fa37fea706fb8f8745a5d1cff3ea5f65615eba417",
+    "reviewedContentHash": "sha256:1f8fe71c9a10e1da5eb13799968c3caf9c8dee8f223d46f9049c6f300aa6fa42",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T08:49:49.1641579+08:00"
+}

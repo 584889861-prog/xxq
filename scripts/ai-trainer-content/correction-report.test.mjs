@@ -80,4 +80,8 @@ test('reports corrected answers with evidence, agents, and hashes without treati
   assert.match(reports.answerCorrectionsMarkdown, /author:alpha \/ reviewer:bravo \/ adjudicator:charlie/u);
   assert.match(reports.answerCorrectionsMarkdown, /输入哈希：sha256:/u);
   assert.doesNotMatch(reports.answerCorrectionsMarkdown, /<script|javascript:/iu);
+  assert.match(reports.answerCorrectionsMarkdown, /\n$/u);
+  assert.doesNotMatch(reports.answerCorrectionsMarkdown, /\n\n$/u);
+  assert.match(reports.ambiguousQuestionsMarkdown, /\n$/u);
+  assert.doesNotMatch(reports.ambiguousQuestionsMarkdown, /\n\n$/u);
 });

@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 11,
+  "inputContentHash": "sha256:3884a5e39fb8f689f0cccc23bb75c31d702f5e5af4b0232329212aa4bbcb07ba",
+  "authorAgent": "author:q011-network-operating-system-classification",
+  "reviewerAgent": "reviewer:q011-nos-layer-independent-20260714",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "操作系统与网络基础",
+    "knowledgePoint": "网络操作系统的层级、部署形态与网络服务",
+    "secondaryChapter": "硬件系统、中央处理器、显示器与系统软件边界",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "操作系统",
+      "网络操作系统",
+      "系统软件",
+      "硬件系统",
+      "中央处理器",
+      "显示器",
+      "文件共享",
+      "打印共享",
+      "通信服务",
+      "分类层级"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查上位类别与下位类型的包含关系，而不是比较四个对象谁更重要。操作系统属于系统软件；传统教材中的网络操作系统是在通用资源管理基础上增加网络通信、共享和服务能力的操作系统类型或服务器部署形态，现代网络工程中的NOS还可指运行于路由器、交换机、防火墙的专用操作系统。A、B、D都在硬件一侧，只有C在操作系统一侧。",
+    "reasoningSteps": [
+      "第一步识别设问“属于操作系统”。这是分类包含题，应寻找操作系统的类型、实现或部署形态，而不是寻找操作系统管理的硬件，也不是寻找包含操作系统的完整计算机系统。",
+      "第二步建立总层级。计算机系统可分为硬件系统和软件系统；软件系统中的系统软件包含操作系统，网络操作系统再位于操作系统之下。A硬件系统与软件系统是并列上位类，B中央处理器和D显示器则是硬件系统内部的具体部件。",
+      "第三步用教材定义直配C。清华大学出版社教材把网络操作系统明确称为使网络上计算机共享网络资源、为用户提供服务的“操作系统软件”。既然定义本身落在操作系统软件，C就直接满足题干。",
+      "第四步检查是否继承操作系统本职。网络操作系统仍要执行进程或CPU管理、内存管理、文件管理和设备管理等基础职责，再增加通信协议、网络用户、权限、共享资源和远程服务能力；“网络”是职责扩展，不会把它改造成普通应用或硬件。",
+      "第五步把网络服务落实为机制。客户端经网络发起文件读取、打印或通信请求，服务器侧的操作系统内核与系统服务共同进行身份和权限校验、队列调度、文件或设备访问，再把数据、打印结果或报文送回客户端。共享文件、共享打印和通信是功能关系，不是三个孤立名词。",
+      "第六步理解传统教材或服务器口径。传统网络操作系统通常强调联网计算机、服务器、客户机、共享文件、共享打印、目录和通信服务。Windows Server、UNIX或Linux服务器常被教材放入这一口径；现代工程中也常把它们称为通用操作系统加服务器角色，而非完全独立的内核家族。",
+      "第七步理解现代网络设备口径。网络厂商文档中的NOS常专指路由器、交换机、防火墙等网络设备上的专用操作系统，用来控制转发、接口、路由和设备管理。承载对象与传统服务器口径不同，但“specialized operating system”仍然明确是操作系统。",
+      "第八步区分内核与网络服务。文件服务器、打印服务、目录服务或通信守护进程不一定全部运行在内核态；更准确的说法是网络操作系统环境由内核和系统服务共同提供网络能力。服务进程可以位于用户态，却依赖操作系统的进程、内存、文件、网络栈和设备管理。",
+      "第九步逐项排除硬件。A是CPU、内存、存储和输入输出设备等物理部件的总称；B是执行指令和处理数据的CPU芯片；D把图像结果输出给人的显示设备。三者都是操作系统管理或依赖的硬件，不属于操作系统软件。",
+      "第十步执行唯一性审计：传统服务器型NOS和现代网络设备NOS都落在操作系统类别，只有C满足题干；A是硬件上位类，B、D是硬件部件。历史答案C、独立判断C和计分答案C一致，结论为confirmed。"
+    ],
+    "terminology": [
+      {
+        "term": "计算机系统、硬件系统与软件系统",
+        "definition": "完整计算机系统由硬件和软件协同构成；硬件系统是CPU、内存、存储、接口和输入输出设备等物理部件，软件系统是程序、数据及相关文档的集合。",
+        "mechanism": "硬件承载指令执行、存储和输入输出，软件通过操作系统组织硬件能力并完成用户任务；分类时先判断对象是物理实体还是程序系统。",
+        "boundary": "硬件系统是与软件系统并列的总类，不是操作系统的子类；硬件中即使含固件，也不能把整个物理设备改判为操作系统软件。",
+        "relatedConcepts": [
+          "物理设备",
+          "程序",
+          "系统层次",
+          "软硬件协同"
+        ]
+      },
+      {
+        "term": "操作系统",
+        "definition": "管理计算机硬件与软件资源并向用户和程序提供基础服务的系统软件。",
+        "mechanism": "操作系统通过进程调度、内存管理、文件系统、设备管理、网络栈和权限控制，把底层硬件组织成受保护、可共享的服务。",
+        "boundary": "操作系统是在CPU上执行并管理CPU的程序，不是CPU本身；显示器、磁盘和网络设备也是被管理的硬件。",
+        "relatedConcepts": [
+          "系统软件",
+          "资源管理",
+          "内核",
+          "系统服务"
+        ]
+      },
+      {
+        "term": "网络操作系统",
+        "definition": "在操作系统基本资源管理能力之上，支持网络通信、网络资源共享、网络用户与安全管理并向联网用户提供服务的操作系统软件或部署形态。",
+        "mechanism": "它协调本机进程、内存、文件和设备，同时借助网络协议栈、身份认证、访问控制与服务进程处理远程请求和资源共享。",
+        "boundary": "网络操作系统仍是操作系统，不是“网络应用系统”；具体产品可以是通用操作系统承担服务器角色，也可以是为网络设备定制的专用操作系统。",
+        "relatedConcepts": [
+          "NOS",
+          "服务器",
+          "网络资源",
+          "访问控制"
+        ]
+      },
+      {
+        "term": "传统教材或服务器型NOS",
+        "definition": "以联网计算机和客户机或服务器环境为中心，强调集中管理共享文件、打印机、用户、目录和通信服务的网络操作系统口径。",
+        "mechanism": "客户端发出请求，服务器上的操作系统环境完成认证授权、服务调度和资源访问，再通过网络返回数据或结果。",
+        "boundary": "“服务器型NOS”是教学和部署视角，不意味着所有网络功能都在内核中；许多服务由用户态守护进程提供，底层仍依赖操作系统。",
+        "relatedConcepts": [
+          "客户机或服务器",
+          "共享资源",
+          "目录服务",
+          "守护进程"
+        ]
+      },
+      {
+        "term": "现代网络设备NOS",
+        "definition": "为路由器、交换机、防火墙等网络设备设计的专用操作系统，负责接口、转发、路由、配置、监控和设备资源管理。",
+        "mechanism": "NOS在网络设备硬件上运行，通过驱动和硬件抽象控制端口、转发芯片或网络处理器，并向控制和管理功能提供系统接口。",
+        "boundary": "它与服务器型NOS的主要服务对象不同，但仍属于操作系统；设备上的路由协议进程、管理应用与底层NOS也需要分层理解。",
+        "relatedConcepts": [
+          "路由器",
+          "交换机",
+          "防火墙",
+          "网络设备"
+        ]
+      },
+      {
+        "term": "子类与部署形态",
+        "definition": "子类强调概念包含关系，部署形态强调同一通用操作系统因运行环境和启用角色不同而表现出的系统用途。",
+        "mechanism": "传统分类把网络、实时、嵌入式等作为操作系统类型；工程实践中Linux或Windows等通用系统可通过安装并配置网络服务承担服务器角色。",
+        "boundary": "这些标签并不总是互斥，一个系统可以同时是多用户、网络化、服务器型或实时增强系统；标签重叠不影响C位于操作系统类别。",
+        "relatedConcepts": [
+          "上位类",
+          "下位类",
+          "服务器角色",
+          "分类维度"
+        ]
+      },
+      {
+        "term": "内核与系统服务",
+        "definition": "内核负责受保护的核心资源管理；系统服务是在内核能力之上长期运行、向本机或远程用户提供功能的系统进程。",
+        "mechanism": "网络请求先经协议栈进入系统，由内核调度和保护资源，文件、打印、目录或报文服务进程再按权限完成具体业务。",
+        "boundary": "不能把网络操作系统简化成一个应用服务，也不能把所有服务都画进内核；完整环境通常包含内核、驱动、系统库和系统服务。",
+        "relatedConcepts": [
+          "用户态",
+          "内核态",
+          "守护进程",
+          "网络协议栈"
+        ]
+      },
+      {
+        "term": "文件服务",
+        "definition": "让网络用户在权限控制下访问服务器共享目录和文件的网络服务。",
+        "mechanism": "服务端验证身份与路径权限，把远程文件请求交给本地文件系统和存储设备，读取或写入后经网络返回数据与状态。",
+        "boundary": "共享文件是逻辑服务，底层仍由操作系统文件系统和磁盘驱动执行；共享文件夹本身不是网络操作系统的全部。",
+        "relatedConcepts": [
+          "共享目录",
+          "文件系统",
+          "权限",
+          "远程访问"
+        ]
+      },
+      {
+        "term": "打印服务与打印队列",
+        "definition": "让多个网络用户共享打印设备，并对打印任务进行接收、排序、暂存和状态管理的服务。",
+        "mechanism": "客户端提交打印作业，服务端把J1、J2、J3等任务放入队列，按策略调用打印驱动和设备，完成后返回状态。",
+        "boundary": "打印机是输出硬件，打印服务是系统服务，打印驱动是控制设备的软件；三者不能混成同一对象。",
+        "relatedConcepts": [
+          "SPOOLing",
+          "队列",
+          "打印驱动",
+          "共享设备"
+        ]
+      },
+      {
+        "term": "通信与报文服务",
+        "definition": "支持联网计算机交换数据、消息或文件的系统能力，包括协议处理、连接、传输、存储转发和错误恢复等环节。",
+        "mechanism": "发送端把数据交给网络协议栈形成报文，经网络到达接收端，再由对应服务或进程处理并返回确认或响应。",
+        "boundary": "网络通信能力是网络操作系统的重要扩展，但某个聊天、邮件客户端仍是应用软件；应用使用通信服务不等于应用就是操作系统。",
+        "relatedConcepts": [
+          "报文",
+          "协议",
+          "存储转发",
+          "请求响应"
+        ]
+      },
+      {
+        "term": "中央处理器与显示器",
+        "definition": "中央处理器是执行指令、运算和控制的核心硬件；显示器是把图像结果转换为可见画面的输出硬件。",
+        "mechanism": "CPU执行操作系统和应用的机器指令，显示器经显示控制链接收像素或图像信号并呈现给用户。",
+        "boundary": "CPU执行操作系统但不是操作系统；显示器需要显示驱动但显示器本体仍是硬件，驱动软件也不等于完整操作系统。",
+        "relatedConcepts": [
+          "指令执行",
+          "运算器",
+          "输出设备",
+          "显示驱动"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "硬件系统是CPU、内存、存储、接口和输入输出设备等物理部件组成的总类，与软件系统并列。操作系统需要运行在硬件上并管理硬件，但硬件系统本身不是计算机程序，也不是操作系统的下位类型，所以A错误。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "中央处理器是硬件系统中的核心部件，负责取指、译码、运算和控制。操作系统由CPU执行并负责调度CPU时间，执行者与被执行的软件不能互换；因此B是核心硬件，不属于操作系统。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "网络操作系统在传统教材中被明确称为共享网络资源并提供服务的操作系统软件，保留普通操作系统的进程、内存、文件和设备管理，再增加网络通信、共享与安全能力；现代设备NOS也被定义为网络设备的专用操作系统。两种口径都属于操作系统，故C正确。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "显示器把计算机图像信号呈现为可见画面，是输出设备和物理硬件。显示驱动、图形栈或窗口系统属于软件，但不能用配套软件替换显示器本体的类别，因此D不属于操作系统。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "计算机系统的硬件系统与软件系统二分",
+      "系统软件、操作系统与应用软件的层级",
+      "网络操作系统对普通操作系统功能的继承与扩展",
+      "传统服务器型NOS与现代网络设备NOS的语境差异",
+      "通用操作系统加服务器角色的部署口径",
+      "内核、驱动、系统服务和用户应用的边界",
+      "客户机或服务器请求与响应路径",
+      "共享文件、文件系统和物理存储的关系",
+      "共享打印、打印队列、驱动与打印机的关系",
+      "通信服务、网络协议栈和应用客户端的关系",
+      "中央处理器执行操作系统而非等同操作系统",
+      "显示器硬件、显示驱动和图形界面的区别"
+    ],
+    "commonPitfalls": [
+      "看到“网络”就把网络操作系统当成网络应用。网络只是操作系统的运行环境和扩展职责，教材定义仍明确写“操作系统软件”。",
+      "认为现代服务器通常使用Linux或Windows，因此“网络操作系统”概念已经失效。工程命名会转向服务器操作系统或通用OS加角色，但这不改变传统分类和题目中的上位归属。",
+      "把传统服务器型NOS与交换机NOS当成完全相同的实现。两者服务对象和功能侧重点不同，正确共同点是都属于操作系统软件。",
+      "因文件、打印或邮件服务常运行在用户态，就认为它们与操作系统无关。服务进程仍依赖内核调度、文件系统、网络栈、驱动和权限控制。",
+      "把硬件系统理解成包含一切计算机内容。完整计算机系统才包含硬件与软件，硬件系统只是物理部件一侧，不能包含操作系统软件。",
+      "把CPU称为计算机“大脑”后误选B。比喻只说明其运算和控制地位，CPU仍是执行操作系统指令的硬件。",
+      "把显示器画面的图形界面当作显示器本身。图形界面和显示驱动是软件，显示面板及控制电路构成的显示器是输出硬件。",
+      "把网络服务列表当成网络操作系统的完整定义。网络操作系统还必须保留基本资源管理、进程、内存、文件和设备能力。",
+      "认为“子类”标签必须互斥。操作系统可同时具备多用户、网络、服务器、嵌入式或实时等多个属性，分类维度可能重叠。",
+      "只背C而不做层级检查。稳定方法是先画硬件和软件两支，再沿软件系统、系统软件、操作系统走到网络操作系统。"
+    ],
+    "memoryAid": "先画一棵树：计算机系统分硬件、软件；硬件里有CPU和显示器，软件里的系统软件包含操作系统，操作系统再包含网络操作系统这一类型或部署形态。记忆句：硬件是实体，操作系统是软件；网络操作系统仍是操作系统。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q011-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "该官方通知只证明人工智能训练师竞赛及附件发布事实；公开页面没有第011题原题、原始500题文件或逐题答案，只作题库来源线索，不能支持答案C。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第011题逐题来源仍缺可核验原始题库工件",
+        "历史答案C必须由独立专业资料复核"
+      ]
+    },
+    {
+      "evidenceId": "q011-evidence-01",
+      "sourceId": "tup-uos-textbook-preview-104517",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/104517-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "1.1.1 操作系统的定义"
+      },
+      "excerpt": "操作系统(operating system,OS)是管理计算机硬件与软件资源的计算机程序。",
+      "excerptSha256": "sha256:453a6e94544fb71899872789e1059645d0a62cc20b684220609d02f52839c574",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "出版社样章用于建立操作系统的上位定义和软件属性；摘录按物理第2页（印刷页4）可见排版保留operating system英文词间空格，不采用PDF文本抽取时的连写结果；不凭该句单独断言网络操作系统的网络服务范围，也不把样章当作当前竞赛题库原始文件。",
+      "supportsClaims": [
+        "操作系统是计算机程序",
+        "操作系统管理计算机硬件与软件资源",
+        "判断C必须先满足操作系统上位定义"
+      ]
+    },
+    {
+      "evidenceId": "q011-evidence-02",
+      "sourceId": "tup-network-lan-textbook-preview-028210",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/028210-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "4.1 网络操作系统概述"
+      },
+      "excerpt": "网络操作系统(Network Operating System)是指能使网络上各个计算机方便而有效地共享网络资源，为用户提供所需的各种服务的操作系统软件。",
+      "excerptSha256": "sha256:d38575aff8bc56e4d41c85c2cb06090e4ca36d4ddd2bea9eef1b7a067d48f9f4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "该教材定义直接证明传统网络操作系统属于操作系统软件，并支持网络资源共享和服务角色；教材年代较早，具体产品示例不作为当前部署建议。",
+      "supportsClaims": [
+        "网络操作系统属于操作系统软件",
+        "网络操作系统支持联网计算机共享网络资源",
+        "网络操作系统向网络用户提供服务"
+      ]
+    },
+    {
+      "evidenceId": "q011-evidence-03",
+      "sourceId": "tup-software-designer-tutorial-preview-060347",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/060347-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "3.1.3 操作系统的发展及分类；网络操作系统"
+      },
+      "excerpt": "提供电子邮件、文件传输、共享硬盘和打印机等服务。",
+      "excerptSha256": "sha256:d775c655c293313ac571963e39ec15b693a2ef923c5a1e087bed1374a9cf82ee",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "软考指定教材段落用于核对传统网络操作系统的文件、打印和通信服务，不表示每个服务都必须由内核态代码直接实现，也不把列举视为穷尽清单。",
+      "supportsClaims": [
+        "网络操作系统提供文件传输服务",
+        "网络操作系统支持共享硬盘和打印机",
+        "网络操作系统可提供电子邮件等通信服务"
+      ]
+    },
+    {
+      "evidenceId": "q011-evidence-04",
+      "sourceId": "tup-computer-introduction-preview-107807",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107807-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "3.2.1 操作系统的形成和发展；现代操作系统"
+      },
+      "excerpt": "网络操作系统旨在通过提供网络服务和协议的支持来使得多台计算机能够相互通信和共享资源。",
+      "excerptSha256": "sha256:6fe91b05c1036ad55c4641ed30bbc9d7d4d28898517c5ca69ec57e89e47998d2",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "2025年教材用于确认当前教学口径仍把网络服务、协议、通信和资源共享视为网络操作系统能力；只采用该稳定概念，不沿用同页其他可能存在争议的分布式系统举例。",
+      "supportsClaims": [
+        "网络操作系统通过网络服务和协议支持联网",
+        "多台计算机可在网络操作系统支持下通信",
+        "网络操作系统支持资源共享"
+      ]
+    },
+    {
+      "evidenceId": "q011-evidence-05",
+      "sourceId": "cisco-nexus-dashboard-network-operating-system-glossary",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-421/managing-your-fabric-software.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Terminology; Network Operating System"
+      },
+      "excerpt": "A specialized operating system designed for a network device such as a router, switch or firewall.",
+      "excerptSha256": "sha256:446d95bca955fcd794b6dd014059a0ef39e32a51d616ede3c94c5a86996455b8",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "Cisco当前产品文档用于说明现代网络设备语境中的NOS仍是专用操作系统；不把Cisco产品实现外推为传统服务器型NOS或所有厂商设备的唯一架构。",
+      "supportsClaims": [
+        "现代NOS可指网络设备的专用操作系统",
+        "路由器、交换机和防火墙可以运行NOS",
+        "现代用法仍明确属于operating system"
+      ]
+    },
+    {
+      "evidenceId": "q011-evidence-06",
+      "sourceId": "tup-university-computer-basics-095945",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095945-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "第3章 计算机系统组成"
+      },
+      "excerpt": "硬件系统主要由中央处理器、存储器、输入输出控制系统和各种输入输出设备等功能部件组成。",
+      "excerptSha256": "sha256:4d949136ade8f46718c00c15af47fe33d647dacd5565750e01654f6c4701e6f9",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "教材句子用于确认A是硬件总类且B中央处理器位于该硬件系统中；不依据旧版接口或处理器示例推断现代CPU架构细节。",
+      "supportsClaims": [
+        "中央处理器是硬件系统的组成部件",
+        "A硬件系统与操作系统类别不同",
+        "B中央处理器属于硬件而非操作系统"
+      ]
+    },
+    {
+      "evidenceId": "q011-evidence-07",
+      "sourceId": "tup-computer-basics-second-edition-062916",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 18,
+        "sectionTitle": "输出设备"
+      },
+      "excerpt": "微型计算机常见的输出设备有显示器、打印机、绘图机和声音输出设备等。",
+      "excerptSha256": "sha256:c9958de4c80348c0fa372c8052b296eb78cadf0b2ba1eb34904312029936d422",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:50:21.080+08:00",
+      "usageBoundary": "教材只用于确认D显示器的输出设备属性；不否认显示器需要显示驱动和图形软件配合，也不把显示驱动等同于显示器本体。",
+      "supportsClaims": [
+        "显示器属于常见输出设备",
+        "D是物理输出硬件",
+        "显示器本体不属于操作系统"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "计算机系统的硬件与软件层级树",
+        "teachingPurpose": "先建立硬件系统和软件系统的上位分叉，再沿系统软件、操作系统走到网络操作系统，形成稳定的分类路径。",
+        "visualElement": "板书左侧从计算机系统分成硬件系统和软件系统；硬件支画CPU、内存、键盘、存储和显示器，软件支分系统软件与应用软件，系统软件下依次框出操作系统和高亮网络操作系统C。"
+      },
+      {
+        "concept": "网络操作系统对基础操作系统功能的继承",
+        "teachingPurpose": "说明网络操作系统不是独立应用，而是保留进程、内存、设备和文件管理的操作系统环境。",
+        "visualElement": "软件层级树中的操作系统框内列出进程管理、内存管理、设备管理和文件管理，再由向下箭头进入网络操作系统C，并标上位类与子类或部署形态。"
+      },
+      {
+        "concept": "客户端到服务器的请求与返回",
+        "teachingPurpose": "把网络资源共享还原成有方向的请求、认证、排队、协调和响应过程。",
+        "visualElement": "中央三台客户端经网络云连接服务器，蓝色箭头表示读写、打印和通信请求，绿色虚线箭头表示数据、结果或响应返回，服务器侧注明认证、排队和协调。"
+      },
+      {
+        "concept": "内核与系统服务的分层",
+        "teachingPurpose": "避免把所有文件、打印和通信服务错误地画成内核代码，同时说明它们共同构成网络操作系统环境。",
+        "visualElement": "服务器机柜上层明确分成内核核心和系统服务，内核列进程、内存、设备驱动，系统服务列认证权限、资源管理、队列调度和协议栈，下层另画CPU、内存、存储与设备等物理硬件。"
+      },
+      {
+        "concept": "共享文件服务",
+        "teachingPurpose": "展示远程文件请求经权限控制访问目录和共享存储，而不是只写“文件服务”四个字。",
+        "visualElement": "服务器右侧共享文件框画目录树、项目A和项目B、权限锁及共享磁盘，通过服务箭头与服务器环境相连。"
+      },
+      {
+        "concept": "共享打印和队列",
+        "teachingPurpose": "说明多用户共享一台打印机需要打印队列和任务调度，区分打印服务软件与打印机硬件。",
+        "visualElement": "共享打印框画J1、J2、J3打印队列，箭头流向网络打印机并标打印完成。"
+      },
+      {
+        "concept": "通信服务",
+        "teachingPurpose": "展示网络操作系统支持报文发送、接收和双向通信。",
+        "visualElement": "通信服务框画两台计算机和双向报文箭头，分别标发送报文与接收报文。"
+      },
+      {
+        "concept": "传统服务器NOS与现代设备NOS的语境差异",
+        "teachingPurpose": "解释现代资料为什么可能把NOS用于路由器或交换机，同时保持两种口径的共同上位类别。",
+        "visualElement": "右上NOS两种常见语境分成传统教材或服务器口径与现代网络设备口径，前者画服务器和客户端，后者画路由器、交换机与防火墙，两支最终合流到共同点都是操作系统软件。"
+      },
+      {
+        "concept": "A至D选项映射和答案审计",
+        "teachingPurpose": "把硬件总类、核心硬件、操作系统软件和输出硬件同层比较，并保留历史答案的独立核验链。",
+        "visualElement": "右侧四卡将A标硬件总类、B标核心硬件、C高亮为操作系统软件和本题答案、D标输出硬件；底部剪贴板写历史答案C、独立核对C、计分答案C并盖确认无需纠错印章。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/kj/107807-01.html",
+          "decision": "rejected",
+          "reason": "清华大学出版社书目页提供官方课件入口，但该入口重定向到教材资源平台，当前公开路径没有可直接核验并合法截取的单张课件；因此不能把未实际取得的课件伪装为视觉来源。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/028210-01.pdf",
+          "decision": "rejected",
+          "reason": "物理第1、2页已用Poppler渲染并逐页目视核对，定义、文件、打印、目录和报文服务内容权威完整，但页面是长段落与项目符号，没有软件或硬件层级树、客户端请求与返回机制、现代设备NOS或A至D映射。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/060347-01.pdf",
+          "decision": "rejected",
+          "reason": "物理第4页已渲染查看，软考教材把网络操作系统列入操作系统分类并给出网络通信、共享硬盘、打印和文件传输等功能，但仍是纯文字页，无法独立承担层级、服务机制和四项区别的图解。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107807-01.pdf",
+          "decision": "rejected",
+          "reason": "2025年教材物理第9页已渲染查看，能够提供当前教学口径的网络资源管理、通信、共享和协议说明，但页面没有可直接复用的示意图，且不能展示传统服务器口径与现代网络设备口径的并列关系。"
+        },
+        {
+          "sourceUrl": "https://www.cisco.com/c/en/us/td/docs/dcn/nd/4x/articles-421/managing-your-fabric-software.html",
+          "decision": "rejected",
+          "reason": "Cisco当前文档的Terminology表能权威定义现代设备NOS并列举路由器、交换机和防火墙，但它是产品文档文字表格，没有传统文件或打印服务、计算机系统分类树或题目四选项。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095945-01.pdf",
+          "decision": "rejected",
+          "reason": "教材样章含硬件软件组成图和系统层次图，可支持A、B、D的上位判据，但没有网络操作系统节点、文件或打印或通信服务，也没有传统与现代NOS语境比较，直接采用会留下本题核心教学缺口。"
+        }
+      ],
+      "rejectionSummary": "已优先检查出版社公开课件入口、三套教材样章和Cisco当前官方文档。合法来源分别覆盖操作系统分类、网络资源共享、文件打印通信服务、硬件层次和现代设备NOS，但没有一张可直接复用的图同时呈现计算机系统到网络操作系统的完整层级树、客户端请求与返回、内核和系统服务分层、三类网络服务机制、两种NOS语境及A至D映射，因此生成无品牌专用板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q011/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q011/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:88664e151218a6841fdaa59c03eba75fa86b77aac879c3cebfadf741ecdc9ec0",
+      "requiredStructures": [
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q011-teaching.webp",
+    "publishedWebpSha256": "sha256:9f858854b49a6a3dcc3d56d72f25a6d194ab988caffb5d43bcf64a946dc4f315",
+    "instructionalSummary": "板书左侧从计算机系统分出硬件系统和软件系统，硬件支放入CPU、内存、键盘、存储和显示器，软件支沿系统软件、操作系统走到高亮的网络操作系统C，并标明上位类与子类或部署形态。中央三台客户端经网络向服务器发起读写、打印和通信请求，服务器内把内核核心与系统服务分开，再连到共享文件目录与权限锁、J1至J3打印队列和双向报文通信，绿色虚线表示数据或结果返回。右上把传统教材或服务器NOS和现代路由器、交换机、防火墙设备NOS并列后汇入“都是操作系统软件”；右侧四卡将A标硬件总类、B标核心硬件、C标操作系统软件和本题答案、D标输出硬件。底部C、C、C审计链和硬件承载、操作系统管理、网络操作系统扩展共享通信的记忆模型完成收束。源PNG与发布WebP均以1672×941原始分辨率实际查看，层级箭头、请求返回、服务机制、两种语境和选项高亮语义一致。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按不可变题干“下面属于操作系统的是（ ）。”、A硬件系统、B中央处理器、C网络操作系统、D显示器及sourceAnswer=C，使用仓库computeInputContentHash复算得到sha256:3884a5e39fb8f689f0cccc23bb75c31d702f5e5af4b0232329212aa4bbcb07ba，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、八条正式证据、提示词、源PNG、发布WebP和本复核文档均固定为第011题，正式目录为q011，图片文件名也使用ai-trainer-q011。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q011-network-operating-system-classification与复核者身份reviewer:q011-nos-layer-independent-20260714不同。复核者先只通过指定盲题入口读取题干和选项，独立按操作系统软件层级、传统服务器型NOS和现代网络设备NOS口径检索后封存C、high置信度且无歧义，随后才读取作者分析、原答案、来源目录和视觉资产。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A是包含CPU、存储和输入输出设备的硬件总类，B是执行指令的核心硬件，C是操作系统软件的类型或部署形态，D是输出硬件；每项均有判断、层级理由和与操作系统软件的边界，没有遗漏或选项错位。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "专业术语覆盖计算机系统、硬件系统、软件系统、系统软件、操作系统、网络操作系统、中央处理器、显示器或输出设备、客户端与服务器、文件服务、打印服务与打印队列、通信服务、网络协议栈、内核与系统服务、用户态与内核态、访问控制、设备驱动、传统服务器型NOS和现代网络设备NOS；各术语均给出定义、机制、适用边界及关联知识点。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条证据均包含稳定evidenceId、目录sourceId、HTTPS地址、页码或网页章节、短摘录、excerptSha256、检索时间、用途边界和支持主张；8/8摘录哈希复算一致。六份清华大学出版社PDF均已从目录artifactUrl重新下载，均返回application/pdf且文件头为%PDF，实算SHA-256依次为104517 sha256:8d78f53c488392090de2b28cafecbeded26aac061d3b8ed8c40b3d6c40fd3e68、028210 sha256:d01ca0751dff291866b5b51c513323583c0c8183fb0eccbb6526939c81ddd3f8、060347 sha256:429a24b663c1eeae25087b6770283bcd08e48ed9b2a0ac6e8265dde555be74b8、107807 sha256:4842cbc66ae029c55ac95489b9432719d1afcf56592ec8c8ada9e9fb6bcbdfe8、095945 sha256:377096369ca0f71ee7eedef09dedb730307ff2e65c516e21d7422afb799aa662、062916 sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9，与来源目录全部一致。修订后再次独立下载104517样章并渲染物理第2页，目视确认印刷页4可见字面为operating system；新摘录sha256:453a6e94544fb71899872789e1059645d0a62cc20b684220609d02f52839c574复算一致，usageBoundary准确说明页面可见空格和PDF抽取层连写的差异，旧连写字符串及旧摘录哈希在analysis.json中均无残留。Cisco官方术语表也可实时访问。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "出版社教材直接把操作系统定义为管理硬件和软件资源的计算机程序，并把网络操作系统定义为支持联网计算机共享资源、向用户提供服务的“操作系统软件”；软考指定教材和2025年教材交叉支持文件传输、共享硬盘、共享打印、网络通信、协议与资源共享。Cisco当前官方术语表把现代NOS定义为面向路由器、交换机或防火墙的专用操作系统。另两份教材分别确认CPU属于硬件系统、显示器属于输出设备，因此证据从上位定义、传统口径、现代口径和三项排除共同支持C。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "九项conceptBindings均能在板书中定位：计算机系统的硬件或软件分叉、系统软件到操作系统再到网络操作系统C的层级链、操作系统基础功能继承、客户端请求与返回、内核和系统服务分层、共享文件与权限、J1至J3打印队列、双向通信服务、传统服务器NOS与现代设备NOS两种语境、A至D映射及C到C到C答案审计。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在且可正常解码。PNG与WebP实测均为1672×941、RGB三通道，画幅约16:9且尺寸一致；PNG实算sha256:88664e151218a6841fdaa59c03eba75fa86b77aac879c3cebfadf741ecdc9ec0，WebP实算sha256:9f858854b49a6a3dcc3d56d72f25a6d194ab988caffb5d43bcf64a946dc4f315，均与作者声明一致；提示词实算sha256:453a51b75c27dcfce4941d43efa47dc92c85425951d12d71ed8c2a50c0fca5c5。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按原始分辨率实际查看，内容一致、中文清晰且无乱码。左侧层级树把CPU、内存、键盘、存储和显示器放在硬件支，把网络操作系统C放在软件系统或系统软件或操作系统路径；中央用蓝色请求、绿色返回和认证或排队或协调过程连接客户端、服务器、共享文件、打印队列及通信服务，并明确系统服务不等同于内核；右上两种NOS口径都汇入操作系统软件，右侧A至D卡与底部C到C到C审计准确，没有反转层级、服务方向或答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入sourceAnswer、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、逐项分析、推理结论、记忆模型、板书高亮和本复核gradingAnswer均为C。A始终是硬件总类、B始终是核心硬件、D始终是输出硬件，传统与现代NOS两种语境都没有把C降为应用软件或硬件。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为C，reason为null且evidenceIds为空。独立盲答和八条正式证据均支持历史答案C，符合无需修正但保留历史答案链的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本、公开HTTPS来源或受限仓库相对路径，未发现HTML脚本、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或可执行注入；教学图无品牌徽标、二维码和危险操作引导。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:13cfc49933f65ec77710b0aa4ad23444f411e34a126fd6348f32423a95e6c3d6",
+    "independentAnswerContentHash": "sha256:b1da248538b2fac8ee3964137561eac87d136ccfec76a8c60089ebae3d350ea3",
+    "reviewContentHash": "sha256:66fb75ba615fd05aabb35805adb316f4b5986528e83d532e7c1a551fc561f665",
+    "reviewedContentHash": "sha256:13cfc49933f65ec77710b0aa4ad23444f411e34a126fd6348f32423a95e6c3d6",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T08:27:46.0000000+08:00"
+}

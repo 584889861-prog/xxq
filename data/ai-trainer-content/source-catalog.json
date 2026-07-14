@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-14T07:50:21.080+08:00",
+  "generatedAt": "2026-07-14T10:24:48.167+08:00",
   "sources": [
     {
       "sourceId": "shenzhen-2026-theory-question-bank-500",
@@ -2662,13 +2662,13 @@
       "mediaType": "application/pdf",
       "artifactSha256": "sha256:af6348d1243e342c7a4ffc5edad0eafedb14ca81f570b9f6ada9f5256793d5cc",
       "localRelativePath": null,
-      "contentScope": "第1章操作系统公开样章，物理第6至12页定义用户界面是计算机系统与用户进行人机交互和信息交换的场所，并区分图形用户界面、命令行用户界面和程序用户界面及系统调用。",
+      "contentScope": "第1章操作系统公开样章：PDF物理页1（书内印刷页6）定义用户界面是计算机系统与用户进行人机交互和信息交换的场所，并区分图形用户界面、命令行用户界面和程序用户界面；PDF物理页7（书内印刷页12）说明程序用户界面及系统调用。",
       "questionBankRelationship": "用于第010题直接确认操作系统提供的用户界面承担双向交互与信息交换，并区分用户直接使用的图形或命令行界面和程序经系统调用请求服务的入口；不是当前题库的原始答案文件。",
-      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、物理页码和必要短摘录；教材图只作候选图核验，因缺少完整双向反馈链和四选项映射而不作为发布图。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、PDF物理页1和7（对应书内印刷页6和12）及必要短摘录；教材图只作候选图核验，因缺少完整双向反馈链和四选项映射而不作为发布图。",
       "verification": {
-        "method": "从出版社HTTPS地址下载样章并计算SHA-256，渲染并人工核对物理第6、7、11、12页的用户界面定义、界面类型和系统调用说明。",
-        "checkedAt": "2026-07-14T07:37:38.263+08:00",
-        "reason": "教材原文直接使用“人机交互及信息交换”，并说明用户提交请求、系统返回资源和服务，可作为确认B的首要证据。"
+        "method": "从出版社HTTPS地址下载样章并计算SHA-256，确认文件共7个PDF物理页；按PDF页序逐页提取并人工核对PDF物理页1和7，页面可见的书内印刷页码分别为6和12。",
+        "checkedAt": "2026-07-14T08:36:09.214+08:00",
+        "reason": "PDF物理页1对应书内印刷页6，原文直接使用“人机交互及信息交换”；PDF物理页7对应书内印刷页12，说明GUI、CLI直接交互和程序经接口请求服务，可共同确认B并避免混淆两种页码。"
       }
     },
     {
@@ -2687,13 +2687,13 @@
       "mediaType": "application/pdf",
       "artifactSha256": "sha256:78e80a5cbce6df54d9acb7036656ae56df7667ab5c2c961508079c39420b994f",
       "localRelativePath": null,
-      "contentScope": "第5章进程公开样章，物理第137页把多任务并发执行置于进程数据结构、任务调度、监控和管理语境。",
+      "contentScope": "第5章进程公开样章，PDF物理页2（书内印刷页137）把多任务并发执行置于进程数据结构、任务调度、监控和管理语境。",
       "questionBankRelationship": "用于第010题说明并发或并行属于进程与任务执行管理层，不是用户界面所表达的用户与系统关系；不把特定教材的并发措辞外推为全部并行实现。",
-      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、物理页码和必要短摘录；不复制整章，不以并发概念替代并行概念，仅用于排除A的层级错配。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、PDF物理页2（对应书内印刷页137）和必要短摘录；不复制整章，不以并发概念替代并行概念，仅用于排除A的层级错配。",
       "verification": {
-        "method": "从出版社HTTPS地址下载样章并计算SHA-256，渲染并人工核对物理第137页关于并发执行、进程和任务调度的段落。",
-        "checkedAt": "2026-07-14T07:37:38.263+08:00",
-        "reason": "该教材把同时执行多个任务归入进程管理，可以与用户界面的交互含义形成清晰分层。"
+        "method": "从出版社HTTPS地址下载样章并计算SHA-256，确认文件共39个PDF物理页；按PDF页序提取并人工核对PDF物理页2，页面可见书内印刷页码137及并发执行、进程和任务调度段落。",
+        "checkedAt": "2026-07-14T08:36:09.214+08:00",
+        "reason": "PDF物理页2对应书内印刷页137；该页把同时执行多个任务归入进程管理，可与用户界面的交互含义形成清晰分层，并避免把书内印刷页137误称为PDF物理页。"
       }
     },
     {
@@ -2819,6 +2819,581 @@
         "method": "直接访问Cisco官方文档，定位Terminology表并核对Network Operating System、NOS及网络设备范围的定义。",
         "checkedAt": "2026-07-14T07:50:21.080+08:00",
         "reason": "该当前厂商文档揭示NOS在现代网络工程中的专用设备口径，同时定义首词即specialized operating system，不会改变C的上位归属。"
+      }
+    },
+    {
+      "sourceId": "tup-database-systems-engineer-tutorial-preview-053667",
+      "title": "数据库系统工程师教程（第2版）第3章样章",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/053667-01.pdf",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/053667-01.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T08:49:21.718+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:8f4280a2159cd8864d9fab8e197d8149643c37c4cd5c499a1e5b99de8699f5dd",
+      "localRelativePath": null,
+      "contentScope": "《数据库系统工程师教程（第2版）》第3章公开样章，PDF物理第55页（书内印刷第162页）的网络操作系统段落列出文件、打印、通信和数据库等增值服务。",
+      "questionBankRelationship": "用于第013题直接确认A文件服务、B打印服务和C通信服务都属于传统教材网络操作系统服务清单；不是当前竞赛原题文件，也不证明历史答案来源。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、PDF物理第55页（对应书内印刷第162页）和必要短摘录；服务可能由内核与用户态系统进程共同实现，不把列举解释为每项均由内核直接提供。",
+      "verification": {
+        "method": "从出版社HTTPS地址实际下载65个物理页的样章并计算SHA-256，使用PyMuPDF渲染物理第55页，目视核对书内印刷页162及文件、打印、通信和数据库服务原文。",
+        "checkedAt": "2026-07-14T08:49:21.718+08:00",
+        "reason": "同一教材句子直接覆盖A、B、C三项，可避免用三个间接来源拼接服务清单，并明确区分PDF物理页与书内印刷页。"
+      }
+    },
+    {
+      "sourceId": "tup-computer-basics-textbook-preview-078838",
+      "title": "大学计算机教材样章",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/078838-01.pdf",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/078838-01.pdf",
+      "publicationDate": "2018-08-01",
+      "retrievedAt": "2026-07-14T08:49:21.718+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:723b5f432d776710a25fa605896359f2b9f3888769e5fca5bf2e25d3e96b2935",
+      "localRelativePath": null,
+      "contentScope": "大学计算机公开教材样章，PDF物理第37页（书内印刷第29页）的计算机软件系统部分把办公自动化软件Office系列列为实现特定功能的应用软件包示例。",
+      "questionBankRelationship": "用于第013题确认D办公自动化位于应用软件层，并与A、B、C系统级网络服务形成分层对照；不是当前题库原始答案文件。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、PDF物理第37页（对应书内印刷第29页）和必要短摘录；Office只作教材中的应用软件例子，不把产品示例外推为全部办公自动化实现。",
+      "verification": {
+        "method": "从出版社HTTPS地址实际下载50个物理页的样章并计算SHA-256，使用PyMuPDF渲染物理第37页，目视核对书内印刷页29、软件分类表和办公自动化软件原文；出版日期按样章CIP页核对。",
+        "checkedAt": "2026-07-14T08:49:21.718+08:00",
+        "reason": "教材把办公自动化软件明确归入应用软件包，可直接支持D的层级判断，而不依赖产品部署位置。"
+      }
+    },
+    {
+      "sourceId": "microsoft-windows-server-overview-2025",
+      "title": "What is Windows Server?",
+      "publisher": "Microsoft Learn",
+      "sourceType": "official-technical-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://learn.microsoft.com/en-us/windows-server/get-started/overview",
+      "artifactUrl": null,
+      "publicationDate": "2025-08-01",
+      "retrievedAt": "2026-07-14T08:49:21.718+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "Microsoft Learn的Windows Server概览，说明企业服务器平台能够在本地、混合和云环境中运行并保护应用、服务和工作负载，并作为文件服务器、Web应用等工作负载的基础。",
+      "questionBankRelationship": "用于第013题校准现代服务器平台可以承载OA等应用但不等于操作系统直接提供OA业务功能的边界；只作交叉验证，不单独裁定传统教材答案。",
+      "authorizationOrUseBoundary": "仅引用Microsoft Learn公开页面中少于25个英文单词的必要定义片段，并明确把“承载应用不等于直接提供应用”标为基于官方平台描述作出的分层推论；不复制页面，不宣称Windows Server自带特定OA产品。",
+      "verification": {
+        "method": "直接访问Microsoft Learn页面，核对What is Windows Server标题段、页面更新时间和应用、服务、工作负载的运行平台措辞。",
+        "checkedAt": "2026-07-14T08:49:21.718+08:00",
+        "reason": "当前官方平台文档能解释现代服务器确实可以运行上层应用，同时不会推翻教材中系统服务与办公应用的职责分层。"
+      }
+    },
+    {
+      "sourceId": "tup-in-depth-computer-networks-preview-093421",
+      "title": "深入浅出计算机网络（微课视频版）教材样章",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/bookscenter/book_09342101.html",
+      "artifactUrl": "https://www.tup.com.cn/upload/books/yz/093421-01.pdf",
+      "publicationDate": "2022-08-01",
+      "retrievedAt": "2026-07-14T08:12:23.000+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:482633fb4dc8c7504770e9e8dbc5d5108c58c1a34e91302e254c2de1d5d37f46",
+      "localRelativePath": null,
+      "contentScope": "第1章公开样章：PDF物理页16（书内印刷页16）列出速率、带宽、吞吐量、时延、时延带宽积、往返时间、利用率和丢包率并定义速率；PDF物理页18（印刷页18）区分带宽与吞吐量；PDF物理页20（印刷页20）给出发送时延公式。",
+      "questionBankRelationship": "用于第012题确认B速率是基础教材明确列出的常用网络性能指标，并区分带宽上限、实际吞吐量和时延；不是当前题库原始答案文件，也不把教材清单外推为所有专项监测指标的穷尽集合。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、PDF物理页16、18、20与对应书内印刷页及必要短摘录；教材原页只作合法候选图核验，不复制整章或冒充题库原图。",
+      "verification": {
+        "method": "从出版社HTTPS样章地址实际下载47个PDF物理页的文件并计算SHA-256，使用文本提取和页面渲染逐页核对物理页16、18、20的书内页码、指标清单、速率或带宽或吞吐量定义和发送时延公式；图书信息页核对书名、作者、ISBN和出版日期。",
+        "checkedAt": "2026-07-14T09:12:51.421+08:00",
+        "reason": "教材原文直接把速率列入常用网络性能指标并定义为每秒传送多少比特，可确认B的教材意图；相邻页面能防止把带宽、吞吐量和流量总量混为一谈。"
+      }
+    },
+    {
+      "sourceId": "ietf-rfc9439-network-performance-metrics",
+      "title": "RFC 9439: Application-Layer Traffic Optimization (ALTO) Performance Cost Metrics",
+      "publisher": "Internet Engineering Task Force（IETF）/ RFC Editor",
+      "sourceType": "official-standards-document",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.rfc-editor.org/rfc/rfc9439.html",
+      "artifactUrl": null,
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T08:48:00.000+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "IETF Standards Track文档定义ALTO网络性能代价度量，表1覆盖单向或往返时延、时延变化、丢包率、剩余或可用带宽、TCP吞吐量和跳数，并说明包级与带宽或吞吐量两类。",
+      "questionBankRelationship": "用于第012题交叉核对网络性能度量的标准化维度，支持区分速率或带宽或吞吐量、时延和丢包；不是基础教材选项表，也不单独裁定中文裸词“流量”。",
+      "authorizationOrUseBoundary": "仅引用RFC Editor公开HTML中的稳定章节定位和少于25个英文单词的必要指标名称，不复制RFC正文；保留ALTO应用层流量优化的协议语境，不把代价度量外推为所有课程的固定清单。",
+      "verification": {
+        "method": "直接访问RFC Editor官方HTML，核对Standards Track状态、Table 1的八个度量名称以及第3节对指标名称、描述、单位、测量点和上下文的说明。",
+        "checkedAt": "2026-07-14T09:12:51.421+08:00",
+        "reason": "该IETF标准把时延、时延变化、丢包率、带宽和吞吐量明确归入网络性能度量，可用于校准基础教材之外的标准语境。"
+      }
+    },
+    {
+      "sourceId": "ietf-rfc8868-congestion-control-evaluation-metrics",
+      "title": "RFC 8868: Evaluating Congestion Control for Interactive Real-Time Media",
+      "publisher": "Internet Engineering Task Force（IETF）/ RFC Editor",
+      "sourceType": "official-technical-document",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.rfc-editor.org/rfc/rfc8868.html",
+      "artifactUrl": null,
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T08:48:00.000+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "IETF信息类RFC给出交互式实时媒体拥塞控制算法的性能评估方法，第3节把发送或接收速率、goodput、发送或接收包数、发送或接收字节数、分组时延和丢失或丢弃包数列为metrics。",
+      "questionBankRelationship": "用于第012题证明在合法专项性能评估中，C流量若指时间窗内的字节数或包数可以作为指标，从而暴露未限定语境的单选不唯一；不是用来否定B速率。",
+      "authorizationOrUseBoundary": "仅引用RFC Editor公开HTML中少于25个英文单词的必要指标条目，不复制完整列表上下文；明确保留拥塞控制实验语境，不把专项评估命名冒充基础教材默认术语。",
+      "verification": {
+        "method": "直接访问RFC Editor官方HTML，核对第3节Metrics的packet logs前提和发送或接收速率、包数、字节数、时延、丢包等条目，并核对文档为Informational RFC。",
+        "checkedAt": "2026-07-14T09:12:51.421+08:00",
+        "reason": "官方评估指南明确把Bytes sent和Bytes received列为metrics，足以证明C在题干未排除的专项语境中存在可辩护解释。"
+      }
+    },
+    {
+      "sourceId": "ietf-rfc6390-performance-metric-guidelines",
+      "title": "RFC 6390: Guidelines for Considering New Performance Metric Development",
+      "publisher": "Internet Engineering Task Force（IETF）/ RFC Editor",
+      "sourceType": "official-best-current-practice",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.rfc-editor.org/rfc/rfc6390.html",
+      "artifactUrl": null,
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T08:48:00.000+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "IETF Best Current Practice规定性能指标定义需要说明指标名称、描述、测量或计算方法、单位、测量点和测量时间，并要求规范部分定义指标是什么以及如何测量或计算。",
+      "questionBankRelationship": "用于第012题审计A传输质量、C流量和D通道数是否具有足够精确的测量语境，并支持因题干未给单位、方法、测量点或时间窗而暂停唯一计分；不是选项答案表。",
+      "authorizationOrUseBoundary": "仅引用RFC Editor公开HTML中少于25个英文单词的规范性短句及章节定位，不复制完整RFC；用于指标定义方法论，不把模板要求误作某本中文教材的唯一术语集合。",
+      "verification": {
+        "method": "直接访问RFC Editor官方HTML，核对第5.4.1至5.4.2节的规范要求以及单位、测量点和测量时间条目，并确认该文档为Best Current Practice。",
+        "checkedAt": "2026-07-14T09:12:51.421+08:00",
+        "reason": "该BCP明确要求指标定义可测量、可计算且具单位和时间边界，能直接解释裸词“流量”与“传输质量”为何需要题干进一步限定。"
+      }
+    },
+    {
+      "sourceId": "itu-t-g826-error-performance-parameters",
+      "title": "ITU-T G.826: End-to-end error performance parameters and objectives for international, constant bit-rate digital paths and connections",
+      "publisher": "International Telecommunication Union（ITU-T）",
+      "sourceType": "international-organization-recommendation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.826-200212-I%21%21PDF-E&lang=s&type=items",
+      "artifactUrl": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.826-200212-I%21%21PDF-E&lang=s&type=items",
+      "publicationDate": "2002-12-14",
+      "retrievedAt": "2026-07-14T08:45:00.000+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:2f735edefd9e18ba4d81f54c3f6d71fc48a8877969713c1a8ad4d0a09821160c",
+      "localRelativePath": null,
+      "contentScope": "ITU-T数字路径和连接错误性能建议，PDF物理页13定义ESR、SESR和BBER等错误性能参数，物理页29（书内印刷页23）说明BER用于描述数字传输性能并称其为错误性能参数。",
+      "questionBankRelationship": "用于第012题说明A传输质量需要落到BER、错误秒比率等明确可测参数，而不能把总括词无条件当作单一原子指标；不是普通计算机网络课程的完整指标清单。",
+      "authorizationOrUseBoundary": "仅引用ITU官方PDF的实际下载哈希、PDF物理页13和29及必要短摘录；保留国际恒定比特率数字路径或连接的适用范围，不把电信错误性能目标外推到所有网络业务。",
+      "verification": {
+        "method": "从ITU官方HTTPS地址实际下载34个PDF物理页的文件并计算SHA-256，使用文本提取逐页核对物理页13的错误性能参数和物理页29的传输质量或BER段落，并核对批准日期。",
+        "checkedAt": "2026-07-14T09:12:51.421+08:00",
+        "reason": "ITU-T原文把BER称为已知的错误性能参数，证明传输质量可以且应当通过具体比率操作化，支持A的上位概念边界。"
+      }
+    },
+    {
+      "sourceId": "itu-t-g695-cwdm-channel-parameter",
+      "title": "ITU-T G.695 (05/2025): Optical interfaces for coarse wavelength division multiplexing applications",
+      "publisher": "International Telecommunication Union（ITU-T）",
+      "sourceType": "international-organization-recommendation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.itu.int/epublications/publication/itu-t-g-695-2025-05-optical-interfaces-for-coarse-wavelength-division-multiplexing-applications",
+      "artifactUrl": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.695-202505-I%21%21PDF-E&lang=e&type=items",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T08:45:00.000+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:38c06082553f5ae05d16a6b4322657f12ceee3ca28337811f70c1d00926f47b2",
+      "localRelativePath": null,
+      "contentScope": "ITU-T CWDM光接口建议定义点到点或环形应用的多通道和单通道接口参数；PDF物理页22的8.1.1把最大通道数定义为接口可同时存在的最大光通道数量。",
+      "questionBankRelationship": "用于第012题确认D通道数在WDM语境中属于接口或应用代码配置参数，会影响容量规划但不直接等于实际速率、吞吐量、时延或丢包；不是题库原始答案文件。",
+      "authorizationOrUseBoundary": "仅引用ITU官方电子出版页、实际下载PDF哈希、PDF物理页22和必要短摘录；保留CWDM接口与应用代码边界，不把最大光通道数外推为所有计算机网络的通用运行性能指标。",
+      "verification": {
+        "method": "从ITU官方HTTPS地址实际下载80个PDF物理页的2025版建议并计算SHA-256，使用文本提取定位物理页22的8.1.1 Maximum number of channels并核对定义；同时核对官方电子出版页的范围与版本。",
+        "checkedAt": "2026-07-14T09:12:51.421+08:00",
+        "reason": "ITU-T原文把最大通道数放在CWDM接口一般信息和应用代码参数中，足以区分接口配置容量与通用运行性能度量。"
+      }
+    },
+    {
+      "sourceId": "tup-computer-network-tutorial-3e-preview-098067",
+      "title": "计算机网络教程（第3版）样章",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/bookscenter/book_09806701.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/098067-01.pdf",
+      "publicationDate": "2023-01-01",
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:883c85f7d35e530e62dfd7898d032f9d4473abdfa81c7379df721da1fd43d6bf",
+      "localRelativePath": null,
+      "contentScope": "《计算机网络教程（第3版）》第1章公开样章：PDF物理第22至24页分别对应书内印刷第13至15页，覆盖带宽、时延、数据传输速率与传播速度区别，以及费用、质量、标准化、可靠性、可扩展性、可升级性和管理维护等非性能指标。",
+      "questionBankRelationship": "用于第014题直接确认A时延和D带宽属于性能指标、B费用属于非性能指标，并审计C速度应规范成数据传输速率或传播速度；不是当前竞赛原题文件或官方答案表。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、PDF物理第22至24页及必要短摘录；明确区分PDF物理页与书内印刷页，不复制整章，不把教材分类外推为所有网络标准的唯一指标体系。",
+      "verification": {
+        "method": "从出版社HTTPS地址实际下载29个PDF物理页的样章并计算SHA-256；因正文页主要为嵌入图像，使用PyMuPDF分别渲染物理第22、23、24页并逐页目视核对书内印刷页13、14、15、章节标题、公式和费用段落，同时核对出版社书目页的书名、ISBN与出版日期。",
+        "checkedAt": "2026-07-14T09:34:01.165+08:00",
+        "reason": "同一教材连续三页直接建立性能与非性能分类、速率与传播速度边界以及费用的经济含义，与第014题措辞和四个选项高度对应。"
+      }
+    },
+    {
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "title": "计算机网络技术实用教程（第3版）学习单元1样章",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/booksCenter/book_06931701.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "publicationDate": "2022-03-01",
+      "retrievedAt": "2026-07-14T09:34:01.165+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:6c715b609e7b9b5605634cd2cad5a31d9d9b275049e79a98543a14e2e0869589",
+      "localRelativePath": null,
+      "contentScope": "《计算机网络技术实用教程（第3版）》学习单元1公开样章，PDF物理与书内印刷第10页的1.4.1节用网络速度概括用户感知差异，并列出带宽、吞吐量、时延、往返时间和利用率等主要性能指标，随后把数字信道速率称为数据率或比特率。",
+      "questionBankRelationship": "用于第014题说明C速度是用户感知性能的口语概括，正式判断需规范成数据传输速率、吞吐量等量；用于降低因单个教材措辞产生的误判，不单独证明B费用。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开样章PDF的实际下载哈希、PDF物理与书内印刷第10页和必要短摘录；不把网络速度当作无需定义的标准原子指标，也不复制教材拓扑图作为发布教学图。",
+      "verification": {
+        "method": "从出版社HTTPS地址实际下载10个PDF物理页的样章并计算SHA-256，使用PyMuPDF提取文字并渲染物理第10页，以原始分辨率目视核对网络速度、性能指标清单、带宽与数据率段落；同时核对出版社书目页的书名、ISBN和出版日期。",
+        "checkedAt": "2026-07-14T09:34:01.165+08:00",
+        "reason": "该教材同时保留用户口语“网络速度”和规范指标列表，可用于说明C措辞不严谨但语义仍位于性能侧，不会与B共同成为非性能指标答案。"
+      }
+    },
+    {
+      "sourceId": "moj-computer-information-system-security-protection-regulation",
+      "title": "中华人民共和国计算机信息系统安全保护条例（2011年修订）",
+      "publisher": "中华人民共和国国务院（司法部法规库发布）",
+      "sourceType": "official-government-regulation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://xzfg.moj.gov.cn/law/download?LawID=1594&type=pdf",
+      "artifactUrl": "https://xzfg.moj.gov.cn/law/download?LawID=1594&type=pdf",
+      "publicationDate": "2011-01-08",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:4fd510251876c9aa2da9dc77bb998e87b5cf7eb27b0b6aef7ab32921a4bf3179",
+      "localRelativePath": null,
+      "contentScope": "国务院第147号令发布、2011年修订的计算机信息系统安全保护行政法规；PDF共6个物理页，物理页5的第二十八条把计算机病毒定义为会破坏功能或数据、影响使用并能自我复制的一组计算机指令或者程序代码。",
+      "questionBankRelationship": "用于第015题确认A的程序代码属性并补齐法定定义中的破坏或影响使用和自我复制条件；不是当前竞赛原题、官方答案表或病毒传播路径教材。",
+      "authorizationOrUseBoundary": "仅引用司法部法规库公开PDF的稳定地址、实际下载哈希、PDF物理页5和必要短摘录；法规定义用于校准A，不把任意程序代码外推为病毒，也不复制无关条文。",
+      "verification": {
+        "method": "从司法部法规库HTTPS地址下载6页PDF并计算SHA-256，使用pdfplumber提取文本、PyMuPDF渲染物理页5，以原始页面核对第五章第二十八条、页脚印刷页5和计算机病毒定义。",
+        "checkedAt": "2026-07-14T09:35:15.778+08:00",
+        "reason": "国务院行政法规原文明确包含程序代码、自我复制以及破坏或影响使用三组条件，可直接确认A的类型属性和不完整边界。"
+      }
+    },
+    {
+      "sourceId": "mof-accounting-computerization-outline-2014",
+      "title": "会计电算化考试大纲",
+      "publisher": "中华人民共和国财政部",
+      "sourceType": "official-government-examination-outline",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://m.mof.gov.cn/zcfb/201404/P020140421323812655444.pdf",
+      "artifactUrl": "https://m.mof.gov.cn/zcfb/201404/P020140421323812655444.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:1a0746a0eeda662264d7f06164dc702e6641871684b2680bb9fb63ee6343ca2c",
+      "localRelativePath": null,
+      "contentScope": "财政部《会计电算化》官方考试大纲共119个PDF物理页；物理页35、书内印刷页30列出病毒传染性和潜伏性，物理页36、书内印刷页31区分引导型、文件型和网络型病毒及对应开机、执行文件和网络传播路径。",
+      "questionBankRelationship": "用于第015题确认B的基础教材口径，并证明C缺少“常见途径之一”限定后会与引导型和网络型路径冲突；不是当前竞赛原题文件或逐题答案。",
+      "authorizationOrUseBoundary": "仅引用财政部公开考试大纲PDF的实际下载哈希、PDF物理页35至36及必要短摘录；保留2014年会计电算化考试语境，不把该分类声称为现代病毒的穷尽且互斥分类，也不复制整份教材。",
+      "verification": {
+        "method": "从财政部HTTPS地址下载119页PDF并计算SHA-256，使用pdfplumber定位定义、传染性、潜伏性和病毒类型，使用PyMuPDF分别渲染物理页35、36并目视核对书内印刷页30、31及原文。",
+        "checkedAt": "2026-07-14T09:35:15.778+08:00",
+        "reason": "同一官方考试大纲先明确病毒可通过不同途径传播，再给出开机、执行被感染文件和网络三种路径，足以确认B并暴露C的绝对化。"
+      }
+    },
+    {
+      "sourceId": "nist-sp800-83r1-malware-prevention",
+      "title": "NIST SP 800-83 Rev. 1: Guide to Malware Incident Prevention and Handling for Desktops and Laptops",
+      "publisher": "National Institute of Standards and Technology（NIST）",
+      "sourceType": "official-government-technical-guidance",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://csrc.nist.gov/pubs/sp/800/83/r1/final",
+      "artifactUrl": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-83r1.pdf",
+      "publicationDate": "2013-07-22",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:c9fbc3e92aab163e9140a72c3598ca62161a64821e3201e528b7a72f0d9285c1",
+      "localRelativePath": null,
+      "contentScope": "NIST桌面和笔记本恶意软件预防与处置指南共47个PDF物理页；物理页13区分病毒、蠕虫和木马并说明病毒常由用户交互触发，物理页10明确预设更新后的杀毒软件仍可能无法识别和遏制恶意软件。",
+      "questionBankRelationship": "用于第015题把C校准为“常见触发”而非绝对单一路径，并直接否定D关于防病毒工具可以确保无危害的断言；不是中国教材原题或所有恶意软件的统一分类标准。",
+      "authorizationOrUseBoundary": "仅引用NIST官方落地页、公开PDF实际哈希、PDF物理页10和13及合计少于25个英文单词的必要短摘录；保留桌面或笔记本恶意软件处置范围，并区分严格病毒与广义恶意软件。",
+      "verification": {
+        "method": "从NIST NVL Publications下载47页PDF并计算SHA-256，使用pdfplumber定位病毒分类、用户交互触发和杀毒失败表述，使用PyMuPDF渲染物理页10、13、21，目视核对印刷页ix、2、10及章节上下文。",
+        "checkedAt": "2026-07-14T09:35:15.778+08:00",
+        "reason": "NIST使用often描述打开文件或运行程序等触发，并明确要求杀毒软件失效时准备其他工具，可同时校准C的条件性和D的绝对化错误。"
+      }
+    },
+    {
+      "sourceId": "microsoft-support-protect-pc-from-viruses",
+      "title": "Protect my PC from viruses",
+      "publisher": "Microsoft Support",
+      "sourceType": "official-vendor-support-guidance",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://support.microsoft.com/en-US/Office/protect-my-pc-from-viruses",
+      "artifactUrl": null,
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "Microsoft面向Windows用户的防病毒支持页，说明持续更新反恶意软件可以帮助防御病毒，并把邮件附件警惕、浏览器拦截、SmartScreen、Windows更新、UAC和防篡改保护列为互补措施。",
+      "questionBankRelationship": "用于第015题说明官方产品支持口径是“帮助防御”并依赖多项互补控制，支持D中的“确保”没有依据；不用于证明某一产品的检测率或取代NIST处置指南。",
+      "authorizationOrUseBoundary": "仅引用Microsoft Support公开网页的稳定HTTPS地址、页面小节和少于25个英文单词的必要短摘录；不复制整页，不把特定Windows功能外推为所有操作系统或所有病毒的绝对防护。",
+      "verification": {
+        "method": "直接访问Microsoft Support官方页面，核对Protect my PC from viruses标题、can help defend措辞以及反恶意软件、邮件附件、SmartScreen、更新、UAC和防篡改保护等并列措施。",
+        "checkedAt": "2026-07-14T09:35:15.778+08:00",
+        "reason": "页面谨慎使用帮助防御而非保证，并列多项防护措施，可直接解释杀毒软件只能降低风险而不能确保无危害。"
+      }
+    },
+    {
+      "sourceId": "samr-gbt37090-2018-antivirus-products",
+      "title": "GB/T 37090-2018 信息安全技术 病毒防治产品安全技术要求和测试评价方法",
+      "publisher": "国家市场监督管理总局、国家标准化管理委员会",
+      "sourceType": "official-national-standard-metadata",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "curriculum-scope"
+      ],
+      "landingPageUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=%2BebnIwBBRCk%3D&mode=p",
+      "artifactUrl": null,
+      "publicationDate": "2018-12-28",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "全国标准信息公共服务平台登记GB/T 37090-2018为推荐性现行国家标准，范围是病毒防治产品的安全技术要求和测试评价方法；页面显示2019年实施、2025年复审结论为继续有效。",
+      "questionBankRelationship": "用于第015题限定病毒防治产品属于有技术要求和评价方法的安全控制，并防止把存在产品标准误读为产品能够确保微机零风险；只作课程与标准范围证据，不直接裁定D。",
+      "authorizationOrUseBoundary": "仅引用全国标准信息公共服务平台公开元数据页的标准号、标题、状态、实施和复审信息；不复制标准全文，不宣称页面提供具体检测率，也不把测试评价等同绝对安全保证。",
+      "verification": {
+        "method": "直接访问全国标准信息公共服务平台，核对标准号GB/T 37090-2018、中文和英文标题、推荐性现行状态、归口与主管部门、发布日期、实施日期以及2025年复审继续有效结论。",
+        "checkedAt": "2026-07-14T09:35:15.778+08:00",
+        "reason": "官方标准元数据明确病毒防治产品具有安全技术要求和测试评价边界，只能支持产品控制范围，不能推出对所有病毒危害的无条件保证。"
+      }
+    },
+    {
+      "sourceId": "miit-civil-code-building-object-liability-2020",
+      "title": "中华人民共和国民法典",
+      "publisher": "中华人民共和国工业和信息化部政务网站（广东省通信管理局发布）",
+      "sourceType": "official-law-text",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html",
+      "artifactUrl": null,
+      "publicationDate": "2020-11-30",
+      "retrievedAt": "2026-07-14T10:00:28.300+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "《中华人民共和国民法典》全文；第七编侵权责任第十章第一千二百五十四条明确禁止从建筑物中抛掷物品，并规定造成损害时的侵权责任、安全保障义务和调查要求。",
+      "questionBankRelationship": "用于第016题直接核对D项高空抛物属于法律明令禁止的行为；不是当前500题原题文件或官方逐题答案，也不替代刑事构成要件判断。",
+      "authorizationOrUseBoundary": "仅引用工业和信息化部政务网站公开法律全文页的稳定HTTPS地址、法条定位和必要短句；区分行为禁止与造成损害后的民事责任，不把暂未看见行人解释为法定例外。",
+      "verification": {
+        "method": "直接访问广东省通信管理局法律法规全文页，核对民法典标题、主席令、通过与施行日期，以及第七编第十章第一千二百五十四条的完整上下文。",
+        "checkedAt": "2026-07-14T10:00:28.300+08:00",
+        "reason": "法条首句无条件规定禁止从建筑物中抛掷物品，足以排除D项以楼下暂时无人为许可条件的说法。"
+      }
+    },
+    {
+      "sourceId": "spc-high-altitude-throwing-opinion-2019",
+      "title": "最高人民法院关于依法妥善审理高空抛物、坠物案件的意见",
+      "publisher": "中华人民共和国最高人民法院",
+      "sourceType": "official-judicial-document",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.court.gov.cn/fabu/xiangqing/199531.html",
+      "artifactUrl": null,
+      "publicationDate": "2019-11-14",
+      "retrievedAt": "2026-07-14T10:00:28.300+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "法发〔2019〕25号关于高空抛物、坠物案件的治理与审理意见；第4点说明高空抛物会损害人身和财产安全并极易造成伤亡、财产损失，第5点要求结合动机、场所、物品和后果判断危害程度。",
+      "questionBankRelationship": "用于第016题解释楼下暂时无人不能消除高空抛物的落区不确定性和公共安全风险，并补充刑事评价必须依具体情节判断；不是原题或逐题答案。",
+      "authorizationOrUseBoundary": "仅引用最高人民法院公开页面的文号、稳定HTTPS地址、准确条目和必要短摘录；该意见发布于民法典和高空抛物罪施行前，主要用于风险机制与司法判断因素，不替代现行法条。",
+      "verification": {
+        "method": "直接访问最高人民法院权威发布页，核对法发〔2019〕25号、发布日期以及第4至5点关于社会危害、动机、场所、抛掷物和后果的原文。",
+        "checkedAt": "2026-07-14T10:00:28.300+08:00",
+        "reason": "司法文件明确说明高空抛物极易造成人身和财产损害，能够支撑危险落区随时可能出现人员或车辆的教学机制。"
+      }
+    },
+    {
+      "sourceId": "changzhou-court-high-altitude-throwing-case-2021",
+      "title": "全国首例！常州法院判决高空抛物入刑第一案！",
+      "publisher": "江苏省常州市中级人民法院",
+      "sourceType": "official-judicial-case",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://fy.changzhou.gov.cn/content/suitable/show?catid=40000&id=6206",
+      "artifactUrl": null,
+      "publicationDate": "2021-03-02",
+      "retrievedAt": "2026-07-14T10:00:28.300+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "常州市中级人民法院发布的高空抛物入刑首案信息；法官说法完整列出刑法第二百九十一条之二第一款，并记录个案虽未造成人身伤害或重大财产损失仍按具体事实认定构成高空抛物罪。",
+      "questionBankRelationship": "用于第016题说明没有已经发生的伤害不等于行为获得许可，并给出情节严重时可能构成高空抛物罪的刑事边界；不以单个案件推导所有高空抛物必然犯罪。",
+      "authorizationOrUseBoundary": "仅引用常州市中级人民法院公开案件页的稳定HTTPS地址、法条短摘录和必要裁判事实；坚持个案事实边界，刑事责任仍需满足情节严重或其他罪名的构成要件。",
+      "verification": {
+        "method": "直接访问常州市中级人民法院案件页，核对发布日期、裁判结果、未造成人身伤害或重大财产损失的事实表述，以及法官说法所列刑法第二百九十一条之二第一款。",
+        "checkedAt": "2026-07-14T10:00:28.300+08:00",
+        "reason": "该页同时呈现未出现严重损害后果的个案和情节严重的法定门槛，能准确支撑板书中的可能构成而非必然犯罪。"
+      }
+    },
+    {
+      "sourceId": "ynpc-law-theory-basics-2006",
+      "title": "法学理论的几个基本问题",
+      "publisher": "云南省人民代表大会常务委员会（转载全国人大常委会法制讲座）",
+      "sourceType": "official-legislative-legal-education",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ynrd.gov.cn/html/2006/fazhixuanchuan_0429/2290.html",
+      "artifactUrl": null,
+      "publicationDate": "2006-04-29",
+      "retrievedAt": "2026-07-14T10:24:48.167+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "全国人大常委会法制讲座公开转载文本，系统说明法的概念、法律与道德的产生条件、表现形式、体系结构、推行力量和制裁方式。",
+      "questionBankRelationship": "用于第017题核对道德与法律在产生时间、表现形式和实施保障上的差异，并直接拆分D项两个分句；不是当前竞赛原题文件或官方逐题答案。",
+      "authorizationOrUseBoundary": "仅引用云南人大网公开转载页的稳定HTTPS地址、明确章节和必要短摘录；保留法学理论讲座的历史语境，不把理论概括替代现行具体法条，也不据此宣称原题来源已核验。",
+      "verification": {
+        "method": "直接访问云南人大网HTTPS页面并核对HTTP 200、页面标题及法律与道德章节中关于产生条件、表现形式、体系结构和国家强制力的原文。",
+        "checkedAt": "2026-07-14T10:24:48.167+08:00",
+        "reason": "页面公开可访问，转载文本直接写明道德与人类社会形成同步、法律在私有制阶级国家出现后产生，并给出表现形式和实施力量差异。"
+      }
+    },
+    {
+      "sourceId": "moe-two-courses-basic-requirements-2003",
+      "title": "教育部社政司关于印发《普通高等学校“两课”教学基本要求》的通知",
+      "publisher": "中华人民共和国教育部",
+      "sourceType": "official-curriculum-requirement",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.moe.gov.cn/srcsite/A13/moe_772/200302/t20030216_80595.html",
+      "artifactUrl": null,
+      "publicationDate": "2003-02-16",
+      "retrievedAt": "2026-07-14T10:24:48.167+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "普通高校思想政治理论课教学基本要求，其中法律基础课程明确法随阶级和国家产生，并概述法从习惯到习惯法再到成文法的演变。",
+      "questionBankRelationship": "用于第017题独立核对法律晚于原始社会道德规范、随阶级和国家产生的教材口径；不是当前竞赛原题文件或官方答案表。",
+      "authorizationOrUseBoundary": "仅引用教育部公开通知页的稳定HTTPS入口、课程小节和必要短摘录；该文件反映2003年教学基本要求，用于法的起源基础命题，不扩展为对现代全部法理论争议的穷尽结论。",
+      "verification": {
+        "method": "直接访问教育部政府门户网站公开通知页，核对页面标题、发布日期和法律基础课程关于法随阶级与国家产生的表述。",
+        "checkedAt": "2026-07-14T10:24:48.167+08:00",
+        "reason": "教育部页面实际返回内容，课程基本要求明确给出法产生的社会条件，可与道德起源教材材料形成独立证据链。"
+      }
+    },
+    {
+      "sourceId": "hep-national-ideology-morality-courseware-2023",
+      "title": "全国高校“思想道德与法治”教学课件：道德的起源",
+      "publisher": "全国高校思想政治理论课教学指导委员会、高等教育出版社",
+      "sourceType": "official-courseware",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.gdafc.edu.cn/cxqx/2.1.2-9gonggongjichukeqianghuamakesizhuyilaodongguanjiaoyu.pdf",
+      "artifactUrl": "https://www.gdafc.edu.cn/cxqx/2.1.2-9gonggongjichukeqianghuamakesizhuyilaodongguanjiaoyu.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T10:24:48.167+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:d6eff0a596a67a0d406e66833f07b0b1958238571d7abd43a199aaa4bf31ad35",
+      "localRelativePath": null,
+      "contentScope": "全国高校思政课教指委与高等教育出版社联合出品、复旦大学教学创新中心监制的五页课件，物理页3至5讲解劳动、社会关系和自我意识作为道德产生条件，并呈现劳动到道德需要的关系链。",
+      "questionBankRelationship": "用于第017题以国家统编思政课配套教学材料核对道德产生于人类历史发展和社会实践，不以单页课件代替法律起源或原题答案证据。",
+      "authorizationOrUseBoundary": "仅登记公开课件PDF的HTTPS地址、实际下载哈希、物理页码和必要短摘录；不复制整套课件，不把仅讲道德起源的页面直接冒充覆盖本题四个比较维度的最终教学图。",
+      "verification": {
+        "method": "从高校公开HTTPS地址下载2391007字节PDF并计算SHA-256，使用pypdf提取五页文本、Poppler以144 DPI渲染物理页3至5，并逐页目视核对出品信息、道德产生条件和劳动关系链。",
+        "checkedAt": "2026-07-14T10:24:48.167+08:00",
+        "reason": "PDF可稳定下载，封面明确标识全国高校思政课教指委和高等教育出版社联合出品，定位页清晰给出道德起源的教材口径。"
+      }
+    },
+    {
+      "sourceId": "ccdi-law-virtue-governance-2026",
+      "title": "深刻把握坚持依法治国和以德治国相结合的丰富内涵和实践要求",
+      "publisher": "中央纪委国家监委网站",
+      "sourceType": "official-theory-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ccdi.gov.cn/llxx/202601/t20260127_472022.html",
+      "artifactUrl": null,
+      "publicationDate": "2026-01-27",
+      "retrievedAt": "2026-07-14T10:24:48.167+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "依法治国与以德治国相结合的理论阐释，明确法律主要规范社会成员行为且不直接规范思想观念，道德存在于思想观念和社会舆论中并几乎可调节一切社会关系。",
+      "questionBankRelationship": "用于第017题核对B项调整范围差异，并辅助区分法律刚性约束与道德自律教化；不是当前竞赛原题、官方答案表或具体法律条文。",
+      "authorizationOrUseBoundary": "仅引用中央纪委国家监委网站公开理论文章的稳定HTTPS地址、对应段落和必要短摘录；将“几乎可以调节”保留为范围比较而非道德万能论，不否认法律与道德存在交叉。",
+      "verification": {
+        "method": "直接访问中央纪委国家监委网站HTTPS页面，核对HTTP 200、标题、发布日期以及法律和道德调整范围、刚性约束与自律教化的完整段落。",
+        "checkedAt": "2026-07-14T10:24:48.167+08:00",
+        "reason": "公开页面可访问，原文直接比较法律不规范思想观念与道德几乎调节一切社会关系，可支撑B而不把二者关系绝对化。"
       }
     }
   ]

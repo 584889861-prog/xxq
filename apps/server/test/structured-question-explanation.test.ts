@@ -340,13 +340,13 @@ describe('structured question explanation index', () => {
     }));
   });
 
-  it('validates but does not publish a well-formed ambiguous question', () => {
+  it('validates and publishes a well-formed ambiguous question without a grading answer', () => {
     const fixture = createFixture();
     const compiledQuestion = fixture.document.questions[0]!;
     compiledQuestion.gradingEligible = false;
     compiledQuestion.answerDecision = {
       sourceAnswer: 'A',
-      independentAnswer: null,
+      independentAnswer: 'B',
       gradingAnswer: null,
       status: 'ambiguous',
       reason: '现有证据不足以形成唯一答案，等待进一步裁决。',
@@ -358,10 +358,15 @@ describe('structured question explanation index', () => {
 
     const index = loadFixtureIndex(fixture);
 
-    expect(index.get(EXPECTED_EXAM_ID, 1)).toBeUndefined();
+    expect(index.get(EXPECTED_EXAM_ID, 1)?.answerDecision).toEqual(expect.objectContaining({
+      sourceAnswer: 'A',
+      independentAnswer: 'B',
+      gradingAnswer: null,
+      status: 'ambiguous',
+    }));
   });
 
-  it('still rejects malformed or unsafe ambiguous content before excluding it from publication', () => {
+  it('still rejects malformed or unsafe ambiguous content before publication', () => {
     const malformedFixture = createFixture();
     const malformedQuestion = malformedFixture.document.questions[0]!;
     malformedQuestion.answerDecision = {
@@ -485,6 +490,73 @@ describe('structured explanation serialization', () => {
       sourceAnswer: 'A',
       gradingAnswer: 'B',
     }));
+  });
+
+  it('attaches an ambiguous explanation only after the database answer has been neutralized', () => {
+    const fixture = createFixture();
+    const compiledQuestion = fixture.document.questions[0]!;
+    compiledQuestion.gradingEligible = false;
+    compiledQuestion.answerDecision = {
+      sourceAnswer: 'A',
+      independentAnswer: null,
+      gradingAnswer: null,
+      status: 'ambiguous',
+      reason: '现有证据不足以形成唯一答案，暂不计分。',
+    };
+    compiledQuestion.review.adjudicatorAgent = 'adjudicator:q001-final';
+    compiledQuestion.review.verdict = 'needs-adjudication';
+    compiledQuestion.review.answerConsistent = false;
+    fixture.writeDocument();
+    const index = loadFixtureIndex(fixture);
+    const neutralizedQuestion: StudyQuestion = {
+      ...fixture.question,
+      referenceAnswer: '',
+      options: fixture.question.options.map((option) => ({
+        ...option,
+        isReference: false,
+      })),
+    };
+
+    const serializedQuestion = serializeQuestion(neutralizedQuestion, true, {
+      structuredQuestionExplanationIndex: index,
+    });
+
+    expect(serializedQuestion.referenceAnswer).toBe('');
+    expect(serializedQuestion.structuredExplanation?.answerDecision).toEqual(expect.objectContaining({
+      sourceAnswer: 'A',
+      gradingAnswer: null,
+      status: 'ambiguous',
+    }));
+  });
+
+  it('refuses an ambiguous explanation while the database still exposes a reference answer', () => {
+    const fixture = createFixture();
+    const compiledQuestion = fixture.document.questions[0]!;
+    compiledQuestion.gradingEligible = false;
+    compiledQuestion.answerDecision = {
+      sourceAnswer: 'A',
+      independentAnswer: null,
+      gradingAnswer: null,
+      status: 'ambiguous',
+      reason: '现有证据不足以形成唯一答案，暂不计分。',
+    };
+    compiledQuestion.review.adjudicatorAgent = 'adjudicator:q001-final';
+    compiledQuestion.review.verdict = 'needs-adjudication';
+    compiledQuestion.review.answerConsistent = false;
+    fixture.writeDocument();
+    const index = loadFixtureIndex(fixture);
+    const errorLogger = vi.fn();
+
+    const serializedQuestion = serializeQuestion(fixture.question, true, {
+      structuredQuestionExplanationIndex: index,
+      logger: { error: errorLogger },
+    });
+
+    expect(serializedQuestion).not.toHaveProperty('structuredExplanation');
+    expect(errorLogger).toHaveBeenCalledWith(
+      { questionBankExamId: EXPECTED_EXAM_ID, questionNumber: 1 },
+      'structured question explanation reference option mismatch',
+    );
   });
 
   it('refuses a structured explanation when the current database answer drifted from the grading answer', () => {

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 13,
+  "inputContentHash": "sha256:3d61d4073e628f04873e9f9c83e0803971f155ec56a1bf4bad6b1adeb74d0b10",
+  "authorAgent": "author:q013-network-operating-system-service-boundary",
+  "reviewerAgent": "reviewer:blind-q013-fresh",
+  "reviewedContentHash": "sha256:6fffc15419387d8800a61517716f7e9229d7b070f06981e6b0238986177ceb12",
+  "independentAnswerDocumentHash": "sha256:eb8b2996be1a83d6903cb90cbd3c2ef271f3aea31b48916398ba9b9d5dc94388",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "依据blind-input封存前取得的不可变题面：单选题“以下选项不是网络操作系统提供的服务。（ ）”，A文件服务、B打印服务、C通信服务、D办公自动化服务；原始参考答案为D。使用仓库computeInputContentHash复算为 sha256:3d61d4073e628f04873e9f9c83e0803971f155ec56a1bf4bad6b1adeb74d0b10，与作者分析和封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "盲题输出、作者分析、封存盲答和本复核文档的questionNumber均为13，正式目录为q013；提示词、PNG源图和发布WebP也均使用q013路径。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q013-network-operating-system-service-boundary，复核身份为 reviewer:blind-q013-fresh，身份和值均不同。复核者封存前只读取blind-input输出的题型、题干和选项，未读取作者分析、作者身份、来源目录或视觉资产；独立判断D、high置信度且无不确定理由，封存成功后才开放作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A文件服务、B打印服务和C通信服务均由网络操作系统教材服务清单直接覆盖；D办公自动化属于面向文档、审批和协作业务的应用软件层。四项逐一判断且只有D标为correct。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "7组术语均包含definition、mechanism、boundary和relatedConcepts，覆盖网络操作系统、系统服务、文件服务、打印服务、通信服务、办公自动化以及承载应用与直接提供服务的边界；实现机制区分客户端请求、认证授权、文件系统、打印队列、协议栈和上层业务应用。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "4条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse和supportsClaims；4/4摘录哈希复算一致，4个sourceId均存在且用途落在allowedEvidenceUses内。两份清华大学出版社PDF已重新下载：数据库系统工程师样章实算 sha256:8f4280a2159cd8864d9fab8e197d8149643c37c4cd5c499a1e5b99de8699f5dd，共65个物理页；大学计算机样章实算 sha256:723b5f432d776710a25fa605896359f2b9f3888769e5fca5bf2e25d3e96b2935，共50个物理页，均与目录登记一致。物理页55和37分别渲染并目视确认书内印刷页162和29，摘录逐字命中。深圳市人社局和Microsoft Learn网页可访问，题库通知严格限于question-provenance。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社《数据库系统工程师教程（第2版）》在同一句网络操作系统特征中直接列出文件服务、打印服务、通信服务和数据库服务，足以确认A、B、C属于题干教材口径；《大学计算机》把办公自动化软件Office系列明确归入实现特定功能的应用软件包，直接支持D的应用层归属。Microsoft Learn关于Windows Server运行应用、服务和工作负载的表述仅用于校准“平台可承载应用不等于操作系统直接提供应用”的现代边界，没有越权替代教材分类。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "8项conceptBindings均能在最新版板书中定位：客户端请求主流程、认证与权限共同关卡、文件服务读写、打印队列、通信报文、NOS基础服务层与OA应用层、A至D选项映射，以及承载应用不等于直接提供应用的边界卡和判题漏斗。requiredStructures完整包含flow、process、comparison、entities、relationships、data-relationship和arrows。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1，提示词、PNG源图和发布WebP均为受限仓库相对路径且文件存在。PNG与WebP均为1672×941、RGB三通道、无透明层，宽高比与16:9的相对偏差小于0.1%，属于像素取整范围；源图实算 sha256:ae73784b72070fdcae0a1d5e56375fe548be2386090bc909d532256716f380d8，发布图实算 sha256:69c70e9587d4c1db634831f900beadd1993b6df1e4356663eec44b27764121ac，与作者声明一致；提示词实算 sha256:20e949ffa4a64031ed0ccd96299f9fe6491d17336c9618d88dce2c9ce339c0a3。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按1672×941原始分辨率目视检查，内容一致、中文清晰且无乱码。客户端设备经登录请求、认证或权限、选择服务和访问共享资源分流到A文件、B打印、C通信三路；共享文件读写、J1至J3打印队列和双向通信报文均有明确实体与箭头。OA独立位于应用层并向下调用三类NOS基础服务，边界卡、橙色业务回程、D应用层高亮、答案D和判题漏斗一致，没有把OA画成NOS直接提供的基础服务。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原始参考答案、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、D项分析、推理结论、记忆提示、板书答案与本复核gradingAnswer均为D；A、B、C始终归入基础网络服务，D始终归入办公自动化应用层，无选项错位、静默换答或答案分歧。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为D，reason为null且evidenceIds为空，符合历史答案经独立事实核验后无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本或受限仓库相对路径，未发现HTML标签、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址或个人敏感信息；证据URL均为HTTPS，教学图无厂商标志、水印、二维码或危险操作引导。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "独立盲答、作者答案、历史答案和计分答案一致为D。出版社教材在网络操作系统段落直接列出文件、打印和通信服务，并把办公自动化软件归入应用软件包；服务器平台可以承载OA不等于网络操作系统直接提供OA业务。两份PDF下载哈希、页数、物理页与印刷页映射、4条证据摘录、目录字段及两份视觉资产均已复核，教学图正确呈现请求、认证、A至C基础服务、OA依赖和D选项边界。13项质量门禁全部通过，findings为空，无需纠错或裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T09:17:37.4388842+08:00"
+}

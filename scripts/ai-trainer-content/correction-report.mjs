@@ -45,7 +45,7 @@ function buildCorrectionMarkdown(items) {
   ];
   if (items.length === 0) {
     lines.push('当前正式编译范围内没有已批准的答案修正。', '');
-    return `${lines.join('\n')}\n`;
+    return lines.join('\n');
   }
   for (const item of items) {
     lines.push(
@@ -62,7 +62,7 @@ function buildCorrectionMarkdown(items) {
       '',
     );
   }
-  return `${lines.join('\n')}\n`;
+  return lines.join('\n');
 }
 
 function buildAmbiguousMarkdown(items) {
@@ -74,7 +74,7 @@ function buildAmbiguousMarkdown(items) {
   ];
   if (items.length === 0) {
     lines.push('当前正式编译范围内没有疑义题。', '');
-    return `${lines.join('\n')}\n`;
+    return lines.join('\n');
   }
   for (const item of items) {
     lines.push(
@@ -88,7 +88,7 @@ function buildAmbiguousMarkdown(items) {
       '',
     );
   }
-  return `${lines.join('\n')}\n`;
+  return lines.join('\n');
 }
 
 export function buildAnswerCorrectionReports({
@@ -181,4 +181,3 @@ export function buildAnswerCorrectionReports({
     ambiguousQuestionsMarkdown: buildAmbiguousMarkdown(ambiguousItems),
   };
 }
-

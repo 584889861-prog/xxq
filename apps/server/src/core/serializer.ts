@@ -90,17 +90,6 @@ export function serializeQuestion(
     return answeredQuestion;
   }
 
-  const gradingAnswer = structuredExplanation.answerDecision.gradingAnswer;
-  if (gradingAnswer === null
-    || computeStructuredQuestionInputHash(question) !== computeStructuredQuestionInputHash(question, gradingAnswer)) {
-    logStructuredExplanationMismatch(
-      question,
-      dependencies,
-      STRUCTURED_EXPLANATION_HASH_MISMATCH_MESSAGE,
-    );
-    return answeredQuestion;
-  }
-
   const auditedSourceInputContentHash = computeStructuredQuestionInputHash(
     question,
     structuredExplanation.answerDecision.sourceAnswer,
@@ -110,6 +99,33 @@ export function serializeQuestion(
     question.questionNumber,
     auditedSourceInputContentHash,
   ) !== true) {
+    logStructuredExplanationMismatch(
+      question,
+      dependencies,
+      STRUCTURED_EXPLANATION_HASH_MISMATCH_MESSAGE,
+    );
+    return answeredQuestion;
+  }
+
+  const gradingAnswer = structuredExplanation.answerDecision.gradingAnswer;
+  if (gradingAnswer === null) {
+    const hasNeutralizedReferenceAnswer = question.referenceAnswer.trim().length === 0;
+    const hasNeutralizedReferenceOptions = question.options.every((option) => !option.isReference);
+    if (!hasNeutralizedReferenceAnswer || !hasNeutralizedReferenceOptions) {
+      logStructuredExplanationMismatch(
+        question,
+        dependencies,
+        STRUCTURED_EXPLANATION_REFERENCE_OPTION_MISMATCH_MESSAGE,
+      );
+      return answeredQuestion;
+    }
+    return {
+      ...answeredQuestion,
+      structuredExplanation,
+    };
+  }
+
+  if (computeStructuredQuestionInputHash(question) !== computeStructuredQuestionInputHash(question, gradingAnswer)) {
     logStructuredExplanationMismatch(
       question,
       dependencies,

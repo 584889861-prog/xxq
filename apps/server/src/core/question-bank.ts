@@ -36,6 +36,9 @@ const OPTION_IMAGE_FIELD_PREFIX = 'option:';
 const QUESTION_IMAGE_PUBLIC_PATH_PREFIX = '/question-images/';
 const ANSWER_CONSTRAINT_PATTERN = /[（(]([^（）()]*?(中文|英文|大小写|缩写|标准术语|全大写|全小写)[^（）()]*)[）)]/u;
 const REFERENCE_ANSWER_PATTERN = /参考答案[：:]\s*([^<\r\n]+)/u;
+const SHA256_CONTENT_HASH_PATTERN = /^sha256:[a-f0-9]{64}$/u;
+const AUDITED_AMBIGUOUS_ANSWER_TEXT = '暂不计分：本题存在尚未解决的疑义。';
+const AUDITED_AMBIGUOUS_ANSWER_HTML = `<p>${AUDITED_AMBIGUOUS_ANSWER_TEXT}</p>`;
 
 export function loadQuestionBankFromFile(fileUrlOrPath: URL | string): QuestionBank {
   const rawContent = readProjectTextFile(fileUrlOrPath);
@@ -359,6 +362,10 @@ function normalizeReferenceAnswer(rawQuestion: RawQuestion): string {
     return referenceAnswer;
   }
 
+  if (isAuditedAmbiguousQuestion(rawQuestion)) {
+    return '';
+  }
+
   const answerMatch = (rawQuestion.answerHtml ?? rawQuestion.answerText ?? '').match(REFERENCE_ANSWER_PATTERN);
   const extractedReferenceAnswer = answerMatch?.[1]?.trim();
   if (!extractedReferenceAnswer) {
@@ -366,6 +373,19 @@ function normalizeReferenceAnswer(rawQuestion: RawQuestion): string {
   }
 
   return extractedReferenceAnswer;
+}
+
+function isAuditedAmbiguousQuestion(rawQuestion: RawQuestion): boolean {
+  return rawQuestion.referenceAnswer === null
+    && rawQuestion.gradingEligible === false
+    && rawQuestion.contentStatus === 'ambiguous'
+    && rawQuestion.answerText?.trim() === AUDITED_AMBIGUOUS_ANSWER_TEXT
+    && rawQuestion.answerHtml?.trim() === AUDITED_AMBIGUOUS_ANSWER_HTML
+    && typeof rawQuestion.sourceAnswer === 'string'
+    && rawQuestion.sourceAnswer.trim().length > 0
+    && SHA256_CONTENT_HASH_PATTERN.test(rawQuestion.sourceInputContentHash ?? '')
+    && SHA256_CONTENT_HASH_PATTERN.test(rawQuestion.compiledContentHash ?? '')
+    && rawQuestion.options.every((option) => option.isReference !== true);
 }
 
 function extractAnswerConstraint(questionText: string): string | null {

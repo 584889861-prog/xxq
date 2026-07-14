@@ -1,12 +1,14 @@
 import request from 'supertest';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { ACTIVE_PRODUCT_CONTEXT } from '@xqq-study/shared';
 import { describe, expect, it } from 'vitest';
 import { PROJECT_ROOT_PATH } from '../src/core/project-root.js';
 import { createLocalQaApp } from '../src/local-qa-server.js';
 
 const TEST_QUESTION_IMAGE_DIRECTORY_NAME = 'images';
 const TEST_QUESTION_IMAGE_FILE_NAME = 'local-qa-question.png';
+const TEST_AI_TRAINER_TEACHING_IMAGE_FILE_NAME = 'ai-trainer-q001-teaching.webp';
 const TEST_QUESTION_IMAGE_CONTENT = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
   'base64',
@@ -32,11 +34,16 @@ describe('local QA server', () => {
     expect(currentUserResponse.body.user.username).toBe('admin');
 
     const configResponse = await agent.get('/api/config').expect(200);
-    expect(configResponse.body.practice.totalQuestions).toBe(910);
+    expect(configResponse.body.practice.totalQuestions).toBe(ACTIVE_PRODUCT_CONTEXT.totalQuestions);
 
     const healthResponse = await agent.get('/health').expect(200);
     expect(healthResponse.body.status).toBe('ok');
     expect(JSON.stringify(healthResponse.body)).not.toContain('password');
+
+    await agent
+      .get(`/question-images/${TEST_AI_TRAINER_TEACHING_IMAGE_FILE_NAME}`)
+      .expect('Content-Type', /^image\/webp/u)
+      .expect(200);
   });
 
   it('serves local question images from the project image directory', async () => {

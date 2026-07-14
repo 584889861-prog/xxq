@@ -1,7 +1,12 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { countQuestionTypes, loadQuestionBankFromFile, QUESTION_TYPE_COUNTS } from '../src/core/question-bank.js';
+import {
+  countQuestionTypes,
+  loadQuestionBankFromFile,
+  loadQuestionBankFromText,
+  QUESTION_TYPE_COUNTS,
+} from '../src/core/question-bank.js';
 
 const RAW_BANK_FILE = new URL('../../../data/raw/xiaoqiqiao_1337_questions_with_images.json', import.meta.url);
 const LATEST_BANK_FILE = new URL('../../../xiaoqiqiao_1337_questions_with_images.json', import.meta.url);
@@ -82,4 +87,67 @@ describe('question bank parser', () => {
       expect.objectContaining({ field: 'explanationHtml', localPath: expect.stringContaining('1678076384-b2541d891289.png') })
     ]));
   });
+
+  it('accepts a fully audited ambiguous question without creating a grading answer', () => {
+    const ambiguousQuestionBank = createSingleQuestionBank({
+      referenceAnswer: null,
+      answerText: '暂不计分：本题存在尚未解决的疑义。',
+      answerHtml: '<p>暂不计分：本题存在尚未解决的疑义。</p>',
+      sourceAnswer: 'A',
+      sourceInputContentHash: `sha256:${'1'.repeat(64)}`,
+      gradingEligible: false,
+      contentStatus: 'ambiguous',
+      compiledContentHash: `sha256:${'2'.repeat(64)}`,
+    });
+
+    const questionBank = loadQuestionBankFromText(JSON.stringify(ambiguousQuestionBank));
+
+    expect(questionBank.questions[0]?.referenceAnswer).toBe('');
+    expect(questionBank.questions[0]?.options.every((option) => !option.isReference)).toBe(true);
+  });
+
+  it('rejects a missing answer unless every audited ambiguous marker is present', () => {
+    const missingAnswerQuestionBank = createSingleQuestionBank({
+      referenceAnswer: null,
+      answerText: '暂不计分：本题存在尚未解决的疑义。',
+      gradingEligible: false,
+      contentStatus: 'ambiguous',
+    });
+
+    expect(() => loadQuestionBankFromText(JSON.stringify(missingAnswerQuestionBank))).toThrow(
+      /missing reference answer for question 1/iu,
+    );
+  });
 });
+
+function createSingleQuestionBank(questionOverrides: Record<string, unknown>) {
+  return {
+    meta: {
+      sourceUrl: 'https://example.com/ai-trainer-bank',
+      examId: 2026001,
+      title: '人工智能训练师题库',
+      total: 1,
+      typeCounts: {
+        判断: 0,
+        单选: 1,
+        多选: 0,
+        填空: 0,
+        拖拽: 0,
+        连线: 0,
+      },
+    },
+    questions: [{
+      questionNumber: 1,
+      type: '单选',
+      question: '以下哪一项符合题意？',
+      questionHtml: '<p>以下哪一项符合题意？</p>',
+      options: [
+        { key: 'A', text: '选项 A', html: '选项 A', isReference: false },
+        { key: 'B', text: '选项 B', html: '选项 B', isReference: false },
+      ],
+      explanation: '经独立复核，本题当前无法形成唯一答案。',
+      explanationHtml: '<p>经独立复核，本题当前无法形成唯一答案。</p>',
+      ...questionOverrides,
+    }],
+  };
+}

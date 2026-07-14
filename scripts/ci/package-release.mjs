@@ -17,6 +17,14 @@ const RELEASE_MANIFEST_FILE_NAME = 'release-manifest.json';
 const DISABLED_FLAG = 'false';
 const SHELL_SCRIPT_EXTENSION = '.sh';
 const WINDOWS_LINE_ENDING_PATTERN = /\r\n/g;
+const AI_TRAINER_TEACHING_IMAGE_PATTERN = /^ai-trainer-q[0-9]{3}-teaching\.webp$/u;
+const COMPILED_MANIFEST_RELATIVE_PATH = path.join(
+  'data',
+  'ai-trainer-content',
+  'reports',
+  'compiled-manifest.json',
+);
+const QUESTION_IMAGES_RELATIVE_PATH = path.join('data', 'raw', 'images');
 const REQUIRED_RELEASE_PATHS = [
   'package.json',
   'package-lock.json',
@@ -72,6 +80,7 @@ try {
   await rm(stagingDirectory, { force: true, recursive: true });
   await mkdir(stagingDirectory, { recursive: true });
   await copyReleasePaths(projectRoot, stagingDirectory);
+  await pruneUnreviewedTeachingImages(stagingDirectory);
 
   const manifest = {
     releaseVersion,
@@ -180,6 +189,35 @@ async function copyDeployDirectory(sourceDirectory, destinationDirectory) {
 
     if (deployEntry.isFile() && deployEntry.name.endsWith(SHELL_SCRIPT_EXTENSION)) {
       await normalizeShellScriptLineEndings(destinationEntryPath);
+    }
+  }
+}
+
+async function pruneUnreviewedTeachingImages(stagingDirectory) {
+  const compiledManifest = JSON.parse(await readFile(
+    path.join(stagingDirectory, COMPILED_MANIFEST_RELATIVE_PATH),
+    'utf8',
+  ));
+  if (!Array.isArray(compiledManifest?.teachingImages)) {
+    throw new Error('compiled manifest is missing teaching image entries');
+  }
+  const reviewedTeachingImageFileNames = new Set();
+  for (const teachingImage of compiledManifest.teachingImages) {
+    const relativePath = teachingImage?.relativePath;
+    const fileName = typeof relativePath === 'string' ? path.posix.basename(relativePath) : '';
+    if (relativePath !== `data/raw/images/${fileName}`
+      || !AI_TRAINER_TEACHING_IMAGE_PATTERN.test(fileName)) {
+      throw new Error('compiled manifest contains an invalid teaching image path');
+    }
+    reviewedTeachingImageFileNames.add(fileName);
+  }
+  const questionImagesDirectory = path.join(stagingDirectory, QUESTION_IMAGES_RELATIVE_PATH);
+  const imageEntries = await readdir(questionImagesDirectory, { withFileTypes: true });
+  for (const imageEntry of imageEntries) {
+    if (imageEntry.isFile()
+      && AI_TRAINER_TEACHING_IMAGE_PATTERN.test(imageEntry.name)
+      && !reviewedTeachingImageFileNames.has(imageEntry.name)) {
+      await rm(path.join(questionImagesDirectory, imageEntry.name), { force: true });
     }
   }
 }

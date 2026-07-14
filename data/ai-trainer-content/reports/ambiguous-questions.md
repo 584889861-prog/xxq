@@ -1,0 +1,115 @@
+# 人工智能训练师疑义题清单
+
+以下题目未形成唯一答案，已明确暂不计分；它们不是答案修正。
+
+## 第 2 题
+
+- 题目：加强诚信建设，日益成为我国发展的重要保障。（ ）
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q002\_integrity\_culture\_20260714 / reviewer:q002\_integrity\_blank\_blind\_20260714 / adjudicator:q002\_integrity\_context\_third\_20260714
+
+## 第 6 题
+
+- 题目：以下属于存储器的是（ ）。
+- 原题记录答案：B
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q006-storage-taxonomy-research / reviewer:blind-q006-exact-fresh / adjudicator:q006-storage-boundary-third-fresh
+
+## 第 12 题
+
+- 题目：以下选项属于计算机网络的性能指标。（ ）
+- 原题记录答案：B
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q012-network-performance-metrics / reviewer:blind-q012-fresh / adjudicator:q014-network-performance-versus-cost
+
+## 第 15 题
+
+- 题目：以下说法错误的是（ ）。
+- 原题记录答案：D
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q015\_author\_recovery / reviewer:codex-q015-independent-v2 / adjudicator:q017-author-v2
+
+## 第 39 题
+
+- 题目：计算机在工作的时候会把程序使用频率高的数据和指令放在（ ）里。
+- 原题记录答案：D
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:pilot-q039-cache-hierarchy / reviewer:q039\_blind\_20260713 / adjudicator:q039\_20260714
+
+## 第 98 题
+
+- 题目：由条件概率表示的模型称为（ ）。
+- 原题记录答案：D
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:pilot-q098-conditional-probability / reviewer:q098\_blind\_20260713 / adjudicator:q098\_20260714
+
+## 第 237 题
+
+- 题目：现有的主流人工智能对自然语言处理是基于()视角的。
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q237\_perspective\_research / reviewer:q237\_blind\_20260714 / adjudicator:q237\_20260714
+
+## 第 244 题
+
+- 题目：若规范要求，语句前后，需要各预留 0.3~0.5 秒的静音段。你在句尾之后的 0.4 秒 处，发现有个按键音，以下哪种方法最合适？
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q244-audio-annotation / reviewer:q244\_blind\_20260714 / adjudicator:q244\_20260714
+
+## 第 310 题
+
+- 题目：工匠精神包含着以下方面。（ ）
+- 原题记录答案：BD
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:author-q310-craftsman-spirit / reviewer:q310\_blind\_20260714 / adjudicator:q310\_20260714
+
+## 第 346 题
+
+- 题目：在大模型的推理过程中，哪些技术可以用来提高模型的能效？( )。
+- 原题记录答案：ABCD
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q346\_inference\_energy\_20260714 / reviewer:q346\_energy\_efficiency\_blind\_20260714 / adjudicator:q346\_inference\_energy\_20260714
+
+## 第 442 题
+
+- 题目：TensorBoard 能够读取此文件并深入了解模型图及其性能。( )
+- 原题记录答案：A
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q442\_tensorboard\_20260714 / reviewer:q442\_blind\_20260714 / adjudicator:q442\_20260714
+
+## 第 459 题
+
+- 题目：Embedding 层输出的向量可以直接用于分类任务。（）
+- 原题记录答案：B
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q459\_embedding\_20260714 / reviewer:q459\_blind\_20260714 / adjudicator:q459\_20260714
+
+## 第 468 题
+
+- 题目：智能体的动作选择可以基于当前的状态和奖励信号来进行决策。（）
+- 原题记录答案：A
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q468\_rl\_reward\_timing\_20260714 / reviewer:q468\_blind\_20260714 / adjudicator:q468\_reward\_semantics\_20260714
+
+## 第 476 题
+
+- 题目：人工智能产品需要在需求验证期结束节点阶段搞明白目标用户，商业模式在理论上验 证通路，产品能否满足核心需求，附加需求是否清晰。
+- 原题记录答案：A
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q476-product-validation-research / reviewer:q476\_blind\_20260714 / adjudicator:q476\_validation\_gate\_20260714

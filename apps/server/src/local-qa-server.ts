@@ -27,10 +27,16 @@ import {
 const LOCAL_QA_HOST = '127.0.0.1';
 const LOCAL_QA_PORT = 3001;
 const LOCAL_QA_GENERATED_RANDOM_BYTES = 32;
-const LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME = 'images';
-const LOCAL_QA_QUESTION_IMAGES_DIR = path.join(
+const LOCAL_QA_LEGACY_QUESTION_IMAGES_DIRECTORY_NAME = 'images';
+const LOCAL_QA_LEGACY_QUESTION_IMAGES_DIR = path.join(
   PROJECT_ROOT_PATH,
-  LOCAL_QA_QUESTION_IMAGES_DIRECTORY_NAME,
+  LOCAL_QA_LEGACY_QUESTION_IMAGES_DIRECTORY_NAME,
+);
+const LOCAL_QA_AI_TRAINER_IMAGES_DIR = path.join(
+  PROJECT_ROOT_PATH,
+  'data',
+  'raw',
+  'images',
 );
 
 interface LocalQaRuntimeConfig {
@@ -68,7 +74,10 @@ export async function createLocalQaApp(options: LocalQaAppOptions): Promise<Expr
   return createApp({
     repository,
     sessionSecret: runtimeConfig.cookieValue,
-    questionImagesDir: LOCAL_QA_QUESTION_IMAGES_DIR,
+    questionImageDirs: [
+      LOCAL_QA_LEGACY_QUESTION_IMAGES_DIR,
+      LOCAL_QA_AI_TRAINER_IMAGES_DIR,
+    ],
     healthCheck: async () => ({
       status: 'ok',
       repository: 'memory',
@@ -89,12 +98,12 @@ function loadLocalStructuredQuestionExplanationIndex(): StructuredQuestionExplan
   }
   const verifiedArtifacts = assertAiTrainerCompiledArtifactsCurrent({
     ...AI_TRAINER_COMPILED_ARTIFACT_PATHS,
-    imageRootPath: LOCAL_QA_QUESTION_IMAGES_DIR,
+    imageRootPath: LOCAL_QA_AI_TRAINER_IMAGES_DIR,
   });
   return loadStructuredQuestionExplanationIndex({
     compiledSnapshot: verifiedArtifacts.structuredIndex,
     expectedExamId: ACTIVE_PRODUCT_CONTEXT.questionBankExamId,
-    questionImageDirectory: LOCAL_QA_QUESTION_IMAGES_DIR,
+    questionImageDirectory: LOCAL_QA_AI_TRAINER_IMAGES_DIR,
   });
 }
 

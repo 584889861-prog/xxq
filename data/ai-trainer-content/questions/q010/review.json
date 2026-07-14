@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 10,
+  "inputContentHash": "sha256:a6b7c130777a360b1c5ed8ba73cb8b0923e8825c2c4b42f1ced198b7a0bb2822",
+  "authorAgent": "author:q010-os-user-interface-interaction",
+  "reviewerAgent": "reviewer:blind-q010-fresh",
+  "reviewedContentHash": "sha256:1f8fe71c9a10e1da5eb13799968c3caf9c8dee8f223d46f9049c6f300aa6fa42",
+  "independentAnswerDocumentHash": "sha256:48a9519ee216263356b3f400afc695de2bb8cbc628007558b5875de92b5dde46",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变 input.json 的精确题面为单选题“操作系统提供一个让用户与系统（ ）的界面。”，选项依次为 A并行操作、B交互操作、C各自操作、D以上都不是，sourceAnswer为B；使用仓库 computeInputContentHash 复算得到 sha256:a6b7c130777a360b1c5ed8ba73cb8b0923e8825c2c4b42f1ced198b7a0bb2822，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答和本复核文档的questionNumber均为10，正式目录为q010；提示词、PNG源图和发布WebP也均固定使用q010。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q010-os-user-interface-interaction，复核者为 reviewer:blind-q010-fresh，角色前缀、身份和值均不同。复核者先仅通过指定盲题入口取得题干和选项，使用IBM、NIST、Oracle与Microsoft官方资料独立确定B、high置信度且无歧义，封存成功后才读取作者分析、原答案、来源目录、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A并行操作属于多个任务及处理器的执行或调度关系，B交互操作对应用户输入和系统反馈的双向闭环，C各自操作否定界面建立的信息交换，D在B成立时逻辑上错误；每项均有明确结论和层级排除理由。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "8组术语均包含definition、mechanism、boundary和relatedConcepts，覆盖用户界面、人机交互、GUI、CLI与命令外壳、程序接口与系统调用、交互反馈闭环、并发与并行、多用户任务独立性；尤其明确CLI或GUI面向用户，API或系统调用面向程序，交互关系不等于并发或并行调度。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse和supportsClaims；5/5摘录哈希复算一致，4个sourceId均存在且用途落在allowedEvidenceUses内。两份清华大学出版社PDF已重新下载：用户界面样章1697048字节，实算 sha256:af6348d1243e342c7a4ffc5edad0eafedb14ca81f570b9f6ada9f5256793d5cc；进程样章1054466字节，实算 sha256:78e80a5cbce6df54d9acb7036656ae56df7667ab5c2c961508079c39420b994f，均与目录登记一致。逐页渲染并目视确认PDF物理页1、7、2分别显示书内印刷页6、12、137且摘录命中；analysis的locator、usageBoundary和retrievalDecision已使用同一映射，source-catalog对应entry也已同步，目录文件实算 sha256:2f4a5a357840d0c88921f82405f96067555435c640a8bfe9ba3312a91c6f29f8。题库通知严格限于question-provenance。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社《乐学 Windows 操作系统》样章直接把操作系统用户界面定义为计算机系统与用户进行人机交互及信息交换的场所，并明确用户提交请求、系统提供资源和服务，足以确认B；同书区分GUI、CLI直接交互与程序经接口请求系统服务。Microsoft Learn把命令外壳明确称为交互式命令行界面，另一份出版社教材把多任务并发置于进程和任务管理语境，准确支持A的层级排除。C与D由双向交换定义和单选逻辑直接排除，题库通知没有越权承担答案事实。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "8项conceptBindings均能在最新版板书中定位：用户输入和结果反馈外环、CLI与GUI两条入口、用户界面到系统服务和硬件的处理路径、程序接口边界、并行或并发调度侧栏、A至D选项卡、交互循环口诀及历史答案B到独立核对B再到计分答案B的审计条。程序接口小框已经按正确方向明确画为APP→系统调用→内核服务，并注明不等于用户直接看到的CLI或GUI。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1，提示词、PNG源图和正式WebP均为受限仓库相对路径且文件存在。PNG与WebP均精确为1664×936、RGB三通道、无透明层，宽高比为16:9并满足提示词规格；实算哈希分别为 sha256:42077a5ab232b4643453aabfdecb92c37679fb70bd3f7982368fee10504b86fb 和 sha256:414e00431819fbd54f4c802dc84af2e36ca72d3e39a092db2156e0e6a7648371，与作者声明一致；提示词实算哈希为 sha256:8d120f5b54fb2d707c44d2b69a9328054751f60e5cf68c105fa1cc5e1734d241。requiredStructures包含flow、process、structure、comparison、entities、relationships、data-relationship和arrows。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按1664×936原始分辨率实际查看，内容一致、中文清晰且无乱码。上方蓝色请求链按用户→CLI命令行或GUI图形界面→操作系统用户界面→系统服务或内核→硬件执行逐层前进；下方橙色反馈链按硬件执行→系统服务或内核→CLI文字输出或GUI画面变化→用户逐层返回，继续输入仍回到用户侧界面入口，没有硬件或系统服务直接跳到用户。APP→系统调用→内核服务方向准确，并行或并发侧栏落在调度队列和CPU层，四选项、B高亮及B→B→B审计条均正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入sourceAnswer、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、B项分析、推理结论、记忆提示、教学板书和本复核gradingAnswer均为B；A始终属于执行或调度层，C始终不是双向交换，D始终因B成立而排除，无静默换答、选项错位或答案分歧。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为B，reason为null且evidenceIds为空，符合历史答案经独立事实核验后无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本或受限仓库相对路径，未发现HTML标签、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址或个人敏感信息；证据URL均为HTTPS，教学图无商标徽标、水印、二维码或危险操作引导。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答、作者答案、历史答案和计分答案一致为B。出版社教材直接把操作系统用户界面定义为计算机系统和用户进行人机交互及信息交换的场所，Microsoft官方命令外壳资料和GUI或CLI机制共同支持输入、处理、反馈、再输入闭环；并行或并发属于进程与任务调度层，各自操作不构成信息交换。重新下载的两份PDF哈希与目录一致，PDF物理页1、7、2到书内印刷页6、12、137的映射、摘录和目录字段均已核准；PNG与WebP精确为1664×936的16:9画幅，逐层蓝色请求链、逐层橙色反馈链和APP→系统调用→内核服务均准确。13项质量门禁全部通过，findings为空，无需纠错或裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T08:49:49.1641579+08:00"
+}

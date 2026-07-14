@@ -119,8 +119,10 @@ export function createApp(input: CreateAppInput): express.Express {
     },
   }));
 
-  if (input.questionImagesDir) {
-    app.use('/question-images', express.static(path.resolve(input.questionImagesDir), {
+  const questionImageDirectories = input.questionImageDirs
+    ?? (input.questionImagesDir ? [input.questionImagesDir] : []);
+  for (const questionImageDirectory of questionImageDirectories) {
+    app.use('/question-images', express.static(path.resolve(questionImageDirectory), {
       index: false,
       immutable: true,
       maxAge: QUESTION_IMAGE_CACHE_MAX_AGE,

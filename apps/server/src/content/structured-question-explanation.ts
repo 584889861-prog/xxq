@@ -205,7 +205,7 @@ function buildIndexedExplanations(
   const indexedExplanations = new Map<number, IndexedStructuredQuestionExplanation>();
   const verifiedImageHashesByPublicPath = new Map<string, string>();
   for (const compiledQuestion of compiledIndex.questions) {
-    const publicationState = assertQuestionPublicationState(compiledQuestion);
+    assertQuestionPublicationState(compiledQuestion);
     assertOptionAnalysisKeys(compiledQuestion);
     verifyQuestionImage({
       publicPath: compiledQuestion.visualExplanation.assetPublicPath,
@@ -221,9 +221,6 @@ function buildIndexedExplanations(
           verifiedImageHashesByPublicPath,
         });
       }
-    }
-    if (publicationState === 'ambiguous') {
-      continue;
     }
     indexedExplanations.set(compiledQuestion.questionNumber, Object.freeze({
       inputContentHash: compiledQuestion.inputContentHash,
@@ -274,7 +271,6 @@ function assertQuestionPublicationState(
 
   const hasAmbiguousAnswerDecision = !compiledQuestion.gradingEligible
     && answerDecision.status === 'ambiguous'
-    && answerDecision.independentAnswer === null
     && answerDecision.gradingAnswer === null;
   const hasAmbiguousReview = review.verdict === 'needs-adjudication'
     && !review.answerConsistent

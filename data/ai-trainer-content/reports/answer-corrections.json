@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "examId": 2026070501,
+  "generatedFromResolvedAt": "2026-07-14T10:51:42.099+08:00",
+  "count": 3,
+  "items": [
+    {
+      "questionNumber": 318,
+      "question": "将分布的、异构数据源中的数据抽取至临时中间层后，进行（ ）等操作，最后将数\n据加载到目标数据库或数据文件。以下选项是正确的。",
+      "originalAnswer": "ABC",
+      "correctedAnswer": "AB",
+      "reason": "按用户实际看到且不可变的当前题面，C的文字是“继承”，它不是ETL数据处理操作。清华大学出版社教材与厦门大学课程教材的高度同源句子均明确列为“清洗、转换、集成”，Microsoft与IBM官方资料也界定数据先Extract到暂存区，在Transform阶段清洗、转换和整合，最后Load到目标。故A、B正确，C必须从原答案中删除，计分答案由ABC纠正为AB。C与教材原词的差异高度可能来自OCR或转录异常，但没有原始编辑记录，不能断言其具体成因；若未来把C正式勘误为“集成”，答案才恢复ABC。",
+      "evidence": [
+        {
+          "evidenceId": "q318-evidence-01",
+          "sourceId": "tsinghua-press-ai-bigdata-etl-2019",
+          "sourceTitle": "人工智能与大数据技术导论",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/080580-01.pdf",
+          "locatorKind": "page",
+          "pageNumber": 81,
+          "sectionTitle": "书内第104页，第3.5.6节数据准备，2. ETL"
+        },
+        {
+          "evidenceId": "q318-evidence-02",
+          "sourceId": "xmu-big-data-foundations-etl-2013",
+          "sourceTitle": "大数据技术基础",
+          "sourceUrl": "https://dblab.xmu.edu.cn/wp-content/uploads/old/files/linziyu-BigData-Book-All.pdf",
+          "locatorKind": "page",
+          "pageNumber": 24,
+          "sectionTitle": "书内第15页，第1.10节大数据技术"
+        },
+        {
+          "evidenceId": "q318-evidence-03",
+          "sourceId": "microsoft-azure-architecture-etl",
+          "sourceTitle": "Extract, transform, and load (ETL)",
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Extract, transform, load (ETL) process"
+        },
+        {
+          "evidenceId": "q318-evidence-04",
+          "sourceId": "microsoft-azure-architecture-etl",
+          "sourceTitle": "Extract, transform, and load (ETL)",
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "Extract, transform, load (ETL) process，典型转换操作"
+        },
+        {
+          "evidenceId": "q318-evidence-05",
+          "sourceId": "ibm-etl-guide",
+          "sourceTitle": "What is ETL (extract, transform, load)?",
+          "sourceUrl": "https://www.ibm.com/think/topics/etl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "How ETL works，Extract"
+        },
+        {
+          "evidenceId": "q318-evidence-06",
+          "sourceId": "ibm-etl-guide",
+          "sourceTitle": "What is ETL (extract, transform, load)?",
+          "sourceUrl": "https://www.ibm.com/think/topics/etl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "How ETL works，Transform"
+        },
+        {
+          "evidenceId": "q318-evidence-07",
+          "sourceId": "ibm-etl-guide",
+          "sourceTitle": "What is ETL (extract, transform, load)?",
+          "sourceUrl": "https://www.ibm.com/think/topics/etl",
+          "locatorKind": "section",
+          "pageNumber": null,
+          "sectionTitle": "How ETL works，Load"
+        }
+      ],
+      "agents": {
+        "author": "author:q318_etl_20260714",
+        "reviewer": "reviewer:q318_blind_20260714",
+        "adjudicator": "adjudicator:q318_20260714"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:7ff063106da3ccd215f63af5a2a003e4e5659d1d1f8088679a636e786d0754f0",
+        "contentHash": "sha256:7fdd8153e16b0d407e65399ee8bbfba5064014d7f7ddd7cc6b79d1fc4d5fa82f",
+        "analysisContentHash": "sha256:b20bb3c337401dd9ac64433693241151a2f3633e70c15bb060bf76659d226eb6",
+        "independentAnswerContentHash": "sha256:debf8f695846a2b87e56a0dc0e9e6f5d68ee4b5fbb59159de333ade0d3406da8",
+        "reviewContentHash": "sha256:90d0b135c8fee3abd6702180d290ccc4ef513c6ebb9843f3793531450e679512",
+        "adjudicationContentHash": "sha256:f87fa1c54e5362acb9c41a265860306260b27740989681be343abd0cebcc1b8a"
+      }
+    },
+    {
+      "questionNumber": 484,
+      "question": "人工智能是对人类的感性和艺术的模拟。",
+      "originalAnswer": "A",
+      "correctedAnswer": "B",
+      "reason": "当前锁定题干用“是”提出人工智能整体定义，却只列“感性和艺术”两个局部方向。国家标准中的人工智能及人工智能系统定义、并列的内容或预测或推荐或决策输出，以及推理、学习、感知、预测、规划和控制能力共同证明该外延过窄；“感知”也不能改读为“感性”。情感计算和计算创造力属于专门方向或子领域，不能反向穷尽人工智能。因此保留原答案 A 并正式纠正为 B。",
+      "evidence": [
+        {
+          "evidenceId": "q484-evidence-01",
+          "sourceId": "gbt-41867-2022-ai-terminology",
+          "sourceTitle": "GB/T 41867-2022 信息技术 人工智能 术语",
+          "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=195F522C14AD9A1A0094FF66D0B1EF1B",
+          "locatorKind": "page",
+          "pageNumber": 4,
+          "sectionTitle": "3.1.2 人工智能，印刷页 1"
+        },
+        {
+          "evidenceId": "q484-evidence-02",
+          "sourceId": "gbt-41867-2022-ai-terminology",
+          "sourceTitle": "GB/T 41867-2022 信息技术 人工智能 术语",
+          "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=195F522C14AD9A1A0094FF66D0B1EF1B",
+          "locatorKind": "page",
+          "pageNumber": 5,
+          "sectionTitle": "3.1.8 人工智能系统，印刷页 2"
+        },
+        {
+          "evidenceId": "q484-evidence-06",
+          "sourceId": "oecd-ai-system-definition-2024",
+          "sourceTitle": "What is AI? Can you make a clear distinction between AI and non-AI systems?",
+          "sourceUrl": "https://oecd.ai/en/wonk/definition",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "The revised definition"
+        },
+        {
+          "evidenceId": "q484-evidence-07",
+          "sourceId": "unesco-ai-ethics-recommendation-2021",
+          "sourceTitle": "Recommendation on the Ethics of Artificial Intelligence",
+          "sourceUrl": "https://unesdoc.unesco.org/ark:/48223/pf0000381137",
+          "locatorKind": "page",
+          "pageNumber": 10,
+          "sectionTitle": "I. Scope of application"
+        },
+        {
+          "evidenceId": "q484-evidence-09",
+          "sourceId": "colton-wiggins-computational-creativity-2012",
+          "sourceTitle": "Computational Creativity: The Final Frontier?",
+          "sourceUrl": "https://computationalcreativity.net/iccc2014/wp-content/uploads/2013/09/ComputationalCreativity.pdf",
+          "locatorKind": "page",
+          "pageNumber": 1,
+          "sectionTitle": "1 Boldly Ongoing"
+        },
+        {
+          "evidenceId": "q484-evidence-10",
+          "sourceId": "mit-picard-affective-computing-hci-1999",
+          "sourceTitle": "Affective Computing for HCI",
+          "sourceUrl": "https://hd.media.mit.edu/tech-reports/TR-490-ABSTRACT.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "Abstract"
+        }
+      ],
+      "agents": {
+        "author": "author:q484-ai-definition-boundaries",
+        "reviewer": "reviewer:q484_sensibility_art_blind_20260714",
+        "adjudicator": "adjudicator:q484-ai-definition-third-party-20260714"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:47dde084b9bc45bd6df5f251e83bf703a40eb5c936ba6f629c35f8ef1348057b",
+        "contentHash": "sha256:817c8b3848cedd35182f2119bcdc609460bced048f8f895552c3ddf2b42f994d",
+        "analysisContentHash": "sha256:854458d47a15ccded84da581a2486c880f91ec7ed7f0fc7faedeaa3461b9aa10",
+        "independentAnswerContentHash": "sha256:23105d3d5edf5a23e86319df21f7db77be5523b6acc3f20c24386abf58326ef2",
+        "reviewContentHash": "sha256:787cfcc825fa61c09e008fc2c941f97c18b1305a3db96b486f0343b1250e9d6f",
+        "adjudicationContentHash": "sha256:445f56bdbabf300b65b4ce91c95535929533bdcc7ee268b104abe6b4673e6810"
+      }
+    },
+    {
+      "questionNumber": 489,
+      "question": "数据处理者是体系的数据来源，为后续的数据处理提供充足的“养料”。",
+      "originalAnswer": "A",
+      "correctedAnswer": "B",
+      "reason": "题干用“是”把数据处理者与体系的数据来源作无条件等同，混淆了处理活动主体和数据流通链路角色。数据处理是收集、存储、使用、加工、传输、提供、公开等活动集合；个人信息处理者的识别取决于是否自主决定处理目的和处理方式；数据提供方、使用方、服务方则按具体供给、使用和增值服务关系区分。同一主体可以随上下游关系兼任多个角色，但这种兼任不能推出概念等价。故保留原答案 A 的审计记录，并正式纠正为 B。",
+      "evidence": [
+        {
+          "evidenceId": "q489-evidence-01",
+          "sourceId": "npc-data-security-law-2021",
+          "sourceTitle": "中华人民共和国数据安全法",
+          "sourceUrl": "https://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311888.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "第三条 第一章 总则"
+        },
+        {
+          "evidenceId": "q489-evidence-02",
+          "sourceId": "npc-personal-information-protection-law-2021",
+          "sourceTitle": "中华人民共和国个人信息保护法",
+          "sourceUrl": "https://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "第四条 第一章 总则"
+        },
+        {
+          "evidenceId": "q489-evidence-03",
+          "sourceId": "npc-personal-information-protection-law-2021",
+          "sourceTitle": "中华人民共和国个人信息保护法",
+          "sourceUrl": "https://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html",
+          "locatorKind": "web-fragment",
+          "pageNumber": null,
+          "sectionTitle": "第七十三条第一项 第八章 附则"
+        },
+        {
+          "evidenceId": "q489-evidence-04",
+          "sourceId": "tc609-trusted-data-space-architecture-2025",
+          "sourceTitle": "可信数据空间 技术架构",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/0430/ff808081-960ee580-0196-8636bb64-04ce.pdf",
+          "locatorKind": "page",
+          "pageNumber": 7,
+          "sectionTitle": "4 概述"
+        },
+        {
+          "evidenceId": "q489-evidence-05",
+          "sourceId": "tc609-trusted-data-space-architecture-2025",
+          "sourceTitle": "可信数据空间 技术架构",
+          "sourceUrl": "https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/0430/ff808081-960ee580-0196-8636bb64-04ce.pdf",
+          "locatorKind": "page",
+          "pageNumber": 9,
+          "sectionTitle": "5.2.1 概述"
+        }
+      ],
+      "agents": {
+        "author": "author:q489-data-role-research",
+        "reviewer": "reviewer:q489_data_role_blind_20260714",
+        "adjudicator": "adjudicator:q489_data_role_resolution_20260714"
+      },
+      "hashes": {
+        "inputContentHash": "sha256:bd8a873807c3a494d8363ddde460e927428a72634093c369b39c3fb2231e9a8d",
+        "contentHash": "sha256:af719127d8d1c9dc0edeea72b0ebd2882cc728de7c333b3f791cc7d01e9c7821",
+        "analysisContentHash": "sha256:ba933f29285e14368c059f3eb4bd0464cf4ee1164fed892738fb4ae1b6de44a9",
+        "independentAnswerContentHash": "sha256:e520176d30a58fef2629f54eae96b712e1798acfe90c7dfb8f7ff648a7a5e2a4",
+        "reviewContentHash": "sha256:9e8aa520c37ef9798cd4f9beeb9f3a3d84ebd87ed721ee0ce6b7f1c5ed099475",
+        "adjudicationContentHash": "sha256:b345a3d1fb96fd3e09c9b3d1d066f97648e5d09687e6b1c3ca15567a7d41e29f"
+      }
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 15,
+  "inputContentHash": "sha256:d03b79c05c5dbadda95a987c75205468c40e509923b1137ae65c9db83c6a475d",
+  "authorAgent": "author:q015_author_recovery",
+  "reviewerAgent": "reviewer:codex-q015-independent-v2",
+  "adjudicatorAgent": "adjudicator:q017-author-v2",
+  "status": "ambiguous",
+  "originalAnswer": "D",
+  "authorAnswer": null,
+  "reviewerAnswer": "D",
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机病毒定义、传播机制与防护边界",
+    "secondaryChapter": "病毒特征、触发路径与分层防御",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "计算机病毒",
+      "程序代码",
+      "自我复制",
+      "潜伏性",
+      "传播路径",
+      "引导型病毒",
+      "文件型病毒",
+      "网络病毒",
+      "杀毒软件",
+      "题面歧义"
+    ]
+  },
+  "explanation": {
+    "examPoint": "识别计算机病毒的法定定义、潜伏与触发特征、不同传播路径以及杀毒软件的能力边界，并对单选题中的绝对化表述执行唯一性审计。",
+    "reasoningSteps": [
+      "第一步锁定不可变输入。题型为单选，题干要求找错误说法，A至D分别讨论程序代码、潜伏期、运行外来程序和防病毒工具；历史答案D只作为待核记录。legacy-draft讨论IKEv1 NAT-T，与本题完全无关，不能提供任何答案依据。",
+      "第二步从中华人民共和国行政法规核对A。国务院《计算机信息系统安全保护条例》第二十八条把计算机病毒定义为会破坏功能或数据、影响使用并能自我复制的一组计算机指令或者程序代码。因此“病毒是一段程序代码”在对象类别上可以成立，但它遗漏破坏或影响使用、自我复制等限定，不能当作完整定义。",
+      "第三步核对B的教材口径。财政部《会计电算化》考试大纲把潜伏性列为计算机病毒特点，说明病毒可事先潜伏而不发作，之后在某一时间爆发。题干B把“潜伏性”口语化为“具有潜伏期”，在基础考试语境中属于预期正确表述。",
+      "第四步拆分传播、执行和触发。病毒需要代码获得执行才能复制或实施载荷，但获得执行不等于只靠用户手动运行一个外来程序。文件病毒可能随被感染文件执行，宏或脚本病毒可由应用解释，引导型病毒可在开机时进入内存，网络病毒还可沿网络和共享文件传播。",
+      "第五步核对C的强度。财政部大纲先明确“病毒可以通过不同途径传播”，再把引导型、文件型和网络型病毒分别关联到系统开机、执行被感染文件和网络传播。NIST的严谨措辞是病毒“常”由打开文件或运行程序等用户交互触发。C既没有“常见”也没有“之一”，按通常陈述逻辑会把一种路径说成一般机制，因而错误。",
+      "第六步保留C可能的教材意图。如果命题者想表达“运行来历不明或被感染的外来程序是常见感染途径之一”，该命题可以成立；但这需要补入“可能”“常见”或“之一”，还应把“外来程序”限定为已被病毒感染的宿主。不能替题干默补这些关键条件后再宣称其唯一正确。",
+      "第七步核对D的绝对化。NIST明确讨论更新后的杀毒软件仍可能无法识别和遏制恶意软件，并要求准备其他安全工具；Microsoft也只说持续更新反恶意软件可以帮助防御，同时还列出邮件附件警惕、SmartScreen、补丁、UAC等措施。防病毒卡或查毒软件是技术控制，不是无条件保证。",
+      "第八步理解分层防御。可信来源、最小权限、补丁、邮件或网页过滤、实时杀毒、隔离、备份和恢复分别覆盖不同失败环节。单一工具可能受未知样本、签名滞后、规避技术、错误配置、被禁用或再次感染影响，所以正确语义是降低感染与损害概率，而不是确保零风险。",
+      "第九步执行单选唯一性审计。A是类型上正确但不完整，B按官方教材正确，D明确错误；C按题面字面也错误，仅在加入未写出的“常见途径之一”后才可接受。现题至少有C、D两个错误项，不能继续以D作为唯一计分答案，应标记ambiguous并暂停计分。"
+    ],
+    "terminology": [
+      {
+        "term": "计算机病毒",
+        "definition": "能够在计算机程序中插入或作为一组指令或程序代码存在，破坏功能或数据、影响计算机使用并能自我复制的恶意代码。",
+        "mechanism": "病毒依附或插入宿主程序、数据文件、引导区、文档宏或脚本，在获得执行后复制自身、感染其他对象，并可在条件满足时触发载荷。",
+        "boundary": "“属于程序代码”只说明对象类别；完整定义还需要自我复制以及破坏功能、数据或影响使用等限定。广义恶意软件还包括蠕虫和木马，不能全部等同病毒。",
+        "relatedConcepts": [
+          "程序代码",
+          "自我复制",
+          "宿主",
+          "恶意软件"
+        ]
+      },
+      {
+        "term": "程序代码与完整定义",
+        "definition": "程序代码是供计算机或解释环境执行的指令表达；说某对象“是一段程序代码”是类型归类，不自动给出其充分必要特征。",
+        "mechanism": "同样是代码，普通程序、病毒载荷、宏和脚本的行为取决于执行环境、复制能力、目标对象和触发条件。",
+        "boundary": "A可以作为宽泛类型判断，但不能用来区分正常代码与病毒，也不能替代法规中关于破坏或影响使用和自我复制的条件。",
+        "relatedConcepts": [
+          "计算机指令",
+          "法定定义",
+          "必要条件",
+          "充分条件"
+        ]
+      },
+      {
+        "term": "宿主与感染",
+        "definition": "宿主是被病毒附着、插入或利用的程序、文件、引导区、文档模板等对象；感染是病毒把自身副本写入新的宿主。",
+        "mechanism": "宿主获得执行后，病毒代码可先控制执行流程、复制到其他对象，再把控制权交回原程序或执行破坏载荷。",
+        "boundary": "下载或接收一个文件不一定已经感染；文件是否携带病毒、是否获得执行以及环境是否允许复制，需要分别判断。",
+        "relatedConcepts": [
+          "文件型病毒",
+          "宏病毒",
+          "引导区",
+          "复制"
+        ]
+      },
+      {
+        "term": "执行与触发",
+        "definition": "执行是处理器、操作系统或应用解释环境运行病毒代码；触发是满足日期、事件、启动过程或用户操作等条件后开始复制或实施载荷。",
+        "mechanism": "可执行文件由操作系统运行，宏或脚本由应用解释，引导型病毒可在系统启动阶段进入内存，不同类型的执行入口并不相同。",
+        "boundary": "“需要代码获得执行”不等于“只能由用户运行外来程序传染”；开机、打开文档、应用解释和网络传播都可能参与链路。",
+        "relatedConcepts": [
+          "用户交互",
+          "系统启动",
+          "宏",
+          "载荷"
+        ]
+      },
+      {
+        "term": "潜伏性与潜伏期",
+        "definition": "潜伏性是病毒进入系统后可以暂不表现明显破坏行为，等待条件满足再集中活动的特征；潜伏期是这一状态对应的时间区间。",
+        "mechanism": "病毒可把触发条件设为特定日期、启动次数、事件或环境状态，在条件未满足时保持隐蔽。",
+        "boundary": "基础教材常把潜伏性列为典型特点，但不同病毒的潜伏时间和可见症状差异很大，不能理解为每个样本都有固定、可预测的潜伏天数。",
+        "relatedConcepts": [
+          "隐蔽性",
+          "可触发性",
+          "载荷",
+          "检测"
+        ]
+      },
+      {
+        "term": "引导型、文件型与网络型病毒",
+        "definition": "按存在或传播方式，教材可把病毒分为在启动环节活动的引导型、感染可执行文件的文件型，以及借网络传播和感染网络中对象的网络型。",
+        "mechanism": "引导型在开机时进入内存；文件型在被感染文件执行时进入内存；网络型沿网络或共享资源到达其他宿主。",
+        "boundary": "该教材分类用于证明路径并非单一，不表示所有现代样本只能归入一个互斥类别；复合型病毒可同时具有多种特征。",
+        "relatedConcepts": [
+          "启动过程",
+          "可执行文件",
+          "网络传播",
+          "复合型病毒"
+        ]
+      },
+      {
+        "term": "病毒与蠕虫",
+        "definition": "病毒通常把自身副本插入宿主程序或数据文件；蠕虫通常是可自我复制的独立程序，并常利用网络服务漏洞自动传播。",
+        "mechanism": "病毒常随宿主执行或由用户交互触发，蠕虫可以在较少用户干预下扫描和感染其他主机。",
+        "boundary": "不能用广义恶意软件或蠕虫的自动传播例子直接替代严格病毒定义；本题C的歧义主要由官方病毒教材自身列出的引导、文件和网络路径证明。",
+        "relatedConcepts": [
+          "恶意软件",
+          "宿主程序",
+          "网络服务漏洞",
+          "自动传播"
+        ]
+      },
+      {
+        "term": "杀毒软件",
+        "definition": "用于检测、阻断、隔离或清除病毒及其他恶意软件的技术控制，可结合特征签名、启发式规则、行为监控和实时扫描。",
+        "mechanism": "工具在文件下载、打开或执行时扫描，也可监控启动项、引导记录、邮件附件和应用行为，并对命中的对象隔离或处置。",
+        "boundary": "工具能力受样本可见性、检测规则、更新状态、配置、权限和规避技术限制；安装或扫描不能推出系统绝对安全。",
+        "relatedConcepts": [
+          "特征签名",
+          "行为检测",
+          "实时扫描",
+          "隔离"
+        ]
+      },
+      {
+        "term": "分层防御",
+        "definition": "在预防、检测、遏制和恢复多个环节部署相互补充的控制，使某一层失效时其他层仍能降低风险。",
+        "mechanism": "可信来源和最小权限减少入口，补丁与过滤缩小攻击面，杀毒软件检测阻断，网络隔离限制扩散，离线备份支持恢复。",
+        "boundary": "分层防御提高韧性但仍不承诺零风险；安全结论应使用“降低可能性”“帮助防御”或“限制影响”，避免“确保”“完全杜绝”。",
+        "relatedConcepts": [
+          "最小权限",
+          "补丁管理",
+          "备份恢复",
+          "风险降低"
+        ]
+      },
+      {
+        "term": "确保与降低风险",
+        "definition": "“确保”表示在给定范围内提供绝对结果保证；“降低风险”表示减少事件发生概率或损失程度，但仍承认剩余风险。",
+        "mechanism": "未知病毒、签名滞后、被禁用的防护、错误配置、受感染备份和再次接触传播源都会留下剩余风险。",
+        "boundary": "防病毒工具可以是有效控制，却不能仅凭安装或一次查杀推导“微机不受病毒危害”。绝对量词是D错误的核心。",
+        "relatedConcepts": [
+          "剩余风险",
+          "绝对化表述",
+          "未知样本",
+          "恢复"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "法规明确把计算机病毒归入一组计算机指令或者程序代码，所以A作为类型判断成立。其问题是信息不充分：并非任意一段代码都是病毒，完整定义还包含破坏或影响使用以及自我复制等条件。题干没有声称A是充分定义，不能仅因简略就把它判错。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "财政部官方考试大纲把潜伏性列为计算机病毒特点，并说明病毒可先潜伏不发作、之后在一定时间爆发。B把这一特点表述为“具有潜伏期”，符合基础教材的预期口径；潜伏时长并非固定，不影响本项在该语境下成立。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "运行被病毒感染的外来程序确实是文件型病毒的常见触发或感染路径，NIST也说病毒常由打开文件或运行程序等用户交互触发。但官方教材同时列出开机进入内存的引导型病毒和通过网络传播的网络型病毒，并写明可通过不同途径传播。C缺少“可能”“常见”或“途径之一”，按字面一般性陈述错误。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "防病毒卡和查病毒软件只能帮助检测、阻断或清除已知及部分未知威胁，不能覆盖所有样本、配置失败、规避、防护被禁用和再次感染。NIST明确预设更新后的杀毒软件仍可能无法识别和遏制恶意软件，Microsoft也使用“帮助防御”而非“确保”。D的绝对保证错误。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "恶意软件分类",
+      "病毒宿主与自我复制",
+      "引导型和文件型病毒",
+      "宏与脚本执行环境",
+      "网络传播路径",
+      "特征签名与行为检测",
+      "实时扫描与隔离",
+      "最小权限",
+      "补丁和内容过滤",
+      "备份恢复",
+      "安全控制剩余风险",
+      "单选题绝对量词审计"
+    ],
+    "commonPitfalls": [
+      "把“是一段程序代码”误当完整定义。它只说明A的对象类别，完整定义还要检查破坏或影响使用和自我复制。",
+      "把潜伏期理解为所有病毒都有相同天数。教材强调的是可以暂不发作的潜伏性，不是固定时长。",
+      "把传播媒介、代码执行和载荷触发混成同一动作。网络或U盘可负责到达，操作系统或应用负责执行，日期或事件可负责触发。",
+      "看到文件病毒常随程序执行就把所有病毒概括成“运行外来程序传染”。引导型、宏或脚本型和网络型路径不能被省略。",
+      "用蠕虫自动传播的例子直接证明严格病毒定义。应先区分病毒依附宿主和蠕虫自包含，再使用本题范围内的官方病毒分类。",
+      "认为杀毒软件完成一次全盘扫描就等于没有病毒。规则更新、内存或引导区、隐藏组件、被感染备份和再次暴露仍可能带来风险。",
+      "把“帮助防御”“降低风险”偷换成“确保安全”。绝对量词需要远高于一般技术控制说明的证据。",
+      "只因历史答案D明显错误就停止审计。单选题还必须逐项确认A、B、C是否均能排除，否则不能唯一计分。",
+      "发现C表述有问题后静默把答案改成C。D仍然明确错误，正确处理是标记单选不唯一并将计分答案置空。"
+    ],
+    "memoryAid": "记四句话：病毒是代码，但代码不等于病毒；潜伏是等待触发，不是固定天数；运行感染程序只是路径之一；杀毒能降风险，不能作绝对保证。遇到“都、只、确保”先做反例和边界检查。本题若把C改成“可通过运行被感染的外来程序传播”，历史答案D才可能唯一；按现题字面C、D均错，应判ambiguous。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q015-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "该官方通知只证明人工智能训练师职业技能竞赛及附件发布事实；公开页面没有第015题原题、原始500题文件或逐题答案，只作题库来源线索，不能支持历史答案D。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第015题逐题来源仍缺可核验原始题库工件",
+        "历史答案D必须由独立法规、教材和技术标准复核"
+      ]
+    },
+    {
+      "evidenceId": "q015-evidence-01",
+      "sourceId": "moj-computer-information-system-security-protection-regulation",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://xzfg.moj.gov.cn/law/download?LawID=1594&type=pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "第五章附则第二十八条：计算机病毒定义（PDF物理页5；书内印刷页5）"
+      },
+      "excerpt": "计算机病毒，是指编制或者在计算机程序中插入的破坏计算机功能或者毁坏数据，影响计算机使用，并能自我复制的一组计算机指令或者程序代码。",
+      "excerptSha256": "sha256:d49d5fdb06e83ef8b8f58ada1f4c33953e2db0ad39cdeb2759261941cf2b4bf8",
+      "sourceArtifactSha256": "sha256:4fd510251876c9aa2da9dc77bb998e87b5cf7eb27b0b6aef7ab32921a4bf3179",
+      "localRelativePath": "data/ai-trainer-content/questions/q015/evidence/moj-computer-information-system-security-regulation.pdf",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "usageBoundary": "司法部法规PDF共6个物理页，本条逐页渲染核对位于PDF物理页5且页脚印刷页为5。它给出中华人民共和国行政法规中的定义，用于确认A的代码属性和完整定义边界；不表示任意程序代码都是病毒。",
+      "supportsClaims": [
+        "计算机病毒属于计算机指令或者程序代码",
+        "完整定义还包含破坏或影响使用和自我复制",
+        "A是宽泛类型判断而不是充分定义"
+      ]
+    },
+    {
+      "evidenceId": "q015-evidence-02",
+      "sourceId": "mof-accounting-computerization-outline-2014",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://m.mof.gov.cn/zcfb/201404/P020140421323812655444.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 35,
+        "sectionTitle": "第二章第四节：计算机病毒的特点（PDF物理页35；书内印刷页30）"
+      },
+      "excerpt": "2.传染性。病毒可以通过不同途径传播。3.潜伏性。病毒可以事先潜伏在电脑中不发作，然后在某一时间集中大规模爆发。",
+      "excerptSha256": "sha256:6dbd4f954aaf2a608353c64e708a0de8ec3e93b87937282a710450dd5a161a02",
+      "sourceArtifactSha256": "sha256:1a0746a0eeda662264d7f06164dc702e6641871684b2680bb9fb63ee6343ca2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q015/evidence/mof-accounting-qualification-outline-2014.pdf",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "usageBoundary": "财政部官方考试大纲PDF共119个物理页，本条经文本提取和页面渲染核对位于物理页35、书内印刷页30。它支持基础考试对传染性和潜伏性的教材口径，但不表示每个样本都有固定潜伏时长。",
+      "supportsClaims": [
+        "病毒可以通过不同途径传播",
+        "潜伏性是基础教材列举的病毒特点",
+        "B符合官方教材预期口径",
+        "C缺少路径之一限定"
+      ]
+    },
+    {
+      "evidenceId": "q015-evidence-03",
+      "sourceId": "mof-accounting-computerization-outline-2014",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://m.mof.gov.cn/zcfb/201404/P020140421323812655444.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 36,
+        "sectionTitle": "第二章第四节：按计算机病毒存在的方式分类（PDF物理页36；书内印刷页31）"
+      },
+      "excerpt": "计算机病毒可分为引导型病毒、文件病毒和网络病毒。引导型病毒是在系统开机时进入内存后控制系统，进行病毒传播和破坏活动的病毒；文件型病毒是感染计算机存储设备中的可执行文件，当执行该文件时，再进入内存，控制系统，进行病毒传播和破坏活动的病毒；网络病毒是通过计算机网络传播感染网络中的可执行文件的病毒。",
+      "excerptSha256": "sha256:fb9f06c7918ec83f0daaade02924b12252157b6dcf982528234465fb5af50e3c",
+      "sourceArtifactSha256": "sha256:1a0746a0eeda662264d7f06164dc702e6641871684b2680bb9fb63ee6343ca2c",
+      "localRelativePath": "data/ai-trainer-content/questions/q015/evidence/mof-accounting-qualification-outline-2014.pdf",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "usageBoundary": "本条位于同一官方大纲PDF物理页36、书内印刷页31，用于对照开机、执行感染文件和网络三种路径。该教材分类不被外推为现代病毒的穷尽且互斥分类，但足以反驳C未加限定的单一路径概括。",
+      "supportsClaims": [
+        "引导型病毒可在系统开机时进入内存",
+        "文件型病毒可在执行被感染文件时进入内存",
+        "网络病毒可通过计算机网络传播",
+        "运行外来程序不是题干可概括的唯一一般路径"
+      ]
+    },
+    {
+      "evidenceId": "q015-evidence-04",
+      "sourceId": "nist-sp800-83r1-malware-prevention",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-83r1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "Section 2.1 Forms of Malware: Viruses（PDF物理页13；书内印刷页2）"
+      },
+      "excerpt": "Viruses are often triggered through user interaction.",
+      "excerptSha256": "sha256:442e586cc07b0769f302fbb45818b3fa55cc863653a16c7f36b2618c5a5d1d7f",
+      "sourceArtifactSha256": "sha256:c9fbc3e92aab163e9140a72c3598ca62161a64821e3201e528b7a72f0d9285c1",
+      "localRelativePath": "data/ai-trainer-content/questions/q015/evidence/nist-sp-800-83r1.pdf",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "usageBoundary": "NIST文档共47个PDF物理页，本条逐页渲染核对位于物理页13、书内印刷页2。原文用often并举打开文件或运行程序为例，支持“常见触发”而非“一律由运行外来程序传染”；同时该页区分文件感染、引导区、宏和脚本病毒。",
+      "supportsClaims": [
+        "病毒常由用户交互触发但不是绝对表述",
+        "打开文件与运行程序只是触发示例",
+        "C若补成常见路径之一才更严谨"
+      ]
+    },
+    {
+      "evidenceId": "q015-evidence-05",
+      "sourceId": "nist-sp800-83r1-malware-prevention",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-83r1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "Executive Summary: Containment recommendations（PDF物理页10；书内印刷页ix）"
+      },
+      "excerpt": "If malware cannot be identified and contained by updated antivirus software",
+      "excerptSha256": "sha256:3d0c144432dfb30ca384eeeeedea02b640d6760051e489382633cb3d8781c929",
+      "sourceArtifactSha256": "sha256:c9fbc3e92aab163e9140a72c3598ca62161a64821e3201e528b7a72f0d9285c1",
+      "localRelativePath": "data/ai-trainer-content/questions/q015/evidence/nist-sp-800-83r1.pdf",
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "usageBoundary": "本条位于NIST PDF物理页10、书内印刷页ix。完整句随后要求组织准备使用其他安全工具遏制并向厂商提交未知样本，直接预设更新后的杀毒软件仍可能失败；用于否定D的绝对保证，不把恶意软件处置细节全部等同病毒查杀。",
+      "supportsClaims": [
+        "更新后的杀毒软件仍可能无法识别或遏制恶意软件",
+        "组织需要准备其他安全工具和处置路径",
+        "单一防病毒工具不能确保零风险",
+        "D的绝对保证错误"
+      ]
+    },
+    {
+      "evidenceId": "q015-evidence-06",
+      "sourceId": "microsoft-support-protect-pc-from-viruses",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://support.microsoft.com/en-US/Office/protect-my-pc-from-viruses",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Protect my PC from viruses：防护措施列表"
+      },
+      "excerpt": "Installing an anti-malware app and keeping it up to date can help defend your PC against viruses and other malware.",
+      "excerptSha256": "sha256:93f58449352573b1f39d20146823ea0e159bda01172b641de40d52519e854745",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "usageBoundary": "Microsoft支持页面向Windows用户，使用can help defend而非guarantee，并把反恶意软件与邮件附件警惕、浏览器拦截、SmartScreen、系统更新和UAC并列。它支持风险降低与分层防护，不证明某个产品对所有威胁有效。",
+      "supportsClaims": [
+        "保持反恶意软件更新可以帮助防御病毒",
+        "消费者防护建议同时包含多个互补控制",
+        "帮助防御不等于确保无危害",
+        "D使用了不受证据支持的绝对量词"
+      ]
+    },
+    {
+      "evidenceId": "q015-evidence-07",
+      "sourceId": "samr-gbt37090-2018-antivirus-products",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=%2BebnIwBBRCk%3D&mode=p",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "GB/T 37090-2018基础信息与标准状态"
+      },
+      "excerpt": "信息安全技术 病毒防治产品安全技术要求和测试评价方法；GB/T 37090-2018；现行；上次复审结论：继续有效。",
+      "excerptSha256": "sha256:9aa4b6a786a31c10cb7640965a3136b8e284d0fa08c0625045a11c3a70542999",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T09:18:00.000+08:00",
+      "usageBoundary": "全国标准信息公共服务平台只用于确认GB/T 37090-2018是现行的病毒防治产品安全技术要求和测试评价方法标准。标准标题与状态说明产品存在技术要求和评价边界，但本条不单独证明某产品检测率，也不把测试评价解读为绝对安全保证。",
+      "supportsClaims": [
+        "我国存在针对病毒防治产品的安全技术要求和测试评价国家标准",
+        "病毒防治产品属于可被测试和评价的技术控制",
+        "标准范围不能被误读为对所有病毒危害的绝对保证"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "病毒生命周期与宿主执行",
+        "teachingPurpose": "把感染载体、代码执行、自我复制、潜伏触发和破坏传播串成机制链，避免只记孤立定义。",
+        "visualElement": "左侧从感染载体或宿主出发，经代码获得执行、复制并感染、潜伏或等待触发，最终到破坏、篡改或继续传播，节点之间使用粗箭头。"
+      },
+      {
+        "concept": "多种触发与传播路径",
+        "teachingPurpose": "直接解释C为何只能作为常见路径之一，不能概括所有病毒。",
+        "visualElement": "主图并列画感染的可执行文件、宏或文档或脚本、受感染引导区、可移动介质中的感染内容、网络与共享文件五条路径；分别标明运行、打开或由应用解释、从感染介质启动、打开或执行感染内容，以及传播后仍需获得执行，并用黄色括注强调运行外来程序不是唯一传播方式。"
+      },
+      {
+        "concept": "程序代码与完整病毒定义",
+        "teachingPurpose": "保留A的类型正确性，同时补全自我复制和破坏或影响使用条件。",
+        "visualElement": "左下定义边界框分三行写病毒属于计算机指令或程序代码、关键特征和一段代码不是完整定义。"
+      },
+      {
+        "concept": "分层防御与剩余风险",
+        "teachingPurpose": "说明杀毒工具只是多层控制中的一层，正确作用是降低风险而非保证零危害。",
+        "visualElement": "右上四层盾牌依次连接可信来源与最小权限、补丁与过滤、实时杀毒、隔离备份恢复，盾牌中心写降低风险，下方红字写防病毒卡或查毒软件不等于确保不受危害。"
+      },
+      {
+        "concept": "A至D逐项判断",
+        "teachingPurpose": "让学习者同时看到A的定义边界、B的教材口径、C的条件性和D的绝对化错误。",
+        "visualElement": "右下四张判定卡用绿色勾、黄色警示和红色叉区分A、B、C、D，并各配一句最短结论。"
+      },
+      {
+        "concept": "历史答案与单选唯一性",
+        "teachingPurpose": "保留历史D的来源记录，同时公开独立核对发现C也有问题并暂停唯一计分。",
+        "visualElement": "底部审计带从历史答案D到严格核对C与D均有问题，再到单选不唯一和计分答案null。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://m.mof.gov.cn/zcfb/201404/P020140421323812655444.pdf",
+          "decision": "rejected",
+          "reason": "财政部官方大纲物理页35至37具有定义、特征、分类、感染因素和防范措施，文字事实非常适合作为答案证据；但页面是纵向密集教材文字，没有生命周期箭头、传播路径分支、分层防御盾牌、四选项对比和歧义审计，不能直接承担16:9教学图。"
+        },
+        {
+          "sourceUrl": "https://xzfg.moj.gov.cn/law/download?LawID=1594&type=pdf",
+          "decision": "rejected",
+          "reason": "司法部法规PDF物理页5给出权威病毒定义，适合核对A；原页只有法规条文，没有传播、触发、检测限制或分层防御机制，不适合作为本题完整教学图。"
+        },
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-83r1.pdf",
+          "decision": "rejected",
+          "reason": "NIST文档物理页13和21包含病毒分类、触发与杀毒控制说明，物理页10还说明杀毒软件可能无法遏制未知恶意软件；相关原页为纵向英文标准正文，不含本题中文四选项和单选唯一性流程。"
+        },
+        {
+          "sourceUrl": "https://support.microsoft.com/en-US/Office/protect-my-pc-from-viruses",
+          "decision": "rejected",
+          "reason": "Microsoft支持页列出反恶意软件、邮件附件警惕、SmartScreen、补丁和UAC等互补措施，可核对分层防护；页面是通用网页列表，没有病毒复制生命周期或C、D绝对化对比。"
+        },
+        {
+          "sourceUrl": "https://std.samr.gov.cn/gb/search/gbDetailed?id=%2BebnIwBBRCk%3D&mode=p",
+          "decision": "rejected",
+          "reason": "国家标准信息页可确认GB/T 37090-2018的现行状态、主管部门和病毒防治产品测试评价范围，适合范围审计；页面是标准元数据，不提供能直接教学的传播和防护机制图。"
+        }
+      ],
+      "rejectionSummary": "已优先检查司法部法规、财政部官方大纲、NIST技术指南、Microsoft支持资料和国家标准信息页。它们分别适合定义、特点、分类、防护限制和标准范围核验，但没有一张合法原图能同时以16:9结构呈现病毒生命周期、四条触发或传播路径、分层防御、A至D判断及ambiguous计分审计，因此生成无品牌原创机制板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q015/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q015/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c7986ea51d2cc3f95fc5e1a713f51904724fe967e68082439ca8585b992f0ecb",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q015-teaching.webp",
+    "publishedWebpSha256": "sha256:b10d385cf2f4ef9fc37fafd8c96598b40661cad238b143b394e761a60bdb4b41",
+    "instructionalSummary": "板书左侧以感染载体或宿主为起点，用感染的可执行文件、宏或文档或脚本、受感染引导区、可移动介质中的感染内容、网络与共享文件五条分支汇入代码执行；其中受感染引导区明确要求从该介质启动，可移动介质明确要求打开、执行或由应用解释感染内容，网络传播后也明确仍需获得执行，未把介质接入本身画成触发。主流程再沿复制感染、潜伏触发和破坏传播推进，黄色括注明确运行外来程序只是常见路径之一。左下定义框把程序代码属性与破坏或影响使用、自我复制条件分开。右侧四层盾牌串联可信来源和最小权限、补丁或过滤、实时杀毒、隔离备份恢复，并写降低风险不等于确保无危害。A至D判定卡把A标为属性正确但定义不完整、B为教材常见特征、C为若指唯一方式则错误、D为绝对保证错误。底部保留历史答案D、严格核对C与D均有问题以及单选不唯一和计分答案null。源PNG与发布WebP均为1672×941的16:9横向板书，已分别以原始细节目视检查，中文、节点、箭头、选项结论和审计状态清晰一致。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "以锁定题干、A至D选项和历史原答案D调用仓库computeInputContentHash复算得到sha256:d03b79c05c5dbadda95a987c75205468c40e509923b1137ae65c9db83c6a475d，与输入快照、作者分析和封存盲答中的承诺完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答和本复核均为第015题，目录为q015；题型为单选，A至D顺序与盲审命令输出一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "恢复作者为author:q015_author_recovery，复核者仍为首次正式复核使用的reviewer:codex-q015-independent-v2，角色前缀、身份和值均不同。独立答案D及对C措辞偏窄的疑虑已在读取任何作者分析、证据、来源目录和教学图之前封存；本次仅由同一审稿身份复验恢复后的analysis和资产。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整覆盖A至D。A仅作病毒属于程序代码的类型判断而成立，B符合官方教材对潜伏性的口径，C只在补入被感染、可能或途径之一等条件后成立且按现有字面错误，D以确保作绝对保证而明确错误；作者没有因历史答案D而跳过C的唯一性审计。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "10个术语均具有definition、mechanism、boundary和非空relatedConcepts，覆盖病毒定义、程序代码边界、宿主感染、执行触发、潜伏性、三类传播路径、病毒与蠕虫、杀毒软件、分层防御及确保与降低风险。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8条证据均有稳定evidenceId、来源目录sourceId、HTTPS URL、物理页或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary和supportsClaims；8/8摘录哈希复算一致。三份本地PDF哈希与analysis及source-catalog一致，并亲自渲染核对司法部物理页5、财政部物理页35和36、NIST物理页10和13；Microsoft、SAMR、深圳人社及NIST落地页也已实时访问核对。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "司法部第二十八条直接支持A的代码属性及完整定义边界；财政部物理页35直接支持不同途径传播与潜伏性，物理页36直接列出开机、执行被感染文件和网络传播；NIST物理页13用often并举打开文件或运行程序，物理页10预设更新杀毒软件仍可能失败；Microsoft仅称帮助防御并列多层措施。题源通知和国家标准元数据均按限定用途使用，没有冒充逐题答案或检测率证据。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "6项conceptBindings均可在源PNG和发布WebP定位：感染载体至破坏传播的箭头流程、五条传播或触发分支、定义边界框、四层盾牌、A至D判定卡，以及历史答案D到C与D均有问题再到计分答案null的审计带；图中同时具备流程、层级、比较、实体和关系结构。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1且正式精确编辑prompt存在。恢复后的源PNG和发布WebP均存在、均为1672×941横向16:9板书、sRGB三通道且无透明通道；实算哈希分别为sha256:c7986ea51d2cc3f95fc5e1a713f51904724fe967e68082439ca8585b992f0ecb和sha256:b10d385cf2f4ef9fc37fafd8c96598b40661cad238b143b394e761a60bdb4b41，与恢复后analysis登记一致。原始分辨率检查确认文字、节点和箭头清晰可读，PNG与WebP语义一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "恢复后的板书在原始分辨率下把触发条件准确拆开：‘受感染引导区｜从该介质启动’与‘可移动介质中的感染内容｜打开、执行或由应用解释’是两条独立分支，网络与共享文件还明确写出传播到其他宿主后仍需获得执行；所有分支再汇入代码获得执行。图中已不再暗示插入或接入介质本身即可触发病毒，同时保留C、D均有问题、杀毒只能降低风险及计分答案null的正确语义。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "锁定输入历史答案和封存独立答案均为D；作者保留originalAnswer=D，但在严格复核C后将proposedAnswer与gradingAnswer置为null并标记ambiguous。推理、optionAnalyses、memoryAid、教学图审计带与本复核均保持C和D按字面有问题，因此answerComparison为ambiguous且verdict.gradingAnswer为null，没有静默批准D或改判C。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有声称已确认一个替代答案，而是认定单选不唯一；correction.required=false、originalAnswer=D、newAnswer与reason为null、evidenceIds为空，同时proposedAnswer和gradingAnswer均为null，符合疑义题保留历史来源记录并暂停计分的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词和资产记录使用纯文本、HTTPS URL及仓库相对路径，不含HTML标签、父目录跳转、密钥、Cookie、内部地址、仓库外绝对路径或个人敏感信息；教学图无品牌标志、二维码、危险操作指引或可执行载荷。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:d6b00357ae881883bc15f1a13ec1e01927dfc2fa00cff169714e6df8032a691f",
+    "independentAnswerContentHash": "sha256:6f9b81cce2c0aaf1b2cd2cfe6178414aedad778e66275010b84ef005b47653b0",
+    "reviewContentHash": "sha256:f87c9b77586a38ed124967bcdff06394b47fa4c62fa29047ee38f7accad39788",
+    "reviewedContentHash": "sha256:d6b00357ae881883bc15f1a13ec1e01927dfc2fa00cff169714e6df8032a691f",
+    "adjudicationContentHash": "sha256:10638e1d2a36d6ca1d584f1858d45e38580db7ceb08736172687680bbc0c706f"
+  },
+  "resolvedAt": "2026-07-14T10:47:17.741+08:00"
+}

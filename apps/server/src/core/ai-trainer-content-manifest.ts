@@ -14,6 +14,7 @@ const CORE_ARTIFACTS = [
 ] as const;
 
 type JsonRecord = Record<string, unknown>;
+type VerifiedStructuredIndexDocument = JsonRecord & { questions: JsonRecord[] };
 
 interface ManifestFileEntry {
   relativePath: string;
@@ -261,7 +262,7 @@ function assertDocumentsAndAggregate(
 ): {
   rawBank: JsonRecord;
   classificationItems: JsonRecord[];
-  structuredIndex: JsonRecord;
+  structuredIndex: VerifiedStructuredIndexDocument;
 } {
   const rawBankArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[0][1]);
   const classificationArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[1][1]);
@@ -294,7 +295,8 @@ function assertDocumentsAndAggregate(
     compiledQuestionCount,
     'structured index',
   );
-  const aggregateItems = structuredIndex.questions.map((item) => ({
+  const verifiedStructuredIndex = structuredIndex as VerifiedStructuredIndexDocument;
+  const aggregateItems = verifiedStructuredIndex.questions.map((item) => ({
     contentHash: item.contentHash,
     questionNumber: item.questionNumber,
   }));
@@ -302,7 +304,7 @@ function assertDocumentsAndAggregate(
     || sha256(JSON.stringify(aggregateItems)) !== manifest.contentAggregateHash) {
     fail('content aggregate hash mismatch');
   }
-  return { rawBank, classificationItems, structuredIndex };
+  return { rawBank, classificationItems, structuredIndex: verifiedStructuredIndex };
 }
 
 function assertTeachingImages(

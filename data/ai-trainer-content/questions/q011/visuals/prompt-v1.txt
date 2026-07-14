@@ -1,0 +1,44 @@
+Use case: scientific-educational
+Asset type: 16:9 landscape teaching board for a Chinese AI-trainer exam question
+Primary request: create a rigorous hand-drawn classroom chalkboard explaining why "网络操作系统" belongs to the operating-system category, while "硬件系统", "中央处理器" and "显示器" are hardware rather than operating systems.
+
+Scene/backdrop: one continuous realistic dark-green classroom blackboard with subtle chalk dust, straight-on view, no room scene and no poster mockup.
+Style/medium: professional Chinese teacher's chalkboard; crisp white, cyan, yellow, green, purple and red chalk; approximately 80 percent hierarchy trees, servers, computers, network paths, service mechanisms and arrows, 20 percent short labels; readable at a glance.
+Composition/framing: true wide 16:9 landscape with safe margins. Build five connected zones:
+
+1. Left full-height classification tree. Start with a large root box "计算机系统" and split it into two branches:
+- "硬件系统" with physical drawings of a CPU chip, memory module, keyboard, storage and monitor. Under it label the CPU chip "中央处理器｜执行指令" and the monitor "显示器｜输出设备".
+- "软件系统" split into "系统软件" and "应用软件". Under "系统软件", draw a large "操作系统" node, then a highlighted child node "网络操作系统（C）". The arrows and nested boxes must clearly show 网络操作系统 is under 操作系统, while 硬件系统 is a sibling category and CPU/monitor are physical components inside hardware.
+Add the exact short conclusion: "上位类：操作系统 → 子类／部署形态：网络操作系统".
+
+2. Center traditional textbook mechanism. Draw three client computers on the left connected through a network cloud to a server rack. Inside the server, draw a protected software layer labeled "网络操作系统环境｜内核＋系统服务" above physical server hardware. From that software layer branch to three concrete service mechanisms:
+- "共享文件" with a folder tree, permission lock and shared disk; arrows for read request and data return.
+- "共享打印" with a print queue containing J1, J2, J3 and arrows to one network printer.
+- "通信服务" with bidirectional packets between two computers and a message envelope.
+The diagram must visibly express: clients send requests; the network operating-system environment authenticates, queues and coordinates; shared files, printers and communication are delivered back over the network. Add short labels "资源共享", "权限控制", "请求／返回".
+
+3. Upper-right terminology nuance, diagram-first. Split one node "NOS 的两种常见语境" into two visual branches:
+- "传统教材／服务器口径" with a server and several client computers, labeled "共享网络资源与服务".
+- "现代网络设备口径" with router, switch and firewall drawings, labeled "网络设备专用操作系统".
+Merge both branches with arrows into one green node: "共同点：都是操作系统软件". Under the server branch add a small boundary note "通用 OS 也可因服务器角色提供网络服务". Under the device branch add "运行于路由器／交换机／防火墙". Do not imply that every service runs inside the kernel; the server stack must distinguish "内核" from "系统服务".
+
+4. Right-side A/B/C/D mapping cards. Four equal cards with large option letters and object drawings:
+- "A 硬件系统" with a physical computer exploded into CPU, RAM, disk and monitor; mark "硬件总类 ×".
+- "B 中央处理器" with a large CPU chip executing instruction blocks; mark "核心硬件 ×".
+- "C 网络操作系统" with the highlighted server/NOS and file, print, communication branches; mark "操作系统软件 ✓  本题答案".
+- "D 显示器" with pixels flowing to a human eye; mark "输出硬件 ×".
+The cross means not selected for this question, not that the object is invalid.
+
+5. Bottom audit strip and memory model. Draw a clipboard with exact text "历史答案 C → 独立核对 C → 计分答案 C" and a green seal "确认｜无需纠错". Beside it draw three linked blocks with exact labels "硬件承载", "操作系统管理", "网络操作系统扩展网络共享与通信". Add the mnemonic "硬件是实体，操作系统是软件；网络操作系统仍是操作系统。"
+
+Teaching constraints:
+- Must visibly include the complete hierarchy: computer system -> hardware/software -> system software -> operating system -> network operating system.
+- Must show network operating system -> shared files, shared printing and communication services through mechanisms, not only labels.
+- Must distinguish server-oriented traditional textbook usage from modern network-device NOS usage and then converge them as operating-system software.
+- Must keep CPU and monitor inside the hardware branch and never portray them as software.
+- Must depict network services as an operating-system environment of kernel plus system services, not falsely place every service inside the kernel.
+- Render every listed Chinese phrase verbatim and legibly; no invented paragraphs, garbled characters or duplicate headings.
+- All arrows must encode classification, request, return, queueing or service direction; no decorative arrows.
+- No brand logos, no Windows/Linux/Cisco logos, no stock photo, no pure-text poster, no watermark, no QR code, no tiny citations.
+
+Output intent: production-ready educational bitmap for a web answer explanation, readable on a 1080p desktop and understandable when opened full width on a 414x896 mobile screen.
