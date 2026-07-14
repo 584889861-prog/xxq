@@ -52,6 +52,7 @@ export function QuestionViewer({
   revealExplanation,
   revealOptions = true,
   showMeta = true,
+  showTags = true,
   showAnswerPanel,
   answerPanelDefaultActiveKeys,
   emptyExplanationAction,
@@ -69,6 +70,7 @@ export function QuestionViewer({
   revealExplanation?: boolean;
   revealOptions?: boolean;
   showMeta?: boolean;
+  showTags?: boolean;
   showAnswerPanel?: boolean;
   answerPanelDefaultActiveKeys?: string[];
   emptyExplanationAction?: ReactNode;
@@ -87,7 +89,7 @@ export function QuestionViewer({
   const referenceAnswer = resolveQuestionReferenceAnswer(question);
   const referenceAnswerOptionSummaries = createReferenceAnswerOptionSummaries(question);
   const questionStemHtml = stripQuestionStemTrailingMetadata(question.questionHtml || question.question, question);
-  const visibleQuestionTags = createVisibleQuestionTags(question);
+  const visibleQuestionTags = showTags ? createVisibleQuestionTags(question) : [];
   const shouldShowAnswerBox = (showAnswerPanel ?? answered) && (
     shouldShowAnswerContent
     || shouldShowExplanationContent
@@ -113,7 +115,7 @@ export function QuestionViewer({
   ];
 
   return (
-    <article className="questionPanel">
+    <article className={shouldShowAnswerBox && shouldShowExplanationContent ? 'questionPanel hasAnswerReview' : 'questionPanel'}>
       <div className={shouldShowSideStructuredExplanation ? 'questionLearningLayout hasStructuredExplanation' : 'questionLearningLayout'}>
         <div className="questionInteractionColumn">
           {showMeta && <Descriptions className="questionMeta" size="small" column={QUESTION_META_COLUMN} items={questionMetaItems} />}
@@ -352,6 +354,23 @@ export function QuestionAnswerPanel({
         </div>
       ) : revealedExplanationContent
     : <div className="maskedBlock">解析已遮挡</div>;
+
+  if (hasStructuredExplanation && showExplanation && !hideExplanationSection) {
+    return (
+      <section className="structuredAnswerReview" aria-label="答案与解析">
+        {!hideAnswerSection && <div className="structuredAnswerSummary">{answerContent}</div>}
+        <div
+          className="structuredExplanationFocusTarget"
+          ref={explanationFocusTargetRef}
+          role="region"
+          tabIndex={-1}
+          aria-label="正式解析区域"
+        >
+          <StructuredExplanationCard explanation={question.structuredExplanation} isRevealed />
+        </div>
+      </section>
+    );
+  }
 
   const answerPanelItems = [
     hideAnswerSection ? null : { key: 'answer', label: '参考答案', children: answerContent },

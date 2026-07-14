@@ -11,7 +11,6 @@ const motionPreferenceState = vi.hoisted(() => ({ prefersReducedMotion: false })
 vi.mock('@ant-design/icons', () => ({
   CheckCircleOutlined: () => <span aria-hidden="true" />,
   LinkOutlined: () => <span aria-hidden="true" />,
-  SafetyCertificateOutlined: () => <span aria-hidden="true" />,
   ZoomInOutlined: () => <span aria-hidden="true" />,
 }));
 
@@ -128,7 +127,8 @@ describe('StructuredExplanationCard', () => {
       '证据来源',
     ];
 
-    expect(html).toContain('正式解析');
+    expect(html).toContain('aria-label="考点解析"');
+    expect(html).not.toContain('审定版教学讲义');
     expect(html).toContain('data-default-active-key="overview"');
     expect(html).toContain('data-tab-key="overview"');
     expect(html).toContain('data-tab-key="terms"');
@@ -182,6 +182,7 @@ describe('StructuredExplanationCard', () => {
     expect(source).toContain('onVisibleChange: setIsVisualPreviewOpen');
     expect(source).toContain('onClick={() => setIsVisualPreviewOpen(true)}');
     expect(source).toContain('<Button');
+    expect(source).not.toContain('SafetyCertificateOutlined');
   });
 
   it('disables the board image skeleton animation when reduced motion is preferred', () => {

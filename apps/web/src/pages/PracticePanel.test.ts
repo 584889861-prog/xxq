@@ -39,6 +39,7 @@ describe('PracticePanel source contracts', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
     expect(source).toContain('structuredExplanationPlacement="answer-panel"');
+    expect(source).toContain('showTags={false}');
     expect(source.match(/<StructuredExplanationCard/gu) ?? []).toHaveLength(0);
     expect(source).toContain('explanationFocusTargetRef={desktopExplanationFocusTargetRef}');
     expect(source).toMatch(/\{isMobile && \(\s*<Drawer\s+className="mobileAnswerSheet"/u);

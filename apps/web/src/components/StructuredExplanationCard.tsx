@@ -1,4 +1,4 @@
-import { CheckCircleOutlined, LinkOutlined, SafetyCertificateOutlined, ZoomInOutlined } from '@ant-design/icons';
+import { CheckCircleOutlined, LinkOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { ProCard } from '@ant-design/pro-components';
 import { Alert, Button, Image, Skeleton, Tabs, Tag, Typography } from 'antd';
 import { useId, useMemo, useState, type ReactNode } from 'react';
@@ -11,8 +11,7 @@ import {
 } from '../utils/structuredExplanation';
 
 const EMPTY_SECTION_TEXT = '本解析未提供该部分内容。';
-const STRUCTURED_EXPLANATION_CARD_TITLE = '正式解析';
-const STRUCTURED_EXPLANATION_EYEBROW = '审定版教学讲义';
+const STRUCTURED_EXPLANATION_CARD_TITLE = '考点解析';
 const BOARD_PREVIEW_ACTION_LABEL = '放大板书';
 const STRUCTURED_EXPLANATION_TAB_KEYS = {
   overview: 'overview',
@@ -41,29 +40,16 @@ export function StructuredExplanationCard({
     () => createStructuredExplanationDisplayModel(explanation, isRevealed),
     [explanation, isRevealed],
   );
-  const titleId = useId();
-
   if (!displayModel) {
     return null;
   }
 
   return (
     <MotionList className={combineClassNames('structuredExplanationMotion', className)} type="alpha">
-      <article className="structuredExplanationArticle" aria-labelledby={titleId}>
+      <article className="structuredExplanationArticle" aria-label={STRUCTURED_EXPLANATION_CARD_TITLE}>
         <ProCard
           className="structuredExplanationCard"
           bordered
-          title={(
-            <header className="structuredExplanationHeader">
-              <div>
-                <span className="structuredExplanationEyebrow">{STRUCTURED_EXPLANATION_EYEBROW}</span>
-                <h2 id={titleId}>{STRUCTURED_EXPLANATION_CARD_TITLE}</h2>
-              </div>
-              <Tag color={TAG_COLORS_BY_TONE[displayModel.review.tone]} icon={<SafetyCertificateOutlined />}>
-                {displayModel.review.label}
-              </Tag>
-            </header>
-          )}
         >
           <Tabs
             key={displayModel.questionNumber}
@@ -137,11 +123,10 @@ export function StructuredExplanationCard({
 function CoreConclusionSection({ displayModel }: { displayModel: StructuredExplanationDisplayModel }) {
   return (
     <ExplanationSection eyebrow="审定结论" title="核心结论" className="structuredExplanationConclusion">
-      <div className="structuredExplanationClassification" aria-label="知识定位">
-        <Tag color="blue">{displayModel.classification.chapter}</Tag>
-        <Tag>{displayModel.classification.knowledgePoint}</Tag>
+      <div className="structuredExplanationKnowledgePath" aria-label="知识定位与考点">
+        <span>{displayModel.classification.chapter} · {displayModel.classification.knowledgePoint}</span>
+        <span>考点：{displayModel.examPoint}</span>
       </div>
-      <span className="structuredExplanationExamPoint">考点 · {displayModel.examPoint}</span>
       <p>{displayModel.coreConclusion || EMPTY_SECTION_TEXT}</p>
     </ExplanationSection>
   );

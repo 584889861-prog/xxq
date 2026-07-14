@@ -2017,6 +2017,7 @@ export function PracticePanel({
             selectedAnswers={displaySelectedAnswers}
             answered={shouldDisableAnswerControl}
             showMeta={false}
+            showTags={false}
             showAnswerPanel={shouldShowViewerAnswer && !isMobile}
             displayMode={isMemorizeMode ? memorizeDisplayMode : 'questionFirst'}
             revealAnswer={shouldRevealAnswer}

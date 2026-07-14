@@ -22,6 +22,9 @@ describe('QuestionViewer source contracts', () => {
     expect(source).toContain('const shouldFocusAnswerPanelExplanation =');
     expect(source).toContain('shouldFocusAnswerPanelExplanation || shouldShowSideFallbackExplanation');
     expect(source).toContain("aria-label={hasStructuredExplanation ? '正式解析区域' : '题库解析区域'}");
+    expect(source).toContain("className=\"structuredAnswerReview\"");
+    expect(source).toContain('hasStructuredExplanation && showExplanation && !hideExplanationSection');
+    expect(source).toContain('const visibleQuestionTags = showTags ? createVisibleQuestionTags(question) : [];');
   });
 
   it('targets either the structured explanation or the legacy fallback on desktop only', () => {

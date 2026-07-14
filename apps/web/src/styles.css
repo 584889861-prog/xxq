@@ -1020,11 +1020,16 @@ body[data-xqq-theme='dark'] .ant-notification-notice-close:hover {
 }
 
 .mobileAnswerSheet .ant-drawer-body {
-  padding: 14px;
+  padding: 10px;
 }
 
-.mobileAnswerSheet .answerBox {
+.mobileAnswerSheet .answerBox.ant-collapse {
   margin-top: 0;
+  padding: 10px 8px;
+}
+
+.mobileAnswerSheet .answerBox.ant-collapse .ant-collapse-content > .ant-collapse-content-box {
+  padding: 4px 0 10px;
 }
 
 .motionPageEnter {
@@ -4500,8 +4505,26 @@ section {
   border-top: 0;
 }
 
-.answerBox .ant-collapse-content-box {
+.answerBox.ant-collapse .ant-collapse-content > .ant-collapse-content-box {
   padding: 4px 0 10px;
+}
+
+.structuredAnswerReview {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.structuredAnswerSummary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #cfe6e1;
+  border-left: 4px solid #16736f;
+  border-radius: 7px;
+  padding: 7px 12px;
+  background: #eef8f6;
 }
 
 .answerReferenceBlock {
@@ -4712,17 +4735,6 @@ section {
   box-shadow: 0 14px 34px rgba(20, 50, 67, 0.08);
 }
 
-.structuredExplanationCard .ant-pro-card-header {
-  min-height: 74px;
-  padding-inline: clamp(14px, 2.4vw, 20px);
-  border-bottom: 1px solid #d7e2e8;
-  background: linear-gradient(120deg, #f4f9fb 0%, #ffffff 68%);
-}
-
-.structuredExplanationCard .ant-pro-card-title {
-  width: 100%;
-}
-
 .structuredExplanationCard .ant-pro-card-body {
   padding: 0;
 }
@@ -4800,22 +4812,6 @@ section {
   }
 }
 
-.structuredExplanationHeader {
-  width: 100%;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.structuredExplanationHeader > div {
-  min-width: 0;
-  display: grid;
-  gap: 2px;
-}
-
-.structuredExplanationHeader h2,
 .structuredExplanationSection h3,
 .structuredExplanationTerm h4 {
   margin: 0;
@@ -4823,13 +4819,6 @@ section {
   overflow-wrap: anywhere;
 }
 
-.structuredExplanationHeader h2 {
-  font-size: 20px;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-}
-
-.structuredExplanationEyebrow,
 .structuredExplanationSection > header > span {
   color: #547084;
   font-size: 10px;
@@ -4838,7 +4827,6 @@ section {
   letter-spacing: 0.13em;
 }
 
-.structuredExplanationHeader .ant-tag,
 .structuredExplanationSection .ant-tag {
   margin-inline-end: 0;
 }
@@ -4899,16 +4887,25 @@ section {
   gap: 8px;
 }
 
-.structuredExplanationClassification,
 .structuredExplanationTermIndex {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.structuredExplanationClassification .ant-tag,
 .structuredExplanationTermIndex .ant-tag {
   white-space: normal;
+}
+
+.structuredExplanationKnowledgePath {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: #547084;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .structuredExplanationConclusion .structuredExplanationSectionBody > p {
@@ -4916,19 +4913,6 @@ section {
   font-size: 18px;
   font-weight: 800;
   line-height: 1.55;
-}
-
-.structuredExplanationExamPoint {
-  width: fit-content;
-  max-width: 100%;
-  border-radius: 999px;
-  padding: 4px 9px;
-  background: #d9ecef;
-  color: #20596a;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 .structuredExplanationVisual figure {
@@ -5256,19 +5240,18 @@ section {
   box-shadow: none;
 }
 
-.mobileAnswerSheet .structuredExplanationHeader {
-  align-items: flex-start;
-  flex-direction: column;
-}
-
-.mobileAnswerSheet .structuredExplanationHeader .ant-tag {
-  white-space: normal;
-}
-
-.mobileAnswerSheet .structuredExplanationCard .ant-pro-card-header,
 .mobileAnswerSheet .structuredExplanationTabs .ant-tabs-nav,
 .mobileAnswerSheet .structuredExplanationTabs .ant-tabs-content-holder {
   padding-inline: 12px;
+}
+
+.mobileAnswerSheet .structuredExplanationTabs .ant-tabs-tab {
+  padding-block: 12px;
+  font-size: 13px;
+}
+
+.mobileAnswerSheet .structuredExplanationTabs .ant-tabs-tab + .ant-tabs-tab {
+  margin-inline-start: 18px;
 }
 
 .mobileAnswerSheet .structuredExplanationDecision {
@@ -5284,11 +5267,6 @@ section {
   background: #111820;
 }
 
-.dark .structuredExplanationCard .ant-pro-card-header {
-  border-bottom-color: #2d3b48;
-  background: linear-gradient(120deg, #14242d 0%, #111820 68%);
-}
-
 .dark .structuredExplanationTabs .ant-tabs-nav {
   border-bottom-color: #2d3b48;
   background: #101820;
@@ -5300,7 +5278,6 @@ section {
   background: #111820;
 }
 
-.dark .structuredExplanationHeader h2,
 .dark .structuredExplanationSection h3,
 .dark .structuredExplanationTerm h4,
 .dark .structuredExplanationOptions strong,
@@ -5309,7 +5286,6 @@ section {
   color: #e6edf3;
 }
 
-.dark .structuredExplanationEyebrow,
 .dark .structuredExplanationSection > header > span,
 .dark .structuredExplanationVisual figcaption,
 .dark .structuredExplanationTerm dt,
@@ -5347,9 +5323,8 @@ section {
   color: #d9f2f0;
 }
 
-.dark .structuredExplanationExamPoint {
-  background: #1d4249;
-  color: #9fe0d9;
+.dark .structuredExplanationKnowledgePath {
+  color: #9fb1c3;
 }
 
 .dark .structuredExplanationOptions li[data-option-conclusion='success'] {
@@ -6838,6 +6813,16 @@ section {
 .practiceQuestionColumn .optionList label {
   min-height: 42px;
   padding: 8px 10px;
+}
+
+.practiceQuestionColumn .questionPanel.hasAnswerReview .optionList {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 8px 10px;
+}
+
+.practiceQuestionColumn .questionPanel.hasAnswerReview .optionList label {
+  min-height: 38px;
+  padding-block: 7px;
 }
 
 .practiceQuestionColumn .tagLine {
@@ -8965,6 +8950,11 @@ section {
 }
 
 .dark .answerBox {
+  background: #153c39;
+}
+
+.dark .structuredAnswerSummary {
+  border-color: #2f5962;
   background: #153c39;
 }
 
