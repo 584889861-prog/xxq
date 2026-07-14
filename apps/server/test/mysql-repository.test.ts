@@ -23,7 +23,6 @@ function normalizeSql(sql: string): string {
 
 function createResetPracticeProgressPool(): { pool: Pool; executeCalls: SqlCall[] } {
   const executeCalls: SqlCall[] = [];
-  let practiceSessionQueryCount = 0;
   const connection = {
     beginTransaction: vi.fn(async () => undefined),
     commit: vi.fn(async () => undefined),
@@ -32,14 +31,14 @@ function createResetPracticeProgressPool(): { pool: Pool; executeCalls: SqlCall[
     query: vi.fn(async (sql: string, params: unknown[] = []) => {
       const normalizedSql = normalizeSql(sql);
       if (normalizedSql.includes('FROM practice_sessions ps')) {
-        practiceSessionQueryCount += 1;
-        if (practiceSessionQueryCount === 1) {
-          return [[
-            { id: AI_ONLY_SESSION_ID, question_ids: JSON.stringify([AI_QUESTION_ID]) },
-            { id: HCIP_ONLY_SESSION_ID, question_ids: JSON.stringify([HCIP_QUESTION_ID]) },
-            { id: MIXED_SESSION_ID, question_ids: JSON.stringify([AI_QUESTION_ID, HCIP_QUESTION_ID]) },
-          ], []];
-        }
+        return [[
+          { id: AI_ONLY_SESSION_ID, question_ids: JSON.stringify([AI_QUESTION_ID]) },
+          { id: HCIP_ONLY_SESSION_ID, question_ids: JSON.stringify([HCIP_QUESTION_ID]) },
+          { id: MIXED_SESSION_ID, question_ids: JSON.stringify([AI_QUESTION_ID, HCIP_QUESTION_ID]) },
+        ], []];
+      }
+      if (normalizedSql.includes('FROM questions q')
+        && normalizedSql.includes('JOIN question_banks qb')) {
         return [[{ question_id: AI_QUESTION_ID }], []];
       }
       if (normalizedSql.includes('FROM answer_records ar')) {
@@ -117,13 +116,39 @@ function createPracticeSessionScopePool(): Pool {
 
 describe('MySqlRepository', () => {
   it('filters an HCIP practice session in the data-source query for the active AI scope', async () => {
-    const repository = createMySqlRepository(createPracticeSessionScopePool());
+    const pool = createPracticeSessionScopePool();
+    const repository = createMySqlRepository(pool);
 
     const session = await repository.getPracticeSession(TEST_USER_ID, HCIP_ONLY_SESSION_ID, {
       questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
     });
 
     expect(session).toBeNull();
+    const executedSql = normalizeSql(String(vi.mocked(pool.query).mock.calls[0]?.[0] ?? ''));
+    expect(executedSql).toContain('JSON_CONTAINS');
+    expect(executedSql).not.toContain('JSON_TABLE');
+  });
+
+  it('scopes exam sessions with MariaDB-compatible JSON predicates', async () => {
+    const query = vi.fn(async () => [[], []]);
+    const pool = { query } as unknown as Pool;
+    const repository = createMySqlRepository(pool);
+
+    const questions = await repository.getExamQuestions(TEST_USER_ID, 77, {
+      questionBankExamId: ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+    });
+
+    expect(questions).toEqual([]);
+    const executedSql = normalizeSql(String(query.mock.calls[0]?.[0] ?? ''));
+    expect(executedSql).toContain('JSON_VALID');
+    expect(executedSql).toContain('JSON_LENGTH');
+    expect(executedSql).toContain('JSON_CONTAINS');
+    expect(executedSql).not.toContain('JSON_TABLE');
+    expect(query.mock.calls[0]?.[1]).toEqual([
+      77,
+      TEST_USER_ID,
+      ACTIVE_AI_QUESTION_BANK_EXAM_ID,
+    ]);
   });
 
   it('deletes AI-only sessions, preserves HCIP-only sessions, and trims legacy mixed sessions', async () => {

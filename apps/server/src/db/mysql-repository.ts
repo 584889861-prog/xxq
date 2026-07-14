@@ -516,15 +516,13 @@ class MySqlRepository implements StudyRepository {
        FROM practice_sessions ps
        WHERE ps.id = ?
          AND ps.user_id = ?
-         AND NOT EXISTS (
-           SELECT 1
-           FROM JSON_TABLE(
-             ps.question_ids,
-             '$[*]' COLUMNS (question_id BIGINT PATH '$')
-           ) session_question
-           LEFT JOIN questions q ON q.id = session_question.question_id
-           LEFT JOIN question_banks qb ON qb.id = q.bank_id
-           WHERE q.id IS NULL OR qb.id IS NULL OR qb.exam_id <> ?
+         AND JSON_VALID(ps.question_ids)
+         AND JSON_LENGTH(ps.question_ids) > 0
+         AND JSON_LENGTH(ps.question_ids) = (
+           SELECT COUNT(*)
+           FROM questions scoped_q
+           JOIN question_banks scoped_qb ON scoped_qb.id = scoped_q.bank_id AND scoped_qb.exam_id = ?
+           WHERE JSON_CONTAINS(ps.question_ids, CAST(scoped_q.id AS CHAR), '$')
          )
        LIMIT 1`,
       [sessionId, userId, scope.questionBankExamId]
@@ -586,16 +584,10 @@ class MySqlRepository implements StudyRepository {
       );
       const scopedQuestionRows = await queryRows(
         connection,
-        `SELECT DISTINCT session_question.question_id
-         FROM practice_sessions ps
-         JOIN JSON_TABLE(
-           ps.question_ids,
-           '$[*]' COLUMNS (question_id BIGINT PATH '$')
-         ) session_question
-         JOIN questions q ON q.id = session_question.question_id
-         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?
-         WHERE ps.user_id = ?`,
-        [scope.questionBankExamId, userId]
+        `SELECT q.id AS question_id
+         FROM questions q
+         JOIN question_banks qb ON qb.id = q.bank_id AND qb.exam_id = ?`,
+        [scope.questionBankExamId]
       );
       const scopedQuestionIds = new Set(scopedQuestionRows.map((row) => Number(row.question_id)));
       const sessionIdsToDelete: number[] = [];
@@ -786,7 +778,7 @@ class MySqlRepository implements StudyRepository {
        WHERE es.id = ? AND es.user_id = ?
          AND ${examSessionQuestionBankScopeSql('es')}
        LIMIT 1`,
-      [examId, userId, scope.questionBankExamId, scope.questionBankExamId]
+      [examId, userId, scope.questionBankExamId]
     );
     const examRow = rows[0];
     if (!examRow) {
@@ -809,7 +801,7 @@ class MySqlRepository implements StudyRepository {
        WHERE es.id = ? AND es.user_id = ?
          AND ${examSessionQuestionBankScopeSql('es')}
        LIMIT 1`,
-      [input.examId, input.userId, input.questionBankExamId, input.questionBankExamId]
+      [input.examId, input.userId, input.questionBankExamId]
     );
     const examRow = rows[0];
     if (!examRow) {
@@ -869,7 +861,7 @@ class MySqlRepository implements StudyRepository {
          WHERE es.id = ? AND es.user_id = ?
            AND ${examSessionQuestionBankScopeSql('es')}
          LIMIT 1 FOR UPDATE`,
-        [input.examId, input.userId, input.questionBankExamId, input.questionBankExamId]
+        [input.examId, input.userId, input.questionBankExamId]
       );
       const lockedExamRow = lockRows[0];
       if (!lockedExamRow) {
@@ -1258,7 +1250,7 @@ class MySqlRepository implements StudyRepository {
        FROM exam_sessions es
        WHERE es.user_id = ? AND es.submitted_at IS NOT NULL
          AND ${examSessionQuestionBankScopeSql('es')}`,
-      [userId, scope.questionBankExamId, scope.questionBankExamId]
+      [userId, scope.questionBankExamId]
     );
     const todayExamCountRows = await queryRows(
       this.pool,
@@ -1266,7 +1258,7 @@ class MySqlRepository implements StudyRepository {
        FROM exam_sessions es
        WHERE es.user_id = ? AND es.submitted_at IS NOT NULL AND DATE(es.submitted_at) = CURRENT_DATE
          AND ${examSessionQuestionBankScopeSql('es')}`,
-      [userId, scope.questionBankExamId, scope.questionBankExamId]
+      [userId, scope.questionBankExamId]
     );
     const latestExamRows = await queryRows(
       this.pool,
@@ -1276,7 +1268,7 @@ class MySqlRepository implements StudyRepository {
          AND ${examSessionQuestionBankScopeSql('es')}
        ORDER BY es.submitted_at DESC
        LIMIT 1`,
-      [userId, scope.questionBankExamId, scope.questionBankExamId]
+      [userId, scope.questionBankExamId]
     );
     const soonForgetRows = await queryRows(
       this.pool,
@@ -2754,7 +2746,7 @@ class MySqlRepository implements StudyRepository {
        WHERE es.user_id = ? AND es.submitted_at IS NOT NULL
          AND ${examSessionQuestionBankScopeSql('es')}
        ORDER BY es.submitted_at ASC`,
-      [userId, scope.questionBankExamId, scope.questionBankExamId]
+      [userId, scope.questionBankExamId]
     );
 
     return rows.map((row) => ({
@@ -2780,7 +2772,7 @@ class MySqlRepository implements StudyRepository {
        FROM exam_sessions es
        WHERE es.user_id = ? AND es.submitted_at IS NOT NULL
          AND ${examSessionQuestionBankScopeSql('es')}`,
-      [score, score, elapsedSeconds, userId, questionBankExamId, questionBankExamId]
+      [score, score, elapsedSeconds, userId, questionBankExamId]
     );
     const rankingRow = rows[0];
     const totalAttempts = Math.max(0, Number(rankingRow?.total_attempts ?? 0));
@@ -3061,24 +3053,19 @@ function scoredQuestionEligibilitySql(): string {
 }
 
 function examSessionQuestionBankScopeSql(examSessionAlias: 'es'): string {
-  return `EXISTS (
-    SELECT 1
-    FROM JSON_TABLE(
-      ${examSessionAlias}.question_ids,
-      '$[*]' COLUMNS (question_id BIGINT PATH '$')
-    ) scoped_exam_question
-    JOIN questions scoped_q ON scoped_q.id = scoped_exam_question.question_id
-    JOIN question_banks scoped_qb ON scoped_qb.id = scoped_q.bank_id AND scoped_qb.exam_id = ?
-  ) AND NOT EXISTS (
-    SELECT 1
-    FROM JSON_TABLE(
-      ${examSessionAlias}.question_ids,
-      '$[*]' COLUMNS (question_id BIGINT PATH '$')
-    ) other_exam_question
-    JOIN questions other_q ON other_q.id = other_exam_question.question_id
-    JOIN question_banks other_qb ON other_qb.id = other_q.bank_id
-    WHERE other_qb.exam_id <> ?
-  )`;
+  return `JSON_VALID(${examSessionAlias}.question_ids)
+    AND JSON_LENGTH(${examSessionAlias}.question_ids) > 0
+    AND JSON_LENGTH(${examSessionAlias}.question_ids) = (
+      SELECT COUNT(*)
+      FROM questions scoped_exam_q
+      JOIN question_banks scoped_exam_qb
+        ON scoped_exam_qb.id = scoped_exam_q.bank_id AND scoped_exam_qb.exam_id = ?
+      WHERE JSON_CONTAINS(
+        ${examSessionAlias}.question_ids,
+        CAST(scoped_exam_q.id AS CHAR),
+        '$'
+      )
+    )`;
 }
 
 function highFrequencyExistsSql(): string {
