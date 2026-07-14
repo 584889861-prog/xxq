@@ -202,6 +202,37 @@ function assertFixture(fixture: ManifestFixture) {
   return assertAiTrainerCompiledArtifactsCurrent(fixture);
 }
 
+function reduceFixtureToReviewedQuestions(
+  fixture: ManifestFixture,
+  reviewedQuestionNumbers: number[],
+): void {
+  const reviewedQuestionNumberSet = new Set(reviewedQuestionNumbers);
+  const structuredIndex = JSON.parse(readFileSync(fixture.structuredExplanationPath, 'utf8')) as {
+    questionCount: number;
+    contentAggregateHash: string;
+    questions: Array<{ questionNumber: number; contentHash: string }>;
+  };
+  structuredIndex.questions = structuredIndex.questions.filter((question) => (
+    reviewedQuestionNumberSet.has(question.questionNumber)
+  ));
+  structuredIndex.questionCount = structuredIndex.questions.length;
+  structuredIndex.contentAggregateHash = sha256(JSON.stringify(structuredIndex.questions.map((item) => ({
+    contentHash: item.contentHash,
+    questionNumber: item.questionNumber,
+  }))));
+  writeFileSync(fixture.structuredExplanationPath, serializeJson(structuredIndex));
+  fixture.refreshFileEntry(STRUCTURED_RELATIVE_PATH);
+  fixture.manifest.contentAggregateHash = structuredIndex.contentAggregateHash;
+  fixture.manifest.teachingImages = fixture.manifest.teachingImages.filter((image) => (
+    reviewedQuestionNumberSet.has(image.questionNumber)
+  ));
+  fixture.manifest.counts.compiledQuestionCount = reviewedQuestionNumbers.length;
+  fixture.manifest.counts.confirmedCount = reviewedQuestionNumbers.length;
+  fixture.manifest.counts.gradingEligibleCount = reviewedQuestionNumbers.length;
+  fixture.manifest.counts.teachingImageCount = reviewedQuestionNumbers.length;
+  fixture.writeManifest();
+}
+
 describe('AI trainer compiled content manifest gate', () => {
   it('accepts a current 500-question compiled package', () => {
     const fixture = createFixture();
@@ -214,6 +245,25 @@ describe('AI trainer compiled content manifest gate', () => {
     });
     expect(verifiedSnapshot.classification.value).toHaveLength(EXPECTED_QUESTION_COUNT);
     expect(Object.isFrozen(verifiedSnapshot)).toBe(true);
+  });
+
+  it('accepts an audited subset while retaining complete raw and classification coverage', () => {
+    const fixture = createFixture();
+    reduceFixtureToReviewedQuestions(fixture, [1, 14, 15, 237]);
+
+    const verifiedSnapshot = assertFixture(fixture);
+
+    expect(verifiedSnapshot.rawBank.value.questions).toHaveLength(EXPECTED_QUESTION_COUNT);
+    expect(verifiedSnapshot.classification.value).toHaveLength(EXPECTED_QUESTION_COUNT);
+    expect(verifiedSnapshot.structuredIndex.value).toMatchObject({
+      questionCount: 4,
+      questions: [
+        { questionNumber: 1 },
+        { questionNumber: 14 },
+        { questionNumber: 15 },
+        { questionNumber: 237 },
+      ],
+    });
   });
 
   it('does not load dotenv through either runner import or failed gate', () => {

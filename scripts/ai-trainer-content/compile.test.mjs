@@ -362,6 +362,37 @@ test('compiles confirmed, corrected, and ambiguous outcomes into synchronized de
   assert.equal(firstArtifacts.ambiguousQuestionsReport.count, 1);
 });
 
+test('available scope compiles only finalized question directories', async (testContext) => {
+  const fixture = await createCompileFixture(testContext);
+  const sourceFiles = {
+    'data/raw/ai_trainer_preliminary_500_questions.json': fixture.rawQuestionBank,
+    'data/classified/ai-trainer-question-classification.json': fixture.classificationItems,
+    'data/ai-trainer-content/source-catalog.json': fixture.sourceCatalog,
+    'data/ai-trainer-content/questions/q001/content.json': fixture.contentDocuments[0],
+    'data/ai-trainer-content/questions/q003/content.json': fixture.contentDocuments[2],
+  };
+  for (const [relativePath, document] of Object.entries(sourceFiles)) {
+    const filePath = path.join(fixture.projectRoot, ...relativePath.split('/'));
+    await mkdir(path.dirname(filePath), { recursive: true });
+    await writeFile(filePath, `${JSON.stringify(document, null, 2)}\n`);
+  }
+
+  const compileResult = await runCompileAiTrainerContent({
+    projectRoot: fixture.projectRoot,
+    scope: 'available',
+  });
+  const structuredIndex = JSON.parse(await readFile(
+    path.join(fixture.projectRoot, ...OUTPUT_PATHS.structuredIndex.split('/')),
+    'utf8',
+  ));
+
+  assert.equal(compileResult.questionCount, 2);
+  assert.deepEqual(
+    structuredIndex.questions.map((question) => question.questionNumber),
+    [1, 3],
+  );
+});
+
 test('recompiles updated audited content from compiled outputs without trusting prior generated fields', async (testContext) => {
   const fixture = await createCompileFixture(testContext);
   const initialArtifacts = compileAiTrainerContent({

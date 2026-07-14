@@ -3,6 +3,7 @@ import {
   mkdir,
   mkdtemp,
   readFile,
+  readdir,
   rename,
   rm,
   writeFile,
@@ -22,7 +23,8 @@ const CLASSIFICATION_RELATIVE_PATH = 'data/classified/ai-trainer-question-classi
 const PILOT_RELATIVE_PATH = 'data/ai-trainer-content/pilot-question-numbers.json';
 const SOURCE_CATALOG_RELATIVE_PATH = 'data/ai-trainer-content/source-catalog.json';
 const FORMAL_CONTENT_ROOT = 'data/ai-trainer-content/questions';
-const VALID_SCOPES = new Set(['pilot', 'full']);
+const VALID_SCOPES = new Set(['pilot', 'available', 'full']);
+const QUESTION_DIRECTORY_PATTERN = /^q(?<questionNumber>[0-9]{3})$/u;
 const OUTPUT_RELATIVE_PATHS = Object.freeze(
   Object.values(OUTPUT_PATHS).sort((leftPath, rightPath) => leftPath.localeCompare(rightPath)),
 );
@@ -89,10 +91,44 @@ function normalizeExpectedQuestionNumbers(questionNumbers, scope) {
 
 async function resolveExpectedQuestionNumbers(projectRoot, scope) {
   if (!VALID_SCOPES.has(scope)) {
-    throw createCompilerError('INVALID_COMPILER_SCOPE', 'Scope must be pilot or full.');
+    throw createCompilerError('INVALID_COMPILER_SCOPE', 'Scope must be pilot, available, or full.');
   }
   if (scope === 'full') {
     return Array.from({ length: TOTAL_QUESTION_COUNT }, (_, questionIndex) => questionIndex + 1);
+  }
+  if (scope === 'available') {
+    const formalContentRootPath = path.join(projectRoot, ...FORMAL_CONTENT_ROOT.split('/'));
+    let questionDirectoryEntries;
+    try {
+      questionDirectoryEntries = await readdir(formalContentRootPath, { withFileTypes: true });
+    } catch (error) {
+      throw createCompilerError(
+        'MISSING_CONTENT_DOCUMENTS',
+        'No finalized AI trainer content documents are available.',
+        { cause: error, missingQuestionNumbers: [] },
+      );
+    }
+    const availableQuestionNumbers = [];
+    for (const directoryEntry of questionDirectoryEntries) {
+      const questionDirectoryMatch = QUESTION_DIRECTORY_PATTERN.exec(directoryEntry.name);
+      if (!questionDirectoryMatch || !directoryEntry.isDirectory() || directoryEntry.isSymbolicLink()) {
+        continue;
+      }
+      const questionNumber = Number(questionDirectoryMatch.groups?.questionNumber);
+      if (questionNumber < 1 || questionNumber > TOTAL_QUESTION_COUNT) continue;
+      const contentFilePath = path.join(formalContentRootPath, directoryEntry.name, 'content.json');
+      if (await inspectRegularFile(contentFilePath, { allowMissing: true })) {
+        availableQuestionNumbers.push(questionNumber);
+      }
+    }
+    if (availableQuestionNumbers.length === 0) {
+      throw createCompilerError(
+        'MISSING_CONTENT_DOCUMENTS',
+        'No finalized AI trainer content documents are available.',
+        { missingQuestionNumbers: [] },
+      );
+    }
+    return normalizeExpectedQuestionNumbers(availableQuestionNumbers, scope);
   }
   const pilotDocument = await readJsonFile(
     projectRoot,
@@ -335,7 +371,7 @@ function parseCommandArguments(commandArguments) {
       scope = commandArguments[argumentIndex + 1];
       argumentIndex += 1;
       if (!VALID_SCOPES.has(scope)) {
-        throw createCompilerError('INVALID_ARGUMENT', '--scope must be pilot or full.');
+        throw createCompilerError('INVALID_ARGUMENT', '--scope must be pilot, available, or full.');
       }
       continue;
     }

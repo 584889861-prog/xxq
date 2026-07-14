@@ -125,4 +125,4 @@ npm run ai-trainer:finalize -- --question-number 39
 
 提交点之后内容已成功提交；如果事务残留清理或锁释放仍报告异常，命令返回成功结果并在 `warnings` 中记录 `CONTENT_TRANSACTION_CLEANUP_FAILED`、`FINALIZATION_LOCK_RELEASE_FAILED` 或 `FINALIZATION_LOCK_COMPROMISED`，而不是抛出“失败但保留新内容”。未产生提交的 `--check` 和 `unchanged` 结果遇到锁释放失败仍返回失败。残留 journal、commit marker 或备份由下次锁内恢复安全清理。当前协议只保证 Node.js 进程异常退出后的恢复；因为没有对父目录执行 `fsync`，不承诺断电、操作系统或内核崩溃后的持久性。
 
-任一门禁失败都只返回明确错误码和题号，不写正式题库。全量编译必须覆盖 500 题，先原子生成候选产物，再写结构化解析索引、纠错报告、疑义报告和 manifest；`--check` 模式不得修改正式数据。
+任一门禁失败都只返回明确错误码和题号，不写正式题库。阶段性线上验收使用 `npm run ai-trainer:compile -- --scope available`：编译器只发现并接收已经生成 `content.json` 的题目，原始题库和分类仍保持 500 题完整覆盖，未审计题不伪造结构化解析并继续走兼容回退。正式全量发布使用 `--scope full`，必须覆盖 500 题。两种范围都先原子生成候选产物，再写结构化解析索引、纠错报告、疑义报告和 manifest；`--check` 模式不得修改正式数据。

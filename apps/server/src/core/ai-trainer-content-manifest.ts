@@ -156,6 +156,27 @@ function assertQuestionCoverage(items: unknown, category: string): asserts items
   }
 }
 
+function assertReviewedQuestionCoverage(
+  items: unknown,
+  expectedCount: number,
+  category: string,
+): asserts items is JsonRecord[] {
+  if (!Array.isArray(items) || items.length !== expectedCount) {
+    fail(`${category} coverage mismatch`);
+  }
+  let previousQuestionNumber = 0;
+  for (const item of items) {
+    const questionNumber = isRecord(item) ? item.questionNumber : null;
+    if (!Number.isInteger(questionNumber)
+      || Number(questionNumber) < 1
+      || Number(questionNumber) > EXPECTED_QUESTION_COUNT
+      || Number(questionNumber) <= previousQuestionNumber) {
+      fail(`${category} coverage mismatch`);
+    }
+    previousQuestionNumber = Number(questionNumber);
+  }
+}
+
 function readManifest(manifestPath: string): CompiledManifest {
   const manifest = parseJsonFile(manifestPath, 'manifest');
   if (!isRecord(manifest)
@@ -177,11 +198,13 @@ function readManifest(manifestPath: string): CompiledManifest {
     'gradingEligibleCount',
     'teachingImageCount',
   ];
+  const compiledQuestionCount = Number(counts.compiledQuestionCount);
   if (requiredCounts.some((countName) => !Number.isInteger(counts[countName]) || Number(counts[countName]) < 0)
     || counts.sourceQuestionCount !== EXPECTED_QUESTION_COUNT
-    || counts.compiledQuestionCount !== EXPECTED_QUESTION_COUNT
-    || counts.teachingImageCount !== EXPECTED_QUESTION_COUNT
-    || Number(counts.confirmedCount) + Number(counts.correctedCount) + Number(counts.ambiguousCount) !== EXPECTED_QUESTION_COUNT
+    || compiledQuestionCount < 1
+    || compiledQuestionCount > EXPECTED_QUESTION_COUNT
+    || counts.teachingImageCount !== compiledQuestionCount
+    || Number(counts.confirmedCount) + Number(counts.correctedCount) + Number(counts.ambiguousCount) !== compiledQuestionCount
     || Number(counts.gradingEligibleCount) !== Number(counts.confirmedCount) + Number(counts.correctedCount)
     || !SHA256_PATTERN.test(manifest.contentAggregateHash)) {
     fail('manifest counts or hash mismatch');
@@ -258,14 +281,19 @@ function assertDocumentsAndAggregate(
   assertQuestionCoverage(classificationItems, 'classification');
 
   const structuredIndex = parseJsonBytes(structuredIndexArtifact.bytes, 'structured index');
+  const compiledQuestionCount = Number(manifest.counts.compiledQuestionCount);
   if (!isRecord(structuredIndex)
     || structuredIndex.schemaVersion !== EXPECTED_SCHEMA_VERSION
     || structuredIndex.examId !== EXPECTED_EXAM_ID
-    || structuredIndex.questionCount !== EXPECTED_QUESTION_COUNT
+    || structuredIndex.questionCount !== compiledQuestionCount
     || structuredIndex.contentAggregateHash !== manifest.contentAggregateHash) {
     fail('structured index identity mismatch');
   }
-  assertQuestionCoverage(structuredIndex.questions, 'structured index');
+  assertReviewedQuestionCoverage(
+    structuredIndex.questions,
+    compiledQuestionCount,
+    'structured index',
+  );
   const aggregateItems = structuredIndex.questions.map((item) => ({
     contentHash: item.contentHash,
     questionNumber: item.questionNumber,
@@ -277,15 +305,23 @@ function assertDocumentsAndAggregate(
   return { rawBank, classificationItems, structuredIndex };
 }
 
-function assertTeachingImages(artifactPaths: AiTrainerCompiledArtifactPaths, manifest: CompiledManifest): void {
+function assertTeachingImages(
+  artifactPaths: AiTrainerCompiledArtifactPaths,
+  manifest: CompiledManifest,
+  reviewedQuestionNumbers: readonly number[],
+): void {
   assertSafeArtifactPath(artifactPaths.projectRootPath, artifactPaths.imageRootPath);
-  if (manifest.teachingImages.length !== EXPECTED_QUESTION_COUNT) fail('teaching image coverage mismatch');
+  if (manifest.teachingImages.length !== reviewedQuestionNumbers.length) {
+    fail('teaching image coverage mismatch');
+  }
+  const reviewedQuestionNumberSet = new Set(reviewedQuestionNumbers);
   const manifestImagesByQuestionNumber = new Map<number, TeachingImageEntry>();
   for (const imageEntry of manifest.teachingImages) {
     if (!isRecord(imageEntry)
       || !Number.isInteger(imageEntry.questionNumber)
       || imageEntry.questionNumber < 1
       || imageEntry.questionNumber > EXPECTED_QUESTION_COUNT
+      || !reviewedQuestionNumberSet.has(imageEntry.questionNumber as number)
       || manifestImagesByQuestionNumber.has(imageEntry.questionNumber)) {
       fail('teaching image coverage mismatch');
     }
@@ -306,7 +342,7 @@ function assertTeachingImages(artifactPaths: AiTrainerCompiledArtifactPaths, man
   const actualImageFileNames = readdirSync(artifactPaths.imageRootPath)
     .filter((fileName) => QUESTION_IMAGE_PATTERN.test(fileName))
     .sort();
-  for (let questionNumber = 1; questionNumber <= EXPECTED_QUESTION_COUNT; questionNumber += 1) {
+  for (const questionNumber of reviewedQuestionNumbers) {
     const questionLabel = `q${String(questionNumber).padStart(3, '0')}`;
     const expectedFileName = `ai-trainer-${questionLabel}-teaching.webp`;
     if (!actualImageFileNames.includes(expectedFileName)) fail(`teaching image missing ${questionLabel}`);
@@ -324,8 +360,7 @@ function assertTeachingImages(artifactPaths: AiTrainerCompiledArtifactPaths, man
     const questionNumber = Number(match?.[1]);
     if (!Number.isInteger(questionNumber)
       || questionNumber < 1
-      || questionNumber > EXPECTED_QUESTION_COUNT
-      || !manifestImagesByQuestionNumber.has(questionNumber)) {
+      || questionNumber > EXPECTED_QUESTION_COUNT) {
       fail(`unexpected teaching image q${String(questionNumber).padStart(3, '0')}`);
     }
   }
@@ -351,7 +386,10 @@ export function assertAiTrainerCompiledArtifactsCurrent(
   const manifest = readManifest(artifactPaths.manifestPath);
   const verifiedArtifactByRelativePath = assertCoreFileHashes(manifest, artifactPaths);
   const verifiedDocuments = assertDocumentsAndAggregate(verifiedArtifactByRelativePath, manifest);
-  assertTeachingImages(artifactPaths, manifest);
+  const reviewedQuestionNumbers = verifiedDocuments.structuredIndex.questions.map((question) => (
+    Number(question.questionNumber)
+  ));
+  assertTeachingImages(artifactPaths, manifest, reviewedQuestionNumbers);
   const rawBankArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[0][1]);
   const classificationArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[1][1]);
   const structuredIndexArtifact = verifiedArtifactByRelativePath.get(CORE_ARTIFACTS[2][1]);
