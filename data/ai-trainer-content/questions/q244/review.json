@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 244,
+  "inputContentHash": "sha256:40ecc8c0e212499537a6bca7a7c9502f4a54c5fca1043e6f9a00361fd783137a",
+  "authorAgent": "author:q244-audio-annotation",
+  "reviewerAgent": "reviewer:q244_blind_20260714",
+  "reviewedContentHash": "sha256:ed10f2a54e293327cd477fb429b1b189e2e9a9780f96c2e2df7464b7a6127667",
+  "independentAnswerDocumentHash": "sha256:c71845f96c579350cfff6a56f35bad1fb45aa84f21197138c294935f0943aede",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答均记录同一题面哈希 sha256:40ecc8c0e212499537a6bca7a7c9502f4a54c5fca1043e6f9a00361fd783137a，与本题不可变输入一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本复核均指向第244题，没有跨题引用。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者代理 author:q244-audio-annotation 与复核代理 reviewer:q244_blind_20260714 身份不同，盲审文件在读取作者内容前已封存且哈希未变化。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D全部覆盖：A会跨过按键噪声，B取决于0.4秒端点是否排除噪声起始样本，C满足0.3秒下限且更保守，D在噪声可裁切时属于过度淘汰。正确、条件成立和错误边界均有题干依据。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "尾静音段、切音点、按键音、有效静音窗口和语音活动检测五个核心术语均给出定义、机制、边界与关联概念，已覆盖本题的连续静音、瞬态噪声、采样端点、安全裕量和业务规则边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "七条证据均能通过 sourceId 对应来源目录，并提供 HTTPS URL、页码或章节、短摘录及摘录哈希。三份 LDC PDF 可定位到相应页，两个 Microsoft 动态页面按稳定章节定位且如实不填写页面文件哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "LDC 会议语音材料只支撑边界留少量静音并防止裁掉真实语音，Nautilus 文档只支撑该语料通过分段排除非语音事件，RT-03 规范只支撑瞬态背景噪声及其项目内标记方式。Microsoft 自定义语音的100至200毫秒建议与自定义语音识别的至少0.5秒建议被明确限定在各自产品场景。所有使用边界均明确否认这些来源能证明通用0.3至0.5秒规则或C唯一。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生成板书绑定尾静音、按键音、0.3秒安全切点、0.4秒端点疑义、A至D选项边界和语音切分流程；提示词要求波形、刻度、条件分支、对照表、实体关系与有向箭头，均直接服务本题考点。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG 源图哈希 sha256:136d0ffe69df4517c2dc99efe8d770de34ef745ea0e8b60be8828e40fbaac358 与声明一致，正式 WebP 哈希 sha256:5adcdd1d3a89750de32c0b07ab42c23ec734b51cde200fcd27748db1e742c94b 与声明一致；提示词和两项资产均存在，路径均为仓库内相对路径。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图以教学示意而非像素测时方式呈现句尾、允许时间窗、0.4秒按键脉冲和A至D关系；主图、对照表与流程图一致说明C最保守、B受端点开闭与工具吸附影响、A包含噪声、D并非必然。橙色双分支明确保留0.4秒切点的两种结果，没有把疑义视觉化为唯一答案。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "作者完整保留原答案C，但 proposedAnswer 与 gradingAnswer 均置空并标记 ambiguous；封存独立答案同样为 null。两阶段均认为题干不能唯一排除B，因此比较结果按疑义处理，没有静默选边。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者未伪造纠错结论，correction.required 为 false，原答案C仍可追溯；疑义原因、B与C各自成立条件和计分答案置空均已完整记录，后续须由第三代理裁决。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者内容不含 HTML、仓库外绝对路径、密钥、隐私信息或不安全指令；来源使用 HTTPS，资产引用为仓库内相对路径，动态网页未伪造文件哈希。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "题干未定义0.4秒切点是否排除噪声起始样本、按键音持续区间、时间分辨率或必须保留安全裕量的规则。若保留区间在0.4秒处为右开，B可留下0.4秒合规干净静音；C则以0.3秒达到下限并提供裕量。作者与盲审均拒绝在B和C之间猜测，现阶段不能恢复普通计分。",
+    "requiredActions": [
+      "由未参与作者写作和本次复核的第三个独立代理裁决题干是否需要补充端点规则或改写后再恢复计分。",
+      "第三方裁决完成前保持 gradingAnswer 为 null，并将本题作为疑义题处理。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T01:14:11+08:00"
+}

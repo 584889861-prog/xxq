@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 244,
+  "inputContentHash": "sha256:40ecc8c0e212499537a6bca7a7c9502f4a54c5fca1043e6f9a00361fd783137a",
+  "reviewerAgent": "reviewer:q244_blind_20260714",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": null,
+  "confidence": "high",
+  "rationale": "题干只规定句前句后应保留0.3至0.5秒静音，没有定义“切音”是把切点之后的内容排除、把切点采样包含在保留片段内，还是仅处理切点处的噪声。若切点之后被排除，B可保留0.4秒无噪静音并满足规范；C也可保留0.3秒无噪静音并满足规范。题干未给出优先保留更长静音或必须紧贴噪声切除等判定规则，因此无法在B与C之间形成唯一结论，也没有依据判整句无效。",
+  "uncertaintyReasons": [
+    "题干未定义切点边界上的按键音属于保留片段还是被切除片段。",
+    "在切点之后被排除的语义下，B和C均能留下规范允许范围内的无噪静音。",
+    "题干未规定合规切点之间的优先级，例如是否应优先保留更长的静音。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-14T01:08:21+08:00"
+}

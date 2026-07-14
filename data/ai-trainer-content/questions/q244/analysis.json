@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 244,
+  "inputContentHash": "sha256:40ecc8c0e212499537a6bca7a7c9502f4a54c5fca1043e6f9a00361fd783137a",
+  "authorAgent": "author:q244-audio-annotation",
+  "classification": {
+    "chapter": "数据标注",
+    "knowledgePoint": "语音数据清洗中的片段边界与尾静音",
+    "secondaryChapter": "语音数据标注",
+    "difficulty": "中等",
+    "tags": [
+      "语音数据清洗",
+      "片段边界",
+      "尾静音",
+      "非目标噪声",
+      "疑义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "按题干给定的 0.3 至 0.5 秒尾静音规范，C 在 0.3 秒切音可满足最小尾静音并与 0.4 秒处按键音保持 0.1 秒裕量，是最保守的操作；A 会把按键音保留进片段，D 在已有足够干净尾静音可裁切时没有必要。可是，题干没有定义切点是否包含 0.4 秒起始样本、按键音的持续区间、工具时间分辨率或安全裕量。若 0.4 秒是噪声精确起点且保留区间不包含该起点，B 也能留下 0.4 秒干净静音。因此现有证据能说明 C 最稳妥，却不能证明 C 唯一，题目应暂停普通计分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "考查语音数据清洗时如何在满足项目规定的尾静音长度、避免裁掉真实语音和排除非目标瞬态噪声之间选择片段结束边界，同时识别切点端点语义缺失造成的答案疑义。",
+    "reasoningSteps": [
+      "把句尾设为 t=0。题干把允许的尾静音长度规定为 0.3 至 0.5 秒，所以任何候选切点首先必须位于这个区间内。",
+      "按键音出现在 t=0.4 秒，它是语句之外的瞬态非目标声学事件；如果切点晚于该事件并保留事件，尾部就不再是连续干净静音。",
+      "在 t=0.3 秒切音会保留刚好达到下限的干净静音，并在按键音前留下 0.1 秒裕量，所以 C 是最保守、最不易带入噪声的选择。",
+      "A 在 t=0.5 秒切音会跨过 t=0.4 秒噪声点；D 则忽略了噪声位于语句结束之后且已有 0.3 秒可用静音，可以先裁切而不必自动淘汰整句。",
+      "B 位于噪声标称起点。若编辑器把 t=0.4 秒及之后的样本排除，B 可能保留 0.4 秒合格静音；若边界吸附、检测有误差或起始样本被保留，B 会带入噪声。题干未规定这些条件，因此不能从现有文字排除 B。"
+    ],
+    "terminology": [
+      {
+        "term": "尾静音段",
+        "definition": "目标语句最后一个有效语音成分结束后，到音频片段结束边界之前保留的连续非语音区间。",
+        "mechanism": "它给分段边界提供缓冲，使编辑和模型处理不易裁掉清辅音、擦音尾部或其他低能量真实语音，同时可用波形和能量检查尾部是否干净。",
+        "boundary": "静音不等于数学上的绝对零振幅，而是满足项目噪声底和非目标事件要求的区间；具体保留时长由数据项目规定，不能把题干的 0.3 至 0.5 秒推广到所有语料。",
+        "relatedConcepts": [
+          "片段边界",
+          "噪声底",
+          "边界余量",
+          "语音端点"
+        ]
+      },
+      {
+        "term": "切音点",
+        "definition": "时间轴上把保留音频与舍弃音频分开的结束时间索引，也称片段结束边界。",
+        "mechanism": "编辑器把时间换算为采样点或帧，并按其端点约定输出前一侧的样本；切点是否包含标称时刻的起始样本会直接影响边界噪声是否被保留。",
+        "boundary": "只写 0.4 秒仍不足以判断边界结果，还需要采样率、量化精度、吸附规则、检测误差以及保留区间的开闭约定。",
+        "relatedConcepts": [
+          "采样点",
+          "时间戳",
+          "半开区间",
+          "波形编辑"
+        ]
+      },
+      {
+        "term": "按键音",
+        "definition": "由按下设备按键产生、与目标语句内容无关的短时冲击型声学事件，在本题中属于非目标噪声。",
+        "mechanism": "短促机械冲击会在波形上形成明显尖峰并跨越若干采样点；即使持续很短，也会打断原本连续的低噪静音窗口。",
+        "boundary": "按键音应裁掉、单独标记、允许保留、重录还是淘汰整句取决于数据用途和项目规范；不能把所有非语音事件都自动等同于无效样本。",
+        "relatedConcepts": [
+          "瞬态噪声",
+          "非语音事件",
+          "冲击声",
+          "音频质量控制"
+        ]
+      },
+      {
+        "term": "有效静音窗口",
+        "definition": "从目标语句结束到首个不允许的非目标声学事件之前，连续满足项目静音质量要求的时间区间。",
+        "mechanism": "把首个噪声起点减去语句结束点可得到理论无噪时长，再与规范下限和上限比较；实务上还应考虑检测误差并预留安全裕量。",
+        "boundary": "如果噪声起点和切点都可精确到采样级且保留区间排除噪声起点，窗口可延伸到 0.4 秒；如果端点语义或检测精度未知，0.3 秒是更安全但不必然唯一的选择。",
+        "relatedConcepts": [
+          "连续区间",
+          "最小尾静音",
+          "安全裕量",
+          "质量阈值"
+        ]
+      },
+      {
+        "term": "语音活动检测",
+        "definition": "根据能量、频谱或模型输出区分语音活动与非语音区间的过程，常用于辅助定位语音端点。",
+        "mechanism": "系统按帧估计是否存在语音，再合并连续帧形成候选语音段；人工可结合波形和听辨修正自动边界。",
+        "boundary": "语音活动检测只能说明语音与非语音概率，不能替代项目对按键音、静音时长和样本有效性的业务规则，也可能受瞬态噪声触发。",
+        "relatedConcepts": [
+          "VAD",
+          "能量阈值",
+          "帧",
+          "端点检测"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "0.5 秒切点晚于 0.4 秒按键音；按题干把按键音视为不应保留的非目标噪声时，该切法会让尾部静音被噪声打断。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "若 0.4 秒是按键音精确起点，且编辑器输出的保留区间不包含该起点样本，B 可留下 0.4 秒合格尾静音；但题干没有给出端点、持续时间和误差规则，无法确认它会不会带入噪声。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "0.3 秒达到题干下限，又在 0.4 秒噪声前保留 0.1 秒裕量，是最保守和最稳妥的操作，符合原答案意图；不过缺少必须留裕量的明确规则时，不能据此排除 B。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "题干已给出从句尾到 0.3 秒的可用静音，按键音又位于目标语句之后；在能够通过裁切排除它的前提下，没有理由仅因这一尾部瞬态声就自动淘汰整句。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "项目标注规范优先于跨项目经验数值",
+      "波形听辨与采样级时间边界",
+      "保留区间端点的开闭语义",
+      "瞬态噪声的裁切、标记、重录和淘汰策略",
+      "语音端点的安全裕量与质量复核",
+      "语音活动检测不能替代业务规则"
+    ],
+    "commonPitfalls": [
+      "看到句尾后的低能量区就全部称为静音，忽略 0.4 秒按键脉冲已经打断连续干净窗口。",
+      "认为切在 0.4 秒一定包含或一定排除按键音，不先确认编辑器端点语义和采样分辨率。",
+      "把任何非目标噪声都升级为整句无效，忽略噪声位于目标语句之后且可以安全裁掉的情况。",
+      "把某个厂商或题干的首尾静音时长当成所有语音项目的统一标准。",
+      "只背 C，不解释为什么 A 会保留噪声、D 为什么过度淘汰以及 B 为什么造成疑义。"
+    ],
+    "memoryAid": "先定句尾，再量连续无噪窗口；达到下限就可提前切，噪声不进片，整句不轻判。若切点正落在噪声起点，先问端点是否包含，规则不明就标疑义。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q244-evidence-01",
+      "sourceId": "mohrss-ai-trainer-standard-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/rcrs_4225/jnrc/202112/W020211227626977039770.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "3.1 五级/初级工工作要求"
+      },
+      "excerpt": "能够根据标注规范和要求，完成对文本、视觉、语音数据清洗；能够根据标注规范和要求，完成文本、视觉、语音数据标注。",
+      "excerptSha256": "sha256:389fe45cd38c744eaaf0d518c858c39f763461d3adf975deddbb20bbaafafd03",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T00:51:12.903+08:00",
+      "usageBoundary": "只支持语音数据清洗和标注应依具体规范执行；该职业标准没有给出本题 0.3、0.4、0.5 秒数值或唯一答案。",
+      "supportsClaims": [
+        "语音数据清洗和标注属于人工智能训练师的专业工作。",
+        "具体处理应服从标注规范和要求，而不是凭通用印象决定。"
+      ]
+    },
+    {
+      "evidenceId": "q244-evidence-02",
+      "sourceId": "guangdong-ai-trainer-training-package",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://ggfw.hrss.gd.gov.cn/gdzxpx/static/pdf/zypxb.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 105,
+        "sectionTitle": "五级初级职业技能培训理论考试考核规范"
+      },
+      "excerpt": "语音数据标注的分类；语音数据标注的工作特点；语音数据标注的基本流程。",
+      "excerptSha256": "sha256:c124785bd7825cd4ed21226b7b7b01c22334c600ae68a49b448d8a078ad1f7cc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T00:51:12.903+08:00",
+      "usageBoundary": "只支持官方培训包把语音数据标注的分类、工作特点和基本流程列为培训考核事实；公开文件没有本题精确规则，不能作为 C 唯一性的证据。",
+      "supportsClaims": [
+        "官方培训包将语音数据标注的分类、工作特点和基本流程列为人工智能训练师考核细目。"
+      ]
+    },
+    {
+      "evidenceId": "q244-evidence-03",
+      "sourceId": "ldc-meeting-speech-resources-2005",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/mlmi2005-linguistic-resources-meeting-speech.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "Careful Transcription"
+      },
+      "excerpt": "Transcribers are instructed to leave several milliseconds of silence padding around each segment boundary, and to be cautious about clipping off the onset of voiceless consonants or the ends of fricatives.",
+      "excerptSha256": "sha256:e5f6c65620e056ecfeb2e4d03d8ef4db880c6ade215ff30ecc853e022fcc508f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T00:51:12.903+08:00",
+      "usageBoundary": "只支持片段边界需结合波形、留静音余量并避免裁掉真实语音；数毫秒是该语料工作流描述，不能换算或扩大为题干的 0.3 至 0.5 秒。",
+      "supportsClaims": [
+        "语音切分需要在边界附近留出静音余量。",
+        "选择切点时既要排除非目标区域，也要避免裁掉真实语音尾部。"
+      ]
+    },
+    {
+      "evidenceId": "q244-evidence-04",
+      "sourceId": "ldc-nautilus-corpus-documentation-2018",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://catalog.ldc.upenn.edu/docs/LDC2018S17/NSC_documentation_v02.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "Corpus organization and speech segmentation"
+      },
+      "excerpt": "A semi-automatic voice segmenting tool was developed and used to delimit and to arrange speech segments. Non-speech events such as noises or clearing up throat were left out from the final set of segments.",
+      "excerptSha256": "sha256:420e8df83876b29066d51b9dd4748cd9732511d33b24ba75b5b4c514f75b4bb6",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T00:51:12.903+08:00",
+      "usageBoundary": "只作为一个正式语料项目通过分段排除非语音事件的实例；不证明所有项目都必须排除噪声，也不证明本题 C 唯一。",
+      "supportsClaims": [
+        "非语音噪声可以通过片段边界从最终语音片段中排除。",
+        "尾部出现可裁切噪声不必自动使整段目标语音无效。"
+      ]
+    },
+    {
+      "evidenceId": "q244-evidence-05",
+      "sourceId": "ldc-rt03-transcription-guidelines-2004",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://catalog.ldc.upenn.edu/docs/LDC2011S06/MeetingDataCarefulSpec-V1.2.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "3.2.3.2 Background noise"
+      },
+      "excerpt": "When the sound is instantaneous, like a short clap, paper rustle, door slamming shut or gunshot,",
+      "excerptSha256": "sha256:8ef6854d6293b53fddbb39173f76fcfa6a868e15de7909a510891b9dc22ec381",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T00:51:12.903+08:00",
+      "usageBoundary": "只支持把短促机械冲击类声音理解为瞬态背景噪声的类比；原文没有列举键盘按键音，且该项目采用噪声标记而非本题裁切规则。",
+      "supportsClaims": [
+        "按键音可按物理特征类比为短时冲击型非目标声学事件。",
+        "瞬态噪声与持续背景噪声的处理边界需要由项目规范说明。"
+      ]
+    },
+    {
+      "evidenceId": "q244-evidence-06",
+      "sourceId": "microsoft-custom-voice-recording-samples",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/record-custom-voice-samples",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Recording requirements and Typical audio errors"
+      },
+      "excerpt": "There should have some silence (recommend 100 ms) at the beginning and ending, but no longer than 200 ms. The silent parts of the recording aren't clean; you can hear sounds such as ambient noise, mouth noise and echo.",
+      "excerptSha256": "sha256:edb2aaaa893a8d8d61d6c8b3af3367770cf60cd476dd1c07c8c714c4c6e7328f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T00:51:12.903+08:00",
+      "usageBoundary": "只支持特定 Microsoft 自定义语音任务要求短而干净的首尾静音；100 至 200 毫秒不能替代题干规则，动态网页不填写文件哈希。",
+      "supportsClaims": [
+        "尾静音不仅有时长要求，也有噪声底和干净程度要求。",
+        "语音任务的首尾静音数值依产品和用途而变化。"
+      ]
+    },
+    {
+      "evidenceId": "q244-evidence-07",
+      "sourceId": "microsoft-custom-speech-training-datasets",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-custom-speech-test-and-train",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Audio and human-labeled transcripts"
+      },
+      "excerpt": "If possible, include at least a half-second of silence before and after speech in each sample file. Although audio with low recording volume or disruptive background noise isn't helpful, it shouldn't limit or degrade your custom model.",
+      "excerptSha256": "sha256:97c85ada3d7fe6563f77b2342b912125bbf6acf40aafcc007a4fc2d44f04c195",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T00:51:12.903+08:00",
+      "usageBoundary": "只支持另一 Microsoft 语音识别任务建议至少半秒首尾静音并关注破坏性背景噪声；不能把该产品建议当成本题答案规则，动态网页不填写文件哈希。",
+      "supportsClaims": [
+        "不同语音任务可采用不同首尾静音长度。",
+        "破坏性背景噪声会降低数据价值，但具体处理仍应符合任务要求。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "尾静音段",
+        "teachingPurpose": "把抽象时长要求映射为句尾后连续的低噪波形区。",
+        "visualElement": "主时间轴上 t=0 至首个按键脉冲之前的绿色低振幅波形和区间括号。"
+      },
+      {
+        "concept": "按键音",
+        "teachingPurpose": "显示瞬态非目标噪声如何打断原本连续的尾静音窗口。",
+        "visualElement": "t=0.4 秒位置的红色窄脉冲，并由箭头连接按键音定义框。"
+      },
+      {
+        "concept": "0.3 秒安全切点",
+        "teachingPurpose": "说明达到规范下限并在噪声前留下 0.1 秒裕量的保守选择。",
+        "visualElement": "t=0.3 秒绿色竖直剪切线、剪刀标记和通向 C 选项的绿色箭头。"
+      },
+      {
+        "concept": "0.4 秒端点疑义",
+        "teachingPurpose": "区分噪声起点标称时间与保留区间是否包含起始样本这两个问题。",
+        "visualElement": "t=0.4 秒橙色虚线和两条条件分支箭头，分别指向可能排除噪声与可能包含噪声。"
+      },
+      {
+        "concept": "选项边界",
+        "teachingPurpose": "让学习者一次比较 A、B、C、D 的时间位置、噪声结果和适用条件。",
+        "visualElement": "右侧 A 至 D 四行微型时间轴对照表，与中央主时间轴用同色关系线对应。"
+      },
+      {
+        "concept": "语音切分流程",
+        "teachingPurpose": "建立从定位句尾、测量无噪窗口到裁切、复查或淘汰的决策顺序。",
+        "visualElement": "下方带是非分支的流程图，节点之间用有向箭头连接。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://xzy.mohrss.gov.cn/lesson/167",
+          "decision": "rejected",
+          "reason": "公开页确认课程范围，但未取得能够讲解本题时间轴的具体课件图。"
+        },
+        {
+          "sourceUrl": "https://ggfw.hrss.gd.gov.cn/gdzxpx/static/pdf/zypxb.pdf",
+          "decision": "rejected",
+          "reason": "培训包只有课程和考核结构，不能呈现按键音与三个切点的波形关系。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/record-custom-voice-samples",
+          "decision": "rejected",
+          "reason": "官方波形示例对应另一产品的 100 至 200 毫秒规则，不含本题时间轴和选项对照。"
+        },
+        {
+          "sourceUrl": "https://www.ldc.upenn.edu/sites/www.ldc.upenn.edu/files/mlmi2005-linguistic-resources-meeting-speech.pdf",
+          "decision": "rejected",
+          "reason": "资料提供边界原则但没有同时覆盖波形、噪声点、允许窗口、端点语义和选项差异的图。"
+        }
+      ],
+      "rejectionSummary": "现有权威资料没有一张图能准确覆盖本题全部时间关系和疑义边界，因此生成带波形、刻度、剪切线、噪声脉冲、条件流程和选项对照的板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q244/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q244/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:136d0ffe69df4517c2dc99efe8d770de34ef745ea0e8b60be8828e40fbaac358",
+      "requiredStructures": [
+        "process",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q244-teaching.webp",
+    "publishedWebpSha256": "sha256:5adcdd1d3a89750de32c0b07ab42c23ec734b51cde200fcd27748db1e742c94b",
+    "instructionalSummary": "板书以真实波形时间轴展示句尾、允许切点区间、0.4 秒按键脉冲和三个候选切点，再用条件流程解释 C 为什么最保守以及 B 为什么因端点语义缺失形成疑义，最后用 A 至 D 对照图区分保留噪声、边界不明、安全裁切和过度淘汰。"
+  },
+  "createdAt": "2026-07-14T01:02:52.408+08:00"
+}

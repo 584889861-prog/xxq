@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 476,
+  "inputContentHash": "sha256:a52cf4b71e0ba8d355972bc8423c1d0cba66e57f7aeeef6a79525cb50c5acdb0",
+  "authorAgent": "author:q476-product-validation-research",
+  "reviewerAgent": "reviewer:q476_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q476_validation_gate_20260714",
+  "status": "ambiguous",
+  "originalAnswer": "A",
+  "authorAnswer": null,
+  "reviewerAnswer": null,
+  "finalAnswer": null,
+  "gradingAnswer": null,
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": null,
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "AI 产品运营与培训",
+    "knowledgePoint": "AI 产品需求验证与阶段边界",
+    "secondaryChapter": "产品发现、方案验证与可行性实验",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "需求验证",
+      "产品发现",
+      "MVP",
+      "疑义题"
+    ]
+  },
+  "explanation": {
+    "examPoint": "考点不是机械背诵四个检查项，而是识别产品验证层次：用户或问题验证回答“问题是否值得解决”，解决方案验证回答“方案能否产生核心结果”，商业和技术验证回答“能否持续经营、能否可靠实现”，MVP只是承载高风险假设实验的最小载体。若题目没有给出专用教材对“需求验证期结束节点”的定义，就不能把跨阶段事项拼成统一、普适的判断标准。",
+    "reasoningSteps": [
+      "先拆解题干。目标用户属于用户或问题发现；“产品能否满足核心需求”需要原型、任务测试或真实使用证据，属于解决方案验证；商业模式和技术实现还各有独立风险；附加需求清晰度更像范围与优先级管理。四项并不天然属于同一阶段。",
+      "核对OSTA发布的人工智能训练师国家职业技能标准。标准在产品功能设计能力中要求把解决方案转成产品功能需求，但没有把题干四项定义成名为“需求验证期结束节点”的统一闸门，因此该职业标准不能直接证明原答案A。",
+      "再看明确分阶段的GOV.UK服务方法：Discovery要求理解问题和用户且不开始构建服务；Alpha才试验在Discovery中发现问题的不同解决方案。这说明“产品能否满足核心需求”至少在该框架中已经跨入方案或原型验证。",
+      "商业模式不能只凭逻辑自洽称为验证完成。Strategyzer把验证落到多个小实验；SVPG又将商业可行性与价值、可用性、技术可行性风险分开。题干的“理论上验证通路”没有说明假设、实验、指标和证据门槛。",
+      "AI产品还存在数据质量、模型效果、幻觉、时延、推理成本、隐私合规和人工兜底等技术与治理条件。NIST AI RMF明确其活动不是有序检查表并应贯穿生命周期迭代，进一步否定了从通用AI规范推导唯一阶段闸门的做法。",
+      "因此A有条件成立：必须能回溯到命题课件，且课件明确将四项定义为同一结束闸门，并说明“验证”所需证据。B在把需求验证严格限定为用户或问题发现时更接近，但其他方法可能采用并行或组合闸门，所以当前最可靠结论是ambiguous，gradingAnswer=null。"
+    ],
+    "terminology": [
+      {
+        "term": "用户或问题验证",
+        "definition": "确认目标用户、使用场景、痛点及问题价值是否真实存在，核心问题是“谁在什么情境下遇到什么值得解决的问题”。",
+        "mechanism": "通过用户访谈、现场观察、行为数据、问题测试和现有替代方案分析，把关于用户与问题的假设转化为可反驳的证据。",
+        "boundary": "它不等于已经证明某个具体产品方案有效；确定目标用户后，仍需单独测试方案是否让用户达成核心结果。",
+        "relatedConcepts": [
+          "Customer Discovery",
+          "用户研究",
+          "问题—场景—任务",
+          "需求证据"
+        ]
+      },
+      {
+        "term": "解决方案验证",
+        "definition": "用原型、试点或可运行实验判断候选方案能否让目标用户完成关键任务并获得预期核心价值。",
+        "mechanism": "先明确核心结果和成功指标，再让代表性用户使用低保真或高保真原型，观察任务成功、行为变化、采用意愿及失败原因。",
+        "boundary": "原型测试通过只能降低方案风险，不自动证明商业模式可持续、工程可规模化或AI系统已满足生产级可信要求。",
+        "relatedConcepts": [
+          "Problem-Solution Fit",
+          "原型测试",
+          "任务成功率",
+          "价值风险"
+        ]
+      },
+      {
+        "term": "商业可行性",
+        "definition": "判断产品能否通过合适的渠道、定价、收入和成本结构形成可持续的业务结果。",
+        "mechanism": "把付费意愿、获客渠道、转化率、交付成本和单位经济拆成假设，并用价格测试、落地页、预售、渠道试验或真实交易数据验证。",
+        "boundary": "商业模式画布或理论推演只是待验证假设；没有实验和数据时不能把“通路看起来合理”写成商业模式已经验证。",
+        "relatedConcepts": [
+          "Business Model",
+          "Viability",
+          "单位经济",
+          "渠道实验"
+        ]
+      },
+      {
+        "term": "技术可行性",
+        "definition": "判断团队能否在给定数据、技术、时间、预算、安全与合规约束下实现并运行所需方案。",
+        "mechanism": "通过技术探针、数据审计、离线评测、红队测试、延迟与成本压测、隐私影响评估和人工兜底演练验证关键技术假设。",
+        "boundary": "“模型能生成结果”不等于AI产品可行；还必须考虑效果稳定性、幻觉、数据权利、推理成本、可观测性和失效处置。",
+        "relatedConcepts": [
+          "Feasibility",
+          "AI评测",
+          "可信AI",
+          "人工监督"
+        ]
+      },
+      {
+        "term": "MVP",
+        "definition": "为验证最关键且最高风险假设而设计的最小可行实验载体，不必等同于功能最少的正式产品。",
+        "mechanism": "先排列风险，再用足以产生学习证据的最小方案测试目标用户、核心价值、使用行为或付费假设，并根据结果迭代或停止。",
+        "boundary": "MVP不是需求已经全部清晰或产品可以规模化上线的证明，也不要求在进入实验前把所有附加功能设计完整。",
+        "relatedConcepts": [
+          "Build-Measure-Learn",
+          "风险假设",
+          "实验设计",
+          "Alpha与Beta"
+        ]
+      },
+      {
+        "term": "核心需求与附加需求",
+        "definition": "核心需求决定产品是否提供主要价值；附加需求用于增强体验、覆盖次要场景或形成差异化，但优先级通常低于核心价值假设。",
+        "mechanism": "依据用户结果、风险、频率、影响和成本排序，优先验证核心需求，把尚未成熟的附加需求保留在可继续研究和排序的Backlog中。",
+        "boundary": "附加需求是否必须在某个节点全部清晰取决于组织的阶段门和风险容忍度，不是通用产品发现框架的固定结束条件。",
+        "relatedConcepts": [
+          "Must-have",
+          "Backlog",
+          "需求优先级",
+          "范围管理"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "若命题所依据的专用课件明确把目标用户、商业路径、核心需求满足证据和附加需求清晰度规定为同一“需求验证期结束节点”，A可以在该课程口径下成立。但题干未提供这一限定，而且跨框架证据显示用户发现、方案测试、商业和技术验证常被分层或并行处理，不能把A当作普适事实。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "若“需求验证期”严格指用户或问题发现，B更接近，因为产品满足核心需求通常要到方案或原型验证才有证据，商业通路也不能仅靠理论推演完成验证。但某些组织可以定义组合式阶段门，所以在没有教材定义时也不能无条件确认B。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "用户发现与问题验证",
+      "问题—方案适配与原型测试",
+      "价值、可用性、技术与商业四类产品风险",
+      "商业假设的实验性验证",
+      "MVP与Build-Measure-Learn",
+      "AI数据、效果、成本、安全和治理风险",
+      "阶段门、并行验证与疑义题计分审计"
+    ],
+    "commonPitfalls": [
+      "看到“目标用户、核心需求、商业模式”都是产品经理要关心的事项，就误以为它们必然属于同一个阶段结束节点。",
+      "把商业模式画布、商业逻辑自洽或“理论上走得通”当成已经通过市场实验验证。",
+      "把发现用户问题和证明某个产品方案能解决问题混为一谈，忽略原型或MVP证据。",
+      "只验证模型能运行，遗漏AI产品的数据质量、幻觉、时延、成本、隐私合规和人工兜底。",
+      "把附加需求尚未完全清晰误判为不能进入下一阶段，忽略持续学习和Backlog排序。",
+      "只凭原答案A确认，或因某一框架把方案测试放在Alpha就直接改成B，没有保留方法论缺失造成的疑义。"
+    ],
+    "memoryAid": "先分四问：问题真不真、方案灵不灵、生意通不通、技术行不行。目标用户属于问题发现；核心结果要靠原型验证；商业与技术要靠证据实验；附加需求可以继续排序。题干不给阶段定义，就不把四问硬塞进一个闸门。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q476-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:45:55.230+08:00",
+      "usageBoundary": "该通知只确认人工智能训练师竞赛及其公开技术文件存在，未展示第476题文本或逐题答案；它只能用于题库来源追溯，不能支持A、B或疑义裁决。",
+      "supportsClaims": [
+        "当前500题材料与深圳人工智能训练师竞赛的关系属于来源线索",
+        "原答案A必须和独立的专业事实证据分开审计"
+      ]
+    },
+    {
+      "evidenceId": "q476-evidence-01",
+      "sourceId": "osta-ai-trainer-standard-2021",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.osta.org.cn/api/sys/downloadFile/decrypt?fileName=4eNsZIOv3WFNDfbnldJHeA%2F2024%2F4%2F29%2F6761815658ea468cbc0caa8974357703.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 18,
+        "sectionTitle": "3.2 产品功能设计以及实现"
+      },
+      "excerpt": "3.2.1 能将解决方案转化成产品功能需求",
+      "excerptSha256": "sha256:9cf77256a052979678ae70261353ea8e1e42a5e55548080aabda9097b9cbc442",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:45:55.230+08:00",
+      "usageBoundary": "该国家职业技能标准用于确认人工智能训练师在产品功能设计方面的能力范围；条款没有定义“需求验证期结束节点”，也没有说明题干四项必须在同一节点同时完成，因此只能界定课程和职业能力范围。",
+      "supportsClaims": [
+        "国家职业标准将解决方案向产品功能需求转化列为相关能力",
+        "该能力条款本身不足以证明题干四项构成统一阶段闸门"
+      ]
+    },
+    {
+      "evidenceId": "q476-evidence-02",
+      "sourceId": "govuk-service-manual-discovery",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Discovery phase introduction"
+      },
+      "excerpt": "You should not start building your service in discovery.",
+      "excerptSha256": "sha256:acd2f5f60dffcac79253f768df86488da65783e59ff7f92e6d028e7d59dd7e59",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:45:55.230+08:00",
+      "usageBoundary": "该政府数字服务方法用于说明其Discovery阶段聚焦问题、用户与约束而不开始构建服务；它不是所有商业AI产品必须采用的唯一生命周期模型。",
+      "supportsClaims": [
+        "用户或问题发现与服务构建可以被明确分阶段",
+        "不能从Discovery名称直接推出产品方案已经满足核心需求"
+      ]
+    },
+    {
+      "evidenceId": "q476-evidence-03",
+      "sourceId": "govuk-service-manual-alpha",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How the alpha phase works"
+      },
+      "excerpt": "Alpha is where you try out different solutions to the problems you learnt about during discovery.",
+      "excerptSha256": "sha256:f9cc3cb2e760eb180ca786d6a6fc8907e5076597510cb4061bcf446a3c88a4b8",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:45:55.230+08:00",
+      "usageBoundary": "该材料用于证明在GOV.UK框架中解决方案试验属于Alpha，而不是把这一阶段划分泛化成所有产品组织的强制标准。",
+      "supportsClaims": [
+        "解决方案试验可以位于问题发现之后",
+        "产品能否满足核心需求通常需要原型或实验性证据"
+      ]
+    },
+    {
+      "evidenceId": "q476-evidence-04",
+      "sourceId": "strategyzer-critical-hypotheses",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.strategyzer.com/library/how-to-test-your-idea-start-with-the-most-critical-hypotheses",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "To validate business ideas you need to perform many small experiments.",
+      "excerptSha256": "sha256:df87f973308526cefcb4896d3a7abe9076678e2873250c398f9b490b6f07f00d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:45:55.230+08:00",
+      "usageBoundary": "该Strategyzer方法用于说明商业想法验证依赖实验及证据；它是Lean产品实验框架，不是人工智能训练师国家职业标准，也没有定义题干所称的阶段节点。",
+      "supportsClaims": [
+        "商业想法验证需要实验而不只是理论推演",
+        "商业假设必须与实验和学习证据相连"
+      ]
+    },
+    {
+      "evidenceId": "q476-evidence-05",
+      "sourceId": "svpg-four-big-risks",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.svpg.com/four-big-risks/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The Four Big Risks"
+      },
+      "excerpt": "business viability risk (whether this solution also works for the various aspects of our business)",
+      "excerptSha256": "sha256:e13b53215eb4f521bec710ab9aab0bcb9fc56e8358a8e4980c4cc0b3ba27b762",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:45:55.230+08:00",
+      "usageBoundary": "该行业产品发现框架用于区分商业可行性与价值、可用性、技术可行性等风险；它不规定这些风险必须串行，也不为题干的“需求验证期”提供统一结束定义。",
+      "supportsClaims": [
+        "商业可行性是独立于其他产品风险的验证维度",
+        "方案满足用户价值不自动等于方案适合企业经营"
+      ]
+    },
+    {
+      "evidenceId": "q476-evidence-06",
+      "sourceId": "nist-ai-rmf-core-1-0",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "5 AI RMF Core"
+      },
+      "excerpt": "Actions do not constitute a checklist, nor are they necessarily an ordered set of steps.",
+      "excerptSha256": "sha256:adcf0be88418dab6ff2bc6be08332a3450786d1594cb1ffbe803347079ded95e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:45:55.230+08:00",
+      "usageBoundary": "NIST AI RMF用于说明AI风险管理活动应按组织情境贯穿生命周期并迭代执行；它不是产品市场发现教材，也不能单独判定题干A或B。",
+      "supportsClaims": [
+        "AI风险管理活动不是固定有序检查表",
+        "不能从通用AI框架推出唯一的需求验证结束节点"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "问题发现到MVP的阶段边界",
+        "teachingPurpose": "把用户或问题发现、方案验证、商业或技术实验和MVP反馈分开，避免将不同证据层次塞进一个未定义节点。",
+        "visualElement": "黑板顶部以用户或问题发现→方案验证→商业或技术实验→MVP或Beta画出横向时间轴，并在问题发现与方案验证之间设置闸门。"
+      },
+      {
+        "concept": "核心需求满足需要方案证据",
+        "teachingPurpose": "说明“产品能否满足核心需求”不是仅识别用户即可回答，而要经过原型、任务与结果测试。",
+        "visualElement": "时间轴闸门上方以红色问题和反向箭头提示该判断可能跨入方案验证；右上象限画低保真原型、关键任务三步和任务成功率。"
+      },
+      {
+        "concept": "四类证据板",
+        "teachingPurpose": "分别绑定用户问题、方案核心结果、商业可行性以及技术与AI可行性的对象和证据。",
+        "visualElement": "中央四象限分别用用户访谈和场景路径、原型任务测试、渠道价格与单位经济、数据模型及AI风险流展示四类验证。"
+      },
+      {
+        "concept": "商业验证不是理论推演",
+        "teachingPurpose": "把商业假设和真正的实验验证区分开。",
+        "visualElement": "左下象限用假设→实验→数据→学习闭环连接渠道漏斗、价格和单位经济，并用红框划掉“仅理论通路＝已验证”。"
+      },
+      {
+        "concept": "AI技术可行性",
+        "teachingPurpose": "补全一般产品题容易遗漏的数据、模型、成本、可信与人工监督条件。",
+        "visualElement": "右下象限从数据和模型评测分流到效果、幻觉、时延、推理成本、隐私合规，再汇入人工兜底的人机协作关系图。"
+      },
+      {
+        "concept": "核心需求与附加需求优先级",
+        "teachingPurpose": "说明核心价值假设要先验证，而附加需求可以在后续持续研究和排序。",
+        "visualElement": "底部左侧需求漏斗把核心需求导向优先实验，把附加需求导向可排序Backlog，并标明不要求此时全部清晰。"
+      },
+      {
+        "concept": "A/B条件和疑义结论",
+        "teachingPurpose": "同时展示两个选项的成立条件，防止把当前疑义题武断盖成A或B。",
+        "visualElement": "底部右侧条件矩阵分别列出A仅在专用课件明确同一闸门时成立、B在严格问题发现语义下更接近，最终落到“框架未定义→歧义/null”的黄色结论框。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.osta.org.cn/api/sys/downloadFile/decrypt?fileName=4eNsZIOv3WFNDfbnldJHeA%2F2024%2F4%2F29%2F6761815658ea468cbc0caa8974357703.pdf",
+          "decision": "rejected",
+          "reason": "国家职业标准提供能力表和产品功能需求条款，但没有一张图定义题干所称阶段闸门，也不覆盖用户、方案、商业、AI技术和A/B条件对比。"
+        },
+        {
+          "sourceUrl": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+          "decision": "rejected",
+          "reason": "Discovery页面清楚解释问题和用户发现边界，但单页不能同时呈现后续方案测试、商业实验、AI技术风险和核心或附加需求漏斗。"
+        },
+        {
+          "sourceUrl": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
+          "decision": "rejected",
+          "reason": "Alpha页面包含原型和方案测试说明，却不能独立承担四类验证证据、AI技术评测和本题疑义计分条件。"
+        },
+        {
+          "sourceUrl": "https://www.strategyzer.com/library/how-to-test-your-idea-start-with-the-most-critical-hypotheses",
+          "decision": "rejected",
+          "reason": "Strategyzer材料可证明假设需要实验，但其图示不覆盖本题全部阶段边界、核心与附加需求以及AI治理因素。"
+        },
+        {
+          "sourceUrl": "https://www.svpg.com/four-big-risks/",
+          "decision": "rejected",
+          "reason": "四大风险框架能帮助分开价值、可用性、技术和商业风险，但没有本题所需的阶段时间轴、实验闭环和条件答案矩阵。"
+        },
+        {
+          "sourceUrl": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+          "decision": "rejected",
+          "reason": "NIST页面提供AI风险活动及迭代关系，不能单独解释产品需求发现、商业实验、MVP和附加需求优先级。"
+        }
+      ],
+      "rejectionSummary": "已找到的国家标准、政府服务方法、Lean实验框架、产品风险框架和AI风险管理资料分别提供专业事实，但没有一张合法可复用图能同时呈现问题发现到MVP的阶段闸门、四象限证据、商业实验闭环、AI技术漏斗、核心或附加需求分流及A/B疑义条件，因此采用专用生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q476/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q476/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:77dff15d93abca224a9c8da25deef95be0245c6c0bc1066c263f169f7783ae75",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q476-teaching.webp",
+    "publishedWebpSha256": "sha256:eff34b6c40262cb60368e8fa639706f63b9e7ce344071084defd769f03a61b6c",
+    "instructionalSummary": "板书先用阶段闸门拆开用户或问题发现、方案验证、商业或技术实验和MVP反馈，再用四象限证据板、商业假设实验闭环、AI技术风险关系和核心或附加需求漏斗解释各自证据边界，最后通过A/B条件矩阵说明未给方法论定义时应判ambiguous并令gradingAnswer为null。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入按题号、题干、选项和原答案规范复算为sha256:a52cf4b71e0ba8d355972bc8423c1d0cba66e57f7aeeef6a79525cb50c5acdb0，与作者分析、封存盲答和本复核文档完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答、视觉说明和本复核文档的题号均为476。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份author:q476-product-validation-research与复核者身份reviewer:q476_blind_20260714不同；复核者先封存独立答案，再读取作者产物，角色和阶段均已分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B两个选项均有条件化分析。A只在指定教材明确把四项规定为同一结束闸门时成立；B在把需求验证严格限定为用户或问题发现、并拒绝把理论商业通路视为已验证时更接近。作者没有把任何一项写成无条件唯一答案。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "用户或问题验证、解决方案验证、商业可行性、技术可行性、MVP、核心需求与附加需求六组术语均包含定义、机制、边界和关联概念，足以解释题干四项为何可能跨越不同验证层次。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "七条证据均包含sourceId、HTTPS地址、定位、短摘录、摘录SHA-256、检索时间、用途边界和支持主张，七个摘录哈希复算全部匹配。来源目录中竞赛通知为unverified且只允许question-provenance；职业标准及五个方法或框架来源均为available并允许相应用途。人工智能训练师职业标准PDF实下载哈希sha256:7e710003bac84968eab93b7dfe8307affdd67d1ee0f56d6bcfc1f21b4a6ce8c7也与目录声明一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "职业标准只确认产品功能需求能力范围而未定义题干闸门；GOV.UK分别把问题或用户发现放在Discovery、把方案试验放在Alpha；Strategyzer要求用实验验证商业假设；SVPG将商业可行性与价值、可用性和技术可行性分列；NIST明确AI风险活动不是有序检查表。证据共同支持框架依赖和题干条件不足，但均未被越界用来宣称某一种框架是唯一标准。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "七组概念绑定分别落到阶段时间轴、核心需求的方案证据、四类证据板、商业实验闭环、AI技术可行性、核心与附加需求漏斗以及A/B条件矩阵，均直接服务本题边界判断。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示词、PNG源图和正式WebP均存在。PNG实测哈希为sha256:77dff15d93abca224a9c8da25deef95be0245c6c0bc1066c263f169f7783ae75，WebP实测哈希为sha256:eff34b6c40262cb60368e8fa639706f63b9e7ce344071084defd769f03a61b6c，均与作者声明一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源图清晰呈现用户或问题发现、方案验证、商业或技术实验及MVP或Beta的条件化时间轴；四象限区分用户证据、原型任务、商业实验和AI评测；需求漏斗明确附加需求可进入Backlog；条件矩阵没有武断确认A或B，最终落在框架未定义、歧义、null。图中没有把理论商业通路误写为验证完成，也没有把某框架伪装成行业强制标准。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "作者proposedAnswer与gradingAnswer均为null，作者状态为ambiguous；封存独立答案也为null。本复核保持answerComparison为ambiguous、gradingAnswer为null，没有静默恢复原答案A或改选B。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者保留originalAnswer=A用于审计，correction.required为false，newAnswer和reason均为null且evidenceIds为空。现有证据只能确认缺少唯一答案，不能形成唯一替代答案，因此该纠错审计状态完整。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据、提示词与视觉说明未发现HTML脚本、敏感凭据、密钥、绝对仓库外路径或不安全URL；所有本地资产均使用仓库相对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:4473bc580499ec3748807607a14241f7b9b557ed0c251b5e237299954de270fe",
+    "independentAnswerContentHash": "sha256:86414b101a5f2046a30b0bd6ac7248b577321dcfb36d23b7d692f08ab7de1589",
+    "reviewContentHash": "sha256:2d8d0b62b6c1f437466bbce475fe35ad9dd56f654dc80f7404cf9d98165dee9e",
+    "reviewedContentHash": "sha256:4473bc580499ec3748807607a14241f7b9b557ed0c251b5e237299954de270fe",
+    "adjudicationContentHash": "sha256:fb056f54c5fa1f59a57b7fb5a21908fec07a01f0dc4778615b2dd4a8bc921710"
+  },
+  "resolvedAt": "2026-07-14T04:16:13+08:00"
+}

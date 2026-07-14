@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 484,
+  "inputContentHash": "sha256:47dde084b9bc45bd6df5f251e83bf703a40eb5c936ba6f629c35f8ef1348057b",
+  "authorAgent": "author:q484-ai-definition-boundaries",
+  "classification": {
+    "chapter": "人工智能基础与术语",
+    "knowledgePoint": "人工智能整体定义与情感计算、计算创造力、生成式人工智能的子集边界",
+    "secondaryChapter": "人工智能定义、能力边界与生成应用",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "人工智能定义",
+      "人工智能系统",
+      "感知智能",
+      "认知智能",
+      "情感计算",
+      "计算创造力",
+      "生成式人工智能",
+      "集合边界",
+      "答案纠错"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": "B",
+    "gradingAnswer": "B",
+    "status": "corrected",
+    "reason": "题干用“是”给出人工智能的整体定义，却把人工智能缩减为对人类“感性和艺术”的模拟。国家术语标准把人工智能界定为人工智能系统相关机制和应用的研究与开发，并把人工智能系统描述为面向给定目标产生内容、预测、推荐或决策等输出的工程系统；人工智能还涉及感知、认知、学习、推理、规划、控制等能力。情感计算和计算创造力可以处理情绪或生成艺术，但它们只是人工智能的子领域或应用，“感知”也不等于“感性”。因此原答案 A 应纠正为 B。仓库缺少原始题库 PDF 工件，日后若发现题面转录错误，应重新生成输入并审计；该来源风险不改变当前锁定文本的唯一判定，也不能据此降为疑义题。",
+    "correction": {
+      "required": true,
+      "originalAnswer": "A",
+      "newAnswer": "B",
+      "reason": "整体定义过窄 + 感知/感性术语错位：原答案把情感计算、计算创造力和艺术生成等局部能力扩大成了人工智能整体定义，并把技术术语“感知”混同为日常或人文学科语境中的“感性”。",
+      "evidenceIds": [
+        "q484-evidence-01",
+        "q484-evidence-02",
+        "q484-evidence-06",
+        "q484-evidence-07",
+        "q484-evidence-09",
+        "q484-evidence-10"
+      ]
+    }
+  },
+  "explanation": {
+    "examPoint": "判断一句话能否作为人工智能的整体定义，并区分人工智能系统的目标—处理—输出链、感知—认知—决策能力链，以及情感计算、计算创造力和生成式人工智能与 AI 大集合之间的子集关系。",
+    "reasoningSteps": [
+      "先看句式：题干说“人工智能是……”，这是整体定义命题，不是“部分人工智能系统可以……”的存在性命题。整体定义不能只列出某些应用。",
+      "以国家术语标准定锚：人工智能是人工智能系统相关机制和应用的研究与开发；人工智能系统面向给定目标产生内容、预测、推荐或决策等输出。艺术作品只是“内容”输出的一个可能分支，不能覆盖其余输出。",
+      "沿能力链检查外延：AI 系统可以处理环境信号形成感知结果，在知识或模型上学习、理解和推理，再产生预测、规划、推荐、决策或控制行为。上述大量任务都不要求模拟艺术。",
+      "区分“感知”和“感性”：感知是从图像、语音或传感信号中获取、识别环境信息的技术能力；感性通常涉及情绪、直觉或审美体验。字形相近不代表概念相同。",
+      "审计子领域：情感计算研究与情绪相关的计算，计算创造力被一手研究明确列为 AI 子领域，生成式 AI 可以生成文字、音乐或图像。它们能证明 AI 可以涉及情绪与艺术，却同时说明这些只是局部集合。",
+      "比较选项：A 只有在题干改为“部分 AI 系统可以分析情感信息或生成艺术内容”时才可能成立；当前整体定义过窄且术语错位。B 对该错误定义的否定成立。",
+      "执行纠错审计：保留原答案 A，登记新答案和计分答案 B，并给出定义、能力链和子领域证据。原始题库 PDF 工件当前缺失，无法排除二次转录问题；若日后取得原件并发现题面不同，应重新生成 inputContentHash 后再审计，不能修改当前输入或把当前题降为疑义。"
+    ],
+    "terminology": [
+      {
+        "term": "人工智能",
+        "definition": "按 GB/T 41867-2022，人工智能是人工智能系统相关机制和应用的研究与开发这一学科。",
+        "mechanism": "它通过知识表示、机器学习、推理、感知、规划、决策、生成和人机交互等技术研究并构建完成目标任务的系统。",
+        "boundary": "人工智能不是单一算法，也不等于某一种人类能力或某一个应用；艺术生成不能代表整个 AI。",
+        "relatedConcepts": [
+          "人工智能系统",
+          "机器学习",
+          "知识工程",
+          "智能决策",
+          "生成式人工智能"
+        ]
+      },
+      {
+        "term": "人工智能系统",
+        "definition": "面向人类定义的给定目标，产生内容、预测、推荐或决策等输出的一类工程系统。",
+        "mechanism": "系统接收数据、知识、规则或传感信号，利用模型、算法或推理过程执行任务，再向物理或虚拟环境输出结果。",
+        "boundary": "一个系统可以只完成特定任务，不要求模拟全部人类智能；“内容”只是多种输出之一，艺术内容又只是内容的一部分。",
+        "relatedConcepts": [
+          "目标",
+          "输入",
+          "模型",
+          "推理",
+          "输出",
+          "工程系统"
+        ]
+      },
+      {
+        "term": "模拟",
+        "definition": "模拟是使用计算模型复现对象的某些结构、过程、功能或可观察行为。",
+        "mechanism": "规则、统计学习、神经网络、搜索或生成模型可以逼近目标行为、分布或产出。",
+        "boundary": "外在行为相似不等于内部机制、主观体验或创作意图相同；AI 还可用于预测、优化和发现，不限于模仿人类。",
+        "relatedConcepts": [
+          "功能模拟",
+          "行为模拟",
+          "模型",
+          "类人智能",
+          "自主优化"
+        ]
+      },
+      {
+        "term": "感知",
+        "definition": "感知是从图像、声音、文本、触觉或其他传感信号中获取并识别环境信息的技术能力。",
+        "mechanism": "计算机视觉、语音识别、模式识别和多模态模型把原始信号转换为对象、属性、事件或语义表示。",
+        "boundary": "感知不等于感性；系统识别表情、语调或情绪线索，也不能推出系统自身体验了相同情绪。",
+        "relatedConcepts": [
+          "计算机视觉",
+          "语音识别",
+          "模式识别",
+          "传感器",
+          "多模态"
+        ]
+      },
+      {
+        "term": "感性",
+        "definition": "在日常或人文学科语境中，感性通常涉及情感、直觉、感觉和审美体验，不是国家人工智能术语标准给出的 AI 整体定义项。",
+        "mechanism": "AI 可以从可观察信号中分析情绪线索、合成情感表达或根据数据和偏好生成内容。",
+        "boundary": "处理情感信号不等于具有人的主观感受；“感性”也不能替换机器技术能力中的“感知”。",
+        "relatedConcepts": [
+          "情绪",
+          "审美",
+          "情感计算",
+          "感知",
+          "拟人化"
+        ]
+      },
+      {
+        "term": "认知",
+        "definition": "认知侧重理解、知识表示、学习、推理、预测和问题求解等信息加工能力。",
+        "mechanism": "符号推理、知识图谱、机器学习、语言模型和规划算法把感知或结构化输入转换为解释、预测或决策。",
+        "boundary": "认知任务能力不等于人类完整意识；不同 AI 系统可以只具备面向特定目标的局部认知能力。",
+        "relatedConcepts": [
+          "知识表示",
+          "推理",
+          "学习",
+          "规划",
+          "问题求解"
+        ]
+      },
+      {
+        "term": "行为、决策与控制",
+        "definition": "行为、决策与控制是系统根据目标、状态和信息选择动作、推荐方案或改变环境的能力。",
+        "mechanism": "规划、搜索、优化、强化学习或控制算法比较候选结果并产生路线、推荐、决策或控制指令。",
+        "boundary": "路径规划、风险决策、资源调度和设备控制都可以完全不涉及艺术内容或情绪模拟。",
+        "relatedConcepts": [
+          "规划",
+          "优化",
+          "推荐",
+          "强化学习",
+          "机器人"
+        ]
+      },
+      {
+        "term": "情感计算",
+        "definition": "情感计算是与情绪相关、由情绪产生或有意影响情绪的计算研究方向。",
+        "mechanism": "系统可以从面部、语音、生理或文本信号识别情绪状态，也可以生成情感化反馈或调整人机交互。",
+        "boundary": "情感计算是 AI 与人机交互中的专门方向，不等于全部人工智能，也不能证明机器必然具有人的主观感性。",
+        "relatedConcepts": [
+          "情绪识别",
+          "情感表达",
+          "人机交互",
+          "多模态",
+          "拟人化"
+        ]
+      },
+      {
+        "term": "计算创造力",
+        "definition": "计算创造力是人工智能研究的子领域，研究能够创造作品或想法并表现出可评价创造性行为的计算系统。",
+        "mechanism": "系统通过生成、搜索、评价、选择和迭代，在艺术、音乐、文学、科学或设计等领域产生内容或概念。",
+        "boundary": "计算创造力不只研究艺术，也不代表所有 AI；生成作品与拥有人类创作动机、审美经验或法律作者身份是不同命题。",
+        "relatedConcepts": [
+          "创造性行为",
+          "作品生成",
+          "新颖性",
+          "价值评价",
+          "人机共创"
+        ]
+      },
+      {
+        "term": "生成式人工智能",
+        "definition": "生成式人工智能是学习输入数据结构和特征并产生派生合成内容的一类 AI 模型。",
+        "mechanism": "模型根据训练数据与提示生成文本、图像、音频、视频、代码或其他数字内容。",
+        "boundary": "生成式 AI 是 AI 的模型类别，生成内容也不等于只生成艺术；分类、预测、推荐和控制等大量 AI 系统不以艺术为目标。",
+        "relatedConcepts": [
+          "生成模型",
+          "合成内容",
+          "大语言模型",
+          "图像生成",
+          "多模态生成"
+        ]
+      },
+      {
+        "term": "子集与整体",
+        "definition": "子集与整体是本题的逻辑边界：某些 AI 系统具备能力 X，不能推出“人工智能就是 X”。",
+        "mechanism": "情感计算、计算创造力和生成式 AI 位于 AI 大集合内部，情绪交互或生成艺术又是这些方向中的任务和输出。",
+        "boundary": "存在性命题“部分 AI 可以处理情感或生成艺术”与定义性命题“AI 是感性和艺术的模拟”不等价。",
+        "relatedConcepts": [
+          "必要条件",
+          "充分条件",
+          "以偏概全",
+          "概念外延",
+          "定义审计"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "A 把人工智能整体定义成“感性和艺术”的模拟。部分 AI 确实可以识别情绪线索、合成情感表达或生成艺术内容，但这只能证明“部分 AI 可以完成这些任务”。国家术语标准中的内容、预测、推荐、决策等多类输出，以及感知、认知、学习、规划和控制等能力都超出题干范围；“感性”也不能替代“感知”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "B 正确否定了过窄且术语错位的整体定义。更准确的表述是：人工智能研究和开发 AI 系统相关机制与应用，部分系统可以处理情感信息或生成艺术内容。因此原答案 A 应纠正为 B。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "人工智能学科与人工智能系统的层级关系",
+      "目标、输入、模型或推理与多类输出的工程链",
+      "感知、认知、学习、规划、决策和控制的能力链",
+      "感知与感性的术语边界",
+      "情感计算中的识别表达与主观体验边界",
+      "计算创造力作为 AI 子领域的范围",
+      "生成式 AI、合成内容和艺术内容的层级关系",
+      "存在性命题与整体定义的逻辑区别",
+      "原题工件缺失与输入哈希重新审计规则"
+    ],
+    "commonPitfalls": [
+      "把“感知”看成“感性”的近义词，忽略前者是技术能力、后者多属情感或审美语境。",
+      "看到 AI 能画画、作曲，就把生成艺术当作人工智能的完整定义。",
+      "看到情绪识别或拟人表达，就断言机器具有与人类相同的主观情感。",
+      "把“部分 AI 可以做 X”的存在性命题偷换成“AI 就是 X”的整体定义。",
+      "只沿用题库原答案 A，不核对国家标准和一手研究中的定义与集合边界。",
+      "因原始 PDF 工件缺失就直接改写题干或标记疑义；当前输入应按锁定文本判题，只有取得不同原文后才重新生成输入并审计。"
+    ],
+    "memoryAid": "AI 是大集合：能感知、能学习和推理、能预测和决策，也能生成；情感计算和艺术生成只是其中两格。感知不是感性，部分可以不等于整体就是。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q484-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "只确认竞赛和技术文件发布背景。通知页未呈现第 484 题文本、原始题库 PDF 或逐题答案，不能证明 A、B，也不能消除当前输入的转录风险。",
+      "supportsClaims": [
+        "当前 500 题材料存在人工智能训练师竞赛来源线索",
+        "题目来源线索必须与答案事实证据分开"
+      ]
+    },
+    {
+      "evidenceId": "q484-evidence-01",
+      "sourceId": "gbt-41867-2022-ai-terminology",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=195F522C14AD9A1A0094FF66D0B1EF1B",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "3.1.2 人工智能，印刷页 1"
+      },
+      "excerpt": "〈学科〉人工智能系统（3.1.8）相关机制和应用的研究和开发。",
+      "excerptSha256": "sha256:e4353e42626a8193c52e0332357fb41ebcd5d74ca8b43e6d5c2ef7e94057db93",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "用于界定 AI 学科层级，排除把 AI 整体等同于感性和艺术模拟；该条文不讨论人类意识或审美体验的哲学本体。",
+      "supportsClaims": [
+        "人工智能是人工智能系统相关机制和应用的研究与开发",
+        "题干不是国家标准意义上的人工智能整体定义"
+      ]
+    },
+    {
+      "evidenceId": "q484-evidence-02",
+      "sourceId": "gbt-41867-2022-ai-terminology",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=195F522C14AD9A1A0094FF66D0B1EF1B",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "3.1.8 人工智能系统，印刷页 2"
+      },
+      "excerpt": "针对人类定义的给定目标，产生诸如内容、预测、推荐或决策等输出的一类工程系统。",
+      "excerptSha256": "sha256:5c83511c3bcf50bbc526c29e10e3a45edcf13b422124ebcf1aeee92e2f11ccbc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "用于说明 AI 系统面向目标并产生多类输出；“内容”可以包含艺术内容，但标准没有把内容或艺术规定为全部 AI 系统的唯一输出。",
+      "supportsClaims": [
+        "人工智能系统输出包括内容、预测、推荐和决策",
+        "艺术内容只是内容输出的可能子类",
+        "题干犯了以局部代整体的错误"
+      ]
+    },
+    {
+      "evidenceId": "q484-evidence-03",
+      "sourceId": "osta-ai-trainer-standard-2021",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://www.osta.org.cn/api/sys/downloadFile/decrypt?fileName=4eNsZIOv3WFNDfbnldJHeA%2F2024%2F4%2F29%2F6761815658ea468cbc0caa8974357703.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1.3 职业定义"
+      },
+      "excerpt": "使用智能训练软件，在人工智能产品实际使用过程中进行数据库管理、算法参数设置、人机交互设计、性能测试跟踪及其他辅助作业的人员。",
+      "excerptSha256": "sha256:fe1ddb67692dab22c41feebb9817f3e139b953b5c121e663b56e6bed948b4587",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "只用于说明人工智能训练师的职业工作横跨数据、算法、交互和测试，不能单独作为人工智能定义或本题答案来源。",
+      "supportsClaims": [
+        "考试职业背景覆盖多类人工智能工程活动",
+        "人工智能训练师的工作范围不限于艺术生成"
+      ]
+    },
+    {
+      "evidenceId": "q484-evidence-06",
+      "sourceId": "oecd-ai-system-definition-2024",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://oecd.ai/en/wonk/definition",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The revised definition"
+      },
+      "excerpt": "generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments.",
+      "excerptSha256": "sha256:438156ec5c2d39b28cd6da39cc6d121ddb6a23d59542959caba1a9c11a44d4f7",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "用于说明国际政策定义同样把内容与预测、推荐、决策并列；该定义针对 AI 系统，不裁定艺术作品的作者身份或审美价值。",
+      "supportsClaims": [
+        "内容是人工智能系统多种输出之一",
+        "人工智能系统不以艺术内容作为唯一边界"
+      ]
+    },
+    {
+      "evidenceId": "q484-evidence-07",
+      "sourceId": "unesco-ai-ethics-recommendation-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://unesdoc.unesco.org/ark:/48223/pf0000381137",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "I. Scope of application"
+      },
+      "excerpt": "typically includes aspects of reasoning, learning, perception, prediction, planning or control.",
+      "excerptSha256": "sha256:0e65d9751c1dcae925324e9b66d672666af60502d8450a55443c79532ab9a68c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "只用于列举 AI 系统常见能力；UNESCO 明确不企图给出永恒单一定义，该摘录也不能用于断言所有 AI 同时具备全部能力。",
+      "supportsClaims": [
+        "人工智能常见能力包括推理、学习、感知、预测、规划或控制",
+        "题干遗漏了人工智能的大量核心能力"
+      ]
+    },
+    {
+      "evidenceId": "q484-evidence-09",
+      "sourceId": "colton-wiggins-computational-creativity-2012",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://computationalcreativity.net/iccc2014/wp-content/uploads/2013/09/ComputationalCreativity.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1 Boldly Ongoing"
+      },
+      "excerpt": "Computational Creativity is a subfield of Artificial Intelligence (AI) research",
+      "excerptSha256": "sha256:679fdbd7ee4745f7e57e14812dcb025c54ef2a88971d9e2b0af867387dcb26f4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "只证明计算创造力是 AI 研究子领域；不裁定机器是否具有主观创造意图，也不把艺术限定为计算创造力的唯一领域。",
+      "supportsClaims": [
+        "计算创造力是人工智能研究的子领域",
+        "艺术生成属于局部研究方向",
+        "局部子领域不能定义人工智能整体"
+      ]
+    },
+    {
+      "evidenceId": "q484-evidence-10",
+      "sourceId": "mit-picard-affective-computing-hci-1999",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://hd.media.mit.edu/tech-reports/TR-490-ABSTRACT.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "computing that relates to, arises from, or deliberately influences emotion.",
+      "excerptSha256": "sha256:52e334a7f64a2e33ec1835449b0c8453641aad1587982cfbe8d6043e7fa196ed",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T04:07:51.216+08:00",
+      "usageBoundary": "用于说明情感相关能力属于情感计算方向；不能把情感能力扩大为全部 AI，也不能据此证明机器具有人的主观感性。",
+      "supportsClaims": [
+        "情绪处理有专门的情感计算研究边界",
+        "情感计算不是全部人工智能",
+        "处理或影响情绪不等于拥有人类感性"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "人工智能学科与人工智能系统定义链",
+        "teachingPurpose": "先用国家术语标准建立整体定义，再判断题干是否覆盖人工智能外延。",
+        "visualElement": "黑板左上从“人工智能（学科）”经“研究/开发”指向“人工智能系统相关机制与应用”的三节点定义链。"
+      },
+      {
+        "concept": "人工智能系统工程闭环",
+        "teachingPurpose": "说明 AI 系统围绕目标、输入、模型或推理产生多种输出，艺术只是内容分支。",
+        "visualElement": "黑板中央从给定目标与数据、知识、规则进入模型或推理，再分到内容、预测、推荐、决策并影响物理或虚拟环境的箭头闭环；艺术图像挂在内容下方。"
+      },
+      {
+        "concept": "感知、认知、决策与行为能力链",
+        "teachingPurpose": "补齐题干遗漏的核心能力，并把感知与感性分开。",
+        "visualElement": "黑板左侧眼睛、耳朵和传感器节点连接大脑与知识图谱，再连接路线和机械臂；中间用红色不等号标出“感知 ≠ 感性”。"
+      },
+      {
+        "concept": "情感计算、计算创造力与生成式 AI 的子集关系",
+        "teachingPurpose": "说明情绪处理和艺术生成确实存在，但都位于人工智能大集合内部。",
+        "visualElement": "黑板右上蓝色“人工智能 AI”大集合包含计算机视觉、自然语言处理、智能决策或机器人、情感计算、计算创造力和生成式 AI 六个子区域。"
+      },
+      {
+        "concept": "存在性命题与整体定义",
+        "teachingPurpose": "把“部分 AI 可以处理情感或生成艺术”与“AI 就是感性和艺术的模拟”进行逻辑隔离。",
+        "visualElement": "黑板右下绿色局部能力框通过禁止箭头指向红色错误定义框，并以“存在性命题 ≠ 整体定义”收束。"
+      },
+      {
+        "concept": "A 到 B 的答案纠错",
+        "teachingPurpose": "同时保留原答案、新答案和可复核的纠错原因。",
+        "visualElement": "黑板底部 A 框标红叉、B 框标绿勾，中央橙色框写明“原答案 A → 建议答案 B”和“定义过窄 + 术语错位”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=195F522C14AD9A1A0094FF66D0B1EF1B",
+          "decision": "rejected",
+          "reason": "国家标准页面可承担定义证据，但主体是术语文字，不能单图解释感知与感性、能力链、子领域集合和 A 改 B。"
+        },
+        {
+          "sourceUrl": "https://www.osta.org.cn/api/sys/downloadFile/decrypt?fileName=4eNsZIOv3WFNDfbnldJHeA%2F2024%2F4%2F29%2F6761815658ea468cbc0caa8974357703.pdf",
+          "decision": "rejected",
+          "reason": "职业标准能说明人工智能训练师的工程工作范围，但没有 AI 定义层级图、子领域集合或本题选项审计。"
+        },
+        {
+          "sourceUrl": "https://oecd.ai/en/wonk/definition",
+          "decision": "rejected",
+          "reason": "OECD 页面可支持 AI 系统输出定义，但不能同时呈现中文术语错位、感知到行动能力链、子领域集合和纠错链。"
+        },
+        {
+          "sourceUrl": "https://computationalcreativity.net/iccc2014/wp-content/uploads/2013/09/ComputationalCreativity.pdf",
+          "decision": "rejected",
+          "reason": "论文能证明计算创造力是 AI 子领域，但没有覆盖感知、认知、情感计算、生成式 AI、国家术语定义和 A/B 差异。"
+        }
+      ],
+      "rejectionSummary": "权威材料可以分别提供定义、能力或子领域边界，但没有一张可复用图片同时呈现 AI 系统工程链、感知与感性辨析、能力层级、情感计算和计算创造力子集以及原答案 A 改 B，因此生成专用板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q484/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q484/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:faf876d1e3c3f8aa636cd10c9a453263246ace288fdff75c24345ae98e0a96de",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q484-teaching.webp",
+    "publishedWebpSha256": "sha256:2589a7c9765d33f71e5f643811ed5311e400d1f29ebd02c0c8b2fa1197c727b2",
+    "instructionalSummary": "板书先用国家术语定义和中央工程闭环说明 AI 系统不只生成内容，再用感知—认知—决策能力链与“感知 ≠ 感性”消除术语错位，右侧集合图把情感计算、计算创造力和生成式 AI 放回 AI 子集，底部以 A 红叉、B 绿勾完成原答案 A 到新答案 B 的纠错。"
+  },
+  "createdAt": "2026-07-14T04:29:01.533+08:00"
+}

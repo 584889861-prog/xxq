@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 318,
+  "inputContentHash": "sha256:7ff063106da3ccd215f63af5a2a003e4e5659d1d1f8088679a636e786d0754f0",
+  "authorAgent": "author:q318_etl_20260714",
+  "classification": {
+    "chapter": "数据处理与治理",
+    "knowledgePoint": "ETL流程、暂存区与数据集成",
+    "secondaryChapter": "数据仓库与数据准备",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "ETL",
+      "暂存区",
+      "数据清洗",
+      "数据转换",
+      "数据集成",
+      "数据加载",
+      "OCR勘误"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "ABC",
+    "proposedAnswer": "AB",
+    "gradingAnswer": "AB",
+    "status": "corrected",
+    "reason": "当前不可变题面已经说明数据被抽取到临时中间层，并说明处理后最后加载到目标，因此空格位于Extract之后、Load之前。清华大学出版社教材和厦门大学课程教材都把这一段明确写成“清洗、转换、集成”，而当前选项C却是“继承”；“继承”不是ETL数据处理操作，疑似由“集成”发生OCR或转录错误。Microsoft与IBM官方技术文档也把清洗、连接或整合放在转换阶段，把抽取和最终加载列为前后独立阶段。故按当前不可变选项文字只能选择A、B，应将原答案ABC纠正为AB；若未来把选项C勘误为“集成”，届时才应恢复答案ABC。",
+    "correction": {
+      "required": true,
+      "originalAnswer": "ABC",
+      "newAnswer": "AB",
+      "reason": "原答案把C计为正确，但当前选项C写的是“继承”。两份独立教材的对应原句均为“清洗、转换、集成”，且官方ETL文档把整合数据归入Transform；“继承”没有对应ETL阶段。为保证按用户实际看到的不可变题面计分，删除C后由ABC修正为AB；只有将C的文字勘误为“集成”时才恢复ABC。",
+      "evidenceIds": [
+        "q318-evidence-01",
+        "q318-evidence-02",
+        "q318-evidence-03",
+        "q318-evidence-04",
+        "q318-evidence-05",
+        "q318-evidence-06",
+        "q318-evidence-07"
+      ]
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查ETL的阶段顺序和转换阶段内部操作：异构源数据先Extract到暂存区，在进入目标系统之前进行清洗、转换和数据集成，最后才Load。作答时既要按题干的时间标记排除已经完成的D和尚未发生的E，也要识别C“继承”与专业词“集成”的转录差异。",
+    "reasoningSteps": [
+      "先圈出两个时间标记：“抽取至临时中间层后”说明Extract已经完成，“最后将数据加载”说明Load尚未发生；空格只询问两者之间的处理操作。",
+      "核对最贴近题干的教材原句。清华大学出版社教材第104页和厦门大学课程教材第15页都写成抽取后进行清洗、转换、集成，随后加载，直接支持A、B以及专业词“集成”。",
+      "比较导入选项与教材原词：选项C是“继承”，与“集成”仅字形相近但语义完全不同。继承描述面向对象或层级属性复用，不是ETL中的数据合并、语义统一或模式对齐。",
+      "用Microsoft和IBM官方技术文档交叉核对阶段边界：暂存区临时承接原始数据，Transform可包含清洗、连接、去重、验证和整合，处理后的数据才在最后一步移入目标。",
+      "因此A清洗和B转换位于题干要求的中间处理阶段。清洗常可视为广义Transform的子操作，但教材为了教学会把它与转换并列列举，多选题中两项均可选。",
+      "D抽取不能重复选择，因为题干已把它写成空格前的完成动作；E存储是宽泛的数据状态，若指暂存则已经随抽取发生，若指目标持久化则属于后续Load，均不是空格中的独立处理项。",
+      "最终按当前题面给出AB并记录正式纠错，而不是把“继承”默认为“集成”继续计C；同时保留条件说明，未来若修正文案C为“集成”，答案应恢复ABC。"
+    ],
+    "terminology": [
+      {
+        "term": "ETL",
+        "definition": "ETL是Extract、Transform、Load的缩写，表示从源系统抽取数据、按规则处理数据，再把结果加载到目标数据库、数据仓库、数据湖或文件的顺序化数据集成流程。",
+        "mechanism": "数据先从分布式或异构源进入暂存或处理环境，转换引擎执行质量修复、格式映射、计算、连接和整合，最后由加载阶段把合格结果写入目标。题中空格正位于Transform相关处理范围。",
+        "boundary": "ETL三个字母表示阶段而不是三个任意同义词；实现可以流水线并行，也不一定存在物理独立暂存库，但逻辑上仍需区分抽取、转换和加载。不能把“继承”当成ETL步骤。",
+        "relatedConcepts": [
+          "数据管道",
+          "数据仓库",
+          "批处理",
+          "数据质量",
+          "数据集成"
+        ]
+      },
+      {
+        "term": "ELT",
+        "definition": "ELT是Extract、Load、Transform，先把源数据加载到具有计算能力的目标系统，再在目标内部完成转换。",
+        "mechanism": "ELT利用云数据仓库或湖仓的计算资源保存原始数据并执行SQL、Spark等转换，转换位置和ETL不同。",
+        "boundary": "ELT与ETL的关键区别是Load和Transform的先后与位置；本题明确写成中间层处理后再最终加载，因此描述的是ETL而不是ELT。",
+        "relatedConcepts": [
+          "云数据仓库",
+          "湖仓一体",
+          "目标内转换",
+          "原始数据保留"
+        ]
+      },
+      {
+        "term": "暂存区",
+        "definition": "暂存区是数据源与目标系统之间用于短期承接原始数据、隔离源系统并支持后续处理的中间存储或逻辑处理区域。",
+        "mechanism": "抽取任务把不同源的数据汇入暂存区，后续任务可在不持续占用业务源的情况下清洗、校验、重跑和转换，再把合格数据送往目标。",
+        "boundary": "暂存区通常不直接面向业务用户，也不等于最终数据仓库；“存储在暂存区”描述一种中间状态，不能据此把选项E当成Transform阶段的独立操作。",
+        "relatedConcepts": [
+          "Staging Area",
+          "ODS",
+          "源系统隔离",
+          "失败重跑",
+          "临时表"
+        ]
+      },
+      {
+        "term": "数据清洗",
+        "definition": "数据清洗是识别并处理缺失、重复、错误、异常、噪声和不一致数据，以提高准确性、完整性和一致性的过程。",
+        "mechanism": "常见操作包括去重、补缺或标记缺失值、格式规范化、范围校验、异常隔离和主外键一致性检查。题中A直接对应教材列举的中间处理。",
+        "boundary": "清洗关注数据质量，转换关注目标结构和业务语义；工程上清洗常是广义Transform的一部分，教材并列列举并不表示两者互斥。",
+        "relatedConcepts": [
+          "数据质量",
+          "去重",
+          "缺失值处理",
+          "异常值",
+          "一致性校验"
+        ]
+      },
+      {
+        "term": "数据转换",
+        "definition": "数据转换是依据业务规则和目标模型改变数据类型、单位、格式、结构、粒度或派生值，使源数据能够被目标系统一致解释和使用。",
+        "mechanism": "转换引擎可执行类型转换、字段映射、单位换算、计算、拆分、聚合、连接和模式重塑。题中B既是ETL的T阶段名称，也是该阶段的具体操作类别。",
+        "boundary": "转换不是单纯复制数据，也不等于最终写入目标；它可包含清洗和集成，但不能与面向对象编程中的“继承”混淆。",
+        "relatedConcepts": [
+          "Schema Mapping",
+          "类型转换",
+          "聚合",
+          "字段映射",
+          "业务规则"
+        ]
+      },
+      {
+        "term": "数据集成",
+        "definition": "数据集成是把多个来源的数据按匹配键、统一编码和共同语义进行合并、对齐或汇总，形成可共同分析的一致数据集。",
+        "mechanism": "系统通过Join、Union、主数据匹配、代码映射、冲突消解和一致维度等方法，把分散异构数据汇合到统一模型。教材原句中的“集成”正是这个含义。",
+        "boundary": "数据集成强调多源合并和语义一致，不是软件类之间属性或方法复用的“继承”；当前选项C保留“继承”文字时必须判错。",
+        "relatedConcepts": [
+          "数据融合",
+          "主数据管理",
+          "Join",
+          "模式匹配",
+          "语义一致性"
+        ]
+      },
+      {
+        "term": "Load",
+        "definition": "Load即数据加载，是把已经准备或转换的数据写入目标数据库、数据仓库、数据湖或目标文件的阶段。",
+        "mechanism": "加载可以采用初始全量、增量、追加、更新插入或全量刷新等策略，并结合事务、审计和失败恢复保证目标数据一致。",
+        "boundary": "Load是题干“最后将数据加载”的后序动作；宽泛的“存储”可能描述暂存状态或加载结果，但不是本题空格所问的中间处理操作。",
+        "relatedConcepts": [
+          "全量加载",
+          "增量加载",
+          "Upsert",
+          "目标表",
+          "事务一致性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "清洗用于去重、补缺、纠错、校验和统一质量，清华大学出版社与厦门大学教材均把它列在抽取完成、最终加载之前；Microsoft和IBM文档也把cleansing列入Transform相关处理，因此A正确。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "转换是ETL中的T阶段，负责按业务规则改变类型、格式、结构、单位和目标模式。题干空格位于Extract之后、Load之前，B与这一阶段直接对应。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "当前不可变选项写的是“继承”，它不是ETL数据处理术语。两份教材的高度一致原句都是“清洗、转换、集成”，说明C极可能由“集成”发生OCR或转录错误；在不修改选项文字的前提下C必须判错，只有未来把C勘误为“集成”才可判对。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "抽取是ETL的Extract阶段，但题干已经说明数据“抽取至临时中间层后”，所以D是空格之前已完成的前序动作，不能作为随后进行的操作再次选择。"
+      },
+      {
+        "optionKey": "E",
+        "conclusion": "incorrect",
+        "reason": "“存储”过于宽泛：若指临时保存，数据进入暂存区时已经发生；若指持久化到目标，则对应题干后续明确写出的Load。它都不是抽取后、最终加载前与清洗和转换并列的独立中间处理项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "ETL与ELT在处理顺序和转换位置上的区别",
+      "暂存区对源系统隔离、失败重跑和数据审计的作用",
+      "数据清洗作为广义Transform子过程的工程边界",
+      "多源数据集成中的Join、Union、主数据匹配和语义统一",
+      "全量加载、增量加载与更新插入策略",
+      "OCR或转录错误对题库答案与计分规则的影响"
+    ],
+    "commonPitfalls": [
+      "只背原答案ABC而不核对选项文字，把“继承”自动脑补成“集成”。",
+      "忽略题干中的“抽取后”和“最后加载”，把ETL三个阶段全部选入空格。",
+      "把暂存区会保存数据误解成E“存储”是转换阶段的独立操作。",
+      "认为清洗属于广义转换就只能二选一，忽略教材在操作枚举中可以同时列出清洗与转换。",
+      "把ETL和ELT混为一谈，没有检查Transform是在Load之前还是目标系统内部。"
+    ],
+    "memoryAid": "先看时序再看词：E先抽取，T中间做清洗、转换、集成，L最后加载。题面写“继承”就判错；只有勘误成“集成”，ABC才恢复。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q318-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "该官方通知只确认2026年人工智能训练师竞赛及技术文件存在；公开页面没有呈现第318题、逐题选项或答案，因此本条仅保留当前500题导入数据的来源线索，不能支撑AB或ABC。",
+      "supportsClaims": [
+        "当前500题题库与官方竞赛的关系仍是待补全的来源线索",
+        "题库参考答案不得替代独立专业事实证据"
+      ]
+    },
+    {
+      "evidenceId": "q318-evidence-01",
+      "sourceId": "tsinghua-press-ai-bigdata-etl-2019",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/080580-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 81,
+        "sectionTitle": "书内第104页，第3.5.6节数据准备，2. ETL"
+      },
+      "excerpt": "ETL负责将分散的、异构数据源中的数据（如关系数据库数据、平面数据文件等）抽取到临时中间层后，进行清洗、转换和集成，最后加载到大数据平台中，成为为分析处理、数据挖掘提供决策支持的数据。",
+      "excerptSha256": "sha256:a31cf694d334069c37258a8d02b28e0a8058df1492818034d430b383f503d326",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "该教材短摘录可直接核对清洗、转换、集成和最终加载的顺序，并识别“继承”与“集成”的文本差异；它不是当前500题官方答案表。PDF二进制只核验并在来源目录登记哈希，未存入单题证据目录。",
+      "supportsClaims": [
+        "A清洗和B转换属于抽取后、加载前的操作",
+        "对应专业词是数据集成而不是继承",
+        "最终Load发生在清洗、转换和集成之后"
+      ]
+    },
+    {
+      "evidenceId": "q318-evidence-02",
+      "sourceId": "xmu-big-data-foundations-etl-2013",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://dblab.xmu.edu.cn/wp-content/uploads/old/files/linziyu-BigData-Book-All.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 24,
+        "sectionTitle": "书内第15页，第1.10节大数据技术"
+      },
+      "excerpt": "数据采集：ETL工具负责将分布的、异构数据源中的数据如关系数据、平面数据文件等抽取到临时中间层后进行清洗、转换、集成，最后加载到数据仓库或数据集市中，成为联机分析处理、数据挖掘的基础。",
+      "excerptSha256": "sha256:a9ba28d4b2fd4fea2a160539b85f598d8a04d1ec04c490c5dd240464cf766018",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "该厦门大学课程教材用于独立交叉核对ETL流程和“集成”原词，不把课程教材扩大解释为竞赛逐题答案。PDF已实际下载并在来源目录登记哈希，但未保存到单题证据目录。",
+      "supportsClaims": [
+        "清洗、转换、集成位于临时中间层与最终加载之间",
+        "C若要成立，其文本应是集成而不是继承",
+        "题干时序属于ETL流程"
+      ]
+    },
+    {
+      "evidenceId": "q318-evidence-03",
+      "sourceId": "microsoft-azure-architecture-etl",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Extract, transform, load (ETL) process"
+      },
+      "excerpt": "During the transformation phase, data is modified according to business rules using a specialized engine. This often involves staging tables that temporarily hold data as it is processed and ultimately loaded into its destination.",
+      "excerptSha256": "sha256:7d21b4efe58749f5aec3fe59304a7b91a290c82e3758b87dbc52d917f53097e4",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "只用Microsoft官方架构文档说明Transform、暂存表和最终加载的通用边界；动态HTML不填写文件哈希，也不把特定云产品实现当作唯一架构。",
+      "supportsClaims": [
+        "暂存表在处理期间临时保存数据",
+        "Transform按业务规则修改数据",
+        "处理后数据才最终加载到目标"
+      ]
+    },
+    {
+      "evidenceId": "q318-evidence-04",
+      "sourceId": "microsoft-azure-architecture-etl",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Extract, transform, load (ETL) process，典型转换操作"
+      },
+      "excerpt": "The data transformation that takes place usually involves various operations, such as filtering, sorting, aggregating, joining data, cleaning data, deduplicating, and validating data.",
+      "excerptSha256": "sha256:015d07460ebbed53e58c5afa0df319398b5831a41ee474e64acad2d924b3a325",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "该短摘录只用于说明清洗、连接、去重和验证可属于转换操作集合；它不能证明当前题库的原始答案，也不支持“继承”作为术语。",
+      "supportsClaims": [
+        "A清洗属于转换阶段可执行的典型操作",
+        "多源连接和整合属于Transform范围",
+        "清洗与转换在多选教学表达中可以同时出现"
+      ]
+    },
+    {
+      "evidenceId": "q318-evidence-05",
+      "sourceId": "ibm-etl-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/etl",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "How ETL works，Extract"
+      },
+      "excerpt": "During data extraction, raw data is copied or exported from source locations to a staging area.",
+      "excerptSha256": "sha256:52539336f68672fcc8f929d4203f2b9d3bf8410bd7c381b01b295a553dd05879",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "只用IBM官方指南界定Extract到暂存区的动作；动态页面不填写文件哈希，且该说明不追溯本题来源。",
+      "supportsClaims": [
+        "把原始数据送入暂存区属于Extract",
+        "题干说抽取完成后意味着D是前序动作"
+      ]
+    },
+    {
+      "evidenceId": "q318-evidence-06",
+      "sourceId": "ibm-etl-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/etl",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "How ETL works，Transform"
+      },
+      "excerpt": "In the staging area, the raw data undergoes data processing. Here, the data is transformed and consolidated for its intended analytical use case.",
+      "excerptSha256": "sha256:4ed4533467292b76e816a8338333373f28513ceacae495dd178aaa0481895e67",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "该摘录用于说明暂存区中的Transform和整合机制，不把IBM产品指南视为竞赛答案表；页面未固定归档，因此哈希为空。",
+      "supportsClaims": [
+        "B转换发生在暂存区处理阶段",
+        "专业操作是consolidated所对应的整合或集成",
+        "继承不属于该ETL处理描述"
+      ]
+    },
+    {
+      "evidenceId": "q318-evidence-07",
+      "sourceId": "ibm-etl-guide",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/etl",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "How ETL works，Load"
+      },
+      "excerpt": "In this last step, the transformed data is moved from the staging area into a target data warehouse.",
+      "excerptSha256": "sha256:ae6fa98a91c890e73b9c43f9d6299ffb6f6c026e6a5c1928d0464b790de8a27c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T17:29:47.988Z",
+      "usageBoundary": "只用官方技术说明界定Load是最后一步；它不把所有“存储”行为都定义成Load，也不能替代本题原始来源。",
+      "supportsClaims": [
+        "Load是把转换后数据移入目标的最后阶段",
+        "E存储不能作为题干中间处理操作重复选择"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "ETL完整时序",
+        "teachingPurpose": "用实体和单向箭头把异构源、Extract、暂存区、Transform、Load与目标系统的先后关系固定下来。",
+        "visualElement": "板书上方从关系数据库、CSV和API依次流向Extract、Staging、Transform、Load及目标数据库或数据文件的主流程。"
+      },
+      {
+        "concept": "转换阶段内部机制",
+        "teachingPurpose": "把清洗、转换和集成分别绑定到质量过滤、模式映射和多源合流，避免只背三个词。",
+        "visualElement": "Transform框内的漏斗清洗流程、齿轮转换流程和匹配键桥接多表的集成关系图。"
+      },
+      {
+        "concept": "继承与集成的纠错",
+        "teachingPurpose": "明确当前C必须判错，同时保留未来选项勘误后的条件性答案，形成可审计的纠错链。",
+        "visualElement": "中央红色“C 继承”叉号经纠错箭头指向青色“集成”，并在底部并列显示原答案ABC、当前AB和恢复ABC的条件。"
+      },
+      {
+        "concept": "A至E阶段归位",
+        "teachingPurpose": "逐项展示A、B位于Transform，D位于题干前序，E属于暂存状态或后序Load，C没有对应ETL阶段。",
+        "visualElement": "右下角五行选项矩阵，以阶段小流程、对勾和叉号标出每个选项的位置与结论。"
+      },
+      {
+        "concept": "ETL与ELT的边界",
+        "teachingPurpose": "通过Transform相对Load的位置对比，说明本题为何必须按ETL时序理解。",
+        "visualElement": "左下角两条并排箭头流程，分别圈出ETL的Load前Transform和ELT的Load后目标内Transform。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/080580-01.pdf",
+          "decision": "rejected",
+          "reason": "书内第104至105页能提供关键文字证据，但主体是连续教材文字和项目列表，没有同时呈现暂存区、A至E阶段归位、OCR纠错和ETL与ELT对比的可裁剪教学图。"
+        },
+        {
+          "sourceUrl": "https://dblab.xmu.edu.cn/wp-content/uploads/old/files/linziyu-BigData-Book-All.pdf",
+          "decision": "rejected",
+          "reason": "课程教材图1-3是宽泛的大数据技术内容框架，未细化ETL内部流程，也没有选项区别、数据集成机制或“继承”转录错误的视觉表达。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/images/etl.png",
+          "decision": "rejected",
+          "reason": "官方图片只有英文Extract、Transform、Load三栏，缺少暂存区、清洗与集成机制、五个选项矩阵和纠错审计，直接复用不足以完成本题教学目标。"
+        }
+      ],
+      "rejectionSummary": "已核验的教材和官方架构图可支持事实判断，但没有一张合法可复用图能同时讲清异构源到目标的完整时序、Transform内部机制、C的OCR纠错、A至E区别和ETL与ELT边界，因此采用经视觉复核的专用生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q318/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q318/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f7ed38e2d9a25021ffeece3cb33b70ac399f993e8b0dd58952a39c526cf5c3a8",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q318-teaching.webp",
+    "publishedWebpSha256": "sha256:6946341ca1b321ac6d2bb5d3ab9feb48334a1691e233a2dc7121dd75bcad1373",
+    "instructionalSummary": "通过异构源到目标的ETL主流程、Transform内部三种机制、C“继承”到“集成”的纠错卡、A至E矩阵和ETL/ELT双轨对比，说明当前题面为什么由原ABC纠正为AB。"
+  },
+  "createdAt": "2026-07-14T01:53:19.440+08:00"
+}

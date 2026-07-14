@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 318,
+  "inputContentHash": "sha256:7ff063106da3ccd215f63af5a2a003e4e5659d1d1f8088679a636e786d0754f0",
+  "authorAgent": "author:q318_etl_20260714",
+  "reviewerAgent": "reviewer:q318_blind_20260714",
+  "reviewedContentHash": "sha256:b20bb3c337401dd9ac64433693241151a2f3633e70c15bb060bf76659d226eb6",
+  "independentAnswerDocumentHash": "sha256:debf8f695846a2b87e56a0dc0e9e6f5d68ee4b5fbb59159de333ade0d3406da8",
+  "independentAnswer": "AB",
+  "authorProposedAnswer": "AB",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答与本复核均使用题面输入哈希 sha256:7ff063106da3ccd215f63af5a2a003e4e5659d1d1f8088679a636e786d0754f0。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答、视觉资产路径和本复核均绑定第318题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者 author:q318_etl_20260714 与复核者 reviewer:q318_blind_20260714 身份不同；同一复核者的盲答已在读取作者内容前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses 对 A、B、C、D、E 各覆盖一次：A清洗、B转换正确，C继承、D抽取、E存储按当前题面错误。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "ETL、ELT、暂存区、数据清洗、数据转换、数据集成、Load 共7个术语均包含定义、机制、边界和关联概念，并另列6项相关知识点。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8条证据均有唯一ID、已登记sourceId、定位、用途边界和摘录哈希。题库来源保持unverified且仅用于question-provenance；清华、厦大、Microsoft、IBM事实来源均为available。两份PDF当前可下载且二进制哈希与source catalog一致，动态网页按规则不伪造文件哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华教材与厦大课程教材对应原句均直接写明抽取到临时中间层后进行清洗、转换、集成再加载，直接支撑A、B及专业词集成。Microsoft和IBM分别支撑暂存、Transform内清洗/连接/整合、Extract前序和最终Load边界；8个摘录哈希重新计算全部一致。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "5项conceptBindings分别绑定ETL完整时序、Transform内部机制、继承与集成纠错、A至E阶段归位及ETL与ELT边界；requiredStructures覆盖流程、过程、比较、实体、关系、数据关系和箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源PNG实算哈希为sha256:f7ed38e2d9a25021ffeece3cb33b70ac399f993e8b0dd58952a39c526cf5c3a8，发布WebP实算哈希为sha256:6946341ca1b321ac6d2bb5d3ab9feb48334a1691e233a2dc7121dd75bcad1373，均与analysis登记值一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "逐图核验源PNG与发布WebP：异构源经Extract、Staging、Transform、Load到目标的主流程无倒序；清洗、转换、集成机制、A至E矩阵、纠错卡和ETL/ELT双轨均与解析一致。图中明确使用‘疑似OCR/转录’，未把无法取得的原始编辑记录伪装成事实。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "作者proposedAnswer与gradingAnswer、选项结论、推理结论、记忆口诀、教学图当前答案以及封存盲答均为AB；原答案ABC和选项C若改为集成则恢复ABC的条件说明彼此一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "纠错对象、原答案ABC、新答案AB、理由及q318-evidence-01至07均完整记录。作者把集成到继承表述为疑似或极可能的OCR/转录异常，而非声称掌握原始编辑过程；当前题面计分AB。由于这是答案纠错，本门禁通过不替代第三代理adjudication。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "复核范围内未发现密钥、凭据、绝对盘符写入、父目录跳转、HTML注入、未登记外链或其他不安全内容；资产和提示词路径均为仓库内相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "AB",
+    "reason": "作者纠错结论与封存盲答一致，当前题面AB得到两份教材原句及Microsoft、IBM阶段边界的直接交叉支持，全部质量门禁通过。C由集成转录为继承仅表述为高概率判断；批准本次内容复核不代表纠错流程已完成，仍必须交由第三代理裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-13T18:08:48.432Z"
+}

@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 9,
+  "inputContentHash": "sha256:c9a6d35bf391f5094e9dab404fa53b92a38020a430eb467aafb39b6cdcded78f",
+  "authorAgent": "author:q009-operating-system-resource-manager",
+  "classification": {
+    "chapter": "操作系统基础",
+    "knowledgePoint": "操作系统的资源管理、硬件抽象与系统调用",
+    "secondaryChapter": "进程、内存、文件和设备管理",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "操作系统",
+      "系统软件",
+      "资源管理",
+      "硬件抽象",
+      "系统调用",
+      "进程管理",
+      "内存管理",
+      "文件系统",
+      "设备管理",
+      "应用系统"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "清华大学出版社《国产操作系统（统信UOS）》公开样章逐字给出“操作系统是管理计算机硬件与软件资源的计算机程序”，与题干的定义和问法直接一致；同一教材进一步列出文件、进程、处理器、设备和存储器管理，并说明设备由操作系统统一调度、CPU占用与内存分别由相应管理模块协调。NIST和Microsoft官方资料从不同系统口径交叉支持操作系统管理硬件资源、向程序提供公共服务以及进程、内存、对象和I/O管理职责。A键盘和B鼠标是输入硬件而非程序；D应用系统面向用户领域任务，依赖操作系统申请资源，不负责统管、保护和抽象全机CPU、内存、文件与设备。故C唯一成立，历史答案C确认，无需纠错。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查操作系统的定义和系统层次。得分关键是同时抓住“计算机程序”和“管理硬件与软件资源”两个限定：操作系统本身属于系统软件，却站在应用与硬件之间，把CPU、内存、文件、存储和I/O设备抽象成受保护的统一服务。键盘、鼠标只是被管理的输入硬件；应用系统是资源使用者，不是全机资源管理者。",
+    "reasoningSteps": [
+      "第一步做定义直配。题干不是问某个操作系统品牌，而是在给上位定义：既要是计算机程序，又要承担全机软硬件资源管理。清华大学出版社教材的操作系统定义与题干逐字对应，因此首先锁定C。",
+      "第二步用系统层次复核。用户通过应用程序或应用系统提出任务，应用经API或系统调用请求内核服务，操作系统再调度CPU、分配内存、定位文件并驱动设备，结果沿受控路径返回应用。操作系统位于应用与硬件之间，不等于CPU，也不只是一个普通应用。",
+      "第三步展开“资源管理”。进程或处理器管理决定哪个进程何时占用CPU；内存管理负责分配、回收、隔离、保护以及虚拟内存；文件管理把文件名和目录映射到存储位置并管理空间与访问权限；设备与I/O管理经驱动、队列和缓冲统一控制键盘、鼠标、磁盘、显示器等外设。",
+      "第四步理解“硬件抽象”。应用通常不需要知道磁盘扇区、键盘控制器寄存器或某块物理内存的细节，而是使用文件、进程、地址空间、设备句柄等抽象对象。操作系统把不同硬件包装成相对统一的接口，同时实施权限检查和资源隔离。",
+      "第五步辨析系统调用。系统调用是用户态程序请求内核服务的受控入口，例如创建进程、申请内存、打开文件和读写设备。高级语言库或操作系统API可能先封装系统调用，所以不能把每个API函数机械地等同于一次系统调用，但最终需要特权资源的操作仍由内核控制。",
+      "第六步判断A和B。键盘与鼠标把按键、位移或点击信息输入计算机，属于输入设备和硬件资源。它们需要操作系统的设备管理与驱动程序才能被应用稳定使用，但“被操作系统管理”不等于“就是操作系统”。",
+      "第七步判断D。应用系统由面向某一业务或用户问题的应用程序组成，例如办公、教学或管理系统；它可以管理订单、文档、账号等业务资源，也可以在自身进程内管理缓存，但仍通过操作系统取得CPU时间、地址空间、文件和设备访问。局部业务管理不能替代全机资源管理。",
+      "第八步检查容易混淆的相邻概念。设备驱动程序负责把抽象I/O请求转换为设备操作，是操作系统设备管理链的一部分或紧邻内核的系统软件，不等于完整操作系统；CPU负责执行指令，操作系统是在CPU上运行并调度CPU的程序，两者也不能互换。",
+      "第九步执行单选唯一性审计：A、B不满足“程序”，D虽然是程序集合却不满足“统管计算机软硬件资源”，只有C同时满足两个限定。历史答案C、独立专业判断C和计分答案C一致，结论为confirmed。"
+    ],
+    "terminology": [
+      {
+        "term": "操作系统",
+        "definition": "管理计算机硬件与软件资源并向用户和应用程序提供公共服务的基础系统软件。",
+        "mechanism": "操作系统以受保护的内核和系统服务协调处理器、内存、文件、存储与I/O设备，把底层硬件能力组织成进程、地址空间、文件和设备接口。",
+        "boundary": "操作系统是运行在硬件上的程序，不是CPU、内存或某一种设备；它也不等同于单个驱动程序、桌面界面或普通应用。",
+        "relatedConcepts": [
+          "系统软件",
+          "内核",
+          "资源管理",
+          "公共服务"
+        ]
+      },
+      {
+        "term": "系统软件",
+        "definition": "为计算机运行、资源管理和其他软件执行提供基础环境的软件类别，操作系统是其核心代表。",
+        "mechanism": "系统软件在应用与硬件之间提供调度、装载、编译、运行支持或设备控制等基础能力。",
+        "boundary": "不同教材可能对工具程序、数据库管理系统或编译器的下位分类略有差异，但操作系统管理全机资源的核心地位不受这些分类差异影响。",
+        "relatedConcepts": [
+          "操作系统",
+          "驱动程序",
+          "语言处理系统",
+          "应用软件"
+        ]
+      },
+      {
+        "term": "应用系统与应用软件",
+        "definition": "为满足用户在办公、业务、学习或娱乐等具体领域需求而组织的应用程序及相关数据、配置和服务。",
+        "mechanism": "应用在用户态运行，通过库、API和系统调用使用操作系统提供的进程、内存、文件、网络与设备能力来完成任务。",
+        "boundary": "应用系统可以管理自身业务对象和进程内资源，但不具有对全机CPU、物理内存、文件系统和所有设备进行统一分配与保护的内核职责。",
+        "relatedConcepts": [
+          "用户任务",
+          "业务资源",
+          "用户态",
+          "操作系统服务"
+        ]
+      },
+      {
+        "term": "系统调用",
+        "definition": "用户态程序请求内核执行受保护操作或提供内核服务的受控入口。",
+        "mechanism": "调用触发从用户态进入内核态，内核校验参数与权限，调用文件、进程、内存或设备子系统处理，再把状态和数据返回用户态。",
+        "boundary": "API是面向程序员的接口，可能封装、合并或完全不触发系统调用；系统调用强调进入内核服务的边界，二者不能无条件画等号。",
+        "relatedConcepts": [
+          "用户态",
+          "内核态",
+          "API",
+          "权限检查"
+        ]
+      },
+      {
+        "term": "内核与特权边界",
+        "definition": "内核是操作系统中拥有高权限、直接实施资源管理和硬件控制的核心部分；用户态应用权限受限。",
+        "mechanism": "处理器的权限级别和内存保护阻止应用任意访问内核地址或设备寄存器，应用必须通过受控入口请求服务。",
+        "boundary": "内核不是操作系统的全部；系统服务、命令环境和管理工具可运行在内核之外，但共同构成完整操作系统环境。",
+        "relatedConcepts": [
+          "保护环",
+          "隔离",
+          "内核态",
+          "最小权限"
+        ]
+      },
+      {
+        "term": "进程与处理器调度",
+        "definition": "进程是处于执行状态的程序实例；处理器调度决定就绪进程获得CPU的次序和时间。",
+        "mechanism": "操作系统维护进程状态与就绪队列，按优先级、时间片等策略分配CPU，并在切换时保存和恢复执行上下文。",
+        "boundary": "程序是静态指令集合，进程是动态执行实体；CPU执行进程指令，操作系统负责协调而不是取代CPU完成运算。",
+        "relatedConcepts": [
+          "程序",
+          "就绪队列",
+          "时间片",
+          "上下文切换"
+        ]
+      },
+      {
+        "term": "内存管理",
+        "definition": "操作系统对内存地址空间进行分配、回收、映射、共享和保护的机制集合。",
+        "mechanism": "内核为不同进程建立受隔离的地址空间，通过页表等映射逻辑地址与物理内存，并可配合外存实现虚拟内存。",
+        "boundary": "RAM是物理硬件资源，内存管理是操作系统功能；应用可以申请和释放自己的内存，但不能绕过内核任意占用其他进程或内核内存。",
+        "relatedConcepts": [
+          "地址空间",
+          "分页",
+          "虚拟内存",
+          "内存保护"
+        ]
+      },
+      {
+        "term": "文件系统与文件管理",
+        "definition": "文件系统规定文件、目录、元数据和存储空间的组织方式，文件管理负责命名、定位、访问、分配与保护。",
+        "mechanism": "应用按路径打开文件，内核解析目录和权限，把逻辑文件位置映射到存储介质的数据块，再经设备层完成读写。",
+        "boundary": "文件是操作系统提供的逻辑抽象，磁盘或闪存是承载数据的物理设备；文件管理不等于单纯控制磁盘电机。",
+        "relatedConcepts": [
+          "目录树",
+          "文件句柄",
+          "访问控制",
+          "存储块"
+        ]
+      },
+      {
+        "term": "设备管理、驱动程序与I/O缓冲",
+        "definition": "设备管理统一分配、初始化、维护和回收外设；驱动程序把抽象请求转换为具体设备命令，缓冲用于协调速度差异。",
+        "mechanism": "I/O请求进入队列，内核选择设备并调用驱动，驱动操作控制器，数据通过缓冲区传送，完成后以中断或状态通知上层。",
+        "boundary": "驱动程序只处理某类设备的控制细节，是完整设备管理链的一环；键盘和鼠标是被驱动的软件所控制的硬件，不是驱动程序本身。",
+        "relatedConcepts": [
+          "I/O队列",
+          "设备控制器",
+          "中断",
+          "缓冲"
+        ]
+      },
+      {
+        "term": "硬件抽象与资源保护",
+        "definition": "硬件抽象把具体设备细节转换为较稳定的逻辑接口，资源保护确保多个程序共享资源时彼此隔离并遵守权限。",
+        "mechanism": "操作系统用进程、虚拟地址、文件、套接字和设备句柄等抽象隐藏差异，并在每次关键访问时执行身份、权限和边界检查。",
+        "boundary": "抽象不是虚构资源，也不是让应用直接拥有硬件；它是在真实硬件之上提供受控视图，底层执行和容量限制仍然存在。",
+        "relatedConcepts": [
+          "虚拟化",
+          "统一接口",
+          "访问控制",
+          "多任务"
+        ]
+      },
+      {
+        "term": "硬件资源与软件资源",
+        "definition": "硬件资源包括CPU、内存、存储和I/O设备；广义软件或信息资源包括程序、进程、文件、数据、配置及其运行状态。",
+        "mechanism": "操作系统既分配稀缺硬件容量，也维护软件对象的生命周期、命名、权限、通信和一致性，使多程序能够协调运行。",
+        "boundary": "教材对“软件资源”的列举口径可能不同，但题干采用的是操作系统基础定义；不能因为文件最终存于硬件介质就否认其逻辑资源属性。",
+        "relatedConcepts": [
+          "CPU时间",
+          "物理内存",
+          "进程",
+          "文件"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "键盘通过按键把字符、控制信号或快捷操作输入计算机，是典型输入设备和物理硬件。操作系统会借助设备驱动、I/O队列和缓冲管理键盘，但键盘本身既不是计算机程序，也不能管理全机软硬件资源，所以A不符合定义。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "鼠标把位移、点击和滚轮等操作转换为输入信号，属于输入硬件。它同样是操作系统设备管理的对象，需要驱动和事件分发才能服务应用；被管理的硬件不能反过来充当管理者，因此B错误。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "操作系统是管理计算机硬件与软件资源的计算机程序，教材定义与题干直接一致。它调度CPU、管理进程和内存、组织文件系统、统一控制设备并向应用提供系统调用和公共服务，完整满足题干的“程序”与“资源管理”两个限定。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "应用系统是为用户某一领域或业务问题提供功能的应用程序集合。它会使用CPU、内存、文件和设备，也可能管理业务数据，但这些资源访问仍由操作系统分配、抽象和保护；应用系统不统管全机软硬件资源，所以D不是定义所指。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "硬件—操作系统—应用—用户的计算机系统层次",
+      "系统软件与应用软件的分类边界",
+      "程序、进程与处理器调度的区别",
+      "用户态、内核态与系统调用",
+      "CPU时间片、优先级和上下文切换",
+      "物理内存、地址空间和虚拟内存",
+      "文件、目录、文件系统与物理存储介质",
+      "设备、控制器、驱动程序、中断和I/O缓冲",
+      "硬件抽象、统一接口与可移植性",
+      "资源分配、隔离、保护和访问控制",
+      "输入设备与输出设备的主功能分类",
+      "局部业务资源管理与全机系统资源管理"
+    ],
+    "commonPitfalls": [
+      "只看到“管理”二字就选应用系统。应用可以管理客户、订单或文档等业务对象，但题干要求管理整台计算机的硬件与软件资源，职责层级不同。",
+      "把CPU当作操作系统。CPU是执行指令的硬件，操作系统是被CPU执行并负责调度CPU时间的程序。",
+      "把设备驱动程序等同于操作系统。驱动负责一类设备的具体控制，是设备管理链的一部分，不能单独承担进程、内存、文件和全局保护等完整职责。",
+      "认为键盘或鼠标能控制计算机，所以就是管理程序。控制信号属于输入，设备仍是被内核统一管理的硬件。",
+      "把“系统调用”理解为应用直接操纵硬件。系统调用恰恰是受控进入内核的入口，参数、权限和资源状态仍由操作系统检查。",
+      "把API与系统调用机械地一一对应。一个API可能只在用户态处理，也可能封装一次或多次系统调用，考试中要按抽象层次区分。",
+      "误以为操作系统只管理硬件。除了CPU、内存和设备，它还管理进程、文件、权限、通信等软件或信息资源。",
+      "误以为操作系统就是桌面和窗口。图形界面只是人机交互层，资源调度、隔离和设备控制主要由内核与系统服务完成。",
+      "忽略资源保护，只记住资源分配。多任务系统还必须阻止进程越权访问其他进程或内核资源，隔离和权限是管理的重要部分。",
+      "看到应用能申请内存、打开文件就认为应用自己完成管理。应用提出请求，实际的分配、映射、访问控制和回收仍由操作系统执行。"
+    ],
+    "memoryAid": "应用提需求，系统调资源，硬件来执行：应用经系统调用提出“建进程、要内存、开文件、读设备”，操作系统统一调度、分配、抽象和保护，CPU、内存、磁盘、键鼠等硬件负责承载与执行。因此A键盘、B鼠标是输入硬件，D应用系统是资源使用者，只有C操作系统是全机资源管理程序。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q009-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "该官方通知只证明人工智能训练师竞赛及附件发布事实；公开页面没有第009题原题、原始500题文件或逐题答案，只作题库来源线索，不能支持答案C。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第009题逐题来源仍缺可核验原始题库工件",
+        "历史答案C必须由独立专业资料复核"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-01",
+      "sourceId": "tup-uos-textbook-preview-104517",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/104517-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "1.1.1 操作系统的定义"
+      },
+      "excerpt": "操作系统(operatingsystem,OS)是管理计算机硬件与软件资源的计算机程序。操作系统需要处理管理与配置内存、决定系统资源供需的优先次序、控制输入设备与输出设备、操作网络、管理文件系统等基本事务。",
+      "excerptSha256": "sha256:2b8f9c7b67e8d7bed85cd9f8afc47d86809489bb9c6194d28086b953ae93b004",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "出版社公开样章对操作系统的定义与题干直接同文，并列出基础职责；用于确认C和解释资源管理范围，不把该教材样章误作当前竞赛题库原始文件。",
+      "supportsClaims": [
+        "操作系统是管理计算机硬件与软件资源的计算机程序",
+        "操作系统管理内存、资源优先次序、输入输出、网络和文件系统",
+        "C与题干定义直接匹配"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-02",
+      "sourceId": "tup-uos-textbook-preview-104517",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/104517-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "1.1.2 操作系统的功能；进程管理"
+      },
+      "excerpt": "无论是系统软件还是应用软件,其本质都是程序指令的有序集合,但是程序本身是不能完成任何功能的,它们只是存储在计算机中的可执行文件,只有当处理器将这些可执行文件载入内存,并根据可执行文件中的程序指令有序地执行控制或运算操作时,这个软件才能发挥它的作用。通常把处于执行状态的软件称为进程(process)。",
+      "excerptSha256": "sha256:2d5e3b9f0eaf731d9bdd1e6dcef587217eb3ce1b5750828e8936589b7028e6cb",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "该段用于区分静态程序与执行中的进程，说明操作系统为何需要管理应用运行；不据此断言所有系统软件模块都必须采用同一种进程实现。",
+      "supportsClaims": [
+        "系统软件和应用软件本质上都是程序指令集合",
+        "程序载入内存并执行时形成进程",
+        "应用系统需要操作系统提供执行环境"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-03",
+      "sourceId": "tup-uos-textbook-preview-104517",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/104517-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "1.1.2 操作系统的功能；设备管理"
+      },
+      "excerpt": "设备管理主要通过负责内核与外围设备的数据交换,实现对硬件设备的管理,包括对输入输出设备的分配、初始化、维护与回收等。多道程序系统中,设备不允许用户直接使用,而是由操作系统统一调度和控制。",
+      "excerptSha256": "sha256:c2c2bf776ab2a7ef1c80687b68f3b49ebf3cc708ce5fd1bb43442df868860839",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "该段支持操作系统统一管理I/O设备并反驳A、B；“不允许用户直接使用”按多道程序和受控硬件访问语境理解，不否认用户通过应用、系统调用和驱动间接使用设备。",
+      "supportsClaims": [
+        "操作系统负责内核与外围设备的数据交换",
+        "输入输出设备由操作系统分配、初始化、维护和回收",
+        "键盘和鼠标是被管理的硬件而不是操作系统"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-04",
+      "sourceId": "tup-uos-textbook-preview-104517",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/104517-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 5,
+        "sectionTitle": "1.1.2 操作系统的功能；存储器管理"
+      },
+      "excerpt": "软件进程对CPU的占用由操作系统的进程管理模块负责协调,而更为有限的内存资源(即RAM、寄存器、高速缓存等)则由内存管理模块负责管理。",
+      "excerptSha256": "sha256:bee562bf13eeb0f7171dc7267f8df59ac60f9343f7fdd3cf801bf7b47ab126f5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "该段用于说明CPU占用协调和内存资源管理的职责分工；寄存器与高速缓存的具体控制还涉及处理器硬件，板书只采用教材层面的资源管理概览，不把所有硬件内部策略归于操作系统。",
+      "supportsClaims": [
+        "进程管理模块协调软件进程对CPU的占用",
+        "内存管理模块管理有限的内存资源",
+        "操作系统不是CPU而是CPU资源的协调者"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-05",
+      "sourceId": "nist-csrc-operating-system-glossary",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/operating_system",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Operating System definition"
+      },
+      "excerpt": "A collection of software that manages computer hardware resources and provides common services for computer programs.",
+      "excerptSha256": "sha256:649dc4f22fc9726bbfa47eb8058bb0ea2fc051414a468119b9b2044441a4ff3a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "NIST术语表用于跨来源确认“管理硬件资源并为程序提供公共服务”这一核心边界；定义是概括性术语，不单独展开具体操作系统的全部模块。",
+      "supportsClaims": [
+        "操作系统属于软件集合",
+        "操作系统管理计算机硬件资源",
+        "操作系统向计算机程序提供公共服务"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-06",
+      "sourceId": "microsoft-learn-windows-executive-managers",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-executive-support-library",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Windows executive layer services"
+      },
+      "excerpt": "Object management\nMemory management\nProcess and thread management\nInput/output management\nConfiguration management",
+      "excerptSha256": "sha256:e663e1fcc8d282fe1f79d83471731b444c46d6b9ba528ff3b76a98694969c7b8",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "Microsoft Learn列举的是Windows内核模式执行层服务，用于交叉验证对象、内存、进程线程与I/O管理类别；不把Windows内部架构强行当成所有操作系统完全一致的实现。",
+      "supportsClaims": [
+        "成熟操作系统包含内存管理",
+        "成熟操作系统包含进程和线程管理",
+        "成熟操作系统包含输入输出管理"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-07",
+      "sourceId": "microsoft-learn-wsl-system-calls",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/cmdline/wsl-architectural-overview",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "System calls"
+      },
+      "excerpt": "A syscall is a service provided by the kernel that can be called from user mode.",
+      "excerptSha256": "sha256:9bd01de7046420d11b8568afd49fa7992fd3e11a485ead11ff8a429d63118f08",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "该Microsoft旧版WSL架构页只用于说明系统调用连接用户态请求与内核服务的通用边界；其余WSL特定转换机制不外推到所有操作系统，也不用于证明题库来源。",
+      "supportsClaims": [
+        "系统调用是内核提供的服务",
+        "用户态程序可通过系统调用请求内核服务",
+        "应用与资源管理器之间存在受控入口"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-08",
+      "sourceId": "tup-uml-software-systems-preview-048974",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/048974-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 11,
+        "sectionTitle": "1.1.1 软件系统概述"
+      },
+      "excerpt": "应用软件是用户可以使用的、由各种程序设计语言编制的应用程序的集合。应用软件是为满足用户不同领域、不同问题的应用需求而提供的。",
+      "excerptSha256": "sha256:6833929ede112ddf9dea8cdf33479f3c5fb4c911828da601947f82ea0b9db0bb",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "出版社教材样章用于区分D应用系统面向用户领域需求的角色与C操作系统的全机资源管理角色；“应用系统”可比单个应用软件包含更多组件，但仍不因此取得内核级资源统管职责。",
+      "supportsClaims": [
+        "应用软件是用户可使用的应用程序集合",
+        "应用软件面向不同领域和问题的应用需求",
+        "D解决用户任务而非统管全机资源"
+      ]
+    },
+    {
+      "evidenceId": "q009-evidence-09",
+      "sourceId": "tup-computer-basics-second-edition-062916",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "输入设备"
+      },
+      "excerpt": "输入设备的功能是把计算机程序和数据输入计算机。常见的输入设备有键盘、鼠标、图像输入设备(摄像机、数码相机、扫描仪和传真机等)及声音输入设备等。",
+      "excerptSha256": "sha256:bc8404306a5958f725167f8003274098379b79a90b905f740f31519fa398029f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T07:13:58.768+08:00",
+      "usageBoundary": "教材只用于确认A键盘和B鼠标的输入设备属性；不把“输入程序和数据”的教学表述扩展为键盘鼠标能够管理程序或计算机资源。",
+      "supportsClaims": [
+        "键盘属于常见输入设备",
+        "鼠标属于常见输入设备",
+        "A、B是被操作系统管理的硬件资源"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "用户、应用、系统调用与内核的受控路径",
+        "teachingPurpose": "把“应用使用资源”和“操作系统管理资源”区分为请求者与管理者，并说明用户态不能绕过内核任意操作硬件。",
+        "visualElement": "板书顶部从用户和多个应用窗口出发，经标有系统调用的门进入用户态与内核态边界，再连到操作系统资源管理器，正向箭头表示请求、反向箭头表示结果返回。"
+      },
+      {
+        "concept": "进程与处理器管理",
+        "teachingPurpose": "说明操作系统不是CPU，而是通过就绪队列和时间片调度把CPU使用权分配给进程。",
+        "visualElement": "操作系统框内黄色面板画P1至Pn就绪队列、时钟时间片和流向CPU芯片的箭头，底部明确标注调度与分配CPU。"
+      },
+      {
+        "concept": "内存分配、回收与保护",
+        "teachingPurpose": "展示多个进程共享有限RAM时需要地址映射和保护边界，避免把应用的内存申请误认为自行管理物理内存。",
+        "visualElement": "绿色内存管理面板把进程A至D的页面映射到RAM块，并以红色虚线画出保护边界，标出分配、回收和保护。"
+      },
+      {
+        "concept": "文件系统抽象与存储定位",
+        "teachingPurpose": "说明应用按名访问逻辑文件，操作系统解析目录并把文件映射到磁盘空间。",
+        "visualElement": "紫色文件管理面板画根目录、home、etc、var、user、doc和文件节点，经文件系统层箭头连接磁盘，旁注按名访问和空间组织。"
+      },
+      {
+        "concept": "设备驱动、I/O队列与缓冲",
+        "teachingPurpose": "解释操作系统如何把抽象读写请求变成具体设备操作，并证明键盘和鼠标只是被管理的输入硬件。",
+        "visualElement": "蓝色设备与I/O管理面板画R1至Rn请求队列、驱动程序齿轮、缓冲块以及键盘、鼠标、显示器，箭头连接外侧I/O设备。"
+      },
+      {
+        "concept": "读取文件的端到端闭环",
+        "teachingPurpose": "用一个具体任务把系统调用、文件管理、驱动、磁盘和数据返回串成可执行机制，而不是停留在定义罗列。",
+        "visualElement": "左下五步流程从应用读取a.txt开始，依次经过系统调用进入内核、文件管理定位、设备驱动读磁盘和数据块返回应用，含目录树、齿轮、磁盘和双向箭头。"
+      },
+      {
+        "concept": "A至D选项层级映射",
+        "teachingPurpose": "把键盘、鼠标、操作系统和应用系统放在同一视图内比较，避免把输入设备、系统软件和应用软件混层。",
+        "visualElement": "右侧四张卡分别画A键盘和B鼠标为输入硬件、C操作系统为高亮系统软件和本题答案、D应用系统为解决用户任务且使用资源不统管全机资源。"
+      },
+      {
+        "concept": "硬件、操作系统与应用的职责分工",
+        "teachingPurpose": "形成可迁移的三层判断框架：应用提出任务、操作系统分配与抽象、硬件执行与承载。",
+        "visualElement": "板书底部三层台阶写应用提出任务、操作系统分配与抽象、硬件执行与承载，旁边以彩色口诀总结请求、调度和执行关系。"
+      },
+      {
+        "concept": "历史答案与独立核对",
+        "teachingPurpose": "显式保留历史答案并表明C经过定义直配、系统层次和四选项唯一性审计，而不是照抄旧答案。",
+        "visualElement": "左下剪贴板依次写历史答案C、独立核对C、计分答案C，并盖确认、无需纠错绿色印章。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/kj/104517-01.rar",
+          "decision": "rejected",
+          "reason": "清华大学出版社同书官方课件已下载解压并实际查看第4、5页；第4页给出定义和五大功能，第5页有文件、进程、处理器、设备与存储器管理概览，但没有用户或应用经系统调用进入内核的闭环，也没有A至D映射和应用系统边界，不能单图完整教学。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/104517-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章对定义、进程、内存、文件和设备管理的事实覆盖最完整，但物理第2至5页以连续教材文字和分散说明为主，没有一张同时呈现请求路径、四类管理器、硬件端点、数据返回及四选项差异的可直接复用课件图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/048974-01.pdf",
+          "decision": "rejected",
+          "reason": "教材样章可以权威区分系统软件与面向用户需求的应用软件，但相关物理第11页是文字段落，没有资源调度机制、系统调用、设备和文件映射，也不能承担A至D的图形化比较。"
+        },
+        {
+          "sourceUrl": "https://csrc.nist.gov/glossary/term/operating_system",
+          "decision": "rejected",
+          "reason": "NIST术语页提供简洁权威定义，可交叉证明操作系统管理硬件资源并服务程序，但页面没有进程、内存、文件、设备管理结构或选项映射，适合作文字证据而非完整教学图。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-executive-support-library",
+          "decision": "rejected",
+          "reason": "Microsoft Learn列出Windows执行层的对象、内存、进程线程和I/O管理服务，却是产品架构条目和文字列表，缺少通用操作系统系统调用闭环、硬件抽象示意以及键盘、鼠标、应用系统的四项区别。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/cmdline/wsl-architectural-overview",
+          "decision": "rejected",
+          "reason": "该页能证明系统调用是用户态请求内核服务的入口，但主要解释WSL特定架构，既不能代表完整通用操作系统模块，也没有本题所需的CPU、内存、文件、设备和A至D统一板书。"
+        }
+      ],
+      "rejectionSummary": "已优先检查出版社合法样章、同书官方课件、NIST术语页和Microsoft官方技术资料。官方课件第4、5页最接近，但仍缺用户或应用经系统调用进入内核、四类资源管理器到CPU与内存及设备和文件存储的完整往返流程，也缺键盘、鼠标、操作系统、应用系统四选项同层映射。为把分散权威事实组合成一张可学习的机制图，生成无品牌专用板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q009/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q009/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:52036c35e402395bf3d485d5062e2998c64dcf2ff357ca43b2b87ecdb5bfb364",
+      "requiredStructures": [
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q009-teaching.webp",
+    "publishedWebpSha256": "sha256:71a860944d7d43223af4c51b4a45003cec84ba301a41ca6391e1be9fd1d0b098",
+    "instructionalSummary": "板书顶部建立用户和应用程序或应用系统经系统调用跨越用户态、内核态边界进入操作系统的请求与返回路径；中央把操作系统拆成进程或处理器、内存、文件、设备与I/O四个资源管理器，并分别画就绪队列和时间片、页面到RAM映射和保护边界、目录树到文件系统及磁盘、I/O队列到驱动和缓冲，再连接CPU、内存、存储与输入输出设备。左下用读取a.txt的五步闭环展示应用请求、系统调用、文件定位、驱动读盘和数据返回。右侧四卡明确A键盘、B鼠标是输入硬件，C操作系统是系统软件和本题答案，D应用系统解决用户任务且使用资源但不统管全机资源；底部三层栈和C、C、C审计条巩固职责分工。源PNG与发布WebP均以1672×941原始分辨率实际查看，流程箭头、资源端点、四项映射和答案高亮语义一致。"
+  },
+  "createdAt": "2026-07-14T07:13:58.768+08:00"
+}

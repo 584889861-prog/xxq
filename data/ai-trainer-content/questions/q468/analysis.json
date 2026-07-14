@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 468,
+  "inputContentHash": "sha256:7692880458e51b5a5c69910dd12b5fdab1646717e00e4846068055acb0b52680",
+  "authorAgent": "author:q468_rl_reward_timing_20260714",
+  "classification": {
+    "chapter": "大模型与智能体应用",
+    "knowledgePoint": "强化学习动作选择、奖励时序与策略边界",
+    "secondaryChapter": "强化学习与序列决策",
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛",
+      "强化学习",
+      "智能体环境交互",
+      "MDP",
+      "策略",
+      "奖励",
+      "回报",
+      "价值函数",
+      "时序差分",
+      "POMDP",
+      "模型规划",
+      "多臂老虎机"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "标准强化学习时间线是智能体先依据时刻t可用的状态或观测以及既有策略或Q值选择A_t，环境随后返回R_{t+1}和S_{t+1}；因此尚未发生的R_{t+1}不能因果性地参与同一步A_t的选择。题干却没有说明“奖励信号”是当前动作之后才实现的即时奖励、已经发生的R_t、历史中保存的奖励、由奖励训练出的π/V/Q，还是模型规划时对候选动作的预测奖励。若作宽口径理解，过去奖励可以进入历史或内部状态，奖励也会通过学习更新策略和价值从而影响以后动作，模型式规划还可比较预测奖励，A具有成立条件；若将其理解为已实现的当前即时奖励直接参与同一步动作选择，B具有成立条件。TF-Agents的TimeStep虽携带reward字段，多数策略却通常只使用observation，也说明“字段存在”不等于“通用策略直接以奖励决策”。由于标准MDP、历史或POMDP、模型式规划和Bandit语境给出不同边界，当前题面无法唯一落到A或B，故保留原答案记录但暂停普通计分。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查的不是一句笼统的“奖励会影响决策”，而是强化学习中的可用信息与因果时序：A_t选择前能看到什么、R_{t+1}何时产生、历史奖励怎样进入内部状态、奖励如何通过回报和价值学习影响后续策略，以及模型式规划与Bandit为什么不能和标准MDP混为一谈。",
+    "reasoningSteps": [
+      "先给符号定位：时刻t的智能体拥有状态S_t或观测O_t，策略π或动作价值Q据此给出A_t；动作作用于环境后，环境才产生R_{t+1}和S_{t+1}。箭头必须是S_t/O_t→π或Q→A_t→环境→R_{t+1},S_{t+1}。",
+      "由时间线排除一种强解释：R_{t+1}尚未发生时，不可能作为已观测量直接决定同一步A_t。若题干的“当前奖励信号”就是这个动作后的即时反馈，则“状态和奖励共同选择当前动作”在因果时序上不成立。",
+      "再区分执行与学习。执行层用已经学好的π或Q选择当前动作；学习层接收(S_t,A_t,R_{t+1},S_{t+1})，构造回报或TD误差并更新V、Q或π，因此奖励通常是间接改变以后动作，而不是和动作并列成为同一步的通用直接输入。",
+      "奖励Reward只是一时刻的即时反馈；回报Return是未来奖励的折扣累计；Vπ(s)和Qπ(s,a)是期望回报估计。策略按Q选动作时，直接比较的是长期价值估计，不能把Q值或回报简称成刚刚产生的即时奖励。",
+      "历史语境给A留下条件。Stanford课程把历史写成过去观测、动作与奖励的序列；循环策略、POMDP的belief state或自定义内部状态可以把此前R_t编码进去，再由这个状态影响A_t，但这属于过去反馈，不是未来的R_{t+1}。",
+      "模型式规划也给A留下条件。若智能体拥有转移模型和奖励模型，可以对候选动作预测下一状态与奖励，再比较预计回报；此处参与选择的是模型预测值，不是环境已经返回的同一步真实奖励。",
+      "Bandit仍要守住时序。策略先按当前上下文和由过去样本学得的动作价值选择臂，随后观察奖励；Bandit弱化了状态转移链，却没有把本次尚未观察到的奖励提前到动作之前。",
+      "分别审计选项：A在“历史奖励、奖励塑造的策略或Q、预测奖励”口径下可成立，在“同一步已实现即时奖励直接输入”口径下不成立；B则恰好相反。题干缺少时序和用法限定，所以不能唯一计分，应标记ambiguous并令gradingAnswer为null。"
+    ],
+    "terminology": [
+      {
+        "term": "智能体—环境交互",
+        "definition": "智能体—环境交互是强化学习的基本闭环：智能体观察状态或观测、选择动作，环境接收动作后返回奖励与下一状态或观测。",
+        "mechanism": "在离散时间步中，S_t或O_t进入策略形成A_t，环境转移后给出R_{t+1}和S_{t+1}；新信息再用于下一轮执行或学习更新。",
+        "boundary": "下标代表因果顺序。R_{t+1}是A_t之后的反馈，不能在没有预测模型或时间穿越的情况下作为A_t选择前的已观测事实。",
+        "relatedConcepts": [
+          "状态",
+          "观测",
+          "动作",
+          "奖励",
+          "时间步"
+        ]
+      },
+      {
+        "term": "状态与观测",
+        "definition": "状态S_t是被假定足以预测未来演化的决策信息；观测O_t是智能体实际接收到的环境信号，两者在完全可观测问题中可重合，在部分可观测问题中不等价。",
+        "mechanism": "标准MDP策略以状态为条件；POMDP中智能体常把观测历史汇总为belief state或循环网络隐状态，再将该内部状态送入策略。",
+        "boundary": "不能把单次观测自动称为马尔可夫状态，也不能因为历史含有奖励就把未来奖励当成当前可见状态的一部分。",
+        "relatedConcepts": [
+          "马尔可夫性",
+          "完全可观测",
+          "部分可观测",
+          "belief state",
+          "历史"
+        ]
+      },
+      {
+        "term": "策略 Policy",
+        "definition": "策略π规定智能体如何选择动作，可写为确定性映射π:S→A，也可写为条件分布π(a|s)。",
+        "mechanism": "执行阶段，策略接收当前可用的状态、观测或内部状态并输出动作或动作分布；训练阶段，策略参数可由价值估计、策略梯度或actor-critic信号更新。",
+        "boundary": "策略的接口由算法和建模定义。TF-Agents的TimeStep可含reward字段，但多数策略通常只使用observation；容器含字段不代表奖励是所有策略的直接输入。",
+        "relatedConcepts": [
+          "动作分布",
+          "确定性策略",
+          "随机策略",
+          "Actor",
+          "策略参数"
+        ]
+      },
+      {
+        "term": "奖励 Reward",
+        "definition": "奖励R_{t+1}是环境在A_t之后给出的即时标量反馈，用来评价刚发生的转移或已采取动作。",
+        "mechanism": "奖励进入回报、TD目标或策略梯度估计，推动价值和策略更新；在下一时间步之前，它也可以成为历史的一部分。",
+        "boundary": "即时奖励不直接说明哪一个动作长期最优，也不等于回报、V值、Q值或策略；尤其不能把A_t之后实现的R_{t+1}提前当成A_t之前的事实。",
+        "relatedConcepts": [
+          "奖励函数",
+          "反馈",
+          "稀疏奖励",
+          "奖励塑形",
+          "后继奖励"
+        ]
+      },
+      {
+        "term": "回报 Return",
+        "definition": "回报G_t是从时刻t开始的未来奖励累计，常写为G_t=R_{t+1}+γR_{t+2}+γ²R_{t+3}+…。",
+        "mechanism": "折扣因子γ调节近期和远期奖励的权重，蒙特卡洛方法可用完整轨迹回报学习，TD方法则用一步奖励加自举价值近似未来回报。",
+        "boundary": "回报是跨时间的累计量，不是单个即时奖励；决策比较预计回报时，也不能说成已经观察到了未来奖励。",
+        "relatedConcepts": [
+          "折扣因子",
+          "长期收益",
+          "轨迹",
+          "蒙特卡洛",
+          "自举"
+        ]
+      },
+      {
+        "term": "状态价值函数 Vπ(s)",
+        "definition": "Vπ(s)是在策略π下从状态s出发能够获得的期望回报。",
+        "mechanism": "V把未来许多步的随机奖励压缩成一个状态的长期好坏估计，可由采样回报或TD目标更新，并用于评价状态或构造优势函数。",
+        "boundary": "V只评价状态，不直接区分同一状态下各候选动作；它是期望回报估计，不是当下环境刚返回的reward。",
+        "relatedConcepts": [
+          "价值评估",
+          "Bellman方程",
+          "Critic",
+          "优势函数",
+          "期望回报"
+        ]
+      },
+      {
+        "term": "动作价值函数 Qπ(s,a)",
+        "definition": "Qπ(s,a)是在状态s先执行动作a、随后遵循策略π时能够获得的期望回报。",
+        "mechanism": "价值型算法可比较各候选动作的Q值并选择最大者，同时利用奖励与下一状态价值形成学习目标来更新Q。",
+        "boundary": "Q包含对未来奖励的统计估计，但不等于即时奖励函数r(s,a)；argmax Q是在比较长期价值，而不是读取尚未发生的R_{t+1}。",
+        "relatedConcepts": [
+          "Q-learning",
+          "动作选择",
+          "贪心策略",
+          "探索利用",
+          "Bellman最优方程"
+        ]
+      },
+      {
+        "term": "时序差分 TD",
+        "definition": "时序差分学习用当前估计与一步奖励加后继价值组成的自举目标之间的误差来更新价值。",
+        "mechanism": "典型TD误差为δ_t=R_{t+1}+γV(S_{t+1})-V(S_t)；Q-learning则使用R_{t+1}+γmax_a Q(S_{t+1},a)更新Q(S_t,A_t)。",
+        "boundary": "R_{t+1}在A_t执行后才进入更新目标，所以TD说明奖励怎样影响未来决策，不支持奖励在同一步动作之前已经可用。",
+        "relatedConcepts": [
+          "TD误差",
+          "自举",
+          "价值更新",
+          "Q-learning",
+          "Actor-Critic"
+        ]
+      },
+      {
+        "term": "历史、内部状态与信念状态",
+        "definition": "历史h_t记录此前的观测、动作与奖励；内部状态或belief state把这段历史压缩为可供当前决策使用的表示。",
+        "mechanism": "循环网络、贝叶斯滤波或手工状态更新可以吸收此前R_t及更早奖励，再由内部状态驱动策略选择A_t。",
+        "boundary": "这里使用的是过去已发生的奖励信息，不是当前动作之后才产生的R_{t+1}；是否纳入奖励也取决于状态构造和策略接口。",
+        "relatedConcepts": [
+          "POMDP",
+          "RNN",
+          "belief state",
+          "记忆策略",
+          "信息状态"
+        ]
+      },
+      {
+        "term": "马尔可夫决策过程 MDP",
+        "definition": "MDP用状态、动作、转移、奖励和折扣描述序列决策，并假定当前状态对未来预测是充分的。",
+        "mechanism": "标准MDP中策略通常写为π(a|s)，环境按转移模型产生下一状态并按奖励机制给出反馈，价值函数汇总未来回报。",
+        "boundary": "若S_t已经满足马尔可夫性，过去奖励无需作为额外直接输入；但奖励仍通过训练影响策略参数和价值，不能因此说它完全不影响决策。",
+        "relatedConcepts": [
+          "状态转移",
+          "奖励函数",
+          "马尔可夫性",
+          "策略",
+          "价值函数"
+        ]
+      },
+      {
+        "term": "模型式规划 Model-based Planning",
+        "definition": "模型式规划使用环境转移模型和奖励模型预测候选动作的后果，再按预计回报选择动作。",
+        "mechanism": "规划器从当前状态展开候选动作，预测下一状态和即时奖励，累计或近似未来价值后比较方案；模型可已知也可从数据学习。",
+        "boundary": "规划使用的是预测奖励或奖励函数输出，不是执行A_t后才观察到的真实R_{t+1}；模型误差也会使预测回报偏离真实反馈。",
+        "relatedConcepts": [
+          "动力学模型",
+          "奖励模型",
+          "搜索",
+          "模型预测控制",
+          "规划视野"
+        ]
+      },
+      {
+        "term": "部分可观测马尔可夫决策过程 POMDP",
+        "definition": "POMDP描述智能体无法直接看到真实环境状态，只能获得由隐藏状态产生的观测的序列决策问题。",
+        "mechanism": "智能体根据观测、动作和奖励历史维护belief state或循环隐状态，再以该内部状态选择动作。",
+        "boundary": "历史奖励可以帮助推断隐藏状态，但这不代表奖励是所有POMDP策略的必要显式输入，更不代表后继奖励能提前参与当前动作。",
+        "relatedConcepts": [
+          "隐藏状态",
+          "观测模型",
+          "belief update",
+          "历史",
+          "记忆策略"
+        ]
+      },
+      {
+        "term": "多臂老虎机 Bandit",
+        "definition": "多臂老虎机是弱化状态转移链的决策问题，智能体反复选择动作并观察随机奖励，目标是在探索与利用之间最大化累计收益。",
+        "mechanism": "策略根据上下文和过去奖励样本形成的动作价值或置信界选择臂，本轮选择后才得到本轮奖励并更新估计。",
+        "boundary": "过去奖励显著影响后续选择，但本轮尚未观察到的奖励仍不能直接决定本轮动作；Bandit的下一观测通常不依赖动作，不能据此替代一般RL。",
+        "relatedConcepts": [
+          "上下文老虎机",
+          "探索利用",
+          "动作价值",
+          "置信上界",
+          "后悔值"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "若“奖励信号”指过去已经观察到并编码进历史或内部状态的奖励、奖励训练后形成的π或Q对后续动作的影响，或模型式规划对候选动作的预测奖励，则状态与奖励相关信息确实可以共同影响决策，A有成立条件。但在标准同一步时序中，A_t先发生，真实R_{t+1}后返回；若题干声称这个后继即时奖励已经作为A_t的直接输入，A就不成立。题干没有说明采用哪一种含义，所以A不能作为无条件唯一答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "若B是在否定“尚未产生的R_{t+1}直接决定同一步A_t”，它符合标准智能体—环境时序，也符合奖励评价已执行动作而非直接告知最优动作的边界。但若B被理解成奖励完全不能影响动作选择，就会忽略奖励对π、V、Q的学习作用、历史奖励进入内部状态以及模型预测奖励参与规划，因此B同样只能在限定语义下成立。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "智能体—环境交互的A_t、R_{t+1}与S_{t+1}时间顺序",
+      "策略、奖励、回报、V函数和Q函数的功能分工",
+      "TD误差与奖励影响后续动作的学习链路",
+      "历史状态、belief state与POMDP的部分可观测决策",
+      "模型式规划中的真实奖励与预测奖励区别",
+      "标准MDP、POMDP与多臂老虎机的建模边界",
+      "条件命题和疑义题的计分审计"
+    ],
+    "commonPitfalls": [
+      "把动作后的R_{t+1}画到动作A_t之前，忽略下标表达的因果时序。",
+      "把reward、return、V和Q都笼统称为奖励，导致即时反馈与长期价值混淆。",
+      "看到Q值受奖励训练就误说策略在执行时直接读取当前即时奖励。",
+      "看到历史可以包含奖励就误以为未来奖励也能提前进入历史。",
+      "把模型预测奖励当成环境已经实现的真实奖励，忽略模型误差和规划条件。",
+      "用Bandit的历史奖励驱动选择直接概括所有MDP或POMDP。",
+      "只凭原答案A确认题目，或只凭标准时序改成B，没有保留题干缺失的语义条件。"
+    ],
+    "memoryAid": "先动作，后反馈；奖励教未来，不穿越现在。看见“奖励参与决策”先追问三件事：是过去的R_t、学进π/Q的价值，还是模型预测值？若说的是A_t之后才来的R_{t+1}，它不能反过来选择同一步A_t。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q468-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该公开通知只确认人工智能训练师竞赛及技术文件存在；页面未呈现第468题文本或逐题答案，因此只作题库来源线索，不能支持A、B或疑义裁决。",
+      "supportsClaims": [
+        "500题材料与官方竞赛的关系属于来源线索",
+        "原答案A必须与独立专业事实证据分开审计"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-01",
+      "sourceId": "umass-barto-reinforcement-learning-handbook",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://people.cs.umass.edu/~barto/RL-handbook-revised.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "The Reinforcement Learning Problem"
+      },
+      "excerpt": "One time step later, the agent receives a reward, rt+1, a real number, and finds itself facing a new state, st+1 ∈ S (Fig. 1).",
+      "excerptSha256": "sha256:ecd7bc7483079f1d20066c79b69ddf68d30bac5cd8362761937a04db105c259a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该手册页用于确认动作发生一步后才收到奖励和新状态；远端PDF未作为q468证据文件入库，因此不填写本地路径或本地证据工件哈希。",
+      "supportsClaims": [
+        "R_{t+1}与S_{t+1}位于A_t之后",
+        "后继奖励不能作为同一步动作前已经观察到的事实"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-02",
+      "sourceId": "umass-barto-reinforcement-learning-handbook",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://people.cs.umass.edu/~barto/RL-handbook-revised.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 6,
+        "sectionTitle": "Key observations about the reinforcement learning problem"
+      },
+      "excerpt": "The reward signal does not directly tell the agent what action is best; it only evaluates the action taken.",
+      "excerptSha256": "sha256:1b1f3a268de44914fc531aa7b52a7f56e28d3571a2baf5ea126c62b20fb27949",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该手册页只界定奖励评价已采取动作而非直接告知最佳动作；它不否认奖励可通过学习、历史或预测模型间接影响未来选择。",
+      "supportsClaims": [
+        "奖励与最优动作指令不是同一概念",
+        "即时奖励通常通过学习而非直接动作指令发挥作用"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-03",
+      "sourceId": "umass-barto-reinforcement-learning-handbook",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://people.cs.umass.edu/~barto/RL-handbook-revised.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "Value Functions"
+      },
+      "excerpt": "The most commonly studied reinforcement learning algorithms are based on estimating value functions, which are scalar functions of states, or of state-action pairs, that tell how good it is for the agent to be in a state, or to take an action in a state.",
+      "excerptSha256": "sha256:432a76a657e64283e9ef41ff2ac56c3381f42e2bfb02b1f067ab5d063872e4a5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该手册页用于说明V或Q式价值估计如何评价状态或状态—动作对；不能把价值函数偷换成当前即时奖励。",
+      "supportsClaims": [
+        "V和Q是长期好坏的标量估计",
+        "基于Q选择动作不等于直接读取R_{t+1}"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-04",
+      "sourceId": "stanford-cs234-rl-introduction-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 35,
+        "sectionTitle": "History: Sequence of Past Observations, Actions & Rewards"
+      },
+      "excerpt": "History h_t = (a_1, o_1, r_1, ..., a_t, o_t, r_t). Agent chooses action based on history. State is information assumed to determine what happens next.",
+      "excerptSha256": "sha256:919f425a60cb0cef86fb66fd74af5c6ae5748d6652e3a3dcaca60097e33a58c5",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该课程页证明历史可以包含过去的奖励并成为动作依据；它只支持此前已发生的r_t，不支持将A_t之后的R_{t+1}提前。",
+      "supportsClaims": [
+        "过去奖励可以进入历史或内部状态",
+        "历史语境下A具有条件成立空间"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-05",
+      "sourceId": "stanford-cs234-rl-introduction-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 40,
+        "sectionTitle": "MDP Model"
+      },
+      "excerpt": "Transition / dynamics model predicts next agent state. Reward model predicts immediate reward.",
+      "excerptSha256": "sha256:e33c2fde2a1561288cc3b8eb1756137241ca0faddbf3081c9f61f62894b8b723",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该课程页用于界定模型式方法可以预测下一状态和即时奖励；预测奖励是规划计算值，不等于环境已返回的真实后继奖励。",
+      "supportsClaims": [
+        "模型式规划可以比较候选动作的预测奖励",
+        "预测奖励与已实现奖励必须区分"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-06",
+      "sourceId": "stanford-cs234-rl-introduction-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 42,
+        "sectionTitle": "Policy"
+      },
+      "excerpt": "Policy π determines how the agent chooses actions. π : S → A, mapping from states to actions.",
+      "excerptSha256": "sha256:6c3e452454016a8b2256a1db64acc361832585ca659d81e198ab94109339031d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该课程页给出标准状态策略映射，用于说明标准MDP执行接口；它不排除其他建模把历史压缩为状态，也不说明奖励从不影响策略学习。",
+      "supportsClaims": [
+        "标准策略可按当前状态选择动作",
+        "直接执行接口与奖励学习作用需要分层"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-07",
+      "sourceId": "stanford-cs234-rl-introduction-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 53,
+        "sectionTitle": "Return & Value Function"
+      },
+      "excerpt": "Definition of Return, G_t: Discounted sum of rewards from time step t to horizon H. Definition of State Value Function, V(s): Expected return from starting in state s.",
+      "excerptSha256": "sha256:cf7da0d3165889db426fee1b02e2e29838bf0c53ec2ca38fcf866806678da890",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该课程页只用于区分回报与状态价值；不能将未来奖励折扣和或期望回报估计简称为当前已观察即时奖励。",
+      "supportsClaims": [
+        "Return是未来奖励折扣累计",
+        "V是从状态开始的期望回报",
+        "reward、return和value不是同义词"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-08",
+      "sourceId": "tensorflow-agents-policies-tutorial",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/3_policies_tutorial",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Introduction"
+      },
+      "excerpt": "In Reinforcement Learning terminology, policies map an observation from the environment to an action or a distribution over actions. ... Most policies use timestep.observation ... but timestep.discount and timestep.reward are usually ignored.",
+      "excerptSha256": "sha256:52f4d8c3cbb0082a6f245d55de1f840eaeee0e799dcd208ea51350e637c1d208",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该官方实现教程用于说明TimeStep可携带reward但多数策略通常忽略它；这是常见接口行为，不是所有自定义策略都必须忽略reward的规范。",
+      "supportsClaims": [
+        "策略通常从观测映射到动作或动作分布",
+        "输入容器含reward字段不等于策略必然使用它",
+        "题干不能据字段存在推导无条件A"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-09",
+      "sourceId": "tensorflow-agents-intro-bandit",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/intro_bandit",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Introduction to Multi-Armed Bandits"
+      },
+      "excerpt": "At each time step, the agent takes an action on the environment based on its policy π(a_t|s_t), where s_t is the current observation from the environment, and receives a reward r_{t+1} and the next observation s_{t+1} from the environment.",
+      "excerptSha256": "sha256:9d7016092c28134dde1ee3695fe4ed45967e256b73c906f631b0956743d15f40",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该官方教程用于确认策略动作先于后继奖励与下一观测；它不否认过去奖励训练出的策略或动作价值会影响当前选择。",
+      "supportsClaims": [
+        "A_t先于r_{t+1}和s_{t+1}",
+        "本轮后继奖励不能直接决定本轮动作"
+      ]
+    },
+    {
+      "evidenceId": "q468-evidence-10",
+      "sourceId": "tensorflow-agents-intro-bandit",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tensorflow.org/agents/tutorials/intro_bandit",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "Introduction to Multi-Armed Bandits"
+      },
+      "excerpt": "In the general RL case, the next observation s_{t+1} depends on the previous state s_t and the action a_t taken by the policy. ... in MAB, the next state, which is the observation, does not depend on the action chosen by the agent.",
+      "excerptSha256": "sha256:43a3c70733190e5c37e825c4eee92384cfcb80ad8564ea6a2d93a32a9132f4f1",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T03:11:21.504+08:00",
+      "usageBoundary": "该官方教程只用于区分一般RL和MAB的状态转移依赖；不能把Bandit的简化结构泛化为所有强化学习任务。",
+      "supportsClaims": [
+        "一般RL的下一观测可依赖当前状态和动作",
+        "Bandit与MDP状态转移边界不同",
+        "题干需要说明所指智能体语境"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "标准交互时间闭环",
+        "teachingPurpose": "把当前可用信息、动作和后继反馈的顺序固定下来，防止奖励时间穿越。",
+        "visualElement": "中央主链以S_t或O_t→π/Q→A_t→环境→R_{t+1},S_{t+1}绘制，并由S_{t+1}回到下一步策略。"
+      },
+      {
+        "concept": "禁止R_{t+1}反向决定A_t",
+        "teachingPurpose": "直接指出本题最关键的因果错误条件。",
+        "visualElement": "在R_{t+1}反向指向A_t的位置画红色禁止箭头，并标注尚未发生、不能参与同一步A_t。"
+      },
+      {
+        "concept": "过去奖励进入历史",
+        "teachingPurpose": "说明奖励参与决策的一个合法条件，同时与未来奖励区分。",
+        "visualElement": "左侧用虚线把R_t送入历史h_t或内部状态b_t，再进入策略，并标注是否直接使用取决于建模。"
+      },
+      {
+        "concept": "执行层与学习层",
+        "teachingPurpose": "区分当前动作由既有策略执行和奖励更新未来策略两个阶段。",
+        "visualElement": "上层画状态或观测经已学习π/Q产生动作；下层画转移样本经TD误差或回报更新V、Q、π，再用粗箭头影响以后动作。"
+      },
+      {
+        "concept": "Reward、Return、V与Q",
+        "teachingPurpose": "消除把即时奖励、累计回报和价值估计混成同一变量的常见误区。",
+        "visualElement": "右上四个定义框分别给出R_{t+1}、G_t、Vπ(s)和Qπ(s,a)，并用对比箭头标出即时奖励不等于累计回报和价值估计。"
+      },
+      {
+        "concept": "MDP、模型式、POMDP与Bandit矩阵",
+        "teachingPurpose": "用建模差异解释为什么题干缺少语境时会产生条件性答案。",
+        "visualElement": "右下四行矩阵分别展示标准状态策略、预测转移和奖励、观测历史或belief以及基于过去奖励动作价值的Bandit。"
+      },
+      {
+        "concept": "A/B条件与疑义结论",
+        "teachingPurpose": "同时保留两组选项成立条件，明确当前不应强制计分。",
+        "visualElement": "底部绿色框列出历史奖励、π/Q学习影响和预测奖励时A可成立，红色框列出把R_{t+1}提前或等同策略时B可成立，橙色框落到AMBIGUOUS、原答案A和gradingAnswer=null。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://people.cs.umass.edu/~barto/RL-handbook-revised.pdf",
+          "decision": "rejected",
+          "reason": "UMass手册分别提供时序、奖励和价值定义图文，但没有一张图同时覆盖历史奖励、执行与学习分层、模型式规划、POMDP、Bandit及A/B疑义审计。"
+        },
+        {
+          "sourceUrl": "https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf",
+          "decision": "rejected",
+          "reason": "Stanford讲义的多个页面分别覆盖历史、模型、策略与价值，无法在单张合法复用图中完整呈现本题要求的时间闭环和条件答案。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/3_policies_tutorial",
+          "decision": "rejected",
+          "reason": "Policies教程能够证明策略接口和reward字段边界，但缺少完整的环境时序、TD学习层、价值定义与模型分类板书。"
+        },
+        {
+          "sourceUrl": "https://www.tensorflow.org/agents/tutorials/intro_bandit",
+          "decision": "rejected",
+          "reason": "Bandit教程能说明动作和后继奖励时序及MAB边界，但不能独立承担MDP、POMDP、模型规划和歧义条件的综合教学。"
+        },
+        {
+          "sourceUrl": "https://gymnasium.farama.org/main/introduction/basic_usage/",
+          "decision": "rejected",
+          "reason": "环境交互示意可辅助理解step返回值，却没有奖励影响策略学习、历史状态、价值函数对比和A/B裁决结构。"
+        }
+      ],
+      "rejectionSummary": "公开课件和官方教程能够分别证明交互时序、历史、策略接口、价值定义与Bandit边界，但没有单张合法可复用图能同时呈现A_t与R_{t+1}的禁止反向关系、过去奖励路径、执行或学习分层、Reward或Return或V或Q对比、四类模型矩阵及ambiguous/null结论，因此采用专用生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q468/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q468/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:947fd1290dc5213a332cf548175e6537a650ba7c3a15f849bc2fe02eacc55702",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q468-teaching.webp",
+    "publishedWebpSha256": "sha256:361d00003665294e8a6bc7acc9a6a309c56d65e645eb897a052e3924a9555b9e",
+    "instructionalSummary": "板书用标准时间闭环把A_t和R_{t+1}的先后关系钉死，再通过过去奖励进入历史、执行与学习两层、Reward或Return或V或Q定义对比以及MDP、模型式规划、POMDP和Bandit矩阵，展示A与B各自成立的条件并把当前孤立题干落到AMBIGUOUS和gradingAnswer=null。"
+  },
+  "createdAt": "2026-07-14T03:30:28.485+08:00"
+}

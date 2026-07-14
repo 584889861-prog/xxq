@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 5,
+  "inputContentHash": "sha256:2ad46ace1235cc75def9987903192ee13bcdda8dc7c5745c739a63b9f13f2f08",
+  "authorAgent": "author:q005-craftsmanship-dedication-research",
+  "reviewerAgent": "reviewer:blind-q005-exact-fresh",
+  "reviewedContentHash": "sha256:443671d86a8aba90c2c9fa74fd04614e6cc1a9f3bc4cf462ae9b42513475140e",
+  "independentAnswerDocumentHash": "sha256:16d907b3f36fd84784751bee0cda77d75108b628304b5c215b21c7b4473cc1f7",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变 input.json 的精确题面为单选题“下面属于工匠精神的基本内涵的是（ ）。”，选项依次为 A无私、B畏权、C敬业、D爱法，sourceAnswer 为 C；仓库 computeInputContentHash 复算得到 sha256:2ad46ace1235cc75def9987903192ee13bcdda8dc7c5745c739a63b9f13f2f08，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答和本复核文档的 questionNumber 均为 5，目录为 q005；正式教学图文件名也使用 q005。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q005-craftsmanship-dedication-research，复核者为 reviewer:blind-q005-exact-fresh，角色前缀、身份和值均不同；复核者先通过唯一盲审入口取得精确题面并封存独立答案，之后才读取作者分析、证据、来源目录和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses 完整覆盖 A、B、C、D。A按“无私”与完整短语“无私奉献”的边界排除，B按对权力恐惧或屈从与职业敬畏对象的差异排除，C由敬业职业伦理口径直接确认，D按“爱法”与遵章守法、遵纪守法等规范职业用语的差异排除，并保留 B、D 可能存在转录风险但无原页不猜改的边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "8 组术语均包含 definition、mechanism、boundary 和 relatedConcepts，覆盖工匠精神、敬业、爱岗敬业、精益求精、专注与创新、无私与无私奉献、职业敬畏与畏权、遵章守法与爱法；关联知识、常见误区和记忆提示也与这些边界一致。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8 条证据均有稳定 evidenceId、sourceId、HTTPS URL、页码或章节定位、逐字短摘录、excerptSha256、retrievedAt、usageBoundary 和 supportsClaims；8/8 摘录哈希复算一致。7 个 sourceId 均存在于来源目录，证据用途均落在 allowedEvidenceUses 内。两份人社部 PDF 已从登记的官方 URL 实时下载，二进制 SHA-256 分别为 sha256:ffac9decf362230e12834e330dc859807b1984d972050c10d426032fb9887d13 和 sha256:e006e932e91a85f8d8664c369773657ac7b1a746c72a579bec8c9466c98d1c31，与来源目录一致；指定物理第 7、2、9 页已渲染目视核对。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "q005-evidence-02 由广州市政府门户、人社部门来源逐字确认敬业属于工匠精神职业伦理要素，直接支持 C；evidence-03、04分别以爱岗敬业四维阐释和三层扩展模型交叉支持敬业并限定 A；evidence-01准确区分中央十六字核心与职业伦理口径；evidence-05、07支持恪尽职守、爱岗敬业、遵章或遵纪守法等规范术语区别，evidence-06建立工匠精神与敬业风气的制度语境联系。evidence-00只作未闭合的题源线索，未承担计分结论。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "7 项 conceptBindings 均能在板书找到可见实体：中央十六字齿轮与职业伦理外环的层级区分、工匠精神内涵轮、岗位认同到履职钻研检验纠偏改进的八步路径和持续改进回环、A至D实体矩阵、关系对象速判、敬业不是盲从的四步安全处理链、题面锁定到无原页不猜改再到确认 C 的题源审计链。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board 使用 ai-board-v1，提示词、PNG 源图和正式 WebP 均为仓库相对路径且文件存在。PNG 与 WebP 同为 1672×941，实算哈希分别为 sha256:0a4f0f1db7916e826933159bd9017af59e6a6158b0d3a50edac4da412136f8e0 和 sha256:69e677100e4c9118892c29b8428a149b0a41be5a6bee95c24ca477bb2312284d，与作者声明一致。requiredStructures 包含 arrows，并同时包含 flow、process、structure、hierarchy、comparison、entities、relationships 和 data-relationship 等多种非箭头实质结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 目视内容一致且中文可读，无乱码。板书明确把中央十六字核心和职业伦理常用口径标为不同表达层级，绿色突出 C敬业；八步行为链、反馈回环、关系对象、规范术语和敬业不盲从的安全边界与作者解析一致。审计夹板准确写明原始500题PDF未取得，B、D只登记OCR或转录风险，无原页不猜改，并把原答案和证据复核结论均保持为 C。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入 sourceAnswer、作者 originalAnswer、proposedAnswer、gradingAnswer、封存盲答 independentAnswer、C项选项分析、记忆提示、板书答案和本复核 gradingAnswer 均为 C；盲答与作者答案一致，没有静默换答或答案分歧。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为 confirmed；correction.required=false，correction.originalAnswer 与 correction.newAnswer 均为 C，reason 为 null 且 evidenceIds 为空，符合原答案无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和盲答均未发现 HTML 标签、仓库外路径、父目录跳转、密钥、Cookie、内部地址或敏感个人信息；证据 URL 全部使用 HTTPS，教学图无官方徽标、机构 Logo、二维码、水印或危险操作引导，并明确违法违规、质量和安全风险应核对、留证、报告和依法处理。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答、作者答案与原计分答案一致为 C。广州市人社职业指导页面逐字把敬业列为工匠精神职业伦理要素，中工网工人日报社评和人社部门转载的人民日报访谈又分别从爱岗敬业职业精神及思想层模型交叉支持；中央十六字核心虽采用执着专注、精益求精、一丝不苟、追求卓越的更高层表述，但作者已准确保留层级差异，没有伪装成逐字同义。A只有“无私”而非完整术语“无私奉献”，B畏权和D爱法均不是所核职业标准中的规范标签，四项中只有 C 具有直接稳定依据。原始500题PDF缺失使 B、D 原字保留转录风险，但不影响当前锁定题面下的唯一答案；证据、术语、行为机制、视觉绑定、资产和安全门禁全部通过，无需裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T06:46:34.6419507+08:00"
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 318,
+  "inputContentHash": "sha256:7ff063106da3ccd215f63af5a2a003e4e5659d1d1f8088679a636e786d0754f0",
+  "reviewerAgent": "reviewer:q318_blind_20260714",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": "AB",
+  "confidence": "high",
+  "rationale": "当前题面描述的是 ETL 流程：数据已被‘抽取至临时中间层’，括号位于抽取之后、加载之前，对应数据处理与变换阶段。Microsoft Learn 的 ETL 架构文档指出，来自不同来源的数据在加载前通常需要清洗或转换，并把清洗列为转换阶段的典型操作；IBM DataStage 文档同样将 ETL 表述为从源读取、处理转换、再写入目标。因此 A‘清洗’、B‘转换’正确；D‘抽取’已在括号前完成，E‘存储’属于括号后的加载结果，C 按当前文字‘继承’不属于 ETL 数据处理操作。若 C 实为‘集成’的错字，则勘误后的条件答案为 ABC，但当前不可变题面的答案仍为 AB。权威资料：https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl；https://www.ibm.com/docs/en/watsonx/wdi/2.3.x?topic=jobs-elt-run-mode",
+  "uncertaintyReasons": [
+    "选项 C‘继承’疑似‘集成’的错字；若正式勘误为‘集成’，条件答案将由 AB 变为 ABC，但当前不可变题面仍只能判 AB。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-13T18:02:24.726Z"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 244,
+  "inputContentHash": "sha256:40ecc8c0e212499537a6bca7a7c9502f4a54c5fca1043e6f9a00361fd783137a",
+  "authorAgent": "author:q244-audio-annotation",
+  "reviewerAgent": "reviewer:q244_blind_20260714",
+  "adjudicatorAgent": "adjudicator:q244_20260714",
+  "analysisContentHash": "sha256:ed10f2a54e293327cd477fb429b1b189e2e9a9780f96c2e2df7464b7a6127667",
+  "reviewContentHash": "sha256:7d5655993291b2615b9f0753ae571cbe933153e717594f6e599204c7b3304324",
+  "issueSummary": "封存原答案为 C，作者与盲审者均因 0.4 秒切点的端点语义缺失而不提供计分答案。争议在于：0.3 秒切点满足下限并留下 0.1 秒裕量，但题干没有规定必须保留该裕量；若 0.4 秒是按键音精确起点且结束边界排除该起点，0.4 秒切点同样可留下合规静音。需裁定这种缺失能否由“最合适”补足，而不能直接按原答案恢复计分。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "不可变输入把 C“在句子后 0.3 秒处切音”登记为原答案；现有题库来源链只提供答案值及“与题干关键词最匹配”的泛化说明，没有给出 0.4 秒端点包含规则、按键音持续区间或必须留 0.1 秒安全裕量的原始规范依据。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者认为 C 在 0.3 秒达到规范下限，并在 0.4 秒按键音前留下 0.1 秒裕量，因此是最保守的操作；但若 0.4 秒是噪声精确起点且保留区间不包含该起点，B 也能留下 0.4 秒干净静音。题干未定义端点、持续时间、时间分辨率或强制裕量，故作者将 proposedAnswer 与 gradingAnswer 置空。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "盲审者在未读取作者分析的情况下独立指出，题干没有说明切点处的按键音属于保留片段还是舍弃片段；在切点之后被排除的语义下，B 可保留 0.4 秒无噪静音，C 可保留 0.3 秒无噪静音，二者均落在允许范围内，且题干未规定合规切点之间的优先级。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为 ambiguous。把句尾记为 t=0，C 在 t=0.3 秒结束，满足题干给出的 0.3 至 0.5 秒下限，并与 t=0.4 秒标称噪声位置相隔 0.1 秒；因此 C 是对端点误差更稳健的选择。A 在 t=0.5 秒结束会跨过 t=0.4 秒的按键音，D 又忽略了至少可在 t=0.3 秒前完成裁切，二者不能与 B、C 竞争。真正无法排除的是 B：若“0.4 秒处”表示按键音的精确起点，且片段结束边界保留 t 小于 0.4 秒的样本并舍弃 t 大于等于 0.4 秒的样本，B 会留下 0.4 秒连续静音，仍满足题干范围；若切点样本被保留、时间标记只是量化近似、工具发生吸附，或按键音在标称点之前已经起振，B 才可能带入噪声。题干没有给出这些端点与精度条件，也没有规定应优先保留更长静音、优先取最小合规时长，或必须在噪声起点前留 0.1 秒裕量。“最合适”本身不能替代缺失的排序规则。q244-evidence-01 和 q244-evidence-02 只要求按具体标注规范开展语音清洗与标注，不含本题数值规则；q244-evidence-03 只要求留少量边界静音并避免裁掉真实语音，不能证明 0.1 秒是强制裕量；q244-evidence-04 支持通过分段排除非语音事件，q244-evidence-05 又表明瞬态噪声的处理依项目规范，均未定义切点开闭；q244-evidence-06 与 q244-evidence-07 采用不同任务特定静音时长，进一步说明不能从外部产品规则补写本题优先级。教学图如实呈现 C 更保守及 B 的两种端点结果，但生图不作为答案事实证据。因此现有证据只能确认 C 稳妥，不能确认 C 唯一，最终答案与计分答案均须置空。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-14T01:20:35+08:00"
+}

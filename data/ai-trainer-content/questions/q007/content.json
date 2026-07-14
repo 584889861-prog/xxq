@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 7,
+  "inputContentHash": "sha256:60e9ef4af67390d77dc130b326a01a36bd16fb59e6d629fbcb590a41de622895",
+  "authorAgent": "author:q007-input-device-flow-research",
+  "reviewerAgent": "reviewer:blind-q007-fresh",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机基础与硬件",
+    "knowledgePoint": "输入设备定义、信息流方向与鼠标输入机制",
+    "secondaryChapter": "计算机组成、输入输出与人机交互",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "输入设备",
+      "鼠标",
+      "输出设备",
+      "中央处理器",
+      "显示器",
+      "扬声器",
+      "信息流方向",
+      "HID输入报告"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查输入设备的方向性定义，而不是设备是否常见。判断基准是信息相对计算机边界的主方向：鼠标把人的位移、点击等外部操作编码后送入计算机；中央处理器负责运算和控制；显示器、扬声器把处理结果分别变成画面和声音送给人。",
+    "reasoningSteps": [
+      "第一步锁定判据。输入设备的核心不是名称里有没有输入二字，而是把程序、数据或外部操作送入计算机；输出设备则把计算机结果送向用户或外部环境。",
+      "第二步核对教材分类。清华大学出版社教材在同一硬件系统章节直接列出输入设备、输出设备、CPU和存储器的不同职责，并明确鼠标属于主要输入设备。",
+      "第三步分析鼠标产生的数据。手的移动由传感器转换为位移状态，按键产生开关状态；控制器再把这些状态编码成计算机能够接收的数据，而不是把整只手的动作原样搬进计算机。",
+      "第四步理解传输路径。以常见HID路径为例，位移和按键状态可组织在输入报告中，经USB或无线接口到达驱动或操作系统，再进入内存缓冲区供应用读取；具体接口、报告格式和软件调用因设备及系统而异。",
+      "第五步区分处理与存储。CPU从可访问的数据区域取数并执行判断、运算和控制，内存或缓冲区暂存待处理数据；接收输入之后参与处理，不会使CPU或内存本身变成输入设备。",
+      "第六步排除B。扬声器把计算机音频信号转换为声波送到耳朵，主方向是计算机到人，属于声音输出设备。",
+      "第七步排除C。中央处理器由运算器和控制器集成而成，核心职责是处理和控制，不负责把人的外部操作采集进计算机。",
+      "第八步排除D并处理边界。普通显示器把图像结果送到眼睛，属于输出设备；触摸屏可以同时承担显示输出和触摸输入，但题面只写显示器，不能擅自添加触摸功能。",
+      "第九步执行答案审计。教材直接证据、大学官方课程范围和技术机制证据相互一致，独立判断A与原答案A相同，故计分答案为A，不改题、不改历史答案。"
+    ],
+    "terminology": [
+      {
+        "term": "输入设备",
+        "definition": "把程序、数据、指令或人的外部操作转换为计算机能够接收的信息并送入计算机的硬件。",
+        "mechanism": "传感器、按键或采集部件先感知外部状态，控制器再完成数字化、编码或组织数据，经接口和软件栈交给计算机处理。",
+        "boundary": "输入设备按信息主方向分类，不等于所有外设，也不等于所有与计算机相连的设备；设备内部有芯片或能双向通信，也不改变其面向用户的主要角色。",
+        "relatedConcepts": [
+          "人机交互",
+          "传感器",
+          "数据编码",
+          "输入输出接口"
+        ]
+      },
+      {
+        "term": "输出设备",
+        "definition": "把计算机处理后的程序、数据或结果转换为人或外部环境能够感知、使用的形式的硬件。",
+        "mechanism": "显示器把图像数据转成像素发光，扬声器把音频电信号转成声波，信息主方向均由计算机离开到用户。",
+        "boundary": "输出设备可以向计算机回传状态或控制信息，但这不等于其主要用户功能变成输入；分类应看本题所指功能和主数据方向。",
+        "relatedConcepts": [
+          "显示输出",
+          "音频输出",
+          "执行器",
+          "人机反馈"
+        ]
+      },
+      {
+        "term": "鼠标",
+        "definition": "用于把指针位移、按键点击和滚轮等用户操作输入计算机的定位类人机交互设备。",
+        "mechanism": "光学传感器或其他检测结构产生位移信息，按键产生状态变化，设备控制器把这些状态编码后经有线或无线接口交给主机。",
+        "boundary": "不同年代和型号可使用机械、光学等检测方式，也可采用USB、蓝牙或专有无线协议；本题只需确认其输入角色，不能把某一种实现说成所有鼠标的唯一结构。",
+        "relatedConcepts": [
+          "光学传感器",
+          "按键状态",
+          "相对位移",
+          "指针设备"
+        ]
+      },
+      {
+        "term": "中央处理器",
+        "definition": "由运算器和控制器等组成、负责执行指令、运算和协调控制的计算机核心处理部件。",
+        "mechanism": "CPU取得指令和数据，译码并执行算术、逻辑、分支和控制操作，再把结果写回存储位置或交给输出链路。",
+        "boundary": "CPU会读取输入设备送来的数据，但读取并处理数据不等于采集外部操作；它属于处理部件，不属于输入设备。",
+        "relatedConcepts": [
+          "运算器",
+          "控制器",
+          "取指译码执行",
+          "冯诺依曼结构"
+        ]
+      },
+      {
+        "term": "内存缓冲区",
+        "definition": "在内存中暂时保存待处理、正在传输或刚接收数据的一段区域，用于协调生产者和消费者的时序差异。",
+        "mechanism": "驱动或操作系统把输入数据写入缓冲区，应用或后续处理逻辑再读取；这样可以减少设备到达节奏与程序处理节奏不一致造成的数据丢失或阻塞。",
+        "boundary": "输入报告缓冲区是一种软件可访问的内存区域，不等同于CPU高速缓存Cache，也不是独立的输入设备；真实系统可能使用队列、环形缓冲或其他结构。",
+        "relatedConcepts": [
+          "随机存取存储器",
+          "队列",
+          "设备驱动",
+          "生产者消费者"
+        ]
+      },
+      {
+        "term": "HID输入报告",
+        "definition": "在人机接口设备规范语境中，用字段表示设备输入状态的一类结构化报告；字段用途可由Usage等描述信息说明。",
+        "mechanism": "鼠标控制器把位移、按键等状态放入报告字段，主机软件依据报告标识和字段用途解析为光标移动、点击等事件。",
+        "boundary": "HID报告是常见实现示例，不是输入设备定义本身；并非所有鼠标、接口和操作系统都采用完全相同的报告、API或缓冲路径。",
+        "relatedConcepts": [
+          "USB HID",
+          "Usage",
+          "报告标识",
+          "输入事件"
+        ]
+      },
+      {
+        "term": "设备驱动与接口",
+        "definition": "接口规定设备与主机交换信号或数据的连接方式，设备驱动则把具体设备通信转换为操作系统和应用可使用的统一语义。",
+        "mechanism": "设备经USB或无线等链路传送状态，驱动校验并解析数据，再通过操作系统输入子系统形成应用可消费的事件或缓冲数据。",
+        "boundary": "接口是传输通道，驱动是软件适配层，二者都不等同于用户选择的鼠标输入设备；图中的顺序是教学抽象，不声称覆盖每个系统的全部层次。",
+        "relatedConcepts": [
+          "总线",
+          "无线协议",
+          "操作系统",
+          "事件队列"
+        ]
+      },
+      {
+        "term": "主功能分类与复合设备",
+        "definition": "基础题通常按设备面向用户的主要功能和信息主方向分类；复合设备可以在一个物理外壳中同时实现输入和输出。",
+        "mechanism": "触摸屏的显示部分把画面送给用户，触控部分检测坐标并把数据送入计算机，因此分别形成输出链和输入链。",
+        "boundary": "只有题干明确给出触摸、麦克风等复合功能时才能按复合设备分析；当前D是普通显示器，不能自行改成触摸显示器。",
+        "relatedConcepts": [
+          "触摸屏",
+          "双向交互",
+          "设备边界",
+          "题干语义"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "鼠标把人的位移、点击和滚轮等外部操作转换成数字状态并送入计算机，信息主方向朝向计算机。教材直接把鼠标列为常见输入设备并明确其是主要输入设备之一，因此A正确。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "扬声器接收计算机产生的音频信号并转换为声波供耳朵感知，信息主方向从计算机到人，属于音频输出设备。扬声器可能回传设备状态不改变其主要输出角色。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "中央处理器由运算器和控制器等组成，负责取数、运算、执行指令与协调控制。它会处理输入数据，但不是采集用户外部操作的输入设备，因此C错误。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "普通显示器把计算机生成的画面以像素光线呈现给用户，信息主方向从计算机到眼睛，属于视觉输出设备。触摸屏可以是复合输入输出设备，但题面只写显示器，不能据此偷换。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "冯诺依曼计算机的运算器、控制器、存储器、输入设备和输出设备",
+      "输入、处理、存储、输出的信息处理链",
+      "相对计算机边界的信息流方向判定",
+      "传感器状态到数字编码的转换",
+      "HID报告字段与Usage语义",
+      "接口、设备驱动、操作系统和应用之间的分层",
+      "内存缓冲区与CPU高速缓存的区别",
+      "普通设备与输入输出复合设备的边界",
+      "鼠标事件到显示或声音反馈的闭环"
+    ],
+    "commonPitfalls": [
+      "凭设备是否常见作答，而不看信息相对计算机的方向。",
+      "认为CPU接收鼠标数据，所以CPU也是输入设备；接收后处理与采集外部输入是不同角色。",
+      "把普通显示器自动想成触摸屏，擅自给D增加题干没有的触控功能。",
+      "把扬声器和麦克风混为一谈；扬声器输出声音，麦克风采集声音输入。",
+      "把USB接口或无线链路当成输入设备；它们只是承载数据的通道。",
+      "把内存缓冲区等同于CPU Cache，或认为暂存输入数据会使内存成为输入设备。",
+      "把HID输入报告说成所有鼠标唯一格式，忽略蓝牙、专有协议、系统栈和设备实现差异。",
+      "画成鼠标数据无条件直接进入CPU，省略接口、驱动和缓冲后又把教学简化误当唯一物理实现。",
+      "看到点击后屏幕有变化，就误以为鼠标在输出画面；鼠标提供输入，画面变化由处理与输出链完成。",
+      "因为原答案是A就跳过独立证据核对，或在没有冲突证据时为了显得复杂而制造歧义。"
+    ],
+    "memoryAid": "方向四问：朝电脑的是输入，在电脑里运算的是处理，保存待用的是存储，离开电脑给人看或听的是输出。人动鼠标，状态编码进电脑；CPU负责处理，屏幕和扬声器负责输出。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q007-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "该官方通知只证明人工智能训练师竞赛及实施方案、技术文件存在；公开页面没有第007题、原始500题PDF或逐题答案，不能用于支持A。",
+      "supportsClaims": [
+        "人工智能训练师竞赛及官方附件真实存在",
+        "当前第007题逐题来源仍缺原始500题工件"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-01",
+      "sourceId": "tsinghua-press-computer-basics-second-edition-ch1",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "1.2.1 计算机硬件系统；④输入设备"
+      },
+      "excerpt": "输入设备的功能是把计算机程序和数据输入计算机。常见的输入设备有键盘、鼠标、图像输入设备(摄像机、数码相机、扫描仪和传真机等)及声音输入设备等。",
+      "excerptSha256": "sha256:bc8404306a5958f725167f8003274098379b79a90b905f740f31519fa398029f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "清华大学出版社公开样章直接定义输入设备并列出鼠标；该段可支持A及方向性定义，但不是当前题库来源，也不能证明本题原答案表。",
+      "supportsClaims": [
+        "输入设备把程序和数据送入计算机",
+        "鼠标属于常见输入设备",
+        "A符合输入设备定义"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-02",
+      "sourceId": "tsinghua-press-computer-basics-second-edition-ch1",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 17,
+        "sectionTitle": "②鼠标"
+      },
+      "excerpt": "鼠标是计算机的主要输入设备之一，仅次于键盘。",
+      "excerptSha256": "sha256:557de600da7a9a8410464434fbab97f941823d90250ce4a00057b908a3db8f78",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "该教材短句逐字确认鼠标的输入设备角色；随后列举的机械式、光电式等历史实现不代表当代所有鼠标结构，也不改变分类结论。",
+      "supportsClaims": [
+        "鼠标是主要输入设备之一",
+        "A是四项中的直接正确项"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-03",
+      "sourceId": "tsinghua-press-computer-basics-second-edition-ch1",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 38,
+        "sectionTitle": "1.5.3 多媒体计算机的组成；多媒体外部设备分类"
+      },
+      "excerpt": "视频/音频输出设备，如显示器、电视机、投影电视、扬声器、立体声耳机等。",
+      "excerptSha256": "sha256:3b199b1b196291f8f2390b657040620a5fc245517afabb92ecea4a5e76867cd8",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "教材在多媒体外设语境中把显示器和扬声器明确列入输出设备，可用于排除B和D；不外推其同页其他旧式设备举例，也不把普通显示器改写为触摸屏。",
+      "supportsClaims": [
+        "扬声器是音频输出设备",
+        "显示器是视频输出设备",
+        "B和D不属于本题所问输入设备"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-04",
+      "sourceId": "tsinghua-press-computer-basics-second-edition-ch1",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "1.2.1 计算机硬件系统；②控制器"
+      },
+      "excerpt": "运算器和控制器集成在一起被称为中央处理器(Central Processing Unit，CPU)，在微型计算机中又称为微处理器，它是计算机硬件的核心部件。",
+      "excerptSha256": "sha256:29974c7d86e1baf2c7d0b012b548c56604b5fdb7348348d4622477cddb707d65",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "该段用于确认CPU由运算器与控制器集成并承担核心处理角色；核心部件不等于输入设备，当前证据也不用于讨论具体处理器微架构。",
+      "supportsClaims": [
+        "中央处理器由运算器和控制器集成",
+        "CPU属于计算机内部核心处理部件",
+        "C不能作为输入设备答案"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-05",
+      "sourceId": "tsinghua-press-computer-basics-second-edition-ch1",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "1.2.1 计算机硬件系统；③存储器"
+      },
+      "excerpt": "存储器是用来存储数据和程序指令的部件，可分为内部存储器(简称内存)和外部存储器(简称外存)两大类。",
+      "excerptSha256": "sha256:afba1f4368ef96bdc9fa2b9d9659a31bced416b6beab0a5234eedae35127a65d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "该段用于区分存储与输入角色，并为板书中的内存缓冲阶段定锚；教材定义的是存储器总体功能，不能单独证明某操作系统缓冲区的具体实现。",
+      "supportsClaims": [
+        "存储器负责存储数据和程序指令",
+        "存储角色与输入角色不同",
+        "内存缓冲区不是独立输入设备"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-06",
+      "sourceId": "cpu-university-computer-basics-exam-2024",
+      "evidenceUse": "curriculum-scope",
+      "sourceUrl": "https://vr.cpu.edu.cn/31/f5/c843a209397/page.htm",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "考试范围；一、信息处理与计算机应用基础知识；2．计算机硬件"
+      },
+      "excerpt": "(2) 常用输入设备(键盘、鼠标器、扫描仪、数码相机)的功能、性能指标；(3) 常用输出设备(显示器、打印机)的功能、分类、性能指标；",
+      "excerptSha256": "sha256:d2b0dd5152a5d1de5e25e717d5389c1bca7542e014646d54b2dbace683cdf1ba",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "中国药科大学官方考试说明用于交叉确认输入输出设备分类属于计算机基础课程范围，并分别列出鼠标器与显示器；它没有覆盖扬声器、CPU或鼠标数据报告机制。",
+      "supportsClaims": [
+        "鼠标器属于常用输入设备课程范围",
+        "显示器属于常用输出设备课程范围",
+        "本题考点是稳定的计算机基础分类"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-07",
+      "sourceId": "usb-if-hid-specifications",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.usb.org/hid",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "HID Usage Tables"
+      },
+      "excerpt": "The HID Usage Tables 1.7 document defines constants (Usages) that can be interpreted by an application to identify the purpose and meaning of a data field in a HID report.",
+      "excerptSha256": "sha256:66ebe5e98f4cc626b454eba8d481507f1487936025736cdd211cd1c0c7421b67",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "USB-IF官方页面只支撑HID报告字段可由Usage表达用途和含义的机制；HID是常见示例，不是输入设备分类的必要条件，也不代表所有鼠标都使用USB。",
+      "supportsClaims": [
+        "HID输入状态可组织为具有字段语义的报告",
+        "应用可以依据Usage理解报告数据字段",
+        "板书中的编码为输入报告具有官方规范依据"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-08",
+      "sourceId": "microsoft-learn-hid-input-report",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_getinputreport",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Remarks"
+      },
+      "excerpt": "The input report is returned in the ReportBuffer parameter. Depending on the report ID, the caller parses the report by calling one of the following functions:",
+      "excerptSha256": "sha256:ff97a6de286252b14d8cb3a901590bf99c8c54a4be71194010beac2f8847fb5e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "Microsoft Learn页面只展示Windows用户态HID取得当前input report、写入ReportBuffer并按report ID解析的一条路径；文档明确不应以该例程连续轮询全部输入，不能把它写成所有鼠标或所有系统的唯一流程。",
+      "supportsClaims": [
+        "HID输入报告可以进入调用方缓冲区",
+        "软件会依据报告标识解析报告",
+        "板书中的驱动或系统解析与内存缓冲是有边界的实现示例"
+      ]
+    },
+    {
+      "evidenceId": "q007-evidence-09",
+      "sourceId": "tsinghua-press-computer-basics-second-edition-ch1",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 17,
+        "sectionTitle": "③触摸屏"
+      },
+      "excerpt": "用手指或其他物体触摸安装在显示器前端的触摸屏时，所触摸的位置(以坐标形式)由触摸屏控制器检测，并通过接口(如 RS-232 串行口)送到 CPU，从而确定输入的信息。",
+      "excerptSha256": "sha256:a3d6f7c1750bc87b41a9761fba5ab3fa25c89ab8edc54b9badc970437e6ee10c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T06:25:23.773+08:00",
+      "usageBoundary": "该教材以一种旧式接口举例说明触摸坐标可由控制器检测并送入CPU，只用于解释触摸输入功能；不代表现代触摸屏必须使用RS-232，也不把当前D普通显示器改成触摸屏。",
+      "supportsClaims": [
+        "触摸位置检测形成输入信息",
+        "触摸输入与显示输出可在复合设备中并存",
+        "普通显示器不能被默认解释为触摸屏"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "输入设备方向性定义",
+        "teachingPurpose": "把抽象定义转成相对计算机边界的可视方向判据，避免凭设备名称或熟悉度猜选项。",
+        "visualElement": "顶部青色箭头从人或外部世界指向计算机并标输入，紫色箭头从计算机指向人或外部世界并标输出，CPU齿轮和内存卡片分别标处理与存储。"
+      },
+      {
+        "concept": "鼠标输入数据流",
+        "teachingPurpose": "解释人的动作如何经历检测、编码、传输、解析、缓冲和处理，形成计算机可使用的数据。",
+        "visualElement": "中央用手和鼠标、光学传感器、按键、控制器芯片、二进制数据格、USB或无线分支、驱动齿轮、内存缓冲区、CPU及应用窗口组成连续箭头链，并标出ΔX、ΔY和按键状态。"
+      },
+      {
+        "concept": "输入处理存储输出四角色",
+        "teachingPurpose": "区分鼠标、CPU、内存、显示器和扬声器在同一交互闭环中的不同职责。",
+        "visualElement": "左侧四段环以输入、处理、存储、输出构成结构图，中央数据流末端再由CPU分支到显示器的视觉输出和扬声器的声音输出。"
+      },
+      {
+        "concept": "A至D选项区别",
+        "teachingPurpose": "让每个选项同时呈现实体、数据方向、主要角色和结论，而不是只给文字判错。",
+        "visualElement": "右侧四张卡分别画鼠标箭头朝电脑、扬声器声波到耳朵、CPU内部运算齿轮、显示器像素到眼睛；A为绿色对勾，B、C、D为红叉。"
+      },
+      {
+        "concept": "普通显示器与触摸屏边界",
+        "teachingPurpose": "说明复合设备可兼具输入输出，同时防止把题干中的普通显示器擅自扩写为触摸显示器。",
+        "visualElement": "底部边界实验用触摸屏双向箭头表示显示输出与触摸输入，旁边普通显示器仅保留输出箭头，并写未写触摸屏、不能擅自添加触摸功能。"
+      },
+      {
+        "concept": "答案与历史审计",
+        "teachingPurpose": "保留原答案和锁定题面，展示独立核对后确认而非直接照抄。",
+        "visualElement": "最底部夹板依次写原答案A、独立核对A、计分答案A，并明确无歧义、不改题、不改答案。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章具有输入输出定义、鼠标和硬件结构文字与局部示意，但未发现一张图同时覆盖鼠标编码链、接口或驱动、内存缓冲、CPU处理、四选项对照和触摸屏边界；样章插图再发布授权也不够清晰。"
+        },
+        {
+          "sourceUrl": "https://vr.cpu.edu.cn/31/f5/c843a209397/page.htm",
+          "decision": "rejected",
+          "reason": "中国药科大学官方考试说明能确认输入输出设备课程范围，却只有文字目录，没有数据流、实体动作或选项关系图。"
+        },
+        {
+          "sourceUrl": "https://www.usb.org/hid",
+          "decision": "rejected",
+          "reason": "USB-IF规范页能说明HID报告字段语义，但属于技术规范入口，没有面向基础学习者的鼠标到CPU或内存完整板书和四选项分类。"
+        },
+        {
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_getinputreport",
+          "decision": "rejected",
+          "reason": "Microsoft Learn页面可以支持输入报告、缓冲区和解析机制，但内容是Windows特定API文字说明，无法直接复用为跨系统、含角色对照的教学图。"
+        }
+      ],
+      "rejectionSummary": "权威教材、大学官方课程范围、USB-IF规范与Microsoft Learn文档能够分别支撑设备分类和数据报告机制，但没有授权清晰且可直接复用的图同时呈现方向定义、鼠标完整输入链、输入处理存储输出四角色、A至D区别、触摸屏边界和答案审计，因此生成专用板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q007/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q007/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:ea2b8b62dfdddbbe48c99b5fa25ec49bc9aba999645cb464a3f8742121839c12",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q007-teaching.webp",
+    "publishedWebpSha256": "sha256:bd90e7e8b702957729ef4cdb2326bb3fc3dbefcf014bb9c0bdde1ca94e69cafb",
+    "instructionalSummary": "板书以信息相对计算机的方向作为总判据，用输入、处理、存储、输出四角色环先区分设备职责；中央再把人的移动和点击拆成鼠标传感器与按键状态、控制器编码、USB或无线可选接口、驱动解析、内存缓冲、CPU与应用处理，最后分支到显示器和扬声器输出。右侧四张实体卡逐项说明A鼠标输入、B扬声器输出、C中央处理器处理、D普通显示器输出；底部触摸屏双向链保留复合设备边界，答案夹板确认原答案A、独立核对A、计分答案A一致。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变 input.json 的精确题面为单选题“以下属于输入设备的是（ ）。”，选项依次为 A鼠标、B扬声器、C中央处理器、D显示器，sourceAnswer 为 A；仓库 computeInputContentHash 复算得到 sha256:60e9ef4af67390d77dc130b326a01a36bd16fb59e6d629fbcb590a41de622895，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析、封存盲答和本复核文档的 questionNumber 均为 7，目录为 q007；提示词、源图和正式教学图也均使用 q007。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q007-input-device-flow-research，复核者为 reviewer:blind-q007-fresh，角色前缀、身份和值均不同；复核者先通过唯一盲审入口取得题面并以 Intel 与 IBM 技术资料独立确定 A，封存后才读取作者分析、来源目录、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses 完整覆盖 A、B、C、D：A鼠标把位移、点击和滚轮送入计算机，B扬声器把音频结果送给人，C中央处理器执行指令并处理数据，D普通显示器把画面送给人；每项均给出明确结论、信息方向与角色边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "8 组术语均包含 definition、mechanism、boundary 和 relatedConcepts，覆盖输入设备、输出设备、鼠标、中央处理器、内存缓冲区、HID输入报告、设备驱动与接口、主功能分类与复合设备；各术语对主数据方向、接口实现差异和复合设备边界均有明确限定。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条证据的 evidenceId、sourceId、HTTPS URL、位置、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse 和 supportsClaims 均齐全，10/10 摘录哈希复算一致，5 个 sourceId 均存在于来源目录且证据用途落在 allowedEvidenceUses 内。主要答案事实来源 tsinghua-press-computer-basics-second-edition-ch1 已登记为 status=available、mediaType=application/pdf，landingPageUrl 与 artifactUrl 均指向清华大学出版社官方 HTTPS PDF；目录现已保存 artifactSha256=sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9，与作者两次独立下载和复核者本轮再次下载的 1090358 字节文件完全一致。目录 verification 同时记录 HTTP 200、媒体类型、PDF 魔数、页数、版式、核验时间和用途边界；物理第13、17、38页已渲染目视命中摘录。分析内 sourceArtifactPath 与 sourceArtifactSha256 同为 null，符合证据二进制未保存时两者均为空的规则。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社样章直接把鼠标列为常见输入设备并称其为主要输入设备之一，同时把显示器、扬声器列为视频或音频输出设备，把CPU界定为运算器与控制器组成的核心部件；中国药科大学官方考试范围独立列出鼠标器为输入设备、显示器为输出设备。USB-IF和Microsoft Learn原文准确支撑HID字段语义、报告缓冲与解析示例，作者也明确限定其为常见实现而非输入设备定义本身。题库通知只承担 question-provenance，没有越权支撑答案。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "6 项 conceptBindings 均能在板书中找到对应可见结构：输入与输出方向箭头、人的动作到鼠标传感器和按键再到编码与USB或无线传输的流程、驱动和内存缓冲及CPU或应用处理链、输入处理存储输出角色环、A至D实体对照卡、触摸屏双向与普通显示器单向边界、原答案到独立核对再到计分答案的审计夹板。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board 使用 ai-board-v1，提示词、PNG 源图和正式 WebP 均为仓库相对路径且文件存在。PNG 与 WebP 同为 1672×941，实算哈希分别为 sha256:ea2b8b62dfdddbbe48c99b5fa25ec49bc9aba999645cb464a3f8742121839c12 和 sha256:bd90e7e8b702957729ef4cdb2326bb3fc3dbefcf014bb9c0bdde1ca94e69cafb，与作者声明一致；提示词文件实算哈希为 sha256:4fe2a01eb49f656696d8d040df1633a97b67b84166da7d9285736ab01bd253d1。requiredStructures 除 arrows 外还包含 flow、process、structure、comparison、entities、relationships 和 data-relationship 等实质结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 目视内容一致，中文清晰，无乱码。板书以相对计算机的信息主方向区分角色，正确呈现鼠标输入、扬声器和普通显示器输出、CPU处理；鼠标链把USB和无线画成可选分支，并把驱动、缓冲、处理标为教学抽象。底部明确触摸屏显示输出与触控输入可并存，同时注明本题D只写普通显示器，不能擅加触控功能，答案审计保持 A。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "不可变输入 sourceAnswer、作者 originalAnswer、proposedAnswer、gradingAnswer、封存盲答 independentAnswer、A项分析、解释结论、记忆提示、教学板书和本复核 gradingAnswer 均为 A；盲答与作者答案一致，无静默换答、选项错位或答案分歧。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者 answerDecision.status 为 confirmed；correction.required=false，correction.originalAnswer 与 correction.newAnswer 均为 A，reason 为 null 且 evidenceIds 为空，符合原答案无需修正的审计契约。来源目录哈希问题不改变题目计分答案。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和盲答均未发现 HTML 标签、仓库外路径、父目录跳转、密钥、Cookie、内部地址或敏感个人信息；证据 URL 全部使用 HTTPS，教学图无官方徽标、机构 Logo、二维码、水印或危险操作引导。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a41e675d4e4b6874c6d10a9777319105613080f31d395e9c175ed19168a53d28",
+    "independentAnswerContentHash": "sha256:26997d5700f67a8a29aa9f0c7c24b4660090d64af46c9aa5893e0d42f07e3230",
+    "reviewContentHash": "sha256:f37c36828a09e977c855c2e6129425d6505f5bb5db34f933bd45e985aa2c99d5",
+    "reviewedContentHash": "sha256:a41e675d4e4b6874c6d10a9777319105613080f31d395e9c175ed19168a53d28",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T07:15:32.6072497+08:00"
+}

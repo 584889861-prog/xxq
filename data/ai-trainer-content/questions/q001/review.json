@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 1,
+  "inputContentHash": "sha256:775becdb26101098179250e71d9c1ee1e3581b503ac2ec68abcfde8cb43c806b",
+  "authorAgent": "author:root-review-content-contract-q001",
+  "reviewerAgent": "reviewer:q001_blind_20260713",
+  "reviewedContentHash": "sha256:f409ab99ec03daaa76efa17662c4ee8170cc86b87d4b22381aa337eaaf429245",
+  "independentAnswerDocumentHash": "sha256:60ec5b4677734ddfea5e79ac9e3fb498b336b6443913cc0bebc6285aef2beeba",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲审文档均记录同一不可变输入哈希 sha256:775becdb26101098179250e71d9c1ee1e3581b503ac2ec68abcfde8cb43c806b。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲审文档和本复核文档的题号均为 1，对应 q001。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:root-review-content-contract-q001 与复核者身份 reviewer:q001_blind_20260713 不同，且盲审声明确认第一阶段未读取作者分析或获知作者身份。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A、B、C、D 四项均有明确结论和题干判别依据；B 对应真实一致与履约，A、C、D 分别以主动付出、多人协作和岗位责任为核心。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "诚实守信、乐于奉献、精诚团结、爱岗敬业四个术语均给出定义、形成机制、适用边界和关联知识，且概念之间没有互相替代。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "四条证据均具有 evidenceId、已登记 sourceId、官方 HTTPS 地址、PDF 页码、章节标题和短摘录哈希；三份 PDF 的当前下载哈希均与 source catalog 登记值一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "财政部 PDF 第 104 个 PDF 页直接给出诚实守信与爱岗敬业定义；人工智能训练师国家职业技能标准第 7 页确认诚实公正属于职业守则；中国就业网课件第 26 页区分敬业、诚信、奉献与团结，且作者已限制各来源的证明边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "教学图把题干信号、诚与信双通道、四选项边界和信任形成机制分别绑定到分析中的三个教学目的，能够直接服务本题判别。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生成提示词与 PNG 源图均存在；PNG 哈希为 sha256:1ab3c248706760b3db724aa6fefed01c771ab9159af604d24966417b78de84ac，正式 WebP 哈希为 sha256:0d504ae9e1a4f623363f089b9ad15a91044ed3bd77c8ff730cba5af99c34db17，二者均为 1672×941 且画面内容一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "图中单向箭头准确表达题干信号汇入诚与信并得出 B；同时包含层级、双通道流程、四项同尺度比较、实体和关系结构，A、C、D 的红叉明确表示本题不匹配而非品质错误。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存独立答案、作者 proposedAnswer、originalAnswer、gradingAnswer 以及教学图中心结论均为 B，没有答案分歧或静默改答。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者将状态记为 confirmed，correction.required 为 false，原答案和新答案均为 B，未虚构纠错原因或纠错证据。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者文本、提示词和教学图未包含 HTML、仓库外绝对路径、密钥、隐私数据、二维码、水印或不安全 URL；来源链接均使用 HTTPS。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "盲审独立答案、作者答案与原计分答案均为 B，专业定义、选项边界、证据链、教学图语义、资产哈希和安全门禁均通过复核。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-13T23:52:10.236+08:00"
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 8,
+  "inputContentHash": "sha256:6dba9027df00d4a1878553520985e32c8089f4280ce52f5c0fb6d7e8294ccad7",
+  "authorAgent": "author:q008-hardware-software-boundary",
+  "reviewerAgent": "reviewer:codex-blind-q008-exact",
+  "reviewedContentHash": "sha256:40fb931ad1c93025401a8eb9975f2152df321a4db34194d4104ea5f80a7942d3",
+  "independentAnswerDocumentHash": "sha256:39715cb1ebfad390d93f0715ee76c69dad12553f2bdee854ab59367f3bcdf5e8",
+  "independentAnswer": "B",
+  "authorProposedAnswer": "B",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "原始第008题与不可变 input.json 的题型、题干、A至D选项顺序及原答案B一致；使用仓库 computeInputContentHash 复算得到 sha256:6dba9027df00d4a1878553520985e32c8089f4280ce52f5c0fb6d7e8294ccad7，与输入、作者分析和封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "原始输入、不可变输入、作者分析、封存盲答和本复核均为 questionNumber 8，正式目录为 q008；提示词、PNG源图和发布WebP路径也都固定使用 q008。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q008-hardware-software-boundary，复核者为 reviewer:codex-blind-q008-exact，身份和值不同。复核者先仅通过指定盲题命令取得题干、题型和选项，独立检索并固定答案B、high置信度及两项非阻断歧义说明，封存成功后才读取作者分析、原答案、目录、证据和图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses完整且仅覆盖A、B、C、D：A串口按普通物理串行接口归为硬件，B电脑管家按需安装运行的工具程序归为软件，C光驱按光机电实体设备归为硬件，D显示器按物理输出设备归为硬件；每项均说明为何符合或不符合否定式设问。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "9组术语均包含definition、mechanism、boundary和relatedConcepts，覆盖硬件、软件、系统软件与操作系统、电脑管家、系统层次、串口、光驱与设备驱动程序、显示器以及分类方法；尤其明确物理串口与虚拟串口、光驱与驱动程序、显示器与显示驱动的层次边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8条证据均有稳定evidenceId、目录内sourceId、HTTPS URL、页码或网页章节、短摘录、excerptSha256、retrievedAt、usageBoundary、evidenceUse和supportsClaims；8/8短摘哈希复算一致。三份清华大学出版社PDF已从目录登记URL重新下载，实算SHA-256分别为 sha256:377096369ca0f71ee7eedef09dedb730307ff2e65c516e21d7422afb799aa662、sha256:922fe14adecd4e8d1d52e4c4857ceac86e0a0c9a3f125873764805940350ef95、sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9，与source-catalog.json完全一致；两个Microsoft网页实时可访问，题库通知严格限于question-provenance且未伪造原题文件哈希。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "清华大学出版社样章直接给出硬件是物理设备、软件是程序集合及硬件—操作系统—其他软件层次，并分别把主板边缘串口置于硬件语境、把光驱定义为光机电设备、把显示器列为输出设备；Microsoft Support明确称PC Manager为app，中文官网明确要求在Windows PC端下载使用。证据共同支持B唯一不属于硬件，且光驱实体与设备驱动程序软件的边界可由物理设备定义和程序集合定义直接区分。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "7项conceptBindings均能在板书中定位：硬件与软件分叉、硬件—操作系统—应用软件—用户四层栈、A串口连接器与比特传输、C光驱托盘及激光头电机并与驱动程序作不等式、D显示器至像素和眼睛的输出链、右侧A至D映射卡及否定式指向、底部历史答案到独立核对再到计分答案的审计流程。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1，提示词、PNG源图和正式WebP均为受限仓库相对路径且文件存在。两图均为1672×941、sRGB、三通道、无透明层；源PNG实算 sha256:b20ec64f4a6909aae8e3a029242490e7cf1e8efb663ddbdfecd620ecf2514cb2，发布WebP实算 sha256:e4af12e3f2fb2ed60d493897f89ebb923578abf6c3ca48ffa657fe4545df092d，与分析登记一致；提示词实算 sha256:c227f1854bd4d4860aa62b98f62fa76a2f5bc373f84c71f4bbce210d3592ce5b。requiredStructures包含arrows及process、structure、hierarchy、comparison、entities、relationships和data-relationship等多种实质结构。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源PNG与发布WebP已分别按原始分辨率目视，内容一致且无乱码、无选项错位。板书正确呈现硬件物理实体与软件程序指令的上位分类，四层系统栈中的调用关系，串口信号传输、光驱旋转定位读取、显示器向人的输出方向，以及B唯一响应“不属于硬件”。在414像素宽等比缩放复核中，核心判据、层级标签、A/B/C/D映射、B高亮和光驱不等于驱动程序边界仍可辨；图标、箭头和配色层级清楚，没有用品牌标识或装饰图替代教学关系。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原始输入referenceAnswer、不可变输入sourceAnswer、作者originalAnswer、proposedAnswer、gradingAnswer、封存盲答independentAnswer、B项分析、推理结论、记忆口诀、教学板书和本复核gradingAnswer均为B；A、C、D始终标为硬件而非事实错误项，无静默换答或否定式选项反转。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者answerDecision.status为confirmed；correction.required=false，correction.originalAnswer与correction.newAnswer均为B，reason为null且evidenceIds为空，符合历史答案经独立事实核验后无需修正的审计契约。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、证据、提示词、视觉说明和封存盲答均为纯文本或受限仓库相对路径，未发现HTML标签、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址或个人敏感信息；证据URL均为HTTPS，教学图无品牌Logo、水印、二维码或危险操作引导。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "B",
+    "reason": "独立盲答、作者答案、原答案和计分答案一致为B。权威教材与官方产品文档完整支持硬件/软件上位定义及A串口、B电脑管家、C光驱、D显示器的分类；光驱实体与设备驱动程序软件边界明确。证据摘录、来源目录、下载物、输入、作者内容、盲答和两份视觉资产哈希全部吻合，板书层级、流程、箭头、否定式映射和移动端关键可读性均经实际查看，无需修正或裁决。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-13T23:11:49.7738439Z"
+}

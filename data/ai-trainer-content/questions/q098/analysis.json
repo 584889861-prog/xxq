@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 98,
+  "inputContentHash": "sha256:246f890c49950c102b00b4f91971b36407b997ab358ee20c4112e22c66bbfe99",
+  "authorAgent": "author:pilot-q098-conditional-probability",
+  "classification": {
+    "chapter": "机器学习与深度学习",
+    "knowledgePoint": "判别模型与生成模型",
+    "secondaryChapter": "概率模型与学习范式",
+    "difficulty": "中等",
+    "tags": [
+      "条件概率",
+      "联合概率",
+      "判别模型",
+      "生成模型",
+      "监督学习",
+      "缺失正确选项",
+      "疑义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "直接建模 P(Y|X) 通常对应判别模型，但该术语不在选项中。D 与概率表示相矛盾，B 又只是包含生成和判别方法的更宽学习范畴；加之题干缺少变量方向和“直接建模”限定，所以没有可用于唯一判分的现有选项。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "区分建模目标与学习范式：直接学习后验条件概率 P(Y|X) 或输入到标签的决策函数属于判别建模；学习联合分布 P(X,Y) 或 P(X|Y)P(Y) 再经贝叶斯规则预测属于生成建模，而“监督学习”只说明训练数据带标签。",
+    "reasoningSteps": [
+      "先补全题干隐含变量：经典分类语境中的条件概率是给定输入特征 X 后标签 Y 的后验概率 P(Y|X)，不是任意两个事件之间的条件概率。",
+      "判断建模路径：若训练目标直接拟合 P(Y|X)，或直接学习从 X 到 Y 的决策函数，这一路径称为判别模型或判别学习。",
+      "与生成路径对照：生成分类器学习 P(X,Y)，也可分解为 P(X|Y)P(Y)，预测时再用贝叶斯规则得到 P(Y|X)。所以“最后能算出 P(Y|X)”不等于“一定直接建模 P(Y|X)”。",
+      "再区分学习范式：监督学习描述训练样本含有输入与标签，监督分类中既可以使用判别方法，也可以使用朴素贝叶斯等生成方法，因此 B 不能作为“判别模型”的同义词。",
+      "逐项检查后，A、B、C、D 都不是题干所求的精确术语；D 甚至把条件概率误称为非概率表示。正确术语缺项，必须标记疑义并暂停判分。"
+    ],
+    "terminology": [
+      {
+        "term": "条件概率 P(Y|X)",
+        "definition": "在已知输入或事件 X 的条件下，输出或事件 Y 发生的概率；分类中通常解释为给定特征 X 后类别 Y 的后验概率。",
+        "mechanism": "概率判别模型可直接从带标签样本拟合 P(Y|X)；生成模型也可先学习 P(X|Y) 与 P(Y)，再通过贝叶斯规则计算 P(Y|X)。",
+        "boundary": "条件概率是一种概率对象，但“出现条件概率”本身不能单独确定监督、无监督或强化学习范式，也不能说明该条件概率是直接学习还是由联合分布推导。",
+        "relatedConcepts": [
+          "后验概率",
+          "贝叶斯规则",
+          "联合概率",
+          "类条件概率"
+        ]
+      },
+      {
+        "term": "判别模型",
+        "definition": "面向预测边界，直接学习 P(Y|X) 或直接学习从输入 X 到标签 Y 的映射或决策函数的模型。",
+        "mechanism": "训练时优化条件似然、分类损失或间隔等目标，使模型能够根据 X 输出类别概率、得分或标签；逻辑回归是概率判别模型的典型例子。",
+        "boundary": "判别模型不等同于概率模型：逻辑回归直接输出条件概率，而感知机或支持向量机可直接学习决策函数但不天然给出校准概率。判别模型也不等同于全部监督模型。",
+        "relatedConcepts": [
+          "逻辑回归",
+          "决策边界",
+          "条件似然",
+          "分类器"
+        ]
+      },
+      {
+        "term": "生成模型",
+        "definition": "对输入与标签的联合分布 P(X,Y)，或等价的 P(X|Y) 与 P(Y)，进行建模的模型。",
+        "mechanism": "训练得到类先验 P(Y) 和类条件分布 P(X|Y)，预测时通过贝叶斯规则推导 P(Y|X)，再选择后验概率较大的类别。",
+        "boundary": "生成分类器最终也会计算 P(Y|X)，但其关键区别是训练时建模联合分布或数据生成机制，而不是直接只拟合后验。朴素贝叶斯是监督分类中的生成方法。",
+        "relatedConcepts": [
+          "朴素贝叶斯",
+          "高斯判别分析",
+          "类先验",
+          "联合似然"
+        ]
+      },
+      {
+        "term": "联合概率 P(X,Y)",
+        "definition": "输入 X 与标签 Y 同时取相应值的概率分布，可按乘法规则写为 P(X|Y)P(Y) 或 P(Y|X)P(X)。",
+        "mechanism": "生成分类器拟合 P(X|Y) 和 P(Y) 后得到联合分布，并利用贝叶斯规则转换为预测所需的后验 P(Y|X)。",
+        "boundary": "联合概率包含对输入分布的描述，约束通常强于只建模 P(Y|X)；它与条件概率不是互斥概念，而是可由概率恒等式相互联系。",
+        "relatedConcepts": [
+          "边缘概率",
+          "乘法规则",
+          "最大似然",
+          "贝叶斯分类"
+        ]
+      },
+      {
+        "term": "概率模型与非概率模型",
+        "definition": "概率模型显式使用概率分布描述变量及其不确定性；非概率模型可以直接输出规则、分数、边界或确定性映射而不声明概率语义。",
+        "mechanism": "概率模型通过似然、后验或分布参数训练和推断；非概率模型可通过间隔、重构误差或其他目标学习确定性决策。",
+        "boundary": "P(Y|X) 本身就是概率分布，因此用它表示的模型不能仅因“判别”二字被称为非概率模型；不过判别方法这一大类也包含不直接输出概率的决策函数。",
+        "relatedConcepts": [
+          "概率校准",
+          "决策得分",
+          "似然",
+          "不确定性"
+        ]
+      },
+      {
+        "term": "监督学习",
+        "definition": "使用带有目标标签的样本对来学习从输入到输出的预测规律的学习范式。",
+        "mechanism": "训练数据提供 X 与 Y，算法根据预测与标签之间的目标函数调整参数；模型既可采用判别式路径，也可采用生成式路径。",
+        "boundary": "监督学习按数据和任务组织方式分类，判别或生成按模型所拟合的分布或映射分类，两条分类轴不能互相替代。",
+        "relatedConcepts": [
+          "标签",
+          "分类",
+          "回归",
+          "经验风险"
+        ]
+      },
+      {
+        "term": "无监督学习",
+        "definition": "在没有目标标签的训练数据上发现结构、分布、表示或簇的学习范式。",
+        "mechanism": "算法可通过密度估计、聚类、重构或潜变量目标学习数据结构，不依赖题目所隐含的标签后验 P(Y|X)。",
+        "boundary": "无监督模型内部也可能包含条件分布或潜变量条件关系，因此不能只看“条件概率”四个字就认定无监督；关键是变量角色和训练信号。",
+        "relatedConcepts": [
+          "聚类",
+          "密度估计",
+          "表示学习",
+          "潜变量"
+        ]
+      },
+      {
+        "term": "强化学习",
+        "definition": "智能体通过与环境交互，根据状态、动作、奖励和后继状态学习策略以优化长期回报的学习范式。",
+        "mechanism": "智能体依据策略选择动作，环境返回奖励和新状态；随机策略可写成给定状态的动作条件分布 π(a|s)。",
+        "boundary": "强化学习可能使用条件概率策略，但它不因使用条件分布就被定义为“由条件概率表示的模型”；其判别特征是交互、奖励与序列决策。",
+        "relatedConcepts": [
+          "策略",
+          "状态",
+          "动作",
+          "回报"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "强化学习由智能体与环境交互、奖励信号和序列决策来界定。随机策略 π(a|s) 虽可写成条件概率，但“由条件概率表示”不是强化学习模型的定义，也不是题干经典分类语境所求术语。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "partially-correct",
+        "reason": "直接学习 P(Y|X) 的分类模型通常在带标签数据上训练，因此属于监督学习；但监督学习是上位范畴，既包含判别式逻辑回归，也包含生成式朴素贝叶斯，不能把“监督模型”当成“判别模型”的精确同义词。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "无监督学习以无目标标签的数据结构学习为特征，不由 P(Y|X) 这一标签后验来定义。无监督概率模型也可能包含条件分布，所以“条件概率”本身同样不能推出 C。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "条件概率 P(Y|X) 本身具有明确概率语义，把由条件概率表示的模型称为“非概率模型”在概念上相反。判别方法可以包含非概率决策函数，但题干明确说的是条件概率表示，不能据此选择 D。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "贝叶斯规则把 P(X|Y)P(Y) 转换为后验 P(Y|X)",
+      "判别与生成描述建模目标，监督与无监督描述训练信号",
+      "逻辑回归是概率判别模型，朴素贝叶斯是监督生成模型",
+      "判别模型既可输出条件概率，也可只学习决策函数或边界",
+      "能够计算后验不等于训练时直接建模后验",
+      "随机策略 π(a|s) 说明条件分布并非分类范式的唯一标志"
+    ],
+    "commonPitfalls": [
+      "把“监督学习”直接当作“判别模型”，忽略监督分类也可以采用生成模型。",
+      "看到生成模型最终计算 P(Y|X)，就误以为它训练时直接建模 P(Y|X)。",
+      "把“判别模型”误解为“非概率模型”，忽略逻辑回归等概率判别模型。",
+      "忽略条件概率的方向，把 P(Y|X) 与 P(X|Y) 当成同一对象。",
+      "发现正确术语缺项后仍从现有选项中挑一个较接近者，制造错误计分答案。",
+      "只凭“条件概率”判断学习范式，忽略强化学习策略和其他概率模型也可含条件分布。"
+    ],
+    "memoryAid": "直接学后验 P(Y|X) 是判别；先学联合 P(X,Y)，再用贝叶斯得到后验是生成。监督看有没有标签，不等于判别；本题缺少“判别模型”选项。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q098-evidence-01",
+      "sourceId": "mit-15-097-naive-bayes-lecture-2012",
+      "sourceUrl": "https://ocw.mit.edu/courses/15-097-prediction-machine-learning-and-statistics-spring-2012/e7ba1816a11a73a3a9b4a9e68bd00501_MIT15_097S12_lec07.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Generative Model / Discriminative Model comparison table"
+      },
+      "excerpt": "Discriminative Model Directly estimate P(Y = y|X = x)",
+      "excerptSha256": "sha256:f001f1e488a6323a8b2025b2a3ac4ad2d498f9372457cb2f8c35779d3bbd3da2",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T22:57:13.595+08:00",
+      "usageBoundary": "仅使用 MIT OpenCourseWare 第 1 页对照表中的短摘录说明直接估计 P(Y|X) 对应判别模型；不复制整页课件，也不把表格扩大为所有概率模型的完整分类。",
+      "supportsClaims": [
+        "在分类语境中，直接估计 P(Y|X) 对应判别模型。",
+        "题干最可能缺失的精确术语是“判别模型”。"
+      ]
+    },
+    {
+      "evidenceId": "q098-evidence-02",
+      "sourceId": "neurips-ng-jordan-discriminative-generative-2001",
+      "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2001/file/7b7a53e239400a13bd6be6c91c4f6c4e-Paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1 Introduction"
+      },
+      "excerpt": "Generative classifiers learn a model of the joint probability, p(x, y)",
+      "excerptSha256": "sha256:5524f87743b1f9113396ce1de4f52e76aa8528495cbe3d3ce9c9e512183ad38a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T22:57:13.595+08:00",
+      "usageBoundary": "仅引用原始论文第 1 页关于生成分类器建模联合概率的短句，用于与直接后验建模对照；不引用论文实验结论来证明本题答案。",
+      "supportsClaims": [
+        "生成分类器学习输入与标签的联合概率 P(X,Y)。",
+        "生成与判别的差异在建模目标，不在是否属于监督训练这一单一维度。"
+      ]
+    },
+    {
+      "evidenceId": "q098-evidence-03",
+      "sourceId": "neurips-ng-jordan-discriminative-generative-2001",
+      "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2001/file/7b7a53e239400a13bd6be6c91c4f6c4e-Paper.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1 Introduction"
+      },
+      "excerpt": "Discriminative classifiers model the posterior p(y|x) directly",
+      "excerptSha256": "sha256:790fdc029c7ab7e210f71b7b5881ab69af7ebef551b906e442c6667e97bb262a",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T22:57:13.595+08:00",
+      "usageBoundary": "仅引用原始论文第 1 页关于判别分类器直接建模后验的短句，不把“判别”误写成所有方法都必须输出校准概率。",
+      "supportsClaims": [
+        "判别分类器直接建模后验 P(Y|X)。",
+        "原答案 D“非概率模型”不能描述题干给出的条件概率表示。"
+      ]
+    },
+    {
+      "evidenceId": "q098-evidence-04",
+      "sourceId": "scikit-learn-naive-bayes-user-guide",
+      "sourceUrl": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+      "locator": {
+        "kind": "section",
+        "pageNumber": null,
+        "sectionTitle": "1.9. Naive Bayes"
+      },
+      "excerpt": "Naive Bayes methods are a set of supervised learning algorithms based on applying Bayes’ theorem",
+      "excerptSha256": "sha256:7488865b412b9f38a29b9a6336b341d51ce7a62bd65acd005ca355756c778acf",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-13T22:57:13.595+08:00",
+      "usageBoundary": "仅使用 scikit-learn 官方用户指南的短句证明朴素贝叶斯属于监督学习；动态网页不填写伪造二进制哈希，也不把框架实现文档当作原题来源。",
+      "supportsClaims": [
+        "朴素贝叶斯属于监督学习算法。",
+        "监督学习是比判别模型更宽的范畴，不能把 B 当作精确术语。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "直接条件建模",
+        "teachingPurpose": "说明带标签数据可直接进入判别模型并输出 P(Y|X) 或类别。",
+        "visualElement": "数据 (X,Y)→直接学习 P(Y|X)→类别概率/标签的蓝色流程箭头。"
+      },
+      {
+        "concept": "联合分布生成路径",
+        "teachingPurpose": "说明生成模型先学习 P(X|Y) 与 P(Y)，形成 P(X,Y)，再经贝叶斯规则得到 P(Y|X)。",
+        "visualElement": "P(X|Y) 与 P(Y) 合流到 P(X,Y)，再到贝叶斯公式和后验输出的绿色流程。"
+      },
+      {
+        "concept": "学习范式与建模方式是两条分类轴",
+        "teachingPurpose": "解释监督学习可同时包含判别模型和生成模型，避免误选 B。",
+        "visualElement": "监督学习父框下分出判别与生成两个子框的层级树。"
+      },
+      {
+        "concept": "四个选项边界",
+        "teachingPurpose": "逐项说明强化、监督、无监督与非概率模型都不是缺失的精确术语。",
+        "visualElement": "A、B、C、D 四列对照表，突出 B 过宽、D 相反。"
+      },
+      {
+        "concept": "正确术语缺项",
+        "teachingPurpose": "明确本题不能从现有选项中强行判分。",
+        "visualElement": "中央结论框写明“应为判别模型；现有选项缺项；原答案 D 不成立”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://ocw.mit.edu/courses/15-097-prediction-machine-learning-and-statistics-spring-2012/e7ba1816a11a73a3a9b4a9e68bd00501_MIT15_097S12_lec07.pdf",
+          "decision": "rejected",
+          "reason": "第 1 页对照表准确，但主要是两行文字和公式，没有四个选项边界、完整数据流、联合分布分解和缺项结论，直接裁剪会退化为文字课件。"
+        },
+        {
+          "sourceUrl": "https://cs229.stanford.edu/notes_archive/cs229-notes2_old.pdf",
+          "decision": "rejected",
+          "reason": "第 1 页是密集讲义正文，缺少适合刷题的双路径流程、选项比较和箭头结构，不作为最终教学图。"
+        },
+        {
+          "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2001/file/7b7a53e239400a13bd6be6c91c4f6c4e-Paper.pdf",
+          "decision": "rejected",
+          "reason": "原始论文页面适合事实取证但版式面向学术阅读，无法直接承担面向初学者的公式、流程与四选项辨析。"
+        }
+      ],
+      "rejectionSummary": "三份第一方页面都能支持事实，但没有一张图同时呈现 P(Y|X)、P(X,Y)、判别与生成双路径、监督学习的上位关系、A/B/C/D 边界及正确术语缺项，因此规划原创 scientific-educational 板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q098/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q098/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:c33efc9e6dbca0b0dbf47dd07456b3bc48ca8007b655196902e51abc236e753f",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q098-teaching.webp",
+    "publishedWebpSha256": "sha256:0bb3e36975ef3360a7d946b244ca9de76e45c24f19a95d5e88563a9b93857b54",
+    "instructionalSummary": "板书图用两条并行数据流对比直接学习后验的判别模型与先学习联合分布再用贝叶斯推导后验的生成模型，再用监督学习层级树和四选项表说明 B 过宽、D 相反，最终落到正确术语缺项和暂停判分。"
+  },
+  "createdAt": "2026-07-13T22:57:13.595+08:00"
+}

@@ -1,0 +1,37 @@
+Use case: scientific-educational
+Asset type: 16:9 landscape teaching board for a Chinese AI-trainer exam question
+Primary request: create a rigorous hand-drawn classroom chalkboard explaining why the operating system is the program that manages computer hardware and software resources, and why keyboard, mouse and an application system are not the answer.
+
+Scene/backdrop: one continuous realistic dark-green classroom blackboard with subtle chalk dust, straight-on view, no room scene and no poster mockup.
+Style/medium: professional Chinese teacher's chalkboard; crisp white, cyan, yellow, green, purple and red chalk; approximately 80 percent diagrams, devices, layer boxes, queues and directional arrows, 20 percent short labels; readable at a glance.
+Composition/framing: true wide 16:9 landscape with safe margins. Build five connected zones:
+
+1. Top full-width request path. Draw a user icon at far left, several generic application windows next, a guarded gate in the middle, a large operating-system kernel block, then four hardware/resource endpoints. Connect them with meaningful forward and return arrows. Exact labels in order: "用户" -> "应用程序／应用系统" -> "系统调用" -> "操作系统｜资源管理与抽象". Under the application windows show four request bubbles: "创建进程", "申请内存", "打开文件", "读写设备". The system-call gate must visually separate user mode and kernel mode, with exact labels "用户态" above and "内核态" below.
+
+2. Center operating-system resource managers. Inside the large operating-system block draw four distinct manager panels with mechanisms, not just text:
+- "进程／处理器管理" with a ready queue, clock time slices and arrows into a CPU chip labeled "调度与分配CPU".
+- "内存管理" with multiple process pages mapped into RAM blocks and one protected boundary, labeled "分配／回收／保护".
+- "文件管理" with a directory tree and file handles mapped through a file-system layer into a disk, labeled "按名访问／空间组织".
+- "设备与I/O管理" with an I/O request queue, device-driver gears and arrows to keyboard, mouse and monitor, labeled "统一接口／驱动／缓冲".
+Draw the operating system as the coordinator between applications and these resources, never as the CPU itself.
+
+3. Bottom-left one complete example loop. Draw a small application window requesting "读取文件". Show a numbered flow with arrows: "①应用发起请求" -> "②系统调用进入内核" -> "③文件管理定位" -> "④设备驱动读磁盘" -> "⑤数据返回应用". Use an actual file icon, directory tree, driver gears, disk platter and return data blocks. Add a short boundary note: "系统调用是应用请求内核服务的入口".
+
+4. Right-side A/B/C/D mapping cards. Four equal cards with large option letters and object drawings:
+- "A 键盘" with keys and arrow from human hands into computer; mark "输入硬件 ×".
+- "B 鼠标" with movement/click signals into computer; mark "输入硬件 ×".
+- "C 操作系统" with the central manager/kernel diagram; highlight bright green and mark "系统软件 ✓  本题答案".
+- "D 应用系统" with generic office/business application windows above the operating system; mark "解决用户任务 ×" and a callout "使用资源，不统管全机资源".
+Do not depict A or B as software. Do not depict D as hardware. The cross means not selected for this question, not that the object itself is invalid.
+
+5. Bottom audit strip and distinctions. Draw a clipboard with exact text "历史答案 C → 独立核对 C → 计分答案 C" and a green seal "确认｜无需纠错". Beside it draw a three-layer mini-stack with exact labels "应用：提出任务", "操作系统：分配与抽象", "硬件：执行与承载". Add the mnemonic "应用提需求，系统调资源，硬件来执行。"
+
+Teaching constraints:
+- Must visibly include the complete path: user/application -> system call -> operating-system resource managers -> CPU, memory, device and file/storage resources -> result back.
+- Must include process scheduling, memory allocation/protection, file-system mapping, device driver and I/O buffering mechanisms.
+- Distinguish operating system from CPU, from a device driver, and from application systems.
+- Render every listed Chinese phrase verbatim and legibly; no invented paragraphs, garbled characters or duplicate headings.
+- All arrows must encode request, scheduling, device/data or return direction; no decorative arrows.
+- No brand logos, no Windows/Linux/UOS logos, no stock photo, no pure-text poster, no watermark, no QR code, no tiny citations.
+
+Output intent: production-ready educational bitmap for a web answer explanation, readable on a 1080p desktop and understandable when opened full width on a 414x896 mobile screen.

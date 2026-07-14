@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 353,
+  "inputContentHash": "sha256:f800de468bc109487c3f768d49c2f3a4e2dac57cbca9ac4919d00d8fa2213536",
+  "authorAgent": "author:q353_phone_survey_20260714",
+  "reviewerAgent": "reviewer:q353_blind_20260714",
+  "reviewedContentHash": "sha256:a122b5a3adde6e1b34524075dc68e15ca9e3467ceed858c95c51e8d601458563",
+  "independentAnswerDocumentHash": "sha256:c8b8303357527cdd571ed0383a7f2a9ecb0fb4e9648bf4c1a629275ddf93e0a2",
+  "independentAnswer": "AC",
+  "authorProposedAnswer": "AC",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "analysis 与封存盲答的 inputContentHash 均为 sha256:f800de468bc109487c3f768d49c2f3a4e2dac57cbca9ac4919d00d8fa2213536，与本题不可变输入哈希一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "analysis、封存盲答和本复核记录的 questionNumber 均为 353。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:q353_phone_survey_20260714，复核者为 reviewer:q353_blind_20260714，身份前缀、代理标识和职责均分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "optionAnalyses 按 A、B、C、D、E 各覆盖一次：A 与 C 判为正确，B、D、E 判为错误，并逐项说明比较基准或统计边界。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "电话调查、CATI、抽样框、覆盖偏差、样本量、设计效应、无应答、实时录入共 8 个术语均具备定义、机制、边界和非空关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "9 条证据 ID 唯一、URL 均为 HTTPS、定位和使用边界完整，9 个摘录 SHA-256 重算全部一致。题库线索仅以 unverified/question-provenance 使用；四个事实来源均为 available 且允许 answer-fact。两份未入库 PDF 的单题路径和文件哈希保持同时为 null；来源目录中的 Statistics Canada 与国家统计局调查制度 PDF 已重新下载，二进制哈希分别与 sha256:ee016aa1303e94c412a67e824f392a43b9ef04b13c51fc1649d5293cb766b31b、sha256:c80e635d9259a63250faa7a308b1667d3e8aac60a89a0b2c8e05cec3524e24f7 一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "国家统计局直接支持 A 的短时间完成、D 的实时保存和立即生成数据库，并限定 B 为相对入户调查成本较低；四川农业大学直接表述电话调查简便易行，支持 C。Statistics Canada 交叉支持电话相对面访更便宜、相对面访或自填更快，并说明高成本面访反而可能采用更小样本。全国 80000 样本仅用作反驳电话调查必然样本少的实例，未外推为通用规模；覆盖偏差、问卷长度和样本量已明确分离。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "6 组概念绑定分别落到 CATI 数据闭环、邮寄/面访/电话比较矩阵、覆盖偏差因果链、问卷长度与无应答因果链、样本量设计关系及 80000 实例、A 至 E 选项审计；requiredStructures 同时包含流程、过程、比较、实体、关系、数据关系和箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生成提示词、PNG 源图和正式 WebP 均存在。PNG 实际哈希为 sha256:c6e43d77d8f9f227e49d513ce772b0d8ac45cb9a8048618781d71ad455b7d930，WebP 实际哈希为 sha256:274b3c4d24e8ac6545a48d0383134fda00b40a78d217d6b4a9472d02d3752d70，均与登记值一致；两图尺寸同为 1672×941，格式与路径正确。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "源图与正式图均已实看：闭环明确显示实时录入，矩阵把电话成本标为中并写明相对面访较低而非绝对最低，两条因果链把覆盖偏差和问卷过长导致无应答与样本量小分开，样本量由精度、设计效应和预算共同决定，80000 标注为正式电话调查实例，A 至 E 均有可见结论和机制连线，最终答案为 AC。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "originalAnswer、proposedAnswer、gradingAnswer、封存 independentAnswer 和复核 gradingAnswer 均为 AC；选项结论、推理步骤、记忆提示、板书结论和 A 至 E 审计与 AC 一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "答案状态为 confirmed，correction.required=false，originalAnswer 与 newAnswer 均为 AC，correction.reason 为 null、evidenceIds 为空，未发生答案差异，不需要 adjudication。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "结构化文本未发现 HTML、脚本或不安全 URL scheme，外部来源均为 HTTPS；资产仅使用仓库相对路径，无盘符绝对路径、父目录跳转、密钥、Cookie 或内部连接信息。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "AC",
+    "reason": "封存盲答与作者确认答案一致，13 项质量门禁全部通过。A 快捷与 C 方便均有直接且交叉的事实证据；B 已限定为相对面访成本较低而非绝对最低，D 与实时录入和快速形成数据库相反，E 已将样本量设计同抽样框覆盖和问卷长度严格区分，80000 仅作反例而未泛化。证据、来源、视觉语义和两份资产哈希均核验通过，无纠错或裁决需求。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-13T18:35:24.548Z"
+}
