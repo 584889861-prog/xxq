@@ -30,6 +30,9 @@ test('inject-web-boot-loading keeps a single boot placeholder with progress', as
     assert.equal(injectedHtml.match(/class="appBootLoading"/gu)?.length, 1);
     assert.match(injectedHtml, /aria-valuenow="12"/u);
     assert.match(injectedHtml, /class="appBootLoadingProgress">12%<\/div>/u);
+    assert.match(injectedHtml, /class="appBootLoadingMark">AI<\/div>/u);
+    assert.match(injectedHtml, /class="appBootLoadingText">正在加载人工智能题库<\/div>/u);
+    assert.doesNotMatch(injectedHtml, /HCIP/u);
   } finally {
     await rm(temporaryProjectRoot, { force: true, recursive: true });
   }
