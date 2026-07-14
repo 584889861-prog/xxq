@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 24,
+  "inputContentHash": "sha256:d5a61cf83257b55d599a334257b479db2e951a52d33ca34bb8c9b28cfddd1f73",
+  "authorAgent": "author:codex-q024-20260714",
+  "reviewerAgent": "reviewer:codex-q024-blind-review",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "IP地址与网络寻址",
+    "secondaryChapter": "名称、地址与路由",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "IP地址",
+      "网络寻址",
+      "域名解析",
+      "路由",
+      "网络服务"
+    ]
+  },
+  "explanation": {
+    "examPoint": "用“名称找什么、地址在哪里、路由怎么到达”的层级关系识别IP地址的定位作用，并区分域名解析、通信协议和网络服务。",
+    "reasoningSteps": [
+      "先抓住题干的功能词“标识对象的位置”和“指明对象在哪里”。这不是问对象叫什么、通信遵循什么规则或对象能提供什么业务，而是在问网络寻址层面的定位标记。",
+      "在经典网络语义中，名称回答“找什么”，地址回答“在哪里”，路由回答“怎么到达”。因此题干首先锁定“地址”这一类别。",
+      "再把抽象类别映射到选项。IP地址包含网络前缀与接口或主机标识等寻址信息，目的IP地址会被主机和路由器用于查路由表、选择下一跳并把分组送往目标网络或接口。",
+      "网络域名属于名称层。用户输入易记域名后，DNS查询域名与IP地址的映射，得到IP地址，随后才进入IP寻址和路由阶段；所以域名不能在本题口径下替代地址。",
+      "网络协议属于规则层，规定数据格式、地址解释、交互时序和差错处理等“怎样通信”；它可能包含地址字段或定义寻址机制，但协议这一类别本身不是某个对象的位置标记。",
+      "网络服务属于功能层，例如Web、邮件和文件传输，回答系统“提供什么”。同一主机可以在同一IP地址上通过不同端口提供多种服务，因此服务名称不能等同于主机或接口的位置。",
+      "最后核对唯一性：A正面满足“在哪里”；B、C、D分别落在名称、规则、功能三个不同层级，排除后没有第二个合理选项，原答案A可确认。"
+    ],
+    "terminology": [
+      {
+        "term": "地址",
+        "definition": "在本题的网络语义中，地址是用于标识对象在网络拓扑中逻辑位置的标记，使系统能够把数据交付到相应网络、节点或接口。",
+        "mechanism": "发送端把目的地址放入分组；主机和路由器依据地址与前缀匹配路由表，选择下一跳，逐段转发直至到达目的网络或接口。",
+        "boundary": "网络地址不是现实地理坐标，也不必是永久不变的身份。地址可因重新配置、移动接入、DHCP、NAT或多宿主而变化；本题只考逻辑定位作用。",
+        "relatedConcepts": [
+          "逻辑地址",
+          "网络拓扑",
+          "目的地址",
+          "路由表",
+          "下一跳"
+        ]
+      },
+      {
+        "term": "IP地址",
+        "definition": "IP地址是分配给IP网络中接口或相关通信端点的逻辑地址；IPv4通常写成点分十进制，现代寻址使用网络前缀表达其所属地址块。",
+        "mechanism": "IP数据报携带源和目的IP地址。路由器对目的地址做最长前缀匹配，选择出接口或下一跳；到达本地链路后还需把下一跳IP解析为链路层地址。",
+        "boundary": "不能把IP地址简单等同于一台物理计算机的永久身份证。主机可有多个接口和多个地址，多个主机也可能经NAT共享公网地址；地址的直接作用仍是逻辑寻址。",
+        "relatedConcepts": [
+          "IPv4",
+          "IPv6",
+          "网络前缀",
+          "主机标识",
+          "最长前缀匹配",
+          "NAT"
+        ]
+      },
+      {
+        "term": "域名与DNS",
+        "definition": "域名是便于人识别和组织的层次化名称；DNS是保存并查询名称与地址等资源记录映射关系的分布式命名系统。",
+        "mechanism": "应用提交域名，解析器依次查询缓存或DNS服务器，取得A、AAAA等记录中的IP地址，应用再用该地址建立连接并进行IP寻址。",
+        "boundary": "域名不是目的IP地址本身；同一域名可映射多个地址，一个地址也可承载多个域名。DNS还保存邮件、别名等记录，因此DNS也不只是单一的地址表。",
+        "relatedConcepts": [
+          "名称解析",
+          "A记录",
+          "AAAA记录",
+          "递归解析",
+          "缓存",
+          "TTL"
+        ]
+      },
+      {
+        "term": "网络协议",
+        "definition": "网络协议是通信双方为相互识别和正确交换数据而共同遵循的格式、语义、时序与处理规则。",
+        "mechanism": "协议规定报文头部字段、地址如何解释、何时发送或确认、遇到差错怎样处理，使不同设备能够互操作。",
+        "boundary": "协议可以定义和携带地址，但“网络协议”是规则集合，不是某一对象的位置标记。把IP协议与IP地址混为一谈，会把规则层和地址字段混成同一概念。",
+        "relatedConcepts": [
+          "TCP/IP",
+          "报文格式",
+          "通信时序",
+          "互操作性",
+          "封装"
+        ]
+      },
+      {
+        "term": "网络服务",
+        "definition": "网络服务是计算机或系统通过网络向用户或其他程序提供的能力，例如网页访问、电子邮件、文件传输和名称解析。",
+        "mechanism": "服务程序在主机上监听约定端口，客户端使用目的IP地址定位主机或接口，再用传输层端口把数据交给相应服务进程。",
+        "boundary": "服务回答“提供什么功能”，地址回答“数据送到哪里”。一台主机可以同时提供多个服务，同一服务也可部署在多个IP地址上，二者不是一一对应。",
+        "relatedConcepts": [
+          "Web服务",
+          "电子邮件",
+          "文件传输",
+          "端口号",
+          "客户端与服务器"
+        ]
+      },
+      {
+        "term": "路由",
+        "definition": "路由是根据目的网络地址选择数据从当前节点到目标方向所经过的下一跳或路径的过程。",
+        "mechanism": "路由协议或管理配置形成路由表，转发平面对目的IP地址执行前缀匹配，选择出接口和下一跳，多个路由器依次执行直至抵达目标。",
+        "boundary": "路由是到达方法，不是地址本身。地址提供查表依据，路由表给出转发决策；同一目的地址的实际路径可能因策略或拓扑变化而改变。",
+        "relatedConcepts": [
+          "路由表",
+          "下一跳",
+          "转发",
+          "静态路由",
+          "动态路由"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "IP地址属于网络地址。目的IP地址标识分组应被交付到的逻辑网络位置，主机和路由器据此查询路由表并逐跳转发，直接对应题干“指明对象在哪里”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "网络域名属于名称层，主要为人和应用提供可读名称。DNS需要先把域名解析为IP地址，随后IP地址才参与寻址和路由；所以域名回答“找什么或叫什么”，不直接承担本题所述地址角色。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "网络协议是一组通信规则，规定数据格式、含义、顺序和处理方法。协议可能定义地址字段，但“协议”这一类别回答“怎样通信”，不是用于标识某个对象位置的具体标记符。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "网络服务是通过网络提供的功能，例如Web、邮件和文件传输。服务通常由IP地址加端口定位到进程，同一IP可承载多个服务，因此服务名称不能代替对象的位置地址。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "名称、地址与路由分别回答什么、在哪里和怎么到达",
+      "IPv4地址的网络前缀与接口或主机标识",
+      "目的IP地址与路由表最长前缀匹配",
+      "DNS把域名解析为A或AAAA记录中的IP地址",
+      "ARP或邻居发现把下一跳IP地址映射到链路层地址",
+      "IP协议与IP地址属于规则体系和地址字段两个不同层级",
+      "网络服务通过IP地址与传输层端口共同定位",
+      "逻辑网络位置不等于现实地理位置",
+      "多宿主、动态地址和NAT会弱化地址作为永久身份的含义",
+      "路由是路径选择，转发是按当前决策把分组送往下一跳"
+    ],
+    "commonPitfalls": [
+      "看到域名也能让用户找到网站，就把域名当成地址。实际过程是先由DNS把名称解析为IP地址，再使用IP地址寻址。",
+      "因为IP全称中含有“协议”，就把IP地址和IP协议视为同一概念。前者是协议报文中的地址值，后者是规则和处理机制。",
+      "把题干“位置”理解成GPS经纬度或现实门牌。网络地址描述的是拓扑或路由意义上的逻辑位置。",
+      "把网络服务名当成位置。Web、邮件、文件传输说明提供什么功能，真正交付还需地址和端口。",
+      "认为一个IP地址永久且唯一对应一台物理主机。多网卡、虚拟机、负载均衡、动态地址和NAT都可能打破这种简单一一对应。",
+      "把路由和地址混为一谈。地址提供目的标记，路由决定下一步往哪里转发。",
+      "照搬旧教材的IPv4有类地址划分作为现代网络唯一模型。现代网络主要使用CIDR前缀，但这不影响本题关于地址定位作用的判断。"
+    ],
+    "memoryAid": "记住五个问句：域名回答“叫什么或找什么”，IP地址回答“在哪里”，路由回答“怎么走”，协议回答“怎么通信”，服务回答“提供什么”。口诀是“名找谁，址在哪，路怎么走；协议定规则，服务给功能”。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q024-evidence-01",
+      "sourceId": "ietf-rfc791-internet-protocol",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc791.txt",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 7,
+        "sectionTitle": "2.3 Function Description - Addressing"
+      },
+      "excerpt": "A name indicates what we seek. An address indicates where it is. A route indicates how to get there. The internet protocol deals primarily with addresses.",
+      "excerptSha256": "sha256:6faee3dc5c9991d46e65e9e240df905fe762ec5bc2893e81206d285aa7a760e2",
+      "sourceArtifactSha256": "sha256:6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
+      "localRelativePath": "data/ai-trainer-content/questions/q024/evidence/rfc791.txt",
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "usageBoundary": "用于直接建立名称、地址、路由三分法并核对题干措辞；RFC 791的后续有类IPv4地址格式属于历史规范，不据此否定现代CIDR、IPv6或地址动态变化。",
+      "supportsClaims": [
+        "地址回答对象在哪里。",
+        "名称回答寻找什么，不能直接替代地址。",
+        "路由回答如何到达，与地址是不同层级。",
+        "IP协议主要处理网络地址。"
+      ]
+    },
+    {
+      "evidenceId": "q024-evidence-02",
+      "sourceId": "ietf-rfc2101-ipv4-address-behavior",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc2101.txt",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "Definitions of identifier and locator"
+      },
+      "excerpt": "a \"locator\" is a bit string which is used to identify where a particular packet must be delivered, i.e. it serves to locate the place in the Internet topology where the destination host is attached. Traditionally, the destination IPv4 address in every packet is used for this.",
+      "excerptSha256": "sha256:a0c7f9f724a034f7acf0420f25177843d77c78b6911fe32f47d7ddf69fcd5fa6",
+      "sourceArtifactSha256": "sha256:51c019fefddc906ab86f10f967795db565772b4e97e611f9a069ec608301f5cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q024/evidence/rfc2101.txt",
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "usageBoundary": "用于把位置限定为Internet拓扑中的逻辑交付位置，并说明目的IPv4地址传统上充当定位符；该定义带有文档语境限定，不把IP地址宣称为永久身份或地理坐标。",
+      "supportsClaims": [
+        "定位符标识分组应被交付到网络拓扑中的何处。",
+        "目的IPv4地址传统上承担定位符角色。",
+        "IP路由协议把IPv4地址解释为定位符并构造路由表。"
+      ]
+    },
+    {
+      "evidenceId": "q024-evidence-03",
+      "sourceId": "tup-digital-literacy-skills-preview-107252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107252-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 15,
+        "sectionTitle": "3.2.9 IP地址"
+      },
+      "excerpt": "在计算机网络中用IP地址来标识网络中唯一的一台主机，也就是每台计算机可以使用一个独立的IP地址。IP地址=网络号+主机号。",
+      "excerptSha256": "sha256:890f0dacdb98fef6c2edf3c452229a63bc3f5f1c9ebaf044564ac97c06045e24",
+      "sourceArtifactSha256": "sha256:afb3ba45b9432014c5de7099197006329317eceb4db685dd585acecf0c9dc3cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q024/evidence/tup-digital-literacy-ch3.pdf",
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "usageBoundary": "用于核对基础教材中IP地址标识主机以及网络号加主机号的教学口径；现代实践中地址通常绑定接口，且多宿主、动态分配、虚拟化和NAT会打破一机一地址的简单表述。",
+      "supportsClaims": [
+        "IP地址在计算机网络中承担主机或接口的逻辑标识作用。",
+        "IPv4地址可从网络部分和主机或接口部分理解。",
+        "A项属于题干要求的地址类别。"
+      ]
+    },
+    {
+      "evidenceId": "q024-evidence-04",
+      "sourceId": "tup-digital-literacy-skills-preview-107252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107252-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 17,
+        "sectionTitle": "3.2.9 域名系统"
+      },
+      "excerpt": "将IP地址和域名关联起来，只需记住域名就可以了，但是计算机只能识别IP地址并通过IP地址定位，所以需要进行域名解析，对域名和IP地址进行相互转换。",
+      "excerptSha256": "sha256:97e79df37eb95795eaec4f4a9cd0d7f072efc9555dda37085c3636f31829aed8",
+      "sourceArtifactSha256": "sha256:afb3ba45b9432014c5de7099197006329317eceb4db685dd585acecf0c9dc3cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q024/evidence/tup-digital-literacy-ch3.pdf",
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "usageBoundary": "用于区分域名和IP地址并说明DNS解析先于IP寻址；不把教材的“计算机只能识别IP地址”扩展为否认链路层地址、端口、名称缓存或其他标识机制。",
+      "supportsClaims": [
+        "域名是便于记忆的名称，需要解析为IP地址。",
+        "IP地址而非域名直接参与本题所述网络定位。",
+        "B项属于名称层而非地址层。"
+      ]
+    },
+    {
+      "evidenceId": "q024-evidence-05",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "1.3.1 网络协议"
+      },
+      "excerpt": "网络协议。是为了实现计算机之间、网络之间相互识别并正确进行通信而制定的一组标准和规则。",
+      "excerptSha256": "sha256:de3606e3a19f1ac6edf3ebd850f352ea0e4bc1c9dc196f6838ebe9e8b9ec92dc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "usageBoundary": "用于定义网络协议是标准和规则并排除C；只引用出版社公开样章的必要短句，不把该概括替代任一具体协议的正式标准全文。",
+      "supportsClaims": [
+        "网络协议是一组用于正确通信的标准和规则。",
+        "协议回答怎样通信，不是某个对象的位置标记。",
+        "C项与题干所问层级不同。"
+      ]
+    },
+    {
+      "evidenceId": "q024-evidence-06",
+      "sourceId": "tup-digital-literacy-skills-preview-107252",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107252-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 16,
+        "sectionTitle": "3.2.9 端口与网络服务"
+      },
+      "excerpt": "一台计算机可以同时提供多种网络服务，如Web服务、FTP文件传输服务、SMTP邮箱服务等。",
+      "excerptSha256": "sha256:6f6ad8c953f2be6d9a527223a2d69b5afd46705fd27a0ac1266a2b2b8236901b",
+      "sourceArtifactSha256": "sha256:afb3ba45b9432014c5de7099197006329317eceb4db685dd585acecf0c9dc3cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q024/evidence/tup-digital-literacy-ch3.pdf",
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "usageBoundary": "用于说明网络服务是主机提供的功能且同一主机可提供多种服务；不把Web、FTP、SMTP三个例子视为网络服务的穷尽清单。",
+      "supportsClaims": [
+        "网络服务描述系统提供的功能。",
+        "同一计算机或IP地址可以承载多个网络服务。",
+        "D项不是用于标识对象位置的地址。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "名称、地址与路由三分法",
+        "teachingPurpose": "把题干的抽象“位置”拆成找什么、在哪里和怎么到达三个不同问题，建立选A的第一层判断。",
+        "visualElement": "左侧纵向三个粉笔框分别画域名名称、带192.0.2.8地址牌的目标主机、由四个路由器组成的逐跳路径；绿色查路由表折线从地址框直接落到中部路由表外框，橙色逐跳转发折线从路由框直接落到R1至R2链。"
+      },
+      {
+        "concept": "DNS到IP寻址流程",
+        "teachingPurpose": "说明域名只是入口名称，必须先解析为IP地址，随后地址才进入路由查表和分组转发。",
+        "visualElement": "中上部用浏览器、DNS服务器、192.0.2.8地址牌、路由表、R1与R2、目标服务器六个可辨实体和编号箭头形成连续流程。"
+      },
+      {
+        "concept": "IP地址结构",
+        "teachingPurpose": "让学习者理解IP地址为何能提供网络层级与接口或主机层级的逻辑定位信息。",
+        "visualElement": "中下部青绿色长框写出IP地址等于网络前缀加接口或主机标识，并与上方路由表中的192.0.2.0/24前缀呼应。"
+      },
+      {
+        "concept": "地址驱动逐跳转发",
+        "teachingPurpose": "把地址从静态名词转化成路由器查表和选择下一跳的实际机制。",
+        "visualElement": "路由表含目的网络与下一跳列，数据包经橙色箭头从R1到R2再到目标主机，蓝色回线从目标返回浏览器。"
+      },
+      {
+        "concept": "A至D选项区别",
+        "teachingPurpose": "同屏区分地址、名称、规则和功能，避免因四个词都与网络有关而混选。",
+        "visualElement": "右侧四个选项框中A用青绿色对勾和地址服务器突出，B配域名，C配格式时序规则齿轮，D配Web、邮件和文件服务窗口；B至D标橙红叉。"
+      },
+      {
+        "concept": "逻辑位置边界",
+        "teachingPurpose": "防止把IP定位误解成现实地理坐标或不可变化的永久身份。",
+        "visualElement": "底部左侧画拓扑定位图钉，旁边用地球加红叉表示IP地址不是地理坐标，并写地址可能随接入位置或配置改变。"
+      },
+      {
+        "concept": "分层记忆",
+        "teachingPurpose": "用短句长期记忆名称、地址、路由、协议和服务的不同问题。",
+        "visualElement": "底部中间画域名到IP地址再分叉到寻址和路由，齿轮旁写协议规定怎么通信、服务说明提供什么功能，右下灯泡写名找谁、址在哪、路怎么走。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107252-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章物理第15页有IP地址结构图，第17至18页有DNS解析和数据传输图，是本题核心教材证据；但定义、域名解析、路由过程和服务边界分散在多页，且第15页把路由器作用写成寻找地理位置，不适合原样裁切发布。"
+        },
+        {
+          "sourceUrl": "https://www.rfc-editor.org/rfc/rfc791.html",
+          "decision": "rejected",
+          "reason": "RFC 791网页与纯文本准确给出名称、地址、路由三分法，是最直接的事实证据，但页面是连续规范文本，没有DNS实体、路由查表流程、A至D选项对比和移动端适合的专题构图。"
+        },
+        {
+          "sourceUrl": "https://www.rfc-editor.org/rfc/rfc2101.html",
+          "decision": "rejected",
+          "reason": "RFC 2101可严格说明IPv4地址作为Internet拓扑定位符及路由表依据，但同样是文本规范，没有课堂关系图，也没有域名、协议、服务三类干扰项的视觉边界。"
+        }
+      ],
+      "rejectionSummary": "已核验RFC Editor规范和清华大学出版社公开教材样章；现有权威图分别只覆盖IP地址分类、DNS解析或ARP流程，无法在一张16:9图中同时呈现名称—地址—路由三分法、DNS到IP到路由的连续过程、A至D选项边界以及逻辑位置非地理位置的限制。因而使用基于权威事实生成并逐字逐箭头目视复核的专题板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q024/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q024/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:97e987ff8bc23f201bde72180ea1f847ef2723d7b742c9be9e263f3ebe0cb829",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q024-teaching.webp",
+    "publishedWebpSha256": "sha256:99242ac32c425740ac2e8ba2ccc828554db543912d625d2ea55a2a274cd4a8a1",
+    "instructionalSummary": "16:9粉笔板书以名称、地址、路由三分法为左侧结构，用浏览器、DNS服务器、IP地址牌、路由表、R1与R2和目标服务器实体展示域名经DNS解析得到IP地址、再查路由表逐跳转发的完整过程，并以响应回线闭环；绿色查路由表概念箭头已从地址框直接落到路由表实体，橙色逐跳转发概念箭头已从路由框直接落到R1至R2逐跳链，顶部指向A的答案箭头独立保留；右侧把A的IP地址定位标记与B域名、C通信规则、D网络服务同屏对比；底部补充IP地址的网络前缀与接口或主机标识结构、逻辑位置非地理坐标边界及记忆口诀。源PNG和发布WebP均为1672×941，已按原始分辨率目视检查中文、箭头端点、路由前缀、选项结论、返回方向和边界说明，无裁切，不是纯文字海报。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "临时只读输入、作者分析和封存盲答均登记同一 inputContentHash：sha256:d5a61cf83257b55d599a334257b479db2e951a52d33ca34bb8c9b28cfddd1f73；analysis 阶段校验未发现输入漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、三份本地证据、视觉文件名和本复核均对应第 24 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:codex-q024-20260714，复核者为 reviewer:codex-q024-blind-review，身份和职责分离；盲答 A 已在读取原答案、作者分析、证据和教学图之前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 至 D：A 是参与网络寻址和路由的IP地址，B是需经DNS解析的名称，C是通信格式、语义与时序规则，D是系统提供的功能；四项层级和排除依据完整。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "地址、IP地址、域名与DNS、网络协议、网络服务、路由六个术语均包含定义、机制、边界和关联概念；重点保留逻辑拓扑位置不等于地理坐标、IP地址不等于永久身份以及地址和路由不是同一概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "6 条证据均有稳定 evidenceId、HTTPS地址、页码或章节、短摘录、获取时间、用途边界和支持结论。RFC 791、RFC 2101及清华教材样章三份本地原件实算SHA-256分别为 sha256:6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265、sha256:51c019fefddc906ab86f10f967795db565772b4e97e611f9a069ec608301f5cc、sha256:afb3ba45b9432014c5de7099197006329317eceb4db685dd585acecf0c9dc3cc，与证据和来源目录一致；全部 sourceId 为 available 且允许 answer-fact。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "RFC 791第7页直接区分名称找什么、地址在哪里、路由如何到达；RFC 2101第2页把定位符限定为Internet拓扑中的交付位置，并说明目的IPv4地址传统上承担此角色。清华教材物理第15至17页确认IP地址标识主机、域名需先解析为IP地址以及同一计算机可提供多个服务；另一部教材物理第9页定义协议为通信标准和规则。6条摘录逐字复核且excerptSha256全部匹配，足以唯一支持A并排除B、C、D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "返工板书用域名框、IP地址牌、路由表、R1与R2、目标主机、协议齿轮、Web与邮件服务等实体绑定名称、地址、路由、规则和功能，并以DNS解析、查路由表、逐跳转发和响应返回构成完整过程，不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "返工后的源PNG和发布WebP均为1672×941。实算源图哈希 sha256:97e987ff8bc23f201bde72180ea1f847ef2723d7b742c9be9e263f3ebe0cb829，发布图哈希 sha256:99242ac32c425740ac2e8ba2ccc828554db543912d625d2ea55a2a274cd4a8a1，均与analysis登记一致；正式prompt-v1哈希为 sha256:02fc704c72b88b77811dfe60ce066aa84eebd7fc7386e2c98bdc96fc6e2b16d8，路径均为受限相对路径。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "全部关键箭头已按原始分辨率复核：浏览器依次指向DNS、IP地址、路由表、R1、R2和目标主机；蓝色响应线从目标侧经R2返回浏览器；绿色查路由表折线从地址框明确落到路由表外框；橙色逐跳转发折线从路由框明确上接R1至R2链；顶部绿色答案箭头独立指向A。底部用拓扑图钉和带叉地球明确说明IP地址表示逻辑拓扑位置而非地理坐标，且地址可随接入或配置改变。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案A、作者proposedAnswer A、作者gradingAnswer A、封存独立答案A和本复核gradingAnswer A完全一致，answerComparison为agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "最终答案未改变；correction.required为false，originalAnswer与newAnswer均为A，原因和证据ID为空，符合未纠错审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者产物与复核文本未发现HTML、绝对路径、父目录跳转、明文HTTP、密钥、Cookie、内部地址或敏感身份信息；证据及视觉路径均限制在本题仓库目录。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8373fcc9ca8e6e682a513d7e2d8352c3fafcb37b9da95c88b53cd21bd7f2999c",
+    "independentAnswerContentHash": "sha256:77bf0940f6825146dd4bb889d6fc4b6b44433620bb81eddd76a291b5c1d49051",
+    "reviewContentHash": "sha256:f50492480c6d2177b0a283379ed27b7091ebfd2f5a5309cdf143cd6a1848d560",
+    "reviewedContentHash": "sha256:8373fcc9ca8e6e682a513d7e2d8352c3fafcb37b9da95c88b53cd21bd7f2999c",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T15:53:27.545+08:00"
+}

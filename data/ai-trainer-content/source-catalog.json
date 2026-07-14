@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-14T13:35:19.000+08:00",
+  "generatedAt": "2026-07-14T14:33:56.000+08:00",
   "sources": [
     {
       "sourceId": "shenzhen-2026-theory-question-bank-500",
@@ -3619,6 +3619,181 @@
         "method": "从西安交通大学继续教育学院HTTPS地址下载6960344字节PDF并计算SHA-256，使用Poppler核对539页、A4、PDF 1.5、未加密且无JavaScript，以144 DPI渲染物理第188页并目视核对教学重点第4和第5项。",
         "checkedAt": "2026-07-14T13:35:19.000+08:00",
         "reason": "下载文件、在线文本层和页面渲染一致；定位页清楚把题目A、B、C对应表述列入计算机特点，并将容量、主频等另列为性能指标，适合支撑层级区别。"
+      }
+    },
+    {
+      "sourceId": "ietf-rfc791-internet-protocol",
+      "title": "RFC 791: Internet Protocol",
+      "publisher": "RFC Editor；DARPA Internet Program Protocol Specification",
+      "sourceType": "official-standards-document",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.rfc-editor.org/info/rfc791",
+      "artifactUrl": "https://www.rfc-editor.org/rfc/rfc791.txt",
+      "publicationDate": "1981-09-01",
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "mediaType": "text/plain",
+      "artifactSha256": "sha256:6cfb387fcecfc1b72f2f69343c5b6951b5d263d708162e2b5c66ab8f394f6265",
+      "localRelativePath": "data/ai-trainer-content/questions/q024/evidence/rfc791.txt",
+      "contentScope": "RFC 791 的2.3节 Addressing；文本版第7页明确区分名称、地址和路由：名称说明寻找什么，地址说明对象在哪里，路由说明如何到达；随后说明Internet地址由网络号和本地地址部分组成。",
+      "questionBankRelationship": "用于第024题直接核对题干“标识对象在哪里”的经典网络寻址定义，并说明IP协议主要处理地址；不是当前500题原题、答案表或现代IP地址语义的全部规范。",
+      "authorizationOrUseBoundary": "仅引用RFC Editor公开的稳定题录和纯文本规范、准确章节、页码及必要短摘录；RFC 791描述历史IPv4分类寻址，现代CIDR、NAT、多宿主和移动场景需另行判断，不把网络地址解释成现实地理坐标。",
+      "verification": {
+        "method": "从RFC Editor HTTPS地址下载94892字节纯文本规范并计算SHA-256，核对第612至630行、第7页页码标记及2.3节Addressing原文。",
+        "checkedAt": "2026-07-14T14:33:56.000+08:00",
+        "reason": "下载文件与RFC Editor网页展示一致，原文逐字给出名称、地址、路由三分法，能够直接支持题干的定义和A项判断。"
+      }
+    },
+    {
+      "sourceId": "ietf-rfc2101-ipv4-address-behavior",
+      "title": "RFC 2101: IPv4 Address Behaviour Today",
+      "publisher": "RFC Editor；Internet Engineering Task Force",
+      "sourceType": "official-technical-document",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.rfc-editor.org/info/rfc2101",
+      "artifactUrl": "https://www.rfc-editor.org/rfc/rfc2101.txt",
+      "publicationDate": "1997-02-01",
+      "retrievedAt": "2026-07-14T14:33:56.000+08:00",
+      "mediaType": "text/plain",
+      "artifactSha256": "sha256:51c019fefddc906ab86f10f967795db565772b4e97e611f9a069ec608301f5cc",
+      "localRelativePath": "data/ai-trainer-content/questions/q024/evidence/rfc2101.txt",
+      "contentScope": "RFC 2101第2页给出locator的限定定义：它标识分组应被交付到Internet拓扑中的何处，传统上由每个分组的目的IPv4地址承担；路由协议把IPv4地址解释为定位符并据此构造路由表。",
+      "questionBankRelationship": "用于第024题把“位置”严格界定为网络拓扑中的逻辑附着位置，并把IPv4目的地址与路由表联系起来；不是现实地理定位规范，也不声称IP地址始终同时提供稳定身份。",
+      "authorizationOrUseBoundary": "仅引用RFC Editor公开纯文本文件、准确页码和必要短摘录；该RFC为Informational文档，locator定义带有“for the purposes of this document”限定，应用于现代叠加网络、移动性或标识符/定位符分离架构时需保留语境。",
+      "verification": {
+        "method": "从RFC Editor HTTPS地址下载31407字节纯文本并计算SHA-256，核对第99至110行、第2页页码标记及locator、destination IPv4 address和routing tables的连续原文。",
+        "checkedAt": "2026-07-14T14:33:56.000+08:00",
+        "reason": "下载文件与RFC Editor页面一致，连续原文明确把目的IPv4地址作为网络拓扑定位符并说明路由协议如何使用它，直接补强A项的机制解释。"
+      }
+    },
+    {
+      "sourceId": "cnnic-registration-system-company-network-2022",
+      "title": "注册服务体系说明",
+      "publisher": "中国互联网络信息中心",
+      "sourceType": "official-institution-service-page",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.cnnic.cn/n4/2022/0722/c77-247.html",
+      "artifactUrl": null,
+      "publicationDate": "2022-07-22",
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "CNNIC公开的“.公司”和“.网络”注册服务体系说明；页面直接说明中国互联网络信息中心由国家主管部门批准组建，是行使国家互联网络信息中心职责的管理和服务机构，并列出其顶级域注册管理角色。",
+      "questionBankRelationship": "用于第025题直接核对题干关键句与机构全称，确认B中国互联网络信息中心；页面不是当前500题原始文件或官方逐题答案表，也不穷尽CNNIC全部现行职责。",
+      "authorizationOrUseBoundary": "仅引用CNNIC公开HTTPS页面的机构名称、组建性质、职责表述和必要短摘录；页面具体聚焦“.公司”和“.网络”注册体系，不把其中域名业务说明扩大为CNNIC全部业务，也不据此推定当前题库来源。",
+      "verification": {
+        "method": "直接访问CNNIC主站HTTPS规范化地址，核对HTTP 200、页面标题、发布日期、发布来源及正文关于组建性质和行使国家互联网络信息中心职责的连续原文。",
+        "checkedAt": "2026-07-14T14:46:35+08:00",
+        "reason": "CNNIC自有页面与题干使用同一机构描述，能够直接识别B，而非仅凭选项名称相似推断。"
+      }
+    },
+    {
+      "sourceId": "miit-internet-domain-name-measures-2017",
+      "title": "互联网域名管理办法",
+      "publisher": "中华人民共和国工业和信息化部",
+      "sourceType": "official-regulation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2017/art_90cdc40c53b24a8f95af4fc50cbca159.html",
+      "artifactUrl": null,
+      "publicationDate": "2017-08-24",
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "工业和信息化部令第43号全文；第三条规定工信部对全国域名服务实施监督管理，第二十五条规定注册管理机构通过许可的注册服务机构开展服务，第五十五条分别定义域名注册管理机构与域名注册服务机构。",
+      "questionBankRelationship": "用于第025题建立监管机关、注册管理机构和面向用户的注册服务机构三层边界，避免把CNNIC、万网等服务机构品牌和工信部混为同一角色；不用于推断题库出处。",
+      "authorizationOrUseBoundary": "仅引用工信部公开现行规章页的条文编号、法定角色定义和必要短摘录；本题只借域名业务展示机构层级，不声称CNNIC的全部职责都由该规章定义，也不把商业品牌的历史或现状写成规章原文。",
+      "verification": {
+        "method": "直接访问工信部政策法规司公开全文页，核对令号、施行时间以及第三条、第二十五条、第四十四条和第五十五条的连续原文。",
+        "checkedAt": "2026-07-14T14:46:35+08:00",
+        "reason": "现行规章清楚区分监督管理、顶级域运行管理和受理注册申请三类职责，能够支撑选项层级辨析。"
+      }
+    },
+    {
+      "sourceId": "cnnic-cn-registration-service-organizations-2026",
+      "title": ".CN域名注册服务机构",
+      "publisher": "中国互联网络信息中心",
+      "sourceType": "official-registry-directory",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.cnnic.cn/n4/2022/0916/c174-10601.html",
+      "artifactUrl": null,
+      "publicationDate": "2026-03-31",
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "CNNIC公布的.CN域名注册服务机构名录；页面将阿里云计算有限公司（万网）列在注册服务机构名单中，并列出其他依法提供注册服务的商业机构。",
+      "questionBankRelationship": "用于第025题把A中国万网定位在域名注册服务层而非行使国家互联网络信息中心职责的机构层，并说明CNNIC与商业注册服务机构不可互换；不据此给C中国频道建立未经官方页面明示的当前品牌映射。",
+      "authorizationOrUseBoundary": "仅引用CNNIC公开目录中的栏目名称、万网条目和必要短摘录；名单会随许可状态更新，检索时间后的状态需重新核验，不把历史商业名称等同当前法人名称。",
+      "verification": {
+        "method": "直接访问CNNIC公开.CN注册服务机构目录，核对页面更新时间、国内注册服务机构栏目以及阿里云计算有限公司（万网）条目的名称、服务联系信息和公司网址。",
+        "checkedAt": "2026-07-14T14:46:35+08:00",
+        "reason": "CNNIC自己的当前名录把万网放在注册服务机构层，直接排除A作为题干所指国家职责机构的可能。"
+      }
+    },
+    {
+      "sourceId": "apnic-national-internet-registries",
+      "title": "National Internet Registries (NIRs)",
+      "publisher": "Asia Pacific Network Information Centre",
+      "sourceType": "official-regional-internet-registry-page",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.apnic.net/about-apnic/organization/apnic-region/national-internet-registries/",
+      "artifactUrl": null,
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T14:46:35+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "APNIC官方NIR说明页；页面将APNIC定义为亚太地区区域互联网注册管理机构（RIR），把CNNIC列为服务中国的国家级互联网注册管理机构（NIR），并明确NIR不是由APNIC运行的独立实体。",
+      "questionBankRelationship": "用于第025题区分D亚太互联网络信息中心的区域RIR层级与B中国互联网络信息中心的中国NIR及国家职责机构层级；不是中国机构设立依据或当前题库原题。",
+      "authorizationOrUseBoundary": "仅引用APNIC公开页面的RIR、NIR、CNNIC（CN）及实体独立性说明；该页主要讨论互联网号码资源关系，不把APNIC画成中国域名主管机关，也不把NIR成员关系解释为组织隶属。",
+      "verification": {
+        "method": "直接访问APNIC官方NIR页面，核对页面将APNIC表述为亚太RIR、列出CNNIC（CN），并核对NIR独立实体及不由APNIC运行的完整段落。",
+        "checkedAt": "2026-07-14T14:46:35+08:00",
+        "reason": "APNIC自有页面能够从区域层级和实体关系两方面排除D，同时证明板书中CNNIC为中国NIR、APNIC为亚太RIR的关系没有混淆。"
+      }
+    },
+    {
+      "sourceId": "china-channel-domain-services",
+      "title": "中国频道：域名服务",
+      "publisher": "中国频道网站",
+      "sourceType": "first-party-commercial-service-page",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.china-channel.com/",
+      "artifactUrl": null,
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T14:50:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "中国频道网站首页将自身业务列为域名服务、企业邮箱、主机服务和网站建设，并提供域名注册、查询和管理入口。",
+      "questionBankRelationship": "用于第025题把C中国频道界定为面向用户提供互联网与域名服务的商业服务名称，而不是CNNIC的机构全称；不用于评价其当前全部许可范围或法人沿革。",
+      "authorizationOrUseBoundary": "只引用该服务网站公开首页的品牌名称、业务栏目和必要短摘录；网站为商业主体自述，不作为中国互联网管理体制的权威来源，角色层级仍以CNNIC和工信部官方材料为准。",
+      "verification": {
+        "method": "直接访问中国频道HTTPS首页，核对页面标题、域名注册入口、主要服务栏目及中国频道品牌表述。",
+        "checkedAt": "2026-07-14T14:50:00+08:00",
+        "reason": "第一方页面明确提供域名等商业服务，足以说明C属于服务品牌而非题干所指国家职责机构。"
       }
     }
   ]

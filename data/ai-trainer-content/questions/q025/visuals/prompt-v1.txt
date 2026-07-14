@@ -1,0 +1,10 @@
+Use case: precise-object-edit
+Input images: Image 1 is the existing q025 teaching-board edit target.
+Primary request: 只重画画面中部下方的蓝框流程面板，修复号码资源轨道与域名注册轨道被错误串联的问题；其余区域完整保持不变。
+Edit region: 中部下方、APNIC/CNNIC地图正下方、右侧A-D选项区左侧的蓝色矩形面板。删除其中现有的“政策与资源分配 → 国家注册管理 → 注册服务 → 使用与管理”单线流程及全部旧图标和旧说明。
+Replacement panel: 标题逐字为“两条业务轨道（禁止跨线）”。在同一个蓝框内画两条上下完全分离的横向轨道，中间用粗虚线隔离，禁止任何竖线、斜线、箭头或实体跨越两条轨道。
+Upper blue track text and flow, verbatim: “号码资源轨道” “[APNIC 亚太RIR] ⇄ [CNNIC 中国NIR] → [IP / ASN]” “区域号码资源协作” “NIR独立，非行政隶属”。用亚太小地图、中国小地图、IP地址卡和ASN卡作为实体；双向箭头只连接APNIC与CNNIC，单向箭头只从CNNIC指向IP/ASN。
+Lower green track text and flow, verbatim: “域名注册轨道” “[工信部监管] → [CNNIC .CN/.中国注册管理] → [域名注册服务机构] ⇄ [用户]”。用监管文件、.CN/.中国数据库、服务柜台、用户电脑作为实体；注册服务机构与用户之间是双向箭头。
+Critical logic: 上轨只出现号码资源、APNIC、CNNIC NIR、IP、ASN；下轨只出现工信部、CNNIC域名注册管理、域名注册服务机构、用户。不得把“IP/ASN”箭头连到“.CN/.中国数据库”，不得把APNIC连到中国域名注册链，不得画任何跨轨实线或虚线。
+Preserve exactly: 标题“CNNIC：国家职责，不是相似名称”、左上定义区、左侧中国域名服务链、上方APNIC与CNNIC地图和蓝色关系箭头、右侧A-D四张判断卡、底部记忆提示、所有正确文字、对勾叉号、画布尺寸、裁切、马克笔手绘风格和配色。
+Constraints: change only the specified lower-center panel; all Chinese must be legible and verbatim; no new logos, no watermark, no cross-track connector; preserve generous spacing and 16:9 layout.

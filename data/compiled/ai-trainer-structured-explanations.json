@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "examId": 2026070501,
-  "generatedFromResolvedAt": "2026-07-14T14:29:48.549+08:00",
-  "questionCount": 37,
-  "contentAggregateHash": "sha256:2a5549598008749ce724b87032ea01f1968a6a53b42a95a03dd05c8fa5be79c4",
+  "generatedFromResolvedAt": "2026-07-14T16:07:17.1999655+08:00",
+  "questionCount": 39,
+  "contentAggregateHash": "sha256:cd544a250ab2315ab6e750d3e3591605eeb844e3e0176f358262b867eaf681f9",
   "questions": [
     {
       "questionNumber": 1,
@@ -6697,6 +6697,531 @@
         "evidenceVerified": true,
         "visualSemanticsVerified": true,
         "reviewedContentHash": "sha256:58d2f220bbdcf7ef49a9da72e7f2c28d48849a4d3712c0e61174cc8f51c180eb"
+      }
+    },
+    {
+      "questionNumber": 24,
+      "inputContentHash": "sha256:d5a61cf83257b55d599a334257b479db2e951a52d33ca34bb8c9b28cfddd1f73",
+      "contentHash": "sha256:72c0cd235cf3a7dc877c9978f40c221ac9737ade092241c3beca5b8e3fd01a25",
+      "analysisContentHash": "sha256:8373fcc9ca8e6e682a513d7e2d8352c3fafcb37b9da95c88b53cd21bd7f2999c",
+      "gradingEligible": true,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "IP地址与网络寻址",
+        "secondaryChapter": "名称、地址与路由",
+        "difficulty": "容易",
+        "tags": [
+          "人工智能训练师初赛",
+          "IP地址",
+          "网络寻址",
+          "域名解析",
+          "路由",
+          "网络服务"
+        ],
+        "relatedKnowledgePoints": [
+          "名称、地址与路由分别回答什么、在哪里和怎么到达",
+          "IPv4地址的网络前缀与接口或主机标识",
+          "目的IP地址与路由表最长前缀匹配",
+          "DNS把域名解析为A或AAAA记录中的IP地址",
+          "ARP或邻居发现把下一跳IP地址映射到链路层地址",
+          "IP协议与IP地址属于规则体系和地址字段两个不同层级",
+          "网络服务通过IP地址与传输层端口共同定位",
+          "逻辑网络位置不等于现实地理位置",
+          "多宿主、动态地址和NAT会弱化地址作为永久身份的含义",
+          "路由是路径选择，转发是按当前决策把分组送往下一跳"
+        ],
+        "professionalTerms": [
+          "地址",
+          "IP地址",
+          "域名与DNS",
+          "网络协议",
+          "网络服务",
+          "路由"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "A",
+        "independentAnswer": "A",
+        "gradingAnswer": "A",
+        "status": "confirmed",
+        "reason": "作者与独立复核结论一致，确认原答案。"
+      },
+      "explanation": {
+        "examPoint": "用“名称找什么、地址在哪里、路由怎么到达”的层级关系识别IP地址的定位作用，并区分域名解析、通信协议和网络服务。",
+        "coreConclusion": "最终答案为 A。作者与独立复核结论一致，确认原答案。",
+        "reasoningSteps": [
+          "先抓住题干的功能词“标识对象的位置”和“指明对象在哪里”。这不是问对象叫什么、通信遵循什么规则或对象能提供什么业务，而是在问网络寻址层面的定位标记。",
+          "在经典网络语义中，名称回答“找什么”，地址回答“在哪里”，路由回答“怎么到达”。因此题干首先锁定“地址”这一类别。",
+          "再把抽象类别映射到选项。IP地址包含网络前缀与接口或主机标识等寻址信息，目的IP地址会被主机和路由器用于查路由表、选择下一跳并把分组送往目标网络或接口。",
+          "网络域名属于名称层。用户输入易记域名后，DNS查询域名与IP地址的映射，得到IP地址，随后才进入IP寻址和路由阶段；所以域名不能在本题口径下替代地址。",
+          "网络协议属于规则层，规定数据格式、地址解释、交互时序和差错处理等“怎样通信”；它可能包含地址字段或定义寻址机制，但协议这一类别本身不是某个对象的位置标记。",
+          "网络服务属于功能层，例如Web、邮件和文件传输，回答系统“提供什么”。同一主机可以在同一IP地址上通过不同端口提供多种服务，因此服务名称不能等同于主机或接口的位置。",
+          "最后核对唯一性：A正面满足“在哪里”；B、C、D分别落在名称、规则、功能三个不同层级，排除后没有第二个合理选项，原答案A可确认。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "correct",
+            "reason": "IP地址属于网络地址。目的IP地址标识分组应被交付到的逻辑网络位置，主机和路由器据此查询路由表并逐跳转发，直接对应题干“指明对象在哪里”。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "网络域名属于名称层，主要为人和应用提供可读名称。DNS需要先把域名解析为IP地址，随后IP地址才参与寻址和路由；所以域名回答“找什么或叫什么”，不直接承担本题所述地址角色。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "网络协议是一组通信规则，规定数据格式、含义、顺序和处理方法。协议可能定义地址字段，但“协议”这一类别回答“怎样通信”，不是用于标识某个对象位置的具体标记符。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "网络服务是通过网络提供的功能，例如Web、邮件和文件传输。服务通常由IP地址加端口定位到进程，同一IP可承载多个服务，因此服务名称不能代替对象的位置地址。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "地址",
+            "definition": "在本题的网络语义中，地址是用于标识对象在网络拓扑中逻辑位置的标记，使系统能够把数据交付到相应网络、节点或接口。",
+            "mechanism": "发送端把目的地址放入分组；主机和路由器依据地址与前缀匹配路由表，选择下一跳，逐段转发直至到达目的网络或接口。",
+            "boundary": "网络地址不是现实地理坐标，也不必是永久不变的身份。地址可因重新配置、移动接入、DHCP、NAT或多宿主而变化；本题只考逻辑定位作用。",
+            "relatedConcepts": [
+              "逻辑地址",
+              "网络拓扑",
+              "目的地址",
+              "路由表",
+              "下一跳"
+            ]
+          },
+          {
+            "term": "IP地址",
+            "definition": "IP地址是分配给IP网络中接口或相关通信端点的逻辑地址；IPv4通常写成点分十进制，现代寻址使用网络前缀表达其所属地址块。",
+            "mechanism": "IP数据报携带源和目的IP地址。路由器对目的地址做最长前缀匹配，选择出接口或下一跳；到达本地链路后还需把下一跳IP解析为链路层地址。",
+            "boundary": "不能把IP地址简单等同于一台物理计算机的永久身份证。主机可有多个接口和多个地址，多个主机也可能经NAT共享公网地址；地址的直接作用仍是逻辑寻址。",
+            "relatedConcepts": [
+              "IPv4",
+              "IPv6",
+              "网络前缀",
+              "主机标识",
+              "最长前缀匹配",
+              "NAT"
+            ]
+          },
+          {
+            "term": "域名与DNS",
+            "definition": "域名是便于人识别和组织的层次化名称；DNS是保存并查询名称与地址等资源记录映射关系的分布式命名系统。",
+            "mechanism": "应用提交域名，解析器依次查询缓存或DNS服务器，取得A、AAAA等记录中的IP地址，应用再用该地址建立连接并进行IP寻址。",
+            "boundary": "域名不是目的IP地址本身；同一域名可映射多个地址，一个地址也可承载多个域名。DNS还保存邮件、别名等记录，因此DNS也不只是单一的地址表。",
+            "relatedConcepts": [
+              "名称解析",
+              "A记录",
+              "AAAA记录",
+              "递归解析",
+              "缓存",
+              "TTL"
+            ]
+          },
+          {
+            "term": "网络协议",
+            "definition": "网络协议是通信双方为相互识别和正确交换数据而共同遵循的格式、语义、时序与处理规则。",
+            "mechanism": "协议规定报文头部字段、地址如何解释、何时发送或确认、遇到差错怎样处理，使不同设备能够互操作。",
+            "boundary": "协议可以定义和携带地址，但“网络协议”是规则集合，不是某一对象的位置标记。把IP协议与IP地址混为一谈，会把规则层和地址字段混成同一概念。",
+            "relatedConcepts": [
+              "TCP/IP",
+              "报文格式",
+              "通信时序",
+              "互操作性",
+              "封装"
+            ]
+          },
+          {
+            "term": "网络服务",
+            "definition": "网络服务是计算机或系统通过网络向用户或其他程序提供的能力，例如网页访问、电子邮件、文件传输和名称解析。",
+            "mechanism": "服务程序在主机上监听约定端口，客户端使用目的IP地址定位主机或接口，再用传输层端口把数据交给相应服务进程。",
+            "boundary": "服务回答“提供什么功能”，地址回答“数据送到哪里”。一台主机可以同时提供多个服务，同一服务也可部署在多个IP地址上，二者不是一一对应。",
+            "relatedConcepts": [
+              "Web服务",
+              "电子邮件",
+              "文件传输",
+              "端口号",
+              "客户端与服务器"
+            ]
+          },
+          {
+            "term": "路由",
+            "definition": "路由是根据目的网络地址选择数据从当前节点到目标方向所经过的下一跳或路径的过程。",
+            "mechanism": "路由协议或管理配置形成路由表，转发平面对目的IP地址执行前缀匹配，选择出接口和下一跳，多个路由器依次执行直至抵达目标。",
+            "boundary": "路由是到达方法，不是地址本身。地址提供查表依据，路由表给出转发决策；同一目的地址的实际路径可能因策略或拓扑变化而改变。",
+            "relatedConcepts": [
+              "路由表",
+              "下一跳",
+              "转发",
+              "静态路由",
+              "动态路由"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "名称、地址与路由分别回答什么、在哪里和怎么到达",
+          "IPv4地址的网络前缀与接口或主机标识",
+          "目的IP地址与路由表最长前缀匹配",
+          "DNS把域名解析为A或AAAA记录中的IP地址",
+          "ARP或邻居发现把下一跳IP地址映射到链路层地址",
+          "IP协议与IP地址属于规则体系和地址字段两个不同层级",
+          "网络服务通过IP地址与传输层端口共同定位",
+          "逻辑网络位置不等于现实地理位置",
+          "多宿主、动态地址和NAT会弱化地址作为永久身份的含义",
+          "路由是路径选择，转发是按当前决策把分组送往下一跳"
+        ],
+        "commonMistakes": [
+          "看到域名也能让用户找到网站，就把域名当成地址。实际过程是先由DNS把名称解析为IP地址，再使用IP地址寻址。",
+          "因为IP全称中含有“协议”，就把IP地址和IP协议视为同一概念。前者是协议报文中的地址值，后者是规则和处理机制。",
+          "把题干“位置”理解成GPS经纬度或现实门牌。网络地址描述的是拓扑或路由意义上的逻辑位置。",
+          "把网络服务名当成位置。Web、邮件、文件传输说明提供什么功能，真正交付还需地址和端口。",
+          "认为一个IP地址永久且唯一对应一台物理主机。多网卡、虚拟机、负载均衡、动态地址和NAT都可能打破这种简单一一对应。",
+          "把路由和地址混为一谈。地址提供目的标记，路由决定下一步往哪里转发。",
+          "照搬旧教材的IPv4有类地址划分作为现代网络唯一模型。现代网络主要使用CIDR前缀，但这不影响本题关于地址定位作用的判断。"
+        ],
+        "memoryAid": "记住五个问句：域名回答“叫什么或找什么”，IP地址回答“在哪里”，路由回答“怎么走”，协议回答“怎么通信”，服务回答“提供什么”。口诀是“名找谁，址在哪，路怎么走；协议定规则，服务给功能”。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-standards-document",
+          "title": "RFC 791: Internet Protocol",
+          "locator": "第 7 页（2.3 Function Description - Addressing）",
+          "supportedClaim": "地址回答对象在哪里。；名称回答寻找什么，不能直接替代地址。；路由回答如何到达，与地址是不同层级。；IP协议主要处理网络地址。",
+          "sourceUrl": "https://www.rfc-editor.org/rfc/rfc791.txt"
+        },
+        {
+          "sourceType": "official-technical-document",
+          "title": "RFC 2101: IPv4 Address Behaviour Today",
+          "locator": "第 2 页（Definitions of identifier and locator）",
+          "supportedClaim": "定位符标识分组应被交付到网络拓扑中的何处。；目的IPv4地址传统上承担定位符角色。；IP路由协议把IPv4地址解释为定位符并构造路由表。",
+          "sourceUrl": "https://www.rfc-editor.org/rfc/rfc2101.txt"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "数字素养与技能（微课视频版）第3章样章",
+          "locator": "第 15 页（3.2.9 IP地址）",
+          "supportedClaim": "IP地址在计算机网络中承担主机或接口的逻辑标识作用。；IPv4地址可从网络部分和主机或接口部分理解。；A项属于题干要求的地址类别。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107252-01.pdf"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "数字素养与技能（微课视频版）第3章样章",
+          "locator": "第 17 页（3.2.9 域名系统）",
+          "supportedClaim": "域名是便于记忆的名称，需要解析为IP地址。；IP地址而非域名直接参与本题所述网络定位。；B项属于名称层而非地址层。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107252-01.pdf"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "计算机网络技术实用教程（第3版）学习单元1样章",
+          "locator": "第 9 页（1.3.1 网络协议）",
+          "supportedClaim": "网络协议是一组用于正确通信的标准和规则。；协议回答怎样通信，不是某个对象的位置标记。；C项与题干所问层级不同。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "数字素养与技能（微课视频版）第3章样章",
+          "locator": "第 16 页（3.2.9 端口与网络服务）",
+          "supportedClaim": "网络服务描述系统提供的功能。；同一计算机或IP地址可以承载多个网络服务。；D项不是用于标识对象位置的地址。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/107252-01.pdf"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q024-teaching.webp",
+        "assetSha256": "sha256:99242ac32c425740ac2e8ba2ccc828554db543912d625d2ea55a2a274cd4a8a1",
+        "conceptBindings": [
+          "名称、地址与路由三分法",
+          "DNS到IP寻址流程",
+          "IP地址结构",
+          "地址驱动逐跳转发",
+          "A至D选项区别",
+          "逻辑位置边界",
+          "分层记忆"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q024-20260714",
+        "reviewerAgent": "reviewer:codex-q024-blind-review",
+        "adjudicatorAgent": null,
+        "verdict": "approved",
+        "answerConsistent": true,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:8373fcc9ca8e6e682a513d7e2d8352c3fafcb37b9da95c88b53cd21bd7f2999c"
+      }
+    },
+    {
+      "questionNumber": 25,
+      "inputContentHash": "sha256:eb7831f7051e091c46f5c4f9b125e38a1c70adb44c14e4f9c8a88102d9a98e59",
+      "contentHash": "sha256:aeb682a5284f04841e4a985e69a1c0ad621d240e35c6f14c21ff0f89e7edcdf1",
+      "analysisContentHash": "sha256:f4b6627aa440f6ba0dd303bf6718628e4a3fe9bb794629a4360af9725fbd5bc6",
+      "gradingEligible": true,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "互联网基础资源管理机构",
+        "secondaryChapter": "CNNIC与APNIC层级辨析",
+        "difficulty": "中等",
+        "tags": [
+          "CNNIC",
+          "APNIC",
+          "互联网基础资源",
+          "域名服务层级"
+        ],
+        "relatedKnowledgePoints": [
+          "CNNIC全称与英文缩写的对应关系",
+          "域名、IP地址和AS号码三类互联网基础资源",
+          "工信部监督管理、注册管理机构和注册服务机构的三层边界",
+          ".CN与.中国国家顶级域的注册管理体系",
+          "APNIC作为亚太RIR与CNNIC作为中国NIR的号码资源关系",
+          "注册管理系统、中央数据库和注册服务接口的协作流程",
+          "用户提交注册申请与服务机构提供注册服务的双向关系",
+          "机构全称、业务品牌和地域层级是识别组织角色的三个线索"
+        ],
+        "professionalTerms": [
+          "中国互联网络信息中心（CNNIC）",
+          "互联网基础资源",
+          "区域互联网注册管理机构（RIR）",
+          "国家级互联网注册管理机构（NIR）",
+          "域名注册管理机构",
+          "域名注册服务机构",
+          "监督管理与业务运行"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "B",
+        "independentAnswer": "B",
+        "gradingAnswer": "B",
+        "status": "confirmed",
+        "reason": "作者与独立复核结论一致，确认原答案。"
+      },
+      "explanation": {
+        "examPoint": "根据题干中的法定机构描述识别CNNIC，并区分监管机关、国家级互联网注册机构、亚太区域互联网注册机构和商业域名注册服务商的职责层级。",
+        "coreConclusion": "最终答案为 B。作者与独立复核结论一致，确认原答案。",
+        "reasoningSteps": [
+          "先抓题干限定语。题目不是问哪一家机构能注册域名，而是问哪一个经批准组建的管理和服务机构行使国家互联网络信息中心职责，判断对象是机构身份而非业务相似度。",
+          "对照CNNIC官方原文。官方页面把中国互联网络信息中心与CNNIC缩写对应，并直接使用“管理和服务机构”“行使国家互联网络信息中心的职责”这一组表述，因此B与题干形成逐项匹配。",
+          "再区分监管与运行管理。工信部对全国域名服务实施监督管理；域名注册管理机构承担顶级域名运行和管理。CNNIC在.CN和.中国等业务中处于注册管理层，但本题答案来自其国家职责机构身份，而不是把CNNIC误说成工信部。",
+          "继续区分注册管理与注册服务。注册管理机构通过获许可的注册服务机构开展面向用户的注册服务；服务机构受理申请并完成数据库注册。万网被CNNIC列在注册服务机构名录中，所以A属于下游服务层而不是题干所指机构。",
+          "核对中国频道。其第一方网站展示域名注册、查询、企业邮箱和主机等服务，说明这是面向用户的互联网服务名称；即使业务与域名有关，也不等于中国互联网络信息中心的机构全称，因此C不成立。",
+          "核对APNIC层级。APNIC是服务亚太地区的区域互联网注册管理机构RIR；CNNIC是服务中国的国家级互联网注册管理机构NIR。D把亚太区域机构代入中国国家职责机构，地理范围和治理层级都不符。",
+          "最后保留业务边界。CNNIC职责不只限于本题板书举例的域名注册管理，还涉及互联网基础资源与相关服务；APNIC与CNNIC的RIR/NIR关系主要用于号码资源层级，不能据此把APNIC画成中国域名主管部门或CNNIC的组织隶属上级。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "CNNIC当前.CN注册服务机构名录把阿里云计算有限公司（万网）列在面向用户的注册服务机构层。能受理域名注册不等于行使国家互联网络信息中心职责；A混淆了商业服务商与国家级管理和服务机构。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "correct",
+            "reason": "CNNIC官方页面直接将“中国互联网络信息中心（CNNIC）”“管理和服务机构”和“行使国家互联网络信息中心的职责”写在同一连续表述中，与题干逐项对应，因此B是唯一正确机构全称。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "中国频道第一方页面展示域名注册、查询、邮箱、主机和建站等面向用户的互联网服务，属于商业服务名称。其名称中虽有“中国”，但不是CNNIC官方机构全称，不能因名称相似或业务相关替代B。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "APNIC官方将自身界定为亚太地区RIR，并把CNNIC列为中国NIR。D对应区域性号码资源机构，服务范围是亚太而非仅中国；它也不是中国域名主管机关，地理范围和治理层级均与题干不符。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "中国互联网络信息中心（CNNIC）",
+            "definition": "经国家主管部门批准组建、行使国家互联网络信息中心职责的管理和服务机构；英文缩写为CNNIC。",
+            "mechanism": "作为国家级互联网基础资源管理和服务节点，CNNIC通过注册管理系统、数据库、解析与号码资源服务等设施履行具体业务，并与获许可服务机构和国内外互联网资源组织协作。",
+            "boundary": "CNNIC不是普通域名销售网站，也不能与对全国域名服务实施行政监督的工信部混为同一角色；本题只要求识别机构身份，不要求把其全部职责压缩成域名注册一项。",
+            "relatedConcepts": [
+              "国家级互联网注册机构",
+              "互联网基础资源",
+              "国家顶级域名",
+              "IP地址与AS号码"
+            ]
+          },
+          {
+            "term": "互联网基础资源",
+            "definition": "支撑互联网寻址、命名和互联运行的关键资源，常见对象包括域名、IP地址和自治系统号码。",
+            "mechanism": "名称通过域名系统解析，IP地址标识网络接口在拓扑中的可达位置，AS号码标识参与域间路由的自治系统；相关注册管理机构维护分配、登记和查询体系。",
+            "boundary": "基础资源管理不等于直接向每个最终用户销售全部服务，也不等于互联网内容审查、网站经营或网络接入的全部管理活动。",
+            "relatedConcepts": [
+              "DNS",
+              "IPv4与IPv6",
+              "自治系统号码",
+              "注册数据库"
+            ]
+          },
+          {
+            "term": "区域互联网注册管理机构（RIR）",
+            "definition": "在一个大地理区域内协调、分配和登记互联网号码资源的区域性注册机构，APNIC是服务亚太地区的RIR。",
+            "mechanism": "RIR依据区域社群形成的政策管理IPv4、IPv6和AS号码等资源，并与国家级或本地注册机构及成员组织开展资源分配和登记。",
+            "boundary": "RIR的地域层级高于单一国家，但不因此成为各国所有互联网事务的行政主管机关；APNIC官方还明确其不负责域名注册管理。",
+            "relatedConcepts": [
+              "APNIC",
+              "NIR",
+              "IP地址分配",
+              "区域政策"
+            ]
+          },
+          {
+            "term": "国家级互联网注册管理机构（NIR）",
+            "definition": "在特定国家或经济体内按照区域政策办理互联网号码资源分配和登记的国家级注册机构，APNIC页面将CNNIC列为中国的NIR。",
+            "mechanism": "NIR面向本国或本经济体成员接收资源请求、办理分配与登记，并与所在区域RIR衔接政策和资源管理流程。",
+            "boundary": "NIR与RIR存在成员和政策协作关系，但NIR是独立实体，不应把这种关系画成组织隶属；NIR角色也不是CNNIC全部职责的唯一概括。",
+            "relatedConcepts": [
+              "CNNIC",
+              "APNIC",
+              "国家层级",
+              "号码资源登记"
+            ]
+          },
+          {
+            "term": "域名注册管理机构",
+            "definition": "依法获得许可并承担顶级域名运行和管理工作的机构。",
+            "mechanism": "注册管理机构维护顶级域注册管理系统、中央数据库和实施规则，并通过获许可的注册服务机构向用户开展注册服务。",
+            "boundary": "注册管理机构通常不等同直接面对最终用户销售域名的注册服务商；顶级域运行管理也不等于工信部对全国域名服务的行政监督管理。",
+            "relatedConcepts": [
+              "顶级域名",
+              "注册数据库",
+              "注册实施细则",
+              "域名注册服务机构"
+            ]
+          },
+          {
+            "term": "域名注册服务机构",
+            "definition": "依法获得许可、受理用户域名注册申请并完成域名在顶级域名数据库中注册的机构。",
+            "mechanism": "用户向服务机构提交申请和身份信息，服务机构完成核验、收费与注册请求，再对接注册管理机构的系统写入或变更登记。",
+            "boundary": "提供域名注册服务不等于取得国家互联网基础资源注册管理机构身份；商业品牌、注册服务机构、注册代理机构和注册管理机构属于不同层级。",
+            "relatedConcepts": [
+              "万网",
+              "注册申请",
+              "身份核验",
+              "注册代理机构"
+            ]
+          },
+          {
+            "term": "监督管理与业务运行",
+            "definition": "监督管理是主管机关依规章对行业和机构实施许可、检查与协调；业务运行是获许可机构实际维护系统、数据库并提供注册或资源服务。",
+            "mechanism": "工信部制定政策并管理相关机构，注册管理机构运行顶级域系统，注册服务机构面向用户受理申请，三层通过许可和业务接口衔接。",
+            "boundary": "承担业务运行并不等于拥有行政监管权，接受监管也不等于组织隶属；做题时应根据题干动词判断它问监管、管理还是服务。",
+            "relatedConcepts": [
+              "行政许可",
+              "行业监管",
+              "运行维护",
+              "服务链"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "CNNIC全称与英文缩写的对应关系",
+          "域名、IP地址和AS号码三类互联网基础资源",
+          "工信部监督管理、注册管理机构和注册服务机构的三层边界",
+          ".CN与.中国国家顶级域的注册管理体系",
+          "APNIC作为亚太RIR与CNNIC作为中国NIR的号码资源关系",
+          "注册管理系统、中央数据库和注册服务接口的协作流程",
+          "用户提交注册申请与服务机构提供注册服务的双向关系",
+          "机构全称、业务品牌和地域层级是识别组织角色的三个线索"
+        ],
+        "commonMistakes": [
+          "只看名称都带“中国”就选择A或C，忽略题干引用的是特定机构职责描述。",
+          "看到万网能注册域名就把注册服务商当作国家级注册管理机构；受理用户申请和运行顶级域系统是不同职责。",
+          "把CNNIC误说成全国域名服务的行政主管机关；工信部承担监督管理，CNNIC承担获许可的具体管理和服务角色。",
+          "把APNIC名称中的Network Information Centre理解成中国机构；APNIC的A表示Asia Pacific，服务亚太区域。",
+          "把APNIC与CNNIC的RIR/NIR协作理解成组织隶属；APNIC明确NIR是独立实体。",
+          "把CNNIC全部职责缩写成.CN域名注册；域名只是理解机构层级的具体业务例子。",
+          "记住答案字母却不会迁移；题干若改问区域RIR、行政监管或直接受理注册，应分别想到APNIC、工信部和注册服务机构。"
+        ],
+        "memoryAid": "用三句定位：“国家找CNNIC，亚太找APNIC，注册找服务商。”再加一条监管边界：工信部负责监督管理。看到题干中的“行使国家互联网络信息中心职责”，应直接锁定中国互联网络信息中心B。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-institution-service-page",
+          "title": "注册服务体系说明",
+          "locator": "注册服务体系说明：机构职责",
+          "supportedClaim": "中国互联网络信息中心的英文缩写为CNNIC。；CNNIC是经国家主管部门批准组建的管理和服务机构。；CNNIC行使国家互联网络信息中心职责，B与题干直接对应。",
+          "sourceUrl": "https://www.cnnic.cn/n4/2022/0722/c77-247.html"
+        },
+        {
+          "sourceType": "official-regulation",
+          "title": "互联网域名管理办法",
+          "locator": "第三条 工业和信息化部监督管理职责",
+          "supportedClaim": "工信部对全国域名服务实施监督管理。；工信部管理境内域名根服务器运行机构和域名注册管理机构。；CNNIC不应被误称为全国域名服务的行政监督机关。",
+          "sourceUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2017/art_90cdc40c53b24a8f95af4fc50cbca159.html"
+        },
+        {
+          "sourceType": "official-regulation",
+          "title": "互联网域名管理办法",
+          "locator": "第五十五条 域名注册管理机构与注册服务机构定义",
+          "supportedClaim": "注册管理机构承担顶级域名运行和管理。；注册服务机构受理申请并完成数据库注册。；服务商与管理机构属于不同职责层级。",
+          "sourceUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2017/art_90cdc40c53b24a8f95af4fc50cbca159.html"
+        },
+        {
+          "sourceType": "official-registry-directory",
+          "title": ".CN域名注册服务机构",
+          "locator": ".CN域名注册服务机构：国内域名注册服务机构",
+          "supportedClaim": "万网位于.CN域名注册服务机构名录。；A属于面向用户的服务层而不是题干所指国家职责机构。",
+          "sourceUrl": "https://www.cnnic.cn/n4/2022/0916/c174-10601.html"
+        },
+        {
+          "sourceType": "first-party-commercial-service-page",
+          "title": "中国频道：域名服务",
+          "locator": "中国频道首页：域名注册服务",
+          "supportedClaim": "中国频道网站提供域名注册服务。；C是面向用户的互联网服务名称而非CNNIC机构全称。",
+          "sourceUrl": "https://www.china-channel.com/"
+        },
+        {
+          "sourceType": "official-regional-internet-registry-page",
+          "title": "National Internet Registries (NIRs)",
+          "locator": "National Internet Registries: APNIC regional role",
+          "supportedClaim": "APNIC是亚太地区的RIR。；APNIC面向亚太区域多个经济体提供号码资源服务。；D的地域范围和治理层级与题干不符。",
+          "sourceUrl": "https://www.apnic.net/about-apnic/organization/apnic-region/national-internet-registries/"
+        },
+        {
+          "sourceType": "official-regional-internet-registry-page",
+          "title": "National Internet Registries (NIRs)",
+          "locator": "National Internet Registries list",
+          "supportedClaim": "CNNIC是服务中国互联网社群的NIR。；CNNIC与APNIC处于国家和亚太区域两个不同层级。",
+          "sourceUrl": "https://www.apnic.net/about-apnic/organization/apnic-region/national-internet-registries/"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q025-teaching.webp",
+        "assetSha256": "sha256:35c33054657c98f9cac4d4373e20f9d7523c716d7bc49dbec29a513cb63cc5eb",
+        "conceptBindings": [
+          "CNNIC机构定义",
+          "中国域名服务链",
+          "用户申请与服务提供",
+          "RIR与NIR层级",
+          "注册管理业务过程",
+          "号码资源与域名注册轨道隔离",
+          "A至D选项边界",
+          "三层记忆法"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q025-20260714",
+        "reviewerAgent": "reviewer:codex-q025-blind-review",
+        "adjudicatorAgent": null,
+        "verdict": "approved",
+        "answerConsistent": true,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:f4b6627aa440f6ba0dd303bf6718628e4a3fe9bb794629a4360af9725fbd5bc6"
       }
     },
     {
