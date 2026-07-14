@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 22,
+  "inputContentHash": "sha256:f8601c17b311db824a3709d8ac4a0b27202f823c3dfeac16468364dd4abec0c2",
+  "authorAgent": "author:codex-q022-20260714",
+  "reviewerAgent": "reviewer:codex-q022-blind-review",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机网络组成",
+    "secondaryChapter": "计算机网络三要素",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机网络",
+      "网络设备",
+      "通信链路",
+      "网络协议"
+    ]
+  },
+  "explanation": {
+    "examPoint": "用“谁通信—靠什么传—按什么规则”识别计算机网络的三类基础组成，并区分网络基础构件、具体硬件实例和运行在网络之上的应用服务。",
+    "reasoningSteps": [
+      "先确定题目问的是网络的基础组成，而不是网络功能、网络应用或常见设备清单。三要素必须共同解释一条数据怎样从发送端正确到达接收端。",
+      "第一层回答“谁通信”。计算机、服务器、手机等端设备产生或接收数据，是网络中的通信主体；没有端设备，交换机和线路本身没有用户数据需要传送。",
+      "第二层回答“靠什么传”。网卡把主机接入网络，双绞线、光纤或无线形成传输媒体，交换机、路由器等连接设备负责接入、转发或跨网络选择路径。题目把这些媒体和中间设备归并为“通信线路和连接设备”。",
+      "第三层回答“按什么规则”。仅把硬件接起来还不足以正确通信，双方还要对数据格式、地址解释、交互先后和差错处理遵守共同标准，这就是网络协议。",
+      "把教材的细分口径归并：端设备对应计算机设备；网络媒体、网卡和中间网络设备对应通信线路和连接设备；网络软件中的协议对应网络协议。B三层齐全。",
+      "逐项排除。A的集线器、交换机、路由器都只是连接或转发设备；C的万维网、电子邮件和网络聊天是依赖网络提供的应用；D只列计算机、网卡、网线等硬件实例，缺少协议，而且把媒体缩窄成网线，不能覆盖光纤和无线。",
+      "最后检查边界。现实教材可以按六类甚至更多细项讲组成，而题目采用三类归并口径；两者并不冲突。作答时应按功能层级归组，不能看到选项恰好有三个名词就认定是三要素。"
+    ],
+    "terminology": [
+      {
+        "term": "计算机网络",
+        "definition": "把具有独立工作能力的计算机、终端及相关设备，通过通信设备和通信线路有机连接，并借助网络软件实现数据通信和资源共享的系统。",
+        "mechanism": "发送端产生数据，协议把数据组织成可识别的帧或分组，网卡把它送入媒体，中间设备按地址转发，接收端再按同一协议解释并交给应用。",
+        "boundary": "网络不是单纯的设备堆放，也不是某一种应用；物理连接、通信规则和端设备缺一都会使完整通信链断裂。",
+        "relatedConcepts": [
+          "数据通信",
+          "资源共享",
+          "网络拓扑",
+          "网络体系结构"
+        ]
+      },
+      {
+        "term": "端设备与计算机设备",
+        "definition": "直接产生、处理、发送或接收用户数据的主机，包括电脑、服务器、智能手机、平板和具有联网能力的物联网设备。",
+        "mechanism": "端设备运行应用和协议栈，使用地址标识通信端点，并通过网卡把本机数据交给网络或接收网络送来的数据。",
+        "boundary": "题目中的“计算机设备”是功能类别，不只指台式计算机；交换机和路由器主要承担连接或转发，通常归入中间网络设备而非用户端设备。",
+        "relatedConcepts": [
+          "主机",
+          "端系统",
+          "客户端",
+          "服务器"
+        ]
+      },
+      {
+        "term": "中间网络设备",
+        "definition": "位于端设备之间、用于接入、转发或互连网络的设备，常见有集线器、交换机、无线接入点、路由器和防火墙。",
+        "mechanism": "交换机通常依据链路层地址在局域网内转发帧，路由器依据网络层地址在不同网络之间选择下一跳，从而让数据沿可达路径前进。",
+        "boundary": "中间设备只是三要素中“连接设备”的一部分。把集线器、交换机、路由器并列三项，并不会自动形成网络的三个上位要素。",
+        "relatedConcepts": [
+          "集线器",
+          "交换机",
+          "路由器",
+          "转发路径"
+        ]
+      },
+      {
+        "term": "通信线路与网络媒体",
+        "definition": "在结点之间承载信号并提供数据传输路径的介质或链路，可由双绞线、同轴电缆、光纤以及无线电波等实现。",
+        "mechanism": "数据被编码为电信号、光信号或电磁波，在物理媒体上传播；链路把端设备、交换机和路由器连接成可传输的拓扑。",
+        "boundary": "“线路”是功能口径，不等于只有铜质网线；光纤和无线同样可以形成通信路径，所以D的“网线”只是一个实例。",
+        "relatedConcepts": [
+          "链路",
+          "双绞线",
+          "光纤",
+          "无线传输"
+        ]
+      },
+      {
+        "term": "网络接口卡",
+        "definition": "简称网卡或网络适配器，是主机接入网络并进行信息传输控制的硬件接口。",
+        "mechanism": "网卡完成数据帧装配和拆装、线路传输控制、代码转换以及一定的差错检测，使主机协议栈能够通过具体媒体收发数据。",
+        "boundary": "网卡连接主机与网络，但它不是完整网络，也不能代替交换机、路由器、传输媒体或通信协议；有网卡不等于已经能够互通。",
+        "relatedConcepts": [
+          "网络适配器",
+          "物理接口",
+          "数据帧",
+          "介质访问"
+        ]
+      },
+      {
+        "term": "网络协议",
+        "definition": "为了使计算机之间、网络之间能够相互识别并正确通信而共同制定和遵守的一组标准与规则。",
+        "mechanism": "协议约定数据如何组织、地址如何解释、消息按什么先后交互以及异常怎样处理；发送方按规则封装，接收方按同一规则解析。",
+        "boundary": "协议不是一根线或一台设备，也不等于所有网络软件；它描述通信双方的规则。即使物理链路接通，规则不兼容仍可能无法正确理解数据。",
+        "relatedConcepts": [
+          "协议数据单元",
+          "封装与解封装",
+          "地址",
+          "时序"
+        ]
+      },
+      {
+        "term": "结点与链路",
+        "definition": "结点是计算机或网络设备等网络实体，链路是连接结点并承载通信的路径；网络可抽象为结点及其连接关系。",
+        "mechanism": "端设备和中间设备构成结点，媒体形成链路；多条链路与转发结点组合出从源到目的的路径。",
+        "boundary": "结点和链路是拓扑抽象，便于描述物理连接，但仅有拓扑仍未完整表达协议规则和上层应用。",
+        "relatedConcepts": [
+          "网络拓扑",
+          "路径",
+          "端结点",
+          "转发结点"
+        ]
+      },
+      {
+        "term": "网络应用",
+        "definition": "利用底层网络通信能力向用户提供具体业务的程序或服务，例如万维网、电子邮件、即时聊天、文件传输和视频点播。",
+        "mechanism": "应用把业务数据交给协议栈，协议栈再借助端设备、网卡、媒体和中间设备完成传输；接收端应用取得解析后的数据并呈现业务结果。",
+        "boundary": "应用依赖网络但不等于网络的基础组成三要素。万维网、电子邮件和聊天是“网络能做什么”的例子，不是“网络由什么构成”的答案。",
+        "relatedConcepts": [
+          "万维网",
+          "电子邮件",
+          "即时通信",
+          "应用层"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "集线器、交换机、路由器都属于连接或转发设备，是同一上位类别中的若干实例。它们没有覆盖产生和接收数据的端设备、承载信号的完整通信媒体，也没有网络协议，因此不能作为三要素。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "计算机设备回答“谁通信”，通信线路和连接设备回答“靠什么传”，网络协议回答“按什么规则”。这三层与教材中端设备、中间设备、网络媒体、网卡、网络软件及协议的细分口径可以一一归并，形成完整通信闭环。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "万维网、电子邮件和网络聊天都是运行在网络之上的应用或信息服务，说明网络可以提供哪些业务。它们共同依赖底层端设备、通信路径和协议，属于功能或应用层，不是网络基础组成。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "计算机、网卡、网线只是部分硬件实例：网卡是接入接口，网线是传输媒体的一种。该项缺少让双方相互识别并正确通信的网络协议，也未完整覆盖交换机、路由器以及光纤、无线等连接方式，所以不完整。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "计算机网络定义中的独立端设备、通信设备、通信线路和网络软件",
+      "端设备、中间网络设备、网络媒体、网卡、网络软件及协议的细分组成",
+      "结点、链路、路径和网络拓扑之间的关系",
+      "网卡、交换机和路由器在端到端传输中的不同角色",
+      "双绞线、光纤和无线三类常见传输媒体",
+      "协议的格式、地址解释、交互时序和差错处理作用",
+      "封装、传输、转发、解封装的端到端数据流程",
+      "网络组成、网络功能和网络应用三个问法的层级区别"
+    ],
+    "commonPitfalls": [
+      "看到A恰好列出三个设备，就把“三个名词”误当成“三个上位要素”；集线器、交换机、路由器其实都落在连接设备这一类。",
+      "认为插上线缆就一定能通信，忽略双方还需使用兼容协议解释数据格式、地址和交互顺序。",
+      "把C中的万维网、电子邮件、聊天当作网络组成；它们是依赖网络的应用和服务。",
+      "认为D更具体所以更准确；具体实例不等于完整分类，D既缺协议，又把媒体范围缩窄为网线。",
+      "把网络协议等同于网络软件的全部。协议是通信规则，网络软件还可包括网络操作系统、驱动和通信软件。",
+      "把“通信线路”只理解为有形电缆；无线链路不使用网线，但同样承担通信路径功能。",
+      "因教材列出六个细项就否定题目的三要素口径；题目是把细项按端设备、路径设施、通信规则三个功能层归并。"
+    ],
+    "memoryAid": "记住三问：谁通信？计算机设备；靠什么传？通信线路和连接设备；按什么规则？网络协议。类比成“城市—道路与枢纽—交通规则”：只有城市没有路、只有路没有规则、只有应用目的地，都不能形成完整而正确的通信。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q022-evidence-01",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "1.1.3 计算机网络概念"
+      },
+      "excerpt": "所谓网络，就是将分布在不同地理位置上的具有独立工作能力的计算机、终端及其附属设备用通信设备和通信线路连接起来而形成的计算机集合，通过配置网络软件，计算机之间可以借助于通信线路传递信息、共享软件、硬件和数据等资源。",
+      "excerptSha256": "sha256:1f2cfea691855988072d61ed1e4ece6272cbbeccdd2a79394e6f364e784bf75e",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于建立计算机设备、通信设备与线路、网络软件三层定义基础；样章是教材证据而非唯一国家标准，不把其中产品或年代示例外推为所有网络实现。",
+      "supportsClaims": [
+        "计算机和终端是网络中的通信设备主体。",
+        "通信设备和通信线路用于把分散的计算机有机连接起来。",
+        "网络还需要配置网络软件才能借助线路传递信息和共享资源。"
+      ]
+    },
+    {
+      "evidenceId": "q022-evidence-02",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 2,
+        "sectionTitle": "1.1.3 计算机网络概念：有机连接"
+      },
+      "excerpt": "网络是通过通信设备和通信线路把有关的计算机有机地连接起来的。所谓“有机地”连接是指连接时彼此必须遵循所规定的约定和规则。",
+      "excerptSha256": "sha256:6c29f6168f2c351511c320fd5d3796aac59baa79551655c0b066ec1c5b2522be",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于说明物理连接之外还必须有共同约定和规则，从而排除只列硬件的A和D；不把一般教材表述冒充具体协议标准全文。",
+      "supportsClaims": [
+        "网络连接包含计算机、通信设备和通信线路。",
+        "正确通信要求连接双方遵循共同约定和规则。",
+        "只有硬件连线不能完整覆盖计算机网络三要素。"
+      ]
+    },
+    {
+      "evidenceId": "q022-evidence-03",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "1.3.1 计算机网络的组成"
+      },
+      "excerpt": "一个典型的计算机网络主要由端设备、中间网络设备、网络媒体、网络接口卡、网络软件及协议等部分组成。",
+      "excerptSha256": "sha256:01705133ad651b7f1b4404f6005668661a7671d3988ea67e4140ab274b387802",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于把教材的细分组成归并到题目的三类口径；不宣称所有教材都必须采用相同数量或完全相同的分类名称。",
+      "supportsClaims": [
+        "典型网络组成同时包含端设备、中间设备、媒体、网卡、网络软件和协议。",
+        "B可由教材细项归并为设备、线路和连接设备、协议三层。",
+        "D只列部分硬件，无法覆盖教材列出的完整组成。"
+      ]
+    },
+    {
+      "evidenceId": "q022-evidence-04",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "1.3.1 中间网络设备"
+      },
+      "excerpt": "中间网络设备与终端设备互连，将每台主机连接到网络，并且可以将多个独立的网络连接成互联网络。这些设备提供连接并在后台工作，以确保数据在网络中传输。",
+      "excerptSha256": "sha256:f94bd41bfd13f1f47e7b8f921ed0aaa82074a246a35065e42d8603d0bff6ce4c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于界定连接设备的作用与层级，说明A只列中间设备；不据此把所有安全、接入和转发设备的内部机制视为相同。",
+      "supportsClaims": [
+        "中间网络设备负责连接终端或互连网络并保障数据传输。",
+        "连接设备与端设备是不同功能类别。",
+        "只列连接设备不能覆盖网络全部组成。"
+      ]
+    },
+    {
+      "evidenceId": "q022-evidence-05",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "1.3.1 网络媒体"
+      },
+      "excerpt": "现代网络主要使用以下三种媒体来连接设备并提供传输数据的路径。电缆内部的金属电线（双绞线或同轴电缆）。玻璃或塑料纤维（光缆）。无线传输。",
+      "excerptSha256": "sha256:b00b0e5257b63a81e21eefd1da762347c35bc31a0d6365e26e77fd7dad9c6ade",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于解释通信线路或媒体包含铜缆、光纤和无线，不把三种类别误写成所有具体介质的穷尽清单。",
+      "supportsClaims": [
+        "网络媒体用于连接设备并提供数据传输路径。",
+        "通信路径可以使用金属电线、光纤或无线传输。",
+        "D中的网线仅是通信媒体的一种实例。"
+      ]
+    },
+    {
+      "evidenceId": "q022-evidence-06",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 8,
+        "sectionTitle": "1.3.1 网络接口卡"
+      },
+      "excerpt": "网络接口卡简称网卡，又称网络适配器，主要负责主机和网络之间的信息传输控制，它的主要功能是线路传输控制、差错检测与恢复、代码转换以及数据帧的装配与拆装等。",
+      "excerptSha256": "sha256:ad8d8ce619af1cdf544ecb9e95e1ef529694402881059976d4e28d9f7cc1a70f",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于定义D中的网卡及其接口角色；不把教材概括外推为每种网卡都由硬件独立完成全部差错恢复或协议处理。",
+      "supportsClaims": [
+        "网卡是主机与网络之间的信息传输接口。",
+        "网卡参与数据帧装配和拆装、线路传输控制。",
+        "网卡只是完整网络中的一个组成部件。"
+      ]
+    },
+    {
+      "evidenceId": "q022-evidence-07",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "1.3.1 网络协议"
+      },
+      "excerpt": "网络协议。是为了实现计算机之间、网络之间相互识别并正确进行通信而制定的一组标准和规则。",
+      "excerptSha256": "sha256:de3606e3a19f1ac6edf3ebd850f352ea0e4bc1c9dc196f6838ebe9e8b9ec92dc",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于直接定义网络协议及其在正确通信中的必要性；不把该短定义扩展为某个具体协议的完整规范。",
+      "supportsClaims": [
+        "网络协议是一组共同标准和规则。",
+        "网络协议用于计算机或网络相互识别并正确通信。",
+        "A和D因缺少协议层而不完整。"
+      ]
+    },
+    {
+      "evidenceId": "q022-evidence-08",
+      "sourceId": "tup-computer-network-practical-3e-preview-069317",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 9,
+        "sectionTitle": "1.3.2 综合信息服务"
+      },
+      "excerpt": "综合信息服务。随着计算机网络的发展，应用也日益多元化，即可在一套系统上提供集成的信息服务，如电子邮件、网上交易、视频点播、文件传输、办公自动化等。",
+      "excerptSha256": "sha256:db5db9a6d67a00ced3249684d4a3cf91cf76810e6a45273882185e01b8d18918",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-14T12:27:00.000+08:00",
+      "usageBoundary": "用于把电子邮件等归为网络提供的应用或信息服务，并据此区分C与网络基础组成；示例不是现代网络应用的穷尽列表。",
+      "supportsClaims": [
+        "电子邮件属于网络上的综合信息服务。",
+        "网络应用与网络基础组成是不同层级。",
+        "C列举的是应用类型而不是三要素。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "计算机网络三要素",
+        "teachingPurpose": "把三个抽象名词转化成谁通信、靠什么传、按什么规则三个功能问题，并说明三者共同形成正确通信。",
+        "visualElement": "左侧以计算机网络为中心，分别连接电脑、服务器、手机实体，网卡、线缆、交换机、路由器实体，以及格式、地址、时序规则，三条关系最终汇入“能正确通信”。"
+      },
+      {
+        "concept": "端到端数据旅程",
+        "teachingPurpose": "展示三要素不是静态清单，而是在一次真实传输中依次协作。",
+        "visualElement": "中部用粗箭头串联应用数据、协议封装、帧或分组、网卡发出、媒体传输、交换或路由、对端解封装和应用收到。"
+      },
+      {
+        "concept": "协议规则",
+        "teachingPurpose": "解释物理接通后为什么仍需要网络协议，避免把协议当作可有可无的软件名称。",
+        "visualElement": "首部与数据组成的分组实体上方由格式、地址、时序三个规则框用箭头汇入协议封装，再在接收端按相同规则解封装。"
+      },
+      {
+        "concept": "通信媒体与连接设备",
+        "teachingPurpose": "区分媒体、接入接口和转发设备，并扩展“线路”不只等于网线。",
+        "visualElement": "媒体传输节点下方并排画双绞线、光纤和无线波，交换或路由节点下方分别画交换机、路由器和多条分叉路径。"
+      },
+      {
+        "concept": "A至D选项区别",
+        "teachingPurpose": "用上位类别和实例层级排除设备堆叠、应用列举和不完整硬件组合。",
+        "visualElement": "右侧逐行对比A至D，A标注只有部分连接设备，B用青绿色框和对勾标注三层齐全，C标注网络应用，D标注硬件列举且缺协议。"
+      },
+      {
+        "concept": "结点、链路、网卡与协议",
+        "teachingPurpose": "补足题目关联专业名词，使学习者能把三要素迁移到拓扑图和数据流程。",
+        "visualElement": "底部左侧给出结点、链路、网卡、协议四项简明定义，并与上方设备、路径和规则图保持颜色及空间对应。"
+      },
+      {
+        "concept": "城市道路交通规则类比",
+        "teachingPurpose": "建立三要素的长期记忆，同时用边界句防止类比替代技术定义。",
+        "visualElement": "底部中央画城市、道路枢纽和交通信号形成连续关系，分别映射设备、线路和连接设备、协议；右下再列有线与光纤、无线、网络应用以及缺协议的边界。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/069317-01.pdf",
+          "decision": "rejected",
+          "reason": "清华大学出版社样章物理第2页有网络定义与简单拓扑图，第8至9页有完整组成和协议定义，是本题核心事实证据；但页面为竖版教材，知识分散在三页，没有端到端封装流程、A至D逐项比较、城市道路规则类比和移动端友好的16:9构图，不直接作为发布教学图。"
+        },
+        {
+          "sourceUrl": "https://www.tup.com.cn/upload/books/yz/093421-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章物理第3至5页以结点、链路、路由器和TCP/IP说明网络与互联网，图示权威且适合核验相关概念，但没有把题目要求的三要素归组，也没有网卡、三类媒体、数据封装或四个选项映射。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/098067-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社计算机网络教程样章覆盖网络体系结构和性能指标，能够补充协议分层背景，但目标题所需的设备、线路与连接设备、协议三类关系未集中在一张可复用页面，无法替代专题板书。"
+        }
+      ],
+      "rejectionSummary": "已取得并核验出版社官方样章，物理第2、8、9页能可靠支撑答案和专业定义，但没有单页同时呈现三要素归并、端到端传输过程、三类媒体、交换与路由、A至D区别及关键边界；直接裁切还会形成竖版碎片化阅读，因此采用基于教材事实生成并目视复核的16:9关系板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q022/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q022/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:fabd40cf31157af2a342d0d906969257ec6ecd67c53ecd58ee1ebd7d3b265628",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q022-teaching.webp",
+    "publishedWebpSha256": "sha256:a368d4126d0e2d44da7b19a2aaffa281e042fa07116c5509ddb06c0714303f62",
+    "instructionalSummary": "16:9板书以“谁通信、靠什么传、按什么规则”为主轴，左侧用电脑、服务器、手机、网卡、双绞线、光纤、无线、交换机、路由器以及格式、地址、时序实体组成三要素并汇入正确通信；中部完整展示应用数据经协议封装、帧或分组、网卡、媒体、交换或路由到对端解封装的流程；右侧逐项区分A的部分连接设备、B的三层齐全、C的网络应用和D的不完整硬件列举；底部补充结点、链路、网卡、协议定义和城市—道路枢纽—交通规则类比。源PNG与发布WebP均以1672×941原始分辨率目视核验，中文、箭头、选项结论和边界无裁切，图中包含实际网络实体与关系，不是纯文字海报。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "临时只读输入、作者分析和封存盲答均登记同一 inputContentHash：sha256:f8601c17b311db824a3709d8ac4a0b27202f823c3dfeac16468364dd4abec0c2；单题 analysis 阶段校验未发现输入漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、视觉文件名和本复核均对应第 22 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者为 author:codex-q022-20260714，复核者为 reviewer:codex-q022-blind-review，身份前缀、实例和职责均分离；盲答已在读取作者产物前封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖 A 至 D：A 是同类连接设备实例，B 完整覆盖通信主体、连接与传输设施、通信规则，C 是网络应用，D 是缺少协议且把媒体缩窄为网线的部分硬件清单。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "计算机网络、端设备、中间网络设备、通信线路与媒体、网卡、网络协议、结点与链路、网络应用均给出定义、机制、边界和关联概念，且明确区分三类上位要素与具体设备实例。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "8 条证据均以稳定 evidenceId 关联清华大学出版社教材样章，使用 HTTPS、PDF 物理页码、章节、短摘录和获取时间；source-catalog 将该来源标记为 available 并允许 answer-fact。独立下载文件 SHA-256 为 sha256:6c715b609e7b9b5605634cd2cad5a31d9d9b275049e79a98543a14e2e0869589，与目录登记一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "教材物理第 2 页同时给出计算机或终端、通信设备与线路、共同约定和规则；第 8 页列出端设备、中间设备、媒体、网卡、网络软件及协议；第 9 页直接定义网络协议并把电子邮件列为信息服务。8 条摘录逐字复核且 excerptSha256 全部匹配，足以支持 B 以及 A、C、D 的排除理由。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书以编号 1、2、3 将计算机设备、通信线路和连接设备、网络协议置于同一上位层级，并用电脑、服务器、手机、网卡、三类媒体、交换机、路由器、协议规则、端到端流程和 A 至 D 对比绑定考点；不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 和发布 WebP 均为 1672×941。实算源图哈希 sha256:fabd40cf31157af2a342d0d906969257ec6ecd67c53ecd58ee1ebd7d3b265628，发布图哈希 sha256:a368d4126d0e2d44da7b19a2aaffa281e042fa07116c5509ddb06c0714303f62，均与 analysis 登记一致；prompt、源图和发布图路径均为受限相对路径。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书准确表达 B 的三层结构、D 缺协议的决定性边界、有线媒体不只网线且通信线路可为无线，并展示协议封装、网卡、媒体和交换或路由协作的过程。轻微偏差是“能正确通信”的直接入箭头只来自格式、地址、时序，未像清单所述由三个一级节点共同汇入；完整传输流程和选项区已补足整体语义，不构成答案误导。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案 B、作者 proposedAnswer B、作者 gradingAnswer B、封存独立答案 B 和本复核 gradingAnswer B 完全一致，answerComparison 为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "最终答案未改变；correction.required 为 false，originalAnswer 与 newAnswer 均为 B，原因为空且证据 ID 列表为空，符合未纠错审计约束。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者产物与复核文本未发现 HTML、绝对路径、父目录跳转、明文 HTTP、密钥、Cookie、内部地址或敏感身份信息；证据和视觉路径均符合仓库范围限制。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:8e0ece788e1cc1672022e2278c58887c65c1f8eac4cf848507cc6ec4c92ba14f",
+    "independentAnswerContentHash": "sha256:acf59491705cc329eaa8de3df462f3490904430c6c17cc438249f56e67a8d0d1",
+    "reviewContentHash": "sha256:1fe19b57143036a960791eab6f4bb37d36bacdad30fb7be6bb640aca428ff0a4",
+    "reviewedContentHash": "sha256:8e0ece788e1cc1672022e2278c58887c65c1f8eac4cf848507cc6ec4c92ba14f",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-14T13:31:23.5219025+08:00"
+}

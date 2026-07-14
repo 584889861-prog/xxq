@@ -50,6 +50,14 @@
 - 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
 - 三角色：author:codex-q019-20260714 / reviewer:codex-q019-independent-retry-20260714 / adjudicator:codex-q019-final-independent-20260714
 
+## 第 21 题
+
+- 题目：下列选项不属于工匠精神职业道德规范的是（ ）。
+- 原题记录答案：B
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:codex-q021-20260714 / reviewer:codex-q021-blind-review / adjudicator:codex-q021-independent-20260714
+
 ## 第 39 题
 
 - 题目：计算机在工作的时候会把程序使用频率高的数据和指令放在（ ）里。
