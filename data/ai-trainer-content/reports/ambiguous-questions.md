@@ -34,6 +34,22 @@
 - 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
 - 三角色：author:q015\_author\_recovery / reviewer:codex-q015-independent-v2 / adjudicator:q017-author-v2
 
+## 第 18 题
+
+- 题目：职业纪律是最明确的职业规范，它以（ ）的方式规定职业活动中对从业人员的基本 要求。
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:codex-q018-20260714 / reviewer:codex-q018-isolated-reviewer-20260714 / adjudicator:codex-q018-fresh-20260714
+
+## 第 19 题
+
+- 题目：安全操作的基本要求不包括（ ）。
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:codex-q019-20260714 / reviewer:codex-q019-independent-retry-20260714 / adjudicator:codex-q019-final-independent-20260714
+
 ## 第 39 题
 
 - 题目：计算机在工作的时候会把程序使用频率高的数据和指令放在（ ）里。
