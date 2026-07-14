@@ -1,6 +1,6 @@
 import { CheckCircleOutlined, LinkOutlined, SafetyCertificateOutlined, ZoomInOutlined } from '@ant-design/icons';
 import { ProCard } from '@ant-design/pro-components';
-import { Alert, Button, Image, Skeleton, Tag, Typography } from 'antd';
+import { Alert, Button, Image, Skeleton, Tabs, Tag, Typography } from 'antd';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import type { PublicStructuredQuestionExplanation } from '@xqq-study/shared';
 import { MotionList, usePrefersReducedMotion } from '../motion';
@@ -14,6 +14,12 @@ const EMPTY_SECTION_TEXT = '本解析未提供该部分内容。';
 const STRUCTURED_EXPLANATION_CARD_TITLE = '正式解析';
 const STRUCTURED_EXPLANATION_EYEBROW = '审定版教学讲义';
 const BOARD_PREVIEW_ACTION_LABEL = '放大板书';
+const STRUCTURED_EXPLANATION_TAB_KEYS = {
+  overview: 'overview',
+  terms: 'terms',
+  reasoning: 'reasoning',
+  review: 'review',
+} as const;
 
 const TAG_COLORS_BY_TONE: Record<StructuredExplanationTone, string> = {
   success: 'success',
@@ -59,28 +65,69 @@ export function StructuredExplanationCard({
             </header>
           )}
         >
-          <CoreConclusionSection displayModel={displayModel} />
-          <TeachingVisualSection displayModel={displayModel} />
-          <TermGlossarySection displayModel={displayModel} />
-          <OptionAnalysisSection displayModel={displayModel} />
-          <ReasoningSection displayModel={displayModel} />
-          <KnowledgeListSection
-            eyebrow="知识迁移"
-            title="关联知识"
-            items={displayModel.relatedKnowledge}
-            className="structuredExplanationRelatedKnowledge"
+          <Tabs
+            key={displayModel.questionNumber}
+            className="structuredExplanationTabs"
+            defaultActiveKey={STRUCTURED_EXPLANATION_TAB_KEYS.overview}
+            items={[
+              {
+                key: STRUCTURED_EXPLANATION_TAB_KEYS.overview,
+                label: '考点总览',
+                children: (
+                  <div className="structuredExplanationTabPanel structuredExplanationOverviewPanel">
+                    <CoreConclusionSection displayModel={displayModel} />
+                    <div className="structuredExplanationTabGrid structuredExplanationOverviewGrid">
+                      <TeachingVisualSection displayModel={displayModel} />
+                      <OptionAnalysisSection displayModel={displayModel} />
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                key: STRUCTURED_EXPLANATION_TAB_KEYS.terms,
+                label: '专业名词',
+                children: (
+                  <div className="structuredExplanationTabPanel">
+                    <TermGlossarySection displayModel={displayModel} />
+                  </div>
+                ),
+              },
+              {
+                key: STRUCTURED_EXPLANATION_TAB_KEYS.reasoning,
+                label: '推理与关联',
+                children: (
+                  <div className="structuredExplanationTabPanel structuredExplanationTabGrid structuredExplanationReasoningGrid">
+                    <ReasoningSection displayModel={displayModel} />
+                    <KnowledgeListSection
+                      eyebrow="知识迁移"
+                      title="关联知识"
+                      items={displayModel.relatedKnowledge}
+                      className="structuredExplanationRelatedKnowledge"
+                    />
+                    <KnowledgeListSection
+                      eyebrow="误区辨析"
+                      title="易错点"
+                      items={displayModel.commonMistakes}
+                      className="structuredExplanationMistakes"
+                    />
+                    <ExplanationSection eyebrow="记忆锚点" title="记忆法" className="structuredExplanationMemoryAid">
+                      <p>{displayModel.memoryAid || EMPTY_SECTION_TEXT}</p>
+                    </ExplanationSection>
+                  </div>
+                ),
+              },
+              {
+                key: STRUCTURED_EXPLANATION_TAB_KEYS.review,
+                label: '证据与复核',
+                children: (
+                  <div className="structuredExplanationTabPanel structuredExplanationTabGrid structuredExplanationReviewGrid">
+                    <ReviewSection displayModel={displayModel} />
+                    <EvidenceSection displayModel={displayModel} />
+                  </div>
+                ),
+              },
+            ]}
           />
-          <KnowledgeListSection
-            eyebrow="误区辨析"
-            title="易错点"
-            items={displayModel.commonMistakes}
-            className="structuredExplanationMistakes"
-          />
-          <ExplanationSection eyebrow="记忆锚点" title="记忆法" className="structuredExplanationMemoryAid">
-            <p>{displayModel.memoryAid || EMPTY_SECTION_TEXT}</p>
-          </ExplanationSection>
-          <ReviewSection displayModel={displayModel} />
-          <EvidenceSection displayModel={displayModel} />
         </ProCard>
       </article>
     </MotionList>

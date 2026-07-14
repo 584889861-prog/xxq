@@ -54,9 +54,24 @@ describe('structuredExplanation display model', () => {
     expect(createStructuredExplanationDisplayModel(explanation, true)?.visual.assetPublicPath).toBeNull();
   });
 
-  it('does not claim review approval when hashes or review signals are inconsistent', () => {
+  it('approves a review only when the independent analysis anchor matches and all review gates pass', () => {
     const explanation = createStructuredExplanation();
-    explanation.review.reviewedContentHash = 'sha256:different';
+
+    expect(explanation.contentHash).not.toBe(explanation.analysisContentHash);
+    expect(createStructuredExplanationReviewPresentation(explanation)).toEqual({
+      answerStatusLabel: '原答案已核验',
+      detail: '答案、选项、术语、证据与教学图均已完成独立复核。',
+      label: '独立复核通过',
+      tone: 'success',
+    });
+
+    explanation.review.evidenceVerified = false;
+    expect(createStructuredExplanationReviewPresentation(explanation).label).toBe('复核记录待校验');
+  });
+
+  it('does not claim review approval when the analysis anchor is missing or inconsistent', () => {
+    const explanation = createStructuredExplanation();
+    explanation.review.reviewedContentHash = `sha256:${'b'.repeat(64)}`;
 
     expect(createStructuredExplanationReviewPresentation(explanation)).toEqual({
       answerStatusLabel: '原答案已核验',
@@ -64,6 +79,10 @@ describe('structuredExplanation display model', () => {
       label: '复核记录待校验',
       tone: 'warning',
     });
+
+    delete explanation.analysisContentHash;
+    explanation.review.reviewedContentHash = `sha256:${'a'.repeat(64)}`;
+    expect(createStructuredExplanationReviewPresentation(explanation).label).toBe('复核记录待校验');
   });
 
   it('keeps raw agent identities out of the product display model', () => {

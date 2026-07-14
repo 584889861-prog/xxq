@@ -362,6 +362,9 @@ function createPublicExplanation(
   return {
     questionNumber: compiledQuestion.questionNumber,
     contentHash: compiledQuestion.contentHash,
+    ...(compiledQuestion.analysisContentHash
+      ? { analysisContentHash: compiledQuestion.analysisContentHash }
+      : {}),
     classification: {
       chapter: compiledQuestion.classification.chapter,
       knowledgePoint: compiledQuestion.classification.knowledgePoint,

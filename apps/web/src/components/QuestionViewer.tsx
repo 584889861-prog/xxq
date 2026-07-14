@@ -102,6 +102,9 @@ export function QuestionViewer({
   });
   const shouldShowSideStructuredExplanation = explanationFocusTarget === 'structured';
   const shouldShowSideFallbackExplanation = explanationFocusTarget === 'fallback';
+  const shouldFocusAnswerPanelExplanation = structuredExplanationPlacement === 'answer-panel'
+    && shouldShowAnswerBox
+    && shouldShowExplanationContent;
   const questionMetaItems = [
     { key: 'number', label: '题号', children: <Tag color="default">#{question.questionNumber}</Tag> },
     { key: 'type', label: '题型', children: <Tag color="processing">{question.type}</Tag> },
@@ -154,7 +157,11 @@ export function QuestionViewer({
               explanationLabel={explanationLabel}
               hideAnswerSection={Boolean(answerOptionReview)}
               hideExplanationSection={shouldShowSideStructuredExplanation}
-              explanationFocusTargetRef={shouldShowSideFallbackExplanation ? explanationFocusTargetRef : undefined}
+              explanationFocusTargetRef={
+                shouldFocusAnswerPanelExplanation || shouldShowSideFallbackExplanation
+                  ? explanationFocusTargetRef
+                  : undefined
+              }
             />
           )}
         </div>
@@ -333,11 +340,13 @@ export function QuestionAnswerPanel({
   const explanationContent = showExplanation
     ? explanationFocusTargetRef ? (
         <div
-          className="structuredExplanationFocusTarget fallbackExplanationFocusTarget"
+          className={hasStructuredExplanation
+            ? 'structuredExplanationFocusTarget'
+            : 'structuredExplanationFocusTarget fallbackExplanationFocusTarget'}
           ref={explanationFocusTargetRef}
           role="region"
           tabIndex={-1}
-          aria-label="题库解析区域"
+          aria-label={hasStructuredExplanation ? '正式解析区域' : '题库解析区域'}
         >
           {revealedExplanationContent}
         </div>

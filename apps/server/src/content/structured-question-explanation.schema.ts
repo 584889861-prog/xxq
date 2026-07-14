@@ -112,6 +112,7 @@ export const COMPILED_STRUCTURED_QUESTION_EXPLANATION_SCHEMA = z.object({
   questionNumber: z.number().int().positive(),
   inputContentHash: sha256Schema,
   contentHash: sha256Schema,
+  analysisContentHash: sha256Schema.optional(),
   gradingEligible: z.boolean(),
   classification: classificationSchema,
   answerDecision: z.object({

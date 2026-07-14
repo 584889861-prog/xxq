@@ -88,6 +88,7 @@ import {
   createWrongAnswerAutoRevealState,
   getCorrectAnswerAutoAdvanceDelayMs,
   getPracticeQuestionTypeAccentClassName,
+  hasQuestionAnswerDetail,
   isQuestionTypeVisibleByPracticeTypeFilters,
   normalizePracticeTypeFilterValues,
   PRACTICE_FILTER_ALL_VALUE,
@@ -191,6 +192,7 @@ const NAVIGATOR_ADVANCED_PANEL_KEY = 'navigatorAdvanced';
 const PRACTICE_QUESTION_CARD_TITLE = '答题卡';
 const PRACTICE_NAVIGATOR_ADVANCED_TITLE = '筛选与跳题';
 const DEFAULT_MEMORIZE_DISPLAY_MODE: MemorizeDisplayMode = 'questionFirst';
+const MEMORIZE_ANSWER_DETAIL_INTEGRITY_ERROR_MESSAGE = '答案详情未通过完整审计校验';
 const QUESTION_STATE_UPDATED_MESSAGE = '题目状态已更新';
 const PRACTICE_JUMP_START_QUESTION_GROUP_LABEL = '直接跳到';
 const PRACTICE_JUMP_FOCUSED_GROUP_TITLE = '题号专项';
@@ -347,6 +349,7 @@ export function PracticePanel({
   const [practiceCelebrationKey, setPracticeCelebrationKey] = useState(0);
   const interactionRequestIdsRef = useRef<Set<number>>(new Set());
   const questionDetailRequestsRef = useRef<Map<number, Promise<StudyQuestion>>>(new Map());
+  const memorizeDetailAutoLoadKeysRef = useRef<Set<string>>(new Set());
   const answerSubmitLockRef = useRef(false);
   const answerRevealRequestQuestionIdRef = useRef<number | null>(null);
   const autoAdvanceTimerIdRef = useRef<number | null>(null);
@@ -404,6 +407,7 @@ export function PracticePanel({
     setAnswerDetailLoadingQuestionId(null);
     setCurrentQuestionElapsedSeconds(0);
     setPracticeCelebrationKey(0);
+    memorizeDetailAutoLoadKeysRef.current.clear();
     initialQuestionPositionedSessionIdRef.current = null;
     activeFilterSignatureRef.current = '';
     setPracticeStatusNotice(null);
@@ -632,6 +636,54 @@ export function PracticePanel({
     warmQuestionSideData(currentIndex);
     warmNearbyQuestionImages(currentIndex);
   }, [currentQuestion?.id, currentIndex, isMemorizeMode, practiceState.session.id]);
+
+  useEffect(() => {
+    if (!isMemorizeMode || !currentQuestion) {
+      return;
+    }
+    const cachedQuestionDetail = questionDetailCache[currentQuestion.id] ?? answeredQuestions[currentQuestion.id];
+    if (hasQuestionAnswerDetail(cachedQuestionDetail)) {
+      return;
+    }
+    const detailAutoLoadKey = `${practiceState.session.id}:${currentQuestion.id}`;
+    if (memorizeDetailAutoLoadKeysRef.current.has(detailAutoLoadKey)) {
+      return;
+    }
+
+    const targetQuestion = currentQuestion;
+    let shouldReportRequestError = true;
+    memorizeDetailAutoLoadKeysRef.current.add(detailAutoLoadKey);
+    setAnswerDetailLoadingQuestionId(targetQuestion.id);
+    void ensureQuestionDetail(targetQuestion)
+      .then((questionDetail) => {
+        if (!hasQuestionAnswerDetail(questionDetail)) {
+          throw new Error(MEMORIZE_ANSWER_DETAIL_INTEGRITY_ERROR_MESSAGE);
+        }
+      })
+      .catch((error) => {
+        if (!shouldReportRequestError) {
+          return;
+        }
+        const errorMessage = error instanceof Error ? error.message : '加载答案失败';
+        message.error(errorMessage);
+        onError(errorMessage);
+      })
+      .finally(() => {
+        setAnswerDetailLoadingQuestionId((currentQuestionId) => (
+          currentQuestionId === targetQuestion.id ? null : currentQuestionId
+        ));
+      });
+
+    return () => {
+      shouldReportRequestError = false;
+    };
+  }, [
+    answeredQuestions,
+    currentQuestion?.id,
+    isMemorizeMode,
+    practiceState.session.id,
+    questionDetailCache,
+  ]);
 
   useEffect(() => () => {
     if (autoAdvanceTimerIdRef.current !== null) {
@@ -1212,7 +1264,10 @@ export function PracticePanel({
     setAnswerMode('immediate');
     setAnswerDetailLoadingQuestionId(targetQuestion.id);
     try {
-      await ensureQuestionDetail(targetQuestion);
+      const questionDetail = await ensureQuestionDetail(targetQuestion);
+      if (!hasQuestionAnswerDetail(questionDetail)) {
+        throw new Error(MEMORIZE_ANSWER_DETAIL_INTEGRITY_ERROR_MESSAGE);
+      }
       if (answerRevealRequestQuestionIdRef.current !== targetQuestion.id) {
         return;
       }
@@ -1603,7 +1658,7 @@ export function PracticePanel({
   const shouldDisableAnswerControl = hasSubmittedAnswer || shouldRevealAnswer || isExplanationRevealed;
   const shouldUseSubmitAction = !isMemorizeMode && !hasSubmittedAnswer && !hasRevealedCurrentAnswer;
   const canSubmitAnswer = shouldUseSubmitAction && hasSelectedAnswer(displayQuestion, selectedAnswers);
-  const canShowAnswerDrawer = (isMemorizeMode && !isMemorizeAnswerDetailPending)
+  const canShowAnswerDrawer = isMemorizeMode
     || hasSubmittedAnswer
     || showBatchAnswers
     || hasRevealedCurrentAnswer;
@@ -1973,7 +2028,7 @@ export function PracticePanel({
               shouldRevealExplanation,
             })}
             answerPresentation={isMemorizeMode ? 'optionHighlight' : 'referencePanel'}
-            structuredExplanationPlacement={isMobile ? 'answer-panel' : 'side'}
+            structuredExplanationPlacement="answer-panel"
             explanationFocusTargetRef={desktopExplanationFocusTargetRef}
             explanationLabel={createPracticeAiPresentation('explain').formalExplanationLabel}
             emptyExplanationAction={(
@@ -2249,7 +2304,7 @@ export function PracticePanel({
               确定
             </AntdButton>
           ) : (
-            <AntdButton className="mobileRevealButton" disabled={!canShowAnswerDrawer && !isCurrentAutoSubmitQuestion} icon={<BookOutlined />} onClick={openAnswerDrawer}>
+            <AntdButton className="mobileRevealButton" disabled={!canShowAnswerDrawer && !isCurrentAutoSubmitQuestion} loading={isCurrentAnswerDetailLoading} icon={<BookOutlined />} onClick={openAnswerDrawer}>
               解析
             </AntdButton>
           )}
@@ -3506,10 +3561,6 @@ function createActiveFilterSummary(
     questionSearchKeyword.trim() ? `搜索 "${questionSearchKeyword.trim()}"` : null,
   ].filter((filterText): filterText is string => Boolean(filterText));
   return filterTexts.length > 0 ? `已应用筛选：${filterTexts.join('、')}` : '当前未应用筛选';
-}
-
-function hasQuestionAnswerDetail(question: StudyQuestion | undefined): question is StudyQuestion {
-  return Boolean(question && resolveQuestionReferenceAnswer(question));
 }
 
 function isQuestionVisibleByPracticeFilters(

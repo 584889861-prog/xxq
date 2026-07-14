@@ -113,6 +113,7 @@ function createCompiledQuestion(
     questionNumber: question.questionNumber,
     inputContentHash: createQuestionInputHash(question),
     contentHash: sha256('resolved-content-q001'),
+    analysisContentHash: sha256('reviewed-content-q001'),
     gradingEligible: true,
     classification: {
       chapter: '机器学习与深度学习',
@@ -246,10 +247,12 @@ describe('structured question explanation index', () => {
     expect(firstRead).toEqual(expect.objectContaining({
       questionNumber: 1,
       contentHash: expect.stringMatching(HASH_PATTERN),
+      analysisContentHash: fixture.document.questions[0]?.review.reviewedContentHash,
       answerDecision: expect.objectContaining({ status: 'confirmed', gradingAnswer: 'A' }),
       visualExplanation: expect.objectContaining({ assetPublicPath: QUESTION_IMAGE_PUBLIC_PATH }),
       review: expect.objectContaining({ verdict: 'approved' }),
     }));
+    expect(firstRead?.analysisContentHash).not.toBe(firstRead?.contentHash);
     expect(firstRead).not.toHaveProperty('inputContentHash');
     expect(firstRead).not.toHaveProperty('gradingEligible');
     expect(firstRead?.visualExplanation).not.toHaveProperty('assetSha256');
@@ -279,6 +282,17 @@ describe('structured question explanation index', () => {
     expect(index.get(EXPECTED_EXAM_ID, 1)?.contentHash).toBe(
       fixture.document.questions[0]?.contentHash,
     );
+  });
+
+  it('keeps a legacy explanation without an analysis hash loadable but omits the unverified anchor', () => {
+    const fixture = createFixture();
+    delete fixture.document.questions[0]!.analysisContentHash;
+    fixture.writeDocument();
+
+    const legacyExplanation = loadFixtureIndex(fixture).get(EXPECTED_EXAM_ID, 1);
+
+    expect(legacyExplanation).not.toHaveProperty('analysisContentHash');
+    expect(legacyExplanation?.review.reviewedContentHash).toMatch(HASH_PATTERN);
   });
 
   it('rejects stale content hashes and unsafe source URLs', () => {

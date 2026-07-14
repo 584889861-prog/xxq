@@ -39,6 +39,39 @@ describe('question bank parser', () => {
     expect(questionWithImages?.answerHtml).toContain('/question-images/');
   });
 
+  it('normalizes complete image source values idempotently for canonical and legacy relative paths', () => {
+    const canonicalPublicPath = '/question-images/ai-trainer-q001-teaching.webp';
+    const legacyPublicPath = '/question-images/legacy-courseware.png';
+    const questionBank = loadQuestionBankFromText(JSON.stringify(createSingleQuestionBank({
+      referenceAnswer: 'A',
+      explanationHtml: [
+        `<img src="${canonicalPublicPath}" alt="板书">`,
+        '<img src="images/legacy-courseware.png?version=1" alt="课件">',
+      ].join(''),
+      images: [
+        {
+          field: 'explanationHtml',
+          url: canonicalPublicPath,
+          relativePath: 'ai-trainer-q001-teaching.webp',
+          localPath: 'data/raw/images/ai-trainer-q001-teaching.webp',
+          publicPath: canonicalPublicPath,
+        },
+        {
+          field: 'explanationHtml',
+          url: 'https://example.com/legacy-courseware.png',
+          relativePath: 'images/legacy-courseware.png',
+          localPath: 'images/legacy-courseware.png',
+          publicPath: legacyPublicPath,
+        },
+      ],
+    })));
+
+    const normalizedExplanationHtml = questionBank.questions[0]?.explanationHtml ?? '';
+    expect(normalizedExplanationHtml).toContain(`src="${canonicalPublicPath}"`);
+    expect(normalizedExplanationHtml).not.toContain('/question-images//question-images/');
+    expect(normalizedExplanationHtml).toContain(`src="${legacyPublicPath}?version=1"`);
+  });
+
   it('splits connection questions into source and target options', () => {
     const questionBank = loadQuestionBankFromFile(RAW_BANK_FILE);
     const shortConnectionQuestion = questionBank.questions.find((question) => question.questionNumber === 487);

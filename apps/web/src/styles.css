@@ -4724,7 +4724,80 @@ section {
 }
 
 .structuredExplanationCard .ant-pro-card-body {
+  padding: 0;
+}
+
+.structuredExplanationArticle {
+  container: structured-explanation / inline-size;
+}
+
+.structuredExplanationTabs .ant-tabs-nav {
+  margin: 0;
+  padding: 0 clamp(14px, 2.4vw, 20px);
+  border-bottom: 1px solid #e3eaee;
+  background: #fbfdfe;
+}
+
+.structuredExplanationTabs .ant-tabs-nav::before {
+  border-bottom: 0;
+}
+
+.structuredExplanationTabs .ant-tabs-nav-wrap {
+  min-width: 0;
+}
+
+.structuredExplanationTabs .ant-tabs-tab {
+  padding: 13px 2px;
+  font-weight: 800;
+}
+
+.structuredExplanationTabs .ant-tabs-content-holder {
   padding: 0 clamp(14px, 2.4vw, 20px) 20px;
+}
+
+.structuredExplanationTabPanel {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.structuredExplanationTabGrid {
+  min-width: 0;
+  display: grid;
+  align-items: start;
+  gap: 16px;
+}
+
+.structuredExplanationOverviewGrid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+}
+
+.structuredExplanationReasoningGrid,
+.structuredExplanationReviewGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.structuredExplanationTabPanel > .structuredExplanationSection,
+.structuredExplanationTabGrid > .structuredExplanationSection {
+  margin: 0;
+  border: 1px solid #e3eaee;
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+}
+
+.structuredExplanationOverviewPanel > .structuredExplanationConclusion {
+  border-color: #c8dfe4;
+  background: #edf7f8;
+}
+
+@container structured-explanation (max-width: 920px) {
+  .structuredExplanationOverviewGrid,
+  .structuredExplanationReasoningGrid,
+  .structuredExplanationReviewGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .structuredExplanationHeader {
@@ -5193,7 +5266,8 @@ section {
 }
 
 .mobileAnswerSheet .structuredExplanationCard .ant-pro-card-header,
-.mobileAnswerSheet .structuredExplanationCard .ant-pro-card-body {
+.mobileAnswerSheet .structuredExplanationTabs .ant-tabs-nav,
+.mobileAnswerSheet .structuredExplanationTabs .ant-tabs-content-holder {
   padding-inline: 12px;
 }
 
@@ -5213,6 +5287,17 @@ section {
 .dark .structuredExplanationCard .ant-pro-card-header {
   border-bottom-color: #2d3b48;
   background: linear-gradient(120deg, #14242d 0%, #111820 68%);
+}
+
+.dark .structuredExplanationTabs .ant-tabs-nav {
+  border-bottom-color: #2d3b48;
+  background: #101820;
+}
+
+.dark .structuredExplanationTabPanel > .structuredExplanationSection,
+.dark .structuredExplanationTabGrid > .structuredExplanationSection {
+  border-color: #2d3b48;
+  background: #111820;
 }
 
 .dark .structuredExplanationHeader h2,

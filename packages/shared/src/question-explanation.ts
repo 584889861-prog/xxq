@@ -9,6 +9,11 @@ export type StructuredQuestionOptionConclusion =
 export interface PublicStructuredQuestionExplanation {
   questionNumber: number;
   contentHash: string;
+  /**
+   * Canonical hash of the author analysis reviewed by the independent reviewer.
+   * Older payloads can omit this anchor and must be presented as unverified.
+   */
+  analysisContentHash?: string;
   classification: {
     chapter: string;
     knowledgePoint: string;

@@ -2,6 +2,10 @@ import { compareCoursewareChapterNames } from '@xqq-study/shared';
 import type { StudyQuestion } from '../api/client';
 import type { MemorizeDisplayMode, PracticeMode } from '../types';
 import { getOptionsByKeys, parseOptionKeysFromAnswer, resolveQuestionReferenceAnswer } from './questionHelpers';
+import {
+  hasCompleteStructuredExplanationQualityGates,
+  hasMatchingStructuredExplanationReviewHash,
+} from './structuredExplanation';
 
 export type PracticeQuestionAnswerResult = {
   isCorrect: boolean;
@@ -289,6 +293,29 @@ export function createMemorizeDefaultSelectedAnswers(question: StudyQuestion): s
   }
 
   return referenceOptionKeys;
+}
+
+export function hasQuestionAnswerDetail(question: StudyQuestion | undefined): question is StudyQuestion {
+  if (!question) {
+    return false;
+  }
+  if (resolveQuestionReferenceAnswer(question)) {
+    return true;
+  }
+  return hasAuditedAmbiguousAnswerDetail(question);
+}
+
+function hasAuditedAmbiguousAnswerDetail(question: StudyQuestion): boolean {
+  const structuredExplanation = question.structuredExplanation;
+  return typeof question.referenceAnswer === 'string'
+    && question.referenceAnswer.trim().length === 0
+    && structuredExplanation?.answerDecision.status === 'ambiguous'
+    && structuredExplanation.answerDecision.sourceAnswer.trim().length > 0
+    && structuredExplanation.answerDecision.gradingAnswer === null
+    && structuredExplanation.review.verdict === 'needs-adjudication'
+    && structuredExplanation.review.answerConsistent === false
+    && hasMatchingStructuredExplanationReviewHash(structuredExplanation)
+    && hasCompleteStructuredExplanationQualityGates(structuredExplanation);
 }
 
 export function resolvePracticeAnswerPresentation(input: {

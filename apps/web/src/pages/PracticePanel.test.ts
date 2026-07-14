@@ -35,10 +35,10 @@ describe('PracticePanel source contracts', () => {
     expect(questionViewerSource).toContain('可生成 AI 补充讲解');
   });
 
-  it('uses one responsive structured explanation placement without duplicate rendering', () => {
+  it('uses one full-width structured explanation placement without duplicate rendering', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
 
-    expect(source).toContain("structuredExplanationPlacement={isMobile ? 'answer-panel' : 'side'}");
+    expect(source).toContain('structuredExplanationPlacement="answer-panel"');
     expect(source.match(/<StructuredExplanationCard/gu) ?? []).toHaveLength(0);
     expect(source).toContain('explanationFocusTargetRef={desktopExplanationFocusTargetRef}');
     expect(source).toMatch(/\{isMobile && \(\s*<Drawer\s+className="mobileAnswerSheet"/u);
@@ -98,13 +98,16 @@ describe('PracticePanel source contracts', () => {
     expect(source).not.toContain('skipMastered: true }, \'memorize\'');
   });
 
-  it('loads answer detail only from explicit reveal actions, never from nearby prefetch', () => {
+  it('loads only the active memorize question or an explicitly revealed answer, never nearby answer details', () => {
     const source = readFileSync(practicePanelPath, 'utf8');
     const warmQuestionSideDataSource = source.match(
       /function warmQuestionSideData\(anchorIndex: number\)[\s\S]*?function loadQuestionInteractions/u,
     )?.[0];
     const warmNearbyQuestionImagesSource = source.match(
       /function warmNearbyQuestionImages\(anchorIndex: number\)[\s\S]*?function getNearbyQuestionsForImagePrefetch/u,
+    )?.[0];
+    const memorizeDetailEffectSource = source.match(
+      /useEffect\(\(\) => \{\s*if \(!isMemorizeMode \|\| !currentQuestion\)[\s\S]*?questionDetailCache,\s*\n\s*\]\);/u,
     )?.[0];
 
     expect(warmQuestionSideDataSource).toBeDefined();
@@ -115,6 +118,12 @@ describe('PracticePanel source contracts', () => {
     expect(source).not.toContain('MEMORIZE_DETAIL_PREFETCH_LOOKAHEAD');
     expect(source).not.toContain('function loadQuestionDetail');
     expect(source).toMatch(/async function revealCurrentAnswer\(\)[\s\S]*?await ensureQuestionDetail\(targetQuestion\)/u);
+    expect(memorizeDetailEffectSource).toBeDefined();
+    expect(memorizeDetailEffectSource).toContain('ensureQuestionDetail(targetQuestion)');
+    expect(memorizeDetailEffectSource).not.toContain('/answers');
+    expect(memorizeDetailEffectSource).not.toContain('submitAnswer');
+    expect(source).toContain('const canShowAnswerDrawer = isMemorizeMode');
+    expect(source).toMatch(/className="mobileRevealButton"[^>]*loading=\{isCurrentAnswerDetailLoading\}/u);
   });
 
   it('keeps the approved filters, jump controls and answer card navigation together', () => {

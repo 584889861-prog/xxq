@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 16,
+  "inputContentHash": "sha256:d55a4dabe2dd3d3dcd36030f0756cc4062ae26b698368773884f2ed4b2686612",
+  "authorAgent": "author:q016_author_recovery",
+  "reviewerAgent": "reviewer:codex-q016-recheck-20260714",
+  "reviewedContentHash": "sha256:00a7adfb5732732f1547ef451974ba9f82e7a6b0c518710c42d8a88cce3b906d",
+  "independentAnswerDocumentHash": "sha256:5b888cdb644e906a836d5b21dfa382edceae67d250486734354d69dd1204de07",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "第016题作者分析与封存盲答均登记 sha256:d55a4dabe2dd3d3dcd36030f0756cc4062ae26b698368773884f2ed4b2686612；分析阶段校验器依据锁定题干、A至D全部选项和原答案D重新计算后未报告输入哈希问题。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "受限盲审输入、作者分析、封存盲答、教学图固定路径和本复核均锚定第16题，没有跨题引用或题号漂移。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为 author:q016_author_recovery，复核者身份为 reviewer:codex-q016-recheck-20260714；两者前缀、标识和实际代理阶段均相互独立。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "选项分析逐项覆盖A、B、C、D：A至C分别说明法律法规、行为规范和合法机构规章为何属于正向做法，D说明高空抛物为何是不包括项，并正确处理题干否定词。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "遵纪守法、职业守则、行为规范、机构规章制度、高空抛物、行为禁止与责任承担六个术语均提供定义、作用机制、适用边界和关联知识点；同时区分高空抛物与高空坠物、民事责任与刑事责任。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条证据均可由稳定sourceId、HTTPS地址、页码或章节、短摘录和摘录哈希追溯。题库线索明确保持unverified且仅作question-provenance；职业标准、民法典、最高人民法院文件和法院案例均在目录中为available并允许answer-fact。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "国家职业技能标准支撑人工智能训练师“遵章守法”职业守则；民法典第一千二百五十四条直接支撑高空抛物行为被禁止且无“楼下无人”例外；法院材料支撑公共安全风险和情节严重时才进入刑事评价。官方PDF在线二进制哈希复算一致，民法典与法院页面关键原文亦已独立核对。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把职业守则层级、A至C合规分支、错误条件红叉、从高处抛物到D的判断流程、建筑危险落区实体、选项对比和责任层级分别绑定到可见图形，不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图实测SHA-256为 sha256:7d390ef4f1a5beb3bb1e040b670e25cadc085a2ff77c1fe97d7e002316cbe662，正式WebP实测为 sha256:271c0b96dd4862e097a4deb0215f87b755a6a0e465c58a1b224addda7cc08db9，均与analysis登记一致；提示词、源图和正式图路径符合第016题固定命名。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "人工查看PNG与WebP后确认箭头方向、层级和文字清晰：图中没有把楼下无人画成安全条件，没有把未造成损害等同于合法，并明确使用“情节严重：可能构成高空抛物罪”，避免将所有行为机械定罪。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答D、作者originalAnswer D、proposedAnswer D、gradingAnswer D及四选项结论完全一致；单选唯一性成立，不存在静默改答或答案集合顺序问题。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，原答案与拟定答案均为D；correction.required为false，原因为空且证据ID为空数组，符合无需纠错时的审计表现。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "解析、证据元数据和提示词均为纯文本，不含HTML、脚本、数据URL、明文HTTP、绝对路径、凭据或个人敏感信息；资产引用限制在仓库相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "独立盲答与作者答案一致，A至C均为遵章守法的正向落实，D所述高空抛物受到明确法律禁止且楼下暂时无人不是例外。证据链、术语、逐项分析和教学板书均通过复核，因此批准以D作为计分答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T03:35:40.887Z"
+}

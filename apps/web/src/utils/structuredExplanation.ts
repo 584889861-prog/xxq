@@ -8,6 +8,7 @@ const SAFE_PUBLIC_ASSET_PATH_PATTERN = /^\/(?!\/)[A-Za-z0-9._~!$&'()*+,;=:@%/-]+
 const UNSAFE_PUBLIC_ASSET_SEGMENT_PATTERN = /(?:^|\/)\.\.?(?:\/|$)/u;
 const UNSAFE_DECODED_PUBLIC_ASSET_CHARACTER_PATTERN = /[\\\u0000-\u001f\u007f]/u;
 const OPTION_KEY_PATTERN = /^[A-Z]$/u;
+const SHA256_CONTENT_HASH_PATTERN = /^sha256:[a-f0-9]{64}$/u;
 const OPTION_KEY_FALLBACK_SORT_RANK = Number.MAX_SAFE_INTEGER;
 
 const ANSWER_STATUS_LABELS: Record<StructuredQuestionAnswerStatus, string> = {
@@ -145,14 +146,9 @@ export function createStructuredExplanationReviewPresentation(
   explanation: PublicStructuredQuestionExplanation,
 ): StructuredExplanationReviewPresentation {
   const answerStatusLabel = ANSWER_STATUS_LABELS[explanation.answerDecision.status];
-  const hasMatchingReviewHash = explanation.review.reviewedContentHash === explanation.contentHash;
-  const hasCompleteReviewSignals = [
-    explanation.review.answerConsistent,
-    explanation.review.optionCoverageComplete,
-    explanation.review.termDefinitionsVerified,
-    explanation.review.evidenceVerified,
-    explanation.review.visualSemanticsVerified,
-  ].every(Boolean);
+  const hasMatchingReviewHash = hasMatchingStructuredExplanationReviewHash(explanation);
+  const hasCompleteReviewSignals = explanation.review.answerConsistent
+    && hasCompleteStructuredExplanationQualityGates(explanation);
 
   if (explanation.review.verdict === 'approved' && hasMatchingReviewHash && hasCompleteReviewSignals) {
     return {
@@ -187,6 +183,32 @@ export function createStructuredExplanationReviewPresentation(
     label: '复核记录待校验',
     tone: 'warning',
   };
+}
+
+export function hasMatchingStructuredExplanationReviewHash(
+  explanation: PublicStructuredQuestionExplanation,
+): boolean {
+  const analysisContentHash = explanation.analysisContentHash?.trim() ?? '';
+  const reviewedContentHash = explanation.review.reviewedContentHash.trim();
+  return SHA256_CONTENT_HASH_PATTERN.test(analysisContentHash)
+    && SHA256_CONTENT_HASH_PATTERN.test(reviewedContentHash)
+    && analysisContentHash === reviewedContentHash;
+}
+
+export function hasCompleteStructuredExplanationQualityGates(
+  explanation: PublicStructuredQuestionExplanation,
+): boolean {
+  const authorAgent = explanation.review.authorAgent.trim();
+  const reviewerAgent = explanation.review.reviewerAgent.trim();
+  return Boolean(authorAgent)
+    && Boolean(reviewerAgent)
+    && authorAgent !== reviewerAgent
+    && [
+      explanation.review.optionCoverageComplete,
+      explanation.review.termDefinitionsVerified,
+      explanation.review.evidenceVerified,
+      explanation.review.visualSemanticsVerified,
+    ].every(Boolean);
 }
 
 function createSortedOptionAnalysis(

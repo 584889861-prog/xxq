@@ -495,6 +495,17 @@ function validateContentDocument({
     || Object.values(contentDocument.qualityGates).some((gate) => gate?.passed !== true)) {
     throw createCompileError('UNRESOLVED_QUALITY_GATE', 'Every publication quality gate must pass.');
   }
+  const contentProvenance = requireRecord(
+    contentDocument.provenance,
+    'INVALID_CONTENT_DOCUMENT',
+    'Content provenance is required.',
+  );
+  if (contentProvenance.analysisContentHash !== contentProvenance.reviewedContentHash) {
+    throw createCompileError(
+      'STALE_REVIEWED_CONTENT_HASH',
+      'The independent review is not anchored to the finalized author analysis.',
+    );
+  }
   validateClassification(contentDocument.classification);
   validateExplanation(contentDocument.explanation, optionKeys);
   if (!Array.isArray(contentDocument.evidence) || contentDocument.evidence.length === 0) {
@@ -558,6 +569,7 @@ function buildStructuredQuestion(contentDocument, validationResult, sourceCatalo
     questionNumber: contentDocument.questionNumber,
     inputContentHash: contentDocument.inputContentHash,
     contentHash: validationResult.contentHash,
+    analysisContentHash: contentDocument.provenance.analysisContentHash,
     gradingEligible,
     classification: {
       ...structuredClone(contentDocument.classification),

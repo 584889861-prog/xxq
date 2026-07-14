@@ -3,7 +3,8 @@ import type { PublicStructuredQuestionExplanation } from '@xqq-study/shared';
 export function createStructuredExplanation(): PublicStructuredQuestionExplanation {
   return {
     questionNumber: 1,
-    contentHash: 'sha256:content',
+    contentHash: `sha256:${'c'.repeat(64)}`,
+    analysisContentHash: `sha256:${'a'.repeat(64)}`,
     classification: {
       chapter: '人工智能职业道德',
       knowledgePoint: '诚实守信',
@@ -66,7 +67,7 @@ export function createStructuredExplanation(): PublicStructuredQuestionExplanati
       termDefinitionsVerified: true,
       evidenceVerified: true,
       visualSemanticsVerified: true,
-      reviewedContentHash: 'sha256:content',
+      reviewedContentHash: `sha256:${'a'.repeat(64)}`,
     },
   };
 }

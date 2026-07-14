@@ -341,6 +341,14 @@ test('compiles confirmed, corrected, and ambiguous outcomes into synchronized de
   assert.equal(firstArtifacts.classificationItems[2].tags.includes('疑义待确认'), true);
   assert.equal(firstArtifacts.structuredExplanationIndex.questions[2].gradingEligible, false);
   assert.equal(firstArtifacts.structuredExplanationIndex.questions[2].answerDecision.gradingAnswer, null);
+  assert.equal(
+    firstArtifacts.structuredExplanationIndex.questions[0].analysisContentHash,
+    fixture.contentDocuments[0].provenance.analysisContentHash,
+  );
+  assert.notEqual(
+    firstArtifacts.structuredExplanationIndex.questions[0].analysisContentHash,
+    firstArtifacts.structuredExplanationIndex.questions[0].contentHash,
+  );
   assert.deepEqual(firstArtifacts.manifest.counts, {
     sourceQuestionCount: 3,
     compiledQuestionCount: 3,
@@ -495,6 +503,16 @@ test('rejects unsafe agent content, noncanonical teaching paths, and incorrect a
   assert.throws(
     () => compileAiTrainerContent({ ...staleImageInput, expectedQuestionNumbers: [1, 2, 3] }),
     (error) => error?.code === 'ASSET_HASH_MISMATCH',
+  );
+});
+
+test('rejects a final content document whose review is anchored to a different analysis hash', async (testContext) => {
+  const fixture = await createCompileFixture(testContext);
+  fixture.contentDocuments[0].provenance.reviewedContentHash = `sha256:${'f'.repeat(64)}`;
+
+  assert.throws(
+    () => compileAiTrainerContent({ ...fixture, expectedQuestionNumbers: [1, 2, 3] }),
+    (error) => error?.code === 'STALE_REVIEWED_CONTENT_HASH',
   );
 });
 

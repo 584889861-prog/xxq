@@ -19,10 +19,9 @@ describe('QuestionViewer source contracts', () => {
     expect(source).toContain('role="region"');
     expect(source).toContain('tabIndex={-1}');
     expect(source).toContain('aria-label="正式解析区域"');
-    expect(source).toContain('aria-label="题库解析区域"');
-    expect(source).toContain(
-      'explanationFocusTargetRef={shouldShowSideFallbackExplanation ? explanationFocusTargetRef : undefined}',
-    );
+    expect(source).toContain('const shouldFocusAnswerPanelExplanation =');
+    expect(source).toContain('shouldFocusAnswerPanelExplanation || shouldShowSideFallbackExplanation');
+    expect(source).toContain("aria-label={hasStructuredExplanation ? '正式解析区域' : '题库解析区域'}");
   });
 
   it('targets either the structured explanation or the legacy fallback on desktop only', () => {

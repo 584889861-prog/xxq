@@ -60,6 +60,24 @@ vi.mock('antd', () => ({
       <span className="ant-skeleton-image" data-active={String(active)} aria-hidden="true" />
     ),
   },
+  Tabs: ({
+    className,
+    defaultActiveKey,
+    items,
+  }: {
+    className: string;
+    defaultActiveKey: string;
+    items: Array<{ key: string; label: React.ReactNode; children: React.ReactNode }>;
+  }) => (
+    <div className={className} data-default-active-key={defaultActiveKey}>
+      {items.map((item) => (
+        <section data-tab-key={item.key} key={item.key}>
+          <span>{item.label}</span>
+          {item.children}
+        </section>
+      ))}
+    </div>
+  ),
   Tag: ({ children }: { children: React.ReactNode }) => <span className="ant-tag">{children}</span>,
   Typography: {
     Link: ({ children, ...linkProps }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
@@ -93,15 +111,15 @@ describe('StructuredExplanationCard', () => {
     expect(html).toBe('');
   });
 
-  it('renders the audited teaching sequence with a lazy zoomable board image', () => {
+  it('renders the audited teaching content in a compact tabbed review workspace', () => {
     const html = renderToStaticMarkup(
       <StructuredExplanationCard explanation={createStructuredExplanation()} isRevealed />,
     );
     const sectionHeadings = [
       '核心结论',
       '板书教学图',
-      '专业名词',
       '选项区别',
+      '专业名词',
       '逐步推理',
       '关联知识',
       '易错点',
@@ -111,6 +129,15 @@ describe('StructuredExplanationCard', () => {
     ];
 
     expect(html).toContain('正式解析');
+    expect(html).toContain('data-default-active-key="overview"');
+    expect(html).toContain('data-tab-key="overview"');
+    expect(html).toContain('data-tab-key="terms"');
+    expect(html).toContain('data-tab-key="reasoning"');
+    expect(html).toContain('data-tab-key="review"');
+    expect(html).toContain('考点总览');
+    expect(html).toContain('推理与关联');
+    expect(html).toContain('证据与复核');
+    expect(html).toContain('structuredExplanationOverviewGrid');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain('data-preview-controlled="true"');
     expect(html).toContain('aria-label="打开第 1 题板书教学图大图"');
