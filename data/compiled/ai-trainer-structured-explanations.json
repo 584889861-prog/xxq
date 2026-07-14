@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "examId": 2026070501,
-  "generatedFromResolvedAt": "2026-07-14T16:07:17.1999655+08:00",
-  "questionCount": 39,
-  "contentAggregateHash": "sha256:cd544a250ab2315ab6e750d3e3591605eeb844e3e0176f358262b867eaf681f9",
+  "generatedFromResolvedAt": "2026-07-14T17:13:12.5131257+08:00",
+  "questionCount": 40,
+  "contentAggregateHash": "sha256:983e71c2f7184c3f0237035af094c5c3525ddc1ea691246fb0a92aa4546f23eb",
   "questions": [
     {
       "questionNumber": 1,
@@ -7222,6 +7222,293 @@
         "evidenceVerified": true,
         "visualSemanticsVerified": true,
         "reviewedContentHash": "sha256:f4b6627aa440f6ba0dd303bf6718628e4a3fe9bb794629a4360af9725fbd5bc6"
+      }
+    },
+    {
+      "questionNumber": 26,
+      "inputContentHash": "sha256:53800f3f67c26581071805cdfd91b1b43a7fa4c410442fb88888d7c52fcbf699",
+      "contentHash": "sha256:b6f3e8fadc8a31aac08eecf34291daf130416f31f50892c33fe65ed68e8e4491",
+      "analysisContentHash": "sha256:b39e7bf01d416e6fa1e5f70848670ed5311765d4896ca9bc1cebee19c3263c98",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "信息安全与密码基础",
+        "knowledgePoint": "DES密钥长度与分组长度",
+        "secondaryChapter": "有效密钥、密钥表示与奇偶校验位",
+        "difficulty": "困难",
+        "tags": [
+          "DES",
+          "对称加密",
+          "分组密码",
+          "有效密钥长度",
+          "密钥表示长度",
+          "奇偶校验位",
+          "分组长度",
+          "疑义题"
+        ],
+        "relatedKnowledgePoints": [
+          "DES的64位密钥表示等于56位有效密钥加8位奇偶校验",
+          "8个字节中每字节第8位用于奇校验",
+          "PC-1从64位表示中选择56个有效位",
+          "DES每轮从56位有效密钥状态选择48位子密钥",
+          "DES的64位明文块经16轮Feistel结构得到64位密文块",
+          "有效密钥长度决定穷举空间，分组长度决定一次处理的数据宽度",
+          "两密钥TDEA的112位口径与单DES参数不同",
+          "AES支持128、192和256位密钥且使用128位分组",
+          "FIPS 46-3已撤销，DES不适合新系统",
+          "单选题必须写清所问参数，不能用算法名代替量纲"
+        ],
+        "professionalTerms": [
+          "DES",
+          "有效密钥长度",
+          "密钥表示长度",
+          "奇偶校验位",
+          "分组长度",
+          "Feistel网络",
+          "TDEA与112位",
+          "AES与128位"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "A",
+        "independentAnswer": null,
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "区分DES的56位有效密钥、64位密钥表示和64位数据分组三个概念，并识别题干省略限定词后造成的单选唯一性问题。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先识别题干的缺失对象。“采用多少位”不是完整的密码学量，必须追问它指有效密钥长度、密钥表示长度还是分组长度；三个量可以数值相同或不同，不能只看算法名猜题者意图。",
+          "核对NIST对密钥的正式描述。FIPS 46-3写明DES密钥由64个二进制位组成，其中56位随机生成并直接供算法使用，另外8位不被算法使用，可承担错误检测；因此64是密钥表示总位数，56是有效位数。",
+          "再看8位从哪里来。标准规定每个8位字节取1位保证奇校验，位置为第8、16一直到64位；8个字节各拿出1位，共8位校验，剩余8乘7等于56位参与算法。",
+          "核对数据分组。FIPS 46-3把DES定义为在64位密钥控制下加解密64位数据块；教材也从64位明文块开始，经初始置换、16轮Feistel变换和逆置换得到64位密文块。这里的64描述数据处理宽度，不等于有效密钥强度。",
+          "回到A项。若题干本意是考试中常说的DES有效密钥长度，A的56正确；穷举空间主要由这56个参与算法的位决定，8个校验位不增加独立有效密钥空间。",
+          "再审B项。若题干问标准输入的密钥表示长度，B的64正确；若问数据分组长度，B仍正确。B不是因为把校验位当作有效密钥而成立，而是因为它对应另外两个明确的64位量。",
+          "排除C和D。112通常用于描述两密钥TDEA的名义有效密钥量级，128是AES支持的常见密钥长度之一；它们不能回答单DES的有效密钥、密钥表示或分组长度。",
+          "最后执行单选唯一性审计。A和B均有直接标准依据，题面没有提供选择其中一个口径的限定，因此proposedAnswer与gradingAnswer置空，状态标为ambiguous；这不是把原答案从A纠正为B，而是暂缓计分并要求重写题干。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "partially-correct",
+            "reason": "56是DES真正参与算法的有效密钥位数：64位密钥表示中的8位用于每字节奇偶校验，不参与核心算法。若题干明确问“有效密钥长度”，A正确；当前题面未写出这一限定，所以A不能成为无条件唯一答案。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "partially-correct",
+            "reason": "64既是DES包含8个校验位的密钥表示长度，也是DES明文和密文的数据分组长度。若题干问其中任一对象，B正确；但64不是有效密钥长度，不能据此否定A在有效位口径下的成立。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "112通常与两密钥TDEA或3DES的两个56位有效密钥量相关，不是单DES的有效密钥长度、64位密钥表示长度或64位分组长度。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "128是AES的一种常见密钥长度，同时也是AES分组长度；DES的三个相关量是56位有效密钥、64位密钥表示和64位数据分组，不包含128位。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "DES",
+            "definition": "Data Encryption Standard的缩写，是一种历史上的对称分组密码；同一秘密密钥用于加密和解密方向的密钥调度。",
+            "mechanism": "DES把64位明文块经初始置换后分成左右各32位，执行16轮Feistel运算，再经逆置换产生64位密文块；每轮使用由有效密钥派生的48位子密钥。",
+            "boundary": "DES的历史结构适合教学，但FIPS 46-3已于2005年撤销，56位有效密钥也不足以抵抗现代穷举攻击，不应把本题知识点理解为新系统的安全选型建议。",
+            "relatedConcepts": [
+              "对称密码",
+              "分组密码",
+              "Feistel网络",
+              "密钥调度"
+            ]
+          },
+          {
+            "term": "有效密钥长度",
+            "definition": "真正参与密码算法并形成独立密钥搜索空间的密钥位数；DES为56位。",
+            "mechanism": "64位密钥表示经过PC-1选择置换时舍去8个校验位，剩下56位形成C和D两部分，再轮移位并由PC-2选择出每轮48位子密钥。",
+            "boundary": "有效密钥长度不能直接等同输入字段或存储格式的总长度；校验位、固定位或冗余编码不增加同等数量的独立安全位。",
+            "relatedConcepts": [
+              "密钥空间",
+              "穷举攻击",
+              "PC-1",
+              "子密钥"
+            ]
+          },
+          {
+            "term": "密钥表示长度",
+            "definition": "密钥在标准输入、交换或存储形式中占用的总位数；DES标准密钥表示为64位。",
+            "mechanism": "64位被组织为8个8位字节，每字节7位携带算法有效信息，另1位用于奇偶校验，所以总表示仍为8乘8等于64位。",
+            "boundary": "64位表示不等于64位有效安全强度；把8个校验位计入独立密钥空间会高估DES的抗穷举能力。",
+            "relatedConcepts": [
+              "编码",
+              "校验位",
+              "密钥格式",
+              "有效安全强度"
+            ]
+          },
+          {
+            "term": "奇偶校验位",
+            "definition": "为检测密钥生成、分发或存储中的部分错误而附加的校验位；DES每个密钥字节使用1位奇校验。",
+            "mechanism": "把每个8位字节中的1的总数调整为奇数，标准列出的校验位置是8、16一直到64；这些位不被DES核心算法直接使用。",
+            "boundary": "奇偶校验只能发现部分位错误，既不是加密轮次，也不是额外秘密熵，更不能把56位有效密钥提升为64位安全强度。",
+            "relatedConcepts": [
+              "奇校验",
+              "错误检测",
+              "密钥分发",
+              "冗余位"
+            ]
+          },
+          {
+            "term": "分组长度",
+            "definition": "分组密码一次变换处理的固定明文或密文数据宽度；DES分组长度为64位。",
+            "mechanism": "64位明文经初始置换与16轮Feistel结构变成64位密文，长消息需要通过工作模式把多个分组组织起来。",
+            "boundary": "分组长度描述数据路径宽度，不描述密钥搜索空间；DES恰好让密钥表示长度和分组长度都为64位，最容易与56位有效密钥混淆。",
+            "relatedConcepts": [
+              "明文块",
+              "密文块",
+              "工作模式",
+              "初始置换"
+            ]
+          },
+          {
+            "term": "Feistel网络",
+            "definition": "把分组拆成左右两半并通过轮函数、异或和交换反复变换的一类可逆密码结构。",
+            "mechanism": "DES每轮把上一轮右半作为新左半，并把上一轮左半与右半经过轮函数和子密钥处理的结果异或形成新右半，重复16轮。",
+            "boundary": "Feistel结构说明DES如何变换64位数据块，但不能据轮数推断密钥长度；16轮、48位轮密钥和56位有效主密钥是不同参数。",
+            "relatedConcepts": [
+              "轮函数",
+              "异或",
+              "左右半块",
+              "解密逆序子密钥"
+            ]
+          },
+          {
+            "term": "TDEA与112位",
+            "definition": "Triple Data Encryption Algorithm通过多次应用DES变换扩展安全性；两密钥配置常被概括为112位名义有效密钥长度。",
+            "mechanism": "两密钥TDEA使用两个独立DES密钥并在三次变换中复用其中一个，名义上提供两个56位有效密钥量。",
+            "boundary": "112属于多次DES的TDEA配置，不是单DES的有效密钥、密钥表示或分组长度；其实际安全强度还受攻击模型影响，不能仅做简单位数相加。",
+            "relatedConcepts": [
+              "3DES",
+              "密钥束",
+              "两密钥配置",
+              "中间相遇攻击"
+            ]
+          },
+          {
+            "term": "AES与128位",
+            "definition": "Advanced Encryption Standard是替代DES的现代对称分组密码，支持128、192和256位密钥，并使用128位分组。",
+            "mechanism": "AES在状态矩阵上执行字节代换、行移位、列混合和轮密钥加等轮变换，结构不同于DES的Feistel网络。",
+            "boundary": "128位可同时出现在AES的分组长度和一种密钥长度中，但不属于单DES参数；只按常见数字记忆算法会造成跨算法错配。",
+            "relatedConcepts": [
+              "高级加密标准",
+              "128位分组",
+              "替代DES",
+              "轮变换"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "DES的64位密钥表示等于56位有效密钥加8位奇偶校验",
+          "8个字节中每字节第8位用于奇校验",
+          "PC-1从64位表示中选择56个有效位",
+          "DES每轮从56位有效密钥状态选择48位子密钥",
+          "DES的64位明文块经16轮Feistel结构得到64位密文块",
+          "有效密钥长度决定穷举空间，分组长度决定一次处理的数据宽度",
+          "两密钥TDEA的112位口径与单DES参数不同",
+          "AES支持128、192和256位密钥且使用128位分组",
+          "FIPS 46-3已撤销，DES不适合新系统",
+          "单选题必须写清所问参数，不能用算法名代替量纲"
+        ],
+        "commonMistakes": [
+          "只背“DES是56位”而不知道56描述有效密钥，因此看到标准中的64位密钥表述就误以为资料矛盾。",
+          "把64位密钥表示中的8个校验位当作秘密熵，错误地认为DES具有64位抗穷举强度。",
+          "把64位分组长度与64位密钥表示当成同一个对象；数值相同不代表概念相同。",
+          "看到原答案A就替题干自动补入“有效密钥长度”，忽略B同时有两条权威口径支持，破坏单选唯一性。",
+          "发现B也成立后直接把答案从A改成B；当前应判疑义并暂停计分，而不是在两个成立口径之间静默换答。",
+          "把112位直接写成单DES的双倍密钥；112通常对应两密钥TDEA的名义量，不改变DES基本分组仍为64位。",
+          "把128位从AES机械迁移到DES，或认为所有现代分组密码都使用相同密钥和分组参数。",
+          "学会历史算法结构后仍把DES用于新系统；标准已撤销且56位有效密钥不满足现代安全需求。"
+        ],
+        "memoryAid": "先问“哪一种位”：DES是“8个字节，每字节7有效+1校验”，所以56有效、64表示；数据块也恰好64。口诀：五六算密钥，六四装密钥，六四搬数据。题干不说问哪一种，就不能唯一计分。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-withdrawn-cryptographic-standard",
+          "title": "FIPS PUB 46-3: Data Encryption Standard (DES)",
+          "locator": "第 6 页（FIPS 46-3第3节：DES密钥组成）",
+          "supportedClaim": "DES密钥表示由64个二进制位组成。；其中56位直接供算法使用。；另外8位不供算法使用，可用于错误检测。；A与B分别对应有效密钥和密钥表示两个不同口径。",
+          "sourceUrl": "https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf"
+        },
+        {
+          "sourceType": "official-withdrawn-cryptographic-standard",
+          "title": "FIPS PUB 46-3: Data Encryption Standard (DES)",
+          "locator": "第 13 页（Data Encryption Algorithm：Introduction）",
+          "supportedClaim": "DES的数据分组长度是64位。；DES标准使用64位密钥表示。；B项至少对应两个有标准依据的64位量。",
+          "sourceUrl": "https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf"
+        },
+        {
+          "sourceType": "official-withdrawn-cryptographic-standard",
+          "title": "FIPS PUB 46-3: Data Encryption Standard (DES)",
+          "locator": "第 24 页（Appendix 1：PC-1与密钥奇校验位置）",
+          "supportedClaim": "DES的8个校验位按每个密钥字节1位分布。；校验位位置为8、16一直到64。；每字节采用奇校验。",
+          "sourceUrl": "https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "电子商务设计师教程（第2版）第3章公开样章",
+          "locator": "第 9 页（第3章3.2.2：DES算法）",
+          "supportedClaim": "DES每次处理连续64位明文数据。；DES教材把输入密钥表示为64位。；DES执行16轮变换并输出64位密文块。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/066153-01.pdf"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "电子商务设计师教程（第2版）第3章公开样章",
+          "locator": "第 10 页（第3章3.2.2：DES密钥说明）",
+          "supportedClaim": "64位密钥表示中有8位奇偶校验位。；DES实际有效密钥长度为56位。；A项在有效密钥口径下成立。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/066153-01.pdf"
+        },
+        {
+          "sourceType": "official-government-cryptography-education",
+          "title": "现代密码学发展史：DES算法",
+          "locator": "现代密码学发展史：DES算法",
+          "supportedClaim": "DES明文按64位分组。；DES密钥表示长度为64位。；其中事实上有56位参与DES运算。；A与B的不同口径在同一官方段落中同时出现。",
+          "sourceUrl": "https://www.nca.gov.cn/sca/zxfw/2017-04/24/content_1011711.shtml"
+        },
+        {
+          "sourceType": "official-withdrawn-cryptographic-standard",
+          "title": "FIPS PUB 46-3: Data Encryption Standard (DES)",
+          "locator": "FIPS 46-3 publication status",
+          "supportedClaim": "FIPS 46-3已于2005年5月19日撤销。；DES参数应作为历史算法知识学习而不是新系统推荐。",
+          "sourceUrl": "https://csrc.nist.gov/pubs/fips/46-3/final"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q026-teaching.webp",
+        "assetSha256": "sha256:e0dea6bf4b7d2704563be0240f8be61908ba13350c2b459a27226a42e2e60f25",
+        "conceptBindings": [
+          "64位密钥表示的8乘8结构",
+          "64位数据分组流程",
+          "64位表示到56位有效密钥",
+          "三个长度的概念边界",
+          "A至D选项条件化辨析",
+          "疑义结论与安全边界"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q026-20260714",
+        "reviewerAgent": "reviewer:codex-q026-20260714",
+        "adjudicatorAgent": "adjudicator:codex-q026-independent-20260714",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:b39e7bf01d416e6fa1e5f70848670ed5311765d4896ca9bc1cebee19c3263c98"
       }
     },
     {

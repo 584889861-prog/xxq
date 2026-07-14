@@ -58,6 +58,14 @@
 - 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
 - 三角色：author:codex-q021-20260714 / reviewer:codex-q021-blind-review / adjudicator:codex-q021-independent-20260714
 
+## 第 26 题
+
+- 题目：常规的数据加密标准 DES 采用（ ）位。
+- 原题记录答案：A
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:codex-q026-20260714 / reviewer:codex-q026-20260714 / adjudicator:codex-q026-independent-20260714
+
 ## 第 39 题
 
 - 题目：计算机在工作的时候会把程序使用频率高的数据和指令放在（ ）里。

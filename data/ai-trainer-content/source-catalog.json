@@ -3795,6 +3795,81 @@
         "checkedAt": "2026-07-14T14:50:00+08:00",
         "reason": "第一方页面明确提供域名等商业服务，足以说明C属于服务品牌而非题干所指国家职责机构。"
       }
+    },
+    {
+      "sourceId": "nist-fips-46-3-des",
+      "title": "FIPS PUB 46-3: Data Encryption Standard (DES)",
+      "publisher": "National Institute of Standards and Technology",
+      "sourceType": "official-withdrawn-cryptographic-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://csrc.nist.gov/pubs/fips/46-3/final",
+      "artifactUrl": "https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf",
+      "publicationDate": "1999-10-25",
+      "retrievedAt": "2026-07-14T15:23:24+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:38dc009ca59d391814328fbbf3df0dfe30c69e75dc22b280efd807621e0244b1",
+      "localRelativePath": "data/ai-trainer-content/questions/q026/evidence/nist-fips-46-3.pdf",
+      "contentScope": "FIPS 46-3历史标准全文；物理第6页说明DES密钥表示为64位、56位直接参与算法和8位用于错误检测，物理第13页规定64位数据块与64位密钥表示，物理第24页给出每字节奇校验位置及PC-1选择。",
+      "questionBankRelationship": "用于第026题区分56位有效密钥、64位密钥表示和64位分组长度，并证明题干省略所问对象后A与B均有标准依据；不是当前500题原始文件或逐题答案表。",
+      "authorizationOrUseBoundary": "仅使用NIST公开落地页和PDF的稳定HTTPS地址、实际文件哈希、物理页码与必要短摘录；FIPS 46-3已于2005年撤销，仅用于历史算法参数核对，不将DES推荐给新系统。",
+      "verification": {
+        "method": "从NIST CSRC正式地址下载468026字节PDF并计算SHA-256，渲染和文本核对物理第6、13、24页的64位表示、56位参与算法、8位奇校验、64位数据块和PC-1原文，同时核对落地页撤销日期。",
+        "checkedAt": "2026-07-14T15:58:00+08:00",
+        "reason": "NIST原始标准在同一规范体系内明确区分本题涉及的三个长度，是判断A和B双口径成立以及暂停计分的首要证据。"
+      }
+    },
+    {
+      "sourceId": "tup-ecommerce-security-des-preview-066153",
+      "title": "电子商务设计师教程（第2版）第3章公开样章",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/bookscenter/book_06615301.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/066153-01.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T15:28:53+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:40a698e49a00ae4f91d15434059fbe43823327153655b5347185b79f32aea982",
+      "localRelativePath": "data/ai-trainer-content/questions/q026/evidence/tup-ecommerce-security-ch3.pdf",
+      "contentScope": "出版社公开样章第3章电子商务信息安全；物理第9至10页以中文讲解DES从64位明文、64位密钥表示、16轮变换到64位密文的流程，并明确64位密钥中8位为奇偶校验、实际有效长度为56位。",
+      "questionBankRelationship": "用于第026题提供中文教材口径的DES流程、密钥表示与有效位区别，独立复核A和B各自成立的条件；不是题库原题、官方答案表或现行密码部署规范。",
+      "authorizationOrUseBoundary": "仅引用清华大学出版社公开图书页和样章PDF的稳定地址、实际文件哈希、物理页码和必要短摘录；不复制完整教材，不把历史教材描述扩展为当前系统安全建议。",
+      "verification": {
+        "method": "从出版社HTTPS样章地址下载634534字节PDF并计算SHA-256，渲染并逐字核对物理第9页印刷第92页和物理第10页印刷第93页的DES流程图、64位分组、64位密钥、8位校验和56位有效长度。",
+        "checkedAt": "2026-07-14T15:58:00+08:00",
+        "reason": "同一中文教材连续两页同时使用64位密钥表述和56位实际有效长度，证明两个数字描述的是不同层级而非资料冲突。"
+      }
+    },
+    {
+      "sourceId": "nca-modern-cryptography-history-des",
+      "title": "现代密码学发展史：DES算法",
+      "publisher": "国家密码管理局",
+      "sourceType": "official-government-cryptography-education",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.nca.gov.cn/sca/zxfw/2017-04/24/content_1011711.shtml",
+      "artifactUrl": null,
+      "publicationDate": "2017-04-24",
+      "retrievedAt": "2026-07-14T15:31:35+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:5da645c9d761a25bb98fcbff5322372ad6645cb3e20628731c91d1e2964cda7d",
+      "localRelativePath": "data/ai-trainer-content/questions/q026/evidence/nca-des-history.html",
+      "contentScope": "国家密码管理局公开密码史教育页面；DES段落在同一句中说明明文按64位分组、密钥长度为64位以及事实上56位参与DES运算。",
+      "questionBankRelationship": "用于第026题从中国官方密码教育材料一次性核对64位分组、64位密钥表示与56位实际参与运算三者，补强题目A/B口径并存的疑义判断；不是原题出处或答案表。",
+      "authorizationOrUseBoundary": "仅保存和引用国家密码管理局公开HTTPS页面的必要段落、页面日期、实际HTML哈希与短摘录；页面用于密码史科普，不据此宣称DES满足现行商用密码或网络安全要求。",
+      "verification": {
+        "method": "直接访问国家密码管理局公开页面并保存27971字节HTML，计算SHA-256，核对页面标题、发布日期和DES段落中三个长度的连续原文。",
+        "checkedAt": "2026-07-14T15:58:00+08:00",
+        "reason": "官方中文页面将三个容易混淆的量放在同一短句中，能直观证明A和B各有明确对象，题干必须补限定才能唯一计分。"
+      }
     }
   ]
 }

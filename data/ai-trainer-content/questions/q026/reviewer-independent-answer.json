@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 26,
+  "inputContentHash": "sha256:53800f3f67c26581071805cdfd91b1b43a7fa4c410442fb88888d7c52fcbf699",
+  "reviewerAgent": "reviewer:codex-q026-20260714",
+  "reviewStage": "blind-independent-answer",
+  "independentAnswer": null,
+  "confidence": "high",
+  "rationale": "题干只问常规 DES ‘采用多少位’，没有限定所问对象。NIST FIPS 46-3 明确说明 DES 处理 64 位数据分组，并由 64 位密钥控制；同一标准又说明 64 位密钥中只有 56 位随机生成并直接用于算法，另外 8 位用于奇偶校验。因此，若问有效或独立密钥位数，应选 A（56）；若问数据分组长度或含校验位的密钥表示宽度，应选 B（64）。在缺少‘有效密钥长度’、‘密钥表示’或‘数据分组’限定时，A 与 B 都有成立语境，无法唯一作答。",
+  "uncertaintyReasons": [
+    "A=56 对应 DES 的有效或独立密钥位数。",
+    "B=64 同时对应 DES 的数据分组长度，以及含 8 位奇偶校验位的密钥参数或表示宽度。",
+    "题干缺少所问对象，不能由‘采用多少位’唯一判定 A 或 B。"
+  ],
+  "blindReviewDeclaration": {
+    "authorAnalysisRead": false,
+    "authorIdentityKnown": false,
+    "allowedInputs": [
+      "question",
+      "questionType",
+      "options"
+    ]
+  },
+  "createdAt": "2026-07-14T16:54:36+08:00"
+}
