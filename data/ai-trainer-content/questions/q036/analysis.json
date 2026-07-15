@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 36,
+  "inputContentHash": "sha256:c88a7f6902094d5e32f2d0938b665de7600d49d91c6695e8f071b716fafac1d3",
+  "authorAgent": "author:q036-control-signal-audit-20260715",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "计算机基础",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "按计算机组成原理的严格信号流，程序或机器指令先被取入指令寄存器，操作码进入指令译码器；译码结果再与机器状态和时序组合，由控制逻辑产生控制信号，控制信号才是送往 ALU、寄存器组、存储器和 I/O 接口、使各部件按时序协调动作的输出。A“控制指令”至多可指程序流控制类机器指令，或在不严谨的入门措辞中被借作命令性说法；它仍是被取指和译码的输入，不能与控制信号通用互换。微程序控制器内部的微指令或控制字确实可以编码控制位，但题目没有写“微指令”，且硬布线控制器直接由状态机和组合逻辑生成控制信号，因此也不能据此把 A 提升为跨实现的规范答案。B 是内部译码部件，C 是过宽的实现部件类别，D 是保存指令、数据或状态的部件，均不是题干所问的协调媒介。四项中缺少“控制信号”或“时序控制信号”，故历史答案 A 仅保留审计，本题暂不计分。可唯一计分地改为：“控制单元将指令操作码、机器状态和时序组合后，向数据通路、存储器与 I/O 接口发出（ ），以协调各部件动作。A 控制信号；B 指令译码器；C 逻辑部件；D 寄存器。”答案为 A。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查控制单元的输入、内部实现部件与输出之间的层次区别：程序指令进入指令寄存器并被译码，译码、状态和时序驱动控制逻辑，控制信号再协调数据通路、存储器和 I/O。",
+    "reasoningSteps": [
+      "先判断题干所问角色。“控制器通过某物使计算机有序工作和协调”是在问控制器施加到其他部件上的协调媒介，而不是问控制器读取什么或由什么元件组成。",
+      "标准流程从取指开始：存储器中的程序指令进入指令寄存器 IR，IR 中的操作码送入指令译码器。因而程序或机器指令是控制器处理的输入，指令寄存器是暂存该输入的状态部件。",
+      "译码结果不是最终协调对象。控制逻辑还要结合条件码、当前机器状态和时钟或时序，产生对数据通路进行控制的控制信号；这些信号分别选择 ALU 操作、寄存器读写、存储器读写和 I/O 总线事务。",
+      "A“控制指令”不能代替上述输出。处理器手册中的 control transfer instructions 用于改变程序流，仍属于取指、译码、执行的机器指令；若特指微程序控制器内部的微指令，也必须写明“微指令”或“控制字”，且这一实现不覆盖硬布线控制器。",
+      "B“译码器”是解释操作码的内部部件；C“逻辑部件”可泛指状态机、组合逻辑甚至数据通路中的 ALU，范围过宽；D“寄存器”保存指令、地址、数据或状态。三者都是部件或状态载体，不是从控制单元扇出到各部件的输出。",
+      "硬布线和微程序控制只是在“怎样生成”上不同：前者用状态机与组合逻辑，后者从控制存储器读出微指令或控制字；二者都以逐拍控制信号驱动硬件微操作，因此共同结论仍是控制信号。",
+      "原题没有提供“控制信号”或“时序控制信号”，严格作答时无正确选项。历史 A 不作为当前评分答案，proposedAnswer 与 gradingAnswer 均置空，correction.required 保持 false，因为这属于待裁决疑义而不是已批准把 A 改成另一现有选项。",
+      "唯一计分改写应同时明确生成条件和输出目标：“控制单元将指令操作码、机器状态和时序组合后，向数据通路、存储器与 I/O 接口发出（ ），以协调各部件动作。”并把 A 改成“控制信号”，其余选项保留为部件型干扰项。"
+    ],
+    "terminology": [
+      {
+        "term": "程序指令（机器指令）",
+        "definition": "由指令集定义、存放在存储器并由处理器取出执行的编码对象，通常含操作码及操作数或寻址信息。",
+        "mechanism": "指令经取指进入 IR，操作码被译码，随后由具体微架构产生完成该指令所需的一组微操作和控制信号。",
+        "boundary": "它是控制单元的语义输入，不是控制单元送往 ALU、寄存器、存储器或 I/O 的电气控制输出。",
+        "relatedConcepts": [
+          "取指",
+          "指令寄存器",
+          "操作码",
+          "指令集体系结构"
+        ]
+      },
+      {
+        "term": "控制指令",
+        "definition": "该词没有可跨体系结构地等同于“控制信号”的统一定义；处理器资料中常见的是控制转移指令、系统控制指令或特定功能单元控制指令。",
+        "mechanism": "这类指令仍按机器指令路径被取出、译码和执行，例如改变程序计数器或某功能单元状态。",
+        "boundary": "它不能因带“控制”二字就被当成控制器的普遍输出；若教材实际想表达微指令、微命令或控制信号，题干必须明确术语和实现语境。",
+        "relatedConcepts": [
+          "控制转移指令",
+          "系统指令",
+          "微指令",
+          "控制信号"
+        ]
+      },
+      {
+        "term": "指令寄存器 IR",
+        "definition": "保存当前正在译码或执行的机器指令代码的处理器状态部件。",
+        "mechanism": "取指后，指令位进入 IR 或等价流水寄存结构，其操作码字段再送往译码逻辑。",
+        "boundary": "IR 是寄存器这一部件实例和指令载体，不是协调其他部件的控制信号。现代实现可采用取指队列或流水寄存器，但概念角色不变。",
+        "relatedConcepts": [
+          "取指",
+          "程序计数器",
+          "操作码",
+          "流水寄存器"
+        ]
+      },
+      {
+        "term": "指令译码器",
+        "definition": "分析指令操作码及相关字段、识别所需操作的控制单元内部逻辑。",
+        "mechanism": "它把编码字段转换为译码结果或初步控制信息，再与机器状态、条件和时序共同决定本周期控制动作。",
+        "boundary": "译码器是 B 所指的内部部件；译码结果可以参与生成控制信号，但部件本身不是控制器“通过”其向全机传递的最终协调输出。",
+        "relatedConcepts": [
+          "操作码",
+          "控制逻辑",
+          "微操作",
+          "控制信号"
+        ]
+      },
+      {
+        "term": "控制逻辑与时序",
+        "definition": "依据译码结果、当前状态、条件码以及时钟节拍，决定各微操作何时发生的逻辑和同步机制。",
+        "mechanism": "硬布线实现用有限状态机和组合逻辑直接求出控制函数；同步状态部件在时钟边沿接收由这些函数选择的数据。",
+        "boundary": "它解释 C 为什么只是实现组成；“逻辑部件”范围还包括 ALU 等其他逻辑，不能唯一代表协调信号。时钟提供时间基准，也不等同于每个功能选择信号。",
+        "relatedConcepts": [
+          "时钟",
+          "有限状态机",
+          "组合逻辑",
+          "微操作"
+        ]
+      },
+      {
+        "term": "控制信号",
+        "definition": "由控制单元生成、用于选择操作、使能传送、触发读写或确定数据通路选择的硬件信号。",
+        "mechanism": "在适当时序内，信号扇出到 ALU、寄存器组、多路选择器、存储器接口和 I/O 总线，使预定微操作按顺序完成。",
+        "boundary": "这是题干所描述功能的规范答案，却不在 A 至 D 中；它与作为输入的指令、作为内部部件的译码器和作为状态载体的寄存器均不同。",
+        "relatedConcepts": [
+          "控制字",
+          "读写使能",
+          "ALU 控制",
+          "总线控制"
+        ]
+      },
+      {
+        "term": "逻辑部件",
+        "definition": "由逻辑门构成并实现组合或时序功能的硬件部件统称，可包含控制逻辑、译码器、ALU、多路选择器等。",
+        "mechanism": "不同逻辑部件处理编码、计算数据、保存状态或生成控制函数，其具体作用由电路连接和时序决定。",
+        "boundary": "该词是类别名而非一种可沿总线发出的协调媒介；选项 C 过宽，也无法把控制单元与数据通路中的逻辑部件区分开。",
+        "relatedConcepts": [
+          "组合逻辑",
+          "时序逻辑",
+          "译码器",
+          "ALU"
+        ]
+      },
+      {
+        "term": "寄存器",
+        "definition": "处理器内保存少量指令、地址、数据或状态的高速状态单元。",
+        "mechanism": "寄存器在写使能和时钟边沿满足时锁存输入，在读端向数据通路提供当前状态；IR、PC 和通用寄存器组都是实例。",
+        "boundary": "D 描述的是被控制信号读写的状态部件，而不是控制器协调其他部件的输出。寄存器可向控制逻辑反馈状态，但反馈输入仍不等同于输出控制信号。",
+        "relatedConcepts": [
+          "指令寄存器",
+          "程序计数器",
+          "寄存器组",
+          "写使能"
+        ]
+      },
+      {
+        "term": "微指令与控制字",
+        "definition": "微程序控制器中保存在控制存储器、用于编码一个或一组微操作控制位的内部控制信息。",
+        "mechanism": "微序列器按微地址取出微指令，其控制字段直接或经译码形成控制信号，并依据顺序字段选择下一微地址。",
+        "boundary": "它只属于微程序控制这一实现语境，不能把没有“微”字的 A 自动解释为它；硬布线控制器不需要从控制存储器逐条取微指令。",
+        "relatedConcepts": [
+          "控制存储器",
+          "微地址",
+          "微程序控制器",
+          "硬布线控制器"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "程序或机器指令确实决定要执行的功能，某些资料还把改变程序流的机器指令称为 control transfer instructions，因此 A 与“控制器依据指令工作”有表面关联。但这些指令是被取入 IR 并译码的输入；即便微程序实现内部还有微指令或控制字，也不等于所有控制器向部件发出的控制信号。题干没有限定这种特殊术语，不能把 A 计为严格正确。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "译码器分析操作码并产生译码结果，是控制单元内部的一段逻辑。协调动作的是后续结合状态和时序生成并发送到各目标部件的控制信号，而不是译码器这一器件本身。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "控制器可以由状态机、组合逻辑、时序电路等逻辑部件实现，但“逻辑部件”也是可覆盖 ALU、译码器和多路选择器的宽泛类别。它回答的是组成材料而不是输出媒介，无法唯一对应题干的协调功能。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "寄存器保存当前指令、下一指令地址、操作数或状态，并在控制信号使能下读写。它是控制对象或状态反馈来源，不是控制器向 ALU、存储器和 I/O 发出的协调信号。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "取指—译码—执行流程",
+      "控制单元与数据通路",
+      "控制信号和时序信号",
+      "硬布线控制器",
+      "微程序控制器",
+      "存储器和 I/O 总线控制"
+    ],
+    "commonPitfalls": [
+      "看到 A 同时含“控制”和“指令”就按词面最接近选择，忽略程序指令是输入、控制信号是输出。",
+      "把“指令译码器将操作码翻译成控制信息”误读成译码器本身就是向全机输出的协调媒介。",
+      "用微程序控制器中的微指令替所有控制器作定义，忽略硬布线控制器直接由状态机和组合逻辑生成控制信号。",
+      "把时钟信号与所有控制信号混成一个概念；时钟给同步节拍，读写使能、ALU 选择和总线命令等信号决定具体动作。",
+      "疑义题仍强行从现有选项选最像项，导致把缺项错误隐蔽成普通单选题。"
+    ],
+    "memoryAid": "记住一条有方向的链：指令进 IR，操作码进译码器，译码加状态和时序进控制逻辑，控制信号再出到 ALU、寄存器、存储器和 I/O。A 是输入，B、C、D 是部件或状态，缺少的“控制信号”才是输出。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q036-evidence-01",
+      "sourceId": "tup-computer-organization-teaching-guide-3e",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103304-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "5.2 主要内容提要（书页104）"
+      },
+      "excerpt": "控制单元也称为控制器，主要功能是对取出的指令进行译码，并与指令执行得到的条件码或当前机器的状态、时序信号等组合，生成对数据通路进行控制的控制信号。",
+      "excerptSha256": "sha256:1c5b3c61783a36d2c51891ee0367bbce7c72a67725bd1194883e4ed3d881cc6e",
+      "sourceArtifactSha256": "sha256:b9726886d0d4d4ed6ec7f9afabcf89dd135984e3cd6018696964e9b100f14735",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-computer-organization-teaching-guide.pdf",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "出版社样章的经典同步数据通路模型用于界定控制单元的输入与输出；不据此断言所有现代处理器内部都只有一个集中式译码模块。",
+      "supportsClaims": [
+        "取出的指令、机器状态和时序信号参与控制单元决策。",
+        "控制单元对数据通路的规范生成结果是控制信号。",
+        "A 所称指令位于生成链输入端，而不是最终输出端。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-02",
+      "sourceId": "tup-computer-organization-teaching-guide-3e",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103304-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "5.2 主要内容提要（书页104）"
+      },
+      "excerpt": "取操作数或写结果：通过控制对存储器或 I/O 接口的访问来读取操作数或写结果。",
+      "excerptSha256": "sha256:fd2429454c70963753c612c2074470052eecf578911f72ff59e4189bdffed88a",
+      "sourceArtifactSha256": "sha256:b9726886d0d4d4ed6ec7f9afabcf89dd135984e3cd6018696964e9b100f14735",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-computer-organization-teaching-guide.pdf",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "该句说明CPU对存储器和I/O访问的控制职责；具体缓存、总线桥、DMA和外设控制器层次可更复杂，不影响控制信号与指令输入的角色差别。",
+      "supportsClaims": [
+        "控制范围不仅包括ALU和寄存器，也包括存储器与I/O接口访问。",
+        "可唯一计分改写应明确数据通路、存储器和I/O这些输出目标。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-03",
+      "sourceId": "tup-university-computer-basics-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103018-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "1.2.1 计算机硬件系统—控制器（书页10）"
+      },
+      "excerpt": "指令寄存器：保存当前执行或即将执行的指令代码。指令译码器：解析和识别指令寄存器中存储的指令，即将指令中的操作码翻译成控制信号。操作控制器：根据指令译码器的译码结果产生该指令执行过程中所需要的全部控制信号和时序信号。",
+      "excerptSha256": "sha256:48d01274f72c2f8914e575846fb2ce056ed24c584352772575e4f7fe3f4fa0c7",
+      "sourceArtifactSha256": "sha256:aba133d82d5e011b5d2e2aaf728197434180bfc75e8aa35d9921cf0b80f8d5b3",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-university-computer-basics.pdf",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "入门教材把译码器与操作控制器分列，适合解释概念角色；现代处理器可能融合或分布这些逻辑，但IR、译码和控制信号的层次不能反转。",
+      "supportsClaims": [
+        "D寄存器保存指令代码。",
+        "B译码器解析IR中的操作码。",
+        "操作控制器在译码结果之后产生控制信号和时序信号。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-04",
+      "sourceId": "tup-microcontroller-control-unit-2e",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070313-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 20,
+        "sectionTitle": "1.3 单片机内部结构概论—取指令"
+      },
+      "excerpt": "存储器根据地址信息，将该单元中的指令代码送入数据总线，指令代码经数据总线传送到控制器中的指令寄存器。",
+      "excerptSha256": "sha256:44266287fb4ea76ec90ec620cb5cef703e96bf274fec46472d6c45ef886df84a",
+      "sourceArtifactSha256": "sha256:1f693969f149be15d562d3461182a8ef7082c0ccfd58d2af53077009867706c8",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-microcontroller-control-unit.pdf",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "51单片机实例用于展示经典取指方向；现代处理器可有缓存和队列，但机器指令仍从指令侧进入而非作为控制单元对数据通路的输出。",
+      "supportsClaims": [
+        "板书应先画存储器中的程序指令经取指进入IR。",
+        "A对应被控制器接收和处理的输入角色。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-05",
+      "sourceId": "tup-microcontroller-control-unit-2e",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070313-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 21,
+        "sectionTitle": "1.3 单片机内部结构概论—执行指令"
+      },
+      "excerpt": "指令译码器产生信号与时序信号一起，加在微操作信号形成部件上，使得微操作信号形成部件产生一系列有序的、精确的微操作控制信号。系统各部件根据这些信号，完成指令规定的操作。",
+      "excerptSha256": "sha256:de1855f754a7cc239d893504bfb433ca63ce8939d3b14e82511b2fa218d624b1",
+      "sourceArtifactSha256": "sha256:1f693969f149be15d562d3461182a8ef7082c0ccfd58d2af53077009867706c8",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-microcontroller-control-unit.pdf",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "教材使用微操作信号形成部件这一教学命名；不同实现可以用其他模块名，关键事实是译码与时序驱动有序控制信号，部件再依据这些信号动作。",
+      "supportsClaims": [
+        "控制信号由译码信息和时序共同形成。",
+        "系统各部件依据有序控制信号完成指令要求。",
+        "规范填空应是控制信号而不是译码器、逻辑部件或寄存器。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-06",
+      "sourceId": "gordon-cs311-cpu-control-2003",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://math-cs.gordon.edu/courses/cs311/lectures-2003/control.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "I. Introduction, C-D"
+      },
+      "excerpt": "Control → Registers, ALU, data paths, Bus System (memory/IO).",
+      "excerptSha256": "sha256:b60543da5b9bb8d08263b340b4877d22c33484660cd9ae3c708cb55b594c441f",
+      "sourceArtifactSha256": "sha256:1c7c89042c6e42f1de65dcf292398c6acf7ff946318cd22e2346d8e177179801",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/gordon-cs311-control-unit.html",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "ASCII图用于确认信号扇出目标和方向，不把教学模型的单一总线结构当作所有处理器的物理实现。",
+      "supportsClaims": [
+        "控制单元的输出面向寄存器、ALU、数据通路和存储器或I/O总线。",
+        "板书必须从控制信号分支箭头连接四类目标，而不能只写定义。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-07",
+      "sourceId": "gordon-cs311-cpu-control-2003",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://math-cs.gordon.edu/courses/cs311/lectures-2003/control.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "I. Introduction, F"
+      },
+      "excerpt": "There are two basic ways such a sequence of control words can be generated: Hardwired control; Microprogrammed control.",
+      "excerptSha256": "sha256:bef495d509cc1ea80c57b34d36d2f72a5c99c2d240813032315539a3bc8a51e6",
+      "sourceArtifactSha256": "sha256:1c7c89042c6e42f1de65dcf292398c6acf7ff946318cd22e2346d8e177179801",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/gordon-cs311-control-unit.html",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "该节以教学CPU解释两种经典实现；硬布线由状态机和组合逻辑生成控制函数，微程序从ROM读控制字。具体商业处理器可混合实现，不影响两者共同输出控制信号。",
+      "supportsClaims": [
+        "硬布线和微程序控制是生成控制字或控制信号的两种实现路径。",
+        "不能用仅适用于微程序实现的微指令替代跨实现的控制信号答案。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-08",
+      "sourceId": "cornell-cs3410-cpu-stages-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.cs.cornell.edu/courses/cs3410/2025fa/notes/cpu_stages.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "The 5 Classic CPU Stages"
+      },
+      "excerpt": "Decode the instruction bits, producing control signals to orchestrate the rest of the processor. Read the operand values from the register file.",
+      "excerptSha256": "sha256:f21c74f1284758bd8470d4782c20bf042a8ea1815e65977a7b900a712fded37c",
+      "sourceArtifactSha256": "sha256:059a0c0f5d80b8a308cae3a6c1b2d3dd1c83b8c9b537a4ee2f16f08f3f939808",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/cornell-cs3410-cpu-stages.html",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "Cornell讲义使用经典五阶段RISC-V数据通路；阶段可以在其他微架构中融合，但“译码指令位并产生控制信号”清楚区分输入与输出。",
+      "supportsClaims": [
+        "指令位是译码阶段的输入。",
+        "译码阶段产生用于协调其余处理器的控制信号。",
+        "寄存器组是控制信号作用的数据通路实体。"
+      ]
+    },
+    {
+      "evidenceId": "q036-evidence-09",
+      "sourceId": "intel-sdm-volume-1-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cdrdv2.intel.com/v1/dl/getContent/671436",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 123,
+        "sectionTitle": "5.1.7 Control Transfer Instructions（书页5-9）"
+      },
+      "excerpt": "The control transfer instructions provide jump, conditional jump, loop, and call and return operations to control program flow.",
+      "excerptSha256": "sha256:f34ff795758790a960d6e1d15950e75fcfc11f23d93ff51847551ac2ae4db647",
+      "sourceArtifactSha256": "sha256:9d862bd7592d9fdd9f747c91d5e85be23ae3103f77185d1dcf7c5eb7277e5bdb",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/intel-sdm-vol1-basic-architecture.pdf",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "usageBoundary": "Intel手册用于证明处理器文档中带control的指令名称可以指程序流控制类机器指令；这不是对所有中文“控制指令”用法的穷尽定义，也不把x86术语外推为所有ISA。",
+      "supportsClaims": [
+        "control transfer instructions控制的是程序流。",
+        "A可以有程序指令类别这一特定技术含义，但该含义仍不是控制单元的硬件控制信号输出。",
+        "仅凭A词面最接近不能形成唯一评分答案。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "取指到控制信号的完整主流程",
+        "teachingPurpose": "用方向明确的因果链区分程序指令输入、IR暂存、译码、时序控制逻辑和最终控制信号输出。",
+        "visualElement": "板面上方青色框与黄箭头依次连接“程序指令→指令寄存器 IR→指令译码器 ID→控制逻辑+时钟/时序→控制信号/时序控制信号”。"
+      },
+      {
+        "concept": "控制信号的四类目标",
+        "teachingPurpose": "说明控制单元真正通过何物协调数据通路、存储器和I/O。",
+        "visualElement": "亮绿色控制信号框连接上方与行间分配总线，四个单向箭头分别进入2×2网格中的存储器、I/O接口、ALU和寄存器组实体。"
+      },
+      {
+        "concept": "状态与条件反馈",
+        "teachingPurpose": "避免把控制单元画成只看操作码的单向译码器，体现条件码和当前状态对控制决策的影响。",
+        "visualElement": "ALU框内“状态标志”和寄存器组框内“寄存器状态”各由底边引出黄色支路，两支汇入“状态/条件反馈”节点后从控制信号框下方绕行，唯一回箭头落在控制逻辑与时钟/时序框底边；反馈线不接触控制信号框。"
+      },
+      {
+        "concept": "A至D的输入、部件与状态角色",
+        "teachingPurpose": "逐项处理全部选项，显示为什么最接近的A也不能替代缺失的控制信号。",
+        "visualElement": "左下四行对照将A标为输入，B标为控制器内部部件，C标为组成，D标为状态存储，并以红框强调只有控制信号是面向各部件的输出。"
+      },
+      {
+        "concept": "硬布线控制",
+        "teachingPurpose": "说明无需微指令也能由操作码、状态与时钟直接生成控制信号，从而排除把A普遍解释为微指令。",
+        "visualElement": "右下左支画出“操作码+状态+时钟→状态机/组合逻辑→控制信号”的实体框和箭头。"
+      },
+      {
+        "concept": "微程序控制",
+        "teachingPurpose": "把微地址、控制存储器、微指令或控制字和最终控制信号分层，避免概念偷换。",
+        "visualElement": "右下右支依次画出“操作码→微地址→控制存储器→微指令/控制字→控制信号”，再与硬布线分支汇合。"
+      },
+      {
+        "concept": "两种实现的共同输出",
+        "teachingPurpose": "把硬布线与微程序控制统一到逐拍驱动微操作的控制信号这一层。",
+        "visualElement": "两个绿色控制信号框向下汇入“共同输出：逐拍控制信号”横框。"
+      },
+      {
+        "concept": "疑义结论与唯一计分改写",
+        "teachingPurpose": "明确历史A不计分，并给出不依赖术语猜测的修复题干。",
+        "visualElement": "底部红框写“原题无正确选项，暂不计分”，红箭头指向绿色长框“控制单元向各部件发出什么来协调动作？答：控制信号”。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070313-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章的图1-9能展示控制器内部结构，但单图没有同时覆盖控制信号向ALU、寄存器、存储器和I/O的扇出，也没有A至D角色对照和硬布线/微程序并列流程。"
+        },
+        {
+          "sourceUrl": "https://www.cs.cornell.edu/courses/cs3410/2025fa/notes/cpu_stages.html",
+          "decision": "rejected",
+          "reason": "Cornell的单周期RISC-V数据通路图适合展示五阶段，却不会逐项审计中文选项“控制指令、译码器、逻辑部件、寄存器”，也没有微程序控制分支。"
+        },
+        {
+          "sourceUrl": "https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/a-tour-of-the-cortex-m3-core",
+          "decision": "rejected",
+          "reason": "Arm官方处理器介绍可核对译码器、ALU、控制逻辑、寄存器组和存储器接口为不同实体，但产品级概览不提供本题所需的控制信号箭头、选项角色和两种控制器实现对比。"
+        }
+      ],
+      "rejectionSummary": "检索到的教材图、课程数据通路图和处理器官方概览各自只覆盖部分关系；本题必须在同一坐标系中画出取指至信号扇出的全链、状态反馈、A至D四角色、硬布线与微程序两支以及疑义修复，因此采用生成板书图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q036/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q036/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:5842f123b6ae3837cecaa53058140da741c66c77a8def6aa7cf501bf88b9bb3a",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q036-teaching.webp",
+    "publishedWebpSha256": "sha256:79a7ae1a3e95fe09ac115f7f927603704907d9ad94552de9576b3c25ce3fc9be",
+    "instructionalSummary": "板书先把程序指令作为输入，经IR、译码器和时序控制逻辑生成控制信号，再由绿色分配总线把信号单向送入存储器、I/O、ALU和寄存器组；ALU状态标志与寄存器状态通过独立黄色支路汇合并只反馈到控制逻辑。左侧逐项标出A至D的输入、内部部件、组成和状态角色，右侧并列硬布线与微程序控制并汇入逐拍控制信号，底部明确原题无正确选项及可唯一计分改写。"
+  },
+  "createdAt": "2026-07-15T09:51:00+08:00"
+}

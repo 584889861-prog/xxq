@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 27,
+  "inputContentHash": "sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8",
+  "authorAgent": "author:codex-q027-20260714",
+  "reviewerAgent": "reviewer:codex-q027-strict-blind-20260714",
+  "reviewedContentHash": "sha256:f8465f0627a77bbac075b02d70922573cca716aec483fb304bf006241516c2c7",
+  "independentAnswerDocumentHash": "sha256:e51722f037aa5bc84ab98e3d5adde3c281f6f2a3327bb5fa223755dfe5e49ad2",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "封存盲答与作者分析均登记同一inputContentHash：sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8；analysis阶段验证器也已按锁定输入校验通过。复核者第一阶段只运行受限盲输入命令，未读取输入快照或历史答案。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "受限盲输入、封存独立答案、作者分析、八条证据、四份本地证据工件、视觉提示词、PNG源图、正式WebP和本复核均绑定第27题，没有跨题引用。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:codex-q027-20260714，复核者身份为reviewer:codex-q027-strict-blind-20260714，二者不同。复核者先仅凭题干、题型和选项形成null独立答案并由固定脚本封存为sha256:e51722f037aa5bc84ab98e3d5adde3c281f6f2a3327bb5fa223755dfe5e49ad2，之后才读取作者分析、证据、来源目录与图片。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A至D。A值迭代和B策略迭代均被识别为已知MDP模型上的动态规划方法；C被条件化为宽泛强化学习口径下属于、严格已知模型规划口径下不属于；D被识别为视觉语言任务而非MDP求解算法。否定式题干和C、D竞争关系均已审计。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "强化学习、MDP、有模型学习与规划、动态规划、Bellman备份、值迭代、策略迭代、无模型强化学习、Q-learning和VQA均包含定义、机制、适用边界及关联概念。尤其明确区分“算法可在模型已知环境运行”与“算法显式使用P、R规划”，也没有把Q-learning误写成非强化学习。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "八条证据均含稳定evidenceId、sourceId、HTTPS地址、物理页码、章节标题、短摘录、获取时间、用途边界和支持主张。来源目录中四项来源均为available且允许answer-fact；八个摘录哈希逐条复算一致，四份本地PDF的字节哈希与分析及来源目录完全一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Sutton与Barto物理第103页把DP限定为给定完美MDP模型时计算最优策略，第110页和第112页分别落到策略迭代和值迭代；Watkins与Dayan物理第1页同时写明Q-learning是model-free强化学习且可视为异步DP，并说明其依靠动作后果经验而无需建立领域地图，物理第2页进一步对比已知奖励和转移概率的DP；VQA论文物理第1页直接定义图像、自然语言问题到自然语言答案的任务；南京大学课件物理第39页写明S、A、P、R均已知，第84页把值迭代和策略迭代共同归入动态规划。证据充分支持A、B归属、C的双重边界、D的任务边界以及当前题面无法唯一计分的判断。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把已知MDP状态图和S、A、P、R关系连接到动态规划，再分出值迭代的Bellman备份、4×4价值扩散网格与贪心策略，以及策略迭代的评估—改进闭环；中部以智能体—环境采样环和Q更新式表现C，右侧以猫图、问题文本、多模态融合和答案气泡表现D，最后用选项表完成C、D双重排除。flow、process、structure、comparison、entities、relationships、data-relationship和arrows均有实质内容。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "PNG源图实算哈希为sha256:3b45a7595b68c06798df77ca314fca37d0ff520edc38e4cfde3270b5777bd0a5，正式WebP实算哈希为sha256:8df2719d3b741f0d84fb812bae622f4e5e3e0e3de6f0b251e8828f630c61843e，均与分析登记一致；两图均为1672×941 RGB，提示词、源图和发布图路径均位于允许的仓库相对目录。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "以原始分辨率目视复核PNG和WebP：MDP动作、转移概率和奖励箭头进入DP分支；值迭代使用P、R做Bellman最优备份并反复扫掠，策略迭代的评估与改进构成闭环；Q-learning由状态、动作、奖励和下一状态样本驱动，P、R模型被斜杠排除且文字明确只是不要求预先知道；VQA的图像与问题汇入多模态融合后输出答案；A、B为属于，C、D分别以两个叉标为按限定不属于并落到无唯一答案。文字、公式、箭头方向和颜色结论一致，无裁切、水印、唯一D对勾或反向语义。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入链保留历史原答案D；作者将status置为ambiguous，proposedAnswer和gradingAnswer均为null；封存盲答在未读作者内容时也独立给出null。作者解析、选项结论、板书和本复核都保留C与D的竞争答案，不静默恢复D，因此answerComparison记录为ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者没有把题目疑义伪装成从D改为C的答案纠错：correction.required=false，originalAnswer保留D，newAnswer与reason为null，evidenceIds为空，同时暂停计分。原答案、作者结论和盲审结论均可追溯。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据元数据、提示词和资产记录均使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、明文HTTP、父目录跳转、绝对路径、密钥、Cookie、内部地址或个人敏感信息；教学图无二维码、水印和外部品牌标记。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "严格盲审与作者分析独立得到同一疑义结论。D视觉问答无条件不是强化学习或MDP求解算法；但题干明确加入“对于一个已知的模型”，而教材和课程材料把这一口径落到使用已知MDP模型的动态规划，A值迭代与B策略迭代属于该分支。Q-learning原论文明确把C定义为model-free强化学习：它仍是强化学习算法，也能在模型客观已知的环境中运行，但标准更新不利用已知P、R做全期望规划。因此，若严格按“已知模型求解方式”分类，C与D都不属于；若忽略该限定而宽泛地问强化学习方法，D才唯一。题面没有授权忽略限定语，当前不能安全计分，历史D只能保留审计，需由第三方裁决者确认唯一性和计分安全性。",
+    "requiredActions": [
+      "由身份同时区别于author:codex-q027-20260714和reviewer:codex-q027-strict-blind-20260714的第三方裁决者，基于已封存盲答、作者分析及q027-evidence-01至08裁定questionHasUniqueAnswer、evidenceSufficient和gradingSafe，并写入adjudication.json。",
+      "第三方裁决前保持gradingAnswer为null，将第27题排除普通计分，不生成content.json，也不得依历史原答案D或“最离题选项”直觉静默选边。",
+      "若后续删除“对于一个已知的模型”、改为“不属于强化学习方法”，或把题型改成多选，必须生成新的inputContentHash并重新执行作者分析、严格盲审、第二阶段复核和裁决流程。"
+    ]
+  },
+  "reviewedAt": "2026-07-14T18:36:46.6752917+08:00"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 36,
+  "inputContentHash": "sha256:c88a7f6902094d5e32f2d0938b665de7600d49d91c6695e8f071b716fafac1d3",
+  "authorAgent": "author:q036-control-signal-audit-20260715",
+  "reviewerAgent": "reviewer:q036-strict-blind",
+  "adjudicatorAgent": "adjudicator:root/q036-adjudicator",
+  "analysisContentHash": "sha256:f7f422aec057259f104715ffd2b62c59a6c886514dd4c64c179e96f4c0db214b",
+  "reviewContentHash": "sha256:d13a3ac6319b5d51d6dc6abd1019bdd663ecae677cec3b797ac72b9e3b60d31c",
+  "issueSummary": "第036题历史答案为A，作者与严格盲答者则都不给出现有选项答案，最新复核要求第三方裁决。争议核心是题干所问的协调媒介在计算机组成原理中应为控制信号或时序控制信号，而A控制指令通常仍是被取指、译码和执行的机器指令，B译码器、C逻辑部件、D寄存器又分别属于内部部件、宽泛实现类别和状态载体。需判断能否把历史A的非规范措辞当作唯一答案，或应因规范答案缺项而暂停计分。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "A",
+      "rationale": "不可变输入保留历史答案A控制指令。它可能来自把控制器发出的控制命令、微命令或控制信号宽泛写成控制指令的题库口径，也可能只因A词面最接近题干；原题没有给出题源定义、微程序实现限定或证据，不能证明A在本题中具有可跨实现的规范含义。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者依据出版社教材、高校课程和处理器手册区分输入、内部实现与输出：机器指令进入IR并被译码，译码结果结合状态和时序后生成控制信号，再驱动ALU、寄存器组、存储器和I/O；控制转移指令仍是机器指令，微指令又只属于微程序控制语境。因此作者认定四项缺少控制信号并暂停计分。"
+    },
+    {
+      "role": "reviewer",
+      "answer": null,
+      "rationale": "复核者在未读取作者身份、答案、分析、证据和图片前即以high置信度封存null，明确指出规范答案是控制信号，四个现有选项均不能替代；封存后的证据与视觉复核没有发现可将A恢复为唯一计分答案的依据。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "A",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。q036-evidence-01明确说明控制单元把取出的指令、条件码或机器状态与时序信号组合，生成对数据通路进行控制的控制信号；q036-evidence-03进一步把指令寄存器、指令译码器与操作控制器分层，指出操作控制器根据译码结果产生全部控制信号和时序信号；q036-evidence-04、05则给出机器指令从存储器进入IR、译码与时序共同形成一系列有序微操作控制信号、系统各部件依据这些信号动作的完整方向链。因此，题干所问的直接协调媒介是控制信号，不是作为输入的机器指令。q036-evidence-09证明处理器手册中的control transfer instructions用于控制程序流，它们仍属于取指、译码和执行的指令类别，不能与硬件控制输出互换。B只是操作码译码部件；C是可覆盖状态机、组合逻辑、译码器和ALU的宽泛硬件类别；D用于保存指令、数据或状态，虽可向控制逻辑反馈条件，却不是向各部件扇出的控制输出。q036-evidence-06、07还表明硬布线与微程序只是生成控制字或控制信号的不同实现，不能把仅在微程序语境下成立的微指令含义倒填到A。现有四项没有规范正确项，历史A只能保留来源审计，finalAnswer与gradingAnswer均置为null，correction.required为false，因为暂停计分不是把A纠正成另一现有字母。可唯一计分的改写为：“控制单元将指令操作码、机器状态和时序组合后，向数据通路、存储器与I/O接口发出（ ），以协调各部件动作。A 控制信号；B 指令译码器；C 逻辑部件；D 寄存器。”该改写唯一答案为A控制信号。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T11:09:20.3187320+08:00"
+}

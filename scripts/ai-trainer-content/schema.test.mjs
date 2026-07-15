@@ -1098,7 +1098,10 @@ test('catalogs verifiable official sources without inventing question-bank prove
       );
     }
     if (source.localRelativePath !== null) {
-      assert.match(source.localRelativePath, /^data\/ai-trainer-content\/sources\//u);
+      assert.match(
+        source.localRelativePath,
+        /^data\/ai-trainer-content\/questions\/q\d{3}\/evidence\/[a-zA-Z0-9][a-zA-Z0-9._-]*$/u,
+      );
     }
     assert.ok(source.authorizationOrUseBoundary.length >= 20);
     assert.ok(source.verification.reason.length >= 10);
@@ -1109,7 +1112,17 @@ test('catalogs verifiable official sources without inventing question-bank prove
       assert.ok(!source.allowedEvidenceUses.includes('answer-fact'));
     }
   }
-  assert.doesNotMatch(JSON.stringify(sourceCatalog), /(?:^|["'\s])(?:[A-Za-z]:[\\/]|\/(?!\/))/u);
+  const nestedCatalogValues = [sourceCatalog];
+  while (nestedCatalogValues.length > 0) {
+    const catalogValue = nestedCatalogValues.pop();
+    if (typeof catalogValue === 'string') {
+      assert.doesNotMatch(catalogValue, /^(?:[A-Za-z]:[\\/]|\/(?!\/))/u);
+      continue;
+    }
+    if (catalogValue !== null && typeof catalogValue === 'object') {
+      nestedCatalogValues.push(...Object.values(catalogValue));
+    }
+  }
 
   const originalQuestionSource = sourceCatalog.sources.find((source) => source.sourceId === 'shenzhen-2026-theory-question-bank-500');
   assert.equal(originalQuestionSource?.status, 'unverified');

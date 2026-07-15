@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 31,
+  "inputContentHash": "sha256:9200fee455084c2d3fd4339188711b49dc4aaf905b82c2107016cf234e3be36b",
+  "authorAgent": "author:codex-q031-20260714",
+  "reviewerAgent": "reviewer:q031-strict-blind",
+  "reviewedContentHash": "sha256:bd61a05b7bf80faaecf6ca795b68a1063f0622f9ae57cae5ff45d6f76d133245",
+  "independentAnswerDocumentHash": "sha256:d75a11332724b7064fa0211e63279403e99f4a01ebe259ce60433c678b1e976c",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与已封存独立答案使用同一输入内容哈希；封存流程已校验准备输入的内容承诺，未发现输入漂移。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、已封存独立答案和本复核文档的题号均为31。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:codex-q031-20260714，复核者身份为reviewer:q031-strict-blind，角色和代理实例已分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D四项均有独立结论和边界说明：A是更宽且更晚的启动总过程，B只是动作描述，C是触发事件，D才是POST对应的系统自检名称。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "POST、BIOS与UEFI固件、SEC至BDS阶段、检测与初始化、启动设备选择、引导加载器、操作系统启动、故障反馈和最小连接等术语均包含定义、机制、边界与关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "12条证据均具备稳定evidenceId、对应sourceId、HTTPS来源、章节定位、短摘录及一致的摘录哈希；8个来源目录条目全部存在并与用途、URL、本地路径和工件哈希一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "IBM与Dell官方资料直接支持POST命名、关键硬件检查以及蜂鸣或故障灯反馈；UEFI规范支持DXE初始化、依赖调度、最小连接、BDS与Boot Manager时序；Microsoft资料支持固件、引导加载器和操作系统的交接边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书把电源、固件入口、POST、启动设备选择、引导加载器和操作系统串成主流程，并用通过或失败分支、UEFI阶段轨道及四项对照表直接绑定本题考点。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "生成源图为1672乘941的PNG，正式图为同尺寸WebP；两者内容一致，源图与正式图SHA-256分别匹配分析中记录的哈希。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "板书正确呈现POST通过后进入启动设备选择、失败后通过状态码、蜂鸣或故障灯定位并可能停止启动；顶部同时注明现代UEFI分阶段、依赖调度、最小连接及主流程属于教学抽象，未把“首先”绝对化。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "盲审独立答案、作者原答案、作者建议答案、计分答案、D项结论和板书选中项全部一致为D。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案D，无需纠错；纠错对象保留原答案和新答案均为D，原因与证据列表按无变更状态置空。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据元数据和板书未包含HTML注入、模板占位、仓库外绝对路径、凭据、隐私信息或其他不安全内容。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "独立盲答与作者建议答案一致为D，且原答案和计分答案均为D。官方厂商资料确认POST即开机早期自检，UEFI与Microsoft资料又清楚限定了固件初始化、启动设备选择、引导加载器和操作系统接管的先后边界；作者对题干“首先”的教学化口径也已作必要限定，因此答案唯一且内容可批准。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T11:49:14.4067855Z"
+}

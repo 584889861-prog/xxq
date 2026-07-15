@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 28,
+  "inputContentHash": "sha256:7aed4a1f67d34e9851bd65a2ede6eedfb5071de651aee947b48c9ac253406c54",
+  "authorAgent": "author:codex-q028-20260714",
+  "reviewerAgent": "reviewer:codex-q028-strict-blind",
+  "reviewedContentHash": "sha256:b834a758783c3580ee7d476ca2318b0afd4f6f2ffdfafa6ec6334e5f59e7a90b",
+  "independentAnswerDocumentHash": "sha256:6df96c15cc321e26319c0eefb59abdbec9aba8d5bc3bc810ee78b6a9c7d5cb05",
+  "independentAnswer": "C",
+  "authorProposedAnswer": "C",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "作者分析与封存盲答的 inputContentHash 均为 sha256:7aed4a1f67d34e9851bd65a2ede6eedfb5071de651aee947b48c9ac253406c54。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "作者分析、封存盲答和本复核均指向第 28 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:codex-q028-20260714 与复核者身份 reviewer:codex-q028-strict-blind 不同，盲答在读取作者分析前已封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 永久性、B 间歇性、C 瞬时性和 D 软件故障均有独立结论与边界；解析以持续、复现、短暂消退和缺陷来源四个维度完成唯一性核对。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "故障、错误、失效及永久性、间歇性、瞬时性、软件故障等术语均给出定义、机制、边界和关联概念，且清楚区分休眠、真正消失、重试成功与故障分类。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条证据均具 sourceId、HTTPS 来源、页码或网页片段定位、短摘录及双层哈希；四个本地证据文件哈希与分析和对应来源目录项一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NASA 物理第 3、6、30 页分别支持三类时间行为、间歇复现与瞬时有限持续及临时诱因；CMU/SEI 物理第 20 页支持软件故障定义，Pace 课程页交叉核对一次消失与反复再现。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生图板书把因果链、共享时间轴、状态转换、临时诱因实体、四项比较、首次观察边界和记忆法逐项绑定到解析考点，并包含流程、比较、实体关系及箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均为 1672×941；实际 SHA-256 分别为 sha256:1847e7de4fa1e73431224c53d13fc7e37c3fd48c535f514e35e694716d58fe56 和 sha256:c348bed8b6cc14f62d9070b1acba725f491f444ae22a7d6ea0da9b70555c5b0c，与分析记录一致，画面清晰且无裁切、水印或损坏。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "永久性时间轴持续延伸且仅经维修恢复，间歇性以多个脉冲和活动至休眠双向箭头表示复现，瞬时性以单个短脉冲和单向返回正常表示消退；底部明确首次短暂异常需监测是否再现。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "封存盲答、作者 originalAnswer、proposedAnswer、gradingAnswer、C 项结论、记忆法和教学图均一致指向 C 瞬时性故障。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者确认原答案 C，不需要修正；correction.required 为 false，原答案和新答案均为 C，未产生静默改答或待裁决分歧。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析与复核未包含 HTML、敏感信息、绝对路径或不安全操作指令，来源路径均为仓库内相对路径。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "C",
+    "reason": "独立盲答与作者答案一致；定义、五条证据、四项边界、首次观察诊断边界以及板书时间轴和箭头均经逐项核验通过，没有需要裁决或修正的实质问题。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-14T10:43:48.504Z"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-14T14:33:56.000+08:00",
+  "generatedAt": "2026-07-15T10:01:46+08:00",
   "sources": [
     {
       "sourceId": "shenzhen-2026-theory-question-bank-500",
@@ -3869,6 +3869,1860 @@
         "method": "直接访问国家密码管理局公开页面并保存27971字节HTML，计算SHA-256，核对页面标题、发布日期和DES段落中三个长度的连续原文。",
         "checkedAt": "2026-07-14T15:58:00+08:00",
         "reason": "官方中文页面将三个容易混淆的量放在同一短句中，能直观证明A和B各有明确对象，题干必须补限定才能唯一计分。"
+      }
+    },
+    {
+      "sourceId": "sutton-barto-reinforcement-learning-2e-draft",
+      "title": "Reinforcement Learning: An Introduction, Second Edition in Progress",
+      "publisher": "Richard S. Sutton、Andrew G. Barto / The MIT Press",
+      "sourceType": "authoritative-textbook-official-university-mirror",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/",
+      "artifactUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T16:52:17+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:db8fcf0fbb245d8c6779c02a2004e484c45b0f1c371ad04455a14ab0924c5166",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/sutton-barto-reinforcement-learning-2e.pdf",
+      "contentScope": "Sutton与Barto《强化学习导论》第二版在编稿；物理第103页把动态规划定义为利用完美MDP模型计算最优策略，物理第110页讲策略迭代的评估—改进循环，物理第112页说明值迭代是只做一次扫掠即停止策略评估的特殊情形。",
+      "questionBankRelationship": "用于第027题确认在已知完整MDP模型的严格口径下，值迭代与策略迭代属于动态规划求解方式；不把教材中的算法分类扩展为题库官方答案或唯一命题口径。",
+      "authorizationOrUseBoundary": "仅引用MIT Press图书落地页、斯坦福大学课程公开镜像PDF、实际文件哈希、物理页码及必要短摘录；该文件是第二版在编稿，最终版编排可能不同，结论仅用于稳定的动态规划基础定义。",
+      "verification": {
+        "method": "从斯坦福大学公开课程HTTPS地址下载4156279字节PDF并计算SHA-256，渲染并逐页核对物理第103、110、112页的完美MDP模型、策略迭代和值迭代定义。",
+        "checkedAt": "2026-07-14T17:20:00+08:00",
+        "reason": "权威教材在同一动态规划章节中明确把已知模型与A、B两种算法连接起来，是判断题干限定范围的首要理论依据。"
+      }
+    },
+    {
+      "sourceId": "watkins-dayan-q-learning-1992",
+      "title": "Q-learning",
+      "publisher": "Christopher J. C. H. Watkins、Peter Dayan / Machine Learning / Springer",
+      "sourceType": "peer-reviewed-primary-research-paper",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://doi.org/10.1007/BF00992698",
+      "artifactUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
+      "publicationDate": "1992-05-01",
+      "retrievedAt": "2026-07-14T16:52:20+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:3f1938a6001991f3171e13a93196fc8fc27978f18c87445321bb25058f35776f",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/watkins-dayan-q-learning-1992.pdf",
+      "contentScope": "Watkins与Dayan的Q-learning原始论文；物理第1页明确称Q-learning为model-free强化学习，也说明它可从数学上视作异步动态规划，并描述智能体通过动作后果经验学习而无需建立领域地图；物理第2页对比已知奖励与转移概率的动态规划。",
+      "questionBankRelationship": "用于第027题同时确认C确实是强化学习方法、但标准Q-learning不以已知模型P和R做动态规划备份，从而揭示严格按题干限定时C会与D形成两个排除项；不把异步动态规划视角误写成使用已知模型。",
+      "authorizationOrUseBoundary": "仅引用Springer DOI落地页、作者所在UCL公开论文PDF、实际文件哈希、物理页码与必要短摘录；保留论文对model-free和asynchronous DP的双重表述，避免截取单句造成算法归类失真。",
+      "verification": {
+        "method": "从UCL作者公开HTTPS地址下载685568字节PDF并计算SHA-256，渲染核对物理第1至2页关于model-free、经验学习、异步DP及已知P、R动态规划的原文。",
+        "checkedAt": "2026-07-14T17:20:00+08:00",
+        "reason": "原论文能直接处理本题最易误判的边界：C属于强化学习，却不是依赖已知环境模型的标准规划求解方式。"
+      }
+    },
+    {
+      "sourceId": "antol-vqa-visual-question-answering-2015",
+      "title": "VQA: Visual Question Answering",
+      "publisher": "Stanislaw Antol等 / arXiv / ICCV",
+      "sourceType": "peer-reviewed-primary-research-paper",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://arxiv.org/abs/1505.00468",
+      "artifactUrl": "https://arxiv.org/pdf/1505.00468",
+      "publicationDate": "2015-05-03",
+      "retrievedAt": "2026-07-14T16:52:21+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:72bc0d50470274475bfdb3b28a685ba80f9147cf764b67b6e7bf1355abd736a7",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/antol-vqa-2015.pdf",
+      "contentScope": "视觉问答代表性原始论文；物理第1页摘要把任务定义为给定图像和关于图像的自然语言问题，输出准确的自然语言答案，并配有图像—问题—答案实例。",
+      "questionBankRelationship": "用于第027题确认D是多模态视觉语言任务而非MDP最优策略求解算法，因此无论采用严格已知模型口径还是宽泛强化学习方法口径，D都属于排除项；不用于证明C的模型属性。",
+      "authorizationOrUseBoundary": "仅引用arXiv公开落地页与PDF、实际文件哈希、物理页码和必要短摘录；不复制论文数据集或完整图表，也不把VQA的具体模型实现等同于所有视觉语言系统。",
+      "verification": {
+        "method": "从arXiv公开HTTPS地址下载9392906字节PDF并计算SHA-256，渲染并核对物理第1页摘要和首图中的图像、自然语言问题与答案任务结构。",
+        "checkedAt": "2026-07-14T17:20:00+08:00",
+        "reason": "原始VQA论文直接界定D的输入输出，与状态—动作—奖励—策略求解结构明显不同，可稳定确认D不属于题干所述求解方式。"
+      }
+    },
+    {
+      "sourceId": "nju-intro-ai-reinforcement-learning-lecture-2025",
+      "title": "人工智能导论：强化学习",
+      "publisher": "南京大学智能科学与技术学院",
+      "sourceType": "official-university-courseware",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.lamda.nju.edu.cn/guolz/IntroAI/fall2025/",
+      "artifactUrl": "https://www.lamda.nju.edu.cn/guolz/IntroAI/fall2025/slides/lec5.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T16:59:44+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:e27398dd39255e47070d49670678a78ed2c5b3fb395e4fbb4ff96645ac4ba01e",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/nju-intro-ai-reinforcement-learning-lecture.pdf",
+      "contentScope": "南京大学《人工智能导论》强化学习中文课件；物理第39页把已知S、A、P、R定义为有模型学习，第84页比较值迭代与策略迭代并称二者均为动态规划寻优，第88、110页进入无模型学习与Q-learning，第137页总结已知MDP动态规划和基于样本的无模型学习。",
+      "questionBankRelationship": "用于第027题以中文课程口径交叉核验A、B属于已知MDP动态规划，而Q-learning位于无模型学习部分，补强C与题干限定冲突的疑义判断；不是原题课件或官方答案表。",
+      "authorizationOrUseBoundary": "仅引用南京大学课程公开页面与PDF、实际文件哈希、物理页码和必要短摘录；课件用于概念教学，算法严格定义仍与权威教材和Q-learning原论文交叉核验。",
+      "verification": {
+        "method": "从南京大学LAMDA课程HTTPS地址下载12276879字节PDF并计算SHA-256，渲染核对物理第39、84、88、110、137页的有模型、动态规划、无模型和Q-learning分类。",
+        "checkedAt": "2026-07-14T17:20:00+08:00",
+        "reason": "中文大学课件以与题干几乎相同的术语串起已知模型、A/B动态规划和C无模型边界，为疑义结论提供独立教学材料复核。"
+      }
+    },
+    {
+      "sourceId": "nasa-cr-175920-retry-fault-characterization",
+      "title": "Optimal Design and Use of Retry in Fault Tolerant Real-Time Computer Systems",
+      "publisher": "NASA / University of Michigan",
+      "sourceType": "official-government-repository-research-report",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://ntrs.nasa.gov/citations/19850020331",
+      "artifactUrl": "https://ntrs.nasa.gov/api/citations/19850020331/downloads/19850020331.pdf",
+      "publicationDate": "1984-05-04",
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:1d35977307a55d0dc5e33144491bb6a5c902c8a2e6a59ca0b3b439f36b4177fd",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/nasa-fault-characterization-retry.pdf",
+      "contentScope": "NASA NTRS保存的密歇根大学实时容错计算研究报告；物理第3页直接并列瞬时、间歇、永久三类故障及其持续行为，物理第6页用正常、故障活动和故障休眠状态区分瞬时消失与间歇复现。",
+      "questionBankRelationship": "用于第028题以研究文献原文界定A、B、C的时间表现，确认短暂后消失对应瞬时性故障，并说明首次发生时仍需后续监测才能排除间歇复现；不是题库原始答案表。",
+      "authorizationOrUseBoundary": "仅保存和引用NASA NTRS公开PDF、记录页元数据、物理页码与必要短摘录；历史扫描存在少量OCR误识别，引用内容已同时对照原页图像，不把重试策略论文的概率模型扩展为本题必考范围。",
+      "verification": {
+        "method": "从NASA NTRS正式HTTPS地址下载2284169字节PDF并计算SHA-256，提取物理第3、6页文本，再以140 DPI原页PNG核对三类定义、状态转换和作者日期。",
+        "checkedAt": "2026-07-14T18:00:00+08:00",
+        "reason": "同一篇容错计算研究报告同时给出三类故障的时间定义与状态模型，能直接区分题目四项中最易混淆的B和C。"
+      }
+    },
+    {
+      "sourceId": "nasa-jpl-80-73-fault-tolerant-computer-study",
+      "title": "Fault-Tolerant Computer Study: Final Report",
+      "publisher": "NASA Jet Propulsion Laboratory / California Institute of Technology",
+      "sourceType": "official-government-technical-report",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://ntrs.nasa.gov/citations/19810010149",
+      "artifactUrl": "https://ntrs.nasa.gov/api/citations/19810010149/downloads/19810010149.pdf",
+      "publicationDate": "1981-02-01",
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:f4913c1e64116daf26f70b73d2f5a01c46353c8ffd66612867ac5cca649dffa7",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/nasa-conceptual-framework-fault-tolerance.pdf",
+      "contentScope": "JPL容错计算最终报告；物理第30页把故障持续时间列为瞬时与永久维度，定义瞬时故障持续时间有限且可由临时部件异常或外部干扰引起，定义永久故障源自不可逆部件失效。",
+      "questionBankRelationship": "用于第028题直接核对题干中的短暂持续和偶然临时原因，并排除A永久性故障；同时证明题干描述应理解为时间维度，而非D软件缺陷的来源维度。",
+      "authorizationOrUseBoundary": "仅使用NASA NTRS公开最终报告、落地页元数据、实际文件哈希、物理页码与必要短摘录；原件为历史微缩胶片扫描，版面和OCR已双重核对，不把当时器件模型视为现代硬件故障的穷尽清单。",
+      "verification": {
+        "method": "从NASA NTRS正式HTTPS地址下载9941131字节PDF并计算SHA-256，以pdfplumber定位物理第30页，再渲染140 DPI原页核对有限持续、临时部件异常、外部干扰和不可逆失效原文。",
+        "checkedAt": "2026-07-14T18:00:00+08:00",
+        "reason": "JPL报告把题干的两个核心限定词——临时原因和有限持续时间——同时绑定到transient fault，是确认C的最直接权威证据。"
+      }
+    },
+    {
+      "sourceId": "cmu-sei-architecture-fault-modeling-2016",
+      "title": "Architecture Fault Modeling and Analysis with the Error Model Annex, Version 2",
+      "publisher": "Carnegie Mellon University Software Engineering Institute",
+      "sourceType": "official-ffrdc-technical-report",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://insights.sei.cmu.edu/library/architecture-fault-modeling-and-analysis-with-the-error-model-annex-version-2/",
+      "artifactUrl": "https://insights.sei.cmu.edu/documents/1264/2016_005_001_464390.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:27df5397b482a81c7c0ace2f24f63ddefb2b6fb314aacb4b22b2aa142838d4c9",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/sei-architecture-fault-modeling.pdf",
+      "contentScope": "CMU/SEI 2016年公开技术报告CMU/SEI-2016-TR-009；物理第20页在ISO/IEC/IEEE系统与软件工程词汇语境下，把fault定义为软件错误的表现、程序中的错误步骤/过程/数据定义或硬件缺陷。",
+      "questionBankRelationship": "用于第028题界定D软件故障描述的是程序缺陷或故障来源，而A、B、C描述持续时间表现；不因软件缺陷某次只短暂显现就把软件故障与瞬时性故障混为同一分类维度。",
+      "authorizationOrUseBoundary": "仅保存和引用CMU/SEI标明可公开发布且无限分发的正式PDF、物理页码与必要短摘录；该报告转述ISO 2010词汇并服务AADL EMV2建模，不用其全部建模语法替代通用故障分类。",
+      "verification": {
+        "method": "从CMU/SEI正式HTTPS地址下载2167375字节PDF并计算SHA-256，提取并渲染物理第20页，核对报告编号、公开发布声明以及软件与硬件fault定义。",
+        "checkedAt": "2026-07-14T18:00:00+08:00",
+        "reason": "正式软件工程技术报告明确把软件fault落到程序步骤、过程或数据定义缺陷，足以证明D与A至C不是同一分类轴。"
+      }
+    },
+    {
+      "sourceId": "pace-cs865-fault-tolerance-lecture",
+      "title": "CS 865 Lecture 8: Fault Tolerance",
+      "publisher": "Pace University",
+      "sourceType": "official-university-lecture-note",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact",
+        "curriculum-scope"
+      ],
+      "landingPageUrl": "https://csis.pace.edu/~marchese/CS865/Lectures/Chap8/New8/Chapter8.html",
+      "artifactUrl": null,
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T17:59:06+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:dabb317766cc60302167fd7906f7ccae36e400e0afa2db8e887a16e43eafa0ee",
+      "localRelativePath": "data/ai-trainer-content/questions/q028/evidence/pace-fault-tolerance-lecture.html",
+      "contentScope": "Pace University CS 865分布式系统课程第8讲；Types of Faults段落用教学化短句区分瞬时故障一次出现后消失、间歇故障消失后再现、永久故障需修复或更换才能恢复。",
+      "questionBankRelationship": "用于第028题交叉核验基础课程的A/B/C教学口径，并作为检索过的现成课件候选；页面是纵向文字讲义，不能直接满足本题所需时间轴、状态流程和四项选项教学图。",
+      "authorizationOrUseBoundary": "仅保存Pace University教师课程公开HTML及必要短摘录，不复制课程引用的受版权保护教材；课程页用于教学口径交叉核对，核心答案仍以NASA原始技术报告和CMU/SEI正式报告支撑。",
+      "verification": {
+        "method": "直接访问Pace University课程HTTPS页面并保存61291字节HTML，计算SHA-256，核对Types of Faults标题下三条定义及页面课程路径。",
+        "checkedAt": "2026-07-14T18:00:00+08:00",
+        "reason": "高校课程讲义以最简洁的出现一次、反复出现、持续到修复三分法重现考试口径，适合检查解析是否讲清而不是只背答案。"
+      }
+    },
+    {
+      "sourceId": "linux-foundation-fhs-3-0",
+      "title": "Filesystem Hierarchy Standard 3.0",
+      "publisher": "The Linux Foundation",
+      "sourceType": "official-filesystem-hierarchy-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://refspecs.linuxfoundation.org/fhs.shtml",
+      "artifactUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html",
+      "publicationDate": "2015-03-19",
+      "retrievedAt": "2026-07-14T18:03:10+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:05268acaf6ff17aa5f54228967831f2c60f4914ae3101767dcd70acb36cd821c",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-foundation-fhs-3.0.html",
+      "contentScope": "FHS 3.0完整HTML标准；第3.4节定义/bin为所有用户可用的基本命令目录，第3.8、3.14、3.18节分别界定/home、/root与/tmp，第4.4节说明/usr/bin是系统可执行命令的主要目录。",
+      "questionBankRelationship": "用于第029题核对/bin与四个选项目录的规范职责，并补充传统/bin和/usr/bin的功能边界；不是当前500题原始题源或答案表。",
+      "authorizationOrUseBoundary": "仅保存并引用Linux Foundation公开FHS 3.0 HTML的稳定HTTPS地址、实际工件哈希、章节定位与必要短摘录；标准描述传统FHS布局，现代merged-/usr边界另由当前发行版政策核对。",
+      "verification": {
+        "method": "从Linux Foundation正式HTTPS地址下载223541字节HTML并计算SHA-256，逐节核对3.4、3.8、3.14、3.18和4.4中的目录目的、命令示例与符号链接许可。",
+        "checkedAt": "2026-07-14T18:10:00+08:00",
+        "reason": "FHS是Linux目录职责的规范性基础，可直接证明四个选项中只有bin承担系统命令目录角色，同时揭示/bin与/usr/bin的传统分工。"
+      }
+    },
+    {
+      "sourceId": "linux-man-pages-hier-7-6-18",
+      "title": "hier(7): description of the filesystem hierarchy",
+      "publisher": "Linux man-pages project；Michael Kerrisk",
+      "sourceType": "upstream-linux-manual-page",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.kernel.org/doc/man-pages/",
+      "artifactUrl": "https://man7.org/linux/man-pages/man7/hier.7.html",
+      "publicationDate": "2026-02-08",
+      "retrievedAt": "2026-07-14T18:03:11+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:b4591fa14c6f2857925f5e6fa7b08456b8b2976be0844c23ad821f945b76c181",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/linux-man-pages-hier-7.html",
+      "contentScope": "Linux man-pages 6.18的hier(7) HTML页面；概述典型Linux系统中的/bin、/home、/root、/tmp和/usr/bin等目录用途，并说明不同发行版与系统配置可能不同。",
+      "questionBankRelationship": "用于第029题从Linux上游手册语境独立交叉核验/bin包含启动或修复所需可执行程序，以及其余三个选项属于临时或家目录；不是原题出处。",
+      "authorizationOrUseBoundary": "仅保存并引用Linux man-pages公开HTML镜像、版本信息、实际工件哈希和必要短摘录；hier(7)明确说明目录清单不穷尽且发行版可有差异，因此现代布局仍需发行版政策补充。",
+      "verification": {
+        "method": "下载27936字节hier(7) HTML并计算SHA-256，核对页面版本6.18、/bin可执行程序描述、/home与/root家目录说明、/tmp临时文件说明及上游项目链接。",
+        "checkedAt": "2026-07-14T18:10:00+08:00",
+        "reason": "Linux man-pages将规范目录概念转成典型Linux运行环境的直接说明，可防止只凭bin字面记忆而忽略目录用途。"
+      }
+    },
+    {
+      "sourceId": "gnu-bash-reference-command-search",
+      "title": "Bash Reference Manual: Command Search and Execution",
+      "publisher": "GNU Project；Free Software Foundation",
+      "sourceType": "upstream-shell-reference-manual",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.gnu.org/software/bash/manual/",
+      "artifactUrl": "https://www.gnu.org/software/bash/manual/html_node/Command-Search-and-Execution.html",
+      "publicationDate": "2025-05-18",
+      "retrievedAt": "2026-07-14T18:03:35+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:8182c7cba5445d0a623b60860c8b8ebc65a09dce273a068cd0d1182f31e5c184",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/gnu-bash-command-search.html",
+      "contentScope": "GNU Bash 5.3参考手册的Command Search and Execution页面；说明无斜杠命令名先检查函数和内建，随后按PATH各目录查找同名可执行文件并执行。",
+      "questionBankRelationship": "用于第029题解释用户输入常用命令时Shell如何找到/bin或/usr/bin中的程序，并为教学图的PATH查找流程提供一手依据；不用于宣称固定PATH顺序。",
+      "authorizationOrUseBoundary": "仅保存和引用GNU公开参考手册页面、稳定HTTPS地址、实际工件哈希与必要短摘录；PATH条目及顺序依系统配置，示意路径不得冒充所有Linux发行版的固定值。",
+      "verification": {
+        "method": "从GNU正式HTTPS地址下载5736字节HTML并计算SHA-256，核对函数、Shell内建、PATH逐目录查找、哈希缓存、执行和失败状态的原始步骤。",
+        "checkedAt": "2026-07-14T18:10:00+08:00",
+        "reason": "该手册把目录知识与实际命令执行连接起来，能解释‘找到命令’并非只看文件树，而是由Shell按查找规则定位程序。"
+      }
+    },
+    {
+      "sourceId": "debian-policy-files-4-7-4-1",
+      "title": "Debian Policy Manual 4.7.4.1：Files",
+      "publisher": "Debian Project",
+      "sourceType": "official-distribution-policy-manual",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.debian.org/doc/debian-policy/",
+      "artifactUrl": "https://www.debian.org/doc/debian-policy/ch-files.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T18:03:12+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:96b6ea605c6b6e2959446a82b699c4c4a8fd56fc77c68e0f6faf0142bed18122",
+      "localRelativePath": "data/ai-trainer-content/questions/q029/evidence/debian-policy-files.html",
+      "contentScope": "Debian Policy Manual 4.7.4.1第10.1节；规定base-files提供/bin到/usr/bin等别名符号链接，并允许软件假定/usr/bin中的文件始终可经/bin别名访问。",
+      "questionBankRelationship": "用于第029题处理现代merged-/usr边界：实际文件可位于/usr/bin，但/bin仍是可访问命令的兼容入口，因此不推翻历史答案B；不是所有发行版实现的统一声明。",
+      "authorizationOrUseBoundary": "仅保存并引用Debian Project公开现行政策HTML、稳定HTTPS地址、实际工件哈希与必要短摘录；该来源只证明Debian当前布局，不把单一发行版政策无限外推到全部Linux系统。",
+      "verification": {
+        "method": "从Debian正式HTTPS地址下载79773字节Policy HTML并计算SHA-256，核对第10.1节/bin到/usr/bin别名链接以及/usr/bin文件可通过/bin访问的连续原文。",
+        "checkedAt": "2026-07-14T18:10:00+08:00",
+        "reason": "当前发行版政策直接解决题目最容易产生的时代疑问：usrmerge改变实际存放结构，但保留/bin路径兼容性。"
+      }
+    },
+    {
+      "sourceId": "linux-kernel-vfs-latest",
+      "title": "Overview of the Linux Virtual File System",
+      "publisher": "Linux kernel development community",
+      "sourceType": "official-upstream-kernel-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.kernel.org/filesystems/vfs.html",
+      "artifactUrl": "https://docs.kernel.org/filesystems/vfs.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:970fb6f131002813124141530f1ba6fd7e14d5f4c096e6551f485266a3835ad8",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-vfs.html",
+      "contentScope": "Linux内核VFS上游文档；Introduction说明VFS向用户态提供统一文件系统接口，并允许不同文件系统实现共存；Registering and Mounting a Filesystem说明注册、挂载与/proc/filesystems的关系。",
+      "questionBankRelationship": "用于第030题区分Linux内核的抽象与驱动支持范围：一个格式能够经VFS和具体驱动挂载，不代表该格式在家族归属上就是Linux原生格式。",
+      "authorizationOrUseBoundary": "仅保存并引用Linux内核社区公开HTML、稳定HTTPS地址、实际工件哈希和必要短摘录；文档解释内核接口，不把当前已注册文件系统清单外推为每个发行版的固定编译配置。",
+      "verification": {
+        "method": "从docs.kernel.org正式HTTPS地址下载168161字节HTML并计算SHA-256，核对Introduction及Registering and Mounting a Filesystem章节中的共存、注册、挂载和具体实现分派表述。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "VFS文档直接证明Linux可同时承载不同文件系统实现，是审计原题‘是Linux的文件系统’是否把原生归属与可挂载支持混为一谈的基础证据。"
+      }
+    },
+    {
+      "sourceId": "linux-kernel-ext3-latest",
+      "title": "Ext3 Filesystem",
+      "publisher": "Linux kernel development community",
+      "sourceType": "official-upstream-kernel-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.kernel.org/filesystems/ext3.html",
+      "artifactUrl": "https://docs.kernel.org/filesystems/ext3.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:ef1e22b0e5ab19ac41c28216db896d551a41f833608f91765a6c279e0e4c2e5d",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-ext3.html",
+      "contentScope": "Linux内核ext3上游文档；说明ext3由ext2加入日志能力而成，并说明当前ext3磁盘格式作为ext4子集可由ext4驱动访问。",
+      "questionBankRelationship": "用于第030题确认C确实是Linux extended文件系统家族的日志化磁盘格式，同时避免把当前统一驱动名称ext4.ko误当成磁盘一定已转换为ext4。",
+      "authorizationOrUseBoundary": "仅使用Linux内核社区公开短页、稳定HTTPS地址、实际工件哈希与必要短摘录；页面不宣称ext3是Linux唯一文件系统，也不用于否认Linux对其他磁盘格式的驱动支持。",
+      "verification": {
+        "method": "下载8704字节官方HTML并计算SHA-256，核对发布时间历史、ext2加journalling定义以及使用ext4驱动访问ext3格式的连续原文。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "上游文档直接给出ext3的定义和当前驱动边界，可支撑C的家族属性而不夸大成唯一答案。"
+      }
+    },
+    {
+      "sourceId": "linux-kernel-ext4-journal-latest",
+      "title": "ext4 Journal (jbd2)",
+      "publisher": "Linux kernel development community",
+      "sourceType": "official-upstream-kernel-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.kernel.org/filesystems/ext4/journal.html",
+      "artifactUrl": "https://docs.kernel.org/filesystems/ext4/journal.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:93a525427430e90363101fd3e763f6ff51efa240596ddba5e0403f2d949c9d64",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-ext4-journal.html",
+      "contentScope": "Linux内核ext4磁盘格式文档的Journal (jbd2)章节；说明日志机制源自ext3，并描述事务写入、commit记录、checkpoint到最终位置及崩溃后回放。",
+      "questionBankRelationship": "用于第030题解释ext3的journaling专业名词和板书中的Descriptor、修改块、Commit、checkpoint、replay结构；不把ext4新增特性全部归入ext3。",
+      "authorizationOrUseBoundary": "仅保存Linux内核社区公开HTML和必要短摘录；该页以ext4/JBD2为当前文档载体，引用时只采用其明确标注源自ext3的共同日志原理，不宣称所有ext4细节均适用于历史ext3。",
+      "verification": {
+        "method": "下载46523字节HTML并计算SHA-256，核对Journal (jbd2)开头的ext3来源说明、事务commit、写回最终位置和崩溃回放段落。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "该页提供板书流程所需的上游机制证据，使日志解析能够说明顺序与恢复，而不是只写‘更安全’。"
+      }
+    },
+    {
+      "sourceId": "linux-kernel-vfat-latest",
+      "title": "VFAT",
+      "publisher": "Linux kernel development community",
+      "sourceType": "official-upstream-kernel-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.kernel.org/filesystems/vfat.html",
+      "artifactUrl": "https://docs.kernel.org/filesystems/vfat.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:7c90aeb0dba02bc111887e30232778ba24d932f6fd1fa1f27f6f6ba32a78cafc",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-vfat.html",
+      "contentScope": "Linux内核VFAT上游文档；Using VFAT给出Linux中以vfat类型挂载的命令，后续说明FAT的磁盘属性、DOS/Windows兼容语境和长文件名结构。",
+      "questionBankRelationship": "用于第030题证明A、D所处FAT家族并不会因为非Linux原生归属而在‘Linux能够挂载’解释下自动为错，从而暴露题干限定不足。",
+      "authorizationOrUseBoundary": "仅保存公开HTML、实际哈希和必要短摘录；页面结构说明明确自称粗略且不保证完整，故只把挂载命令作为直接事实，把DOS/Windows沿革作为交叉背景，不替代Microsoft格式规范。",
+      "verification": {
+        "method": "下载26946字节HTML并计算SHA-256，核对Using VFAT中的mount命令、FAT磁盘属性以及Notes on the Structure段落的DOS和Windows兼容背景。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "官方内核文档明确演示Linux挂载VFAT，直接反驳把‘非原生’等同于‘Linux不是文件系统支持对象’的错误推理。"
+      }
+    },
+    {
+      "sourceId": "linux-kernel-ntfs3-latest",
+      "title": "NTFS3",
+      "publisher": "Linux kernel development community",
+      "sourceType": "official-upstream-kernel-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.kernel.org/filesystems/ntfs3.html",
+      "artifactUrl": "https://docs.kernel.org/filesystems/ntfs3.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:8200ff46d861ea90ef67336a31c2af64a189648b6a2ad3367d4c7ed912d6b0e5",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-ntfs3.html",
+      "contentScope": "Linux内核NTFS3上游文档；Summary and Features说明NTFS3是可读写NTFS驱动，支持至NTFS 3.1，挂载类型为ntfs3。",
+      "questionBankRelationship": "用于第030题证明B虽是Windows默认格式，却在‘Linux能够挂载或支持’的语义下成立，因此原题不能同时把‘Linux的’理解成支持集合并只保留C。",
+      "authorizationOrUseBoundary": "仅保存和引用Linux内核社区公开HTML、稳定HTTPS地址、实际工件哈希及必要短摘录；驱动存在不保证任一具体发行版内核都启用，也不改变NTFS的Windows原生归属。",
+      "verification": {
+        "method": "下载14202字节HTML并计算SHA-256，核对Summary and Features中的read-write、版本范围、mount类型和journal replay说明。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "NTFS3文档为B提供直接Linux支持证据，是判定题干字面不唯一的决定性反例。"
+      }
+    },
+    {
+      "sourceId": "red-hat-rhel7-ext3-storage-guide",
+      "title": "Red Hat Enterprise Linux 7 Storage Administration Guide: The ext3 File System",
+      "publisher": "Red Hat",
+      "sourceType": "official-distribution-administration-guide",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact",
+        "curriculum-scope"
+      ],
+      "landingPageUrl": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-ext3",
+      "artifactUrl": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-ext3",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:e667ea1629975419b407500d791042f46239449899411cdc35359144f1494d3e",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/red-hat-rhel7-ext3.html",
+      "contentScope": "RHEL 7官方存储管理指南第4章；介绍ext3创建、日志恢复、数据完整性与ext2迁移，并说明RHEL 7以统一extN驱动ext4.ko访问ext2/ext3磁盘格式。",
+      "questionBankRelationship": "用于第030题从主流Linux发行版操作语境核对ext3的Linux家族地位、日志用途和驱动名与磁盘格式名的区别。",
+      "authorizationOrUseBoundary": "仅使用Red Hat公开历史版本文档及必要短摘录；RHEL 7实现不能代表所有Linux发行版，且当前发行版默认文件系统可能不同，不把历史部署习惯当成永久唯一标准。",
+      "verification": {
+        "method": "下载700232字节HTML并计算SHA-256，定位Chapter 4中的journaling、data=ordered、unified extN driver、ext4.ko和on-disk formats连续内容。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "发行版文档能把上游格式定义落到实际Linux管理场景，并防止误以为ext4驱动名会改变ext3磁盘格式身份。"
+      }
+    },
+    {
+      "sourceId": "microsoft-ntfs-overview-2025",
+      "title": "NTFS overview",
+      "publisher": "Microsoft",
+      "sourceType": "official-vendor-technical-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview",
+      "artifactUrl": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview",
+      "publicationDate": "2025-06-18",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:468940cbc9cb3b3df4baa08b651de5346d893b31f67b4d0c6ab3f03a53161bd7",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/microsoft-ntfs-overview.html",
+      "contentScope": "Microsoft Learn的NTFS概览；开篇明确NTFS是现代Windows操作系统的默认文件系统，并介绍事务日志、ACL、加密、配额及大卷支持。",
+      "questionBankRelationship": "用于第030题界定B的原生归属：NTFS属于Windows默认文件系统语境；该归属与Linux通过NTFS3驱动挂载是两个可同时成立的事实。",
+      "authorizationOrUseBoundary": "仅保存Microsoft公开技术页面、实际哈希和必要短摘录；页面描述当前Windows默认与能力，不用于评价第三方或Linux驱动的完整兼容性。",
+      "verification": {
+        "method": "下载57742字节HTML并计算SHA-256，核对页面适用Windows版本、开篇默认文件系统定义与事务日志恢复段落。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "厂商文档直接确认NTFS的Windows默认归属，使‘原生于谁’与‘被谁支持’的辨析有双边一手依据。"
+      }
+    },
+    {
+      "sourceId": "microsoft-windows-file-system-drivers-2025",
+      "title": "About file system drivers",
+      "publisher": "Microsoft",
+      "sourceType": "official-vendor-driver-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-drivers",
+      "artifactUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-drivers",
+      "publicationDate": "2025-05-01",
+      "retrievedAt": "2026-07-14T18:36:00+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:dccfdd193b4f9e6365965474c8c6d84f19483de0b5b086b83f03212ed65d52b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/microsoft-file-system-drivers.html",
+      "contentScope": "Microsoft Windows驱动文档；说明Windows文件系统以驱动实现，并列出Windows的四类主要文件系统NTFS、exFAT、UDF、FAT32。",
+      "questionBankRelationship": "用于第030题交叉核对FAT32和NTFS的Windows系统语境，并与Linux VFS下vfat、ntfs3驱动形成原生归属与跨系统支持的对照。",
+      "authorizationOrUseBoundary": "仅保存Microsoft公开驱动文档及必要短摘录；四类列表针对现代Windows主要文件系统，不把未列出的FAT16解释为不存在，也不将Windows支持列表外推为格式发明史的完整证明。",
+      "verification": {
+        "method": "下载47800字节HTML并计算SHA-256，核对About file system drivers正文中的驱动层定义和NTFS、ExFAT、UDF、FAT32列表。",
+        "checkedAt": "2026-07-14T18:44:22+08:00",
+        "reason": "Windows官方驱动清单为FAT32和NTFS归属提供当前厂商语境，与Linux内核支持证据共同说明支持集合不等于原生家族。"
+      }
+    },
+    {
+      "sourceId": "tup-computer-application-basics-3e",
+      "title": "计算机应用基础（第3版）",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact",
+        "curriculum-scope"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:41081faa8b8e4c26ace8c92f9ef484998b6ba7a8c2dbb88baca0685a383ad95e",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/tup-computer-application-basics-ch1.pdf",
+      "contentScope": "清华大学出版社教材试读第1章；物理第6页给出硬件系统层级，明确运算器与控制器合称CPU、CPU与内存储器合称主机，并把CPU称为计算机硬件系统的核心。",
+      "questionBankRelationship": "用于第032题同时核对历史D的教材意图和B的集合层级：D可由‘核心’解释为传统命题意图，但B‘主机’包含CPU与内存，使当前四选项不是同一层级。",
+      "authorizationOrUseBoundary": "仅保存出版社公开试读PDF、实际哈希和必要短摘录；教材的‘核心’是功能定位，不等同于跨工作负载、可测量且单因素决定的整机性能结论，也不据此把‘档次’偷换成CPU型号。",
+      "verification": {
+        "method": "下载3914522字节PDF并计算SHA-256，提取且以1191×1684渲染核对物理第6页的正文与图1-4。",
+        "checkedAt": "2026-07-14T19:11:54+08:00",
+        "reason": "同一权威教材页面同时提供CPU核心定位与主机包含关系，是审计D是否唯一以及B是否造成分类问题的直接中文依据。"
+      }
+    },
+    {
+      "sourceId": "spec-cpu2026-overview",
+      "title": "SPEC CPU 2026 Overview",
+      "publisher": "Standard Performance Evaluation Corporation (SPEC)",
+      "sourceType": "official-benchmark-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.spec.org/cpu2026/docs/overview.html",
+      "artifactUrl": "https://www.spec.org/cpu2026/docs/overview.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:d4c5a0981a964e43aef0772393dcae22bf85d0dc80dd9f99b38ca885c564c8da",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/spec-cpu2026-overview.html",
+      "contentScope": "SPEC官方CPU 2026概览；界定该套件衡量计算密集性能，明确结果有意同时依赖处理器、内存层次和编译器而非仅处理器，并说明网络、图形和I/O不在该套件压力范围。",
+      "questionBankRelationship": "用于第032题否定‘CPU在所有工作负载中单独决定整机档次’：即便专门的CPU计算密集基准也不是只测CPU，且官方要求先确认基准与自己的工作负载和计算需求匹配。",
+      "authorizationOrUseBoundary": "仅保存SPEC公开HTML、实际哈希和短摘录；CPU 2026的边界不能外推为图形、网络或I/O性能结论，也不把标准化基准替代用户自己的实际应用。",
+      "verification": {
+        "method": "下载76930字节HTML并计算SHA-256，本地解析Q5至Q7，核对own workload、not just the processor及未覆盖I/O、graphics、networking的连续表述。",
+        "checkedAt": "2026-07-14T19:11:54+08:00",
+        "reason": "独立性能评测组织明确要求按工作负载选指标，并直接排除只凭CPU部件名推断整机通用等级的做法。"
+      }
+    },
+    {
+      "sourceId": "amdahl-validity-single-processor-1967",
+      "title": "Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities",
+      "publisher": "Association for Computing Machinery",
+      "sourceType": "peer-reviewed-conference-paper",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://doi.org/10.1145/1465482.1465560",
+      "artifactUrl": "https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:e8b483867db2e90f6edbcb7cc65e26141dbd243f8411e9898a152753ee59d156",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/amdahl-1967-single-processor.pdf",
+      "contentScope": "Gene M. Amdahl发表于1967年AFIPS会议的原始论文；物理第1页说明顺序性开销会给总体吞吐提升设置上限，并强调实际问题及其不规则性。",
+      "questionBankRelationship": "用于第032题建立Amdahl上限：只加速CPU所负责的那部分，整体收益仍受未加速的内存、I/O、GPU或串行部分约束，因此不能从单一部件推出所有负载的整机等级。",
+      "authorizationOrUseBoundary": "保存的是CMU课程站点公开镜像并以ACM DOI确认书目信息；原论文讨论并行化与顺序开销，本文只使用其总体加速受剩余部分限制的一般原理，不宣称它直接给出了现代PC各部件的固定权重。",
+      "verification": {
+        "method": "下载338900字节PDF并计算SHA-256，提取且以1224×1584渲染核对物理第1页的sequential overhead和upper limit原文。",
+        "checkedAt": "2026-07-14T19:11:54+08:00",
+        "reason": "原始Amdahl论文给出单点加速存在系统级上限的理论依据，可防止把‘核心部件’误解为‘无条件单独决定总性能’。"
+      }
+    },
+    {
+      "sourceId": "wulf-mckee-memory-wall-1994",
+      "title": "Hitting the Memory Wall: Implications of the Obvious",
+      "publisher": "University of Virginia Department of Computer Science",
+      "sourceType": "primary-academic-technical-report",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://libraopen.lib.virginia.edu/public_view/k35694375",
+      "artifactUrl": "https://www.cs.ucf.edu/~lboloni/Teaching/EEL5708_2006/slides/wulf94.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:85ea792afe6c1ce1699d8fc175276bf62e0aa37db55e3d5d983ca4eff3c3372e",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/wulf-mckee-memory-wall.pdf",
+      "contentScope": "Wulf与McKee的内存墙原始技术报告；物理第1页比较微处理器与DRAM速度改进率，并用平均访存时间说明非零未命中会使系统性能受到内存差距约束。",
+      "questionBankRelationship": "用于第032题给出A内存可能成为主导瓶颈的直接反例：处理器更快不保证数据密集负载同步变快，因此D不能覆盖所有负载。",
+      "authorizationOrUseBoundary": "书目信息以University of Virginia Libra Open落地页为准，PDF工件来自UCF课程公开镜像；仅引用必要短摘录，不把1994年的定量趋势当作2026年任一具体机器的实测比例。",
+      "verification": {
+        "method": "下载218659字节PDF并计算SHA-256，提取且以1224×1584渲染核对物理第1页的处理器—DRAM速度差、平均访存时间公式和系统性能结论。",
+        "checkedAt": "2026-07-14T19:11:54+08:00",
+        "reason": "内存墙原始资料证明整机性能可能由处理器之外的内存路径限制，直接削弱D的无条件唯一性。"
+      }
+    },
+    {
+      "sourceId": "nvidia-cuda-best-practices-13-3",
+      "title": "CUDA C++ Best Practices Guide, Release 13.3",
+      "publisher": "NVIDIA Corporation",
+      "sourceType": "official-vendor-performance-guide",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/",
+      "artifactUrl": "https://docs.nvidia.com/cuda/pdf/CUDA_C_Best_Practices_Guide.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:38ed26226ea3f71f92a69516128cfea31a309a110ec75bc2a43777c440479def",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/nvidia-cuda-best-practices.pdf",
+      "contentScope": "NVIDIA官方CUDA性能指南Release 13.3；物理第49页说明共享内存相对本地和全局内存的带宽、时延差异，以及bank conflict会串行化访问并降低有效带宽。",
+      "questionBankRelationship": "用于第032题展示GPU/加速器负载内部也存在计算、内存层次和访存冲突等瓶颈路径；此类负载的系统体验不能由通用CPU档次单独推出。",
+      "authorizationOrUseBoundary": "仅保存NVIDIA公开官方PDF、实际哈希和必要短摘录；CUDA建议适用于相应NVIDIA GPU编程环境，不用于推断所有GPU、所有模型或所有渲染任务的统一性能比例。",
+      "verification": {
+        "method": "下载2335789字节PDF并计算SHA-256，提取且以1224×1584渲染核对物理第49页Shared Memory与Memory Banks段落。",
+        "checkedAt": "2026-07-14T19:11:54+08:00",
+        "reason": "处理器厂商性能指南直接展示加速器性能会被自身内存层次与访问模式限制，支撑GPU路径和多部件瓶颈板书。"
+      }
+    },
+    {
+      "sourceId": "linux-kernel-delay-accounting-latest",
+      "title": "Delay accounting",
+      "publisher": "Linux kernel development community",
+      "sourceType": "official-upstream-kernel-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.kernel.org/doc/html/latest/accounting/delay-accounting.html",
+      "artifactUrl": "https://www.kernel.org/doc/html/latest/accounting/delay-accounting.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:11:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:d35a66f16eb127ef90ff3750686e3cbba0e0cd0e46f250414245c63c04393e03",
+      "localRelativePath": "data/ai-trainer-content/questions/q032/evidence/linux-kernel-delay-accounting.html",
+      "contentScope": "Linux内核上游Delay accounting文档；列出任务等待CPU、同步块I/O完成、换入、内存回收和thrashing等不同延迟来源，并通过taskstats暴露统计。",
+      "questionBankRelationship": "用于第032题给出存储I/O负载的系统级等待路径：任务可以在CPU之外等待同步块I/O完成，因此C硬盘或存储链路在相应负载下可能成为体验瓶颈。",
+      "authorizationOrUseBoundary": "仅保存Linux内核社区公开HTML、实际哈希和必要短摘录；该文档说明可观测的等待类别，不把操作系统统计项直接转换成任一具体硬盘的性能排名。",
+      "verification": {
+        "method": "下载21015字节HTML并计算SHA-256，本地解析Delay accounting正文，核对waiting for a CPU、completion of synchronous block I/O、swapping和thrashing列表。",
+        "checkedAt": "2026-07-14T19:11:54+08:00",
+        "reason": "上游内核文档把CPU等待与块I/O等待明确拆开，为存储受限工作负载提供可测量的操作系统级证据。"
+      }
+    },
+    {
+      "sourceId": "ibm-power-on-self-test",
+      "title": "Power-on self-test",
+      "publisher": "IBM",
+      "sourceType": "official-vendor-hardware-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/docs/en/flashsystem-v840/1.3.0?topic=reporting-power-self-test",
+      "artifactUrl": "https://www.ibm.com/docs/en/flashsystem-v840/1.3.0?topic=reporting-power-self-test",
+      "publicationDate": "2014-12-05",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:a3a8a1e59f5db1d21b9a11b641f3083aea40a5309ec65e2f2747d760e76a1942",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/ibm-power-on-self-test.html",
+      "contentScope": "IBM官方硬件文档定义power-on self-test（POST）是设备首次上电时检查组件和已安装选件的一系列测试，并说明关键故障会阻止软件加载并点亮故障LED。",
+      "questionBankRelationship": "用于第031题确认设备检测阶段的规范名称是POST或系统自检，并支撑板书中的失败分支与故障灯反馈。",
+      "authorizationOrUseBoundary": "仅保存IBM公开HTML、实际哈希和必要短摘录；该页以IBM存储设备为场景，不把其具体故障处置外推为所有个人计算机的统一实现。",
+      "verification": {
+        "method": "下载3626字节HTML并计算SHA-256，本地核对Power-on self-test正文中的POST命名、关键故障停止软件加载和fault LED描述。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "硬件厂商官方资料直接给出POST术语及失败反馈，能够区分系统自检、启动设备选择和软件加载。"
+      }
+    },
+    {
+      "sourceId": "dell-post-troubleshooting-2025",
+      "title": "Computer Won't POST: POST Error on Laptops and Desktops",
+      "publisher": "Dell Technologies",
+      "sourceType": "official-vendor-support-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-post",
+      "artifactUrl": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-post",
+      "publicationDate": "2025-04-23",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:78001d45d10a85de384aef77ec6ebe4ef7656bf41a26447734e123f055e21768",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/dell-post.html",
+      "contentScope": "Dell官方支持页把POST展开为Power-On Self-Test，列出按下电源、CPU/RAM/显卡硬件检查、蜂鸣或LED报码以及准备加载操作系统等步骤。",
+      "questionBankRelationship": "用于第031题交叉确认个人计算机场景中的POST名称、被检查硬件和蜂鸣码或LED故障反馈，并区分通过POST与加载操作系统。",
+      "authorizationOrUseBoundary": "仅保存Dell公开支持HTML、实际哈希和必要短摘录；蜂鸣与LED模式依具体产品而异，页面流程不被解释为所有UEFI平台必须逐项串行执行。",
+      "verification": {
+        "method": "下载158449字节HTML并计算SHA-256，本地解析What is POST与How does POST work段落，核对硬件检查、蜂鸣或LED状态码和操作系统加载边界。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "个人计算机厂商资料把考试术语与真实启动故障反馈相连，直接支撑D及板书诊断分支。"
+      }
+    },
+    {
+      "sourceId": "uefi-pi-1-9-dxe-overview",
+      "title": "UEFI Platform Initialization Specification 1.9 — Volume II, 2. Overview",
+      "publisher": "UEFI Forum, Inc.",
+      "sourceType": "official-industry-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html",
+      "artifactUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "UEFI PI 1.9官方在线规范的DXE概览；说明PEI先初始化永久内存，DXE驱动初始化处理器、芯片组、平台、控制台和启动设备，调度器按依赖执行驱动，并允许BDS只连接启动所需的最少设备。",
+      "questionBankRelationship": "用于第031题审计现代UEFI下“首先”的教学口径：初始化分布于固件阶段且可采用最小连接策略，但启动设备选择和操作系统引导仍晚于固件初始化主线。",
+      "authorizationOrUseBoundary": "仅引用UEFI Forum公开在线规范的必要短摘录；站点拒绝命令行工件下载，因此不记录虚构本地哈希。PI阶段和最小连接策略不等同于所有实现都具有同一POST界面或并行度。",
+      "verification": {
+        "method": "通过浏览器读取UEFI Forum官方在线规范，核对2.1 DXE、2.2.2 Driver Support和2.4 DXE Dispatcher段落；动态网页仅记录URL与检索时间。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "行业规范直接限定现代固件初始化的阶段、依赖调度与最小设备连接边界，避免把教材POST画成唯一强制单体阶段。"
+      }
+    },
+    {
+      "sourceId": "uefi-pi-1-9-boot-manager",
+      "title": "UEFI Platform Initialization Specification 1.9 — Volume II, 3. Boot Manager",
+      "publisher": "UEFI Forum, Inc.",
+      "sourceType": "official-industry-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://uefi.org/specs/PI/1.9/V2_Boot_Manager.html",
+      "artifactUrl": "https://uefi.org/specs/PI/1.9/V2_Boot_Manager.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "UEFI PI 1.9官方Boot Manager章节；说明满足依赖的DXE驱动调度后进入BDS，BDS负责平台启动策略、控制台初始化、驱动加载和启动项加载执行。",
+      "questionBankRelationship": "用于第031题把固件或POST初始化与后续启动设备选择分开，支撑按下电源、固件初始化、BDS和引导加载器的教学时序。",
+      "authorizationOrUseBoundary": "仅引用UEFI Forum公开在线规范的必要短摘录；未获得本地工件时保留空哈希，不把BDS职责表述成传统BIOS POST的组成部分。",
+      "verification": {
+        "method": "通过浏览器读取UEFI Forum官方在线规范3.1 Boot Manager，核对DXE至BDS控制交接及BDS三项职责；动态网页仅记录URL与检索时间。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "BDS规范职责为设备选择和加载执行提供明确后续阶段，能够排除A“启动系统”作为设备检测名称。"
+      }
+    },
+    {
+      "sourceId": "uefi-2-11-boot-manager",
+      "title": "UEFI Specification 2.11 — 3. Boot Manager",
+      "publisher": "UEFI Forum, Inc.",
+      "sourceType": "official-industry-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html",
+      "artifactUrl": "https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "UEFI 2.11官方Boot Manager章节；定义固件启动管理器按NVRAM全局变量中的顺序加载UEFI驱动和应用，包括UEFI操作系统引导加载器，并在固件初始化后接管控制。",
+      "questionBankRelationship": "用于第031题确认启动设备或启动项选择、引导加载器加载位于固件初始化之后，说明“启动系统”是更宽且更晚的过程。",
+      "authorizationOrUseBoundary": "仅引用UEFI Forum公开在线规范的必要短摘录；规范描述架构与策略，不保证所有设备都被完整枚举，也不把UEFI Boot Manager等同于操作系统内核启动。",
+      "verification": {
+        "method": "通过浏览器读取UEFI Forum官方2.11在线规范3与3.1节，核对NVRAM BootOrder、UEFI OS boot loaders及固件初始化后的控制交接；动态网页仅记录URL与检索时间。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "最新UEFI启动管理规范把固件初始化、启动项选择和OS引导加载器连接成明确时序。"
+      }
+    },
+    {
+      "sourceId": "microsoft-uefi-platform-requirements-2023",
+      "title": "UEFI Requirements for Windows on SoC Platforms",
+      "publisher": "Microsoft",
+      "sourceType": "official-vendor-os-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/uefi-requirements-that-apply-to-all-windows-platforms",
+      "artifactUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/uefi-requirements-that-apply-to-all-windows-platforms",
+      "publicationDate": "2023-03-23",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:f0ab8617c1aa48bdb471754e175a4e7887817c7814356aa0676d78052887ff6c",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/microsoft-uefi-platform-requirements.html",
+      "contentScope": "Microsoft官方Windows on SoC平台要求；Platform setup要求固件在交给OS loader前把硬件置于明确状态，并把启动路径初始化到Windows可经UEFI访问启动设备和加载内核。",
+      "questionBankRelationship": "用于第031题确认固件初始化、OS loader交接与内核加载的边界，支撑板书从启动设备选择到引导加载器再到操作系统的后半段。",
+      "authorizationOrUseBoundary": "仅保存Microsoft Learn公开HTML、实际哈希和必要短摘录；该页面向Windows on SoC合规，不被外推为所有PC平台的完整POST测试清单。",
+      "verification": {
+        "method": "下载72132字节HTML并计算SHA-256，本地核对Platform setup requirements及Boot path行中的固件硬件状态、启动设备访问和内核加载描述。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "操作系统厂商要求清楚划出固件准备硬件与OS loader接管之间的交接边界。"
+      }
+    },
+    {
+      "sourceId": "microsoft-bcd-uefi-boot-settings-2021",
+      "title": "BCD System Store Settings for UEFI",
+      "publisher": "Microsoft",
+      "sourceType": "official-vendor-os-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcd-system-store-settings-for-uefi?view=windows-11",
+      "artifactUrl": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcd-system-store-settings-for-uefi?view=windows-11",
+      "publicationDate": "2021-10-07",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:6eb816881f8da5f88a5d0aef6fd5024b8d43dace17bfbe9b80d75f1e561b41be",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/microsoft-bcd-uefi.html",
+      "contentScope": "Microsoft官方UEFI BCD文档；说明Windows Boot Manager管理启动过程，UEFI系统的Bootmgfw.efi固件启动管理器基于NVRAM变量加载EFI应用。",
+      "questionBankRelationship": "用于第031题把引导加载器或启动管理器与早期POST设备检测区分，说明系统启动不是设备检测阶段的名称。",
+      "authorizationOrUseBoundary": "仅保存Microsoft Learn公开HTML、实际哈希和必要短摘录；Bootmgfw.efi是Windows路径示例，不代表其他操作系统采用相同文件或BCD配置。",
+      "verification": {
+        "method": "下载47277字节HTML并计算SHA-256，本地核对Windows Boot Manager Settings for UEFI段落中的bootmgr、Bootmgfw.efi与NVRAM描述。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "Windows官方文档提供具体OS引导加载器实例，使固件启动选择与后续系统加载边界可验证。"
+      }
+    },
+    {
+      "sourceId": "microsoft-oem-uefi-requirements-2017",
+      "title": "UEFI firmware requirements",
+      "publisher": "Microsoft",
+      "sourceType": "official-vendor-os-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-uefi",
+      "artifactUrl": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-uefi",
+      "publicationDate": "2017-10-05",
+      "retrievedAt": "2026-07-14T19:23:49+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:6270a5c8b2b7a1b034962bd17c7049e1d2d93684af66f7d8d70dff701a42278e",
+      "localRelativePath": "data/ai-trainer-content/questions/q031/evidence/microsoft-uefi-firmware-requirements.html",
+      "contentScope": "Microsoft官方OEM UEFI概览；概括设备启动时固件接口先控制PC启动过程，随后把控制权交给Windows或其他操作系统。",
+      "questionBankRelationship": "用于第031题交叉确认固件阶段与操作系统阶段的控制权交接，避免把开机触发、POST和OS启动混为同一概念。",
+      "authorizationOrUseBoundary": "仅保存Microsoft Learn公开HTML、实际哈希和必要短摘录；页面是高层概览，不能替代UEFI规范对阶段和Boot Manager职责的精细定义。",
+      "verification": {
+        "method": "下载40236字节HTML并计算SHA-256，本地核对页面开头关于firmware interface控制启动并向操作系统交接的说明。",
+        "checkedAt": "2026-07-14T19:23:49+08:00",
+        "reason": "高层官方概览为板书中的固件到OS控制交接提供跨文档核对。"
+      }
+    },
+    {
+      "sourceId": "linux-mainline-fat-kconfig-3b029c0",
+      "title": "Linux mainline fs/fat/Kconfig at commit 3b029c0",
+      "publisher": "Linux kernel development community（torvalds/linux mainline）",
+      "sourceType": "official-upstream-kernel-source",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/Kconfig",
+      "artifactUrl": "https://raw.githubusercontent.com/torvalds/linux/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/Kconfig",
+      "publicationDate": "2026-07-13",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "mediaType": "text/plain",
+      "artifactSha256": "sha256:5331da2995a4f08018c23b16ab9adbfdc10dc6a1173cb117234d25c747d61274",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-fat-Kconfig.txt",
+      "contentScope": "Linux主线固定提交3b029c0的fs/fat/Kconfig；FAT_FS帮助说明FAT类文件系统支持，MSDOS_FS与VFAT_FS配置项均显式select FAT_FS。",
+      "questionBankRelationship": "用于第030题建立FAT配置依赖的第一段直接证据：msdos与vfat不是各自拥有独立位宽core，而是共同依赖FAT_FS。",
+      "authorizationOrUseBoundary": "torvalds/linux公开主线源码按提交SHA固定；Kconfig只证明上游配置依赖和帮助语义，不保证任一发行版构建已启用相应选项，也不把前端名称解释成FAT位宽限制。",
+      "verification": {
+        "method": "从固定提交raw URL下载5134字节文本并计算SHA-256，核对FAT_FS、MSDOS_FS、VFAT_FS及两处select FAT_FS。",
+        "checkedAt": "2026-07-14T19:27:50+08:00",
+        "reason": "固定提交的配置源码可直接证明两个前端共享公共FAT支持依赖，替代仅凭挂载示例的间接推断。"
+      }
+    },
+    {
+      "sourceId": "linux-mainline-fat-header-3b029c0",
+      "title": "Linux mainline fs/fat/fat.h at commit 3b029c0",
+      "publisher": "Linux kernel development community（torvalds/linux mainline）",
+      "sourceType": "official-upstream-kernel-source",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/fat.h",
+      "artifactUrl": "https://raw.githubusercontent.com/torvalds/linux/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/fat.h",
+      "publicationDate": "2026-07-13",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "mediaType": "text/plain",
+      "artifactSha256": "sha256:3bd284feaa2d67991d23548bf3091b41cd1452ba2c7d9ee358792ec287905f28",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-fat.h",
+      "contentScope": "Linux主线固定提交3b029c0的公共FAT头文件；msdos_sb_info.fat_bits注释列出12、16、32，并定义is_fat16与is_fat32直接判断。",
+      "questionBankRelationship": "用于第030题建立FAT位宽覆盖的直接证据：公共FAT core明确表示FAT16与FAT32，而非从VFAT家族名称间接推测。",
+      "authorizationOrUseBoundary": "仅使用公开主线源码的固定提交工件和必要短摘录；头文件不证明每个发行版的编译配置、挂载策略或所有损坏卷兼容行为。",
+      "verification": {
+        "method": "从固定提交raw URL下载16503字节文本并计算SHA-256，核对fat_bits注释及is_fat16、is_fat32实现。",
+        "checkedAt": "2026-07-14T19:27:50+08:00",
+        "reason": "公共结构和判定函数把FAT16、FAT32覆盖落到可审计源码，闭合选项A与D的支持事实。"
+      }
+    },
+    {
+      "sourceId": "linux-mainline-vfat-frontend-3b029c0",
+      "title": "Linux mainline fs/fat/namei_vfat.c at commit 3b029c0",
+      "publisher": "Linux kernel development community（torvalds/linux mainline）",
+      "sourceType": "official-upstream-kernel-source",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_vfat.c",
+      "artifactUrl": "https://raw.githubusercontent.com/torvalds/linux/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_vfat.c",
+      "publicationDate": "2026-07-13",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "mediaType": "text/plain",
+      "artifactSha256": "sha256:e2735c721ae728f89d187325483cf439abfbb3b53c0902b3aa5a3d6625c58b9a",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-namei-vfat.c",
+      "contentScope": "Linux主线固定提交3b029c0的vfat前端源码；vfat_fill_super调用公共fat_fill_super，初始化上下文时传入is_vfat=true，并注册vfat文件系统类型。",
+      "questionBankRelationship": "用于第030题连接VFAT_FS前端与公共FAT core，并把Windows长文件名语义同FAT16、FAT32位宽识别分开。",
+      "authorizationOrUseBoundary": "公开主线源码按提交固定；is_vfat=true表示前端名称语义选择，不被外推成vfat独占FAT32，也不承诺所有发行版均启用该文件系统类型。",
+      "verification": {
+        "method": "从固定提交raw URL下载30512字节源码并计算SHA-256，核对vfat_fill_super、fat_init_fs_context(fc, true)与文件系统类型名。",
+        "checkedAt": "2026-07-14T19:27:50+08:00",
+        "reason": "前端入口源码把配置依赖和公共位宽core连接起来，并直接限定vfat的长文件名语义角色。"
+      }
+    },
+    {
+      "sourceId": "linux-mainline-msdos-frontend-3b029c0",
+      "title": "Linux mainline fs/fat/namei_msdos.c at commit 3b029c0",
+      "publisher": "Linux kernel development community（torvalds/linux mainline）",
+      "sourceType": "official-upstream-kernel-source",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_msdos.c",
+      "artifactUrl": "https://raw.githubusercontent.com/torvalds/linux/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_msdos.c",
+      "publicationDate": "2026-07-13",
+      "retrievedAt": "2026-07-14T19:27:50+08:00",
+      "mediaType": "text/plain",
+      "artifactSha256": "sha256:d86926f799d22d2daa5f31c147a43fd3760ccaf56b0cf952d0d424489e7cf9af",
+      "localRelativePath": "data/ai-trainer-content/questions/q030/evidence/linux-kernel-namei-msdos.c",
+      "contentScope": "Linux主线固定提交3b029c0的msdos前端源码；msdos_fill_super同样调用公共fat_fill_super，初始化上下文时传入is_vfat=false，并注册msdos文件系统类型。",
+      "questionBankRelationship": "用于第030题连接MSDOS_FS前端与公共FAT core，并说明8.3短文件名语义不是FAT12或FAT16的位宽上限。",
+      "authorizationOrUseBoundary": "公开主线源码按提交固定；源码没有把msdos前端限制为只识别FAT12或FAT16，因此不作该限制性外推，也不保证所有发行版默认启用MSDOS_FS。",
+      "verification": {
+        "method": "从固定提交raw URL下载17850字节源码并计算SHA-256，核对msdos_fill_super、fat_init_fs_context(fc, false)与文件系统类型名。",
+        "checkedAt": "2026-07-14T19:27:50+08:00",
+        "reason": "msdos入口源码证明其与vfat共享公共FAT实现，并纠正把前端名称误当作位宽限制的风险。"
+      }
+    },
+    {
+      "sourceId": "nist-fips-197-upd1-aes",
+      "title": "FIPS 197: Advanced Encryption Standard, Update 1",
+      "publisher": "National Institute of Standards and Technology",
+      "sourceType": "official-federal-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://csrc.nist.gov/pubs/fips/197/final",
+      "artifactUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "publicationDate": "2023-05-09",
+      "retrievedAt": "2026-07-14T19:58:53+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "localRelativePath": "data/ai-trainer-content/questions/q033/evidence/nist-fips-197-upd1.pdf",
+      "contentScope": "NIST发布的AES联邦标准更新版；物理第13页在符号约定中直接定义bit为取值0或1的binary digit，并定义byte为8个bit组成的序列。",
+      "questionBankRelationship": "用于第033题确认bit的英文专业定义及bit与byte的数量边界，直接支持A二进制位并排除C字节；不是当前500题的原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存NIST公开标准PDF、实际哈希和必要短摘录；bit与byte定义可用于通用术语核验，但同一标准中的word专指AES的4字节处理单元，不能外推为所有体系结构的固定字宽。",
+      "verification": {
+        "method": "从NIST官方HTTPS地址下载1184436字节PDF并计算SHA-256，使用文本层逐页定位物理第13页3.1与3.2节并核对bit、byte原文。",
+        "checkedAt": "2026-07-14T19:58:53+08:00",
+        "reason": "联邦标准给出bit和byte的直接、可定位定义，可避免只凭词源或教材口诀确认答案。"
+      }
+    },
+    {
+      "sourceId": "iec-iev-171-02-11-bit",
+      "title": "IEC 60050 IEV 171-02-11: bit, unit",
+      "publisher": "International Electrotechnical Commission",
+      "sourceType": "official-international-terminology",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-11&openform=",
+      "artifactUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-11&openform=",
+      "publicationDate": "2019-03-29",
+      "retrievedAt": "2026-07-14T19:58:53+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "IEC Electropedia数字技术术语171-02-11；把bit定义为对应一个binary digit的数据量单位，并在中文栏给出术语“比特”。",
+      "questionBankRelationship": "用于第033题核验bit与binary digit的一一对应，并建立“比特”与题目选项“二进制位”的中文表达边界。",
+      "authorizationOrUseBoundary": "仅引用IEC公开在线术语页的必要定义、术语编号和中文显示；页面拒绝命令行下载，故不伪造本地工件或哈希，也不把数据量单位层面的bit与机器word、doubleword混同。",
+      "verification": {
+        "method": "通过浏览器读取IEC官方Electropedia页面，核对IEV编号171-02-11、英文定义、IEC 80000-13来源、中文术语“比特”和发布日期。",
+        "checkedAt": "2026-07-14T19:58:53+08:00",
+        "reason": "国际术语库同时给出bit与binary digit的关系及中文“比特”，可说明A与常见中文译名之间不是概念冲突。"
+      }
+    },
+    {
+      "sourceId": "iec-iev-171-02-12-byte",
+      "title": "IEC 60050 IEV 171-02-12: byte",
+      "publisher": "International Electrotechnical Commission",
+      "sourceType": "official-international-terminology",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-12&openform=",
+      "artifactUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-12&openform=",
+      "publicationDate": "2019-03-29",
+      "retrievedAt": "2026-07-14T19:58:53+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": null,
+      "localRelativePath": null,
+      "contentScope": "IEC Electropedia数字技术术语171-02-12；把未加限定的byte定义为作为一个整体操作的8个有序binary digits，并在中文栏给出“字节”和“八位字节”。",
+      "questionBankRelationship": "用于第033题区分A二进制位与C字节：一个byte由8个binary digits组成，不是bit本身的中文含义。",
+      "authorizationOrUseBoundary": "仅引用IEC公开在线术语页的必要定义和中文术语；页面未取得可保存工件时哈希与本地路径保持为空，历史上的n-bit byte必须按带限定术语另行处理。",
+      "verification": {
+        "method": "通过浏览器读取IEC官方Electropedia页面，核对IEV编号171-02-12、8个binary digits的定义、中文“字节／八位字节”和发布日期。",
+        "checkedAt": "2026-07-14T19:58:53+08:00",
+        "reason": "IEC定义直接给出bit到byte的8比1组成关系，可排除把二者当同义词。"
+      }
+    },
+    {
+      "sourceId": "tup-information-technology-practice-ch1-095879",
+      "title": "《信息技术实训教程（微课版+电子活页）》第1章公开样章",
+      "publisher": "清华大学出版社",
+      "sourceType": "publisher-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact",
+        "curriculum-scope"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:58:53+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:b68d04c0af5d6d3b8bb0ba903b2d8a1292a37c555bec53caa8abe85a7d14f380",
+      "localRelativePath": "data/ai-trainer-content/questions/q033/evidence/tup-computer-basics-ch1.pdf",
+      "contentScope": "清华大学出版社公开第1章样章；物理第3页依次解释位bit、字节byte与字word，写明位也称比特且只能表示0或1、1B等于8bit，并说明字由一个或若干字节组成且常见字长为32位和64位。",
+      "questionBankRelationship": "用于第033题提供直接中文教材口径，确认A二进制位并逐项区分C字节和D字，同时为16、32、64位字长教学边界提供课程语境。",
+      "authorizationOrUseBoundary": "仅保存出版社公开样章、实际哈希和必要短摘录；教材的字长说明用于基础教学，不把32位和64位列举解释为所有ISA中word符号的固定含义，也不复用受版权保护的整页图。",
+      "verification": {
+        "method": "下载1388059字节PDF并计算SHA-256，提取10页文本并核对物理第3页位、字节、字及字长连续段落。",
+        "checkedAt": "2026-07-14T19:58:53+08:00",
+        "reason": "中文出版社教材同时给出题干译名和三个干扰项的层级差异，能够直接服务四选项解析。"
+      }
+    },
+    {
+      "sourceId": "intel-sdm-volume-1-2026",
+      "title": "Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, Order 253665-092US",
+      "publisher": "Intel Corporation",
+      "sourceType": "official-processor-architecture-manual",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+      "artifactUrl": "https://cdrdv2.intel.com/v1/dl/getContent/671436",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:58:53+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:9d862bd7592d9fdd9f747c91d5e85be23ae3103f77185d1dcf7c5eb7277e5bdb",
+      "localRelativePath": "data/ai-trainer-content/questions/q033/evidence/intel-sdm-vol1-basic-architecture.pdf",
+      "contentScope": "Intel 64与IA-32基础架构手册2026年6月092版；物理第89页列出基本数据类型：byte为8位、word为2字节16位、doubleword为4字节32位、quadword为8字节64位。",
+      "questionBankRelationship": "用于第033题解释B双字与D字是体系结构定义的数据宽度而非bit译名，并以x86命名实例说明word和doubleword必须绑定ISA语境。",
+      "authorizationOrUseBoundary": "仅保存Intel官方手册PDF、实际哈希和必要短摘录；16位word与32位doubleword是Intel 64／IA-32固定术语，不被外推为所有16、32、64位体系结构的通用命名规则。",
+      "verification": {
+        "method": "从Intel官方动态下载地址取得3645716字节PDF并计算SHA-256，核对封面092US与June 2026版本，并定位物理第89页4.1节基本数据类型原文和图4-1。",
+        "checkedAt": "2026-07-14T19:58:53+08:00",
+        "reason": "处理器厂商架构手册能直接证明word和doubleword是多bit数据类型，并展示术语随ISA定义而非与bit同义。"
+      }
+    },
+    {
+      "sourceId": "acer-bios-setup-hotkeys-2025",
+      "title": "How to Enter the BIOS Setup",
+      "publisher": "Acer Community（Acer 官方支持知识库）",
+      "sourceType": "official-manufacturer-support-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://community.acer.com/en/kb/articles/86-how-to-enter-the-bios-setup",
+      "artifactUrl": "https://community.acer.com/en/kb/articles/86-how-to-enter-the-bios-setup",
+      "publicationDate": "2020-06-26",
+      "retrievedAt": "2026-07-14T19:58:51+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:ccdc83f25dbca12046f76a036a510a6724ae8627c04e0603a5db4e0d3d0ebf5d",
+      "localRelativePath": null,
+      "contentScope": "Acer 官方知识库文章，页面元数据标注2020年6月26日发布、2025年10月8日修改；热键方法明确区分笔记本F2与台式机Delete，并给出首次Logo画面的时间窗口和Windows内UEFI入口。",
+      "questionBankRelationship": "用于第034题证明Del只适用于部分设备，同一厂商已存在F2与Delete分流，直接否定未限定机型时把A作为跨设备唯一答案；不是当前500题的原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存公开支持页的必要短摘录、元数据和实际存档哈希；按设备类别理解页面步骤，不外推为所有历史或未来Acer型号的永久规则。",
+      "verification": {
+        "method": "复核community.acer.com官方域名、标题、canonical、TechArticle发布与修改时间，重算892585字节本地存档SHA-256；随后以无登录HTTPS请求确认200、相同字节数及关键正文仍在线。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "实时响应哈希为sha256:65197f8a1332eea204b81c2751a13126350f17abfe3be9733624755000535a13，与存档因动态页面字段不同但长度相同；canonical、更新时间和F2或Delete正文一致，存档哈希单独保留。"
+      }
+    },
+    {
+      "sourceId": "asus-enter-bios-configuration-2026",
+      "title": "[Windows 11/10] How to Enter the BIOS Configuration Screen",
+      "publisher": "ASUSTeK Computer Inc.",
+      "sourceType": "official-manufacturer-support-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.asus.com/support/faq/1008829/",
+      "artifactUrl": "https://www.asus.com/support/faq/1008829/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:58:51+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:b56da94851bf5ecff9c0eb11c9805a521b23338c321d4f26697b342ecd48b949",
+      "localRelativePath": null,
+      "contentScope": "ASUS Global官方FAQ，页面标注Last Update 2026/04/07 17:39，适用笔记本、台式机、一体机、掌机与MiniPC；开机前主流程为按住F2并开机，部分旧台式机例外使用Del，也提供Windows高级启动入口。",
+      "questionBankRelationship": "用于第034题限定Del在ASUS资料中的旧台式机例外地位，并证明当前设备常见F2路径不在题目选项内；不是题库原题来源。",
+      "authorizationOrUseBoundary": "仅引用ASUS公开支持页的必要步骤、更新时间和本地存档哈希；页面自身声明界面可能随型号变化，因此不把F2或Del任一项扩成全品牌、全厂商定律。",
+      "verification": {
+        "method": "核对asus.com官方域名、Official Support标题、canonical、适用产品、Last Update与F2或旧台式机Del正文，重算127475字节本地存档SHA-256并复查实时HTTPS 200响应。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "实时响应哈希为sha256:5c780a9bec8a1c43505cad9993467172539ee156ad5cdfca12017efe11c3c852，与同长度存档因动态校验字段不同；题名、更新时间、F2主流程和旧台式机Del限制均一致。"
+      }
+    },
+    {
+      "sourceId": "lenovo-thinkpad-p16-uefi-entry-2023",
+      "title": "Enter the UEFI BIOS menu — ThinkPad P16 Gen 1 User Guide",
+      "publisher": "Lenovo",
+      "sourceType": "official-manufacturer-user-guide",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Enter_the_UEFI_BIOS_menu.html",
+      "artifactUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Enter_the_UEFI_BIOS_menu.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:58:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:76bc3ca7e95a555e0e7cd80e3de11a2b0999d3feb6205fedeee827ede347a0b0",
+      "localRelativePath": null,
+      "contentScope": "Lenovo官方ThinkPad P16 Gen 1用户指南页面，元数据标注Lenovo July 2023；正文要求重启后在Logo画面按F1进入UEFI BIOS。",
+      "questionBankRelationship": "用于第034题提供明确的F1机型反例，证明未限定厂商与产品线时Del不唯一；不是当前题库的答案来源。",
+      "authorizationOrUseBoundary": "仅引用指定ThinkPad产品指南的必要短摘录和实际哈希；F1规则绑定P16 Gen 1，不外推到使用F2或Novo的Lenovo消费产品。",
+      "verification": {
+        "method": "从download.lenovo.com官方地址重新取得4240字节HTML，核对标题、Lenovo July 2023元数据、Logo画面与F1正文，并与本地候选逐字节计算SHA-256。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "当前官方响应与本地候选字节数和sha256:76bc3ca7e95a555e0e7cd80e3de11a2b0999d3feb6205fedeee827ede347a0b0完全一致，机型和F1入口均可直接核验。"
+      }
+    },
+    {
+      "sourceId": "lenovo-yoga7-uefi-entry-f2-novo",
+      "title": "Get to know UEFI/BIOS - Yoga 7/7i 2-in-1 Series",
+      "publisher": "Lenovo",
+      "sourceType": "official-manufacturer-user-guide",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://download.lenovo.com/pccbbs/pubs/yoga7_2in1/user_guide/en/help-center-bios.html",
+      "artifactUrl": "https://download.lenovo.com/pccbbs/pubs/yoga7_2in1/user_guide/en/help-center-bios.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:b37a82fd07da1f73e4887644a166903fca604ea6e128a20a6fdddd9dc11ac76e",
+      "localRelativePath": null,
+      "contentScope": "Lenovo官方Yoga 7或7i二合一系列指南；Open the UEFI/BIOS setup utility小节要求在Lenovo Logo出现时重复按F2，或进入Novo Button菜单后选择UEFI/BIOS Setup。",
+      "questionBankRelationship": "用于第034题与ThinkPad F1形成同厂商产品线对照，证明品牌名本身仍不足以确定唯一入口；不是题库原题或答案表。",
+      "authorizationOrUseBoundary": "仅引用指定Yoga系列公开指南的必要短摘录和实测响应哈希；Novo按钮形态、热键模式和可用性必须继续以具体型号说明为准。",
+      "verification": {
+        "method": "以无登录HTTPS请求取得25876字节官方HTML，核对页面标题、Open the UEFI/BIOS setup utility步骤、F2、Novo Button和UEFI/BIOS Setup连续正文并计算SHA-256。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "官方响应状态200、媒体类型text/html、Last-Modified为2025年7月1日；F2与Novo两条入口在同一连续步骤中可核验。"
+      }
+    },
+    {
+      "sourceId": "hp-desktop-bios-setup-esc-f10",
+      "title": "HP Desktop PCs - BIOS Setup Utility information and menu options",
+      "publisher": "HP Inc.",
+      "sourceType": "official-manufacturer-support-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://support.hp.com/gb-en/document/ish_3912651-2318005-16",
+      "artifactUrl": "https://support.hp.com/gb-en/document/ish_3912651-2318005-16",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:1f03f541eaf14196af1fb533f656d063baa5b130c698e949e8689ec5d1d87d2a",
+      "localRelativePath": null,
+      "contentScope": "HP官方桌面电脑BIOS Setup说明；Opening the BIOS Setup Utility小节要求开机后立即重复按Esc打开Startup Menu，再按F10打开BIOS Setup Utility，并提醒菜单和功能随型号变化。",
+      "questionBankRelationship": "用于第034题提供Esc后F10的两步官方路径，说明题目四项没有覆盖所有真实入口且Del不能泛化；不是原题来源。",
+      "authorizationOrUseBoundary": "仅引用HP公开支持页的必要步骤、标题与实测响应信息；流程面向页面覆盖的桌面产品，不把Esc或F10单独推广为所有HP电脑或所有厂商的统一入口。",
+      "verification": {
+        "method": "通过浏览器读取support.hp.com官方页面正文，核对标题、型号差异提示、Esc打开Startup Menu与F10进入Setup步骤；另以无登录HTTPS请求取得7435字节响应外壳并计算SHA-256。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "官方页面可公开访问且正文步骤由浏览器索引直接核验；当前响应状态200、Last-Modified为2026年6月24日，响应外壳哈希只记录本次取得字节，不冒充稳定静态页面版本。"
+      }
+    },
+    {
+      "sourceId": "dell-access-uefi-bios-f2-2026",
+      "title": "How to Access the UEFI and BIOS Firmware Setup Screens with Microsoft Windows 10 and 11",
+      "publisher": "Dell Technologies",
+      "sourceType": "official-manufacturer-support-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.dell.com/support/kbdoc/en-us/000126121/access-uefi-bios-system-setup-from-windows-on-your-dell-system",
+      "artifactUrl": "https://www.dell.com/support/kbdoc/en-us/000126121/access-uefi-bios-system-setup-from-windows-on-your-dell-system",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:f335107af850c44d66976a77617492d016a15d651625ea6c4a3d6d22df0c8b07",
+      "localRelativePath": null,
+      "contentScope": "Dell官方知识库文章000126121，页面标注Last Modified 19 Apr 2026；不进入Windows的步骤为开机后在Dell Logo画面多次按F2，并另列Windows 10或11系统内UEFI入口。",
+      "questionBankRelationship": "用于第034题提供Dell F2官方反例，进一步证明Del不是跨厂商唯一入口；不是当前题库的原题或答案表。",
+      "authorizationOrUseBoundary": "仅引用Dell公开支持页的必要短摘录、文章号、更新时间和本次响应哈希；页面明确部分Dell电脑可能不支持系统内入口，因此不作全历史型号承诺。",
+      "verification": {
+        "method": "以无登录HTTPS请求取得203749字节官方HTML，核对Dell域名、标题、文章号、Last Modified、Dell Logo与F2连续步骤并计算SHA-256。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "官方响应状态200且正文直接包含开机、Dell Logo和多次按F2三步；页面更新时间和内容边界均可定位。"
+      }
+    },
+    {
+      "sourceId": "asus-nuc-fast-boot-2024",
+      "title": "[NUC] Using Fast Boot in Visual BIOS",
+      "publisher": "ASUSTeK Computer Inc.",
+      "sourceType": "official-manufacturer-support-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.asus.com/support/faq/1052523/",
+      "artifactUrl": "https://www.asus.com/support/faq/1052523/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:58:51+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:e075a5b046a78888e64a29ff7a10e20bc24e1910b4a1a30a326dcd812599b1d9",
+      "localRelativePath": null,
+      "contentScope": "ASUS Global官方NUC FAQ，页面标注Last Update 2024/02/23 10:25；说明Fast Boot启用时视频和USB设备直到操作系统加载后才可用，并明确可能无法在启动阶段用F2进入BIOS Setup。",
+      "questionBankRelationship": "用于第034题解释按键窗口还受Fast Boot和USB初始化影响，并支撑板书的失败回退路径；不用于把NUC的具体恢复步骤推广到所有电脑。",
+      "authorizationOrUseBoundary": "仅引用指定NUC和Visual BIOS版本范围内的必要短摘录、更新时间和本地存档哈希；Fast Boot恢复手段依固件版本变化，不能替代具体产品手册。",
+      "verification": {
+        "method": "核对asus.com官方域名、Official Support标题、canonical、Last Update、USB设备可用性及F2入口限制，重算121350字节本地存档SHA-256并复查实时响应。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "实时响应哈希为sha256:ba4c57feb2b426a7c294d58f3087b329b44c39b5439c66c3ff0eb62d4414eb61，与同长度存档因动态页面字段不同；Fast Boot、USB键盘与F2限制正文一致。"
+      }
+    },
+    {
+      "sourceId": "microsoft-windows11-uefi-firmware-settings",
+      "title": "Windows 11 and Secure Boot",
+      "publisher": "Microsoft",
+      "sourceType": "official-operating-system-support",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot",
+      "artifactUrl": "https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-14T19:58:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:b3b45d1e2531054601008b925e1f750c2c9393631f88ff64ec49b51b2eabbc17",
+      "localRelativePath": null,
+      "contentScope": "Microsoft Support公开页面；依次给出Settings、System、Recovery、Advanced startup、Troubleshoot、Advanced options、UEFI Firmware Settings和Restart的系统内固件设置路径，并提示向电脑厂商查询具体信息。",
+      "questionBankRelationship": "用于第034题证明错过物理按键窗口后仍可在受支持Windows UEFI设备上走系统恢复入口，说明入口不等同于题目四个单键；不是原题答案表。",
+      "authorizationOrUseBoundary": "仅引用Microsoft公开支持页的必要路径、canonical和本地存档哈希；该选项依赖UEFI设备及Windows支持状态，不用于Legacy BIOS或未暴露此选项的系统。",
+      "verification": {
+        "method": "核对support.microsoft.com官方域名、标题、canonical、Git提交元数据及三步恢复路径，重算106563字节本地存档SHA-256并用旧GUID地址复查当前官方重定向和正文。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "当前官方响应重定向到同一canonical，106550字节实时哈希为sha256:0404b3ef39dabf70243b5928e85516c21cc1e962d757e3d761c2edfce82188c1；动态字节变化不影响设置、恢复和UEFI Firmware Settings步骤。"
+      }
+    },
+    {
+      "sourceId": "lenovo-thinkpad-p16-uefi-navigation-2023",
+      "title": "Navigate in the UEFI BIOS interface — ThinkPad P16 Gen 1 User Guide",
+      "publisher": "Lenovo",
+      "sourceType": "official-manufacturer-user-guide",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Navigate_in_the_UEFI_BIOS_interface.html",
+      "artifactUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Navigate_in_the_UEFI_BIOS_interface.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:6b472f0f35ae6626e4dbd4fa561e9dee46c9face03a23a7e3c08ae7d09e066fc",
+      "localRelativePath": null,
+      "contentScope": "Lenovo官方ThinkPad P16 Gen 1用户指南的UEFI导航页，元数据标注Lenovo July 2023；键位表把Esc定义为返回或关闭对话框，把Enter定义为选择或打开子菜单。",
+      "questionBankRelationship": "用于第034题区分开机前入口键与进入Setup后的导航键，直接解释D Enter为何不能因确认功能而成为该机型入口答案。",
+      "authorizationOrUseBoundary": "仅引用指定ThinkPad固件界面的必要导航定义和本次响应哈希；不同厂商固件可有不同界面操作，不能把该导航表扩大成统一标准。",
+      "verification": {
+        "method": "从download.lenovo.com官方地址取得4818字节HTML，核对标题、Lenovo July 2023元数据、完整键位列表、Esc和Enter定义并计算SHA-256。",
+        "checkedAt": "2026-07-15T08:55:32+08:00",
+        "reason": "官方响应状态200、媒体类型text/html、Last-Modified为2024年5月16日；Enter的Select或Open submenu语义与独立F1入口页形成清晰阶段边界。"
+      }
+    },
+    {
+      "sourceId": "smithsonian-war-department-eniac-release-1946",
+      "title": "War Department release: Physical Aspects, Operation of ENIAC Are Described",
+      "publisher": "War Department Bureau of Public Relations；Smithsonian National Museum of American History 保存",
+      "sourceType": "official-federal-primary-source-archive",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://americanhistory.si.edu/comphist/pr4.pdf",
+      "artifactUrl": "https://americanhistory.si.edu/comphist/pr4.pdf",
+      "publicationDate": "1946-02-16",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:940e49b9d1a5da489b3b35ef247992c0c8d0912b912fe7233ba0ed7e428d3ebe",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/war-department-eniac-press-release.pdf",
+      "contentScope": "Smithsonian NMAH 保存的 War Department 1946 年同期三页新闻稿；首页列明 2 月 15 日广播、2 月 16 日发布，并把 ENIAC 描述为大型电子通用计算机器，后页解释程序开关与单元连接。",
+      "questionBankRelationship": "用于第035题确认 1946 是 ENIAC 的公开发布和正式揭幕口径，并直接核验电子与通用限定；不是当前题库原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存 Smithsonian 公开历史档案 PDF、实际哈希和必要短摘录；同期新闻稿的首台宣传措辞不能单独覆盖后来公开的 ABC 与 Colossus 资料。",
+      "verification": {
+        "method": "从 americanhistory.si.edu 官方 HTTPS 地址取得 15888 字节 PDF，计算 SHA-256，并用 PDF 文本层核对首页发布日期、广播日期和 large scale electronic general purpose computing machine 原文。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "同期联邦新闻稿是 ENIAC 1946 公开事件及当时通用电子定位的直接一手资料。"
+      }
+    },
+    {
+      "sourceId": "upenn-eniac-trial-exhibits",
+      "title": "ENIAC Trial Exhibits Master Collection, 1944-1973",
+      "publisher": "University of Pennsylvania Archives",
+      "sourceType": "university-archives-finding-aid",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://archives.upenn.edu/collections/finding-aid/upd8_12/",
+      "artifactUrl": "https://archives.upenn.edu/collections/finding-aid/upd8_12/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:042a7c4e0130e1e11c3f9db6c344ee71708ccb13895cbad21f53a100a9ea2449",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/upenn-eniac-trial-exhibits.html",
+      "contentScope": "Penn 大学档案馆对 ENIAC 审判展品主收藏的馆藏说明；History 段记载陆军委托建造大型通用电子计算机，并称 ENIAC 在 1945 年底已运行。",
+      "questionBankRelationship": "用于第035题把 ENIAC 的 1945 已运行与 1946 公开、1947 迁址后运行拆开，防止把“诞生”强制等同于公开年份。",
+      "authorizationOrUseBoundary": "仅保存公开馆藏说明页和必要短摘录；馆藏概述用于年份与项目范围，不替代展品中的逐日工程日志或专利裁判全文。",
+      "verification": {
+        "method": "下载 239614 字节官方 HTML 并计算 SHA-256，核对 canonical、馆藏标题、History 段的 large general-purpose electronic computer 与 by end of 1945 operational 连续正文。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "研制机构档案馆明确给出 1945 已运行节点，是审计 1946 是否等于完成或首次运行的关键反证。"
+      }
+    },
+    {
+      "sourceId": "chm-eniac-public-unveiling-1946",
+      "title": "1946 Timeline: Public unveiling of ENIAC",
+      "publisher": "Computer History Museum",
+      "sourceType": "computer-history-museum-timeline",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.computerhistory.org/timeline/1946/",
+      "artifactUrl": "https://www.computerhistory.org/timeline/1946/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:94e3c6626a8e36a2a8e96e095f2104c25aac9c7cecf7136c53c1b66a2d97c255",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/chm-1946.html",
+      "contentScope": "CHM 1946 年计算史时间线中的 Public unveiling of ENIAC 条目；说明 ENIAC 的电子技术，以及通过板间接线和开关进行编程。",
+      "questionBankRelationship": "用于第035题确认 1946 的事件名是公开揭幕，并核验 ENIAC 可编程但最初依赖接线和开关的边界。",
+      "authorizationOrUseBoundary": "仅保存 CHM 公开展陈 HTML 和必要短摘录；接线编程不能被改写为 1946 年已经采用现代存储程序。",
+      "verification": {
+        "method": "下载 63529 字节 HTML 并计算 SHA-256，定位 Public unveiling of ENIAC 标题及 panel-to-panel wiring and switches for programming 正文。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "博物馆时间线同时给出事件名称和编程机制，能把公开年份与技术判据连接起来。"
+      }
+    },
+    {
+      "sourceId": "us-army-eniac-aberdeen-operation-1947",
+      "title": "Army announces new supercomputer, completes dedication to ENIAC programmers",
+      "publisher": "U.S. Army DEVCOM Army Research Laboratory Public Affairs",
+      "sourceType": "official-military-history-news",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.army.mil/article/279862/army_announces_new_supercomputer_completes_dedication_to_eniac_programmers",
+      "artifactUrl": "https://www.army.mil/article/279862/army_announces_new_supercomputer_completes_dedication_to_eniac_programmers",
+      "publicationDate": "2024-09-19",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:0bda4fd9800c88e2f297eed3c7dd3e782f31ad6bf95ed94d38fcfe7aafba441d",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/army-eniac-programmers-2024.html",
+      "contentScope": "美国陆军 DEVCOM ARL 历史新闻；把 ENIAC 称为世界第一台通用科学计算机，并明确其在 Aberdeen Proving Ground 开始运行的年份为 1947。",
+      "questionBankRelationship": "用于第035题解释选项 D 1947 对应迁至永久军方地点后的运行，而不是 ENIAC 在 Penn 的首次运行或 1946 公开。",
+      "authorizationOrUseBoundary": "仅保存美国陆军公开页面和必要短摘录；1947 句子限定 Aberdeen 场地，须与 Penn 的 1945 已运行资料共同解释。",
+      "verification": {
+        "method": "下载 22394 字节 HTML 并计算 SHA-256，核对 article:published_time、文章标题及 began operation on Aberdeen Proving Ground in 1947 原文。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "军方当前官方历史明确把 1947 绑定特定地点运行，可排除把该年份误当首次公开。"
+      }
+    },
+    {
+      "sourceId": "iowa-state-computer-science-history-abc",
+      "title": "Department of Computer Science History",
+      "publisher": "Iowa State University Department of Computer Science",
+      "sourceType": "university-institutional-history",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.cs.iastate.edu/history",
+      "artifactUrl": "https://www.cs.iastate.edu/history",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:9278e70933c588b24e20c770b1566b38c43690ae320c0f4eac2167b5494e0132",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/iowa-state-computer-science-history.html",
+      "contentScope": "ABC 研制机构的官方系史；正文称 Atanasoff-Berry Computer 为第一台电子数字计算机，时间线把相关研制工作放在 1939 至 1942 年并记载 1942 年测试。",
+      "questionBankRelationship": "用于第035题证明原题只保留电子和数字两词时，1946 之前已存在由研制机构正式主张的 ABC 口径。",
+      "authorizationOrUseBoundary": "机构性第一称号用于证明口径竞争，不独立决定所有复合第一；ABC 是否可编程和通用必须再由 CHM 技术展陈限定。",
+      "verification": {
+        "method": "下载 55689 字节官方 HTML 并计算 SHA-256，核对 meta description、正文开头、1939-1942 与 1942 两条时间线。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "研制机构官方历史直接显示“第一台电子数字”并非只有 ENIAC 1946 一种权威表述。"
+      }
+    },
+    {
+      "sourceId": "chm-atanasoff-berry-computer",
+      "title": "Atanasoff-Berry Computer — CHM Revolution",
+      "publisher": "Computer History Museum",
+      "sourceType": "computer-history-museum-exhibition",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/99",
+      "artifactUrl": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/99",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:6dae1294714844d4a737dd584b7d2b66d4c08a66a7501d6a031831c67f7e1cc1",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/chm-abc.html",
+      "contentScope": "CHM Birth of the Computer 展陈中的 ABC 条目；把机器描述为线性方程求解器，并直接说明虽能处理多种问题实例但不可编程。",
+      "questionBankRelationship": "用于第035题给 ABC 的电子数字先行地位补上不可编程和专用边界，构成四判据矩阵第一行。",
+      "authorizationOrUseBoundary": "仅引用公开展陈的必要文字；variety of problems 只按线性方程问题族理解，不提升为通用架构。",
+      "verification": {
+        "method": "下载 23977 字节 HTML 并计算 SHA-256，核对 meta description 与展陈正文中 linear equation-solver 和 was not programmable 的一致表述。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "CHM 明确给出 ABC 不可编程边界，避免以第一电子数字口径掩盖其功能限制。"
+      }
+    },
+    {
+      "sourceId": "gchq-max-newman-colossus",
+      "title": "Dr Maxwell Herman Alexander Newman",
+      "publisher": "Government Communications Headquarters",
+      "sourceType": "official-uk-intelligence-history",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.gchq.gov.uk/person/max-newman",
+      "artifactUrl": "https://www.gchq.gov.uk/person/max-newman",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:6b0f2c9efaf1f3df418f3be2cb0bc5bc7e1e0731f505dc9907f103a2d8daf485",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/gchq-max-newman.html",
+      "contentScope": "GCHQ 官方人物史；记载热电子阀方案发展为 Colossus，并称第一台机器建造十个月、于 1944 年 1 月 18 日交付 Bletchley Park。",
+      "questionBankRelationship": "用于第035题确认 Colossus 在 1944 年已具电子计算先行地位，直接否定不加限定时 1946 的唯一性。",
+      "authorizationOrUseBoundary": "GCHQ 的 first electronic computer 属英国官方历史口径；通用性、数字性和可编程范围需与技术博物馆说明交叉，不扩大为通用存储程序机。",
+      "verification": {
+        "method": "下载 91240 字节官方 HTML 并计算 SHA-256，核对页面标题、thermionic valves、world’s first electronic computer 与 18th January 1944 连续正文。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "英国政府机构资料提供 Colossus 的电子属性和精确交付时间，是 1946 之前竞争口径的一手权威历史说明。"
+      }
+    },
+    {
+      "sourceId": "tnmoc-colossus",
+      "title": "Colossus",
+      "publisher": "The National Museum of Computing",
+      "sourceType": "national-computing-museum-exhibition",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tnmoc.org/colossus",
+      "artifactUrl": "https://www.tnmoc.org/colossus",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:8e244728bf1cee3b49019293426f0850057f8f82cbc563fdc314d55340b19f9e",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/tnmoc-colossus.html",
+      "contentScope": "英国国家计算机博物馆 Colossus 展陈；明确其只有破解 Lorenz 通信这一用途，同时称其为具有限可编程性的电子数字机器，数字、可编程、电子三项齐全但非通用。",
+      "questionBankRelationship": "用于第035题构造 Colossus 的四判据矩阵，并说明只给原题补“可编程”仍不足以唯一得到 ENIAC。",
+      "authorizationOrUseBoundary": "仅保存公开展陈 HTML 和必要短摘录；limited programmability 不能扩写为现代完全可编程，也不能与存储程序或通用等同。",
+      "verification": {
+        "method": "下载 138410 字节 HTML 并计算 SHA-256，核对 single purpose、electronic digital machines with programmability、limited in modern terms 及 general purpose 边界。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "同一博物馆页面同时给出电子、数字、有限可编程和单一用途，足以闭合 Colossus 四判据。"
+      }
+    },
+    {
+      "sourceId": "chm-neverending-quest-firsts",
+      "title": "The Neverending Quest for “Firsts”",
+      "publisher": "Computer History Museum",
+      "sourceType": "computer-history-museum-curatorial-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://computerhistory.org/blog/the-neverending-quest-for-firsts/",
+      "artifactUrl": "https://computerhistory.org/blog/the-neverending-quest-for-firsts/",
+      "publicationDate": "2016-06-29",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:dc5808aae9cf0c8e10a12964d2904a58fb53d34af5b15eb973c717a13228b7de",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/chm-firsts.html",
+      "contentScope": "CHM 策展文章系统讨论计算史中的复合第一；列出 electronic、digital、binary、general-purpose、stored program 等形容词，并说明不同组合可对应 ABC、Colossus、Z3、ENIAC 等不同机器。",
+      "questionBankRelationship": "用于第035题直接支撑“未写通用和可编程时第一称号不唯一”的审题原则，并指导板书四判据矩阵。",
+      "authorizationOrUseBoundary": "策展文章用于解释优先称号的判据依赖，不单独替代各机器的官方档案、研制时间和用途证据。",
+      "verification": {
+        "method": "下载 127900 字节 HTML 并计算 SHA-256，核对 2016-06-29 发布元数据、adjectives 讨论、ABC／Colossus／ENIAC 并列和 ABC not programmable or general purpose 原文。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "CHM 的专门策展论述明确说明计算机“第一”必须附足够形容词，与本题唯一性审计完全对应。"
+      }
+    },
+    {
+      "sourceId": "chm-abc-completed-1942",
+      "title": "1942 Timeline: The Atanasoff-Berry Computer (ABC) is completed",
+      "publisher": "Computer History Museum",
+      "sourceType": "computer-history-museum-timeline",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.computerhistory.org/timeline/1942/",
+      "artifactUrl": "https://www.computerhistory.org/timeline/1942/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:b77369309fc9a5685f2010577645e9a4a1a10e39c47e046a386f3e39461e447e",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/chm-1942.html",
+      "contentScope": "CHM 1942 年时间线的 ABC 完成条目；说明原型 1939 年成功演示，完整机器由 Atanasoff 与 Berry 在 1939 至 1942 年间设计和建造。",
+      "questionBankRelationship": "用于第035题把 ABC 的完成节点明确放在 1942，并与 Colossus 1944、ENIAC 1945 至 1947 时间线比较。",
+      "authorizationOrUseBoundary": "时间线用于完成时段和历史事件定位；ABC 的不可编程、专用与专利争议边界由其他来源解释，不由一个年份条目包办。",
+      "verification": {
+        "method": "下载 57479 字节 HTML 并计算 SHA-256，核对条目标题 ABC is completed 与 designed and built between 1939 and 1942 正文。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "CHM 的专门年份条目提供比机构概述更直接的 1942 完成定位。"
+      }
+    },
+    {
+      "sourceId": "gchq-colossus-80",
+      "title": "GCHQ celebrates 80 years of Colossus",
+      "publisher": "Government Communications Headquarters",
+      "sourceType": "official-uk-intelligence-history-news",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.gchq.gov.uk/news/colossus-80",
+      "artifactUrl": "https://www.gchq.gov.uk/news/colossus-80",
+      "publicationDate": "2024-01-18",
+      "retrievedAt": "2026-07-15T09:22:54+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:2130840527dc4e62262d7e851077b570c484b20e7763482cc109dca97bf2d599",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/gchq-colossus-80.html",
+      "contentScope": "GCHQ 纪念 Colossus 部署八十周年的官方文章；把 Colossus 称为现代电子数字计算机的重要先驱，并说明它至今仍被许多人视为第一台数字计算机。",
+      "questionBankRelationship": "用于第035题交叉检查英国官方的竞争性第一口径，并作为教学图候选检索来源；分析正文的 Colossus 具体判据仍以 GCHQ 人物史和 TNMOC 技术展陈为主。",
+      "authorizationOrUseBoundary": "仅保存官方纪念文章和必要核验信息；considered by many 表示存在历史观点，不被改写为无争议的全球唯一裁决。",
+      "verification": {
+        "method": "下载 111254 字节 HTML 并计算 SHA-256，核对 NewsArticle 元数据、2024-01-18 日期、modern electronic digital computer precursor 和 first digital computer ever made 段落。",
+        "checkedAt": "2026-07-15T09:22:54+08:00",
+        "reason": "官方措辞本身保留 considered by many，直接说明第一称号存在观点和限定差异。"
+      }
+    },
+    {
+      "sourceId": "riscv-unprivileged-isa-rv32i-20260120",
+      "title": "RV32I Base Integer Instruction Set, Version 2.1 — RISC-V Unprivileged ISA 20260120",
+      "publisher": "RISC-V International",
+      "sourceType": "official-processor-isa-manual",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.riscv.org/reference/isa/unpriv/unpriv-index.html",
+      "artifactUrl": "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html",
+      "publicationDate": "2026-01-20",
+      "retrievedAt": "2026-07-15T09:47:03+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:a38c51411fdcb7951cbf320cdc8a3d484e9a89005371652693b6c0b7349d1f8c",
+      "localRelativePath": "data/ai-trainer-content/questions/q037/evidence/riscv-rv32i-base-integer-isa.html",
+      "contentScope": "RISC-V International 官方已批准非特权 ISA 的 RV32I 章节；2.1.4.2 节规定寄存器—寄存器算术指令把结果写入 rd，2.1.6 节规定 SW、SH、SB 把 rs2 的位写到内存。",
+      "questionBankRelationship": "用于第037题区分普通 ALU 计算结果的目标寄存器写回与 store 指令的内存写入，直接审计历史答案 C 是否把两条路径泛化为一条。",
+      "authorizationOrUseBoundary": "仅按 RV32I 明文说明处理架构可见目的位置；不把某一微架构的流水寄存器、旁路或缓存实现扩写成 ISA 规定，也不声称所有处理器都实现相同数据通路。",
+      "verification": {
+        "method": "从 docs.riscv.org 官方 HTTPS 地址取得 107721 字节 HTML，核对 2.1.4.2 的 rd 写回句和 2.1.6 的 SW／SH／SB 内存写入句并计算 SHA-256。",
+        "checkedAt": "2026-07-15T09:47:03+08:00",
+        "reason": "同一份官方 ISA 分别在 2.1.4.2 与 2.1.6 节明确区分计算指令写寄存器和 store 写内存，是本题路径边界的直接规范证据。"
+      }
+    },
+    {
+      "sourceId": "openstax-introduction-computer-science-5-1",
+      "title": "Introduction to Computer Science, 5.1 Computer Systems Organization",
+      "publisher": "OpenStax, Rice University",
+      "sourceType": "peer-reviewed-open-textbook",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://openstax.org/details/books/introduction-computer-science",
+      "artifactUrl": "https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:47:03+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:711e6f0bc7f666730c3c364aa2e59426bc3c10b9d15bd084bcb7eaf8530b54e9",
+      "localRelativePath": "data/ai-trainer-content/questions/q037/evidence/openstax-computer-systems-organization.html",
+      "contentScope": "Rice University 的 OpenStax 开放教材第 5.1 节；正文明确说指令执行后的结果可保存到寄存器或送回内存，并把 ALU 与寄存器文件都画在 CPU 内。",
+      "questionBankRelationship": "用于第037题证明不带指令类型的“结果要存储在何处”至少有寄存器与内存两类路径，题干不能仅凭笼统的‘运算器运算’唯一锁定 C。",
+      "authorizationOrUseBoundary": "教材概述用于组件和可能路径的入门边界；具体哪条指令写哪里仍以 ISA 规范和数据通路课件细化，不把‘or’误读为每次结果同时写两处。",
+      "verification": {
+        "method": "从 openstax.org 官方 HTTPS 页面取得 299618 字节 HTML，核对 Hardware Organization of Systems 段落及 CPU 组件说明并计算 SHA-256。",
+        "checkedAt": "2026-07-15T09:47:03+08:00",
+        "reason": "权威开放教材直接给出寄存器或内存两种结果去向，构成原题缺条件的独立教材证据。"
+      }
+    },
+    {
+      "sourceId": "cornell-cs3410-cpu-stages-2025",
+      "title": "The 5 Classic CPU Stages — CS 3410 Fall 2025",
+      "publisher": "Cornell University Department of Computer Science",
+      "sourceType": "university-computer-architecture-courseware",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.cs.cornell.edu/courses/cs3410/2025fa/",
+      "artifactUrl": "https://www.cs.cornell.edu/courses/cs3410/2025fa/notes/cpu_stages.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T09:47:03+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:059a0c0f5d80b8a308cae3a6c1b2d3dd1c83b8c9b537a4ee2f16f08f3f939808",
+      "localRelativePath": "data/ai-trainer-content/questions/q037/evidence/cornell-cs3410-cpu-stages.html",
+      "contentScope": "Cornell CS 3410 的 RISC-V 五阶段数据通路讲义；译码阶段产生控制信号，只有 load/store 访问外部数据存储器，写回阶段把 ALU 或 load 结果写回寄存器文件。",
+      "questionBankRelationship": "用于第037题把控制器、ALU、数据存储器和寄存器文件放在同一流程中，支撑板书的写回 MUX 主路径和 store 分支。",
+      "authorizationOrUseBoundary": "课程页解释经典五阶段教学模型；微架构可融合或拆分阶段，但不会据此取消 ISA 中寄存器目的操作数与显式内存指令的区别。",
+      "verification": {
+        "method": "从 cs.cornell.edu 官方课程地址取得 14417 字节 HTML，核对五阶段项目符号列表与数据通路图说明并计算 SHA-256。",
+        "checkedAt": "2026-07-15T09:47:03+08:00",
+        "reason": "高校课件在一个连续流程中明确给出控制信号、ALU、仅 load/store 的内存阶段和寄存器写回，足以支撑四项边界。"
+      }
+    },
+    {
+      "sourceId": "uw-madison-cs202-control-unit-2010",
+      "title": "How a Computer Works — Control Unit and Machine Instructions",
+      "publisher": "University of Wisconsin–Madison Computer Sciences",
+      "sourceType": "university-introductory-computing-courseware",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://pages.cs.wisc.edu/~dusseau/Classes/CS202-Oldish/Lectures/",
+      "artifactUrl": "https://pages.cs.wisc.edu/~dusseau/Classes/CS202-Oldish/Lectures/lecture-computer.pdf",
+      "publicationDate": "2010-03-15",
+      "retrievedAt": "2026-07-15T09:47:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:4f3eecab12df13a0501ce7daff71e14ecb1b8bfd81fd007afc54bd4793fc06e4",
+      "localRelativePath": "data/ai-trainer-content/questions/q037/evidence/wisc-cs202-computer-lecture.pdf",
+      "contentScope": "Wisconsin CS 202 的 11 页课程幻灯片；第 6 页说明控制单元译码并生成信号，程序计数器保存下一条指令地址，指令寄存器保存当前指令。",
+      "questionBankRelationship": "用于第037题排除 A 与 B：IR 的内容类型是当前指令，控制器的功能是生成控制信号，二者都不是通用 ALU 结果目的位置。",
+      "authorizationOrUseBoundary": "仅引用第 6 页的组件角色；单指令寄存器模型是教学抽象，现代取指队列和乱序执行实现不影响 IR 与通用目的寄存器的概念边界。",
+      "verification": {
+        "method": "从 pages.cs.wisc.edu 官方课程地址取得 1062812 字节 PDF，确认 PDF 魔数、11 页页数并从第 6 页文本层核对 IR 和控制单元表述后计算 SHA-256。",
+        "checkedAt": "2026-07-15T09:47:03+08:00",
+        "reason": "同页并列 IR 和控制器定义，能直接处理选项 A、B，且不依赖搜索摘要。"
+      }
+    },
+    {
+      "sourceId": "tup-computer-organization-teaching-guide-3e",
+      "title": "计算机组成与系统结构习题解答和教学指导（第3版）第5章 中央处理器",
+      "publisher": "清华大学出版社；袁春风",
+      "sourceType": "publisher-hosted-computer-architecture-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/booksCenter/book_10330401.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103304-01.pdf",
+      "publicationDate": "2024-01-01",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:b9726886d0d4d4ed6ec7f9afabcf89dd135984e3cd6018696964e9b100f14735",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-computer-organization-teaching-guide.pdf",
+      "contentScope": "清华大学出版社样章 PDF 共10页，覆盖袁春风教材教学指导第5章第102至111书页；书页104把指令译码、机器状态和时序信号列为控制单元输入，并把控制信号列为面向数据通路的生成结果，同时列明存储器与I/O访问及顺序控制。",
+      "questionBankRelationship": "用于第036题判定控制器协调数据通路、存储器和I/O时的规范输出是控制信号，并区分组合逻辑单元、寄存器状态单元与控制单元；不是当前题库原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存出版社公开样章及必要短摘录；本样章采用经典同步CPU教学模型，现代流水线或乱序实现可以拆分阶段，但不会把程序指令、译码器或寄存器改称为控制单元对各部件的控制信号。",
+      "verification": {
+        "method": "从 tup.tsinghua.edu.cn 官方 HTTPS 地址取得2151313字节PDF，核对书目页ISBN 9787302651406、作者袁春风、出版日期与样章第5章，并从PDF物理第3页文本层复核书页104的CPU功能和控制单元定义后计算SHA-256。",
+        "checkedAt": "2026-07-15T09:46:03+08:00",
+        "reason": "计算机组成与系统结构教材教学指导直接给出控制单元输入、控制信号输出、数据通路部件以及存储器和I/O访问边界。"
+      }
+    },
+    {
+      "sourceId": "tup-university-computer-basics-2023",
+      "title": "大学计算机基础教程 第1章 计算机基础知识",
+      "publisher": "清华大学出版社；杨剑宁",
+      "sourceType": "publisher-hosted-college-computing-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/booksCenter/book_10301801.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103018-01.pdf",
+      "publicationDate": "2023-08-01",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:aba133d82d5e011b5d2e2aaf728197434180bfc75e8aa35d9921cf0b80f8d5b3",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-university-computer-basics.pdf",
+      "contentScope": "清华大学出版社公开样章共19页；物理第10页、书页10依次定义指令寄存器保存指令代码、指令译码器把操作码翻译成控制信号、操作控制器产生全部控制信号和时序信号。",
+      "questionBankRelationship": "用于第036题逐项区分A所指的指令输入、B译码部件、D寄存状态和题目遗漏的控制信号输出。",
+      "authorizationOrUseBoundary": "仅保存出版社公开样章和必要短摘录；这是入门级功能划分，不用来断言所有具体处理器都以相同物理模块边界实现译码与操作控制。",
+      "verification": {
+        "method": "从清华大学出版社官方地址取得2029456字节PDF，核对书目页作者杨剑宁、ISBN 9787302644262与2023年出版信息，并在PDF物理第10页文本层复核四个控制器组成部件后计算SHA-256。",
+        "checkedAt": "2026-07-15T09:46:03+08:00",
+        "reason": "同一连续教材段落把寄存器、译码器、操作控制器和最终控制/时序信号放入清晰的角色链。"
+      }
+    },
+    {
+      "sourceId": "tup-microcontroller-control-unit-2e",
+      "title": "单片机原理、实验和接口教程（第2版）第1章 控制器内部结构与指令执行",
+      "publisher": "清华大学出版社；周思跃",
+      "sourceType": "publisher-hosted-microcontroller-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/booksCenter/book_07031301.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070313-01.pdf",
+      "publicationDate": "2017-01-01",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:1f693969f149be15d562d3461182a8ef7082c0ccfd58d2af53077009867706c8",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/tup-microcontroller-control-unit.pdf",
+      "contentScope": "清华大学出版社样章共29页；书页20至21展示取指、指令寄存器、操作码译码、时序电路和微操作信号形成部件的连续流程，并明确系统各部件依据有序微操作控制信号完成动作。",
+      "questionBankRelationship": "用于第036题支撑板书的取指至控制信号箭头流程，并说明C逻辑部件和B译码器属于信号生成链而不是最终协调媒介。",
+      "authorizationOrUseBoundary": "样章以51系列单片机为教学实例；其经典取指—译码—执行关系用于概念边界，不把特定单片机部件数量或串行执行方式推广到所有处理器。",
+      "verification": {
+        "method": "从出版社官方HTTPS地址取得778201字节PDF，核对书目页作者周思跃、ISBN 9787302458159与2017年出版信息，并在PDF物理第20页文本层复核取指、译码、时序与微操作控制信号段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T09:46:03+08:00",
+        "reason": "教材给出从存储器指令进入IR到译码与时序共同形成控制信号的完整因果链。"
+      }
+    },
+    {
+      "sourceId": "gordon-cs311-cpu-control-2003",
+      "title": "CS311 Lecture: CPU Control — Hardwired Control and Microprogrammed Control",
+      "publisher": "Gordon College Department of Mathematics and Computer Science",
+      "sourceType": "university-computer-organization-courseware",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://math-cs.gordon.edu/courses/cs311/lectures-2003/control.html",
+      "artifactUrl": "https://math-cs.gordon.edu/courses/cs311/lectures-2003/control.html",
+      "publicationDate": "2003-11-04",
+      "retrievedAt": "2026-07-15T09:46:03+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:1c7c89042c6e42f1de65dcf292398c6acf7ff946318cd22e2346d8e177179801",
+      "localRelativePath": "data/ai-trainer-content/questions/q036/evidence/gordon-cs311-control-unit.html",
+      "contentScope": "Gordon College CS311控制单元讲义，页面标注2003年11月4日修订；ASCII结构图把Control的输出箭头连接到寄存器、ALU、数据通路及存储器/I/O总线，并分别讲解硬布线状态机和控制存储器中的微程序控制字。",
+      "questionBankRelationship": "用于第036题核验控制信号对数据部分和外部总线的输出角色，并把硬布线与微程序控制统一到生成逐拍控制字/控制信号这一目标。",
+      "authorizationOrUseBoundary": "仅保存高校公开课程页与必要短摘录；讲义中的control word/micro-word属于教学模型，不把它无条件等同于题目选项的泛称‘控制指令’，也不要求所有微架构公开内部微码。",
+      "verification": {
+        "method": "从gordon.edu高校课程域名取得22505字节HTML，核对标题、修订日期、Control到四类目标的ASCII图以及I.F节硬布线/微程序两种实现，并计算SHA-256。",
+        "checkedAt": "2026-07-15T09:46:03+08:00",
+        "reason": "高校组成原理讲义同时覆盖控制信号的目标部件和两种经典控制器实现，直接对应本题板书要求。"
+      }
+    },
+    {
+      "sourceId": "us-army-ordnance-corps-eniac-chapter-1961",
+      "title": "Electronic Computers Within the Ordnance Corps — Chapter II: ENIAC",
+      "publisher": "U.S. Army Ordnance Corps; Aberdeen Proving Ground Historical Office; Karl Kempf",
+      "sourceType": "official-military-history-monograph",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html",
+      "artifactUrl": "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html",
+      "publicationDate": "1961-11-01",
+      "retrievedAt": "2026-07-15T09:59:27+08:00",
+      "mediaType": "text/markdown",
+      "artifactSha256": "sha256:4c1d28f7408a4a9ae39794b6f5471d897531a3b4dc37b2b653dc87239b3a0511",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/electronic-computers-ordnance-corps-chapter-2.md",
+      "contentScope": "美国陆军军械部 1961 年历史专著第 II 章 ENIAC 的规范化文本快照；相关段落明确区分 1945 年秋最终组装、1946 年 2 月 15 日正式揭幕和 1946 年 7 月军械部验收。",
+      "questionBankRelationship": "用于第035题补齐 1946 年 7 月美国陆军验收这一具体节点，并证明验收与最终组装、正式揭幕不是同一事件。",
+      "authorizationOrUseBoundary": "仅保存美国陆军公开历史页的规范化文本快照和必要短摘录；陆军专著中的‘第一’称号不覆盖 ABC、Colossus 等采用不同限定词的历史口径，本来源在本题仅承担 ENIAC 生命周期日期证据。",
+      "verification": {
+        "method": "因美国陆军旧站 TLS 与本机下载栈不兼容，通过只读文本代理取得官方页面的 31868 字节规范化 Markdown；在官方 HTTPS 页面复核 Chapter II 标题及 Final assembly、15 February 1946、July 1946 原文后计算 SHA-256。",
+        "checkedAt": "2026-07-15T09:59:27+08:00",
+        "reason": "美国陆军军械部同期机构史把 1946 年正式揭幕和 7 月验收拆为可精确定位的独立节点。"
+      }
+    },
+    {
+      "sourceId": "us-army-eniac-story-weik-1961",
+      "title": "The ENIAC Story",
+      "publisher": "U.S. Army Ordnance Ballistic Research Laboratories; Martin H. Weik",
+      "sourceType": "official-military-history-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html",
+      "artifactUrl": "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html",
+      "publicationDate": "1961-01-01",
+      "retrievedAt": "2026-07-15T09:59:27+08:00",
+      "mediaType": "text/markdown",
+      "artifactSha256": "sha256:b331c9b5dfd1b272557e29c1700abae34a589d42cb1616f21545e4335495d8d0",
+      "localRelativePath": "data/ai-trainer-content/questions/q035/evidence/eniac-story-1961.md",
+      "contentScope": "美国陆军弹道研究实验室 Martin H. Weik 1961 年《The ENIAC Story》的规范化文本快照；迁址段落明确记载 1947 年 1 月首批单元运抵 Aberdeen Proving Ground，并于 1947 年 8 月恢复运行。",
+      "questionBankRelationship": "用于第035题补齐选项 D 所关联的两个具体迁址节点，并以‘operational again’原文排除把 1947 年误作 ENIAC 首次运行或诞生年份。",
+      "authorizationOrUseBoundary": "仅保存美国陆军公开历史页的规范化文本快照和必要短摘录；文章标题页的宏观‘第一’表述不单独用于裁定题干唯一性，本来源在本题只支撑 ENIAC 的迁址与恢复运行日期。",
+      "verification": {
+        "method": "因美国陆军旧站 TLS 与本机下载栈不兼容，通过只读文本代理取得官方页面的 29320 字节规范化 Markdown；在官方 HTTPS 页面复核作者、1961 年、January 1947 与 August 1947 原文后计算 SHA-256。",
+        "checkedAt": "2026-07-15T09:59:27+08:00",
+        "reason": "美国陆军弹道研究实验室作者明确给出迁址抵达月和恢复运行月，能消除仅写‘1947 年运行’留下的证据空档。"
+      }
+    },
+    {
+      "sourceId": "nist-ir-8289-software-measurement-units",
+      "title": "NISTIR 8289: Quantities and Units for Software Product Measurements",
+      "publisher": "National Institute of Standards and Technology; David Flater",
+      "sourceType": "official-federal-measurement-guidance",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.nist.gov/publications/quantities-and-units-software-product-measurements",
+      "artifactUrl": "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8289.pdf",
+      "publicationDate": "2020-03-01",
+      "retrievedAt": "2026-07-15T10:40:07+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:39c925faa1fed91e2942f9daae7fb8eb698068c7162c804d39d176af38c0ebf8",
+      "localRelativePath": "data/ai-trainer-content/questions/q038/evidence/nist-ir-8289-software-measurement-units.pdf",
+      "contentScope": "NIST 2020年软件产品测量单位指南共82个物理页面；物理第9页把byte说明为等于8 bits的非相干数据单位，物理第15页的单位表直接给出Byte、符号B与等式8 bit，并说明现代事实标准与历史用法边界。",
+      "questionBankRelationship": "用于第038题独立确认现代未限定byte由8 bits组成，直接支持选项C，并区分位数8、可表示位模式数256和体系结构相关的word；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存NIST公开技术报告、真实文件哈希与必要短摘录；报告提到历史byte宽度可能变化，因此结论限定在现代未加特殊说明的计算机基础语境，不据此断言所有历史系统的byte都固定为8 bits。",
+      "verification": {
+        "method": "从nvlpubs.nist.gov官方HTTPS地址取得1060712字节PDF，核对PDF魔数、David Flater、March 2020与82页页数；用文本层定位物理第9和15页，并把物理第15页渲染为PNG目视复核Byte B = 8 bit表格后计算SHA-256。",
+        "checkedAt": "2026-07-15T10:40:07+08:00",
+        "reason": "NIST报告把byte的8-bit定义、符号B、现代标准化状态和历史例外放在同一可定位单位表中，可直接回答题干并给出必要边界。"
       }
     }
   ]

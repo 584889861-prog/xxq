@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 38,
+  "inputContentHash": "sha256:58e4b2fa6c9aedd78a1f2b38662c671681c3e1b15220fba000503077c0834b7d",
+  "authorAgent": "author:q038-byte-eight-bit-audit-20260715",
+  "reviewerAgent": "reviewer:q038-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "C",
+  "authorAnswer": "C",
+  "reviewerAnswer": "C",
+  "finalAnswer": "C",
+  "gradingAnswer": "C",
+  "correction": {
+    "required": false,
+    "originalAnswer": "C",
+    "newAnswer": "C",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "bit、byte 与二进制位组",
+    "secondaryChapter": "数据表示、存储单位与十六进制换算",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "二进制",
+      "bit",
+      "byte",
+      "存储单位",
+      "十六进制",
+      "位模式",
+      "按字节寻址",
+      "数据宽度"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查现代计算机基础语境中 byte 的组成定义。作答时要区分“一个 byte 含多少个 bit”“n 个 bit 有多少种位模式”以及“4-bit 十六进制分组”三个不同数量关系：1 byte 等于 8 bits，8 bits 可形成 2 的 8 次方即 256 种位模式，4 bits 只对应一个十六进制数码。",
+    "reasoningSteps": [
+      "第一步确定题干所问对象。题目问的是一个字节由多少“位二进制信息”组成，空格应填组成位数，不是在问一个字节能表示多少个不同值，也不是在问存储容量前缀或处理器字长。",
+      "第二步从最小单位开始。bit 是 binary digit，即一个取值为 0 或 1 的二进制位。一个 bit 只有两个状态；多个 bit 按确定次序排列，才形成更长的位串。",
+      "第三步套用 byte 的直接定义。NIST FIPS 197 把 byte 定义为 eight bits 的序列，并在 3.2 节把 byte 画成 b7、b6、b5、b4、b3、b2、b1、b0 八个位置。由组成关系可直接得到 1 B = 8 bit，因此选择 C。",
+      "第四步区分“8 位”和“256 种”。八个位置各有 0、1 两种可能，独立组合数是 2×2×2×2×2×2×2×2，即 2 的 8 次方等于 256。8 是位数，256 是位模式总数；二者回答不同问题。",
+      "第五步用十六进制交叉核验。一个十六进制数码有 16 种取值，恰好需要 4 bits 表示；一个 8-bit byte 因而可拆成两个 4-bit 组，并写成两个十六进制数码。例如位串 10100011 可分为 1010 与 0011，写成 0xA3。",
+      "第六步关联常见存储组织。在常见按字节寻址系统中，地址 N 选择一整个 8-bit byte，N+1 选择下一个 byte；byte 内再区分 b7 到 b0。这个模型有助于理解“八位打包为一个地址单元”，但按字节寻址不是 byte 定义本身。",
+      "第七步逐项核对。A 的 2 bits 可产生 4 种位模式；B 的 4 bits 对应一个十六进制数码，是 8-bit byte 的一半；C 的 8 bits 正好组成一个现代 byte；D 的 16 bits 等于两个 8-bit bytes。只有 C 精确回答题干。",
+      "第八步处理历史边界。NISTIR 8289 说明 byte 在历史用法中曾可能采用不同位数，因此讨论旧机器或专用系统时应查具体体系结构；同一报告同时指出现代 byte 已事实标准化为 8 bits。本题没有历史限定，不能用历史特例推翻现代基础定义。",
+      "第九步执行历史答案审计。NIST 标准、NIST 测量指南与中文出版社教材分别从标准定义、单位边界和教学表达三条证据链一致指向 8；没有第二个可成立选项、缺失前提或证据冲突，故原答案 C 保持不变。"
+    ],
+    "terminology": [
+      {
+        "term": "bit（二进制位、比特）",
+        "definition": "bit 是 binary digit 的缩写，表示一个取值为 0 或 1 的二进制位，是组成二进制数据的基本位置。",
+        "mechanism": "物理系统用两个可区分状态表示 0 和 1；多个 bit 按位序组合后，可按编码规则表示数值、字符、像素、指令字段或控制状态。",
+        "boundary": "bit 是一个二值位置，不是一个 byte；单个 bit 只有两种状态，n 个 bits 的位模式数是 2 的 n 次方，不能把位数和模式数混为一谈。",
+        "relatedConcepts": [
+          "binary digit",
+          "0 与 1",
+          "二值状态",
+          "位序",
+          "位模式"
+        ]
+      },
+      {
+        "term": "byte（字节）",
+        "definition": "在现代未加特殊限定的计算机语境中，byte 是由 8 个有序 bits 组成并作为一个整体处理的数据单位，符号通常写作大写 B。",
+        "mechanism": "八个 bit 位置被打包为一个整体，可形成 256 种不同位模式；存储、文件和网络实现经常以 byte 为基本组织或传送单位。",
+        "boundary": "byte 不等于单个 bit，也不等于任意体系结构的 word；历史机器曾出现非 8-bit byte，用于历史或专用系统时必须查具体规范，而本题采用现代基础口径。",
+        "relatedConcepts": [
+          "8 bits",
+          "存储容量",
+          "地址单元",
+          "octet",
+          "word"
+        ]
+      },
+      {
+        "term": "位模式",
+        "definition": "位模式是由若干个 0 和 1 按确定次序排列得到的二进制序列；不同排列可按上下文解释为不同数据。",
+        "mechanism": "n 个彼此独立的二进制位各有两种选择，依据乘法原理共有 2 的 n 次方种组合；8 bits 因而有 256 种位模式。",
+        "boundary": "256 是 8-bit 序列的组合数量，不是一个 byte 内含 256 bits，也不表示一个 byte 必然存放整数 0 至 255；具体语义由编码和数据类型决定。",
+        "relatedConcepts": [
+          "组合计数",
+          "2 的 n 次方",
+          "无符号整数",
+          "编码",
+          "数据类型"
+        ]
+      },
+      {
+        "term": "4-bit 位组与十六进制数码",
+        "definition": "4-bit 位组含四个二进制位置，可形成 16 种位模式，因此恰好能由一个十六进制数码 0 至 F 表示。",
+        "mechanism": "转换时把 8-bit byte 从位序上分为高四位和低四位，分别映射为一个十六进制数码；例如 1010 映射为 A，0011 映射为 3。",
+        "boundary": "4 bits 只是现代 8-bit byte 的一半，常被称为半字节或 nibble；一个十六进制数码不是一个完整 byte，两个十六进制数码才覆盖 8 bits。",
+        "relatedConcepts": [
+          "nibble",
+          "十六进制",
+          "高四位",
+          "低四位",
+          "0xA3"
+        ]
+      },
+      {
+        "term": "b 与 B 的单位符号",
+        "definition": "计算机与通信资料通常用小写 b 表示 bit，用大写 B 表示 byte；因此 1 B = 8 bit。",
+        "mechanism": "单位符号通过大小写区分位与字节；数据率常以 bit 每秒表达，文件和存储容量常以 byte 的倍数表达。",
+        "boundary": "大小写约定能帮助识别单位，但具体文档可能书写不规范，最终判断仍应读取术语定义和上下文；不能只凭字母外观推断数值。",
+        "relatedConcepts": [
+          "bit",
+          "byte",
+          "数据率",
+          "存储容量",
+          "单位换算"
+        ]
+      },
+      {
+        "term": "octet（八位字节）",
+        "definition": "octet 是明确由 8 bits 组成的位组名称，用于需要消除历史 byte 宽度歧义的技术语境。",
+        "mechanism": "协议或标准写 octet 时，直接固定该字段占八个位；现代 8-bit byte 与一个 octet 在位数上相同。",
+        "boundary": "octet 强调固定八位，byte 在历史文献中可能依赖机器；现代日常资料通常把未限定 byte 作为 8 bits，但追溯旧系统时仍应区分。",
+        "relatedConcepts": [
+          "8 bits",
+          "协议字段",
+          "历史 byte",
+          "IETF 术语",
+          "数据宽度"
+        ]
+      },
+      {
+        "term": "按字节寻址",
+        "definition": "按字节寻址是每个可寻址存储位置通常对应一个 byte，连续地址选择连续 byte 单元的存储组织方式。",
+        "mechanism": "处理器先用地址选中 byte 单元，再由指令宽度和对齐规则组合一个或多个连续 bytes；byte 内部的 bit 可通过位掩码或位操作访问。",
+        "boundary": "按字节寻址是常见体系结构选择，不是定义 byte 所必需的条件；位寻址、字寻址或特殊存储系统需要依据各自规范分析。",
+        "relatedConcepts": [
+          "内存地址",
+          "地址单元",
+          "连续存储",
+          "位掩码",
+          "数据对齐"
+        ]
+      },
+      {
+        "term": "word（字）与字长",
+        "definition": "word 是具体体系结构中作为一个整体存储、传送或运算的数据宽度名称；字长是基础教材描述处理器一次处理位数的常用概念。",
+        "mechanism": "寄存器、算术逻辑单元、数据通路和指令操作数共同形成某种处理宽度，体系结构再为 word 或相关数据类型规定具体位数。",
+        "boundary": "word 的位数依赖体系结构，不能因为选项 D 是 16 就把它自动视为一个 byte；在现代 8-bit byte 口径下，16 bits 明确是两个 bytes，而是否也叫 word 要看具体 ISA。",
+        "relatedConcepts": [
+          "体系结构",
+          "寄存器宽度",
+          "数据通路",
+          "16 bits",
+          "指令集"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "2 bits 只包含两个二进制位置，共有 2 的 2 次方即 4 种位模式。它只占现代 byte 的四分之一，既不满足 NIST 的 eight-bit byte 定义，也不满足清华教材的 1B=8bit 关系，因此 A 错。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "4 bits 共有 16 种位模式，适合由一个十六进制数码表示。NIST FIPS 197 展示一个 byte 需要两个这样的 4-bit 组；所以 4 bits 是半个现代 byte，而不是一个完整 byte，B 错。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "NIST FIPS 197 直接定义 Byte 为 eight bits 的序列，NISTIR 8289 单位表给出 Byte B = 8 bit，中文教材也明确一个字节由 8 位二进制数组成。三条独立证据一致，C 是唯一正确项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "16 bits 可分成两个各含 8 bits 的现代 bytes，即 2 B。某些体系结构可能把 16-bit 数据类型称为 word，但 word 命名不能改变 byte 的固定现代组成；题目问一个 byte，故 D 错。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "bit 的 0 与 1 二值状态",
+      "1 B = 8 bit 的组成关系",
+      "n 个 bits 对应 2 的 n 次方种位模式",
+      "4 bits 与一个十六进制数码",
+      "两个十六进制数码表示一个 byte",
+      "小写 b 与大写 B 的单位区别",
+      "octet 与历史 byte 宽度边界",
+      "常见按字节寻址",
+      "位序与位掩码",
+      "word 与字长的体系结构依赖",
+      "16 bits 等于两个现代 bytes",
+      "数据单位与编码语义的区别"
+    ],
+    "commonPitfalls": [
+      "把 8 位误记成 8 种可能。一个 byte 有 8 个 bit 位置，但每位可二选一，所以共有 256 种位模式；位数和组合数不能互换。",
+      "把 4 bits 当成一个 byte。4 bits 只能覆盖 16 种模式，通常对应一个十六进制数码；两个 4-bit 组才组成一个 8-bit byte。",
+      "把 16 bits 当成一个 byte。16 bits 在现代定义下是两个 bytes；它是否又被某种 ISA 称为 word，与本题的 byte 组成没有关系。",
+      "混淆小写 b 和大写 B。1 Mb 与 1 MB 的单位不同；本题的核心等式应读作 1 B 等于 8 bit。",
+      "把 256 误当成一个 byte 的最大存储值本身。256 是位模式总数；按无符号整数解释时取值范围才是 0 至 255，换成字符或指令字段后语义又不同。",
+      "看到 b7 到 b0 就讨论大小端。b7 到 b0 描述 byte 内的位编号；大小端主要描述多 byte 数据的 byte 排列顺序，不会改变一个 byte 含 8 bits。",
+      "用现代结论覆盖所有历史文献。旧机器可能使用不同宽度的 byte；遇到历史或专用系统应查架构资料，但当前基础题的未限定 byte 采用现代 8-bit 口径。",
+      "把 KB、KiB 的前缀争议带入本题。十进制和二进制容量前缀影响多个 bytes 的数量换算，不影响单个 byte 固定由 8 bits 组成。"
+    ],
+    "memoryAid": "一位二选一，四位写一个十六进制数码，八位打包一个字节，十六位正好两个字节。记住关系链：0或1 → 1 bit；4 bits → 1 个十六进制数码；8 bits → 1 byte；16 bits → 2 bytes，所以本题选 C。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q038-evidence-00",
+      "sourceId": "shenzhen-2026-theory-question-bank-500",
+      "evidenceUse": "question-provenance",
+      "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "通知正文与附件列表"
+      },
+      "excerpt": "决定开展人工智能训练师项目职业技能竞赛。现公布竞赛实施方案、技术文件，请结合实际组织开展。",
+      "excerptSha256": "sha256:9ecdf4992eaecc1f22474154d076313af5ad9603d37ca7d7454226eeb8af003c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T10:40:07+08:00",
+      "usageBoundary": "深圳市人力资源和社会保障局页面只能证明人工智能训练师竞赛及实施方案、技术文件的发布事实；未取得包含第038题原文和答案的官方500题文件，故只作来源线索，不能支持答案 C。",
+      "supportsClaims": [
+        "人工智能训练师职业技能竞赛及官方附件真实存在",
+        "当前第038题仍缺可核验的官方逐题原始工件",
+        "历史答案 C 必须由独立专业资料复核"
+      ]
+    },
+    {
+      "evidenceId": "q038-evidence-01",
+      "sourceId": "nist-ir-8289-software-measurement-units",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8289.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 15,
+        "sectionTitle": "2.1 High-level entities — Byte"
+      },
+      "excerpt": "Byte B = 8 bit. The derived unit byte, symbol B, has de facto been standardized as 8 bits.",
+      "excerptSha256": "sha256:a2d1b188b45bfab7043a720ac3272c2b2437d29df01820b24fce1fa9e7784b5b",
+      "sourceArtifactSha256": "sha256:39c925faa1fed91e2942f9daae7fb8eb698068c7162c804d39d176af38c0ebf8",
+      "localRelativePath": "data/ai-trainer-content/questions/q038/evidence/nist-ir-8289-software-measurement-units.pdf",
+      "retrievedAt": "2026-07-15T10:40:07+08:00",
+      "usageBoundary": "NISTIR 8289 直接支持现代 byte 的单位符号 B 与 8-bit 等式，并提醒历史用法可能不同；只把该结论用于现代未限定 byte，不把报告的软件测量框架扩展成所有历史机器的体系结构规范。",
+      "supportsClaims": [
+        "现代 Byte 的符号为 B",
+        "现代未限定 byte 等于 8 bits",
+        "历史 byte 宽度可能存在特殊用法",
+        "选项 C 符合现代基础语境"
+      ]
+    },
+    {
+      "evidenceId": "q038-evidence-02",
+      "sourceId": "nist-fips-197-upd1-aes",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 10,
+        "sectionTitle": "2.1 Terms and Acronyms"
+      },
+      "excerpt": "Bit A binary digit: 0 or 1. Byte A sequence of eight bits.",
+      "excerptSha256": "sha256:60d2c4fc54246160609e716fd7b5b3121ee748339c57ded505f8815617490525",
+      "sourceArtifactSha256": "sha256:62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "localRelativePath": "data/ai-trainer-content/questions/q038/evidence/nist-fips-197-upd1.pdf",
+      "retrievedAt": "2026-07-15T10:40:07+08:00",
+      "usageBoundary": "FIPS 197 是 AES 联邦标准；其 bit 与 byte 的直接定义可核验本题组成关系，但同页 word 专指 AES 的 32-bit 处理单元，不能外推为所有处理器的固定 word 宽度。",
+      "supportsClaims": [
+        "一个 bit 是取值 0 或 1 的 binary digit",
+        "一个 byte 是 eight bits 的序列",
+        "C 的 8 与 byte 定义直接一致",
+        "A、B、D 都不是一个 byte 的组成位数"
+      ]
+    },
+    {
+      "evidenceId": "q038-evidence-03",
+      "sourceId": "tup-information-technology-practice-ch1-095879",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 3,
+        "sectionTitle": "1.1.2 数据的表示、存储与处理；信息编码"
+      },
+      "excerpt": "位(bit)。位简记为 b，也称为比特，是数据存储的最小单位。一个二进制位只能表示 0 或 1。字节(byte)。字节简记为 B，是计算机存储容量基本单位。一个字节由 8 位二进制数组成，即 1B=8bit。",
+      "excerptSha256": "sha256:afead2239198c3267fd7b1a2607f015a170a1a69283f4638f9c5e7a7d1fff0f1",
+      "sourceArtifactSha256": "sha256:b68d04c0af5d6d3b8bb0ba903b2d8a1292a37c555bec53caa8abe85a7d14f380",
+      "localRelativePath": "data/ai-trainer-content/questions/q038/evidence/tup-information-technology-practice-ch1.pdf",
+      "retrievedAt": "2026-07-15T10:40:07+08:00",
+      "usageBoundary": "清华大学出版社公开样章提供中文基础教材口径，直接支持位、比特、符号 b、字节、符号 B 与 1B=8bit；不把其关于存储单元的概括无条件推广到位寻址或字寻址体系结构。",
+      "supportsClaims": [
+        "bit 的中文概念是位或比特",
+        "一个二进制位只能表示 0 或 1",
+        "一个字节由 8 位二进制数组成",
+        "中文基础教学口径直接支持选项 C"
+      ]
+    },
+    {
+      "evidenceId": "q038-evidence-04",
+      "sourceId": "nist-fips-197-upd1-aes",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "3.2 Bytes；Table 1 Hexadecimal representation of 4-bit sequences"
+      },
+      "excerpt": "The 16 hexadecimal characters represent sequences of four bits. A byte is represented by an ordered pair of hexadecimal characters.",
+      "excerptSha256": "sha256:04dc066dcb65a185230723d853df016fffe93c80fd57863d8b2fe011399dcbb6",
+      "sourceArtifactSha256": "sha256:62c86eb567f13edb8f71826e985da870b04ef6381634f303cdb16e84d47becd1",
+      "localRelativePath": "data/ai-trainer-content/questions/q038/evidence/nist-fips-197-upd1.pdf",
+      "retrievedAt": "2026-07-15T10:40:07+08:00",
+      "usageBoundary": "FIPS 197 第3.2节用于核验 4-bit 位组、十六进制数码和 8-bit byte 的结构关系；示例服务 AES 表示约定，不据此规定其他协议的文本格式或字节序。",
+      "supportsClaims": [
+        "4 bits 可由一个十六进制数码表示",
+        "一个 byte 可由两个十六进制数码表示",
+        "选项 B 的 4 只覆盖半个 8-bit byte",
+        "板书中 1010 与 0011 合并为 0xA3 的流程有标准依据"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "一个 bit 只有 0 或 1 两种状态",
+        "teachingPurpose": "先建立最小二进制位置的机制，再进入 byte 打包，避免把 bit 当成字节或把位数当成模式数。",
+        "visualElement": "板书左上以输入箭头写每个 bit 为 0 或 1，左侧流程把 1 bit 分叉到两个圆形状态 0、1，再汇入八个独立二选一位置。"
+      },
+      {
+        "concept": "八个有序 bit 打包为一个 byte",
+        "teachingPurpose": "用可逐格计数的主实体直接回答题目，并把抽象等式绑定到一个完整存储单元。",
+        "visualElement": "中上部严格画出 b7 至 b0 八个等宽方格，内部为 10100011；覆盖全部八格的大括号写 8 个 bit 组成 1 byte，绿色箭头指向标有 1 字节的存储抽屉。"
+      },
+      {
+        "concept": "4-bit 位组与两个十六进制数码组成一个 byte",
+        "teachingPurpose": "用换算流程排除选项 B，同时建立二进制与十六进制之间可迁移的表示方法。",
+        "visualElement": "主八格向下拆成黄色 1010 与 0011 两个四格实体，箭头分别指向 A 和 3，再合流为 0xA3；旁边明确两组乘四位等于一个 byte。"
+      },
+      {
+        "concept": "8 bits 产生 256 种位模式",
+        "teachingPurpose": "区分组成位数 8 与组合总数 256，防止把 256 误当成 byte 内的 bit 数或字节数。",
+        "visualElement": "左下八个带 0、1 位置的物理拨动开关通过八根箭头汇入位模式计数器，屏幕覆盖 00000000 到 11111111，并写八个 2 相乘等于 2 的 8 次方等于 256。"
+      },
+      {
+        "concept": "常见按字节寻址",
+        "teachingPurpose": "把一个地址对应一整个 8-bit 单元的关系可视化，关联 bit、byte、存储单元和连续地址。",
+        "visualElement": "中下部并列 N、N+1、N+2 三只存储抽屉，每只内部都有 b7 至 b0 八个小位格；N 的箭头指向整组 8 bit 而不是单个位。"
+      },
+      {
+        "concept": "2、4、8、16 位选项的同尺度差异",
+        "teachingPurpose": "让学习者逐格比较四个数字，不依赖孤立标签判断答案。",
+        "visualElement": "右侧青色扩展箭头贯通四行同尺度位格，四行分别严格含 2、4、8、16 格；第三行八格由绿色括号整体包围并标为正确。"
+      },
+      {
+        "concept": "16 bits 等于两个现代 bytes",
+        "teachingPurpose": "排除选项 D，并阻止把 16-bit word 的局部架构命名误当成 byte 定义。",
+        "visualElement": "右侧 16 格行在第八与第九格之间明显分隔，两个各包围八格的括号写 1 byte 加 1 byte；右下另画两个 b7 至 b0 位组相加等于两个 byte。"
+      },
+      {
+        "concept": "b、B 与历史边界",
+        "teachingPurpose": "建立单位符号大小写关系，同时保留现代定义不覆盖所有历史系统的专业边界。",
+        "visualElement": "底部连续关系线由 b 等于 bit 经八个 b 打包指向 B 等于 byte；右侧边界条说明现代未限定 byte 等于 8 bit，历史特殊用法需查具体系统。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8289.pdf",
+          "decision": "rejected",
+          "reason": "NISTIR 8289 物理第15页的单位表能直接核验 Byte B = 8 bit 和历史边界，但整页服务软件测量单位，未展示八个 bit 的打包实体、4+4 十六进制换算、地址单元和四个选项的同尺度差异。"
+        },
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+          "decision": "rejected",
+          "reason": "FIPS 197 物理第13页有 8-bit byte 与十六进制转换的权威结构，但版面是英文 AES 标准页，没有中文选项、二值开关到 256 种模式、按字节寻址和 2、4、8、16 位比较，不能单页完成本题教学目标。"
+        },
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf",
+          "decision": "rejected",
+          "reason": "清华大学出版社样章物理第3页直接写出一个字节由8位二进制数组成和1B=8bit，中文口径准确，但该页以密集教材文字为主，没有可复用的流程、位格、存储抽屉或选项对比图。"
+        },
+        {
+          "sourceUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-12&openform=",
+          "decision": "rejected",
+          "reason": "IEC Electropedia 可核验 byte 与八个 binary digits 的国际术语定义，却是多语言术语列表，没有 bit 打包、4-bit 半字节、256 位模式、连续地址和四选项关系图。"
+        }
+      ],
+      "rejectionSummary": "已优先检查 NIST 测量指南、NIST FIPS 标准、IEC 国际术语页和清华大学出版社公开样章。它们能分别提供单位定义、英文结构或中文教学口径，但没有一张授权清晰且可直接复用的图同时覆盖八位打包、4+4 十六进制换算、八个二值开关到256种位模式、按字节寻址和2/4/8/16选项阶梯，因此用 ai-board-v1 生成原创板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q038/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q038/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:a8b810a53fde14eb2833d57a8a73d4c9ba793989227cfdd134df236ad6434bf1",
+      "requiredStructures": [
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q038-teaching.webp",
+    "publishedWebpSha256": "sha256:414e906dc6c7af90aed15d1047268aa7b1a580d4bfcd99889d871129862d42f8",
+    "instructionalSummary": "板书上方用 b7 至 b0 八个可逐格计数的二进制实体和整组大括号说明八位打包为一个 byte，并以绿色箭头连接到 1 字节存储抽屉。中部把 10100011 拆为两个 4-bit 组，通过 A、3 合流到 0xA3；左下由一个 bit 的 0/1 分叉扩展到八个物理拨动开关和位模式计数器，显示八次二选一得到 256 种位模式。中下三只地址抽屉各含完整八位，右侧同尺度阶梯严格画出 2、4、8、16 格并把 16 格拆为两个 bytes。底部补充 b 到 B 的单位关系与历史边界。源 PNG 与发布 WebP 均为 1600×1000，已分别目视复核主八格、选项格数、4+4 换算、八开关、地址箭头、文字完整性和无水印；WebP 转换未改变教学语义。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "不可变输入、作者分析和封存盲答的 inputContentHash 均为 sha256:58e4b2fa6c9aedd78a1f2b38662c671681c3e1b15220fba000503077c0834b7d。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入、作者分析、封存盲答、五条证据、提示词、源 PNG、发布 WebP 与本复核均绑定第 38 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q038-byte-eight-bit-audit-20260715 与复核者身份 reviewer:q038-strict-blind 不同；复核者先仅依据盲输入独立选择 C 并成功封存，封存后才读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 均有独立且准确的逐项分析：2 bits 产生 4 种位模式，4 bits 对应一个十六进制数码，8 bits 组成一个现代 byte，16 bits 组成两个现代 bytes。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "bit、byte、位模式、4-bit 位组与十六进制数码、b 与 B、octet、按字节寻址、word 与字长八组术语均包含定义、机制、边界和关联概念，并区分位数、位模式数、表示法与体系结构用语。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "五条证据均有唯一 evidenceId、已登记 sourceId、安全 HTTPS 地址、定位、短摘录和摘录哈希；四个来源均在来源目录中具有匹配 URL 与允许用途。三份本地 PDF 均位于第 38 题证据目录，实算文件哈希与声明一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "深圳市人社局页面只用于竞赛来源线索；NISTIR 8289 物理第 15 页直接给出 Byte、B、8 bit 及历史边界；FIPS 197 物理第 10 页定义 bit 和 byte，物理第 13 页说明 4-bit 十六进制数码与两个数码表示一个 byte；清华大学出版社样章物理第 3 页直接给出一个字节由 8 位二进制数组成和 1B=8bit。所有主张均未越过各自使用边界。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "八个有序 bit 的打包、4+4 十六进制换算、八次二选一到 256 种位模式、按字节寻址、2/4/8/16 同尺度比较、16 bits 拆为两个 bytes、b 与 B 及历史边界，均绑定到可定位的位格、括号、开关、计数器、抽屉和箭头。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源 PNG 与发布 WebP 均为 1600×1000、三通道 sRGB；实算哈希分别为 sha256:a8b810a53fde14eb2833d57a8a73d4c9ba793989227cfdd134df236ad6434bf1 和 sha256:414e906dc6c7af90aed15d1047268aa7b1a580d4bfcd99889d871129862d42f8，与作者声明一致。两图像素比较的平均绝对通道误差约 1.91，发布转换没有尺寸或通道结构变化。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "已按原始分辨率分别目视检查源 PNG 与发布 WebP。主位格严格为 b7 至 b0 八格且值为 10100011；两个四格组正确映射为 A、3 并合流到 0xA3；八个开关汇入 256 位模式计数器；N、N+1、N+2 各含完整八位；右侧阶梯可逐格数出 2、4、8、16，16 格在中点拆为两个八格 byte。文字清晰，无裁切、乱码、水印或语义漂移。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "输入 sourceAnswer、作者 originalAnswer、proposedAnswer、gradingAnswer、封存盲答和本复核计分答案均为 C；作者状态为 confirmed，复核比较状态为 agrees。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者完整保留历史答案 C，correction.required=false、originalAnswer=C、newAnswer=C、reason=null、evidenceIds 为空；没有静默改答案或把无纠错误写为纠错。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者分析、提示词、视觉资产说明和封存盲答未发现密钥、敏感凭据、仓库外绝对路径、可执行标记、模板占位或不安全内容；证据仅使用公开 HTTPS 地址和仓库相对路径。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:c1ec168d9ca403e37ce6d3a281f13e86de071692062e1ec189a6d9c8b321168f",
+    "independentAnswerContentHash": "sha256:e203d8458c7916006173b3bfc46ae293487c936a19c357a2291e594f037d5c5a",
+    "reviewContentHash": "sha256:b45b3a2ba813f776d0f3aa48674c491e9bc30f1cdc4133d86cfda2f00a8552a4",
+    "reviewedContentHash": "sha256:c1ec168d9ca403e37ce6d3a281f13e86de071692062e1ec189a6d9c8b321168f",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T03:13:14.437Z"
+}

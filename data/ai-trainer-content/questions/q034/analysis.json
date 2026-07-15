@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 34,
+  "inputContentHash": "sha256:8608e9c155a6a86171c8beee6a0cc40603f694757979005eb18865845e41f5ea",
+  "authorAgent": "author:q034-bios-entry-audit-20260715",
+  "classification": {
+    "chapter": "人工智能训练师综合知识",
+    "knowledgePoint": "综合基础题",
+    "secondaryChapter": null,
+    "difficulty": "中等",
+    "tags": [
+      "人工智能训练师初赛"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "A",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "历史答案 A 只能在部分设备范围内成立，不能由当前泛化题干唯一推出。Acer 官方同一页明确区分笔记本 F2 与台式机 Delete；ASUS 官方以 F2 为当前通用流程，仅把 Del 限定到部分旧台式机；Lenovo 官方手册又分别给出 ThinkPad 的 F1 与 Yoga 的 F2 或 Novo；HP 官方流程为先按 Esc 打开 Startup Menu，再按 F10，Dell 则使用 F2。由此可见，入口键由厂商、产品线、机型、固件实现和启动方式共同决定。题干没有限定任何设备，也没有把“在四个给定选项中，按某一旧式台式机教材约定选择”写成前提，因此不能因为 Del 常见或恰好是四项中最像入口键就恢复唯一计分。历史 A 仅保留审计，不实施答案纠错。可唯一计分改写为：“对于 Acer 台式机，完全关机后重新开机，当首次 Logo 画面出现时，应立即按哪个键进入 BIOS？A Del，B Ctrl，C Tab，D Enter。”按 Acer 官方文档，此改写答案唯一为 A。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "A",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "识别开机阶段进入 BIOS 或 UEFI 固件设置的设备特定入口与短暂按键窗口，并判断题干是否给出了足以唯一计分的厂商和机型前提。",
+    "reasoningSteps": [
+      "先把题干中的“进入 BIOS 设置”解释为进入主板固件的 Setup 界面，而不是在 Setup 内选择项目、保存设置、打开一次性启动菜单或进入某个附加控制器配置界面。",
+      "再核对厂商第一方资料。Acer 一页内就把笔记本 F2 与台式机 Delete 分开；ASUS、Dell 多数当前设备使用 F2；Lenovo 不同产品线可使用 F1、F2 或 Novo；HP 的公开流程是 Esc 后 F10。这些都是相互并存的真实入口。",
+      "因此 A 的 Del 不是无条件错误：它适用于 Acer 台式机和 ASUS 的部分旧台式机；但它也不是跨厂商、跨产品线的唯一通用键。只要存在题干未排除的 F1、F2、F10 或 Novo 设备，当前单选题就缺少唯一性。",
+      "启动时机同样有边界。按键通常要在电源接通或重启后的厂商 Logo 窗口触发；ASUS NUC 官方资料还说明 Fast Boot 可让键盘等 USB 设备直到操作系统加载后才可用，从而使启动阶段的 F2 入口失效。",
+      "若设备运行受支持的 Windows UEFI 启动环境，还可从恢复设置进入高级启动、疑难解答、高级选项和 UEFI 固件设置后重启；这是一条系统内恢复入口，不会把任一物理按键变成通用答案。",
+      "最终结论是暂停普通计分，proposedAnswer 与 gradingAnswer 均保持为空。要恢复唯一计分，必须在题干中写明具体厂商、产品类型或型号，并以该设备官方手册所列入口键为准。"
+    ],
+    "terminology": [
+      {
+        "term": "BIOS 或 UEFI Setup",
+        "definition": "BIOS 或 UEFI Setup 是由设备固件提供的配置界面，用于查看或修改启动顺序、安全启动、虚拟化、时间以及部分硬件相关设置。现代设备多数实际使用 UEFI，但用户界面和厂商文档仍可能沿用 BIOS 这一通俗名称。",
+        "mechanism": "固件在操作系统接管前初始化硬件并处理启动事件；若在厂商规定的时间窗口检测到特定按键或菜单动作，就转入 Setup，而不是继续按默认启动顺序加载操作系统。",
+        "boundary": "Setup 入口不等于一次性 Boot Menu、固件更新工具、恢复环境或附加控制器配置界面。入口键也不是 BIOS 或 UEFI 标准统一规定的常量，必须绑定设备手册。",
+        "relatedConcepts": [
+          "UEFI 固件",
+          "POST",
+          "启动顺序",
+          "Secure Boot"
+        ]
+      },
+      {
+        "term": "启动按键窗口",
+        "definition": "启动按键窗口是设备从开机或重启到操作系统开始加载之间，固件接受 Setup 入口键的短暂阶段，通常与厂商 Logo 或 POST 画面重合。",
+        "mechanism": "固件在该阶段轮询键盘或其他输入事件；识别到机型定义的 F1、F2、Del、Esc 后 F10 等动作时改变启动路径并打开 Setup。错过后，操作系统接管输入，按同一个键通常不再进入固件。",
+        "boundary": "不同设备可能要求连按、按住、Fn 组合或先进入中间菜单；题干中的“立刻”只能描述时机，不能替代厂商和机型条件。",
+        "relatedConcepts": [
+          "厂商 Logo",
+          "热键",
+          "启动菜单",
+          "键盘初始化"
+        ]
+      },
+      {
+        "term": "Fast Boot",
+        "definition": "这里的 Fast Boot 指固件为缩短开机时间而减少或延后部分设备初始化的功能。ASUS NUC 官方资料说明，启用后视频和 USB 设备可能直到操作系统加载后才可用。",
+        "mechanism": "固件跳过部分检测或延后 USB 初始化，使从上电到操作系统的时间缩短；代价是启动阶段的键盘事件可能无法被读取，因而不能用 F2 进入 Setup。",
+        "boundary": "固件 Fast Boot 与 Windows 的 Fast Startup 不是同一层功能；具体恢复方法依固件版本和机型而异，不能把 NUC 的恢复步骤泛化到全部电脑。",
+        "relatedConcepts": [
+          "USB 初始化",
+          "Windows Fast Startup",
+          "启动优化",
+          "固件恢复"
+        ]
+      },
+      {
+        "term": "UEFI Firmware Settings",
+        "definition": "UEFI Firmware Settings 是受支持 Windows 恢复环境中的高级选项，可让设备重启并进入 UEFI 固件设置界面。",
+        "mechanism": "用户从设置中的恢复和高级启动进入 Windows 恢复环境，再依次选择疑难解答、高级选项和 UEFI 固件设置，系统重启时把控制权交给固件设置入口。",
+        "boundary": "该选项依赖设备采用 UEFI 且 Windows 暴露相应能力；它不是所有系统都有的入口，也不是题目 A 至 D 任一单键的同义词。",
+        "relatedConcepts": [
+          "Windows RE",
+          "高级启动",
+          "系统恢复",
+          "固件设置"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "Del 确实是部分设备的 Setup 入口。Acer 官方明确用于台式机，ASUS 官方也限定部分旧台式机可用 Del；但同一批第一方资料同时给出 F1、F2、Esc 后 F10 和 Novo 等入口。当前题干未限定 Acer 台式机或其他使用 Del 的型号，所以 A 不能成为普通单选题的唯一计分答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "所核验的 Acer、ASUS、Lenovo、HP 与 Dell 第一方 Setup 流程均未把单独 Ctrl 规定为跨机型入口。某些设备可能把 Ctrl 与其他键组成特定控制器或旧固件组合键，但“Ctrl 单键”不能由当前题干或本题证据推出，更不能用来修复题干缺少厂商和机型条件的问题。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "所核验的厂商入口流程没有把单独 Tab 作为本题所称主 BIOS 或 UEFI Setup 的通用入口。Tab 在个别启动画面或界面中可能承担显示或导航作用，但这些局部功能不能外推成所有设备的 Setup 入口。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "Lenovo 的 UEFI 导航手册明确把 Enter 定义为选择或打开子菜单，说明它通常是进入 Setup 后的界面操作键，而不是该机型从 Logo 画面进入 Setup 的入口键；同一手册另行指定 F1 进入。Enter 也可能用于确认提示，但确认动作不能与启动入口混为一谈。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "BIOS 与 UEFI 的术语沿用关系",
+      "POST 与操作系统接管的时序",
+      "一次性启动菜单与 Setup 的区别",
+      "Windows 恢复环境中的 UEFI 固件设置",
+      "Fast Boot 对键盘初始化的影响",
+      "设备手册优先于通用按键口诀"
+    ],
+    "commonPitfalls": [
+      "把自己常用台式机的 Del 经验泛化到全部笔记本、品牌机、服务器和新款 UEFI 设备。",
+      "看到四个选项里只有 Del 像常见入口键，就忽略题干仍需满足唯一性；排除法不能补写缺失的厂商和机型前提。",
+      "把 Enter 的选择或确认功能误当成从开机画面进入 Setup 的入口功能。",
+      "忽略按键窗口：等操作系统开始加载后再按，即使键名正确也可能无效。",
+      "把固件 Fast Boot 与 Windows Fast Startup 混成同一功能，并把某一机型的恢复步骤推广给全部设备。"
+    ],
+    "memoryAid": "记住“先查机型，再看 Logo；F1、F2、Del 各有设备，HP 常见 Esc 后 F10；错过窗口走系统恢复”。这个口诀帮助定位流程，但最终仍以具体型号的官方手册和屏幕提示为准。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q034-evidence-01",
+      "sourceId": "acer-bios-setup-hotkeys-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://community.acer.com/en/kb/articles/86-how-to-enter-the-bios-setup",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Method 1: How to Enter the BIOS using hotkeys"
+      },
+      "excerpt": "Power on the system. As soon as the first logo screen appears, immediately press F2 for notebooks or Delete for desktops to enter the BIOS.",
+      "excerptSha256": "sha256:871aaa23d33d38cd62e71453a0597166044bcf95515e4e99bd1cb03915ec40af",
+      "sourceArtifactSha256": "sha256:ccdc83f25dbca12046f76a036a510a6724ae8627c04e0603a5db4e0d3d0ebf5d",
+      "localRelativePath": "data/ai-trainer-content/questions/q034/evidence/acer-enter-bios.html",
+      "retrievedAt": "2026-07-14T19:58:51+08:00",
+      "usageBoundary": "Acer 官方支持文章直接证明同一厂商也按设备类别区分入口键；仅用于 Acer 文档覆盖的设备与步骤，不据此断言所有 Acer 型号永远遵循同一按键。",
+      "supportsClaims": [
+        "Acer 笔记本使用 F2 而台式机使用 Delete，Del 不是跨设备通用入口。",
+        "入口动作发生在首次 Logo 画面出现后的短暂窗口。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-02",
+      "sourceId": "asus-enter-bios-configuration-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.asus.com/support/faq/1008829/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Method 2: Accessing BIOS Configuration Before Booting the Operating System"
+      },
+      "excerpt": "When the device is completely shut down, persistently hold the [F2] key on the keyboard and simultaneously press the [Power button] to boot up. Note: For some older desktop models, you may need to press and hold the [Del] key during startup.",
+      "excerptSha256": "sha256:776aceeb6c8dcdf6ab77f2249e2a6b66027f4f15be538f06a12a100c179a2730",
+      "sourceArtifactSha256": "sha256:b56da94851bf5ecff9c0eb11c9805a521b23338c321d4f26697b342ecd48b949",
+      "localRelativePath": "data/ai-trainer-content/questions/q034/evidence/asus-enter-bios.html",
+      "retrievedAt": "2026-07-14T19:58:51+08:00",
+      "usageBoundary": "ASUS 官方页面覆盖笔记本、台式机、一体机、掌机和 MiniPC，但正文也显式标注界面及旧台式机差异；只据此说明 ASUS 当前主流程与旧机例外，不扩大成其他厂商规则。",
+      "supportsClaims": [
+        "ASUS 当前通用开机前流程以 F2 为主。",
+        "Del 在 ASUS 页面中只被限定为部分旧台式机的例外，不能成为无条件通用答案。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-03",
+      "sourceId": "lenovo-thinkpad-p16-uefi-entry-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Enter_the_UEFI_BIOS_menu.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Enter the UEFI BIOS menu"
+      },
+      "excerpt": "Restart the computer. When the logo screen is displayed, press F1 to enter the UEFI BIOS menu.",
+      "excerptSha256": "sha256:3b82b09d06f1b7e9891440f540ea9d0026f7eef0a1e374542a7e0310f4fbd86e",
+      "sourceArtifactSha256": "sha256:76bc3ca7e95a555e0e7cd80e3de11a2b0999d3feb6205fedeee827ede347a0b0",
+      "localRelativePath": "data/ai-trainer-content/questions/q034/evidence/lenovo-thinkpad-p16-enter-uefi-bios.html",
+      "retrievedAt": "2026-07-14T19:58:50+08:00",
+      "usageBoundary": "这是 ThinkPad P16 Gen 1 用户指南中的产品线步骤，只用于证明存在以 F1 进入 UEFI BIOS 的真实机型，不代表全部 Lenovo 产品。",
+      "supportsClaims": [
+        "ThinkPad P16 Gen 1 在 Logo 画面使用 F1 进入 UEFI BIOS。",
+        "题干未限定机型时，Del 不能排除这一官方 F1 路径。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-04",
+      "sourceId": "lenovo-yoga7-uefi-entry-f2-novo",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://download.lenovo.com/pccbbs/pubs/yoga7_2in1/user_guide/en/help-center-bios.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Open the UEFI/BIOS setup utility"
+      },
+      "excerpt": "When the Lenovo logo appears on the screen, press F2 repeatedly. Or enter Novo Button menu. Select UEFI/BIOS Setup.",
+      "excerptSha256": "sha256:9a40e7e553737213b66490742d240d2c645675042c47607f7f68561de36dacd2",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "usageBoundary": "这是 Yoga 7 或 7i 二合一系列官方指南，只说明该系列可用 F2 或 Novo 菜单；Novo 的物理形态和可用性仍以具体型号为准。",
+      "supportsClaims": [
+        "同为 Lenovo，Yoga 产品线可使用 F2 或 Novo 菜单，而 ThinkPad P16 指定 F1。",
+        "厂商名称本身仍不足以推导唯一入口键，产品线和机型也是必要条件。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-05",
+      "sourceId": "hp-desktop-bios-setup-esc-f10",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://support.hp.com/gb-en/document/ish_3912651-2318005-16",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Opening the BIOS Setup Utility"
+      },
+      "excerpt": "Turn on the computer, and then immediately press the esc key repeatedly until the Startup Menu opens. Press f10 to open the BIOS Setup Utility.",
+      "excerptSha256": "sha256:de0c294c8be63a9c77f81977ebbd4f84b8901f7ffa3e8f1124f72c8d49a8cad1",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "usageBoundary": "HP 官方文章说明桌面产品的一般流程并提醒菜单随型号变化；Esc 打开 Startup Menu、F10 再进入 Setup 是两步路径，不被简化成所有 HP 或所有电脑的一键规则。",
+      "supportsClaims": [
+        "HP 桌面机公开流程可以是先按 Esc，再按 F10 进入 BIOS Setup。",
+        "四个选项没有覆盖全部真实厂商流程，当前题目不能完整表达通用入口。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-06",
+      "sourceId": "dell-access-uefi-bios-f2-2026",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.dell.com/support/kbdoc/en-us/000126121/access-uefi-bios-system-setup-from-windows-on-your-dell-system",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How to access the UEFI or BIOS without booting into Microsoft Windows"
+      },
+      "excerpt": "Turn on the computer. At the Dell logo, tap the F2 key several times.",
+      "excerptSha256": "sha256:b47c4754b0ead6a4914cebe9aad243ff2dbe3c14218a1f7696f5e95b9a78541d",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "usageBoundary": "Dell 官方文章覆盖受支持的 Windows 10 和 11 Dell 电脑并提示部分功能可能不受支持；仅用于证明 Dell 常见 F2 路径，不声称所有历史 Dell 设备相同。",
+      "supportsClaims": [
+        "Dell 官方支持文档在 Dell Logo 画面指定多次按 F2。",
+        "F2 是题干未列出的真实入口键之一，进一步否定 Del 的跨厂商唯一性。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-07",
+      "sourceId": "asus-nuc-fast-boot-2024",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.asus.com/support/faq/1052523/",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Using Fast Boot in Visual BIOS"
+      },
+      "excerpt": "Video and USB devices (keyboard, mouse, drives) won't be available until the operating system loads. You can't access BIOS Setup during boot with the F2 key.",
+      "excerptSha256": "sha256:41cc00cee04c22f33bd48dd5763c106d3e96415b4f9606cf0eaf03a96655ad2a",
+      "sourceArtifactSha256": "sha256:e075a5b046a78888e64a29ff7a10e20bc24e1910b4a1a30a326dcd812599b1d9",
+      "localRelativePath": "data/ai-trainer-content/questions/q034/evidence/asus-nuc-fast-boot.html",
+      "retrievedAt": "2026-07-14T19:58:51+08:00",
+      "usageBoundary": "页面针对采用 Visual BIOS 的特定 NUC 及其固件版本；可证明 Fast Boot 可能使启动阶段键盘入口不可用，但具体恢复方式不能外推到其他主板。",
+      "supportsClaims": [
+        "Fast Boot 可延后 USB 键盘可用时间，使启动阶段无法用 F2 进入 Setup。",
+        "即使知道某机型的正确键，启动状态和输入初始化仍可能改变实际入口路径。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-08",
+      "sourceId": "microsoft-windows11-uefi-firmware-settings",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Windows 11 and Secure Boot"
+      },
+      "excerpt": "Go to Settings, select System, choose Recovery from the list and select Restart now under Advanced startup. On the next screen, select Troubleshoot and choose Advanced options. Select UEFI Firmware Settings and choose Restart to make changes.",
+      "excerptSha256": "sha256:f633516c5a3003cf642f888c7412aae0cf884cde6a6e9082c3354587a84ee28e",
+      "sourceArtifactSha256": "sha256:b3b45d1e2531054601008b925e1f750c2c9393631f88ff64ec49b51b2eabbc17",
+      "localRelativePath": "data/ai-trainer-content/questions/q034/evidence/microsoft-windows-uefi-firmware-settings.html",
+      "retrievedAt": "2026-07-14T19:58:50+08:00",
+      "usageBoundary": "Microsoft 页面说明受支持 Windows UEFI 设备的系统内路径；Legacy BIOS、未暴露该选项的固件或无法进入 Windows 的场景不能直接套用。",
+      "supportsClaims": [
+        "Windows 可经恢复、高级启动、疑难解答、高级选项和 UEFI Firmware Settings 重启进入固件设置。",
+        "系统内入口为错过启动按键窗口提供替代思路，不会产生统一物理按键。"
+      ]
+    },
+    {
+      "evidenceId": "q034-evidence-09",
+      "sourceId": "lenovo-thinkpad-p16-uefi-navigation-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Navigate_in_the_UEFI_BIOS_interface.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Navigate in the UEFI BIOS interface"
+      },
+      "excerpt": "Esc: Back / Close dialog. Enter: Select / Open submenu.",
+      "excerptSha256": "sha256:38fb2e43e309c66015762a1db2617a45c464e545ded5ccfa2d9bd98c0bcba42c",
+      "sourceArtifactSha256": null,
+      "localRelativePath": null,
+      "retrievedAt": "2026-07-15T08:55:32+08:00",
+      "usageBoundary": "这是 ThinkPad P16 Gen 1 的 UEFI 界面导航定义，只用于区分进入 Setup 前的 F1 与进入后的 Enter 选择功能；其他固件的界面键位仍应另查手册。",
+      "supportsClaims": [
+        "Enter 在该 UEFI Setup 内用于选择或打开子菜单，而不是开机入口键。",
+        "把确认键或导航键等同于启动入口键会混淆两个阶段。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "启动按键窗口",
+        "teachingPurpose": "把“立刻”落实为电源接通后到厂商 Logo 阶段的短暂时序，而不是把它误当成某个固定键名。",
+        "visualElement": "左上方电源实体、厂商 Logo 显示器、时钟和顺序箭头共同构成开机到按键窗口的主流程。"
+      },
+      {
+        "concept": "厂商与机型分支",
+        "teachingPurpose": "直观看出 Acer、ASUS、Lenovo、Dell 与 HP 的真实入口不同，并在同一厂商内部继续区分产品线。",
+        "visualElement": "中央分支节点向五个厂商框发出黄色方向箭头，每个框内以键帽显示 F1、F2、Del、Esc、F10 或 Novo。"
+      },
+      {
+        "concept": "BIOS 或 UEFI Setup",
+        "teachingPurpose": "把所有合法厂商路径汇聚到同一个固件设置目标，避免把按键本身误认为功能定义。",
+        "visualElement": "右侧固件界面实体接收各厂商分支的汇合箭头，并标注 BIOS / UEFI Setup。"
+      },
+      {
+        "concept": "错过窗口与 Fast Boot 回退",
+        "teachingPurpose": "说明正确按键也会受启动状态和键盘初始化影响，并给出系统内恢复方向。",
+        "visualElement": "橙红色警示实体连接绿色恢复流程，依次经过恢复、高级启动、疑难解答、高级选项、UEFI 固件设置和重启。"
+      },
+      {
+        "concept": "四项适用边界",
+        "teachingPurpose": "逐项区分 Del 的局部有效性与 Ctrl、Tab、Enter 的功能边界，解释为何不能用最常见印象强行计分。",
+        "visualElement": "底部四个并排键帽对比框分别绑定 A、B、C、D，并以结论横幅连接到题干不唯一的判断。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://community.acer.com/en/kb/articles/86-how-to-enter-the-bios-setup",
+          "decision": "rejected",
+          "reason": "Acer 页面含单厂商步骤和视频缩略图，能支撑事实但不能同时表现跨厂商分支、Fast Boot 回退和四项边界。"
+        },
+        {
+          "sourceUrl": "https://www.asus.com/support/faq/1008829/",
+          "decision": "rejected",
+          "reason": "ASUS 页面截图围绕其自身 Windows 与开机流程，缺少其他厂商真实反例，直接采用会让读者误以为 F2 是统一答案。"
+        },
+        {
+          "sourceUrl": "https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot",
+          "decision": "rejected",
+          "reason": "Microsoft 页面可展示系统内 UEFI 入口，但没有开机按键窗口和厂商机型分支，不能单独承担本题完整教学关系。"
+        }
+      ],
+      "rejectionSummary": "已检索并核验厂商支持页与系统支持页；现有官方截图分别只覆盖单一设备或单一恢复路径，没有一张图能同时表达电源到 Logo 的时序、五类厂商分支、Fast Boot 失败路径、Windows 恢复入口和 A 至 D 边界，因此采用生成板书重组已核验关系。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q034/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q034/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:708ec0ad43910f62f675d7d2840e8300ddc67e58c924eef4978492ae57f583bd",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q034-teaching.webp",
+    "publishedWebpSha256": "sha256:c1b090c75f5a2a946c31577be85ef942f1b62b026e9042cf7e9831453ca2d65f",
+    "instructionalSummary": "板书以电源、Logo 按键窗口和 Setup 实体建立主流程，再按厂商与机型展开 F1、F2、Del、Esc 后 F10、Novo 分支；错过窗口或 Fast Boot 时转入 Windows 恢复链路。底部把 A 的局部有效性与 B、C、D 的非通用入口边界并排呈现，最终落到“题干未限定厂商或机型，不能唯一计分”。"
+  },
+  "createdAt": "2026-07-15T08:55:32+08:00"
+}

@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 27,
+  "inputContentHash": "sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8",
+  "authorAgent": "author:codex-q027-20260714",
+  "classification": {
+    "chapter": "强化学习与序列决策",
+    "knowledgePoint": "已知MDP的动态规划求解与无模型Q-learning边界",
+    "secondaryChapter": "值迭代、策略迭代、Q-learning与视觉问答辨析",
+    "difficulty": "困难",
+    "tags": [
+      "强化学习",
+      "马尔可夫决策过程",
+      "有模型学习",
+      "动态规划",
+      "值迭代",
+      "策略迭代",
+      "Q-learning",
+      "无模型学习",
+      "视觉问答",
+      "疑义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "原答案D在任何合理口径下都属于“不属于”：视觉问答以图像和自然语言问题为输入、以自然语言答案为输出，不是求解MDP最优策略的方法。但题干先限定“对于一个已知的模型”，这会把所问范围收窄为已知状态、动作、转移概率与奖励模型时的规划或动态规划求解。Sutton与Barto教材明确把动态规划定义为在完美MDP模型下计算最优策略，并在该章列出策略迭代和值迭代；南京大学课程也把已知S、A、P、R归为有模型学习，并把值迭代和策略迭代共同归为动态规划寻优。Watkins与Dayan原论文同时明确Q-learning是model-free强化学习，依靠动作后果样本学习而不要求建立领域模型。因此，若严格遵循题干“已知模型求解方式”的限定，C和D都不属于，单选无唯一答案；若把题目宽泛理解成“以下哪项不属于强化学习方法”，C属于强化学习而D才唯一。题面没有说明采用哪一分类口径，不能只因D更离题就忽略C。当前保留历史原答案D用于审计，暂停计分，不静默改为C，也不触发答案纠错。若要让D唯一，应删除“对于一个已知的模型”并改问“不属于强化学习方法的是”；若要考已知模型，应把C替换为另一种有模型规划算法或改成多选题。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "先按题干限定识别“已知MDP模型”的动态规划求解范围，再区分值迭代、策略迭代、无模型Q-learning和视觉问答，完成否定式单选的唯一性审计。",
+    "reasoningSteps": [
+      "先拆题干语法。题目不是笼统问“哪项不是人工智能或强化学习”，而是先给出“对于一个已知的模型”这一范围，再问哪项不属于其求解方式；因此必须先定义已知模型意味着什么。",
+      "把已知模型写成有限MDP四元组。状态集合S、动作集合A、转移概率P和奖励R已知时，可以对下一状态和奖励做全期望展开，用Bellman方程计算价值并提取策略，这属于有模型规划或动态规划。",
+      "核对动态规划的教材定义。Sutton与Barto明确写出DP是在给定环境完美MDP模型时计算最优策略的一组算法；南京大学课程也把MDP模型已知概括为动态规划问题，所以题干“已知模型”不是无关修饰语。",
+      "判断A值迭代。值迭代把Bellman最优方程直接变成更新规则，对状态反复做最优备份直到价值收敛，再提取贪心策略；更新显式使用P和R，因此A属于已知模型的典型DP求解。",
+      "判断B策略迭代。策略迭代交替执行策略评估和策略改进，利用已知模型计算当前策略价值，再按动作价值改进策略直到稳定；它同样是已知模型DP方法，因此B不满足“不属于”。",
+      "判断C Q-learning。Watkins与Dayan把Q-learning定义为model-free强化学习；智能体从观测到的(s,a,r,s')样本更新动作价值，不要求预先知道转移概率和期望奖励模型。它当然属于强化学习求解算法，论文也可把其视为异步动态规划，但标准分类不是题干所指的已知模型全期望动态规划。",
+      "保留C的应用边界。已知模型的环境也可以生成样本供Q-learning运行，但“能够在该环境中运行”不等于“使用已知模型求解”；若分类依据是算法是否显式使用P、R，C仍落在无模型分支。",
+      "判断D视觉问答。VQA原论文将任务定义为根据图像和关于图像的自然语言问题产生自然语言答案，它属于视觉与语言的多模态任务，不是计算MDP价值函数或最优策略的算法，所以D无条件满足“不属于”。",
+      "执行否定式单选审计。严格的已知模型口径下，C和D同时满足“不属于”；宽泛的强化学习方法口径下，只有D不属于。题干同时保留限定语又采用单选格式，无法选择唯一口径，因此作者结论是ambiguous，计分答案置空。"
+    ],
+    "terminology": [
+      {
+        "term": "强化学习",
+        "definition": "智能体通过与环境交互，在延迟奖励下学习使长期累积回报最大化的行为策略的一类序列决策方法。",
+        "mechanism": "智能体在状态s选择动作a，环境返回奖励r和下一状态s'，算法利用模型或交互样本估计价值函数、动作价值函数或直接优化策略。",
+        "boundary": "强化学习是问题与方法的大类，既包括使用已知模型的规划，也包括不要求模型的采样学习；不能把“强化学习方法”自动等同“已知模型求解方法”。",
+        "relatedConcepts": [
+          "智能体",
+          "环境",
+          "奖励",
+          "策略",
+          "长期回报"
+        ]
+      },
+      {
+        "term": "马尔可夫决策过程（MDP）",
+        "definition": "用状态S、动作A、转移规律P和奖励R形式化序列决策的数学模型，满足给定当前状态和动作后未来与更早历史条件独立的马尔可夫性。",
+        "mechanism": "动作决定环境依据P转移到下一状态并依据R产生奖励，策略规定各状态如何选动作，目标是最大化折扣或长期累计回报。",
+        "boundary": "知道状态和动作名称并不等于模型已知；题干的已知模型通常还要求能够获得或使用转移概率与奖励规律。",
+        "relatedConcepts": [
+          "状态空间",
+          "动作空间",
+          "转移概率",
+          "奖励函数",
+          "马尔可夫性"
+        ]
+      },
+      {
+        "term": "有模型学习与规划",
+        "definition": "算法显式拥有、学习或使用环境转移和奖励模型，并据此预测动作后果和规划策略。",
+        "mechanism": "在模型完全已知时，算法可对所有下一状态和奖励按概率求和，执行Bellman期望或最优备份；模型若由数据学习，也可用于模拟或搜索。",
+        "boundary": "有模型不等于算法必须一次闭式算出答案，也不等于环境本身有代码接口；判断关键是求解更新是否显式利用模型P、R。",
+        "relatedConcepts": [
+          "动态规划",
+          "规划",
+          "世界模型",
+          "全期望备份"
+        ]
+      },
+      {
+        "term": "动态规划（DP）",
+        "definition": "在MDP模型已知时，通过价值函数和Bellman递推分解序列决策问题、计算最优策略的一组算法。",
+        "mechanism": "DP对状态执行备份，将即时奖励与后继状态价值的期望组合起来；反复更新后得到策略价值或最优价值，再据此选择动作。",
+        "boundary": "经典DP依赖完美模型和全状态备份；Q-learning虽可从数学上视为异步或采样式DP，但标准学习分类仍是model-free，因为它不预先使用完整P、R。",
+        "relatedConcepts": [
+          "Bellman方程",
+          "值迭代",
+          "策略迭代",
+          "备份"
+        ]
+      },
+      {
+        "term": "Bellman备份",
+        "definition": "用即时奖励和后继状态的折扣价值更新当前状态价值或动作价值的递推操作。",
+        "mechanism": "有模型备份对P给出的全部可能后继求期望；样本备份只用一次实际或模拟转移，二者在期望上可关联但数据需求不同。",
+        "boundary": "出现Bellman形式并不能单独证明算法有模型；Q-learning更新也含Bellman最优目标，但采用样本r、s'而非显式全概率求和。",
+        "relatedConcepts": [
+          "期望备份",
+          "样本备份",
+          "折扣因子",
+          "自举"
+        ]
+      },
+      {
+        "term": "值迭代",
+        "definition": "把Bellman最优方程直接作为更新规则，反复更新状态价值直到收敛，再从最优价值提取策略的动态规划算法。",
+        "mechanism": "每次对状态的所有动作和可能后继计算期望回报并取最大值；多轮扫掠使价值信息在状态空间传播。",
+        "boundary": "值迭代不是简单把数值循环相加；其标准全备份需要已知P和R，若只从单步样本更新则进入采样学习范畴。",
+        "relatedConcepts": [
+          "最优价值函数",
+          "贪心策略",
+          "Bellman最优方程",
+          "状态扫掠"
+        ]
+      },
+      {
+        "term": "策略迭代",
+        "definition": "交替执行策略评估与策略改进，直到策略不再变化的动态规划算法。",
+        "mechanism": "先用已知模型计算当前策略的价值，再对每个状态选择能提高动作价值的动作；评估与改进形成闭环并逐步到达最优策略。",
+        "boundary": "策略迭代与策略梯度不是同一算法；前者在经典表格MDP中显式评估价值并利用模型，后者通常直接优化参数化策略。",
+        "relatedConcepts": [
+          "策略评估",
+          "策略改进",
+          "策略稳定",
+          "广义策略迭代"
+        ]
+      },
+      {
+        "term": "无模型强化学习",
+        "definition": "不要求预先得到环境转移概率和奖励模型，而从真实或模拟交互样本直接学习价值函数或策略的方法。",
+        "mechanism": "算法观察(s,a,r,s')序列，用蒙特卡罗回报、时序差分误差或策略梯度更新估计，不先构建完整P、R表再规划。",
+        "boundary": "model-free不是“环境没有规律”，也不是“算法不能在模型已知的环境运行”；它描述算法更新时不显式依赖该模型。",
+        "relatedConcepts": [
+          "采样",
+          "蒙特卡罗",
+          "时序差分",
+          "探索与利用"
+        ]
+      },
+      {
+        "term": "Q-learning",
+        "definition": "一种无模型、异策略的时序差分控制算法，通过估计最优动作价值Q*构造贪心策略。",
+        "mechanism": "执行动作后观察r和s'，用r加γ乘下一状态最大Q值作为目标修正Q(s,a)；行为策略可探索，而更新目标对应贪心目标策略。",
+        "boundary": "Q-learning是强化学习方法，不能因其不属于已知模型DP口径就说它不是求解MDP的算法；本题争议只在限定范围，不在C的强化学习身份。",
+        "relatedConcepts": [
+          "动作价值",
+          "异策略",
+          "TD误差",
+          "ε-贪心"
+        ]
+      },
+      {
+        "term": "视觉问答（VQA）",
+        "definition": "输入图像和关于图像的自然语言问题，输出自然语言答案的视觉—语言多模态任务。",
+        "mechanism": "系统提取图像内容与问题语义，进行跨模态对齐和推理，再生成开放式答案或从候选答案中选择。",
+        "boundary": "VQA可以在某些系统中与强化学习结合优化，但任务本身不是值迭代、策略迭代或Q-learning这样的MDP求解算法。",
+        "relatedConcepts": [
+          "计算机视觉",
+          "自然语言处理",
+          "多模态融合",
+          "图像理解"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "本题要求选择“不属于”。值迭代是经典动态规划方法，把Bellman最优方程变成更新规则，对已知P、R的MDP反复做全期望备份并提取策略，明确属于已知模型求解，因此A不能作为排除项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "策略迭代在已知MDP模型上交替进行策略评估和策略改进，Sutton与Barto教材及南京大学课程都把它放在动态规划分支，明确属于题干所述求解方式，因此B不能作为排除项。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "Q-learning无疑是强化学习和MDP控制算法，若题目宽泛问“不属于强化学习方法”，C应视为属于；但标准Q-learning是model-free，不要求预先知道P、R。严格按当前题干“已知模型求解”分类，C也属于“不属于”，所以它与D形成竞争答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "视觉问答根据图像和自然语言问题产生答案，是视觉—语言多模态任务，不是已知MDP动态规划，也不是通常意义上的强化学习求解算法。D本身正确，但因C在题干限定下也成立，D不能构成唯一单选答案。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "MDP四元组S、A、P、R及策略与长期回报",
+      "已知模型意味着求解时可以使用转移概率与奖励规律",
+      "Bellman期望方程与Bellman最优方程",
+      "全期望备份与单样本备份的区别",
+      "值迭代的价值扫掠、收敛与贪心策略提取",
+      "策略迭代的策略评估和策略改进闭环",
+      "广义策略迭代统一价值更新与策略改进",
+      "Q-learning的无模型、异策略和时序差分属性",
+      "算法能在模型已知环境运行与算法显式使用模型的区别",
+      "视觉问答的图像、问题和答案三元输入输出关系",
+      "否定式单选必须同时检查题干范围和所有选项唯一性",
+      "题目若改问强化学习方法，应删除已知模型限定"
+    ],
+    "commonPitfalls": [
+      "只看到D与强化学习最不相关就立即选择D，忽略题干已经用“已知模型”收窄了分类范围。",
+      "把Q-learning不是有模型方法误写成Q-learning不是强化学习；C仍是标准强化学习控制算法。",
+      "因为Q-learning论文提到异步动态规划，就把它等同经典已知模型DP；数学备份关系不改变其model-free数据需求。",
+      "认为环境模型已知时运行Q-learning就会自动变成有模型算法；是否有模型取决于更新是否显式使用P、R，而不是外部信息是否客观存在。",
+      "把值迭代中的max操作与Q-learning中的max操作视为同一算法；前者通常对全部后继求期望，后者用观测样本更新。",
+      "把策略迭代误认成策略梯度；策略评估—改进的经典DP闭环与参数化策略的梯度优化不同。",
+      "把视觉问答理解成所有带问答的智能体任务；VQA专指对图像内容提出自然语言问题并生成答案。",
+      "发现C也可选后直接把原答案从D改为C；D仍然稳定成立，正确处理是判疑义并暂停计分。",
+      "为了保留原答案而默默删掉题干的“已知模型”；应显式重写题干并重新锁定输入，而不能在解析中偷换题面。"
+    ],
+    "memoryAid": "先看算法用什么信息：已知P、R并全期望备份，是DP，典型为值迭代和策略迭代；只靠(s,a,r,s')样本更新，是model-free，典型为Q-learning；输入图像和问题再输出答案，是VQA。口诀：“已知模型走DP，交互样本学Q，看图回答是VQA。”"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q027-evidence-01",
+      "sourceId": "sutton-barto-reinforcement-learning-2e-draft",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 103,
+        "sectionTitle": "Chapter 4: Dynamic Programming"
+      },
+      "excerpt": "The term dynamic programming (DP) refers to a collection of algorithms that can be used to compute optimal policies given a perfect model of the environment as a Markov decision process (MDP).",
+      "excerptSha256": "sha256:212727c728497d1d6cf527e007d723c276a0ecbe8fda3ad1e1eb987d9e9e5887",
+      "sourceArtifactSha256": "sha256:db8fcf0fbb245d8c6779c02a2004e484c45b0f1c371ad04455a14ab0924c5166",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/sutton-barto-reinforcement-learning-2e.pdf",
+      "retrievedAt": "2026-07-14T16:52:17+08:00",
+      "usageBoundary": "用于定义经典DP是在完美MDP模型下计算最优策略的一组算法，并解释题干“已知模型”的技术含义；该文件为公开的第二版在编稿，不用其页码替代最终印刷版页码，也不把“完美模型”扩展为所有强化学习方法都必须有模型。",
+      "supportsClaims": [
+        "经典动态规划在给定完美MDP模型时计算最优策略。",
+        "题干的已知模型限定与动态规划分类直接相关。",
+        "A和B所在的DP分支与C的model-free分支存在方法边界。"
+      ]
+    },
+    {
+      "evidenceId": "q027-evidence-02",
+      "sourceId": "sutton-barto-reinforcement-learning-2e-draft",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 110,
+        "sectionTitle": "4.3 Policy Iteration"
+      },
+      "excerpt": "Once a policy, π, has been improved using vπ to yield a better policy, π′, we can then compute vπ′ and improve it again to yield an even better π′′.",
+      "excerptSha256": "sha256:042d4666bff17036ebfb0e2b2d8916f4b3638dff602d15d61529e24cb29abde4",
+      "sourceArtifactSha256": "sha256:db8fcf0fbb245d8c6779c02a2004e484c45b0f1c371ad04455a14ab0924c5166",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/sutton-barto-reinforcement-learning-2e.pdf",
+      "retrievedAt": "2026-07-14T16:52:17+08:00",
+      "usageBoundary": "用于核对策略迭代通过策略评估与改进形成单调改进序列，并确认B是DP章中的正式方法；不据此承诺任意近似或函数逼近版本都具有完全相同收敛性质。",
+      "supportsClaims": [
+        "策略迭代反复计算当前策略价值并进一步改进策略。",
+        "B策略迭代属于已知模型动态规划方法。",
+        "B不满足题目要求选择的“不属于”。"
+      ]
+    },
+    {
+      "evidenceId": "q027-evidence-03",
+      "sourceId": "sutton-barto-reinforcement-learning-2e-draft",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 112,
+        "sectionTitle": "4.4 Value Iteration"
+      },
+      "excerpt": "One important special case is when policy evaluation is stopped after just one sweep (one backup of each state). This algorithm is called value iteration.",
+      "excerptSha256": "sha256:2d71d50898176b73494d9d42fa0580a4eb2b987002db404ba5cc1ca79fc06e76",
+      "sourceArtifactSha256": "sha256:db8fcf0fbb245d8c6779c02a2004e484c45b0f1c371ad04455a14ab0924c5166",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/sutton-barto-reinforcement-learning-2e.pdf",
+      "retrievedAt": "2026-07-14T16:52:17+08:00",
+      "usageBoundary": "用于确认值迭代是DP章中以单次状态备份截断策略评估的正式算法并支持A；不把“一次扫掠”误解为整个值迭代只更新一轮，实际需反复备份直至满足收敛条件。",
+      "supportsClaims": [
+        "值迭代由状态备份构成并属于动态规划。",
+        "A值迭代属于题干已知模型求解范围。",
+        "A不满足“不属于”的选择要求。"
+      ]
+    },
+    {
+      "evidenceId": "q027-evidence-04",
+      "sourceId": "watkins-dayan-q-learning-1992",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1. Introduction"
+      },
+      "excerpt": "Q-learning (Watkins, 1989) is a form of model-free reinforcement learning. It can also be viewed as a method of asynchronous dynamic programming (DP).",
+      "excerptSha256": "sha256:d198a1dec6afde7a322afc1551ee876e67dc6c2557f849efd16dddbed42228b1",
+      "sourceArtifactSha256": "sha256:3f1938a6001991f3171e13a93196fc8fc27978f18c87445321bb25058f35776f",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/watkins-dayan-q-learning-1992.pdf",
+      "retrievedAt": "2026-07-14T16:52:20+08:00",
+      "usageBoundary": "用于同时保留Q-learning的两层事实：标准分类是model-free强化学习，数学上也可看作异步DP；因此不把C误说成非强化学习，也不因异步DP表述就把它归入使用已知P、R的经典全备份DP。",
+      "supportsClaims": [
+        "Q-learning是无模型强化学习。",
+        "Q-learning仍与动态规划有数学关系。",
+        "C在宽泛强化学习方法口径下属于，在严格已知模型DP口径下不属于。"
+      ]
+    },
+    {
+      "evidenceId": "q027-evidence-05",
+      "sourceId": "watkins-dayan-q-learning-1992",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "1. Introduction: experience without a domain map"
+      },
+      "excerpt": "It provides agents with the capability of learning to act optimally in Markovian domains by experiencing the consequences of actions, without requiring them to build maps of the domains.",
+      "excerptSha256": "sha256:f9c21a2301d18a47f26816d752f09b14c64604f64e199432412291970208e047",
+      "sourceArtifactSha256": "sha256:3f1938a6001991f3171e13a93196fc8fc27978f18c87445321bb25058f35776f",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/watkins-dayan-q-learning-1992.pdf",
+      "retrievedAt": "2026-07-14T16:52:20+08:00",
+      "usageBoundary": "用于说明Q-learning依靠动作后果经验学习而不要求先建立领域地图或模型；不把“无需建图”扩大为无需状态、动作、奖励样本或无需满足收敛条件。",
+      "supportsClaims": [
+        "Q-learning通过经历动作后果学习。",
+        "Q-learning不要求先构建领域模型。",
+        "C的更新依赖交互样本而非已知模型全期望。"
+      ]
+    },
+    {
+      "evidenceId": "q027-evidence-06",
+      "sourceId": "antol-vqa-visual-question-answering-2015",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1505.00468",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Given an image and a natural language question about the image, the task is to provide an accurate natural language answer.",
+      "excerptSha256": "sha256:5e4bddeb69bd49173c219bae66083a082520d001fa30d6e1b9fc9514a77b577c",
+      "sourceArtifactSha256": "sha256:72bc0d50470274475bfdb3b28a685ba80f9147cf764b67b6e7bf1355abd736a7",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/antol-vqa-2015.pdf",
+      "retrievedAt": "2026-07-14T16:52:21+08:00",
+      "usageBoundary": "用于定义视觉问答的输入输出并排除D作为MDP求解算法；不否认VQA系统可能借助强化学习优化某些组件，任务定义与训练技术可以组合但不能互换。",
+      "supportsClaims": [
+        "VQA输入图像和关于图像的自然语言问题。",
+        "VQA输出自然语言答案。",
+        "D描述视觉语言任务而非已知MDP求解方式。"
+      ]
+    },
+    {
+      "evidenceId": "q027-evidence-07",
+      "sourceId": "nju-intro-ai-reinforcement-learning-lecture-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.lamda.nju.edu.cn/guolz/IntroAI/fall2025/slides/lec5.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 39,
+        "sectionTitle": "马尔可夫决策过程：有模型学习"
+      },
+      "excerpt": "有模型学习(model-based learning)：假设𝑆,𝐴,𝑃,𝑅均已知",
+      "excerptSha256": "sha256:30b820531aaa53f638029f84a4dd0a629f2c8939e4c00e9f4ab4032c87f14a43",
+      "sourceArtifactSha256": "sha256:e27398dd39255e47070d49670678a78ed2c5b3fb395e4fbb4ff96645ac4ba01e",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/nju-intro-ai-reinforcement-learning-lecture.pdf",
+      "retrievedAt": "2026-07-14T16:59:44+08:00",
+      "usageBoundary": "用于核对中文课程中“已知模型”的明确教学口径，即S、A、P、R均已知；课程页属于南京大学人工智能导论课件，不以该简写取代更一般的部分可知、模型学习或连续空间情形。",
+      "supportsClaims": [
+        "有模型学习假设MDP的S、A、P、R已知。",
+        "题干“已知的模型”应包含转移和奖励信息。",
+        "只从样本学习而不使用P、R的标准Q-learning不属于这一严格口径。"
+      ]
+    },
+    {
+      "evidenceId": "q027-evidence-08",
+      "sourceId": "nju-intro-ai-reinforcement-learning-lecture-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.lamda.nju.edu.cn/guolz/IntroAI/fall2025/slides/lec5.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 84,
+        "sectionTitle": "价值迭代 vs. 策略迭代"
+      },
+      "excerpt": "均可归结为基于动态规划的寻优算法",
+      "excerptSha256": "sha256:013ee87d575e7cd8a06ba8b33c551ffd47c26e9e32a68be987dc187af5f94e67",
+      "sourceArtifactSha256": "sha256:e27398dd39255e47070d49670678a78ed2c5b3fb395e4fbb4ff96645ac4ba01e",
+      "localRelativePath": "data/ai-trainer-content/questions/q027/evidence/nju-intro-ai-reinforcement-learning-lecture.pdf",
+      "retrievedAt": "2026-07-14T16:59:44+08:00",
+      "usageBoundary": "用于由中文课程同页确认值迭代和策略迭代都归入动态规划寻优；该短句结合页面标题、两列流程和前述有模型章节语境使用，不把所有名称含迭代的算法都归为DP。",
+      "supportsClaims": [
+        "值迭代与策略迭代都属于动态规划寻优。",
+        "A和B稳定属于已知模型求解范围。",
+        "当前单选争议只集中在C与D。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "已知MDP模型",
+        "teachingPurpose": "把题干的“已知模型”从模糊修饰语展开为状态、动作、转移概率和奖励四类信息，建立后续分类基准。",
+        "visualElement": "左上青绿色框画s0、s1、s2和终点四个状态节点，动作、转移概率与奖励用三种颜色箭头表示，旁边列出示例奖励表，并汇入动态规划DP。"
+      },
+      {
+        "concept": "值迭代的全状态最优备份",
+        "teachingPurpose": "说明A为什么属于已知模型DP，并把公式中的P、R转化为可见的价值信息传播过程。",
+        "visualElement": "左下A框写Bellman最优备份，连续四个4×4网格从V0到收敛以蓝绿橙数值扩散展示状态扫掠，再从价值表提取带方向箭头的贪心策略。"
+      },
+      {
+        "concept": "策略迭代的评估—改进闭环",
+        "teachingPurpose": "说明B通过当前策略价值和动作比较反复改进，属于与值迭代并列的已知模型DP方法。",
+        "visualElement": "左下B框把策略评估、价值表、策略改进和新策略用大环形双箭头连接，最后落到策略稳定与最优价值。"
+      },
+      {
+        "concept": "Q-learning的无模型采样更新",
+        "teachingPurpose": "同时保留C是强化学习算法与其标准形态不使用已知P、R两个事实，解释C为什么成为竞争排除项。",
+        "visualElement": "中部橙框画智能体与环境闭环，状态、动作、奖励和下一状态沿箭头循环，Q更新公式位于闭环下方；P与R模型框被橙色斜杠划掉，并用双行边界区分可在有模型环境运行和使用已知模型做动态规划。"
+      },
+      {
+        "concept": "视觉问答任务边界",
+        "teachingPurpose": "让学习者看到D的输入输出是图像、问题和答案，而不是状态、动作、奖励与策略。",
+        "visualElement": "右上D框画猫图、图中有什么的问题气泡、图像与文本两路汇入多模态融合，再输出一只猫的答案气泡，并用红字标明不是MDP求解算法。"
+      },
+      {
+        "concept": "C与D双重不属于",
+        "teachingPurpose": "执行否定式单选的唯一性检查，阻止因为D更离题而忽略C的限定性成立。",
+        "visualElement": "右下选项审计表给A、B青绿色对勾，给C橙黄叉、D橙红叉，两个不属于共同汇入无唯一答案；顶部同步写单选歧义与暂停计分，底部给出删除已知模型限定后D才唯一的重写边界。"
+      },
+      {
+        "concept": "三路记忆",
+        "teachingPurpose": "用数据来源快速区分有模型DP、无模型Q-learning和视觉问答。",
+        "visualElement": "底栏用定义句解释有模型、无模型、值迭代、策略迭代、Q-learning和VQA，右下记忆框用已知P、R到DP、靠样本到Q-learning、看图回答到VQA三条彩色映射收束。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.lamda.nju.edu.cn/guolz/IntroAI/fall2025/slides/lec5.pdf",
+          "decision": "rejected",
+          "reason": "南京大学课程是最贴近题目口径的中文课件，物理第39页定义已知S、A、P、R，第84页比较值迭代与策略迭代，第88至110页进入model-free与Q-learning，第137页总结有模型MDP已知和无模型采样；但要点分散在多张16:9幻灯片，且没有VQA定义和C/D双重不属于审计，无法直接单图使用。"
+        },
+        {
+          "sourceUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf",
+          "decision": "rejected",
+          "reason": "公开教材物理第103、110、112页分别给出完美MDP模型下的DP定义、策略迭代和价值迭代，是A/B权威证据；页面为纵向英文教材且关键点跨页，没有Q-learning样本闭环、VQA和单选歧义同屏结构。"
+        },
+        {
+          "sourceUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
+          "decision": "rejected",
+          "reason": "Q-learning原论文物理第1至2页直接证明model-free、经验学习以及与已知P、R动态规划的区别，同时保留异步DP数学关系；但页面是密集英文论文，不能单独教学A/B流程和D视觉问答。"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1505.00468",
+          "decision": "rejected",
+          "reason": "VQA原论文物理第1页有图像、问题和答案实例，能直接定义D；但它不讨论MDP、值迭代、策略迭代或Q-learning，无法承担强化学习分类和唯一性审计。"
+        }
+      ],
+      "rejectionSummary": "已找到并逐页渲染核验南京大学中文课程、强化学习权威教材、Q-learning原论文和VQA原论文；它们分别覆盖有模型分类、A/B动态规划、C无模型属性和D任务定义，却分散在四份资料的多页中。没有一张可直接复用课件能同时表现MDP状态图、值迭代网格、策略评估—改进闭环、Q-learning交互采样、VQA多模态流程和C/D双重不属于，因此基于这些权威事实生成专题板书并按原始分辨率复核。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q027/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q027/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:3b45a7595b68c06798df77ca314fca37d0ff520edc38e4cfde3270b5777bd0a5",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q027-teaching.webp",
+    "publishedWebpSha256": "sha256:8df2719d3b741f0d84fb812bae622f4e5e3e0e3de6f0b251e8828f630c61843e",
+    "instructionalSummary": "16:9粉笔板书先把已知MDP展开为S、A、P、R和带概率、奖励的状态图，再由动态规划分叉到A值迭代的Bellman备份、四轮网格价值扩散与贪心策略，以及B策略迭代的评估—改进闭环；中部用智能体—环境循环、(s,a,r,s')数据关系和Q更新公式说明C是model-free强化学习，并用划去P、R的模型框区分能在有模型环境运行与使用已知模型规划；右上以猫图、问题文本、多模态融合和答案气泡定义D视觉问答；右下选项表对A/B标属于，对C/D同时标不属于并汇入无唯一答案，顶部固定暂停计分，底部以已知P、R到DP、靠样本到Q-learning、看图回答到VQA收束。源PNG和发布WebP均为1672×941，已按原始分辨率目视检查四选项结论、C的双重边界、C/D两叉、箭头方向、公式、中文与边缘裁切。"
+  },
+  "createdAt": "2026-07-14T17:21:43+08:00"
+}

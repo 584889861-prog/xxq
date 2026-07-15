@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 30,
+  "inputContentHash": "sha256:66a23e8ebfdf8aa90fe042bdda8996099821f7a677167ab300a298e80ceda6ef",
+  "authorAgent": "author:codex-q030-20260714",
+  "reviewerAgent": "reviewer:q030-final-strict-blind",
+  "adjudicatorAgent": "adjudicator:q030-independent-third-party-20260715",
+  "analysisContentHash": "sha256:6389d97049bf4120173602e9458f16c396eb94661c82c3c847a7db7e161e335d",
+  "reviewContentHash": "sha256:bc6bb7d6add1178758d75891717c290764276b999b2b117951f27dd97b127ec7",
+  "issueSummary": "第030题历史原答案与严格盲答均为C，盲答置信度为high；作者却将proposedAnswer和gradingAnswer置空并判为ambiguous。争议不在ext3是否属于Linux ext家族，而在题干“是Linux的文件系统”能否仅凭所有格表达唯一限定原生或典型归属，从而排除Linux通过VFS及msdos、vfat、ntfs3驱动能够挂载或读写的FAT16、FAT32和NTFS。第三方需要审计传统考试意图是否足以替代题面缺失的限定，并决定历史C能否继续用于单选计分。",
+  "competingAnswers": [
+    {
+      "role": "source",
+      "answer": "C",
+      "rationale": "输入快照保留历史答案C。按基础计算机考试常见的操作系统归属分类，FAT16与FAT32通常归入DOS或Windows家族，NTFS归入Windows，ext3归入Linux ext家族，因此C明显符合传统命题意图；但历史字母和惯常意图本身不能补写题干未出现的“原生”“典型”或“ext家族”限定。"
+    },
+    {
+      "role": "author",
+      "answer": null,
+      "rationale": "作者依据Linux VFS、上游FAT配置和源码以及NTFS3文档，区分磁盘格式家族归属与Linux支持集合。ext3在原生或典型归属口径下命中C；FAT16、FAT32和NTFS在Linux可挂载或可读写口径下也有直接驱动依据，故作者认为单选谓词不完整并暂停计分。"
+    },
+    {
+      "role": "reviewer",
+      "answer": "C",
+      "rationale": "复核者在未读取作者分析时独立选择C并给出high置信度，理由是ext3属于Linux原生扩展文件系统系列，而FAT16、FAT32和NTFS的原生归属分别在DOS或Windows体系；复核者同时承认Linux能挂载某格式不等于该格式原生归属于Linux，但该理由实际依赖题面采用原生归属口径。"
+    }
+  ],
+  "decision": {
+    "status": "ambiguous",
+    "originalAnswer": "C",
+    "finalAnswer": null,
+    "gradingAnswer": null,
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    },
+    "rationale": "裁决为ambiguous。q030-evidence-02与06足以确认ext3是ext2加入日志能力后的ext家族磁盘格式，并处于典型Linux文件系统语境；按“原生、典型或家族归属”判断时，C是唯一命中项。q030-evidence-07与08也确认NTFS和FAT32的Windows语境，因而盲答C准确复现了传统考试意图。但题面只写“是Linux的文件系统”，没有出现“原生”“典型”“默认”“ext家族”或“可挂载”等判定限定，所有格不能单独证明必须采用家族归属而不是系统支持关系。q030-evidence-01说明VFS允许不同文件系统实现共存；q030-evidence-05直接给出Linux的NTFS3读写驱动和ntfs3挂载类型；q030-evidence-04、10、11、12共同闭合MSDOS_FS与VFAT_FS到公共FAT_FS、再由fat_bits识别FAT16与FAT32的实现链。因此若“Linux的”按Linux能够识别、挂载或访问来理解，A、B、C、D均有成立路径；若按原生或典型归属理解，才只有C。盲答的high置信度说明惯常意图明显，却不能从原题文本排除另一条有直接实现证据的合理语义，第三方也不能替命题者静默补限定。历史C仅保留为来源审计，不构成答案纠错；finalAnswer与gradingAnswer均为null，correction.required为false。要在保留四个选项时唯一得到C，可改写为：“下列哪一种属于ext（extended filesystem）系列文件系统？”该谓词直接限定格式家族，FAT16、NTFS和FAT32即使可由Linux挂载也不属于ext系列。"
+  },
+  "adjudicationGates": {
+    "agentIdentitySeparated": true,
+    "evidenceSufficient": true,
+    "questionHasUniqueAnswer": false,
+    "correctionAuditComplete": true
+  },
+  "resolvedAt": "2026-07-15T09:00:17.2586781+08:00"
+}

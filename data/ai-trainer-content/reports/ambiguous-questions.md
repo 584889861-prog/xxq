@@ -66,6 +66,62 @@
 - 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
 - 三角色：author:codex-q026-20260714 / reviewer:codex-q026-20260714 / adjudicator:codex-q026-independent-20260714
 
+## 第 27 题
+
+- 题目：强化学习对于一个已知的模型，具有多种求解方式，以下选项不属于其求解方式 （ ）。
+- 原题记录答案：D
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:codex-q027-20260714 / reviewer:codex-q027-strict-blind-20260714 / adjudicator:codex-q027-third-party-20260714
+
+## 第 30 题
+
+- 题目：下列选项中，（ ）是 Linux 的文件系统。
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:codex-q030-20260714 / reviewer:q030-final-strict-blind / adjudicator:q030-independent-third-party-20260715
+
+## 第 32 题
+
+- 题目：对一台计算机来说（ ）的档次就基本上决定了整个计算机的档次。
+- 原题记录答案：D
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:codex-q032-20260714 / reviewer:q032-strict-blind / adjudicator:codex-q032-third-party-20260714
+
+## 第 34 题
+
+- 题目：如果想要进入 BIOS 设置，应立刻按下（ ）键。
+- 原题记录答案：A
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q034-bios-entry-audit-20260715 / reviewer:q034-strict-blind / adjudicator:q034-independent-third-party-20260715
+
+## 第 35 题
+
+- 题目：世界上第一台电子数字计算机诞生于（ ）。
+- 原题记录答案：B
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q035-first-computer-criteria-audit-20260715 / reviewer:q035-strict-blind / adjudicator:q035-electronic-digital-criteria-20260715
+
+## 第 36 题
+
+- 题目：控制器通过一定的（ ）来使计算机有序的工作和协调。
+- 原题记录答案：A
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q036-control-signal-audit-20260715 / reviewer:q036-strict-blind / adjudicator:root/q036-adjudicator
+
+## 第 37 题
+
+- 题目：运算器运算的结果要存储在（ ）中。
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:root/q037-author / reviewer:q037-strict-blind / adjudicator:root/q037-adjudicator
+
 ## 第 39 题
 
 - 题目：计算机在工作的时候会把程序使用频率高的数据和指令放在（ ）里。

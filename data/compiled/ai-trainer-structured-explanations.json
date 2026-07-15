@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "examId": 2026070501,
-  "generatedFromResolvedAt": "2026-07-14T17:13:12.5131257+08:00",
-  "questionCount": 40,
-  "contentAggregateHash": "sha256:983e71c2f7184c3f0237035af094c5c3525ddc1ea691246fb0a92aa4546f23eb",
+  "generatedFromResolvedAt": "2026-07-15T11:09:20.3187320+08:00",
+  "questionCount": 52,
+  "contentAggregateHash": "sha256:002c51171afd1b9a1d625319b6ea513f212b78a5bac76336f7035fa2c6964e55",
   "questions": [
     {
       "questionNumber": 1,
@@ -7509,6 +7509,3573 @@
         "evidenceVerified": true,
         "visualSemanticsVerified": true,
         "reviewedContentHash": "sha256:b39e7bf01d416e6fa1e5f70848670ed5311765d4896ca9bc1cebee19c3263c98"
+      }
+    },
+    {
+      "questionNumber": 27,
+      "inputContentHash": "sha256:351821985f7da5d3775a23ea955a84d4a88f5dc0e17dce912a4157dc91313bd8",
+      "contentHash": "sha256:96c68f4f582afc060bf5ef005af50efe7d165953ee63c83f8c03c99e211d840e",
+      "analysisContentHash": "sha256:f8465f0627a77bbac075b02d70922573cca716aec483fb304bf006241516c2c7",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "强化学习与序列决策",
+        "knowledgePoint": "已知MDP的动态规划求解与无模型Q-learning边界",
+        "secondaryChapter": "值迭代、策略迭代、Q-learning与视觉问答辨析",
+        "difficulty": "困难",
+        "tags": [
+          "强化学习",
+          "马尔可夫决策过程",
+          "有模型学习",
+          "动态规划",
+          "值迭代",
+          "策略迭代",
+          "Q-learning",
+          "无模型学习",
+          "视觉问答",
+          "疑义题"
+        ],
+        "relatedKnowledgePoints": [
+          "MDP四元组S、A、P、R及策略与长期回报",
+          "已知模型意味着求解时可以使用转移概率与奖励规律",
+          "Bellman期望方程与Bellman最优方程",
+          "全期望备份与单样本备份的区别",
+          "值迭代的价值扫掠、收敛与贪心策略提取",
+          "策略迭代的策略评估和策略改进闭环",
+          "广义策略迭代统一价值更新与策略改进",
+          "Q-learning的无模型、异策略和时序差分属性",
+          "算法能在模型已知环境运行与算法显式使用模型的区别",
+          "视觉问答的图像、问题和答案三元输入输出关系",
+          "否定式单选必须同时检查题干范围和所有选项唯一性",
+          "题目若改问强化学习方法，应删除已知模型限定"
+        ],
+        "professionalTerms": [
+          "强化学习",
+          "马尔可夫决策过程（MDP）",
+          "有模型学习与规划",
+          "动态规划（DP）",
+          "Bellman备份",
+          "值迭代",
+          "策略迭代",
+          "无模型强化学习",
+          "Q-learning",
+          "视觉问答（VQA）"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "D",
+        "independentAnswer": null,
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "先按题干限定识别“已知MDP模型”的动态规划求解范围，再区分值迭代、策略迭代、无模型Q-learning和视觉问答，完成否定式单选的唯一性审计。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先拆题干语法。题目不是笼统问“哪项不是人工智能或强化学习”，而是先给出“对于一个已知的模型”这一范围，再问哪项不属于其求解方式；因此必须先定义已知模型意味着什么。",
+          "把已知模型写成有限MDP四元组。状态集合S、动作集合A、转移概率P和奖励R已知时，可以对下一状态和奖励做全期望展开，用Bellman方程计算价值并提取策略，这属于有模型规划或动态规划。",
+          "核对动态规划的教材定义。Sutton与Barto明确写出DP是在给定环境完美MDP模型时计算最优策略的一组算法；南京大学课程也把MDP模型已知概括为动态规划问题，所以题干“已知模型”不是无关修饰语。",
+          "判断A值迭代。值迭代把Bellman最优方程直接变成更新规则，对状态反复做最优备份直到价值收敛，再提取贪心策略；更新显式使用P和R，因此A属于已知模型的典型DP求解。",
+          "判断B策略迭代。策略迭代交替执行策略评估和策略改进，利用已知模型计算当前策略价值，再按动作价值改进策略直到稳定；它同样是已知模型DP方法，因此B不满足“不属于”。",
+          "判断C Q-learning。Watkins与Dayan把Q-learning定义为model-free强化学习；智能体从观测到的(s,a,r,s')样本更新动作价值，不要求预先知道转移概率和期望奖励模型。它当然属于强化学习求解算法，论文也可把其视为异步动态规划，但标准分类不是题干所指的已知模型全期望动态规划。",
+          "保留C的应用边界。已知模型的环境也可以生成样本供Q-learning运行，但“能够在该环境中运行”不等于“使用已知模型求解”；若分类依据是算法是否显式使用P、R，C仍落在无模型分支。",
+          "判断D视觉问答。VQA原论文将任务定义为根据图像和关于图像的自然语言问题产生自然语言答案，它属于视觉与语言的多模态任务，不是计算MDP价值函数或最优策略的算法，所以D无条件满足“不属于”。",
+          "执行否定式单选审计。严格的已知模型口径下，C和D同时满足“不属于”；宽泛的强化学习方法口径下，只有D不属于。题干同时保留限定语又采用单选格式，无法选择唯一口径，因此作者结论是ambiguous，计分答案置空。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "本题要求选择“不属于”。值迭代是经典动态规划方法，把Bellman最优方程变成更新规则，对已知P、R的MDP反复做全期望备份并提取策略，明确属于已知模型求解，因此A不能作为排除项。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "策略迭代在已知MDP模型上交替进行策略评估和策略改进，Sutton与Barto教材及南京大学课程都把它放在动态规划分支，明确属于题干所述求解方式，因此B不能作为排除项。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "partially-correct",
+            "reason": "Q-learning无疑是强化学习和MDP控制算法，若题目宽泛问“不属于强化学习方法”，C应视为属于；但标准Q-learning是model-free，不要求预先知道P、R。严格按当前题干“已知模型求解”分类，C也属于“不属于”，所以它与D形成竞争答案。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "correct",
+            "reason": "视觉问答根据图像和自然语言问题产生答案，是视觉—语言多模态任务，不是已知MDP动态规划，也不是通常意义上的强化学习求解算法。D本身正确，但因C在题干限定下也成立，D不能构成唯一单选答案。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "强化学习",
+            "definition": "智能体通过与环境交互，在延迟奖励下学习使长期累积回报最大化的行为策略的一类序列决策方法。",
+            "mechanism": "智能体在状态s选择动作a，环境返回奖励r和下一状态s'，算法利用模型或交互样本估计价值函数、动作价值函数或直接优化策略。",
+            "boundary": "强化学习是问题与方法的大类，既包括使用已知模型的规划，也包括不要求模型的采样学习；不能把“强化学习方法”自动等同“已知模型求解方法”。",
+            "relatedConcepts": [
+              "智能体",
+              "环境",
+              "奖励",
+              "策略",
+              "长期回报"
+            ]
+          },
+          {
+            "term": "马尔可夫决策过程（MDP）",
+            "definition": "用状态S、动作A、转移规律P和奖励R形式化序列决策的数学模型，满足给定当前状态和动作后未来与更早历史条件独立的马尔可夫性。",
+            "mechanism": "动作决定环境依据P转移到下一状态并依据R产生奖励，策略规定各状态如何选动作，目标是最大化折扣或长期累计回报。",
+            "boundary": "知道状态和动作名称并不等于模型已知；题干的已知模型通常还要求能够获得或使用转移概率与奖励规律。",
+            "relatedConcepts": [
+              "状态空间",
+              "动作空间",
+              "转移概率",
+              "奖励函数",
+              "马尔可夫性"
+            ]
+          },
+          {
+            "term": "有模型学习与规划",
+            "definition": "算法显式拥有、学习或使用环境转移和奖励模型，并据此预测动作后果和规划策略。",
+            "mechanism": "在模型完全已知时，算法可对所有下一状态和奖励按概率求和，执行Bellman期望或最优备份；模型若由数据学习，也可用于模拟或搜索。",
+            "boundary": "有模型不等于算法必须一次闭式算出答案，也不等于环境本身有代码接口；判断关键是求解更新是否显式利用模型P、R。",
+            "relatedConcepts": [
+              "动态规划",
+              "规划",
+              "世界模型",
+              "全期望备份"
+            ]
+          },
+          {
+            "term": "动态规划（DP）",
+            "definition": "在MDP模型已知时，通过价值函数和Bellman递推分解序列决策问题、计算最优策略的一组算法。",
+            "mechanism": "DP对状态执行备份，将即时奖励与后继状态价值的期望组合起来；反复更新后得到策略价值或最优价值，再据此选择动作。",
+            "boundary": "经典DP依赖完美模型和全状态备份；Q-learning虽可从数学上视为异步或采样式DP，但标准学习分类仍是model-free，因为它不预先使用完整P、R。",
+            "relatedConcepts": [
+              "Bellman方程",
+              "值迭代",
+              "策略迭代",
+              "备份"
+            ]
+          },
+          {
+            "term": "Bellman备份",
+            "definition": "用即时奖励和后继状态的折扣价值更新当前状态价值或动作价值的递推操作。",
+            "mechanism": "有模型备份对P给出的全部可能后继求期望；样本备份只用一次实际或模拟转移，二者在期望上可关联但数据需求不同。",
+            "boundary": "出现Bellman形式并不能单独证明算法有模型；Q-learning更新也含Bellman最优目标，但采用样本r、s'而非显式全概率求和。",
+            "relatedConcepts": [
+              "期望备份",
+              "样本备份",
+              "折扣因子",
+              "自举"
+            ]
+          },
+          {
+            "term": "值迭代",
+            "definition": "把Bellman最优方程直接作为更新规则，反复更新状态价值直到收敛，再从最优价值提取策略的动态规划算法。",
+            "mechanism": "每次对状态的所有动作和可能后继计算期望回报并取最大值；多轮扫掠使价值信息在状态空间传播。",
+            "boundary": "值迭代不是简单把数值循环相加；其标准全备份需要已知P和R，若只从单步样本更新则进入采样学习范畴。",
+            "relatedConcepts": [
+              "最优价值函数",
+              "贪心策略",
+              "Bellman最优方程",
+              "状态扫掠"
+            ]
+          },
+          {
+            "term": "策略迭代",
+            "definition": "交替执行策略评估与策略改进，直到策略不再变化的动态规划算法。",
+            "mechanism": "先用已知模型计算当前策略的价值，再对每个状态选择能提高动作价值的动作；评估与改进形成闭环并逐步到达最优策略。",
+            "boundary": "策略迭代与策略梯度不是同一算法；前者在经典表格MDP中显式评估价值并利用模型，后者通常直接优化参数化策略。",
+            "relatedConcepts": [
+              "策略评估",
+              "策略改进",
+              "策略稳定",
+              "广义策略迭代"
+            ]
+          },
+          {
+            "term": "无模型强化学习",
+            "definition": "不要求预先得到环境转移概率和奖励模型，而从真实或模拟交互样本直接学习价值函数或策略的方法。",
+            "mechanism": "算法观察(s,a,r,s')序列，用蒙特卡罗回报、时序差分误差或策略梯度更新估计，不先构建完整P、R表再规划。",
+            "boundary": "model-free不是“环境没有规律”，也不是“算法不能在模型已知的环境运行”；它描述算法更新时不显式依赖该模型。",
+            "relatedConcepts": [
+              "采样",
+              "蒙特卡罗",
+              "时序差分",
+              "探索与利用"
+            ]
+          },
+          {
+            "term": "Q-learning",
+            "definition": "一种无模型、异策略的时序差分控制算法，通过估计最优动作价值Q*构造贪心策略。",
+            "mechanism": "执行动作后观察r和s'，用r加γ乘下一状态最大Q值作为目标修正Q(s,a)；行为策略可探索，而更新目标对应贪心目标策略。",
+            "boundary": "Q-learning是强化学习方法，不能因其不属于已知模型DP口径就说它不是求解MDP的算法；本题争议只在限定范围，不在C的强化学习身份。",
+            "relatedConcepts": [
+              "动作价值",
+              "异策略",
+              "TD误差",
+              "ε-贪心"
+            ]
+          },
+          {
+            "term": "视觉问答（VQA）",
+            "definition": "输入图像和关于图像的自然语言问题，输出自然语言答案的视觉—语言多模态任务。",
+            "mechanism": "系统提取图像内容与问题语义，进行跨模态对齐和推理，再生成开放式答案或从候选答案中选择。",
+            "boundary": "VQA可以在某些系统中与强化学习结合优化，但任务本身不是值迭代、策略迭代或Q-learning这样的MDP求解算法。",
+            "relatedConcepts": [
+              "计算机视觉",
+              "自然语言处理",
+              "多模态融合",
+              "图像理解"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "MDP四元组S、A、P、R及策略与长期回报",
+          "已知模型意味着求解时可以使用转移概率与奖励规律",
+          "Bellman期望方程与Bellman最优方程",
+          "全期望备份与单样本备份的区别",
+          "值迭代的价值扫掠、收敛与贪心策略提取",
+          "策略迭代的策略评估和策略改进闭环",
+          "广义策略迭代统一价值更新与策略改进",
+          "Q-learning的无模型、异策略和时序差分属性",
+          "算法能在模型已知环境运行与算法显式使用模型的区别",
+          "视觉问答的图像、问题和答案三元输入输出关系",
+          "否定式单选必须同时检查题干范围和所有选项唯一性",
+          "题目若改问强化学习方法，应删除已知模型限定"
+        ],
+        "commonMistakes": [
+          "只看到D与强化学习最不相关就立即选择D，忽略题干已经用“已知模型”收窄了分类范围。",
+          "把Q-learning不是有模型方法误写成Q-learning不是强化学习；C仍是标准强化学习控制算法。",
+          "因为Q-learning论文提到异步动态规划，就把它等同经典已知模型DP；数学备份关系不改变其model-free数据需求。",
+          "认为环境模型已知时运行Q-learning就会自动变成有模型算法；是否有模型取决于更新是否显式使用P、R，而不是外部信息是否客观存在。",
+          "把值迭代中的max操作与Q-learning中的max操作视为同一算法；前者通常对全部后继求期望，后者用观测样本更新。",
+          "把策略迭代误认成策略梯度；策略评估—改进的经典DP闭环与参数化策略的梯度优化不同。",
+          "把视觉问答理解成所有带问答的智能体任务；VQA专指对图像内容提出自然语言问题并生成答案。",
+          "发现C也可选后直接把原答案从D改为C；D仍然稳定成立，正确处理是判疑义并暂停计分。",
+          "为了保留原答案而默默删掉题干的“已知模型”；应显式重写题干并重新锁定输入，而不能在解析中偷换题面。"
+        ],
+        "memoryAid": "先看算法用什么信息：已知P、R并全期望备份，是DP，典型为值迭代和策略迭代；只靠(s,a,r,s')样本更新，是model-free，典型为Q-learning；输入图像和问题再输出答案，是VQA。口诀：“已知模型走DP，交互样本学Q，看图回答是VQA。”"
+      },
+      "evidence": [
+        {
+          "sourceType": "authoritative-textbook-official-university-mirror",
+          "title": "Reinforcement Learning: An Introduction, Second Edition in Progress",
+          "locator": "第 103 页（Chapter 4: Dynamic Programming）",
+          "supportedClaim": "经典动态规划在给定完美MDP模型时计算最优策略。；题干的已知模型限定与动态规划分类直接相关。；A和B所在的DP分支与C的model-free分支存在方法边界。",
+          "sourceUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf"
+        },
+        {
+          "sourceType": "authoritative-textbook-official-university-mirror",
+          "title": "Reinforcement Learning: An Introduction, Second Edition in Progress",
+          "locator": "第 110 页（4.3 Policy Iteration）",
+          "supportedClaim": "策略迭代反复计算当前策略价值并进一步改进策略。；B策略迭代属于已知模型动态规划方法。；B不满足题目要求选择的“不属于”。",
+          "sourceUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf"
+        },
+        {
+          "sourceType": "authoritative-textbook-official-university-mirror",
+          "title": "Reinforcement Learning: An Introduction, Second Edition in Progress",
+          "locator": "第 112 页（4.4 Value Iteration）",
+          "supportedClaim": "值迭代由状态备份构成并属于动态规划。；A值迭代属于题干已知模型求解范围。；A不满足“不属于”的选择要求。",
+          "sourceUrl": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf"
+        },
+        {
+          "sourceType": "peer-reviewed-primary-research-paper",
+          "title": "Q-learning",
+          "locator": "第 1 页（1. Introduction）",
+          "supportedClaim": "Q-learning是无模型强化学习。；Q-learning仍与动态规划有数学关系。；C在宽泛强化学习方法口径下属于，在严格已知模型DP口径下不属于。",
+          "sourceUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf"
+        },
+        {
+          "sourceType": "peer-reviewed-primary-research-paper",
+          "title": "Q-learning",
+          "locator": "第 1 页（1. Introduction: experience without a domain map）",
+          "supportedClaim": "Q-learning通过经历动作后果学习。；Q-learning不要求先构建领域模型。；C的更新依赖交互样本而非已知模型全期望。",
+          "sourceUrl": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf"
+        },
+        {
+          "sourceType": "peer-reviewed-primary-research-paper",
+          "title": "VQA: Visual Question Answering",
+          "locator": "第 1 页（Abstract）",
+          "supportedClaim": "VQA输入图像和关于图像的自然语言问题。；VQA输出自然语言答案。；D描述视觉语言任务而非已知MDP求解方式。",
+          "sourceUrl": "https://arxiv.org/pdf/1505.00468"
+        },
+        {
+          "sourceType": "official-university-courseware",
+          "title": "人工智能导论：强化学习",
+          "locator": "第 39 页（马尔可夫决策过程：有模型学习）",
+          "supportedClaim": "有模型学习假设MDP的S、A、P、R已知。；题干“已知的模型”应包含转移和奖励信息。；只从样本学习而不使用P、R的标准Q-learning不属于这一严格口径。",
+          "sourceUrl": "https://www.lamda.nju.edu.cn/guolz/IntroAI/fall2025/slides/lec5.pdf"
+        },
+        {
+          "sourceType": "official-university-courseware",
+          "title": "人工智能导论：强化学习",
+          "locator": "第 84 页（价值迭代 vs. 策略迭代）",
+          "supportedClaim": "值迭代与策略迭代都属于动态规划寻优。；A和B稳定属于已知模型求解范围。；当前单选争议只集中在C与D。",
+          "sourceUrl": "https://www.lamda.nju.edu.cn/guolz/IntroAI/fall2025/slides/lec5.pdf"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q027-teaching.webp",
+        "assetSha256": "sha256:8df2719d3b741f0d84fb812bae622f4e5e3e0e3de6f0b251e8828f630c61843e",
+        "conceptBindings": [
+          "已知MDP模型",
+          "值迭代的全状态最优备份",
+          "策略迭代的评估—改进闭环",
+          "Q-learning的无模型采样更新",
+          "视觉问答任务边界",
+          "C与D双重不属于",
+          "三路记忆"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q027-20260714",
+        "reviewerAgent": "reviewer:codex-q027-strict-blind-20260714",
+        "adjudicatorAgent": "adjudicator:codex-q027-third-party-20260714",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:f8465f0627a77bbac075b02d70922573cca716aec483fb304bf006241516c2c7"
+      }
+    },
+    {
+      "questionNumber": 28,
+      "inputContentHash": "sha256:7aed4a1f67d34e9851bd65a2ede6eedfb5071de651aee947b48c9ac253406c54",
+      "contentHash": "sha256:6730a4f437867853da1f1c1894e78b386820b15f02910815a36b310720d6de86",
+      "analysisContentHash": "sha256:b834a758783c3580ee7d476ca2318b0afd4f6f2ffdfafa6ec6334e5f59e7a90b",
+      "gradingEligible": true,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "计算机故障的时间行为分类",
+        "secondaryChapter": "永久性、间歇性与瞬时性故障",
+        "difficulty": "中等",
+        "tags": [
+          "人工智能训练师初赛",
+          "计算机故障",
+          "容错计算",
+          "永久性故障",
+          "间歇性故障",
+          "瞬时性故障",
+          "软件故障"
+        ],
+        "relatedKnowledgePoints": [
+          "故障是原因、错误是内部状态、失效是外部服务偏离",
+          "故障可按持续时间、来源、范围和确定性等多个正交维度分类",
+          "永久性故障不干预就持续，恢复通常依赖维修、替换或隔离",
+          "间歇性故障在活动态与休眠态之间反复切换",
+          "瞬时性故障持续时间有限，可由临时部件异常或外部干扰触发",
+          "一次短暂异常与会复现的间歇性故障需要通过时间序列监测区分",
+          "软件故障属于设计或来源维度，不等同某一种时间行为",
+          "瞬时故障可能引发软错误，但软错误不等于软件错误",
+          "重试成功有利于恢复，却不足以单独完成故障分类",
+          "ECC、校验、冗余和回滚可阻止错误传播为服务失效"
+        ],
+        "professionalTerms": [
+          "故障、错误与失效",
+          "永久性故障",
+          "间歇性故障",
+          "瞬时性故障",
+          "软件故障",
+          "故障活动态与休眠态",
+          "重试与恢复",
+          "软错误"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "C",
+        "independentAnswer": "C",
+        "gradingAnswer": "C",
+        "status": "confirmed",
+        "reason": "作者与独立复核结论一致，确认原答案。"
+      },
+      "explanation": {
+        "examPoint": "根据故障随时间的持续方式区分永久性、间歇性和瞬时性，并识别软件故障属于来源或设计缺陷维度；抓住“短暂后消失”和“是否反复”两个判别轴。",
+        "coreConclusion": "最终答案为 C。作者与独立复核结论一致，确认原答案。",
+        "reasoningSteps": [
+          "先读题干的限定词而不是先看选项。“短暂故障”说明题目在问故障持续时间；“偶然原因”在这里指临时部件异常或外部干扰，不是要求计算一个统计概率。",
+          "把选项按分类维度拆开。A永久性、B间歇性、C瞬时性都在描述时间行为；D软件故障描述缺陷位于程序、过程或数据定义，属于来源或设计维度，先排除D。",
+          "核对瞬时性故障的定义。JPL报告明确把它描述为持续时间有限、由临时部件异常或外部干扰引起；诱因消退后，受影响部件可以恢复正常而不必发生永久物理损坏。这与题干“偶然原因引起的短暂故障”正面吻合。",
+          "再检查B为什么不是近义答案。间歇性故障的底层问题仍可能存在，只是在故障活动与故障休眠状态间切换；表面上会出现、消失、再出现，识别信号是同一问题反复复现，而不仅是某次持续时间很短。",
+          "检查A。永久性故障由不可逆部件失效或稳定缺陷造成，出现后会持续，通常要修复、替换或隔离故障部件才能恢复；它与“短暂后消失”方向相反。",
+          "检查D。软件故障是程序步骤、处理过程或数据定义中的缺陷，可能长期潜伏，在特定输入下被激活，并造成一次或多次错误；它可以呈现不同的激活规律，不能用“软件”一词回答本题的时间表现。",
+          "补上真实诊断边界。一次短暂异常结束时，工程师尚不能凭未来信息立即断定它永不复现；若后续同一故障在活动和休眠间反复，则应改判间歇性。考试题给的是定义性描述，不是在线诊断的首发时刻。",
+          "做唯一性核对：A要求持续不退，B要求消失后再现，D回答来源；只有C同时满足临时原因、有限持续和随后恢复，故确认原答案C。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "永久性故障出现后持续存在，通常需要修复、更换或隔离故障部件；它对应时间轴上一直延伸的故障区间，与题干“偶然原因引起的短暂故障”相反。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "间歇性故障会在活动和休眠间循环，同一问题表现为出现、消失、再出现。某个活动片段也可能很短，但核心判据是复现；题干只给出偶发短暂并未给出反复，因此不能选B。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "correct",
+            "reason": "瞬时性故障由临时部件异常或外部干扰引起，持续时间有限，诱因消失后系统可恢复正常；这与“偶然原因引起的短暂故障”完全一致。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "软件故障是程序步骤、过程或数据定义中的缺陷，描述故障来源而不是固定时间表现。软件缺陷可能潜伏或按条件反复激活，不能仅凭“短暂”归为D。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "故障、错误与失效",
+            "definition": "故障是导致系统内部状态偏离的原因；错误是系统内部状态中不正确的部分；失效是交付给用户的服务偏离正确服务的外部事件。",
+            "mechanism": "故障被特定输入、状态或环境条件激活后产生错误；错误若传播到服务接口且没有被检测、屏蔽或恢复，就表现为可观察的失效。",
+            "boundary": "三者不是同义词。一个故障可以长期潜伏而尚未产生错误，一个错误也可能被纠错码或冗余机制屏蔽而不形成失效；题目口语中的“故障表现”应结合这一因果链理解。",
+            "relatedConcepts": [
+              "fault",
+              "error",
+              "failure",
+              "故障激活",
+              "错误传播",
+              "服务偏离"
+            ]
+          },
+          {
+            "term": "永久性故障",
+            "definition": "永久性故障是出现后持续存在的故障，其原因不会自行消失，通常来自不可逆的部件失效、稳定损坏或持续性缺陷。",
+            "mechanism": "故障部件持续把系统推入错误状态；重复执行同一操作通常仍会遇到问题，需要修复、更换、隔离或重构故障资源才能恢复可靠运行。",
+            "boundary": "“永久”不是说永远无法处理，而是说在没有维修或替换等外部干预时不会自行恢复。短时重启后表面正常也不能自动证明底层永久故障已消失。",
+            "relatedConcepts": [
+              "不可逆失效",
+              "稳定故障",
+              "维修",
+              "替换",
+              "故障隔离"
+            ]
+          },
+          {
+            "term": "间歇性故障",
+            "definition": "间歇性故障是同一底层故障在活动和休眠状态间切换，导致异常出现、消失并再次出现的时间行为。",
+            "mechanism": "边缘参数、接触不良、老化、热敏感、时序裕量不足或特定状态组合可使故障时而被激活、时而暂不影响输出，因此形成多个分离的故障脉冲。",
+            "boundary": "一次短暂异常不能单凭长度就证明是间歇性；必须观察到同一问题复现或有证据表明底层缺陷仍在。间歇性故障在休眠期看似正常，但不等于故障已被清除。",
+            "relatedConcepts": [
+              "故障活动",
+              "故障休眠",
+              "复现",
+              "边缘参数",
+              "接触不良",
+              "时序裕量"
+            ]
+          },
+          {
+            "term": "瞬时性故障",
+            "definition": "瞬时性故障是持续时间有限、在临时诱因消退后自行消失的故障，常对应英文transient fault，也可称瞬态故障。",
+            "mechanism": "短时电源扰动、电磁干扰、辐射粒子导致的位翻转或临时部件异常可在有限时间内改变电路或状态；扰动结束后，硬件本体通常仍可继续使用。",
+            "boundary": "“瞬时”不等于持续时间为零，也不保证没有后果；它仍可能损坏数据、触发错误或造成服务失效。若同一底层问题反复激活，应转向间歇性诊断。",
+            "relatedConcepts": [
+              "transient fault",
+              "瞬态故障",
+              "外部干扰",
+              "电源抖动",
+              "电磁干扰",
+              "位翻转"
+            ]
+          },
+          {
+            "term": "软件故障",
+            "definition": "软件故障是软件规格、程序步骤、处理过程或数据定义中的缺陷，常被称为bug；缺陷在被执行到相关路径时才可能产生错误。",
+            "mechanism": "特定输入、状态或调用顺序触发错误代码路径，内部状态偏离预期，并可能传播为崩溃、错误结果、遗漏响应或时序异常。修复通常需要修改软件或规格。",
+            "boundary": "软件故障回答缺陷来自哪里，不规定它在时间上一定永久、间歇或瞬时。代码缺陷可以长期潜伏、按输入反复激活，也可能只在一次特殊组合下显现；因此D与A至C不是同一分类轴。",
+            "relatedConcepts": [
+              "设计故障",
+              "程序缺陷",
+              "bug",
+              "触发条件",
+              "潜伏故障",
+              "补丁"
+            ]
+          },
+          {
+            "term": "故障活动态与休眠态",
+            "definition": "活动态表示故障当前能够诱发错误，休眠态表示底层故障仍存在但当前条件下暂未影响系统输出。",
+            "mechanism": "间歇性故障可从活动态转入休眠态，再因温度、电压、振动、时序或状态变化回到活动态；监测到这种重复切换是区分间歇性与一次瞬时性的关键。",
+            "boundary": "休眠态不是正常无故障态。瞬时故障消失后可回到无故障状态，而间歇性故障休眠时仍保留再次激活的底层原因；图上应使用循环箭头而不是一次性返回箭头。",
+            "relatedConcepts": [
+              "active state",
+              "benign state",
+              "状态转换",
+              "复现监测",
+              "故障诊断"
+            ]
+          },
+          {
+            "term": "重试与恢复",
+            "definition": "重试是在恢复到可用初始状态后，用同一资源重新执行操作；恢复是把系统从错误或失效状态带回可接受服务状态的一组机制。",
+            "mechanism": "若瞬时诱因已经消退，重试可能成功；永久性故障下同资源重试通常继续失败；间歇性故障可能暂时重试成功，却因后续复现再次失败。",
+            "boundary": "一次重试成功只能说明当前错误已消失，不能单独证明底层故障是瞬时性。诊断还要结合复现次数、时间间隔、日志、环境状态和部件测试。",
+            "relatedConcepts": [
+              "retry",
+              "rollback",
+              "restart",
+              "错误恢复",
+              "在线诊断",
+              "日志监测"
+            ]
+          },
+          {
+            "term": "软错误",
+            "definition": "软错误通常指未造成永久硬件损伤、可通过重写状态或重新执行消除的错误现象，常由瞬时硬件故障触发。",
+            "mechanism": "辐射粒子或电气噪声可临时翻转存储位，硬件单元没有物理损坏，但数据状态已经错误；纠错码、校验、刷新或重算可恢复正确状态。",
+            "boundary": "软错误不是软件错误。前者的“软”强调非永久物理损伤，后者的“软件”强调缺陷来源于程序；中文语境中两者最容易因字面相近而混淆。",
+            "relatedConcepts": [
+              "soft error",
+              "单粒子翻转",
+              "ECC",
+              "校验",
+              "状态恢复"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "故障是原因、错误是内部状态、失效是外部服务偏离",
+          "故障可按持续时间、来源、范围和确定性等多个正交维度分类",
+          "永久性故障不干预就持续，恢复通常依赖维修、替换或隔离",
+          "间歇性故障在活动态与休眠态之间反复切换",
+          "瞬时性故障持续时间有限，可由临时部件异常或外部干扰触发",
+          "一次短暂异常与会复现的间歇性故障需要通过时间序列监测区分",
+          "软件故障属于设计或来源维度，不等同某一种时间行为",
+          "瞬时故障可能引发软错误，但软错误不等于软件错误",
+          "重试成功有利于恢复，却不足以单独完成故障分类",
+          "ECC、校验、冗余和回滚可阻止错误传播为服务失效"
+        ],
+        "commonMistakes": [
+          "看到“偶然”就选间歇性。偶然描述诱因或一次发生，间歇性的决定性特征是同一故障消失后还会再出现。",
+          "只看单个故障片段很短就断定B或C。工程诊断必须观察后续是否复现；定义题则根据题干是否写出反复来判。",
+          "把“瞬时”理解成持续时间为零或完全无影响。瞬时故障有有限持续时间，仍可能产生错误、破坏数据甚至造成一次服务失效。",
+          "认为永久性故障永远不可修。永久指不经干预不会自行消失，维修、更换或隔离后系统仍可恢复。",
+          "把软件故障当成与永久、间歇、瞬时互斥的第四种时间类型。D回答来源；同一个软件缺陷还可以按激活时间表现继续描述。",
+          "混淆软错误和软件错误。软错误通常由瞬时硬件扰动造成且无永久物理损伤，软件错误来自程序或规格缺陷。",
+          "把重启或重试成功当成瞬时故障的充分证明。间歇性故障进入休眠态时也可能暂时恢复，仍需日志和复现监测。",
+          "忽略题目措辞略显宽泛。“偶然原因”应结合“短暂故障”解释为临时诱因；更严谨题干应补充诱因消退后恢复且不反复。"
+        ],
+        "memoryAid": "记“一短、一复、一长、一来源”：短暂后自退选C瞬时；消失又再来选B间歇；一直不退选A永久；程序步骤或数据定义缺陷选D软件。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-government-repository-research-report",
+          "title": "Optimal Design and Use of Retry in Fault Tolerant Real-Time Computer Systems",
+          "locator": "第 3 页（1. Introduction）",
+          "supportedClaim": "瞬时故障在一定时间后消失。；间歇性故障在活动与非活动间循环。；永久性故障持续存在。；A、B、C属于时间行为分类。",
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/19850020331/downloads/19850020331.pdf"
+        },
+        {
+          "sourceType": "official-government-repository-research-report",
+          "title": "Optimal Design and Use of Retry in Fault Tolerant Real-Time Computer Systems",
+          "locator": "第 6 页（2. Basic Model of Faults）",
+          "supportedClaim": "间歇性故障的关键是同一故障重新出现。；间歇性故障需要活动态和休眠态的循环模型。；一个短暂片段不能单独证明故障是间歇性的。",
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/19850020331/downloads/19850020331.pdf"
+        },
+        {
+          "sourceType": "official-government-technical-report",
+          "title": "Fault-Tolerant Computer Study: Final Report",
+          "locator": "第 30 页（2.1.2 Classes of Physical Faults）",
+          "supportedClaim": "瞬时性故障持续时间有限。；瞬时性故障可由临时部件异常引起。；瞬时性故障可由外部干扰引起。；C项与题干两个核心限定同时吻合。",
+          "sourceUrl": "https://ntrs.nasa.gov/api/citations/19810010149/downloads/19810010149.pdf"
+        },
+        {
+          "sourceType": "official-ffrdc-technical-report",
+          "title": "Architecture Fault Modeling and Analysis with the Error Model Annex, Version 2",
+          "locator": "第 20 页（1.4 Terms and Concepts）",
+          "supportedClaim": "软件故障可以是程序中的错误步骤、过程或数据定义。；D项描述缺陷来源或设计维度。；软件故障与A、B、C的时间表现不是同一分类轴。",
+          "sourceUrl": "https://insights.sei.cmu.edu/documents/1264/2016_005_001_464390.pdf"
+        },
+        {
+          "sourceType": "official-university-lecture-note",
+          "title": "CS 865 Lecture 8: Fault Tolerance",
+          "locator": "Types of Faults",
+          "supportedClaim": "基础课程把瞬时故障概括为一次出现后消失。；基础课程把间歇性故障概括为出现、消失并再现。；解析应把一次短脉冲和重复脉冲画成不同时间波形。",
+          "sourceUrl": "https://csis.pace.edu/~marchese/CS865/Lectures/Chap8/New8/Chapter8.html"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q028-teaching.webp",
+        "assetSha256": "sha256:c348bed8b6cc14f62d9070b1acba725f491f444ae22a7d6ea0da9b70555c5b0c",
+        "conceptBindings": [
+          "故障、错误与失效因果链",
+          "永久性、间歇性、瞬时性三条时间波形",
+          "三类状态转换",
+          "瞬时故障的临时诱因",
+          "A至D选项区别",
+          "首次观察的诊断边界",
+          "一短一复一长一来源记忆法"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q028-20260714",
+        "reviewerAgent": "reviewer:codex-q028-strict-blind",
+        "adjudicatorAgent": null,
+        "verdict": "approved",
+        "answerConsistent": true,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:b834a758783c3580ee7d476ca2318b0afd4f6f2ffdfafa6ec6334e5f59e7a90b"
+      }
+    },
+    {
+      "questionNumber": 29,
+      "inputContentHash": "sha256:e0a3bd08e0e4a253e841f3dd95a9ef9351ddd571f7a3056ea04c06e2c5e81227",
+      "contentHash": "sha256:ac5dfe28f0c4099480de7504c6a3c76581af0e05c743c06c46ec949cecbb8edc",
+      "analysisContentHash": "sha256:a14d5664b426c24d05441e1e57c93f173b76fdae389e9d46d6001151b29aad87",
+      "gradingEligible": true,
+      "classification": {
+        "chapter": "Linux系统基础",
+        "knowledgePoint": "Linux文件系统目录与命令定位",
+        "secondaryChapter": "FHS目录职责、PATH查找与merged-/usr兼容",
+        "difficulty": "中等",
+        "tags": [
+          "Linux",
+          "文件系统层次标准",
+          "/bin",
+          "/usr/bin",
+          "PATH",
+          "Bash命令查找",
+          "merged-/usr",
+          "符号链接",
+          "临时目录",
+          "家目录"
+        ],
+        "relatedKnowledgePoints": [
+          "FHS把/bin定义为所有用户可用的基本命令目录",
+          "传统布局中/usr/bin是系统可执行命令的主要目录",
+          "现代merged-/usr可让/bin符号链接到/usr/bin",
+          "/bin/name与/usr/bin/name在merged系统上可解析到同一目标",
+          "Bash先检查函数和内建，再按PATH搜索外部命令",
+          "PATH条目与顺序依系统和会话配置变化",
+          "/tmp用于临时文件且内容不保证长期保留",
+          "/root是root账户家目录而根目录是/",
+          "/home通常承载普通用户家目录",
+          "目录中偶然存在可执行文件不等于该目录具有标准命令职责",
+          "不可信可写目录位于PATH前部可能造成命令劫持"
+        ],
+        "professionalTerms": [
+          "文件系统层次标准",
+          "根目录与绝对路径",
+          "/bin",
+          "/usr/bin",
+          "PATH",
+          "Shell内建命令与外部命令",
+          "符号链接",
+          "merged-/usr",
+          "/tmp",
+          "家目录"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "B",
+        "independentAnswer": "B",
+        "gradingAnswer": "B",
+        "status": "confirmed",
+        "reason": "作者与独立复核结论一致，确认原答案。"
+      },
+      "explanation": {
+        "examPoint": "识别Linux根目录下/bin、/tmp、/root和/home的规范职责，理解命令文件如何经Shell的PATH搜索被找到，并能解释现代merged-/usr下/bin到/usr/bin的兼容符号链接为什么不改变本题答案。",
+        "coreConclusion": "最终答案为 B。作者与独立复核结论一致，确认原答案。",
+        "reasoningSteps": [
+          "先还原选项含义。题目把tmp、bin、root、home作为同一层级的目录名并列，在Linux基础题语境中分别指根目录下的/tmp、/bin、/root和/home；不能把root选项误读成整棵文件系统的根目录/。",
+          "核对传统FHS职责。/bin用于所有用户都可能使用、且在传统分离布局中启动或修复阶段需要的基本命令，FHS列出的cat、cp、ls、mv、sh等正是题干所说的常用命令实例，因此B直接命中考点。",
+          "补充/usr/bin边界。FHS把/usr/bin称为系统可执行命令的主要目录，多数非启动必需的用户命令放在那里；所以专业表述应是/bin存基本命令、/usr/bin存多数用户命令，而不是声称Linux所有常用命令只存在/bin。",
+          "逐项核对其余目录。/tmp用于生命周期不受保证的临时文件；/root是root账户推荐的家目录；/home通常承载普通用户各自的家目录。即使管理员或用户偶尔把脚本放入这些目录，也不改变它们的规范职责，不能据偶然存在可执行文件把A、C或D判为命令目录。",
+          "理解实际查找过程。用户输入不含斜杠的外部命令名时，Bash先检查函数和Shell内建；若都不匹配，再按PATH中配置的目录顺序寻找同名可执行文件，找到后执行。PATH的具体条目和顺序依发行版、账户及会话配置而变化。",
+          "处理现代usrmerge。现代发行版可能不再把/bin和/usr/bin作为两个物理目录，实际文件位于/usr/bin，而/bin是指向/usr/bin的符号链接；因此/bin/ls与/usr/bin/ls可以解析到同一目标。usrmerge改变存放结构，不取消/bin这个兼容访问路径。",
+          "回到单选唯一性。B是四项中唯一具有标准命令目录或兼容命令入口语义的选项；A、C、D的规范职责分别是临时文件或家目录。原答案B与FHS、Linux手册、GNU Bash查找机制及Debian现代布局证据一致，应确认而非纠错或暂停计分。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "tmp对应/tmp，FHS规定它供需要临时文件的程序使用，且程序不能假设其中内容会被长期保存。即使/tmp中偶尔出现脚本或可执行文件，也只是临时内容，不是Linux常用系统命令的标准目录。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "correct",
+            "reason": "bin对应/bin。传统FHS把它定义为所有用户可用的基本命令目录，并列出ls、cp、mv、cat、sh等常用命令；现代merged-/usr即使把实际文件放进/usr/bin，/bin仍作为兼容符号链接访问同一命令，因此B正确。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "root对应/root，它通常是root账户的家目录，用于该账户的个人配置和工作文件，不是整棵文件系统的根目录/，也不承担系统常用命令目录职责。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "home对应/home，通常承载普通用户各自的家目录。用户可以自行在家目录创建脚本或bin子目录，但这种个性化内容不能替代/bin或/usr/bin的系统命令目录角色。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "文件系统层次标准",
+            "definition": "Filesystem Hierarchy Standard简称FHS，用统一目录名称和职责帮助类Unix系统的软件、管理员和用户定位命令、配置、库、运行数据与用户数据。",
+            "mechanism": "FHS把根目录下的bin、etc、tmp、usr、var等路径分配给不同类型的数据，并分别规定必需内容、可选内容和兼容边界，从而减少软件对任意安装位置的猜测。",
+            "boundary": "FHS 3.0描述传统目录职责，但发行版可以通过符号链接或merged-/usr实现兼容布局；规范职责与某台机器上的物理存放位置不能机械画等号。",
+            "relatedConcepts": [
+              "根目录",
+              "目录职责",
+              "可移植性",
+              "发行版"
+            ]
+          },
+          {
+            "term": "根目录与绝对路径",
+            "definition": "根目录/是Linux目录树的起点；以斜杠开头的/bin、/tmp、/root和/home都是从根目录出发的绝对路径。",
+            "mechanism": "路径解析从/逐级寻找目录项，/bin表示根目录中的bin入口，而当前目录下名为bin的相对路径可能指向完全不同的位置。",
+            "boundary": "/root是一个具体目录，通常作为root账户的家目录；它不等于根目录/。题目选项省略前导斜杠是基础题的简写，解析时要恢复为同层绝对路径。",
+            "relatedConcepts": [
+              "绝对路径",
+              "相对路径",
+              "路径解析",
+              "root账户"
+            ]
+          },
+          {
+            "term": "/bin",
+            "definition": "在传统FHS语义中，/bin是所有用户可用的基本命令目录，包含启动、修复或脚本运行时需要的关键命令。",
+            "mechanism": "传统布局把sh、ls、cp、mv、cat等基本命令或指向这些命令的链接置于/bin，使根文件系统可用时具备最低限度操作与恢复能力。",
+            "boundary": "/bin不代表系统全部命令；非基本的多数用户命令传统上位于/usr/bin。现代merged-/usr系统中/bin还可能只是到/usr/bin的兼容符号链接。",
+            "relatedConcepts": [
+              "基本命令",
+              "/usr/bin",
+              "启动恢复",
+              "符号链接"
+            ]
+          },
+          {
+            "term": "/usr/bin",
+            "definition": "FHS把/usr/bin定义为系统可执行命令的主要目录，传统布局下通常保存多数普通用户命令。",
+            "mechanism": "软件包把非根文件系统最低恢复环境所必需的用户命令安装到/usr/bin，Shell再通过PATH搜索定位这些可执行文件。",
+            "boundary": "/usr/bin没有出现在本题四个选项中；现代usrmerge常把/bin别名到/usr/bin，因此同一命令可能同时能用/bin/name与/usr/bin/name访问，却不表示存在两份文件。",
+            "relatedConcepts": [
+              "用户命令",
+              "PATH",
+              "软件包",
+              "usrmerge"
+            ]
+          },
+          {
+            "term": "PATH",
+            "definition": "PATH是由冒号分隔的一组目录组成的环境变量，Shell用它定位不含斜杠的外部命令名。",
+            "mechanism": "当命令不是函数或内建时，Bash按PATH目录顺序寻找具有对应名称且可执行的文件，并可能缓存解析出的完整路径以减少重复搜索。",
+            "boundary": "PATH不是存放命令的目录，也没有对所有Linux系统固定不变的条目顺序；当前目录通常不会被自动搜索，随意把不可信可写目录放在PATH前部会带来命令劫持风险。",
+            "relatedConcepts": [
+              "环境变量",
+              "命令搜索",
+              "可执行权限",
+              "命令劫持"
+            ]
+          },
+          {
+            "term": "Shell内建命令与外部命令",
+            "definition": "Shell内建命令由Shell进程自身实现；外部命令则对应文件系统中的可执行文件或脚本。",
+            "mechanism": "Bash对无斜杠命令名先判断Shell函数和内建命令，再使用PATH寻找外部程序；找到外部文件后才创建相应执行环境。",
+            "boundary": "并非每个常用命令都一定能在/bin或/usr/bin找到文件，例如cd通常是Shell内建；本题问目录职责，指的是以可执行文件形式提供的常用系统命令。",
+            "relatedConcepts": [
+              "Bash",
+              "函数",
+              "外部程序",
+              "进程"
+            ]
+          },
+          {
+            "term": "符号链接",
+            "definition": "符号链接是保存另一条路径作为目标的特殊目录项，访问链接时路径解析会继续转向其目标。",
+            "mechanism": "在merged-/usr布局中，/bin可作为符号链接指向/usr/bin，所以访问/bin/ls会沿链接解析到/usr/bin/ls。",
+            "boundary": "符号链接是从入口指向目标的路径关系，不是双向复制、目录同步或两份独立文件；删除或替换目标会影响通过链接的访问结果。",
+            "relatedConcepts": [
+              "路径别名",
+              "ln -s",
+              "路径解析",
+              "兼容性"
+            ]
+          },
+          {
+            "term": "merged-/usr",
+            "definition": "merged-/usr是把传统根目录下bin、sbin和lib等内容统一到/usr对应目录，并保留根路径别名的一类现代文件系统布局。",
+            "mechanism": "发行版把可执行文件实际安装到/usr/bin，再由/bin到/usr/bin的符号链接保证/bin/sh、/bin/ls等既有路径继续工作。",
+            "boundary": "这不是把用户家目录/home合并进/usr，也不是保证所有发行版版本都采用完全相同实现；判断某台系统的实际目标应检查其链接和发行版政策。",
+            "relatedConcepts": [
+              "/usr",
+              "早期启动",
+              "兼容路径",
+              "发行版迁移"
+            ]
+          },
+          {
+            "term": "/tmp",
+            "definition": "/tmp是供程序创建临时文件的目录，其内容不应被假定能跨程序调用或系统启动长期保留。",
+            "mechanism": "程序把中间结果、短期套接字或临时工作文件放入/tmp，系统或管理策略可以定期或在启动时清理其中内容。",
+            "boundary": "某个可执行文件可能偶然被写入/tmp，但/tmp不承担标准系统命令目录职责，也不应仅因文件可执行就视为可信命令来源。",
+            "relatedConcepts": [
+              "临时文件",
+              "生命周期",
+              "清理策略",
+              "不可信目录"
+            ]
+          },
+          {
+            "term": "家目录",
+            "definition": "家目录是保存某个账户个人文件、配置和工作数据的目录；普通用户通常位于/home下，root账户通常使用/root。",
+            "mechanism": "登录会话通过账户数据库确定HOME路径，程序在其中读写点文件和用户数据；/home可包含alice、bob等多个用户子目录。",
+            "boundary": "用户可以在自己的家目录创建bin子目录或脚本，但这属于用户自定义内容，不把/home或/root变成全系统标准命令目录；root账户的家目录也不等于根目录。",
+            "relatedConcepts": [
+              "HOME",
+              "点文件",
+              "普通用户",
+              "root用户"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "FHS把/bin定义为所有用户可用的基本命令目录",
+          "传统布局中/usr/bin是系统可执行命令的主要目录",
+          "现代merged-/usr可让/bin符号链接到/usr/bin",
+          "/bin/name与/usr/bin/name在merged系统上可解析到同一目标",
+          "Bash先检查函数和内建，再按PATH搜索外部命令",
+          "PATH条目与顺序依系统和会话配置变化",
+          "/tmp用于临时文件且内容不保证长期保留",
+          "/root是root账户家目录而根目录是/",
+          "/home通常承载普通用户家目录",
+          "目录中偶然存在可执行文件不等于该目录具有标准命令职责",
+          "不可信可写目录位于PATH前部可能造成命令劫持"
+        ],
+        "commonMistakes": [
+          "把/root看成根目录。根目录只有/，/root只是root账户通常使用的家目录。",
+          "只记住/usr/bin有大量命令就否定B。题目没有/usr/bin选项，且/bin在传统布局是基本命令目录，在usrmerge布局仍是兼容入口。",
+          "认为usrmerge后/bin不存在。现代系统常保留/bin这个路径，只是它作为符号链接解析到/usr/bin。",
+          "把/bin到/usr/bin画成两份文件同步。符号链接只提供路径别名，/bin/ls与/usr/bin/ls通常指向同一实际目标。",
+          "把PATH顺序背成固定公式。PATH由发行版、系统配置、账户和当前会话共同决定，板书中的目录序列只是查找机制示意。",
+          "认为Shell输入的每个常用命令都对应磁盘文件。cd等命令通常由Shell内建实现，不经过PATH查找外部文件。",
+          "看到/tmp、/home或/root里能创建脚本，就把它们视为系统命令目录。题目考规范职责，不考任意文件可能出现在哪里。",
+          "忽略选项省略前导斜杠。四项在本题中应按同层根目录路径/tmp、/bin、/root、/home理解。",
+          "从可执行权限推断文件可信。尤其在共享可写目录中，文件能执行不代表来源可信，命令搜索路径还要避免不可信目录优先。"
+        ],
+        "memoryAid": "看名字也看职责：bin找基本命令，tmp放临时文件，root和home放账户的家；遇到现代系统再补一句，/bin可以是一扇兼容门，门后实际通向/usr/bin。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-filesystem-hierarchy-standard",
+          "title": "Filesystem Hierarchy Standard 3.0",
+          "locator": "FHS 3.0第3.4.1节：/bin的目的",
+          "supportedClaim": "/bin是所有用户可用的基本命令目录。；B项对应标准命令目录职责。；传统布局下/bin与启动或修复阶段有关。",
+          "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html"
+        },
+        {
+          "sourceType": "official-filesystem-hierarchy-standard",
+          "title": "Filesystem Hierarchy Standard 3.0",
+          "locator": "FHS 3.0第4.4.1节：/usr/bin的目的",
+          "supportedClaim": "传统FHS中/usr/bin是可执行命令的主要目录。；解析不应声称所有Linux命令只存在/bin。；多数用户命令与基本命令需要区分。",
+          "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html"
+        },
+        {
+          "sourceType": "official-filesystem-hierarchy-standard",
+          "title": "Filesystem Hierarchy Standard 3.0",
+          "locator": "FHS 3.0第3.18.1节：/tmp的目的",
+          "supportedClaim": "/tmp用于程序所需的临时文件。；A项不具有标准系统命令目录职责。",
+          "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html"
+        },
+        {
+          "sourceType": "official-filesystem-hierarchy-standard",
+          "title": "Filesystem Hierarchy Standard 3.0",
+          "locator": "FHS 3.0第3.14.1节：/root的目的",
+          "supportedClaim": "/root通常是root账户的家目录。；/root不等于根目录/。；C项不是标准系统命令目录。",
+          "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html"
+        },
+        {
+          "sourceType": "upstream-linux-manual-page",
+          "title": "hier(7): description of the filesystem hierarchy",
+          "locator": "hier(7) DESCRIPTION：/home",
+          "supportedClaim": "/home通常承载普通用户的家目录。；D项不承担全系统标准命令目录职责。",
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/hier.7.html"
+        },
+        {
+          "sourceType": "upstream-linux-manual-page",
+          "title": "hier(7): description of the filesystem hierarchy",
+          "locator": "hier(7) DESCRIPTION：/bin",
+          "supportedClaim": "/bin包含系统启动或修复需要的可执行程序。；B项与Linux手册对/bin的描述一致。",
+          "sourceUrl": "https://man7.org/linux/man-pages/man7/hier.7.html"
+        },
+        {
+          "sourceType": "upstream-shell-reference-manual",
+          "title": "Bash Reference Manual: Command Search and Execution",
+          "locator": "Bash Reference Manual第3.7.2节：Command Search and Execution",
+          "supportedClaim": "Bash先区分函数与内建，再按PATH寻找外部命令。；命令查找依赖PATH中的目录顺序。；并非每个常用命令都必须对应/bin内的文件。",
+          "sourceUrl": "https://www.gnu.org/software/bash/manual/html_node/Command-Search-and-Execution.html"
+        },
+        {
+          "sourceType": "official-distribution-policy-manual",
+          "title": "Debian Policy Manual 4.7.4.1：Files",
+          "locator": "Debian Policy Manual第10.1节：Binaries",
+          "supportedClaim": "现代Debian中/bin是到/usr/bin的别名符号链接。；/usr/bin中的命令仍可通过/bin路径访问。；usrmerge不推翻本题选择B。",
+          "sourceUrl": "https://www.debian.org/doc/debian-policy/ch-files.html"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q029-teaching.webp",
+        "assetSha256": "sha256:6bd7dd2f8a96db75ea48af376d63fbc8704652dc4a66e8ac713d78c0272342ed",
+        "conceptBindings": [
+          "根目录与四选项目录层级",
+          "传统FHS中的启动与修复命令路径",
+          "Shell命令查找与PATH",
+          "传统/bin与现代merged-/usr兼容关系",
+          "A至D选项职责区别",
+          "目录职责记忆"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q029-20260714",
+        "reviewerAgent": "reviewer:codex-q029-strict-blind",
+        "adjudicatorAgent": null,
+        "verdict": "approved",
+        "answerConsistent": true,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:a14d5664b426c24d05441e1e57c93f173b76fdae389e9d46d6001151b29aad87"
+      }
+    },
+    {
+      "questionNumber": 30,
+      "inputContentHash": "sha256:66a23e8ebfdf8aa90fe042bdda8996099821f7a677167ab300a298e80ceda6ef",
+      "contentHash": "sha256:b099bf5cc526d6012920100663f0506e661244ccd0453f5a05296a545bb57bbe",
+      "analysisContentHash": "sha256:6389d97049bf4120173602e9458f16c396eb94661c82c3c847a7db7e161e335d",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "Linux文件系统、VFS与跨平台挂载",
+        "secondaryChapter": "操作系统与存储基础",
+        "difficulty": "中等",
+        "tags": [
+          "Linux文件系统",
+          "VFS",
+          "ext3",
+          "文件系统驱动",
+          "题干歧义"
+        ],
+        "relatedKnowledgePoints": [
+          "系统调用到VFS、具体驱动再到磁盘格式的三层路径",
+          "文件系统原生归属与操作系统支持集合的区别",
+          "ext2、ext3、ext4演进关系与统一extN驱动",
+          "data=journal、data=ordered、data=writeback的内容与时序边界",
+          "MSDOS_FS、VFAT_FS到公共FAT_FS及fat_bits识别链",
+          "FAT、NTFS在Linux上的跨平台挂载",
+          "/proc/filesystems与内核编译配置",
+          "FHS目录层级与on-disk文件系统格式的区别"
+        ],
+        "professionalTerms": [
+          "VFS（虚拟文件系统）",
+          "ext3",
+          "日志文件系统（journaling filesystem）",
+          "FAT16与FAT32",
+          "NTFS与NTFS3",
+          "磁盘格式与文件系统驱动",
+          "FHS（Filesystem Hierarchy Standard）"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "C",
+        "independentAnswer": "C",
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "本题真正考查两层概念是否被区分：一是磁盘格式的家族与典型平台归属，二是Linux通过VFS和具体驱动能够挂载哪些格式。ext3在第一层命中Linux extended家族；FAT16、FAT32和NTFS虽分别处于DOS或Windows语境，在第二层同样可由Linux驱动支持。题干未限定层次，因此不能安全保留唯一计分答案。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先拆解“Linux的文件系统”可能指向的两种命题：其一是为Linux生态形成、在Linux中传统原生或典型的磁盘格式；其二是Linux内核能够识别、挂载和访问的磁盘格式。只有前一种命题天然指向C。",
+          "Linux内核的VFS向用户程序提供统一open、read、write等接口，并在内核中抽象不同文件系统实现。挂载时，VFS把操作分派给注册的具体文件系统驱动，所以“能在Linux上挂载”是驱动能力，不是格式家族归属。",
+          "ext3是ext2加入journaling能力后的磁盘格式，属于Linux extended文件系统演进链。日志边界还要按模式拆分：data=journal让文件数据和元数据都经过日志；data=ordered只记录元数据，并要求文件数据先写入主文件系统；data=writeback同样只记录元数据，但不保证文件数据与元数据提交的先后。板书中的完整数据事务只代表data=journal，不能外推到另外两种模式；RHEL 7的ext3支持范围又进一步限定为data=ordered。",
+          "Linux主线固定提交的源码给出完整FAT实现链：MSDOS_FS和VFAT_FS都select公共FAT_FS，msdos与vfat前端分别调用fat_fill_super，公共FAT结构用fat_bits取12、16或32并提供is_fat16、is_fat32判断。因此FAT16和FAT32在“Linux能够挂载”的解释下都有直接驱动依据；两个前端的主要区别是8.3短文件名与Windows长文件名语义，不应把前端名称误画成位宽互斥关系。",
+          "Linux内核NTFS3文档把NTFS3定义为NTFS读写驱动并给出ntfs3挂载类型；Microsoft又把NTFS称为现代Windows的默认文件系统。两条事实可以同时成立：NTFS原生归属Windows，但Linux能够支持它。",
+          "因此C是传统出题意图下的答案，却不是原题字面唯一为真的选项。作者阶段不把历史答案静默改成另一个选项，而是将本题标记为疑义、暂停普通单选计分，并给出可恢复唯一性的改写限定。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "partially-correct",
+            "reason": "FAT16不属于Linux extended原生家族，因此在传统“典型Linux磁盘格式”意图下不是目标答案；但Linux主线源码显示MSDOS_FS与VFAT_FS都进入公共FAT_FS，公共core明确识别fat_bits=16，所以在题干字面被理解为“Linux支持的文件系统”时，A具有直接成立路径。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "partially-correct",
+            "reason": "Microsoft把NTFS定义为现代Windows默认文件系统，故它不是Linux原生格式；同时Linux内核提供可读写NTFS的ntfs3驱动，因此在“Linux能够挂载或支持”解释下B也成立，这正是原题不唯一的直接反例。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "correct",
+            "reason": "ext3是ext2加入日志能力后的Linux extended家族磁盘格式，既符合传统原生或典型Linux格式的出题意图，也能由Linux当前驱动访问；C本身为真，但“C为真”不等于原题已经排除了其他可挂载格式。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "partially-correct",
+            "reason": "FAT32处于DOS或Windows文件系统家族与跨设备兼容语境，不是Linux extended原生格式；然而Linux主线源码的公共FAT_FS明确识别fat_bits=32，vfat前端又进入该公共core。若题干把“Linux的”理解成Linux可挂载支持，D同样无法排除。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "VFS（虚拟文件系统）",
+            "definition": "VFS是Linux内核向用户态提供统一文件操作接口、并让不同文件系统实现能够共存的抽象层。",
+            "mechanism": "应用调用open、read或write后，VFS依据挂载点和文件对象把请求分派给具体文件系统实现；挂载时相应驱动向内核注册文件系统类型，并构造对应的超级块与操作方法。",
+            "boundary": "VFS不是一种写在磁盘上的格式，也不等于某个文件系统驱动。某格式进入Linux的VFS支持集合，只能说明内核具备相应实现，不能反推该格式原生属于Linux。",
+            "relatedConcepts": [
+              "系统调用",
+              "挂载点",
+              "文件系统驱动",
+              "超级块",
+              "/proc/filesystems"
+            ]
+          },
+          {
+            "term": "ext3",
+            "definition": "ext3是ext2磁盘格式加入日志能力后的Linux extended文件系统成员，历史上常作为Linux日志文件系统的典型代表。",
+            "mechanism": "ext3在主文件系统结构之外维护日志事务；修改先形成可提交事务，再写回最终的inode、位图和数据块位置，异常启动时可根据已提交日志恢复一致状态。",
+            "boundary": "ext3不是Linux唯一文件系统。当前内核可以用ext4驱动访问ext3磁盘格式，驱动实现复用不等于磁盘格式已转换，也不意味着所有ext4特性都存在于ext3。",
+            "relatedConcepts": [
+              "ext2",
+              "ext4",
+              "journaling",
+              "JBD2",
+              "inode"
+            ]
+          },
+          {
+            "term": "日志文件系统（journaling filesystem）",
+            "definition": "日志文件系统在把关键修改写入最终磁盘位置前，先把事务及提交状态记录到日志区域，以降低崩溃造成元数据处于半更新状态的风险。",
+            "mechanism": "data=journal把文件数据和元数据都写入Journal，再经Commit与checkpoint写回主文件系统；data=ordered只把元数据写入Journal，并要求文件数据先到主文件系统；data=writeback也只记录元数据，但不保证文件数据与元数据提交的先后。异常启动时只回放日志中已有Commit的内容。",
+            "boundary": "日志主要保护文件系统一致性，不等同于备份，也不承诺断电前应用层所有最新数据都已持久化。ordered和writeback的文件数据不在日志中；具体模式是否可用还受驱动与发行版支持范围约束，例如RHEL 7的ext3只支持data=ordered。",
+            "relatedConcepts": [
+              "data=journal",
+              "data=ordered",
+              "data=writeback",
+              "Commit",
+              "崩溃恢复"
+            ]
+          },
+          {
+            "term": "FAT16与FAT32",
+            "definition": "FAT16和FAT32属于File Allocation Table家族，名称中的位数反映用于簇索引的FAT变体；它们长期处于DOS、Windows与可移动介质兼容语境。",
+            "mechanism": "Linux主线中MSDOS_FS与VFAT_FS都select公共FAT_FS；msdos和vfat前端分别进入同一个fat_fill_super，公共core依据fat_bits识别12、16或32位FAT，再把目录项和簇链转换成VFS对象。",
+            "boundary": "FAT16与FAT32不是同一容量和结构变体；msdos与vfat前端主要区分8.3短文件名和Windows长文件名语义，不能据前端名反推仅支持某一FAT位宽。Linux能够挂载这些格式也不改变其DOS或Windows家族背景。",
+            "relatedConcepts": [
+              "簇",
+              "MSDOS_FS",
+              "VFAT_FS",
+              "FAT_FS",
+              "fat_bits"
+            ]
+          },
+          {
+            "term": "NTFS与NTFS3",
+            "definition": "NTFS是现代Windows默认文件系统；NTFS3是Linux内核中用于访问NTFS磁盘格式的读写驱动及挂载类型。",
+            "mechanism": "在Linux挂载NTFS卷时，VFS把文件操作交给ntfs3实现，由驱动解释NTFS磁盘结构、属性与日志回放能力，再向上提供统一文件接口。",
+            "boundary": "NTFS和NTFS3不是同一个概念：前者是磁盘格式，后者是Linux驱动。NTFS3存在说明Linux支持NTFS，不说明NTFS原生归属Linux，也不保证每个发行版内核都启用该驱动。",
+            "relatedConcepts": [
+              "Windows默认文件系统",
+              "ntfs3挂载类型",
+              "读写驱动",
+              "跨平台互操作",
+              "文件属性映射"
+            ]
+          },
+          {
+            "term": "磁盘格式与文件系统驱动",
+            "definition": "磁盘格式规定数据、目录项、索引、位图或日志在存储介质上的组织；文件系统驱动是操作系统中解释并操作该格式的代码。",
+            "mechanism": "VFS选择驱动，驱动把统一文件操作转换成对特定on-disk结构的读写。一个驱动可以兼容多个相近格式，一个格式也可能在不同操作系统中各有实现。",
+            "boundary": "不能用驱动名称直接判定磁盘格式，也不能用某操作系统拥有驱动来判定格式的原生家族。题目若不说明考查格式归属还是支持集合，就可能产生多个合理选项。",
+            "relatedConcepts": [
+              "on-disk format",
+              "VFS分派",
+              "ext4.ko",
+              "vfat",
+              "ntfs3"
+            ]
+          },
+          {
+            "term": "FHS（Filesystem Hierarchy Standard）",
+            "definition": "FHS是面向类UNIX系统的文件和目录放置规范，用来约定根目录下各目录的职责与内容。",
+            "mechanism": "FHS通过对目录区域、必需目录和文件放置规则建立共同约定，使应用、管理工具、脚本与发行版之间更易互操作。",
+            "boundary": "FHS描述的是挂载后看到的目录层级，不规定磁盘块、簇、inode或日志的on-disk格式；因此/bin、/home属于层级概念，ext3、NTFS、FAT属于磁盘格式概念。",
+            "relatedConcepts": [
+              "目录层级",
+              "/bin",
+              "/home",
+              "挂载点",
+              "on-disk格式"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "系统调用到VFS、具体驱动再到磁盘格式的三层路径",
+          "文件系统原生归属与操作系统支持集合的区别",
+          "ext2、ext3、ext4演进关系与统一extN驱动",
+          "data=journal、data=ordered、data=writeback的内容与时序边界",
+          "MSDOS_FS、VFAT_FS到公共FAT_FS及fat_bits识别链",
+          "FAT、NTFS在Linux上的跨平台挂载",
+          "/proc/filesystems与内核编译配置",
+          "FHS目录层级与on-disk文件系统格式的区别"
+        ],
+        "commonMistakes": [
+          "把“Linux能挂载”直接等同于“该格式原生属于Linux”，从而混淆支持集合与家族归属。",
+          "只凭旧题库记忆选择C，却不检查题干是否明确写了“原生”“典型”或“extended家族”。",
+          "因为FAT和NTFS常见于Windows就断言Linux完全不能使用，忽略vfat、msdos和ntfs3驱动。",
+          "看到内核消息或模块名ext4.ko就断言磁盘一定已经是ext4，忽略驱动兼容ext3 on-disk格式。",
+          "把data=journal中的“数据和元数据都进日志”外推到ordered或writeback；后二者只记录元数据，区别在文件数据的先后保证。",
+          "把journaling理解为完整备份或绝不丢数据；日志解决的核心是事务一致性与恢复边界。",
+          "把FHS目录规范与ext3、NTFS、FAT等磁盘格式放在同一分类层级比较。"
+        ],
+        "memoryAid": "先问三层：谁家格式、哪个驱动、Linux能否挂载。FAT前端管长短文件名，公共core识别12/16/32；ext3日志再问模式：journal记数据和元数据，ordered与writeback只记元数据、差在先后保证。题干若不写清归属还是支持，就不要把支持集合强行压成单选。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-upstream-kernel-documentation",
+          "title": "Overview of the Linux Virtual File System",
+          "locator": "Introduction；Registering and Mounting a Filesystem",
+          "supportedClaim": "Linux通过VFS抽象让不同文件系统实现共存。；能否挂载取决于具体实现或驱动，而不是只看磁盘格式的原生平台。；原题中的“Linux的”存在支持集合解释。",
+          "sourceUrl": "https://docs.kernel.org/filesystems/vfs.html"
+        },
+        {
+          "sourceType": "official-upstream-kernel-documentation",
+          "title": "Ext3 Filesystem",
+          "locator": "Ext3 Filesystem",
+          "supportedClaim": "ext3是ext2加入journaling能力后的磁盘格式。；当前ext3格式可由ext4驱动访问。；驱动名与on-disk格式名需要分开判断。",
+          "sourceUrl": "https://docs.kernel.org/filesystems/ext3.html"
+        },
+        {
+          "sourceType": "official-upstream-kernel-documentation",
+          "title": "ext4 Journal (jbd2)",
+          "locator": "3.6. Journal (jbd2)",
+          "supportedClaim": "data=journal让文件数据和元数据都经过日志。；data=ordered默认只记录元数据，并要求文件数据先写入主文件系统。；data=writeback只记录元数据且不保证文件数据先于元数据提交。",
+          "sourceUrl": "https://docs.kernel.org/filesystems/ext4/journal.html"
+        },
+        {
+          "sourceType": "official-upstream-kernel-source",
+          "title": "Linux mainline fs/fat/Kconfig at commit 3b029c0",
+          "locator": "fs/fat/Kconfig：FAT_FS、MSDOS_FS、VFAT_FS",
+          "supportedClaim": "MSDOS_FS配置项select公共FAT_FS。；VFAT_FS配置项select公共FAT_FS。；msdos和vfat不是各自独立实现FAT位宽识别的两个core。",
+          "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/Kconfig"
+        },
+        {
+          "sourceType": "official-upstream-kernel-documentation",
+          "title": "NTFS3",
+          "locator": "Summary and Features",
+          "supportedClaim": "Linux内核提供NTFS读写驱动。；B在“Linux支持或可挂载”解释下具有直接依据。；NTFS格式与ntfs3驱动必须区分。",
+          "sourceUrl": "https://docs.kernel.org/filesystems/ntfs3.html"
+        },
+        {
+          "sourceType": "official-distribution-administration-guide",
+          "title": "Red Hat Enterprise Linux 7 Storage Administration Guide: The ext3 File System",
+          "locator": "Chapter 4. The ext3 File System",
+          "supportedClaim": "ext3概念上具有三种日志模式可供权衡。；RHEL 7对ext3只支持默认data=ordered模式。；日志模式可用性需要区分上游机制与发行版支持范围。",
+          "sourceUrl": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-ext3"
+        },
+        {
+          "sourceType": "official-vendor-technical-documentation",
+          "title": "NTFS overview",
+          "locator": "NTFS overview；In this article",
+          "supportedClaim": "NTFS原生和默认平台语境是现代Windows。；原生归属与Linux支持可同时成立。；B不能仅凭归属被解释成Linux完全不支持。",
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview"
+        },
+        {
+          "sourceType": "official-vendor-driver-documentation",
+          "title": "About file system drivers",
+          "locator": "About file system drivers",
+          "supportedClaim": "FAT32和NTFS处于Windows主要文件系统语境。；操作系统以驱动实现对磁盘格式的支持。；支持对象列表与原生家族概念不能混用。",
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/about-file-system-drivers"
+        },
+        {
+          "sourceType": "official-filesystem-hierarchy-standard",
+          "title": "Filesystem Hierarchy Standard 3.0",
+          "locator": "Filesystem Hierarchy Standard；Introduction",
+          "supportedClaim": "FHS属于目录层级与文件放置规范。；FHS和on-disk文件系统格式是不同分类层次。；板书中对FHS的边界提示具有标准依据。",
+          "sourceUrl": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html"
+        },
+        {
+          "sourceType": "official-upstream-kernel-source",
+          "title": "Linux mainline fs/fat/fat.h at commit 3b029c0",
+          "locator": "fs/fat/fat.h：msdos_sb_info.fat_bits与is_fat16/is_fat32",
+          "supportedClaim": "公共FAT core的fat_bits可取12、16或32。；公共实现提供直接的FAT16与FAT32判定。；FAT16和FAT32不是从vfat名称间接推断，而是由上游源码明确覆盖。",
+          "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/fat.h"
+        },
+        {
+          "sourceType": "official-upstream-kernel-source",
+          "title": "Linux mainline fs/fat/namei_vfat.c at commit 3b029c0",
+          "locator": "fs/fat/namei_vfat.c：vfat_fill_super与vfat_init_fs_context",
+          "supportedClaim": "vfat前端调用公共fat_fill_super。；vfat通过is_vfat=true选择长文件名语义。；vfat前端与FAT16/FAT32位宽识别是不同维度。",
+          "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_vfat.c"
+        },
+        {
+          "sourceType": "official-upstream-kernel-source",
+          "title": "Linux mainline fs/fat/namei_msdos.c at commit 3b029c0",
+          "locator": "fs/fat/namei_msdos.c：msdos_fill_super与msdos_init_fs_context",
+          "supportedClaim": "msdos前端调用公共fat_fill_super。；msdos通过is_vfat=false选择短文件名语义。；不能把msdos前端画成与公共core割裂或无源码依据地排除FAT32。",
+          "sourceUrl": "https://github.com/torvalds/linux/blob/3b029c035b34bbc693405ddf759f0e9b920c27f1/fs/fat/namei_msdos.c"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q030-teaching.webp",
+        "assetSha256": "sha256:016cbbcd3dcb4b13c3304e056ce87a45caf6e7f9e32e1d746a303c5354e3b328",
+        "conceptBindings": [
+          "VFS分派层级",
+          "四个选项的原生归属与Linux支持",
+          "ext3三种日志模式",
+          "崩溃恢复边界",
+          "题干歧义的两条结论",
+          "FHS与磁盘格式的分类边界"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q030-20260714",
+        "reviewerAgent": "reviewer:q030-final-strict-blind",
+        "adjudicatorAgent": "adjudicator:q030-independent-third-party-20260715",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:6389d97049bf4120173602e9458f16c396eb94661c82c3c847a7db7e161e335d"
+      }
+    },
+    {
+      "questionNumber": 31,
+      "inputContentHash": "sha256:9200fee455084c2d3fd4339188711b49dc4aaf905b82c2107016cf234e3be36b",
+      "contentHash": "sha256:9cf80a56d98062218c8231f430c730454e144d21fa343bde6dcaef5909696539",
+      "analysisContentHash": "sha256:bd61a05b7bf80faaecf6ca795b68a1063f0622f9ae57cae5ff45d6f76d133245",
+      "gradingEligible": true,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "开机自检与固件启动时序",
+        "secondaryChapter": "POST、UEFI初始化与操作系统引导",
+        "difficulty": "中等",
+        "tags": [
+          "人工智能训练师初赛",
+          "POST",
+          "系统自检",
+          "UEFI",
+          "固件初始化",
+          "设备检测",
+          "启动设备选择",
+          "引导加载器",
+          "蜂鸣码",
+          "故障灯"
+        ],
+        "relatedKnowledgePoints": [
+          "按下电源、复位、固件入口与POST的前后关系",
+          "传统BIOS术语与UEFI PI阶段模型的映射边界",
+          "SEC、PEI、DXE、BDS的职责分工",
+          "DXE驱动依赖调度与设备初始化",
+          "BootOrder、BootNext和UEFI启动项",
+          "固件启动管理器、引导加载器与内核的控制权交接",
+          "POST状态码、蜂鸣码和诊断LED",
+          "最小设备连接与快速启动策略"
+        ],
+        "professionalTerms": [
+          "POST（Power-On Self-Test）",
+          "BIOS与UEFI固件",
+          "SEC、PEI、DXE与BDS",
+          "设备检测、初始化与枚举",
+          "BDS、BootOrder与启动设备选择",
+          "引导加载器（boot loader）",
+          "操作系统启动",
+          "POST状态码、蜂鸣码与故障灯",
+          "最小连接与快速启动"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "D",
+        "independentAnswer": "D",
+        "gradingAnswer": "D",
+        "status": "confirmed",
+        "reason": "作者与独立复核结论一致，确认原答案。"
+      },
+      "explanation": {
+        "examPoint": "本题考查的是开机早期设备检查过程的名称，而不是要求把整条现代固件启动链压缩成一个严格的第一步。标准术语POST对应系统自检；电源与复位是前置触发，UEFI初始化与设备连接可跨阶段展开，启动设备选择、引导加载器和操作系统启动则属于后续环节。",
+        "coreConclusion": "最终答案为 D。作者与独立复核结论一致，确认原答案。",
+        "reasoningSteps": [
+          "先识别问法：“进行设备检测，称为”要求选择过程名称。Power-On Self-Test的通用缩写是POST，中文语境对应开机自检或系统自检，因此D直接命中。",
+          "按下电源并不等于立即执行一轮完整设备扫描。电源稳定、处理器复位、固件入口以及建立早期执行环境位于更前面，所以题干“首先”只能按入门教材中的早期主任务理解，不能解释成上电后的第一条机器动作。",
+          "POST会检查或初始化启动所需的关键硬件。个人计算机厂商资料列出CPU、RAM和显卡等检查；关键故障可以通过POST状态码、蜂鸣模式或LED故障灯反馈，并可能阻止继续加载软件。",
+          "现代UEFI没有把POST规定成一个名称固定、边界完全一致的独立规范阶段。PI架构以SEC、PEI、DXE、BDS组织固件工作；PEI建立永久内存，DXE驱动继续初始化处理器、芯片组、平台、控制台和启动设备。",
+          "DXE驱动是否执行受依赖条件约束，BDS还可以连接全部设备，也可以为缩短启动时间只连接建立控制台和引导操作系统所需的最少设备。因此不能把教材图理解成所有设备必然逐个、完整、串行扫描。",
+          "固件初始化完成后，Boot Manager依据NVRAM中的BootOrder等策略选择和加载UEFI驱动或应用，其中包括操作系统引导加载器；引导加载器再进入内核或操作系统启动路径。",
+          "逐项排除时，A是跨越多个后续阶段的总过程，B只是动作描述，C是触发事件，只有D是对早期自检过程的命名。现代UEFI的阶段化和最小连接策略只修正“首先”的精度，不改变四选一结果。",
+          "因此作者阶段确认历史答案D并继续计分，不触发纠错或暂停计分；教学时应同时提示经典POST术语与现代UEFI实现边界。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "“启动系统”是从固件准备、启动设备选择、引导加载器到操作系统接管的一条宽泛过程，不能专指早期设备检测。UEFI规范还把Boot Manager和OS boot loader放在固件初始化之后，因此A的范围和时序都不匹配。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "“设备检测”描述了正在做什么，却没有回答这个过程叫什么；它还可能涵盖POST之外的设备枚举、驱动连接或操作系统探测。题干既已使用该动作描述，目标术语应是POST或系统自检。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "“开机”是按下电源并触发上电、复位和固件执行的事件或通俗总称，不是对设备检查过程的命名；自检通过与失败都发生在开机之后。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "correct",
+            "reason": "系统自检与Power-On Self-Test直接对应，能够准确概括上电后的早期硬件检查及故障反馈。虽然现代UEFI把初始化分布到多个阶段，POST仍是四个选项中唯一符合题干命名意图的术语。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "POST（Power-On Self-Test）",
+            "definition": "POST是设备上电后由固件执行的一组早期自检，用来确认关键硬件和必要组件是否具备继续启动的基本条件，中文常称开机自检或系统自检。",
+            "mechanism": "固件执行处理器、内存、显示与其他关键组件的检查或初始化，并把结果用于决定继续启动还是进入故障路径；具体测试项目、顺序和覆盖范围由平台与厂商实现决定。",
+            "boundary": "POST不是按下电源本身，也不是启动设备选择、操作系统加载的总称；在现代UEFI中，POST还是常用用户与教材术语，而不是UEFI规范定义的一个边界完全固定的独立阶段。",
+            "relatedConcepts": [
+              "开机自检",
+              "系统自检",
+              "固件",
+              "硬件初始化",
+              "故障诊断"
+            ]
+          },
+          {
+            "term": "BIOS与UEFI固件",
+            "definition": "固件是上电复位后最早获得控制权的软件层，负责建立处理器与平台的基本运行环境，并为后续启动管理器和操作系统加载准备硬件。",
+            "mechanism": "传统PC常用BIOS描述固件接口，现代平台多采用UEFI与PI架构；固件读取平台策略、初始化组件、建立控制台和启动设备访问能力，再把控制权交给启动管理器或操作系统加载路径。",
+            "boundary": "BIOS和UEFI不是操作系统，也不能把两者的所有实现细节视为相同；POST是跨传统与现代语境常用的功能名称，不等同于UEFI规范的全部固件阶段。",
+            "relatedConcepts": [
+              "复位向量",
+              "UEFI",
+              "PI架构",
+              "Boot Manager",
+              "OS loader"
+            ]
+          },
+          {
+            "term": "SEC、PEI、DXE与BDS",
+            "definition": "这些名称描述PI架构固件从安全与早期环境、预EFI初始化、驱动执行环境到启动设备选择的阶段性组织。",
+            "mechanism": "SEC建立最初执行入口，PEI准备永久内存并形成交接信息，DXE调度满足依赖的驱动并初始化平台与设备抽象，随后BDS实施平台启动策略、加载驱动并尝试执行启动项。",
+            "boundary": "阶段轨道是理解现代UEFI的架构模型，不应被机械地等同为“SEC就是开机、PEI就是POST”等一一映射；不同平台可采用不同实现路径。",
+            "relatedConcepts": [
+              "Hand-Off Blocks",
+              "DXE Dispatcher",
+              "依赖表达式",
+              "控制台",
+              "Boot Device Selection"
+            ]
+          },
+          {
+            "term": "设备检测、初始化与枚举",
+            "definition": "设备检测是发现硬件存在或状态的动作，初始化是把设备和控制器置于可用状态，枚举则建立可识别的设备实例、路径或资源关系。",
+            "mechanism": "固件和驱动通过平台总线、控制器和协议逐步发现设备、分配必要资源并建立启动所需的访问路径；这些工作可以跨多个固件阶段发生。",
+            "boundary": "“设备检测”是动作类别而不是POST的唯一规范名称；检测到设备也不必然表示已加载完整驱动、已连接所有子设备或已选定它作为启动设备。",
+            "relatedConcepts": [
+              "硬件探测",
+              "驱动绑定",
+              "设备路径",
+              "资源分配",
+              "POST"
+            ]
+          },
+          {
+            "term": "BDS、BootOrder与启动设备选择",
+            "definition": "BDS是Boot Device Selection的缩写，负责执行平台启动策略；BootOrder是UEFI中规定普通启动项尝试顺序的NVRAM变量。",
+            "mechanism": "固件启动管理器读取BootOrder和Boot####等变量，连接相应设备路径并尝试加载指定的UEFI映像；一个启动项失败时可继续尝试其他项或进入恢复策略。",
+            "boundary": "启动设备选择发生在平台已具备必要初始化条件之后，不是POST的同义词；选择了设备也不等于操作系统已经完成启动。",
+            "relatedConcepts": [
+              "NVRAM",
+              "Boot####",
+              "BootNext",
+              "设备路径",
+              "启动策略"
+            ]
+          },
+          {
+            "term": "引导加载器（boot loader）",
+            "definition": "引导加载器是由固件启动管理器加载并执行、用于继续装载操作系统内核及其启动配置的程序。",
+            "mechanism": "UEFI Boot Manager定位并启动UEFI OS boot loader；以Windows为例，Bootmgfw.efi根据NVRAM和BCD相关配置进入后续Windows加载路径，其他操作系统有各自的EFI加载器。",
+            "boundary": "引导加载器不是固件POST，也不是操作系统全部功能；它位于固件启动策略与内核接管之间，具体文件和配置因操作系统而异。",
+            "relatedConcepts": [
+              "EFI应用",
+              "Bootmgfw.efi",
+              "BCD",
+              "内核",
+              "控制权交接"
+            ]
+          },
+          {
+            "term": "操作系统启动",
+            "definition": "操作系统启动是引导加载器把内核和必要启动数据载入后，由内核初始化内存管理、驱动、服务和用户空间的后续过程。",
+            "mechanism": "固件先把硬件置于约定状态并提供启动设备访问，引导加载器装入并启动内核，随后操作系统建立自己的设备与服务环境。",
+            "boundary": "操作系统启动晚于POST和启动项选择；“启动系统”可以泛指整条链，但过于宽泛，不能作为题干所述设备检测阶段的名称。",
+            "relatedConcepts": [
+              "OS loader",
+              "内核加载",
+              "ExitBootServices",
+              "设备驱动",
+              "用户空间"
+            ]
+          },
+          {
+            "term": "POST状态码、蜂鸣码与故障灯",
+            "definition": "这些是固件或主板在无法正常显示完整错误信息时，用数字、声音序列或LED闪烁模式报告早期硬件故障的反馈通道。",
+            "mechanism": "自检发现关键故障后，固件可停止继续加载并输出状态码，驱动蜂鸣器发出特定模式，或点亮和闪烁诊断LED；维护人员再按具体机型文档解释报码。",
+            "boundary": "报码含义不是跨厂商统一字典，同一蜂鸣次数或十六进制代码在不同平台上可能不同；板书只表达反馈机制，不给出虚构的通用代码释义。",
+            "relatedConcepts": [
+              "故障隔离",
+              "诊断LED",
+              "蜂鸣器",
+              "十六进制状态码",
+              "停止启动"
+            ]
+          },
+          {
+            "term": "最小连接与快速启动",
+            "definition": "最小连接是BDS为缩短启动时间，只把建立控制台和引导操作系统所必需的驱动连接到设备，而非无条件连接平台上的全部设备。",
+            "mechanism": "固件依据目标启动路径和平台策略选择需要连接的控制器、驱动和设备层级；未参与当前启动路径的设备可以延后到操作系统阶段再完成初始化。",
+            "boundary": "最小连接不等于跳过所有自检，也不证明每台机器都并行初始化；它只说明“完整扫描全部设备”不是UEFI启动链的统一强制口径。",
+            "relatedConcepts": [
+              "Fast Boot",
+              "BDS",
+              "ConnectController",
+              "启动路径",
+              "延迟初始化"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "按下电源、复位、固件入口与POST的前后关系",
+          "传统BIOS术语与UEFI PI阶段模型的映射边界",
+          "SEC、PEI、DXE、BDS的职责分工",
+          "DXE驱动依赖调度与设备初始化",
+          "BootOrder、BootNext和UEFI启动项",
+          "固件启动管理器、引导加载器与内核的控制权交接",
+          "POST状态码、蜂鸣码和诊断LED",
+          "最小设备连接与快速启动策略"
+        ],
+        "commonMistakes": [
+          "把题干中的“首先”理解为按下电源后的绝对第一条机器动作，忽略电源稳定、复位和固件入口。",
+          "因为现代UEFI没有名为POST的强制独立阶段，就错误地否认POST这一通用硬件自检术语。",
+          "把POST画成扫描所有外设的固定串行清单，忽略阶段化、依赖调度和最小设备连接。",
+          "把“设备检测”这个动作描述当成过程专名，没有回答题干的“称为”。",
+          "把启动设备选择、引导加载器和操作系统启动合并到POST中，导致A与D边界混乱。",
+          "把某一厂商蜂鸣次数或POST十六进制码当作全行业统一含义。",
+          "看到自检通过就认为操作系统必然能启动，忽略启动项、引导加载器、文件系统或内核仍可能失败。"
+        ],
+        "memoryAid": "电源是触发，固件先接管；POST做自检，失败报码停；通过再选启动项，加载器带内核进系统。四项只问自检之名，所以选D。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-vendor-hardware-documentation",
+          "title": "Power-on self-test",
+          "locator": "Power-on self-test",
+          "supportedClaim": "Power-On Self-Test的缩写是POST。；设备首次上电时的一系列测试具有明确过程名称。；D系统自检与题干命名意图相符。",
+          "sourceUrl": "https://www.ibm.com/docs/en/flashsystem-v840/1.3.0?topic=reporting-power-self-test"
+        },
+        {
+          "sourceType": "official-vendor-hardware-documentation",
+          "title": "Power-on self-test",
+          "locator": "Power-on self-test — critical failure behavior",
+          "supportedClaim": "关键POST故障可以阻止后续软件加载。；故障LED是早期自检反馈方式之一。；板书中的失败状态分支具有厂商文档依据。",
+          "sourceUrl": "https://www.ibm.com/docs/en/flashsystem-v840/1.3.0?topic=reporting-power-self-test"
+        },
+        {
+          "sourceType": "official-vendor-support-documentation",
+          "title": "Computer Won't POST: POST Error on Laptops and Desktops",
+          "locator": "What is POST?",
+          "supportedClaim": "个人计算机厂商同样把POST展开为Power-On Self-Test。；POST属于每次开机时进行的早期检查。；D不是只适用于服务器或存储设备的术语。",
+          "sourceUrl": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-post"
+        },
+        {
+          "sourceType": "official-vendor-support-documentation",
+          "title": "Computer Won't POST: POST Error on Laptops and Desktops",
+          "locator": "How does POST work? — Hardware Check；Beep or LED Codes",
+          "supportedClaim": "POST可以检查CPU、内存和显卡等关键组件。；蜂鸣码和LED状态灯可报告自检问题。；教学图中的硬件实体和故障反馈不是纯装饰。",
+          "sourceUrl": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-post"
+        },
+        {
+          "sourceType": "official-industry-standard",
+          "title": "UEFI Platform Initialization Specification 1.9 — Volume II, 2. Overview",
+          "locator": "2.1 Driver Execution Environment (DXE) Phase",
+          "supportedClaim": "现代固件初始化并非只有一个笼统设备检测动作。；DXE驱动承担处理器、芯片组、平台和启动设备初始化。；题干主流程是教学抽象。",
+          "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html"
+        },
+        {
+          "sourceType": "official-industry-standard",
+          "title": "UEFI Platform Initialization Specification 1.9 — Volume II, 2. Overview",
+          "locator": "2.4 DXE Dispatcher",
+          "supportedClaim": "DXE驱动执行受依赖关系约束。；现代初始化顺序不能简化为固定外设清单。；并行或重叠属于实现选择而非该规范摘录的保证。",
+          "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html"
+        },
+        {
+          "sourceType": "official-industry-standard",
+          "title": "UEFI Platform Initialization Specification 1.9 — Volume II, 2. Overview",
+          "locator": "2.2.2 UEFI Boot Services Table — Driver Support",
+          "supportedClaim": "UEFI启动不必无条件连接全部设备。；启动所需最少设备可优先建立。；完整逐项扫描不是统一强制口径。",
+          "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Overview.html"
+        },
+        {
+          "sourceType": "official-industry-standard",
+          "title": "UEFI Platform Initialization Specification 1.9 — Volume II, 3. Boot Manager",
+          "locator": "3.1 Boot Manager — BDS responsibilities",
+          "supportedClaim": "BDS承担控制台初始化和驱动加载。；BDS尝试加载并执行启动选择。；启动设备选择是可与POST区分的后续概念。",
+          "sourceUrl": "https://uefi.org/specs/PI/1.9/V2_Boot_Manager.html"
+        },
+        {
+          "sourceType": "official-industry-standard",
+          "title": "UEFI Specification 2.11 — 3. Boot Manager",
+          "locator": "3 Boot Manager",
+          "supportedClaim": "UEFI启动管理器按全局NVRAM变量规定的顺序工作。；操作系统引导加载器是被Boot Manager加载的UEFI应用之一。；A启动系统覆盖比POST更晚的环节。",
+          "sourceUrl": "https://uefi.org/specs/UEFI/2.11/03_Boot_Manager.html"
+        },
+        {
+          "sourceType": "official-vendor-os-documentation",
+          "title": "UEFI Requirements for Windows on SoC Platforms",
+          "locator": "Platform setup requirements",
+          "supportedClaim": "固件先把硬件置于明确状态。；OS loader接管发生在固件准备之后。；引导加载器与POST必须区分。",
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/uefi-requirements-that-apply-to-all-windows-platforms"
+        },
+        {
+          "sourceType": "official-vendor-os-documentation",
+          "title": "BCD System Store Settings for UEFI",
+          "locator": "Windows Boot Manager Settings for UEFI",
+          "supportedClaim": "Windows Boot Manager管理后续启动过程。；UEFI系统可由基于NVRAM变量的Bootmgfw.efi加载EFI应用。；启动管理器不是早期设备检测的名称。",
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcd-system-store-settings-for-uefi?view=windows-11"
+        },
+        {
+          "sourceType": "official-vendor-os-documentation",
+          "title": "UEFI firmware requirements",
+          "locator": "UEFI firmware requirements — overview",
+          "supportedClaim": "PC启动早期由固件接口控制。；固件随后把控制权交给Windows或其他操作系统。；开机、固件阶段和操作系统阶段是不同概念层次。",
+          "sourceUrl": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-uefi"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q031-teaching.webp",
+        "assetSha256": "sha256:3633a33275fbe6d61dec24f384fd447ff8fb119bcb2420e168e10b1c5abf8534",
+        "conceptBindings": [
+          "从电源到操作系统的完整主时序",
+          "现代UEFI阶段与教学抽象边界",
+          "POST通过与失败的状态分支",
+          "早期故障反馈通道",
+          "四个选项的概念边界"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q031-20260714",
+        "reviewerAgent": "reviewer:q031-strict-blind",
+        "adjudicatorAgent": null,
+        "verdict": "approved",
+        "answerConsistent": true,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:bd61a05b7bf80faaecf6ca795b68a1063f0622f9ae57cae5ff45d6f76d133245"
+      }
+    },
+    {
+      "questionNumber": 32,
+      "inputContentHash": "sha256:8cc38291be9b5d2d7a0123acef4ccbe9dfe6d1d0d5372105de6e543dc7800551",
+      "contentHash": "sha256:bb6ebc1a4bad6d15830cab82e6bce9ab2514027dbd39c3147279c56b34b4a472",
+      "analysisContentHash": "sha256:819863041aa426e83a0168559fb018be17e734eaa2263fc1c0d6330a5442c89d",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "整机性能的工作负载依赖与系统瓶颈",
+        "secondaryChapter": "CPU、内存、存储、GPU与主机层级辨析",
+        "difficulty": "困难",
+        "tags": [
+          "计算机基础",
+          "性能评测",
+          "CPU",
+          "内存层次",
+          "存储I/O",
+          "GPU",
+          "互连",
+          "Amdahl定律",
+          "内存墙",
+          "工作负载",
+          "主机",
+          "疑义题"
+        ],
+        "relatedKnowledgePoints": [
+          "性能结论必须绑定工作负载、输入数据和软件环境",
+          "执行时间、吞吐量、延迟、能效和成本是不同评价维度",
+          "标准化基准不能无条件替代实际应用测试",
+          "SPEC CPU计算密集基准同时依赖处理器、内存层次和编译器",
+          "Amdahl定律给单点加速设置未加速部分上限",
+          "缓存命中、DRAM带宽与访存时延共同形成内存层次性能",
+          "内存墙说明更快CPU可能被数据供给限制",
+          "同步块I/O等待可以与CPU等待分开计量",
+          "AI推理与3D渲染经过CPU调度、互连、GPU和显存路径",
+          "GPU bank conflict会串行化访问并降低有效内存带宽",
+          "传统教材中CPU与内存储器合称主机",
+          "单选题的选项应保持同层级且存在唯一可验证答案"
+        ],
+        "professionalTerms": [
+          "档次／性能等级",
+          "工作负载",
+          "系统瓶颈",
+          "中央处理器（CPU）",
+          "内存层次与内存墙",
+          "存储I/O",
+          "GPU／加速器",
+          "互连",
+          "Amdahl定律",
+          "主机"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "D",
+        "independentAnswer": "D",
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "先把模糊的“档次”还原为工作负载和可测性能指标，再沿CPU、内存、存储、GPU与互连的数据路径识别瓶颈，并检查B主机与A/D的上下位层级，完成单选唯一性审计。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先审计被测量对象。题干说“整个计算机的档次”，却没有给出任何量纲；执行时间、吞吐量、交互延迟、图形帧率、能效、容量、可靠性和价格会产生不同排序，所以不能把“档次”自动等同CPU型号或主频。",
+          "再锁定工作负载。系统性能是程序、输入数据和软硬件配置共同作用的结果；单线程编译、大表扫描、数据库冷启动和AI推理访问的硬件路径不同，当前瓶颈也会在CPU、内存、存储、GPU或互连之间移动。",
+          "核对历史D的教材来源。清华大学出版社教材把CPU称为计算机硬件系统的核心，因此传统入门题可能用“核心部件”俗语推导D；但“核心”是功能定位，不是“无条件单独决定所有性能指标”的测量结论。",
+          "检查CPU基准的适用边界。SPEC CPU 2026只针对计算密集性能，却仍明确依赖处理器、缓存与主存组成的内存层次以及编译器，而非只依赖处理器；它还主动排除图形、网络和I/O压力，说明跨场景使用一个CPU指标没有效度。",
+          "用Amdahl定律审计单点加速。若工作中比例p可被CPU加速s倍，总加速为1/((1−p)+p/s)；即使CPU趋近无限快，未被CPU加速的1−p仍给整体收益设置1/(1−p)上限。",
+          "检查A内存。内存墙资料说明处理器与DRAM速度差会放大平均访存代价；对大工作集、低局部性或带宽密集任务，CPU可能等待数据，升级CPU不能等比例提高整机表现，因此A在特定负载下具有条件成立性。",
+          "检查C硬盘。Linux内核把等待CPU与等待同步块I/O完成分开计量；数据库冷启动、大文件加载、换页或随机I/O任务可以把时间消耗在存储路径，C也存在条件成立的负载。",
+          "检查GPU与互连这一题外但必要的反例。CUDA性能指南显示GPU计算会受共享、全局内存带宽和bank conflict约束；AI推理或3D渲染还经过CPU调度、PCIe互连、GPU与显存，通用CPU不能单独概括这条路径。",
+          "审计B的选项层级。教材明确给出CPU和内存储器合称主机，所以B是包含D与A的集合项，而C硬盘通常在该教材层级中属于外部设备；把集合与其成员并列询问谁“决定档次”会制造分类竞争。",
+          "执行单选唯一性检查。D只在补充CPU密集、其他配置相同且指标明确等前提后可唯一；当前原题没有这些前提，并允许A、B、C在合理口径下竞争，所以作者结论为ambiguous，proposedAnswer与gradingAnswer均置空。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "partially-correct",
+            "reason": "内存容量、带宽、时延和缓存命中会显著影响数据密集、大工作集或访存受限任务，内存墙可使CPU等待数据，所以A在特定负载下能够主导整机表现；但题干未限定这类负载，“内存档次”也没有具体指标，A不能成为通用唯一答案。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "partially-correct",
+            "reason": "教材定义中CPU和内存储器合称主机，因此B包含D与A，是上位集合而非同层单一部件。若题意是主机综合配置对整机等级的影响，B比D覆盖更多关键资源，形成合理竞争；但主机仍不包含教材分类中的外存和外设，也不能无条件决定所有性能。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "partially-correct",
+            "reason": "系统可以明确测得等待同步块I/O完成的延迟；数据库冷启动、大文件加载、随机I/O、同步刷盘或换页时，存储路径可能成为端到端瓶颈，所以C在相应负载下成立。但热缓存或计算密集任务不一定访问硬盘，C同样不是通用唯一答案。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "partially-correct",
+            "reason": "CPU是传统教材所称硬件系统核心，在其他配置和软件环境相同的CPU密集型负载中通常是主要影响部件，因而可以解释历史答案D的命题意图；但CPU基准本身也依赖内存层次和编译器，其他负载可受存储、GPU或互连限制，且B包含D，所以D不能由当前题面唯一推出。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "档次／性能等级",
+            "definition": "对系统在某个明确目标下进行分级或排序的结果，必须先指定指标、测量方法、工作负载和比较条件。",
+            "mechanism": "选择执行时间、吞吐量、延迟、能效、容量或成本等指标，在相同测试协议和输入下测量，再按预先约定的规则汇总或排序。",
+            "boundary": "“高端”“低端”和“档次”不是天然可测量的物理量；没有指标与权重时，不存在可验证的统一整机档次，也不能用单一部件型号代替整机评测。",
+            "relatedConcepts": [
+              "基准测试",
+              "性能指标",
+              "可比性",
+              "测量效度"
+            ]
+          },
+          {
+            "term": "工作负载",
+            "definition": "在给定软件、输入数据和运行方式下，系统需要执行的一组计算、访存、I/O与通信活动。",
+            "mechanism": "程序指令和数据访问模式决定CPU利用率、缓存命中率、内存带宽、存储请求、GPU核函数与互连传输量，进而决定哪个资源最先饱和。",
+            "boundary": "应用名称不能完全定义工作负载；同一数据库的冷启动、热缓存查询和批量扫描也可能分别受存储、CPU或内存限制。",
+            "relatedConcepts": [
+              "输入数据",
+              "访问模式",
+              "并发度",
+              "软件环境"
+            ]
+          },
+          {
+            "term": "系统瓶颈",
+            "definition": "在当前工作负载与配置下，限制端到端性能继续提升的最紧约束资源或阶段。",
+            "mechanism": "数据沿计算、缓存、内存、存储、加速器和互连路径流动；当某一阶段的服务率、带宽或时延不能满足需求时，上下游会等待，该阶段成为主导限制。",
+            "boundary": "瓶颈不是永久贴在某个部件上的标签；更换负载、数据规模、并发度或配置后，瓶颈可以移动，多个瓶颈也可能同时存在。",
+            "relatedConcepts": [
+              "关键路径",
+              "资源饱和",
+              "等待时间",
+              "木桶效应"
+            ]
+          },
+          {
+            "term": "中央处理器（CPU）",
+            "definition": "执行程序指令、完成算术逻辑运算并协调系统操作的处理器；传统教材把运算器和控制器合称CPU。",
+            "mechanism": "CPU通过取指、译码、执行和提交处理指令，并借助寄存器、缓存和主存获得数据；核心数、频率、微架构和指令级并行会影响计算能力。",
+            "boundary": "CPU是硬件系统的核心控制与计算部件，但核心地位不等于对任意工作负载的端到端性能拥有唯一决定权；它还依赖内存层次、编译器和I/O供给。",
+            "relatedConcepts": [
+              "运算器",
+              "控制器",
+              "指令流水线",
+              "缓存"
+            ]
+          },
+          {
+            "term": "内存层次与内存墙",
+            "definition": "寄存器、缓存和DRAM按容量、时延与带宽组织成层次；处理器进步快于主存访问能力所形成的性能差距称为内存墙。",
+            "mechanism": "缓存命中可快速提供数据，未命中则访问更慢的下一级；工作集过大、访问局部性差或带宽需求高时，CPU会等待DRAM，平均访存时间上升。",
+            "boundary": "“内存”不能只按容量判断性能；容量、通道数、带宽、时延、缓存行为和NUMA位置作用不同，也不能据内存墙断言所有程序都内存受限。",
+            "relatedConcepts": [
+              "缓存命中率",
+              "DRAM",
+              "带宽",
+              "访存时延"
+            ]
+          },
+          {
+            "term": "存储I/O",
+            "definition": "程序通过文件系统和块设备从SSD、HDD等持久化介质读写数据的路径及其等待活动。",
+            "mechanism": "请求经过系统调用、缓存、文件系统、块层、驱动和设备；随机访问、队列深度、吞吐量与尾延迟会决定任务等待同步块I/O的时间。",
+            "boundary": "存储瓶颈不能只由标称顺序带宽判断；热缓存可能绕过设备，而小随机I/O、同步刷盘和换页与大文件顺序读取的限制不同。",
+            "relatedConcepts": [
+              "块设备",
+              "I/O等待",
+              "SSD",
+              "页缓存"
+            ]
+          },
+          {
+            "term": "GPU／加速器",
+            "definition": "为大规模并行计算、图形或特定算子提供高吞吐能力的处理器，与通用CPU承担不同类型的工作。",
+            "mechanism": "CPU发起或调度任务，数据经互连进入设备，GPU线程并行执行并访问缓存、共享内存和显存；计算吞吐、占用率和内存访问共同决定性能。",
+            "boundary": "GPU强不等于所有程序都快；任务必须有适合的并行性，且数据搬运、显存容量、带宽和bank conflict都可能抵消计算优势。",
+            "relatedConcepts": [
+              "并行计算",
+              "显存",
+              "CUDA",
+              "图形渲染"
+            ]
+          },
+          {
+            "term": "互连",
+            "definition": "在CPU、内存、GPU、存储与外设之间传输命令和数据的通信链路，例如内存总线和PCIe。",
+            "mechanism": "端点通过协议和链路交换数据，带宽限制大批量传输速度，时延影响细粒度交互，拓扑与共享竞争会改变有效性能。",
+            "boundary": "设备本身算力或带宽高，不保证端到端系统同样快；若数据必须频繁跨PCIe或NUMA节点，互连可能成为独立瓶颈。",
+            "relatedConcepts": [
+              "PCIe",
+              "总线",
+              "数据搬运",
+              "NUMA"
+            ]
+          },
+          {
+            "term": "Amdahl定律",
+            "definition": "描述只加速系统中一部分时，整体加速会被未加速部分限制的上限关系。",
+            "mechanism": "若可加速比例为p、该部分加速s倍，则总加速S=1/((1−p)+p/s)；当s趋于无穷，未加速比例1−p仍使S不超过1/(1−p)。",
+            "boundary": "p不是固定硬件常数，而由工作负载和测量范围决定；该式说明单点优化的上限，不直接给出CPU、内存、GPU或I/O在所有系统中的统一占比。",
+            "relatedConcepts": [
+              "串行部分",
+              "并行加速",
+              "边际收益",
+              "性能上限"
+            ]
+          },
+          {
+            "term": "主机",
+            "definition": "在本题所处的传统教材硬件层级中，由CPU和内存储器合称的系统部分。",
+            "mechanism": "CPU执行与控制，内存保存当前程序和数据，两者通过主板与内存接口协同；外存、输入和输出设备在该分类中归为外部设备。",
+            "boundary": "“主机”在日常购买语境中也可能指机箱内整套设备，含义比教材定义更宽；无论采用哪种口径，B都不是与A、D严格同层级的单一部件。",
+            "relatedConcepts": [
+              "CPU",
+              "内存储器",
+              "外部设备",
+              "硬件层级"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "性能结论必须绑定工作负载、输入数据和软件环境",
+          "执行时间、吞吐量、延迟、能效和成本是不同评价维度",
+          "标准化基准不能无条件替代实际应用测试",
+          "SPEC CPU计算密集基准同时依赖处理器、内存层次和编译器",
+          "Amdahl定律给单点加速设置未加速部分上限",
+          "缓存命中、DRAM带宽与访存时延共同形成内存层次性能",
+          "内存墙说明更快CPU可能被数据供给限制",
+          "同步块I/O等待可以与CPU等待分开计量",
+          "AI推理与3D渲染经过CPU调度、互连、GPU和显存路径",
+          "GPU bank conflict会串行化访问并降低有效内存带宽",
+          "传统教材中CPU与内存储器合称主机",
+          "单选题的选项应保持同层级且存在唯一可验证答案"
+        ],
+        "commonMistakes": [
+          "把教材中的“CPU是核心”直接改写成“CPU单独决定任意整机性能”，混淆功能地位和可测因果结论。",
+          "看到历史答案D就补写题干没有给出的CPU密集、同配置和同软件环境前提。",
+          "用CPU主频、代际或商品定位替代整机执行时间、吞吐量、延迟或能效等实际指标。",
+          "只举一个CPU密集程序就声称覆盖所有计算机用途，忽略工作负载决定资源需求。",
+          "认为CPU利用率不满就说明CPU够快；线程可能正在等待内存、I/O、锁或加速器。",
+          "只比较内存容量而忽略带宽、时延、通道、缓存命中和NUMA位置。",
+          "只比较SSD或HDD标称顺序带宽，忽略随机I/O、队列、同步写和页缓存。",
+          "把GPU算力当成AI或图形的唯一指标，忽略显存带宽、容量、访问冲突和PCIe传输。",
+          "把B主机当作与A内存、D CPU同层的第四个部件，忽略B包含A和D的集合关系。",
+          "发现题面歧义后直接把答案从D改成B或A/C；这些选项也只在特定口径下成立，正确处理是暂停计分并重写题干。"
+        ],
+        "memoryAid": "先问“跑什么、量什么”，再沿数据路径找最慢：编译常看CPU，扫描常看内存，加载常看存储，AI/3D还看GPU与互连；Amdahl提醒只加速一段仍受其余部分限制；层级上B主机包含A内存与D CPU。口诀：“任务定瓶颈，B包A和D；档次不量化，不能唯一D。”"
+      },
+      "evidence": [
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "计算机应用基础（第3版）",
+          "locator": "第 6 页（1.1.5 计算机的硬件系统）",
+          "supportedClaim": "CPU由运算器和控制器合称。；CPU和内存储器合称主机。；B与A、D存在上位集合和成员的层级混选。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "计算机应用基础（第3版）",
+          "locator": "第 6 页（1.1.5 中央处理器）",
+          "supportedClaim": "教材把CPU称为计算机硬件系统的核心。；历史答案D具有可识别的课程意图。；核心部件的功能定位与整机通用性能判定需要区分。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/085476-01.pdf"
+        },
+        {
+          "sourceType": "official-benchmark-documentation",
+          "title": "SPEC CPU 2026 Overview",
+          "locator": "Q6. What does SPEC CPU 2026 measure?",
+          "supportedClaim": "CPU计算密集基准不只依赖处理器。；内存层次和编译器会影响CPU基准结果。；图形、网络和I/O需要不同的性能评测口径。",
+          "sourceUrl": "https://www.spec.org/cpu2026/docs/overview.html"
+        },
+        {
+          "sourceType": "official-benchmark-documentation",
+          "title": "SPEC CPU 2026 Overview",
+          "locator": "Q5. Should I use a standard benchmark?",
+          "supportedClaim": "基准是否有用取决于它是否测量应用真正关心的特征。；整机比较前必须指定工作负载和计算需求。；未定义‘档次’指标的原题无法从CPU单项推出唯一结论。",
+          "sourceUrl": "https://www.spec.org/cpu2026/docs/overview.html"
+        },
+        {
+          "sourceType": "peer-reviewed-conference-paper",
+          "title": "Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities",
+          "locator": "第 1 页（Introduction）",
+          "supportedClaim": "未被加速的开销会给总体吞吐提升设置上限。；单独提高CPU不能消除系统其余路径的时间。；Amdahl式板书应把p标为随工作负载变化的比例。",
+          "sourceUrl": "https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf"
+        },
+        {
+          "sourceType": "primary-academic-technical-report",
+          "title": "Hitting the Memory Wall: Implications of the Obvious",
+          "locator": "第 1 页（Opening discussion of processor and DRAM speed）",
+          "supportedClaim": "处理器速度与DRAM速度之间存在可能扩大的差距。；访存路径可以限制更快处理器的系统收益。；A内存在数据密集负载中可能成为主导瓶颈。",
+          "sourceUrl": "https://www.cs.ucf.edu/~lboloni/Teaching/EEL5708_2006/slides/wulf94.pdf"
+        },
+        {
+          "sourceType": "official-vendor-performance-guide",
+          "title": "CUDA C++ Best Practices Guide, Release 13.3",
+          "locator": "第 49 页（10.2.3 Shared Memory; 10.2.3.1 Shared Memory and Memory Banks）",
+          "supportedClaim": "GPU不同内存空间具有不同带宽和时延。；线程间bank conflict会影响有效内存性能。；AI或图形负载不能只由通用CPU档次概括。",
+          "sourceUrl": "https://docs.nvidia.com/cuda/pdf/CUDA_C_Best_Practices_Guide.pdf"
+        },
+        {
+          "sourceType": "official-upstream-kernel-documentation",
+          "title": "Delay accounting",
+          "locator": "Delay accounting",
+          "supportedClaim": "任务延迟可以来自等待CPU。；任务也可以因同步块I/O完成而等待。；存储I/O密集负载可能由CPU之外的路径主导。",
+          "sourceUrl": "https://www.kernel.org/doc/html/latest/accounting/delay-accounting.html"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q032-teaching.webp",
+        "assetSha256": "sha256:8a4147c3e844275beaeac6a5084c53c374d79495fe2a65e22c29c82cdbc98580",
+        "conceptBindings": [
+          "工作负载决定瓶颈路径",
+          "不同负载的主导资源对比",
+          "Amdahl单点加速上限",
+          "四选项硬件层级",
+          "A至D的条件性与无唯一答案",
+          "可唯一计分的题干重写"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:codex-q032-20260714",
+        "reviewerAgent": "reviewer:q032-strict-blind",
+        "adjudicatorAgent": "adjudicator:codex-q032-third-party-20260714",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:819863041aa426e83a0168559fb018be17e734eaa2263fc1c0d6330a5442c89d"
+      }
+    },
+    {
+      "questionNumber": 33,
+      "inputContentHash": "sha256:73ebe88b9cf7bbbe52425efb982d4890d5f69b1be8ab501894b488fb9ba78da5",
+      "contentHash": "sha256:052224f278a218462d58a310053cb2e845fcdb9ddd916b1af7404255a9f35ae5",
+      "analysisContentHash": "sha256:a8620bf4594d94014f444533600614237bad73ba0a65e8edb7e505cc9aa34428",
+      "gradingEligible": true,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "bit、byte、word 与数据宽度",
+        "secondaryChapter": "数据表示、存储单位与体系结构术语",
+        "difficulty": "容易",
+        "tags": [
+          "人工智能训练师初赛",
+          "计算机基础",
+          "二进制",
+          "bit",
+          "byte",
+          "word",
+          "doubleword",
+          "数据宽度",
+          "存储单位",
+          "按字节寻址"
+        ],
+        "relatedKnowledgePoints": [
+          "0 和 1 的二值状态与二进制位",
+          "位权、位序与二进制数",
+          "1 B = 8 bit 的组成关系",
+          "十六进制数字与 4-bit 位组",
+          "按字节寻址与相邻内存地址",
+          "位掩码与 byte 内部 bit 选择",
+          "word、doubleword 与指令集术语",
+          "寄存器、算术单元和数据通路宽度",
+          "16 位、32 位、64 位对象边界",
+          "数据类型、存储占用与对齐",
+          "字节序与多 byte 数据排列",
+          "历史术语与现代 8-bit byte 约定"
+        ],
+        "professionalTerms": [
+          "bit（二进制位、比特）",
+          "binary digit（二进制数字）",
+          "byte（字节）",
+          "word（字）",
+          "doubleword（双字、dword）",
+          "数据宽度与字长",
+          "按字节寻址",
+          "二进制表示"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "A",
+        "independentAnswer": "A",
+        "gradingAnswer": "A",
+        "status": "confirmed",
+        "reason": "作者与独立复核结论一致，确认原答案。"
+      },
+      "explanation": {
+        "examPoint": "本题考查计算机数据表示的最小层级及相邻术语边界。判断关键不是看四个选项都与数据宽度有关，而是把英文术语逐一对应：bit 是 binary digit，即一个二进制位；byte 是通常由 8 个 bit 打包而成的字节；word 和 doubleword 是在具体体系结构、指令集或教材语境中定义的多 bit 数据宽度。",
+        "coreConclusion": "最终答案为 A。作者与独立复核结论一致，确认原答案。",
+        "reasoningSteps": [
+          "第一步独立拆解术语。bit 源自 binary digit，专业定义是一位二进制数字；这一位只有 0 和 1 两种可表示状态。因此题干问“bit 的中文含义”时，直接对应 A 二进制位。",
+          "第二步把定义放回二进制表示。一个 bit 可以承载一次二选一状态，例如开或关、低或高、否或是；多个 bit 按既定次序排列后才能表示更大的无符号数、符号数、字符、颜色或指令字段。bit 是这些编码的组成单位，不是编码内容本身。",
+          "第三步区分 bit 与 byte。未加限定的 byte 通常是作为整体操作的 8 个有序二进制位，写作 1 B = 8 bit。板书中的 8 个独立方格先表示 8 个 bit，再由外框打包成一个 byte；所以 C 字节比 bit 高一层，不能当作 bit 的中文翻译。",
+          "第四步关联存储与寻址。在常见按字节寻址的微型计算机中，一个地址标识一个 byte 单元，下一地址标识下一个 byte；byte 内的各 bit 再按位序编号。这个模型说明地址、存储单位和位序的关系，但“按字节寻址”不是 bit 定义的一部分，也不能无条件外推到每一种历史或专用体系结构。",
+          "第五步区分 word。字通常表示处理器在某种架构或教学语境下作为一个整体处理的数据宽度，可能由一个或多个 byte 组成。字长常与寄存器、算术单元、数据通路或指令操作数宽度相关，但不同体系结构对 word 名称的约定并不相同。",
+          "第六步区分 doubleword。双字是相对于某一 word 约定形成的更宽数据类型或命名，不是 binary digit 的翻译。Intel 64 与 IA-32 手册给出的具体命名是 word 为 16 bits、doubleword 为 32 bits、quadword 为 64 bits；即使处理器运行在 64 位环境中，x86 术语里的 word 仍按该指令集约定指 16 bits。",
+          "第七步理解 16 位、32 位和 64 位。它们通常描述寄存器、运算、地址或数据通路的某种宽度，必须结合对象和体系结构判断；不能只看到“64 位计算机”就推断所有数据、地址、指令或 word 都一律为 64 bits。",
+          "第八步逐项审计：A 是 bit 的定义；C 是由 8 个 bit 组成的相邻单位；D 是架构语境下的多 bit 数据宽度；B 是架构命名的更宽数据类型。只有 A 与题干形成同义对应。",
+          "第九步执行历史答案唯一性审计。NIST、IEC 和中文教材的直接定义均指向 A；Intel 的体系结构实例进一步排除 B、D，且 byte 的 8 比 1 组成关系排除 C。未发现第二个可成立选项、缺失条件或证据冲突，原答案 A 与新结论 A 一致。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "correct",
+            "reason": "bit 是 binary digit 的缩写，NIST 直接定义为取值 0 或 1 的一位二进制数字；IEC 说明 bit 对应一个 binary digit，清华教材也明确“位(bit)”和“一个二进制位”。因此 A 二进制位与题干术语同义，是唯一正确项。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "双字对应 doubleword 或 dword，是体系结构定义的多 bit 数据宽度，不是 bit 的中文翻译。Intel 64 与 IA-32 的具体约定中 doubleword 为 4 bytes、32 bits，已经远大于一个 bit；其他体系结构仍需查各自术语规则。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "字节对应 byte。NIST 和 IEC 均把未加限定的 byte 定义为 8 个 bit 或 8 个有序 binary digits，清华教材写明 1 B = 8 bit。byte 是由 bit 打包形成的上一层单位，所以 C 不能与 bit 互换。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "字对应 word，表示具体架构或教材语境中的一个整体处理宽度，通常由一个或多个 byte 组成。word 的位数与体系结构约定有关；Intel 的 word 为 16 bits。无论具体位数如何，word 都不是单个 binary digit，故 D 错误。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "bit（二进制位、比特）",
+            "definition": "bit 是 binary digit 的缩写，表示一个取值为 0 或 1 的二进制位，也是数据量和二进制表示的基本单位。",
+            "mechanism": "一个 bit 通过两种可区分状态承载一项二值信息；多个 bit 按规定顺序组合后，可以编码整数、字符、像素、指令字段或其他数据。",
+            "boundary": "bit 指一个二进制位，不等于 byte、word 或 doubleword；“比特”是常用音译，“二进制位”是本题选项采用的含义表达。",
+            "relatedConcepts": [
+              "binary digit",
+              "0 与 1",
+              "二值状态",
+              "位序"
+            ]
+          },
+          {
+            "term": "binary digit（二进制数字）",
+            "definition": "binary digit 是二进制记数系统中的一位数字，只能使用 0 或 1 两个数码。",
+            "mechanism": "每个位置具有 2 的幂次位权；一串二进制位可按位权解释为数值，也可按编码协议解释为非数值数据。",
+            "boundary": "二进制数字描述一位符号及其位置；二进制数由一个或多个 binary digits 组成，不能把整串二进制数误称为一个 bit。",
+            "relatedConcepts": [
+              "二进制数",
+              "位权",
+              "编码",
+              "bit"
+            ]
+          },
+          {
+            "term": "byte（字节）",
+            "definition": "未加限定的 byte 通常指作为一个整体操作的 8 个有序二进制位，中文为字节或八位字节。",
+            "mechanism": "8 个 bit 被按固定次序打包为一个 byte，可用两个十六进制数字紧凑表示；存储器、文件和网络数据经常以 byte 为单位组织容量或传送。",
+            "boundary": "byte 由多个 bit 组成而不是 bit 的同义词；历史文献可能出现带明确位数限定的 n-bit byte，现代未限定 byte 通常按 8 bits 理解。",
+            "relatedConcepts": [
+              "8 bits",
+              "十六进制",
+              "存储容量",
+              "地址单元"
+            ]
+          },
+          {
+            "term": "word（字）",
+            "definition": "word 是在具体处理器体系结构、指令集或教学语境中作为一个整体处理的数据宽度名称，通常由一个或多个 byte 构成。",
+            "mechanism": "处理器通过寄存器、算术逻辑单元、数据总线和指令操作数规则对某种宽度的数据进行存取与运算，体系结构据此定义相应的 word 术语。",
+            "boundary": "word 的精确位数必须查具体体系结构；不能把“32 位或 64 位计算机”机械地等同于所有语境中的 word。Intel 64 与 IA-32 仍把 word 固定命名为 16 bits。",
+            "relatedConcepts": [
+              "字长",
+              "寄存器",
+              "数据总线",
+              "指令操作数"
+            ]
+          },
+          {
+            "term": "doubleword（双字、dword）",
+            "definition": "doubleword 是由具体体系结构定义的多 bit 数据类型名称，通常表达相对于该架构 word 的双倍宽度。",
+            "mechanism": "体系结构为 doubleword 规定存储占用、位编号、对齐和可用指令；在 Intel 64 与 IA-32 中，它由 4 bytes 组成，共 32 bits。",
+            "boundary": "doubleword 的具体宽度依赖所引用的体系结构术语；x86 的 32-bit dword 是权威实例，却不能据此宣称所有 ISA 的同名术语都必须完全一致，更不能把双字当成 bit 的中文含义。",
+            "relatedConcepts": [
+              "word",
+              "32 bits",
+              "数据类型",
+              "体系结构约定"
+            ]
+          },
+          {
+            "term": "数据宽度与字长",
+            "definition": "数据宽度是某个寄存器、操作数、总线、地址或运算单元一次包含或处理的 bit 数；字长是基础教材中描述处理器一次处理实际位数的常用概念。",
+            "mechanism": "更宽的寄存器和数据通路可在一次操作中容纳更多 bit，但实际性能、精度和地址能力还受指令、缓存、内存、频率和实现方式共同影响。",
+            "boundary": "“16 位、32 位、64 位”必须说明所指对象；它们不保证所有数据类型、指针、地址、指令和总线都具有同一宽度，也不直接定义 bit 的含义。",
+            "relatedConcepts": [
+              "16 位",
+              "32 位",
+              "64 位",
+              "数据通路"
+            ]
+          },
+          {
+            "term": "按字节寻址",
+            "definition": "按字节寻址是每个可寻址存储位置通常对应一个 byte，地址 N 与 N+1 指向相邻 byte 单元的存储组织方式。",
+            "mechanism": "处理器用地址选择 byte 单元，再通过指令的操作数宽度连续读取一个或多个 byte；byte 内的 bit 由位编号或掩码选择。",
+            "boundary": "这是现代微型计算机常见的寻址模型，不是 bit 或 byte 的词义本身；位寻址设备、字寻址系统或专用存储结构需要按各自规范判断。",
+            "relatedConcepts": [
+              "地址",
+              "内存单元",
+              "位掩码",
+              "对齐"
+            ]
+          },
+          {
+            "term": "二进制表示",
+            "definition": "二进制表示是用 0 和 1 的有序序列承载数值、字符、图像、声音、指令或状态信息的方法。",
+            "mechanism": "编码规则规定每一位或位组的意义；同一 bit 序列可因数据类型、字节序、字符集或协议不同而具有不同解释。",
+            "boundary": "bit 只提供二值位置，不能脱离编码和上下文直接判断整串数据的语义；数据宽度也不等同于数值范围、存储容量或地址范围中的任意一个。",
+            "relatedConcepts": [
+              "编码规则",
+              "数据类型",
+              "字节序",
+              "位模式"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "0 和 1 的二值状态与二进制位",
+          "位权、位序与二进制数",
+          "1 B = 8 bit 的组成关系",
+          "十六进制数字与 4-bit 位组",
+          "按字节寻址与相邻内存地址",
+          "位掩码与 byte 内部 bit 选择",
+          "word、doubleword 与指令集术语",
+          "寄存器、算术单元和数据通路宽度",
+          "16 位、32 位、64 位对象边界",
+          "数据类型、存储占用与对齐",
+          "字节序与多 byte 数据排列",
+          "历史术语与现代 8-bit byte 约定"
+        ],
+        "commonMistakes": [
+          "把 bit 和 byte 只因英文都以 b 开头而混同。小写 b 常表示 bit，大写 B 常表示 byte，但真正判断仍应回到 1 B = 8 bit 的定义。",
+          "把“比特”误认为另一个概念。比特是 bit 的音译，题目给出的“二进制位”是同一概念的释义，因此 A 不会因未写“比特”而失效。",
+          "看到“微型计算机”就直接选择字或双字。题干问的是术语翻译，不是询问 CPU 一次处理多少位；架构语境不能替代 bit 的基本定义。",
+          "认为 64 位计算机中的 word 必然是 64 bits。x86 反例非常明确：Intel 64 术语仍把 word 定义为 16 bits、doubleword 定义为 32 bits、quadword 定义为 64 bits。",
+          "把地址直接理解为一个 bit。现代微型计算机常按 byte 寻址，一个地址通常选择一个 byte，byte 内各 bit 再通过位编号和掩码访问。",
+          "把数据宽度等同于存储容量。16、32、64 位可能描述寄存器、运算、地址或总线的一种宽度，整机容量和性能还受多个部件与实现共同限制。",
+          "把 NIST AES 中的 word 固定为所有体系结构的 word。FIPS 197 在 AES 语境中把 word 定义为 32 bits；该局部定义只能服务 AES 算法，不能覆盖处理器 ISA 的不同术语。",
+          "只背“A”而不建立层级。遇到类似题时应画出 0/1 状态到 bit、8 bits 到 byte、多个 bytes 到架构数据类型的组成链，才能稳定排除相邻概念。"
+        ],
+        "memoryAid": "一位二选一，就是 bit；八位装一格，通常叫 byte；word、dword 多宽，要问具体架构。看到本题可按“0/1 → bit → 8 bits → byte → 架构定义的 word/dword”顺序判断，所以 bit 的中文含义唯一是 A 二进制位。"
+      },
+      "evidence": [
+        {
+          "sourceType": "question-bank",
+          "title": "深圳市 2026 年人工智能训练师职业技能竞赛 500 道理论题库",
+          "locator": "通知正文与附件列表",
+          "supportedClaim": "人工智能训练师职业技能竞赛及官方附件真实存在；当前第033题仍缺可核验的官方逐题原始工件；历史答案 A 必须由独立专业资料复核",
+          "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html"
+        },
+        {
+          "sourceType": "official-federal-standard",
+          "title": "FIPS 197: Advanced Encryption Standard, Update 1",
+          "locator": "第 10 页（2.1 Terms and Acronyms）",
+          "supportedClaim": "bit 是取值为 0 或 1 的 binary digit；byte 是 8 个 bit 的序列；A 与 bit 的定义直接一致；C 与 bit 存在 8 比 1 的组成差异",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+        },
+        {
+          "sourceType": "official-international-terminology",
+          "title": "IEC 60050 IEV 171-02-11: bit, unit",
+          "locator": "IEV 171-02-11 bit, unit",
+          "supportedClaim": "一个 bit 对应一个 binary digit；bit 的中文常用术语包括比特；题目选项 A 的二进制位表达与该定义一致",
+          "sourceUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-11&openform="
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "《信息技术实训教程（微课版+电子活页）》第1章公开样章",
+          "locator": "第 3 页（1.1.2 数据的表示、存储与处理；信息编码）",
+          "supportedClaim": "位对应 bit，也称比特；一个二进制位只能表示 0 或 1；一个字节由 8 位二进制数组成；A 正确且 C 不是 bit 的同义词",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf"
+        },
+        {
+          "sourceType": "official-international-terminology",
+          "title": "IEC 60050 IEV 171-02-12: byte",
+          "locator": "IEV 171-02-12 byte, data element",
+          "supportedClaim": "byte 由 8 个有序 binary digits 组成；byte 中文为字节或八位字节；C 是由多个 bit 组成的相邻单位而非 bit 本身",
+          "sourceUrl": "https://www.electropedia.org/iev/iev.nsf/display?ievref=171-02-12&openform="
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "《信息技术实训教程（微课版+电子活页）》第1章公开样章",
+          "locator": "第 3 页（1.1.2 数据的表示、存储与处理；字与字长）",
+          "supportedClaim": "word 中文为字并由一个或多个 byte 组成；字长关联运算部件处理的 bit 数；D 是多 bit 处理宽度术语而不是单个 bit",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf"
+        },
+        {
+          "sourceType": "official-processor-architecture-manual",
+          "title": "Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, Order 253665-092US",
+          "locator": "第 89 页（4.1 Fundamental Data Types）",
+          "supportedClaim": "Intel 64 与 IA-32 的 byte 为 8 bits；该架构的 word 为 16 bits、doubleword 为 32 bits；B 双字和 D 字是架构数据宽度名称而非 bit 翻译；word 与 doubleword 的精确含义必须绑定体系结构语境",
+          "sourceUrl": "https://cdrdv2.intel.com/v1/dl/getContent/671436"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q033-teaching.webp",
+        "assetSha256": "sha256:ec053d248c32df8102aa48884473914bc7ecb135ac6886f061604db35aaff2f3",
+        "conceptBindings": [
+          "0 和 1 两种状态形成一个 bit",
+          "8 个 bit 打包为一个 byte",
+          "按字节寻址与 bit 位序",
+          "x86 中 word、dword 与 qword 的层级",
+          "16 位、32 位与 64 位数据宽度对比",
+          "word 与字长的架构边界",
+          "A、B、C、D 四项唯一性映射",
+          "二进制表示到架构数据类型的完整链"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:q033-bit-binary-digit",
+        "reviewerAgent": "reviewer:q033-strict-blind",
+        "adjudicatorAgent": null,
+        "verdict": "approved",
+        "answerConsistent": true,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:a8620bf4594d94014f444533600614237bad73ba0a65e8edb7e505cc9aa34428"
+      }
+    },
+    {
+      "questionNumber": 34,
+      "inputContentHash": "sha256:8608e9c155a6a86171c8beee6a0cc40603f694757979005eb18865845e41f5ea",
+      "contentHash": "sha256:60bfb89e3219414973c39af80057f1145ee6569883a629139ad81b7a0692e59d",
+      "analysisContentHash": "sha256:b8e8ba49d04172c0a0cae65ffe2af1cdc01505469312904e52b0700d2e94d4ad",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "人工智能训练师综合知识",
+        "knowledgePoint": "综合基础题",
+        "secondaryChapter": null,
+        "difficulty": "中等",
+        "tags": [
+          "人工智能训练师初赛"
+        ],
+        "relatedKnowledgePoints": [
+          "BIOS 与 UEFI 的术语沿用关系",
+          "POST 与操作系统接管的时序",
+          "一次性启动菜单与 Setup 的区别",
+          "Windows 恢复环境中的 UEFI 固件设置",
+          "Fast Boot 对键盘初始化的影响",
+          "设备手册优先于通用按键口诀"
+        ],
+        "professionalTerms": [
+          "BIOS 或 UEFI Setup",
+          "启动按键窗口",
+          "Fast Boot",
+          "UEFI Firmware Settings"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "A",
+        "independentAnswer": "A",
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "识别开机阶段进入 BIOS 或 UEFI 固件设置的设备特定入口与短暂按键窗口，并判断题干是否给出了足以唯一计分的厂商和机型前提。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先把题干中的“进入 BIOS 设置”解释为进入主板固件的 Setup 界面，而不是在 Setup 内选择项目、保存设置、打开一次性启动菜单或进入某个附加控制器配置界面。",
+          "再核对厂商第一方资料。Acer 一页内就把笔记本 F2 与台式机 Delete 分开；ASUS、Dell 多数当前设备使用 F2；Lenovo 不同产品线可使用 F1、F2 或 Novo；HP 的公开流程是 Esc 后 F10。这些都是相互并存的真实入口。",
+          "因此 A 的 Del 不是无条件错误：它适用于 Acer 台式机和 ASUS 的部分旧台式机；但它也不是跨厂商、跨产品线的唯一通用键。只要存在题干未排除的 F1、F2、F10 或 Novo 设备，当前单选题就缺少唯一性。",
+          "启动时机同样有边界。按键通常要在电源接通或重启后的厂商 Logo 窗口触发；ASUS NUC 官方资料还说明 Fast Boot 可让键盘等 USB 设备直到操作系统加载后才可用，从而使启动阶段的 F2 入口失效。",
+          "若设备运行受支持的 Windows UEFI 启动环境，还可从恢复设置进入高级启动、疑难解答、高级选项和 UEFI 固件设置后重启；这是一条系统内恢复入口，不会把任一物理按键变成通用答案。",
+          "最终结论是暂停普通计分，proposedAnswer 与 gradingAnswer 均保持为空。要恢复唯一计分，必须在题干中写明具体厂商、产品类型或型号，并以该设备官方手册所列入口键为准。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "partially-correct",
+            "reason": "Del 确实是部分设备的 Setup 入口。Acer 官方明确用于台式机，ASUS 官方也限定部分旧台式机可用 Del；但同一批第一方资料同时给出 F1、F2、Esc 后 F10 和 Novo 等入口。当前题干未限定 Acer 台式机或其他使用 Del 的型号，所以 A 不能成为普通单选题的唯一计分答案。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "所核验的 Acer、ASUS、Lenovo、HP 与 Dell 第一方 Setup 流程均未把单独 Ctrl 规定为跨机型入口。某些设备可能把 Ctrl 与其他键组成特定控制器或旧固件组合键，但“Ctrl 单键”不能由当前题干或本题证据推出，更不能用来修复题干缺少厂商和机型条件的问题。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "所核验的厂商入口流程没有把单独 Tab 作为本题所称主 BIOS 或 UEFI Setup 的通用入口。Tab 在个别启动画面或界面中可能承担显示或导航作用，但这些局部功能不能外推成所有设备的 Setup 入口。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "Lenovo 的 UEFI 导航手册明确把 Enter 定义为选择或打开子菜单，说明它通常是进入 Setup 后的界面操作键，而不是该机型从 Logo 画面进入 Setup 的入口键；同一手册另行指定 F1 进入。Enter 也可能用于确认提示，但确认动作不能与启动入口混为一谈。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "BIOS 或 UEFI Setup",
+            "definition": "BIOS 或 UEFI Setup 是由设备固件提供的配置界面，用于查看或修改启动顺序、安全启动、虚拟化、时间以及部分硬件相关设置。现代设备多数实际使用 UEFI，但用户界面和厂商文档仍可能沿用 BIOS 这一通俗名称。",
+            "mechanism": "固件在操作系统接管前初始化硬件并处理启动事件；若在厂商规定的时间窗口检测到特定按键或菜单动作，就转入 Setup，而不是继续按默认启动顺序加载操作系统。",
+            "boundary": "Setup 入口不等于一次性 Boot Menu、固件更新工具、恢复环境或附加控制器配置界面。入口键也不是 BIOS 或 UEFI 标准统一规定的常量，必须绑定设备手册。",
+            "relatedConcepts": [
+              "UEFI 固件",
+              "POST",
+              "启动顺序",
+              "Secure Boot"
+            ]
+          },
+          {
+            "term": "启动按键窗口",
+            "definition": "启动按键窗口是设备从开机或重启到操作系统开始加载之间，固件接受 Setup 入口键的短暂阶段，通常与厂商 Logo 或 POST 画面重合。",
+            "mechanism": "固件在该阶段轮询键盘或其他输入事件；识别到机型定义的 F1、F2、Del、Esc 后 F10 等动作时改变启动路径并打开 Setup。错过后，操作系统接管输入，按同一个键通常不再进入固件。",
+            "boundary": "不同设备可能要求连按、按住、Fn 组合或先进入中间菜单；题干中的“立刻”只能描述时机，不能替代厂商和机型条件。",
+            "relatedConcepts": [
+              "厂商 Logo",
+              "热键",
+              "启动菜单",
+              "键盘初始化"
+            ]
+          },
+          {
+            "term": "Fast Boot",
+            "definition": "这里的 Fast Boot 指固件为缩短开机时间而减少或延后部分设备初始化的功能。ASUS NUC 官方资料说明，启用后视频和 USB 设备可能直到操作系统加载后才可用。",
+            "mechanism": "固件跳过部分检测或延后 USB 初始化，使从上电到操作系统的时间缩短；代价是启动阶段的键盘事件可能无法被读取，因而不能用 F2 进入 Setup。",
+            "boundary": "固件 Fast Boot 与 Windows 的 Fast Startup 不是同一层功能；具体恢复方法依固件版本和机型而异，不能把 NUC 的恢复步骤泛化到全部电脑。",
+            "relatedConcepts": [
+              "USB 初始化",
+              "Windows Fast Startup",
+              "启动优化",
+              "固件恢复"
+            ]
+          },
+          {
+            "term": "UEFI Firmware Settings",
+            "definition": "UEFI Firmware Settings 是受支持 Windows 恢复环境中的高级选项，可让设备重启并进入 UEFI 固件设置界面。",
+            "mechanism": "用户从设置中的恢复和高级启动进入 Windows 恢复环境，再依次选择疑难解答、高级选项和 UEFI 固件设置，系统重启时把控制权交给固件设置入口。",
+            "boundary": "该选项依赖设备采用 UEFI 且 Windows 暴露相应能力；它不是所有系统都有的入口，也不是题目 A 至 D 任一单键的同义词。",
+            "relatedConcepts": [
+              "Windows RE",
+              "高级启动",
+              "系统恢复",
+              "固件设置"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "BIOS 与 UEFI 的术语沿用关系",
+          "POST 与操作系统接管的时序",
+          "一次性启动菜单与 Setup 的区别",
+          "Windows 恢复环境中的 UEFI 固件设置",
+          "Fast Boot 对键盘初始化的影响",
+          "设备手册优先于通用按键口诀"
+        ],
+        "commonMistakes": [
+          "把自己常用台式机的 Del 经验泛化到全部笔记本、品牌机、服务器和新款 UEFI 设备。",
+          "看到四个选项里只有 Del 像常见入口键，就忽略题干仍需满足唯一性；排除法不能补写缺失的厂商和机型前提。",
+          "把 Enter 的选择或确认功能误当成从开机画面进入 Setup 的入口功能。",
+          "忽略按键窗口：等操作系统开始加载后再按，即使键名正确也可能无效。",
+          "把固件 Fast Boot 与 Windows Fast Startup 混成同一功能，并把某一机型的恢复步骤推广给全部设备。"
+        ],
+        "memoryAid": "记住“先查机型，再看 Logo；F1、F2、Del 各有设备，HP 常见 Esc 后 F10；错过窗口走系统恢复”。这个口诀帮助定位流程，但最终仍以具体型号的官方手册和屏幕提示为准。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-manufacturer-support-article",
+          "title": "How to Enter the BIOS Setup",
+          "locator": "Method 1: How to Enter the BIOS using hotkeys",
+          "supportedClaim": "Acer 笔记本使用 F2 而台式机使用 Delete，Del 不是跨设备通用入口。；入口动作发生在首次 Logo 画面出现后的短暂窗口。",
+          "sourceUrl": "https://community.acer.com/en/kb/articles/86-how-to-enter-the-bios-setup"
+        },
+        {
+          "sourceType": "official-manufacturer-support-article",
+          "title": "[Windows 11/10] How to Enter the BIOS Configuration Screen",
+          "locator": "Method 2: Accessing BIOS Configuration Before Booting the Operating System",
+          "supportedClaim": "ASUS 当前通用开机前流程以 F2 为主。；Del 在 ASUS 页面中只被限定为部分旧台式机的例外，不能成为无条件通用答案。",
+          "sourceUrl": "https://www.asus.com/support/faq/1008829/"
+        },
+        {
+          "sourceType": "official-manufacturer-user-guide",
+          "title": "Enter the UEFI BIOS menu — ThinkPad P16 Gen 1 User Guide",
+          "locator": "Enter the UEFI BIOS menu",
+          "supportedClaim": "ThinkPad P16 Gen 1 在 Logo 画面使用 F1 进入 UEFI BIOS。；题干未限定机型时，Del 不能排除这一官方 F1 路径。",
+          "sourceUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Enter_the_UEFI_BIOS_menu.html"
+        },
+        {
+          "sourceType": "official-manufacturer-user-guide",
+          "title": "Get to know UEFI/BIOS - Yoga 7/7i 2-in-1 Series",
+          "locator": "Open the UEFI/BIOS setup utility",
+          "supportedClaim": "同为 Lenovo，Yoga 产品线可使用 F2 或 Novo 菜单，而 ThinkPad P16 指定 F1。；厂商名称本身仍不足以推导唯一入口键，产品线和机型也是必要条件。",
+          "sourceUrl": "https://download.lenovo.com/pccbbs/pubs/yoga7_2in1/user_guide/en/help-center-bios.html"
+        },
+        {
+          "sourceType": "official-manufacturer-support-article",
+          "title": "HP Desktop PCs - BIOS Setup Utility information and menu options",
+          "locator": "Opening the BIOS Setup Utility",
+          "supportedClaim": "HP 桌面机公开流程可以是先按 Esc，再按 F10 进入 BIOS Setup。；四个选项没有覆盖全部真实厂商流程，当前题目不能完整表达通用入口。",
+          "sourceUrl": "https://support.hp.com/gb-en/document/ish_3912651-2318005-16"
+        },
+        {
+          "sourceType": "official-manufacturer-support-article",
+          "title": "How to Access the UEFI and BIOS Firmware Setup Screens with Microsoft Windows 10 and 11",
+          "locator": "How to access the UEFI or BIOS without booting into Microsoft Windows",
+          "supportedClaim": "Dell 官方支持文档在 Dell Logo 画面指定多次按 F2。；F2 是题干未列出的真实入口键之一，进一步否定 Del 的跨厂商唯一性。",
+          "sourceUrl": "https://www.dell.com/support/kbdoc/en-us/000126121/access-uefi-bios-system-setup-from-windows-on-your-dell-system"
+        },
+        {
+          "sourceType": "official-manufacturer-support-article",
+          "title": "[NUC] Using Fast Boot in Visual BIOS",
+          "locator": "Using Fast Boot in Visual BIOS",
+          "supportedClaim": "Fast Boot 可延后 USB 键盘可用时间，使启动阶段无法用 F2 进入 Setup。；即使知道某机型的正确键，启动状态和输入初始化仍可能改变实际入口路径。",
+          "sourceUrl": "https://www.asus.com/support/faq/1052523/"
+        },
+        {
+          "sourceType": "official-operating-system-support",
+          "title": "Windows 11 and Secure Boot",
+          "locator": "Windows 11 and Secure Boot",
+          "supportedClaim": "Windows 可经恢复、高级启动、疑难解答、高级选项和 UEFI Firmware Settings 重启进入固件设置。；系统内入口为错过启动按键窗口提供替代思路，不会产生统一物理按键。",
+          "sourceUrl": "https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot"
+        },
+        {
+          "sourceType": "official-manufacturer-user-guide",
+          "title": "Navigate in the UEFI BIOS interface — ThinkPad P16 Gen 1 User Guide",
+          "locator": "Navigate in the UEFI BIOS interface",
+          "supportedClaim": "Enter 在该 UEFI Setup 内用于选择或打开子菜单，而不是开机入口键。；把确认键或导航键等同于启动入口键会混淆两个阶段。",
+          "sourceUrl": "https://download.lenovo.com/pccbbs/pubs/tp_p16_gen1/ug/html_en/en/Navigate_in_the_UEFI_BIOS_interface.html"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q034-teaching.webp",
+        "assetSha256": "sha256:c1b090c75f5a2a946c31577be85ef942f1b62b026e9042cf7e9831453ca2d65f",
+        "conceptBindings": [
+          "启动按键窗口",
+          "厂商与机型分支",
+          "BIOS 或 UEFI Setup",
+          "错过窗口与 Fast Boot 回退",
+          "四项适用边界"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:q034-bios-entry-audit-20260715",
+        "reviewerAgent": "reviewer:q034-strict-blind",
+        "adjudicatorAgent": "adjudicator:q034-independent-third-party-20260715",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:b8e8ba49d04172c0a0cae65ffe2af1cdc01505469312904e52b0700d2e94d4ad"
+      }
+    },
+    {
+      "questionNumber": 35,
+      "inputContentHash": "sha256:9dcff897a556f14097897984abb323b22d14f28a515c184049b6a5aa8d4baaa2",
+      "contentHash": "sha256:1b530277e3bd26e7d7b7edd87244e8634a42098c78627371bae5c4df229c5b16",
+      "analysisContentHash": "sha256:150fcc7adfeab58bcc5af981c5ba73bb5660c5291e046eca5cef4acb2adbc472",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "计算机基础",
+        "secondaryChapter": null,
+        "difficulty": "中等",
+        "tags": [
+          "人工智能训练师初赛"
+        ],
+        "relatedKnowledgePoints": [
+          "早期计算机的复合第一称号",
+          "ABC 的电子数字与专用边界",
+          "Colossus 的有限可编程与密码分析用途",
+          "ENIAC 的通用性与插线编程",
+          "可编程和存储程序的区别",
+          "技术史中的完成、公开、验收和运行节点"
+        ],
+        "professionalTerms": [
+          "电子计算机",
+          "数字计算机",
+          "可编程计算机",
+          "通用计算机",
+          "存储程序计算机",
+          "完成、公开、验收与投入使用"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "B",
+        "independentAnswer": "B",
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "用电子、数字、可编程、通用四个独立判据和明确的历史事件节点审查“第一台计算机”称号，判断 1946 是否能由题干唯一推出。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先按原文取限定。题干只有“电子”和“数字”两个技术形容词，“第一台”前没有“通用”或“可编程”，“诞生”也没有被定义为完成、首次成功运行、公开、正式揭幕、军方验收或迁址后投入运行。不能把缺失条件从历史答案倒填回题干。",
+          "检查更早的 ABC。Iowa State 的官方历史把 1939 至 1942 年的工作称为世界第一台电子数字机器的研制，Computer History Museum 把 ABC 置于 1942 年完成节点，并明确说明它是线性方程求解机且不可编程。因此，只保留题干现有的“电子、数字”两项时，1942 已构成 1946 之前的权威竞争口径。",
+          "再检查 Colossus。GCHQ 记载第一台 Colossus 于 1944 年 1 月交付 Bletchley Park，英国国家计算机博物馆称它兼具电子、数字和有限可编程特征，但只有破解 Lorenz 加密通信这一用途，不是通用机。因此，“可编程”单独加入仍不足以把第一称号唯一锁定到 ENIAC，还必须加入“通用”等边界。",
+          "核对 ENIAC 的四判据。1946 年 War Department 新闻稿把 ENIAC 称为大型电子通用计算机器；Computer History Museum 说明它用板间接线与开关编程。它因而可列为通用、电子、数字、可编程机器，但最初不是把指令存入读写存储器的存储程序机，不能把“可编程”和“存储程序”当同义词。",
+          "把 ENIAC 的事件拆开。Penn 档案称它在 1945 年底已运行；War Department 新闻稿定位 1946 年 2 月公开，美国陆军军械部 1961 年专著与《The ENIAC Story》彼此印证，明确记载 2 月 15 日正式揭幕、7 月验收、1947 年 1 月首批单元运抵 Aberdeen Proving Ground，并在同年 8 月恢复运行。不同事件都是真实日期，“诞生”却没有指定采用哪一个。",
+          "逐项审查年份。1958 和 1965 晚于 ABC、Colossus 与 ENIAC 的上述里程碑；1947 是 ENIAC 迁址后的运行节点，不是首次公开或首次运行；1946 只在“题目指 ENIAC 且以公开揭幕为节点”的补充前提下成立。四项中有一个教材预期项，不代表题干已经具备唯一性。",
+          "因此本题进入 ambiguous：proposedAnswer 与 gradingAnswer 均为空，correction.required 保持 false。若改写为明确点名 ENIAC 并询问公开和正式揭幕年份，或明确使用“通用、电子、数字、可编程”组合并定义事件，1946 才可作为唯一计分答案。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "1958 晚于 ABC 在 1939 至 1942 年的研制和完成、Colossus 在 1944 年投入密码分析、ENIAC 在 1945 年底运行及 1946 年公开。它既不是这些先行机器的完成或公开年份，也不能修复题干缺少技术限定和事件限定的问题。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "partially-correct",
+            "reason": "1946 是 ENIAC 对公众发布、正式揭幕并由陆军验收的年份，所以能解释历史答案 B；但题干没有点名 ENIAC，也没有加入通用、可编程或公开揭幕事件。ABC 和 Colossus 的更早权威口径没有被排除，故 B 只能作为意图口径，不能作为当前题干的唯一计分答案。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "1965 比 ABC、Colossus 和 ENIAC 的关键电子数字计算里程碑晚约二十年以上，不对应本题核验到的任何首次完成、公开、验收或投入使用节点。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "1947 与 ENIAC 有真实联系：美国陆军史料记载首批单元在 1 月运抵 Aberdeen Proving Ground，并于 8 月恢复运行。但 Penn 已记载 ENIAC 在 1945 年底运行，1946 年又已公开并验收，因此 1947 是迁址后的运行节点，不是首次公开，更不能成为“第一台电子数字计算机诞生”的严谨年份。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "电子计算机",
+            "definition": "电子计算机以真空管等电子器件承担核心算术或逻辑开关功能，与主要依赖机械机构或电磁继电器的计算装置相区分。",
+            "mechanism": "电子器件用电压状态快速表示和切换逻辑条件；ABC、Colossus 与 ENIAC 都在核心计算路径中采用电子器件，因此都能满足广义的电子判据。",
+            "boundary": "输入输出端仍使用纸带、穿孔卡或机械送带装置，不会自动否定核心计算部分的电子性质；但“电子”本身不说明机器是否可编程或通用。",
+            "relatedConcepts": [
+              "真空管",
+              "继电器",
+              "电子开关",
+              "机电计算"
+            ]
+          },
+          {
+            "term": "数字计算机",
+            "definition": "数字计算机用离散状态表示并处理数值或符号，而不是用连续物理量按比例模拟问题。",
+            "mechanism": "ABC 使用二进制状态，ENIAC 以十进制数字单元运算，Colossus 对离散纸带字符和逻辑条件进行处理；三者都可落入数字计算范围。",
+            "boundary": "数字不等于必须二进制，十进制 ENIAC 仍是数字计算机；数字也不自动蕴含可编程、通用或存储程序。",
+            "relatedConcepts": [
+              "二进制",
+              "十进制",
+              "离散状态",
+              "模拟计算机"
+            ]
+          },
+          {
+            "term": "可编程计算机",
+            "definition": "可编程计算机能够通过可更改的控制设置，使同一硬件按不同操作顺序或逻辑条件执行任务。",
+            "mechanism": "Colossus 通过开关和插接设置改变有限的逻辑分析，ENIAC 最初通过板间接线、程序开关和函数表设置安排运算序列。",
+            "boundary": "可编程不要求程序已存入可读写内存；Colossus 的可编程范围有限，ABC 的线性方程流程不可像通用程序那样重配，因此三者边界不同。",
+            "relatedConcepts": [
+              "插线板",
+              "程序开关",
+              "控制序列",
+              "存储程序"
+            ]
+          },
+          {
+            "term": "通用计算机",
+            "definition": "通用计算机可在硬件能力范围内通过重新配置或编程处理广泛类别的问题，而不是只为一个固定问题族设计。",
+            "mechanism": "ENIAC 的算术单元、控制连接和函数表可被重新安排来求解弹道、原子能等不同数值问题；这构成其通用性的基础。",
+            "boundary": "一台机器最初为弹道任务资助，不等于架构只能算弹道；反之，ABC 的线性方程用途和 Colossus 的密码分析用途不能因计算量大就被扩写为通用。",
+            "relatedConcepts": [
+              "专用计算机",
+              "问题类别",
+              "重配置",
+              "ENIAC"
+            ]
+          },
+          {
+            "term": "存储程序计算机",
+            "definition": "存储程序计算机把可执行指令编码后放入机器存储器，并由控制器从存储器读取和执行。",
+            "mechanism": "指令和数据可在电子存储中被读取，改变程序主要转化为装入或改写指令，而不是重新插接大量电缆。",
+            "boundary": "1946 年公开时的 ENIAC 能编程但最初不是现代意义的存储程序机；1948 年 Manchester Baby 才完成从存储器执行程序的实验里程碑。",
+            "relatedConcepts": [
+              "Manchester Baby",
+              "指令存储",
+              "EDVAC",
+              "程序装入"
+            ]
+          },
+          {
+            "term": "完成、公开、验收与投入使用",
+            "definition": "这些是技术系统生命周期中的不同事件：完成或可运行表示机器具备工作能力，公开或揭幕表示信息对外发布，验收表示委托方接受交付，投入使用表示在特定地点执行生产任务。",
+            "mechanism": "同一机器可能先在研制地运行，再公开和验收，随后拆卸、迁址并恢复运行；ENIAC 的相应节点包括 1945 年底已运行、1946 年 2 月 15 日揭幕与 7 月验收、1947 年 1 月首批单元抵达 Aberdeen 与 8 月恢复运行。",
+            "boundary": "“诞生”不是足以在这些事件中自动选一项的精确术语。若题目考年份，必须点明机器和事件，否则 1945、1946、1947 以及同一年内的不同月份可被错误混成一个日期。",
+            "relatedConcepts": [
+              "历史时间轴",
+              "正式揭幕",
+              "军方验收",
+              "迁址运行"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "早期计算机的复合第一称号",
+          "ABC 的电子数字与专用边界",
+          "Colossus 的有限可编程与密码分析用途",
+          "ENIAC 的通用性与插线编程",
+          "可编程和存储程序的区别",
+          "技术史中的完成、公开、验收和运行节点"
+        ],
+        "commonMistakes": [
+          "背诵“ENIAC，1946”后忽略题干没有写通用或可编程，把教材意图当成逻辑前提。",
+          "把数字计算机误解为只能使用二进制，从而错误排除采用十进制数字单元的 ENIAC。",
+          "把可编程等同于存储程序，进而错误断言 1946 年的 ENIAC 完全不可编程，或把 Colossus 说成现代通用存储程序机。",
+          "只比较四个给定年份，看到 1946 最早就选 B；单选项没有列出 1942 或 1944，不能使错误或缺条件的题干自动成立。",
+          "把 ENIAC 首批单元在 1947 年 1 月运抵 Aberdeen、同年 8 月恢复运行，误写成机器首次完成、首次运行或首次公开。"
+        ],
+        "memoryAid": "记住“两问四词”：先问第一的事件是完成、公开、验收还是运行；再查电子、数字、可编程、通用四词是否齐全。ABC 是电子数字但不可编程，Colossus 是有限可编程但专用，ENIAC 四项齐全却有 1945、1946、1947 三个不同里程碑。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-federal-primary-source-archive",
+          "title": "War Department release: Physical Aspects, Operation of ENIAC Are Described",
+          "locator": "第 1 页（FUTURE RELEASE / RELEASE）",
+          "supportedClaim": "ENIAC 的公开发布和正式揭幕属于 1946 年 2 月事件。；历史答案 B 可以追溯到 1946 年的公开口径，而不是 1947 年 Aberdeen 迁址运行。",
+          "sourceUrl": "https://americanhistory.si.edu/comphist/pr4.pdf"
+        },
+        {
+          "sourceType": "official-federal-primary-source-archive",
+          "title": "War Department release: Physical Aspects, Operation of ENIAC Are Described",
+          "locator": "第 1 页（PHYSICAL ASPECTS, OPERATION OF ENIAC ARE DESCRIBED）",
+          "supportedClaim": "ENIAC 满足电子和通用两个关键限定。；把题干改写为明确点名 ENIAC 的 1946 年公开问题具有可核验依据。",
+          "sourceUrl": "https://americanhistory.si.edu/comphist/pr4.pdf"
+        },
+        {
+          "sourceType": "university-archives-finding-aid",
+          "title": "ENIAC Trial Exhibits Master Collection, 1944-1973",
+          "locator": "History",
+          "supportedClaim": "ENIAC 在 1945 年底已经 operational，完成或首次运行不能简单等同于 1946 年公开。；陆军合同目标是大型通用电子计算机。",
+          "sourceUrl": "https://archives.upenn.edu/collections/finding-aid/upd8_12/"
+        },
+        {
+          "sourceType": "computer-history-museum-timeline",
+          "title": "1946 Timeline: Public unveiling of ENIAC",
+          "locator": "Public unveiling of ENIAC",
+          "supportedClaim": "ENIAC 最初通过板间接线和开关编程。；可编程与存储程序是两个不同判据。",
+          "sourceUrl": "https://www.computerhistory.org/timeline/1946/"
+        },
+        {
+          "sourceType": "official-military-history-monograph",
+          "title": "Electronic Computers Within the Ordnance Corps — Chapter II: ENIAC",
+          "locator": "Chapter II — ENIAC, paragraph containing “Final assembly took place…”",
+          "supportedClaim": "ENIAC 于 1946 年 2 月 15 日正式揭幕。；美国陆军军械部在 1946 年 7 月验收 ENIAC，7 月验收不是首次运行节点。",
+          "sourceUrl": "https://ftp.arl.army.mil/~mike/comphist/61ordnance/chap2.html"
+        },
+        {
+          "sourceType": "university-institutional-history",
+          "title": "Department of Computer Science History",
+          "locator": "Timeline — 1939-1942",
+          "supportedClaim": "1939 至 1942 年已有以电子和数字为核心限定的 ABC 研制。；原题只写电子数字时，1946 之前存在权威竞争口径。",
+          "sourceUrl": "https://www.cs.iastate.edu/history"
+        },
+        {
+          "sourceType": "computer-history-museum-exhibition",
+          "title": "Atanasoff-Berry Computer — CHM Revolution",
+          "locator": "Atanasoff-Berry Computer",
+          "supportedClaim": "ABC 不满足可编程判据。；ABC 的用途围绕线性方程求解，不能与 ENIAC 的通用边界混同。",
+          "sourceUrl": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/99"
+        },
+        {
+          "sourceType": "official-uk-intelligence-history",
+          "title": "Dr Maxwell Herman Alexander Newman",
+          "locator": "Dr Maxwell Herman Alexander Newman",
+          "supportedClaim": "Colossus 在 1944 年 1 月已交付 Bletchley Park。；1946 之前存在被官方资料称为第一台电子计算机的系统。",
+          "sourceUrl": "https://www.gchq.gov.uk/person/max-newman"
+        },
+        {
+          "sourceType": "national-computing-museum-exhibition",
+          "title": "Colossus",
+          "locator": "Colossus",
+          "supportedClaim": "Colossus 是密码分析专用系统，不满足通用判据。；专用并不否定它的电子属性或历史先行地位。",
+          "sourceUrl": "https://www.tnmoc.org/colossus"
+        },
+        {
+          "sourceType": "national-computing-museum-exhibition",
+          "title": "Colossus",
+          "locator": "The Colossus Computer",
+          "supportedClaim": "Colossus 同时满足电子、数字和有限可编程三个判据。；只给题干补上可编程仍不能排除 Colossus，通用边界也是必要条件。",
+          "sourceUrl": "https://www.tnmoc.org/colossus"
+        },
+        {
+          "sourceType": "official-military-history-article",
+          "title": "The ENIAC Story",
+          "locator": "The ENIAC Story, paragraph beginning “All During 1946…”",
+          "supportedClaim": "ENIAC 首批单元于 1947 年 1 月运抵 Aberdeen Proving Ground。；ENIAC 于 1947 年 8 月在 Aberdeen 恢复运行，1947 年不是首次运行或首次公开年份。",
+          "sourceUrl": "https://ftp.arl.army.mil/~mike/comphist/eniac-story.html"
+        },
+        {
+          "sourceType": "computer-history-museum-timeline",
+          "title": "1942 Timeline: The Atanasoff-Berry Computer (ABC) is completed",
+          "locator": "The Atanasoff-Berry Computer (ABC) is completed",
+          "supportedClaim": "ABC 的设计和建造发生在 1939 至 1942 年，并在 CHM 时间线中归入 1942 完成节点。；只写电子数字时，1946 不是最早的可核验年份。",
+          "sourceUrl": "https://www.computerhistory.org/timeline/1942/"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q035-teaching.webp",
+        "assetSha256": "sha256:2c3c7c8c678428e737d25194d783468515c790552b2b6964cce2492a2e671553",
+        "conceptBindings": [
+          "1939 至 1947 的事件时间轴",
+          "ABC 的电子数字但不可编程边界",
+          "Colossus 的有限可编程与专用边界",
+          "ENIAC 的四判据与非存储程序边界",
+          "四判据矩阵",
+          "原题缺条件的分叉流程",
+          "可唯一计分的修复路径",
+          "四个年份逐项排除"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:q035-first-computer-criteria-audit-20260715",
+        "reviewerAgent": "reviewer:q035-strict-blind",
+        "adjudicatorAgent": "adjudicator:q035-electronic-digital-criteria-20260715",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:150fcc7adfeab58bcc5af981c5ba73bb5660c5291e046eca5cef4acb2adbc472"
+      }
+    },
+    {
+      "questionNumber": 36,
+      "inputContentHash": "sha256:c88a7f6902094d5e32f2d0938b665de7600d49d91c6695e8f071b716fafac1d3",
+      "contentHash": "sha256:cdafeda654da7479f69092a39064f90c061ca446b97720925e4d8f1a8a0785eb",
+      "analysisContentHash": "sha256:f7f422aec057259f104715ffd2b62c59a6c886514dd4c64c179e96f4c0db214b",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "计算机基础",
+        "secondaryChapter": null,
+        "difficulty": "中等",
+        "tags": [
+          "人工智能训练师初赛"
+        ],
+        "relatedKnowledgePoints": [
+          "取指—译码—执行流程",
+          "控制单元与数据通路",
+          "控制信号和时序信号",
+          "硬布线控制器",
+          "微程序控制器",
+          "存储器和 I/O 总线控制"
+        ],
+        "professionalTerms": [
+          "程序指令（机器指令）",
+          "控制指令",
+          "指令寄存器 IR",
+          "指令译码器",
+          "控制逻辑与时序",
+          "控制信号",
+          "逻辑部件",
+          "寄存器",
+          "微指令与控制字"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "A",
+        "independentAnswer": null,
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "本题考查控制单元的输入、内部实现部件与输出之间的层次区别：程序指令进入指令寄存器并被译码，译码、状态和时序驱动控制逻辑，控制信号再协调数据通路、存储器和 I/O。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先判断题干所问角色。“控制器通过某物使计算机有序工作和协调”是在问控制器施加到其他部件上的协调媒介，而不是问控制器读取什么或由什么元件组成。",
+          "标准流程从取指开始：存储器中的程序指令进入指令寄存器 IR，IR 中的操作码送入指令译码器。因而程序或机器指令是控制器处理的输入，指令寄存器是暂存该输入的状态部件。",
+          "译码结果不是最终协调对象。控制逻辑还要结合条件码、当前机器状态和时钟或时序，产生对数据通路进行控制的控制信号；这些信号分别选择 ALU 操作、寄存器读写、存储器读写和 I/O 总线事务。",
+          "A“控制指令”不能代替上述输出。处理器手册中的 control transfer instructions 用于改变程序流，仍属于取指、译码、执行的机器指令；若特指微程序控制器内部的微指令，也必须写明“微指令”或“控制字”，且这一实现不覆盖硬布线控制器。",
+          "B“译码器”是解释操作码的内部部件；C“逻辑部件”可泛指状态机、组合逻辑甚至数据通路中的 ALU，范围过宽；D“寄存器”保存指令、地址、数据或状态。三者都是部件或状态载体，不是从控制单元扇出到各部件的输出。",
+          "硬布线和微程序控制只是在“怎样生成”上不同：前者用状态机与组合逻辑，后者从控制存储器读出微指令或控制字；二者都以逐拍控制信号驱动硬件微操作，因此共同结论仍是控制信号。",
+          "原题没有提供“控制信号”或“时序控制信号”，严格作答时无正确选项。历史 A 不作为当前评分答案，proposedAnswer 与 gradingAnswer 均置空，correction.required 保持 false，因为这属于待裁决疑义而不是已批准把 A 改成另一现有选项。",
+          "唯一计分改写应同时明确生成条件和输出目标：“控制单元将指令操作码、机器状态和时序组合后，向数据通路、存储器与 I/O 接口发出（ ），以协调各部件动作。”并把 A 改成“控制信号”，其余选项保留为部件型干扰项。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "partially-correct",
+            "reason": "程序或机器指令确实决定要执行的功能，某些资料还把改变程序流的机器指令称为 control transfer instructions，因此 A 与“控制器依据指令工作”有表面关联。但这些指令是被取入 IR 并译码的输入；即便微程序实现内部还有微指令或控制字，也不等于所有控制器向部件发出的控制信号。题干没有限定这种特殊术语，不能把 A 计为严格正确。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "译码器分析操作码并产生译码结果，是控制单元内部的一段逻辑。协调动作的是后续结合状态和时序生成并发送到各目标部件的控制信号，而不是译码器这一器件本身。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "incorrect",
+            "reason": "控制器可以由状态机、组合逻辑、时序电路等逻辑部件实现，但“逻辑部件”也是可覆盖 ALU、译码器和多路选择器的宽泛类别。它回答的是组成材料而不是输出媒介，无法唯一对应题干的协调功能。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "寄存器保存当前指令、下一指令地址、操作数或状态，并在控制信号使能下读写。它是控制对象或状态反馈来源，不是控制器向 ALU、存储器和 I/O 发出的协调信号。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "程序指令（机器指令）",
+            "definition": "由指令集定义、存放在存储器并由处理器取出执行的编码对象，通常含操作码及操作数或寻址信息。",
+            "mechanism": "指令经取指进入 IR，操作码被译码，随后由具体微架构产生完成该指令所需的一组微操作和控制信号。",
+            "boundary": "它是控制单元的语义输入，不是控制单元送往 ALU、寄存器、存储器或 I/O 的电气控制输出。",
+            "relatedConcepts": [
+              "取指",
+              "指令寄存器",
+              "操作码",
+              "指令集体系结构"
+            ]
+          },
+          {
+            "term": "控制指令",
+            "definition": "该词没有可跨体系结构地等同于“控制信号”的统一定义；处理器资料中常见的是控制转移指令、系统控制指令或特定功能单元控制指令。",
+            "mechanism": "这类指令仍按机器指令路径被取出、译码和执行，例如改变程序计数器或某功能单元状态。",
+            "boundary": "它不能因带“控制”二字就被当成控制器的普遍输出；若教材实际想表达微指令、微命令或控制信号，题干必须明确术语和实现语境。",
+            "relatedConcepts": [
+              "控制转移指令",
+              "系统指令",
+              "微指令",
+              "控制信号"
+            ]
+          },
+          {
+            "term": "指令寄存器 IR",
+            "definition": "保存当前正在译码或执行的机器指令代码的处理器状态部件。",
+            "mechanism": "取指后，指令位进入 IR 或等价流水寄存结构，其操作码字段再送往译码逻辑。",
+            "boundary": "IR 是寄存器这一部件实例和指令载体，不是协调其他部件的控制信号。现代实现可采用取指队列或流水寄存器，但概念角色不变。",
+            "relatedConcepts": [
+              "取指",
+              "程序计数器",
+              "操作码",
+              "流水寄存器"
+            ]
+          },
+          {
+            "term": "指令译码器",
+            "definition": "分析指令操作码及相关字段、识别所需操作的控制单元内部逻辑。",
+            "mechanism": "它把编码字段转换为译码结果或初步控制信息，再与机器状态、条件和时序共同决定本周期控制动作。",
+            "boundary": "译码器是 B 所指的内部部件；译码结果可以参与生成控制信号，但部件本身不是控制器“通过”其向全机传递的最终协调输出。",
+            "relatedConcepts": [
+              "操作码",
+              "控制逻辑",
+              "微操作",
+              "控制信号"
+            ]
+          },
+          {
+            "term": "控制逻辑与时序",
+            "definition": "依据译码结果、当前状态、条件码以及时钟节拍，决定各微操作何时发生的逻辑和同步机制。",
+            "mechanism": "硬布线实现用有限状态机和组合逻辑直接求出控制函数；同步状态部件在时钟边沿接收由这些函数选择的数据。",
+            "boundary": "它解释 C 为什么只是实现组成；“逻辑部件”范围还包括 ALU 等其他逻辑，不能唯一代表协调信号。时钟提供时间基准，也不等同于每个功能选择信号。",
+            "relatedConcepts": [
+              "时钟",
+              "有限状态机",
+              "组合逻辑",
+              "微操作"
+            ]
+          },
+          {
+            "term": "控制信号",
+            "definition": "由控制单元生成、用于选择操作、使能传送、触发读写或确定数据通路选择的硬件信号。",
+            "mechanism": "在适当时序内，信号扇出到 ALU、寄存器组、多路选择器、存储器接口和 I/O 总线，使预定微操作按顺序完成。",
+            "boundary": "这是题干所描述功能的规范答案，却不在 A 至 D 中；它与作为输入的指令、作为内部部件的译码器和作为状态载体的寄存器均不同。",
+            "relatedConcepts": [
+              "控制字",
+              "读写使能",
+              "ALU 控制",
+              "总线控制"
+            ]
+          },
+          {
+            "term": "逻辑部件",
+            "definition": "由逻辑门构成并实现组合或时序功能的硬件部件统称，可包含控制逻辑、译码器、ALU、多路选择器等。",
+            "mechanism": "不同逻辑部件处理编码、计算数据、保存状态或生成控制函数，其具体作用由电路连接和时序决定。",
+            "boundary": "该词是类别名而非一种可沿总线发出的协调媒介；选项 C 过宽，也无法把控制单元与数据通路中的逻辑部件区分开。",
+            "relatedConcepts": [
+              "组合逻辑",
+              "时序逻辑",
+              "译码器",
+              "ALU"
+            ]
+          },
+          {
+            "term": "寄存器",
+            "definition": "处理器内保存少量指令、地址、数据或状态的高速状态单元。",
+            "mechanism": "寄存器在写使能和时钟边沿满足时锁存输入，在读端向数据通路提供当前状态；IR、PC 和通用寄存器组都是实例。",
+            "boundary": "D 描述的是被控制信号读写的状态部件，而不是控制器协调其他部件的输出。寄存器可向控制逻辑反馈状态，但反馈输入仍不等同于输出控制信号。",
+            "relatedConcepts": [
+              "指令寄存器",
+              "程序计数器",
+              "寄存器组",
+              "写使能"
+            ]
+          },
+          {
+            "term": "微指令与控制字",
+            "definition": "微程序控制器中保存在控制存储器、用于编码一个或一组微操作控制位的内部控制信息。",
+            "mechanism": "微序列器按微地址取出微指令，其控制字段直接或经译码形成控制信号，并依据顺序字段选择下一微地址。",
+            "boundary": "它只属于微程序控制这一实现语境，不能把没有“微”字的 A 自动解释为它；硬布线控制器不需要从控制存储器逐条取微指令。",
+            "relatedConcepts": [
+              "控制存储器",
+              "微地址",
+              "微程序控制器",
+              "硬布线控制器"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "取指—译码—执行流程",
+          "控制单元与数据通路",
+          "控制信号和时序信号",
+          "硬布线控制器",
+          "微程序控制器",
+          "存储器和 I/O 总线控制"
+        ],
+        "commonMistakes": [
+          "看到 A 同时含“控制”和“指令”就按词面最接近选择，忽略程序指令是输入、控制信号是输出。",
+          "把“指令译码器将操作码翻译成控制信息”误读成译码器本身就是向全机输出的协调媒介。",
+          "用微程序控制器中的微指令替所有控制器作定义，忽略硬布线控制器直接由状态机和组合逻辑生成控制信号。",
+          "把时钟信号与所有控制信号混成一个概念；时钟给同步节拍，读写使能、ALU 选择和总线命令等信号决定具体动作。",
+          "疑义题仍强行从现有选项选最像项，导致把缺项错误隐蔽成普通单选题。"
+        ],
+        "memoryAid": "记住一条有方向的链：指令进 IR，操作码进译码器，译码加状态和时序进控制逻辑，控制信号再出到 ALU、寄存器、存储器和 I/O。A 是输入，B、C、D 是部件或状态，缺少的“控制信号”才是输出。"
+      },
+      "evidence": [
+        {
+          "sourceType": "publisher-hosted-computer-architecture-textbook-preview",
+          "title": "计算机组成与系统结构习题解答和教学指导（第3版）第5章 中央处理器",
+          "locator": "第 3 页（5.2 主要内容提要（书页104））",
+          "supportedClaim": "取出的指令、机器状态和时序信号参与控制单元决策。；控制单元对数据通路的规范生成结果是控制信号。；A 所称指令位于生成链输入端，而不是最终输出端。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103304-01.pdf"
+        },
+        {
+          "sourceType": "publisher-hosted-computer-architecture-textbook-preview",
+          "title": "计算机组成与系统结构习题解答和教学指导（第3版）第5章 中央处理器",
+          "locator": "第 3 页（5.2 主要内容提要（书页104））",
+          "supportedClaim": "控制范围不仅包括ALU和寄存器，也包括存储器与I/O接口访问。；可唯一计分改写应明确数据通路、存储器和I/O这些输出目标。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103304-01.pdf"
+        },
+        {
+          "sourceType": "publisher-hosted-college-computing-textbook-preview",
+          "title": "大学计算机基础教程 第1章 计算机基础知识",
+          "locator": "第 10 页（1.2.1 计算机硬件系统—控制器（书页10））",
+          "supportedClaim": "D寄存器保存指令代码。；B译码器解析IR中的操作码。；操作控制器在译码结果之后产生控制信号和时序信号。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/103018-01.pdf"
+        },
+        {
+          "sourceType": "publisher-hosted-microcontroller-textbook-preview",
+          "title": "单片机原理、实验和接口教程（第2版）第1章 控制器内部结构与指令执行",
+          "locator": "第 20 页（1.3 单片机内部结构概论—取指令）",
+          "supportedClaim": "板书应先画存储器中的程序指令经取指进入IR。；A对应被控制器接收和处理的输入角色。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070313-01.pdf"
+        },
+        {
+          "sourceType": "publisher-hosted-microcontroller-textbook-preview",
+          "title": "单片机原理、实验和接口教程（第2版）第1章 控制器内部结构与指令执行",
+          "locator": "第 21 页（1.3 单片机内部结构概论—执行指令）",
+          "supportedClaim": "控制信号由译码信息和时序共同形成。；系统各部件依据有序控制信号完成指令要求。；规范填空应是控制信号而不是译码器、逻辑部件或寄存器。",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/070313-01.pdf"
+        },
+        {
+          "sourceType": "university-computer-organization-courseware",
+          "title": "CS311 Lecture: CPU Control — Hardwired Control and Microprogrammed Control",
+          "locator": "I. Introduction, C-D",
+          "supportedClaim": "控制单元的输出面向寄存器、ALU、数据通路和存储器或I/O总线。；板书必须从控制信号分支箭头连接四类目标，而不能只写定义。",
+          "sourceUrl": "https://math-cs.gordon.edu/courses/cs311/lectures-2003/control.html"
+        },
+        {
+          "sourceType": "university-computer-organization-courseware",
+          "title": "CS311 Lecture: CPU Control — Hardwired Control and Microprogrammed Control",
+          "locator": "I. Introduction, F",
+          "supportedClaim": "硬布线和微程序控制是生成控制字或控制信号的两种实现路径。；不能用仅适用于微程序实现的微指令替代跨实现的控制信号答案。",
+          "sourceUrl": "https://math-cs.gordon.edu/courses/cs311/lectures-2003/control.html"
+        },
+        {
+          "sourceType": "university-computer-architecture-courseware",
+          "title": "The 5 Classic CPU Stages — CS 3410 Fall 2025",
+          "locator": "The 5 Classic CPU Stages",
+          "supportedClaim": "指令位是译码阶段的输入。；译码阶段产生用于协调其余处理器的控制信号。；寄存器组是控制信号作用的数据通路实体。",
+          "sourceUrl": "https://www.cs.cornell.edu/courses/cs3410/2025fa/notes/cpu_stages.html"
+        },
+        {
+          "sourceType": "official-processor-architecture-manual",
+          "title": "Intel 64 and IA-32 Architectures Software Developer’s Manual, Volume 1, Order 253665-092US",
+          "locator": "第 123 页（5.1.7 Control Transfer Instructions（书页5-9））",
+          "supportedClaim": "control transfer instructions控制的是程序流。；A可以有程序指令类别这一特定技术含义，但该含义仍不是控制单元的硬件控制信号输出。；仅凭A词面最接近不能形成唯一评分答案。",
+          "sourceUrl": "https://cdrdv2.intel.com/v1/dl/getContent/671436"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q036-teaching.webp",
+        "assetSha256": "sha256:79a7ae1a3e95fe09ac115f7f927603704907d9ad94552de9576b3c25ce3fc9be",
+        "conceptBindings": [
+          "取指到控制信号的完整主流程",
+          "控制信号的四类目标",
+          "状态与条件反馈",
+          "A至D的输入、部件与状态角色",
+          "硬布线控制",
+          "微程序控制",
+          "两种实现的共同输出",
+          "疑义结论与唯一计分改写"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:q036-control-signal-audit-20260715",
+        "reviewerAgent": "reviewer:q036-strict-blind",
+        "adjudicatorAgent": "adjudicator:root/q036-adjudicator",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:f7f422aec057259f104715ffd2b62c59a6c886514dd4c64c179e96f4c0db214b"
+      }
+    },
+    {
+      "questionNumber": 37,
+      "inputContentHash": "sha256:18adee8f901454645b1495687b4766979f6aab35c806a055a444527396251dab",
+      "contentHash": "sha256:33c99a861b4c8607caa1ab096fd72ccef4490a813828e35b905fff89a381f71f",
+      "analysisContentHash": "sha256:081ce79b6f17d998492cb8ffd19c21a08567b325d21245f63bc2f963883c38b5",
+      "gradingEligible": false,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "处理器数据通路与结果写回",
+        "secondaryChapter": "ALU、寄存器文件与存储器的边界",
+        "difficulty": "中等",
+        "tags": [
+          "人工智能训练师初赛",
+          "处理器数据通路",
+          "ALU",
+          "寄存器文件",
+          "写回阶段",
+          "load-store",
+          "指令寄存器",
+          "控制器",
+          "疑义题"
+        ],
+        "relatedKnowledgePoints": [
+          "经典五阶段数据通路",
+          "寄存器写回",
+          "load 与 store",
+          "指令目的操作数",
+          "寄存器文件读写端口",
+          "CPU 与主存层级",
+          "控制信号"
+        ],
+        "professionalTerms": [
+          "运算器或算术逻辑单元",
+          "目标寄存器与寄存器文件",
+          "数据存储器",
+          "store 指令",
+          "指令寄存器",
+          "控制器",
+          "中央处理器"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "C",
+        "independentAnswer": "C",
+        "gradingAnswer": null,
+        "status": "ambiguous",
+        "reason": "现有证据与独立复核未形成唯一答案，暂不计分。"
+      },
+      "explanation": {
+        "examPoint": "判断 ALU 结果去向时必须先确定指令的目的操作数和数据通路，不能把“能保存数据的部件”泛化成每次运算的固定落点。",
+        "coreConclusion": "现有证据与独立复核未形成唯一答案，暂不计分。",
+        "reasoningSteps": [
+          "先把题干中的“结果存储”拆成两个问题：结果是否写入体系结构可见状态，以及该条指令的目的状态究竟是目标寄存器还是数据存储器。原题没有给出这两个必要限定。",
+          "对寄存器—寄存器型算术指令，RISC-V RV32I 规定源操作数来自 rs1、rs2，结果写入 rd；这对应寄存器文件到 ALU、再经写回多路器返回目标寄存器的主路径。",
+          "对 store 指令，ALU 通常计算有效地址，待存数据来自源寄存器，只有显式内存写路径才修改数据存储器。因此“运算器产生过输出”不等于“该输出无条件存入主存”。",
+          "OpenStax 教材概括结果可保存到寄存器或送回内存，Cornell 数据通路课件进一步指出只有 load 和 store 访问外部数据存储器，而 ALU 或 load 的结果在写回阶段进入寄存器文件。二者共同否定单一无条件落点。",
+          "选项 A 和 B 的内容类型或功能都不匹配；选项 C 只有附加 store 条件才可能成立；选项 D 只是包含相关部件的集合性说法，缺少目的寄存器这一精确位置。四项中没有可无条件成立的唯一答案。",
+          "可唯一计分改写为：“在 RISC-V RV32I 的 ADD rd, rs1, rs2 指令中，运算结果写入（ ）。A 指令寄存器；B 控制器；C 数据存储器；D 目标寄存器 rd。”此时唯一答案为 D。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "指令寄存器保存当前指令位，供控制器译码；它不是算术指令的目标通用寄存器，也不是 store 的数据存储器。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "控制器生成和分发控制信号以选择 ALU 功能、写回来源及内存读写，但它不是通用运算结果的数据存储位置。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "partially-correct",
+            "reason": "执行 store 等显式内存写指令时会写入数据存储器，但普通寄存器算术结果写回目标寄存器；题干未限定 store，因此 C 不能作为无条件唯一答案。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "partially-correct",
+            "reason": "目标寄存器通常位于 CPU 内，所以从集合包含关系看结果可能处在 CPU 内；但 CPU 是包含 ALU、寄存器和控制器的上位集合，不是精确可写目的操作数，不能替代缺失的目标寄存器选项。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "运算器或算术逻辑单元",
+            "definition": "运算器通常指 CPU 数据通路中执行算术、逻辑、移位、比较或地址计算的算术逻辑单元，即 ALU。",
+            "mechanism": "ALU 接收寄存器值或立即数等输入，根据控制信号产生组合逻辑结果；结果随后由写回或内存访问路径消费。",
+            "boundary": "ALU 负责计算，但“产生结果”本身不规定结果最终写入寄存器还是内存；目的位置由指令语义和控制信号决定。",
+            "relatedConcepts": [
+              "数据通路",
+              "操作数",
+              "有效地址",
+              "写回阶段"
+            ]
+          },
+          {
+            "term": "目标寄存器与寄存器文件",
+            "definition": "目标寄存器是指令编码或指令语义指定的结果寄存器，寄存器文件是集中提供源寄存器读取和目标寄存器写入的一组 CPU 内部寄存器。",
+            "mechanism": "写回多路器在 ALU 结果和 load 读出值等候选数据之间选择，RegWrite 有效时把选中值写入目标寄存器。",
+            "boundary": "目标寄存器不是指令寄存器；它保存程序可见数据结果，而指令寄存器保存被译码或执行的指令位。",
+            "relatedConcepts": [
+              "rd",
+              "RegWrite",
+              "写回多路器",
+              "累加器"
+            ]
+          },
+          {
+            "term": "数据存储器",
+            "definition": "数据存储器是在处理器数据通路中由 load 和 store 等内存访问指令读写的地址化存储部件。",
+            "mechanism": "store 使用有效地址和待存数据发起写入，load 从有效地址读取数据并把读出值送往寄存器写回路径。",
+            "boundary": "在 CPU、控制器、IR 与存储器并列的经典组成语境中，数据存储器不能与 CPU 内的寄存器文件混为一项；普通寄存器算术指令不会因此自动写主存。",
+            "relatedConcepts": [
+              "主存",
+              "load",
+              "store",
+              "MemWrite"
+            ]
+          },
+          {
+            "term": "store 指令",
+            "definition": "store 是把寄存器中的数据写到指定内存地址的显式内存写指令。",
+            "mechanism": "ALU 可用基址和偏移计算有效地址，源寄存器提供待存数据，MemWrite 控制数据存储器在该地址完成写入。",
+            "boundary": "store 的内存数据通常来自源寄存器，ALU 输出通常是地址；不能把 store 路径概括成所有 ALU 运算结果都直接写入内存。",
+            "relatedConcepts": [
+              "有效地址",
+              "rs2",
+              "内存写入",
+              "load-store 架构"
+            ]
+          },
+          {
+            "term": "指令寄存器",
+            "definition": "指令寄存器是保存当前被译码或执行的指令位的专用寄存器。",
+            "mechanism": "取指阶段把指令装入 IR，控制逻辑读取其中的操作码和字段以生成后续数据通路控制。",
+            "boundary": "IR 的职责对象是指令，不是一般算术数据结果；它不能替代目标通用寄存器。",
+            "relatedConcepts": [
+              "IR",
+              "取指",
+              "操作码",
+              "指令周期"
+            ]
+          },
+          {
+            "term": "控制器",
+            "definition": "控制器是译码指令并协调数据通路动作的控制逻辑。",
+            "mechanism": "它根据操作码、功能字段、时序和状态生成 ALUControl、RegWrite、MemWrite 与多路器选择等信号。",
+            "boundary": "控制器决定数据流向但不是保存通用运算数据的存储部件，因此不能作为 ALU 结果的目的位置。",
+            "relatedConcepts": [
+              "指令译码",
+              "控制信号",
+              "有限状态机",
+              "数据通路"
+            ]
+          },
+          {
+            "term": "中央处理器",
+            "definition": "中央处理器是包含执行数据通路、寄存器和控制逻辑等部件的上位处理单元。",
+            "mechanism": "CPU 内部的 ALU、寄存器文件、控制器和互连协同执行指令，并通过内存接口访问外部数据存储器。",
+            "boundary": "“结果位于 CPU 内某寄存器”不等于“CPU 是指令规定的存储目的位置”；CPU 是容器层级，不是寄存器或内存操作数名称。",
+            "relatedConcepts": [
+              "ALU",
+              "寄存器文件",
+              "控制器",
+              "存储器接口"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "经典五阶段数据通路",
+          "寄存器写回",
+          "load 与 store",
+          "指令目的操作数",
+          "寄存器文件读写端口",
+          "CPU 与主存层级",
+          "控制信号"
+        ],
+        "commonMistakes": [
+          "把“存储”一词自动等同于主存，忽略寄存器也是体系结构可见状态，而且常是算术结果的直接目的位置。",
+          "看到 ALU 参与有效地址计算，就误以为 store 写入内存的数据必定是 ALU 的算术结果；实际待存数据通常来自源寄存器。",
+          "用“目标寄存器在 CPU 内”把上位集合 D 当成精确位置；集合包含关系不能替代指令目的操作数。",
+          "沿用历史答案 C 而不检查题干是否限定指令类型，会把条件成立的路径误写成所有运算的固定规则。"
+        ],
+        "memoryAid": "记成两句：算术看 rd，写内存看 store；IR 放指令，控制器发信号，CPU 只是大框。"
+      },
+      "evidence": [
+        {
+          "sourceType": "official-processor-isa-manual",
+          "title": "RV32I Base Integer Instruction Set, Version 2.1 — RISC-V Unprivileged ISA 20260120",
+          "locator": "2.1.4.2 Integer Register-Register Instructions",
+          "supportedClaim": "RV32I 的寄存器—寄存器型算术结果写入目标寄存器 rd。；普通 ALU 结果存在直接写回寄存器文件的规范路径。",
+          "sourceUrl": "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html"
+        },
+        {
+          "sourceType": "official-processor-isa-manual",
+          "title": "RV32I Base Integer Instruction Set, Version 2.1 — RISC-V Unprivileged ISA 20260120",
+          "locator": "2.1.6. Load and Store Instructions",
+          "supportedClaim": "内存写入由明确的 store 指令触发。；store 待存值来自源寄存器 rs2，而非无条件把每个 ALU 输出当作内存数据。",
+          "sourceUrl": "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html"
+        },
+        {
+          "sourceType": "peer-reviewed-open-textbook",
+          "title": "Introduction to Computer Science, 5.1 Computer Systems Organization",
+          "locator": "Hardware Organization of Systems",
+          "supportedClaim": "不限定指令类型时，运算结果去向不能唯一概括成存储器。；CPU 内寄存器是结果保存的明确可能位置。",
+          "sourceUrl": "https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization"
+        },
+        {
+          "sourceType": "university-computer-architecture-courseware",
+          "title": "The 5 Classic CPU Stages — CS 3410 Fall 2025",
+          "locator": "The 5 Classic CPU Stages",
+          "supportedClaim": "写回多路器可在 ALU 结果和 load 数据之间选择并写回寄存器文件。；数据存储器访问与寄存器写回是不同阶段和路径。",
+          "sourceUrl": "https://www.cs.cornell.edu/courses/cs3410/2025fa/notes/cpu_stages.html"
+        },
+        {
+          "sourceType": "university-introductory-computing-courseware",
+          "title": "How a Computer Works — Control Unit and Machine Instructions",
+          "locator": "第 6 页（Control Unit）",
+          "supportedClaim": "指令寄存器保存当前指令。；选项 A 与通用运算结果的数据类型和职责不匹配。",
+          "sourceUrl": "https://pages.cs.wisc.edu/~dusseau/Classes/CS202-Oldish/Lectures/lecture-computer.pdf"
+        },
+        {
+          "sourceType": "university-introductory-computing-courseware",
+          "title": "How a Computer Works — Control Unit and Machine Instructions",
+          "locator": "第 6 页（Machine Instructions）",
+          "supportedClaim": "控制器的职责是解释指令并生成控制信号。；选项 B 不是 ALU 结果的通用数据目的位置。",
+          "sourceUrl": "https://pages.cs.wisc.edu/~dusseau/Classes/CS202-Oldish/Lectures/lecture-computer.pdf"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q037-teaching.webp",
+        "assetSha256": "sha256:11a39fcf808ffcbfd510bffd10bdab59c6228b345e0463971c3a950e15e409c6",
+        "conceptBindings": [
+          "普通 ALU 结果写回路径",
+          "store 的独立内存写路径",
+          "load 与写回多路器",
+          "IR 与控制器职责边界",
+          "CPU 的上位集合层级",
+          "A 至 D 四项边界对比",
+          "疑义结论与可计分改写"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:root/q037-author",
+        "reviewerAgent": "reviewer:q037-strict-blind",
+        "adjudicatorAgent": "adjudicator:root/q037-adjudicator",
+        "verdict": "needs-adjudication",
+        "answerConsistent": false,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:081ce79b6f17d998492cb8ffd19c21a08567b325d21245f63bc2f963883c38b5"
+      }
+    },
+    {
+      "questionNumber": 38,
+      "inputContentHash": "sha256:58e4b2fa6c9aedd78a1f2b38662c671681c3e1b15220fba000503077c0834b7d",
+      "contentHash": "sha256:d86660b4027a12f426db493ac6147fc9f7c818d759804d8458d566d4b4dca968",
+      "analysisContentHash": "sha256:c1ec168d9ca403e37ce6d3a281f13e86de071692062e1ec189a6d9c8b321168f",
+      "gradingEligible": true,
+      "classification": {
+        "chapter": "计算机与网络基础",
+        "knowledgePoint": "bit、byte 与二进制位组",
+        "secondaryChapter": "数据表示、存储单位与十六进制换算",
+        "difficulty": "容易",
+        "tags": [
+          "人工智能训练师初赛",
+          "计算机基础",
+          "二进制",
+          "bit",
+          "byte",
+          "存储单位",
+          "十六进制",
+          "位模式",
+          "按字节寻址",
+          "数据宽度"
+        ],
+        "relatedKnowledgePoints": [
+          "bit 的 0 与 1 二值状态",
+          "1 B = 8 bit 的组成关系",
+          "n 个 bits 对应 2 的 n 次方种位模式",
+          "4 bits 与一个十六进制数码",
+          "两个十六进制数码表示一个 byte",
+          "小写 b 与大写 B 的单位区别",
+          "octet 与历史 byte 宽度边界",
+          "常见按字节寻址",
+          "位序与位掩码",
+          "word 与字长的体系结构依赖",
+          "16 bits 等于两个现代 bytes",
+          "数据单位与编码语义的区别"
+        ],
+        "professionalTerms": [
+          "bit（二进制位、比特）",
+          "byte（字节）",
+          "位模式",
+          "4-bit 位组与十六进制数码",
+          "b 与 B 的单位符号",
+          "octet（八位字节）",
+          "按字节寻址",
+          "word（字）与字长"
+        ]
+      },
+      "answerDecision": {
+        "sourceAnswer": "C",
+        "independentAnswer": "C",
+        "gradingAnswer": "C",
+        "status": "confirmed",
+        "reason": "作者与独立复核结论一致，确认原答案。"
+      },
+      "explanation": {
+        "examPoint": "本题考查现代计算机基础语境中 byte 的组成定义。作答时要区分“一个 byte 含多少个 bit”“n 个 bit 有多少种位模式”以及“4-bit 十六进制分组”三个不同数量关系：1 byte 等于 8 bits，8 bits 可形成 2 的 8 次方即 256 种位模式，4 bits 只对应一个十六进制数码。",
+        "coreConclusion": "最终答案为 C。作者与独立复核结论一致，确认原答案。",
+        "reasoningSteps": [
+          "第一步确定题干所问对象。题目问的是一个字节由多少“位二进制信息”组成，空格应填组成位数，不是在问一个字节能表示多少个不同值，也不是在问存储容量前缀或处理器字长。",
+          "第二步从最小单位开始。bit 是 binary digit，即一个取值为 0 或 1 的二进制位。一个 bit 只有两个状态；多个 bit 按确定次序排列，才形成更长的位串。",
+          "第三步套用 byte 的直接定义。NIST FIPS 197 把 byte 定义为 eight bits 的序列，并在 3.2 节把 byte 画成 b7、b6、b5、b4、b3、b2、b1、b0 八个位置。由组成关系可直接得到 1 B = 8 bit，因此选择 C。",
+          "第四步区分“8 位”和“256 种”。八个位置各有 0、1 两种可能，独立组合数是 2×2×2×2×2×2×2×2，即 2 的 8 次方等于 256。8 是位数，256 是位模式总数；二者回答不同问题。",
+          "第五步用十六进制交叉核验。一个十六进制数码有 16 种取值，恰好需要 4 bits 表示；一个 8-bit byte 因而可拆成两个 4-bit 组，并写成两个十六进制数码。例如位串 10100011 可分为 1010 与 0011，写成 0xA3。",
+          "第六步关联常见存储组织。在常见按字节寻址系统中，地址 N 选择一整个 8-bit byte，N+1 选择下一个 byte；byte 内再区分 b7 到 b0。这个模型有助于理解“八位打包为一个地址单元”，但按字节寻址不是 byte 定义本身。",
+          "第七步逐项核对。A 的 2 bits 可产生 4 种位模式；B 的 4 bits 对应一个十六进制数码，是 8-bit byte 的一半；C 的 8 bits 正好组成一个现代 byte；D 的 16 bits 等于两个 8-bit bytes。只有 C 精确回答题干。",
+          "第八步处理历史边界。NISTIR 8289 说明 byte 在历史用法中曾可能采用不同位数，因此讨论旧机器或专用系统时应查具体体系结构；同一报告同时指出现代 byte 已事实标准化为 8 bits。本题没有历史限定，不能用历史特例推翻现代基础定义。",
+          "第九步执行历史答案审计。NIST 标准、NIST 测量指南与中文出版社教材分别从标准定义、单位边界和教学表达三条证据链一致指向 8；没有第二个可成立选项、缺失前提或证据冲突，故原答案 C 保持不变。"
+        ],
+        "optionAnalysis": [
+          {
+            "optionKey": "A",
+            "conclusion": "incorrect",
+            "reason": "2 bits 只包含两个二进制位置，共有 2 的 2 次方即 4 种位模式。它只占现代 byte 的四分之一，既不满足 NIST 的 eight-bit byte 定义，也不满足清华教材的 1B=8bit 关系，因此 A 错。"
+          },
+          {
+            "optionKey": "B",
+            "conclusion": "incorrect",
+            "reason": "4 bits 共有 16 种位模式，适合由一个十六进制数码表示。NIST FIPS 197 展示一个 byte 需要两个这样的 4-bit 组；所以 4 bits 是半个现代 byte，而不是一个完整 byte，B 错。"
+          },
+          {
+            "optionKey": "C",
+            "conclusion": "correct",
+            "reason": "NIST FIPS 197 直接定义 Byte 为 eight bits 的序列，NISTIR 8289 单位表给出 Byte B = 8 bit，中文教材也明确一个字节由 8 位二进制数组成。三条独立证据一致，C 是唯一正确项。"
+          },
+          {
+            "optionKey": "D",
+            "conclusion": "incorrect",
+            "reason": "16 bits 可分成两个各含 8 bits 的现代 bytes，即 2 B。某些体系结构可能把 16-bit 数据类型称为 word，但 word 命名不能改变 byte 的固定现代组成；题目问一个 byte，故 D 错。"
+          }
+        ],
+        "termGlossary": [
+          {
+            "term": "bit（二进制位、比特）",
+            "definition": "bit 是 binary digit 的缩写，表示一个取值为 0 或 1 的二进制位，是组成二进制数据的基本位置。",
+            "mechanism": "物理系统用两个可区分状态表示 0 和 1；多个 bit 按位序组合后，可按编码规则表示数值、字符、像素、指令字段或控制状态。",
+            "boundary": "bit 是一个二值位置，不是一个 byte；单个 bit 只有两种状态，n 个 bits 的位模式数是 2 的 n 次方，不能把位数和模式数混为一谈。",
+            "relatedConcepts": [
+              "binary digit",
+              "0 与 1",
+              "二值状态",
+              "位序",
+              "位模式"
+            ]
+          },
+          {
+            "term": "byte（字节）",
+            "definition": "在现代未加特殊限定的计算机语境中，byte 是由 8 个有序 bits 组成并作为一个整体处理的数据单位，符号通常写作大写 B。",
+            "mechanism": "八个 bit 位置被打包为一个整体，可形成 256 种不同位模式；存储、文件和网络实现经常以 byte 为基本组织或传送单位。",
+            "boundary": "byte 不等于单个 bit，也不等于任意体系结构的 word；历史机器曾出现非 8-bit byte，用于历史或专用系统时必须查具体规范，而本题采用现代基础口径。",
+            "relatedConcepts": [
+              "8 bits",
+              "存储容量",
+              "地址单元",
+              "octet",
+              "word"
+            ]
+          },
+          {
+            "term": "位模式",
+            "definition": "位模式是由若干个 0 和 1 按确定次序排列得到的二进制序列；不同排列可按上下文解释为不同数据。",
+            "mechanism": "n 个彼此独立的二进制位各有两种选择，依据乘法原理共有 2 的 n 次方种组合；8 bits 因而有 256 种位模式。",
+            "boundary": "256 是 8-bit 序列的组合数量，不是一个 byte 内含 256 bits，也不表示一个 byte 必然存放整数 0 至 255；具体语义由编码和数据类型决定。",
+            "relatedConcepts": [
+              "组合计数",
+              "2 的 n 次方",
+              "无符号整数",
+              "编码",
+              "数据类型"
+            ]
+          },
+          {
+            "term": "4-bit 位组与十六进制数码",
+            "definition": "4-bit 位组含四个二进制位置，可形成 16 种位模式，因此恰好能由一个十六进制数码 0 至 F 表示。",
+            "mechanism": "转换时把 8-bit byte 从位序上分为高四位和低四位，分别映射为一个十六进制数码；例如 1010 映射为 A，0011 映射为 3。",
+            "boundary": "4 bits 只是现代 8-bit byte 的一半，常被称为半字节或 nibble；一个十六进制数码不是一个完整 byte，两个十六进制数码才覆盖 8 bits。",
+            "relatedConcepts": [
+              "nibble",
+              "十六进制",
+              "高四位",
+              "低四位",
+              "0xA3"
+            ]
+          },
+          {
+            "term": "b 与 B 的单位符号",
+            "definition": "计算机与通信资料通常用小写 b 表示 bit，用大写 B 表示 byte；因此 1 B = 8 bit。",
+            "mechanism": "单位符号通过大小写区分位与字节；数据率常以 bit 每秒表达，文件和存储容量常以 byte 的倍数表达。",
+            "boundary": "大小写约定能帮助识别单位，但具体文档可能书写不规范，最终判断仍应读取术语定义和上下文；不能只凭字母外观推断数值。",
+            "relatedConcepts": [
+              "bit",
+              "byte",
+              "数据率",
+              "存储容量",
+              "单位换算"
+            ]
+          },
+          {
+            "term": "octet（八位字节）",
+            "definition": "octet 是明确由 8 bits 组成的位组名称，用于需要消除历史 byte 宽度歧义的技术语境。",
+            "mechanism": "协议或标准写 octet 时，直接固定该字段占八个位；现代 8-bit byte 与一个 octet 在位数上相同。",
+            "boundary": "octet 强调固定八位，byte 在历史文献中可能依赖机器；现代日常资料通常把未限定 byte 作为 8 bits，但追溯旧系统时仍应区分。",
+            "relatedConcepts": [
+              "8 bits",
+              "协议字段",
+              "历史 byte",
+              "IETF 术语",
+              "数据宽度"
+            ]
+          },
+          {
+            "term": "按字节寻址",
+            "definition": "按字节寻址是每个可寻址存储位置通常对应一个 byte，连续地址选择连续 byte 单元的存储组织方式。",
+            "mechanism": "处理器先用地址选中 byte 单元，再由指令宽度和对齐规则组合一个或多个连续 bytes；byte 内部的 bit 可通过位掩码或位操作访问。",
+            "boundary": "按字节寻址是常见体系结构选择，不是定义 byte 所必需的条件；位寻址、字寻址或特殊存储系统需要依据各自规范分析。",
+            "relatedConcepts": [
+              "内存地址",
+              "地址单元",
+              "连续存储",
+              "位掩码",
+              "数据对齐"
+            ]
+          },
+          {
+            "term": "word（字）与字长",
+            "definition": "word 是具体体系结构中作为一个整体存储、传送或运算的数据宽度名称；字长是基础教材描述处理器一次处理位数的常用概念。",
+            "mechanism": "寄存器、算术逻辑单元、数据通路和指令操作数共同形成某种处理宽度，体系结构再为 word 或相关数据类型规定具体位数。",
+            "boundary": "word 的位数依赖体系结构，不能因为选项 D 是 16 就把它自动视为一个 byte；在现代 8-bit byte 口径下，16 bits 明确是两个 bytes，而是否也叫 word 要看具体 ISA。",
+            "relatedConcepts": [
+              "体系结构",
+              "寄存器宽度",
+              "数据通路",
+              "16 bits",
+              "指令集"
+            ]
+          }
+        ],
+        "relatedKnowledge": [
+          "bit 的 0 与 1 二值状态",
+          "1 B = 8 bit 的组成关系",
+          "n 个 bits 对应 2 的 n 次方种位模式",
+          "4 bits 与一个十六进制数码",
+          "两个十六进制数码表示一个 byte",
+          "小写 b 与大写 B 的单位区别",
+          "octet 与历史 byte 宽度边界",
+          "常见按字节寻址",
+          "位序与位掩码",
+          "word 与字长的体系结构依赖",
+          "16 bits 等于两个现代 bytes",
+          "数据单位与编码语义的区别"
+        ],
+        "commonMistakes": [
+          "把 8 位误记成 8 种可能。一个 byte 有 8 个 bit 位置，但每位可二选一，所以共有 256 种位模式；位数和组合数不能互换。",
+          "把 4 bits 当成一个 byte。4 bits 只能覆盖 16 种模式，通常对应一个十六进制数码；两个 4-bit 组才组成一个 8-bit byte。",
+          "把 16 bits 当成一个 byte。16 bits 在现代定义下是两个 bytes；它是否又被某种 ISA 称为 word，与本题的 byte 组成没有关系。",
+          "混淆小写 b 和大写 B。1 Mb 与 1 MB 的单位不同；本题的核心等式应读作 1 B 等于 8 bit。",
+          "把 256 误当成一个 byte 的最大存储值本身。256 是位模式总数；按无符号整数解释时取值范围才是 0 至 255，换成字符或指令字段后语义又不同。",
+          "看到 b7 到 b0 就讨论大小端。b7 到 b0 描述 byte 内的位编号；大小端主要描述多 byte 数据的 byte 排列顺序，不会改变一个 byte 含 8 bits。",
+          "用现代结论覆盖所有历史文献。旧机器可能使用不同宽度的 byte；遇到历史或专用系统应查架构资料，但当前基础题的未限定 byte 采用现代 8-bit 口径。",
+          "把 KB、KiB 的前缀争议带入本题。十进制和二进制容量前缀影响多个 bytes 的数量换算，不影响单个 byte 固定由 8 bits 组成。"
+        ],
+        "memoryAid": "一位二选一，四位写一个十六进制数码，八位打包一个字节，十六位正好两个字节。记住关系链：0或1 → 1 bit；4 bits → 1 个十六进制数码；8 bits → 1 byte；16 bits → 2 bytes，所以本题选 C。"
+      },
+      "evidence": [
+        {
+          "sourceType": "question-bank",
+          "title": "深圳市 2026 年人工智能训练师职业技能竞赛 500 道理论题库",
+          "locator": "通知正文与附件列表",
+          "supportedClaim": "人工智能训练师职业技能竞赛及官方附件真实存在；当前第038题仍缺可核验的官方逐题原始工件；历史答案 C 必须由独立专业资料复核",
+          "sourceUrl": "https://hrss.sz.gov.cn/tzgg/content/post_12861257.html"
+        },
+        {
+          "sourceType": "official-federal-measurement-guidance",
+          "title": "NISTIR 8289: Quantities and Units for Software Product Measurements",
+          "locator": "第 15 页（2.1 High-level entities — Byte）",
+          "supportedClaim": "现代 Byte 的符号为 B；现代未限定 byte 等于 8 bits；历史 byte 宽度可能存在特殊用法；选项 C 符合现代基础语境",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8289.pdf"
+        },
+        {
+          "sourceType": "official-federal-standard",
+          "title": "FIPS 197: Advanced Encryption Standard, Update 1",
+          "locator": "第 10 页（2.1 Terms and Acronyms）",
+          "supportedClaim": "一个 bit 是取值 0 或 1 的 binary digit；一个 byte 是 eight bits 的序列；C 的 8 与 byte 定义直接一致；A、B、D 都不是一个 byte 的组成位数",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+        },
+        {
+          "sourceType": "publisher-textbook-preview",
+          "title": "《信息技术实训教程（微课版+电子活页）》第1章公开样章",
+          "locator": "第 3 页（1.1.2 数据的表示、存储与处理；信息编码）",
+          "supportedClaim": "bit 的中文概念是位或比特；一个二进制位只能表示 0 或 1；一个字节由 8 位二进制数组成；中文基础教学口径直接支持选项 C",
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/095879-01.pdf"
+        },
+        {
+          "sourceType": "official-federal-standard",
+          "title": "FIPS 197: Advanced Encryption Standard, Update 1",
+          "locator": "第 13 页（3.2 Bytes；Table 1 Hexadecimal representation of 4-bit sequences）",
+          "supportedClaim": "4 bits 可由一个十六进制数码表示；一个 byte 可由两个十六进制数码表示；选项 B 的 4 只覆盖半个 8-bit byte；板书中 1010 与 0011 合并为 0xA3 的流程有标准依据",
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+        }
+      ],
+      "visualExplanation": {
+        "kind": "generated-board",
+        "assetPublicPath": "/question-images/ai-trainer-q038-teaching.webp",
+        "assetSha256": "sha256:414e906dc6c7af90aed15d1047268aa7b1a580d4bfcd99889d871129862d42f8",
+        "conceptBindings": [
+          "一个 bit 只有 0 或 1 两种状态",
+          "八个有序 bit 打包为一个 byte",
+          "4-bit 位组与两个十六进制数码组成一个 byte",
+          "8 bits 产生 256 种位模式",
+          "常见按字节寻址",
+          "2、4、8、16 位选项的同尺度差异",
+          "16 bits 等于两个现代 bytes",
+          "b、B 与历史边界"
+        ],
+        "generated": true,
+        "promptVersion": "ai-board-v1"
+      },
+      "review": {
+        "authorAgent": "author:q038-byte-eight-bit-audit-20260715",
+        "reviewerAgent": "reviewer:q038-strict-blind",
+        "adjudicatorAgent": null,
+        "verdict": "approved",
+        "answerConsistent": true,
+        "optionCoverageComplete": true,
+        "termDefinitionsVerified": true,
+        "evidenceVerified": true,
+        "visualSemanticsVerified": true,
+        "reviewedContentHash": "sha256:c1ec168d9ca403e37ce6d3a281f13e86de071692062e1ec189a6d9c8b321168f"
       }
     },
     {

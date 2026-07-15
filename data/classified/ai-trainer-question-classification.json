@@ -841,159 +841,383 @@
   },
   {
     "questionNumber": 27,
-    "chapter": "机器学习与深度学习",
-    "knowledgePoint": "模型训练与评估",
+    "chapter": "强化学习与序列决策",
+    "knowledgePoint": "已知MDP的动态规划求解与无模型Q-learning边界",
     "tags": [
-      "人工智能训练师初赛"
+      "强化学习",
+      "马尔可夫决策过程",
+      "有模型学习",
+      "动态规划",
+      "值迭代",
+      "策略迭代",
+      "Q-learning",
+      "无模型学习",
+      "视觉问答",
+      "疑义题",
+      "疑义待确认"
     ],
-    "difficulty": "中等",
-    "matchedTerms": [],
+    "difficulty": "困难",
+    "matchedTerms": [
+      "强化学习",
+      "马尔可夫决策过程（MDP）",
+      "有模型学习与规划",
+      "动态规划（DP）",
+      "Bellman备份",
+      "值迭代",
+      "策略迭代",
+      "无模型强化学习",
+      "Q-learning",
+      "视觉问答（VQA）"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "值迭代、策略迭代、Q-learning与视觉问答辨析",
+    "confidence": 0.9,
+    "contentStatus": "ambiguous",
+    "gradingEligible": false,
+    "compiledContentHash": "sha256:96c68f4f582afc060bf5ef005af50efe7d165953ee63c83f8c03c99e211d840e"
   },
   {
     "questionNumber": 28,
     "chapter": "计算机与网络基础",
-    "knowledgePoint": "计算机基础",
+    "knowledgePoint": "计算机故障的时间行为分类",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "计算机故障",
+      "容错计算",
+      "永久性故障",
+      "间歇性故障",
+      "瞬时性故障",
+      "软件故障"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "故障、错误与失效",
+      "永久性故障",
+      "间歇性故障",
+      "瞬时性故障",
+      "软件故障",
+      "故障活动态与休眠态",
+      "重试与恢复",
+      "软错误"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "永久性、间歇性与瞬时性故障",
+    "confidence": 0.9,
+    "contentStatus": "confirmed",
+    "gradingEligible": true,
+    "compiledContentHash": "sha256:6730a4f437867853da1f1c1894e78b386820b15f02910815a36b310720d6de86"
   },
   {
     "questionNumber": 29,
-    "chapter": "计算机与网络基础",
-    "knowledgePoint": "计算机基础",
+    "chapter": "Linux系统基础",
+    "knowledgePoint": "Linux文件系统目录与命令定位",
     "tags": [
-      "人工智能训练师初赛"
+      "Linux",
+      "文件系统层次标准",
+      "/bin",
+      "/usr/bin",
+      "PATH",
+      "Bash命令查找",
+      "merged-/usr",
+      "符号链接",
+      "临时目录",
+      "家目录"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "文件系统层次标准",
+      "根目录与绝对路径",
+      "/bin",
+      "/usr/bin",
+      "PATH",
+      "Shell内建命令与外部命令",
+      "符号链接",
+      "merged-/usr",
+      "/tmp",
+      "家目录"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "FHS目录职责、PATH查找与merged-/usr兼容",
+    "confidence": 0.9,
+    "contentStatus": "confirmed",
+    "gradingEligible": true,
+    "compiledContentHash": "sha256:ac5dfe28f0c4099480de7504c6a3c76581af0e05c743c06c46ec949cecbb8edc"
   },
   {
     "questionNumber": 30,
     "chapter": "计算机与网络基础",
-    "knowledgePoint": "计算机基础",
+    "knowledgePoint": "Linux文件系统、VFS与跨平台挂载",
     "tags": [
-      "人工智能训练师初赛"
+      "Linux文件系统",
+      "VFS",
+      "ext3",
+      "文件系统驱动",
+      "题干歧义",
+      "疑义待确认"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "VFS（虚拟文件系统）",
+      "ext3",
+      "日志文件系统（journaling filesystem）",
+      "FAT16与FAT32",
+      "NTFS与NTFS3",
+      "磁盘格式与文件系统驱动",
+      "FHS（Filesystem Hierarchy Standard）"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "操作系统与存储基础",
+    "confidence": 0.9,
+    "contentStatus": "ambiguous",
+    "gradingEligible": false,
+    "compiledContentHash": "sha256:b099bf5cc526d6012920100663f0506e661244ccd0453f5a05296a545bb57bbe"
   },
   {
     "questionNumber": 31,
     "chapter": "计算机与网络基础",
-    "knowledgePoint": "计算机基础",
+    "knowledgePoint": "开机自检与固件启动时序",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "POST",
+      "系统自检",
+      "UEFI",
+      "固件初始化",
+      "设备检测",
+      "启动设备选择",
+      "引导加载器",
+      "蜂鸣码",
+      "故障灯"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "POST（Power-On Self-Test）",
+      "BIOS与UEFI固件",
+      "SEC、PEI、DXE与BDS",
+      "设备检测、初始化与枚举",
+      "BDS、BootOrder与启动设备选择",
+      "引导加载器（boot loader）",
+      "操作系统启动",
+      "POST状态码、蜂鸣码与故障灯",
+      "最小连接与快速启动"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "POST、UEFI初始化与操作系统引导",
+    "confidence": 0.9,
+    "contentStatus": "confirmed",
+    "gradingEligible": true,
+    "compiledContentHash": "sha256:9cf80a56d98062218c8231f430c730454e144d21fa343bde6dcaef5909696539"
   },
   {
     "questionNumber": 32,
     "chapter": "计算机与网络基础",
-    "knowledgePoint": "计算机基础",
+    "knowledgePoint": "整机性能的工作负载依赖与系统瓶颈",
     "tags": [
-      "人工智能训练师初赛"
+      "计算机基础",
+      "性能评测",
+      "CPU",
+      "内存层次",
+      "存储I/O",
+      "GPU",
+      "互连",
+      "Amdahl定律",
+      "内存墙",
+      "工作负载",
+      "主机",
+      "疑义待确认"
     ],
-    "difficulty": "中等",
-    "matchedTerms": [],
+    "difficulty": "困难",
+    "matchedTerms": [
+      "档次／性能等级",
+      "工作负载",
+      "系统瓶颈",
+      "中央处理器（CPU）",
+      "内存层次与内存墙",
+      "存储I/O",
+      "GPU／加速器",
+      "互连",
+      "Amdahl定律",
+      "主机"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "CPU、内存、存储、GPU与主机层级辨析",
+    "confidence": 0.9,
+    "contentStatus": "ambiguous",
+    "gradingEligible": false,
+    "compiledContentHash": "sha256:bb6ebc1a4bad6d15830cab82e6bce9ab2514027dbd39c3147279c56b34b4a472"
   },
   {
     "questionNumber": 33,
     "chapter": "计算机与网络基础",
-    "knowledgePoint": "计算机基础",
+    "knowledgePoint": "bit、byte、word 与数据宽度",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "计算机基础",
+      "二进制",
+      "bit",
+      "byte",
+      "word",
+      "doubleword",
+      "数据宽度",
+      "存储单位",
+      "按字节寻址"
     ],
-    "difficulty": "中等",
-    "matchedTerms": [],
+    "difficulty": "容易",
+    "matchedTerms": [
+      "bit（二进制位、比特）",
+      "binary digit（二进制数字）",
+      "byte（字节）",
+      "word（字）",
+      "doubleword（双字、dword）",
+      "数据宽度与字长",
+      "按字节寻址",
+      "二进制表示"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "数据表示、存储单位与体系结构术语",
+    "confidence": 0.9,
+    "contentStatus": "confirmed",
+    "gradingEligible": true,
+    "compiledContentHash": "sha256:052224f278a218462d58a310053cb2e845fcdb9ddd916b1af7404255a9f35ae5"
   },
   {
     "questionNumber": 34,
     "chapter": "人工智能训练师综合知识",
     "knowledgePoint": "综合基础题",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "疑义待确认"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "BIOS 或 UEFI Setup",
+      "启动按键窗口",
+      "Fast Boot",
+      "UEFI Firmware Settings"
+    ],
     "sourceField": "pdf",
     "secondaryChapter": null,
-    "confidence": 0.9
+    "confidence": 0.9,
+    "contentStatus": "ambiguous",
+    "gradingEligible": false,
+    "compiledContentHash": "sha256:60bfb89e3219414973c39af80057f1145ee6569883a629139ad81b7a0692e59d"
   },
   {
     "questionNumber": 35,
     "chapter": "计算机与网络基础",
     "knowledgePoint": "计算机基础",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "疑义待确认"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "电子计算机",
+      "数字计算机",
+      "可编程计算机",
+      "通用计算机",
+      "存储程序计算机",
+      "完成、公开、验收与投入使用"
+    ],
     "sourceField": "pdf",
     "secondaryChapter": null,
-    "confidence": 0.9
+    "confidence": 0.9,
+    "contentStatus": "ambiguous",
+    "gradingEligible": false,
+    "compiledContentHash": "sha256:1b530277e3bd26e7d7b7edd87244e8634a42098c78627371bae5c4df229c5b16"
   },
   {
     "questionNumber": 36,
     "chapter": "计算机与网络基础",
     "knowledgePoint": "计算机基础",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "疑义待确认"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "程序指令（机器指令）",
+      "控制指令",
+      "指令寄存器 IR",
+      "指令译码器",
+      "控制逻辑与时序",
+      "控制信号",
+      "逻辑部件",
+      "寄存器",
+      "微指令与控制字"
+    ],
     "sourceField": "pdf",
     "secondaryChapter": null,
-    "confidence": 0.9
+    "confidence": 0.9,
+    "contentStatus": "ambiguous",
+    "gradingEligible": false,
+    "compiledContentHash": "sha256:cdafeda654da7479f69092a39064f90c061ca446b97720925e4d8f1a8a0785eb"
   },
   {
     "questionNumber": 37,
     "chapter": "计算机与网络基础",
-    "knowledgePoint": "计算机基础",
+    "knowledgePoint": "处理器数据通路与结果写回",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "处理器数据通路",
+      "ALU",
+      "寄存器文件",
+      "写回阶段",
+      "load-store",
+      "指令寄存器",
+      "控制器",
+      "疑义题",
+      "疑义待确认"
     ],
     "difficulty": "中等",
-    "matchedTerms": [],
+    "matchedTerms": [
+      "运算器或算术逻辑单元",
+      "目标寄存器与寄存器文件",
+      "数据存储器",
+      "store 指令",
+      "指令寄存器",
+      "控制器",
+      "中央处理器"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "ALU、寄存器文件与存储器的边界",
+    "confidence": 0.9,
+    "contentStatus": "ambiguous",
+    "gradingEligible": false,
+    "compiledContentHash": "sha256:33c99a861b4c8607caa1ab096fd72ccef4490a813828e35b905fff89a381f71f"
   },
   {
     "questionNumber": 38,
-    "chapter": "人工智能训练师综合知识",
-    "knowledgePoint": "综合基础题",
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "bit、byte 与二进制位组",
     "tags": [
-      "人工智能训练师初赛"
+      "人工智能训练师初赛",
+      "计算机基础",
+      "二进制",
+      "bit",
+      "byte",
+      "存储单位",
+      "十六进制",
+      "位模式",
+      "按字节寻址",
+      "数据宽度"
     ],
-    "difficulty": "中等",
-    "matchedTerms": [],
+    "difficulty": "容易",
+    "matchedTerms": [
+      "bit（二进制位、比特）",
+      "byte（字节）",
+      "位模式",
+      "4-bit 位组与十六进制数码",
+      "b 与 B 的单位符号",
+      "octet（八位字节）",
+      "按字节寻址",
+      "word（字）与字长"
+    ],
     "sourceField": "pdf",
-    "secondaryChapter": null,
-    "confidence": 0.9
+    "secondaryChapter": "数据表示、存储单位与十六进制换算",
+    "confidence": 0.9,
+    "contentStatus": "confirmed",
+    "gradingEligible": true,
+    "compiledContentHash": "sha256:d86660b4027a12f426db493ac6147fc9f7c818d759804d8458d566d4b4dca968"
   },
   {
     "questionNumber": 39,
