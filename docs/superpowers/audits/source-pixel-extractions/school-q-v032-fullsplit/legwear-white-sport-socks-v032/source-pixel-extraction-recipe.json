@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-white-sport-socks-v032",
+  "slot": "legwear",
+  "itemId": "white-sport-socks",
+  "sourcePattern": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v032/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/school-q-v032-fullsplit/legwear-white-sport-socks-v032",
+  "operation": "delete-non-target-pixels-from-full-outfit-source",
+  "sourcePixelPolicy": {
+    "repaintAllowed": false,
+    "resizeAllowed": false,
+    "coordinateShiftAllowed": false,
+    "cssRepairAllowed": false,
+    "sourceGeneration": "built-in imagegen 2x2 chroma-key source sheet, split, chroma-key removed, normalized to canonical 1024 pose PNGs",
+    "slotFilters": "slot-specific connected-component filters seeded on visible garment regions; skin, hair, face, red glasses, and bow are excluded even when color-adjacent to wardrobe hues",
+    "baseVisiblePolicy": "source pixels minus claimed clothing pixels"
+  },
+  "requiredPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "productionDirectory": "apps/web/public/live2d/study-companion/layers-production/legwear/white-sport-socks"
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-09T00:00:00.000Z",
+  "batchId": "legwear-navy-stripe-sport-socks-v001",
+  "itemId": "navy-stripe-sport-socks",
+  "slot": "legwear",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "sourceVisibleFragmentAllowed": false,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/contact-sheet.png",
+  "semanticChecks": {
+    "sourcePixelsOnly": "pass",
+    "socksOnlyPixels": "pass",
+    "noShoePixels": "pass",
+    "noBareLegRemnants": "pass",
+    "noHandOrAccessoryContamination": "pass",
+    "noInventedHiddenLegwear": "pass",
+    "transparentShoeOcclusionPreserved": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; guide alpha mask limits deletion/selection and never supplies color; no repaint, resize, coordinate shift, CSS repair, or generated hidden legwear structure",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001/contact-sheet.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png"
+  },
+  "blockingFindings": [],
+  "reviewer": "codex-source-pixel-audit",
+  "reviewNotes": "Approved after contact sheet inspection confirmed the output preserves only the retro-gym-sport navy-striped sport socks from the original source poses. The layer contains no red shoes, hands, body outside the sock silhouettes, accessory, background, status icon, repaint, coordinate shift, or CSS-repaired pixels."
+}

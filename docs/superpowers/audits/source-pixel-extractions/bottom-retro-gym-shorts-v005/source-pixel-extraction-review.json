@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-retro-gym-shorts-v005",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "fitGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/contact-sheet.png",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noTopSlotContamination": "pass",
+    "noLegwearContamination": "pass",
+    "noBodyLineArtRemnants": "pass",
+    "sourcePixelsOnly": "pass",
+    "noCssRepair": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only; no repaint, resize, coordinate shift, CSS repair, or hidden fabric inference",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/contact-sheet.png",
+    "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+    "guideAlphaMaskPattern": "docs/superpowers/audits/source-pixel-extractions/bottom-retro-gym-shorts-v005/guide-alpha-masks/q-companion-{pose}.png"
+  },
+  "reviewNotes": [
+    "Approved as the cleaned source-pixel retro gym shorts extraction from the four pose retro-gym-sport full-outfit source.",
+    "v001 used the old production alpha and missed the waist anchor; v002-v004 exposed and removed source body-line remnants; v005 keeps the shorts body only.",
+    "The retained pixels are copied from the source image at identical coordinates; the right-side body line, lower leg line, skin, top, legwear, and CSS repair assumptions are excluded."
+  ],
+  "blockingFindings": []
+}

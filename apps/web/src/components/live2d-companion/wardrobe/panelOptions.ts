@@ -40,6 +40,7 @@ export type WardrobePanelDisabledReason =
   | 'blocked-source'
   | 'rejected-source'
   | 'not-production-png'
+  | 'locked-outfit-only'
   | 'not-mix-ready';
 
 export type WardrobePanelOption = {
@@ -169,6 +170,10 @@ function createWardrobePanelDisabledReason(
   }
 
   if (wardrobeItem.approvedForMixAndMatch !== true) {
+    if (wardrobeItem.approvedForLockedOutfit === true) {
+      return 'locked-outfit-only';
+    }
+
     return 'not-mix-ready';
   }
 

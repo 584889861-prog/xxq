@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "batchId": "bottom-rabbit-shorts-v020",
+  "status": "ps-source-pixel-pass-candidate-production-blocked",
+  "productionCopyAllowed": false,
+  "fitGateStatus": "pass",
+  "sourceVisibleFragmentGateStatus": "semantic-review-required",
+  "semanticGateStatus": "production-blocked",
+  "sourcePixelDeletionGateStatus": "pass",
+  "photoshopSourcePixelGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/rabbit-sleepwear-v020-fullsplit-dark-layer-contact.png",
+  "photoshopValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/bottom-rabbit-shorts-v020/photoshop-source-pixel-workbench-validation.json",
+  "semanticChecks": [
+    "candidate layers preserve only pixels from apps/web/public/live2d/study-companion/outfits/rabbit-sleepwear/q-companion-{pose}.png",
+    "Photoshop source-pixel validation passed for all four poses",
+    "candidate is not promoted because standalone semantic completeness has not been approved",
+    "headwear-rabbit-hood-v020 is visible-fragment extraction around hair rather than a complete independent hood asset"
+  ],
+  "blockingFindings": [
+    {
+      "code": "semantic-standalone-review-required",
+      "message": "Do not promote rabbit-sleepwear layers to production manifest until visual semantic review confirms each slot is a usable wardrobe layer, not merely a hidden source fragment."
+    }
+  ]
+}

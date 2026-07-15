@@ -1,0 +1,344 @@
+{
+  "batchId": "school-q-v031",
+  "status": "pass",
+  "method": "built-in imagegen chroma-key source, local chroma-key alpha removal, per-pose bbox-height fit to matching base pose; no content repaint",
+  "canvasSize": [
+    1024,
+    1024
+  ],
+  "contactPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/school-q-v031-normalized-contact.png",
+  "poses": {
+    "idle": {
+      "status": "pass",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-idle.png",
+      "oldRuntimePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-idle.png",
+      "rawGreenPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-idle-raw-green.png",
+      "alphaPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-idle-alpha.png",
+      "normalizedPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-idle.png",
+      "sourceImageSize": [
+        1254,
+        1254
+      ],
+      "sourceAlphaBbox": [
+        414,
+        46,
+        859,
+        1188
+      ],
+      "sourceBboxSize": [
+        446,
+        1143
+      ],
+      "sourceHeightToWidthRatio": 2.563,
+      "baseAlphaBbox": [
+        314,
+        16,
+        722,
+        992
+      ],
+      "baseBboxSize": [
+        409,
+        977
+      ],
+      "baseHeightToWidthRatio": 2.389,
+      "oldAlphaBbox": [
+        361,
+        112,
+        662,
+        951
+      ],
+      "oldBboxSize": [
+        302,
+        840
+      ],
+      "oldHeightToWidthRatio": 2.781,
+      "oldEdgeDeltaFromBase": {
+        "left": 47,
+        "top": 96,
+        "right": -60,
+        "bottom": -41
+      },
+      "scale": 0.854768,
+      "paste": [
+        328,
+        16
+      ],
+      "normalizedAlphaBbox": [
+        328,
+        16,
+        708,
+        992
+      ],
+      "normalizedBboxSize": [
+        381,
+        977
+      ],
+      "normalizedHeightToWidthRatio": 2.564,
+      "edgeDeltaFromBase": {
+        "left": 14,
+        "top": 0,
+        "right": -14,
+        "bottom": 0
+      },
+      "maximumAbsoluteEdgeDeltaPx": 14,
+      "tolerancePx": 24,
+      "sha256": "fcea06329dfca0e0b661f67df0bb38c9ef84b6704a30835112f130ceae5930b3"
+    },
+    "correct": {
+      "status": "pass",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-correct.png",
+      "oldRuntimePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-correct.png",
+      "rawGreenPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-correct-raw-green.png",
+      "alphaPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-correct-alpha.png",
+      "normalizedPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-correct.png",
+      "sourceImageSize": [
+        1254,
+        1254
+      ],
+      "sourceAlphaBbox": [
+        442,
+        20,
+        851,
+        1217
+      ],
+      "sourceBboxSize": [
+        410,
+        1198
+      ],
+      "sourceHeightToWidthRatio": 2.922,
+      "baseAlphaBbox": [
+        355,
+        25,
+        690,
+        993
+      ],
+      "baseBboxSize": [
+        336,
+        969
+      ],
+      "baseHeightToWidthRatio": 2.884,
+      "oldAlphaBbox": [
+        376,
+        112,
+        648,
+        951
+      ],
+      "oldBboxSize": [
+        273,
+        840
+      ],
+      "oldHeightToWidthRatio": 3.077,
+      "oldEdgeDeltaFromBase": {
+        "left": 21,
+        "top": 87,
+        "right": -42,
+        "bottom": -42
+      },
+      "scale": 0.808848,
+      "paste": [
+        356,
+        25
+      ],
+      "normalizedAlphaBbox": [
+        335,
+        29,
+        666,
+        997
+      ],
+      "normalizedBboxSize": [
+        332,
+        969
+      ],
+      "normalizedHeightToWidthRatio": 2.919,
+      "edgeDeltaFromBase": {
+        "left": -20,
+        "top": 4,
+        "right": -24,
+        "bottom": 4
+      },
+      "maximumAbsoluteEdgeDeltaPx": 24,
+      "tolerancePx": 24,
+      "sha256": "5e0301049b89a2b5123302e64f02cd6b49f8f11e3b27feea23eab4047f552d7a",
+      "manualAdjustment": [
+        {
+          "operation": "shift-canvas",
+          "dx": -22,
+          "dy": 4,
+          "reason": "cover required ankle anchors without repainting clothing pixels"
+        },
+        {
+          "operation": "shift-canvas",
+          "dx": 1,
+          "dy": 0,
+          "reason": "keep correct bbox inside 24px source-pose tolerance after ankle-anchor adjustment"
+        }
+      ]
+    },
+    "cheer": {
+      "status": "pass",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-cheer.png",
+      "oldRuntimePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-cheer.png",
+      "rawGreenPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-cheer-raw-green.png",
+      "alphaPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-cheer-alpha.png",
+      "normalizedPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-cheer.png",
+      "sourceImageSize": [
+        1254,
+        1254
+      ],
+      "sourceAlphaBbox": [
+        302,
+        21,
+        917,
+        1246
+      ],
+      "sourceBboxSize": [
+        616,
+        1226
+      ],
+      "sourceHeightToWidthRatio": 1.99,
+      "baseAlphaBbox": [
+        218,
+        21,
+        725,
+        1001
+      ],
+      "baseBboxSize": [
+        508,
+        981
+      ],
+      "baseHeightToWidthRatio": 1.931,
+      "oldAlphaBbox": [
+        302,
+        112,
+        720,
+        951
+      ],
+      "oldBboxSize": [
+        419,
+        840
+      ],
+      "oldHeightToWidthRatio": 2.005,
+      "oldEdgeDeltaFromBase": {
+        "left": 84,
+        "top": 91,
+        "right": -5,
+        "bottom": -50
+      },
+      "scale": 0.800163,
+      "paste": [
+        225,
+        21
+      ],
+      "normalizedAlphaBbox": [
+        225,
+        21,
+        717,
+        1001
+      ],
+      "normalizedBboxSize": [
+        493,
+        981
+      ],
+      "normalizedHeightToWidthRatio": 1.99,
+      "edgeDeltaFromBase": {
+        "left": 7,
+        "top": 0,
+        "right": -8,
+        "bottom": 0
+      },
+      "maximumAbsoluteEdgeDeltaPx": 8,
+      "tolerancePx": 24,
+      "sha256": "775f10deca656fa47de15ebd7efe3da6bf8dd7d9b8ea52e04a6d351bb9318df9"
+    },
+    "thinking": {
+      "status": "pass",
+      "basePath": "apps/web/public/live2d/study-companion/base/q-companion-base-thinking.png",
+      "oldRuntimePath": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-thinking.png",
+      "rawGreenPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-thinking-raw-green.png",
+      "alphaPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-thinking-alpha.png",
+      "normalizedPath": "docs/superpowers/audits/source-pose-regeneration-candidates/school-q-v031/q-companion-thinking.png",
+      "sourceImageSize": [
+        1254,
+        1254
+      ],
+      "sourceAlphaBbox": [
+        447,
+        25,
+        838,
+        1211
+      ],
+      "sourceBboxSize": [
+        392,
+        1187
+      ],
+      "sourceHeightToWidthRatio": 3.028,
+      "baseAlphaBbox": [
+        332,
+        18,
+        680,
+        996
+      ],
+      "baseBboxSize": [
+        349,
+        979
+      ],
+      "baseHeightToWidthRatio": 2.805,
+      "oldAlphaBbox": [
+        408,
+        112,
+        614,
+        951
+      ],
+      "oldBboxSize": [
+        207,
+        840
+      ],
+      "oldHeightToWidthRatio": 4.058,
+      "oldEdgeDeltaFromBase": {
+        "left": 76,
+        "top": 94,
+        "right": -66,
+        "bottom": -45
+      },
+      "scale": 0.824768,
+      "paste": [
+        344,
+        18
+      ],
+      "normalizedAlphaBbox": [
+        346,
+        22,
+        668,
+        1000
+      ],
+      "normalizedBboxSize": [
+        323,
+        979
+      ],
+      "normalizedHeightToWidthRatio": 3.031,
+      "edgeDeltaFromBase": {
+        "left": 14,
+        "top": 4,
+        "right": -12,
+        "bottom": 4
+      },
+      "maximumAbsoluteEdgeDeltaPx": 14,
+      "tolerancePx": 24,
+      "sha256": "8cfd8542ff8a8c6af88943426af75a8fb52e232385910d12302f748675ea666d",
+      "manualAdjustment": [
+        {
+          "operation": "shift-canvas-right",
+          "dx": 2,
+          "dy": 0,
+          "reason": "keep bottom thinking layer inside bottom fit bounds without deleting source clothing pixels"
+        },
+        {
+          "operation": "shift-canvas",
+          "dx": 0,
+          "dy": 4,
+          "reason": "cover required ankle anchors without repainting clothing pixels"
+        }
+      ]
+    }
+  }
+}

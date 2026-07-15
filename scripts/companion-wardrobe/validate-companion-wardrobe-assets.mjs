@@ -75,6 +75,8 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
     itemCount: Array.isArray(manifest?.items) ? manifest.items.length : 0,
     draftItemCount: 0,
     approvedItemCount: 0,
+    approvedMixAndMatchItemCount: 0,
+    approvedLockedOutfitItemCount: 0,
     legacyItemCount: 0,
     imageCount: 0,
   };
@@ -111,9 +113,19 @@ export async function validateCompanionWardrobeManifest(manifest, options = {}) 
 
     const isBlockedProductionItem = isBlockedProductionPngItem(item);
 
-    if (isApprovedProductionMixAndMatchItem(item)) {
+    if (isApprovedProductionItem(item)) {
       summary.approvedItemCount += 1;
     }
+
+    if (isApprovedProductionMixAndMatchItem(item)) {
+      summary.approvedMixAndMatchItemCount += 1;
+    }
+
+    if (isApprovedProductionLockedOutfitItem(item)) {
+      summary.approvedLockedOutfitItemCount += 1;
+    }
+
+    validateLockedOutfitApproval(item, errors);
 
     if (isBlockedProductionItem && item.approvedForMixAndMatch !== false) {
       errors.push(`${formatItemName(item)} blocked production placeholder must set approvedForMixAndMatch to false`);
@@ -263,10 +275,10 @@ async function validateItemPart(context) {
   }
 
   const isV2Manifest = Boolean(v2References);
-  const isV2ApprovedProductionItem = isV2Manifest && isApprovedProductionMixAndMatchItem(item);
+  const isV2ApprovedProductionItem = isV2Manifest && isApprovedProductionItem(item);
   const isBlockedProductionItem = isBlockedProductionPngItem(item);
 
-  if (item.approvedForMixAndMatch === true) {
+  if (isApprovedProductionItem(item)) {
     if (!isNonEmptyString(part.anchorSetId)) {
       errors.push(`${formatItemName(item)} approved part "${part.id ?? 'unknown'}" must include anchorSetId`);
     }
@@ -295,7 +307,7 @@ async function validateItemPart(context) {
       continue;
     }
 
-    if (isApprovedProductionMixAndMatchItem(item) || isBlockedProductionItem) {
+    if (isApprovedProductionItem(item) || isBlockedProductionItem) {
       validateProductionLayerImagePath({
         errors,
         item,
@@ -543,6 +555,40 @@ function isApprovedProductionMixAndMatchItem(item) {
   );
 }
 
+function isApprovedProductionLockedOutfitItem(item) {
+  return (
+    item.approvalStatus === APPROVED_APPROVAL_STATUS &&
+    item.approvedForLockedOutfit === true &&
+    item.sourceMode === PRODUCTION_PNG_SOURCE_MODE
+  );
+}
+
+function isApprovedProductionItem(item) {
+  return isApprovedProductionMixAndMatchItem(item) || isApprovedProductionLockedOutfitItem(item);
+}
+
+function validateLockedOutfitApproval(item, errors) {
+  if (item.approvedForLockedOutfit !== true) {
+    return;
+  }
+
+  if (item.approvedForMixAndMatch === true) {
+    errors.push(`${formatItemName(item)} locked outfit item must not also set approvedForMixAndMatch to true`);
+  }
+
+  if (!isNonEmptyString(item.sourceMatchedSetId)) {
+    errors.push(`${formatItemName(item)} locked outfit item must include sourceMatchedSetId`);
+  }
+
+  if (!isNonEmptyString(item.baseImagePattern)) {
+    errors.push(`${formatItemName(item)} locked outfit item must include baseImagePattern`);
+  }
+
+  if (!Array.isArray(item.requires) || item.requires.length === 0) {
+    errors.push(`${formatItemName(item)} locked outfit item must include requires`);
+  }
+}
+
 function isBlockedProductionPngItem(item) {
   return (
     item.approvalStatus === BLOCKED_APPROVAL_STATUS &&
@@ -551,7 +597,7 @@ function isBlockedProductionPngItem(item) {
 }
 
 function isDraftMixAndMatchItem(item) {
-  if (isApprovedProductionMixAndMatchItem(item)) {
+  if (isApprovedProductionItem(item)) {
     return false;
   }
 

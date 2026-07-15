@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "batchId": "legwear-navy-stripe-sport-socks-v001",
+  "slot": "legwear",
+  "itemId": "navy-stripe-sport-socks",
+  "partRole": "navy-stripe-sport-socks",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/retro-gym-sport/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/legwear-navy-stripe-sport-socks-v001",
+  "guideAlphaMaskPattern": "apps/web/public/live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-{pose}.png",
+  "guideAlphaThreshold": 1,
+  "minimumConnectedComponentAlphaPixels": 16,
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "allowedBBoxes": {
+    "idle": "410,760,600,920",
+    "correct": "395,750,590,920",
+    "cheer": "420,740,620,920",
+    "thinking": "400,760,590,920"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "410,760,600,920"
+    ],
+    "correct": [
+      "395,750,590,920"
+    ],
+    "cheer": [
+      "420,740,620,920"
+    ],
+    "thinking": [
+      "400,760,590,920"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "420,785,590,900"
+    ],
+    "correct": [
+      "405,780,580,900"
+    ],
+    "cheer": [
+      "430,775,610,900"
+    ],
+    "thinking": [
+      "410,785,585,900"
+    ]
+  },
+  "includeRgbRanges": [
+    "source-visible-colors:0,255,0,255,0,255"
+  ],
+  "excludeRgbRangeBBoxes": {
+    "idle": [
+      "red-shoe-pixels:130,255,0,95,0,110@410,885,600,920"
+    ],
+    "correct": [
+      "red-shoe-pixels:130,255,0,95,0,110@395,885,590,920"
+    ],
+    "cheer": [
+      "red-shoe-pixels:130,255,0,95,0,110@420,885,620,920"
+    ],
+    "thinking": [
+      "red-shoe-pixels:130,255,0,95,0,110@400,885,590,920"
+    ]
+  },
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "red-shoe-contamination",
+      "applicableSlots": [
+        "legwear"
+      ],
+      "rgbRange": "red-shoe:130,255,0,95,0,110",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "410,885,600,920",
+        "correct": "395,885,590,920",
+        "cheer": "420,885,620,920",
+        "thinking": "400,885,590,920"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "sourcePixelsOnly",
+    "socksOnlyPixels",
+    "noShoePixels",
+    "noBareLegRemnants",
+    "noHandOrAccessoryContamination",
+    "noInventedHiddenLegwear",
+    "transparentShoeOcclusionPreserved"
+  ]
+}

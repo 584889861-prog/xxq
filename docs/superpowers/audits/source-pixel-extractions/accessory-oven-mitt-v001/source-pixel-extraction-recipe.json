@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "batchId": "accessory-oven-mitt-v001",
+  "slot": "accessory",
+  "itemId": "oven-mitt",
+  "partRole": "cat-chef-yellow-oven-mitts",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/accessory-oven-mitt-v001",
+  "minimumConnectedComponentAlphaPixels": 6,
+  "allowedBBoxes": {
+    "idle": "280,390,750,630",
+    "correct": "285,380,750,625",
+    "cheer": "260,380,755,600",
+    "thinking": "300,390,760,635"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "290,405,405,485",
+      "625,505,750,625"
+    ],
+    "correct": [
+      "295,390,410,475",
+      "625,505,750,625"
+    ],
+    "cheer": [
+      "270,390,390,475",
+      "620,475,755,600"
+    ],
+    "thinking": [
+      "310,400,425,485",
+      "635,515,760,635"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "320,425,370,465",
+      "660,535,720,590"
+    ],
+    "correct": [
+      "325,410,375,455",
+      "660,535,720,590"
+    ],
+    "cheer": [
+      "300,410,360,455",
+      "660,510,725,575"
+    ],
+    "thinking": [
+      "340,420,395,465",
+      "670,545,730,600"
+    ]
+  },
+  "includeRgbRanges": [
+    "mitt-yellow-main:165,255,90,225,10,165",
+    "mitt-yellow-highlight:205,255,130,245,55,190",
+    "mitt-orange-shadow:135,245,65,190,0,145",
+    "mitt-brown-stitch:70,175,35,130,10,105",
+    "mitt-dark-line:0,95,0,90,0,90"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,80,205,110,235",
+    "cake-red:150,255,0,95,0,95",
+    "plate-white:215,255,215,255,215,255"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "idle-cake-plate-dark:0,95,0,90,0,90@270,340,410,415",
+    "correct-cake-plate-dark:0,95,0,90,0,90@275,330,415,405",
+    "cheer-cake-plate-dark:0,95,0,90,0,90@250,330,395,405",
+    "thinking-cake-plate-dark:0,95,0,90,0,90@290,340,430,415",
+    "idle-apron-yellow:165,255,90,225,10,165@385,485,610,645",
+    "correct-apron-yellow:165,255,90,225,10,165@385,475,610,640",
+    "cheer-apron-yellow:165,255,90,225,10,165@385,470,615,635",
+    "thinking-apron-yellow:165,255,90,225,10,165@395,485,620,645"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "cake-or-plate-contamination",
+      "applicableSlots": [
+        "accessory"
+      ],
+      "rgbRange": "cake-plate-visible:120,255,0,255,0,255",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "270,330,415,397",
+        "correct": "275,320,420,390",
+        "cheer": "250,320,400,390",
+        "thinking": "290,330,435,397"
+      }
+    },
+    {
+      "code": "apron-or-legwear-yellow-contamination",
+      "applicableSlots": [
+        "accessory"
+      ],
+      "rgbRange": "yellow-non-mitt:165,255,90,225,10,165",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "380,485,625,1010",
+        "correct": "380,475,625,1010",
+        "cheer": "380,470,620,1000",
+        "thinking": "390,485,635,1010"
+      }
+    },
+    {
+      "code": "skin-contamination",
+      "applicableSlots": [
+        "accessory"
+      ],
+      "rgbRange": "skin:205,255,135,245,105,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "250,360,780,660",
+        "correct": "250,350,780,660",
+        "cheer": "230,350,790,640",
+        "thinking": "280,360,790,670"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "sourcePixelsOnly",
+    "noSkinRemnants",
+    "noCakeOrPlateRemnants",
+    "noApronOrLegwearContamination",
+    "bothVisibleMittsPreserved",
+    "noNonTargetSlotContamination"
+  ]
+}

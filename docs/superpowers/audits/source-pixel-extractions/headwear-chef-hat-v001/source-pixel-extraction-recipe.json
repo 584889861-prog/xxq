@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "batchId": "headwear-chef-hat-v001",
+  "slot": "headwear",
+  "itemId": "chef-hat",
+  "partRole": "chef-hat-source-visible",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/cat-chef/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/headwear-chef-hat-v001",
+  "poses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "allowedBBoxes": {
+    "idle": "420,20,710,185",
+    "correct": "420,15,735,185",
+    "cheer": "395,1,700,175",
+    "thinking": "430,35,720,185"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "440,30,705,145",
+      "450,88,655,172"
+    ],
+    "correct": [
+      "430,25,725,145",
+      "445,82,675,172"
+    ],
+    "cheer": [
+      "405,1,690,138",
+      "420,75,660,170"
+    ],
+    "thinking": [
+      "450,45,715,145",
+      "465,92,680,176"
+    ]
+  },
+  "excludeBBoxes": {
+    "idle": [
+      "420,118,455,185",
+      "640,145,710,185",
+      "575,175,670,230"
+    ],
+    "correct": [
+      "420,120,455,185",
+      "675,140,735,185",
+      "575,170,675,230"
+    ],
+    "cheer": [
+      "395,0,700,2",
+      "395,95,430,175",
+      "650,122,700,175",
+      "565,160,665,225"
+    ],
+    "thinking": [
+      "430,120,465,185",
+      "676,135,720,185",
+      "575,170,680,230",
+      "660,130,720,220"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "455,35,690,142",
+      "455,95,650,170"
+    ],
+    "correct": [
+      "445,30,720,142",
+      "450,90,670,170"
+    ],
+    "cheer": [
+      "410,5,680,135",
+      "425,82,655,168"
+    ],
+    "thinking": [
+      "455,50,705,142",
+      "470,98,675,174"
+    ]
+  },
+  "includeRgbRanges": [
+    "chef-hat-white:190,255,175,255,165,255",
+    "warm-hat-shadow:150,245,120,220,120,220",
+    "black-hat-band:0,95,0,95,0,95",
+    "gold-heart:180,255,100,215,20,140"
+  ],
+  "includeRgbRangeBBoxes": {
+    "idle": [
+      "black-hat-band:0,120,0,110,0,110@450,88,660,175",
+      "gold-heart:180,255,100,220,20,150@610,115,650,155"
+    ],
+    "correct": [
+      "black-hat-band:0,120,0,110,0,110@450,82,680,175",
+      "gold-heart:180,255,100,220,20,150@615,112,655,155"
+    ],
+    "cheer": [
+      "black-hat-band:0,120,0,110,0,110@420,75,665,170",
+      "gold-heart:180,255,100,220,20,150@580,105,620,145"
+    ],
+    "thinking": [
+      "black-hat-band:0,120,0,110,0,110@465,92,685,176",
+      "gold-heart:180,255,100,220,20,150@625,120,665,162"
+    ]
+  },
+  "excludeRgbRanges": [
+    "pink-hair:190,255,70,210,95,245",
+    "skin:210,255,125,235,85,220",
+    "red-bow:110,235,0,110,25,165",
+    "lavender-thinking-bubble:140,255,120,245,160,255",
+    "green-check:0,130,120,255,70,210",
+    "confetti:190,255,120,255,0,170"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "pink-hair-contamination",
+      "rgbRange": "pink-hair:190,255,70,210,95,245",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "420,20,710,185",
+        "correct": "420,15,735,185",
+        "cheer": "395,0,700,175",
+        "thinking": "430,35,720,185"
+      }
+    },
+    {
+      "code": "skin-contamination",
+      "rgbRange": "skin:210,255,125,235,85,220",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "420,20,710,185",
+        "correct": "420,15,735,185",
+        "cheer": "395,0,700,175",
+        "thinking": "430,35,720,185"
+      }
+    },
+    {
+      "code": "red-bow-contamination",
+      "rgbRange": "red-bow:110,235,0,110,25,165",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "idle": "420,20,710,185",
+        "correct": "420,15,735,185",
+        "cheer": "395,0,700,175",
+        "thinking": "430,35,720,185"
+      }
+    },
+    {
+      "code": "thinking-bubble-contamination",
+      "rgbRange": "lavender-thinking-bubble:140,255,120,245,160,255",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "thinking": "650,120,735,230",
+        "idle": "420,20,710,185",
+        "correct": "420,15,735,185",
+        "cheer": "395,1,700,175"
+      }
+    },
+    {
+      "code": "green-check-contamination",
+      "rgbRange": "green-check:0,130,120,255,70,210",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "correct": "660,150,820,260",
+        "idle": "420,20,710,185",
+        "cheer": "395,1,700,175",
+        "thinking": "430,35,720,185"
+      }
+    },
+    {
+      "code": "confetti-contamination",
+      "rgbRange": "confetti:190,255,120,255,0,170",
+      "maxVisiblePixels": 0,
+      "regions": {
+        "cheer": "395,0,760,230",
+        "idle": "420,20,710,185",
+        "correct": "420,15,735,185",
+        "thinking": "430,35,720,185"
+      }
+    }
+  ],
+  "minimumConnectedComponentAlphaPixels": 64,
+  "requiredReviewSemanticChecks": [
+    "noHumanBodyRemnants",
+    "noFaceOrHairRemnants",
+    "noCatEarContamination",
+    "noThinkingBubble",
+    "noConfettiOrStatusMarks",
+    "sourcePixelsOnly",
+    "noCssRepair"
+  ]
+}

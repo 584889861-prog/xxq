@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-pink-slippers-v020",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "sourceVisibleFragmentAllowed": false,
+  "fitGateStatus": "pass",
+  "sourceVisibleFragmentGateStatus": "pass",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "photoshopSourcePixelGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/shoes-pink-slippers-v020-source-pixel-contact.png",
+  "photoshopValidationPath": "docs/superpowers/audits/photoshop-source-pixel-workbench/shoes-pink-slippers-v020/photoshop-source-pixel-workbench-validation.json",
+  "semanticChecks": {
+    "noSkinRemnants": "pass",
+    "noNonTargetSlotContamination": "pass"
+  },
+  "reviewEvidence": {
+    "sourcePixelPolicy": "same-coordinate source pixels only from rabbit-sleepwear full outfit source; no repaint, resize, coordinate shift, CSS repair, inpainting, or non-source color fill",
+    "fitResultPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/fit-result.json",
+    "contactSheetPath": "docs/superpowers/audits/source-pixel-extractions/rabbit-sleepwear-v020-fullsplit/shoes-pink-slippers-v020/shoes-pink-slippers-v020-source-pixel-contact.png",
+    "visualDecision": "contact sheet shows complete front-visible bunny slipper pixels for all four poses; legs, socks, skin, hair, outfit body pixels, background, and non-shoe slots are transparent"
+  },
+  "blockingFindings": []
+}

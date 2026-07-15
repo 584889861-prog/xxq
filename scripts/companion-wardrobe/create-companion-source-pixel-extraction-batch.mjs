@@ -1428,6 +1428,28 @@ async function runExtractor({
     '--report-path',
     reportPath,
   ];
+  const guideAlphaMaskPattern = resolvePoseValue({
+    recipe,
+    pose,
+    fieldName: 'guideAlphaMaskPattern',
+    required: false,
+  });
+
+  if (guideAlphaMaskPattern) {
+    const guideAlphaMaskPath = resolveProjectPath({
+      projectRoot,
+      inputPath: expandPosePattern(guideAlphaMaskPattern, pose),
+      fieldName: `guideAlphaMask:${pose}`,
+    });
+    extractorArguments.push('--guide-alpha-mask', guideAlphaMaskPath);
+  }
+
+  if (recipe.guideAlphaThreshold !== undefined) {
+    extractorArguments.push(
+      '--guide-alpha-threshold',
+      String(readNonNegativeInteger(recipe.guideAlphaThreshold, 'recipe.guideAlphaThreshold')),
+    );
+  }
 
   if (recipe.profile) {
     extractorArguments.push('--profile', recipe.profile);

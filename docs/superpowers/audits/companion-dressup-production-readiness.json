@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-07T06:37:24.092Z",
+  "generatedAt": "2026-07-09T04:17:55.368Z",
   "totalItemCount": 49,
   "cleanBaseReadiness": {
     "status": "ready",
@@ -11,40 +11,43 @@
     "blockers": []
   },
   "readyItemIds": [
+    "school-q",
+    "rabbit-sleepwear",
+    "white-lolita",
+    "sport-buruma",
+    "retro-gym-shorts",
     "chef-apron-skirt",
-    "yellow-cloche"
+    "frilled-skirt",
+    "white-sport-socks",
+    "navy-stripe-sport-socks",
+    "uwabaki",
+    "yellow-cloche",
+    "chef-hat",
+    "frilled-headband",
+    "oven-mitt"
   ],
   "blockedItemIds": [
     "golden-placeholder-top",
     "pink-sailor",
-    "school-q",
     "retro-garden",
-    "rabbit-sleepwear",
     "retro-gym-sport",
     "cat-chef",
     "hoodie-backpack",
-    "white-lolita",
     "navy-pleated-skirt",
     "pink-skirt",
     "plaid-skirt",
     "hoodie-plaid-skirt",
     "navy-dress",
     "rabbit-shorts",
-    "sport-buruma",
-    "retro-gym-shorts",
-    "frilled-skirt",
     "white-loose-socks",
     "dark-tights-white-socks",
     "white-short-socks",
-    "white-sport-socks",
-    "navy-stripe-sport-socks",
     "yellow-mismatched-socks",
     "red-socks",
     "white-pantyhose",
     "pink-sneakers",
     "loafers",
     "pink-slippers",
-    "uwabaki",
     "red-gym-shoes",
     "brown-boots",
     "yellow-flats",
@@ -54,14 +57,11 @@
     "frilled-choker",
     "tiny-bracelet",
     "rabbit-hood",
-    "chef-hat",
-    "frilled-headband",
     "red-side-bow",
     "scrunchie",
     "hair-flower",
     "school-bag",
-    "hoodie-school-bag",
-    "oven-mitt"
+    "hoodie-school-bag"
   ],
   "items": [
     {
@@ -113,12 +113,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -154,39 +155,19 @@
     {
       "itemId": "school-q",
       "slot": "top",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved",
-        "imagegen-candidate-failed-hard-gate:cheer",
-        "imagegen-candidate-source-pixel-proof-missing:cheer",
-        "imagegen-candidate-production-copy-blocked:cheer",
-        "imagegen-candidate-failed-hard-gate:idle",
-        "imagegen-candidate-semantic-rejected:idle",
-        "imagegen-candidate-semantic-rejected:idle:source-pixel-preservation-failed",
-        "imagegen-candidate-semantic-rejected:idle:standalone-empty-wearable-garment",
-        "imagegen-candidate-semantic-rejected:idle:hidden-back-collar-visible",
-        "imagegen-candidate-semantic-rejected:idle:rear-sleeve-cuff-visible",
-        "imagegen-candidate-semantic-rejected:idle:sleeve-tube-interior-visible",
-        "imagegen-candidate-semantic-rejected:idle:hidden-garment-reconstruction",
-        "imagegen-candidate-semantic-rejected:idle:non-source-pixels-generated",
-        "imagegen-candidate-semantic-rejected:idle:not-pixel-preserving-extraction",
-        "imagegen-candidate-source-pixel-mismatch:idle",
-        "imagegen-candidate-source-pixel-mismatch:idle",
-        "imagegen-candidate-production-copy-blocked:idle",
-        "source-pixel-extraction-rejected-regenerate:top-school-q-v006"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "rejected",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -203,17 +184,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "top-school-q-v006",
+        "batchId": "top-school-q-v025",
         "fitStatus": "pass",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "rejected-regenerate",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "rejected-regenerate",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "rejected-regenerate"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/school-q/q-companion-idle.png",
@@ -270,23 +251,19 @@
     {
       "itemId": "rabbit-sleepwear",
       "slot": "top",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -303,11 +280,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "top-rabbit-sleepwear-v023",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/top/rabbit-sleepwear/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "retro-gym-sport",
@@ -317,6 +307,7 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "imagegen-candidate-failed-hard-gate:cheer",
         "imagegen-candidate-semantic-rejected:cheer",
         "imagegen-candidate-source-pixel-mismatch:cheer",
@@ -343,8 +334,8 @@
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -390,21 +381,20 @@
       "slot": "top",
       "status": "blocked",
       "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
+      "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
+        "visual-review-rejected-regenerate",
         "manifest-not-production-approved"
       ],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
+        "sourceMode": "production-png",
+        "approvalStatus": "blocked",
         "approvedForMixAndMatch": false
       },
-      "fitGateStatus": "pass",
+      "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "fitStatus": "rejected-regenerate",
+      "visualReviewStatus": "rejected-regenerate",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -421,11 +411,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "top-cat-chef-v005",
+        "fitStatus": "pass",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "fail",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "fail"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/top/cat-chef/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "hoodie-backpack",
@@ -434,12 +437,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -475,12 +479,10 @@
     {
       "itemId": "white-lolita",
       "slot": "top",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
@@ -489,7 +491,7 @@
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -506,9 +508,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "top-white-lolita-v003",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/top/white-lolita/q-companion-idle.png",
@@ -625,12 +635,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -671,12 +682,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -763,7 +775,8 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
+        "manifest-not-production-approved",
+        "source-pixel-extraction-anchor-coverage-gate-missing:bottom-rabbit-shorts-v020"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -790,9 +803,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "bottom-rabbit-shorts-v020",
+        "fitStatus": "missing",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "missing",
+        "semanticStatus": "missing",
+        "sourcePixelAnchorCoverageGateStatus": "missing",
+        "sourcePixelDeletionGateStatus": "missing",
+        "status": "ps-source-pixel-pass-candidate"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/rabbit-shorts/q-companion-idle.png",
@@ -804,12 +825,10 @@
     {
       "itemId": "sport-buruma",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "source-pixel-extraction-required",
-      "blockers": [
-        "source-pixel-extraction-not-production-copy-approved:bottom-sport-buruma-fullsplit-v001"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
@@ -835,17 +854,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "bottom-sport-buruma-fullsplit-v001",
+        "batchId": "bottom-sport-buruma-v025",
         "fitStatus": "pass",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "rejected-regenerate",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "fail",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
         "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "fail"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/sport-buruma/q-companion-idle.png",
@@ -857,22 +876,19 @@
     {
       "itemId": "retro-gym-shorts",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "fit-summary-missing",
-        "visual-review-missing"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "missing",
-      "pixelFitGateStatus": "missing",
-      "fitStatus": "missing",
-      "visualReviewStatus": "missing",
+      "fitGateStatus": "pass",
+      "pixelFitGateStatus": "pass",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -889,9 +905,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "bottom-retro-gym-shorts-v005",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/retro-gym-shorts/q-companion-idle.png",
@@ -954,12 +978,10 @@
     {
       "itemId": "frilled-skirt",
       "slot": "bottom",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
@@ -968,7 +990,7 @@
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -980,14 +1002,26 @@
         "blockers": []
       },
       "baseNeutrality": {
-        "auditStatus": "missing",
-        "productionApprovalAllowed": false,
-        "failedPoseIds": []
+        "auditStatus": "pass",
+        "productionApprovalAllowed": true,
+        "failedPoseIds": [],
+        "auditItemId": "frilled-skirt",
+        "auditSlot": "bottom",
+        "auditItemIdMatches": true,
+        "auditSlotMatches": true
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "bottom-frilled-skirt-v003-generated-source",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/bottom/frilled-skirt/q-companion-idle.png",
@@ -1003,12 +1037,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1140,12 +1175,10 @@
     {
       "itemId": "white-sport-socks",
       "slot": "legwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "source-pixel-extraction-source-anchor-missing:legwear-white-sport-socks-fullsplit-v001"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
@@ -1171,17 +1204,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "legwear-white-sport-socks-fullsplit-v001",
-        "fitStatus": "fail",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "missing",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "fail",
+        "batchId": "legwear-white-sport-socks-v025",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
-        "sourcePixelAnchorCoverageGateStatus": "fail",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "fail"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/white-sport-socks/q-companion-idle.png",
@@ -1193,22 +1226,19 @@
     {
       "itemId": "navy-stripe-sport-socks",
       "slot": "legwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "fit-summary-missing",
-        "visual-review-missing"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "missing",
-      "pixelFitGateStatus": "missing",
-      "fitStatus": "missing",
-      "visualReviewStatus": "missing",
+      "fitGateStatus": "pass",
+      "pixelFitGateStatus": "pass",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1225,9 +1255,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "legwear-navy-stripe-sport-socks-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/legwear/navy-stripe-sport-socks/q-companion-idle.png",
@@ -1285,12 +1323,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1331,12 +1370,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "source-pixel-extraction-rejected-regenerate:legwear-white-pantyhose-v001"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1385,12 +1425,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "source-pixel-extraction-rejected-regenerate:shoes-pink-sneakers-v002"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1485,7 +1526,8 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
+        "manifest-not-production-approved",
+        "source-pixel-extraction-anchor-coverage-gate-missing:shoes-pink-slippers-v020"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
@@ -1512,9 +1554,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "shoes-pink-slippers-v020",
+        "fitStatus": "missing",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "missing",
+        "semanticStatus": "missing",
+        "sourcePixelAnchorCoverageGateStatus": "missing",
+        "sourcePixelDeletionGateStatus": "missing",
+        "status": "ps-source-pixel-pass-candidate"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/pink-slippers/q-companion-idle.png",
@@ -1526,22 +1576,19 @@
     {
       "itemId": "uwabaki",
       "slot": "shoes",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "source-pixel-extraction-source-anchor-missing:shoes-uwabaki-fullsplit-v001"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
         "approvalStatus": "approved",
         "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -1558,17 +1605,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "batchId": "shoes-uwabaki-fullsplit-v001",
-        "fitStatus": "fail",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false,
-        "reviewDecisionStatus": "missing",
-        "reviewProductionCopyAllowed": false,
-        "reviewStatus": "fail",
+        "batchId": "shoes-uwabaki-v025",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
         "semanticStatus": "pass",
-        "sourcePixelAnchorCoverageGateStatus": "fail",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
         "sourcePixelDeletionGateStatus": "pass",
-        "status": "fail"
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/shoes/uwabaki/q-companion-idle.png",
@@ -1585,12 +1632,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -1630,12 +1678,13 @@
       "readyForProductionApproval": false,
       "nextState": "rejected-regenerate",
       "blockers": [
-        "visual-review-rejected-regenerate"
+        "visual-review-rejected-regenerate",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -1722,12 +1771,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
+        "manifest-not-production-approved",
         "source-pixel-extraction-rejected-regenerate:shoes-black-mary-janes-v001"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -2000,7 +2050,8 @@
       "blockers": [
         "visual-review-pending",
         "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
+        "manifest-not-production-approved",
+        "source-pixel-extraction-anchor-coverage-gate-missing:headwear-rabbit-hood-v020"
       ],
       "currentManifestState": {
         "sourceMode": "imagegen-layer",
@@ -2027,32 +2078,36 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
+        "batchId": "headwear-rabbit-hood-v020",
+        "fitStatus": "missing",
         "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "productionCopyApproved": false,
+        "reviewDecisionStatus": "missing",
+        "reviewProductionCopyAllowed": false,
+        "reviewStatus": "missing",
+        "semanticStatus": "missing",
+        "sourcePixelAnchorCoverageGateStatus": "missing",
+        "sourcePixelDeletionGateStatus": "missing",
+        "status": "ps-source-pixel-pass-candidate"
       },
       "productionFiles": {}
     },
     {
       "itemId": "chef-hat",
       "slot": "headwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -2069,32 +2124,41 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "headwear-chef-hat-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/headwear/chef-hat/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "frilled-headband",
       "slot": "headwear",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "visually-reviewed-required",
-      "blockers": [
-        "visual-review-pending",
-        "production-png-missing:idle,correct,cheer,thinking",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
-        "sourceMode": "imagegen-layer",
-        "approvalStatus": "draft",
-        "approvedForMixAndMatch": false
+        "sourceMode": "production-png",
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
       "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
       "fitStatus": "pass",
-      "visualReviewStatus": "pending",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -2111,11 +2175,24 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "headwear-frilled-headband-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
-      "productionFiles": {}
+      "productionFiles": {
+        "idle": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-idle.png",
+        "correct": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-correct.png",
+        "cheer": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-cheer.png",
+        "thinking": "/live2d/study-companion/layers-production/headwear/frilled-headband/q-companion-thinking.png"
+      }
     },
     {
       "itemId": "red-side-bow",
@@ -2125,12 +2202,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "visual-review-rejected-regenerate",
-        "base-neutrality-failed:idle,correct,cheer,thinking"
+        "base-neutrality-failed:idle,correct,cheer,thinking",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "rejected-regenerate",
       "pixelFitGateStatus": "pass",
@@ -2318,12 +2396,13 @@
       "nextState": "rejected-regenerate",
       "blockers": [
         "fit-summary-missing",
-        "visual-review-missing"
+        "visual-review-missing",
+        "manifest-not-production-approved"
       ],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "approved",
-        "approvedForMixAndMatch": true
+        "approvalStatus": "blocked",
+        "approvedForMixAndMatch": false
       },
       "fitGateStatus": "missing",
       "pixelFitGateStatus": "missing",
@@ -2359,22 +2438,19 @@
     {
       "itemId": "oven-mitt",
       "slot": "accessory",
-      "status": "blocked",
-      "readyForProductionApproval": false,
-      "nextState": "rejected-regenerate",
-      "blockers": [
-        "visual-review-rejected-regenerate",
-        "manifest-not-production-approved"
-      ],
+      "status": "ready",
+      "readyForProductionApproval": true,
+      "nextState": "production-approved",
+      "blockers": [],
       "currentManifestState": {
         "sourceMode": "production-png",
-        "approvalStatus": "blocked",
-        "approvedForMixAndMatch": false
+        "approvalStatus": "approved",
+        "approvedForMixAndMatch": true
       },
-      "fitGateStatus": "rejected-regenerate",
+      "fitGateStatus": "pass",
       "pixelFitGateStatus": "pass",
-      "fitStatus": "rejected-regenerate",
-      "visualReviewStatus": "rejected-regenerate",
+      "fitStatus": "pass",
+      "visualReviewStatus": "pass",
       "photoshopComparisonStatus": "not-required",
       "cleanBaseReadiness": {
         "status": "ready",
@@ -2391,9 +2467,17 @@
         "failedPoseIds": []
       },
       "sourcePixelExtraction": {
-        "status": "missing",
-        "productionCopyAllowed": false,
-        "productionCopyApproved": false
+        "batchId": "accessory-oven-mitt-v001",
+        "fitStatus": "pass",
+        "productionCopyAllowed": true,
+        "productionCopyApproved": true,
+        "reviewDecisionStatus": "approved-for-production-copy",
+        "reviewProductionCopyAllowed": true,
+        "reviewStatus": "pass",
+        "semanticStatus": "pass",
+        "sourcePixelAnchorCoverageGateStatus": "pass",
+        "sourcePixelDeletionGateStatus": "pass",
+        "status": "pass"
       },
       "productionFiles": {
         "idle": "/live2d/study-companion/layers-production/accessory/oven-mitt/q-companion-idle.png",

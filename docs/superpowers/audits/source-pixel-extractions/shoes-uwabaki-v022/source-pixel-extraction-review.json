@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-uwabaki-v022",
+  "slot": "shoes",
+  "itemId": "uwabaki",
+  "status": "approved-for-production-copy",
+  "productionCopyAllowed": true,
+  "checkedPoses": [
+    "idle",
+    "correct",
+    "cheer",
+    "thinking"
+  ],
+  "reviewedContactSheetPath": "docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v022/contact-sheet.png",
+  "fitGateStatus": "source-pixel-visual-contact-required",
+  "semanticGateStatus": "pass",
+  "sourcePixelDeletionGateStatus": "pass",
+  "sourcePixelAnchorCoverageGateStatus": "pass",
+  "semanticChecks": {
+    "visualRatioReview": "pass",
+    "alphaChromaResidue": "pass",
+    "noCssRepair": "pass",
+    "sourcePixelsOnly": "pass",
+    "noGeneratedLayerPixels": "pass",
+    "targetSlotOnly": "pass",
+    "noVisibleBackCollarOrBackSleeve": "not-applicable"
+  },
+  "blockingFindings": [],
+  "notes": "v019 layers are extracted only by deleting non-target pixels from the replacement source outfit; source pixels remain at the same coordinates."
+}

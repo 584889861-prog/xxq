@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "batchId": "shoes-uwabaki-v021",
+  "slot": "shoes",
+  "itemId": "uwabaki",
+  "partRole": "white-uwabaki",
+  "sourcePattern": "apps/web/public/live2d/study-companion/outfits/school-q/q-companion-{pose}.png",
+  "outputDirectory": "docs/superpowers/audits/source-pixel-extractions/shoes-uwabaki-v021",
+  "minimumConnectedComponentAlphaPixels": 24,
+  "allowedBBoxes": {
+    "idle": "390,880,635,985",
+    "correct": "390,880,660,985",
+    "cheer": "390,875,700,985",
+    "thinking": "420,880,655,985"
+  },
+  "includeBBoxes": {
+    "idle": [
+      "395,895,505,980",
+      "515,895,625,980"
+    ],
+    "correct": [
+      "395,895,510,980",
+      "525,890,655,980"
+    ],
+    "cheer": [
+      "405,890,525,980",
+      "515,890,665,980"
+    ],
+    "thinking": [
+      "425,895,515,980",
+      "535,895,645,980"
+    ]
+  },
+  "keepConnectedBBoxes": {
+    "idle": [
+      "410,910,495,970",
+      "535,910,620,970"
+    ],
+    "correct": [
+      "410,910,500,970",
+      "545,905,650,970"
+    ],
+    "cheer": [
+      "420,910,505,970",
+      "535,910,650,970"
+    ],
+    "thinking": [
+      "435,910,510,970",
+      "545,910,640,970"
+    ]
+  },
+  "includeRgbRanges": [
+    "uwabaki-white-upper:215,255,210,255,205,255",
+    "uwabaki-soft-shadow:160,245,145,235,145,240",
+    "uwabaki-dark-outline:0,100,0,100,0,120"
+  ],
+  "excludeRgbRanges": [
+    "semantic-skin-broad:205,255,135,245,105,235",
+    "pink-hair:210,255,80,205,110,235"
+  ],
+  "excludeRgbRangeBBoxes": [
+    "leg-skin-contamination:205,255,135,245,105,235@390,805,700,985",
+    "sock-red-stripe-contamination:120,255,0,125,0,135@390,805,700,925"
+  ],
+  "semanticForbiddenColorRegions": [
+    {
+      "code": "skin-foot-contamination",
+      "applicableSlots": [
+        "shoes"
+      ],
+      "rgbRange": "skin:205,255,135,245,105,235",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "390,880,635,985",
+        "correct": "390,880,660,985",
+        "cheer": "390,875,700,985",
+        "thinking": "420,880,655,985"
+      }
+    },
+    {
+      "code": "legwear-red-stripe-contamination",
+      "applicableSlots": [
+        "shoes"
+      ],
+      "rgbRange": "sock-red-stripe:120,255,0,125,0,135",
+      "maxVisiblePixels": 8,
+      "regions": {
+        "idle": "390,805,635,925",
+        "correct": "390,805,660,925",
+        "cheer": "390,805,700,925",
+        "thinking": "420,805,655,925"
+      }
+    }
+  ],
+  "requiredReviewSemanticChecks": [
+    "shoeOnlyPixels",
+    "noLegwearContamination",
+    "noSkinRemnants",
+    "noFloorShadow",
+    "noInventedHiddenShoeStructure"
+  ]
+}
