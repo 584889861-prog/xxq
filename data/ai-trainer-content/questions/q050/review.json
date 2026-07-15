@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 50,
+  "inputContentHash": "sha256:56b5ad5655235373dd23e1f41151842f8f1c86d0466b6f5911dda38a342c5195",
+  "authorAgent": "author:q050-visual-repair-20260715",
+  "reviewerAgent": "reviewer:q050-strict-blind",
+  "reviewedContentHash": "sha256:00aaeed5f0d095efcbb208e65199972edb4c68d974caabd483cd80e444db7cee",
+  "independentAnswerDocumentHash": "sha256:83c66f45022f76d64730c666a81799748882045e29b1ee9330bcd673c9ef847d",
+  "independentAnswer": "D",
+  "authorProposedAnswer": "D",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D顺序选项和原答案D重新计算得到sha256:56b5ad5655235373dd23e1f41151842f8f1c86d0466b6f5911dda38a342c5195，与input、analysis及封存盲答携带的输入承诺一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q050-evidence-01至05、提示词、PNG源图和正式WebP均绑定第50题；题干、四个选项的键、文字及顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "最新作者身份author:q050-visual-repair-20260715与复核身份reviewer:q050-strict-blind不同，review中的复核身份与不可改写的封存文件完全一致。独立答案D只基于受限blind-input输出形成并先行封存，封存哈希为sha256:83c66f45022f76d64730c666a81799748882045e29b1ee9330bcd673c9ef847d。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A物体检测、B边缘检测、C关键点识别和D自然语言处理。A说明实例类别与空间定位，B说明边缘像素或轮廓，C说明语义点坐标、可见性和骨架，D说明文本序列及实体标签；否定式题干以任务领域排除D，没有误称NLP不需要标注。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "计算机视觉、物体检测、边界框、边缘检测、关键点识别、数据标注与ground truth、自然语言处理、自监督学习与伪标签共8个术语均包含定义、机制、边界和关联概念；文本还明确坐标格式、低级边缘、遮挡关键点及自动标签等边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "5条证据均有稳定evidenceId、sourceId、公开HTTPS地址、页码或网页章节、短摘录、获取时间、用途边界和题内仓库相对路径。逐条复算的5个摘录哈希与5个本地工件哈希全部匹配；COCO PDF物理第1页经文本搜索及页面渲染核对，四个网页摘录均可在可见文本的声明章节定位。5个sourceId在source-catalog各唯一出现一次，全目录无重复sourceId，且均为available并允许answer-fact。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "COCO论文以实例分割和精确对象定位支持A，BSDS500把人工分割边界作为边界检测ground truth支持B，COCO挑战页直接说明同时检测人员并定位关键点支持C，Stanford NER说明文本词序列也可被实体标注从而支持D的领域边界。DINO的无标签自蒸馏为视觉自监督反例，作者已限定其不代表下游微调和评测永远无需人工真值。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书复用同一街景分别叠加橙色对象框、青色边缘像素轮廓和人体语义关键点骨架，并展示各自标注结构、模型与空间问题输出；右栏独立展示文本切分、实体标签和NLP模型，底部A至D矩阵及监督边界提示完成领域比较。8项conceptBindings均有实际图形、实体、坐标、关系或流程箭头承载。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v2和源图均存在。PNG源图实算哈希为sha256:f5bc093f5f032c45bdf4d3340d60f7201419cdbf8824bc1345a207d33c896eb1，正式WebP实算哈希为sha256:fbf1e3f20ee28db6931c4bf41b84c60d05c59d7bded1ddb8e490ff7fea52c794，与analysis登记一致；两图均为1600×1000、sRGB三通道且可正常解码，像素PSNR约35.79 dB，发布图保留源图内容。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "prompt-v2已关闭坐标冲突：左下独立坐标轴与C行关键点卡均把原点置于左上，x轴从原点向右、y轴从原点向下，没有残留向上y箭头。关键点位于原点右下，竖直虚线向上投影到x轴、水平虚线向左投影到y轴，点位、坐标和可见性文字互不遮挡。检测框、边缘轮廓、关键点骨架、模型箭头、文本token、NLP分流、A至D矩阵及监督或自监督边界均保持清晰，未见局部修图导致的文字或视觉语义漂移。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史原答案、作者originalAnswer、proposedAnswer、gradingAnswer、封存独立答案和本复核计分答案均为D。A、B、C作为视觉任务的正向判断与D作为语言任务的排除结论，在解析步骤、逐项分析、记忆口诀、教学图答案章和底部矩阵中一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，correction.required=false，originalAnswer与newAnswer均为D，reason为null且evidenceIds为空；答案未发生修正，也不存在静默改答或需要答案裁决的分歧。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、input、封存盲答、提示词和资产登记使用纯文本、公开HTTPS地址与仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部服务地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "D",
+    "reason": "封存独立答案、最新作者答案和历史答案均为D；5条证据与来源目录充分支持A、B、C属于计算机视觉任务、D属于自然语言处理，并正确限定有监督、自监督与伪标签边界。prompt-v2已统一两处图像坐标约定，关键点投影、点位及其余文字箭头无语义漂移；内容哈希和两份资产哈希全部通过，批准按D计分。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T10:41:14.3358937Z"
+}

@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 46,
+  "inputContentHash": "sha256:cdd2b5b1e3ad4414584efac10e4bf16bf2def421fa3965e19d9cff6eeb6fbcb2",
+  "authorAgent": "author:q046-data-quality-completeness-20260715",
+  "reviewerAgent": "reviewer:q046-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "A",
+  "authorAnswer": "A",
+  "reviewerAnswer": "A",
+  "finalAnswer": "A",
+  "gradingAnswer": "A",
+  "correction": {
+    "required": false,
+    "originalAnswer": "A",
+    "newAnswer": "A",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据质量完整性检测",
+    "secondaryChapter": "数据质量维度、规则与度量",
+    "difficulty": "中等",
+    "tags": [
+      "数据质量",
+      "完整性",
+      "缺失值",
+      "记录覆盖",
+      "必填字段",
+      "准确性",
+      "一致性",
+      "有效性",
+      "及时性",
+      "质量规则"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查数据质量维度的定义辨析。完整性回答“该有的数据少没少”：既看预期记录是否全部收到，也看关键或必填字段是否有值。B回答规范或一致问题，C回答错误或异常问题，D回答时间滞后问题，因此选A。做题时要先定位问题对象是缺失、冲突、错误还是延迟，再匹配维度。",
+    "reasoningSteps": [
+      "第一步抓题眼“完整性”。它不是笼统的“数据质量好”，而是检查数据集合相对于业务预期是否齐全。若应有4条人员记录却只有3条，属于记录级缺失；若记录存在但必填手机号为空，属于字段级缺失。两者都落在A。",
+      "第二步核对直接中文定义。深圳政府在线页面写明，完整性是数据信息是否存在缺失，缺失可以是整条记录，也可以是某个字段。A“数据信息是否存在缺失的状况”与该定义完全一致，所以A获得直接证据支持。",
+      "第三步理解“应有”而不是追求所有格子100%非空。完整性必须先由业务规则确定预期记录集合、关键字段和适用条件。可选邮箱为空通常不构成失败；必填手机号为空、应上报地区整批缺失或主表中漏掉一个业务对象才构成完整性缺陷。",
+      "第四步把检查转为可度量规则。记录覆盖率可写为已收到的预期记录数除以应收到记录数；字段完整率可写为已填关键值数除以应填关键值数。分母必须排除业务上不适用的字段，否则会把合法空值误报为缺失。",
+      "第五步区分B。统一日期格式、代码表、字段类型和取值范围主要是规范性或有效性；同一对象在两张表中的姓名、生日不相互矛盾属于一致性。深圳页面采用“一致性＝遵循统一规范”的口径，英国政府框架则进一步把格式和范围归为有效性、把不矛盾归为一致性。无论采用哪种细分，B都不回答“少没少”。",
+      "第六步区分C。准确性关注数据是否符合现实或参考真值，例如真实年龄24却记成240、地址写错。异常值检测能发现可疑数据，但异常只是线索，需要规则或外部事实确认；记录可以字段齐全却全部填错，因此完整不等于准确。",
+      "第七步区分D。及时性关注真实事件、采集、入库、处理和可查看之间的时间差是否满足用途，例如接种发生后多久记录才可用。数据可以完整但晚到，也可以很快到达却缺字段，所以及时性和完整性是可独立度量、也可能发生权衡的两个维度。",
+      "第八步理解约束合规的边界。必填或NOT NULL规则可用于检测字段完整性；格式、类型、范围规则更多检测有效性；主外键、跨表对应和同一对象不冲突还涉及引用完整性或一致性。不能看到“约束”二字就把所有规则都归入完整性。",
+      "第九步完成答案审计。A由深圳政府页面直接命中，并由英国政府框架和NIST项目交叉确认；B、C、D分别指向规范或一致、准确、及时。原答案A与证据、术语边界和板书流程一致，维持A。"
+    ],
+    "terminology": [
+      {
+        "term": "数据质量",
+        "definition": "数据质量是数据满足特定用途、业务规则和用户需要的程度，通常通过完整性、准确性、一致性、有效性、及时性、唯一性等可测维度描述。",
+        "mechanism": "组织先明确数据用途和关键数据项，再为不同维度建立规则、阈值、抽样或自动检查，形成问题清单、质量报告和修复闭环。",
+        "boundary": "高质量不是所有字段一律非空或所有指标都达到同一阈值；维度优先级、适用字段和可接受水平取决于业务用途，并可能存在及时性与完整性等权衡。",
+        "relatedConcepts": [
+          "适用性",
+          "质量维度",
+          "质量规则",
+          "质量度量",
+          "持续监控"
+        ]
+      },
+      {
+        "term": "完整性",
+        "definition": "完整性是应当存在的记录和关键数据值实际存在的程度，核心问题是“该有的数据是否缺失”。",
+        "mechanism": "把实际数据与预期记录清单、字段模式、必填规则和业务适用条件比较，识别整条记录未到或关键字段空值。",
+        "boundary": "完整只说明存在和覆盖，不说明值一定真实、格式一定合规、跨系统一定一致或数据一定及时；可选字段的合法空值也不应被误判为不完整。",
+        "relatedConcepts": [
+          "记录覆盖",
+          "字段完整率",
+          "缺失值",
+          "必填字段",
+          "适用条件"
+        ]
+      },
+      {
+        "term": "记录级完整性",
+        "definition": "记录级完整性是预期业务对象、事件、地区、批次或时间段对应的记录是否全部进入数据集。",
+        "mechanism": "用业务主清单、序列号、来源清单或应报台账与实际记录做反连接或计数对账，找出整条未到记录和未覆盖分组。",
+        "boundary": "记录数相等不保证记录一一对应，重复记录可能掩盖漏报；因此记录完整性常需与唯一性、主键和来源标识共同检查。",
+        "relatedConcepts": [
+          "覆盖率",
+          "漏报",
+          "反连接",
+          "主键",
+          "唯一性"
+        ]
+      },
+      {
+        "term": "字段级完整性",
+        "definition": "字段级完整性是已存在记录中的关键或必填数据元素是否被填充，并按适用条件提供所需信息。",
+        "mechanism": "根据字段字典与业务条件检查NULL、空字符串、占位码和缺省标记，并分别统计关键字段的非缺失比例。",
+        "boundary": "非空不等于有意义；用“未知”“000000”或默认日期填满字段可能通过简单非空检查，却仍可能违反有效性或准确性要求。",
+        "relatedConcepts": [
+          "NULL",
+          "空字符串",
+          "占位值",
+          "字段字典",
+          "条件必填"
+        ]
+      },
+      {
+        "term": "缺失值",
+        "definition": "缺失值表示某个应观察或应提供的数据值没有被记录，常以NULL、空白、特定缺失码或整条记录缺失出现。",
+        "mechanism": "检测时需要统一缺失表示，再区分随机缺失、系统性漏报、业务不适用和采集失败，决定补录、插补、保留标记或剔除。",
+        "boundary": "0、false和空集合可能是合法值，不能与NULL混同；统计插补生成的值也不能冒充原始实测值，必须保留来源和处理标记。",
+        "relatedConcepts": [
+          "NULL",
+          "缺失机制",
+          "数据插补",
+          "缺失标记",
+          "数据血缘"
+        ]
+      },
+      {
+        "term": "必填字段与NOT NULL",
+        "definition": "必填字段是业务上必须提供的数据元素；NOT NULL是数据库层防止列值为NULL的技术约束，两者都可参与字段完整性检查。",
+        "mechanism": "业务规则确定何时必填，数据库或校验服务阻止空值进入，批处理质量规则再统计违规数量并触发补录或隔离。",
+        "boundary": "NOT NULL只能阻止数据库NULL，未必阻止空字符串、无意义默认值或错误值；条件必填也常超出单列约束，需要应用规则或跨字段判断。",
+        "relatedConcepts": [
+          "数据库约束",
+          "条件必填",
+          "默认值",
+          "字段校验",
+          "业务规则"
+        ]
+      },
+      {
+        "term": "覆盖率与完整率",
+        "definition": "覆盖率或完整率是把实际存在的预期记录或关键值数量与业务上应存在的数量比较得到的比例。",
+        "mechanism": "记录覆盖率通常是已到预期记录数除以应到记录数；字段完整率通常是已填关键值数除以应填关键值数，并分别报告记录级和字段级结果。",
+        "boundary": "比例必须有可信分母和去重规则；重复记录可能让总行数看似达标却仍漏掉应有记录，且100%完整率仍不能证明值准确。",
+        "relatedConcepts": [
+          "分母定义",
+          "分层统计",
+          "重复记录",
+          "质量阈值",
+          "数据覆盖"
+        ]
+      },
+      {
+        "term": "规范性与有效性",
+        "definition": "规范性关注数据是否遵循统一标准；有效性通常关注值是否满足预期的格式、类型、代码表和取值范围。",
+        "mechanism": "通过模式校验、正则表达式、枚举代码、类型转换、范围检查和标准化规则识别不符合定义的数据。",
+        "boundary": "统一格式的数据仍可能填错现实值，也可能缺字段；不同框架会把规范性纳入有效性或一致性，考试时应依据题干给出的定义口径判断。",
+        "relatedConcepts": [
+          "Schema",
+          "数据标准",
+          "格式校验",
+          "代码表",
+          "范围约束"
+        ]
+      },
+      {
+        "term": "一致性",
+        "definition": "一致性是同一记录内部、同一实体跨表或跨系统的值不互相矛盾，并按约定语义保持协调的程度。",
+        "mechanism": "通过跨字段逻辑、主外键关系、主数据匹配和跨源比对检查出生日期先后、同一身份信息和关联汇总是否相容。",
+        "boundary": "多个系统一致地保存同一个错误值仍然不准确；格式统一也只是部分一致或规范要求，不能代替现实真值核验。",
+        "relatedConcepts": [
+          "跨字段规则",
+          "跨系统比对",
+          "主数据",
+          "引用完整性",
+          "语义冲突"
+        ]
+      },
+      {
+        "term": "准确性",
+        "definition": "准确性是记录值与现实对象、真实事件或可信参考值相符合的程度。",
+        "mechanism": "用权威源、回访、传感器校准、人工复核、范围与异常分析等方式判断值是否错误，并跟踪误差率和错误类型。",
+        "boundary": "异常值不必然错误，真实世界也可能出现极端值；反之，一个看似正常的值也可能与事实不符，因此异常检测只是准确性核验的入口。",
+        "relatedConcepts": [
+          "真值",
+          "误差",
+          "异常检测",
+          "权威数据源",
+          "人工复核"
+        ]
+      },
+      {
+        "term": "及时性",
+        "definition": "及时性是数据反映目标时期并在业务需要的时间窗口内采集、处理和可用的程度。",
+        "mechanism": "记录事件时间、采集时间、入库时间和可用时间，计算端到端滞后，并与服务级别或模型更新周期比较。",
+        "boundary": "及时不等于实时，合格窗口取决于用途；低延迟数据可能尚未收齐或未充分质检，完整数据也可能因晚到而失去决策价值。",
+        "relatedConcepts": [
+          "时间戳",
+          "延迟",
+          "新鲜度",
+          "服务级别",
+          "流式数据"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "A直接描述数据信息是否缺失，既包括整条记录漏报，也包括必填字段未填。深圳政府页面与A同义，英国政府框架和NIST又分别从应有记录、关键值、数据集、记录和数据元素层面交叉确认，因此A是唯一答案。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "B关注统一规范。深圳页面把它归入一致性；英国政府框架更细分为格式和范围的有效性，以及同一实体不矛盾的一致性。它检查的是“是否合规或协调”，不是“应有数据是否缺失”，所以不能选B。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C描述异常或错误，对应准确性。真实年龄24却记录240是值与现实不符；即使姓名、年龄、地址字段一个不少，这条记录仍可不准确。完整性和准确性可以同时好或坏，不能互相替代。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "D描述数据从产生到可查看的时间间隔，对应及时性或延迟。NIST也以真实事件到记录处理完成并可使用的时间滞后来定义及时性。它回答“多久可用”，而不是“数据少没少”。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据质量维度",
+      "记录级与字段级完整性",
+      "缺失值表示与缺失机制",
+      "必填字段和条件必填",
+      "NOT NULL与业务规则",
+      "记录覆盖率和字段完整率",
+      "规范性、有效性与一致性",
+      "准确性和异常检测",
+      "及时性与端到端延迟",
+      "唯一性与重复记录",
+      "预期记录清单与字段字典",
+      "数据质量监控与修复闭环"
+    ],
+    "commonPitfalls": [
+      "把“完整性”理解成数据没有被篡改。网络安全中的完整性强调防止未授权修改，本题的数据质量完整性强调记录和字段是否缺失，语境不同。",
+      "认为所有字段都必须100%非空。可选字段或业务上不适用的字段可以合法为空，完整性规则必须先定义关键字段和适用条件。",
+      "只查NULL，不查空字符串、占位码或整条记录漏报。字段非空检查只是完整性检测的一部分。",
+      "看到NOT NULL就认为数据一定正确。数据库约束只能阻止NULL，错误手机号、无意义默认值和过期值仍可能进入。",
+      "把格式统一当成完整性。YYYY-MM-DD格式、字段类型和取值范围主要属于规范或有效性；同一实体不冲突才是一致性。",
+      "把异常值一律删除。异常值可能是真实极端样本，应通过规则、来源和人工复核确认，不能以清洗动作替代准确性判断。",
+      "把完整数据等同于准确数据。每个字段都填满也可能全部填错；英国政府框架明确提醒完整性不能与准确性混淆。",
+      "忽略重复记录对覆盖率的影响。重复一条记录可能让总数看似达标，却仍漏掉另一个业务对象，因此要结合唯一标识对账。",
+      "只看总行数或单一完整率。重复记录可能掩盖应有记录漏报，记录级覆盖和关键字段级完整率应分别检查。",
+      "把及时性理解成越快越好。有效时间窗取决于用途，过早发布可能牺牲收集完整度或质检深度，需要记录权衡。"
+    ],
+    "memoryAid": "四问定位：少没少看完整性，规不规看规范或有效性，矛不矛盾看一致性，对不对看准确性，快不快看及时性。本题直接问“是否缺失”，所以选A。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q046-evidence-01",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——完整性定义"
+      },
+      "excerpt": "完整性：完整性指的是数据信息是否存在缺失的状况，数据缺失的情况可能是整个数据记录缺失，也可能是数据中某个字段信息的记录缺失。",
+      "excerptSha256": "sha256:cfe5426c5e1ae515938ea1660882e7b4fc9f21e5e36a119774285651424ee0f2",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "直接证明完整性关注整条记录或字段缺失并支持A；页面是政府知识库定义，不冒充当前500题的原题文件或官方答案表。",
+      "supportsClaims": [
+        "A对应数据质量完整性",
+        "完整性同时包含记录级和字段级缺失",
+        "原答案A有直接中文证据"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-02",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——一致性定义"
+      },
+      "excerpt": "一致性：一致性是指数据是否遵循了统一的规范，数据集合是否保持了统一的格式。",
+      "excerptSha256": "sha256:90e9c14d4d68a37fc680b872466eb252c3997b27eb60fe22f1a10a31fb445aef",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于证明本页面所采用的口径把统一规范和格式归入一致性，从而排除B；其他框架可能把格式合规细分为有效性，解析不把单一分类强加给所有标准。",
+      "supportsClaims": [
+        "B对应规范或一致性维度",
+        "B不回答数据是否缺失",
+        "不同框架可能细分规范性与有效性"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-03",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——准确性定义"
+      },
+      "excerpt": "准确性：准确性是指数据记录的信息是否存在异常或错误。和一致性不一样，存在准确性问题的数据不仅仅只是规则上的不一致。",
+      "excerptSha256": "sha256:7b8d9070404a0aa257ac0e2cec3c43b94d0fd506dd95aa33f2c37f00303cd353",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于把C的异常或错误定位到准确性并与一致性区分；异常检测结果只是可疑线索，不能据此宣称所有极端值均错误。",
+      "supportsClaims": [
+        "C对应准确性",
+        "错误或异常与缺失不是同一问题",
+        "准确性与一致性需要分开检测"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-04",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——及时性定义"
+      },
+      "excerpt": "及时性：及时性是指数据从产生到可以查看的时间间隔，也叫数据的延时时长。",
+      "excerptSha256": "sha256:62c1ce98258e87c14a32f42c0e9b8e4caf28f4261cac4a158674501110920c84",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "直接证明D描述的是及时性或延迟而非完整性；不从该短定义推导所有业务必须实时或采用统一延迟阈值。",
+      "supportsClaims": [
+        "D对应及时性",
+        "数据产生到可查看的间隔是延迟指标",
+        "及时性与完整性可以独立变化"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-05",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Completeness"
+      },
+      "excerpt": "For a data set to be complete, all records are included, and the most important data is present in those records. This means that the data set contains all the records that it should and all essential values in a record are populated.",
+      "excerptSha256": "sha256:0f3cb6d2204913001ee666830ea7c0320dd8c7fddb008256b15686fa6c98eb50",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于独立确认完整性包含应有记录全部存在和记录中的关键值已填充；“most important”要求按用途确定关键字段，不表示每个可选字段必须非空。",
+      "supportsClaims": [
+        "完整性具有记录级与字段级两个层面",
+        "关键字段存在是完整性要求",
+        "可选字段与关键字段必须区分"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-06",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Consistency"
+      },
+      "excerpt": "Consistency describes the degree to which values in a data set do not contradict other values representing the same entity.",
+      "excerptSha256": "sha256:7dbf722d0abd03607dd8566ecf2a24f03abf2168f820bb708a4c76cec5ca5535",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于说明一致性更一般的核心是同一实体相关值不冲突；不否定深圳页面把统一规范和统一格式纳入一致性的本地解释口径。",
+      "supportsClaims": [
+        "一致性关注值之间不矛盾",
+        "一致性与字段缺失应分开检测",
+        "跨表同一对象比对属于一致性规则"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-07",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Validity"
+      },
+      "excerpt": "Validity describes the degree to which the data is in the range and format expected.",
+      "excerptSha256": "sha256:74133fcc2548c22e963193b8b966de774fd4e050cdb4c719dc2e1aefc75f3b51",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于说明格式、类型和范围符合预期常被单列为有效性；维度命名随框架变化，不能因此把B重新解释为完整性。",
+      "supportsClaims": [
+        "格式和范围规则属于有效性",
+        "规范合规不等于数据无缺失",
+        "不同数据质量框架存在细分差异"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-08",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Accuracy"
+      },
+      "excerpt": "Accuracy describes the degree to which data matches reality.",
+      "excerptSha256": "sha256:34a29f2a56a0da2bed678d1e3fff5597be5727f600337379d86873ca91876d21",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于交叉确认准确性是与现实匹配并支持C的专业边界；不把所有统计偏差、异常或模型误差都简化为单个字段错误。",
+      "supportsClaims": [
+        "准确性关注现实真值",
+        "C属于准确性问题",
+        "完整性不能证明准确性"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-09",
+      "sourceId": "nist-qdar-quality-data-at-rest-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/itl/health-it-testing-infrastructure/testing-tools/qdar-quality-data-rest",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Improving Data Quality in Immunization Information Systems——Data Completeness"
+      },
+      "excerpt": "Data Completeness is the degree to which full information about a data set, record, or individual data element is captured in the IIS (i.e., the proportion of stored data with complete information measured against the potential of “100%”).",
+      "excerptSha256": "sha256:da98d998e7ce0243186350c53db91844caa6a8785f671c6061d55441c79f2b3f",
+      "sourceArtifactSha256": "sha256:e060b7ba9bcde5e29290081dc1a1734ede5eead339ae7cad0a7e724ae155e93f",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/nist-qdar-data-quality.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于以NIST政府技术项目核验完整性可以在数据集、记录和单个数据元素三个粒度上测量；IIS是具体医疗系统，不把100%潜在值当作所有行业的强制阈值。",
+      "supportsClaims": [
+        "完整性可以覆盖数据集、记录和字段三个粒度",
+        "完整性可通过已捕获信息比例度量",
+        "识别常见缺失值是完整性检测目标"
+      ]
+    },
+    {
+      "evidenceId": "q046-evidence-10",
+      "sourceId": "nist-qdar-quality-data-at-rest-2025",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.nist.gov/itl/health-it-testing-infrastructure/testing-tools/qdar-quality-data-rest",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Improving Data Quality in Immunization Information Systems——Data Timeliness"
+      },
+      "excerpt": "Data Timeliness is the amount of time between the occurrence of the real-world event and its documentation in the IIS (i.e., the time lag between the date of vaccination or birth and the date the record is fully processed and ready to use in the IIS).",
+      "excerptSha256": "sha256:74784bd1a80b6b2c836e7b9a1a8c610cd8e5ebb00af3b2a57fb30f01a9f30a8c",
+      "sourceArtifactSha256": "sha256:e060b7ba9bcde5e29290081dc1a1734ede5eead339ae7cad0a7e724ae155e93f",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/nist-qdar-data-quality.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于独立确认及时性是事件发生到记录处理完成并可用的时间滞后，从而排除D；医疗示例不规定其他行业的合格延迟窗口。",
+      "supportsClaims": [
+        "D描述时间滞后而非完整性",
+        "及时性可以通过事件到可用的端到端时间测量",
+        "数据完整与数据及时是独立维度"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "数据生命周期与完整性质量门",
+        "teachingPurpose": "说明完整性不是静态标签，而是在业务事件、采集、校验、报告和使用之间执行的质量控制。",
+        "visualElement": "左栏用人物填表、四张记录卡、漏斗式完整性门、质量仪表盘和数据库组成单向流程，箭头连接业务事件到可用数据。"
+      },
+      {
+        "concept": "记录级完整性与覆盖率",
+        "teachingPurpose": "把整条记录漏报转成可见缺口和可计算比例，避免只把完整性理解为字段非空。",
+        "visualElement": "预期ID 001至004与实际ID 001、002、004上下对账，ID 003以红色虚线缺口标出，并进入3/4记录覆盖率计数器。"
+      },
+      {
+        "concept": "字段级完整性、必填和可选",
+        "teachingPurpose": "说明相同空值在必填字段与可选字段上结论不同，完整性必须依赖业务适用条件。",
+        "visualElement": "中栏记录卡展示姓名和城市已填、必填手机号为空并失败、可选邮箱为空但不扣完整性，形成通过和失败的并列状态。"
+      },
+      {
+        "concept": "缺失值识别与处置",
+        "teachingPurpose": "把NULL、空字符串和未上报连接到补录或保留缺失标记，形成可执行的数据清洗小流程。",
+        "visualElement": "手机号空值通过红色箭头进入缺失值框，再进入补录或标记缺失框，而不是用虚构默认值掩盖问题。"
+      },
+      {
+        "concept": "约束合规的维度边界",
+        "teachingPurpose": "区分必填约束、格式范围规则和跨表不矛盾，避免把所有约束都误归为完整性。",
+        "visualElement": "中下三路分叉分别把必填或NOT NULL连到完整性、格式类型范围连到规范或有效性、跨表同一对象不矛盾连到一致性。"
+      },
+      {
+        "concept": "四个选项的质量维度对照",
+        "teachingPurpose": "同时解释A至D的真实专业含义，形成缺失、规范、错误和延迟的可视化区别。",
+        "visualElement": "右栏四行矩阵以缺记录与缺字段、统一日期、24误记240、t0到t1时钟分别表示A完整性、B规范一致性、C准确性和D及时性。"
+      },
+      {
+        "concept": "数据质量四问判题法",
+        "teachingPurpose": "提供可迁移到其他数据质量题的决策流程，而不是只记住第46题答案。",
+        "visualElement": "底部第一问以“是”向下进入完整性问题、“否”向右进入第二问；第二、三、四问均以“否”向下进入规范有效一致、准确性或及时性问题，以“是”向右继续检查或进入四维检查通过。"
+      },
+      {
+        "concept": "数据质量结果进入业务使用",
+        "teachingPurpose": "说明缺记录或缺关键字段要先被报告和处置，再把数据提供给业务使用。",
+        "visualElement": "左下质量报告仪表盘通过箭头连接到可用数据数据库，并明确标注进入业务使用，形成从问题发现到使用的闭环。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+          "decision": "rejected",
+          "reason": "深圳政府页面逐字给出六个质量维度定义，适合作为本题最直接的答案证据；页面没有记录对账、字段卡、缺失处理流程、约束分叉或四选项结构图，无法单独承担图文教学。"
+        },
+        {
+          "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+          "decision": "rejected",
+          "reason": "英国政府框架含通用数据生命周期插图和丰富案例，能交叉核验维度；现成图聚焦全生命周期，不会在同一画面展示整条记录缺失、条件必填、四个选项映射和可执行判题流程。"
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/itl/health-it-testing-infrastructure/testing-tools/qdar-quality-data-rest",
+          "decision": "rejected",
+          "reason": "NIST qDAR页面有免疫信息系统质量工具流程图，适合说明具体行业的检测系统；原图高度依赖医疗数据抽取与报告工具，不适合直接解释本题的四维概念边界和通用数据质量定义。"
+        }
+      ],
+      "rejectionSummary": "已检索到深圳政府定义页、英国政府数据质量框架和NIST qDAR技术页面，三者足以构成事实证据并各自含文字或领域流程；没有单张现成课件同时覆盖记录级和字段级完整性、必填与可选、约束分类、四选项对照及判题路径，因此依据权威定义重新组织为1600×1000横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q046/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q046/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:8b06ee95009652def670df295f4bf06a1f0897def61410e4a02fec228fa77378",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q046-teaching.webp",
+    "publishedWebpSha256": "sha256:7e911405eb81440557dedadf4db64c3c2efe6cc4cbf2c11e9f49eed7b1c27bfe",
+    "instructionalSummary": "横版板书从业务事件和四张表单进入完整性质量门，用缺失ID 003与3/4覆盖率解释记录级完整性；字段卡再以必填手机号为空、可选邮箱为空不扣分解释字段级完整性，并把缺失值连接到补录或标记流程。中下分叉把必填、格式范围和跨表不矛盾分别连接到完整性、规范有效性和一致性；右侧矩阵用具体实体区分A缺失、B统一规则、C错误值和D时间滞后。底部流程明确把第一问的“是”向下连接完整性问题、“否”向右进入第二问，后续三问均以“否”向下进入对应问题、“是”向右继续或通过。源PNG与发布WebP均为1600×1000。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、顺序选项和原答案重新计算得到 sha256:cdd2b5b1e3ad4414584efac10e4bf16bf2def421fa3965e19d9cff6eeb6fbcb2，与输入快照、作者分析及封存盲答一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、10 条证据 ID、视觉资产文件名和封存盲答均绑定第 46 题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份 author:q046-data-quality-completeness-20260715 与复核身份 reviewer:q046-strict-blind 不同；盲答在读取作者分析、证据、来源目录和图片前完成并封存。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A 至 D 四个选项均有独立结论和具体理由；A 对应缺失，B 对应规范、有效性或一致性，C 对应准确性，D 对应及时性，结论与题干和证据边界一致。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "11 个术语条目均含定义、机制、边界和关联概念；完整性明确覆盖记录级缺失与字段级缺失，并区分合法空值、准确性、一致性、有效性和及时性。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10 条摘录均在声明章节的本地官方网页渲染文本中命中且摘录哈希复算一致：01 完整性 cfe5426c5e1ae515938ea1660882e7b4fc9f21e5e36a119774285651424ee0f2；02 一致性 90e9c14d4d68a37fc680b872466eb252c3997b27eb60fe22f1a10a31fb445aef；03 准确性 7b8d9070404a0aa257ac0e2cec3c43b94d0fd506dd95aa33f2c37f00303cd353；04 及时性 62c1ce98258e87c14a32f42c0e9b8e4caf28f4261cac4a158674501110920c84；05 Completeness 0f3cb6d2204913001ee666830ea7c0320dd8c7fddb008256b15686fa6c98eb50；06 Consistency 7dbf722d0abd03607dd8566ecf2a24f03abf2168f820bb708a4c76cec5ca5535；07 Validity 74133fcc2548c22e963193b8b966de774fd4e050cdb4c719dc2e1aefc75f3b51；08 Accuracy 34a29f2a56a0da2bed678d1e3fff5597be5727f600337379d86873ca91876d21；09 Data Completeness da98d998e7ce0243186350c53db91844caa6a8785f671c6061d55441c79f2b3f；10 Data Timeliness 74784bd1a80b6b2c836e7b9a1a8c610cd8e5ebb00af3b2a57fb30f01a9f30a8c。深圳、英国政府、NIST 三份 HTML 快照哈希分别复算为 835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789、71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df、e060b7ba9bcde5e29290081dc1a1734ede5eead339ae7cad0a7e724ae155e93f；与来源目录中的 available 状态、answer-fact 用途、HTTPS URL、相对路径、获取时间和文件哈希一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "证据 01、05、09 共同支持记录级、字段级和数据集级完整性，02、06 支持一致性边界，03、08 支持准确性边界，04、10 支持及时性边界，07 支持有效性边界，足以确认 A 并排除 B、C、D。返修稿已删除类别、场景、人群、设备覆盖、训练分布变化和选择偏差等无直接证据扩展；证据 09 的 usageBoundary 与 supportsClaims 现仅限数据集、记录、字段及常见缺失值，未再越过 NIST 摘录和相邻原文范围。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书可见业务事件、采集记录、完整性门、质量报告和可用数据的生命周期；同时呈现缺失 ID 003、3/4 记录覆盖率、必填手机号与可选邮箱、缺失值处置、约束分叉及 A 至 D 四维对照，主要概念绑定完整。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "返修源图是 1600×1000 PNG，复算哈希 sha256:8b06ee95009652def670df295f4bf06a1f0897def61410e4a02fec228fa77378；发布图是 1600×1000 WebP，复算哈希 sha256:7e911405eb81440557dedadf4db64c3c2efe6cc4cbf2c11e9f49eed7b1c27bfe，均与最新分析声明一致且可正常解码。prompt-v1.txt 存在，复算哈希为 sha256:d5d08c4a748b065c6b68579f507121b9bde160d78622065ab13647cd8223d9a5。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "返修源 PNG 与发布 WebP 的生命周期、完整性质量门、记录与字段缺失、约束边界及四选项矩阵语义一致。底部第一问“数据少没少？”现以“是”向下进入完整性问题、“否”向右进入第二问；第二至第四问均以“否”向下进入对应质量问题、“是”向右继续或通过，箭头方向、标签和视觉说明完全一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者 originalAnswer、proposedAnswer、gradingAnswer、复核者独立答案及复核计分答案均为 A；题干只有一个直接对应完整性定义的选项。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为 confirmed，原答案与建议答案均为 A；correction.required 为 false，原因和证据 ID 为空，未发生静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "作者结构化文本未发现 HTML、脚本、绝对路径、仓库外路径、密钥、Cookie 或个人隐私；证据 URL 均为公开 HTTPS，审计文件路径均受题号目录约束。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:bf615d8b703ad18a6f87eabbb49e51026883078ee1615579aa7f3ad9968344a8",
+    "independentAnswerContentHash": "sha256:353f6b4ea1b3e3a93817d6859fdadf7760d5b77dc71dfbd28bdabe2f1f3be8f4",
+    "reviewContentHash": "sha256:7dc33af03d5ca3488c0acd090ccac145f9dfd633e73e24aad27dfc08adce67ec",
+    "reviewedContentHash": "sha256:bf615d8b703ad18a6f87eabbb49e51026883078ee1615579aa7f3ad9968344a8",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T08:24:22.7698283Z"
+}

@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 48,
+  "inputContentHash": "sha256:0cc09bf286644d5a0278659104088ebf5602ac2b27fb9291aa7865d30eca3079",
+  "authorAgent": "author:q048-four-dimensions-finish-20260715",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据质量评估维度与框架口径",
+    "secondaryChapter": "完整性、一致性、准确性、及时性与冗余治理边界",
+    "difficulty": "中等",
+    "tags": [
+      "数据质量",
+      "质量维度",
+      "完整性",
+      "一致性",
+      "准确性",
+      "及时性",
+      "冗余性",
+      "唯一性",
+      "重复记录",
+      "实体匹配",
+      "框架差异",
+      "数据治理"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "历史答案不能作为结论来源。逐项追溯后，CN112540975A说明书第4页[0006]与题干高度同源：它先写“数据质量检测是数据分析的必要条件，是保证数据应用的基础”，随后逐字列出完整性、一致性、准确性、及时性四个方面；第7页[0022]又把这四项称为判别规则，并说明可在此基础上加入有效性。因此按题库所指的这套特定四维清单，A、B、C均在清单内，D冗余性不在其中，原答案D成立。必须保留边界：这不是全球唯一的数据质量维度标准。《计算机研究与发展》2018年的关系数据库评估模型恰好采用准确性、完整性、一致性、冗余性四维；英国政府DAMA UK框架采用六维并明确称清单非强制、可因用途变化。故“D不包括”只对本题来源口径成立，不能扩写成冗余或重复数据不属于数据质量治理。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查的不是背诵一套全球统一标准，而是识别题干所指资料中的四维清单。该来源把完整性、一致性、准确性、及时性列为四个方面，所以D冗余性不在这四项中，选D。冗余或重复数据仍是真实治理问题，也可能在其他模型中被列为冗余性、唯一性等维度；严谨表述必须带上框架口径。",
+    "reasoningSteps": [
+      "第一步冻结历史答案，只读题干与选项并追溯语言来源。题目没有写出标准名称，不能凭词频直接选D；CN112540975A说明书第4页[0006]先写“数据质量检测是数据分析的必要条件，是保证数据应用的基础”，随后列出完整性、一致性、准确性、及时性四个方面，题干前半句和“四个方面”结构与其高度一致。",
+      "第二步用同一文献的实施方式复核。说明书第7页[0022]再次把完整性、一致性、准确性、及时性列为数据质量判别规则，并说明在此基础上加入有效性。这排除了第4页偶然漏字或仅为摘要性列举的疑虑。",
+      "第三步按题干来源做集合运算。目标集合是{完整性、一致性、准确性、及时性}；A、B、C分别命中前三项，D冗余性不在这个集合中，所以本题按该来源口径选D。",
+      "第四步理解A完整性。完整性回答“该有的数据是否缺失”，既包括整条记录漏报，也包括适用的关键字段或必填字段为空。数据全部填满仍可能填错，所以完整性不等于准确性。",
+      "第五步理解B一致性。一致性检查同一实体、同一规则或跨数据源的值是否协调、不矛盾，例如同一客户ID在两个系统中地址冲突。某些中文资料还把统一格式和统一规范纳入一致性，其他框架则会把格式范围细分为有效性。",
+      "第六步理解C准确性。准确性回答记录值是否正确反映现实或可信真值，例如真实年龄24被录为240。多个系统一致地保存240仍然一致但不准确，说明一致性和准确性需要分开测量。",
+      "第七步补上题干清单中没有出现在选项里的及时性。及时性关注事件发生、采集、处理到数据可用之间的时间滞后，以及数据是否足够新。它是这套四维中的第四项，而不是D冗余性。",
+      "第八步澄清冗余性并区分唯一性。冗余通常指字段、记录或数据集内部/跨系统存在不必要的重复存储，会增加存储、同步、冲突、偏置和重复计数风险；DAMA UK与深圳政府页面则用唯一性评价是否不存在重复记录或数据值。两个术语可处理相近现象但命名和度量方向不同，“不在本题四项清单”不等于“不重要”。",
+      "第九步用反例验证框架并不唯一。《计算机研究与发展》的关系数据库模型把准确性、完整性、一致性、冗余性列为四个基本评价维度，直接证明D在另一套四维模型中可以成为正式维度。",
+      "第十步用政府框架再做独立核验。英国政府数据质量框架采用DAMA UK六个核心维度，并明确说明该清单不是强制性的，可随数据与用户需要变化，其他组织也可能采用不同定义。因此解析必须说“按本题来源口径”，不能说“数据质量永远只有这四项”。",
+      "第十一步把概念迁移到AI训练数据。重复图片、同一语料多次采样或同一对象被拆成多条记录会造成训练集泄漏、类别权重失真和评估偏高，需通过哈希近重复检测、实体匹配、分组切分和人工复核治理；这些工作仍属于数据质量管理。",
+      "第十二步完成答案审计。D由与题干近乎逐字对应的专利文本和同文献二次列举共同支持；A、B、C均明确在清单内。跨框架反例只限制结论适用范围，不推翻题库来源下的唯一答案，因此保留原答案D且无需修正。"
+    ],
+    "terminology": [
+      {
+        "term": "数据质量维度",
+        "definition": "数据质量维度是从某一可测特征评价数据是否适合预期用途的观察轴，例如完整性、准确性或及时性。",
+        "mechanism": "先确定数据用途和风险，再为每个维度定义对象、规则、指标、阈值、抽样方式和处置责任，形成可重复的质量评估。",
+        "boundary": "维度名称、数量和边界并非全球固定；同一问题可能在不同框架中被归入唯一性、冗余性、有效性或一致性。",
+        "relatedConcepts": [
+          "适用性",
+          "质量指标",
+          "质量规则",
+          "框架口径",
+          "验收阈值"
+        ]
+      },
+      {
+        "term": "数据质量评估框架",
+        "definition": "数据质量评估框架是组织维度、指标、规则、流程和责任的方法体系，用于说明评什么、怎样量化以及如何改进。",
+        "mechanism": "根据业务场景选择相关维度，将每个维度映射到可执行检查和度量，再结合用户需要解释取舍与风险。",
+        "boundary": "框架不是脱离场景的词汇清单；同名维度在不同标准中定义可能不同，同一框架也允许增删专业维度。",
+        "relatedConcepts": [
+          "DAMA UK",
+          "行业模型",
+          "数据生命周期",
+          "质量度量",
+          "风险管理"
+        ]
+      },
+      {
+        "term": "完整性",
+        "definition": "完整性是应当存在的记录和适用关键字段实际存在的程度，核心问题是“该有的数据少没少”。",
+        "mechanism": "把实际记录与预期对象清单对账，并按必填规则、适用条件和字段粒度统计记录覆盖率、字段填充率和缺失模式。",
+        "boundary": "字段非空不保证值正确；可选或不适用字段为空不一定降低完整性，不能用虚构默认值掩盖缺失。",
+        "relatedConcepts": [
+          "缺失记录",
+          "缺失值",
+          "必填字段",
+          "覆盖率",
+          "适用条件"
+        ]
+      },
+      {
+        "term": "一致性",
+        "definition": "一致性是同一记录内部或同一实体跨数据集的值彼此协调、不相互矛盾的程度。",
+        "mechanism": "通过跨字段逻辑、主外键、代码表、时间先后和跨系统主数据比对识别冲突，并保留来源优先级和修复依据。",
+        "boundary": "不同系统可以一致地保存同一个错误值，所以一致不等于准确；部分框架把格式统一归入有效性而不是一致性。",
+        "relatedConcepts": [
+          "语义冲突",
+          "跨源比对",
+          "主数据",
+          "引用完整性",
+          "业务规则"
+        ]
+      },
+      {
+        "term": "准确性",
+        "definition": "准确性是记录值与现实对象、真实事件或可信参考值相符合的程度，核心问题是“值写得对不对”。",
+        "mechanism": "将数据与权威主数据、原始凭证、设备测量、回访结果或人工金标比对，统计错误率并追溯错误来源。",
+        "boundary": "格式合法、范围正常、跨系统一致或字段齐全都不能单独证明准确；异常检测只能提供可疑线索。",
+        "relatedConcepts": [
+          "真值",
+          "参考值",
+          "错误率",
+          "异常检测",
+          "人工复核"
+        ]
+      },
+      {
+        "term": "及时性",
+        "definition": "及时性是数据反映目标时期并在业务需要的时间窗口内完成采集、处理和可用的程度。",
+        "mechanism": "记录事件时间、采集时间、入库时间和可用时间，计算端到端延迟、新鲜度及超过服务级别的比例。",
+        "boundary": "更快不保证更准确，合格延迟取决于使用目的；静态属性与高频变化属性的更新要求不同。",
+        "relatedConcepts": [
+          "时间戳",
+          "延迟",
+          "新鲜度",
+          "服务级别",
+          "更新周期"
+        ]
+      },
+      {
+        "term": "冗余性",
+        "definition": "冗余性描述字段、记录或数据集内部及跨系统存在不必要重复存储的现象或程度。",
+        "mechanism": "通过键约束、规范化、内容哈希、相似度、实体匹配和血缘追踪发现重复，再按业务语义合并、删除、保留主记录或标记合法副本。",
+        "boundary": "冗余不总是错误；缓存、副本、容灾和有意反规范化可能是设计选择。需要区分有目的冗余与会造成冲突或重复计数的无意冗余。",
+        "relatedConcepts": [
+          "重复数据",
+          "反规范化",
+          "数据副本",
+          "去重",
+          "存储开销"
+        ]
+      },
+      {
+        "term": "唯一性",
+        "definition": "唯一性是每个应唯一的实体或标识只出现一次、记录中不存在不应有重复的程度。",
+        "mechanism": "建立候选键和唯一约束，并结合标准化、实体解析和重复簇复核，计算唯一实体数与记录数之间的关系。",
+        "boundary": "姓名、城市等天然可重复字段不能强制唯一；唯一约束通过也不能发现使用不同拼写、号码或地址表示的同一实体。",
+        "relatedConcepts": [
+          "唯一约束",
+          "候选键",
+          "重复记录",
+          "实体解析",
+          "主记录"
+        ]
+      },
+      {
+        "term": "重复记录与实体匹配",
+        "definition": "重复记录是同一现实实体被多条记录表示；实体匹配是在标识不完全相同时判断记录是否指向同一对象的过程。",
+        "mechanism": "先标准化姓名、电话、地址等字段，再用精确键、阻塞、相似度或模型形成候选对，经过阈值和人工复核聚类，最后选择主记录并合并属性。",
+        "boundary": "相似不等于同一实体，同名同地址也可能是不同人；自动合并必须保留原记录、匹配证据、置信度和可回滚审计。",
+        "relatedConcepts": [
+          "记录链接",
+          "实体解析",
+          "主数据管理",
+          "相似度",
+          "人工仲裁"
+        ]
+      },
+      {
+        "term": "有效性",
+        "definition": "有效性通常评价数据是否处于预期类型、格式、取值范围或业务规则允许的集合中。",
+        "mechanism": "利用Schema、正则表达式、范围、枚举和跨字段规则检查违规记录，再按严重度处理。",
+        "boundary": "通过格式和范围检查只说明值可被规则接受，不说明值符合现实；本题来源文献也明确把有效性作为可在四项基础上加入的维度。",
+        "relatedConcepts": [
+          "Schema",
+          "格式校验",
+          "值域",
+          "枚举",
+          "业务约束"
+        ]
+      },
+      {
+        "term": "适用性（fit for purpose）",
+        "definition": "适用性强调数据质量要相对于特定用户、任务和决策目的评价，而不是追求脱离成本与风险的抽象完美。",
+        "mechanism": "先明确使用场景与错误后果，再选择维度和阈值，在准确性、及时性、完整性及成本之间做有记录的权衡。",
+        "boundary": "适合一种用途的数据未必适合另一用途；适用性不能被用来掩盖已知缺陷，质量限制应透明传达给使用者。",
+        "relatedConcepts": [
+          "用户需求",
+          "风险",
+          "质量权衡",
+          "数据产品",
+          "使用限制"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "A完整性明确出现在题干同源文献列出的四个方面中，检查整条记录或关键字段是否缺失。它是目标集合成员，因此不是“不包括”的选项。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "B一致性同样明确位于目标四维清单中，关注数据遵循统一规则或同一实体相关值不冲突。不同框架对格式一致与有效性的细分不影响B在本题来源中的成员身份。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "C准确性是目标四维之一，评价记录值是否正确反映现实、是否存在错误。它在专利第4页和第7页均被明确列出，所以不能选C。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "correct",
+        "reason": "D冗余性不在题干同源资料的{完整性、一致性、准确性、及时性}四项清单中，因此按该来源口径选D。但D并非无关概念：另一篇关系数据库评估模型把冗余性正式列为四维之一，DAMA UK则用唯一性处理无重复记录，结论必须限定为“本题清单不包括”。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据质量维度与指标体系",
+      "框架口径和适用性",
+      "记录级与字段级完整性",
+      "跨字段和跨系统一致性",
+      "记录值与真值准确性",
+      "及时性、延迟与新鲜度",
+      "冗余性与重复记录",
+      "唯一性与唯一约束",
+      "实体匹配、主记录和去重",
+      "有效性、Schema与值域检查",
+      "关系数据库规范化与有意冗余",
+      "AI训练集近重复与数据泄漏"
+    ],
+    "commonPitfalls": [
+      "把某一资料的四维清单写成全球唯一标准。数据质量维度随框架、场景和用户需要变化，必须标明口径。",
+      "看到D不在题干清单就说冗余与数据质量无关。重复记录会造成冲突、重复计数、训练偏置和存储开销，仍需治理。",
+      "反过来因为其他论文把冗余性列为维度，就否定本题D。单选题的语言与专利来源高度同源，在该来源集合中D确实不包括。",
+      "把唯一性和冗余性当成绝对同义。两者常处理重复问题，但一个从不重复程度衡量，一个从不必要重复程度描述，框架命名和指标方向可不同。",
+      "把备份、缓存和容灾副本一律删除。有意冗余可能满足性能和可靠性目标，应结合血缘、职责和一致性机制判断。",
+      "只靠姓名相同就自动合并实体。同名不同人会造成误合并，必须结合稳定标识、多字段证据、阈值和人工复核。",
+      "把字段全部非空当成高质量。完整但填错的数据准确性仍低，重复填充的默认值还可能同时增加冗余。",
+      "把跨系统值相同当成准确。系统可能同步了同一个错误源，因此一致性和准确性必须分别检验。",
+      "忽视及时性是题干四维中未出现在选项里的第四项。只有还原完整集合，才能严谨说明为何D被排除。",
+      "认为维度越多越专业。维度应服务风险和用途，重复、不可度量或无业务意义的指标会增加成本而不改善决策。",
+      "只写维度名称，不定义度量对象和分母。记录级、字段级、实体级的完整率或唯一率不能混用。",
+      "对AI训练集只做精确哈希去重。裁剪、缩放、转码、同源改写和相邻视频帧可能形成近重复，需要感知哈希、向量检索和分组切分。"
+    ],
+    "memoryAid": "先定口径再看集合：本题来源四维是“完、一、准、时”，D冗余不在其中；但现实治理仍要去重，换到其他框架，D也可能成为正式维度。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q048-evidence-01",
+      "sourceId": "cn112540975a-data-quality-four-dimensions",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://patents.google.com/patent/CN112540975A/zh",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 4,
+        "sectionTitle": "说明书——背景技术[0006]"
+      },
+      "excerpt": "当前数据质量检测是数据分析的必要条件，是保证数据应用的基础。现有数据质量检测一般通过完整性、一致性、准确性、及时性四个方面判别数据是否达到预期的质量要求。",
+      "excerptSha256": "sha256:949c08d7cd1f32cfcb93a8fec3cbb48bef88ee6545dfe55e27826dcfa4c416cb",
+      "sourceArtifactSha256": "sha256:bb2f9c221061b4858ce35a99405d61df482a6efca329c311ac045b2c8945a21f",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/cn112540975a-data-quality-four-dimensions.pdf",
+      "retrievedAt": "2026-07-15T16:44:13+08:00",
+      "usageBoundary": "该段与题干前半句及“四个方面”结构高度同源，直接支持本题目标集合；专利背景技术描述的是其采用的检测口径，不作为全球唯一数据质量标准。",
+      "supportsClaims": [
+        "题干来源四维为完整性、一致性、准确性、及时性",
+        "A、B、C均在目标集合内",
+        "D不在该四项清单中"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-02",
+      "sourceId": "cn112540975a-data-quality-four-dimensions",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://patents.google.com/patent/CN112540975A/zh",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 7,
+        "sectionTitle": "说明书——具体实施方式[0022]"
+      },
+      "excerpt": "其中数据质量规则管理模块的具体实施方式为：数据质量判别规则为完整性、一致性、准确性、及时性，在此基础上加入有效性，可以实现数据极值、特殊数据格式、数据枚举等数据质量的检测；",
+      "excerptSha256": "sha256:28a2a133ce319d81f8e3f40f8d802e63f1d4aa94411287bb1057107da216e192",
+      "sourceArtifactSha256": "sha256:bb2f9c221061b4858ce35a99405d61df482a6efca329c311ac045b2c8945a21f",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/cn112540975a-data-quality-four-dimensions.pdf",
+      "retrievedAt": "2026-07-15T16:44:13+08:00",
+      "usageBoundary": "用于同文献二次核验四项判别规则，并证明该体系本身允许增加有效性；不把“加入有效性”扩写为任何系统都必须采用五维。",
+      "supportsClaims": [
+        "四维列举不是偶然漏字",
+        "该文献以四项为基础并允许扩展有效性",
+        "维度集合依赖具体实现口径"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-03",
+      "sourceId": "crad-general-data-quality-model-2018",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://crad.ict.ac.cn/fileJSJYJYFZ/journal/article/jsjyjyfz/HTML/2018-6-1333.shtml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "摘要"
+      },
+      "excerpt": "这些系统的评估模型各有特点，对于数据质量维度的定义也是各有千秋.",
+      "excerptSha256": "sha256:421e1b75e0d7b6dce8c1361d75ef9160ca0d65083828bc57147f67d7eac7bcc9",
+      "sourceArtifactSha256": "sha256:760d5245119c2840ef5c3b4ebfbbf8ad1fdea0db1060589b55dd4aab9e03c455",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/crad-2018-data-quality-model.html",
+      "retrievedAt": "2026-07-15T16:44:13+08:00",
+      "usageBoundary": "用于直接证明业界模型和维度定义存在差异；论文提出自己的通用模型，不意味着其四维集合已取代所有标准。",
+      "supportsClaims": [
+        "数据质量维度定义并不唯一",
+        "解析必须标明框架口径"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-04",
+      "sourceId": "crad-general-data-quality-model-2018",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://crad.ict.ac.cn/fileJSJYJYFZ/journal/article/jsjyjyfz/HTML/2018-6-1333.shtml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "2.1 数据质量评估数学模型定义"
+      },
+      "excerpt": "在评估维度体系中，正确性、完整性、一致性和冗余性是被公认的基本评价维度.",
+      "excerptSha256": "sha256:09e48f954349dc41311b5142c1db8b195bbf0932f847a69db439468bb518f412",
+      "sourceArtifactSha256": "sha256:760d5245119c2840ef5c3b4ebfbbf8ad1fdea0db1060589b55dd4aab9e03c455",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/crad-2018-data-quality-model.html",
+      "retrievedAt": "2026-07-15T16:44:13+08:00",
+      "usageBoundary": "这是关系数据库评估模型采用的四维反例，用于限制本题结论范围；“正确性”与本题“准确性”措辞接近但不强行视为所有框架完全同义。",
+      "supportsClaims": [
+        "其他四维模型可以正式包含冗余性",
+        "D不能被宣传为永远不属于数据质量维度",
+        "题干若脱离来源会产生口径风险"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-05",
+      "sourceId": "crad-general-data-quality-model-2018",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://crad.ict.ac.cn/fileJSJYJYFZ/journal/article/jsjyjyfz/HTML/2018-6-1333.shtml",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "1.3 数据质量约束规则"
+      },
+      "excerpt": "企业可以根据不同的质量评估需求选取评估维度并制定相应的约束规则.",
+      "excerptSha256": "sha256:44d86cfec805155b77d569d38aa9e873d4d2509430bad2aafb8b59442c4d1709",
+      "sourceArtifactSha256": "sha256:760d5245119c2840ef5c3b4ebfbbf8ad1fdea0db1060589b55dd4aab9e03c455",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/crad-2018-data-quality-model.html",
+      "retrievedAt": "2026-07-15T16:44:13+08:00",
+      "usageBoundary": "用于说明维度选择与质量规则应服务具体评估需求；不据此允许任意增删后仍沿用同一指标含义。",
+      "supportsClaims": [
+        "维度集合应根据质量评估需求选择",
+        "维度必须映射到具体约束规则"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-06",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data quality dimensions——Core data quality dimensions"
+      },
+      "excerpt": "There are six core data quality dimensions, as defined by DAMA UK. This is not a prescriptive list and may vary depending upon your data and your users’ needs.",
+      "excerptSha256": "sha256:ec1c3a6f8cf280f57e9a59b836b5b27eae900d9b3a9b07fc15ad9221b70e504e",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于以政府框架独立确认DAMA UK采用六维且明确非强制清单；不把英国公共部门示例直接当作所有行业的合格阈值。",
+      "supportsClaims": [
+        "权威框架可以采用六维而非四维",
+        "维度清单可随数据和用户需要变化",
+        "本题结论必须限定来源"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-07",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Uniqueness"
+      },
+      "excerpt": "Uniqueness describes the degree to which there is no duplication in records. This means that the data contains only one record for each entity it represents, and each value is stored once.",
+      "excerptSha256": "sha256:fb949615fd999fbbc01dc1b08f6209507a6aa6392356b44841814c0ba684a65e",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于说明重复记录在DAMA UK框架中由唯一性维度处理，并建立每个实体一条记录的操作边界；不要求姓名、城市等天然可重复字段全局唯一。",
+      "supportsClaims": [
+        "重复记录是真实数据质量问题",
+        "同一问题可以被命名为唯一性维度",
+        "实体级去重需要识别同一现实对象"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-08",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——完整性定义"
+      },
+      "excerpt": "完整性：完整性指的是数据信息是否存在缺失的状况，数据缺失的情况可能是整个数据记录缺失，也可能是数据中某个字段信息的记录缺失。",
+      "excerptSha256": "sha256:cfe5426c5e1ae515938ea1660882e7b4fc9f21e5e36a119774285651424ee0f2",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于解释A的记录级和字段级缺失含义；页面采用六维口径，不冒充本题四维来源或唯一答案表。",
+      "supportsClaims": [
+        "A对应完整性",
+        "完整性覆盖记录缺失和字段缺失"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-09",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——一致性定义"
+      },
+      "excerpt": "一致性：一致性是指数据是否遵循了统一的规范，数据集合是否保持了统一的格式。",
+      "excerptSha256": "sha256:90e9c14d4d68a37fc680b872466eb252c3997b27eb60fe22f1a10a31fb445aef",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于解释B在该中文页面口径下对应统一规范和格式；其他框架可能把格式范围单列为有效性，解析保留这种差异。",
+      "supportsClaims": [
+        "B对应一致性",
+        "统一规范和格式是常见一致性检查"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-10",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——准确性定义"
+      },
+      "excerpt": "准确性：准确性是指数据记录的信息是否存在异常或错误。和一致性不一样，存在准确性问题的数据不仅仅只是规则上的不一致。",
+      "excerptSha256": "sha256:7b8d9070404a0aa257ac0e2cec3c43b94d0fd506dd95aa33f2c37f00303cd353",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于解释C关注异常或错误并与一致性区分；异常只能作为筛查信号，不能断言所有极端值均为错误。",
+      "supportsClaims": [
+        "C对应准确性",
+        "准确性与一致性是不同检查维度"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-11",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——及时性定义"
+      },
+      "excerpt": "及时性：及时性是指数据从产生到可以查看的时间间隔，也叫数据的延时时长。",
+      "excerptSha256": "sha256:62c1ce98258e87c14a32f42c0e9b8e4caf28f4261cac4a158674501110920c84",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于补足题干来源四维中未出现在选项里的及时性；不从该定义推导所有业务必须实时。",
+      "supportsClaims": [
+        "及时性是目标四维的第四项",
+        "及时性关注产生到可查看的延迟"
+      ]
+    },
+    {
+      "evidenceId": "q048-evidence-12",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——唯一性定义"
+      },
+      "excerpt": "唯一性：针对某个数据项或某组数据，没有重复的数据值。",
+      "excerptSha256": "sha256:264428567cf848f79d3c65753c9d73d97fb1037a229825a330a6a7ca88dfc675",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于中文交叉核验重复数据可由唯一性维度治理；唯一性只适用于要求唯一的数据项或数据组，不强制所有字段没有重复值。",
+      "supportsClaims": [
+        "重复数据是数据质量治理对象",
+        "不同框架可能使用唯一性而非冗余性命名"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "题干来源四维的顺序质量门",
+        "teachingPurpose": "把四个抽象名词转换成数据从采集到可用的连续检查过程，并补出选项中未出现的及时性。",
+        "visualElement": "左侧三张客户记录从采集端依次进入完整性、一致性、准确性和及时性四道门，每道门都用具体数据卡、图标和箭头表示检查输入与结果，最后进入可用数据仓库。"
+      },
+      {
+        "concept": "完整性、一致性、准确性与及时性的机制差异",
+        "teachingPurpose": "让学习者按缺失、冲突、偏离真值和时间延迟四类问题定位维度，而不是只背名称。",
+        "visualElement": "四栏分别画缺字段与缺记录、同一ID跨表地址冲突、真实年龄24被记录为240、事件t0到数据可用t1延迟5小时，箭头由质量门落到对应实例。"
+      },
+      {
+        "concept": "A至D选项集合判断",
+        "teachingPurpose": "直接解释为何A、B、C在题干清单内而D在清单外，避免漏看否定词“不包括”。",
+        "visualElement": "中央A-D矩阵对A完整性、B一致性、C准确性画入集对勾，D冗余性画出集叉号，并以红色虚线把D引向下方冗余治理分支。"
+      },
+      {
+        "concept": "冗余记录的实际治理流程",
+        "teachingPurpose": "说明D虽然不在本题四项清单中，仍是需要检测、复核和处置的真实数据质量问题。",
+        "visualElement": "两张表示同一客户的重复记录卡经过实体匹配相似度节点，进入保留主记录、合并或删除副本和分配唯一标识的连续流程，橙色箭头标出治理中仍重要。"
+      },
+      {
+        "concept": "实体匹配与唯一标识",
+        "teachingPurpose": "把去重从简单删行提升为基于姓名、电话、地址证据识别同一现实对象的专业流程。",
+        "visualElement": "重复记录之间通过关系网络图汇入实体匹配，再产生UID C-1001主记录并删除副本；右下另画标准化、实体匹配、人机复核、链接唯一标识、监控维护五步治理链。"
+      },
+      {
+        "concept": "不同数据质量框架的维度集合",
+        "teachingPurpose": "用三套并列卡片建立框架可变边界，防止把题库来源四维宣传成全球唯一标准。",
+        "visualElement": "右上依次画题干来源四维、含冗余性的关系数据库模型示例、含完整性唯一性一致性及时性有效性准确性的DAMA UK六边形集合，并用括号注记不同框架集合不同。"
+      },
+      {
+        "concept": "按来源口径作答与通用标准声明的分流",
+        "teachingPurpose": "提供可迁移的判题方法：先识别来源，再决定能否给唯一清单；泛问时必须说明标准。",
+        "visualElement": "底部决策流程从先找题干口径进入按来源四维作答，导向本题选D；随后对泛问通用标准分流，要求注明框架并提示清单不唯一，题干不明确时需确认或按已知口径作答。"
+      },
+      {
+        "concept": "题目答案与专业边界同时成立",
+        "teachingPurpose": "把考试集合判断和真实工程治理放在同一画面，避免只记结论而形成错误知识。",
+        "visualElement": "绿色“本题选D”节点与橙色“治理中仍重要”箭头同时保留，红色虚线把D从选项矩阵连接到实体去重流程，而不是把D丢弃。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://patents.google.com/patent/CN112540975A/zh",
+          "decision": "rejected",
+          "reason": "专利PDF第4页与第7页能直接确认题干四维及可扩展有效性的来源口径，但文档只有专利流程附图，没有把四维检查实例、A-D集合、冗余去重和框架差异放在同一张教学图中。"
+        },
+        {
+          "sourceUrl": "https://crad.ict.ac.cn/fileJSJYJYFZ/journal/article/jsjyjyfz/HTML/2018-6-1333.shtml",
+          "decision": "rejected",
+          "reason": "期刊页面能证明另一套四维包含冗余性，并含模型和本体图；原图面向数学模型与本体映射，无法直观解释本题来源集合、重复记录实体匹配和D为何只在特定清单外。"
+        },
+        {
+          "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+          "decision": "rejected",
+          "reason": "英国政府框架明确给出六维、非强制清单和唯一性定义，事实价值很高；页面现成插图聚焦数据生命周期，没有三框架集合比较、四道质量门或A-D判题分流。"
+        },
+        {
+          "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+          "decision": "rejected",
+          "reason": "深圳政府页面逐项提供完整性、一致性、准确性、及时性和唯一性的中文定义，适合作为术语证据；页面为纯文字知识库，缺少流程、实体关系、去重机制和框架边界图。"
+        }
+      ],
+      "rejectionSummary": "已找到与题干高度同源的专利PDF、含冗余四维的期刊模型、DAMA UK六维政府框架和深圳政府中文定义，事实证据完整；没有单张现成课件同时覆盖四道质量门、A-D集合判断、冗余实体治理、三套框架对照和判题分流，因此依据已核验事实重新组织为1600×1000横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q048/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q048/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:3f3e092d2e48988a8deb34348b8377307c72f4f68b9602367a5e827ba2cca40c",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q048-teaching.webp",
+    "publishedWebpSha256": "sha256:2edccd0332b737279deeafbe654f34dc8ae6819127d98ce32d4b3f5ceaf05852",
+    "instructionalSummary": "横版板书先让三张客户记录依次通过完整性、一致性、准确性和及时性四道质量门，用缺字段/缺记录、同一ID地址冲突、真实24误录240和t0至t1延迟解释机制；中央A-D矩阵把D从题干四维集合分流到重复记录治理，经过实体匹配、保留主记录、合并或删除副本和唯一标识形成闭环。右侧并列题干来源四维、含冗余性的关系数据库模型和DAMA UK六维，底部决策链明确按来源作答选D，泛问通用标准时必须注明框架且清单不唯一。源PNG与发布WebP均为1600×1000。"
+  },
+  "createdAt": "2026-07-15T17:13:50+08:00"
+}

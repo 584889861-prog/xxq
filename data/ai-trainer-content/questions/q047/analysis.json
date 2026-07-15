@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 47,
+  "inputContentHash": "sha256:a62bc7061700e0505207e43a06e2b07f6e69e87781d30141829519cb5cbfc4bb",
+  "authorAgent": "author:q047-dual-channel-visual-repair-20260715",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据质量准确性检测",
+    "secondaryChapter": "准确性、异常检测与有效性边界",
+    "difficulty": "中等",
+    "tags": [
+      "数据质量",
+      "准确性",
+      "真值",
+      "错误检测",
+      "异常检测",
+      "有效性",
+      "规范性",
+      "一致性",
+      "完整性",
+      "及时性",
+      "标签质量"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": "C",
+    "gradingAnswer": "C",
+    "status": "confirmed",
+    "reason": "深圳市政务服务数据管理局公开页面把准确性直接定义为数据记录的信息是否存在异常或错误，措辞与C逐字同义；同页把缺失、统一规范、产生到可查看的时间间隔分别归入完整性、一致性和及时性，正好排除A、B、D。英国政府数据质量框架把准确性定义为数据与现实相符的程度，NIST把数据准确性定义为属性值与真值的接近程度，两条独立政府证据链均支持C。需要保留的专业边界是：异常检测只能提出可疑项，异常值未必错误，仍须通过权威参照、回访或人工复核确认；这个边界不改变C在本题四个选项中的唯一性。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": "C",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查数据质量维度的定义辨析。准确性回答“记录值写得对不对、是否符合现实或可信真值”。C直接描述记录中存在异常或错误，且与深圳政府公开定义同义，因此选C。A是完整性，B按不同框架归入规范性、有效性或一致性，D是及时性。做题时先把缺失、合规、矛盾、错误和延迟分开，再匹配质量维度。",
+    "reasoningSteps": [
+      "第一步抓题眼“准确性”。准确性不是泛指数据看起来整齐，也不是仅检查字段有没有填，而是评价记录值是否正确反映目标对象、真实事件或可信参考值。",
+      "第二步核对直接中文定义。深圳政府在线页面明确写出“准确性是指数据记录的信息是否存在异常或错误”，C与该表述逐字同义；同一页面还逐项给出A、B、D对应的其他维度，因此C不是靠模糊联想得出。",
+      "第三步做独立标准化交叉核验。英国政府数据质量框架把准确性定义为数据与现实相符的程度；NIST术语表进一步表述为属性值与真值的接近程度。两种说法都把准确性锚定在“记录值—现实/真值”的比较关系上。",
+      "第四步把定义转成检测流程。先明确被评价的记录或字段，再选择可追溯参照，例如权威主数据、原始凭证、设备校准值、用户回访或经复核的人工金标；随后比较记录值与参照值，记录错误类型、数量和影响。没有参照时只能用规则和异常模型筛查风险，不能轻易宣布值已经准确。",
+      "第五步理解确定错误。真实年龄24却录成240、真实地址A却写成B、图片中的猫被标成狗，均是记录值与现实或金标不一致，属于准确性问题。字段可以非空、格式合法、跨表一致，却仍可能一致地保存同一个错误。",
+      "第六步处理“异常”一词。离群值、越界值、乱码和分布突变都能作为准确性检查入口，但异常只是可疑信号。年龄110看起来极端却可能真实；年龄42看起来正常却可能把真实年龄24写错。正确流程是异常发现后追溯来源并复核，而不是见异常就删除。",
+      "第七步区分有效性或规范性。日期能否按YYYY-MM-DD解析、年龄是否落在约定范围、代码是否来自代码表，回答的是值能不能按模式或业务规则被接受。英国政府把这类问题归为Validity；深圳页面另用有效性描述格式符合业务定义。规则合规不能证明现实值正确。",
+      "第八步说明有效但不准确。09/08可以是合法日期，但若本人真实生日并非该日，值仍不准确。英国政府框架以美式与英式日期表示为例，明确展示一个值可以在某种语境中有效，却因没有正确反映现实而不准确。",
+      "第九步区分B的口径差异。深圳政府页面把遵循统一规范、保持统一格式归入一致性；英国政府框架更细地把格式和范围归入有效性，把同一实体不相互矛盾归入一致性。无论采用哪套细分，B都只说明规则或格式统一，不直接证明值符合现实，所以不是本题答案。",
+      "第十步排除A与D。A检查记录或字段是否缺失，属于完整性；D计算事件产生、采集、处理到可查看之间的时间间隔，属于及时性。完整、及时的数据仍可能填错，准确的数据也可能晚到或缺少别的记录，三个维度可独立评价。",
+      "第十一步联系人工智能数据工程。训练样本准确性常体现为类别标签、边界框、关键点、转写文本或属性标签是否与样本事实一致。自动规则可发现标签冲突和离群标注，最终仍要结合标注规范、原始样本、金标集、复标或仲裁确认错误。",
+      "第十二步完成答案审计。C获得深圳政府直接定义、英国政府现实匹配定义和NIST真值定义三层支持；A、B、D分别落入缺失、规范合规和时间延迟，原答案C成立，无需修正。"
+    ],
+    "terminology": [
+      {
+        "term": "数据质量",
+        "definition": "数据质量是数据满足特定用途、业务规则和用户需要的程度，通常通过准确性、完整性、一致性、有效性、及时性和唯一性等维度进行评价。",
+        "mechanism": "先识别关键数据项和使用风险，再为各维度建立参照、规则、阈值、抽样复核和持续监控，形成发现、确认、修复与追踪闭环。",
+        "boundary": "数据质量不是一个单一分数；同一数据可以格式有效但不准确、完整但晚到，维度优先级与验收阈值取决于用途。",
+        "relatedConcepts": [
+          "适用性",
+          "质量维度",
+          "质量规则",
+          "质量度量",
+          "持续监控"
+        ]
+      },
+      {
+        "term": "准确性",
+        "definition": "准确性是记录值与现实对象、真实事件或可信真值相符合的程度，核心问题是“这个值写得对不对”。",
+        "mechanism": "将记录值与权威源、原始凭证、回访结果、校准测量或人工金标比对，统计错误数、误差大小和受影响范围，并追溯错误来源。",
+        "boundary": "准确性不等于精密度、格式有效、跨源一致或字段完整；在没有可靠参照时，异常规则只能估计风险，不能单独证明准确。",
+        "relatedConcepts": [
+          "真值",
+          "误差",
+          "权威参照",
+          "错误率",
+          "人工复核"
+        ]
+      },
+      {
+        "term": "真值与参考值",
+        "definition": "真值是目标属性在现实中的正确值；实际数据工程中常用经授权的权威源、原始凭证、校准测量或复核金标作为可操作参考。",
+        "mechanism": "为每个关键字段登记参照来源、版本、时间和匹配键，使记录值能够与同一对象、同一时点的参考值进行可追溯比较。",
+        "boundary": "参考源本身也可能过期、冲突或有误，不能仅因来源名称权威就无条件视为绝对真值；需要记录时效、血缘和复核等级。",
+        "relatedConcepts": [
+          "主数据",
+          "数据血缘",
+          "金标",
+          "校准",
+          "版本管理"
+        ]
+      },
+      {
+        "term": "数据错误",
+        "definition": "数据错误是记录值、标签或关系与事实、参照或正确业务含义不一致的状态，例如录入错位、单位换算错误或标签误标。",
+        "mechanism": "通过真值比对、双人复标、回访、来源追溯和跨字段证据定位错误，随后按原因选择更正、回采、隔离或保留问题标记。",
+        "boundary": "规则告警不自动等于错误；错误修复也不能只改当前值，还应保留原值、修正原因、责任链和处理时间以便审计。",
+        "relatedConcepts": [
+          "录入错误",
+          "转换错误",
+          "标签错误",
+          "纠错",
+          "审计日志"
+        ]
+      },
+      {
+        "term": "异常检测",
+        "definition": "异常检测是依据范围、统计分布、邻域、时间序列或业务模式识别偏离常态的数据点、记录或批次。",
+        "mechanism": "规则或模型为数据计算异常分数并产生可疑清单，再由参照比对、来源调查或人工复核判断是真实极端值还是数据错误。",
+        "boundary": "异常检测通常没有直接真值，存在误报和漏报；异常不必然错误，看似正常也不必然准确，不能把异常率直接当作准确率。",
+        "relatedConcepts": [
+          "离群值",
+          "异常分数",
+          "误报",
+          "漏报",
+          "人工复核"
+        ]
+      },
+      {
+        "term": "离群值",
+        "definition": "离群值是在选定统计尺度或群体中明显偏离大多数观测的值，是一种分布位置描述。",
+        "mechanism": "可用四分位距、标准分数、稳健统计、密度或领域阈值识别，再结合对象身份、量纲和数据来源核实。",
+        "boundary": "离群是相对群体和模型而言，不等同于业务不可能；罕见疾病、极端天气和少数类样本可能正是需要保留的重要真实数据。",
+        "relatedConcepts": [
+          "统计分布",
+          "稳健统计",
+          "极端值",
+          "少数类",
+          "误报"
+        ]
+      },
+      {
+        "term": "有效性与规范性",
+        "definition": "有效性通常关注值是否处于预期格式、类型和范围；规范性关注数据是否遵循统一的数据定义、代码和表达规则。",
+        "mechanism": "通过Schema、数据类型、正则表达式、枚举代码、范围约束和标准化规则检测格式或规则违规。",
+        "boundary": "通过格式和范围检查只说明值可被规则接受，不说明值与现实相符；合法日期、合法代码和正常范围内的数仍可能记录错对象或错事实。",
+        "relatedConcepts": [
+          "Schema",
+          "格式校验",
+          "范围约束",
+          "代码表",
+          "数据标准"
+        ]
+      },
+      {
+        "term": "一致性",
+        "definition": "一致性是同一记录内部或同一实体跨数据集的值不相互矛盾，并按约定语义保持协调的程度。",
+        "mechanism": "通过跨字段逻辑、主外键、主数据匹配和跨源比对检查同一身份、日期先后、汇总与明细是否相容。",
+        "boundary": "多个系统一致地保存同一个错误值仍然不准确；不同框架可能把格式统一纳入一致性或规范性，解析应说明所采用的口径。",
+        "relatedConcepts": [
+          "跨字段规则",
+          "跨系统比对",
+          "语义冲突",
+          "主数据",
+          "引用完整性"
+        ]
+      },
+      {
+        "term": "完整性",
+        "definition": "完整性是应当存在的记录和关键字段实际存在的程度，核心问题是“该有的数据是否缺失”。",
+        "mechanism": "将实际数据与预期记录清单、必填字段和适用条件对账，识别整条记录漏报、关键字段空值和覆盖缺口。",
+        "boundary": "字段齐全不代表值正确；用错误默认值填满字段甚至会同时表现为完整但不准确。",
+        "relatedConcepts": [
+          "记录覆盖",
+          "缺失值",
+          "必填字段",
+          "完整率",
+          "漏报"
+        ]
+      },
+      {
+        "term": "及时性",
+        "definition": "及时性是数据反映目标时期并在业务所需时间窗口内完成采集、处理和可用的程度。",
+        "mechanism": "记录事件时间、采集时间、入库时间和可用时间，计算端到端延迟并与服务级别或模型更新周期比较。",
+        "boundary": "低延迟不保证准确，延迟较长也不必然意味着值错误；数据可能因更充分的复核提高准确性但牺牲及时性。",
+        "relatedConcepts": [
+          "时间戳",
+          "延迟",
+          "新鲜度",
+          "服务级别",
+          "质量权衡"
+        ]
+      },
+      {
+        "term": "准确率与错误率",
+        "definition": "在有可信真值且采用明确计数单位时，准确率可表示正确记录数占已核验记录数的比例，错误率表示错误记录数占已核验记录数的比例。",
+        "mechanism": "先定义按字段、记录、样本还是标签计数，再抽样或全量核验，按来源、类别、时间和严重度分层统计并给出置信范围。",
+        "boundary": "准确率的分母、抽样方法和错误权重会改变结果；99%字段准确不等于99%记录完全正确，异常命中率也不是数据准确率。",
+        "relatedConcepts": [
+          "抽样核验",
+          "分母定义",
+          "分层统计",
+          "置信区间",
+          "错误严重度"
+        ]
+      },
+      {
+        "term": "人工金标与复标",
+        "definition": "人工金标是按明确规范、经过高质量复核或仲裁形成的参考标签；复标是由另一名标注者独立重新判断样本。",
+        "mechanism": "对关键样本实行独立双标、分歧检测和第三方仲裁，记录标注者、规范版本、证据和裁决结果，用于估计标签准确性。",
+        "boundary": "金标不是天然无误，复杂或主观任务可能存在合理分歧；必须保留不确定性、仲裁规则和版本，不能把多数投票简单等同事实。",
+        "relatedConcepts": [
+          "标注规范",
+          "双人标注",
+          "仲裁",
+          "标注一致率",
+          "不确定性"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "A检查记录或字段是否缺失，对应完整性。姓名、年龄、地址都已填满并不代表它们正确；相反，数据可以准确地记录现有三条记录，却仍漏掉第四条。因此A回答“少没少”，不是“对不对”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "B检查数据是否遵循统一规范。深圳政府页面把它归入一致性；英国政府框架进一步把格式和范围归入有效性、把同一实体不矛盾归入一致性。无论采用哪套框架，统一日期格式或代码表都不能证明记录值符合现实，所以B不是准确性。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "C与深圳政府页面的准确性定义逐字同义，并由英国政府“匹配现实”和NIST“接近真值”两条独立定义交叉确认。这里的异常应理解为准确性检测中的可疑信号，最终错误仍需参照或人工复核确认；在四个选项中C仍是唯一正确项。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "D描述数据从产生到可以查看的时间间隔，对应及时性或端到端延迟。数据可以很快到达却填错，也可以经过复核后较晚到达但更准确；因此D回答“多久可用”，不是准确性。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据质量维度",
+      "记录值与现实真值比对",
+      "权威参照与主数据",
+      "错误率和抽样核验",
+      "异常检测、离群值与复核",
+      "有效性、规范性和Schema校验",
+      "跨字段与跨系统一致性",
+      "记录级和字段级完整性",
+      "及时性与端到端延迟",
+      "人工智能训练数据标签准确性",
+      "双人复标与分歧仲裁",
+      "数据血缘和纠错审计"
+    ],
+    "commonPitfalls": [
+      "把异常值直接判成错误并删除。异常只是相对规则或分布的偏离，真实极端值需要保留，必须先追溯来源和复核。",
+      "认为通过格式、类型和范围检查就证明准确。合法格式只证明有效或合规，值仍可能写错对象、日期或事实。",
+      "只检查范围外错误，漏掉范围内错误。真实年龄24被写成42仍在合理范围，却不准确；看似正常不等于正确。",
+      "把多个系统数值相同当成准确。多个系统可能从同一个错误源同步，表现一致但共同偏离现实。",
+      "把字段非空当成准确。错误默认值、占位符和随意填写会让完整率很高，却降低准确性。",
+      "混淆准确性与精密度。重复测量非常接近表示精密，但若整体偏离真值仍不准确；本题讨论数据记录与事实。",
+      "忽略参照值的时间和版本。住址、收入等会变化，拿旧主数据核对新记录可能误报错误。",
+      "把异常率当成错误率或准确率。异常检测存在误报漏报，只有经核验并明确分母后才能计算准确率。",
+      "把统一规范只机械归入一个维度。不同框架对规范性、有效性和一致性的边界有差异，但它们都不能替代现实真值核验。",
+      "对AI标签只看标注者一致率。两名标注者可能一致地误解规范，仍需原始样本、金标、专家复核和仲裁证据。",
+      "修正错误却不保留原值和原因。数据纠错需要可追溯审计，否则无法复盘错误来源、影响模型版本和下游使用。",
+      "看到题干中的“异常或错误”就认为题目含糊。作为严格操作流程，异常不等于错误；但本题C与直接政府定义同义，且其他选项分别明确对应其他维度，因此答案仍唯一。"
+    ],
+    "memoryAid": "五问辨维度：少没少看完整性，规不规看规范或有效性，矛不矛盾看一致性，对不对看准确性，快不快看及时性。本题问记录是否异常或错误，按直接定义选C；但实务中异常先标可疑，复核后才确认错误。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q047-evidence-01",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——准确性定义"
+      },
+      "excerpt": "准确性：准确性是指数据记录的信息是否存在异常或错误。和一致性不一样，存在准确性问题的数据不仅仅只是规则上的不一致。更为常见的数据准确性错误就如乱码。其次，异常的大或者小的数据也是不符合条件的数据。",
+      "excerptSha256": "sha256:1526ac2cdfce3adcc01c2ebe881b7e558c387093903d9d885c6a8435822303ef",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "直接证明C与该政府知识库的准确性定义同义；页面中的异常示例只能作为可疑数据线索，不外推为所有离群值必然错误，也不把页面冒充当前500题的官方答案表。",
+      "supportsClaims": [
+        "C对应数据质量准确性",
+        "准确性关注记录中的异常或错误",
+        "原答案C获得直接中文定义支持"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-02",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——一致性定义"
+      },
+      "excerpt": "一致性：一致性是指数据是否遵循了统一的规范，数据集合是否保持了统一的格式。",
+      "excerptSha256": "sha256:90e9c14d4d68a37fc680b872466eb252c3997b27eb60fe22f1a10a31fb445aef",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于按该页面口径把B归入一致性或统一规范；其他框架可能把格式范围细分为有效性，解析明确保留这种框架差异。",
+      "supportsClaims": [
+        "B在深圳页面口径下对应一致性",
+        "统一规范与准确性不是同一问题"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-03",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——完整性定义"
+      },
+      "excerpt": "完整性：完整性指的是数据信息是否存在缺失的状况，数据缺失的情况可能是整个数据记录缺失，也可能是数据中某个字段信息的记录缺失。",
+      "excerptSha256": "sha256:cfe5426c5e1ae515938ea1660882e7b4fc9f21e5e36a119774285651424ee0f2",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于把A定位为记录级或字段级缺失；不据此宣称完整数据一定准确。",
+      "supportsClaims": [
+        "A对应完整性",
+        "完整性与准确性可以独立变化"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-04",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——及时性定义"
+      },
+      "excerpt": "及时性：及时性是指数据从产生到可以查看的时间间隔，也叫数据的延时时长。",
+      "excerptSha256": "sha256:62c1ce98258e87c14a32f42c0e9b8e4caf28f4261cac4a158674501110920c84",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于把D定位为及时性或延迟；不把更快外推为更准确，也不设定跨业务通用的合格时限。",
+      "supportsClaims": [
+        "D对应及时性",
+        "时间间隔不等于记录值正确程度"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-05",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——有效性定义"
+      },
+      "excerpt": "有效性：对于数据的值、格式要求符合数据定义或业务定义的要求，如某些电话、邮箱的格式。",
+      "excerptSha256": "sha256:c88b967c4fc7365cd0a20846936de82cf1a690fcbeba74df40c01b0d8470ea34",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于区分格式或业务定义合规与现实真值准确；不能从格式有效反推出事实准确。",
+      "supportsClaims": [
+        "格式合规主要属于有效性",
+        "有效性不能替代准确性"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-06",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Accuracy"
+      },
+      "excerpt": "Accuracy describes the degree to which data matches reality.",
+      "excerptSha256": "sha256:34a29f2a56a0da2bed678d1e3fff5597be5727f600337379d86873ca91876d21",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于把准确性锚定为数据与现实的匹配程度；框架采用DAMA UK六维口径，不声称所有组织必须采用完全相同的维度名称。",
+      "supportsClaims": [
+        "准确性评价记录值是否符合现实",
+        "C中的错误语义与准确性一致"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-07",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Validity"
+      },
+      "excerpt": "Validity describes the degree to which the data is in the range and format expected. For example, date of birth does not exceed the present day and is within a reasonable range.",
+      "excerptSha256": "sha256:3cbeafbff3cb814be7ca576c44af5fd4cd6aff270e72cfdb85d326d2b68df70e",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于明确有效性检查范围和格式；规则范围由业务定义，不能外推为所有年龄、日期或行业的统一阈值。",
+      "supportsClaims": [
+        "范围和格式属于有效性",
+        "B类统一规范不直接证明准确性"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-08",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Accuracy example of application"
+      },
+      "excerpt": "The representation of the student’s D.O.B. – whilst valid in its US context – means that in the UK the age was not derived correctly, and the value recorded was consequently not accurate.",
+      "excerptSha256": "sha256:2e48e7f156226df290799a3be23180157742f3beec3b1c239dc7f9f4bf4f6138",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于证明值可以在某种格式语境中有效却仍不准确；示例的日期文化语境不被扩展为所有日期交换场景的唯一规则。",
+      "supportsClaims": [
+        "有效不等于准确",
+        "格式合法的值仍可能没有正确反映现实"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-09",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Completeness"
+      },
+      "excerpt": "Completeness describes the degree to which records are present.",
+      "excerptSha256": "sha256:24b4f2960fa5107d02bb1e2361ca915b1b5fe982eadeb943ccf235fbd8f2bd7e",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于交叉确认A指向记录存在程度；不把该短定义扩写为完整性的全部行业指标。",
+      "supportsClaims": [
+        "A对应完整性",
+        "记录存在与记录正确是不同问题"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-10",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Consistency"
+      },
+      "excerpt": "Consistency describes the degree to which values in a data set do not contradict other values representing the same entity.",
+      "excerptSha256": "sha256:7dbf722d0abd03607dd8566ecf2a24f03abf2168f820bb708a4c76cec5ca5535",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于说明英国框架把一致性聚焦同一实体不矛盾，与深圳页面的统一格式口径存在细分差异；不以一个框架否定另一个框架的命名。",
+      "supportsClaims": [
+        "一致性可以定义为同一实体的值不矛盾",
+        "一致性不保证值符合现实"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-11",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Timeliness"
+      },
+      "excerpt": "Data is timely if the time lag between collection and availability is appropriate for the intended use.",
+      "excerptSha256": "sha256:16e317957092c9727323be5893cacc9c789663f13e010d06ba2dce1d6cc08561",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于交叉确认D描述及时性；合适延迟取决于用途，不能从该定义推导统一时限。",
+      "supportsClaims": [
+        "D对应及时性",
+        "及时性评价采集到可用的时间滞后"
+      ]
+    },
+    {
+      "evidenceId": "q047-evidence-12",
+      "sourceId": "nist-csrc-data-accuracy-glossary-sp800-188",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://csrc.nist.gov/glossary/term/data_accuracy",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "data accuracy——Definitions"
+      },
+      "excerpt": "Closeness of agreement between a property value and the true value.",
+      "excerptSha256": "sha256:0e4bae99d7aa1f64ab0dc193618ba27aa50903e165faa6fc0b203fe6dbb0b58d",
+      "sourceArtifactSha256": "sha256:327e02c2ecd612dd473c2e22ad4653cc0d9ddb1764342a8bd0e2855a10af05e9",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/nist-data-accuracy-glossary.html",
+      "retrievedAt": "2026-07-15T16:12:26+08:00",
+      "usageBoundary": "用于以NIST SP 800-188术语定义把数据准确性锚定为属性值与真值的接近程度；该定义不规定本题之外的具体核验阈值、抽样方法或异常算法。",
+      "supportsClaims": [
+        "准确性需要记录值与真值的比较关系",
+        "错误确认不能仅依赖格式或异常分数"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "真实世界到错误记录的数据链",
+        "teachingPurpose": "把准确性问题定位为现实对象经过采集录入后，记录值偏离真值，而不是抽象地背一句定义。",
+        "visualElement": "左栏用人物真值年龄24、猫样本真值标签、采集录入设备、数据库记录年龄240与标签狗、质量检测门组成连续单向流程；检测门右侧蓝色输出到实心分叉点，再分别以绿色和橙色箭头进入上、下检测通道。"
+      },
+      {
+        "concept": "参照或真值比对通道",
+        "teachingPurpose": "说明确认准确或错误需要可追溯参照，展示权威源、回访和人工金标三类核验方法。",
+        "visualElement": "检测门分叉点以绿色箭头进入中上通道；权威机构、电话回访和人工金标分别下接绿色汇流线，汇合后以明确箭头进入记录值与真值双向比对，再分叉到一致为准确、不一致为确认错误。"
+      },
+      {
+        "concept": "格式、范围与异常筛查通道",
+        "teachingPurpose": "把有效性规则和异常检测定位为筛查工具，而不是最终准确性证明。",
+        "visualElement": "检测门分叉点以橙色箭头进入中部通道，日期格式尺、0至120范围尺和异常仪表依次汇入可疑节点，再以明确箭头进入复核。"
+      },
+      {
+        "concept": "异常复核分叉",
+        "teachingPurpose": "防止把离群值一律删除，明确可疑项可能是真实极端值，也可能是录入错误。",
+        "visualElement": "可疑节点经剪贴板复核后分为真实极端值保留和录入错误修正，两条箭头旁突出异常不必然错误、正常外观不保证准确。"
+      },
+      {
+        "concept": "有效性与准确性的边界",
+        "teachingPurpose": "用两个反例同时打破“合规即准确”和“异常即错误”两种常见误解。",
+        "visualElement": "中央下方并列画09/08合法日期却非真实生日，以及年龄110异常但核验属实，底部箭头区分能不能写与写得对不对。"
+      },
+      {
+        "concept": "四个选项的数据质量维度对照",
+        "teachingPurpose": "把A缺失、B统一规范、C异常错误和D时间间隔映射到不同维度，一屏完成逐项排除。",
+        "visualElement": "右侧四行矩阵分别用空字段、日期代码表、24误写240与猫误标狗、双时钟t0到t1表示完整性、规范有效一致、准确性和及时性，C行绿色高亮。"
+      },
+      {
+        "concept": "人工智能标签准确性",
+        "teachingPurpose": "把通用数据质量知识迁移到训练数据，使学习者理解类别标签错误也属于准确性问题。",
+        "visualElement": "猫实体与标签狗从左侧数据库到中央真值比对和右侧C行重复出现，形成样本事实、记录标签和错误确认链。"
+      },
+      {
+        "concept": "三步判题法",
+        "teachingPurpose": "提供可复用的解题策略：先确定评价对象，再识别缺失、规范、错误或延迟，最后映射质量维度。",
+        "visualElement": "底部横贯全图的流程从先找对象进入四类问题，再以四色连线落到完整性、规范有效一致、准确性和及时性，最终指向本题选C。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+          "decision": "rejected",
+          "reason": "深圳政府页面逐项给出六个数据质量维度，能直接命中C并排除A、B、D；页面只有文字定义，没有现实值到记录值的数据流、真值比对、异常复核或四选项可视化流程，不能独立承担图文教学。"
+        },
+        {
+          "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+          "decision": "rejected",
+          "reason": "英国政府框架提供准确性、有效性等定义和日期案例，适合建立专业边界；现成页面插图聚焦通用数据生命周期，没有把权威参照、异常筛查、真实极端值和训练标签错误放在同一张结构图中。"
+        },
+        {
+          "sourceUrl": "https://csrc.nist.gov/glossary/term/data_accuracy",
+          "decision": "rejected",
+          "reason": "NIST术语页以一句定义建立属性值与真值关系，是高质量术语证据；页面没有教学图、四维对照或错误确认流程，无法直接解释异常不等于错误和有效不等于准确。"
+        }
+      ],
+      "rejectionSummary": "已找到深圳政府直接定义、英国政府数据质量框架和NIST真值术语定义，三者足以形成可审计事实链，但没有单张现成课件同时覆盖真实世界到记录值、参照比对、格式范围与异常双通道、异常复核分叉、有效性边界、AI标签错误和四选项矩阵，因此依据权威定义重新组织为1600×1000横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q047/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q047/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:876f797426b960ba168c28fde25cfbc4396e34c90037d809cd275114357a8005",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q047-teaching.webp",
+    "publishedWebpSha256": "sha256:bfc43c954843d2789af824dc87866d712e27646ba12d77213a1e86a0a312b06d",
+    "instructionalSummary": "横版板书先把真实年龄24和猫样本经采集录入变成数据库中的240与狗标签，再由质量检测门输出到蓝色实心分叉点：绿色箭头进入参照/真值比对通道，橙色箭头进入格式/范围/异常规则通道。上通道中权威源、回访和人工金标各自以有起止的绿色连线汇入记录值与真值比对，并落到准确或确认错误；下通道把日期格式、范围和异常仪表汇入可疑、复核以及保留或修正。两个反例区分有效性、异常与准确性，右侧矩阵把A、B、C、D分别落到完整性、规范有效一致、准确性和及时性，底部三步流程最终指向C。源PNG和发布WebP均为1600×1000。"
+  },
+  "createdAt": "2026-07-15T16:18:00+08:00"
+}

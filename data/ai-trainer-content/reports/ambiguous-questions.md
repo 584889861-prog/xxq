@@ -130,6 +130,38 @@
 - 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
 - 三角色：author:pilot-q039-cache-hierarchy / reviewer:q039\_blind\_20260713 / adjudicator:q039\_20260714
 
+## 第 40 题
+
+- 题目：在微机系统中（ ）的存储容量最大。
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q040-capacity-scale-fix-20260715 / reviewer:q040-strict-blind / adjudicator:root/q040-adjudicator
+
+## 第 43 题
+
+- 题目：计算机科学的奠基人是（ ）。
+- 原题记录答案：B
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q043-computer-science-founders-audit-20260715 / reviewer:q043-strict-blind / adjudicator:root/q043-adjudicator
+
+## 第 45 题
+
+- 题目：计算机中存储数据的最小单位（ ）。
+- 原题记录答案：B
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q045-storage-unit-addressability-audit-20260715 / reviewer:q045-strict-blind / adjudicator:root/q045-adjudicator
+
+## 第 51 题
+
+- 题目：人工智能产品设计和需求定义有了新的趋势和变化，以下选项不属于新趋势或者变化 （ ）。
+- 原题记录答案：C
+- 计分状态：暂不计分
+- 原因：现有证据与独立复核未形成唯一答案，等待进一步核验。
+- 三角色：author:q051-ai-product-requirements-20260715 / reviewer:q051-strict-blind / adjudicator:q051-time-baseline-20260715
+
 ## 第 98 题
 
 - 题目：由条件概率表示的模型称为（ ）。

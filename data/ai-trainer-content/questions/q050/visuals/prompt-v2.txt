@@ -1,0 +1,10 @@
+Use case: precise-object-edit
+Asset type: 人工智能训练师题库第50题横版板书教学图返修
+Input images: Image 1: edit target, the current 1600×1000 Chinese educational board
+Primary request: 精确修复且只修复两处坐标轴，使两处都明确采用图像坐标系：原点在各自小坐标图的左上角，x 轴从原点水平向右增大，y 轴从原点垂直向下增大。
+Edit 1: 左下角独立坐标轴。把原点移到该小坐标图左上，原点旁清楚写“(0,0)”，从原点向右画带箭头的 x 轴并在右端写“x”，从原点向下画带箭头的 y 轴并在下端写“y”。不要保留任何向上的 y 箭头。
+Edit 2: C 行“关键点坐标 + 可见性”卡片内的小坐标轴。原点位于该小坐标图左上并写“(0,0)”，x 轴向右、y 轴向下。把红色关键点放在原点右下方，标注“(xi, yi)”与“vi”；从关键点向上到 x 轴画竖直虚线、向左到 y 轴画水平虚线，使 x 与 y 的读数对应关系一眼明确。不要保留向上的 y 箭头，也不要让虚线、点、坐标文字、卡片标题互相遮挡。
+Composition/framing: 严格保留原图1600×1000横版16:10的全部布局、分区、边距和构图。
+Style/medium: 与原图完全一致的暖白纸张、深蓝/青绿/橙/红色马克笔手绘科学教育信息图。
+Constraints: change only the two coordinate-axis diagrams described above; preserve every other pixel-level visual element as faithfully as possible. Keep all other Chinese and English text verbatim, correctly formed, legible, and in the same position; keep the title, answer D stamp, A/B/C/D rows, street scenes, boxes, edge map, skeleton, models, NLP tokens, matrices, arrows, bottom formulas, border notes, colors, line weights, and all spacing unchanged. Preserve the lower bounding-box rectangle example next to the standalone axis unchanged. No new text. No deleted text. No character deformation. No watermark.
+Avoid: 不要重绘全图；不要改写任何非坐标轴文字；不要移动任何非坐标轴元素；不要改变颜色、人物、汽车、道路、模型图、token、表格、答案章或底部口诀；不要产生乱码、错别字、重复字、缺字、重影或裁切；不要让关键点示例与图像坐标方向产生歧义。

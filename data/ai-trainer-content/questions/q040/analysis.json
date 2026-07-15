@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 40,
+  "inputContentHash": "sha256:e4897e694bdcb3b03108b68629a77404aefa1be2bb09b5192e9df84d6cd07f08",
+  "authorAgent": "author:q040-capacity-scale-fix-20260715",
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "存储体系与容量比较",
+    "secondaryChapter": "计算机组成原理",
+    "difficulty": "中等",
+    "tags": [
+      "存储容量",
+      "主存与外存",
+      "配置边界",
+      "介质与设备",
+      "疑义题"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "C",
+    "proposedAnswer": null,
+    "gradingAnswer": null,
+    "status": "ambiguous",
+    "reason": "历史答案 C 可以解释为传统计算机基础教材的常见命题意图：清华大学出版社样章把内存描述为容量较小、速度较快，把外存描述为容量较大，并在其时代口径下列出硬盘为几百 MB、几十 GB 到几百 GB、普通光盘约 650 MB；Lenovo P320 SFF 的具体平台规格也给出最高 64 GB 内存和 1/2/4 TB HDD 选件。但当前题干没有给出微机型号、年代、实际安装容量、比较单块设备还是整机总容量，也没有说明比较典型值、支持上限还是已装配置。Lenovo P900 同一平台规格同时列出 1024 GB 内存能力与 300/450/600 GB 单块 SAS HDD 选件，证明内存和硬盘的容量范围会重叠，类别名称本身不能形成永久排序；这里仅用规格范围反驳普遍命题，不声称 1024 GB 内存与 300 GB HDD 必然构成某个已售 SKU。更关键的是，D 项原文是“关盘”，它不是可识别的标准存储设备名称；字形上存在“光盘”的转录疑点，但当前500题来源链没有可核验的官方原题文件，不能静默改字。即使假设 D 原意为光盘，ECMA-421 也显示 CD、DVD、BD 的容量从约 700 MB 延伸到 200 GB，仍须限定介质类型和层数。故本题暂停计分，历史 C 仅保留审计，不实施答案纠错。可唯一计分改写为：“在一台明确配置为 8 GB RAM、1.44 MB 3.5英寸软盘、500 GB机械硬盘和700 MB CD的微机中，哪项容量最大？”唯一答案为 C。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "C",
+      "newAnswer": null,
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "先区分主存、外存、介质和驱动器，再把容量当作具体型号与配置的数值属性；审查题干是否给出足以形成唯一大小关系的年代、对象、单位和完整选项。",
+    "reasoningSteps": [
+      "先按不可变输入读取题面。A、B、C 分别写“内存、软盘、硬盘”，D 的原文确实是“关盘”。作者不能因为“关”和“光”字形相近就替换选项；在缺少官方原题页的情况下，只能登记转录疑点，不能把推测当事实。",
+      "明确比较量。存储容量是某个存储器、介质或设备能够容纳的数据量，必须落到实际 DIMM 总量、某张软盘、某块 HDD 或某种光盘的规格。类别名只说明技术和使用位置，不自带一个固定数字。",
+      "还原传统教材意图。清华大学出版社样章把内部存储器概括为容量较小、速度较快，把外存概括为容量较大，并在物理第14页写出早期和当时硬盘容量以及650MB光盘。Lenovo P320 SFF 又提供一个可量化平台例子：内存上限64GB，3.5英寸HDD选件为1TB、2TB或4TB。因此在这类明确年代和配置下，C确实最大。",
+      "检查能否把上述例子推广成普遍规律。Lenovo P900 官方规格列出1024GB LRDIMM内存能力，同时列出300GB、450GB、600GB的2.5英寸SAS HDD选件。它说明内存和单盘容量范围能够交叠；题干若不指定实际配置，就不能从“内存”或“硬盘”的名称推出绝对大小。",
+      "审查假设中的D项。若D原意真是“光盘”，还要区分CD、DVD和BD。ECMA-421表1给出CD-ROM 640/700MB、DVD-ROM 4.7/8.5GB以及最高到200GB的可记录BD；“光盘”同样不是固定容量。若D不是光盘，则当前文字无法完成有效的同类比较。",
+      "区分介质与设备。软盘和光盘通常指可移除介质，软驱和光驱才是读写设备；“硬盘”日常用语常把盘片、磁头、控制器和驱动器整体都包含进来。题目把这些俗称并列时，还应明确比较单张介质、单块驱动器还是整机所有设备容量之和。",
+      "因此本题不能以C继续普通计分，也不能改判为A或把D改成光盘。状态应为ambiguous，proposedAnswer与gradingAnswer均为空，correction.required保持false；历史答案C作为教材意图和审计记录保留。",
+      "唯一化时直接给数值和对象，例如8GB RAM、1.44MB 3.5英寸软盘、500GB机械硬盘、700MB CD，并要求统一单位比较。此时不依赖时代常识即可确定C。"
+    ],
+    "terminology": [
+      {
+        "term": "存储容量",
+        "definition": "存储容量是某个存储器、介质或设备可容纳数据的数量，通常用B、KB、MB、GB、TB等单位表示。",
+        "mechanism": "内存容量由已安装模块、芯片组织和平台寻址能力共同限制；磁盘或光盘容量由介质几何、记录密度、层数、格式及控制器等决定。比较时需把各项换算到同一单位。",
+        "boundary": "容量不等于存取速度、带宽或寿命，也不是“内存”“硬盘”这些类别的固定常数；标称容量、操作系统可见容量和可用容量还可能不同。",
+        "relatedConcepts": [
+          "字节",
+          "GB与TB",
+          "标称容量",
+          "可用容量"
+        ]
+      },
+      {
+        "term": "内存与主存",
+        "definition": "主存是CPU执行程序时直接寻址和使用的主要工作存储层，现代微机通常以DRAM DIMM承担；日常说“内存容量”多指已安装RAM总量。",
+        "mechanism": "程序和数据从外存装入RAM，CPU经缓存和内存控制器读取或写回；DIMM数量、单条容量、通道和平台支持上限共同决定已装容量。",
+        "boundary": "严格教材中的内部存储器还可能包括ROM，而商品配置中的“内存”通常只报RAM；支持上限不等于实际已安装容量，且RAM通常断电丢失内容。",
+        "relatedConcepts": [
+          "RAM",
+          "DIMM",
+          "ROM",
+          "内存控制器"
+        ]
+      },
+      {
+        "term": "外存与辅助存储器",
+        "definition": "外存或辅助存储器用于长期保存暂不由CPU直接处理的程序和数据，常见实现包括HDD、SSD和光学介质。",
+        "mechanism": "处理器通过I/O和文件系统访问外存，需要执行的数据通常先装入内存；外存以较低单位成本提供较大持久容量。",
+        "boundary": "“外存通常容量更大”是存储层次的工程趋势，不是对任意两件具体设备的数学保证；整机还可能没有软驱、光驱或机械硬盘。",
+        "relatedConcepts": [
+          "辅助存储",
+          "文件系统",
+          "持久化",
+          "I/O"
+        ]
+      },
+      {
+        "term": "易失性与非易失性",
+        "definition": "易失性表示断电后存储内容不能保持，非易失性表示在正常条件下断电仍可保存内容。",
+        "mechanism": "常规DRAM依赖持续供电和刷新维持电荷状态；磁盘、软盘和光盘通过磁化或物理/光学记录状态保留数据。",
+        "boundary": "易失性描述断电保持能力，不直接决定容量大小；也存在持久内存等跨越传统边界的技术，不能用“内存必易失”覆盖所有存储级内存。",
+        "relatedConcepts": [
+          "DRAM刷新",
+          "持久化",
+          "磁记录",
+          "光学记录"
+        ]
+      },
+      {
+        "term": "硬盘驱动器（HDD）",
+        "definition": "HDD是利用旋转刚性盘片、磁头和控制电子设备读写磁记录数据的非易失块存储设备。",
+        "mechanism": "盘片表面组织为可寻址扇区，磁头随执行机构定位并读写；盘片数、面密度、格式和保留区域共同影响标称与可用容量。",
+        "boundary": "HDD不等于SSD；单块HDD容量、可安装块数和阵列总容量也不同。题目只写“硬盘”时，不能自动选择某个时代的典型容量。",
+        "relatedConcepts": [
+          "盘片",
+          "磁头",
+          "扇区",
+          "机械硬盘"
+        ]
+      },
+      {
+        "term": "软盘",
+        "definition": "软盘是把柔性磁性盘片封装在保护壳中的可移除存储介质，需要软盘驱动器读写。",
+        "mechanism": "数据记录在磁道和扇区中；常见3.5英寸高密度软盘的格式化容量为1.44MB，因此在传统个人电脑配置中远小于内存和硬盘。",
+        "boundary": "1.44MB只是一种常见格式，不能代表所有历史软盘；软盘是介质，软驱是设备。它已退出现代微机的常规配置。",
+        "relatedConcepts": [
+          "软盘驱动器",
+          "磁道",
+          "扇区",
+          "可移除介质"
+        ]
+      },
+      {
+        "term": "光盘与光盘驱动器",
+        "definition": "光盘是以激光读取或记录数据的可移除介质，光驱是承载、旋转并读写该介质的设备。",
+        "mechanism": "CD、DVD和BD使用不同结构、记录密度和层数；ECMA-421列出的典型容量从CD的640/700MB延伸到多层或双面BD的200GB。",
+        "boundary": "本题D原文不是“光盘”，只能把光盘作为待核实假设讲解；即使确认是光盘，也必须指定CD、DVD、BD、层数和记录方式后才能比较。",
+        "relatedConcepts": [
+          "CD-ROM",
+          "DVD-ROM",
+          "Blu-ray Disc",
+          "光驱"
+        ]
+      },
+      {
+        "term": "平台上限、选件与已装配置",
+        "definition": "平台上限是主板和处理器支持的最大能力，选件是厂商允许选择的部件规格，已装配置才是某台实际机器当前拥有的容量。",
+        "mechanism": "同一平台可通过不同DIMM数量和不同磁盘型号形成多种组合；厂商PSREF通常分别列出内存上限和存储选件范围。",
+        "boundary": "把最大内存与最小硬盘并列只能证明两个类别的容量范围存在重叠，不能据此声称它们必然同时出现在某个销售SKU；判断具体机器仍需读取其真实配置。",
+        "relatedConcepts": [
+          "PSREF",
+          "SKU",
+          "可扩展性",
+          "已安装容量"
+        ]
+      },
+      {
+        "term": "介质与驱动器",
+        "definition": "介质是承载记录状态的物体，驱动器是定位、读写、控制并向计算机提供接口的设备。",
+        "mechanism": "软盘片由软驱读写，CD/DVD/BD由光驱读写；HDD则把盘片、磁头、执行机构和控制器封装成一体化设备。",
+        "boundary": "日常语言会把介质名和设备名混用，但容量比较必须说明是一张介质、一块驱动器、一个卷还是整机所有盘的总和。",
+        "relatedConcepts": [
+          "存储介质",
+          "块设备",
+          "驱动器",
+          "存储卷"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "partially-correct",
+        "reason": "在传统入门教材和P320这类配置中，内存通常小于硬盘，因此A不是历史命题意图；但P900平台的1024GB内存能力与300至600GB单盘选件说明容量范围会交叠。若某台机器实际安装的RAM大于其单块HDD，A可能成为数值最大项，所以不能无条件排除。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "incorrect",
+        "reason": "按传统3.5英寸1.44MB软盘语境，B远小于以GB或TB计的内存和硬盘，且软盘已淘汰；它可以稳定解释为干扰项。但软盘仍应说明具体格式，不能把1.44MB扩写为所有历史软盘的固定容量。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "partially-correct",
+        "reason": "C符合传统教材与P320具体平台的常见排序，也是历史答案的合理命题意图；然而HDD容量由具体型号和块数决定，P900规格已显示内存上限可以大于某些单盘选件。题干没有配置条件，C不能作为普遍唯一答案。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "not-applicable",
+        "reason": "D的不可变原文是“关盘”，不是可识别的标准存储设备名称，无法执行容量比较。它可能是“光盘”的转录疑点，但没有官方原题文件就不能改字；即使假设为光盘，CD、DVD、BD容量跨度也要求继续限定介质类型。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "存储层次中的容量、速度与单位成本权衡",
+      "RAM的易失性和程序装入过程",
+      "HDD磁记录结构与块设备边界",
+      "软盘介质与软盘驱动器的区别",
+      "CD、DVD、BD的容量和层数差异",
+      "支持上限、选件范围与实际配置的区别",
+      "介质、驱动器、卷和整机总容量的统计口径",
+      "疑似转录错误的不可变题面审计"
+    ],
+    "commonPitfalls": [
+      "背诵“内存小、硬盘大”后把工程上的通常趋势当成所有型号和时代都成立的数学定律。",
+      "看到D像错别字就静默改成“光盘”，导致解析使用了题库中并不存在的选项。",
+      "把P900的最大内存和最小HDD选件写成一个已确认销售配置；这些数据只证明范围重叠，实际SKU仍需另查。",
+      "把软盘和软驱、光盘和光驱混为同一对象，或把单张介质容量与整机多盘总容量直接比较。",
+      "把机械硬盘、固态硬盘和所有非易失存储都简称为硬盘，从而引入题目没有给出的设备。",
+      "忽略CD、DVD、BD及层数差异，把“光盘”写成固定650MB；这只符合特定传统CD语境。",
+      "只比较MB、GB、TB字样的大小而不先统一单位，也不区分厂商标称十进制和系统显示口径。"
+    ],
+    "memoryAid": "记住“四先一禁”：先读原字、先定对象、先查配置、先统一单位；禁止替题目补字。只有给出具体容量后，才能选最大。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q040-evidence-01",
+      "sourceId": "tsinghua-computer-basics-second-edition-storage",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "计算机硬件系统的组成—存储器"
+      },
+      "excerpt": "对于 RAM，也称可读写存储器，它是暂时存储信息的地方，在计算机加电运行时存储信息，当电源切断后，RAM中所存放的信息将全部消失。",
+      "excerptSha256": "sha256:84e95108fdda8a47f245ae02e6ad64eebf9795df0d2fce6c2100b316e39d1d21",
+      "sourceArtifactSha256": "sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/tsinghua-computer-basics-storage.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "出版社教材用于说明常规RAM的工作区与易失性；不把该描述扩大为所有采用持久内存技术的系统，也不把易失性误当成容量大小。",
+      "supportsClaims": [
+        "传统微机语境中的内存通常指运行时RAM工作区。",
+        "常规RAM断电后内容丢失，和硬盘、软盘、光盘的持久记录属性不同。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-02",
+      "sourceId": "tsinghua-computer-basics-second-edition-storage",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 13,
+        "sectionTitle": "计算机硬件系统的组成—内部存储器与外存"
+      },
+      "excerpt": "与外部存储器相比，内部存储器的存储容量较小，但内部存储器的存储速度快。外存又叫辅助存储器，具有相当大的存储容量，是永久存储信息的地方。",
+      "excerptSha256": "sha256:1e029bb8f9c205bf554a4aa8189e45bb70d7e81b6b8594ed5c47f58a2393ffc9",
+      "sourceArtifactSha256": "sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/tsinghua-computer-basics-storage.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "该段是存储层次的一般教学概括，说明速度、容量和持久性的通常权衡；不将“较小、较大”解释为每台设备都满足的绝对序关系。",
+      "supportsClaims": [
+        "历史答案C来自‘主存较小、外存较大’的传统教材框架。",
+        "容量、速度和持久性是不同维度，不能相互替代。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-03",
+      "sourceId": "tsinghua-computer-basics-second-edition-storage",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 14,
+        "sectionTitle": "微型计算机的外存储设备—硬盘与光盘"
+      },
+      "excerpt": "早期硬盘的存储容量有几百MB、几十GB的，而现在的硬盘存储容量一般是几百GB。一张光盘的容量一般为650MB。",
+      "excerptSha256": "sha256:f12ba4c569b339f5e2251c2d33f9239979c1b8099298086e52194d9f4aea1ba9",
+      "sourceArtifactSha256": "sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/tsinghua-computer-basics-storage.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "“现在”和650MB光盘属于该教材成书语境的典型值，不能替代当前厂商规格；本条用于解释命题意图和时代边界，不证明D原文就是光盘。",
+      "supportsClaims": [
+        "传统教材会把硬盘容量写成远高于普通650MB光盘的量级。",
+        "硬盘的典型容量随时代从MB、GB继续变化，类别没有固定数值。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-04",
+      "sourceId": "lenovo-thinkstation-p320-sff-psref-2017",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P320_SFF/ThinkStation_P320_SFF_Spec.PDF",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Memory type/capacity"
+      },
+      "excerpt": "Memory type/capacity Up to 64GB ECC/non-ECC (4 x 16GB), DDR4-2400.",
+      "excerptSha256": "sha256:af5d352446e29d5a0adde7c6dce94a1ff421deea5011d09ec549d2db17b1f8c1",
+      "sourceArtifactSha256": "sha256:1635a897443295b5bd9d3f7b8a9f53cd919d1f0ab8fc3ded0141ce878d6b83bd",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/lenovo-thinkstation-p320-sff-spec.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "64GB是P320 SFF平台支持上限，不是每台机器的已装容量；本条须与同页HDD选件一起用于具体平台示例。",
+      "supportsClaims": [
+        "P320 SFF这一明确平台的内存能力上限为64GB。",
+        "真实比较应绑定到平台规格，而不是只看类别名称。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-05",
+      "sourceId": "lenovo-thinkstation-p320-sff-psref-2017",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P320_SFF/ThinkStation_P320_SFF_Spec.PDF",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Supporting disk drives"
+      },
+      "excerpt": "3.5\" SATA HDD (7.2K 6Gbs) 1TB/2TB/4TB/1TB hybrid/2TB hybrid",
+      "excerptSha256": "sha256:afc699bebb0c27a42683393a05e0babf1110a50c045374654caf9928942be05f",
+      "sourceArtifactSha256": "sha256:1635a897443295b5bd9d3f7b8a9f53cd919d1f0ab8fc3ded0141ce878d6b83bd",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/lenovo-thinkstation-p320-sff-spec.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "只把1TB、2TB、4TB当作该平台支持的3.5英寸SATA HDD选件；不把混合盘或同页SSD容量并入机械硬盘，也不声称全部选件同时安装。",
+      "supportsClaims": [
+        "P320 SFF的HDD选件明显大于其64GB内存上限。",
+        "在这类明确配置边界下，传统答案C可以成立。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-06",
+      "sourceId": "lenovo-thinkstation-p900-psref-2016",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P900/ThinkStation_P900_Spec.PDF",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Memory capacity"
+      },
+      "excerpt": "Memory capacity 1024GB(LRDIMM)/512GB (RDIMM), 2nd CPU is needed",
+      "excerptSha256": "sha256:45c3270017eb6497c8852d835615c1ea0fa745c2e6e78c980f850daef0657ca1",
+      "sourceArtifactSha256": "sha256:0d14e94ea03145670b2fda0b8e02bf50ccf6b4f6fc72e17be42ebc8da51ed073",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/lenovo-thinkstation-p900-spec.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "1024GB是双处理器并使用LRDIMM时的平台上限，不等于所有P900的已装内存；仅用于展示内存容量范围可达到TB级。",
+      "supportsClaims": [
+        "P900平台的内存能力可达到1024GB。",
+        "内存不能被概括为永远小于任何单块硬盘。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-07",
+      "sourceId": "lenovo-thinkstation-p900-psref-2016",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P900/ThinkStation_P900_Spec.PDF",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Supporting storage list"
+      },
+      "excerpt": "2.5\" SAS (15K 12Gbs HDD) 300GB/450GB/600GB",
+      "excerptSha256": "sha256:c03b5bebb928e0adb303fe699b1bd2f3d47867f7e74b284b1b3dcc75a04e2a58",
+      "sourceArtifactSha256": "sha256:0d14e94ea03145670b2fda0b8e02bf50ccf6b4f6fc72e17be42ebc8da51ed073",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/lenovo-thinkstation-p900-spec.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "300GB至600GB是该平台支持的单块2.5英寸SAS HDD选件，不代表整机所有盘的总容量；不与1024GB上限拼成未经核验的销售SKU。",
+      "supportsClaims": [
+        "P900平台存在小于其内存能力上限的单块HDD选件。",
+        "类别容量范围重叠，题干必须给实际配置才能形成排序。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-08",
+      "sourceId": "ecma-421-optical-disk-2022",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 11,
+        "sectionTitle": "Table 1 — Types and quality indicators of typical optical disks"
+      },
+      "excerpt": "CD CD-ROM Read only 1 640 MB / 700 MB",
+      "excerptSha256": "sha256:0ffd7b066f59aff29c6f2f9209d02a765efb70fde8b82dbc9c3cdcee5747e67c",
+      "sourceArtifactSha256": "sha256:9eb3aede2b6842d14b7cfbc66b250b7c771e9ce6724c9dddd000c31a7c0aa4b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/ecma-421-optical-disk.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "表中640/700MB只对应单层只读CD；本条不能证明D原文是光盘，也不能代表DVD或BD容量。",
+      "supportsClaims": [
+        "传统700MB示例可以绑定到具体CD-ROM类型。",
+        "若题目想考普通CD，必须明写CD而不是不完整的‘关盘’。"
+      ]
+    },
+    {
+      "evidenceId": "q040-evidence-09",
+      "sourceId": "ecma-421-optical-disk-2022",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 11,
+        "sectionTitle": "Table 1 — BD recordable disk"
+      },
+      "excerpt": "BD recordable disk Write once 1 2 3 4 3, both sides 25 Gbytes 50 Gbytes 100 Gbytes 128 Gbytes 200 Gbytes",
+      "excerptSha256": "sha256:c6359196d42a364f0dd307d8027fa5dac6af743f900fe1061b8e7dacf3827260",
+      "sourceArtifactSha256": "sha256:9eb3aede2b6842d14b7cfbc66b250b7c771e9ce6724c9dddd000c31a7c0aa4b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/ecma-421-optical-disk.pdf",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "usageBoundary": "25GB至200GB对应表中的不同BD层数或双面结构，不是每张BD都具备200GB，也不与CD、DVD混成单一固定值。",
+      "supportsClaims": [
+        "光学介质的容量会随类型、层数和单双面结构显著变化。",
+        "即使D原意是光盘，未限定介质类型仍不足以给出固定容量。"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "存储层次与装入路径",
+        "teachingPurpose": "区分CPU工作时使用的内存和用于长期保存的外存，并把易失性与容量大小拆成两个维度。",
+        "visualElement": "CPU、DIMM内存条、HDD、软驱、光驱和可移除介质组成的实体层次，配有装入与写回双向箭头。"
+      },
+      {
+        "concept": "容量比较的前置条件",
+        "teachingPurpose": "训练学习者在比较前先核对原字、时代、型号、实际容量和单位，避免从类别名称直接猜答案。",
+        "visualElement": "读题面原字、锁定时代与型号、读取实际容量、统一单位后比较的四步箭头流程。"
+      },
+      {
+        "concept": "传统配置中的C项意图",
+        "teachingPurpose": "用明确数值而不是口号展示为什么传统教材场景通常选择硬盘，同时限制结论只对该示例成立。",
+        "visualElement": "64GB内存、1.44MB软盘、假设700MB CD和1TB（1,000GB）HDD的等宽数值卡，配合统一单位、不等式排序和绿色C项结论；不使用定量坐标轴或按长度编码容量。"
+      },
+      {
+        "concept": "平台与选件导致的范围重叠",
+        "teachingPurpose": "说明内存上限、HDD选件和不同光学介质的容量均随配置变化，类别没有永久排序。",
+        "visualElement": "1024GB DIMM组合、300GB/500GB/4TB不同HDD以及CD到BD的实体与橙色分叉关系。"
+      },
+      {
+        "concept": "题面D项转录疑点",
+        "teachingPurpose": "保持不可变原文并把无法识别、疑似光盘和无原题不可改三个审计状态可视化。",
+        "visualElement": "红色断裂框中的‘D 关盘’、问号光盘实体及‘疑似光盘？无原题不可改’箭头。"
+      },
+      {
+        "concept": "介质与驱动器边界",
+        "teachingPurpose": "防止把软盘、光盘等介质与软驱、光驱等设备混为一谈，并说明HDD是一体化设备。",
+        "visualElement": "软盘片到软驱、光盘片到光驱，以及盘片加磁头加控制器组成HDD设备的关系图。"
+      },
+      {
+        "concept": "疑义题决策与唯一化",
+        "teachingPurpose": "把有完整配置时按数值作答、缺配置或选项损坏时暂停判分的规则形成可执行判断。",
+        "visualElement": "配置与选项是否完整的条件菱形、是/否分支，以及给出8GB、1.44MB、500GB和700MB后的唯一化示例。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+          "decision": "rejected",
+          "reason": "出版社样章物理第13至14页可直接支撑内外存、易失性和带年代的典型容量，但页面是纵向密集文字，不能同时展示P320/P900配置反例、D项原文审计、介质—驱动器关系和条件决策流程。"
+        },
+        {
+          "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P320_SFF/ThinkStation_P320_SFF_Spec.PDF",
+          "decision": "rejected",
+          "reason": "P320单页规格适合作为传统配置数值证据，但整页包含处理器、接口和认证等大量无关表格，没有四选项同尺度容量条或题面疑义教学结构。"
+        },
+        {
+          "sourceUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P900/ThinkStation_P900_Spec.PDF",
+          "decision": "rejected",
+          "reason": "P900单页能证明内存与单盘选件范围重叠，但数据分散在两个英文表格，直接裁剪容易被误读为一个既定SKU，也无法解释软盘、光盘和原文‘关盘’。"
+        },
+        {
+          "sourceUrl": "https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf",
+          "decision": "rejected",
+          "reason": "ECMA表1准确展示CD、DVD、BD容量跨度，但只覆盖光学介质，没有内存、HDD、软盘、配置条件和介质—驱动器边界，不能单图完成本题。"
+        }
+      ],
+      "rejectionSummary": "已找到可复核教材、厂商规格和国际标准，但没有一张授权清晰的现成图能够同时表达存储层次、传统配置、平台反例、四项区别、D项不可变原文、介质与驱动器关系以及疑义题决策。因此保留四份材料作为事实证据，并用ai-board-v1生成原创横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q040/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q040/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0f955dc3d8b749149dc97ea65c40a024c8fd1afa7d37eb3e6cbadffc0e3dda1f",
+      "requiredStructures": [
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q040-teaching.webp",
+    "publishedWebpSha256": "sha256:a105ccc7518fd191530a71d4f0ea201ba70d9c4148b84fac0468f4c6c79cbf54",
+    "instructionalSummary": "板书以CPU、DIMM和外存实体组成存储层次，用装入/写回箭头连接；四步流程要求先读原字、锁定时代与型号、读取实际容量并统一单位。中部用四张等宽数值卡与‘统一单位→1.44MB<700MB<64GB<1,000GB→本组最大C’流程解释传统给定配置为何选C，明确不以条长或刻度表达容量；右侧以1024GB内存能力、300GB至4TB HDD选件及700MB至200GB光学介质展示配置与介质类型会改变排序。底部逐项区分A内存、B软盘、C硬盘和原文D关盘，并以红色断裂框保留转录疑点；介质—驱动器关系图和条件菱形最终落到‘信息完整才按数值比较，否则暂停判分’。源PNG与发布WebP均为1600×1000，已逐字目视复核D保持‘关盘’、配置边界、容量数值、箭头关系、无定量轴、无水印且无看板娘。"
+  },
+  "createdAt": "2026-07-15T11:55:03+08:00"
+}

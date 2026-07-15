@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 49,
+  "inputContentHash": "sha256:ccedd2d0d935354ea12efecb51c9806ddcc8afa3f3de54f5eb5a17c7fc46a28e",
+  "authorAgent": "author:q049-data-consistency-revision-v4-20260715",
+  "reviewerAgent": "reviewer:q049-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "D",
+  "authorAnswer": "D",
+  "reviewerAnswer": "D",
+  "finalAnswer": "D",
+  "gradingAnswer": "D",
+  "correction": {
+    "required": false,
+    "originalAnswer": "D",
+    "newAnswer": "D",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "数据一致性及其分析影响",
+    "secondaryChapter": "格式规范、逻辑约束、跨源对账与分析质量",
+    "difficulty": "中等",
+    "tags": [
+      "数据质量",
+      "一致性",
+      "格式规范",
+      "Schema",
+      "业务规则",
+      "跨字段校验",
+      "跨表对账",
+      "数据链接",
+      "聚合",
+      "统计偏差",
+      "模型输入"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查数据一致性的三个层次及其对分析的影响。先看单字段是否遵循统一格式，再看同一记录的字段关系是否满足业务约束，最后看同一实体跨表、跨系统是否不矛盾。A、B描述规范或格式一致，C描述相关数据之间可检验的逻辑关系；D错误地把‘对分析本身要求并不高’从及时性移接到一致性。日期格式、连接键或汇总明细不一致都会直接破坏分组、Join、聚合和模型输入，因此选D。",
+    "reasoningSteps": [
+      "第一步抓题干中的‘错误’。四个选项不是都在给同一层次的定义：A概括一致性的范围，B落在单字段格式，C落在多字段或跨记录的逻辑关系，D评价一致性对下游分析的重要程度。",
+      "第二步核对直接中文证据。深圳政府在线页面把一致性表述为数据遵循统一规范、数据集合保持统一格式，与A和B的基本语义一致，因此两项不是本题要找的错误。",
+      "第三步识别D的移接错误。同一深圳政府页面把‘对于数据分析本身要求并不高’写在及时性段落，并紧接时间过长会使结论失去借鉴意义；D把主语从及时性替换成一致性，改变了原定义对象。",
+      "第四步理解格式一致。日期统一为YYYY-MM-DD、手机号采用约定长度、类别代码来自同一代码表，都能减少同义异形和解析失败；格式一致表示表达方式遵守约定，不自动保证事实值准确。",
+      "第五步理解记录内部逻辑。订单的数量乘单价应等于金额、出生日期应早于入职日期、开始时间应不晚于结束时间，都是在当前业务语义下可执行的跨字段约束。违反约束会形成同一记录内部矛盾。",
+      "第六步审查C中的‘固定’。专业上更严谨的说法是‘预先定义、版本化、可检验的逻辑约束’，不是所有数据天生存在永恒不变的关系。业务规则可以演进，但在指定规则版本和适用条件内，相关字段必须保持相容；按这种教材语境，C成立。",
+      "第七步扩展到跨表和跨系统。同一客户在主数据、订单和仓储系统中的标识、状态、日期与汇总结果不应互相冲突；主键、外键、主数据映射和对账规则共同维持这一层一致性。",
+      "第八步分析统计影响。日期格式混乱会把同一天拆成多个分组，单位或类别编码不一致会让频数、均值、趋势和分层指标发生偏差；总额与明细不相容则会直接造成聚合错算。",
+      "第九步分析数据链接影响。客户ID的空格、大小写、前导零或编码体系不一致会产生漏配；错误复用同一标识会产生误配或重复。英国政府框架明确列出不一致标准会造成链接问题。",
+      "第十步用国家统计机构交叉核验。英国国家统计局指出坏的数据链接可导致不准确统计和偏倚输出，输入数据质量也影响最终链接数据质量，并要求理解链接错误或偏差对后续分析的影响。",
+      "第十一步联系人工智能训练。若年龄、金额、标签层级或实体ID之间存在矛盾，清洗和特征工程可能生成错误分组、重复样本或污染特征；模型会学习这些系统性冲突，输出稳定不等于输入可信。",
+      "第十二步完成答案审计。A、B由深圳政府一致性定义直接支持，C由英国政府记录内及跨数据集不矛盾的定义支持且需保留版本边界，D既与同页定义位置不符，又被统计链接影响证据反驳，因此原答案D成立，无需修正。"
+    ],
+    "terminology": [
+      {
+        "term": "数据一致性",
+        "definition": "数据一致性是数据在约定规范下表达协调，并且同一记录、同一实体或相关数据集的值不相互矛盾的程度。",
+        "mechanism": "通过Schema、格式标准、跨字段业务规则、主外键、主数据映射和跨源对账持续检查冲突，并记录规则版本与适用条件。",
+        "boundary": "一致不等于准确；多个系统可以一致地保存同一个错误值。一致性规则也不是永久不变，必须绑定业务语义、时间和版本。",
+        "relatedConcepts": [
+          "格式一致",
+          "逻辑一致",
+          "跨源一致",
+          "冲突检测",
+          "适用性"
+        ]
+      },
+      {
+        "term": "格式一致性",
+        "definition": "格式一致性是同类字段按照统一的数据类型、长度、编码、日期表示、单位或代码表表达。",
+        "mechanism": "在采集与入库处使用类型检查、正则表达式、枚举代码、单位转换和标准化函数，把可等价表达归一为约定形式。",
+        "boundary": "格式合法和统一只说明可解析、可比较，不说明内容真实；所有系统都写成同一个错误日期仍然格式一致但不准确。",
+        "relatedConcepts": [
+          "数据类型",
+          "编码",
+          "日期格式",
+          "单位标准化",
+          "代码表"
+        ]
+      },
+      {
+        "term": "Schema",
+        "definition": "Schema是对数据结构的形式化约定，包括字段名称、类型、可空性、长度、嵌套结构和部分约束。",
+        "mechanism": "数据在接口、消息、文件或数据库边界进入系统时先做Schema校验，失败记录被拒绝、隔离或进入修复队列。",
+        "boundary": "Schema通常擅长结构和局部约束，复杂跨记录或跨系统语义仍需业务规则、主数据和对账流程补充。",
+        "relatedConcepts": [
+          "字段定义",
+          "数据契约",
+          "校验",
+          "版本管理",
+          "兼容性"
+        ]
+      },
+      {
+        "term": "业务规则",
+        "definition": "业务规则是组织在特定场景下对数据关系、允许状态和计算方式作出的明确约束，例如数量乘单价等于金额。",
+        "mechanism": "将规则写成可执行表达式，指定适用对象、例外、严重级别、生效时间和版本，再对记录或批次执行检查。",
+        "boundary": "业务规则会随政策、产品和流程变化；所谓固定关系应理解为当前版本内确定，而不是脱离时间和场景永远不变。",
+        "relatedConcepts": [
+          "约束",
+          "规则引擎",
+          "例外管理",
+          "生效时间",
+          "版本"
+        ]
+      },
+      {
+        "term": "跨字段一致性",
+        "definition": "跨字段一致性是同一记录中多个相关字段满足语义、算术、时间先后或状态转换关系。",
+        "mechanism": "用比较、计算、条件蕴含和状态机规则检查字段组合，例如开始时间不晚于结束时间、明细金额之和等于总额。",
+        "boundary": "只有具有关联语义的字段才需要指定关系；缺少适用条件时，强行套用规则会产生误报。",
+        "relatedConcepts": [
+          "算术约束",
+          "时间约束",
+          "状态机",
+          "组合校验",
+          "误报"
+        ]
+      },
+      {
+        "term": "参照完整性",
+        "definition": "参照完整性是引用字段必须指向允许存在的目标记录，使表间关系不出现孤儿引用。",
+        "mechanism": "数据库通过主键、外键和删除更新策略约束引用；数据湖或消息链路则通过批量核对和延迟容忍窗口实现类似检查。",
+        "boundary": "外键存在只能证明引用对象存在，不能证明关联对象选对，也不能覆盖跨系统语义冲突。",
+        "relatedConcepts": [
+          "主键",
+          "外键",
+          "孤儿记录",
+          "级联操作",
+          "实体关系"
+        ]
+      },
+      {
+        "term": "跨源一致性",
+        "definition": "跨源一致性是同一实体或同一业务事实在不同表、系统、时间切片和交换数据中保持可解释且不矛盾。",
+        "mechanism": "先统一身份键和语义定义，再比较属性、状态、时间戳和汇总结果，对冲突执行隔离、溯源、核验和回写。",
+        "boundary": "实时系统之间可能存在允许的同步延迟；不能见到暂时差异就立即判错，必须结合更新频率和一致性窗口。",
+        "relatedConcepts": [
+          "主数据",
+          "数据同步",
+          "一致性窗口",
+          "跨系统对账",
+          "数据血缘"
+        ]
+      },
+      {
+        "term": "数据对账",
+        "definition": "数据对账是按约定键、时间范围和计算口径比较两个或多个来源的记录数量、状态、明细和汇总，定位差异。",
+        "mechanism": "依次执行键标准化、记录匹配、字段比较、汇总平衡和差异分类，再把问题交给来源系统或责任人核验修复。",
+        "boundary": "对账结果依赖匹配键、时间窗口和口径；未匹配不一定是错误，也可能是延迟、合法缺失或业务范围不同。",
+        "relatedConcepts": [
+          "匹配键",
+          "余额平衡",
+          "差异清单",
+          "核验",
+          "回写"
+        ]
+      },
+      {
+        "term": "数据链接与Join",
+        "definition": "数据链接或Join是依据一个或多个标识、属性或概率匹配规则，把属于同一实体或事件的记录组合起来。",
+        "mechanism": "先规范化键值，再执行精确或概率匹配，并用精确率、召回率、未匹配率和重复率评估链接质量。",
+        "boundary": "匹配数量多不等于链接正确；一致的键规则能减少问题，但缺失值、错误标识和同名实体仍会造成误配或漏配。",
+        "relatedConcepts": [
+          "实体解析",
+          "精确匹配",
+          "概率匹配",
+          "误配",
+          "漏配"
+        ]
+      },
+      {
+        "term": "聚合一致性",
+        "definition": "聚合一致性是明细数据按既定范围、单位和口径汇总后，与总计或其他层级统计相容。",
+        "mechanism": "统一维度编码、单位、去重规则和时间窗口，再比较明细求和、分组统计与已发布总量，定位口径或计算差异。",
+        "boundary": "总计相等不能证明每条明细都正确，正负错误可能相互抵消；不同统计口径之间也不能直接强求数值相等。",
+        "relatedConcepts": [
+          "明细",
+          "总计",
+          "分组",
+          "统计口径",
+          "差额"
+        ]
+      },
+      {
+        "term": "适合用途",
+        "definition": "适合用途是数据质量达到当前业务、统计或模型任务所需的可靠程度，而不是追求脱离场景的绝对完美。",
+        "mechanism": "依据决策影响、错误成本、法规要求和可修复性，为关键字段和质量维度设定阈值、告警及阻断策略。",
+        "boundary": "低风险探索与高风险决策的门槛可以不同，但‘按用途设定’不等于可以忽略一致性；必须显式评估风险并披露限制。",
+        "relatedConcepts": [
+          "质量阈值",
+          "风险评估",
+          "关键数据项",
+          "阻断策略",
+          "限制披露"
+        ]
+      },
+      {
+        "term": "训练数据一致性",
+        "definition": "训练数据一致性是样本、标签、属性、实体标识和派生特征遵循同一规范，并满足任务定义中的关系约束。",
+        "mechanism": "在数据集构建前统一标签体系和Schema，检测重复实体、标签冲突、派生字段矛盾及跨批次编码漂移，问题样本进入复核。",
+        "boundary": "一致的标注可能共同偏离事实，因此还需准确性、代表性和偏差评估；一致性高不能单独证明模型安全或有效。",
+        "relatedConcepts": [
+          "标签体系",
+          "特征工程",
+          "重复样本",
+          "编码漂移",
+          "模型偏差"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "A把一致性概括为规范与逻辑两个方面，符合本题教材口径。规范覆盖表达形式、类型和代码，逻辑覆盖相关字段、记录或来源之间不矛盾。更细的质量框架可能把格式单列为有效性或规范性，但这不使A在本题语境中变成错误。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "B描述格式规范，是一致性的基础层。深圳政府页面直接把遵循统一规范、保持统一格式归入一致性。应同时记住：特定格式由Schema或业务标准规定，格式一致不等于数据事实准确。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "C描述多项相关数据之间的逻辑约束。英国政府框架用母亲出生日期早于孩子、同一人跨数据集出生日期相同来说明记录内与跨数据集一致性。‘固定’宜理解为当前规则版本下预先定义、可检验，而非所有关系永远不变；按此专业边界，C成立。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "D把一致性说成对数据分析要求不高，错误。该措辞在深圳政府页面原本属于及时性段落；一致性直接决定分组、链接、聚合和特征能否按同一语义处理。ONS明确指出坏链接会造成不准确统计和偏倚输出，故D是唯一错误项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "数据质量六维模型及框架差异",
+      "Schema与数据契约",
+      "格式标准化和代码表",
+      "跨字段业务规则",
+      "时间先后和状态转换约束",
+      "主键、外键与参照完整性",
+      "主数据管理与实体标识",
+      "跨系统同步和一致性窗口",
+      "数据对账与差异修复",
+      "Join误配、漏配与重复",
+      "聚合口径与明细总计平衡",
+      "训练数据特征和标签一致性"
+    ],
+    "commonPitfalls": [
+      "把一致性等同准确性。多个来源写着相同错误值时一致性很高，仍然不准确。",
+      "认为格式统一就已经完成一致性检查。格式只是第一层，仍要检查字段关系、实体关系和跨源冲突。",
+      "把C中的固定理解成业务规则永恒不变。规则必须版本化，固定只表示在当前适用范围内确定且可检验。",
+      "对所有字段组合强加逻辑关系。只有业务语义相关并明确适用条件的字段才能建立有效约束。",
+      "忽略同步延迟。跨系统短暂差异可能处于允许的一致性窗口，需结合事件时间和更新频率判断。",
+      "只看Join成功率。错误键可能产生很多错误匹配，必须同时评估误配、漏配、重复和对分析的影响。",
+      "在连接前不规范键值。前导零、空格、大小写、编码和单位差异会让同一实体无法匹配。",
+      "看到总计相等就认定明细一致。正负差异可能相互抵消，仍需检查记录级和分组级关系。",
+      "不记录规则版本。新旧规则混用会让同一数据在不同批次被不同判定，难以复现和审计。",
+      "把低风险探索的宽松门槛扩展到高风险决策。数据质量阈值应按用途和错误后果设定。",
+      "清洗冲突时直接覆盖原值。应保留来源、原值、规则、修复原因和时间，以支持回溯。",
+      "只追求训练标签一致率。标注者可以一致地误解规范，还需准确性、金标和偏差复核。"
+    ],
+    "memoryAid": "四层检查：格式统一、字段相容、跨源不冲突、分析才可用。记住D的陷阱：‘分析要求不高’原本说的是及时性，不是一致性。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q049-evidence-01",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——一致性定义"
+      },
+      "excerpt": "一致性：一致性是指数据是否遵循了统一的规范，数据集合是否保持了统一的格式。",
+      "excerptSha256": "sha256:90e9c14d4d68a37fc680b872466eb252c3997b27eb60fe22f1a10a31fb445aef",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于直接支持A、B中的统一规范和格式口径；不同质量框架可能把格式进一步归入有效性，不能从格式一致反推出事实准确。",
+      "supportsClaims": [
+        "一致性包含遵循统一规范",
+        "数据集合保持统一格式属于一致性基本表现",
+        "A、B在本题教材口径下成立"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-02",
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "正文——及时性定义"
+      },
+      "excerpt": "及时性：及时性是指数据从产生到可以查看的时间间隔，也叫数据的延时时长。及时性对于数据分析本身要求并不高，但如果数据分析周期加上数据建立的时间过长，就可能导致分析得出的结论失去了借鉴意义。",
+      "excerptSha256": "sha256:7322573e52edef4d7fefd117f64d0fdff6e3ccc9227862800c091b769f70689b",
+      "sourceArtifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/shenzhen-data-quality-six-dimensions.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于定位D项措辞的原始维度是及时性；页面本身同时提醒延迟过长会损害结论，不把‘要求不高’外推为任何场景都可忽略时效。",
+      "supportsClaims": [
+        "D把及时性段落的措辞移接给一致性",
+        "题库D项的主语替换导致概念错误"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-03",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Consistency"
+      },
+      "excerpt": "Consistency describes the degree to which values in a data set do not contradict other values representing the same entity. For example, a mother’s date of birth should be before her child’s.",
+      "excerptSha256": "sha256:2c9471b248fb3a97fb94b63b90cf837ad3948effd67f3074754b7ff4c0054fd2",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于说明同一数据集内相关字段或值不应对同一实体形成矛盾；示例是时间先后约束，不表示所有字段对都有固定关系。",
+      "supportsClaims": [
+        "一致性包含记录内部不矛盾",
+        "相关字段可通过业务逻辑关系校验",
+        "C具有权威框架支持"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-04",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Core data quality dimensions——Consistency"
+      },
+      "excerpt": "Data is consistent if it doesn’t contradict data in another data set. For example, if the date of birth recorded for the same person in two different data sets is the same.",
+      "excerptSha256": "sha256:f6a89292ff959bd2d529234a759ac97aba8770f1f9acd0aba168c6d7adb32e8c",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于说明跨数据集同一实体不应矛盾；属性随时间变化时必须比较同一业务时点，不能机械要求历史值与现值相等。",
+      "supportsClaims": [
+        "一致性扩展到跨数据集",
+        "同一实体的相同属性应在同一时点相容"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-05",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Data lifecycle——Prepare, store and maintain——Potential data quality problems"
+      },
+      "excerpt": "inconsistent standards applied to the data, which can lead to problems when linking",
+      "excerptSha256": "sha256:4db24af0c80181a1c49d918222604912dd456d875ffdc792ebd54646bf9c787b",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于建立不一致标准到数据链接问题的直接后果；不据此推断所有链接失败都由一致性问题造成。",
+      "supportsClaims": [
+        "不一致标准会造成链接问题",
+        "一致性会影响Join和跨源整合"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-06",
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Why do we need a data quality framework?"
+      },
+      "excerpt": "Poor or unknown quality data weakens evidence, undermines trust, and ultimately leads to poor outcomes. It makes organisations less efficient, and impedes effective decision-making. To make better decisions, we need better quality data.",
+      "excerptSha256": "sha256:47c094478212f15bf96cbfcb36e0f4985f4c149fb111d7c1b7b9531122fc3f2d",
+      "sourceArtifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/uk-government-data-quality-framework.html",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "usageBoundary": "用于说明数据质量与分析决策之间存在实质关系；该段讨论整体数据质量，具体到一致性仍需结合一致性和链接证据。",
+      "supportsClaims": [
+        "低质量数据削弱证据和决策",
+        "不能笼统认为数据质量对分析要求不高"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-07",
+      "sourceId": "ons-data-linkage-and-matching-policy-2022",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/datalinkageandmatchingpolicy",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "2. Background"
+      },
+      "excerpt": "Bad data linkage can cause inaccurate statistics and biased outputs.",
+      "excerptSha256": "sha256:a036df451038bdbff8dca66ac2fd8603d7361d4036866a4228303f4c4a02907c",
+      "sourceArtifactSha256": "sha256:3b3ea8314d9c14af8edea33735daafebffc3f68874911e079d3b33722ea6e979",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/ons-data-linkage-and-matching-policy.html",
+      "retrievedAt": "2026-07-15T17:14:50+08:00",
+      "usageBoundary": "用于以国家统计机构政策说明坏链接会导致统计不准和偏倚输出；链接错误只是分析影响实例，不把所有一致性问题等同链接错误。",
+      "supportsClaims": [
+        "链接质量会影响统计结果",
+        "不一致造成的匹配问题可能形成偏倚输出",
+        "D对分析影响的判断错误"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-08",
+      "sourceId": "ons-data-linkage-and-matching-policy-2022",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/datalinkageandmatchingpolicy",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "4. Policy detail——Quality Standards"
+      },
+      "excerpt": "The required quality standard should be determined for each data linkage project. It is anticipated that different projects will have different success criteria for linkage quality, and this may be a key determinant of the most appropriate matching methodology.",
+      "excerptSha256": "sha256:2af2449331c6ded9b46d1f582605e3299f265acb942e32688d7c0787cf63401d",
+      "sourceArtifactSha256": "sha256:3b3ea8314d9c14af8edea33735daafebffc3f68874911e079d3b33722ea6e979",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/ons-data-linkage-and-matching-policy.html",
+      "retrievedAt": "2026-07-15T17:14:50+08:00",
+      "usageBoundary": "用于说明质量要求不是统一绝对值，而应按项目用途选择成功标准和方法；不能把因项目而异曲解为要求不高。",
+      "supportsClaims": [
+        "质量门槛应按项目用途设定",
+        "不同用途需要不同链接质量标准"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-09",
+      "sourceId": "ons-data-linkage-and-matching-policy-2022",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/datalinkageandmatchingpolicy",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "4. Policy detail——Quality Standards"
+      },
+      "excerpt": "Regardless of the linkage methods used, the quality of the input data and the number of datasets being linked will also affect the quality of the resulting linked dataset.",
+      "excerptSha256": "sha256:95a91634ce794f85fb355b72524955ee4b8de0e68a363adad9f419ed3bf434d6",
+      "sourceArtifactSha256": "sha256:3b3ea8314d9c14af8edea33735daafebffc3f68874911e079d3b33722ea6e979",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/ons-data-linkage-and-matching-policy.html",
+      "retrievedAt": "2026-07-15T17:14:50+08:00",
+      "usageBoundary": "用于说明输入质量会传导到链接结果；不从该总述推出特定错误率，也不忽略链接方法本身的影响。",
+      "supportsClaims": [
+        "输入数据质量影响链接数据质量",
+        "模型或统计上游的一致性缺陷会向下游传播"
+      ]
+    },
+    {
+      "evidenceId": "q049-evidence-10",
+      "sourceId": "ons-data-linkage-and-matching-policy-2022",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/datalinkageandmatchingpolicy",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "4. Policy detail——Quality Standards"
+      },
+      "excerpt": "All data linkage projects should have an understanding of the linkage quality and the impact of any matching error or bias, for example, for hard-to-match populations, on subsequent analyses.",
+      "excerptSha256": "sha256:f12fc04f60a8bd2f77577d8f619ab6421d4fbf23dba2d8b5ce7ee508c3afef8b",
+      "sourceArtifactSha256": "sha256:3b3ea8314d9c14af8edea33735daafebffc3f68874911e079d3b33722ea6e979",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/ons-data-linkage-and-matching-policy.html",
+      "retrievedAt": "2026-07-15T17:14:50+08:00",
+      "usageBoundary": "用于说明必须评估匹配错误或偏差对后续分析的影响；难匹配人群只是政策示例，不扩展为本题唯一风险来源。",
+      "supportsClaims": [
+        "质量评估应延伸到后续分析影响",
+        "匹配错误和偏差不能在分析阶段被忽略"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "单表格式与Schema校验",
+        "teachingPurpose": "把A、B从抽象定义转成日期、手机号长度和代码表的可执行检查。",
+        "visualElement": "左栏用日历、手机号、代码表汇入Schema漏斗，再输出统一格式和字段规范表。"
+      },
+      {
+        "concept": "跨字段算术与时间逻辑",
+        "teachingPurpose": "说明一致性不止格式，还包括相关字段之间预先定义、可检验的业务约束。",
+        "visualElement": "中左用2×50=100与2×50=80对照，并用出生日期早于入职日期的正反例进入规则引擎。"
+      },
+      {
+        "concept": "固定关系的版本边界",
+        "teachingPurpose": "修正C中‘固定’容易造成的永久不变误读。",
+        "visualElement": "规则引擎下方明确写预先定义、可检验和不是永恒不变，底部C行再标注业务规则会演进。"
+      },
+      {
+        "concept": "跨表与跨系统一致性",
+        "teachingPurpose": "展示客户主表、订单表、仓库表如何依靠客户ID和订单ID形成可对账关系。",
+        "visualElement": "中右三个数据库及字段卡下方设置独立双行键关系：客户主表客户ID (PK)只连订单表客户ID (FK)，订单表订单ID (PK)只连仓库表订单ID (FK)；仓库表上方字段卡与下方橙色目标节点均明确标为订单ID (FK)，对账天平继续检查状态、金额与数量是否相容。"
+      },
+      {
+        "concept": "冲突处理闭环",
+        "teachingPurpose": "说明检测到不一致后不能直接覆盖，而应保留记录并完成隔离、核验、修复和回写。",
+        "visualElement": "对账天平下方把冲突记录沿紫色箭头送入隔离、核验、修复，再更新回写。"
+      },
+      {
+        "concept": "统计与聚合影响链",
+        "teachingPurpose": "用可见因果链反驳D，说明日期、单位和明细总计不一致会扭曲分析。",
+        "visualElement": "右栏第一、二行分别画日期格式混乱到分组拆散和统计偏差，以及ID不一致到Join漏配重复和聚合错算。"
+      },
+      {
+        "concept": "人工智能模型输入影响",
+        "teachingPurpose": "把一致性知识迁移到特征工程和模型输入，展示上游矛盾如何产生系统性污染。",
+        "visualElement": "右栏第三行从数量乘单价冲突进入特征散点污染，再指向偏斜的模型仪表。"
+      },
+      {
+        "concept": "四选项与判题路径",
+        "teachingPurpose": "在同一屏完成A、B、C为何成立及D为何错误的逐项辨析，并形成可复用口诀。",
+        "visualElement": "底部A-D矩阵区分正确理解和错误理解，最下方以格式统一、关系相容、跨源不冲突、分析可用串联结论。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+          "decision": "rejected",
+          "reason": "深圳政府页面能直接核对统一规范、统一格式，并揭示D的措辞原本属于及时性，是最强中文定义证据；但页面只有文字段落，没有跨字段规则、跨表对账、Join与模型影响流程。"
+        },
+        {
+          "sourceUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+          "decision": "rejected",
+          "reason": "英国政府框架提供同一实体记录内和跨数据集不矛盾的定义，也指出不一致标准会造成链接问题；现有页面没有一张图同时呈现Schema、算术时间约束、主外键、冲突闭环和A-D对照。"
+        },
+        {
+          "sourceUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/datalinkageandmatchingpolicy",
+          "decision": "rejected",
+          "reason": "ONS政策明确给出坏链接到不准确统计、偏倚输出和后续分析影响的证据链，但网页是政策正文，不能独立承担单表格式、跨字段关系和模型输入的板书教学。"
+        }
+      ],
+      "rejectionSummary": "已找到政府数据质量定义、跨数据集一致性框架和国家统计机构链接质量政策，事实证据充分，但没有现成课件在一张横图中同时覆盖单表格式、跨字段逻辑、跨表/跨系统对账、冲突修复、统计/Join/聚合/模型影响及四选项边界，因此依据权威定义重组为1600×1000板书流程图。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v4",
+      "promptRelativePath": "data/ai-trainer-content/questions/q049/visuals/prompt-v4.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q049/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:9d15a911a4014c4a7e89189cb4191a7dd0e6904be91c45f1a57ae251a2befd69",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q049-teaching.webp",
+    "publishedWebpSha256": "sha256:8120dcc5476437a01deed2204c25587adbf4a959bf11b75afd22a3921389fa3f",
+    "instructionalSummary": "横版板书按单表格式校验、跨字段逻辑、跨表/跨系统对账、分析影响链四站展开。日期、手机号和代码表进入Schema漏斗；金额算术与时间先后规则展示通过和冲突；客户主表、订单表、仓库表下方用独立双行键关系明确客户ID (PK)只连接客户ID (FK)、订单ID (PK)只连接订单ID (FK)，其中仓库表字段卡和橙色目标节点均统一显示订单ID (FK)，随后由对账天平检查问题记录并进入隔离、核验、修复和回写；右侧三路因果链分别说明日期不一致造成分组统计偏差、ID不一致造成Join漏配重复与聚合错算、字段关系冲突造成特征污染和模型输入失真。底部A-D矩阵明确C中的固定只指当前规则版本，最终确认D错误。源PNG与发布WebP均为1600×1000。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D顺序选项和原答案D重新计算得到sha256:ccedd2d0d935354ea12efecb51c9806ddcc8afa3f3de54f5eb5a17c7fc46a28e，与input、analysis及封存盲答携带的输入承诺完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、analysis、封存盲答、q049-evidence-01至10、提示词、PNG源图和正式WebP均绑定第49题；题干、四个选项的键、文字及顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "最新作者身份author:q049-data-consistency-revision-v4-20260715与复核身份reviewer:q049-strict-blind不同。封存文件声明authorAnalysisRead=false、authorIdentityKnown=false，独立答案D在读取任何作者版本前形成并封存，封存哈希未改变。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A的规范与逻辑范围、B的统一格式、C的多项数据逻辑约束和D对分析要求不高，并分别给出成立或排除理由。A、B有深圳政府一致性定义支撑，C有英国政府记录内及跨数据集不矛盾定义支撑，D的维度移接和下游影响均有直接证据。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "12个术语条目均含定义、机制、边界和关联概念；格式一致、Schema、业务规则、跨字段、参照完整性、跨源对账、Join、聚合、适合用途及训练数据一致性的层级清晰，并明确一致不等于准确、同步延迟和规则版本边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "10条证据均含稳定evidenceId、sourceId、官方HTTPS地址、网页章节、短摘录、获取时间、用途边界和仓库相对路径。逐条复算后10个摘录哈希全部匹配且均在声明HTML中逐字命中；3份工件实算哈希分别为835ecacd、71219add和3b3ea831开头，与analysis及source-catalog登记一致。深圳与英国共享来源已在contentScope、questionBankRelationship和verification.reason中补充第49题用途，同时完整保留第46、47、48题关系。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "深圳政府页面直接支持统一规范和统一格式，并逐字证明D的措辞原本属于及时性段落；英国政府框架以母亲和孩子出生日期及跨数据集同一人出生日期说明记录内、跨源不矛盾，足以支持C所指可检验逻辑关系。作者把“固定”限定为当前Schema、业务规则版本和适用条件下预先定义的约束，没有外推为永久不变。英国政府与ONS证据又把不一致标准、链接问题、输入质量、统计偏差及后续分析影响串联起来，反驳D。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书按单表格式校验、跨字段逻辑、跨表或跨系统对账、分析影响四站展开，能够定位日期和手机号格式、代码表、算术与时间正反例、三个数据库、冲突隔离核验修复、统计或Join聚合或模型三路影响、A至D矩阵和底部结论；8项conceptBindings均有图形节点和流程关系，不是纯文字海报。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "prompt-v4提示词存在；PNG源图与正式WebP均为1600×1000、sRGB三通道且可正常解码。实算哈希分别为sha256:9d15a911a4014c4a7e89189cb4191a7dd0e6904be91c45f1a57ae251a2befd69和sha256:8120dcc5476437a01deed2204c25587adbf4a959bf11b75afd22a3921389fa3f，与analysis登记一致；两图像素PSNR约33.52 dB，发布图保持同一教学内容。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "v4已关闭全部键关系问题：仓库表上方字段卡和下方橙色目标节点均明确写订单ID外键，订单表上方字段卡及橙色源节点仍为订单ID主键；蓝色通道只把客户主表客户ID主键连到订单表客户ID外键，橙色通道只把订单表订单ID主键连到仓库表订单ID外键。两条箭头同名、分行、从左到右、不交叉、不反向，无错行、悬空或第三通道。单表格式、跨字段约束、冲突闭环、分析影响及A至D判题语义均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "历史原答案、作者originalAnswer、proposedAnswer、gradingAnswer、封存独立答案和本复核计分答案均为D。D逐字复用了深圳政府及时性段落中的“对于数据分析本身要求并不高”却把主语替换为一致性，答案表示与证据结论一致。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，correction.required=false，originalAnswer与newAnswer均为D，reason为null且evidenceIds为空；未发生答案修正或静默改答。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、input、封存盲答、提示词和资产登记仅使用纯文本、公开HTTPS地址与仓库相对路径；未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:a6dbf20f7f6803ed7efa95eca504f11dd300b1562ad643b729988c62f9878b87",
+    "independentAnswerContentHash": "sha256:9f473eb7414134d66fc5d2b5e89850b68fadb4649f7a529813d67588a4589d48",
+    "reviewContentHash": "sha256:7aaa5e55fa989f4336aed31678647137b3c3cff9b69f499ed63bc6eeb31d17cd",
+    "reviewedContentHash": "sha256:a6dbf20f7f6803ed7efa95eca504f11dd300b1562ad643b729988c62f9878b87",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T10:31:47.1530232Z"
+}

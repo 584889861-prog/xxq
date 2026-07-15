@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 41,
+  "inputContentHash": "sha256:8ee666ccfd705ac5a7725a7ad4a351d7488b7ff4f5b4c1036010dc9a748fec12",
+  "authorAgent": "author:q041-evidence-visual-repair-20260715",
+  "reviewerAgent": "reviewer:q041-strict-blind",
+  "adjudicatorAgent": null,
+  "status": "approved",
+  "originalAnswer": "B",
+  "authorAnswer": "B",
+  "reviewerAnswer": "B",
+  "finalAnswer": "B",
+  "gradingAnswer": "B",
+  "correction": {
+    "required": false,
+    "originalAnswer": "B",
+    "newAnswer": "B",
+    "reason": null,
+    "evidenceIds": []
+  },
+  "classification": {
+    "chapter": "计算机与网络基础",
+    "knowledgePoint": "硬盘物理结构与记录介质",
+    "secondaryChapter": "盘片、磁道、扇区与磁头定位",
+    "difficulty": "容易",
+    "tags": [
+      "人工智能训练师初赛",
+      "计算机基础",
+      "硬盘驱动器",
+      "盘片",
+      "磁性记录介质",
+      "磁道",
+      "扇区",
+      "读写磁头",
+      "寻道",
+      "旋转延迟",
+      "逻辑块地址"
+    ]
+  },
+  "explanation": {
+    "examPoint": "本题考查硬盘物理部件与盘面记录几何的层级区别。判断时先问“哪个是硬盘内部承载磁性记录层的实体”，再把盘面上的同心路径和路径分段排除；精确术语是盘片，磁道与扇区是盘片表面的组织结构。",
+    "reasoningSteps": [
+      "第一步锁定题干对象。题目问的是硬盘中的“信息记录介质”，也就是硬盘外壳内部实际承载磁性记录层、随主轴旋转并接受磁头读写的物理实体，而不是地址单位、文件系统结构或整台存储设备的泛称。",
+      "第二步用厂商手册核验盘片。Seagate 托管的 Quantum 产品手册把 PLATTER 作为硬盘内部刚性圆盘，并明确其表面磁性材料通过磁极性变化存储数据；这同时满足“位于硬盘中”“物理介质”“实际承载信息”三个条件。",
+      "第三步识别记录层与盘片的关系。严格说，直接发生磁化变化的是盘片表面的磁性记录层；在硬盘部件命名中，基片与其表面记录层组成的圆盘实体称为盘片。题目选项没有“磁性记录层”，因此 B 是对该物理介质实体的标准部件称呼。",
+      "第四步排除磁道。磁道不是一块独立材料，而是盘片表面用于定位和组织记录位置的同心路径。磁头执行寻道时沿半径方向移动到目标磁道，但移动目标仍位于同一盘片表面。",
+      "第五步排除扇区。扇区是磁道上的一个分段或盘片的格式化分区单位；它描述“盘面上的哪一段”，不描述“盘面由什么物理实体承载”。扇区可以保存一段数据，但不能因此把它当作硬盘内部记录介质的部件名称。",
+      "第六步处理“磁盘”的语义边界。disk 在一般资料中可能泛指圆形磁性介质，也常借指整块硬盘或硬盘驱动器；但题干已经先给出“硬盘中”这一包含关系，四项中又提供了专门的内部部件名“盘片”，所以 D 缺少 B 的部件层级精度。",
+      "第七步理解一次典型访问。执行器臂先径向移动，使磁头对准目标磁道；盘片继续旋转，目标扇区到达磁头下；磁头再读取或改变记录层的磁化状态。这个过程把盘片、磁道、扇区和磁头的角色串成一条因果链。",
+      "第八步加上现代实现边界。教科书常用同心磁道与扇区示意理解几何层次，但现代硬盘会使用分区记录、缺陷重映射和固件地址转换，主机通常通过逻辑块地址访问；这些实现细节不改变盘片是物理记录介质、磁道和扇区是其组织层次的基本关系。",
+      "第九步完成历史答案审计。三类独立资料对盘片、磁道和扇区的角色没有冲突，B 能精确回答题干，A、C 层级不符，D 仅是宽泛称谓，故确认原答案 B。"
+    ],
+    "terminology": [
+      {
+        "term": "硬盘驱动器（HDD）",
+        "definition": "硬盘驱动器是把盘片、主轴电机、执行器、读写磁头、控制电路和密封外壳组合起来的非易失性存储设备。",
+        "mechanism": "控制器把主机的逻辑读写请求转换为内部定位与信号处理动作，主轴旋转盘片，执行器移动磁头，磁头与盘面记录层完成数据读写。",
+        "boundary": "HDD 是包含多个部件的整机层级；把整台硬盘简称为“磁盘”不等于其内部记录介质的精确部件名就是磁盘。",
+        "relatedConcepts": [
+          "非易失性存储",
+          "盘片",
+          "主轴电机",
+          "执行器",
+          "磁头"
+        ]
+      },
+      {
+        "term": "盘片（platter）",
+        "definition": "盘片是安装在硬盘主轴上的刚性圆盘实体，其一个或两个表面具有用于记录数据的磁性材料层。",
+        "mechanism": "盘片随主轴高速旋转，表面微小区域的磁化状态由写磁头改变、由读磁头检测；多张盘片可堆叠以提供多个记录表面。",
+        "boundary": "盘片是物理介质实体，不等于盘面上的某条磁道或某个扇区；“基片”强调承力材料，“记录层”强调直接磁化的表层，二者共同构成可用盘片。",
+        "relatedConcepts": [
+          "刚性基片",
+          "磁性记录层",
+          "记录表面",
+          "盘片堆叠",
+          "面密度"
+        ]
+      },
+      {
+        "term": "磁性记录层",
+        "definition": "磁性记录层是覆盖在盘片表面的薄磁性材料，用可区分的磁化状态承载编码后的二进制信息。",
+        "mechanism": "写入时磁头产生局部磁场改变微区磁化方向，读取时传感器检测磁化变化对应的信号，通道电路再完成放大、解码和纠错。",
+        "boundary": "记录层是盘片表面的功能材料，不是选项中的磁道或扇区；教学中说“数据写在盘片上”是对盘片及其记录层这一整体的部件级概括。",
+        "relatedConcepts": [
+          "磁畴",
+          "磁化状态",
+          "读通道",
+          "写磁头",
+          "垂直磁记录"
+        ]
+      },
+      {
+        "term": "磁道（track）",
+        "definition": "磁道是盘片记录表面上的同心环形记录路径，用来组织磁头在某一径向位置可访问的数据。",
+        "mechanism": "执行器改变磁头的径向位置以选择目标磁道；盘片旋转后，该磁道上的不同位置依次经过磁头。",
+        "boundary": "磁道是记录位置的几何或格式组织，不是单独可拆卸的物理介质；它位于盘片表面，不能取代盘片这一部件名称。",
+        "relatedConcepts": [
+          "同心圆",
+          "寻道",
+          "柱面",
+          "磁道密度",
+          "伺服定位"
+        ]
+      },
+      {
+        "term": "扇区（sector）",
+        "definition": "扇区是磁道上的一个有限分段，是传统磁盘几何中用于组织和定位数据的更细粒度单位。",
+        "mechanism": "磁头对准目标磁道后，盘片旋转使目标扇区到达磁头下方，控制器随后对该位置的数据字段和校验字段进行读写处理。",
+        "boundary": "扇区不是一块独立材料，也不是整张盘片；现代主机看到的逻辑扇区还可能由固件映射到不同物理位置，不能把逻辑编号等同于裸盘面的固定扇形。",
+        "relatedConcepts": [
+          "物理扇区",
+          "逻辑扇区",
+          "格式化",
+          "旋转延迟",
+          "纠错码"
+        ]
+      },
+      {
+        "term": "读写磁头",
+        "definition": "读写磁头是靠近盘片记录表面的电磁与传感组件，用于写入磁化变化并读取由磁化变化产生的信号。",
+        "mechanism": "执行器把磁头定位到目标磁道，盘片旋转提供相对运动；写元件改变记录层状态，读元件把磁状态变化转换为电信号。",
+        "boundary": "磁头负责能量与信号转换，不负责长期承载数据；数据保留在盘片表面的记录层，因此磁头不是本题所问的记录介质。",
+        "relatedConcepts": [
+          "执行器臂",
+          "磁头飞行高度",
+          "写入",
+          "读取",
+          "磁记录"
+        ]
+      },
+      {
+        "term": "寻道与旋转延迟",
+        "definition": "寻道是磁头径向移动到目标磁道的过程，旋转延迟是等待目标扇区随盘片旋转到磁头下方的时间。",
+        "mechanism": "一次机械访问通常先完成或并行推进磁头定位，再等待角位置对准；两者与数据传输时间共同影响随机访问时延。",
+        "boundary": "寻道改变径向位置，旋转等待改变角位置，二者方向和作用不同；不能把磁头沿半径移动误画成磁头绕主轴旋转。",
+        "relatedConcepts": [
+          "访问时间",
+          "执行器",
+          "径向位置",
+          "角位置",
+          "随机读写"
+        ]
+      },
+      {
+        "term": "逻辑块地址（LBA）",
+        "definition": "逻辑块地址是主机用连续编号访问块设备数据的接口抽象，隐藏了大部分内部盘片、磁头、磁道和扇区映射细节。",
+        "mechanism": "硬盘固件把主机提交的 LBA 转换到内部可用物理位置，并处理坏扇区替换、区域记录和缓存调度。",
+        "boundary": "LBA 是访问接口，不是硬盘的物理记录介质；现代使用 LBA 也不会把盘片变成逻辑结构，板书中的 CHS 图只用于解释基础层级。",
+        "relatedConcepts": [
+          "块设备",
+          "地址转换",
+          "缺陷重映射",
+          "分区记录",
+          "CHS"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "incorrect",
+        "reason": "磁道是盘片表面上的同心记录路径。它描述数据位于盘面的哪条环形路径，不是承载磁性记录层的硬盘内部实体，因此不能回答“信息记录介质被称为什么”。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "盘片是安装在硬盘主轴上的刚性圆盘，表面覆有实际存储磁化状态的记录材料。厂商产品手册和 IBM 硬盘结构说明都直接把硬盘内部承载数据的圆盘称为 platter，所以 B 精确匹配题干。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "incorrect",
+        "reason": "扇区是磁道的一段，是盘面格式或地址组织中的更细分区域。它能包含数据字段，但仍依附于磁道和盘片，不是硬盘内部记录介质实体的名称。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "“磁盘”可泛指圆形磁性介质，也常被用来指整块硬盘或驱动器，语义层级随上下文变化。题干已经限定“硬盘中”的内部介质，四项中专门的部件名“盘片”更精确，D 不能替代 B。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "硬盘驱动器内部组成",
+      "盘片基片与磁性记录层",
+      "盘片堆叠与记录表面",
+      "磁道的同心几何",
+      "扇区是磁道分段",
+      "读写磁头的信号转换",
+      "执行器径向寻道",
+      "盘片旋转与旋转延迟",
+      "磁化状态与二进制编码",
+      "逻辑扇区与物理扇区",
+      "LBA 与 CHS 的抽象边界",
+      "缺陷重映射和硬盘固件"
+    ],
+    "commonPitfalls": [
+      "看到磁道和扇区都能“存数据”，就把它们当成记录介质。磁道与扇区描述盘片表面的路径和分段，物理承载实体仍是盘片及其记录层。",
+      "把盘片和磁性记录层割裂。严格物理机制发生在表面磁性层，但在硬盘部件层级中，带记录层的刚性圆盘整体就是盘片。",
+      "把“磁盘”当成永远错误的词。它可以是介质类别或整盘设备的泛称；本题排除 D 的原因是精度和层级不足，不是该词在任何语境都不能表示存储介质。",
+      "把扇区画成跨越所有磁道的整块独立材料。用于本题的精确关系应是某条磁道上的弧段；现代物理布局还会比传统扇形示意更复杂。",
+      "把寻道和旋转等待混为一个动作。执行器使磁头沿半径方向选择磁道，主轴使盘片旋转选择角位置；两者作用方向不同。",
+      "以为磁头保存数据。磁头只负责写入和读取，断电后持续保留信息的是盘片表面形成的磁化状态。",
+      "把主机看到的逻辑扇区号直接当成固定物理坐标。现代硬盘由固件完成 LBA 映射、坏块替换和区域管理，基础几何图是概念模型。"
+    ],
+    "memoryAid": "记住四层：硬盘是设备，里面装盘片；盘片表面画磁道，磁道再切成扇区。题目问“内部介质”就找盘片，问“同心路径”找磁道，问“路径分段”找扇区。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q041-evidence-01",
+      "sourceId": "seagate-quantum-fireball-plus-as-manual-2000",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 156,
+        "sectionTitle": "Glossary G-6 — PLATTER"
+      },
+      "excerpt": "PLATTER – An disk made of metal (or other rigid material) that is mounted inside a fixed disk drive. Most drives use more than one platter mounted on a single spindle (shaft) to provide more data storage surfaces in a small package.",
+      "excerptSha256": "sha256:b758ada69d60c66642e68d9141647a711038c719d727c0816b10102dc638e2f5",
+      "sourceArtifactSha256": "sha256:88acbc62ad13043966be6d98f3011ad38fa9ad5e8fe7c778685b45b51d052c79",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/seagate-fireball-plus-as-manual.pdf",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "该产品手册词条的连续前两句直接用于确认盘片位于固定硬盘内部，以及一块硬盘可在同一主轴安装多张盘片；磁性材料承载数据的后续句另存为 q041-evidence-08，避免因单条长度上限造成截断或静默拼接。手册面向 2000 年特定 Quantum 型号，不用其具体盘片数量推断所有现代硬盘；原文的冠词语法按源文件保留。",
+      "supportsClaims": [
+        "硬盘内部刚性圆盘部件称为 platter",
+        "一块硬盘可把多张盘片安装在同一主轴上形成盘片堆叠",
+        "选项 B 直接符合物理记录介质部件名"
+      ]
+    },
+    {
+      "evidenceId": "q041-evidence-02",
+      "sourceId": "seagate-quantum-fireball-plus-as-manual-2000",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 158,
+        "sectionTitle": "Glossary G-8 — TRACK"
+      },
+      "excerpt": "TRACK – One of the many concentric magnetic circle patterns written on a disk surface as a guide to where to store and read the data.",
+      "excerptSha256": "sha256:48b0b4e06f6b9a17a644ee7caf1472513bce7679e9e3c071670727a724261cf8",
+      "sourceArtifactSha256": "sha256:88acbc62ad13043966be6d98f3011ad38fa9ad5e8fe7c778685b45b51d052c79",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/seagate-fireball-plus-as-manual.pdf",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "该词条支撑磁道是盘面上的同心记录路径而非独立介质；现代硬盘的伺服、分区记录和地址映射更复杂，不把教学同心圆视为主机可直接控制的完整物理几何。",
+      "supportsClaims": [
+        "磁道是盘面上的同心记录路径",
+        "选项 A 描述盘片表面组织而不是介质实体",
+        "寻道选择径向记录路径"
+      ]
+    },
+    {
+      "evidenceId": "q041-evidence-03",
+      "sourceId": "seagate-quantum-fireball-plus-as-manual-2000",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 157,
+        "sectionTitle": "Glossary G-7 — SECTOR"
+      },
+      "excerpt": "SECTOR – A section of space along a track on the disk, or the data that is stored in that section.",
+      "excerptSha256": "sha256:626010f7fb97ca98126c247ba5a00b2328411d1216509c184e64e76adbea52b8",
+      "sourceArtifactSha256": "sha256:88acbc62ad13043966be6d98f3011ad38fa9ad5e8fe7c778685b45b51d052c79",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/seagate-fireball-plus-as-manual.pdf",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "该词条用于说明扇区是沿磁道的分段；其中给出的传统扇区表达不覆盖所有先进格式、逻辑扇区大小和固件重映射实现。",
+      "supportsClaims": [
+        "扇区是磁道上的一个分段",
+        "选项 C 是位置或格式组织而非记录介质实体",
+        "盘片、磁道、扇区构成包含层级"
+      ]
+    },
+    {
+      "evidenceId": "q041-evidence-04",
+      "sourceId": "seagate-quantum-fireball-plus-as-manual-2000",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 156,
+        "sectionTitle": "Glossary G-6 — READ/WRITE HEAD"
+      },
+      "excerpt": "READ/WRITE HEAD – The tiny electromagnetic coil and metal pole piece used to create and read back the magnetic patterns (write or read information) on the disk. Each side of each platter has its own read/write head.",
+      "excerptSha256": "sha256:f9c64d1fd56863e2a838c90a6c32d35321e3306c46d6c07ebd320255bf3e1eb4",
+      "sourceArtifactSha256": "sha256:88acbc62ad13043966be6d98f3011ad38fa9ad5e8fe7c778685b45b51d052c79",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/seagate-fireball-plus-as-manual.pdf",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "该词条用于解释磁头创建和读取磁性图样以及记录表面与磁头的对应关系；不把老式线圈与极靴结构细节推广成所有现代磁头的唯一实现。",
+      "supportsClaims": [
+        "磁头负责创建和读取盘面磁性图样",
+        "磁头是读写换能部件而不是长期记录介质",
+        "板书中的盘片堆叠与多磁头关系有厂商手册依据"
+      ]
+    },
+    {
+      "evidenceId": "q041-evidence-05",
+      "sourceId": "oracle-sun-devices-file-systems-guide-2004",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/cd/E19683-01/817-6960/817-6960.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 165,
+        "sectionTitle": "Chapter 10 — Disk Terminology"
+      },
+      "excerpt": "Track A concentric ring on a disk that passes under a single stationary disk head as the disk rotates.",
+      "excerptSha256": "sha256:826bc8133e0875e314ef907b11ccb75b423eac08b14a0a4ba9fd3b359675c817",
+      "sourceArtifactSha256": "sha256:d0a4eb335ba43299d16d91ea6e8ce4f1aa47271d44219006e9fd3d2186e205ee",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/oracle-devices-file-systems-guide.pdf",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "Sun/Oracle 系统管理指南的 Track 表格行独立复核磁道是盘面上的同心环；本条只摘录该连续表格行，不跨过后续 Cylinder 行拼接 Sector 行，也不把传统几何视为主机直接可见的现代物理映射。",
+      "supportsClaims": [
+        "磁道是盘面上的同心环",
+        "磁道随盘片旋转经过固定磁头",
+        "选项 A 是盘面记录路径而不是盘片这一物理介质部件"
+      ]
+    },
+    {
+      "evidenceId": "q041-evidence-07",
+      "sourceId": "oracle-sun-devices-file-systems-guide-2004",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://docs.oracle.com/cd/E19683-01/817-6960/817-6960.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 165,
+        "sectionTitle": "Chapter 10 — Disk Terminology — Sector row"
+      },
+      "excerpt": "Sector Section of each disk platter. A sector holds 512 bytes.",
+      "excerptSha256": "sha256:343f415aec0b637e2089de871e7cd63d4843d054f4e5aac1500ab55e9300f995",
+      "sourceArtifactSha256": "sha256:d0a4eb335ba43299d16d91ea6e8ce4f1aa47271d44219006e9fd3d2186e205ee",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/oracle-devices-file-systems-guide.pdf",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "Sun/Oracle 系统管理指南的 Sector 表格行独立复核扇区是每张盘片上的分段；原文同时给出当时使用的 512 字节描述，但该数值不用于断言所有现代物理或逻辑扇区都固定为 512 字节。",
+      "supportsClaims": [
+        "扇区是盘片上的分段",
+        "选项 C 是盘面组织层次而不是盘片这一物理介质部件",
+        "Oracle 的 Sector 行与 Track 行分别保持连续摘录"
+      ]
+    },
+    {
+      "evidenceId": "q041-evidence-06",
+      "sourceId": "ibm-think-hdd-vs-ssd",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.ibm.com/think/topics/hard-disk-drive-vs-solid-state-drive",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "How does an HDD work? — Anatomy of an HDD"
+      },
+      "excerpt": "An HDD has disc-like objects that are called “platters.” Platters are where the data is stored using an electrical charge.",
+      "excerptSha256": "sha256:d4a2039f3ed37127af24c2bd58177c78de830344a6ab773e044a3db569604153",
+      "sourceArtifactSha256": "sha256:4d992aab26644d289654b79ba50e1c783d92bca716dfef625bf528f93e4a525b",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/ibm-hdd-vs-ssd.html",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "IBM 教学页用于独立复核硬盘内部圆盘状对象称为 platters 且数据存于其上；页面对存储机理使用了面向大众的简化表述，具体磁化机制以 Seagate 产品手册为准，不采用“电荷”措辞解释磁记录物理。",
+      "supportsClaims": [
+        "硬盘内部圆盘状记录对象称为 platters",
+        "数据存储位置与盘片直接关联",
+        "B 的部件命名得到第二个厂商来源独立复核"
+      ]
+    },
+    {
+      "evidenceId": "q041-evidence-08",
+      "sourceId": "seagate-quantum-fireball-plus-as-manual-2000",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 156,
+        "sectionTitle": "Glossary G-6 — PLATTER — magnetic coating sentence"
+      },
+      "excerpt": "The platter is coated with a magnetic material that is used to store data as transitions of magnetic polarity.",
+      "excerptSha256": "sha256:c380b763dac8dbb0135075b3d5181e1e1ff006f5916cce8b2d9a6030fd636afc",
+      "sourceArtifactSha256": "sha256:88acbc62ad13043966be6d98f3011ad38fa9ad5e8fe7c778685b45b51d052c79",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/seagate-fireball-plus-as-manual.pdf",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "usageBoundary": "该连续单句承接 PLATTER 词条的前两句，用于确认盘片表面磁性材料以磁极性变化存储数据；它与 q041-evidence-01 分条登记仅为满足单条摘录长度契约，不省略或拼接其他句子，也不将特定型号的材料配方推广到所有现代硬盘。",
+      "supportsClaims": [
+        "盘片表面覆有用于存储数据的磁性材料",
+        "数据由磁极性变化承载",
+        "盘片及其表面记录层构成题干所问的物理记录介质"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "盘片是硬盘内部物理记录介质",
+        "teachingPurpose": "把抽象术语落到硬盘外壳内可见的刚性圆盘实体，并显示表面记录层与盘片堆叠。",
+        "visualElement": "左上硬盘剖面画出三张上下平行的绿色盘片、黄色表面记录层、中央主轴和三个读写磁头；绿色括号跨越三张盘片并标明盘片堆叠，另一根绿色箭头只落到最上方单张盘片外缘并标明单张盘片是记录介质。"
+      },
+      {
+        "concept": "盘片、磁道与扇区的包含层级",
+        "teachingPurpose": "防止把路径或分段误当作介质材料，建立从物理实体到盘面组织的层级。",
+        "visualElement": "上方中央的盘片俯视图用完整同心圆表示磁道，用单条磁道上的绿色短弧表示扇区，下方箭头链写明盘片表面到多条磁道再到扇区。"
+      },
+      {
+        "concept": "寻道与旋转等待的方向区别",
+        "teachingPurpose": "把磁头径向定位和盘片角向旋转分成两个机械过程，关联访问时延。",
+        "visualElement": "左侧剖面的蓝色径向箭头与下方第二步盘片环形旋转箭头分开绘制，读写流程依次呈现寻道、旋转等待和读写。"
+      },
+      {
+        "concept": "磁头与磁化状态的读写关系",
+        "teachingPurpose": "说明磁头是换能部件，长期承载信息的是盘片表面记录层。",
+        "visualElement": "下方第三步从磁头和盘片放大到黄色记录层微区，方向相反的磁畴箭头标示磁化状态承载 0 与 1。"
+      },
+      {
+        "concept": "A 至 D 四选项角色对比",
+        "teachingPurpose": "用连续实体放大关系而不是孤立文字卡，直接比较设备、盘片、路径和分段。",
+        "visualElement": "右侧从硬盘外壳向下连接盘片堆叠、同心磁道和单磁道扇区；堆叠整体先标为多张盘片，B 的绿色指引线只指向最上方单张盘片，再以绿色对勾突出其物理记录介质角色；四个原题词逐字保持 D 磁盘、B 盘片、A 磁道、C 扇区及各自层级。"
+      },
+      {
+        "concept": "磁盘的宽泛语义边界",
+        "teachingPurpose": "避免把 D 粗暴定义为永远错误，同时解释为何单选题要求更精确的内部部件名。",
+        "visualElement": "右下红色括号把磁盘标成语义较宽，旁边判断链按内部介质、同心路径和路径分段分别导向盘片、磁道和扇区。"
+      },
+      {
+        "concept": "传统几何与现代 LBA 的边界",
+        "teachingPurpose": "保留基础结构图的教学价值，同时防止把示意图误认为现代硬盘向主机暴露的真实固定几何。",
+        "visualElement": "板书底部边界注记说明结构不按比例、物理布局由固件管理且主机通常使用逻辑块地址。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+          "decision": "rejected",
+          "reason": "厂商手册的 PLATTER、TRACK、SECTOR 和 READ/WRITE HEAD 词条适合作为事实证据，但相关页面是分散的文字词典，没有一张图同时呈现硬盘剖面、盘片堆叠、单磁道扇区和完整读写路径。"
+        },
+        {
+          "sourceUrl": "https://docs.oracle.com/cd/E19683-01/817-6960/817-6960.pdf",
+          "decision": "rejected",
+          "reason": "Sun/Oracle 第165页的术语表能独立核验磁道和扇区定义，但没有盘片剖面、磁头运动、磁性记录层或四选项嵌套对比。"
+        },
+        {
+          "sourceUrl": "https://www.ibm.com/think/topics/hard-disk-drive-vs-solid-state-drive",
+          "decision": "rejected",
+          "reason": "IBM 页面提供硬盘结构概述和通用配图线索，但无法在一张可审计教学图中精确绑定盘片、单条磁道上的扇区、寻道方向与“磁盘”宽泛语义。"
+        }
+      ],
+      "rejectionSummary": "检索到的厂商手册、系统指南和厂商教学页能组成可靠事实证据链，却没有单张现成课件同时满足硬盘剖面、盘片堆叠、单磁道扇区、寻道与旋转分步、磁畴机制和 A 至 D 层级对比，因此依据证据重新组织为横版生成板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v1",
+      "promptRelativePath": "data/ai-trainer-content/questions/q041/visuals/prompt-v1.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q041/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:0366e8fd7b476d787beabbde2a1c836bfc849cf3cb371668eff4f54416c116fd",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "hierarchy",
+        "comparison",
+        "entities",
+        "relationships",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q041-teaching.webp",
+    "publishedWebpSha256": "sha256:5304a516972c7ce1e312bca12dbb08478eec60d21eb9785172288fa55a010103",
+    "instructionalSummary": "横版板书先用硬盘剖面把三张盘片、主轴、执行器和磁头画成真实结构，并用跨三张的括号标明盘片堆叠、用单独箭头指明单张盘片才是记录介质；盘片俯视图把完整同心磁道与单磁道弧段扇区分层，下方三步机械读写流程连接磁化状态。右侧连续嵌套图再次把多张盘片堆叠与 B 单张盘片分开标注，并逐字保留原题 D“磁盘”、A“磁道”和 C“扇区”，底部补充现代 LBA 边界。"
+  },
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D选项和原答案B重新计算输入承诺，得到sha256:8ee666ccfd705ac5a7725a7ad4a351d7488b7ff4f5b4c1036010dc9a748fec12，与input、最新analysis和既有封存盲答完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "input、最新analysis、封存盲答、八条证据、PNG源图、正式WebP和本复核均锚定第041题；题干、选项键、原答案和资产路径一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "返修作者为author:q041-evidence-visual-repair-20260715，复核者及既有封存身份均为reviewer:q041-strict-blind；封存声明保持authorAnalysisRead=false、authorIdentityKnown=false，盲答未被重做或改写。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A磁道、B盘片、C扇区和D磁盘，准确区分物理介质实体、盘面路径、路径分段与宽泛称谓；分析和教学图均未静默替换原题角色。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "硬盘驱动器、盘片、磁性记录层、磁道、扇区、读写磁头、寻道与旋转延迟、LBA八个术语均包含定义、机制、边界和关联概念，并处理传统几何与现代固件映射边界。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "三份来源实测SHA-256与analysis和source-catalog完全一致，目录状态均为available且允许answer-fact；Seagate物理第156至158页共162页、Oracle物理第165页共470页及IBM本地HTML均可定位。八条excerptSha256按UTF-8重算全部匹配，七条PDF摘录在指定物理页连续出现，IBM摘录在HTML中逐字连续出现。evidence-01为PLATTER连续前两句，evidence-05仅为Track行，evidence-07独立为Sector行，evidence-08独立为磁性表层句。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Seagate连续原文证明单张platter位于硬盘内部、多张盘片可共用主轴、盘片磁性表层承载数据，并分别定义track、sector和read/write head；Oracle以独立Track与Sector行复核盘面组织层级；IBM复核platters命名和数据存储位置。IBM的electrical charge简化措辞已被用途边界排除，不用于磁记录机理。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "新版板书包含硬盘剖面、盘片堆叠与单张盘片分离标注、盘片俯视图、完整同心磁道、单磁道弧段扇区、寻道与旋转等待分步、磁头读写、磁化微区、A至D嵌套关系和LBA边界，概念均有可见实体、箭头或流程承载。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "最终PNG和WebP均为1600×1000、sRGB三通道且无透明通道；PNG实测sha256:0366e8fd7b476d787beabbde2a1c836bfc849cf3cb371668eff4f54416c116fd，WebP实测sha256:5304a516972c7ce1e312bca12dbb08478eec60d21eb9785172288fa55a010103，与最新analysis完全一致，两个画面内容一致且无裁切。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "PNG与WebP原始分辨率目视一致。右上已逐字恢复原题D“磁盘”；A磁道、B盘片和C扇区原词均保留，其中B增加“单张”只用于精确区分堆叠。左上括号明确标示多张盘片堆叠，独立箭头只落到最上方单张盘片外缘；右侧B箭头同样只指向最上方单张盘片。磁道、扇区、寻道、旋转、读写和LBA边界均准确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "原答案、作者proposedAnswer与gradingAnswer、封存独立答案、逐项解释和教学图正确项均为B；教学图的A磁道、B盘片、C扇区、D磁盘与input一致，answerComparison据实为agrees。D仅被说明为语义较宽而非任何语境下绝对错误，B仍是题干所问内部精确部件名的唯一答案。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者状态为confirmed，originalAnswer、proposedAnswer和gradingAnswer均为B；correction.required=false、originalAnswer=B、newAnswer=B、reason=null且evidenceIds为空，未实施答案纠错，结构与事实一致。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、证据元数据和提示词使用纯文本、公开HTTPS地址及仓库相对路径，未发现凭据、Cookie、密钥、父目录跳转、仓库外绝对路径、HTML注入或敏感配置；本地HTML仅作为固定证据工件读取。"
+    }
+  },
+  "provenance": {
+    "analysisContentHash": "sha256:1a904869d57b5e18187346a4f9f2d2e5235957b89e31b754a80cd20684fc9c28",
+    "independentAnswerContentHash": "sha256:f365c67a006f24a6579292abd1a98b2fbde42eb5f480076bf8d04de6080f0082",
+    "reviewContentHash": "sha256:e6e37121e062e100f318eaf228165fea345666a3872f6aaf4ababd44f4a7c79a",
+    "reviewedContentHash": "sha256:1a904869d57b5e18187346a4f9f2d2e5235957b89e31b754a80cd20684fc9c28",
+    "adjudicationContentHash": null
+  },
+  "resolvedAt": "2026-07-15T07:08:53.527Z"
+}

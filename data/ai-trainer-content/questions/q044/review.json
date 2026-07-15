@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 44,
+  "inputContentHash": "sha256:2205922a1784620e1f7b0c88a0a9859f2b4a02e04f03dfd09428d3a358be2041",
+  "authorAgent": "author:q044-big-blue-ibm-20260715",
+  "reviewerAgent": "reviewer:q044-strict-blind",
+  "reviewedContentHash": "sha256:83d9f4c183ca6d75eb3e76f49b14149e1af6da8b4f97078bdf33dfaa9b0d34bd",
+  "independentAnswerDocumentHash": "sha256:ca06dfa22143bc054d6e0d25f06bc47c064599cb7d009ecd2b68275507270bf4",
+  "independentAnswer": "A",
+  "authorProposedAnswer": "A",
+  "answerComparison": "agrees",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "按题干、A至D选项及原答案A重新计算输入承诺，得到sha256:2205922a1784620e1f7b0c88a0a9859f2b4a02e04f03dfd09428d3a358be2041，与正式input、analysis及封存盲答中的声明完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "正式input、analysis、封存盲答、q044-evidence-01至10、PNG源图、正式WebP及本复核均锚定第044题；题干、四个选项的键、文本和顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:q044-big-blue-ibm-20260715，复核者及封存身份为reviewer:q044-strict-blind；封存前声明authorAnalysisRead=false、authorIdentityKnown=false，两个真实代理角色明确分离。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "A至D均有独立结论和边界：A由两份IBM官方档案直接确认；B准确限定为1975年Altair BASIC软件起点且不否定后续硬件；C承认联想是1984年起步的PC硬件厂商；D承认Sun的工作站、服务器及系统软件贡献并说明SUN名称来源。排除项均以缺少本题专名映射为核心，没有用行业类别代替昵称判断。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "Big Blue、IBM、公司昵称、产品名与公司名、制表机与穿孔卡、大型机、System/360兼容机族、平台生态、Altair BASIC和工作站共10个术语均包含定义、机制、边界及关联概念；尤其区分公司昵称与产品名、大型机与超级计算机、昵称当前指向与未经证实的词源。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "q044-evidence-01至10均具备sourceId、HTTPS来源、web-fragment章节定位、短摘录、仓库相对路径和制品哈希，8个sourceId全部存在于source-catalog且用途、URL、路径、检索时间和目录哈希一致。10个excerptSha256逐条重算全部匹配；8个唯一HTML制品实测哈希依次为01=sha256:6e66f3dfd3b91430d0ffabef469093ed20670cdb18bcfa229695934c3e948373、02=sha256:29000ecfdaf69150f9da1ce7fed88b3acb4b5ed93c733a63c659f91599e46a97、03至04=sha256:761c8fb93a453ae27bba4238bacda7f0cc39ca2a3c99511ce83cbed9e999ab4f、05=sha256:74c45d87ddc550d72e09cd338425f354d2ca45712ddcdc428b7f04a4cd4e9a09、06=sha256:dfb2e4b278a975eaf6cdd2d24d43323c7a6151f14283eafb796af5e0b21e1f6f、07=sha256:6e07f5acefdcfe501c02b545aa444da9c4ac58c3133d2f12b0b23290e8f7b780、08至09=sha256:5b7b4dcb574d0a5d8920310c7c63f9a6c895267673565c1059e5bee9cb4970b1、10=sha256:e6295170daf907c5c4920065278d7c88236a7d6d3d59aa0e6f195d0e3e9f2c74。摘录均可在快照中定位；07位于页面开篇描述与1975时间线，08跨相邻段落标签但在渲染文本中连续一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "Deep Blue与Blue Gene两份IBM官方档案分别直接写明Big Blue是IBM的nickname，足以建立唯一决定项。IBM源流页支持1911年C-T-R及1924年现名，System/360页支持统一架构、软件跨机型延续、行业标准与随后两十年的产业主导；Logo页只被用于确认IBM Blue色板并明确阻断单一词源推断。Microsoft、Lenovo和CHM资料分别准确支持软件起点、PC硬件身份及Sun的1982年工作站定位与名称来源。作者没有把昵称最早命名者、确切年份、Logo、主机颜色或制服传说写成已证事实。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "生成板书把1911至1964时间轴、System/360兼容生态、Deep Blue与Blue Gene双证据汇流、IBM公司与两类产品的集合层级、四选项矩阵、三步排除流程和底部定义条绑定到考点；包含多组方向箭头，并具备时间轴、流程、层级、比较表、实体和关系网络等多种非箭头实质结构。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "提示文件、PNG源图和正式WebP均存在于声明的仓库相对路径并可解码。两图均为1600×1000、sRGB、三通道且无透明通道；PNG实测哈希sha256:b81223d285f12bdf5c54feebc29cf292ef5ad74108b87ca7604a4db9c041d34a，WebP实测哈希sha256:8150e57252e9a2e6ceaa92b77c468185d2d34fec0ebe893613c55c7dead54f08，均与analysis声明一致，WebP与源图逐像素平均绝对差约1.744，压缩转换保持忠实。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "人工检查PNG与WebP，二者视觉语义一致、文字可读且无裁切。图中明确呈现Big Blue到IBM，两份官方档案分别汇入同一结论；1911 C-T-R、1924 IBM和1964 System/360只作为历史旁证并注明非名次；公司昵称与Deep Blue、Blue Gene产品名层级分开；词源警示仅确认昵称指向，不虚构最早命名者、确切起始年份或单一起源；Microsoft、联想与Sun矩阵承认各自真实定位，仅因不具本题昵称映射而排除。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input.sourceAnswer、analysis中的originalAnswer、proposedAnswer与gradingAnswer、封存独立答案以及板书最终结论均为A；作者答案与盲审答案一致，不存在静默改答或答案表示冲突。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "analysis明确记录原答案A、建议答案A、计分答案A和confirmed状态，correction.required=false，并保留originalAnswer=A、newAnswer=A、reason=null及空evidenceIds；没有纠错、证据冲突或需要第三方裁决的题干歧义。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、提示词与元数据未发现HTML注入、仓库外绝对路径、隐私信息、凭据、内部上游配置或不安全URL；证据和图片均使用仓库相对路径，外部来源均为HTTPS且受source-catalog用途边界约束。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "approved",
+    "gradingAnswer": "A",
+    "reason": "封存盲答、作者建议答案、原答案及图中结论一致为A。两份不同IBM官方项目档案直接把Big Blue定义为IBM昵称，企业源流与System/360资料充分支持早期设备和大型机背景，同时作者严格限制了‘最初’和昵称词源的边界；Microsoft、联想与Sun均按真实年代和早期定位排除。10条证据及两份教学图资产的定位、目录映射和哈希全部通过复核，因此批准以A作为本题计分答案。",
+    "requiredActions": []
+  },
+  "reviewedAt": "2026-07-15T06:54:51.572Z"
+}

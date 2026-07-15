@@ -5724,6 +5724,1106 @@
         "checkedAt": "2026-07-15T10:40:07+08:00",
         "reason": "NIST报告把byte的8-bit定义、符号B、现代标准化状态和历史例外放在同一可定位单位表中，可直接回答题干并给出必要边界。"
       }
+    },
+    {
+      "sourceId": "tsinghua-computer-basics-second-edition-storage",
+      "title": "《计算机基础（第二版）》第1章：计算机基础知识",
+      "publisher": "清华大学出版社",
+      "sourceType": "official-publisher-courseware-sample",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/062916-01.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:ac3a4c846d97c64a88d34577d9d742b81e758343e290cee493a1922017e103e9",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/tsinghua-computer-basics-storage.pdf",
+      "contentScope": "清华大学出版社公开样章共56个物理页面；物理第13页区分内存与外存、RAM易失性、存储容量和单位，物理第14页说明微机硬盘、光盘与移动存储设备，并列出早期和当时硬盘容量、650MB CD及4.7GB DVD等教学口径。",
+      "questionBankRelationship": "用于第040题说明传统基础教材为何通常把硬盘视为大容量外存，同时证明教材描述本身带有时代性；不是当前500题原题或答案表，不能修复D项‘关盘’的来源文本。",
+      "authorizationOrUseBoundary": "仅保存出版社公开样章、真实文件哈希与必要短摘录；教材中的‘内存较小、外存较大’是存储层次的一般工程权衡，不被扩大为任意型号和配置下的绝对容量排序。",
+      "verification": {
+        "method": "从清华大学出版社官方HTTPS地址取得1090358字节PDF，核对56页页数；用pypdf定位物理第13至14页，并以Poppler 144 DPI渲染两页目视复核内外存、硬盘与光盘段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T11:55:03+08:00",
+        "reason": "出版社教材同时提供术语边界、易失性、容量单位和带年代的典型容量，是解释传统命题意图及其适用边界的直接课程证据。"
+      }
+    },
+    {
+      "sourceId": "lenovo-thinkstation-p320-sff-psref-2017",
+      "title": "ThinkStation P320 SFF Platform Specifications",
+      "publisher": "Lenovo Product Specifications Reference",
+      "sourceType": "official-manufacturer-platform-specification",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P320_SFF/ThinkStation_P320_SFF_Spec.PDF",
+      "artifactUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P320_SFF/ThinkStation_P320_SFF_Spec.PDF",
+      "publicationDate": "2017-08-30",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:1635a897443295b5bd9d3f7b8a9f53cd919d1f0ab8fc3ded0141ce878d6b83bd",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/lenovo-thinkstation-p320-sff-spec.pdf",
+      "contentScope": "Lenovo官方单页PSREF；同页列出P320 SFF内存上限64GB、3.5英寸SATA HDD的1TB/2TB/4TB选件和不同SSD、Optane及最大内部存储配置。",
+      "questionBankRelationship": "用于第040题给出一个明确平台时代内‘硬盘容量通常大于内存’的厂商规格例子，解释历史答案C的常见命题场景；不把该型号配置推广为全部微机。",
+      "authorizationOrUseBoundary": "仅保存Lenovo公开PSREF、真实哈希和必要规格行；64GB是该平台支持上限，HDD数值是支持选件，不声称每台机器都按上限装满，也不把SSD混称为机械硬盘。",
+      "verification": {
+        "method": "从Lenovo PSREF官方HTTPS地址取得118360字节单页PDF，核对PDF元数据2017-08-30和页面版权2017；用pypdf提取Memory type/capacity及Supporting disk drives行，并以Poppler 180 DPI渲染整页目视复核后计算SHA-256。",
+        "checkedAt": "2026-07-15T11:55:03+08:00",
+        "reason": "同一官方规格页把内存与HDD容量放在可比较的具体平台边界内，可作为传统配置示例而非无条件定律。"
+      }
+    },
+    {
+      "sourceId": "lenovo-thinkstation-p900-psref-2016",
+      "title": "ThinkStation P900 Platform Specifications",
+      "publisher": "Lenovo Product Specifications Reference",
+      "sourceType": "official-manufacturer-platform-specification",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P900/ThinkStation_P900_Spec.PDF",
+      "artifactUrl": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_P900/ThinkStation_P900_Spec.PDF",
+      "publicationDate": "2016-01-01",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:0d14e94ea03145670b2fda0b8e02bf50ccf6b4f6fc72e17be42ebc8da51ed073",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/lenovo-thinkstation-p900-spec.pdf",
+      "contentScope": "Lenovo官方单页PSREF；同页列出P900内存容量1024GB LRDIMM或512GB RDIMM，以及300GB/450GB/600GB的2.5英寸SAS HDD和500GB至4TB的3.5英寸SATA HDD选件。",
+      "questionBankRelationship": "用于第040题证明内存和单块硬盘的容量排序依平台与选件而变，类别名称本身不能保证C在所有微机配置中最大；不是当前题库的原题来源。",
+      "authorizationOrUseBoundary": "仅保存Lenovo公开PSREF、真实哈希和必要规格行；内存上限与HDD选件同属平台能力表，但不据此声称1024GB内存与300GB硬盘必然组成一个已销售SKU，只用于反驳类别层面的固定大小关系。",
+      "verification": {
+        "method": "从Lenovo PSREF官方HTTPS地址取得238384字节单页PDF，核对页面版权2016；用pypdf提取Memory capacity和Supporting storage list，并以Poppler 180 DPI渲染整页目视复核两个表格后计算SHA-256。",
+        "checkedAt": "2026-07-15T11:55:03+08:00",
+        "reason": "同一平台规格同时出现高达1024GB的内存能力与低至300GB的单盘选件，直接说明必须先给配置再比较容量。"
+      }
+    },
+    {
+      "sourceId": "ecma-421-optical-disk-2022",
+      "title": "ECMA-421, 1st edition: Quality discrimination method of optical disks and operating method of storage systems for long-term data preservation",
+      "publisher": "Ecma International",
+      "sourceType": "international-industry-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://ecma-international.org/publications-and-standards/standards/ecma-421/",
+      "artifactUrl": "https://www.ecma-international.org/wp-content/uploads/ECMA-421_1st_edition_december_2022.pdf",
+      "publicationDate": "2022-12-01",
+      "retrievedAt": "2026-07-15T11:55:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:9eb3aede2b6842d14b7cfbc66b250b7c771e9ce6724c9dddd000c31a7c0aa4b8",
+      "localRelativePath": "data/ai-trainer-content/questions/q040/evidence/ecma-421-optical-disk.pdf",
+      "contentScope": "ECMA-421第一版共22个物理页面；物理第11页表1列出CD-ROM 640/700MB、DVD-ROM 4.7/8.5GB、BD-ROM 25至100GB，以及可记录BD 25、50、100、128和200GB。",
+      "questionBankRelationship": "用于第040题说明即使把D项疑似理解为‘光盘’，也必须继续限定CD、DVD或BD及层数，不能把‘光盘’当作单一固定容量；不用于证明D原文就是光盘。",
+      "authorizationOrUseBoundary": "仅保存Ecma官方公开标准第一版、真实文件哈希和表1必要短摘录；容量只对应表中列出的具体光盘类型、层数和记录方式，不外推到所有光学存储技术。",
+      "verification": {
+        "method": "从Ecma International官方HTTPS地址取得524867字节PDF，核对22页页数、标题和2022年12月第一版元数据；用pypdf定位物理第11页表1，并以Poppler 180 DPI渲染目视复核全部容量行后计算SHA-256。",
+        "checkedAt": "2026-07-15T11:55:03+08:00",
+        "reason": "国际标准在一张表中展示CD、DVD与多层BD的巨大容量跨度，能稳定界定‘光盘’不是一个固定容量类别。"
+      }
+    },
+    {
+      "sourceId": "seagate-quantum-fireball-plus-as-manual-2000",
+      "title": "Quantum Fireball Plus AS 10.2/20.5/30.0/40.0/60.0 GB AT Product Manual",
+      "publisher": "Quantum Corporation；Seagate Technology 托管",
+      "sourceType": "official-manufacturer-product-manual",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+      "artifactUrl": "https://www.seagate.com/staticfiles/maxtor/en_us/documentation/manuals/Fireball_Plus_AS_Product_Manual.pdf",
+      "publicationDate": "2000-12-12",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:88acbc62ad13043966be6d98f3011ad38fa9ad5e8fe7c778685b45b51d052c79",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/seagate-fireball-plus-as-manual.pdf",
+      "contentScope": "Seagate官方域名托管的Quantum Fireball Plus AS产品手册共162个物理页面；封面标注2000年12月12日和出版号81-121729-04，物理第156至158页的术语表分别给出PLATTER、READ/WRITE HEAD、SECTOR和TRACK定义。",
+      "questionBankRelationship": "用于第041题确认硬盘内部刚性圆盘部件称为盘片、盘片表面磁性材料承载数据，并区分磁头、磁道与扇区；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存厂商公开产品手册、真实文件哈希和必要短摘录；手册针对2000年的特定Quantum机械硬盘，具体盘片数量、512字节扇区、材料和机构参数不外推到所有现代硬盘。",
+      "verification": {
+        "method": "从Seagate官方HTTPS地址取得2409364字节PDF，核对PDF魔数、162页页数、封面型号与2000年12月12日日期；用pypdf提取物理第156至158页，并以Poppler 144 DPI逐页渲染目视复核四个术语后计算SHA-256。",
+        "checkedAt": "2026-07-15T13:49:57+08:00",
+        "reason": "厂商产品手册在同一可定位术语表中直接区分盘片这一物理实体、磁道路径、扇区分段和读写磁头。"
+      }
+    },
+    {
+      "sourceId": "oracle-sun-devices-file-systems-guide-2004",
+      "title": "System Administration Guide: Devices and File Systems",
+      "publisher": "Sun Microsystems, Inc.；Oracle Documentation 托管",
+      "sourceType": "official-vendor-system-administration-guide",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.oracle.com/cd/E19683-01/817-6960/817-6960.pdf",
+      "artifactUrl": "https://docs.oracle.com/cd/E19683-01/817-6960/817-6960.pdf",
+      "publicationDate": "2004-09-01",
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:d0a4eb335ba43299d16d91ea6e8ce4f1aa47271d44219006e9fd3d2186e205ee",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/oracle-devices-file-systems-guide.pdf",
+      "contentScope": "Oracle文档站托管的Sun Microsystems《System Administration Guide: Devices and File Systems》共470个物理页面；封面标注Part No. 817-6960-11和2004年9月，物理第165页的Disk Terminology表定义Track为同心环、Sector为每张盘片的分段。",
+      "questionBankRelationship": "用于第041题独立复核磁道和扇区属于盘片上的记录几何与组织层级，支持排除A和C；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存Oracle官方文档站公开的Sun系统管理指南、真实文件哈希和必要短摘录；同页512字节扇区是该指南时代的传统口径，不用于断言所有现代物理或逻辑扇区大小。",
+      "verification": {
+        "method": "从Oracle官方HTTPS地址取得1935290字节PDF，核对PDF魔数、470页页数、封面书名、部件号和2004年9月日期；用pypdf定位物理第165页，并以Poppler 144 DPI渲染目视复核Disk Terminology表后计算SHA-256。",
+        "checkedAt": "2026-07-15T13:49:57+08:00",
+        "reason": "官方系统管理指南把磁道和扇区放在同一盘片术语表中，可独立确认二者不是硬盘内部介质实体的部件名称。"
+      }
+    },
+    {
+      "sourceId": "ibm-think-hdd-vs-ssd",
+      "title": "Hard Disk Drive (HDD) vs. Solid State Drive (SSD)",
+      "publisher": "IBM",
+      "sourceType": "official-manufacturer-technical-explainer",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/think/topics/hard-disk-drive-vs-solid-state-drive",
+      "artifactUrl": "https://www.ibm.com/think/topics/hard-disk-drive-vs-solid-state-drive",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T11:58:03+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:4d992aab26644d289654b79ba50e1c783d92bca716dfef625bf528f93e4a525b",
+      "localRelativePath": "data/ai-trainer-content/questions/q041/evidence/ibm-hdd-vs-ssd.html",
+      "contentScope": "IBM Think官方技术解释页的188530字节HTML快照；页面标题与canonical均指向HDD和SSD对比主题，How does an HDD work下的Anatomy of an HDD小节把硬盘内部圆盘状对象称为platters并说明数据存于其上。",
+      "questionBankRelationship": "用于第041题以第二个厂商来源独立复核硬盘内部圆盘状记录对象的标准英文名称是platters，直接支持B的部件命名；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存IBM公开技术页、真实HTML哈希和必要短摘录；页面把磁记录简化表述为electrical charge，该措辞不作为磁化机理证据，专业物理机制以厂商产品手册为准。",
+      "verification": {
+        "method": "从IBM官方HTTPS页面取得188530字节HTML，核对title、canonical、2026-05-14修改时间及How does an HDD work与Anatomy of an HDD标题；定位platters原文并计算SHA-256。",
+        "checkedAt": "2026-07-15T13:49:57+08:00",
+        "reason": "IBM页面直接把硬盘内部圆盘状对象命名为platters，并明确数据存于其上，可作为盘片部件名的独立厂商复核。"
+      }
+    },
+    {
+      "sourceId": "tup-computer-architecture-design-071993",
+      "title": "计算机体系结构设计 第1章 绪论",
+      "publisher": "清华大学出版社；蔡政英、刘势、张上、肖明",
+      "sourceType": "publisher-hosted-computer-architecture-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/booksCenter/book_07199302.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/071993-02.pdf",
+      "publicationDate": "2018-05-01",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:bdcb623d21baba16d7517f3d8cb5c1562f29900345491223f5ce6e4081172fa9",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-design-ch1.pdf",
+      "contentScope": "清华大学出版社《计算机体系结构设计》公开第1章样章共37个物理页面；物理第27页、书内第16页的1.3.5节给出五层模型，物理第28页、书内第17页的表1.5依次列出M4高级语言级、M3汇编语言级、M2操作系统级、M1机器语言级和M0微程序设计级及其执行机制。",
+      "questionBankRelationship": "用于第042题建立A、B、C、D在五层教材模型中的直接位置映射，确认高级语言级是题给四项中最高层；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存清华大学出版社公开样章PDF、真实文件哈希、准确物理页与书内页及必要短摘录；教材的五层编号是一种课程模型，不外推为所有体系结构教材唯一编号，也不直接再发布原表格图。",
+      "verification": {
+        "method": "核对清华大学出版社官方图书页的书名、作者、ISBN 9787302490784和2018年5月出版信息；官方样章响应为1487606字节、37页，与本地PDF字节数一致。使用pypdf定位物理第27至28页，并以Poppler 120 DPI渲染目视复核图1.26和表1.5后计算SHA-256。",
+        "checkedAt": "2026-07-15T13:52:29+08:00",
+        "reason": "出版社教材表格在同一页给出五层编号、名称和执行机制，是题给四项相对排序的直接课程证据。"
+      }
+    },
+    {
+      "sourceId": "tup-computer-architecture-037626",
+      "title": "计算机体系结构 第1章 计算机体系结构的基本概念",
+      "publisher": "清华大学出版社；王志英、张春元、肖晓强、姜晶菲",
+      "sourceType": "publisher-hosted-computer-architecture-textbook-preview",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.tup.tsinghua.edu.cn/booksCenter/book_03762601.html",
+      "artifactUrl": "https://www.tup.tsinghua.edu.cn/upload/books/yz/037626-01.pdf",
+      "publicationDate": "2010-09-01",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:b58e59dc3d7897b240ff59a3ea6994d7e9893c48eb214107d7c86e94fa45fce8",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/tup-computer-architecture-ch1.pdf",
+      "contentScope": "清华大学出版社《计算机体系结构》公开第1章样章共34个物理页面；物理第5至7页的1.1.3节给出从第1级微程序机器到第6级应用语言虚拟机的六层模型，定义传统机器、汇编和高级语言级，区分翻译与解释，并明确计算机可以不设微程序机器级而由硬件直接实现指令集。",
+      "questionBankRelationship": "用于第042题交叉核对六层模型下D=1、C=2、B=4、A=5的相对次序，补充硬布线绕过微程序级和第6级应用语言高于A的严谨边界；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存出版社公开样章PDF、真实文件哈希和必要短摘录；六层编号用于说明模型差异，不把教材关于RISC的概括扩大为所有RISC或所有现代处理器都没有内部微码，也不复制完整章节。",
+      "verification": {
+        "method": "核对清华大学出版社官方图书页的书名、作者、ISBN 9787302231301和2010年9月出版信息；官方样章响应为614680字节、34页，与本地PDF字节数一致。使用pypdf提取物理第5至7页文本，并以Poppler 120 DPI渲染复核六层图、各级定义、硬布线边界和翻译/解释段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T13:52:29+08:00",
+        "reason": "该教材同时给出六层编号、各层执行机制、硬布线例外和应用语言顶层，能独立验证答案并限制结论范围。"
+      }
+    },
+    {
+      "sourceId": "just-computer-organization-courseware-2018",
+      "title": "典型多媒体课件简介——计算机组成原理课件片段",
+      "publisher": "江苏科技大学物联网工程实践教育中心",
+      "sourceType": "university-computer-organization-courseware",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://jsjwlw.just.edu.cn/_upload/article/files/89/74/c4e31a8d4884ac5e02c9044be7ac/d1f914a7-001c-4849-8433-6059026447dd.pdf",
+      "artifactUrl": "https://jsjwlw.just.edu.cn/_upload/article/files/89/74/c4e31a8d4884ac5e02c9044be7ac/d1f914a7-001c-4849-8433-6059026447dd.pdf",
+      "publicationDate": "2018-12-04",
+      "retrievedAt": "2026-07-15T11:47:28+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:822938c96a200dcd2e5106f55cc5a1c3b40f98879b8c3c2e94627013968cfd6b",
+      "localRelativePath": "data/ai-trainer-content/questions/q042/evidence/just-computer-organization-courseware.pdf",
+      "contentScope": "江苏科技大学物联网工程实践教育中心公开的典型课件PDF共171个物理页面；首页说明包含《计算机组成原理》课程片段，物理第143至144页展示计算机系统语言层次以及编译、汇编、操作系统解释、微指令解释和硬件直接执行微指令的连续关系。",
+      "questionBankRelationship": "用于第042题以独立高校课件复核经典五层执行链，说明高级语言、汇编、机器语言、微程序与硬件之间的落实方向；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存高校官方域名公开课件、真实文件哈希、准确物理页和必要短摘录；课件幻灯片用于交叉验证，不把静态箭头视为现代编译与处理器实现的唯一流水线，也不直接再发布原幻灯片。",
+      "verification": {
+        "method": "从江苏科技大学官方HTTPS地址定位4703353字节PDF，核对首页机构名、课件简介和171页页数；使用pypdf定位物理第143至144页文本，并以Poppler 120 DPI渲染目视复核层级框与软件/硬件执行链后计算SHA-256。",
+        "checkedAt": "2026-07-15T13:52:29+08:00",
+        "reason": "高校组成原理课件把五层机器与编译、汇编、解释和硬件执行放在相邻幻灯片，可独立复核作者板书的核心流程。"
+      }
+    },
+    {
+      "sourceId": "kings-turing-digital-archive",
+      "title": "The Turing Digital Archive",
+      "publisher": "King's College, University of Cambridge",
+      "sourceType": "university-digital-archive",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://turingarchive.kings.cam.ac.uk/",
+      "artifactUrl": "https://turingarchive.kings.cam.ac.uk/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:58d392b6a6700c09116a2e14429982c873a288c3b6902d917a34ac2f8c2f8fe8",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/kings-turing-archive.html",
+      "contentScope": "剑桥大学国王学院图灵数字档案首页的26395字节HTML快照；页面介绍图灵的密码分析、计算机发展经历及其在计算机科学和人工智能史中的定位，并明确使用one of the founders而非唯一奠基人措辞。",
+      "questionBankRelationship": "用于第043题核验历史答案B所对应的权威机构表述及其“之一”限定；不是当前500题的原题、标准答案表或唯一称谓标准。",
+      "authorizationOrUseBoundary": "仅保存国王学院公开数字档案首页、真实HTML哈希和必要短摘录；机构表述能证明图灵的奠基性贡献，但不得删去one of并扩大成所有语境下唯一的计算机科学奠基人。",
+      "verification": {
+        "method": "从国王学院官方HTTPS档案地址取得26395字节HTML，核对title、canonical、Alan Turing (1912-54)标题和one of the founders原文后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:35:50+08:00",
+        "reason": "档案首页直接给出与本题最接近的机构措辞，并保留决定唯一性判断的one of限定。"
+      }
+    },
+    {
+      "sourceId": "princeton-engineering-computer-science-history-2021",
+      "title": "Part Seven: Computer Science at Princeton Engineering",
+      "publisher": "Princeton Engineering, Princeton University",
+      "sourceType": "university-computer-science-history",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://engineering.princeton.edu/news/2021/10/26/part-seven-computer-science-princeton-engineering",
+      "artifactUrl": "https://engineering.princeton.edu/news/2021/10/26/part-seven-computer-science-princeton-engineering",
+      "publicationDate": "2021-10-26",
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:bb8fc4fbe091f78204f716ee2dab1530f5895ccd62ef8e70293b828b5bb5f14d",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/princeton-cs-history.html",
+      "contentScope": "普林斯顿大学工程学院计算机科学史页面的242837字节HTML快照；页面把图灵称为计算机科学之父，同时明确他与冯·诺依曼只是普林斯顿关联的多位计算机科学奠基者中的两位，并列出Veblen与Church。",
+      "questionBankRelationship": "用于第043题直接核验权威学术机构也采用复数founders框架，从而审查宽泛题干能否唯一计分；不是当前500题的原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存普林斯顿工程学院公开历史页、真实HTML哈希和必要短摘录；页面列举的是普林斯顿关联人物而非全球完整名单，但足以反证“奠基人”在未限定口径时必然唯一。",
+      "verification": {
+        "method": "从普林斯顿官方HTTPS地址取得242837字节HTML，核对canonical、NewsArticle标题、2021-10-26发布日期以及several founders of computer science段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:35:50+08:00",
+        "reason": "页面在同一段同时承认图灵的重要定位和多位奠基者，能直接检验本题唯一性。"
+      }
+    },
+    {
+      "sourceId": "chm-babbage-engine-history",
+      "title": "A Brief History — Babbage Engine",
+      "publisher": "Computer History Museum",
+      "sourceType": "museum-computing-history",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.computerhistory.org/babbage/history/",
+      "artifactUrl": "https://www.computerhistory.org/babbage/history/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:01bd6f01a4097ee2347812543fbbdb0a332806f32b8156dbbed855c53f4cc243",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/chm-babbage-history.html",
+      "contentScope": "计算机历史博物馆Babbage Engine专题的31164字节HTML快照；The Analytical Engine小节把分析机定义为通用可编程计算机器，并说明巴贝奇“第一位计算机先驱”的地位主要建立在该设计上。",
+      "questionBankRelationship": "用于第043题区分选项A在机械自动计算与通用可编程机器设计维度的奠基性贡献；不是当前500题的原题或标准答案表。",
+      "authorizationOrUseBoundary": "仅保存博物馆公开历史专题页、真实HTML哈希和必要短摘录；分析机是设计且巴贝奇生前未完成整机，不能据“计算机先驱”称谓直接推出他是宽泛计算机科学题干的唯一答案。",
+      "verification": {
+        "method": "从计算机历史博物馆官方HTTPS页面取得31164字节HTML，核对title、The Analytical Engine小节、general-purpose programmable computing machine与first computer pioneer原文后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:35:50+08:00",
+        "reason": "专题页同时给出分析机的技术性质和巴贝奇先驱定位，可支持贡献区分而不混淆设计与已建成机器。"
+      }
+    },
+    {
+      "sourceId": "iastate-birthplace-computer-marker",
+      "title": "Landscape Marker 16-03: Birthplace of the Computer",
+      "publisher": "Iowa State University Facilities Planning and Management",
+      "sourceType": "university-historical-marker",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.fpm.iastate.edu/maps/memorials/marker.asp?id=16-03",
+      "artifactUrl": "https://www.fpm.iastate.edu/maps/memorials/marker.asp?id=16-03",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:da8e211e07911e199c8154463bafe4e6adea76afbe43fd54f49f449cb9d97a88",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/iastate-birthplace-computer-marker.html",
+      "contentScope": "爱荷华州立大学校园历史标记页面的11491字节HTML快照；Plaque Text写明1939至1942年Atanasoff与Berry在校内建造电子数字计算机，并明确记录Atanasoff被称为father of the computer。",
+      "questionBankRelationship": "用于第043题区分选项C的电子数字计算机工程谱系，并证明不同权威机构确实会把相近“之父”称谓用于不同人物；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存大学官方校园标记页、真实HTML哈希和必要短摘录；这是爱荷华州立大学对ABC历史的机构表述，不能外推为全球学界对“计算机科学奠基人”称谓存在唯一共识。",
+      "verification": {
+        "method": "从爱荷华州立大学官方HTTPS页面取得11491字节HTML，核对title、Plaque Text、1939 through 1942与father of the computer原文后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:35:50+08:00",
+        "reason": "官方校园标记直接给出ABC技术里程碑与竞争性“之父”称谓，是审查题干过宽的重要反例。"
+      }
+    },
+    {
+      "sourceId": "ias-faculty-members-2023-2024",
+      "title": "Faculty and Members 2023–2024",
+      "publisher": "Institute for Advanced Study",
+      "sourceType": "research-institute-annual-directory",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ias.edu/sites/default/files/FacMem%202324_WEB.pdf",
+      "artifactUrl": "https://www.ias.edu/sites/default/files/FacMem%202324_WEB.pdf",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:35:50+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:f303125b2fe249424a06da2ff487abe4ba36b37edf208a2b589f313322800f89",
+      "localRelativePath": "data/ai-trainer-content/questions/q043/evidence/ias-faculty-members-2023-24.pdf",
+      "contentScope": "高等研究院《Faculty and Members 2023–2024》PDF共97个物理页面；物理第86页、书内第84页的Legacy Programs条目介绍1945年启动的Electronic Computer Project、冯·诺依曼与工程团队、早期存储程序电子数字计算机及von Neumann architecture。",
+      "questionBankRelationship": "用于第043题区分选项D在存储程序电子数字计算机和体系结构维度的贡献，并与图灵通用机理论建立边界；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存高等研究院官方公开PDF、真实哈希、准确物理页和必要短摘录；资料强调冯·诺依曼领导团队和体系结构影响，不据此宣称他单独发明全部存储程序思想或是唯一计算机科学奠基人。",
+      "verification": {
+        "method": "从高等研究院官方HTTPS地址取得7524072字节PDF，核对PDF魔数、97页页数、封面年度、物理第86页Electronic Computer Project段落和书内第84页标识后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:35:50+08:00",
+        "reason": "研究院官方年度资料直接把冯·诺依曼、工程团队、存储程序机器与Turing通用机的理论—实现关系放在同一段，适合限定D的贡献。"
+      }
+    },
+    {
+      "sourceId": "ibm-history-deep-blue-big-blue",
+      "title": "Deep Blue",
+      "publisher": "IBM Heritage",
+      "sourceType": "official-corporate-history-archive",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/history/deep-blue",
+      "artifactUrl": "https://www.ibm.com/history/deep-blue",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:6e66f3dfd3b91430d0ffabef469093ed20670cdb18bcfa229695934c3e948373",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/ibm-history-deep-blue.html",
+      "contentScope": "IBM Heritage《Deep Blue》官方历史页的165190字节HTML快照；Deep Thought团队进入IBM后的命名段直接说明改进中的国际象棋计算机被改名为Deep Blue，是向IBM的昵称Big Blue致意。",
+      "questionBankRelationship": "用于第044题直接确认Big Blue到IBM的公司昵称映射，并区分Big Blue公司昵称与Deep Blue产品名称；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存IBM公开历史页、真实HTML哈希和必要短摘录；页面证明昵称指向与产品命名关系，但不提供Big Blue最早命名者、确切起始年份或唯一词源，不能补写未经证实的起源传说。",
+      "verification": {
+        "method": "从IBM官方HTTPS地址取得165190字节HTML，核对title、canonical、Deep Thought到Deep Blue段落及‘IBM’s nickname, Big Blue’原文后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "公司自身历史档案以完整句子直接把Big Blue定义为IBM昵称，是本题答案最短且最强的一手证据。"
+      }
+    },
+    {
+      "sourceId": "ibm-history-blue-gene-big-blue",
+      "title": "IBM Blue Gene",
+      "publisher": "IBM Heritage",
+      "sourceType": "official-corporate-history-archive",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/history/blue-gene",
+      "artifactUrl": "https://www.ibm.com/history/blue-gene",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:29000ecfdaf69150f9da1ce7fed88b3acb4b5ed93c733a63c659f91599e46a97",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/ibm-history-blue-gene.html",
+      "contentScope": "IBM Heritage《IBM Blue Gene》官方历史页的149616字节HTML快照；Doing more with less小节说明Blue Gene名称结合遗传学研究与IBM的昵称“Big Blue”。",
+      "questionBankRelationship": "用于第044题以第二个独立IBM项目交叉核验Big Blue是IBM昵称，并区分Blue Gene超级计算机系列与公司昵称；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存IBM公开历史页、真实HTML哈希和必要短摘录；名称中的Blue同时服务genetics主题与公司昵称致意，不能把Blue Gene误写成公司名或昵称起源。",
+      "verification": {
+        "method": "从IBM官方HTTPS地址取得149616字节HTML，核对title、canonical、Doing more with less小节与‘IBM’s nickname, “Big Blue”’原文后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "不同IBM项目页面重复同一昵称映射，能把答案从单页陈述提升为相互独立的一手交叉证据。"
+      }
+    },
+    {
+      "sourceId": "ibm-history-ctr-origins",
+      "title": "The origins of IBM",
+      "publisher": "IBM Heritage",
+      "sourceType": "official-corporate-history-archive",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/history/ctr-and-ibm",
+      "artifactUrl": "https://www.ibm.com/history/ctr-and-ibm",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:761c8fb93a453ae27bba4238bacda7f0cc39ca2a3c99511ce83cbed9e999ab4f",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/ibm-history-origins.html",
+      "contentScope": "IBM Heritage《The origins of IBM》官方历史页的179380字节HTML快照；开篇记载1911年Hollerith制表机企业等合并为Computing-Tabulating-Recording Company，后文说明Watson在1924年将C-T-R更名为International Business Machines。",
+      "questionBankRelationship": "用于第044题建立1911年企业源流、早期数据处理设备和1924年IBM现名的时间轴，为题干硬件巨头背景提供旁证；不是Big Blue昵称的直接词源材料。",
+      "authorizationOrUseBoundary": "仅保存IBM公开历史页、真实HTML哈希和必要短摘录；C-T-R源流不等于1911年已经存在现代电子计算机，也不能据此宣称IBM发明第一台计算机或取得无争议的‘最初硬件巨头’排名。",
+      "verification": {
+        "method": "从IBM官方HTTPS地址取得179380字节HTML，核对title、canonical、1911年合并、Hollerith Tabulating Machine Company与1924年更名两个段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "企业自身档案把制表设备源流与IBM现名日期分开陈述，能准确构建历史背景而不把题干修辞误作世界第一断言。"
+      }
+    },
+    {
+      "sourceId": "ibm-history-system-360-platform",
+      "title": "The IBM System/360",
+      "publisher": "IBM Heritage",
+      "sourceType": "official-corporate-history-archive",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/history/system-360",
+      "artifactUrl": "https://www.ibm.com/history/system-360",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:74c45d87ddc550d72e09cd338425f354d2ca45712ddcdc428b7f04a4cd4e9a09",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/ibm-history-system-360.html",
+      "contentScope": "IBM Heritage《The IBM System/360》官方历史页的162366字节HTML快照；页面把1964年System/360描述为统一架构的兼容大型机家族、行业标准和推动IBM在其后两十年主导计算机产业的平台。",
+      "questionBankRelationship": "用于第044题解释IBM硬件巨头背景背后的兼容机族、软件迁移和平台生态，而不是用机柜外观或品牌颜色推导Big Blue昵称；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存IBM公开历史页、真实HTML哈希和必要短摘录；页面的产业主导表述限定于System/360带来的历史路径，不外推为IBM在所有地区、所有硬件类别或全部年代永久占优。",
+      "verification": {
+        "method": "从IBM官方HTTPS地址取得162366字节HTML，核对title、canonical、统一体系结构、行业标准、首月订单与‘dominate the computer industry for two decades’段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "官方平台史把单机硬件、兼容架构与长期产业地位连接起来，能把‘巨头’背景解释为生态机制而非空泛标签。"
+      }
+    },
+    {
+      "sourceId": "ibm-history-logo-blue-palette",
+      "title": "The IBM logo",
+      "publisher": "IBM Heritage",
+      "sourceType": "official-corporate-design-history",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/history/logo?lang=en",
+      "artifactUrl": "https://www.ibm.com/history/logo?lang=en",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:dfb2e4b278a975eaf6cdd2d24d43323c7a6151f14283eafb796af5e0b21e1f6f",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/ibm-history-logo.html",
+      "contentScope": "IBM Heritage《The IBM logo》官方设计史页面的177090字节HTML快照；1972年8-bar标志段说明标志常用黑、灰、白或IBM Blue，并把IBM Blue列为正式色板核心、Pantone PMS 2718C。",
+      "questionBankRelationship": "用于第044题说明IBM确有正式蓝色色板，同时建立‘颜色关联不等于昵称词源’的证据边界；不作为Big Blue到IBM映射的唯一或主要证据。",
+      "authorizationOrUseBoundary": "仅保存IBM公开设计史页面、真实HTML哈希和必要短摘录；1972年Logo与IBM Blue色板不能证明Big Blue昵称在该年诞生，也不能证明Logo、主机颜色或制服是昵称的单一来源。",
+      "verification": {
+        "method": "从IBM官方HTTPS地址取得177090字节HTML，核对title、canonical、Paul Rand、1972年8-bar、IBM Blue与Pantone PMS 2718C原文后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "把能确认的品牌色事实单独登记，才能在解析中明确阻断未经证实的昵称起源推断。"
+      }
+    },
+    {
+      "sourceId": "microsoft-history-altair-basic-1975",
+      "title": "The History of Microsoft - 1975",
+      "publisher": "Microsoft Learn",
+      "sourceType": "official-corporate-history-program",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1975",
+      "artifactUrl": "https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1975",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:6e07f5acefdcfe501c02b545aa444da9c4ac58c3133d2f12b0b23290e8f7b780",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/microsoft-history-1975.html",
+      "contentScope": "Microsoft Learn《The History of Microsoft - 1975》官方历史节目页的36032字节HTML快照；开篇把Bill Gates与Paul Allen向MITS销售的BASIC程序称为Microsoft的起点，时间轴继续记录Altair BASIC开发、授权与Micro-soft名称。",
+      "questionBankRelationship": "用于第044题区分B项的1975年软件起点与IBM更早的数据处理设备、大型机平台历史；不是Microsoft全部业务分类，也不是Big Blue昵称来源。",
+      "authorizationOrUseBoundary": "仅保存Microsoft公开历史节目页、真实HTML哈希和必要短摘录；早期BASIC软件定位不外推为Microsoft后来从不经营硬件、云或其他业务，排除B的决定因素仍是缺少Big Blue映射。",
+      "verification": {
+        "method": "从Microsoft Learn官方HTTPS地址取得36032字节HTML，核对title、canonical、页面开篇、1975时间轴、Altair BASIC与MITS段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "公司官方历史能准确限定Microsoft的早期软件起点，避免用当代产品印象粗糙比较选项。"
+      }
+    },
+    {
+      "sourceId": "lenovo-official-history-1984-pc",
+      "title": "Our History",
+      "publisher": "Lenovo",
+      "sourceType": "official-corporate-history-timeline",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.lenovo.com/us/en/about/who-we-are/history/",
+      "artifactUrl": "https://www.lenovo.com/us/en/about/who-we-are/history/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:5b7b4dcb574d0a5d8920310c7c63f9a6c895267673565c1059e5bee9cb4970b1",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/lenovo-history.html",
+      "contentScope": "Lenovo《Our History》官方时间轴页面的1192632字节HTML快照；开篇把公司起点放在1984年的北京，时间轴记录公司以Legend名称推出中国自有品牌计算机，并概述其PC厂商发展。",
+      "questionBankRelationship": "用于第044题确认C项既是PC硬件厂商又晚于IBM企业源流，从而说明‘硬件厂商’类别不足以推出Big Blue昵称；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存Lenovo公开历史页、真实HTML哈希和必要短摘录；页面的品牌与市场叙事不用于比较IBM与Lenovo全部产品，也不因C被排除而否定Lenovo的硬件公司身份。",
+      "verification": {
+        "method": "从Lenovo官方HTTPS地址取得1192632字节HTML，核对title、canonical、1984年北京起点、Legend名称与自有品牌计算机时间轴短句后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "硬件厂商干扰项必须用其自身资料准确承认，而后再用昵称映射排除，才能避免循环论证。"
+      }
+    },
+    {
+      "sourceId": "chm-sun-rises-1982-workstations",
+      "title": "SUN Rises",
+      "publisher": "Computer History Museum",
+      "sourceType": "museum-computing-history-exhibit",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.computerhistory.org/revolution/computer-graphics-music-and-art/15/218",
+      "artifactUrl": "https://www.computerhistory.org/revolution/computer-graphics-music-and-art/15/218",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T14:28:25+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:e6295170daf907c5c4920065278d7c88236a7d6d3d59aa0e6f195d0e3e9f2c74",
+      "localRelativePath": "data/ai-trainer-content/questions/q044/evidence/chm-sun-rises.html",
+      "contentScope": "计算机历史博物馆CHM Revolution《SUN Rises》展览页的20579字节HTML快照；页面说明SUN来自Stanford University Network、公司成立于1982年，并把其图形工作站描述为1980年代行业标杆。",
+      "questionBankRelationship": "用于第044题区分D项的公司名称来源、成立年代和工作站定位，说明Sun虽是重要硬件与系统企业却没有Big Blue昵称映射；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存博物馆公开展览页、真实HTML哈希和必要短摘录；图形工作站是Sun早期突出业务，不外推为公司所有年代只做硬件，网页原文the1980s缺空格按原样保留在证据摘录。",
+      "verification": {
+        "method": "从计算机历史博物馆官方HTTPS地址取得20579字节HTML，核对title、meta description、SUN全称、1982年成立和graphical workstations段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T14:28:25+08:00",
+        "reason": "权威博物馆在同一展览页给出Sun名称、年代与工作站定位，可准确排除D而不削弱其产业贡献。"
+      }
+    },
+    {
+      "sourceId": "riscv-unprivileged-isa-introduction-20250508",
+      "title": "The RISC-V Instruction Set Manual, Volume I — Introduction, Document Version 20250508",
+      "publisher": "RISC-V International",
+      "sourceType": "official-processor-isa-manual",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://docs.riscv.org/reference/isa/unpriv/unpriv-index.html",
+      "artifactUrl": "https://docs.riscv.org/reference/isa/v20250508/unpriv/intro.html",
+      "publicationDate": "2025-05-08",
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:ccc0a2f92af402d0496d8cc52654fcdbd65a512bbfb401f24467d60481bcc665",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/riscv-unprivileged-introduction.html",
+      "contentScope": "RISC-V International已批准非特权ISA文档20250508版Introduction页面的78971字节HTML快照；1.4 Memory明确规定hart具有单一byte-addressable地址空间，并把word定义为32 bits或4 bytes。",
+      "questionBankRelationship": "用于第045题提供字节寻址的具体官方ISA实例，说明历史答案B在明确‘RISC-V中最小可寻址存储单元’口径下成立；不是所有计算机的普遍寻址规则。",
+      "authorizationOrUseBoundary": "仅保存RISC-V公开规范HTML、真实哈希和必要短摘录；规范描述软件可见地址空间，不推断各实现的物理存储阵列结构，也不外推到8051等其他ISA。",
+      "verification": {
+        "method": "从docs.riscv.org官方HTTPS地址取得78971字节HTML，核对文档版本、1.4 Memory、single byte-addressable address space及32-bit word等句后计算SHA-256。",
+        "checkedAt": "2026-07-15T15:04:26+08:00",
+        "reason": "官方ISA规范直接回答一个具体体系结构的地址最小对象，可把‘byte组成’与‘byte可寻址’两种关系分开。"
+      }
+    },
+    {
+      "sourceId": "keil-ax51-8051-bit-statement",
+      "title": "Ax51 User's Guide: BIT Assembler Statement",
+      "publisher": "Arm Keil",
+      "sourceType": "official-architecture-toolchain-manual",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.keil.com/support/man/docs/a51/",
+      "artifactUrl": "https://www.keil.com/support/man/docs/a51/a51_st_bit.asp",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:3b8e3ad5b8a6ec8bd4bd3aae94c2599198be328fec34a98c3d695438b280daf6",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/keil-8051-bit-statement.html",
+      "contentScope": "Arm Keil Ax51官方在线手册BIT语句页的25906字节HTML快照；说明BIT可把20H至2FH范围或8051 bit-addressable SFR的位地址赋给符号，并给出23H.2、P3.3、PSW.7等实例。",
+      "questionBankRelationship": "用于第045题证明真实体系结构存在架构可见的位地址，反驳把字节寻址无条件扩写为所有计算机；同时为板书23H.2和20H.0至20H.7映射提供依据。",
+      "authorizationOrUseBoundary": "仅保存Keil公开产品手册、真实哈希和必要短摘录；位寻址只覆盖规范规定的RAM区和SFR，不声称8051全部内存、任意外存或所有bit都使用位地址。",
+      "verification": {
+        "method": "从keil.com官方HTTPS地址取得25906字节HTML，核对页面标题、BIT arguments、20H-2FH、bit-addressable SFR及23H.2示例后计算SHA-256。",
+        "checkedAt": "2026-07-15T15:04:26+08:00",
+        "reason": "官方汇编器手册把位地址语法与允许的地址范围明确绑定，是审计‘最小可寻址对象’架构差异的直接证据。"
+      }
+    },
+    {
+      "sourceId": "unicode-glossary-byte-character-20260715",
+      "title": "Glossary of Unicode Terms",
+      "publisher": "Unicode Consortium",
+      "sourceType": "official-text-encoding-terminology",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.unicode.org/glossary/",
+      "artifactUrl": "https://www.unicode.org/glossary/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:3803680631c16f4d19f9f35e725e1fc7a452a7e19a5a311266bd065207738d45",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-glossary.html",
+      "contentScope": "Unicode Consortium官方术语表的190153字节HTML快照；Byte条目区分特定体系结构的最小可寻址存储单元、octet及早期不同位宽历史，Character条目把字符定义为具有语义价值的抽象书写语言组成。",
+      "questionBankRelationship": "用于第045题建立B项的‘特定体系结构+可寻址’必要限定，并把D字符放回抽象文本层；与NIST、RISC-V和8051证据共同说明原题缺少唯一判据。",
+      "authorizationOrUseBoundary": "仅保存Unicode公开术语表、真实哈希和必要短摘录；文本标准中的byte术语不替代具体ISA地址规范，字符定义也不被扩写为固定字节长度、glyph或用户感知字素簇。",
+      "verification": {
+        "method": "从unicode.org官方HTTPS地址取得190153字节HTML，核对Glossary同步说明、Byte定义、8-bit历史段和Character定义后计算SHA-256。",
+        "checkedAt": "2026-07-15T15:04:26+08:00",
+        "reason": "同一官方术语表把byte的地址限定和character的抽象语义放在不同条目，可准确拆开B、D及历史边界。"
+      }
+    },
+    {
+      "sourceId": "ibm-zos-basic-skills-data-sets-records",
+      "title": "What is a data set?",
+      "publisher": "IBM Documentation — z/OS Basic Skills",
+      "sourceType": "official-operating-system-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ibm.com/docs/en/zos-basic-skills?topic=more-what-is-data-set",
+      "artifactUrl": "https://www.ibm.com/docs/en/zos-basic-skills?topic=more-what-is-data-set",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T15:04:26+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:c788acdffededd32ae25f6c45806fdd1d657caa3b4e055dda8b013f0e0dd953a",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/ibm-zos-data-set-records.html",
+      "contentScope": "IBM z/OS Basic Skills《What is a data set?》页面的14141字节HTML快照；说明data set包含records，record由固定数量bytes承载数据并常把相关信息作为一个整体，field是记录中的特定部分。",
+      "questionBankRelationship": "用于第045题把C记录定位为程序、文件或数据集层的逻辑组织，并展示‘基本单位’这一表述会随抽象层变化；不是硬件或二进制信息的最小粒度。",
+      "authorizationOrUseBoundary": "仅保存IBM公开z/OS概念页、真实哈希和必要短摘录；固定长度是该页的简化定义，不外推为所有文件系统、数据库或消息格式都采用固定长度记录。",
+      "verification": {
+        "method": "从ibm.com/docs官方HTTPS地址取得14141字节HTML，核对页面title、meta abstract、record、fixed number of bytes、related information和field段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T15:04:26+08:00",
+        "reason": "厂商操作系统文档能准确展示记录作为程序处理单位的层级，避免仅以‘大于byte’粗糙排除C而不解释其专业含义。"
+      }
+    },
+    {
+      "sourceId": "shenzhen-government-data-quality-six-dimensions-2023",
+      "title": "数据质量六大评价标准是什么？",
+      "publisher": "深圳市政务服务数据管理局（深圳政府在线发布）",
+      "sourceType": "government-data-quality-guidance",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "artifactUrl": "https://www.sz.gov.cn/hdjl/ywzsk/zwfwsjglj/sjgl/content/post_11007228.html",
+      "publicationDate": "2023-11-27",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:835ecacdf5ddeb4f802aab4bb99a9b45e4ecd65c10343e241a40bdadbbfe1789",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/shenzhen-data-quality-six-dimensions.html",
+      "contentScope": "深圳政府在线知识库页面的33225字节HTML快照；正文并列定义一致性、完整性、及时性、准确性、有效性和唯一性，其中相关措辞分别与第046题的完整性辨析、第047题的准确性辨析、第048题的题干特定四维术语及唯一性/重复治理边界、第049题的一致性辨析高度对应。",
+      "questionBankRelationship": "用于第046题直接确认A对应完整性；用于第047题确认C所述异常或错误对应准确性，并把A、B、D分别排除到完整性、一致性或规范性、及时性；用于第048题解释A完整性、B一致性、C准确性，并补足题干特定四维中的及时性第四项，同时用唯一性定义说明重复数据虽不在该特定四项清单内仍是实际治理问题，六维并列也佐证框架并非唯一；用于第049题确认A、B所述统一规范和格式属于一致性，并核验D把‘对于数据分析本身要求并不高’从及时性错误移接到一致性。该政府知识库页面不是当前500题官方答案表，措辞对应关系只能证明概念边界，不能冒充原题来源链。",
+      "authorizationOrUseBoundary": "仅保存公开政府网页、真实HTML哈希和必要短摘录；页面把统一规范归入一致性，而其他框架可能进一步区分格式有效性与跨数据集一致性，解析保留这种框架差异。",
+      "verification": {
+        "method": "从sz.gov.cn官方HTTPS地址取得33225字节HTML，核对title、信息来源、2023-11-27日期及六项定义后计算SHA-256。",
+        "checkedAt": "2026-07-15T15:20:50+08:00",
+        "reason": "政府页面逐项给出六个数据质量维度的中文定义：第046题据此确认A为完整性；第047题据此确认C为准确性，并排除分别描述缺失、统一规范和时间间隔的A、B、D；第048题据此解释完整性、一致性、准确性与及时性第四项，并以唯一性定义核验重复治理边界和框架非唯一；第049题据此确认统一规范和统一格式属于一致性，并定位D的原句实际属于及时性。"
+      }
+    },
+    {
+      "sourceId": "uk-government-data-quality-framework-2020",
+      "title": "The Government Data Quality Framework",
+      "publisher": "UK Government Data Quality Hub",
+      "sourceType": "government-data-quality-framework",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "artifactUrl": "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+      "publicationDate": "2020-12-03",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:71219add412fc7974806a48106b0951cc67c047494cb91fa6c815696cd24c8df",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/uk-government-data-quality-framework.html",
+      "contentScope": "英国政府数据质量框架的151687字节HTML快照；核心维度章节分别定义完整性、唯一性、一致性、及时性、有效性和准确性，并明确六维清单并非强制、可随数据和用户需要变化，同时给出记录覆盖、必填值、格式、现实值、时间滞后、无重复记录、记录内及跨数据集不矛盾和不一致标准造成链接问题的实例，可同时支撑第046题、第047题、第048题和第049题的维度边界核验。",
+      "questionBankRelationship": "用于第046题独立交叉核验完整性涵盖应有记录和关键字段；用于第047题确认C所述错误属于准确性，并把A、B、D分别排除到完整性、有效性或一致性、及时性；用于第048题证明DAMA UK采用包含完整性、唯一性、一致性、及时性、有效性、准确性的六维且明确非强制，限制题干特定四维的外推范围，并以唯一性无重复记录定义支撑冗余/重复治理边界；用于第049题核验同一实体在记录内和跨数据集不矛盾、C所述逻辑关系应绑定当前业务规则版本，以及不一致标准会造成数据链接问题。该框架不是当前竞赛原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存GOV.UK公开框架、真实HTML哈希和必要短摘录；该框架采用DAMA UK六维口径，不能把其维度名称机械外推为所有标准的唯一分类，也不引用页面中的第三方材料替代政府正文。",
+      "verification": {
+        "method": "从gov.uk官方HTTPS地址取得151687字节HTML，核对发布机构、2020-12-03日期、Completeness、Consistency、Timeliness、Validity与Accuracy章节后计算SHA-256。",
+        "checkedAt": "2026-07-15T15:20:50+08:00",
+        "reason": "政府框架同时提供记录级、字段级和其他质量维度的清晰边界：第046题据此核验缺失属于完整性；第047题据此确认C的现实值不匹配属于准确性，并排除A、B、D；第048题据此确认六维清单非强制、框架并不唯一，并以唯一性定义核验无重复记录的治理边界；第049题据此核验记录内和跨数据集不矛盾、版本化逻辑关系及不一致标准对链接的影响。"
+      }
+    },
+    {
+      "sourceId": "nist-qdar-quality-data-at-rest-2025",
+      "title": "qDAR - Quality of Data at Rest",
+      "publisher": "National Institute of Standards and Technology",
+      "sourceType": "government-technical-guidance",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.nist.gov/itl/health-it-testing-infrastructure/testing-tools/qdar-quality-data-rest",
+      "artifactUrl": "https://www.nist.gov/itl/health-it-testing-infrastructure/testing-tools/qdar-quality-data-rest",
+      "publicationDate": "2025-03-05",
+      "retrievedAt": "2026-07-15T15:20:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:e060b7ba9bcde5e29290081dc1a1734ede5eead339ae7cad0a7e724ae155e93f",
+      "localRelativePath": "data/ai-trainer-content/questions/q046/evidence/nist-qdar-data-quality.html",
+      "contentScope": "NIST qDAR页面的93484字节HTML快照；针对免疫信息系统定义数据有效性、完整性、及时性和唯一性，并把完整性落实到数据集、记录和单个数据元素的信息捕获比例。",
+      "questionBankRelationship": "用于第046题以政府技术项目交叉核验记录/字段完整性和事件到可用记录的时间滞后，并说明这些指标会影响AI训练数据可靠性；不是通用医学结论或当前题库答案表。",
+      "authorizationOrUseBoundary": "仅保存NIST公开技术页面、真实HTML哈希和必要短摘录；qDAR定义面向免疫信息系统，示例比例和处理流程不能直接当作其他行业的阈值，但维度边界可作跨场景核验。",
+      "verification": {
+        "method": "从nist.gov官方HTTPS地址取得93484字节HTML，核对2025-03-05创建日期、2026-04-02更新日期及Data Validity、Data Completeness、Data Timeliness段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T15:20:50+08:00",
+        "reason": "NIST页面把完整性明确覆盖到数据集、记录和字段，并把及时性定义为真实事件到记录可用的时间间隔，正好支撑A与D的边界。"
+      }
+    },
+    {
+      "sourceId": "nist-csrc-data-accuracy-glossary-sp800-188",
+      "title": "data accuracy - Glossary",
+      "publisher": "National Institute of Standards and Technology Computer Security Resource Center",
+      "sourceType": "government-standards-glossary",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://csrc.nist.gov/glossary/term/data_accuracy",
+      "artifactUrl": "https://csrc.nist.gov/glossary/term/data_accuracy",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T16:12:26+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:327e02c2ecd612dd473c2e22ad4653cc0d9ddb1764342a8bd0e2855a10af05e9",
+      "localRelativePath": "data/ai-trainer-content/questions/q047/evidence/nist-data-accuracy-glossary.html",
+      "contentScope": "NIST CSRC《data accuracy》术语页的44572字节HTML快照；Definitions区把数据准确性定义为属性值与真值之间的一致接近程度，并明确标注定义来源为NIST SP 800-188。",
+      "questionBankRelationship": "用于第047题以NIST标准术语交叉核验准确性的真值比较关系，支持把错误记录归入C并区分格式合规、缺失和延迟；不是当前500题原题或答案表。",
+      "authorizationOrUseBoundary": "仅保存NIST公开术语页、真实HTML哈希和必要短摘录；术语定义不规定具体行业的真值来源、异常阈值、抽样方法或合格准确率，也不把异常分数直接等同错误。",
+      "verification": {
+        "method": "从csrc.nist.gov官方HTTPS地址取得44572字节HTML，核对页面title、data accuracy条目、Closeness of agreement定义和NIST SP 800-188来源链接后计算SHA-256。",
+        "checkedAt": "2026-07-15T16:12:26+08:00",
+        "reason": "NIST术语页直接给出记录属性值与真值的比较关系，可独立验证准确性的专业核心并约束异常检测边界。"
+      }
+    },
+    {
+      "sourceId": "unicode-standard-17-chapter-3-utf8",
+      "title": "The Unicode Standard, Version 17.0 — Chapter 3: Conformance",
+      "publisher": "Unicode Consortium",
+      "sourceType": "official-text-encoding-standard",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/",
+      "artifactUrl": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T16:00:10+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:69fef5215c021368a1880d91bc59d7935d13a5455f1373eda17b8818d41b7b41",
+      "localRelativePath": "data/ai-trainer-content/questions/q045/evidence/unicode-standard-17-chapter-3.html",
+      "contentScope": "Unicode 17.0核心规范第3章的404354字节HTML快照；3.9.3节D92把UTF-8定义为1至4 bytes的编码形式，Table 3-6逐行规定单字节至四字节UTF-8的标量值位分布。",
+      "questionBankRelationship": "用于第045题为UTF-8可变字节数及U+0041→41、U+4E2D→E4 B8 AD提供Unicode官方规范依据；两组具体映射由代码点二进制位代入Table 3-6模板复现，而不是把工具输出当作证据。",
+      "authorizationOrUseBoundary": "仅保存Unicode公开规范页面、真实哈希和必要短摘录；D92与Table 3-6描述Unicode标量值编码，不把单个标量值等同所有用户感知字符，也不把具体示例字节数扩展为所有ASCII、汉字或组合序列的统一长度。",
+      "verification": {
+        "method": "从unicode.org官方HTTPS地址取得404354字节HTML，核对3.9.3 UTF-8、D92、Table 3-6第一行与第三行锚点和位分布后计算SHA-256。",
+        "checkedAt": "2026-07-15T16:00:10+08:00",
+        "reason": "Unicode正式规范同时给出UTF-8的1至4 bytes定义和可机械复现的位分布，是板书两组具体编码映射的直接权威依据。"
+      }
+    },
+    {
+      "sourceId": "ons-data-linkage-and-matching-policy-2022",
+      "title": "Data linkage and matching policy",
+      "publisher": "Office for National Statistics",
+      "sourceType": "national-statistics-policy",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/datalinkageandmatchingpolicy",
+      "artifactUrl": "https://www.ons.gov.uk/aboutus/transparencyandgovernance/datastrategy/datapolicies/datalinkageandmatchingpolicy",
+      "publicationDate": "2022-08-22",
+      "retrievedAt": "2026-07-15T17:14:50+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:3b3ea8314d9c14af8edea33735daafebffc3f68874911e079d3b33722ea6e979",
+      "localRelativePath": "data/ai-trainer-content/questions/q049/evidence/ons-data-linkage-and-matching-policy.html",
+      "contentScope": "英国国家统计局《Data linkage and matching policy》的42743字节HTML快照；政策说明输入数据质量会影响链接数据质量，坏链接会产生不准确统计和偏倚输出，且应按用途与影响确定项目质量标准并评估对后续分析的影响。",
+      "questionBankRelationship": "用于第049题核验数据一致性、链接质量与分析结果之间的工程影响链，反驳‘对数据分析要求不高’；不是当前500题原题或官方答案表。",
+      "authorizationOrUseBoundary": "仅保存ONS公开政策页、真实HTML哈希和必要短摘录；数据链接错误只是分析影响的一个可审计实例，不把链接精确率/召回率直接等同一般数据一致性分数，也不设定跨项目通用阈值。",
+      "verification": {
+        "method": "从ons.gov.uk官方HTTPS地址取得42743字节HTML，核对页面标题、2022-08-22发布日期、Background与Quality Standards段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:14:50+08:00",
+        "reason": "国家统计机构政策明确把输入质量、链接错误、偏倚统计和后续分析影响串联起来，可直接审计D项的错误。"
+      }
+    },
+    {
+      "sourceId": "cn112540975a-data-quality-four-dimensions",
+      "title": "CN112540975A：一种基于petri网的多源异构数据质量检测方法",
+      "publisher": "中华人民共和国国家知识产权局",
+      "sourceType": "patent-publication",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://patents.google.com/patent/CN112540975A/zh",
+      "artifactUrl": "https://patentimages.storage.googleapis.com/0b/d1/fc/60fcde24ddb1f1/CN112540975A.pdf",
+      "publicationDate": "2021-03-23",
+      "retrievedAt": "2026-07-15T16:44:13+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:bb2f9c221061b4858ce35a99405d61df482a6efca329c311ac045b2c8945a21f",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/cn112540975a-data-quality-four-dimensions.pdf",
+      "contentScope": "国家知识产权局公开的CN112540975A专利文献11页PDF快照；说明书第4页[0006]把完整性、一致性、准确性、及时性列为现有数据质量检测四个方面，第7页[0022]再次列出四项规则并说明可加入有效性。",
+      "questionBankRelationship": "用于第048题追溯与题干高度同源的‘保证数据应用的基础+四个方面’表述，确定题库预期四维集合并审计原答案D；专利不是当前500题官方答案表，仍需用其他框架约束外推范围。",
+      "authorizationOrUseBoundary": "仅保存公开专利PDF、真实哈希和必要短摘录；专利中的四维是其背景技术和实施规则口径，不把该清单宣传为全球唯一标准，也不把专利授权状态当作技术定义正确性的证明。",
+      "verification": {
+        "method": "从公开专利PDF地址取得411598字节文件，使用pypdf核对11页结构并提取文本，再以PyMuPDF渲染第4页和第7页逐字目视核验[0006]、[0022]及页码，最后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:13:50+08:00",
+        "reason": "第4页表述与题干近乎逐字对应，第7页提供同文献重复列举和可扩展有效性的交叉确认，是还原本题预期集合的最直接证据。"
+      }
+    },
+    {
+      "sourceId": "crad-general-data-quality-model-2018",
+      "title": "通用数据质量评估模型及本体实现",
+      "publisher": "《计算机研究与发展》编辑部",
+      "sourceType": "peer-reviewed-journal-article",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.2018.20160764?viewType=HTML",
+      "artifactUrl": "https://crad.ict.ac.cn/fileJSJYJYFZ/journal/article/jsjyjyfz/HTML/2018-6-1333.shtml",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T16:44:13+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:760d5245119c2840ef5c3b4ebfbbf8ad1fdea0db1060589b55dd4aab9e03c455",
+      "localRelativePath": "data/ai-trainer-content/questions/q048/evidence/crad-2018-data-quality-model.html",
+      "contentScope": "《计算机研究与发展》2018年第6期论文《通用数据质量评估模型及本体实现》的118429字节HTML快照；论文综述多种维度体系，并在2.1节及关系数据库实例中采用准确性/正确性、完整性、一致性、冗余性四维。",
+      "questionBankRelationship": "用于第048题提供关键反例：另一套正式四维模型会包含冗余性，从而把D的正确结论严格限制在题干同源专利的四项清单内；论文不是当前题库来源或答案表。",
+      "authorizationOrUseBoundary": "仅保存期刊公开HTML、真实哈希和必要短摘录；论文声称模型具有通用性是作者的模型定位，不代表其四维已成为所有组织唯一标准，也不把正确性与准确性在所有语境中无条件等同。",
+      "verification": {
+        "method": "从crad.ict.ac.cn官方期刊页面取得118429字节HTML，核对论文题名、作者、摘要、1.2维度综述、1.3按需求选维度及2.1含冗余四维段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:13:50+08:00",
+        "reason": "同行评议期刊页面同时给出维度定义各异的明确声明和含冗余性的四维实例，可直接阻止把本题答案外推为全球固定分类。"
+      }
+    },
+    {
+      "sourceId": "microsoft-coco-common-objects-context-2014",
+      "title": "Microsoft COCO: Common Objects in Context",
+      "publisher": "European Conference on Computer Vision / arXiv",
+      "sourceType": "peer-reviewed-computer-vision-paper",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://arxiv.org/abs/1405.0312",
+      "artifactUrl": "https://arxiv.org/pdf/1405.0312",
+      "publicationDate": "2014-05-01",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:6aae2fd953d0e833addae77c4cc47dd2106a296a14169ec9587bbdf61f5d99d3",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/microsoft-coco-2014.pdf",
+      "contentScope": "《Microsoft COCO: Common Objects in Context》的15页论文PDF快照；摘要和正文说明对象按实例分割标注以支持精确二维定位，数据集含250万标注实例，并报告边界框和分割检测结果。",
+      "questionBankRelationship": "用于第050题核验A物体检测的实例、类别和空间定位属于计算机视觉标注任务；不是当前500题官方题源或答案表。",
+      "authorizationOrUseBoundary": "仅保存公开论文PDF、真实哈希和必要短摘录；COCO的实例分割流程不能外推为所有检测数据集都必须使用像素掩码，也不证明每种检测训练方法都必须人工标注。",
+      "verification": {
+        "method": "从arxiv.org官方HTTPS地址取得8068258字节PDF，使用pypdf核对15页结构、首页摘要的per-instance segmentations、precise object localization、labeled instances及bounding box结果后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:44:18+08:00",
+        "reason": "论文作者与COCO数据集直接对应，其实例标注和对象定位表述可独立核验A的任务结构。"
+      }
+    },
+    {
+      "sourceId": "coco-keypoint-detection-task-2018",
+      "title": "COCO + Mapillary 2018 — COCO Keypoint Detection Task",
+      "publisher": "COCO Consortium",
+      "sourceType": "official-computer-vision-benchmark-page",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://cocodataset.org/workshop/coco-mapillary-eccv-2018.html",
+      "artifactUrl": "https://cocodataset.org/workshop/coco-mapillary-eccv-2018.html",
+      "publicationDate": "2018-09-09",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:72e631ffbd4d889aa86aea2779cc1d0ab5f339228754acd50748dc7426110ebc",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/coco-keypoints-task.html",
+      "contentScope": "COCO与Mapillary 2018官方挑战页面的18099字节HTML快照；页面说明COCO标注包含人体实例关键点，并在3.3节把关键点任务定义为同时检测人员和定位其关键点。",
+      "questionBankRelationship": "用于第050题核验C关键点识别是以图像中人体和点位定位为核心的计算机视觉任务；不是当前题库答案来源。",
+      "authorizationOrUseBoundary": "仅保存公开挑战页面、真实哈希和必要短摘录；页面定义任务范围，不单独规定板书全部人体点位、坐标编码、骨架拓扑或遮挡处置细则。",
+      "verification": {
+        "method": "从cocodataset.org官方HTTPS地址取得18099字节HTML，核对3. COCO Challenges中的annotation清单及3.3节requires localization和simultaneously detecting people语句后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:44:18+08:00",
+        "reason": "COCO官方挑战页直接陈述人体关键点定位任务，可核验C的视觉领域归属与空间预测目标。"
+      }
+    },
+    {
+      "sourceId": "berkeley-bsds500-boundary-benchmark",
+      "title": "Berkeley Segmentation Data Set and Benchmarks 500",
+      "publisher": "UC Berkeley Computer Vision Group",
+      "sourceType": "official-computer-vision-dataset-benchmark",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html",
+      "artifactUrl": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html",
+      "publicationDate": "2011-05-01",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:70d2d6a504fafc1949bdab7efbebcfd224333a0e266e3c287c02056c40167774",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/berkeley-bsds500.html",
+      "contentScope": "UC Berkeley计算机视觉组的BSDS500资源页11106字节HTML快照；Overview说明自然图像被人工分割，人工标注作为学习分组线索和比较分割、边界检测算法的ground truth，并说明以检测边界的精确率和召回率评测。",
+      "questionBankRelationship": "用于第050题核验B边缘检测可使用人工分割边界像素或轮廓作为监督和评测真值；不是当前500题官方答案表。",
+      "authorizationOrUseBoundary": "仅保存公开数据集页面、真实哈希和必要短摘录；人工标注存在观察者差异，BSDS边界真值不能扩写为所有亮度梯度、纹理或阴影边缘都具有同等语义。",
+      "verification": {
+        "method": "从eecs.berkeley.edu官方HTTPS地址取得11106字节HTML，核对Overview中的manually segmented、human annotations和ground truth，以及BSDS500段落的detected boundaries评价说明后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:44:18+08:00",
+        "reason": "计算机视觉研究组的公开基准直接把人工分割标注与边界检测学习和评测相连，是B的任务标注证据。"
+      }
+    },
+    {
+      "sourceId": "stanford-nlp-named-entity-recognizer",
+      "title": "Stanford Named Entity Recognizer (NER)",
+      "publisher": "The Stanford Natural Language Processing Group",
+      "sourceType": "official-nlp-software-documentation",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://nlp.stanford.edu/software/CRF-NER.html",
+      "artifactUrl": "https://nlp.stanford.edu/software/CRF-NER.html",
+      "publicationDate": null,
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:7e23cda6d6f6ff487a0cf60493b890794bdad4cbb7aac9c33483b98d67216132",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/stanford-ner.html",
+      "contentScope": "Stanford NLP Group的NER软件页36037字节HTML快照；About段落把命名实体识别描述为给文本中的词序列加标签，并列出人名、公司名、基因和蛋白质名称等对象。",
+      "questionBankRelationship": "用于第050题说明D自然语言处理以文本词序列和实体标签为典型对象，虽同样可能需要标注，但不属于计算机视觉任务；不是当前题库答案表。",
+      "authorizationOrUseBoundary": "仅保存Stanford公开软件页面、真实哈希和必要短摘录；NER只是NLP的一个序列标注实例，不能据此把机器翻译、解析、问答或生成等全部自然语言处理任务等同NER。",
+      "verification": {
+        "method": "从nlp.stanford.edu官方HTTPS地址取得36037字节HTML，核对Stanford Natural Language Processing Group页头和About中的labels sequences of words in a text原句后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:44:18+08:00",
+        "reason": "官方NLP工具页直接把标签对象限定为文本词序列，可与图像空间中的框、像素和关键点形成清晰领域对照。"
+      }
+    },
+    {
+      "sourceId": "dino-self-supervised-vision-transformer-2021",
+      "title": "Emerging Properties in Self-Supervised Vision Transformers",
+      "publisher": "International Conference on Computer Vision / arXiv",
+      "sourceType": "peer-reviewed-computer-vision-paper",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://arxiv.org/abs/2104.14294",
+      "artifactUrl": "https://arxiv.org/abs/2104.14294",
+      "publicationDate": "2021-04-29",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:54f01d8ba2e5c07e4b995220e74ea5ffc019cc099bce158b29fbfe5a538a24fc",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/dino-self-supervised-vit-2021.html",
+      "contentScope": "DINO论文的arXiv摘要页43040字节HTML快照；摘要说明其为自监督视觉Transformer方法，并把DINO解释为self-distillation with no labels，同时讨论自监督特征中的图像语义分割信息。",
+      "questionBankRelationship": "用于第050题约束‘需要标注’的含义，证明视觉领域存在不依赖人工训练标签的自监督方法；不是当前题目的答案来源或对A、B、C标注格式的直接规范。",
+      "authorizationOrUseBoundary": "仅保存公开论文摘要页、真实哈希和必要短摘录；‘no labels’针对DINO自监督目标，不代表下游微调、任务定义、模型选择和评测永远不需要人工真值。",
+      "verification": {
+        "method": "从arxiv.org官方HTTPS地址取得43040字节HTML，核对论文题名、作者、2021-04-29提交日期及摘要中self-supervised和self-distillation with no labels语句后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:44:18+08:00",
+        "reason": "同行评议视觉论文提供直接反例，能防止把‘常见监督标注’错误绝对化为所有计算机视觉训练方法的必要条件。"
+      }
+    },
+    {
+      "sourceId": "iso-9241-210-human-centred-design-2019",
+      "title": "ISO 9241-210:2019 Human-centred Design for Interactive Systems",
+      "publisher": "International Organization for Standardization",
+      "sourceType": "international-human-centred-design-standard-page",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.iso.org/standard/77520.html",
+      "artifactUrl": "https://www.iso.org/standard/77520.html",
+      "publicationDate": "2019-07-04",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:ae30c8d7e3454e3529120101443bceef9db05d70edeea140c2f5e0885b338f94",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/iso-9241-210-2019.html",
+      "contentScope": "ISO 9241-210:2019官方标准页84054字节HTML快照；页面记录2019年第二版、2025年复审确认仍有效，摘要说明人本设计原则和活动贯穿计算机交互系统生命周期。",
+      "questionBankRelationship": "用于第051题核验A可映射为贯穿产品生命周期的人本设计与用户价值考量，并约束‘新趋势’的时间性；不是本题指定课件或官方答案表。",
+      "authorizationOrUseBoundary": "仅保存ISO公开标准元数据与摘要页、真实哈希和必要短摘录；没有复制付费标准全文，摘要也不直接定义用户投入产出比或证明人本设计是AI时代才出现的新趋势。",
+      "verification": {
+        "method": "从iso.org官方HTTPS地址取得84054字节HTML，核对标准编号、2019-07出版、2025年复审确认和Abstract中human-centred design principles and activities throughout the life cycle原句后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:56:13+08:00",
+        "reason": "国际标准官方页面能直接确认人本设计的生命周期范围和既有时间节点，可支持A的合理内核并防止把它无依据标成全新趋势。"
+      }
+    },
+    {
+      "sourceId": "w3c-multimodal-interaction-framework-2003",
+      "title": "W3C Multimodal Interaction Framework",
+      "publisher": "World Wide Web Consortium",
+      "sourceType": "w3c-multimodal-framework-note",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.w3.org/TR/mmi-framework/",
+      "artifactUrl": "https://www.w3.org/TR/mmi-framework/",
+      "publicationDate": "2003-05-06",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "mediaType": "text/html",
+      "artifactSha256": "sha256:1e98ab3ce5800f5984229b73dae9f74aa13309a53d2a9b3400f5c22bf023f88e",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/w3c-multimodal-interaction-framework.html",
+      "contentScope": "W3C 2003年Multimodal Interaction Framework的50718字节HTML快照；文档描述多模态系统的输入、输出、交互管理、会话及系统环境组件，列举语音、手写、键盘、视觉、触觉和位置等模态。",
+      "questionBankRelationship": "用于第051题核验B的多元交互确属技术方向，并证明多模态框架至少在2003年已有正式描述，从而暴露题干缺少‘新’的比较基线；不是当前题库答案来源。",
+      "authorizationOrUseBoundary": "仅保存W3C公开Note、真实哈希和必要短摘录；框架说明可用模态与组件关系，不证明传感器进步是多元交互的唯一原因，也不能把2003年框架等同今日全部多模态实现。",
+      "verification": {
+        "method": "从w3.org官方HTTPS地址取得50718字节HTML，核对W3C NOTE 06 May 2003、Abstract、Basic Components、Input Components与System and Environment段落后计算SHA-256。",
+        "checkedAt": "2026-07-15T17:56:13+08:00",
+        "reason": "W3C原始技术文档同时提供多输入输出的定义、交互管理关系和明确发布时点，是B概念与时间边界的直接证据。"
+      }
+    },
+    {
+      "sourceId": "vogelsang-borg-requirements-engineering-ml-2019",
+      "title": "Requirements Engineering for Machine Learning: Perspectives from Data Scientists",
+      "publisher": "IEEE International Requirements Engineering Conference Workshops / arXiv",
+      "sourceType": "peer-reviewed-requirements-engineering-paper",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://arxiv.org/abs/1908.04674",
+      "artifactUrl": "https://arxiv.org/pdf/1908.04674",
+      "publicationDate": "2019-08-13",
+      "retrievedAt": "2026-07-15T17:56:13+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:0ce2e3bd87067a3c135ed34b0e5ad4b9312fa3c7c036710fc5370c995978bba2",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/requirements-engineering-for-ml-2019.pdf",
+      "contentScope": "Vogelsang与Borg的8页论文PDF开放版本，后发表于2019 IEEE REW、DOI 10.1109/REW.2019.00050；论文基于四名数据科学家访谈讨论从编码到训练的范式变化、数据需求、性能指标、可解释性、法律约束和运行数据反馈。",
+      "questionBankRelationship": "用于第051题核验C的绝对因果来源说法不符合ML需求工程，以及说明需求需在数据、实验、运行监测和重训练中迭代；不是本题指定教材或官方答案表。",
+      "authorizationOrUseBoundary": "仅保存作者公开的arXiv PDF、真实哈希和必要短摘录；研究样本为四名数据科学家，结论用于说明典型ML需求特征，不能冒充所有行业的强制流程或否认因果AI方法。",
+      "verification": {
+        "method": "从arxiv.org取得142970字节8页PDF，使用pypdf核对首页题名作者、训练数据与适应度函数、第二页可达准确率限制、第六页RE活动表及末页结论后计算SHA-256；另核对论文DOI为10.1109/REW.2019.00050。",
+        "checkedAt": "2026-07-15T17:56:13+08:00",
+        "reason": "同行评议需求工程论文直接比较传统编码与ML训练范式，并把运营数据、偏差、重训练和异常纳入验证活动，可支撑C与闭环流程。"
+      }
+    },
+    {
+      "sourceId": "nist-ai-rmf-1-0-2023-pdf",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "publisher": "National Institute of Standards and Technology",
+      "sourceType": "official-ai-risk-management-framework",
+      "status": "available",
+      "allowedEvidenceUses": [
+        "answer-fact"
+      ],
+      "landingPageUrl": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+      "artifactUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "publicationDate": "2023-01-26",
+      "retrievedAt": "2026-07-15T17:56:16+08:00",
+      "mediaType": "application/pdf",
+      "artifactSha256": "sha256:7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "localRelativePath": "data/ai-trainer-content/questions/q051/evidence/nist-ai-rmf-1.0.pdf",
+      "contentScope": "NIST AI 100-1的48页AI RMF 1.0 PDF；框架描述可信AI属性、AI安全韧性、隐私增强以及MAP 3中能力、用途、目标、预期收益与成本的情境化评估。",
+      "questionBankRelationship": "用于第051题核验A的收益成本权衡和D的隐私安全治理，并证明AI产品需求来自情境、目标、风险、影响、成本和收益的综合评估，而非确定因果这一单一来源；不是原题答案表。",
+      "authorizationOrUseBoundary": "仅保存NIST公开PDF、真实哈希和必要短摘录；框架是自愿、非行业特定的风险管理资源，不把组织层面的收益成本自动等同用户个人ROI，也不证明隐私安全是某一年的全新概念。",
+      "verification": {
+        "method": "从nvlpubs.nist.gov官方HTTPS地址取得1946127字节48页PDF，使用pypdf核对第18页情境风险收益、第20页安全韧性、第22页隐私增强和第32页MAP 3收益成本后计算SHA-256；检索日期2026-07-15，NIST页面同时提示AI RMF 1.0正在修订。",
+        "checkedAt": "2026-07-15T17:56:16+08:00",
+        "reason": "NIST官方框架直接把收益成本、隐私和安全放入AI生命周期风险管理，能够分别支撑A、D并界定其长期治理属性。"
+      }
     }
   ]
 }

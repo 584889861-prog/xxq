@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 50,
+  "inputContentHash": "sha256:56b5ad5655235373dd23e1f41151842f8f1c86d0466b6f5911dda38a342c5195",
+  "authorAgent": "author:q050-visual-repair-20260715",
+  "classification": {
+    "chapter": "数据采集清洗与标注",
+    "knowledgePoint": "计算机视觉任务与标注结构",
+    "secondaryChapter": "目标检测、边缘检测、关键点与自然语言处理边界",
+    "difficulty": "容易",
+    "tags": [
+      "计算机视觉",
+      "目标检测",
+      "边缘检测",
+      "关键点识别",
+      "边界框",
+      "像素标注",
+      "姿态骨架",
+      "自然语言处理",
+      "序列标注",
+      "自监督学习"
+    ]
+  },
+  "answerDecision": {
+    "originalAnswer": "D",
+    "proposedAnswer": "D",
+    "gradingAnswer": "D",
+    "status": "confirmed",
+    "reason": "按题干的任务类别口径，D是唯一不属于计算机视觉的选项。COCO资料把对象定位、实例标注和人体关键点定位列为图像数据集及视觉挑战任务，支持A和C；Berkeley BSDS500以人工分割形成的边界真值训练和评测分割、边界检测，支持B。Stanford NLP资料则把文本中的词序列和实体标签归入自然语言处理。因此应先按输入模态和输出标注结构划分领域：A处理图像中的实例与框，B处理图像中的边缘像素，C处理图像中的关键点坐标，D处理语言序列。这里的‘需要标注’是有监督数据构建的常见口径，不代表A、B、C的每一种训练方法都必须人工标注，也不代表NLP不需要标注；D被排除只因为它不是计算机视觉任务。",
+    "correction": {
+      "required": false,
+      "originalAnswer": "D",
+      "newAnswer": "D",
+      "reason": null,
+      "evidenceIds": []
+    }
+  },
+  "explanation": {
+    "examPoint": "本题考查按输入模态、预测对象和标注结构区分人工智能任务。物体检测、边缘检测和关键点识别都以图像像素为输入，分别学习实例边界框、边缘像素或轮廓、关键点坐标与可见性，属于计算机视觉；自然语言处理以文本或语音中的语言序列为主要对象，不属于计算机视觉。因此选D。",
+    "reasoningSteps": [
+      "第一步抓题干限定词‘计算机视觉任务不包括’。判题主轴是任务领域，不是比较哪一项永远需要人工标注；先看输入对象是图像像素还是语言序列，再看输出结构。",
+      "第二步建立共同图像输入。同一张含汽车和行人的街景，可以分别叠加对象框、边缘轮廓和人体骨架；三种标注表达不同监督信号，但都以图像空间中的位置关系为核心。",
+      "第三步核验A物体检测。检测数据通常为每个对象记录类别和位置；边界框常写成左上角坐标与宽高(x, y, w, h)，实例分割则进一步给出对象像素区域。COCO论文明确说明对象被按实例标注以支持精确定位。",
+      "第四步核验B边缘检测。边缘检测预测图像中强度、颜色、纹理或语义区域发生边界变化的位置。BSDS500使用人工分割生成的边界作为ground truth，并以检测边界的精确率和召回率评测算法，说明边缘像素或轮廓可形成监督标注。",
+      "第五步核验C关键点识别。人体姿态任务为鼻、肩、肘、腕、髋、膝、踝等语义点记录二维坐标和可见性，再按人体拓扑连接成骨架。COCO官方挑战明确要求同时检测人并定位人体关键点。",
+      "第六步核验D自然语言处理。NLP处理词、子词、句子和文档等语言序列；命名实体识别可把文本切为token并给每个词或词段标注人名、机构、地点等类别。Stanford NER资料直接把它描述为给文本中的词序列加标签。",
+      "第七步做领域排除。D也可能需要人工文本标注，但它的输入和预测对象属于语言而非图像。题干问的是‘计算机视觉任务不包括’，所以不能因为D也有标注流程就把它纳入A、B、C所在集合。",
+      "第八步补充方法边界。有监督检测、边缘和关键点数据常需要人工或半自动标注，但现代视觉训练还可采用自监督预训练、弱监督、规则生成标签或教师模型伪标签。DINO论文给出‘self-distillation with no labels’的视觉实例，证明‘任务可标注’不等于‘所有方法必需人工标注’。",
+      "第九步区分训练标注与评测真值。模型训练可以不使用人工标签，最终检测、边缘或关键点评测仍常依赖人工校验的ground truth；自动标签也需要质量抽检、置信度阈值、来源记录和误差分析。",
+      "第十步完成答案审计。A对应框或实例，B对应边缘像素或轮廓，C对应关键点坐标或骨架，三项均为CV；D对应文本、token或实体序列，是NLP，故历史答案D成立，无需修正。"
+    ],
+    "terminology": [
+      {
+        "term": "计算机视觉",
+        "definition": "计算机视觉是让计算系统从图像或视频像素中提取对象、位置、形状、运动和场景语义的领域。",
+        "mechanism": "图像经采样、增强和编码进入视觉模型，模型输出类别、坐标、像素掩码、关键点、深度或其他空间结构，再与标注真值比较。",
+        "boundary": "以图像为输入不自动说明任务只有视觉模态；图像描述和视觉问答可能同时涉及语言，但本题A、B、C的核心输出都在图像空间。",
+        "relatedConcepts": [
+          "图像模态",
+          "特征提取",
+          "空间定位",
+          "场景理解"
+        ]
+      },
+      {
+        "term": "物体检测",
+        "definition": "物体检测是在图像中判断有哪些目标，并定位每个目标位置的任务。",
+        "mechanism": "标注为实例分配类别及边界框，模型预测候选实例后通过匹配和置信度评价检测结果；实例分割还会给出对象像素区域。",
+        "boundary": "检测不同于只判断整图类别的图像分类，也不同于为每个像素赋类别的语义分割；框不描述精确轮廓。",
+        "relatedConcepts": [
+          "实例",
+          "类别",
+          "定位",
+          "实例分割"
+        ]
+      },
+      {
+        "term": "边界框",
+        "definition": "边界框是包围目标的矩形定位标注，常用左上角坐标与宽高(x, y, w, h)或两个角点表示。",
+        "mechanism": "标注者框选目标可见区域并赋类别，训练时回归位置参数，评测时用交并比等指标判断预测框与真值框的重合程度。",
+        "boundary": "不同数据集的坐标原点、归一化方式和框选规则可能不同；使用数据前必须核对格式，不能把(x, y, w, h)误当作两个角点。",
+        "relatedConcepts": [
+          "坐标系",
+          "宽高",
+          "交并比",
+          "目标定位"
+        ]
+      },
+      {
+        "term": "边缘检测",
+        "definition": "边缘检测是在像素层识别图像中区域、表面或目标边界发生变化的位置。",
+        "mechanism": "监督数据可把人工分割轮廓转换为边界像素图，模型为各像素预测边缘置信度，再用容许定位偏差的精确率和召回率评测。",
+        "boundary": "低级亮度边缘不必然等于语义对象边界；阴影、纹理和噪声也会产生梯度，标注规范需明确哪些轮廓属于真值。",
+        "relatedConcepts": [
+          "像素",
+          "轮廓",
+          "梯度",
+          "分割"
+        ]
+      },
+      {
+        "term": "关键点识别",
+        "definition": "关键点识别是在图像中定位具有明确语义的点，如人体关节、面部特征点或物体部件。",
+        "mechanism": "标注通常记录每个点的二维坐标、是否可见和对象实例，模型输出热力图或坐标，并可按拓扑连接成姿态骨架。",
+        "boundary": "关键点必须有统一的点位定义和左右顺序；被遮挡点可记录为不可见或忽略，不能把随机兴趣点等同语义关键点。",
+        "relatedConcepts": [
+          "人体姿态",
+          "坐标",
+          "可见性",
+          "骨架拓扑"
+        ]
+      },
+      {
+        "term": "数据标注与ground truth",
+        "definition": "数据标注是把任务所需的类别、位置或关系附着到样本；ground truth是在训练或评测中作为参照的目标值。",
+        "mechanism": "先制定规范和标签体系，再由人员、工具或模型产生标注，经过抽检、复标、一致性检查和仲裁形成可用真值。",
+        "boundary": "ground truth不是绝对无误；模糊边界、遮挡、主观语义和标注者差异都会造成不确定性，应保留版本和复核记录。",
+        "relatedConcepts": [
+          "标签规范",
+          "质量抽检",
+          "复标",
+          "仲裁"
+        ]
+      },
+      {
+        "term": "自然语言处理",
+        "definition": "自然语言处理是让计算系统分析、理解或生成文本和语音中的语言结构与含义的领域。",
+        "mechanism": "文本被切分为词或子词序列，模型执行分类、序列标注、解析、翻译、问答或生成；命名实体识别会为词或词段赋实体类别。",
+        "boundary": "NLP也会使用人工标注，且多模态任务可同时含图像与文本；本题排除D的理由是领域对象不同，不是NLP不需要标签。",
+        "relatedConcepts": [
+          "文本",
+          "token",
+          "序列标注",
+          "命名实体识别"
+        ]
+      },
+      {
+        "term": "自监督学习与伪标签",
+        "definition": "自监督学习从数据本身构造训练信号，伪标签则由规则、已有模型或其他自动方法生成近似标签。",
+        "mechanism": "模型可通过多视图一致性、掩码恢复、自蒸馏等目标预训练，再用少量真值微调；教师模型也可给未标注样本生成候选标签并筛选。",
+        "boundary": "不使用人工训练标签不等于没有监督信号或无需质量控制；下游任务定义、微调和评测仍可能需要人工真值，伪标签还会传播系统性错误。",
+        "relatedConcepts": [
+          "预训练",
+          "自蒸馏",
+          "弱监督",
+          "自动标签"
+        ]
+      }
+    ],
+    "optionAnalyses": [
+      {
+        "optionKey": "A",
+        "conclusion": "correct",
+        "reason": "A属于计算机视觉。物体检测以图像为输入，为目标实例预测类别和位置；常见监督标注是边界框，实例分割还可给出精确像素区域。COCO论文的实例标注与精确对象定位直接支持这一任务结构。"
+      },
+      {
+        "optionKey": "B",
+        "conclusion": "correct",
+        "reason": "B属于计算机视觉。边缘检测把图像中的边界位置表示为像素或轮廓真值。Berkeley BSDS500明确使用人工分割标注作为学习分组线索和评测边界检测算法的ground truth。"
+      },
+      {
+        "optionKey": "C",
+        "conclusion": "correct",
+        "reason": "C属于计算机视觉。关键点任务定位人体或物体上具有语义的点，标注一般含坐标和可见性，并可连接成骨架。COCO官方挑战要求检测人并定位人体关键点。"
+      },
+      {
+        "optionKey": "D",
+        "conclusion": "incorrect",
+        "reason": "D不属于题干限定的计算机视觉任务。自然语言处理面向语言序列；例如Stanford NER给文本中的词序列添加实体标签。NLP同样可能需要标注，但这不改变其领域归属，因此D是应选的排除项。"
+      }
+    ],
+    "relatedKnowledgePoints": [
+      "图像、文本与多模态输入边界",
+      "目标检测边界框格式",
+      "实例分割与语义分割",
+      "边缘像素和轮廓真值",
+      "人体姿态关键点与可见性",
+      "标注规范和ground truth",
+      "文本token与命名实体标注",
+      "自监督预训练",
+      "弱监督与伪标签",
+      "标注质量复核"
+    ],
+    "commonPitfalls": [
+      "只看到‘需要标注’就认为D不需要标注。NLP也常有实体、情感、意图和问答标注；D被排除是因为它不是视觉任务。",
+      "把‘有监督任务常用标注’误写成‘所有训练方法必须人工标注’。自监督、弱监督和伪标签都能减少人工标签，但不能取消任务定义与质量评测。",
+      "把物体检测和图像分类混淆。检测必须给出实例位置，分类通常只输出整图类别。",
+      "把边缘检测等同实例分割。边缘图只指出边界位置，不一定给边界内像素赋对象类别或实例编号。",
+      "把亮度梯度全当作语义边界。纹理、阴影和噪声也会产生强梯度，监督规范需要定义有效轮廓。",
+      "只标关键点坐标而忽略可见性和对象实例。多人、遮挡和画外点会使坐标含义不完整。",
+      "把关键点识别理解为随机兴趣点。姿态关键点有固定语义、左右顺序和骨架拓扑。",
+      "忽略坐标格式差异。边界框可能用(x, y, w, h)或(x1, y1, x2, y2)，原点和归一化规则也可能不同。",
+      "把自动标签直接当作可靠真值。伪标签必须记录生成模型、阈值、版本和抽检结果，否则错误会被批量放大。",
+      "认为多模态任务只能归入单一领域。视觉问答、图像描述等同时涉及图像和语言，本题四项是基础任务分类，不能机械外推。"
+    ],
+    "memoryAid": "先看输入模态，再看标注结构：图像里的框、边缘、关键点属于A/B/C视觉任务；文本里的token和实体属于D自然语言处理。"
+  },
+  "evidence": [
+    {
+      "evidenceId": "q050-evidence-01",
+      "sourceId": "microsoft-coco-common-objects-context-2014",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/pdf/1405.0312",
+      "locator": {
+        "kind": "page",
+        "pageNumber": 1,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "Objects are labeled using per-instance segmentations to aid in precise object localization. Our dataset contains photos of 91 objects types that would be easily recognizable by a 4 year old.",
+      "excerptSha256": "sha256:3f7cb3ed0e4b4a129e787a990e91f503791830b280ec21285801e24b9598dc62",
+      "sourceArtifactSha256": "sha256:6aae2fd953d0e833addae77c4cc47dd2106a296a14169ec9587bbdf61f5d99d3",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/microsoft-coco-2014.pdf",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "usageBoundary": "用于证明对象实例标注服务于精确图像定位并支撑A的视觉任务归属；COCO这里使用实例分割，不能据此声称所有物体检测数据都必须有像素掩码或人工框。",
+      "supportsClaims": [
+        "物体检测和实例定位属于计算机视觉",
+        "对象可通过类别和空间位置形成监督标注"
+      ]
+    },
+    {
+      "evidenceId": "q050-evidence-02",
+      "sourceId": "coco-keypoint-detection-task-2018",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://cocodataset.org/workshop/coco-mapillary-eccv-2018.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "3.3 COCO Keypoint Detection Task"
+      },
+      "excerpt": "The COCO Keypoint Detection Task requires localization of person keypoints in challenging, uncontrolled conditions. The keypoint task involves simultaneously detecting people and localizing their keypoints.",
+      "excerptSha256": "sha256:9049852e1267988bbc6691fcab676774390a76ebd49d974e81311991cf680b17",
+      "sourceArtifactSha256": "sha256:72e631ffbd4d889aa86aea2779cc1d0ab5f339228754acd50748dc7426110ebc",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/coco-keypoints-task.html",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "usageBoundary": "用于核验C是同时检测人员并定位人体关键点的视觉任务；页面不单独规定本题板书所画的全部点位、坐标编码或遮挡处理规则。",
+      "supportsClaims": [
+        "关键点识别属于计算机视觉定位任务",
+        "人体关键点任务同时包含人员检测和点位定位"
+      ]
+    },
+    {
+      "evidenceId": "q050-evidence-03",
+      "sourceId": "berkeley-bsds500-boundary-benchmark",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Overview"
+      },
+      "excerpt": "A large dataset of natural images that have been manually segmented. The human annotations serve as ground truth for learning grouping cues as well as a benchmark for comparing different segmentation and boundary detection algorithms.",
+      "excerptSha256": "sha256:d71341d7bbfea2199bf2253441511be45fbc71e36c8b1d3faf21a06e3b034084",
+      "sourceArtifactSha256": "sha256:70d2d6a504fafc1949bdab7efbebcfd224333a0e266e3c287c02056c40167774",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/berkeley-bsds500.html",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "usageBoundary": "用于证明人工分割边界能作为边缘和分割算法的ground truth并支持B；BSDS的人类边界存在主体差异，不等于所有亮度梯度都应标为语义边缘。",
+      "supportsClaims": [
+        "边缘检测属于基于图像边界真值的计算机视觉任务",
+        "边界标注可以像素或轮廓形式监督学习和评测"
+      ]
+    },
+    {
+      "evidenceId": "q050-evidence-04",
+      "sourceId": "stanford-nlp-named-entity-recognizer",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://nlp.stanford.edu/software/CRF-NER.html",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "About"
+      },
+      "excerpt": "Named Entity Recognition (NER) labels sequences of words in a text which are the names of things, such as person and company names, or gene and protein names.",
+      "excerptSha256": "sha256:87c0120e5e25f568863347e5bd466a75f860587713ad91b7500015d6adc51c39",
+      "sourceArtifactSha256": "sha256:7e23cda6d6f6ff487a0cf60493b890794bdad4cbb7aac9c33483b98d67216132",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/stanford-ner.html",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "usageBoundary": "用于说明D的典型输入是文本词序列且NLP同样可有实体标注；命名实体识别只是NLP任务之一，不能把所有自然语言处理都缩减为NER。",
+      "supportsClaims": [
+        "自然语言处理面向文本和语言序列",
+        "NLP也可能需要token或实体级标注"
+      ]
+    },
+    {
+      "evidenceId": "q050-evidence-05",
+      "sourceId": "dino-self-supervised-vision-transformer-2021",
+      "evidenceUse": "answer-fact",
+      "sourceUrl": "https://arxiv.org/abs/2104.14294",
+      "locator": {
+        "kind": "web-fragment",
+        "pageNumber": null,
+        "sectionTitle": "Abstract"
+      },
+      "excerpt": "We implement our findings into a simple self-supervised method, called DINO, which we interpret as a form of self-distillation with no labels.",
+      "excerptSha256": "sha256:79a568ab967026ceac7620d7f753f4fd566c231ecad4fd82bef3f9ba76c41759",
+      "sourceArtifactSha256": "sha256:54f01d8ba2e5c07e4b995220e74ea5ffc019cc099bce158b29fbfe5a538a24fc",
+      "localRelativePath": "data/ai-trainer-content/questions/q050/evidence/dino-self-supervised-vit-2021.html",
+      "retrievedAt": "2026-07-15T17:44:18+08:00",
+      "usageBoundary": "用于给出视觉自监督可以无人工标签训练的直接实例，从而限制题干‘需要标注’的绝对化解释；DINO的无标签表述针对其自监督训练目标，不代表下游任务定义、微调或评测永远不需要人工真值。",
+      "supportsClaims": [
+        "计算机视觉存在不依赖人工标签的自监督训练方法",
+        "任务可使用标注不等于所有训练方法必须人工标注"
+      ]
+    }
+  ],
+  "visualExplanation": {
+    "sourceType": "generated-board",
+    "conceptBindings": [
+      {
+        "concept": "同一图像的三种标注结构",
+        "teachingPurpose": "把A、B、C从抽象任务名变成可直接比较的框、边缘像素和关键点骨架。",
+        "visualElement": "左侧复用同一街景，分别叠加橙色目标框、青色像素轮廓和人体彩色关键点骨架，并沿箭头进入对应视觉模型。"
+      },
+      {
+        "concept": "物体检测的类别与边界框",
+        "teachingPurpose": "说明检测同时回答对象是什么和在哪里，并建立(x, y, w, h)坐标含义。",
+        "visualElement": "A行框住行人与两辆汽车，字段卡写类别加边界框；底部独立图像坐标轴以左上为(0,0)，x向右、y向下，相邻矩形标出左上角(x, y)、宽w和高h。"
+      },
+      {
+        "concept": "边缘检测的像素真值",
+        "teachingPurpose": "区分边缘像素或轮廓与目标框、实例区域，展示B的像素级监督信号。",
+        "visualElement": "B行把同一街景转成黑色像素网格，用青色单线勾出行人、汽车、建筑与道路边界。"
+      },
+      {
+        "concept": "关键点坐标、可见性与骨架",
+        "teachingPurpose": "说明C不是随机散点，而是具有人体语义和拓扑关系的空间标注。",
+        "visualElement": "C行在行人头部、四肢和躯干画彩色节点与骨架线；关键点卡以左上为(0,0)，x向右、y向下，红点位于右下方并用水平、竖直虚线投影示意(xi, yi)及可见性vi。"
+      },
+      {
+        "concept": "图像与文本的领域分流",
+        "teachingPurpose": "用输入模态直接解释D为何被排除，而不是误讲成NLP不需要标注。",
+        "visualElement": "画面中央粗蓝色分叉将左侧像素矩阵归入计算机视觉CV，将右侧字符卡归入自然语言处理NLP。"
+      },
+      {
+        "concept": "NLP的token与实体序列标注",
+        "teachingPurpose": "让学习者看到D同样可以标注，但标注对象是语言序列，因此不属于视觉任务。",
+        "visualElement": "右栏把‘李明在北京工作’切成四个token卡，并标人名、O、地名、O后送入NLP模型。"
+      },
+      {
+        "concept": "有监督与自监督边界",
+        "teachingPurpose": "防止把题干中的常见标注流程外推为所有视觉方法都必须人工标注。",
+        "visualElement": "右下灯泡提示框明确写有监督常需标注，自监督、规则或自动标签也可训练，不是所有方法都必须人工标注。"
+      },
+      {
+        "concept": "A-D逐项判题矩阵",
+        "teachingPurpose": "一屏完成输入、标注结构、领域归属和最终答案的比较。",
+        "visualElement": "底部表格把A框/实例、B边缘像素/轮廓、C坐标/骨架标为CV勾，把D文本/token/实体标为NLP叉。"
+      }
+    ],
+    "retrievalDecision": {
+      "searched": true,
+      "candidates": [
+        {
+          "sourceUrl": "https://arxiv.org/pdf/1405.0312",
+          "decision": "rejected",
+          "reason": "COCO论文有数据集示例、实例标注与检测结果图，适合核验A，但没有把同一图像的目标框、边缘像素、关键点骨架与文本token放在一张图中对照。"
+        },
+        {
+          "sourceUrl": "https://cocodataset.org/workshop/coco-mapillary-eccv-2018.html",
+          "decision": "rejected",
+          "reason": "COCO官方页面能确认目标检测和人体关键点任务，网页配图主要用于挑战入口，不能独立解释B的边缘真值、D的NLP分流和监督方法边界。"
+        },
+        {
+          "sourceUrl": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html",
+          "decision": "rejected",
+          "reason": "Berkeley页面展示原图与多位标注者的分割结果，是B的强证据，但没有物体检测框、人体关键点和文本序列结构，无法承担四选项完整教学。"
+        },
+        {
+          "sourceUrl": "https://nlp.stanford.edu/software/CRF-NER.html",
+          "decision": "rejected",
+          "reason": "Stanford页面直接说明文本词序列的实体标注，可核验D的领域归属，但以软件说明为主，没有视觉任务对照和可复用的跨模态流程图。"
+        }
+      ],
+      "rejectionSummary": "已找到对象实例、人体关键点、人工边界真值和文本序列标注的权威资料，事实链完整；现成页面均只覆盖单一任务，没有一张课件同时用同一图像展示框、边缘与骨架并把文本token单独分流，也没有说明自监督边界，因此依据权威定义生成1600×1000横版板书。"
+    },
+    "coursewareSource": null,
+    "generatedSource": {
+      "promptVersion": "ai-board-v2",
+      "promptRelativePath": "data/ai-trainer-content/questions/q050/visuals/prompt-v2.txt",
+      "sourceAssetPath": "data/ai-trainer-content/questions/q050/visuals/teaching-source.png",
+      "sourceAssetSha256": "sha256:f5bc093f5f032c45bdf4d3340d60f7201419cdbf8824bc1345a207d33c896eb1",
+      "requiredStructures": [
+        "flow",
+        "process",
+        "structure",
+        "comparison",
+        "entities",
+        "relationships",
+        "data-relationship",
+        "arrows"
+      ]
+    },
+    "publishedWebpPath": "data/raw/images/ai-trainer-q050-teaching.webp",
+    "publishedWebpSha256": "sha256:fbf1e3f20ee28db6931c4bf41b84c60d05c59d7bded1ddb8e490ff7fea52c794",
+    "instructionalSummary": "横版板书把同一街景依次转换为三种视觉标注：A用类别和(x, y, w, h)边界框定位行人与汽车，B在像素网格上给出目标及场景轮廓，C用坐标、可见性和骨架连接人体关键点；边界框与关键点示例统一采用左上原点、x向右、y向下的图像坐标约定，关键点通过水平和竖直虚线投影读取(xi, yi)，不再与坐标说明冲突。三路都沿输入、标注、CV模型、空间问题输出形成闭环。中央分叉把图像像素归入计算机视觉，把‘李明在北京工作’切成token并标人名、地名后归入NLP，明确D也能有标签但不是视觉任务。底部矩阵和自监督提示同时完成A-D辨析与‘并非所有方法必须人工标注’的边界说明。源PNG与发布WebP均为1600×1000。"
+  },
+  "createdAt": "2026-07-15T17:44:18+08:00"
+}

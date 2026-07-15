@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 45,
+  "inputContentHash": "sha256:397420d5532c9ec555988b531f91b19e2153f0593cc91cf45f90780d507a1a34",
+  "authorAgent": "author:q045-storage-unit-addressability-audit-20260715",
+  "reviewerAgent": "reviewer:q045-strict-blind",
+  "reviewedContentHash": "sha256:c3a94c2faaa45683a035d8df9eed9daa79ca0403e91bf36d49537b7e8e3ef333",
+  "independentAnswerDocumentHash": "sha256:7211f7ec87ea66a070f6c0887974f31d4ea6b0171f8d9a9010e6571a2705b907",
+  "independentAnswer": null,
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "使用题干、A至D选项及历史原答案B复算得到sha256:397420d5532c9ec555988b531f91b19e2153f0593cc91cf45f90780d507a1a34，与正式input、analysis和封存盲答携带的输入承诺完全一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "正式input、analysis、封存独立答案、q045-evidence-01至11、视觉提示词、PNG源图、正式WebP和本复核均绑定第045题；四个选项的键、文字与顺序一致。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份为author:q045-storage-unit-addressability-audit-20260715，复核身份为reviewer:q045-strict-blind，二者不同。复核者第一阶段只读取blind-input投影并封存null答案，声明authorAnalysisRead=false、authorIdentityKnown=false，封存成功后才读取作者材料。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项覆盖A位、B字节、C记录和D字符。A、B分别按二进制信息单位与特定体系结构可寻址单位标为部分成立，C按文件或应用逻辑集合排除，D按抽象字符及编码层排除，没有遗漏或把四项压成同义词。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "bit、byte、可寻址存储单元、字节寻址、位寻址、character和record七个术语均包含定义、机制、边界及关联概念，并明确区分信息表示、物理承载、地址选择、字符编码和记录组织层。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "11条证据均有稳定evidenceId、sourceId、HTTPS URL、页码或网页片段、短摘录、获取时间、用途边界和supportsClaims；11个NFC规范化摘录哈希全部复算一致，7份不同本地工件的实算SHA-256全部与analysis登记一致，对应source-catalog条目的artifactSha256、来源状态和answer-fact授权也一致。q045-evidence-01仍定位物理第10页，章节名已准确登记为“2.1 Terms and Acronyms”；Unicode新增工件可连续回溯D92和Table 3-6第一、第三行。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "NIST与清华大学出版社分别支持bit定义及中文教材的位或字节口径，Unicode Byte与RISC-V支持特定体系结构中的字节可寻址语境，Keil支持8051规定区域的位地址，IBM支持记录由bytes组成并作为逻辑整体。新增q045-evidence-09直接给出Unicode 17 D92的UTF-8一至四bytes可变长定义，q045-evidence-10、11连续摘录Table 3-6第一、第三行位模板；独立按位代入复算得到U+0041→41和U+4E2D→E4 B8 AD，与analysis、PNG及WebP一致，且使用边界没有把一个标量值扩写为所有用户感知字符。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "8项conceptBindings均可在板书中定位：物理状态到bit和8-bit byte组成、信息单位与可寻址单位双分支、RISC-V字节地址、8051位地址、两类地址结构对比、字符编码、字段到记录层级，以及四选项边界与两种题干修复流程。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "generated-board使用ai-board-v1且提示词文件存在；返修后的PNG源图与正式WebP均为1600×1000、sRGB三通道且可正常解码。实算哈希分别为sha256:fcbc1d7dfdcce9aa2bd398f4099e524b9f15c3e3e1630630772b948615accc75和sha256:85b00d68c3068128f28805a5f031d66d177b39a3c1872c5e0ef685169e44339b，与analysis登记完全一致；两图解码像素PSNR为34.97 dB，结构、文字和箭头语义一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "返修后的信息分支明确写成“逻辑上取0或1的最小二进制信息单位：bit”，与左侧“物理器件承载bit；bit不等于固定一种器件”形成清晰分层。RISC-V分支以地址N指向完整8-bit byte；8051网格将23H.2指向b2，20H.7至20H.0分别指向b7至b0；N、N+1、N+2按整字节选择，字符“中”与A的UTF-8字节、字段和记录数据流也与证据及推导一致。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "input保留历史原答案B；封存盲答为null；作者保留originalAnswer=B，同时将status置为ambiguous并把proposedAnswer、gradingAnswer置为null。推理、选项分析、记忆提示和板书结论均保持A、B对应不同缺失限定并暂停唯一计分，本复核据此记录answerComparison=ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "作者未把疑义题伪装成答案纠错：correction.required=false、originalAnswer=B，newAnswer与reason为null且evidenceIds为空；proposedAnswer和gradingAnswer也保持null，历史答案、疑义原因和不计分状态均完整保留。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "analysis、证据元数据、提示词和资产登记使用纯文本、公开HTTPS地址及仓库相对路径，未发现HTML注入、父目录跳转、仓库外绝对路径、密钥、Cookie、内部地址、个人敏感信息或危险执行指令。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "ambiguous",
+    "gradingAnswer": null,
+    "reason": "严格盲答与作者分析均认定当前题干不能唯一计分。按二进制信息或数据表示口径，bit是0或1的binary digit，中文教材也直接称位为数据存储最小单位，A可成立；按特定字节寻址体系的最小可寻址存储单元口径，Unicode Byte定义和RISC-V规范支持B。8051规定区域的位地址又证明不能把字节寻址外推为所有计算机。C记录和D字符处于更高逻辑层，不能消除A与B的双口径。返修已经分开逻辑bit与物理承载，并由Unicode D92与Table 3-6完整支撑UTF-8可变长及两组板书映射；q045-evidence-01定位也已修正。故历史B只能保留审计，当前status继续为ambiguous、gradingAnswer继续为null，并交由第三方裁决。",
+    "requiredActions": [
+      "由身份同时区别于作者和本复核者的第三方处理最终疑义；在题干未明确“二进制信息”或具体ISA的“最小可寻址存储单元”前保持gradingAnswer为null，不进入普通计分内容。",
+      "若选择恢复单选计分，必须改写锁定题干并生成新的inputContentHash：询问二进制信息最小单位时答案为A，询问RISC-V最小可寻址存储单元时答案为B，并重跑作者、盲答与复核流程。"
+    ]
+  },
+  "reviewedAt": "2026-07-15T09:00:37.098Z"
+}

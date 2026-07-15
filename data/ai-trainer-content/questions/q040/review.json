@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "questionNumber": 40,
+  "inputContentHash": "sha256:e4897e694bdcb3b03108b68629a77404aefa1be2bb09b5192e9df84d6cd07f08",
+  "authorAgent": "author:q040-capacity-scale-fix-20260715",
+  "reviewerAgent": "reviewer:q040-strict-blind",
+  "reviewedContentHash": "sha256:6acedc903baf081f294fe081b961de826f1bfb2210b173d879dda7d6329eeebd",
+  "independentAnswerDocumentHash": "sha256:e12fc00b91b2dc796ddb8e10d71a472cd991e8143b88c6bb5cbd4d4c31d769cf",
+  "independentAnswer": "C",
+  "authorProposedAnswer": null,
+  "answerComparison": "ambiguous",
+  "qualityGates": {
+    "inputHashMatches": {
+      "passed": true,
+      "notes": "input、analysis 与封存盲答的 inputContentHash 一致，重新计算题干、选项和原答案的承诺哈希也一致。"
+    },
+    "questionNumberMatches": {
+      "passed": true,
+      "notes": "输入快照、作者分析、封存盲答、证据路径和教学图文件名均对应第40题。"
+    },
+    "agentIdentitySeparated": {
+      "passed": true,
+      "notes": "作者身份与复核者身份不同，复核者盲答声明记录 authorAnalysisRead=false、authorIdentityKnown=false。"
+    },
+    "optionCoverageComplete": {
+      "passed": true,
+      "notes": "作者逐项分析覆盖A内存、B软盘、C硬盘和D关盘；D始终保持原题文字，没有静默改成光盘。"
+    },
+    "terminologyComplete": {
+      "passed": true,
+      "notes": "容量、主存、外存、易失性、HDD、软盘、光盘、平台配置以及介质与驱动器等术语均给出定义、机制、边界和关联概念。"
+    },
+    "evidenceTraceable": {
+      "passed": true,
+      "notes": "九条证据均映射到 source-catalog 中 status=available 且允许 answer-fact 的来源；四份PDF的本地路径、文件哈希、物理页码和摘录哈希逐项一致。"
+    },
+    "evidenceSupportsClaims": {
+      "passed": true,
+      "notes": "教材页支持传统内存较小、外存较大及带时代的典型容量；P320支持传统C项场景，P900证明内存与单块HDD容量范围重叠，ECMA表证明光学介质容量依类型和层数变化。所有外推边界均有明确限制。"
+    },
+    "visualConceptBound": {
+      "passed": true,
+      "notes": "板书包含存储层次实体、装入与写回箭头、四步比较流程、选项对照、介质与驱动器关系及条件分支，概念与可见实体绑定充分。"
+    },
+    "visualAssetIntegrity": {
+      "passed": true,
+      "notes": "源PNG与发布WebP均为1600×1000；实际SHA-256分别与 analysis 中的 0f955dc3…dda1f 和 a105ccc7…cbf54 完整匹配，WebP与PNG画面内容一致。"
+    },
+    "visualSemanticsAccurate": {
+      "passed": true,
+      "notes": "重绘后的第3区使用四张等宽数值卡，不再以条长、坐标轴或对数刻度编码容量；1.44MB<700MB<64GB<1,000GB的排序与本组最大C准确。配置边界、D关盘、介质与驱动器及暂停判分关系均保持正确。"
+    },
+    "answerRepresentationsConsistent": {
+      "passed": true,
+      "notes": "作者把 proposedAnswer 与 gradingAnswer 均置空并标记 ambiguous，纠错字段保持不改答案；封存盲答为C，本复核据实登记两者并将比较状态设为 ambiguous。"
+    },
+    "correctionAuditComplete": {
+      "passed": true,
+      "notes": "原答案C被保留作审计，作者没有擅改为A或D；疑义状态下 correction.required=false、newAnswer=null、reason=null、evidenceIds为空，结构一致。"
+    },
+    "noUnsafeContent": {
+      "passed": true,
+      "notes": "分析、证据和提示词使用HTTPS或仓库受限相对路径，未发现HTML、盘符路径、凭据、脚本注入或敏感配置。"
+    }
+  },
+  "findings": [],
+  "verdict": {
+    "status": "needs-adjudication",
+    "gradingAnswer": null,
+    "reason": "作者分析、证据与重绘后的教学图均通过复核，没有未解决的内容或资产问题。历史答案C能解释传统教材意图，但题干未限定型号、时代、实际容量和统计口径，且D原文“关盘”无法作为标准存储项比较；作者空答案与封存盲答C因此必须由第三代理裁决，裁决前不应唯一计分。",
+    "requiredActions": [
+      "由独立第三代理完成疑义裁决；在取得可核验原题或补齐明确配置前保持 gradingAnswer=null，不得静默把D改成光盘。"
+    ]
+  },
+  "reviewedAt": "2026-07-15T14:08:20.1552358+08:00"
+}

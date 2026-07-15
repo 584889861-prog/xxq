@@ -1,0 +1,391 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html>
+
+<head>
+<title>Ax51 User's Guide: BIT Assembler Statement</title>
+<meta http-equiv="Description" content="The BIT statement assigns an address (in the range 20h-2Fh or an 8051 bit-addressable SFR) (in the range 20h-2Fh or a 251 bit-addressable SFR) to the specified symbol. The symbol may not be redefined. In addition, the BIT statement may create a bit name for the following bit-addressable items: Absolute addresses from 20H.0-2FH.7. For example, 23H.2. SFR bits which are in the bit-addressable space. For example, P3.3, or PSW.7. This creates an absolute bit because SFR symbols are absolute. Bits based on bytes contained in bit-addressable data sections. This results in relocatable bits if the bit-addressable data section is relocatable. Absolute addresses from 20H.0-2FH.7. For example, 23H.2. SFR bits which are in the bit-addressable space. For example, P3.3, or PSW.7. This creates an absolute bit because SFR symbols are absolute. Bits based on bytes contained in bit-addressable data sections. This results in relocatable bits if the bit-addressable data section is relocatable. Absolute ad">
+<meta name="Description" content="The BIT statement assigns an address (in the range 20h-2Fh or an 8051 bit-addressable SFR) (in the range 20h-2Fh or a 251 bit-addressable SFR) to the specified symbol. The symbol may not be redefined. In addition, the BIT statement may create a bit name for the following bit-addressable items: Absolute addresses from 20H.0-2FH.7. For example, 23H.2. SFR bits which are in the bit-addressable space. For example, P3.3, or PSW.7. This creates an absolute bit because SFR symbols are absolute. Bits based on bytes contained in bit-addressable data sections. This results in relocatable bits if the bit-addressable data section is relocatable. Absolute addresses from 20H.0-2FH.7. For example, 23H.2. SFR bits which are in the bit-addressable space. For example, P3.3, or PSW.7. This creates an absolute bit because SFR symbols are absolute. Bits based on bytes contained in bit-addressable data sections. This results in relocatable bits if the bit-addressable data section is relocatable. Absolute ad">
+<meta name="KeilToolSet" content="8051">
+<meta name="Keywords" content="BIT">
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<meta name="Author" content="ARM Ltd and ARM Germany GmbH">
+<meta name="Copyright" content="Copyright (c) 2026, ARM Ltd and ARM Germany GmbH.  All rights reserved.">
+<link rel="meta" href="/labels.xml" type="application/rdf+xml" title="ICRA labels">
+
+<!--[if IE]>
+
+<![endif]-->
+<link rel="stylesheet" type="text/css" href="/_css/t6_ncm.min.css">
+<!--[if lt IE 7]>
+<script src="/_js/t6_supersleight.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="stylesheet" type="text/css" href="/css/popups.min.css?v=20161005">
+<link rel="stylesheet" type="text/css" href="/content/fonts/ss-standard.css">
+<link rel="stylesheet" type="text/css" href="/content/css/refresh.min.css?v=20161228">
+<link rel="stylesheet" type="text/css" href="/Scripts/bootstrap3.3.4/css/bootstrap.min.css">
+<script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script><script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script><script type="text/javascript" src="/Content/Script/selectivizr-min.js"></script><script src="/Content/Script/jquery.placeholderpatch.js" type="text/javascript"></script><script type="text/javascript">var NREUMQ = NREUMQ || []; NREUMQ.push(["mark", "firstbyte", new Date().getTime()]);</script><script type="text/javascript" src="/Scripts/jquery.keil.js?v=20161005"></script><script type="text/javascript" src="/Scripts/angular.min.js"></script><script type="text/javascript" src="/Scripts/angular-sanitize.min.js"></script><script type="text/javascript" src="/Scripts/ui-bootstrap/ui-bootstrap-tpls-0.13.0.min.js"></script><script type="text/javascript" src="/Scripts/angularGrid/angularGrid.min.js"></script><script type="text/javascript" src="/app/src/app.js"></script><link rel="stylesheet" type="text/css" href="/_css/t6_man.css">
+<link rel="stylesheet" type="text/css" href="/_css/t6_man_sidebar.css">
+<script src="/_js/t6_keil_man.js" type="text/javascript"></script>
+<style>
+<!--
+div.Bdy .keiltool { display: none; }
+div.Bdy span.a51st  { display: inline; }
+div.Bdy div.a51st   { display: block; }
+-->
+</style>
+
+</head>
+
+<body>
+
+<table class="Main" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td class="Top" colspan="2">
+			<table style="border-collapse: collapse">
+
+				<tr><!-- header -->
+					<td colspan=2 style="padding: 0;">
+						<table class="header">
+							<tr>
+                                <td>
+                                    <a href="/">
+                                        <img alt="Keil Logo" src="/Content/images/Arm_KEIL_horizontal_white_LG.png" style="height:45px"/></a>
+                                </td>
+							</tr>
+						</table>
+					</td>
+                    </tr>
+                    <!-- end of .header -->
+
+
+        <tr class="Menu">
+          <td class="LMenu" style="vertical-align:top; width:50%">
+<a title="Visit the Keil Home Page" href="/" class="current ss-home"></a><a title="Get Information About Keil Products" href="/product/">Products</a>
+<a title="Download Keil products and files" href="/download/">Download</a>
+<a title="Upcoming Trade Shows, Workshops, and Seminars" href="/events/">Events</a>
+<a title="Get Technical Support for Keil Products" href="/support/">Support</a>
+<a title="Videos" href="http://www2.keil.com/video">Videos</a>
+
+          </td>
+          <td class="RMenu" style="vertical-align:top; width:50%">
+<form name="keilsrchfm" id="keilsrchfm" method="get" action="javascript:redirect();" id="ng-app" data-ng-app="keilapp" data-ng-controller="AdvancedSearchFormController">    <div class="col-sm-12" style="margin-top:5px;margin-bottom:0px;padding-right:0px;">        <div class="col-sm-10" align="right" style="padding-right:0px;">            <label class="ss-search search-icon" for="search">&nbsp;</label>            <input type="text" id="search" placeholder="Search Keil..." style="color:#999;width:300px;" data-ng-model="searchTerm">            <input type="hidden" name="searchTerm" value={{searchTerm}} />            <input type="hidden" name="productFamily" value={{productFamily}} />            <input type="hidden" name="modifiedDays" value={{modifiedDays}} />            <input type="hidden" name="site" value={{getSite()}} />        </div>        <div class="col-sm-2" data-ng-cloak>            <input type="button" data-ng-click="toggleAdvancedOptions()" value={{advancedOptionsBtnText}} class="button" style="width:32px;">            <input type="Submit" value="Go" class="button" style="width:32px;">        </div>    </div>    <div data-ng-show="advancedOptions" class="col-sm-12 ng-hide" style="margin-top:0px;margin-bottom:0px;padding-right:0px;">        <div class="col-sm-10" align="right" style="margin-top:3px;margin-bottom:0px;padding-right:0px;">            <select class="form-control" id="productFamily" data-ng-model="productFamily" style="font-size:14px;border:none;height:20px;width:300px;padding-top:2px;padding-right:2px;padding-bottom:2px;padding-left:20px;">                <option selected value="">All Product Families</option>                <option value="ARM7">ARM7, ARM9, and Cortex-M3 Products</option>                <option value="166">C16x, XC16x, and ST10 Products</option>                <option value="251">C251 and 80C251 Products</option>                <option value="8051">Cx51 and 8051 Products</option>            </select>        </div>        <div class="col-sm-10" align="right" style="margin-top:5px;margin-bottom:5px;padding-right:0px;">            <select class="form-control" id="modifiedDays" data-ng-model="modifiedDays" style="font-size:14px;border:none;height:20px;width:300px;padding-top:2px;padding-right:2px;padding-bottom:2px;padding-left:20px;">                <option selected value="">Modified Anytime</option>                <option value="7">In the Last 7 Days</option>                <option value="14">In the Last 14 Days</option>                <option value="30">In the Last 30 Days</option>                <option value="90">In the Last 90 Days</option>                <option value="180">In the Last 6 Months</option>            </select>        </div>    </div></form><script src="/app/src/search/controllers/AdvancedSearchFormController.js"></script><script type="text/javascript">    function redirect() {        var newUrl = decodeURI(window.location.href.split('/').pop());        window.history.pushState('object or string', 'Title', newUrl);        var srcTerm = $('#search').val();        if (srcTerm.trim()) {			   window.location.replace('https://developer.arm.com/search/#q=' + srcTerm + '&sort=relevancy&f:@navigationhierarchiesproducts=[Tools%20and%20Software,Keil%20Products]');        }    }</script>
+
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+
+    <td class="Bar">
+      <div id="vm">
+<p>Technical Support</p>
+<ul>
+<li><a href="/support/">Overview</a></li>
+<li><a href="/home/searchhelp">Search</a></li>
+<li><a href="/support/contact.asp">Contact</a></li>
+<li><a href="/support/request.asp">Assistance Request</a></li>
+<li><a href="/support/feedback.asp">Feedback</a></li>
+</ul>
+<p>On-Line Manuals</p>
+<ul>
+<li><a href="/support/man/">Product Manuals</a></li>
+<li><a href="/support/man/conventions.asp">Document Conventions</a></li>
+</ul>
+<p>Ax51 User's Guide</p>
+<span class="toc toc0"><img src="/images/h_05.gif" alt="" width="16" height="16"> <a href="a51_intro.htm">Ax51 Introduction</a></span>
+<span class="toc toc0"><img src="/images/h_05.gif" alt="" width="16" height="16"> <a href="a51_assembling.htm">Assembling Programs</a></span>
+<span class="toc toc0"><img src="/images/h_05.gif" alt="" width="16" height="16"> <a href="a51_programming.htm">Writing Assembly Programs</a></span>
+<span class="toc toc0"><img src="/images/h_06.gif" alt="" width="16" height="16"> <a href="a51_controls.htm">Control Statements</a></span>
+<span class="toc toc1"><img src="/images/h_06.gif" alt="" width="16" height="16"> <a href="a51_cs_reference.htm">Reference</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st___error__.htm">__ERROR__</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st__warning__.htm">__WARNING__</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_align.htm">ALIGN</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <b><a href="a51_st_bit.htm">BIT</a></b></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_bseg.htm">BSEG</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_code.htm">CODE</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_cseg.htm">CSEG</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_data.htm">DATA</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_db.htm">DB</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_dbit.htm">DBIT</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_dd.htm">DD</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_ds.htm">DS</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_dsb.htm">DSB</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_dsd.htm">DSD</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_dseg.htm">DSEG</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_dsw.htm">DSW</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_dw.htm">DW</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_else.htm">ELSE</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_elseif.htm">ELSEIF</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_end.htm">END</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_endif.htm">ENDIF</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_endp.htm">ENDP</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_equ.htm">EQU</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_even.htm">EVEN</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_extern.htm">EXTERN</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_extrn.htm">EXTRN</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_idata.htm">IDATA</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_if.htm">IF</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_iseg.htm">ISEG</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_label.htm">LABEL</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_lit.htm">LIT</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_name.htm">NAME</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_org.htm">ORG</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_proc.htm">PROC</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_public.htm">PUBLIC</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_rseg.htm">RSEG</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_sbit.htm">SBIT</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_segment.htm">SEGMENT</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_set.htm">SET</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_sfr.htm">SFR</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_sfr16.htm">SFR16</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_using.htm">USING</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_xdata.htm">XDATA</a></span>
+<span class="toc toc2"><img src="/images/h_11.gif" alt="" width="16" height="16"> <a href="a51_st_xseg.htm">XSEG</a></span>
+<span class="toc toc0"><img src="/images/h_05.gif" alt="" width="16" height="16"> <a href="a51_macros.htm">Macro Processor</a></span>
+<span class="toc toc0"><img src="/images/h_05.gif" alt="" width="16" height="16"> <a href="a51_errors.htm">Error Messages</a></span>
+<span class="toc toc0"><img src="/images/h_05.gif" alt="" width="16" height="16"> <a href="a51_appendix.htm">Appendix</a></span>
+
+
+      </div>
+    </td>
+
+    <td class="Bdy">
+      <div class="Bdy">
+      <div class="breadcrumb"><a href="/">Home</a>&nbsp;&nbsp;&#47;&nbsp;&nbsp;Ax51 User's Guide</div>
+
+
+
+<h1 class="mptitle">
+<script type="text/javascript">
+<!--
+var kmNextPage      = "a51_st_bseg.htm";
+var kmPrevPage      = "a51_st_align.htm";
+var kmNextPageTitle = "BSEG";
+var kmPrevPageTitle = "ALIGN";
+var kmBreadCrumbs   = "<a href=\"default.htm\">Home</a> &raquo; <a href=\"a51_controls.htm\">Control Statements</a> &raquo; <a href=\"a51_cs_reference.htm\">Reference</a> &raquo; BIT";
+
+kmSetupPaging ();
+kmNavButtons();
+//-->
+</script>
+BIT Assembler Statement</h1>
+
+<p class="navbc">
+<script type="text/javascript">
+<!--
+kmNavBreadCrumbs();
+//-->
+</script>
+</p>
+
+<table class="rf" cellspacing="0" cellpadding="0" width="100%">
+
+<tr><td class="rfItem">Arguments</td><td class="rfDesc" nowrap><pre class="def">
+<i>symbol</i> <b>BIT</b> <i>address</i>
+</pre>
+</td></tr>
+
+
+
+
+
+<tr><td class="rfItem">Description</td><td class="rfDesc"><p>
+The <b>BIT</b> statement assigns an <i>address</i> <span class=
+"keiltool a51st">(in the range 20h-2Fh or an 8051 bit-addressable
+SFR)</span>  to the specified <i>symbol</i>. The
+<i>symbol</i> may not be redefined.</p>
+
+<p>
+In addition, the <b>BIT</b> statement may create a bit name for
+the following bit-addressable items:</p>
+
+
+
+<div class="keiltool a51st">
+  <ul>
+    <li>Absolute addresses from 20H.0-2FH.7. For example, 23H.2.</li>
+
+    <li>
+    SFR bits which are in the bit-addressable space. For example,
+    P3.3, or PSW.7. This creates an absolute bit because SFR symbols
+    are absolute.
+    </li>
+
+    <li>
+    Bits based on bytes contained in bit-addressable data
+    sections. This results in relocatable bits if the bit-addressable
+    data section is relocatable.
+    </li>
+  </ul>
+</div>
+
+
+
+
+</td></tr>
+<tr><td class="rfItem">See Also</td><td class="rfDesc"><p><a href="a51_st_bseg.htm"><b>BSEG</b></a>, <a href="a51_st_code.htm"><b>CODE</b></a>, <a href="a51_st_data.htm"><b>DATA</b></a>, <a href="a51_st_idata.htm"><b>IDATA</b></a>, <a href="a51_st_xdata.htm"><b>XDATA</b></a></p></td></tr>
+<tr><td class="rfItem">Example</td><td class="rfDesc"><pre class="rf">
+DATA_SEG        SEGMENT DATA BITADDRESSABLE
+
+RSEG            DATA_SEG              ; Relocatable
+                                      ; bit-addressable
+                                      ; segment
+
+BITS:           DS      1             ; A 1-byte
+                                      ; bit-addressable
+                                      ; variable
+
+ALARM           BIT     BITS.0        ; Bit 0 in BITS
+D1_OPEN         BIT     ALARM+1       ; Bit 1 in BITS
+D2_OPEN         BIT     ALARM+2       ; Bit 2 in BITS
+
+P1_2            BIT     90h.2         ; SFR P1.2
+</pre>
+</td></tr>
+</table>
+
+
+</div> </td> </tr>
+
+<tr>
+    <td class="Bot" colspan="2">
+        <table>
+    <tr class="Menu">
+        <td>
+            <h4><a href="/product/">Products</a></h4>
+            <h5>Development Tools</h5>
+            <ul>
+                <li><a href="/Arm/">Arm</a></li>
+                <li><a href="/c166/">C166</a></li>
+                <li><a href="/c51/">C51</a></li>
+                <li><a href="/c251/">C251</a></li>
+                <li><a href="/uvision/">&micro;Vision IDE and Debugger</a></li>
+            </ul>
+        </td>
+        <td>
+            <h4><a href="#">&nbsp;</a></h4>
+            <h5>Hardware &amp; Collateral</h5>
+            <ul>
+                <li><a href="/ulink/">ULINK Debug Adaptors</a></li>
+                <li><a href="/boards2/">Evaluation Boards</a></li>
+                <li><a href="/product/brochures.asp">Product Brochures</a></li>
+                <li><a href="/dd2/">Device Database</a></li>
+                <li><a href="/distis/">Distributors</a></li>
+            </ul>
+        </td>
+        <td>
+            <h4><a href="/download/">Downloads</a></h4>
+            <ul>
+                <li><a href="/demo/eval/arm.htm">MDK-Arm</a></li>
+                <li><a href="/demo/eval/c51.htm">C51</a></li>
+                <li><a href="/demo/eval/c166.htm">C166</a></li>
+                <li><a href="/demo/eval/c251.htm">C251</a></li>
+                <li><a href="/download/file/">File downloads</a></li>
+            </ul>
+        </td>
+        <td>
+            <h4><a href="/support/">Support</a></h4>
+            <ul>
+                <li><a href="/support/knowledgebase.asp">Knowledgebase</a></li>
+                <li><a href="/forum/">Discussion Forum</a></li>
+                <li><a href="/support/man/">Product Manuals</a></li>
+                <li><a href="/appnotes/">Application Notes</a></li>
+            </ul>
+        </td>
+        <td>
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="/distis/">Distributors</a></li>
+                <li><a href="/product/prices.asp" onclick="_gaq.push(['_trackEvent', 'Quotes', 'Page Hit', 'Request a Quote Footer',1,true]);">Request a Quote</a></li>
+                <li><a href="/company/contact/">Sales Contacts</a></li>
+            </ul>
+        </td>
+
+    </tr>
+    <tr class="boilerplate">
+        <td>&nbsp;
+        </td>
+        <td colspan="3">
+            <p class="footerlinks"><a href="/company/cookiesettings">Cookie Settings</a> | <a href="/company/terms" target="_blank">Terms of Use</a> | <a href="/company/privacy" target="_blank">Privacy</a> | <a href="/company/accessibility" target="_blank">Accessibility</a> | <a href="https://www.arm.com/company/policies/trademarks">Trademarks</a> | <a href="/company/contact/">Contact Us</a> | <a href="/support/feedback.asp">Feedback</a></p>
+            <p class="footerlinks"><a href="/company/terms" target="_blank">Copyright</a> &copy; 2005-2019 <a href="/company">Arm Limited</a> (or its affiliates). All rights reserved.</p>
+        </td>
+        <td style="text-align: right;"><img src="/content/images/Arm_logo_white_150LG.png" alt="Arm logo" height="32" /></td> 
+    </tr>
+
+</table>
+
+
+        <!--			<script src="/_js/t6_ptg.js" type="text/javascript"></script>
+			<noscript>
+				<div><img src="/_images/ptg.gif?js=0" height=1 width=1 alt="" title="" style="border:none"> </div>
+			</noscript>
+        <script type="text/javascript">var _gaq = _gaq || []; _gaq.push(['_setAccount', 'UA-3800502-2']); _gaq.push(['_setDomainName', 'keil.com']); _gaq.push(['_trackPageview']); (function () { var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true; ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js'; var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s); })();</script>-->
+    </td>
+
+</tr>
+</table>
+<!--Cookie policy html-->
+<div id="cookiemodule">
+    <div class="modouter">
+        <div class="modinner">
+            <h5>Important information</h5>
+            <div class="modcontent">
+                <div class="intro">
+                    <p>This site uses cookies to store information on your computer. By continuing to use our site, you consent to our <a href="/company/cookiepolicy" target="_blank">cookies</a>.</p>
+                </div>
+                <button class="accept" id="">Don't show this message again</button>
+                <p>
+                    <a href="/company/cookiesettings/" class="change-settings">Change Settings</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="privacymodule">
+    <div class="modouter">
+        <div class="modinner">
+            <h5>Privacy Policy Update</h5>
+            <div class="modcontent">
+                <div class="intro">
+                    <p>Arm’s Privacy Policy has been updated. By continuing to use our site, you consent to Arm’s Privacy Policy. Please review our <a href="/company/privacy" target="_blank">Privacy Policy</a> to learn more about our collection, use and transfers <br /> of your data.</p>
+                </div>
+                <button class="acceptpolicy" id="">Accept and hide this message</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="/Scripts/Zendesk.js?v=20191122"></script>
+
+<script type="text/javascript">
+    if ((read('acceptCookie') == null) || (read('acceptCookie') == '2') || (read('acceptCookie') == '3')) {
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-3800502-2']);
+        _gaq.push(['_setDomainName', 'keil.com']);
+        _gaq.push(['_trackPageview']);
+
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    }
+</script>
+<script type="text/javascript">
+    if ((read('acceptCookie') == null) || (read('acceptCookie') == '3')) {
+        $.getScript('https://munchkin.marketo.net/munchkin.js', function () {
+            mktoMunchkin("312-SAX-488");
+        });
+    }
+</script>
+
+<span id="real-url-span" style="display: none;">/support/man/docs/a51/a51_st_bit.asp</span>
+
+</body>
+</html>
