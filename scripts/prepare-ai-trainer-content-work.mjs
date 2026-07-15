@@ -46,6 +46,18 @@ function isNonEmptyText(value, maximumLength = MAXIMUM_TEXT_LENGTH) {
     && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(value);
 }
 
+function isCanonicalAnswer(answerCandidate, orderedOptionKeys) {
+  if (!isNonEmptyText(answerCandidate, 16)) return false;
+  const answerKeys = [...answerCandidate];
+  const uniqueAnswerKeys = new Set(answerKeys);
+  const canonicalAnswer = orderedOptionKeys
+    .filter((optionKey) => uniqueAnswerKeys.has(optionKey))
+    .join('');
+  return uniqueAnswerKeys.size === answerKeys.length
+    && answerKeys.every((answerKey) => orderedOptionKeys.includes(answerKey))
+    && canonicalAnswer === answerCandidate;
+}
+
 async function readJsonDocument(filePath, errorCode, description) {
   try {
     return JSON.parse(await readFile(filePath, 'utf8'));
@@ -72,7 +84,6 @@ function validateRawQuestionBank(rawQuestionBank) {
       || questionsByNumber.has(questionCandidate.questionNumber)
       || !isNonEmptyText(questionCandidate.type, 32)
       || !isNonEmptyText(questionCandidate.question)
-      || !isNonEmptyText(questionCandidate.referenceAnswer, 16)
       || !Array.isArray(questionCandidate.options)
       || questionCandidate.options.length < MINIMUM_OPTION_COUNT
       || questionCandidate.options.length > MAXIMUM_OPTION_COUNT) {
@@ -92,20 +103,26 @@ function validateRawQuestionBank(rawQuestionBank) {
       optionKeys.add(optionCandidate.key);
       normalizedOptions.push({ key: optionCandidate.key, text: optionCandidate.text });
     }
-    const answerKeys = [...questionCandidate.referenceAnswer];
-    const uniqueAnswerKeys = new Set(answerKeys);
-    const canonicalAnswer = normalizedOptions
-      .map(({ key }) => key)
-      .filter((optionKey) => uniqueAnswerKeys.has(optionKey))
-      .join('');
-    if (uniqueAnswerKeys.size !== answerKeys.length
-      || answerKeys.some((answerKey) => !optionKeys.has(answerKey))
-      || canonicalAnswer !== questionCandidate.referenceAnswer) {
+    const orderedOptionKeys = normalizedOptions.map(({ key }) => key);
+    const hasSourceAnswer = Object.hasOwn(questionCandidate, 'sourceAnswer');
+    const hasCompiledQuestionMarker = Object.hasOwn(questionCandidate, 'compiledContentHash')
+      || Object.hasOwn(questionCandidate, 'sourceInputContentHash');
+    const historicalSourceAnswer = hasSourceAnswer
+      ? questionCandidate.sourceAnswer
+      : questionCandidate.referenceAnswer;
+    const referenceAnswerIsValid = hasSourceAnswer
+      ? questionCandidate.referenceAnswer === null
+        || isCanonicalAnswer(questionCandidate.referenceAnswer, orderedOptionKeys)
+      : isCanonicalAnswer(questionCandidate.referenceAnswer, orderedOptionKeys);
+    if ((hasCompiledQuestionMarker && !hasSourceAnswer)
+      || !isCanonicalAnswer(historicalSourceAnswer, orderedOptionKeys)
+      || !referenceAnswerIsValid) {
       throw createPreparationError('INVALID_RAW_QUESTION_BANK', 'The complete raw question bank is invalid.');
     }
     questionsByNumber.set(questionCandidate.questionNumber, {
       question: questionCandidate,
       normalizedOptions,
+      sourceAnswer: historicalSourceAnswer,
     });
   }
   for (let questionNumber = 1; questionNumber <= TOTAL_QUESTION_COUNT; questionNumber += 1) {
@@ -264,12 +281,12 @@ export async function prepareAiTrainerContentWork({
       type: questionEntry.question.type,
       question: questionEntry.question.question,
       options: questionEntry.normalizedOptions,
-      sourceAnswer: questionEntry.question.referenceAnswer,
+      sourceAnswer: questionEntry.sourceAnswer,
       classification,
       inputContentHash: computeInputContentHash({
         question: questionEntry.question.question,
         options: questionEntry.normalizedOptions,
-        sourceAnswer: questionEntry.question.referenceAnswer,
+        sourceAnswer: questionEntry.sourceAnswer,
       }),
     };
     pendingInputDocuments.push({

@@ -15,6 +15,7 @@ import test from 'node:test';
 
 import { importLegacyAiTrainerReviews } from '../import-legacy-ai-trainer-reviews.mjs';
 import { prepareAiTrainerContentWork } from '../prepare-ai-trainer-content-work.mjs';
+import { loadAiTrainerBlindInput } from '../print-ai-trainer-blind-input.mjs';
 import { computeInputContentHash } from './hash.mjs';
 
 const TOTAL_QUESTION_COUNT = 500;
@@ -204,6 +205,67 @@ test('prepares only the requested sorted subset after validating the full inputs
   assert.equal(await pathExists(path.join(fixture.workRoot, 'q002', 'input.json')), false);
 });
 
+test('preserves compiled historical answers for ambiguous and corrected questions', async (testContext) => {
+  const fixture = await createFixtureProject(testContext);
+  const ambiguousQuestion = fixture.rawQuestionBank.questions[0];
+  const correctedQuestion = fixture.rawQuestionBank.questions[1];
+
+  ambiguousQuestion.sourceAnswer = ambiguousQuestion.referenceAnswer;
+  ambiguousQuestion.sourceInputContentHash = computeInputContentHash({
+    question: ambiguousQuestion.question,
+    options: ambiguousQuestion.options,
+    sourceAnswer: ambiguousQuestion.sourceAnswer,
+  });
+  ambiguousQuestion.compiledContentHash = `sha256:${'a'.repeat(64)}`;
+  ambiguousQuestion.referenceAnswer = null;
+  ambiguousQuestion.options.forEach((option) => { option.isReference = false; });
+
+  correctedQuestion.sourceAnswer = correctedQuestion.referenceAnswer;
+  correctedQuestion.sourceInputContentHash = computeInputContentHash({
+    question: correctedQuestion.question,
+    options: correctedQuestion.options,
+    sourceAnswer: correctedQuestion.sourceAnswer,
+  });
+  correctedQuestion.compiledContentHash = `sha256:${'b'.repeat(64)}`;
+  correctedQuestion.referenceAnswer = 'D';
+  correctedQuestion.options.forEach((option) => {
+    option.isReference = option.key === correctedQuestion.referenceAnswer;
+  });
+  await writeJson(fixture.rawQuestionBankPath, fixture.rawQuestionBank);
+
+  await prepareAiTrainerContentWork({
+    projectRoot: fixture.projectRoot,
+    questionNumbers: [1, 2],
+  });
+
+  const ambiguousInput = JSON.parse(await readFile(
+    path.join(fixture.workRoot, 'q001', 'input.json'),
+    'utf8',
+  ));
+  const correctedInput = JSON.parse(await readFile(
+    path.join(fixture.workRoot, 'q002', 'input.json'),
+    'utf8',
+  ));
+  assert.equal(ambiguousInput.sourceAnswer, 'A');
+  assert.equal(correctedInput.sourceAnswer, 'B');
+  assert.equal(correctedQuestion.referenceAnswer, 'D');
+  assert.equal(ambiguousInput.inputContentHash, ambiguousQuestion.sourceInputContentHash);
+  assert.equal(correctedInput.inputContentHash, correctedQuestion.sourceInputContentHash);
+
+  const ambiguousBlindInput = await loadAiTrainerBlindInput({
+    projectRoot: fixture.projectRoot,
+    questionNumber: 1,
+  });
+  const correctedBlindInput = await loadAiTrainerBlindInput({
+    projectRoot: fixture.projectRoot,
+    questionNumber: 2,
+  });
+  assert.equal(Object.hasOwn(ambiguousBlindInput, 'sourceAnswer'), false);
+  assert.equal(Object.hasOwn(correctedBlindInput, 'sourceAnswer'), false);
+  assert.equal(JSON.stringify(ambiguousBlindInput).includes('referenceAnswer'), false);
+  assert.equal(JSON.stringify(correctedBlindInput).includes('referenceAnswer'), false);
+});
+
 test('canonicalizes the historical simple difficulty alias to the schema enum', async (testContext) => {
   const fixture = await createFixtureProject(testContext);
   fixture.classificationItems[0].difficulty = '简单';
@@ -285,6 +347,59 @@ test('rejects polluted answer keys anywhere in the complete raw bank before subs
       false,
       `${invalidReferenceAnswer.label} must fail before creating the subset work root`,
     );
+  }
+});
+
+test('rejects an invalid compiled source answer instead of falling back to the reference answer', async (testContext) => {
+  const invalidSourceAnswers = [
+    { label: 'duplicate key', value: 'AA' },
+    { label: 'unknown key', value: 'Z' },
+    { label: 'noncanonical option order', value: 'BA' },
+  ];
+
+  for (const invalidSourceAnswer of invalidSourceAnswers) {
+    const fixture = await createFixtureProject(testContext);
+    const compiledQuestion = fixture.rawQuestionBank.questions[499];
+    compiledQuestion.sourceAnswer = invalidSourceAnswer.value;
+    compiledQuestion.sourceInputContentHash = `sha256:${'c'.repeat(64)}`;
+    compiledQuestion.compiledContentHash = `sha256:${'d'.repeat(64)}`;
+    await writeJson(fixture.rawQuestionBankPath, fixture.rawQuestionBank);
+
+    await assertRejectsWithCode(
+      () => prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] }),
+      'INVALID_RAW_QUESTION_BANK',
+      [fixture.projectRoot],
+    );
+    assert.equal(
+      await pathExists(fixture.workRoot),
+      false,
+      `${invalidSourceAnswer.label} must not be hidden by a valid compiled reference answer`,
+    );
+  }
+});
+
+test('rejects an invalid compiled reference answer while preserving a valid source answer', async (testContext) => {
+  const invalidReferenceAnswers = ['Z', 'BA'];
+
+  for (const invalidReferenceAnswer of invalidReferenceAnswers) {
+    const fixture = await createFixtureProject(testContext);
+    const compiledQuestion = fixture.rawQuestionBank.questions[499];
+    compiledQuestion.sourceAnswer = compiledQuestion.referenceAnswer;
+    compiledQuestion.sourceInputContentHash = computeInputContentHash({
+      question: compiledQuestion.question,
+      options: compiledQuestion.options,
+      sourceAnswer: compiledQuestion.sourceAnswer,
+    });
+    compiledQuestion.compiledContentHash = `sha256:${'e'.repeat(64)}`;
+    compiledQuestion.referenceAnswer = invalidReferenceAnswer;
+    await writeJson(fixture.rawQuestionBankPath, fixture.rawQuestionBank);
+
+    await assertRejectsWithCode(
+      () => prepareAiTrainerContentWork({ projectRoot: fixture.projectRoot, questionNumbers: [39] }),
+      'INVALID_RAW_QUESTION_BANK',
+      [fixture.projectRoot],
+    );
+    assert.equal(await pathExists(fixture.workRoot), false);
   }
 });
 
