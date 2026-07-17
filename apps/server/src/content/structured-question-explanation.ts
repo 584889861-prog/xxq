@@ -255,13 +255,20 @@ function assertQuestionPublicationState(
   const hasApprovedReview = review.verdict === 'approved'
     && review.answerConsistent
     && hasVerifiedReviewGates;
+  const hasIndependentAdjudicator = review.adjudicatorAgent !== null
+    && review.adjudicatorAgent !== review.authorAgent
+    && review.adjudicatorAgent !== review.reviewerAgent;
+  const confirmedByAgreement = answerDecision.sourceAnswer === answerDecision.independentAnswer
+    && review.adjudicatorAgent === null;
+  const confirmedByAdjudication = answerDecision.sourceAnswer !== answerDecision.independentAnswer
+    && hasIndependentAdjudicator;
   const hasPublishableAnswerDecision = answerDecision.status === 'confirmed'
-    ? answerDecision.sourceAnswer === answerDecision.independentAnswer
-      && answerDecision.sourceAnswer === answerDecision.gradingAnswer
+    ? answerDecision.sourceAnswer === answerDecision.gradingAnswer
+      && (confirmedByAgreement || confirmedByAdjudication)
     : answerDecision.status === 'corrected'
       ? answerDecision.gradingAnswer !== null
       && answerDecision.gradingAnswer !== answerDecision.sourceAnswer
-      && review.adjudicatorAgent !== null
+      && hasIndependentAdjudicator
       : false;
   if (compiledQuestion.gradingEligible
     && hasPublishableAnswerDecision
@@ -274,7 +281,7 @@ function assertQuestionPublicationState(
     && answerDecision.gradingAnswer === null;
   const hasAmbiguousReview = review.verdict === 'needs-adjudication'
     && !review.answerConsistent
-    && review.adjudicatorAgent !== null
+    && hasIndependentAdjudicator
     && hasVerifiedReviewGates;
   if (hasAmbiguousAnswerDecision && hasAmbiguousReview) {
     return 'ambiguous';

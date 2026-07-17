@@ -314,6 +314,8 @@ async function createCompileFixture(testContext) {
 
 test('compiles confirmed, corrected, and ambiguous outcomes into synchronized deterministic artifacts', async (testContext) => {
   const fixture = await createCompileFixture(testContext);
+  fixture.contentDocuments[1].reviewerAnswer = 'B';
+  fixture.contentDocuments[1].adjudicatorAgent = 'adjudicator:fixture-002';
   const compilationInput = {
     ...fixture,
     expectedQuestionNumbers: [1, 2, 3],
@@ -331,6 +333,14 @@ test('compiles confirmed, corrected, and ambiguous outcomes into synchronized de
   const confirmedQuestion = firstArtifacts.rawQuestionBank.questions[1];
   assert.equal(confirmedQuestion.referenceAnswer, 'A');
   assert.equal(confirmedQuestion.contentStatus, 'confirmed');
+  assert.equal(
+    firstArtifacts.structuredExplanationIndex.questions[1].answerDecision.independentAnswer,
+    'B',
+  );
+  assert.match(
+    firstArtifacts.structuredExplanationIndex.questions[1].answerDecision.reason,
+    /第三方裁决维持原答案/u,
+  );
   const ambiguousQuestion = firstArtifacts.rawQuestionBank.questions[2];
   assert.equal(ambiguousQuestion.referenceAnswer, null);
   assert.equal(ambiguousQuestion.gradingEligible, false);

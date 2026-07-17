@@ -354,6 +354,32 @@ describe('structured question explanation index', () => {
     }));
   });
 
+  it('accepts the original answer only after an independent adjudicator resolves blind-review disagreement', () => {
+    const fixture = createFixture();
+    const compiledQuestion = fixture.document.questions[0]!;
+    compiledQuestion.answerDecision.independentAnswer = 'B';
+    compiledQuestion.review.adjudicatorAgent = 'adjudicator:q001-final';
+    fixture.writeDocument();
+
+    const index = loadFixtureIndex(fixture);
+
+    expect(index.get(EXPECTED_EXAM_ID, 1)?.answerDecision).toEqual(expect.objectContaining({
+      sourceAnswer: 'A',
+      independentAnswer: 'B',
+      gradingAnswer: 'A',
+      status: 'confirmed',
+    }));
+
+    const conflictedRoleFixture = createFixture();
+    conflictedRoleFixture.document.questions[0]!.answerDecision.independentAnswer = 'B';
+    conflictedRoleFixture.document.questions[0]!.review.adjudicatorAgent = (
+      conflictedRoleFixture.document.questions[0]!.review.reviewerAgent
+    );
+    conflictedRoleFixture.writeDocument();
+
+    expect(() => loadFixtureIndex(conflictedRoleFixture)).toThrow(/not approved/u);
+  });
+
   it('validates and publishes a well-formed ambiguous question without a grading answer', () => {
     const fixture = createFixture();
     const compiledQuestion = fixture.document.questions[0]!;

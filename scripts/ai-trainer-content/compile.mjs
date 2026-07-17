@@ -564,7 +564,9 @@ function buildStructuredQuestion(contentDocument, validationResult, sourceCatalo
     ? contentDocument.correction.reason
     : status === 'ambiguous'
       ? '现有证据与独立复核未形成唯一答案，暂不计分。'
-      : '作者与独立复核结论一致，确认原答案。';
+      : contentDocument.adjudicatorAgent === null
+        ? '作者与独立复核结论一致，确认原答案。'
+        : '独立复核结论存在分歧，经第三方裁决维持原答案。';
   return {
     questionNumber: contentDocument.questionNumber,
     inputContentHash: contentDocument.inputContentHash,
